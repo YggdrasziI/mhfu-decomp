@@ -26,7 +26,7 @@ extern void func_09A93520_lobby_task(Unk09B22D70_12BA8 *, u32);
 void func_09A93458_lobby_task(Unk09B22D70_12BA8 *arg0) {
     Unk089CBBEC *draw;
 
-    switch (*(s8 *)arg0) {
+    switch (arg0->unk0) {
     case 1:
     case 4:
         draw = D_089CBBEC;

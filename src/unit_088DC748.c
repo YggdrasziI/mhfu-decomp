@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
 #include "unk_player.h"
+#include "unk_objects.h"
 
 typedef int s32;
 
@@ -16,5 +17,5 @@ s32 func_088DC748(char *arg0) {
     return var_v0;
 }
 
-void func_088DC76C(Unk09A4F0C4 *arg0, char *arg1) {
+void func_088DC76C(Unk09A4F0C4 *arg0, UnkObj_A *arg1) {
 }

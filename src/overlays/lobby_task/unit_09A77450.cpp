@@ -50,7 +50,7 @@ extern s32 func_08813DD8(Unk089CBBE4 *);
 extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
-extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
+extern UnkObj_A *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
 }
 
@@ -82,7 +82,7 @@ static inline void set_state_b(Unk09A0FDC4 *p) {
 extern "C" void func_09A77450_lobby_task(Unk09A0FDC4 *arg0) {
     Rec4 *rec;
     Unk088CE05C *pl;
-    char *npc;
+    UnkObj_A *npc;
 
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (arg0->unk1C) {
@@ -108,8 +108,8 @@ extern "C" void func_09A77450_lobby_task(Unk09A0FDC4 *arg0) {
             set_state_a(arg0);
             return;
         }
-        func_08865A9C((UnkObj_A *)npc, 0x20000);
-        func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x82);
+        func_08865A9C(npc, 0x20000);
+        func_09ABD3B8_lobby_task(npc, 0, 0x82);
         ((Vec *)&pl->unk200)->x = 10821.0f;
         ((Vec *)&pl->unk200)->y = -2.0f;
         ((Vec *)&pl->unk200)->z = 10151.0f;

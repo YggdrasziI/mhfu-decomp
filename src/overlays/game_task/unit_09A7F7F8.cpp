@@ -214,7 +214,7 @@ extern void func_09A7C6C8_game_task(Obj *p);
 extern u8 func_09A87428_game_task(Obj *, Obj *);
 extern u8 func_09A83C78_game_task(Obj *, Obj *);
 extern u8 func_09A83E58_game_task(Obj *, Obj *);
-extern char *func_09A83318_game_task(Obj *, s32, s32, s32);
+extern Unk09A652A0 *func_09A83318_game_task(Obj *, s32, s32, s32);
 extern char *func_09A84AF0_game_task(Obj *, Unk09A652A0 *);
 extern s32 func_09A80A70_game_task(Obj *, u8);
 extern s32 func_09A812C0_game_task(Obj *);
@@ -230,7 +230,7 @@ void func_09A7F7F8_game_task(Obj *o, s32 mode) {
     Vec *pp;
     Obj *e;
     s32 i;
-    char *r;
+    Unk09A652A0 *r;
     u8 k;
     u8 res;
 
@@ -273,7 +273,7 @@ void func_09A7F7F8_game_task(Obj *o, s32 mode) {
             }
             r = func_09A83318_game_task(o, 1000, 200000, 300);
             if (r != 0) {
-                o->u121C = func_09A84AF0_game_task(o, (Unk09A652A0 *)r);
+                o->u121C = func_09A84AF0_game_task(o, r);
                 o->s13B4 = 0;
                 o->state = 0;
             } else {

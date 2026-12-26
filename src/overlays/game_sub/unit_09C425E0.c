@@ -12,10 +12,10 @@ typedef int s32;
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C42650_game_sub(char *, void *, UnkObj_A *);
 
-void func_09C425E0_game_sub(char *arg0, void *arg1, void *arg2) {
-    if (func_08865BAC((UnkObj_A *)arg2) & 0xFF) {
+void func_09C425E0_game_sub(char *arg0, Unk09A652A0 *arg1, UnkObj_A *arg2) {
+    if (func_08865BAC(arg2) & 0xFF) {
         if (*(u8 *)(arg0 + 0x14) == 2) {
-            func_09C42650_game_sub(arg0, arg1, (UnkObj_A *)arg2);
+            func_09C42650_game_sub(arg0, arg1, arg2);
         }
     }
 }

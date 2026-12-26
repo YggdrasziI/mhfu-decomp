@@ -64,7 +64,7 @@ void func_09ACD3F0_lobby_task(Unk09AC46B0 *self) {
         }
         break;
     }
-    if (*(s32 *)state == 6) {
+    if (state->unk0 == 6) {
         func_09ABD3B8_lobby_task(self, 0, 0x65);
     }
 }

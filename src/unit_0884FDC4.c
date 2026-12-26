@@ -4,11 +4,13 @@
  */
 
 #pragma optimize_for_size off
+#include "unk_game.h"
+
 typedef unsigned short u16;
 
 extern u16 D_0899C0A8[];
 
-u16 func_0884FDC4(void *arg0, u16 arg1) {
+u16 func_0884FDC4(Unk089CC438 *arg0, u16 arg1) {
     u16 i;
     u16 *p;
 

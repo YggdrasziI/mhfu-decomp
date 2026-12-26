@@ -94,7 +94,7 @@ static inline void link(Unk09D19760 *g, Unk089BB0C4 *o) {
     g->unk19030.unk4++;
 }
 
-void func_09AF4958_lobby_task(char *src, s16 joint, u8 kind) {
+void func_09AF4958_lobby_task(UnkObj_A *src, s16 joint, u8 kind) {
     Unk089BB0C4 *o;
 
     o = func_09C30ED8(D_09D19760);
@@ -107,7 +107,7 @@ void func_09AF4958_lobby_task(char *src, s16 joint, u8 kind) {
         {
             Vec pos;
             Vec ofs = {0.0f, 65.0f, 0.0f, 0.0f};
-            func_08865F24((UnkObj_A *)src, &pos, joint);
+            func_08865F24(src, &pos, joint);
             vec_xform(&ofs, &ofs, (Mtx *)D_089CBBE4->unkC80);
             vec_add(&pos, &ofs, &pos);
             vec_copy(&pos, &o->unk70);

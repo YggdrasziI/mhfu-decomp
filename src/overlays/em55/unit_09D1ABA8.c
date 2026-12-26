@@ -40,7 +40,7 @@ static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09D1ABA8_em55(char *p, Vec *out) {
+void func_09D1ABA8_em55(UnkObj_A *p, Vec *out) {
     Vec off;
     Vec r;
     Vec pos;
@@ -49,8 +49,8 @@ void func_09D1ABA8_em55(char *p, Vec *out) {
     off.y = -50.0f;
     off.z = -150.0f;
     off.x = 0.0f;
-    func_08865F24((UnkObj_A *)p, &pos, 14);
-    mtx_copy(&m, func_08865F68((UnkObj_A *)p, 14));
+    func_08865F24(p, &pos, 14);
+    mtx_copy(&m, func_08865F68(p, 14));
     vec_xform(&m, &off, &r);
     out->x = pos.x + r.x;
     out->y = pos.y + r.y;

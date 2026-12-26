@@ -20,7 +20,7 @@ void func_09ABEDA0_lobby_task(Unk088CE05C *o, s32 kind);
 void func_09ABEDA0_lobby_task(Unk088CE05C *o, s32 kind) {
     Unk09B22D70 *pl = D_09B22D70_lobby_task;
 
-    if (o->unk480 == 4 && *(s32 *)pl == 14) {
+    if (o->unk480 == 4 && pl->unk0 == 14) {
         *(u8 *)&o->unk484 = 0;
         func_09ABD3B8_lobby_task(o, 0, 0x64);
         return;

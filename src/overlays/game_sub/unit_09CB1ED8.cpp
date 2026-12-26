@@ -62,7 +62,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09CB1ED8_game_sub(char *owner, u8 kind, u8 b2A, f32 f3C, u8 b360) {
+void func_09CB1ED8_game_sub(UnkObj_A *owner, u8 kind, u8 b2A, f32 f3C, u8 b360) {
     Unk089BE0E8 *o;
     Mtx *m;
     Vec v;
@@ -75,7 +75,7 @@ void func_09CB1ED8_game_sub(char *owner, u8 kind, u8 b2A, f32 f3C, u8 b360) {
     flag = 0;
     if (kind == 7) {
         flag = 1;
-    } else if ((func_08865BAC((UnkObj_A *)owner) & 0xFF) == 0) {
+    } else if ((func_08865BAC(owner) & 0xFF) == 0) {
         return;
     }
     o = func_09C308E0_game_sub(D_09D19760_game_sub);
@@ -83,7 +83,7 @@ void func_09CB1ED8_game_sub(char *owner, u8 kind, u8 b2A, f32 f3C, u8 b360) {
         return;
     }
     (o)->func_09C56ED8_game_sub();
-    o->unkC = (UnkObj_A *)owner;
+    o->unkC = owner;
     o->unk24 = kind;
     o->unk3C = f3C;
     o->unk2A = b2A;
@@ -92,7 +92,7 @@ void func_09CB1ED8_game_sub(char *owner, u8 kind, u8 b2A, f32 f3C, u8 b360) {
         o->unk48 |= 4;
     }
     if (o->unk24 == 3) {
-        m = func_08865F68((UnkObj_A *)owner, 0x12);
+        m = func_08865F68(owner, 0x12);
         o->unk3A = (s16)(s32)(0.5f + 65536.0f * func_09CB2178_game_sub(m->r[0].x, m->r[0].z) / 6.2831855f);
         *(s16 *)&o->unk362 = (s16)(s32)(0.5f + 65536.0f * -func_09CB2178_game_sub(m->r[0].y,
             func_09CB2150_game_sub(m->r[0].x * m->r[0].x + m->r[0].z * m->r[0].z)) / 6.2831855f);

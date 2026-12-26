@@ -32,7 +32,7 @@ static inline void draw_begin(void) {
 
 /* Draws the entry list (step 4) or the quest sheet (step 7). */
 void func_09A90218_lobby_task(Unk09B22D70_A780 *self) {
-    switch (*(s8 *)self) {
+    switch (self->unk0) {
     case 4:
         draw_begin();
         func_09A902E8_lobby_task(self);

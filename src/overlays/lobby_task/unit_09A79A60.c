@@ -48,8 +48,8 @@ void func_09A79A60_lobby_task(Unk09B22D70 *arg0) {
         *(char **)(p + 0x2F4) = 0;
         return;
     }
-    if (arg0->unk8 == 1 || *(s32 *)arg0 != 0) {
-        if (D_089CC438->unk10 != 0 || D_08A62C60->unk74 == 1 || *(s32 *)arg0 != 0) {
+    if (arg0->unk8 == 1 || arg0->unk0 != 0) {
+        if (D_089CC438->unk10 != 0 || D_08A62C60->unk74 == 1 || arg0->unk0 != 0) {
             arg0->unk1F = 1;
         }
         return;

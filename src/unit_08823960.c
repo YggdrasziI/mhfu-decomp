@@ -14,18 +14,18 @@ extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088DAE98(UnkObj_A *, s32);
 
-u8 func_08823960(Unk089CBBEC *arg0, char *arg1, s16 arg2) {
+u8 func_08823960(Unk089CBBEC *arg0, UnkObj_A *arg1, s16 arg2) {
     if (arg2 >= 0) {
         if (arg2 < 5) {
-            if ((u8)func_088DAE98((UnkObj_A *)arg1, 0x2000) == 1) {
+            if ((u8)func_088DAE98(arg1, 0x2000) == 1) {
                 return 1;
             }
-            return func_088D6A1C((UnkObj_A *)arg1, 0x44);
+            return func_088D6A1C(arg1, 0x44);
         }
-        if ((u8)func_088D6A1C((UnkObj_A *)arg1, 0x43) == 1) {
+        if ((u8)func_088D6A1C(arg1, 0x43) == 1) {
             return 1;
         }
-        return func_088D6A54((UnkObj_A *)arg1, 9);
+        return func_088D6A54(arg1, 9);
     }
     return 0;
 }

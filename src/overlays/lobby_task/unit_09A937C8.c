@@ -39,11 +39,11 @@ extern void func_09C2B008(Unk09CFBBF0 *, s32, u32, s32, void *, s32);
 
 void func_09A937C8_lobby_task(Unk09B22D70_12B94 *arg0) {
     Unk09B22D70 *menu = D_09B22D70_lobby_task;
-    char *npc = *(char **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
+    UnkObj_A *npc = *(UnkObj_A **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
 
     switch (arg0->unk4) {
     case 0:
-        func_09A95C08_lobby_task((Unk09B22D70 *)menu, (UnkObj_A *)npc);
+        func_09A95C08_lobby_task((Unk09B22D70 *)menu, npc);
         arg0->unk8 = func_0885C75C(D_08A62C50, D_09B04CF0_lobby_task, 1, &arg0->unkC);
         if (func_0884FB38(D_089CC438, 0x41) == 1) {
             func_09A9F840_lobby_task((Unk09B22D70 *)menu, 0xC, 0);

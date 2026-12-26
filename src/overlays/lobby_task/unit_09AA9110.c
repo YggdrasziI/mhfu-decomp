@@ -39,7 +39,7 @@ extern u8 func_09A800E0_lobby_task(Unk09B23698 *, u32);
 extern s32 func_09AA48F8_lobby_task(Unk09B23698 *, u16, s32);
 extern s32 func_0885C3DC(Unk08A62C50 *, u16);
 
-u8 func_09AA9110_lobby_task(char *o, Ent *e, s32 arg2) {
+u8 func_09AA9110_lobby_task(Unk09B23698 *o, Ent *e, s32 arg2) {
     Rec26 *rec;
     s32 i;
     s8 n;
@@ -48,12 +48,12 @@ u8 func_09AA9110_lobby_task(char *o, Ent *e, s32 arg2) {
         return 0;
     }
     n = arg2;
-    if (func_09A800E0_lobby_task((Unk09B23698 *)o, e->price * n) == 0) {
+    if (func_09A800E0_lobby_task(o, e->price * n) == 0) {
         return 0;
     }
     rec = &D_0894E628[e->recipe];
     for (i = 0; i < 4; i++) {
-        if (rec->mat[i].id != 0 && (u8)func_09AA48F8_lobby_task((Unk09B23698 *)o, rec->mat[i].id, rec->mat[i].n * n) == 0) {
+        if (rec->mat[i].id != 0 && (u8)func_09AA48F8_lobby_task(o, rec->mat[i].id, rec->mat[i].n * n) == 0) {
             return 0;
         }
     }

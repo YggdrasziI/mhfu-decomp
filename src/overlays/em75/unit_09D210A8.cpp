@@ -18,15 +18,15 @@ extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk089BF29C *func_09C304F8(Unk09D19760 *);
 
-void func_09D210A8_em75(char *ent, f32 scale) {
+void func_09D210A8_em75(UnkObj_A *ent, f32 scale) {
     Unk089BF29C *o;
     Unk09D19760 *g;
 
-    if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
+    if ((u8)func_08865BAC(ent) != 0) {
         o = func_09C304F8(D_09D19760);
         if (o != 0) {
             o->func_09C56ED8_game_sub();
-            o->unkC = (UnkObj_A *)ent;
+            o->unkC = ent;
             o->unk60 = scale;
             g = D_09D19760;
             o->unk8 = 0;

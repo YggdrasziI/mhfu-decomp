@@ -42,17 +42,17 @@ extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
 void func_09A93030_lobby_task(Unk09B22D70_12BA8 *arg0) {
     Unk09B22D70_12BA8 *obj = arg0;
     Unk09B22D70 *menu = D_09B22D70_lobby_task;
-    char *npc = *(char **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
+    UnkObj_A *npc = *(UnkObj_A **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
 
-    switch (*(s8 *)obj) {
+    switch (obj->unk0) {
     case 0:
-        func_09A95C08_lobby_task((Unk09B22D70 *)menu, (UnkObj_A *)npc);
+        func_09A95C08_lobby_task((Unk09B22D70 *)menu, npc);
         if (func_0884FB38(D_089CC438, 0x61) == 1) {
             func_09A9F840_lobby_task((Unk09B22D70 *)menu, 0xD, 0);
-            *(s8 *)obj = 6;
+            obj->unk0 = 6;
         } else {
             func_09A9F840_lobby_task((Unk09B22D70 *)menu, 5, 0);
-            *(s8 *)obj = 1;
+            obj->unk0 = 1;
         }
         break;
     case 1:
@@ -60,16 +60,16 @@ void func_09A93030_lobby_task(Unk09B22D70_12BA8 *arg0) {
         case 0:
             if ((u8)func_09A93330_lobby_task(obj) == 0) {
                 func_09A9F840_lobby_task((Unk09B22D70 *)menu, 9, 0);
-                *(s8 *)obj = 4;
+                obj->unk0 = 4;
             } else {
                 func_09A9F840_lobby_task((Unk09B22D70 *)menu, 0xB, 0);
-                *(s8 *)obj = 2;
+                obj->unk0 = 2;
                 obj->unk2 = 0;
             }
             break;
         case 3:
             func_09A9F840_lobby_task((Unk09B22D70 *)menu, 8, 0);
-            *(s8 *)obj = 4;
+            obj->unk0 = 4;
             break;
         }
         break;
@@ -79,12 +79,12 @@ void func_09A93030_lobby_task(Unk09B22D70_12BA8 *arg0) {
         switch (func_09A93350_lobby_task(obj)) {
         case 0:
             func_09A9F840_lobby_task((Unk09B22D70 *)menu, 0xA, 0);
-            *(s8 *)obj = 3;
+            obj->unk0 = 3;
             menu->unk2C.unk8 = -1;
             break;
         case 3:
             func_09A9F840_lobby_task((Unk09B22D70 *)menu, 8, 0);
-            *(s8 *)obj = 4;
+            obj->unk0 = 4;
             break;
         }
         break;
@@ -92,11 +92,11 @@ void func_09A93030_lobby_task(Unk09B22D70_12BA8 *arg0) {
         switch (func_09A9F0C0_lobby_task((Unk09B22D70 *)menu, 0)) {
         case 0:
             func_09A93418_lobby_task(obj);
-            *(s8 *)obj = 5;
+            obj->unk0 = 5;
             break;
         case 3:
             func_09A9F840_lobby_task((Unk09B22D70 *)menu, 0xB, 0);
-            *(s8 *)obj = 2;
+            obj->unk0 = 2;
             break;
         }
         break;

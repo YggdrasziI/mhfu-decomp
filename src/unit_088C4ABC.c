@@ -765,7 +765,7 @@ void func_088C5FE4(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_09AFDE00(var_s0, arg1, arg2, arg3);
 }
 
-void func_088C60FC(Unk09A4F060 *arg0, s32 arg1, char *arg2, s32 arg3, char *arg4, char *arg5) {
+void func_088C60FC(Unk09A4F060 *arg0, s32 arg1, UnkObj_A *arg2, s32 arg3, char *arg4, char *arg5) {
     s32 temp_v1;
     char *var_s0;
     char *tmp;

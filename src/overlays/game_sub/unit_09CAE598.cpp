@@ -18,6 +18,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_lists.h"
+#include "unk_model.h"
 
 typedef int s32;
 typedef short s16;
@@ -42,7 +43,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-s32 func_09CAE598_game_sub(s32 a0, UnkObj_A *a1, char *a2, char *a3, s32 a4, s32 a5, s16 a6, Vec *v0, Vec *v1, Vec *v2, char *a10, char *a11) {
+s32 func_09CAE598_game_sub(s32 a0, UnkObj_A *a1, UnkObj_A_50 *a2, UnkObj_A_70 *a3, s32 a4, s32 a5, s16 a6, Vec *v0, Vec *v1, Vec *v2, char *a10, char *a11) {
     Unk089BE070 *o;
     Unk09D19760 *p;
 
@@ -51,7 +52,7 @@ s32 func_09CAE598_game_sub(s32 a0, UnkObj_A *a1, char *a2, char *a3, s32 a4, s32
         return -1;
     }
     o->vfunc_18();
-    o->func_09CAFDD8_game_sub(a0, (UnkObj_A_50 *)a2, (UnkObj_A_70 *)a3, a4, a5);
+    o->func_09CAFDD8_game_sub(a0, a2, a3, a4, a5);
     o->unk60 = 0x100C;
     o->unkC = a1;
     vec_copy(v0, &o->unkD0);

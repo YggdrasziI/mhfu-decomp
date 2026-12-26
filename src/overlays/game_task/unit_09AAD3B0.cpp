@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_lists.h"
+#include "unk_objects.h"
 #pragma exceptions off
 
 /* func_09AAD3B0_game_task: allocates an entry with func_09C31528,
@@ -27,7 +28,7 @@ static inline void vec_copy(void *dst, void *src) {
     }
 }
 
-void func_09AAD3B0_game_task(void *v, f32 f, char *owner, s32 kind)
+void func_09AAD3B0_game_task(void *v, f32 f, UnkObj_A *owner, s32 kind)
 {
     Unk089BB3B4 *e;
     Unk09D19760 *b;
@@ -37,7 +38,7 @@ void func_09AAD3B0_game_task(void *v, f32 f, char *owner, s32 kind)
         (e)->func_09C56ED8_game_sub();
         vec_copy(&e->unk10, v);
         e->unk64 = f;
-        e->unkC = (UnkObj_A *)owner;
+        e->unkC = owner;
         e->unk24 = kind;
         b = D_09D19760;
         e->unk8 = 0;

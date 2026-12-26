@@ -32,11 +32,11 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C79178_game_sub(Vec *pos, s32 a, s32 h, char *ent, f32 f) {
+void func_09C79178_game_sub(Vec *pos, s32 a, s32 h, UnkObj_A *ent, f32 f) {
     Unk089BDDC8 *o;
     Unk09D19760 *g;
 
-    if (ent != 0 && (u8)func_08865BAC((UnkObj_A *)ent) != 0) {
+    if (ent != 0 && (u8)func_08865BAC(ent) != 0) {
         o = func_09C2E820_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             o->func_09C56ED8_game_sub();
@@ -44,7 +44,7 @@ void func_09C79178_game_sub(Vec *pos, s32 a, s32 h, char *ent, f32 f) {
             vec_copy(&o->unk10, pos);
             o->unk3A = h;
             o->unk2B = 0;
-            o->unkC = (UnkObj_A *)ent;
+            o->unkC = ent;
             o->unk3C = f;
             g = D_09D19760_game_sub;
             o->unk8 = 0;

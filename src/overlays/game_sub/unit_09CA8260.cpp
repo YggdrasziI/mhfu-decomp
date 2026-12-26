@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_lists.h"
+#include "unk_objects.h"
 #pragma exceptions off
 
 /* func_09CA8260_game_sub: gets an entry from func_09C2FB78_game_sub,
@@ -20,7 +21,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 
 extern Unk089BE048 *func_09C2FB78_game_sub(Unk09D19760 *a);
 
-void func_09CA8260_game_sub(char *p)
+void func_09CA8260_game_sub(UnkObj_A *p)
 {
     Unk089BE048 *e;
     Unk09D19760 *b;
@@ -28,7 +29,7 @@ void func_09CA8260_game_sub(char *p)
     e = func_09C2FB78_game_sub(D_09D19760_game_sub);
     if (e != 0) {
         (e)->func_09C56ED8_game_sub();
-        e->unkC = (UnkObj_A *)p;
+        e->unkC = p;
         e->unk24 = 5;
         b = D_09D19760_game_sub;
         e->unk8 = 0;

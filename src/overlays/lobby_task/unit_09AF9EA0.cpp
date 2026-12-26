@@ -21,18 +21,17 @@ struct C {
     virtual void v4();
 };
 typedef void (C::*PMF)();
-#define F(T, p, o) (*(T *)((char *)(p) + (o)))
 
 extern "C" {
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09AF9EA0_lobby_task(char *o) {
+void func_09AF9EA0_lobby_task(UnkObj_A *o) {
     PMF pm = &C::v4;
-    bool eq = F(PMF, o, 0x1C) == pm;
+    bool eq = (*(PMF *)((char *)(o) + 0x1C)) == pm;
 
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 8, (UnkObj_A *)o, o + 0x590, 1);
+        func_0884CBD8(D_089CBFFC, 8, o, (char *)o + 0x590, 1);
     }
 }
 

@@ -8,6 +8,7 @@
 #include "unk_files.h"
 #include "unk_quest.h"
 #include "unk_nodes.h"
+#include "unk_model.h"
 
 /* func_09AB3CB0_game_task (game_task.ovl, ULES01213): C++ for the virtual
  * calls at vtable +0x20 and +0x24. */
@@ -48,7 +49,7 @@ extern u32 D_09BB8830_game_task[];
 s32 func_088DDF94(Unk09A4F0D0 *, s32);
 char *func_088B89B0(s32, s32);
 s32 func_088627AC(UnkObj_A_50_0 *);
-void *func_08859B44(void *, s32, s32);
+UnkObj_A_80_110 *func_08859B44(void *, s32, s32);
 s8 func_088DE060(Unk09A4F0D0 *, s32);
 s32 func_08812610(Unk089CBBE0 *, s32);
 u32 func_0886271C(UnkObj_A_50_0 *);
@@ -81,7 +82,7 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, VObj *obj, s32 id)
     u32 v;
     char *p;
     s32 cnt;
-    void *mem;
+    UnkObj_A_80_110 *mem;
 
     pos = (char *)obj + 0x50;
     res = func_088DDF94(D_09A4F0D0, id);

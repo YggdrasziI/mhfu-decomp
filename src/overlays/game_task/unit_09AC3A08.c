@@ -6,13 +6,15 @@
 #pragma optimize_for_size off
 
 /* func_09AC3A08_game_task (game_task.ovl, ULES01213) */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 
-u8 *func_09AC3A08_game_task(char *self, u8 *p) {
+u8 *func_09AC3A08_game_task(Unk09AC46B0 *self, u8 *p) {
     s32 n;
     s32 i;
     s32 c;
@@ -23,10 +25,10 @@ u8 *func_09AC3A08_game_task(char *self, u8 *p) {
         p += 3;
         for (i = 0; i < n; i++) {
             c = *p++;
-            if (self[0x492] == c) {
+            if (self->unk492 == c) {
                 break;
             }
-            if (c < self[0x492]) {
+            if (c < self->unk492) {
                 p = func_09AB7628_game_task(self, p, 0x75, 3);
                 if (p[1] == 2 || p[1] == 3) {
                     p += 2;

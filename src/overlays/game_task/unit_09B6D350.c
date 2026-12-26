@@ -178,13 +178,13 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 #define TO_ANG(x) ((u16)(s32)(0.5f + 65536.0f * (x) / 6.2831855f))
 
-void func_09B6D350_game_task(f32 *dst, char *ent, s32 *ang, s32 idx) {
+void func_09B6D350_game_task(f32 *dst, UnkObj_A *ent, s32 *ang, s32 idx) {
     Vec v;
     Mtx *m;
     f32 pitch;
     f32 yaw;
 
-    m = func_08865F68((UnkObj_A *)ent, idx);
+    m = func_08865F68(ent, idx);
     dst[0] = m->m[12];
     dst[1] = m->m[13];
     dst[2] = m->m[14];

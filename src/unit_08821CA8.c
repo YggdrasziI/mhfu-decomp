@@ -10,16 +10,16 @@ typedef int s32;
 extern s32 D_0893AEB8[];
 extern u8 func_08826EF4(Unk089CBBEC *, UnkObj_A *, u8 *);
 
-void func_08821CA8(Unk089CBBEC *arg0, char *arg1) {
+void func_08821CA8(Unk089CBBEC *arg0, UnkObj_A *arg1) {
     s32 i;
     char *e;
     u16 *p;
 
     for (i = 0; i < 5; i++) {
-        e = arg1 + D_0893AEB8[i] * 12;
+        e = (char *)arg1 + D_0893AEB8[i] * 12;
         p = (u16 *)(e + 0x4F6);
         if (*p != 0) {
-            if (func_08826EF4(arg0, (UnkObj_A *)arg1, (u8 *)(e + 0x4F4)) == 0) {
+            if (func_08826EF4(arg0, arg1, (u8 *)(e + 0x4F4)) == 0) {
                 *p = 0;
             }
         }

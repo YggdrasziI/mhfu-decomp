@@ -8,14 +8,14 @@ typedef unsigned char u8;
 
 extern s32 func_088D286C(Unk09A652A0 *);
 
-void func_09AB8230_lobby_task(u8 *arg0) {
-    arg0[0x7F0] = arg0[0x612];
-    arg0[0x612] = 1;
-    switch (arg0[0x1E8]) {
+void func_09AB8230_lobby_task(Unk09A652A0 *arg0) {
+    arg0->unk7F0 = arg0->unk612;
+    arg0->unk612 = 1;
+    switch (arg0->unk1E8) {
     case 1:
     case 5:
-        if (arg0[0x1E8] == 1 && (u8) func_088D286C((Unk09A652A0 *)arg0) == 1) {
-            arg0[0x612] = 3;
+        if (arg0->unk1E8 == 1 && (u8) func_088D286C(arg0) == 1) {
+            arg0->unk612 = 3;
         }
         break;
     case 0:

@@ -28,17 +28,17 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 
 extern u16 func_0884FB6C(Unk089CC438 *);
-extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
+extern UnkObj_A *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
-extern void func_08868968(Unk08A62C5C *, char *);
+extern void func_08868968(Unk08A62C5C *, UnkObj_A *);
 extern void func_09ADB4F8_lobby_task(Unk09B23A98 *, s32);
 extern void func_09ADB410_lobby_task(Unk09B23A98 *, u8);
 extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
-extern void func_09ADB550_lobby_task(Unk09B23A98 *, char *, u8);
+extern void func_09ADB550_lobby_task(Unk09B23A98 *, UnkObj_A *, u8);
 
 static inline u8 busy(void) {
     s32 s = D_089CC01C->unk1C;
@@ -51,8 +51,8 @@ static inline u8 busy(void) {
 
 s32 func_09A614C0_lobby_task(Unk09B22D70_12B10 *arg0) {
     u16 pad;
-    char *npc;
-    char *o;
+    UnkObj_A *npc;
+    UnkObj_A *o;
     s32 a;
 
     pad = func_0884FB6C(D_089CC438);
@@ -68,7 +68,7 @@ s32 func_09A614C0_lobby_task(Unk09B22D70_12B10 *arg0) {
         case 1:
             o = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1D);
             if (o != 0) {
-                func_09ABD3B8_lobby_task((UnkObj_A *)o, 0, 0x90);
+                func_09ABD3B8_lobby_task(o, 0, 0x90);
             }
             arg0->unk12 = 8;
             arg0->unk3 += 1;
@@ -105,11 +105,11 @@ s32 func_09A614C0_lobby_task(Unk09B22D70_12B10 *arg0) {
         break;
     case 2:
         if (npc != 0) {
-            a = *(u8 *)(npc + 0x230);
-            *(u8 *)(npc + 0x230) = a > 0x10 ? a - 0x10 : 0;
-            if (*(u8 *)(npc + 0x230) == 0) {
-                *(u8 *)(npc + 0x4E9) |= 2;
-                *(s32 *)(npc + 4) |= 4;
+            a = npc->unk230;
+            npc->unk230 = a > 0x10 ? a - 0x10 : 0;
+            if (npc->unk230 == 0) {
+                *(u8 *)((char *)npc + 0x4E9) |= 2;
+                npc->unk4 |= 4;
                 func_08868968(D_08A62C5C, npc);
                 func_09ADB4F8_lobby_task(D_09B23A98_lobby_task, 4);
                 func_09ADB410_lobby_task(D_09B23A98_lobby_task, 4);
@@ -120,17 +120,17 @@ s32 func_09A614C0_lobby_task(Unk09B22D70_12B10 *arg0) {
     case 3:
         if ((u8)func_088DDF10(D_09A4F0D0, 0x14) == 0) {
             func_09ADB550_lobby_task(D_09B23A98_lobby_task, npc, 4);
-            *(u8 *)(npc + 0x4E9) &= ~2;
-            *(s32 *)(npc + 4) &= ~4;
-            func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x90);
+            *(u8 *)((char *)npc + 0x4E9) &= ~2;
+            npc->unk4 &= ~4;
+            func_09ABD3B8_lobby_task(npc, 0, 0x90);
             arg0->unk2 = 4;
         }
         break;
     case 4:
         if (npc != 0) {
-            a = *(u8 *)(npc + 0x230);
-            *(u8 *)(npc + 0x230) = a < 0xF0 ? a + 0x10 : 0xFF;
-            if (*(u8 *)(npc + 0x230) == 0xFF) {
+            a = npc->unk230;
+            npc->unk230 = a < 0xF0 ? a + 0x10 : 0xFF;
+            if (npc->unk230 == 0xFF) {
                 arg0->unk2 = 5;
             }
         }

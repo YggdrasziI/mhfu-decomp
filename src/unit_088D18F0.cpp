@@ -35,10 +35,10 @@ extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_08865044(char *, float *, s32, Vec4 *, Vec4 *, Vec4 *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
-void func_088D18F0(char *arg0, float *arg1, s32 arg2);
+void func_088D18F0(UnkObj_A *arg0, float *arg1, s32 arg2);
 void func_088D1978(Unk09A652A0 *arg0, u16 arg1);
 
-void func_088D18F0(char *arg0, float *arg1, s32 arg2) {
+void func_088D18F0(UnkObj_A *arg0, float *arg1, s32 arg2) {
     char *a;
     UnkObj_A_70 *b;
 
@@ -113,7 +113,7 @@ void func_088D1978(Unk09A652A0 *arg0, u16 arg1) {
     rot.x = 0.0f;
     rot.y = 0.0f;
     func_08865044((char *)arg0, mtx, 0x12, &pos, &rot, &scale);
-    func_088D18F0((char *)arg0, mtx, id);
+    func_088D18F0(arg0, mtx, id);
 }
 
 u8 func_088D1BA8(UnkObj_A *arg0) {

@@ -32,7 +32,7 @@ void func_09ABF280_lobby_task(UnkObj_A *o, s32 kind) {
         }
         break;
     case 1:
-        if (*(s32 *)pl == 6) {
+        if (pl->unk0 == 6) {
             func_09ABD3B8_lobby_task(o, 0, 0x65);
         }
         break;

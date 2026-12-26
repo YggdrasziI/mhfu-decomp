@@ -124,14 +124,14 @@ static inline void mtx_mul3(float *m, float *b) {
     }
 }
 
-void func_08865044(char *arg0, float *dst, s32 arg2, float *vec, float *rot, float *scale) {
+void func_08865044(UnkObj_A *arg0, float *dst, s32 arg2, float *vec, float *rot, float *scale) {
     float *m;
     Vec p;
     Vec t;
     f32 sx, sy, sz;
     f32 rx, ry, rz;
 
-    m = (float *)func_08865F68((UnkObj_A *)arg0, (u8)arg2);
+    m = (float *)func_08865F68(arg0, (u8)arg2);
     p.x = m[12];
     p.y = m[13];
     p.z = m[14];

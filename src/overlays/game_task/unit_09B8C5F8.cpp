@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_lists.h"
+#include "unk_nodes.h"
 
 #pragma exceptions off
 
@@ -23,8 +24,8 @@ extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" Row D_09C0BD40_game_task[];
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
-extern "C" void func_09B8C7B0_game_task(char *, Unk089BD72C_E0 *, Unk09A652A0 *);
-extern "C" void func_09B8C7D8_game_task(char *, Unk089BD72C_E0 *, Unk09A652A0 *);
+extern "C" void func_09B8C7B0_game_task(Unk09C18FD0_502C *, Unk089BD72C_E0 *, Unk09A652A0 *);
+extern "C" void func_09B8C7D8_game_task(Unk09C18FD0_502C *, Unk089BD72C_E0 *, Unk09A652A0 *);
 
 static inline void link(Unk089BD72C *p) {
     Unk09C18FD0 *g;
@@ -52,7 +53,7 @@ static inline Unk089BD72C *make(char *mem) {
     return p;
 }
 
-extern "C" void func_09B8C5F8_game_task(char *o, Unk09A652A0 *owner, u16 ang, u8 kind, u8 idx, u8 lv, s16 type) {
+extern "C" void func_09B8C5F8_game_task(Unk09C18FD0_502C *o, Unk09A652A0 *owner, u16 ang, u8 kind, u8 idx, u8 lv, s16 type) {
     char *mem;
     Unk089BD72C *p;
     Unk089BD72C_E0 *hit;

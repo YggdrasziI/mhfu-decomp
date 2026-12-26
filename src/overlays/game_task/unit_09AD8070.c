@@ -24,9 +24,9 @@ typedef struct Entry {
 extern const Entry D_09BCFBF0_game_task[];
 
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern u8 func_09ACC350_game_task(char *self, u8 a, u8 b);
+extern u8 func_09ACC350_game_task(UnkObj_A *self, u8 a, u8 b);
 extern u8 func_09AD7708_game_task(UnkObj_A *p, u16 arg1);
-extern void func_09C58D68(char *, s32, s32, s32, Vec *, f32);
+extern void func_09C58D68(UnkObj_A *, s32, s32, s32, Vec *, f32);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -53,15 +53,15 @@ static inline void vec_xform(Mtx *m, const Vec *src, Vec *dst) {
     }
 }
 
-void func_09AD8070_game_task(char *self, s32 id) {
+void func_09AD8070_game_task(UnkObj_A *self, s32 id) {
     Mtx m;
     Vec out;
     const Entry *e;
     u8 k;
 
     for (e = D_09BCFBF0_game_task; (k = e->f0) != 0xFF; e++) {
-        if (func_09ACC350_game_task(self, self[0x1E8], k) && e->f2 == id && func_09AD7708_game_task((UnkObj_A *)self, id) == 0) {
-            mtx_copy(&m, func_08865F68((UnkObj_A *)self, e->f1));
+        if (func_09ACC350_game_task(self, *(signed char *)&self->unk1E8, k) && e->f2 == id && func_09AD7708_game_task(self, id) == 0) {
+            mtx_copy(&m, func_08865F68(self, e->f1));
             vec_xform(&m, &e->pos, &out);
             out.x += m.r[3].x;
             out.y += m.r[3].y;

@@ -1228,7 +1228,7 @@ void Unk089BECA0::func_09D21260_em54(s32 i) {
 /* ---- unit_09D213D0 ---- */
 extern Unk09C18FD0 *D_09C18FD0;
 extern void func_09B65568(Unk09C18FD0 *arg0, void *ent, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_09D213D0_em54(void *ent, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void func_09D213D0_em54(Unk09AC46B0 *ent, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     u8 k = D_089CC438->unk6AF10;
 
     if (k == 0xB || k == 0x15) {
@@ -2260,7 +2260,7 @@ void func_09D23218_em54(Unk089BECA0 *p, s8 kind) {
     case 1:
         if (kind == 1 && func_08864348(&p->unk80, 0, 56.0f)) {
             func_09C9BF10(p, 0xA, 0x2666, 0, 1.0f);
-            func_09D213D0_em54((char *)p, 0x25, 2, 1, 0x2AAB, 0);
+            func_09D213D0_em54(p, 0x25, 2, 1, 0x2AAB, 0);
         }
         if (!flag_set((char *)p, 0xFC)) {
             p->unk1D5 += 1;
@@ -3584,7 +3584,7 @@ void func_09D25F40_em54(Unk089BECA0 *p) {
                 func_09D2E2E0_em54((char *)p, 0x1B);
             }
             if (func_08864348(&p->unk80, 0, 78.0f)) {
-                func_09D213D0_em54((char *)p, 0x25, 0, 0, 0, 0);
+                func_09D213D0_em54(p, 0x25, 0, 0, 0, 0);
             }
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {

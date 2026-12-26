@@ -87,7 +87,7 @@ extern void func_09C7B588_game_sub(UnkObj_A *, u8, u8, u8, void *, u8, float);
 extern void func_09C752D0_game_sub(void *, u8, float);
 extern void func_09C75958_game_sub(void *, u8, float);
 extern void func_09C85948_game_sub(void *, s32, s8, s8);
-extern void func_09C79178_game_sub(void *, s32, s32, char *, float);
+extern void func_09C79178_game_sub(void *, s32, s32, UnkObj_A *, float);
 extern void func_09CB22E8_game_sub(void *, s32, float);
 extern void func_09CB8DD0_game_sub(void *, s32);
 extern void func_09C7BBA8_game_sub(UnkObj_A *, void *, u8, u8, float, s16, u8);
@@ -101,7 +101,7 @@ extern void func_09C60F18_game_sub(UnkObj_A *, u8, s32);
 extern void func_09CB1C58_game_sub(UnkObj_A *, u8, float);
 extern void func_09C6A498_game_sub(UnkObj_A *);
 
-void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, char *src, UnkObj_A *obj, char *h)
+void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *obj, char *h)
 {
     s32 cnt;
     s32 i;
@@ -139,7 +139,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, char *src, UnkObj_A *obj,
             case 4:
                 break;
             default:
-                kind = src[0x1E8];
+                kind = *(signed char *)&src->unk1E8;
                 break;
             }
             break;
@@ -149,7 +149,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, char *src, UnkObj_A *obj,
             kind = OB(src, 0x1E8);
             break;
         }
-        if (((s32)(*(u16 *)(src + 0x1E6) == OB((char *)D_089CC438, 0x28)) == 1 || OB(src, 0x1E8) == 0xC) &&
+        if (((s32)(src->unk1E6 == OB((char *)D_089CC438, 0x28)) == 1 || OB(src, 0x1E8) == 0xC) &&
             obj->unk1E9 != 0) {
             v = 1;
         }

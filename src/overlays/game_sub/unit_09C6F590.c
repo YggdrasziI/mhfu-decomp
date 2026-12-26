@@ -9,8 +9,8 @@ typedef float f32;
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C6F4B8_game_sub(void *, s32, f32);
 
-void func_09C6F590_game_sub(void *obj, void *a, s32 b, f32 f) {
-    if ((u8)func_08865BAC((UnkObj_A *)obj) != 0) {
+void func_09C6F590_game_sub(UnkObj_A *obj, void *a, s32 b, f32 f) {
+    if ((u8)func_08865BAC(obj) != 0) {
         func_09C6F4B8_game_sub(a, b, f);
     }
 }

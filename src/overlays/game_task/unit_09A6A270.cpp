@@ -16,26 +16,26 @@ extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_09A6A1D0_game_task(UnkObj_A *, s16);
 }
 
-static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
+static inline bool is_own(UnkObj_A *obj) {
+    return obj->unk1E6 == D_089CC438->unk28;
 }
 
-extern "C" void func_09A6A270_game_task(char *obj, s32 arg1)
+extern "C" void func_09A6A270_game_task(UnkObj_A *obj, s32 arg1)
 {
     if (is_own(obj) != 0) {
         s16 v = arg1;
         if (v < 0) {
             if (v == -1) {
-                if ((u8)func_088D6A1C((UnkObj_A *)obj, 0xA8) == 1 && (D_089CC438->unk1C & 1)) {
+                if ((u8)func_088D6A1C(obj, 0xA8) == 1 && (D_089CC438->unk1C & 1)) {
                     return;
                 }
-            } else if ((u8)func_088D6A1C((UnkObj_A *)obj, 0xA8) == 1) {
+            } else if ((u8)func_088D6A1C(obj, 0xA8) == 1) {
                 v /= 2;
             }
-            if ((u8)func_088D6A1C((UnkObj_A *)obj, 0xA9) == 1 && D_089CC438->unk1C % 5 == 0) {
+            if ((u8)func_088D6A1C(obj, 0xA9) == 1 && D_089CC438->unk1C % 5 == 0) {
                 v *= 2;
             }
         }
-        func_09A6A1D0_game_task((UnkObj_A *)obj, v);
+        func_09A6A1D0_game_task(obj, v);
     }
 }

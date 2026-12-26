@@ -21,7 +21,7 @@ void func_09A99C28_lobby_task(Unk09B22D70 *arg0, UnkObj_A *arg1, s32 arg2) {
         func_09A9EDC8_lobby_task((char *)arg0, 0x51, arg2);
         func_09A9ED58_lobby_task((char *)arg0, arg1, arg2);
         arg0->unk2C.unk10 = 0xE;
-    } else if (*(s32 *)arg0 == 0x24) {
+    } else if (arg0->unk0 == 0x24) {
         switch (arg0->unk4) {
         case 0x22:
             func_09A9ED58_lobby_task((char *)arg0, arg1, arg2);

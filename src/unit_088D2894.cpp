@@ -81,10 +81,10 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-void func_088D2894(char *arg0) {
-    func_088652DC((UnkObj_A *)arg0);
-    func_088D28DC((UnkObj_A *)arg0);
-    func_088640F8((UnkObj_A_80 *)(arg0 + 0x80), arg0 + 0x10, 1.0f, 1.0f, 1.0f);
+void func_088D2894(UnkObj_A *arg0) {
+    func_088652DC(arg0);
+    func_088D28DC(arg0);
+    func_088640F8((UnkObj_A_80 *)((char *)arg0 + 0x80), (char *)arg0 + 0x10, 1.0f, 1.0f, 1.0f);
 }
 
 void func_088D28DC(UnkObj_A *arg0) {

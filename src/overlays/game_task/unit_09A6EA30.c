@@ -34,7 +34,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09A6EA30_game_task(char *arg0) {
+void func_09A6EA30_game_task(UnkObj_A *arg0) {
     Vec v;
     Vec t;
     Vec out;
@@ -44,9 +44,9 @@ void func_09A6EA30_game_task(char *arg0) {
     v.z = -1000.0f;
     v.x = 0.0f;
     v.y = 0.0f;
-    m = func_08865F68((UnkObj_A *)arg0, 0xE);
+    m = func_08865F68(arg0, 0xE);
     vec_xform(m, &v, &t);
-    m = func_08865F68((UnkObj_A *)arg0, 0xE);
+    m = func_08865F68(arg0, 0xE);
     v.x = m->r[3].x;
     v.y = m->r[3].y;
     v.z = m->r[3].z;

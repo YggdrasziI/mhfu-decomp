@@ -102,7 +102,7 @@ static inline void link(Unk09D19760 *g, Unk089BB0C4 *o) {
     g->unk19030.unk4++;
 }
 
-void func_09AF46B0_lobby_task(u8 kind, Vec *pos, Mtx *mtx, char *owner, s16 delay) {
+void func_09AF46B0_lobby_task(u8 kind, Vec *pos, Mtx *mtx, UnkObj_A *owner, s16 delay) {
     Unk089BB0C4 *o;
 
     o = func_09C30ED8(D_09D19760);
@@ -111,7 +111,7 @@ void func_09AF46B0_lobby_task(u8 kind, Vec *pos, Mtx *mtx, char *owner, s16 dela
         o->unk24 = kind;
         o->unk60 = 0x37;
         o->unk62 = 30;
-        o->unkC = (UnkObj_A *)owner;
+        o->unkC = owner;
         o->unk3A = delay;
         if (mtx != 0) {
             mtx_copy(mtx, &o->unkA0);

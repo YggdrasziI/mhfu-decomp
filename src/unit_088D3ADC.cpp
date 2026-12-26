@@ -14,6 +14,7 @@
 
 #include "unk_model.h"
 #include "unk_mtx.h"
+#include "unk_objects.h"
 
 #pragma optimize_for_size off
 
@@ -28,8 +29,8 @@ extern "C" {
 
 extern s16 *D_089B78A0[];
 
-void func_088D3B94(char *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16 arg3);
-void func_088D3DBC(char *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16 arg3, Mtx *arg4);
+void func_088D3B94(UnkObj_A *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16 arg3);
+void func_088D3DBC(UnkObj_A *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16 arg3, Mtx *arg4);
 
 static inline void vec_sub(Vec *dst, float *a, float *b) {
     asm {
@@ -182,7 +183,7 @@ s32 func_088D3ADC(float *arg0, float *arg1, float *arg2, float *arg3, float arg4
     return 1;
 }
 
-void func_088D3B94(char *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16 arg3) {
+void func_088D3B94(UnkObj_A *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16 arg3) {
     Mtx tmp;
     s16 *tbl;
     s16 v;
@@ -218,7 +219,7 @@ void func_088D3B94(char *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16
     }
 }
 
-void func_088D3DBC(char *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16 arg3, Mtx *arg4) {
+void func_088D3DBC(UnkObj_A *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16 arg3, Mtx *arg4) {
     Mtx tmp;
     s16 *tbl;
     s16 v;

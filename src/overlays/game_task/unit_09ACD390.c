@@ -14,11 +14,11 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 
-void func_09ACD390_game_task(char *arg0, s32 arg1, Vec *arg2, f32 arg3)
+void func_09ACD390_game_task(UnkObj_A *arg0, s32 arg1, Vec *arg2, f32 arg3)
 {
     u16 k = D_089CC438->unk1C % 90;
 
     if (k == 0 || k == 10 || k == 20) {
-        func_09C60E48((UnkObj_A *)arg0, 4, arg1, arg2, arg3);
+        func_09C60E48(arg0, 4, arg1, arg2, arg3);
     }
 }

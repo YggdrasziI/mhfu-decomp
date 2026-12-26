@@ -8,11 +8,13 @@
 
 #pragma optimize_for_size off
 
+#include "unk_objects.h"
+
 typedef int s32;
 typedef float f32;
 
-extern char *func_09C9C0B8_game_sub(char *a, s32 b, f32 f);
+extern char *func_09C9C0B8_game_sub(UnkObj_A *a, s32 b, f32 f);
 
-void func_09C9BAF0_game_sub(char *a, s32 b, f32 f) {
+void func_09C9BAF0_game_sub(UnkObj_A *a, s32 b, f32 f) {
     func_09C9C0B8_game_sub(a, b, f);
 }

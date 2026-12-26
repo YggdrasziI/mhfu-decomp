@@ -5,6 +5,7 @@
 #include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 /* Starts the conversation that fits the speaker's type (+0x480). */
 
@@ -97,8 +98,8 @@ extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u8 func_09C19080(s32, u16);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
 
-void func_09AEF6A0_lobby_task(Unk09B22D70_D80C *m, u8 *npc) {
-    switch (npc[0x480]) {
+void func_09AEF6A0_lobby_task(Unk09B22D70_D80C *m, UnkObj_A *npc) {
+    switch (((u8 *)npc)[0x480]) {
     case 5:
         if (func_0884FB38(D_089CC438, 7) == 1) {
             if (func_09C19080((s32)D_09CFB798, 6) == 1) {

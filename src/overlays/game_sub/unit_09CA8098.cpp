@@ -22,18 +22,18 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk089BE048 *func_09C2FB78_game_sub(Unk09D19760 *);
 
-void func_09CA8098_game_sub(char *ent, s32 a) {
+void func_09CA8098_game_sub(UnkObj_A *ent, s32 a) {
     Unk089BE048 *o;
     Unk09D19760 *g;
 
-    if (ent != 0 && (u8)func_08865BAC((UnkObj_A *)ent) != 0) {
+    if (ent != 0 && (u8)func_08865BAC(ent) != 0) {
         switch ((u8)a) {
         case 2:
         case 3:
             o = func_09C2FB78_game_sub(D_09D19760_game_sub);
             if (o != 0) {
                 o->func_09C56ED8_game_sub();
-                o->unkC = (UnkObj_A *)ent;
+                o->unkC = ent;
                 o->unk24 = a;
                 g = D_09D19760_game_sub;
                 o->unk8 = 0;

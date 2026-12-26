@@ -7,6 +7,8 @@
  * func_08826FCC passes it in $a3 (same code).
  */
 
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -24,9 +26,9 @@ typedef struct Rec {
     B7 unkB;
 } Rec;
 
-extern "C" u8 func_08827194(char *, char *, Rec *, char *);
+extern "C" u8 func_08827194(char *, UnkObj_A *, Rec *, char *);
 
-extern "C" void func_088275B0(char *arg0, char *arg1, u8 arg2, char *arg3) {
+extern "C" void func_088275B0(char *arg0, UnkObj_A *arg1, u8 arg2, char *arg3) {
     Rec rec;
     Rec *q;
     Rec *e;

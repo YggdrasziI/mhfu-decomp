@@ -12,10 +12,10 @@ typedef unsigned char u8;
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
-s16 func_09AACCF8_game_task(char *arg0, s16 arg1) {
-    if (func_088D6A1C((UnkObj_A *)arg0, 0xA6) == 1) {
+s16 func_09AACCF8_game_task(UnkObj_A *arg0, s16 arg1) {
+    if (func_088D6A1C(arg0, 0xA6) == 1) {
         arg1 = 1.5f * arg1;
-    } else if (func_088D6A1C((UnkObj_A *)arg0, 0xA7) == 1) {
+    } else if (func_088D6A1C(arg0, 0xA7) == 1) {
         arg1 = (arg1 * 2) / 3;
     }
     return arg1;

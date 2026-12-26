@@ -24,5 +24,5 @@ void func_09A949A8_lobby_task(Unk09B22D70_12C5C *arg0) {
     *(s32 *)D_09B22D70_lobby_task = 0;
     D_09B22D70_lobby_task->unk1A = 0x14;
     func_08813388(D_089CBBE4, 0);
-    *(s8 *)arg0 = 0;
+    arg0->unk0 = 0;
 }

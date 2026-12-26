@@ -14,7 +14,7 @@ extern "C" {
 extern Unk09D19760 *D_09D19760;
 extern Unk089BB074 *func_09C30C98(Unk09D19760 *p);
 
-void func_09AF2600_lobby_task(char *arg0) {
+void func_09AF2600_lobby_task(UnkObj_A *arg0) {
     Unk089BB074 *o;
     Unk09D19760 *p;
 
@@ -23,7 +23,7 @@ void func_09AF2600_lobby_task(char *arg0) {
         return;
     }
     o->func_09C56ED8_game_sub();
-    o->unkC = (UnkObj_A *)arg0;
+    o->unkC = arg0;
     p = D_09D19760;
     o->unk8 = 0;
     o->unk4 = 0;

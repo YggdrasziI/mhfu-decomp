@@ -24,17 +24,17 @@ extern void func_09A95C08_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09AEF610_lobby_task(Unk09B22D70_D80C *);
 extern void func_09AEF670_lobby_task(Unk09B22D70_D80C *, void *);
-extern void func_09AEF6A0_lobby_task(Unk09B22D70_D80C *, char *);
+extern void func_09AEF6A0_lobby_task(Unk09B22D70_D80C *, UnkObj_A *);
 extern s32 func_09AEF798_lobby_task(Unk09B22D70_D80C *);
 
 /* Dialogue state machine, step at +1. */
 void func_09AEF4D0_lobby_task(Unk09B22D70_D80C *arg0) {
     Unk088CE05C *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    char *w = *(char **)((char *)pl + 0x2F4);
+    UnkObj_A *w = *(UnkObj_A **)((char *)pl + 0x2F4);
 
     switch (*(s8 *)&arg0->unk1) {
     case 0:
-        func_09A95C08_lobby_task(D_09B22D70_lobby_task, (UnkObj_A *)w);
+        func_09A95C08_lobby_task(D_09B22D70_lobby_task, w);
         func_09AEF670_lobby_task(arg0, w);
         *(s8 *)&arg0->unk1 += 1;
         break;

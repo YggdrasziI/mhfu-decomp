@@ -26,13 +26,13 @@ static inline Unk089BD4B0 *make(char *mem) {
     return p;
 }
 
-extern "C" void func_09B643B0_game_task(Unk09C18FD0 *arg0, char *arg1, Vec *arg2, s32 arg3, u16 arg4) {
+extern "C" void func_09B643B0_game_task(Unk09C18FD0 *arg0, UnkObj_A *arg1, Vec *arg2, s32 arg3, u16 arg4) {
     char *mem;
     Unk089BD4B0 *obj;
 
     mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x150, 0x10);
     obj = mem != 0 ? make(mem) : 0;
     if (obj != 0) {
-        obj->func_09B82110_game_task((UnkObj_A *)arg1, arg2, arg3, arg4);
+        obj->func_09B82110_game_task(arg1, arg2, arg3, arg4);
     }
 }

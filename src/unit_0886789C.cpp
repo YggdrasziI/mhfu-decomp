@@ -44,7 +44,7 @@ struct File {
 
 extern "C" {
 
-extern char *func_08860758(s32, UnkObj_A_80_110 *);
+extern UnkObj_A_80_110 *func_08860758(s32, UnkObj_A_80_110 *);
 extern void func_0886005C(UnkObj_A_80_110 *, Block *);
 extern void func_0886053C(UnkObj_A_80_110 *, float *);
 extern char D_089BAB08;
@@ -62,7 +62,7 @@ static inline void mtx_identity(float *m) {
 void func_0886789C(UnkObj_A_80 *arg0, File *arg1, UnkObj_A_80_110 *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
-    char *p;
+    UnkObj_A_80_110 *p;
     Block *blk;
     Header *hdr;
     s32 k;
@@ -80,11 +80,11 @@ void func_0886789C(UnkObj_A_80 *arg0, File *arg1, UnkObj_A_80_110 *arg2, float a
         p = func_08860758(sizeof(UnkObj_A_80_110), (UnkObj_A_80_110 *)((char *) arg2 + i * sizeof(UnkObj_A_80_110)));
         if (p != 0) {
             *(char **)p = &D_089BAB08;
-            ((UnkObj_A_80_110 *)p)->unk150[0].unk64 = 0;
-            ((UnkObj_A_80_110 *)p)->unk150[1].unk64 = 0;
-            ((UnkObj_A_80_110 *)p)->unk14C = 0;
-            ((UnkObj_A_80_110 *)p)->unk148 = 0;
-            ((UnkObj_A_80_110 *)p)->unk144 = 0;
+            (p)->unk150[0].unk64 = 0;
+            (p)->unk150[1].unk64 = 0;
+            (p)->unk14C = 0;
+            (p)->unk148 = 0;
+            (p)->unk144 = 0;
         }
     }
     hdr = &arg1->hdr;
@@ -116,7 +116,7 @@ void func_0886789C(UnkObj_A_80 *arg0, File *arg1, UnkObj_A_80_110 *arg2, float a
     mtx[5] /= arg4;
     mtx[10] /= arg5;
     for (m = 0; m < arg0->unk120; m++) {
-        func_0886053C((arg0->unk110[m]), mtx);
+        func_0886053C(arg0->unk110[m], mtx);
     }
 }
 

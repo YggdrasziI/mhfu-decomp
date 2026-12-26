@@ -55,12 +55,12 @@ extern void func_09A924D0_lobby_task(Unk09B22D70_12BB0 *);
 
 void func_09A91528_lobby_task(Unk09B22D70_12BB0 *o) {
     Unk09B22D70 *m = D_09B22D70_lobby_task;
-    char *arg = *(char **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
+    UnkObj_A *arg = *(UnkObj_A **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
     Unk089CC438_6A238 *b;
 
     switch (o->unk0) {
     case 0:
-        func_09A95C08_lobby_task((Unk09B22D70 *)m, (UnkObj_A *)arg);
+        func_09A95C08_lobby_task((Unk09B22D70 *)m, arg);
         o->unk4C = func_0885C75C(D_08A62C50, D_09B04C08_lobby_task, 0xF, (Entry *)&o->unk50);
         if (func_09A92478_lobby_task((Unk09B22D70_12BB0 *)o) == 1) {
             func_09A9F840_lobby_task((Unk09B22D70 *)m, 0x14, 0);

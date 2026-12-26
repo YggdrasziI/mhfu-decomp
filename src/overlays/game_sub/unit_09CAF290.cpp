@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_lists.h"
+#include "unk_model.h"
 
 /* func_09CAF290_game_sub (game_sub.ovl, ULES01213)
  *
@@ -37,7 +38,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-s32 func_09CAF290_game_sub(s32 a0, char *a1, char *a2, s32 a3, s32 a4, Vec *va, Vec *vb, Vec *vc, Vec *vd, char *w0, char *w1) {
+s32 func_09CAF290_game_sub(s32 a0, UnkObj_A_50 *a1, UnkObj_A_70 *a2, s32 a3, s32 a4, Vec *va, Vec *vb, Vec *vc, Vec *vd, char *w0, char *w1) {
     Unk089BE070 *n;
     Unk09D19760 *p;
 
@@ -46,7 +47,7 @@ s32 func_09CAF290_game_sub(s32 a0, char *a1, char *a2, s32 a3, s32 a4, Vec *va, 
         return -1;
     }
     n->vfunc_18();
-    n->func_09CAFDD8_game_sub(a0, (UnkObj_A_50 *)a1, (UnkObj_A_70 *)a2, a3, a4);
+    n->func_09CAFDD8_game_sub(a0, a1, a2, a3, a4);
     n->unk60 = 0x226;
     vec_copy(va, &n->unk10);
     vec_copy(vb, &n->unk70);

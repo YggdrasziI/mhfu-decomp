@@ -11,13 +11,13 @@ typedef int s32;
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
-s32 func_088213E4(Unk089CBBEC *arg0, char *arg1, s32 arg2) {
-    if ((u8) func_088D6A1C((UnkObj_A *)arg1, 0x1D) == 1 || (u8) func_088D6A1C((UnkObj_A *)arg1, 0xD1) == 1) {
+s32 func_088213E4(Unk089CBBEC *arg0, UnkObj_A *arg1, s32 arg2) {
+    if ((u8) func_088D6A1C(arg1, 0x1D) == 1 || (u8) func_088D6A1C(arg1, 0xD1) == 1) {
         arg2++;
         if (arg2 >= 7) {
             arg2 = 6;
         }
-    } else if ((u8) func_088D6A1C((UnkObj_A *)arg1, 0x1E) == 1) {
+    } else if ((u8) func_088D6A1C(arg1, 0x1E) == 1) {
         arg2--;
         if (arg2 < 0) {
             arg2 = 0;

@@ -4,6 +4,7 @@
  */
 #include "unk_pad.h"
 #include "unk_camera.h"
+#include "unk_objects.h"
 
 /* func_08860EC0: appends display-list words for three entries through
  * D_089CC000 (hypothesis: GE light type, position and colour commands). */
@@ -22,7 +23,7 @@ typedef struct Ent { float f[12]; } Ent;
 extern Unk089CBBE4 *D_089CBBE4;
 extern u32 *D_089CC000;
 
-extern void func_08860CB0(Color *out, Unk08A62C58 *arg1, char *arg2, s32 idx);
+extern void func_08860CB0(Color *out, Unk08A62C58 *arg1, UnkObj_A *arg2, s32 idx);
 
 static inline void vec_transform(float *m, float *src, Vec *dst) {
     asm {
@@ -36,7 +37,7 @@ static inline void vec_transform(float *m, float *src, Vec *dst) {
     }
 }
 
-void func_08860EC0(Unk08A62C58 *arg0, char *arg1) {
+void func_08860EC0(Unk08A62C58 *arg0, UnkObj_A *arg1) {
     s32 i;
     Ent *e;
     float *v;

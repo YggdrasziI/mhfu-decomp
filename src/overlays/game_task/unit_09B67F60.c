@@ -4,6 +4,7 @@
  * one in *value, with one bit per element in *flags.
  */
 #include "unk_objects.h"
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -13,34 +14,34 @@ typedef unsigned short u16;
 
 extern s16 func_088DA398(UnkObj_A *, u8);
 
-void func_09B67F60_game_task(char *arg0, void *obj, u16 *flags, u8 *value)
+void func_09B67F60_game_task(Unk09C18FD0_502C *arg0, void *obj, u16 *flags, u8 *value)
 {
-    char *o = (char *)obj;
+    UnkObj_A *o = obj;
     s16 v;
 
     *flags = 0;
     *value = 0;
-    v = func_088DA398((UnkObj_A *)o, 0);
+    v = func_088DA398(o, 0);
     if (v > 0) {
         *flags |= 0x10;
         *value = v;
     }
-    v = func_088DA398((UnkObj_A *)o, 1);
+    v = func_088DA398(o, 1);
     if (v > 0) {
         *flags |= 0x20;
         *value = v;
     }
-    v = func_088DA398((UnkObj_A *)o, 2);
+    v = func_088DA398(o, 2);
     if (v > 0) {
         *flags |= 0x40;
         *value = v;
     }
-    v = func_088DA398((UnkObj_A *)o, 3);
+    v = func_088DA398(o, 3);
     if (v > 0) {
         *flags |= 0x100;
         *value = v;
     }
-    v = func_088DA398((UnkObj_A *)o, 7);
+    v = func_088DA398(o, 7);
     if (v > 0) {
         *flags |= 0x80;
         *value = v;

@@ -29,16 +29,16 @@ static inline Unk089BD428 *make(char *mem) {
     return p;
 }
 
-extern "C" void func_09B63F60_game_task(Unk09C18FD0 *arg0, void *ent, s32 a2, s32 a3, s32 a4,
+extern "C" void func_09B63F60_game_task(Unk09C18FD0 *arg0, UnkObj_A *ent, s32 a2, s32 a3, s32 a4,
                              u16 a5, u16 a6) {
     char *mem;
     Unk089BD428 *p;
 
-    if ((u8)func_08865BAC((UnkObj_A *)ent) == 1) {
+    if ((u8)func_08865BAC(ent) == 1) {
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x250, 0x10);
         p = mem != 0 ? make(mem) : 0;
         if (p != 0) {
-            p->func_09B734A8_game_task((UnkObj_A *)ent, (f32 *)a2, a3, a4, a5, a6);
+            p->func_09B734A8_game_task(ent, (f32 *)a2, a3, a4, a5, a6);
         }
     }
 }

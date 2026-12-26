@@ -81,7 +81,7 @@ void func_09A631A8_lobby_task(Unk09A44C5C *arg0) {
         }
         func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
     } else if (D_08A62C6C & 0x4000) {
-        s32 flag = is_on(func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, D_09B02D38_lobby_task[*(s8 *)arg0]));
+        s32 flag = is_on(func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, D_09B02D38_lobby_task[*(s8 *)&arg0->unk0.unk0]));
 
         toggle(arg0, flag);
         D_09A0FDC4->unk75 = 1;

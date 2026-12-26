@@ -3,8 +3,10 @@
  * Bounds (hypothesis): one function, func_09A6F308_game_task.
  */
 
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 
-u8 func_09A6F308_game_task(char *unused) {
+u8 func_09A6F308_game_task(UnkObj_A *unused) {
     return 1;
 }

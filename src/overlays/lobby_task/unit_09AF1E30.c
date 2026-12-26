@@ -4,6 +4,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_lobby_parts.h"
 
 /* Draws the money window: frame, amount, then the five rows and the detail window. */
 
@@ -27,10 +28,10 @@ extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_0882DCA0(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
-extern void func_09AF1F08_lobby_task(char *);
-extern void func_09AF2148_lobby_task(char *);
+extern void func_09AF1F08_lobby_task(Unk09B22D70_D80C *);
+extern void func_09AF2148_lobby_task(Unk09B22D70_D80C *);
 
-void func_09AF1E30_lobby_task(char *arg0) {
+void func_09AF1E30_lobby_task(Unk09B22D70_D80C *arg0) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     {

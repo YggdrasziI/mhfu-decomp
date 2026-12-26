@@ -46,18 +46,18 @@ extern s32 func_088568AC(Unk089CC438 *, u16);
 extern void func_088D897C(UnkObj_A *);
 extern s32 func_088D7D6C(UnkObj_A *);
 
-static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
+static inline bool is_own(UnkObj_A *obj) {
+    return obj->unk1E6 == D_089CC438->unk28;
 }
 
-u8 func_088DA168(char *arg0) {
+u8 func_088DA168(UnkObj_A *arg0) {
     if (is_own(arg0) == 0) {
         return 0;
     }
     return func_088568AC(D_089CC438, 0x2B) != 0;
 }
 
-s32 func_088DA1B0(char *arg0) {
+s32 func_088DA1B0(UnkObj_A *arg0) {
     Unk089CC438_4A0 *rec = &D_089CC438->unk4A0;
     s32 mask;
     s32 i;
@@ -70,8 +70,8 @@ s32 func_088DA1B0(char *arg0) {
     if (D_08978488[D_08960B9C[rec->unk20[0].unk2].unk0] == 0xA) {
         return 0;
     }
-    func_088D897C((UnkObj_A *)arg0);
-    mask = func_088D7D6C((UnkObj_A *)arg0);
+    func_088D897C(arg0);
+    mask = func_088D7D6C(arg0);
     for (i = 0; i < 0x18; i++) {
         id = rec->unk3F28[i].unk0;
         if (id != 0 && rec->unk3F28[i].unk2 > 0) {

@@ -14,7 +14,7 @@ typedef float f32;
 extern u8 D_09B04118_lobby_task[];
 
 s32 func_09A7D3E0_lobby_task(Unk09B23690 *arg0) {
-    if (*(s32 *)arg0 == 3 && D_09B04118_lobby_task[arg0->unk420] == 0) {
+    if (arg0->unk0[0].unk0 == 3 && D_09B04118_lobby_task[arg0->unk420] == 0) {
         return 1;
     }
     return 0;

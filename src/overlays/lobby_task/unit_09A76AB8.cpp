@@ -63,7 +63,7 @@ extern void func_09C9A010(UnkObj_A *);
 extern void func_09ADC3C8_lobby_task(Unk09B23A98 *);
 extern void func_09ADC250_lobby_task(Unk09B23A98 *);
 extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
-extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
+extern UnkObj_A *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09AB5078_lobby_task(UnkObj_A *);
 extern void func_09A78508_lobby_task(Unk09A0FDC4 *);
@@ -79,7 +79,7 @@ static inline u8 busy(void) {
 
 void func_09A76AB8_lobby_task(Unk09A0FDC4 *arg0) {
     UnkObj_A *o;
-    char *q;
+    UnkObj_A *q;
     f32 sp4C;
 
     o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
@@ -115,7 +115,7 @@ void func_09A76AB8_lobby_task(Unk09A0FDC4 *arg0) {
             }
             return;
         }
-        func_09ABD3B8_lobby_task((UnkObj_A *)q, 0, 0x81);
+        func_09ABD3B8_lobby_task(q, 0, 0x81);
         *(f32 *)&o->unk200 = 15175.0f;
         o->unk200.y = -17.0f;
         o->unk200.z = 2214.0f;

@@ -21,11 +21,11 @@ extern "C" u8 func_08865BAC(UnkObj_A *);
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
 
-extern "C" void func_09B65EA0_game_task(Unk09C18FD0 *arg0, char *ent, s32 arg2) {
+extern "C" void func_09B65EA0_game_task(Unk09C18FD0 *arg0, UnkObj_A *ent, s32 arg2) {
     char *mem;
     Unk089BD94C *p;
 
-    if ((u8)func_08865BAC((UnkObj_A *)ent) == 1) {
+    if ((u8)func_08865BAC(ent) == 1) {
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x120, 0x10);
         if (mem != 0) {
             Unk089BD94C *q;
@@ -36,7 +36,7 @@ extern "C" void func_09B65EA0_game_task(Unk09C18FD0 *arg0, char *ent, s32 arg2) 
             p = 0;
         }
         if (p != 0) {
-            p->func_09B9C0B0_game_task((UnkObj_A *)ent, arg2);
+            p->func_09B9C0B0_game_task(ent, arg2);
         }
     }
 }

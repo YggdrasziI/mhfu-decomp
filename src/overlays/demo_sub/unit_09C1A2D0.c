@@ -13,7 +13,7 @@ extern s32 sceKernelPowerTick(s32);
 extern void func_09C1A380_demo_sub(Unk09C1C0C8 *);
 
 void func_09C1A2D0_demo_sub(Unk09C1C0C8 *p) {
-    if (*(u8 *)p != 0) {
+    if (p->unk0 != 0) {
         sceKernelPowerTick(0);
         func_09C1A380_demo_sub(p);
     }

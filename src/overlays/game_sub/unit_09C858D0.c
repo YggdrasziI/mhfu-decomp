@@ -14,10 +14,10 @@ typedef float f32;
 extern u8 func_08865BAC(UnkObj_A *);
 extern void *func_09C85C68_game_sub(s32);
 
-void func_09C858D0_game_sub(void *arg0, s16 arg1, s32 arg2, f32 arg3) {
+void func_09C858D0_game_sub(UnkObj_A *arg0, s16 arg1, s32 arg2, f32 arg3) {
     void *p;
 
-    if (arg0 != 0 && (u8)func_08865BAC((UnkObj_A *)arg0) != 0) {
+    if (arg0 != 0 && (u8)func_08865BAC(arg0) != 0) {
         p = func_09C85C68_game_sub(arg2);
         if (p != 0) {
             *(s16 *)((u8 *)p + 0x3A) = arg1;

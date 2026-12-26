@@ -11,11 +11,11 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" {
-void func_09B31BA8_game_task(char *self, u16 idx);
+void func_09B31BA8_game_task(Unk089BCC44 *self, u16 idx);
 }
 
-void func_09B31BA8_game_task(char *self, u16 idx) {
-    Unk089BCC44_790 *p = &((Unk089BCC44 *)self)->unk790;
+void func_09B31BA8_game_task(Unk089BCC44 *self, u16 idx) {
+    Unk089BCC44_790 *p = &(self)->unk790;
 
     switch (idx) {
     case 0:

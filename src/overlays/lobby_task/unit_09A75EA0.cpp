@@ -73,7 +73,7 @@ extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
 extern void func_09ADC250_lobby_task(Unk09B23A98 *);
 extern void func_09ADC3C8_lobby_task(Unk09B23A98 *);
-extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
+extern UnkObj_A *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 
 }
 
@@ -124,7 +124,7 @@ extern "C" void func_09A75EA0_lobby_task(Unk09A0FDC4 *arg0) {
         STATE(arg0) = STATE(arg0) + 1;
         break;
     case 3: {
-        char *r;
+        UnkObj_A *r;
 
         D_09CFBBF0->unk5 = 3;
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
@@ -140,7 +140,7 @@ extern "C" void func_09A75EA0_lobby_task(Unk09A0FDC4 *arg0) {
             }
             return;
         }
-        func_09ABD3B8_lobby_task((UnkObj_A *)r, 0, 0x7F);
+        func_09ABD3B8_lobby_task(r, 0, 0x7F);
         func_09C2C0F8(D_09D19760);
         func_09AB4FD8_lobby_task((char *)obj);
         *(s32 *)((char *)obj + 0x2F4) = 0;

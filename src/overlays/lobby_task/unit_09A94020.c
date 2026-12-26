@@ -24,7 +24,7 @@ extern Unk09CFBBF0 *D_09CFBBF0;
 extern void func_09C2B008(Unk09CFBBF0 *, s32, s32, s32, Ent *, s32);
 
 void func_09A94020_lobby_task(Unk09B22D70_12B58 *arg0) {
-    switch (*(s8 *)arg0) {
+    switch (arg0->unk0) {
     case 2:
         func_09C2B008(D_09CFBBF0, arg0->unk2, 0x8000C040, 0, (Ent *)(&arg0->unk10), arg0->unkC);
         break;

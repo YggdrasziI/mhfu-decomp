@@ -5,6 +5,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_equip.h"
 
 /* func_0881B7F0 (ULES01213), 0x0881B7F0-0x0881B9A0
  *
@@ -28,7 +29,7 @@ extern u16 D_089ACEEC[];
 extern char D_08938478;
 
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern u8 func_0882822C(Unk089CBBEC *, char *, u8, u8 *);
+extern u8 func_0882822C(Unk089CBBEC *, Unk089CC438_4C0 *, u8, u8 *);
 extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
 extern void func_08891474(Unk08A631A8 *, s32, s16, char *, ...);
 
@@ -46,7 +47,7 @@ static inline u8 find_byte(u8 *buf, u8 n, s32 c)
     return uniq;
 }
 
-void func_0881B7F0(Unk089CBBEC *a0, u8 *s, char *a2, s32 x, s16 y, s16 dy)
+void func_0881B7F0(Unk089CBBEC *a0, u8 *s, Unk089CC438_4C0 *a2, s32 x, s16 y, s16 dy)
 {
     u8 seen[8];
     u8 c;

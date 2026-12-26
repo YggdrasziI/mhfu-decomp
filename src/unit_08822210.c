@@ -2,6 +2,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_equip.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -19,10 +20,10 @@ extern u8 D_0893ACE0[][4];
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
-extern u8 func_0885CDB8(Unk08A62C54 *, char *);
+extern u8 func_0885CDB8(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 
-void func_08822210(Unk089CBBEC *arg0, char *arg1, u16 x, s32 y) {
+void func_08822210(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, u16 x, s32 y) {
     u8 *p;
     s32 i;
     char *s;

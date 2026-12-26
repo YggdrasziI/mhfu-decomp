@@ -5,6 +5,7 @@
 #include "unk_game.h"
 #include "unk_objects.h"
 #include "unk_lists.h"
+#include "unk_nodes.h"
 
 #pragma exceptions off
 
@@ -24,7 +25,7 @@ extern "C" u8 func_08865BAC(UnkObj_A *);
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
 extern "C" char *func_08865F68(UnkObj_A *, s32);
-extern "C" s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
+extern "C" s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 static inline Unk089BD35C *make(char *mem) {
     Unk089BD35C *p;
@@ -54,7 +55,7 @@ static inline void link(Unk09C18FD0 *g, Unk089BD35C *p) {
     g->unk5034 += 1;
 }
 
-extern "C" void func_09B6A158_game_task(char *self, UnkObj_A *owner, s32 kind, s32 n) {
+extern "C" void func_09B6A158_game_task(Unk09C18FD0_502C *self, UnkObj_A *owner, s32 kind, s32 n) {
     char *mem;
     Unk089BD35C *p;
     char *m;
@@ -70,7 +71,7 @@ extern "C" void func_09B6A158_game_task(char *self, UnkObj_A *owner, s32 kind, s
         p->unk8B = n;
         p->unk15 = owner->unk1E6;
         p->unkF = owner->unk1E9;
-        *(u16 *)&p->unkC2 = 0;
+        p->unkC2 = 0;
         p->unk10 = owner;
         p->unk66 = owner->unk1F4;
         p->unk90[0] = 0;
@@ -97,7 +98,7 @@ extern "C" void func_09B6A158_game_task(char *self, UnkObj_A *owner, s32 kind, s
             break;
         }
         if (p->unkD == 0x16 && is_cur(p->unk18, D_089CC438) == 1) {
-            func_08883B54(D_08A62D8C, 1, 0x91, 0, ((Unk09C18FD0_502C *)self)->func_09B67BE8_game_task(), 0, self + 0x40, 1, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 1, 0x91, 0, (self)->func_09B67BE8_game_task(), 0, &self->unk40, 1, 0, 0, 0);
         }
         *(f32 *)&p->unkA0 = 0.0f;
         p->unkA0.y = 0.0f;

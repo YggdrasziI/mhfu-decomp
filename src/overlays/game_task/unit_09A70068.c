@@ -35,13 +35,13 @@ extern s32 func_0886F79C(Unk08A62C7C *, char *, s32);
 extern void func_088862A8(Unk08A62D90 *, s32);
 extern void func_08885E3C(Unk08A62D90 *, s32);
 
-s32 func_09A70068_game_task(char *arg0) {
+s32 func_09A70068_game_task(UnkObj_A *arg0) {
     char buf[64];
 
     if (func_0884FA5C(D_089CC438, 1) == 1) {
         return 0;
     }
-    func_088D72A4((UnkObj_A *)arg0, 0x4EC, -1, 0);
+    func_088D72A4(arg0, 0x4EC, -1, 0);
     func_08830728(D_089CBBEC, 1, 8, 0x4EC);
     sprintf(buf, (char *)func_09A63198_game_task(D_09A44C5C, D_089B55A0), 0xBB8);
     func_08830850(D_089CBBEC, buf);

@@ -27,8 +27,8 @@ extern "C" {
 extern Rec D_08960BB4[];
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-s32 func_088D7DE8(char *arg0);
-s32 func_088D7F34(char *arg0);
+s32 func_088D7DE8(UnkObj_A *arg0);
+s32 func_088D7F34(UnkObj_A *arg0);
 
 s32 func_088D7D6C(Unk088CE05C *arg0) {
     s32 mask;
@@ -38,56 +38,56 @@ s32 func_088D7D6C(Unk088CE05C *arg0) {
     }
     mask = D_08960BB4[arg0->unk4E8.unk2].unk0;
     if (arg0->unk1E8 == 0xA) {
-        return mask | func_088D7F34((char *)arg0);
+        return mask | func_088D7F34(arg0);
     }
-    return mask | func_088D7DE8((char *)arg0);
+    return mask | func_088D7DE8(arg0);
 }
 
-s32 func_088D7DE8(char *arg0) {
+s32 func_088D7DE8(UnkObj_A *arg0) {
     s32 mask = 0;
 
-    if (func_088D6A1C((UnkObj_A *)arg0, 0x3A) == 1) {
+    if (func_088D6A1C(arg0, 0x3A) == 1) {
         mask |= 7;
     }
-    if (func_088D6A1C((UnkObj_A *)arg0, 0x3B) == 1) {
+    if (func_088D6A1C(arg0, 0x3B) == 1) {
         mask |= 8;
-    } else if (func_088D6A1C((UnkObj_A *)arg0, 0x3C) == 1) {
+    } else if (func_088D6A1C(arg0, 0x3C) == 1) {
         mask |= 0x38;
     }
-    if (func_088D6A1C((UnkObj_A *)arg0, 0x3D) == 1) {
+    if (func_088D6A1C(arg0, 0x3D) == 1) {
         mask |= 0x40;
-    } else if (func_088D6A1C((UnkObj_A *)arg0, 0x3E) == 1) {
+    } else if (func_088D6A1C(arg0, 0x3E) == 1) {
         mask |= 0x1C0;
     }
-    if (func_088D6A1C((UnkObj_A *)arg0, 0x3F) == 1) {
+    if (func_088D6A1C(arg0, 0x3F) == 1) {
         mask |= 0x200;
-    } else if (func_088D6A1C((UnkObj_A *)arg0, 0x40) == 1) {
+    } else if (func_088D6A1C(arg0, 0x40) == 1) {
         mask |= 0xE00;
     }
-    if (func_088D6A1C((UnkObj_A *)arg0, 0x41) == 1) {
+    if (func_088D6A1C(arg0, 0x41) == 1) {
         mask |= 0x1000;
-    } else if (func_088D6A1C((UnkObj_A *)arg0, 0x42) == 1) {
+    } else if (func_088D6A1C(arg0, 0x42) == 1) {
         mask |= 0x7000;
     }
     return mask;
 }
 
-s32 func_088D7F34(char *arg0) {
+s32 func_088D7F34(UnkObj_A *arg0) {
     s32 mask = 0;
 
-    if (func_088D6A1C((UnkObj_A *)arg0, 0xC3) == 1) {
+    if (func_088D6A1C(arg0, 0xC3) == 1) {
         mask |= 4;
     }
-    if (func_088D6A1C((UnkObj_A *)arg0, 0xC4) == 1) {
+    if (func_088D6A1C(arg0, 0xC4) == 1) {
         mask |= 8;
     }
-    if (func_088D6A1C((UnkObj_A *)arg0, 0xC5) == 1) {
+    if (func_088D6A1C(arg0, 0xC5) == 1) {
         mask |= 0x10;
     }
-    if (func_088D6A1C((UnkObj_A *)arg0, 0xC6) == 1) {
+    if (func_088D6A1C(arg0, 0xC6) == 1) {
         mask |= 2;
     }
-    if (func_088D6A1C((UnkObj_A *)arg0, 0xC7) == 1) {
+    if (func_088D6A1C(arg0, 0xC7) == 1) {
         mask |= 0x20;
     }
     return mask;

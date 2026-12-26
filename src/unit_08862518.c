@@ -27,14 +27,14 @@ extern Unk08A62C40 *D_08A62C40;
 extern u8 func_08859848(Unk08A62C40 *, char *, s32, s32, s32, Tex *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 
-s32 func_08862518(UnkObj_A_70 *arg0, char *arg1, char *arg2, u8 arg3) {
+s32 func_08862518(UnkObj_A_70 *arg0, UnkObj_A_70_4 *arg1, char *arg2, u8 arg3) {
     Tex tex;
     UnkObj_A_70_4 *p;
     u32 hi;
     s32 i;
 
     if (arg0 != 0) {
-        arg0->unk4 = (UnkObj_A_70_4 *)arg1;
+        arg0->unk4 = arg1;
         for (i = 0; i < *(s32 *)(arg2 + 8); i++) {
             if (!func_08859848(D_08A62C40, arg2, i, 0, 0, &tex)) {
                 return 0;

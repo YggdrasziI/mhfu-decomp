@@ -66,10 +66,10 @@ extern s32 func_09C358C8_game_sub(Vec *p, Capsule *c, Vec *out, f32 r);
 extern void func_09C42CA0_game_sub(char *a, char *e, Vec *p, Vec *q);
 extern void func_09C42F00_game_sub(char *a, UnkObj_A *b, char *e, Vec *out);
 extern void func_09C43458_game_sub(char *a, Unk09A652A0 *b, char *e, Rec *r1, Rec *r2, Vec *out);
-extern void func_09C2C270_game_sub(Unk09D19760 *a0, char *a, char *b, UnkObj_A *e, Vec *out);
+extern void func_09C2C270_game_sub(Unk09D19760 *a0, char *a, Unk09A652A0 *b, UnkObj_A *e, Vec *out);
 extern s32 func_09C45090_game_sub(s32 k);
 
-void func_09C42650_game_sub(char *a, char *b, char *e) {
+void func_09C42650_game_sub(char *a, Unk09A652A0 *b, char *e) {
     Rec *rec1;
     Rec *rec2;
     Vec out;
@@ -112,7 +112,7 @@ void func_09C42650_game_sub(char *a, char *b, char *e) {
             func_09C386A0_game_sub(a, &rec1);
             continue;
         default:
-            func_09C37798_game_sub((UnkObj_A *)b, rec1, &hit1);
+            func_09C37798_game_sub(b, rec1, &hit1);
             break;
         }
         if (hit1.type == 0) {
@@ -135,7 +135,7 @@ void func_09C42650_game_sub(char *a, char *b, char *e) {
                     } else {
                         func_09C42CA0_game_sub(a, e, &mid, &hit1.a);
                     }
-                    func_09C42F00_game_sub(a, (UnkObj_A *)b, e, &out);
+                    func_09C42F00_game_sub(a, b, e, &out);
                     func_09C2C270_game_sub(D_09D19760_game_sub, a, b, (UnkObj_A *)e, &out);
                     return;
                 }
@@ -255,7 +255,7 @@ void func_09C42650_game_sub(char *a, char *b, char *e) {
                         func_09C42CA0_game_sub(a, e, &hit2.a, &hit1.a);
                     }
                 }
-                func_09C43458_game_sub(a, (Unk09A652A0 *)b, e, rec1, rec2, &out);
+                func_09C43458_game_sub(a, b, e, rec1, rec2, &out);
                 func_09C2C270_game_sub(D_09D19760_game_sub, a, b, (UnkObj_A *)e, &out);
                 return;
             next:

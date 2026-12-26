@@ -69,7 +69,7 @@ static inline s32 prep(Unk09D1A060 *arg0, Plane *e) {
     return func_09C3D860_game_sub(arg0, &buf2);
 }
 
-s32 func_09C3D3E8_game_sub(Unk09D1A060 *arg0, Vec *out, char *obj, s32 apply) {
+s32 func_09C3D3E8_game_sub(Unk09D1A060 *arg0, Vec *out, UnkObj_A *obj, s32 apply) {
     Plane *es[5];
     f32 hs[5];
     s32 r;
@@ -82,7 +82,7 @@ s32 func_09C3D3E8_game_sub(Unk09D1A060 *arg0, Vec *out, char *obj, s32 apply) {
     f32 h;
 
     r = 0;
-    pos = (f32 *)(obj + 0x200);
+    pos = (f32 *)(&obj->unk200);
     n = 0;
     vec_set(out, 0.0f, 0.0f, 0.0f, 0.0f);
     if (func_09C3A360_game_sub(arg0, pos) == 0) {
@@ -170,7 +170,7 @@ s32 func_09C3D3E8_game_sub(Unk09D1A060 *arg0, Vec *out, char *obj, s32 apply) {
         if (h >= pos[1]) {
             u8 ok;
             r = prep(arg0, e);
-            ok = func_09C3D920_game_sub(arg0, out, e, (UnkObj_A *)obj, &r);
+            ok = func_09C3D920_game_sub(arg0, out, e, obj, &r);
             if (apply != 0 && ok) {
                 pos[0] += out->x;
                 pos[1] += out->y;

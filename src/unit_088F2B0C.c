@@ -98,7 +98,7 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
         }
         func_08883988(D_08A62D8C, 3, 0x1B, 0, 0, 0, 0, 0, 0);
         arg0->unkD = 1;
-        *(s8 *)arg0 = 1;
+        arg0->unk0 = 1;
     case 1:
         if (arg1 & 0x4000) {
             if (func_088542EC(D_089CC438, SLOT(arg0, CUR(arg0)) + 0x18) != 0) {
@@ -110,7 +110,7 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
                 } else {
                     D_09B22D70->unk0 = 0;
                     arg0->unkA728 = 0;
-                    *(s8 *)arg0 = 0;
+                    arg0->unk0 = 0;
                 }
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             } else {
@@ -187,7 +187,7 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
             } else {
                 D_09B22D70->unk0 = 0;
                 arg0->unkA728 = 0;
-                *(s8 *)arg0 = 0;
+                arg0->unk0 = 0;
                 return arg1 & 8;
             }
         }

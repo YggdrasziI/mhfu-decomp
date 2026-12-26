@@ -37,7 +37,7 @@ void func_09A90140_lobby_task(Unk09B22D70_A780 *self) {
 
     list->unk4 = func_09A9F420_lobby_task(D_09B22D70_lobby_task, list->unk10);
     n = func_09A9F480_lobby_task(D_09B22D70_lobby_task, list->unk10);
-    switch (*(s8 *)self) {
+    switch (self->unk0) {
     case 9:
         func_0883095C(D_089CBBEC, 0, 0, 4, 0);
         break;

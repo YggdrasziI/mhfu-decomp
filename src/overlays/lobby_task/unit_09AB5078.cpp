@@ -4,6 +4,8 @@
 
 #pragma exceptions off
 
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -44,7 +46,7 @@ struct Obj {
 
 extern "C" {
 
-void func_09AB5078_lobby_task(char *p) {
+void func_09AB5078_lobby_task(UnkObj_A *p) {
     ((Obj *)p)->v6C(8, 0x17, 0);
 }
 

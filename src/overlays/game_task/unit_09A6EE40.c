@@ -3,9 +3,11 @@
  * Bounds (hypothesis): one function, func_09A6EE40_game_task.
  */
 
+#include "unk_objects.h"
+
 typedef unsigned short u16;
 
-int func_09A6EE40_game_task(void *self, u16 id)
+int func_09A6EE40_game_task(UnkObj_A *self, u16 id)
 {
     switch (id) {
     case 0xA3:

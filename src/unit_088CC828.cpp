@@ -124,18 +124,18 @@ extern void func_0888571C(Unk08A62D8C *, s32, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern void func_08886074(Unk08A62D90 *, s32);
 extern void func_08895F3C(Unk089CBBEC *);
-extern s32 func_088CD804(char *, char *);
-extern void func_088CD964(char *, Rec *);
-extern u8 func_088CDA74(char *);
-extern void func_088CDDAC(char *);
-extern void func_088CDF5C(char *, Rec *);
+extern s32 func_088CD804(Unk09A4F06C *, char *);
+extern void func_088CD964(Unk09A4F06C *, Rec *);
+extern u8 func_088CDA74(Unk09A4F06C *);
+extern void func_088CDDAC(Unk09A4F06C *);
+extern void func_088CDF5C(Unk09A4F06C *, Rec *);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, s32, s32);
 extern s32 func_09A648F0(Unk08A62D90 *);
 
 s32 func_088CCDA4(char *arg0, char *arg1, Rec *arg2);
 s32 func_088CCDFC(char *arg0);
 s32 func_088CD044(char *arg0);
-s32 func_088CD3FC(char *arg0, char *arg1);
+s32 func_088CD3FC(Unk09A4F06C *arg0, char *arg1);
 
 #define ADD(off, rec) func_088CCDA4(arg0, arg0 + (off), &(rec))
 
@@ -287,22 +287,22 @@ s32 func_088CD044(char *arg0) {
     return 0;
 }
 
-void func_088CD230(char *arg0) {
+void func_088CD230(Unk09A4F06C *arg0) {
     s32 idx;
 
-    switch (*(u8 *)arg0) {
+    switch (arg0->unk0) {
     case 1:
-        if (func_088CD3FC(arg0, arg0 + *(u8 *)(arg0 + 1) * 0x20 + 4) == 0) {
+        if (func_088CD3FC(arg0, (char *)arg0 + arg0->unk1 * 0x20 + 4) == 0) {
             break;
         }
         D_089CC438->unk422 = 0;
-        *(s32 *)(arg0 + 0x88) = 0;
-        *(u8 *)arg0 = 0;
+        arg0->unk88 = 0;
+        arg0->unk0 = 0;
     case 0:
-        if (*(s32 *)(arg0 + 0x88) != 0) {
-            idx = *(u8 *)(arg0 + 1);
-            *(u8 *)arg0 = 1;
-            func_088CD3FC(arg0, arg0 + idx * 0x20 + 4);
+        if (arg0->unk88 != 0) {
+            idx = arg0->unk1;
+            arg0->unk0 = 1;
+            func_088CD3FC(arg0, (char *)arg0 + idx * 0x20 + 4);
         } else {
             func_08895F3C(D_089CBBEC);
         }
@@ -343,14 +343,14 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return base_id(id);
 }
 
-s32 func_088CD2D4(char *arg0, Unk09A4F06C_4 *arg1) {
+s32 func_088CD2D4(Unk09A4F06C *arg0, Unk09A4F06C_4 *arg1) {
     u16 id;
 
     if ((u8) func_0884FA5C(D_089CC438, 0) == 1) {
         return -1;
     }
     if ((u8) func_0884FB38(D_089CC438, (arg1->unk1C)->unk0) == 1) {
-        *(s32 *)arg1 = 0;
+        *(s32 *)&arg1->unk0 = 0;
         return -1;
     }
     id = cur_id(D_089CC438);
@@ -360,7 +360,7 @@ s32 func_088CD2D4(char *arg0, Unk09A4F06C_4 *arg1) {
     return 1;
 }
 
-s32 func_088CD3FC(char *arg0, char *arg1) {
+s32 func_088CD3FC(Unk09A4F06C *arg0, char *arg1) {
     s32 id;
     s32 vol;
     char *p;
@@ -369,7 +369,7 @@ s32 func_088CD3FC(char *arg0, char *arg1) {
     switch (*(u8 *)(arg1 + 1)) {
     case 0:
         D_089CC438->unk422 = 1;
-        *(s32 *)(arg0 + 0x88) = 1;
+        arg0->unk88 = 1;
         func_088CD964(arg0, *(Rec **)(arg1 + 0x1C));
         if ((*(Rec **)(arg1 + 0x1C))->unk8 != 0) {
             func_08882E24(D_08A62D8C, 0, (*(Rec **)(arg1 + 0x1C))->unk8, 0x7F);
@@ -377,7 +377,7 @@ s32 func_088CD3FC(char *arg0, char *arg1) {
         }
         func_0884D790(D_089CC01C, 1, 1);
         func_088CDF5C(arg0, *(Rec **)(arg1 + 0x1C));
-        *(u8 *)(arg0 + 0x9B) = 1;
+        arg0->unk9B = 1;
         (*(u8 *)(arg1 + 1))++;
         break;
     case 1:
@@ -386,12 +386,12 @@ s32 func_088CD3FC(char *arg0, char *arg1) {
     case 2:
         sceKernelPowerTick(0);
         if (func_088CDA74(arg0) == 1) {
-            if (*(u8 *)(arg0 + 0x99) != 0) {
+            if (arg0->unk99 != 0) {
                 func_088CD804(arg0, arg1);
                 D_089CC438->unk6AF1B = 1;
                 func_0884D790(D_089CC01C, 1, 1);
                 func_08885870(D_08A62D8C, 0x10, 0);
-                *(s32 *)(arg0 + 0x9C) = 0x10;
+                arg0->unk9C = 0x10;
                 *(u8 *)(arg1 + 1) = 0xA;
             } else {
                 if (func_088CD804(arg0, arg1) != 0) {
@@ -409,7 +409,7 @@ s32 func_088CD3FC(char *arg0, char *arg1) {
         *(s32 *)arg1 = 0;
         return 1;
     case 0xA:
-        if (--*(s32 *)(arg0 + 0x9C) < 0) {
+        if (--arg0->unk9C < 0) {
             func_08885530(D_08A62D8C, 0);
             func_08882F58(D_08A62D8C, 0);
             (*(u8 *)(arg1 + 1))++;
@@ -436,7 +436,7 @@ s32 func_088CD3FC(char *arg0, char *arg1) {
         *(s32 *)arg1 = 0;
         return 1;
     }
-    if (D_089CC438->unk480 == 0 && *(u8 *)(arg0 + 0x9A) != 0 && *(u8 *)(arg0 + 0x9B) != 0 &&
+    if (D_089CC438->unk480 == 0 && arg0->unk9A != 0 && arg0->unk9B != 0 &&
         D_089CC434->vfunc_38() == 0 &&
         (u16) ((D_09A4F0D0->unk0[42].unk0 & 3) ? D_09A4F0D0->unk0[42].unk2 : 0xFFFF) == 0xFFFF) {
         p = *(char **)(D_09A4F06C + 0x20);

@@ -4,6 +4,7 @@
  */
 #include "unk_parts.h"
 #include "unk_sound.h"
+#include "unk_task.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -17,7 +18,7 @@ extern void func_08886098(Unk08A62D90 *o, u8 v);
 extern void func_09A647C0_game_task(Unk08A62D90 *);
 extern void func_09A648E0_game_task(Unk08A62D90 *, u16);
 
-void func_09A63988_game_task(char *arg0) {
+void func_09A63988_game_task(Unk09A44C5C *arg0) {
     Unk09A4F06C *p = D_09A4F06C;
     u16 r;
 

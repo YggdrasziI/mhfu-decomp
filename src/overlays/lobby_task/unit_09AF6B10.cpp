@@ -56,7 +56,7 @@ static inline void set_pm(Unk09D19760_19030_0 *o) {
     }
 }
 
-void func_09AF6B10_lobby_task(s32 kind, s16 id, char *ent, Vec *pos, Vec *scale, u8 *col) {
+void func_09AF6B10_lobby_task(s32 kind, s16 id, UnkObj_A *ent, Vec *pos, Vec *scale, u8 *col) {
     Unk089BB114 *o;
     Unk09D19760 *g;
 
@@ -66,7 +66,7 @@ void func_09AF6B10_lobby_task(s32 kind, s16 id, char *ent, Vec *pos, Vec *scale,
     }
     o->func_09C56ED8_game_sub();
     o->unk24 = kind;
-    o->unkC = (UnkObj_A *)ent;
+    o->unkC = ent;
     o->unk28 = 0;
     *(u16 *)&o->unk60 = id;
     vec_copy(pos, &o->unk10);

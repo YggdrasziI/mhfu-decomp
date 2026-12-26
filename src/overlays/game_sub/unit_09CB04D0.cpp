@@ -23,7 +23,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk089BE098 *func_09C30660_game_sub(Unk09D19760 *, u8);
 
-void func_09CB04D0_game_sub(void *a, char *ent) {
+void func_09CB04D0_game_sub(UnkObj_A *a, char *ent) {
     Unk089BE098 *o;
     Unk09D19760 *g;
 
@@ -31,7 +31,7 @@ void func_09CB04D0_game_sub(void *a, char *ent) {
         o = func_09C30660_game_sub(D_09D19760_game_sub, *(u8 *)(ent + 0x1E8));
         if (o != 0) {
             o->func_09C56ED8_game_sub();
-            o->unkC = (UnkObj_A *)a;
+            o->unkC = a;
             o->unk24 = 1;
             *(char **)((char *)o + 0x68) = ent;
             g = D_09D19760_game_sub;
