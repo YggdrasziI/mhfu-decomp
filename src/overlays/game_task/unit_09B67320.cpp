@@ -9,8 +9,8 @@
 
 extern "C" {
 
-void func_09B67320_game_task(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk09C18FD0_502C::func_09B67320_game_task() {
+    this->vfunc_28();
 }
 
 void func_09B67330_game_task(void) {

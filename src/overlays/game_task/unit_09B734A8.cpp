@@ -16,7 +16,6 @@ typedef unsigned short u16;
 
 typedef float f32;
 
-extern void func_09B77BE8_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, s32);
 
 static inline void vec4_copy(f32 *dst, f32 *src) {
     asm {
@@ -34,7 +33,7 @@ void Unk089BD428::func_09B734A8_game_task(UnkObj_A *o, f32 *v, s32 kind, s32 b8B
     this->unk90[1] = angY + o->unk1F4;
     this->unk89 = 0;
     this->unk8A = 0;
-    func_09B77BE8_game_task(this, o, kind, b8B);
+    this->func_09B77BE8_game_task(o, kind, b8B);
 }
 
 }

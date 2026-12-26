@@ -73,8 +73,13 @@ typedef struct Unk09C18FD0_502C {
     virtual void vfunc_40();
     void func_09B671B0_game_task(int);
     void func_09B671B8_game_task();
+    void func_09B671E8_game_task();
     void func_09B67258_game_task();
+    void func_09B672C8_game_task();
+    void func_09B672D8_game_task();
+    void func_09B672E8_game_task();
     void func_09B672F8_game_task();
+    void func_09B67320_game_task();
     void func_09B67338_game_task(struct UnkObj_A *, int);
     void func_09B674D0_game_task(int);
     void func_09B67620_game_task(int, char *);
@@ -90,6 +95,7 @@ typedef struct Unk09C18FD0_502C {
     void func_09B67BB8_game_task();
     int func_09B67BE8_game_task();
     void func_09B67BF8_game_task(unsigned char, unsigned char);
+    void func_09B68FD0_game_task();
 #else
     /* 0x0 */ void *unk0; /* table of virtual functions */
 #endif

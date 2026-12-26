@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef short s16;
@@ -14,17 +15,15 @@ typedef float f32;
 
 extern "C" {
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_09B77BE8_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, s32);
-void func_09B733E0_game_task(char *p, Unk09AC46B0 *o, s32 part, s32 kind, s32 b8B, s32 angX, s32 angY, s32 b8A);
 }
 
-void func_09B733E0_game_task(char *p, Unk09AC46B0 *o, s32 part, s32 kind, s32 b8B, s32 angX, s32 angY, s32 b8A) {
-    func_08865F24(o, (Vec *)(p + 0x40), part);
-    *(u16 *)(p + 0xC2) = part;
-    *(u16 *)(p + 0xC4) = o->unk1E8;
-    *(s32 *)(p + 0x90) = (u16)angX;
-    *(s32 *)(p + 0x94) = (u16)angY + o->unk1F4;
-    *(u8 *)(p + 0x89) = 0;
-    *(u8 *)(p + 0x8A) = b8A;
-    func_09B77BE8_game_task((Unk09C18FD0_502C *)p, o, kind, b8B);
+void Unk089BD428::func_09B733E0_game_task(Unk09AC46B0 *o, s32 part, s32 kind, s32 b8B, s32 angX, s32 angY, s32 b8A) {
+    func_08865F24(o, &this->unk40, part);
+    this->unkC2 = part;
+    this->unkC4 = o->unk1E8;
+    this->unk90[0] = (u16)angX;
+    this->unk90[1] = (u16)angY + o->unk1F4;
+    this->unk89 = 0;
+    this->unk8A = b8A;
+    this->func_09B77BE8_game_task(o, kind, b8B);
 }

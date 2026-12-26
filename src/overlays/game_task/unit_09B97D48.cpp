@@ -21,8 +21,6 @@ extern F2 D_09C0AC90_game_task;
 extern f32 D_09C0AC98_game_task;
 extern s32 __ptmf_test(f32 *);
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
-extern void func_09B97C48_game_task(Unk089BD83C *);
-extern void func_09B97CC8_game_task(Unk089BD83C *);
 extern void func_08884CD4(Unk08A62D8C *);
 
 void Unk089BD83C::func_09B97D48_game_task() {
@@ -35,10 +33,10 @@ void Unk089BD83C::func_09B97D48_game_task() {
     switch (this->unkD) {
     case 15:
     case 16:
-        func_09B97CC8_game_task(this);
+        this->func_09B97CC8_game_task();
         break;
     default:
-        func_09B97C48_game_task(this);
+        this->func_09B97C48_game_task();
         break;
     }
     switch (this->unkD) {

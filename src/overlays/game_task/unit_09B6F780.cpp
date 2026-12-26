@@ -50,7 +50,6 @@ extern void *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088DA398(UnkObj_A *, u8);
 extern void func_09B6D350_game_task(Vec *, char *, s32 *, s16);
-extern void func_09B726A0_game_task(Unk09C18FD0_502C *, s16);
 
 /* The compiler's assembler has no syntax for these prefixes and constant. */
 #define VPFXS_ABS .word 0xDC000FE4
@@ -335,7 +334,7 @@ void Unk089BD3A0::func_09B6F780_game_task() {
     }
     vec_copy(&this->unk40, &this->unk50);
     vec_copy(&this->unk40, &sub->unk10);
-    func_09B726A0_game_task(this, 1);
+    this->func_09B726A0_game_task(1);
     if (e->b3 == 0xFF) {
         sub->unk26 = 2;
     } else {

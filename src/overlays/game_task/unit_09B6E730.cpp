@@ -28,15 +28,10 @@ typedef struct Row {
     u8 b23;
 } Row;
 
-typedef struct Rec {
-    u8 kind;
-    s16 count;
-} Rec;
-
 extern "C" {
 
 extern Row D_09BFE6E0_game_task[];
-extern Rec D_09BFED48_game_task[];
+extern Unk09BFED48 D_09BFED48_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -67,7 +62,6 @@ extern f32 D_09BFEF50_game_task;
 extern F2 D_09BFEF58_game_task;
 extern f32 D_09BFEF60_game_task;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B72178_game_task(Unk09C18FD0_502C *, Rec *, f32);
 extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
 extern void func_09C6BA08(char *, s32, s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -282,7 +276,7 @@ void Unk089BD3A0::func_09B6E730_game_task() {
         set_F08((char *)this);
         break;
     case 7:
-        func_09B72178_game_task((Unk09C18FD0_502C *)(char *)this, &D_09BFED48_game_task[row->b23], *(f32 *)(e + 0x2C));
+        this->func_09B72178_game_task(&D_09BFED48_game_task[row->b23], *(f32 *)(e + 0x2C));
         this->unk14 = 0;
         set_F18((char *)this);
         goto draw;

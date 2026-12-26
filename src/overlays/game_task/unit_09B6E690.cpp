@@ -17,7 +17,6 @@ extern F2 D_09BFEE88_game_task;
 extern f32 D_09BFEE90_game_task;
 extern s32 __ptmf_test(f32 *);
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
-extern void func_09B72DB8_game_task(Unk09C18FD0_502C *);
 
 /* One inline per constant {0, -1, function}. */
 #define SET_STATE(name, d0, d8)                     \
@@ -42,7 +41,7 @@ void Unk089BD3A0::func_09B6E690_game_task() {
         *(char **)&this->unk84 = 0;
     }
     if (this->unkF0.unk27 > 0) {
-        func_09B72DB8_game_task(this);
+        this->func_09B72DB8_game_task();
     }
 }
 

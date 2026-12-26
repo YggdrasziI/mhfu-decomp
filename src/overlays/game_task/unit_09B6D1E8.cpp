@@ -9,23 +9,14 @@ typedef short s16;
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct Obj {
-    Unk09C18FD0_502C base;
-    char padE0[0x37];
-    u8 b117;
-} Obj;
-
 extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
-extern "C" void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
-extern "C" void func_09B72DB8_game_task(Unk09C18FD0_502C *);
+extern "C" void func_09B66CF8_game_task(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
 
 Unk089BD3A0::~Unk089BD3A0() {
-    Obj *o = (Obj *)this;
-
-    if (((char *)o->base.unk84) != 0) {
-        func_09B66CF8_game_task(D_09C18FD0_game_task, ((char *)o->base.unk84));
+    if (this->unk84 != 0) {
+        func_09B66CF8_game_task(D_09C18FD0_game_task, this->unk84);
     }
-    if (o->b117 > 0) {
-        func_09B72DB8_game_task((Unk09C18FD0_502C *)o);
+    if (this->unkF0.unk27 > 0) {
+        this->func_09B72DB8_game_task();
     }
 }

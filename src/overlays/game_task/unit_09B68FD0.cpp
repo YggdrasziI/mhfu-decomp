@@ -9,11 +9,11 @@ typedef unsigned char u8;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-extern "C" void func_09B68FD0_game_task(Unk09C18FD0_502C *o) {
-    o->unk1D += 2;
+void Unk09C18FD0_502C::func_09B68FD0_game_task() {
+    this->unk1D += 2;
     PMF pm = &Unk09C18FD0_502C::vfunc_24;
     if (pm) {
-        o->unk78 = pm;
+        this->unk78 = pm;
     }
-    o->vfunc_24();
+    this->vfunc_24();
 }

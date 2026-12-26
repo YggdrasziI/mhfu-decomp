@@ -9,20 +9,18 @@
 
 typedef int s32;
 
-typedef void (Unk09C18FD0_502C::*PMF)();
-
 extern "C" {
 
-void func_09B672C8_game_task(Unk09C18FD0_502C *obj) {
-    obj->vfunc_24();
+void Unk09C18FD0_502C::func_09B672C8_game_task() {
+    this->vfunc_24();
 }
 
-void func_09B672D8_game_task(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk09C18FD0_502C::func_09B672D8_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B672E8_game_task(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk09C18FD0_502C::func_09B672E8_game_task() {
+    this->vfunc_28();
 }
 
 void Unk09C18FD0_502C::func_09B672F8_game_task() {

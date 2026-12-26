@@ -61,7 +61,7 @@ extern f32 D_08979468;
 extern Def D_09BFE6E0_game_task[];
 extern char D_09BFE6D8_game_task[];
 extern s32 D_09BFE370_game_task[];
-extern s32 D_09BFED48_game_task[];
+extern Unk09BFED48 D_09BFED48_game_task[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s16);
@@ -70,7 +70,6 @@ extern void func_09C75958(Vec *, u8, f32);
 extern void func_09C6BA08(Unk089BD3A0 *, s32, s32);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 extern void func_09B64200_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32, u16);
-extern void func_09B72178_game_task(Unk089BD3A0 *, s32 *, f32);
 }
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
@@ -592,7 +591,7 @@ void Unk089BD3A0::func_09B70CA8_game_task() {
             switch (d->b22) {
             case 7:
                 if (s->unk1 != 0xFF) {
-                    func_09B72178_game_task(this, &D_09BFED48_game_task[d->b23], s->unk2C);
+                    this->func_09B72178_game_task(&D_09BFED48_game_task[d->b23], s->unk2C);
                 }
                 break;
             case 2:

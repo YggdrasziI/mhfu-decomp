@@ -29,8 +29,6 @@ extern Row D_09BFE6E0_game_task[];
 extern u16 D_09BFED40_game_task[];
 extern Unk089CC438 *D_089CC438;
 extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
-extern void func_09B72898_game_task(Unk089BD3A0 *);
-extern void func_09B72960_game_task(Unk089BD3A0 *);
 
 static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
@@ -57,20 +55,20 @@ void Unk089BD3A0::func_09B71FD0_game_task() {
         switch (*(u8 *)(e + 0x27)) {
         case 0:
             *(u8 *)(e + 0x27) += 1;
-            func_09B72898_game_task(this);
+            this->func_09B72898_game_task();
             break;
         case 1:
             if (row->b22 == 8 || row->b22 == 6) {
                 if ((this->unk8A < row->b23) == 0) {
                     *(u8 *)(e + 0x27) += 1;
                 } else {
-                    func_09B72960_game_task(this);
+                    this->func_09B72960_game_task();
                 }
             } else {
                 if (this->unk8A > 0) {
                     *(u8 *)(e + 0x27) += 1;
                 } else {
-                    func_09B72960_game_task(this);
+                    this->func_09B72960_game_task();
                 }
             }
             break;

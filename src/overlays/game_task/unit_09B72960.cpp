@@ -5,44 +5,15 @@
  */
 #include "unk_game.h"
 #include "unk_vec.h"
+#include "unk_lists.h"
 
+extern "C" {
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Part {
-    s32 w0;
-    s32 flags;
-    char pad8[0x18];
-    Vec pos;
-} Part;
-
-typedef struct Trail {
-    Part *part;
-    s16 h4, h6, h8;
-} Trail;
-
-typedef struct Sub {
-    u8 b0, b1;
-    char pad2[0x22];
-    s16 h24;
-    char pad26[0x16];
-    Trail trail;
-} Sub;
-
-typedef struct Obj {
-    char pad0[0x18];
-    u16 h18;
-    char pad1A[0x26];
-    Vec pos;
-    char pad50[0x50];
-    Vec dir;
-    char padB0[0x40];
-    Sub sub;
-} Obj;
 
 extern Unk089CC438 *D_089CC438;
 extern void func_09C85948(Vec *, s32, s8, s8);
@@ -73,29 +44,31 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-void func_09B72960_game_task(Obj *o) {
+void Unk089BD3A0::func_09B72960_game_task() {
     Vec v;
-    Sub *sub = &o->sub;
-    Trail *t = &sub->trail;
+    Unk089BD3A0_F0 *sub = &this->unkF0;
+    Unk089BD3A0_F0_3C *t = &sub->unk3C;
 
-    vec_copy(&o->dir, &v);
+    vec_copy(&this->unkA0, &v);
     vec_normalize(&v);
     v.x *= -25.0f;
     v.y *= -25.0f;
     v.z *= -25.0f;
-    switch (o->sub.b1) {
+    switch (this->unkF0.unk1) {
     case 1:
-        sub->h24++;
-        if (sub->h24 == 1 && o->h18 == cur_id(D_089CC438)) {
-            func_09C85948(&o->pos, 3, 0, 1);
+        sub->unk24++;
+        if (sub->unk24 == 1 && this->unk18 == cur_id(D_089CC438)) {
+            func_09C85948(&this->unk40, 3, 0, 1);
         }
         break;
     }
-    t->h6++;
-    if (t->part != 0) {
-        t->part->pos.x = o->pos.x + v.x;
-        t->part->pos.y = o->pos.y + v.y;
-        t->part->pos.z = o->pos.z + v.z;
-        t->part->flags &= ~4;
+    t->unk6++;
+    if (t->unk0 != 0) {
+        t->unk0->unk20.x = this->unk40.x + v.x;
+        t->unk0->unk20.y = this->unk40.y + v.y;
+        t->unk0->unk20.z = this->unk40.z + v.z;
+        t->unk0->unk4 &= ~4;
     }
+}
+
 }

@@ -20,27 +20,26 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
-extern void func_09B733E0_game_task(char *, Unk09AC46B0 *, s32, s32, s32, s32, s32, s32);
 void func_09B63E40_game_task(Unk09C18FD0 *a0, Unk09AC46B0 *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 }
 
-static inline char *make(char *mem) {
+static inline Unk089BD428 *make(char *mem) {
     Unk089BD428 *p;
     memset(mem, 0, 0x250);
     p = new (mem) Unk089BD428;
-    return (char *)p;
+    return p;
 }
 
 void func_09B63E40_game_task(Unk09C18FD0 *a0, Unk09AC46B0 *a1, s32 a2, s32 a3, s32 a4, s32 a5,
                              s32 a6, s32 a7) {
     char *mem;
-    char *p;
+    Unk089BD428 *p;
 
     if ((u8)func_08865BAC(a1) == 1) {
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x250, 0x10);
         p = mem != 0 ? make(mem) : 0;
         if (p != 0) {
-            func_09B733E0_game_task(p, a1, a2, a3, a4, a5, a6, a7);
+            p->func_09B733E0_game_task(a1, a2, a3, a4, a5, a6, a7);
         }
     }
 }

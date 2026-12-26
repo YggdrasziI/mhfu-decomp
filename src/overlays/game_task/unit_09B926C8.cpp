@@ -11,17 +11,15 @@ typedef unsigned char u8;
 
 extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" void func_09B66CF8_game_task(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
-extern "C" void func_09B97C48_game_task(Unk09C18FD0_502C *);
-extern "C" void func_09B97CC8_game_task(Unk09C18FD0_502C *);
 
-static inline void release(Unk09C18FD0_502C *o) {
+static inline void release(Unk089BD83C *o) {
     switch (o->unkD) {
     case 0xF:
     case 0x10:
-        func_09B97CC8_game_task(o);
+        o->func_09B97CC8_game_task();
         break;
     default:
-        func_09B97C48_game_task(o);
+        o->func_09B97C48_game_task();
         break;
     }
 }
