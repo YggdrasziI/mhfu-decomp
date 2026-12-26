@@ -2583,7 +2583,7 @@ segments:
       - [0x120160, cpp, overlays/game_task/unit_09B7F360]
       - [0x120290, c, overlays/game_task/unit_09B7F490]
       - [0x121728, cpp, overlays/game_task/unit_09B80928]
-      - [0x121800, c, overlays/game_task/unit_09B80A00]
+      - [0x121800, cpp, overlays/game_task/unit_09B80A00]
       - [0x1218F8, c, overlays/game_task/unit_09B80AF8]
       - [0x121C20, cpp, overlays/game_task/unit_09B80E20]
       - [0x121D00, cpp, overlays/game_task/unit_09B80F00]

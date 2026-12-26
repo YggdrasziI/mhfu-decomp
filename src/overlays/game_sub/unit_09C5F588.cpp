@@ -1,6 +1,7 @@
 /* unit_09C5F588: overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C5F588_game_sub.
  */
+#include "unk_lists.h"
 #include "unk_camera.h"
 
 /* func_09C5F588_game_sub: rebuilds two basis vectors of a frame from the
@@ -13,6 +14,8 @@
 
 typedef int s32;
 typedef float f32;
+
+extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 
@@ -69,7 +72,7 @@ static inline f32 vec_dot(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09C5F588_game_sub(void *obj, Vec *axes, Vec *pos) {
+void Unk089BDC10::func_09C5F588_game_sub(Vec *axes, Vec *pos) {
     Vec d;
     Vec up;
     Vec side;
@@ -85,4 +88,6 @@ void func_09C5F588_game_sub(void *obj, Vec *axes, Vec *pos) {
         vec_copy(&axes[0], &side);
         vec_copy(&axes[1], &fwd);
     }
+}
+
 }

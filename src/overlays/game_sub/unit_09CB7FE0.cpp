@@ -27,7 +27,6 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Vec *D_09D1A0E8_game_sub;
-void func_09CB7DB8_game_sub(Unk09D19760_19030_0 *o, s32 idx);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -48,7 +47,7 @@ void Unk089BE110::func_09CB7FE0_game_sub()
     this->unk6C = 30;
     this->unk67 = (s32)func_088900C4(D_08A631A0, 1) % 8;
     *(s16 *)&this->unk6E = (u16)this->unk67 << 13;
-    func_09CB7DB8_game_sub((Unk09D19760_19030_0 *)this, 0);
+    this->func_09CB7DB8_game_sub(0);
 }
 
 }

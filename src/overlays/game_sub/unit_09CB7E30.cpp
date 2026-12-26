@@ -2,8 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09CB7E30_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_main.h"
+#pragma exceptions off
 
 /* func_09CB7E30_game_sub (game_sub.ovl, ULES01213)
  *
@@ -23,61 +24,49 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    s8 b60;
-    char pad61[0x3];
-    s8 b64;
-    s8 b65;
-    s8 b66;
-    char pad67[0x1];
-    s8 b68;
-    char pad69[0x1];
-    s16 h6A;
-    char pad6C[0x8];
-    s8 *tbl;
-} Obj;
+extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09CB7DB8_game_sub(Unk09D19760_19030_0 *, s32);
 
-void func_09CB7E30_game_sub(Obj *p)
+void Unk089BE110::func_09CB7E30_game_sub()
 {
     s8 *e;
 
-    if (p->b65 == -1) {
+    if (this->unk65 == -1) {
         return;
     }
-    if (p->b65 > 0) {
-        p->b65--;
+    if (this->unk65 > 0) {
+        this->unk65--;
         return;
     }
-    e = p->tbl;
-    p->b66++;
-    e += p->b66 * 2;
+    e = ((s8 *)this->unk74);
+    this->unk66++;
+    e += this->unk66 * 2;
     if (e[0] == -1) {
-        p->b66 = e[1];
+        this->unk66 = e[1];
     }
-    p->b64 = e[0];
-    p->b65 = e[1];
-    if (p->b64 != -1) {
+    this->unk64 = e[0];
+    this->unk65 = e[1];
+    if (this->unk64 != -1) {
         return;
     }
-    if (p->b68 == 4) {
-        func_09CB7DB8_game_sub((Unk09D19760_19030_0 *)p, 2);
-        p->base.unk24 = 1;
-        p->base.unk28 = 0;
-    } else if (p->b68 == 3) {
-        func_09CB7DB8_game_sub((Unk09D19760_19030_0 *)p, 0);
-        p->base.unk24 = 0;
-        p->base.unk28 = 0;
-        if (p->b60 == 0) {
-            p->h6A = func_088900C4(D_08A631A0, 1) % 1800 + 3600;
+    if (this->unk68 == 4) {
+        this->func_09CB7DB8_game_sub(2);
+        this->unk24 = 1;
+        this->unk28 = 0;
+    } else if (this->unk68 == 3) {
+        this->func_09CB7DB8_game_sub(0);
+        this->unk24 = 0;
+        this->unk28 = 0;
+        if (this->unk60 == 0) {
+            this->unk6A = func_088900C4(D_08A631A0, 1) % 1800 + 3600;
         } else {
-            p->h6A = 60;
+            this->unk6A = 60;
         }
     } else {
-        p->b64 = 0;
+        this->unk64 = 0;
     }
+}
+
 }

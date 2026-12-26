@@ -1,8 +1,10 @@
 /* unit_09AF50B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF50B0_lobby_task.
  */
+#include "unk_lists.h"
 #include "unk_model.h"
 #include "unk_camera.h"
+#pragma exceptions off
 
 typedef int s32;
 typedef unsigned int u32;
@@ -11,40 +13,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *owner;
-    Vec pos;
-    char pad20[4];
-    u8 kind;
-    char pad25[3];
-    u8 step;
-    char pad29[2];
-    u8 b2B;
-    char *mdl;
-    char *tex;
-    char pad34[4];
-    s16 h38;
-    s16 h3A;
-    char pad3C[8];
-    char *node;
-    u32 flags;
-    char pad4C[12];
-    char pad58[8];
-    s16 part;
-    u16 life;
-    char pad64[12];
-    Vec base;
-    Vec speed;
-    Vec scale;
-    Mtx mtx;
-} Obj;
+extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern void func_08862354(Mtx *, char *);
@@ -97,15 +66,17 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-void func_09AF50B0_lobby_task(Obj *o) {
+void Unk089BB0C4::func_09AF50B0_lobby_task() {
     Mtx m;
 
-    mtx_scale(&m, o->scale.x, o->scale.y, o->scale.z);
-    mtx_trans(&m, o->pos.x, o->pos.y, o->pos.z);
+    mtx_scale(&m, this->unk90.x, this->unk90.y, this->unk90.z);
+    mtx_trans(&m, this->unk10.x, this->unk10.y, this->unk10.z);
     mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
-    func_08862354(&m, o->mdl + 0x10);
-    func_08862BB8((UnkObj_A_50 *)o->mdl, o->part, 0xFF);
-    func_088629DC((UnkObj_A_50 *)o->mdl, o->part, 0xFF, 0xFF, 0xFF);
-    func_08862800((UnkObj_A_50 *)o->mdl, o->part, 0xFF, 0xFF, 0xFF);
-    func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->tex, (u8)o->part);
+    func_08862354(&m, ((char *)this->unk2C) + 0x10);
+    func_08862BB8((UnkObj_A_50 *)this->unk2C, *(s16 *)&this->unk60, 0xFF);
+    func_088629DC((UnkObj_A_50 *)this->unk2C, *(s16 *)&this->unk60, 0xFF, 0xFF, 0xFF);
+    func_08862800((UnkObj_A_50 *)this->unk2C, *(s16 *)&this->unk60, 0xFF, 0xFF, 0xFF);
+    func_0886171C((UnkObj_A_50 *)this->unk2C, 0, (UnkObj_A_70 *)this->unk30, (u8)*(s16 *)&this->unk60);
+}
+
 }

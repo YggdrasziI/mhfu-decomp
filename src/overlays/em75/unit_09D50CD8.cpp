@@ -70,7 +70,6 @@ extern u8 func_09C3E040(Unk09D1A060 *, Vec *, Vec *, Vec *);
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
-extern void func_09D4FA60_em75(Unk089BF4C4 *, UnkObj_A *, s32, s32, s32, s32, s32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(Unk08A62D8C *, f32);
 extern s32 func_08866284(UnkObj_A *);
@@ -229,7 +228,7 @@ void Unk089BF4C4::func_09D50CD8_em75() {
                 mem = func_08859B44(&D_09C18FD0->unk5000, 0x150, 0x10);
                 n = (Unk089BF4C4 *)(mem != 0 ? make(mem) : 0);
                 if (n != 0) {
-                    func_09D4FA60_em75(n, (UnkObj_A *)e, 2, *(s8 *)&sub->unk5, 0, 0, 0);
+                    n->func_09D4FA60_em75((UnkObj_A *)e, 2, *(s8 *)&sub->unk5, 0, 0, 0);
                     *(u8 *)&n->unkF0 = this->unkC4;
                     vec_copy(&hit, (Vec *)((char *)n + 0x110));
                     func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &far, &this->unk40));

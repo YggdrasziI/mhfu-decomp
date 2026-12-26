@@ -84,7 +84,6 @@ extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_08861D7C(UnkObj_A_50 *, UnkObj_A_70 *, Mtx *, s16, u16, Col);
 extern void func_09C34320(Unk09D19760 *, Col *);
-extern void func_09B80A00_game_task(Unk089BD428 *, Mtx *, Vec *);
 extern void func_09B80AF8_game_task(Unk089BD428 *, Key *, s32, Col *);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -484,7 +483,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
         t = 2;
         mtx_identity(&m);
         rot_xyz(&m, ANG(this->unk90[0]), ANG(this->unk90[1]), 0.0f);
-        func_09B80A00_game_task(this, &m, (Vec *)(f32 *)&this->unk50);
+        this->func_09B80A00_game_task(m.r, (Vec *)(f32 *)&this->unk50);
         SCALE_ROW(0, p->unk0.x);
         SCALE_ROW(1, p->unk0.y);
         SCALE_ROW(2, p->unk0.z);
@@ -823,7 +822,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
                 case 0:
                     mtx_identity(&m);
                     rot_xyz(&m, ANG(this->unk90[0]), ANG(this->unk90[1]), 0.0f);
-                    func_09B80A00_game_task(this, &m, (Vec *)(f32 *)&this->unk40);
+                    this->func_09B80A00_game_task(m.r, (Vec *)(f32 *)&this->unk40);
                     SCALE_ROW(0, p->unk0.x);
                     SCALE_ROW(1, p->unk0.y);
                     SCALE_ROW(2, p->unk0.z);
@@ -869,7 +868,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
             case 0:
                 mtx_identity(&m);
                 rot_xyz(&m, ANG(this->unk90[0]), ANG(this->unk90[1]), 0.0f);
-                func_09B80A00_game_task(this, &m, (Vec *)(f32 *)&this->unk40);
+                this->func_09B80A00_game_task(m.r, (Vec *)(f32 *)&this->unk40);
                 SCALE_ROW(0, p->unk0.x);
                 SCALE_ROW(2, 2.0f);
                 mode = 5;

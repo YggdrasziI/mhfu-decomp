@@ -67,10 +67,7 @@ typedef struct Ent {
     f32 f24;            /* 0x24 */
     f32 f28;            /* 0x28 */
     f32 f2C;            /* 0x2C */
-    union {
-        s16 h30;        /* 0x30 */
-        Bits b30;
-    };
+    s16 h30;            /* 0x30 */
     s16 timer;          /* 0x32 */
     s16 state;          /* 0x34 */
     u16 h36;            /* 0x36 */

@@ -2,12 +2,15 @@
  * Bounds (hypothesis): one function, func_09B80A00_game_task.
  * Same code as func_08852740 (src/unit_08852740.c) with other symbols.
  */
+#include "unk_lists.h"
 #include "unk_camera.h"
 
 /* func_09B80A00_game_task */
 #pragma optimize_for_size off
 
 typedef int s32;
+
+extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 
@@ -64,7 +67,7 @@ static inline float vec_dot(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09B80A00_game_task(char *arg0, Vec *arg1, Vec *arg2) {
+void Unk089BD428::func_09B80A00_game_task(Vec *arg1, Vec *arg2) {
     Vec diff;
     Vec up;
     Vec n;
@@ -80,4 +83,6 @@ void func_09B80A00_game_task(char *arg0, Vec *arg1, Vec *arg2) {
         vec_copy(arg1, &n);
         vec_copy(arg1 + 1, &s);
     }
+}
+
 }

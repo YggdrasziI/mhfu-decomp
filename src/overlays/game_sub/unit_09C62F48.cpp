@@ -164,7 +164,6 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C60CA0_game_sub(UnkObj_A *, u8, s32, s16, void *, float);
 extern void func_09C6F068_game_sub(UnkObj_A *, s32, s32, s32, void *, float);
 extern void func_09C648C8_game_sub(Unk089BDC60 *, Vec *);
-extern void func_09C62788_game_sub(Unk089BDC60 *, Unk089BDC60_60 *, u8);
 extern void func_09C62A68_game_sub(Unk089BDC60 *, Unk089BDC60_60 *, s16);
 extern void func_09C62D18_game_sub(Unk089BDC60 *, Unk089BDC60_60 *, s16);
 extern u8 func_08865BAC(UnkObj_A *);
@@ -554,7 +553,7 @@ rec++;                    continue;
                 this->func_09C62E58_game_sub(rec);
                 break;
             case 2:
-                func_09C62788_game_sub(this, rec, 1);
+                this->func_09C62788_game_sub(rec, 1);
                 this->func_09C64858_game_sub(rec, &snd, cnt, &eff);
 rec++;                continue;
             default:
@@ -572,7 +571,7 @@ rec++;                continue;
         case 2:
             if (rec->unk36 == 1) {
                 if (this->unk2B != 0xFF) {
-                    func_09C62788_game_sub(this, rec, 0);
+                    this->func_09C62788_game_sub(rec, 0);
                 } else {
                     rec->unk2C = 0xFF;
                     this->func_09C64858_game_sub(rec, &snd, cnt, &eff);

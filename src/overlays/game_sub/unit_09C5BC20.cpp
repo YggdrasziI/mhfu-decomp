@@ -65,7 +65,6 @@ extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 a
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
-extern void func_09C5F588_game_sub(Unk089BDC10 *arg0, Mtx *m, Vec *pos);
 
 static inline void vec_scale(Vec *dst, Vec *src, f32 s) {
     f32 *ps = &s;
@@ -327,7 +326,7 @@ void Unk089BDC10::func_09C5BC20_game_sub(Unk09D19760_19BC0 *arg1) {
             mode = 1;
             mtx_identity(&m);
             rot_xyz(&m, ANG(e->unk44), ANG(e->unk46), 0.0f);
-            func_09C5F588_game_sub(this, &m, &arg1->unk10);
+            this->func_09C5F588_game_sub(m.r, &arg1->unk10);
             m.m[0] *= e->unk20.x;
             m.m[1] *= e->unk20.x;
             m.m[2] *= e->unk20.x;

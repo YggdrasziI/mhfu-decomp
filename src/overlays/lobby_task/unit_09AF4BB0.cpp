@@ -7,7 +7,6 @@
 extern "C" {
 
 extern void func_09AF4C08_lobby_task(Unk089BB0C4 *);
-extern void func_09AF50B0_lobby_task(Unk089BB0C4 *);
 
 void Unk089BB0C4::func_09AF4BB0_lobby_task() {
     switch (this->unk24) {
@@ -16,7 +15,7 @@ void Unk089BB0C4::func_09AF4BB0_lobby_task() {
         func_09AF4C08_lobby_task(this);
         break;
     case 2:
-        func_09AF50B0_lobby_task(this);
+        this->func_09AF50B0_lobby_task();
         break;
     }
 }
