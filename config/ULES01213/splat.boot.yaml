@@ -189,7 +189,7 @@ segments:
       - [0x10FBC, c, unit_08812A08]
       - [0x110D0, c, unit_08812B1C]
       - [0x11150, c, unit_08812B9C]
-      - [0x11184, c, unit_08812BD0]
+      - [0x11184, cpp, unit_08812BD0]
       - [0x1136C, c, unit_08812DB8]
       - [0x114CC, c, unit_08812F18]
       - [0x11518, c, unit_08812F64]
