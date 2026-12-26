@@ -36,12 +36,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-struct C {
-    void func_09C6C878_game_sub();
-    void func_09C6CD50_game_sub();
-    void func_09C6D5C8_game_sub();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 struct Ent {
     char pad00[0x20];
@@ -63,7 +58,6 @@ Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 m
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 void func_09AB3748(Unk09C121B0 *p);
 u16 func_088900C4(Unk08A631A0 *, s32);
-void func_09C6C878_game_sub(Unk09D19760_19030_0 *obj);
 
 void Unk089BDD50::func_09C6C638_game_sub() {
     Ent *e;
@@ -117,16 +111,16 @@ void Unk089BDD50::func_09C6C638_game_sub() {
         e->b30 = 0;
         e->h36 = func_088900C4(D_08A631A0, 1);
     }
-    func_09C6C878_game_sub(this);
-    pm1 = &C::func_09C6C878_game_sub;
+    this->func_09C6C878_game_sub();
+    pm1 = (PMF)&Unk089BDD50::func_09C6C878_game_sub;
     if (pm1) {
         *(PMF *)&this->unk4C = pm1;
     }
-    pm2 = &C::func_09C6CD50_game_sub;
+    pm2 = (PMF)&Unk089BDD50::func_09C6CD50_game_sub;
     if (pm2) {
         *(PMF *)((char *)this + 0x204) = pm2;
     }
-    pm3 = &C::func_09C6D5C8_game_sub;
+    pm3 = (PMF)&Unk089BDD50::func_09C6D5C8_game_sub;
     if (pm3) {
         *(PMF *)((char *)this + 0x210) = pm3;
     }

@@ -25,12 +25,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-struct C {
-    void func_09C6E5D8_game_sub();
-    void func_09C6EB10_game_sub();
-    void func_09C6ED50_game_sub();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 struct Ent {
     Vec pos;            /* 0x00 */
@@ -53,8 +48,6 @@ extern Unk08A631A0 *D_08A631A0;
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 u16 func_088900C4(Unk08A631A0 *, s32);
-void func_09C6E5D8_game_sub(Unk09D19760_19030_0 *obj);
-void func_09C6EE58_game_sub(Unk09D19760_19030_0 *obj, s32 a);
 
 void Unk089BDD50::func_09C6E2D8_game_sub() {
     Ent *e;
@@ -70,7 +63,7 @@ void Unk089BDD50::func_09C6E2D8_game_sub() {
     switch (this->unk24) {
     case 5:
     default:
-        func_09C6EE58_game_sub(this, 0);
+        this->func_09C6EE58_game_sub(0);
         n = 5;
         break;
     case 6:
@@ -102,16 +95,16 @@ void Unk089BDD50::func_09C6E2D8_game_sub() {
             func_09C56DF8_game_sub(e->child, this);
         }
     }
-    func_09C6E5D8_game_sub(this);
-    pm1 = &C::func_09C6E5D8_game_sub;
+    this->func_09C6E5D8_game_sub();
+    pm1 = (PMF)&Unk089BDD50::func_09C6E5D8_game_sub;
     if (pm1) {
         *(PMF *)&this->unk4C = pm1;
     }
-    pm2 = &C::func_09C6EB10_game_sub;
+    pm2 = (PMF)&Unk089BDD50::func_09C6EB10_game_sub;
     if (pm2) {
         *(PMF *)((char *)this + 0x204) = pm2;
     }
-    pm3 = &C::func_09C6ED50_game_sub;
+    pm3 = (PMF)&Unk089BDD50::func_09C6ED50_game_sub;
     if (pm3) {
         *(PMF *)((char *)this + 0x210) = pm3;
     }

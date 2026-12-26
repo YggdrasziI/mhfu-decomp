@@ -14,7 +14,7 @@
  * propagation keeps the key loads ahead of the float argument.
  * Structure and member names are hypotheses read from the code.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -34,32 +34,6 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Child {
-    char pad00[4];
-    u32 flags;          /* 0x04 */
-    char pad08[8];
-    Vec pos;            /* 0x10 */
-};
-
-struct Ent {
-    Vec v;              /* 0x00 */
-    Vec pos;            /* 0x10 */
-    Child *child;       /* 0x20 */
-    f32 f24;            /* 0x24 */
-    f32 f28;            /* 0x28 */
-    f32 f2C;            /* 0x2C */
-    char pad30[2];
-    s16 h32;            /* 0x32 */
-    s16 h34;            /* 0x34 */
-    u16 h36;            /* 0x36 */
-    s16 h38;            /* 0x38 */
-    char pad3A[6];
-};
-
-struct Obj : Unk09D19760_19030_0 {
-    Ent ent[1];         /* 0x60 */
-};
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
@@ -67,28 +41,27 @@ extern char *D_09CE9E38_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
-void func_09C6EE58_game_sub(Obj *o, s32 arg1);
 
-void func_09C6E5D8_game_sub(Obj *o) {
+void Unk089BDD50::func_09C6E5D8_game_sub() {
     s16 dur;
     s16 n;
     s16 sel;
     char *kk;
     s16 i;
-    Ent *e;
+    Unk089BDD50_60 *e;
     s16 lim;
     f32 f;
 
-    o->unk48 |= 0x10;
-    e = o->ent;
-    switch (o->unk24) {
+    this->unk48 |= 0x10;
+    e = this->unk60;
+    switch (this->unk24) {
     case 5:
     default:
         n = 5;
         lim = 0x7E;
         dur = 0x15;
-        if (o->unk38 < 90 && o->unk38 % 20 == 0) {
-            func_09C6EE58_game_sub(o, 1);
+        if (this->unk38 < 90 && this->unk38 % 20 == 0) {
+            this->func_09C6EE58_game_sub(1);
         }
         break;
     case 6:
@@ -97,26 +70,26 @@ void func_09C6E5D8_game_sub(Obj *o) {
         dur = lim;
         break;
     }
-    if (++o->unk38 > lim) {
-        o->unk48 &= ~0x10;
+    if (++this->unk38 > lim) {
+        this->unk48 &= ~0x10;
         {
             PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                o->unk4C = pm;
+                this->unk4C = pm;
             }
         }
         return;
     }
     for (i = 0; i < n; i++) {
-        kk = (char *)e->child;
+        kk = (char *)e->unk20;
         if (kk != 0) {
-            ((Child *)kk)->flags |= 4;
+            ((Unk09D19760_19BC0 *)kk)->unk4 |= 4;
         }
         e++;
     }
-    e = o->ent;
+    e = this->unk60;
     for (i = 0; i < n; i++) {
-        switch (o->unk24) {
+        switch (this->unk24) {
         case 5:
         default:
             sel = 0;
@@ -125,58 +98,58 @@ void func_09C6E5D8_game_sub(Obj *o) {
             sel = 2;
             break;
         }
-        if (++e->h34 <= 0) {
+        if (++e->unk34 <= 0) {
             e++;
             continue;
         }
-        if (e->h34 == 1) {
-            if (o->unk24 == 5) {
-                if (o->unk38 < 50) {
-                    e->f24 = 4.0f + 4.0f * ((f32)o->unk38 / 50.0f);
+        if (e->unk34 == 1) {
+            if (this->unk24 == 5) {
+                if (this->unk38 < 50) {
+                    e->unk24 = 4.0f + 4.0f * ((f32)this->unk38 / 50.0f);
                 } else {
-                    e->f24 = 8.0f;
+                    e->unk24 = 8.0f;
                 }
-                if (o->unk38 < 90) {
-                    e->f2C = 1.0f;
+                if (this->unk38 < 90) {
+                    e->unk2C = 1.0f;
                 } else {
-                    f = 1.0f - (f32)(o->unk38 - 90) / 15.0f;
-                    e->f2C = f;
+                    f = 1.0f - (f32)(this->unk38 - 90) / 15.0f;
+                    e->unk2C = f;
                     if (f < 0.0f) {
-                        e->f2C = 0.0f;
+                        e->unk2C = 0.0f;
                     }
                 }
-                e->h36 = func_088900C4(D_08A631A0, 1);
-                e->h38 = 0xFFFF & (s32)(0.5f + 65536.0f * (0.002f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)) / 360.0f);
-                vec_copy(&o->unk10, &e->pos);
+                e->unk36 = func_088900C4(D_08A631A0, 1);
+                e->unk38 = 0xFFFF & (s32)(0.5f + 65536.0f * (0.002f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)) / 360.0f);
+                vec_copy(&this->unk10, &e->unk10);
             }
-        } else if (e->h34 > dur) {
-            if (o->unk24 == 5) {
-                if (o->unk38 < 105) {
-                    e->h34 = -4;
-                    e->h32 += 5;
+        } else if (e->unk34 > dur) {
+            if (this->unk24 == 5) {
+                if (this->unk38 < 105) {
+                    e->unk34 = -4;
+                    e->unk32 += 5;
                 }
             }
             e++;
             continue;
         }
         kk = D_09CE9E38_game_sub[sel];
-        func_08852114(D_089CC438, (f32)e->h34, kk, &e->v);
+        func_08852114(D_089CC438, (f32)e->unk34, kk, &e->unk0);
         kk = D_09CE9E38_game_sub[(s16)(sel + 1)];
-        func_08852618(D_089CC438, (f32)e->h34, kk, &e->f28);
-        e->f28 *= e->f2C;
-        switch (o->unk24) {
+        func_08852618(D_089CC438, (f32)e->unk34, kk, &e->unk28);
+        e->unk28 *= e->unk2C;
+        switch (this->unk24) {
         case 5:
         default:
-            e->pos.y += 40.0f * e->f24 / 21.0f;
+            e->unk10.y += 40.0f * e->unk24 / 21.0f;
             break;
         case 6:
-            e->pos.y += e->f24 * (0.5f + 0.00025f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF));
+            e->unk10.y += e->unk24 * (0.5f + 0.00025f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF));
             break;
         }
-        e->h36 += (u16)e->h38;
-        if (e->child != 0) {
-            vec_copy(&e->pos, &e->child->pos);
-            e->child->flags &= ~4;
+        e->unk36 += (u16)e->unk38;
+        if (e->unk20 != 0) {
+            vec_copy(&e->unk10, &e->unk20->unk10);
+            e->unk20->unk4 &= ~4;
         }
         e++;
     }

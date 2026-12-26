@@ -13,8 +13,6 @@ typedef unsigned char u8;
 
 extern "C" {
 
-extern void func_09C7F6D8_game_sub(Unk089BDE18 *);
-
 void Unk089BDE18::func_09C7F670_game_sub() {
     switch (*((u8 *)(char *)this + 0x24)) {
     case 8:
@@ -24,7 +22,7 @@ void Unk089BDE18::func_09C7F670_game_sub() {
         this->func_09C84BD8_game_sub();
         break;
     default:
-        func_09C7F6D8_game_sub(this);
+        this->func_09C7F6D8_game_sub();
         break;
     }
 }

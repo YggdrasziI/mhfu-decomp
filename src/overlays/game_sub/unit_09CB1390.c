@@ -23,15 +23,16 @@ typedef struct Rec {
 } Rec;
 
 typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    char pad60[0xC];
+    char pad0[0x41];
+    u8 unk41;
+    char pad42[0x2A];
     Rec rec[1];
 } Obj;
 
 s32 func_09CB1390_game_sub(Obj *o) {
     Rec *r = o->rec;
     u8 i;
-    for (i = 0; i < o->base.unk41; i++, r++) {
+    for (i = 0; i < o->unk41; i++, r++) {
         if (r->v < 30) {
             return 0;
         }

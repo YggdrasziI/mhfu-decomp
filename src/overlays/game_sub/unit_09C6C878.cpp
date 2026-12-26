@@ -5,8 +5,7 @@
  * D_09CE9F00_game_sub and D_09CE9F10_game_sub.
  */
 #include "unk_camera.h"
-#include "unk_nodes.h"
-#include "unk_mtx.h"
+#include "unk_lists.h"
 
 /* func_09C6C878_game_sub (game_sub.ovl, ULES01213)
  *
@@ -20,7 +19,7 @@
  * Owns two pointer-to-member constants {0, 0x24, 0} = &C::v7 (.data,
  * 12 bytes each, at 0x09CE9F00 and 0x09CE9F10).
  * Structure and field names are hypotheses read from the code.
- * Speed setting. Matching notes: `e->h36 = e->h36 + tbl[i]` (not `+=`);
+ * Speed setting. Matching notes: `e->unk36 = e->unk36 + tbl[i]` (not `+=`);
  * the alpha as one ternary; vec_sub takes (dst, a, b); the matrix pointer
  * is taken right after the camera load.
  */
@@ -34,31 +33,6 @@ typedef signed char s8;
 typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Link {
-    char pad0[4];
-    u32 flags;
-    char pad8[8];
-    Vec pos;
-} Link;
-
-typedef struct Ent {
-    char pad0[0x20];
-    Link *link;
-    char pad24[4];
-    f32 f28;
-    char pad2C[4];
-    u8 b30;
-    char pad31;
-    s16 h32;
-    char pad34[2];
-    u16 h36;
-    char pad38[8];
-} Ent;
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    Ent ent[3];
-} Obj;
 
 extern "C" {
 
@@ -108,7 +82,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09C6C878_game_sub(Obj *o) {
+void Unk089BDD50::func_09C6C878_game_sub() {
     f32 d2;
     Vec cp;
     Vec diff;
@@ -117,57 +91,57 @@ void func_09C6C878_game_sub(Obj *o) {
     Unk089CBBE4 *cam;
     Mtx *m;
     s8 *p;
-    Ent *e;
+    Unk089BDD50_60 *e;
     s16 i;
     u8 flag;
     u8 a;
 
-    o->unk3A++;
-    e = o->ent;
-    if ((s32)((o->unk48 & 8) != 0) == 1) {
-        o->unk48 &= ~0x10;
+    this->unk3A++;
+    e = this->unk60;
+    if ((s32)((this->unk48 & 8) != 0) == 1) {
+        this->unk48 &= ~0x10;
         {
             PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                o->unk4C = pm;
+                this->unk4C = pm;
             }
         }
         return;
     }
-    o->unk48 |= 0x10;
+    this->unk48 |= 0x10;
     for (i = 0; i < 3; i++) {
-        e->b30++;
-        if (e->link != 0) {
-            e->link->flags |= 4;
+        e->unk30++;
+        if (e->unk20 != 0) {
+            e->unk20->unk4 |= 4;
         }
         e++;
     }
-    e = o->ent;
-    switch (o->unk29) {
+    e = this->unk60;
+    switch (this->unk29) {
     case 0:
         flag = 0;
-        if (++o->unk38 >= 120) {
+        if (++this->unk38 >= 120) {
             flag = 1;
-            o->unk29++;
-            o->unk38 = 0;
+            this->unk29++;
+            this->unk38 = 0;
         }
         break;
     case 1:
         flag = 1;
-        if (++o->unk38 >= 450) {
+        if (++this->unk38 >= 450) {
             flag = 0;
-            o->unk29++;
-            o->unk38 = 120;
+            this->unk29++;
+            this->unk38 = 120;
         }
         break;
     case 2:
         flag = 0;
-        if (--o->unk38 <= 0) {
-            o->unk48 &= ~0x10;
+        if (--this->unk38 <= 0) {
+            this->unk48 &= ~0x10;
             {
                 PMF pm2 = &Unk09D19760_19030_0::vfunc_24;
                 if (pm2) {
-                    o->unk4C = pm2;
+                    this->unk4C = pm2;
                 }
             }
             return;
@@ -179,24 +153,24 @@ void func_09C6C878_game_sub(Obj *o) {
     cp.x = cam->unkC80[12];
     cp.y = cam->unkC80[13];
     cp.z = cam->unkC80[14];
-    vec_sub(&diff, &cp, &o->unk10);
+    vec_sub(&diff, &cp, &this->unk10);
     d2 = vec_dot(&diff, &diff);
     if (d2 > 3610000.0f) {
         for (i = 0; i < 2; i++) {
-            e->h36 = e->h36 + D_09CE9D38_game_sub[i];
+            e->unk36 = e->unk36 + D_09CE9D38_game_sub[i];
             v.x = 0.0f;
             v.y = 0.0f;
             v.z = 400.0f * (f32)i;
             vec_xform((Mtx *)D_089CBBE4->unkC80, &v, &v);
             if (flag == 0) {
-                e->f28 = (f32)o->unk38 / 120.0f;
+                e->unk28 = (f32)this->unk38 / 120.0f;
             } else {
-                e->f28 = 1.0f;
+                e->unk28 = 1.0f;
             }
-            if (e->link != 0) {
-                e->h32 = i + 1;
-                vec_add(&v, &o->unk10, &e->link->pos);
-                e->link->flags &= ~4;
+            if (e->unk20 != 0) {
+                e->unk32 = i + 1;
+                vec_add(&v, &this->unk10, &e->unk20->unk10);
+                e->unk20->unk4 &= ~4;
             }
             e++;
         }
@@ -206,20 +180,20 @@ void func_09C6C878_game_sub(Obj *o) {
     v2.y = 0.0f;
     v2.z = -1.1f * cam->unk0;
     vec_xform(m, &v2, &v);
-    a = flag == 0 ? (u32)(2.125f * (f32)o->unk38) : 0xFF;
+    a = flag == 0 ? (u32)(2.125f * (f32)this->unk38) : 0xFF;
     p = (s8 *)D_09D19760_game_sub;
     if (p[0] == 0) {
         p[1] = a;
-        if (e->link != 0) {
-            e->h32 = 0;
-            Link *l;
+        if (e->unk20 != 0) {
+            e->unk32 = 0;
+            Unk09D19760_19BC0 *l;
             cam = D_089CBBE4;
-            l = e->link;
-            l->pos.x = cam->unkC80[12];
-            l->pos.y = cam->unkC80[13];
-            l->pos.z = cam->unkC80[14];
-            vec_add(&v, &e->link->pos, &e->link->pos);
-            e->link->flags &= ~4;
+            l = e->unk20;
+            l->unk10.x = cam->unkC80[12];
+            l->unk10.y = cam->unkC80[13];
+            l->unk10.z = cam->unkC80[14];
+            vec_add(&v, &e->unk20->unk10, &e->unk20->unk10);
+            e->unk20->unk4 &= ~4;
             ((s8 *)D_09D19760_game_sub)[0] = 1;
         }
     } else {

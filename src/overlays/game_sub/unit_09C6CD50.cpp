@@ -3,9 +3,9 @@
  * Bounds (hypothesis): one function, func_09C6CD50_game_sub.
  */
 #include "unk_camera.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
-#include "unk_mtx.h"
+#pragma exceptions off
 
 /* func_09C6CD50_game_sub (game_sub.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -26,36 +26,7 @@ typedef union Col {
     B4 c;
 } Col;
 
-typedef struct Part {
-    char pad0[0x28];
-    f32 f28;
-    char pad2C[4];
-    u8 b30;
-    char pad31;
-    s16 h32;
-    char pad34[2];
-    u16 h36;
-    char pad38[8];
-} Part;
-
-typedef struct Obj {
-    char pad0[0x2A];
-    u8 b2A;
-    char pad2B;
-    char *mdl;
-    char *unk30;
-    char pad34[0x2C];
-    Part parts[6];
-    char pad1E0[0x20];
-    u16 h200;
-} Obj;
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    f32 x, y, z;
-    char pad1C[4];
-    u8 idx;
-} Obj2;
+extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -132,12 +103,12 @@ static inline void mtx_scale(Mtx *m, f32 x, f32 y, f32 z) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09C6CD50_game_sub(Obj *o, Obj2 *arg1) {
+void Unk089BDD50::func_09C6CD50_game_sub(Unk09D19760_19BC0 *arg1) {
     f32 fb;
     Col col;
     Mtx m;
     Mtx proj;
-    Part *part;
+    Unk089BDD50_60 *part;
     s32 mode;
     f32 s;
     Unk089CBBE4 *cam;
@@ -145,15 +116,15 @@ void func_09C6CD50_game_sub(Obj *o, Obj2 *arg1) {
     f32 x, y, z;
 
     g = D_089CC438;
-    if (o->h200 != g->unk6AF0E) {
+    if (this->unk200 != g->unk6AF0E) {
         return;
     }
-    part = &o->parts[arg1->idx];
-    if (part->h32 == 0) {
+    part = &this->unk60[arg1->unk20];
+    if (part->unk32 == 0) {
         s = 1.2f * D_089CBBE4->unk0;
         mtx_scale(&m, s, s, s);
         col.c.b3 = D_09D19760_game_sub->unk1;
-        fb = (1.0f / 2048.0f) * (f32)(u32)part->b30;
+        fb = (1.0f / 2048.0f) * (f32)(u32)part->unk30;
         *D_089CC000 = (*(s32 *)&fb >> 8) | 0x4A000000;
         D_089CC000++;
         mode = 0x43;
@@ -193,25 +164,25 @@ void func_09C6CD50_game_sub(Obj *o, Obj2 *arg1) {
         *D_089CC000 = (*(u32 *)&proj.m[15] >> 8) | 0x3F000000;
         D_089CC000++;
     } else {
-        s = D_09CE9D20_game_sub[arg1->idx];
+        s = D_09CE9D20_game_sub[arg1->unk20];
         mtx_scale(&m, s, s, s);
-        rot_z(&m, ANG((u32)part->h36));
-        col.c.b3 = (u32)(255.0f * part->f28);
+        rot_z(&m, ANG((u32)part->unk36));
+        col.c.b3 = (u32)(255.0f * part->unk28);
         mode = 0x4D;
     }
-    z = arg1->z;
-    y = arg1->y;
-    x = arg1->x;
+    z = arg1->unk10.z;
+    y = arg1->unk10.y;
+    x = arg1->unk10.x;
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    col.c.b0 = D_09CE9E48_game_sub[o->b2A * 4];
-    col.c.b1 = D_09CE9E49_game_sub[o->b2A * 4];
-    col.c.b2 = D_09CE9E4A_game_sub[o->b2A * 4];
-    func_08861D7C((UnkObj_A_50 *)o->mdl, (UnkObj_A_70 *)o->unk30, &m, mode, 1, col);
+    col.c.b0 = D_09CE9E48_game_sub[this->unk2A * 4];
+    col.c.b1 = D_09CE9E49_game_sub[this->unk2A * 4];
+    col.c.b2 = D_09CE9E4A_game_sub[this->unk2A * 4];
+    func_08861D7C((UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, &m, mode, 1, col);
     D_09D19760_game_sub->unk0 = 0;
-    if (part->h32 == 0) {
+    if (part->unk32 == 0) {
         cam = D_089CBBE4;
         *D_089CC000 = 0x3E000000;
         D_089CC000++;
@@ -250,4 +221,6 @@ void func_09C6CD50_game_sub(Obj *o, Obj2 *arg1) {
     }
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
+}
+
 }

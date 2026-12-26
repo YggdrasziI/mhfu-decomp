@@ -24,7 +24,6 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern void func_09C9C2E8_game_sub(Unk09D19760_19030_0 *);
-extern void func_09C9C4A0_game_sub(Unk09D19760_19030_0 *);
 
 void Unk089BDFD0::func_09C9C1D0_game_sub() {
     if ((u8)!((this->unk48 & 2) != 0) == 0) {
@@ -41,7 +40,7 @@ void Unk089BDFD0::func_09C9C1D0_game_sub() {
         func_09C9C2E8_game_sub(this);
         break;
     default:
-        func_09C9C4A0_game_sub(this);
+        this->func_09C9C4A0_game_sub();
         break;
     }
     {

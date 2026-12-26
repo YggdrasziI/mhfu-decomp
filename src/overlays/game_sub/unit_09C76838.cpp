@@ -15,9 +15,6 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-extern void func_09C76990_game_sub(Unk09D19760_19030_0 *o);
-extern void func_09C78C78_game_sub(Unk09D19760_19030_0 *o);
-
 static inline bool test_flag(Unk09D19760_19030_0 *o) {
     return (o->unk48 & 2) != 0;
 }
@@ -38,9 +35,9 @@ void Unk089BDDA0::func_09C76838_game_sub() {
         this->unk29 = 0;
         this->unk38 = 0;
         if (this->unk24 != 2) {
-            func_09C76990_game_sub(this);
+            this->func_09C76990_game_sub();
         } else {
-            func_09C78C78_game_sub(this);
+            this->func_09C78C78_game_sub();
         }
     }
 }

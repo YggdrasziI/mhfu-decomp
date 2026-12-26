@@ -12,7 +12,7 @@
  */
 #include "unk_stage.h"
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -22,42 +22,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09C771A8_game_sub();
-};
-typedef void (C::*PMF)();
-
-typedef struct Ent {
-    f32 f0;
-    f32 f4;
-    f32 f8;
-    char padC[4];
-    Vec pos;
-    Unk09D19760_19BC0 *obj;
-    f32 f24;
-    f32 f28;
-    f32 f2C;
-    s16 h30;
-    s16 h32;
-    s16 h34;
-    s16 h36;
-    s16 h38;
-    char pad3A[6];
-} Ent;
-
-typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;
-    u32 w20;
-    u8 kind;
-    char pad25[0x15];
-    s16 h3A;
-    f32 f3C;
-    char pad40[0xC];
-    PMF pm;
-    char pad58[8];
-    Ent ent[1];
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
@@ -70,10 +35,9 @@ extern s16 D_09CEB820_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088C4200(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, u16 arg_sp8);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
-extern void func_09C78DF8_game_sub(Obj *o, Ent *e);
-extern void func_09C78F38_game_sub(Obj *o, Ent *e);
-extern void func_09C79090_game_sub(Obj *o, Ent *e);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDDA0 *v);
+extern void func_09C78F38_game_sub(Unk089BDDA0 *o, Unk089BDDA0_60 *e);
+extern void func_09C79090_game_sub(Unk089BDDA0 *o, Unk089BDDA0_60 *e);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -82,165 +46,165 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &C::func_09C771A8_game_sub;
+static inline void set_pm(Unk089BDDA0 *o) {
+    PMF pm = (PMF)&Unk089BDDA0::func_09C771A8_game_sub;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
-void func_09C76990_game_sub(Obj *o) {
+void Unk089BDDA0::func_09C76990_game_sub() {
     s16 n;
-    Ent *e;
+    Unk089BDDA0_60 *e;
     s16 i;
     s16 k;
 
-    n = D_09CEB830_game_sub[o->kind];
-    e = o->ent;
-    switch (o->kind) {
+    n = D_09CEB830_game_sub[this->unk24];
+    e = this->unk60;
+    switch (this->unk24) {
     case 3:
-        func_088C4200(D_09A4F060, 0, 6, 0x10, 9, (char *)&o->pos, 0, 0x60, (u8)((o->w20 & 0xFF000000) >> 24), 0, 0);
+        func_088C4200(D_09A4F060, 0, 6, 0x10, 9, (char *)&this->unk10, 0, 0x60, (u8)((this->unk20 & 0xFF000000) >> 24), 0, 0);
         break;
     case 10:
-        o->h3A = 0;
+        this->unk3A = 0;
         break;
     }
     for (i = 0; i < n; i++, e++) {
-        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0xE, 0);
-        if (e->obj != 0) {
-            e->obj->unk20 = i;
-            func_09C56DF8_game_sub(e->obj, o);
+        e->unk20 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0xE, 0);
+        if (e->unk20 != 0) {
+            e->unk20->unk20 = i;
+            func_09C56DF8_game_sub(e->unk20, this);
         }
-        e->h32 = 0;
-        e->h30 = 0;
-        switch (o->kind) {
+        e->unk32 = 0;
+        e->unk30 = 0;
+        switch (this->unk24) {
         case 0:
         case 11:
         case 16:
             k = i;
-            e->h34 = i;
+            e->unk34 = i;
             if (k == 0) {
-                e->pos.x = 0.0f;
-                e->pos.y = 0.0f;
-                e->pos.z = 0.0f;
+                e->unk10.x = 0.0f;
+                e->unk10.y = 0.0f;
+                e->unk10.z = 0.0f;
             }
             if (k == 1 || k == 2) {
                 if (func_088900C4(D_08A631A0, 1) & 1) {
-                    e->h34 = 0xFF;
+                    e->unk34 = 0xFF;
                 } else {
-                    e->h32 = -((func_088900C4(D_08A631A0, 1) & 3) + 3);
-                    e->pos.x = 0.2f * o->f3C * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
-                    e->pos.y = 0.2f * o->f3C * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
-                    e->pos.z = 0.0f;
+                    e->unk32 = -((func_088900C4(D_08A631A0, 1) & 3) + 3);
+                    e->unk10.x = 0.2f * this->unk3C * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+                    e->unk10.y = 0.2f * this->unk3C * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+                    e->unk10.z = 0.0f;
                 }
             }
-            e->h36 = func_088900C4(D_08A631A0, 1);
-            switch (o->kind) {
+            *(s16 *)&e->unk36 = func_088900C4(D_08A631A0, 1);
+            switch (this->unk24) {
             case 0:
             case 11:
                 if (k > 0) {
-                    e->h34 = k + 1;
+                    e->unk34 = k + 1;
                 }
                 break;
             case 16:
                 if (k > 0) {
-                    e->h34 = k + 2;
+                    e->unk34 = k + 2;
                 }
                 break;
             }
             break;
         case 1:
             k = i;
-            e->h34 = i;
-            e->h32 = -3 - k * 2;
-            e->pos.x = o->f3C * (f32)((func_088900C4(D_08A631A0, 1) & 0x1F) - 0x10);
-            e->pos.y = o->f3C * (f32)((func_088900C4(D_08A631A0, 1) & 0x1F) - 0x10);
-            e->pos.z = 20.0f + (f32)(k * 20);
-            e->f28 = o->f3C * (1.0f + 0.5f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF)));
-            e->h36 = func_088900C4(D_08A631A0, 1);
+            e->unk34 = i;
+            e->unk32 = -3 - k * 2;
+            e->unk10.x = this->unk3C * (f32)((func_088900C4(D_08A631A0, 1) & 0x1F) - 0x10);
+            e->unk10.y = this->unk3C * (f32)((func_088900C4(D_08A631A0, 1) & 0x1F) - 0x10);
+            e->unk10.z = 20.0f + (f32)(k * 20);
+            e->unk28 = this->unk3C * (1.0f + 0.5f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF)));
+            *(s16 *)&e->unk36 = func_088900C4(D_08A631A0, 1);
             break;
         case 3:
         case 12:
             if (i == 0) {
-                e->h34 = 0xFF;
-                e->h32 = 0;
-                e->h30 = func_088900C4(D_08A631A0, 1) & 0xF;
-                e->f0 = 2.0f;
-                e->f4 = 2.0f;
-                e->f8 = 1.0f;
-                e->f24 = 1.0f;
-                e->pos.x = 0.0f;
-                e->pos.y = 0.0f;
-                e->pos.z = 0.0f;
+                e->unk34 = 0xFF;
+                e->unk32 = 0;
+                e->unk30 = func_088900C4(D_08A631A0, 1) & 0xF;
+                e->unk0.x = 2.0f;
+                e->unk0.y = 2.0f;
+                e->unk0.z = 1.0f;
+                e->unk24 = 1.0f;
+                e->unk10.x = 0.0f;
+                e->unk10.y = 0.0f;
+                e->unk10.z = 0.0f;
             } else {
-                e->h34 = i - 1;
-                func_09C78DF8_game_sub(o, e);
-                e->h32 = -e->h34 * 5;
+                e->unk34 = i - 1;
+                this->func_09C78DF8_game_sub(e);
+                e->unk32 = -e->unk34 * 5;
             }
-            e->f28 = 1.0f;
+            e->unk28 = 1.0f;
             break;
         case 4:
         case 17:
-            e->h32 = D_09CEB820_game_sub[i];
+            e->unk32 = D_09CEB820_game_sub[i];
             if (i < 3) {
-                e->h36 = 0;
-                e->h34 = i;
+                *(s16 *)&e->unk36 = 0;
+                e->unk34 = i;
             } else {
-                e->h36 = func_088900C4(D_08A631A0, 1);
-                e->h34 = 3;
+                *(s16 *)&e->unk36 = func_088900C4(D_08A631A0, 1);
+                e->unk34 = 3;
             }
-            vec_copy(&o->pos, &e->pos);
+            vec_copy(&this->unk10, &e->unk10);
             break;
         case 5:
-            e->h34 = i;
-            vec_copy(&o->pos, &e->pos);
+            e->unk34 = i;
+            vec_copy(&this->unk10, &e->unk10);
             break;
         case 6:
         case 14:
         case 15:
             k = i;
-            e->h34 = k - 1;
-            func_09C78F38_game_sub(o, e);
-            e->h32 = -k * 5;
-            e->f28 = 1.0f;
+            e->unk34 = k - 1;
+            func_09C78F38_game_sub(this, e);
+            e->unk32 = -k * 5;
+            e->unk28 = 1.0f;
             break;
         case 8:
-            e->h32 = -6;
-            e->h36 = func_088900C4(D_08A631A0, 1);
-            e->h34 = func_088900C4(D_08A631A0, 1) & 7;
-            if ((e->h34 & 2) == 0) {
-                e->h38 = 0xFFFF & (s32)(0.5f + 65536.0f * (0.375f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))) / 360.0f);
+            e->unk32 = -6;
+            *(s16 *)&e->unk36 = func_088900C4(D_08A631A0, 1);
+            e->unk34 = func_088900C4(D_08A631A0, 1) & 7;
+            if ((e->unk34 & 2) == 0) {
+                *(s16 *)&e->unk38 = 0xFFFF & (s32)(0.5f + 65536.0f * (0.375f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))) / 360.0f);
             } else {
-                e->h38 = 0xFFFF & (s32)(0.5f + 65536.0f * (0.5f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))) / 360.0f);
+                *(s16 *)&e->unk38 = 0xFFFF & (s32)(0.5f + 65536.0f * (0.5f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))) / 360.0f);
             }
-            if (e->h34 & 4) {
-                e->h38 = -e->h38;
+            if (e->unk34 & 4) {
+                *(s16 *)&e->unk38 = -*(s16 *)&e->unk38;
             }
-            e->f28 = 0.7f + 0.0008f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
-            e->f2C = 0.5f + 0.0005f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
-            e->pos.x = 0.2f * o->f3C * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
-            e->pos.y = 0.1f * o->f3C * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
-            e->pos.z = -30.0f - 5.0f * (f32)i;
+            e->unk28 = 0.7f + 0.0008f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
+            e->unk2C = 0.5f + 0.0005f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
+            e->unk10.x = 0.2f * this->unk3C * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+            e->unk10.y = 0.1f * this->unk3C * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+            e->unk10.z = -30.0f - 5.0f * (f32)i;
             break;
         case 9:
         case 13:
-            e->h34 = i;
-            e->h36 = func_088900C4(D_08A631A0, 1);
-            e->f24 = 1.0f;
+            e->unk34 = i;
+            *(s16 *)&e->unk36 = func_088900C4(D_08A631A0, 1);
+            e->unk24 = 1.0f;
             break;
         case 10:
-            func_09C79090_game_sub(o, e);
-            e->h32 = i - i * 16;
-            e->f28 = 1.0f;
+            func_09C79090_game_sub(this, e);
+            e->unk32 = i - i * 16;
+            e->unk28 = 1.0f;
             break;
         case 2:
         case 7:
         default:
-            e->h34 = i;
+            e->unk34 = i;
             break;
         }
     }
-    set_pm(o);
+    set_pm(this);
 }
 
 }

@@ -1,7 +1,10 @@
 /* unit_09C94218: 0x09C94218-0x09C945A8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C94218_game_sub.
  */
+#include "unk_lists.h"
+#include "unk_objects.h"
 #include "unk_game.h"
+#pragma exceptions off
 
 /* func_09C94218_game_sub (game_sub.ovl, ULES01213)
  *
@@ -27,8 +30,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
+extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Vec D_09CF2460_game_sub[];
@@ -121,7 +123,7 @@ static inline void mtx_mul3(Mtx *out, Mtx *a, Mtx *b) {
     }
 }
 
-void func_09C94218_game_sub(char *unused, f32 *out, char *obj) {
+void Unk089BDEE0::func_09C94218_game_sub(Vec *out, UnkObj_A *obj) {
     Mtx m;
     Mtx rot;
     Vec tmp;
@@ -133,48 +135,48 @@ void func_09C94218_game_sub(char *unused, f32 *out, char *obj) {
     Vec *pt;
     Vec *po;
 
-    kind = *(s16 *)(obj + 0x324);
+    kind = *(s16 *)&obj->unk324;
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
         kind -= 1000;
     }
     switch (kind) {
     case 0x327:
-        if (!func_08864408(20.0f, obj + 0x80, 0)) {
+        if (!func_08864408(20.0f, (char *)obj + 0x80, 0)) {
             row = 0;
-        } else if (!func_08864408(30.0f, obj + 0x80, 0)) {
+        } else if (!func_08864408(30.0f, (char *)obj + 0x80, 0)) {
             row = 1;
         } else {
             row = 2;
         }
         break;
     case 0x328:
-        if (!func_08864408(20.0f, obj + 0x80, 0)) {
+        if (!func_08864408(20.0f, (char *)obj + 0x80, 0)) {
             row = 1;
-        } else if (!func_08864408(26.0f, obj + 0x80, 0)) {
+        } else if (!func_08864408(26.0f, (char *)obj + 0x80, 0)) {
             row = 2;
-        } else if (!func_08864408(28.0f, obj + 0x80, 0)) {
+        } else if (!func_08864408(28.0f, (char *)obj + 0x80, 0)) {
             row = 1;
         } else {
             row = 0;
         }
         break;
     case 0x329:
-        if (!func_08864408(36.0f, obj + 0x80, 0)) {
+        if (!func_08864408(36.0f, (char *)obj + 0x80, 0)) {
             row = 1;
-        } else if (!func_08864408(40.0f, obj + 0x80, 0)) {
+        } else if (!func_08864408(40.0f, (char *)obj + 0x80, 0)) {
             row = 2;
-        } else if (!func_08864408(42.0f, obj + 0x80, 0)) {
+        } else if (!func_08864408(42.0f, (char *)obj + 0x80, 0)) {
             row = 1;
         } else {
             row = 0;
         }
         break;
     case 0x32A:
-        if (!func_08864408(20.0f, obj + 0x80, 0)) {
+        if (!func_08864408(20.0f, (char *)obj + 0x80, 0)) {
             row = 1;
-        } else if (func_08864408(22.0f, obj + 0x80, 0)) {
+        } else if (func_08864408(22.0f, (char *)obj + 0x80, 0)) {
             row = 2;
-        } else if (func_08864408(24.0f, obj + 0x80, 0)) {
+        } else if (func_08864408(24.0f, (char *)obj + 0x80, 0)) {
             row = 1;
         } else {
             row = 0;
@@ -185,7 +187,7 @@ void func_09C94218_game_sub(char *unused, f32 *out, char *obj) {
         break;
     }
     pm = &m;
-    mtx_copy(pm, (Mtx *)(*(char **)(obj + 0x190) + 0x2A70));
+    mtx_copy(pm, (Mtx *)(*(char **)((char *)obj + 0x190) + 0x2A70));
     tmp.x = -9.2f;
     tmp.y = -1.7f;
     tmp.z = 12.0f;
@@ -198,7 +200,9 @@ void func_09C94218_game_sub(char *unused, f32 *out, char *obj) {
     po = &ofs;
     vec_copy(&D_09CF2460_game_sub[row], po);
     vec_xform(pr, po, po);
-    out[0] = ofs.x + (m.r[3].x + tmp.x);
-    out[1] = ofs.y + (m.r[3].y + tmp.y);
-    out[2] = ofs.z + (m.r[3].z + tmp.z);
+    out->x = ofs.x + (m.r[3].x + tmp.x);
+    out->y = ofs.y + (m.r[3].y + tmp.y);
+    out->z = ofs.z + (m.r[3].z + tmp.z);
+}
+
 }

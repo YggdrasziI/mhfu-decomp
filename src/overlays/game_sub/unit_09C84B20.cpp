@@ -1,7 +1,7 @@
 /* unit_09C84B20: 0x09C84B20-0x09C84BD8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C84B20_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C84B20_game_sub (game_sub.ovl, ULES01213) */
@@ -17,19 +17,19 @@ extern s16 D_09CED888_game_sub[];
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, void *, s32);
 
-void func_09C84B20_game_sub(char *p) {
+void Unk089BDE18::func_09C84B20_game_sub() {
     char *e;
     s16 n;
     s16 i;
     u8 k;
     s16 t;
 
-    k = *(u8 *)(p + 0x24);
+    k = this->unk24;
     t = D_09CED888_game_sub[k];
-    e = p + 0x60;
+    e = (char *)this + 0x60;
     switch (k) {
     case 3: {
-        u8 c = *(u8 *)(p + 0x29);
+        u8 c = this->unk29;
         if (c == 0) {
             t = 1;
         } else {
@@ -44,7 +44,7 @@ void func_09C84B20_game_sub(char *p) {
             func_09C33870_game_sub(D_09D19760_game_sub, *(void **)e, 1);
         }
     }
-    ((Unk09D19760_19030_0 *)p)->func_09C56F68_game_sub();
+    ((Unk09D19760_19030_0 *)this)->func_09C56F68_game_sub();
 }
 
 }
