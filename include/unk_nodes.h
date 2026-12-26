@@ -148,7 +148,8 @@ typedef struct Unk09C18FD0_502C {
     /* 0xC8 */ Unk09C18FD0_502C_C8 **unkC8;
     char padCC[0x4];
     /* 0xD0 */ unsigned short unkD0;
-    char padD2[0x6];
+    char padD2[0x2];
+    /* 0xD4 */ float unkD4;
     /* 0xD8 */ unsigned char unkD8;
     /* 0xD9 */ unsigned char unkD9;
     char padDA[0x6];

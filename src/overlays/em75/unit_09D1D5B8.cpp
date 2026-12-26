@@ -1,4 +1,4 @@
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 /* unit_09D1D5B8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1D5B8_em75.
@@ -10,25 +10,9 @@
  * Names are hypotheses read from the code.
  */
 typedef int s32;
-typedef short s16;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-struct Obj : Unk09D19760_19030_0 {
-    u8 b60;
-    u8 b61;
-    u8 b62;
-    char pad63[0x4D];
-    Vec ang;        /* 0xB0 */
-    char *wC0;
-    char *wC4;
-    char *wC8;
-    char *wCC;
-};
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -46,7 +30,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BF24C *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
 
     if (pm) {
@@ -54,21 +38,17 @@ static inline void set_pm(Obj *o) {
     }
 }
 
-extern "C" {
-
 extern Unk09D19760 *D_09D19760;
 
-void func_09D1D5B8_em75(Obj *o) {
-    vec_set(&o->ang, 0.0f, ANG(*(s32 *)(((char *)o->unkC) + 0x1F4)), 0.0f, 0.0f);
-    o->b60 = 0;
-    o->b61 = 0;
-    o->b62 = 0;
-    o->wC0 = (char *)o->unk2C;
-    o->wC4 = (char *)&D_09D19760->unk19040[0];
-    o->wC8 = (char *)o->unk30;
-    o->wCC = (char *)&D_09D19760->unk19460[0];
-    o->vfunc_20();
-    set_pm(o);
-}
-
+void Unk089BF24C::func_09D1D5B8_em75() {
+    vec_set(&this->unkB0, 0.0f, ANG(*(s32 *)(((char *)this->unkC) + 0x1F4)), 0.0f, 0.0f);
+    this->unk60[0] = 0;
+    this->unk60[1] = 0;
+    this->unk60[2] = 0;
+    this->unkC0[0] = this->unk2C;
+    this->unkC0[1] = &D_09D19760->unk19040[0];
+    this->unkC8[0] = this->unk30;
+    this->unkC8[1] = &D_09D19760->unk19460[0];
+    this->vfunc_20();
+    set_pm(this);
 }

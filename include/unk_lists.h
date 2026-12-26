@@ -122,6 +122,7 @@ struct Unk089BB3B4 : public Unk09D19760_19030_0 {
     char pad68[0x8];
     /* table +0x10 */ void func_09AAD498_game_task();
     /* table +0x14 */ void func_09AAD4A0_game_task();
+    /* table +0x1C */ void func_09AAD4A8_game_task();
     /* table +0x20 */ void func_09AAD598_game_task();
 };
 
@@ -144,6 +145,7 @@ struct Unk089BB404 : public Unk09D19760_19030_0 {
     /* 0x60 */ Vec unk60;
     /* table +0x10 */ void func_09AAEC50_game_task();
     /* table +0x14 */ void func_09AAEC58_game_task();
+    /* table +0x1C */ void func_09AAEC60_game_task();
     /* table +0x20 */ void func_09AAEDB8_game_task();
 };
 
@@ -173,6 +175,7 @@ struct Unk089BB47C : public Unk09D19760_19030_0 {
     /* func_09AB0B68_game_task */ virtual ~Unk089BB47C();
     /* table +0x14 */ void func_09AB1008_game_task();
     /* table +0x1C */ void func_09AB1078_game_task();
+    /* table +0x20 */ void func_09AB1220_game_task();
 };
 
 /* table D_089BD290 */
@@ -316,6 +319,7 @@ struct Unk089BD428 : public Unk09C18FD0_502C {
     char pad124[0xC];
     /* 0x130 */ Unk089BD428_130 unk130[6]; /* as many as the size of the class holds: the number is not proven */
     /* table +0x10 */ void func_09B73808_game_task(Unk09C18FD0_50A0 *);
+    /* table +0x20 */ void func_09B77D18_game_task();
     /* table +0x24 */ void func_09B79378_game_task();
     /* table +0x30 */ void func_09B7EA18_game_task();
     /* table +0x34 */ void func_09B7EA28_game_task();
@@ -686,6 +690,7 @@ struct Unk089BDAB0 : public Unk09C18FD0_502C {
     char pad12C[0x4];
     /* table +0x10 */ void func_09B9F188_game_task(char *);
     /* table +0x14 */ void func_09B9F4C0_game_task(int);
+    /* table +0x20 */ void func_09B9EB50_game_task();
     /* table +0x24 */ void func_09B9EDB0_game_task();
     /* table +0x28 */ void func_09B9F0C8_game_task();
     /* table +0x2C */ void func_09B9F138_game_task();
@@ -1322,6 +1327,11 @@ struct Unk089BE048 : public Unk09D19760_19030_0 {
 };
 
 /* table D_089BE070 */
+struct Unk089BE070_10C {
+    /* 0x0 */ unsigned int unk0; /* time */
+    /* 0x4 */ int unk4;
+};
+
 struct Unk089BE070 : public Unk09D19760_19030_0 {
     /* func_09CB0390_game_sub */ virtual ~Unk089BE070();
     /* 0x60 */ unsigned short unk60;
@@ -1345,24 +1355,44 @@ struct Unk089BE070 : public Unk09D19760_19030_0 {
     /* 0x100 */ char *unk100;
     /* 0x104 */ char *unk104;
     /* 0x108 */ char *unk108;
-    char pad10C[0x4];
+    /* 0x10C */ Unk089BE070_10C *unk10C;
     /* table +0x10 */ void func_09CAF468_game_sub();
     /* table +0x14 */ int func_09CAFDB0_game_sub();
     /* table +0x18 */ void func_09CAFE60_game_sub();
     /* table +0x1C */ void func_09CAFEA0_game_sub();
+    /* table +0x20 */ void func_09CAFFA0_game_sub();
 };
 
 /* table D_089BE098 */
+struct Unk089BE098_6C_0 {
+    /* 0x0 */ signed char unk0;
+    /* 0x1 */ signed char unk1;
+    char pad2[0x2];
+    /* 0x4 */ Unk09D19760_19BC0 *unk4;
+    /* 0x8 */ short unk8;
+    /* 0xA */ short unkA;
+    /* 0xC */ short unkC;
+    /* 0xE */ short unkE;
+    /* 0x10 */ float unk10;
+};
+
+struct Unk089BE098_6C {
+    /* 0x0 */ Unk089BE098_6C_0 unk0[10];
+    /* 0xC8 */ char *unkC8; /* a matrix, given by func_08865F68 */
+};
+
 struct Unk089BE098 : public Unk09D19760_19030_0 {
     /* func_09CB13D8_game_sub */ virtual ~Unk089BE098();
     /* 0x60 */ unsigned char unk60;
     char pad61[0x3];
     /* 0x64 */ float unk64;
     /* 0x68 */ char *unk68;
-    char pad6C[0xC8];
-    /* 0x134 */ char *unk134;
+    /* 0x6C */ Unk089BE098_6C unk6C; /* func_09CB0D70 keeps its address */
     char pad138[0x8];
+    /* table +0x10 */ void func_09CB05B0_game_sub(Unk09D19760_19BC0 *);
     /* table +0x14 */ void func_09CB0920_game_sub();
+    /* table +0x1C */ void func_09CB0A00_game_sub();
+    /* table +0x20 */ void func_09CB0D70_game_sub();
 };
 
 /* table D_089BE0C0 */
@@ -1712,10 +1742,40 @@ struct Unk089BEB68 : public Unk09D19760_19030_0 {
 };
 
 /* table D_089BEB90 */
+struct Unk089BEB90_E0_20 {
+    /* 0x0 */ Vec unk0;
+    /* 0x10 */ Vec unk10;
+    /* 0x20 */ Vec unk20;
+    /* 0x30 */ Unk09C18FD0_50A0 *unk30;
+    char pad34[0x4];
+    /* 0x38 */ short unk38;
+    /* 0x3A */ short unk3A;
+    /* 0x3C */ short unk3C;
+    /* 0x3E */ short unk3E;
+    char pad40[0x2];
+    /* 0x42 */ signed char unk42;
+    /* 0x43 */ unsigned char unk43;
+    /* 0x44 */ unsigned char unk44;
+    /* 0x45 */ unsigned char unk45;
+    char pad46[0xA];
+};
+
+struct Unk089BEB90_E0 {
+    /* 0x0 */ Vec unk0;
+    /* 0x10 */ float unk10;
+    /* 0x14 */ unsigned short unk14;
+    /* 0x16 */ short unk16;
+    /* 0x18 */ unsigned char unk18;
+    char pad19[0x7];
+    /* 0x20 */ Unk089BEB90_E0_20 unk20[6];
+};
+
 struct Unk089BEB90 : public Unk09C18FD0_502C {
     /* func_09D1A200_em54 */ virtual ~Unk089BEB90();
-    /* 0xE0 */ char padE0[0x200];
+    /* 0xE0 */ Unk089BEB90_E0 unkE0;
+    /* table +0x14 */ void func_09D1CD20_em54(int);
     /* table +0x20 */ void func_09D1A640_em54();
+    /* table +0x28 */ void func_09D1C2E0_em54();
     /* table +0x38 */ void func_09D1C3E0_em54(int);
 };
 
@@ -1910,10 +1970,11 @@ struct Unk089BF24C : public Unk09D19760_19030_0 {
     /* 0x70 */ Vec unk70[3];
     /* 0xA0 */ Vec unkA0;
     /* 0xB0 */ Vec unkB0;
-    /* 0xC0 */ int unkC0[2];
-    /* 0xC8 */ int unkC8[2];
+    /* 0xC0 */ UnkObj_A_50 *unkC0[2];
+    /* 0xC8 */ UnkObj_A_70 *unkC8[2];
     /* table +0x10 */ void func_09D1D5A8_em75();
     /* table +0x14 */ void func_09D1D5B0_em75();
+    /* table +0x1C */ void func_09D1D5B8_em75();
     /* table +0x20 */ void func_09D1D6F0_em75();
 };
 

@@ -15,64 +15,24 @@
  * the code.
  */
 
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 #pragma optimize_for_size off
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
 typedef unsigned short u16;
-typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Ent {
-    char pad0[4];
-    u32 flags;          /* 0x04 */
-    char pad8[8];
-    Vec pos;            /* 0x10 */
-} Ent;
-
-typedef struct Rec {
-    s8 timer;           /* 0x00 */
-    s8 limit;           /* 0x01 */
-    char pad2[2];
-    Ent *e;             /* 0x04 */
-    char pad8[2];
-    s16 hA;             /* 0x0A */
-    s16 hC;             /* 0x0C */
-    s16 hE;             /* 0x0E */
-    f32 f10;            /* 0x10 */
-} Rec;
-
-typedef struct Src {
-    char pad0[0x30];
-    f32 x, y, z;        /* 0x30 */
-} Src;
-
-typedef struct Sub {
-    Rec r[10];          /* 0x00 */
-    Src *src;           /* 0xC8 */
-} Sub;
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    u8 b60;             /* 0x60 */
-    char pad61[0x3];
-    f32 f64;            /* 0x64 */
-    char *alt;          /* 0x68 */
-    Sub sub;            /* 0x6C */
-} Obj;
 
 extern "C" {
 
 extern Vec D_09CF6AA0_game_sub[4];
 
 extern u8 func_08864408(char *, s32, f32);
-extern s32 func_09CB1390_game_sub(Obj *);
-extern void func_09CB1218_game_sub(Obj *, Rec *, u8);
+extern s32 func_09CB1390_game_sub(Unk089BE098 *);
+extern void func_09CB1218_game_sub(Unk089BE098 *, Unk089BE098_6C_0 *, u8);
 
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;
@@ -103,101 +63,101 @@ static inline void vec_add(Vec *a, Vec *b, Vec *dst) {
     }
 }
 
-void func_09CB0D70_game_sub(Obj *o) {
-    Sub *sub;
-    Rec *rec;
+void Unk089BE098::func_09CB0D70_game_sub() {
+    Unk089BE098_6C *sub;
+    Unk089BE098_6C_0 *rec;
     char *tgt;
     u8 i;
 
-    sub = &o->sub;
-    o->unk48 |= 0x10;
-    rec = sub->r;
-    switch (o->unk24) {
+    sub = &this->unk6C;
+    this->unk48 |= 0x10;
+    rec = sub->unk0;
+    switch (this->unk24) {
     case 0: case 2:
-        tgt = ((char *)o->unkC);
+        tgt = ((char *)this->unkC);
         break;
     case 1:
-        tgt = ((char *)o->unkC);
+        tgt = ((char *)this->unkC);
         if (*(u8 *)(tgt + 0x1E9) == 0) {
-            tgt = o->alt;
+            tgt = this->unk68;
         }
         break;
     }
 
     if (*(u16 *)(tgt + 0x324) != 0x424 || (u8)func_08864408(tgt + 0x80, 0, 40.0f) != 0) {
         if (*(u16 *)(tgt + 0x324) != 0x423) {
-            o->unk29 = 1;
+            this->unk29 = 1;
         }
     }
 
-    if (o->unk38 >= 30) {
-        if (o->unk29 == 1 && (u8)func_09CB1390_game_sub(o) == 1) {
-            o->unk48 &= ~0x10;
+    if (this->unk38 >= 30) {
+        if (this->unk29 == 1 && (u8)func_09CB1390_game_sub(this) == 1) {
+            this->unk48 &= ~0x10;
             {
                 PMF pm = &Unk09D19760_19030_0::vfunc_24;
                 if (pm) {
-                    o->unk4C = pm;
+                    this->unk4C = pm;
                 }
             }
             return;
         }
-        if (o->b60 == 0) {
-            o->b60 = 1;
-            o->unk41 = 6;
+        if (this->unk60 == 0) {
+            this->unk60 = 1;
+            this->unk41 = 6;
         }
     } else {
-        o->unk38++;
+        this->unk38++;
     }
 
-    for (i = 0; i < o->unk41; i++, rec++) {
-        if (rec->e == 0) {
+    for (i = 0; i < this->unk41; i++, rec++) {
+        if (rec->unk4 == 0) {
             continue;
         }
-        rec->e->flags |= 4;
-        if (rec->timer++ < 0) {
+        rec->unk4->unk4 |= 4;
+        if (rec->unk0++ < 0) {
             continue;
         }
-        if (rec->timer >= 30) {
-            if (o->unk29 == 1) {
+        if (rec->unk0 >= 30) {
+            if (this->unk29 == 1) {
                 continue;
             }
-            func_09CB1218_game_sub(o, rec, i);
+            func_09CB1218_game_sub(this, rec, i);
             {
-                Src *s = sub->src;
-                Ent *e = rec->e;
-                e->pos.x = s->x;
-                e->pos.y = s->y;
-                e->pos.z = s->z;
+                f32 *s = (f32 *)sub->unkC8;
+                Unk09D19760_19BC0 *e = rec->unk4;
+                e->unk10.x = s[12];
+                e->unk10.y = s[13];
+                e->unk10.z = s[14];
             }
-            if (o->unk24 == 2) {
-                rec->e->pos.y = *(f32 *)(((char *)o->unkC) + 0x2CC);
+            if (this->unk24 == 2) {
+                rec->unk4->unk10.y = *(f32 *)(((char *)this->unkC) + 0x2CC);
             }
-            rec->timer = -5;
+            rec->unk0 = -5;
             continue;
         }
         switch (i) {
         case 0: case 1: case 2: case 3: case 4: case 5:
-            rec->hA += rec->hE;
-            rec->e->pos.y += rec->f10;
+            rec->unkA += rec->unkE;
+            rec->unk4->unk10.y += rec->unk10;
             break;
         case 6: case 7: case 8: case 9: {
             Vec v;
-            rec->hC += rec->hE;
+            rec->unkC += rec->unkE;
             v = D_09CF6AA0_game_sub[i - 6];
-            v.x = v.x * rec->f10;
-            v.z = v.z * rec->f10;
-            if (rec->timer >= rec->limit) {
+            v.x = v.x * rec->unk10;
+            v.z = v.z * rec->unk10;
+            if (rec->unk0 >= rec->unk1) {
                 v.y = 7.5f;
             } else {
                 v.y = 0.0f;
             }
-            rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unk3A / 65536.0f / 360.0f));
-            rec->f10 -= 1.5f * o->f64;
-            vec_add(&rec->e->pos, &v, &rec->e->pos);
+            rot_yp(&v, 6.2831855f * (360.0f * (f32)this->unk3A / 65536.0f / 360.0f));
+            rec->unk10 -= 1.5f * this->unk64;
+            vec_add(&rec->unk4->unk10, &v, &rec->unk4->unk10);
             break;
         }
         }
-        rec->e->flags &= ~4;
+        rec->unk4->unk4 &= ~4;
     }
 }
 

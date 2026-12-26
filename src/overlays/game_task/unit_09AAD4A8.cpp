@@ -7,46 +7,35 @@
  * C is a placeholder class (vptr at +0); v0..v6 are placeholder names and
  * are never referenced as symbols. Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_lists.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 
 typedef int s32;
-typedef short s16;
 typedef signed char s8;
-typedef unsigned char u8;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern s8 D_089AA1C8[];
 unsigned short func_088900C4(Unk08A631A0 *, s32);
 s32 func_08866284(UnkObj_A *);
-s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, char *, s32);
+s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
-void func_09AAD4A8_game_task(C *arg0) {
-    char *p = (char *)arg0;
-    char *o;
+void Unk089BB3B4::func_09AAD4A8_game_task() {
+    UnkObj_A *o;
 
-    *(s16 *)(p + 0x60) = func_088900C4(D_08A631A0, 1);
-    *(s16 *)(p + 0x62) = func_088900C4(D_08A631A0, 1);
-    *(s16 *)(p + 0x3A) = 0;
-    arg0->v6();
-    o = *(char **)(p + 0xC);
-    func_09ACB3E0_game_task((UnkObj_A *)o, 0x36, D_089AA1C8[*(u8 *)(o + 0x1E8)],
-                            func_08866284((UnkObj_A *)o), 0, p + 0x10, 1);
-    PMF pm = &C::v6;
+    this->unk60 = func_088900C4(D_08A631A0, 1);
+    this->unk62 = func_088900C4(D_08A631A0, 1);
+    this->unk3A = 0;
+    this->vfunc_20();
+    o = this->unkC;
+    func_09ACB3E0_game_task(o, 0x36, D_089AA1C8[o->unk1E8],
+                            func_08866284(o), 0, &this->unk10, 1);
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        *(PMF *)(p + 0x4C) = pm;
+        this->unk4C = pm;
     }
 }
 }

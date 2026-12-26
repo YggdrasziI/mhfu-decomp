@@ -9,34 +9,16 @@
  * xori, andi 0xFF, bnez); one static inline helper per PMF store; `return;`
  * after the first store (unfilled `b` slot).
  */
+#include "unk_lists.h"
 
-typedef int s32;
-typedef unsigned int u32;
-typedef unsigned char u8;
 typedef float f32;
 
 #include "unk_records.h"
+#include "unk_objects.h"
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} Vec;
-
-extern "C" {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-void func_09AAEC60_game_task(C *arg0);
-}
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -52,35 +34,33 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm7(char *o) {
-    PMF pm = &C::v7;
+static inline void set_pm7(Unk089BB404 *o) {
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        *(PMF *)(o + 0x4C) = pm;
+        o->unk4C = pm;
     }
 }
 
-static inline void set_pm6(char *o) {
-    PMF pm = &C::v6;
+static inline void set_pm6(Unk089BB404 *o) {
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        *(PMF *)(o + 0x4C) = pm;
+        o->unk4C = pm;
     }
 }
 
-void func_09AAEC60_game_task(C *arg0) {
-    char *o = (char *)arg0;
-
-    if ((bool)!(bool)(*(s32 *)(o + 0x48) & 2) == false) {
-        set_pm7(o);
+void Unk089BB404::func_09AAEC60_game_task() {
+    if ((bool)!(bool)(this->unk48 & 2) == false) {
+        set_pm7(this);
         return;
     } else {
-        char *p;
+        UnkObj_A *p;
         f32 s;
 
-        *(short *)(o + 0x38) = 0;
-        p = *(char **)(o + 0xC);
-        s = *(f32 *)(p + 0x220) / D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk40[0];
-        vec_set((Vec *)(o + 0x60), s, s, s, 0.0f);
-        arg0->v6();
-        set_pm6(o);
+        this->unk38 = 0;
+        p = this->unkC;
+        s = p->unk220.x / D_09BB89B0_game_task[p->unk1E8].unk40[0];
+        vec_set(&this->unk60, s, s, s, 0.0f);
+        this->vfunc_20();
+        set_pm6(this);
     }
 }

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB0A00_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -24,32 +24,10 @@
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
-typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Ent {
-    u8 b0;
-    u8 b1;
-    char pad2[2];
-    Unk09D19760_19BC0 *obj;
-    s16 h8;
-    s16 hA;
-    u16 hC;
-    u16 hE;
-    f32 f10;
-} Ent;
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    u8 b60;
-    char pad61[0x3];
-    f32 f64;
-    char pad68[0x4];
-    Ent ent[10];
-    char *w134;
-} Obj;
 
 extern "C" {
 
@@ -61,8 +39,8 @@ extern char *func_08865F68(UnkObj_A *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
-extern void func_09CB1218_game_sub(Obj *o, Ent *e, u8 i);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BE098 *v);
+extern void func_09CB1218_game_sub(Unk089BE098 *o, Unk089BE098_6C_0 *e, u8 i);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -71,51 +49,51 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BE098 *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
         o->unk4C = pm;
     }
 }
 
-void func_09CB0A00_game_sub(Obj *o) {
+void Unk089BE098::func_09CB0A00_game_sub() {
     Vec v;
-    Ent *e;
+    Unk089BE098_6C_0 *e;
     s16 i;
 
-    o->unk38 = 0;
-    o->unk29 = 0;
-    *(s32 *)&o->unk44 = 0;
-    o->unk3A = o->unkC->unk1F4;
-    o->b60 = 0;
-    e = o->ent;
-    func_08865F24((UnkObj_A *)o->unkC, &v, 1);
-    o->w134 = func_08865F68((UnkObj_A *)o->unkC, 1);
-    switch (o->unk24) {
+    this->unk38 = 0;
+    this->unk29 = 0;
+    *(s32 *)&this->unk44 = 0;
+    this->unk3A = this->unkC->unk1F4;
+    this->unk60 = 0;
+    e = this->unk6C.unk0;
+    func_08865F24((UnkObj_A *)this->unkC, &v, 1);
+    this->unk6C.unkC8 = func_08865F68((UnkObj_A *)this->unkC, 1);
+    switch (this->unk24) {
     case 0:
-        o->f64 = 1.0f;
-        o->unk41 = 10;
+        this->unk64 = 1.0f;
+        this->unk41 = 10;
         break;
     case 1:
-        if (((u8 *)(o->unkC))[0x1E9] == 0) {
-            o->f64 = 0.25f;
+        if (((u8 *)(this->unkC))[0x1E9] == 0) {
+            this->unk64 = 0.25f;
         } else {
-            o->f64 = 1.0f;
+            this->unk64 = 1.0f;
         }
-        o->unk41 = 10;
+        this->unk41 = 10;
         break;
     case 2:
-        o->f64 = 1.0f;
-        o->unk41 = 6;
+        this->unk64 = 1.0f;
+        this->unk41 = 6;
         break;
     }
     for (i = 0; i < 10; i++, e++) {
-        e->obj = 0;
-        if (i >= o->unk41) {
+        e->unk4 = 0;
+        if (i >= this->unk41) {
             break;
         }
-        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, 0);
-        if (e->obj != 0) {
+        e->unk4 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, 0);
+        if (e->unk4 != 0) {
             switch (i) {
             case 0:
             case 1:
@@ -123,27 +101,27 @@ void func_09CB0A00_game_sub(Obj *o) {
             case 3:
             case 4:
             case 5:
-                func_09CB1218_game_sub(o, e, i);
+                func_09CB1218_game_sub(this, e, i);
                 break;
             case 6:
             case 7:
             case 8:
             case 9:
-                e->b0 = 0;
-                e->b1 = (s32)(10.0f + 5.0f * (f32)(u32)func_088526F8(D_089CC438));
-                e->f10 = 45.0f * o->f64;
-                e->h8 = 0;
-                e->hA = 0;
-                e->hC = 0xFFFF & (s32)(0.5f + 65536.0f * (360.0f * func_088526B4(D_089CC438)) / 360.0f);
-                e->hE = 0xFFFF & (s32)(0.5f + 65536.0f * (30.0f * func_088526F8(D_089CC438) / 30.0f) / 360.0f);
+                e->unk0 = 0;
+                e->unk1 = (s32)(10.0f + 5.0f * (f32)(u32)func_088526F8(D_089CC438));
+                e->unk10 = 45.0f * this->unk64;
+                e->unk8 = 0;
+                e->unkA = 0;
+                e->unkC = 0xFFFF & (s32)(0.5f + 65536.0f * (360.0f * func_088526B4(D_089CC438)) / 360.0f);
+                e->unkE = 0xFFFF & (s32)(0.5f + 65536.0f * (30.0f * func_088526F8(D_089CC438) / 30.0f) / 360.0f);
                 break;
             }
-            func_09C56DF8_game_sub(e->obj, o);
-            e->obj->unk20 = i;
-            vec_copy(&v, &e->obj->unk10);
+            func_09C56DF8_game_sub(e->unk4, this);
+            e->unk4->unk20 = i;
+            vec_copy(&v, &e->unk4->unk10);
         }
     }
-    set_pm(o);
+    set_pm(this);
 }
 
 }

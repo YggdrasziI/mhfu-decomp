@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CAFFA0_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -38,33 +38,6 @@ struct Child {
     u32 flags;          /* 0x04 */
     char pad08[8];
     Vec pos;            /* 0x10 */
-};
-
-struct Key {
-    u32 t;              /* 0x00 */
-    s32 v;              /* 0x04 */
-};
-
-struct Obj : Unk09D19760_19030_0 {
-    u16 h60;            /* 0x60 */
-    char pad62[0xE];
-    Vec v70;            /* 0x70 */
-    Vec v80;            /* 0x80 */
-    u16 h90;            /* 0x90 */
-    s16 h92;            /* 0x92 */
-    u16 h94;            /* 0x94 */
-    s16 h96;            /* 0x96 */
-    char pad98[0x8];
-    Vec vA0;            /* 0xA0 */
-    Vec vB0;            /* 0xB0 */
-    Vec vC0;            /* 0xC0 */
-    Vec vD0;            /* 0xD0 */
-    Vec vE0;            /* 0xE0 */
-    char *kF0;          /* 0xF0 */
-    char *kF4;          /* 0xF4 */
-    char *kF8;          /* 0xF8 */
-    char padFC[0x10];
-    Key *keys;          /* 0x10C */
 };
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -150,7 +123,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void finish(Obj *o) {
+static inline void finish(Unk089BE070 *o) {
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
@@ -160,11 +133,11 @@ static inline void finish(Obj *o) {
     o->unk48 &= ~0x10;
 }
 
-static inline u8 flag8(Obj *o) {
+static inline u8 flag8(Unk089BE070 *o) {
     return (o->unk48 & 8) != 0;
 }
 
-static inline bool flag2(Obj *o) {
+static inline bool flag2(Unk089BE070 *o) {
     return (o->unk48 & 2) != 0;
 }
 
@@ -174,69 +147,69 @@ extern Unk089CC438 *D_089CC438;
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
-void func_09CAFFA0_game_sub(Obj *o) {
+void Unk089BE070::func_09CAFFA0_game_sub() {
     Vec v;
-    Key *p;
+    Unk089BE070_10C *p;
     UnkObj_A_80_110 *b;
     u16 f;
 
-    if (++o->unk38 > o->h94 || flag8(o) == 1 || (u8)!flag2(o) == 0) {
-        finish(o);
+    if (++this->unk38 > this->unk94 || flag8(this) == 1 || (u8)!flag2(this) == 0) {
+        finish(this);
         return;
     }
-    f = o->h60;
+    f = this->unk60;
     if (f & 2) {
         if (f & 0x200) {
-            vec_add(&o->v70, &o->vE0, &o->v70);
+            vec_add(&this->unk70, &this->unkE0, &this->unk70);
         } else {
-            func_08852114(D_089CC438, o->kF4, &o->v70, (f32)o->unk38);
+            func_08852114(D_089CC438, this->unkF4, &this->unk70, (f32)this->unk38);
         }
     }
-    if (o->h60 & 4) {
-        func_08852114(D_089CC438, o->kF8, &o->v80, (f32)o->unk38);
-        vec_mul(&o->v80, &o->vC0, &o->v80);
+    if (this->unk60 & 4) {
+        func_08852114(D_089CC438, this->unkF8, &this->unk80, (f32)this->unk38);
+        vec_mul(&this->unk80, &this->unkC0, &this->unk80);
     }
-    if (o->h60 & 0x1000) {
-        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &o->vA0, o->h96);
+    if (this->unk60 & 0x1000) {
+        func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &this->unkA0, this->unk96);
         vec_zero(&v);
     }
-    f = o->h60;
+    f = this->unk60;
     if ((f & 1) || (f & 0x1000)) {
         if (f & 0x100) {
-            vec_scale(&o->vD0, &v, (f32)o->unk38);
+            vec_scale(&this->unkD0, &v, (f32)this->unk38);
         } else if (f & 1) {
-            func_08852114(D_089CC438, o->kF0, &v, (f32)o->unk38);
+            func_08852114(D_089CC438, this->unkF0, &v, (f32)this->unk38);
         }
-        if (o->h60 & 0x1000) {
-            vec_add(&v, &o->vD0, &v);
-            b = ((UnkObj_A_80_110 *)((UnkObj_A *)o->unkC)->unk80.unk110[0]);
-            vec_xform((Mtx *)b[o->h96].unkD0, &v, &v);
+        if (this->unk60 & 0x1000) {
+            vec_add(&v, &this->unkD0, &v);
+            b = ((UnkObj_A_80_110 *)((UnkObj_A *)this->unkC)->unk80.unk110[0]);
+            vec_xform((Mtx *)b[this->unk96].unkD0, &v, &v);
         }
-        if (o->h90 & 0x40) {
-            if (o->h60 & 4) {
-                vec_mul(&v, &o->vC0, &v);
+        if (this->unk90 & 0x40) {
+            if (this->unk60 & 4) {
+                vec_mul(&v, &this->unkC0, &v);
             } else {
-                vec_mul(&v, &o->v80, &v);
+                vec_mul(&v, &this->unk80, &v);
             }
         }
-        if (o->h60 & 2) {
-            vec_rot_y(&v, o->vB0.y);
+        if (this->unk60 & 2) {
+            vec_rot_y(&v, this->unkB0.y);
         } else {
-            vec_rot_y(&v, o->v70.y);
+            vec_rot_y(&v, this->unk70.y);
         }
-        vec_add_d(&o->vA0, &v, &o->unk10);
+        vec_add_d(&this->unkA0, &v, &this->unk10);
     }
-    if (o->h60 & 0x80) {
-        p = o->keys;
-        o->h92 = p->v;
-        for (; p->t != -1; p++) {
-            if ((u32)o->unk38 < p->t) {
+    if (this->unk60 & 0x80) {
+        p = this->unk10C;
+        this->unk92 = p->unk4;
+        for (; p->unk0 != -1; p++) {
+            if ((u32)this->unk38 < p->unk0) {
                 break;
             }
-            o->h92 = p->v;
+            this->unk92 = p->unk4;
         }
     }
-    vec_copy(&o->unk10, &((Child *)o->unk44)->pos);
+    vec_copy(&this->unk10, &((Child *)this->unk44)->pos);
 }
 
 }
