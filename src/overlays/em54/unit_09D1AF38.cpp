@@ -52,7 +52,6 @@ extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern f32 func_088526F8(Unk089CC438 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09D1A4A0_em54(Unk089BEB90 *, Unk09C18FD0_502C *, s32, s32);
-extern void func_09D1C050_em54(Unk089BEB90 *, Unk089BEB90_E0_20 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -423,7 +422,7 @@ void Unk089BEB90::func_09D1AF38_em54() {
                 }
             }
             if (p->unk3E >= 0) {
-                func_09D1C050_em54(this, p);
+                this->func_09D1C050_em54(p);
             }
             p->unk3E++;
             switch (p->unk42) {

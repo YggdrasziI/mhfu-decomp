@@ -3,7 +3,9 @@
  */
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_lists.h"
 
+extern "C" {
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -11,38 +13,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Node {
-    char pad0[4];
-    s32 flags;      /* 0x04 */
-    char pad8[8];
-    s16 h10;        /* 0x10 */
-    char pad12[0xE];
-    Vec pos;        /* 0x20 */
-} Node;
-
-typedef struct Part {
-    Vec pos;        /* 0x00 */
-    Vec scale;      /* 0x10 */
-    char pad20[0x10];
-    Node *node;     /* 0x30 */
-    char pad34[0xA];
-    s16 frame;      /* 0x3E */
-    char pad40[2];
-    s8 kind;        /* 0x42 */
-    char pad43;
-    u8 alpha;       /* 0x44 */
-} Part;
-
-typedef struct Sub {
-    char pad0[0x18];
-    u8 b18;
-} Sub;
-
-typedef struct Obj {
-    Unk09C18FD0_502C base;
-    Sub sub;        /* 0xE0 */
-} Obj;
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_09D34F88_em54[];
@@ -60,13 +30,13 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09D1C050_em54(Obj *o, Part *p) {
+void Unk089BEB90::func_09D1C050_em54(Unk089BEB90_E0_20 *p) {
     f32 a;
     u16 idx;
     char *k;
-    Sub *sub = &o->sub;
+    Unk089BEB90_E0 *sub = &this->unkE0;
 
-    switch (p->kind) {
+    switch (p->unk42) {
     case 1:
         idx = 0;
         break;
@@ -78,12 +48,12 @@ void func_09D1C050_em54(Obj *o, Part *p) {
         break;
     }
     k = D_09D34FE8_em54[idx];
-    func_08852618(D_089CC438, p->frame, k, &a);
-    p->alpha = (u32)(255.0f * a);
-    switch (p->kind) {
+    func_08852618(D_089CC438, p->unk3E, k, &a);
+    p->unk44 = (u32)(255.0f * a);
+    switch (p->unk42) {
     case 1:
-        if (p->node != 0) {
-            idx = p->node->h10 + 1;
+        if (p->unk30 != 0) {
+            idx = (s16)p->unk30->unk10 + 1;
         } else {
             return;
         }
@@ -96,27 +66,29 @@ void func_09D1C050_em54(Obj *o, Part *p) {
         break;
     }
     k = D_09D34F88_em54[idx];
-    switch (p->kind) {
+    switch (p->unk42) {
     case 1:
-        func_08852200(D_089CC438, p->frame, k, &p->scale);
+        func_08852200(D_089CC438, p->unk3E, k, &p->unk10);
         break;
     case 0:
     case 2:
-        func_08852114(D_089CC438, p->frame, k, &p->scale);
+        func_08852114(D_089CC438, p->unk3E, k, &p->unk10);
         break;
     }
-    p->scale.x *= D_09D350B0_em54[sub->b18];
-    p->scale.y *= D_09D350B0_em54[sub->b18];
-    p->scale.z *= D_09D350B0_em54[sub->b18];
-    switch (o->base.unkD) {
+    p->unk10.x *= D_09D350B0_em54[sub->unk18];
+    p->unk10.y *= D_09D350B0_em54[sub->unk18];
+    p->unk10.z *= D_09D350B0_em54[sub->unk18];
+    switch (this->unkD) {
     case 0:
     case 2:
-        if (p->node != 0) {
-            vec_copy(&p->node->pos, &p->pos);
-            p->node->flags &= ~4;
+        if (p->unk30 != 0) {
+            vec_copy(&p->unk30->unk20, &p->unk0);
+            p->unk30->unk4 &= ~4;
         }
         break;
     case 1:
         break;
     }
+}
+
 }

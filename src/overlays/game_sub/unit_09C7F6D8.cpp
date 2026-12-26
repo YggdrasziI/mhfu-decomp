@@ -60,7 +60,6 @@ extern f32 func_088526B4(Unk089CC438 *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDE18 *v);
-extern s32 func_09C85818_game_sub(Unk089BDE18 *);
 extern void func_09C85760_game_sub(Unk089BDE18 *);
 
 static inline void vec_zero(Vec *dst) {
@@ -291,7 +290,7 @@ void Unk089BDE18::func_09C7F6D8_game_sub() {
         this->unk3A = func_088900C4(D_08A631A0, 1);
         break;
     case 7:
-        if ((u8)func_09C85818_game_sub(this) == 1) {
+        if ((u8)this->func_09C85818_game_sub() == 1) {
             func_09C85760_game_sub(this);
         } else {
             this->unk2A = 0xFF;

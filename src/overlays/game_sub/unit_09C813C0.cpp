@@ -164,7 +164,6 @@ extern char *D_09CED778_game_sub[];
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern s32 func_09C85818_game_sub(Unk089BDE18 *);
 extern void func_09C85760_game_sub(Unk089BDE18 *);
 extern void func_09C60E48_game_sub(s32 a, u8 b, u8 c, Vec *pos, f32 f);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
@@ -210,7 +209,7 @@ void Unk089BDE18::func_09C813C0_game_sub() {
         break;
     case 7:
         if (this->unk2A != 0xFF) {
-            if ((u8)func_09C85818_game_sub(this) == 1) {
+            if ((u8)this->func_09C85818_game_sub() == 1) {
                 func_09C85760_game_sub(this);
             } else {
                 this->unk2A = 0xFF;

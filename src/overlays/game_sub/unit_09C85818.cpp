@@ -22,8 +22,8 @@ static inline s32 is_clear(Unk089BDE18 *o) {
     return !is_flag2(o);
 }
 
-int func_09C85818_game_sub(Unk089BDE18 *self) {
-    if (!((u8)is_clear(self) && (self->unk1A0 == self->unkC->unk324 || self->unkC->unk324 == 0x45A))) {
+int Unk089BDE18::func_09C85818_game_sub() {
+    if (!((u8)is_clear(this) && (this->unk1A0 == this->unkC->unk324 || this->unkC->unk324 == 0x45A))) {
         return 0;
     }
     return 1;
