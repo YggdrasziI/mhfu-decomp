@@ -339,6 +339,7 @@ struct Unk089BD3A0 : public Unk09C18FD0_502C {
     float func_09B72650_game_task(unsigned short, unsigned short);
     void func_09B71FD0_game_task();
     void func_09B72898_game_task();
+    void func_09B72AB8_game_task(struct Unk09C18FD0_50A0 *);
     void func_09B72960_game_task();
     void func_09B72178_game_task(Unk09BFED48 *, float);
     void func_09B72DB8_game_task();

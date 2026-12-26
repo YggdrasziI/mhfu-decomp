@@ -6,9 +6,9 @@
 
 typedef int s32;
 
-void func_08889C90(Unk089CBBE4_B0 *arg0) {
-    *(s32 *)&arg0->unk88 = 0x3F490FDB;
-    *(s32 *)&arg0->unk80 = 0;
-    *(s32 *)((char *)arg0 + 0xFC) = 0x3F490FDB;
-    *(s32 *)&arg0->unk100 = 0x3F490FDB;
+void Unk089CBBE4_B0::func_08889C90() {
+    *(s32 *)&this->unk88 = 0x3F490FDB;
+    *(s32 *)&this->unk80 = 0;
+    *(s32 *)((char *)this + 0xFC) = 0x3F490FDB;
+    *(s32 *)&this->unk100 = 0x3F490FDB;
 }

@@ -6,6 +6,22 @@
 /* 0x1A0 bytes: one of the six states of the camera. The same offsets are read in the elements
  * 3, 4 and 5 (2026-12-24); from 0x94 on they may have another role in each element. */
 typedef struct Unk089CBBE4_B0 {
+#ifdef __cplusplus
+    void func_088868AC(unsigned char);
+    void func_08886B2C();
+    void func_08886B68();
+    void func_08886E50();
+    void func_088883B8();
+    void func_088883C0();
+    void func_08888B84();
+    void func_08888B98();
+    void func_08889C90();
+    void func_08889CAC();
+    void func_0888A164();
+    void func_0888A190();
+    void func_0888A1D0();
+    void func_0888A1FC();
+#endif
     /* 0x0 */ float unk0[4]; /* position and target */
     /* 0x10 */ float unk10[4];
     char pad20[0x20];
@@ -22,8 +38,10 @@ typedef struct Unk089CBBE4_B0 {
     char pad93[0x1];
     /* 0x94 */ short unk94;
     char pad96[0x2];
-    /* 0x98 */ signed char unk98;
-    char pad99[0x17];
+    /* 0x98 */ unsigned char unk98; /* step */
+    char pad99[0x3];
+    /* 0x9C */ unsigned char unk9C; /* step of the passage from the view before */
+    char pad9D[0x13];
     /* 0xB0 */ signed char unkB0;
     char padB1[0x2F];
     /* 0xE0 */ unsigned char unkE0;
@@ -50,9 +68,15 @@ typedef struct Unk089CBBE4_B0 {
     /* 0x13A */ unsigned char unk13A;
     /* 0x13B */ signed char unk13B;
     char pad13C[0x44];
-    /* 0x180 */ int unk180[3]; /* a pointer to member function, chosen by func_088868AC from unk18C */
+#ifdef __cplusplus
+    /* 0x180 */ void (Unk089CBBE4_B0::*unk180)(); /* its function, chosen by func_088868AC from unk18C, called by func_08886B2C */
+#else
+    /* 0x180 */ int unk180[3]; /* a pointer to member function in the C++ units */
+#endif
     /* 0x18C */ unsigned char unk18C; /* its index */
-    char pad18D[0x13];
+    char pad18D[0x3];
+    /* 0x190 */ float unk190; /* 1 / unk94, func_088883C0 */
+    char pad194[0xC];
 } Unk089CBBE4_B0;
 
 /* 0x20 bytes, set by func_08812F90 for the first one */

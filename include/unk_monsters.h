@@ -22,6 +22,10 @@ typedef struct Unk09C121B0_0 {
  * read from the code): 20 places, with the lists that their functions share. Constructor
  * func_09AB1328, destructor func_09AB4B18. Each list has 32 places, 0 when free, and a count. */
 typedef struct Unk09C121B0 {
+#ifdef __cplusplus
+    void func_09AB1328_game_task();
+    void func_09AB1398_game_task();
+#endif
     /* 0x0 */ Unk09C121B0_0 *unk0[32]; /* added by func_09AB34A0, removed by func_09AB3460 */
     /* 0x80 */ signed char unk80; /* number of elements of unk0 */
     char pad81[0x3];
@@ -36,7 +40,11 @@ typedef struct Unk09C121B0 {
     /* 0x210 */ float unk210[64][16]; /* matrices */
     /* 0x1210 */ signed char unk1210; /* counter, func_09AB36D0 */
     char pad1211[0x3];
+#ifdef __cplusplus
+    /* 0x1214 */ void (Unk09C121B0::*unk1214)(); /* set to func_09AB1398 */
+#else
     /* 0x1214 */ int unk1214[3]; /* pointer to member function */
+#endif
     /* 0x1220 */ Unk088CE05C *unk1220[20]; /* the characters, func_09AB14E8 */
     /* 0x1270 */ int unk1270; /* number of characters */
     char pad1274[0x4];

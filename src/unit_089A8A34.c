@@ -1,4 +1,4 @@
-/* unit_089A8A34: module boot (ULES01213), data 0x089A8A34-0x089AD220
+/* unit_089A8A34: module boot (ULES01213), data 0x089A8A34-0x089AD194
  * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
  * one global per label.
  */
@@ -9,7 +9,6 @@ typedef signed char s8;
 typedef signed int s32;
 typedef unsigned short u16;
 typedef float f32;
-typedef double f64;
 
 /* 35 row pointers indexed by kind: func_088849B4 (row = D_089AB710[kind]); then
  * a block of words read by no code under this label (the em overlays read
@@ -2188,83 +2187,6 @@ u16 D_089AD188[4] = {
     0x059C, 0x059D, 0x059E, 0x059F,
 };
 
-u32 D_089AD190[2] = {
-    0x05A105A0, 0x00000000,
-};
-
-u32 D_089AD198[1] = {
-    0xFFFFFFFF,
-};
-
-f32 D_089AD19C[1] = {
-    8.211137e-34f,
-};
-
-u32 D_089AD1A0[2] = {
-    0x00000000, 0xFFFFFFFF,
-};
-
-u32 D_089AD1A8[2] = {
-    0x088883C0, 0x00000000,
-};
-
-u32 D_089AD1B0[1] = {
-    0xFFFFFFFF,
-};
-
-f32 D_089AD1B4[1] = {
-    8.218021e-34f,
-};
-
-u32 D_089AD1B8[2] = {
-    0x00000000, 0xFFFFFFFF,
-};
-
-u32 D_089AD1C0[2] = {
-    0x08889CAC, 0x00000000,
-};
-
-u32 D_089AD1C8[1] = {
-    0xFFFFFFFF,
-};
-
-f32 D_089AD1CC[1] = {
-    8.223185e-34f,
-};
-
-u32 D_089AD1D0[2] = {
-    0x00000000, 0xFFFFFFFF,
-};
-
-f32 D_089AD1D8[1] = {
-    8.223285e-34f,
-};
-
-f32 D_089AD1DC[1] = {
-    0.9510565f,
-};
-
-f32 D_089AD1E0[2] = {
-    0.309017f, 0.0f,
-};
-
-f64 D_089AD1E8[1] = {
-    -0.004753530949528795,
-};
-
-f64 D_089AD1F0[1] = {
-    -8.572773336209912e-05,
-};
-
-f64 D_089AD1F8[1] = {
-    8.572776262304092e-05,
-};
-
-f32 D_089AD200[1] = {
-    -0.809017f,
-};
-
-f32 D_089AD204[7] = {
-    0.0f, 1.0f, 0.5f, 0.33333334f,
-    0.25f, 0.2f, 0.0f,
+u32 D_089AD190[1] = {
+    0x05A105A0,
 };

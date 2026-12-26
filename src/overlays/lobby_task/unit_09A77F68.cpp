@@ -17,8 +17,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
-typedef float f32;
-typedef struct { f32 v[3]; } F3;
+typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 
@@ -28,12 +27,9 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern f32 D_09B03C40_lobby_task[2];
-extern f32 D_09B03C48_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09CFBBF0 *D_09CFBBF0;
 
-extern s32 __ptmf_test(f32 *);
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern void func_08813DAC(Unk089CBBE4 *);
 extern s32 func_08813DD8(Unk089CBBE4 *);
@@ -134,8 +130,6 @@ void Unk09A0FDC4::func_09A77F68_lobby_task() {
         break;
     case 5:
         if (busy() == 0) {
-            F3 pm;
-
             D_09B22D70_lobby_task->unk8 = 0;
             *(s32 *)D_09B22D70_lobby_task = 0;
             if (D_09B0FFA8_lobby_task == 1) {
@@ -143,11 +137,9 @@ void Unk09A0FDC4::func_09A77F68_lobby_task() {
                 func_08882EA0(D_08A62D8C, 0, 0x19F7, 4, 0x7F);
             }
             this->unk1C = 0;
-            pm.v[0] = D_09B03C40_lobby_task[0];
-            pm.v[1] = D_09B03C40_lobby_task[1];
-            pm.v[2] = D_09B03C48_lobby_task;
-            if (__ptmf_test((f32 *)&pm) != 0) {
-                *(F3 *)&this->unk2C = pm;
+            PMF pm = &Unk09A0FDC4::func_09A6DDD0_lobby_task;
+            if (pm) {
+                this->unk2C = pm;
             }
         }
         break;

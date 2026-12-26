@@ -8,12 +8,12 @@ typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-void func_0888A164(Unk089CBBE4_B0 *arg0) {
-    *(s32 *)&arg0->unk88 = 0x3F75BE0B;
-    *(s32 *)&arg0->unk80 = 0;
-    *(s32 *)((char *)arg0 + 0xA4) = 0;
-    *(s32 *)&arg0->unkB0 = 0;
-    arg0->unkE4 = 0xF;
-    arg0->unkE0 = 0;
-    arg0->unk104 = 0;
+void Unk089CBBE4_B0::func_0888A164() {
+    *(s32 *)&this->unk88 = 0x3F75BE0B;
+    *(s32 *)&this->unk80 = 0;
+    *(s32 *)((char *)this + 0xA4) = 0;
+    *(s32 *)&this->unkB0 = 0;
+    this->unkE4 = 0xF;
+    this->unkE0 = 0;
+    this->unk104 = 0;
 }

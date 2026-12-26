@@ -61,6 +61,13 @@ typedef int Unk09CFBBC8_308[3]; /* a C++ pointer to member */
 /* Object of D_09CFBBC8: the screens where the records unk6974C of D_089CC438 are changed.
  * Destructor func_09C28B30. */
 typedef struct Unk09CFBBC8 {
+#ifdef __cplusplus
+    void func_09C1F628_game_sub();
+    void func_09C1F860_game_sub();
+    void func_09C1F8A0_game_sub();
+    void func_09C1F918_game_sub();
+    void func_09C1FBD0_game_sub();
+#endif
     /* 0x0 */ Unk089CC438_696FC unk0[3]; /* copies of unk69BEC of D_089CC438 */
     /* 0x150 */ unsigned char unk150;
     /* 0x151 */ unsigned char unk151; /* screen */

@@ -5,6 +5,7 @@
  */
 #include "unk_camera.h"
 #include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 #include "unk_mtx.h"
 
@@ -32,13 +33,7 @@ typedef struct Sub {
     Ent ent[1];
 } Sub;
 
-typedef struct Part {
-    char pad0[0x10];
-    s32 idx;
-    char pad14[0xC];
-    f32 x, y, z;
-} Part;
-
+extern "C" {
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -52,6 +47,7 @@ extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+}
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -88,10 +84,10 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-void func_09B72AB8_game_task(char *o, Part *part) {
+void Unk089BD3A0::func_09B72AB8_game_task(Unk09C18FD0_50A0 *part) {
     Mtx m;
     Vec scl;
-    Sub *sub = (Sub *)(o + 0xF0);
+    Sub *sub = (Sub *)&this->unkF0;
     f32 x, y, z;
     char *mdl;
     s32 idx;
@@ -102,9 +98,9 @@ void func_09B72AB8_game_task(char *o, Part *part) {
     f32 sx, sy, sz;
     f32 px, py, pz;
 
-    if ((s32)(*(u16 *)(o + 0x18) == cur_id(D_089CC438)) != 0) {
+    if ((s32)(this->unk18 == cur_id(D_089CC438)) != 0) {
         if (sub->b1 < 3) {
-            idx = part->idx;
+            idx = part->unk10;
             mdl = (char *)&D_09D19760->unk19040[0];
             pal = &D_09D19760->unk19460[0];
             side = *(s16 *)((char *)sub + idx * 12 + 0x42) & 1;
@@ -133,9 +129,9 @@ void func_09B72AB8_game_task(char *o, Part *part) {
                 m.m[0] = sx;
                 m.m[5] = sy;
                 m.m[10] = sz;
-                pz = part->z;
-                py = part->y;
-                px = part->x;
+                pz = part->unk20.z;
+                py = part->unk20.y;
+                px = part->unk20.x;
                 m.m[12] = px;
                 m.m[13] = py;
                 m.m[14] = pz;

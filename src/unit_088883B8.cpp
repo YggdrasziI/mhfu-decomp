@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_camera.h"
 
-void func_088883B8(void) {
+void Unk089CBBE4_B0::func_088883B8() {
 }

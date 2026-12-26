@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_ground.h"
+#include "unk_camera.h"
 #include "unk_game.h"
 #include "unk_mtx.h"
 
@@ -129,6 +130,7 @@ typedef struct {
     s32 x, y, z;
 } __attribute__((aligned(16))) Ang;
 
+extern "C" {
 extern G *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D1A060 *D_09D1A060;
@@ -154,6 +156,7 @@ extern void func_0888D36C(Obj *);
 extern float func_0888D1BC(Obj *);
 extern float func_0888E3DC(Obj *);
 extern void func_0888F6A0(Obj *);
+}
 
 #define VPFXS_ABS .word 0xDC000FE4
 #define VPFXS_TWO .word 0xDC00F0AA
@@ -390,7 +393,8 @@ static inline void mtx_rot_ang(Mtx *m, Ang *a) {
     mtx_rot_xyz(m, rad.x, rad.y, rad.z);
 }
 
-void func_08886E50(Obj *arg0) {
+void Unk089CBBE4_B0::func_08886E50() {
+    Obj *arg0 = (Obj *)this;
     Ang ang;
     Vec tmp;
     Vec res;

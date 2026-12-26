@@ -34,7 +34,6 @@ extern s32 func_09A8B998(UnkObj_A *);
 extern void *func_08865F68(UnkObj_A *arg0, s32 arg1);
 extern void func_0888D958(char *, char *, s32, s32, char *);
 extern void *func_08897BD8(char *, f32 *, Vec *);
-void func_08889CAC(char *arg0);
 }
 
 static inline void copy_q(char *src, char *dst) {
@@ -87,7 +86,7 @@ static inline void xform3(char *mtx, char *src, Vec *dst) {
     }
 }
 
-void func_08889CAC(char *arg0) {
+void Unk089CBBE4_B0::func_08889CAC() {
     Vec t;
     Vec pos;
     Unk089CBBE4 *g;
@@ -99,14 +98,14 @@ void func_08889CAC(char *arg0) {
 
     g = D_089CBBE4;
     p = (Unk088CE05C *)g->unkA84;
-    s = arg0 + 0xA0;
-    arg0[0x91] = 0;
+    s = (char *)this + 0xA0;
+    this->unk91 = 0;
     if ((s32)((p->unk614 & 0x1000) != 0) == 0) {
-        *(s32 *)(arg0 + 0x98) = 0;
+        *(s32 *)&this->unk98 = 0;
         return;
     }
     s[0x68] = func_0888D888();
-    switch (*(u8 *)(arg0 + 0x98)) {
+    switch (this->unk98) {
     case 0:
         s[0x6A] = 0;
         switch (*(s8 *)(s + 0x68)) {
@@ -132,10 +131,10 @@ void func_08889CAC(char *arg0) {
         case 2:
         case 3:
             s[0x69] = 0x11;
-            *(f32 *)(arg0 + 0x88) = 0.785398185f;
+            this->unk88 = 0.785398185f;
             break;
         }
-        (*(u8 *)(arg0 + 0x98))++;
+        (this->unk98)++;
         break;
     case 1:
         break;
@@ -174,15 +173,15 @@ void func_08889CAC(char *arg0) {
             mul_m((char *)func_08865F68(p, 0), r, s);
             *(f32 *)(s + 0x34) += 20.0f;
         }
-        *(f32 *)(arg0 + 0x88) = *(f32 *)(s + 0x5C);
+        this->unk88 = *(f32 *)(s + 0x5C);
         break;
     case 1:
-        func_0888D958(arg0, s, *(s16 *)((char *)p + 0x680), (s16)(p->unk1F4 + 0x8000), (char *)&p->unk200);
-        *(f32 *)(arg0 + 0x88) = *(f32 *)(s + 0x60);
+        func_0888D958((char *)this, s, *(s16 *)((char *)p + 0x680), (s16)(p->unk1F4 + 0x8000), (char *)&p->unk200);
+        this->unk88 = *(f32 *)(s + 0x60);
         break;
     case 2:
     case 3:
-        func_0888D958(arg0, s, *(s16 *)((char *)p + 0x680), (s16)(p->unk1F4 + 0x8000), (char *)&p->unk200);
+        func_0888D958((char *)this, s, *(s16 *)((char *)p + 0x680), (s16)(p->unk1F4 + 0x8000), (char *)&p->unk200);
         break;
     }
 tail:
@@ -193,10 +192,10 @@ tail:
     t.y = 0.0f;
     t.z = *(f32 *)((char *)&D_08933C28 + *(s8 *)(s + 0x68) * 32);
     xform3(s, (char *)&t, &t);
-    func_08897BD8(arg0, &pos.x, &t);
-    *(f32 *)(arg0 + 4) += *(f32 *)((char *)&D_08933C24 + *(s8 *)(s + 0x68) * 32);
+    func_08897BD8((char *)this, &pos.x, &t);
+    this->unk0[1] += *(f32 *)((char *)&D_08933C24 + *(s8 *)(s + 0x68) * 32);
     xform3(s, (char *)&D_08933C20 + *(s8 *)(s + 0x68) * 32 + 0x10, &t);
-    func_08897BD8(arg0 + 0x10, &pos.x, &t);
-    *(f32 *)(arg0 + 0x14) += *(f32 *)((char *)&D_08933C24 + *(s8 *)(s + 0x68) * 32);
-    arg0[0x91] = 1;
+    func_08897BD8((char *)this->unk10, &pos.x, &t);
+    this->unk10[1] += *(f32 *)((char *)&D_08933C24 + *(s8 *)(s + 0x68) * 32);
+    this->unk91 = 1;
 }

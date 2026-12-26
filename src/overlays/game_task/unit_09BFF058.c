@@ -1,10 +1,9 @@
-/* unit_09BFF048: module game_task (ULES01213), data 0x09BFF048-0x09BFF6D0
+/* unit_09BFF058: module game_task (ULES01213), data 0x09BFF058-0x09BFF6D0
  * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
  * one global per label.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef float f32;
 #include "unk_records.h"
 
 extern u32 D_09BFF058_game_task[20];
@@ -21,14 +20,6 @@ extern u32 D_09BFF378_game_task[20];
 extern u32 D_09BFF3C8_game_task[20];
 extern u32 D_09BFF418_game_task[20];
 extern UnkRec18_C D_09BFF4A0_game_task[23];
-
-u32 D_09BFF048_game_task[2] = {
-    0x00000000, 0xFFFFFFFF,
-};
-
-f32 D_09BFF050_game_task[2] = {
-    4.409582e-33f, 0.0f,
-};
 
 u32 D_09BFF058_game_task[20] = {
     0x0000007F, 0x00000000, 0x00000000, 0x44160000,

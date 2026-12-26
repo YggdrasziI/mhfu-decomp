@@ -10,16 +10,10 @@
 
 /* func_09C1F860_game_sub: calls the pointer to member at +0x308 when set. */
 
-
 #include "unk_village.h"
 
-extern "C" {
-
-void func_09C1F860_game_sub(Unk09CFBBC8 *arg0)
-{
-    if (arg0->unk308) {
-        (arg0->*arg0->unk308)();
+void Unk09CFBBC8::func_09C1F860_game_sub() {
+    if (this->unk308) {
+        (this->*this->unk308)();
     }
-}
-
 }

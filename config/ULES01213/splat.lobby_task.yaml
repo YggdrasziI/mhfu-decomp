@@ -1360,7 +1360,9 @@ segments:
       - [0xA486C, .data, overlays/lobby_task/unit_09B03A6C]
       - [0xA4870, .data, overlays/lobby_task/unit_09B03A70]
       - [0xA4A30, .data, overlays/lobby_task/unit_09A77DD0]  # member pointer {0, -1, 0x09A6DDD0}, 8-aligned
-      - [0xA4A40, .data, overlays/lobby_task/unit_09B03C40]
+      - [0xA4A40, .data, overlays/lobby_task/unit_09A77F68]  # member pointer {0, -1, 0x09A6DDD0}, 8-aligned
+      - [0xA4A4C, pad, pad_09B03C4C]     # 4 bytes, the next one is 8-aligned
+      - [0xA4A50, .data, overlays/lobby_task/unit_09B03C50]
       - [0xA4B18, .data, overlays/lobby_task/unit_09A78B38]  # initialised local, 8-aligned
       - [0xA4B60, .data, overlays/lobby_task/unit_09B03D60]
       - [0xA4C40, .data, overlays/lobby_task/unit_09A78CE0]  # initialised local, 8-aligned

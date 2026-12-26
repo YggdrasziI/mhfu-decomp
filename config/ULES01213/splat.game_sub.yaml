@@ -1092,6 +1092,11 @@ segments:
       - [0xb6100, .data, overlays/game_sub/unit_09CCF100]
       - [0xB7568, .data, overlays/game_sub/unit_09C1F628]  # pointer to member {0, -1, func_09C1F8A0_game_sub}
       - [0xB7574, .data, overlays/game_sub/unit_09CD0574]
+      - [0xB7578, .data, overlays/game_sub/unit_09C1F8A0]  # member pointer {0, -1, 0x09C1F918}, 8-aligned
+      - [0xB7584, pad, pad_09CD0584]     # 4 bytes, the next one is 8-aligned
+      - [0xB7588, .data, overlays/game_sub/unit_09C1F918]  # member pointer {0, -1, 0x09C1FBD0}, 8-aligned
+      - [0xB7594, pad, pad_09CD0594]     # 4 bytes, the next one is 8-aligned
+      - [0xB7598, .data, overlays/game_sub/unit_09CD0598]
       - [0xB7658, .data, overlays/game_sub/unit_09C24730]  # initialised local arrays
       - [0xB76A0, .data, overlays/game_sub/unit_09CD06A0]
       - [0xB7798, .data, overlays/game_sub/unit_09C257C8]  # initialised local arrays

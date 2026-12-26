@@ -15,19 +15,11 @@ typedef signed char s8;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned long long u64;
-typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
-
 
 extern "C" {
-
-extern F2 D_09CD0588_game_sub;
-extern f32 D_09CD0590_game_sub;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70;
-extern s32 __ptmf_test(f32 *);
 extern void func_09A7BA50(Unk09B22D70 *, s32);
 extern u8 func_08855278(Unk089CC438 *, s32);
 extern void func_088551F0(Unk089CC438 *, s32);
@@ -35,17 +27,17 @@ extern s32 memcmp(void *, void *, s32);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *);
 extern void func_09C26678_game_sub(Unk09CFBBC8 *);
+}
 
-void func_09C1F918_game_sub(Unk09CFBBC8 *arg0) {
-    F3 sp14;
+void Unk09CFBBC8::func_09C1F918_game_sub() {
     u8 i;
     u8 n;
     char *e;
 
-    switch (arg0->unk150) {
+    switch (this->unk150) {
     case 0:
-        arg0->unk150 = 1;
-        arg0->unk151 = 0;
+        this->unk150 = 1;
+        this->unk151 = 0;
         func_09A7BA50(D_09B22D70, 9);
         if (!func_08855278(D_089CC438, 0x2B)) {
             i = 0;
@@ -76,24 +68,23 @@ void func_09C1F918_game_sub(Unk09CFBBC8 *arg0) {
         }
         break;
     case 1:
-        if (func_09C1FDF0_game_sub(arg0) != 2) {
-            arg0->unk150 = 2;
-            func_09C26678_game_sub(arg0);
-            D_089CC438->unk4A0.unk69CFD[0] = arg0->unk1E4[0];
-            D_089CC438->unk4A0.unk69CFD[1] = arg0->unk1E4[1];
-            D_089CC438->unk4A0.unk69CFD[2] = arg0->unk1E4[2];
+        if (func_09C1FDF0_game_sub(this) != 2) {
+            this->unk150 = 2;
+            func_09C26678_game_sub(this);
+            D_089CC438->unk4A0.unk69CFD[0] = this->unk1E4[0];
+            D_089CC438->unk4A0.unk69CFD[1] = this->unk1E4[1];
+            D_089CC438->unk4A0.unk69CFD[2] = this->unk1E4[2];
         }
         break;
     case 2:
-        arg0->unk151 = 0;
-        sp14.a = D_09CD0588_game_sub.a;
-        sp14.b = D_09CD0588_game_sub.b;
-        sp14.c = D_09CD0590_game_sub;
-        if (__ptmf_test((f32 *)&sp14) != 0) {
-            arg0->unk308 = *(Unk09CFBBC8_308 *)&sp14;
+        this->unk151 = 0;
+        {
+            Unk09CFBBC8_308 pm = &Unk09CFBBC8::func_09C1FBD0_game_sub;
+
+            if (pm) {
+                this->unk308 = pm;
+            }
         }
         break;
     }
-}
-
 }

@@ -24,6 +24,7 @@ typedef struct {
     s32 x, y, z;
 } __attribute__((aligned(16))) Ang;
 
+extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D1A060 *D_09D1A060;
 extern Vec D_08933AC0;
@@ -32,6 +33,7 @@ extern Vec D_08933AD0;
 extern f32 func_0888E3DC(char *arg0);
 extern f32 func_0888E5B8(char *arg0, char *arg1, char *arg2);
 extern s32 func_09C3AAA8(Unk09D1A060 *arg0, f32 *arg1, char *arg2, Vec *arg3, u16 arg4, f32 arg5);
+}
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -139,7 +141,7 @@ static inline void mtx_rot_xyz(float *m, float x, float y, float z) {
     }
 }
 
-void func_088883C0(u8 *arg0) {
+void Unk089CBBE4_B0::func_088883C0() {
     Vec pos;
     float mtx[16] __attribute__((aligned(16)));
     Vec v;
@@ -170,41 +172,41 @@ void func_088883C0(u8 *arg0) {
     s16 a;
 
     g = D_089CBBE4;
-    cam = (char *)arg0 + 0xA0;
+    cam = (char *)this + 0xA0;
     s1 = (char *)&g->unkB0;
     s3 = ((char *)g->unkA84);
     s0 = s1 + 0xA0;
     if (((u8 *)g)[0x141] == 0) {
-        arg0[0x91] = 0;
-        *(s32 *)(arg0 + 0x98) = 0;
+        this->unk91 = 0;
+        *(s32 *)&this->unk98 = 0;
         return;
     }
-    switch ((u8)arg0[0x98]) {
+    switch (this->unk98) {
     case 0:
         if ((u8)s0[0x8F] == 0) {
-            arg0[0x91] = 0;
-            *(s32 *)(arg0 + 0x98) = 0;
+            this->unk91 = 0;
+            *(s32 *)&this->unk98 = 0;
             return;
         }
         vec_copy((Vec *)s1, (Vec *)(cam + 0x20));
         *(s16 *)(cam + 0x30) = ((s8)s3[0x67E] + 100) * 34 - 0xB00;
         *(s16 *)(cam + 0x34) = 0x800;
         *(s16 *)(cam + 0x32) = 0;
-        arg0[0x98]++;
-        arg0[0x9C] = 1;
-        *(s16 *)(arg0 + 0x94) = 9;
-        *(f32 *)(arg0 + 0x190) = 1.0f / *(s16 *)(arg0 + 0x94);
+        this->unk98++;
+        this->unk9C = 1;
+        this->unk94 = 9;
+        this->unk190 = 1.0f / this->unk94;
         break;
     case 1:
         *(s16 *)(cam + 0x30) += (s16)((s16)(((s8)s3[0x67E] + 100) * 34 - 0xB00 - *(s16 *)(cam + 0x30)) >> 2);
         if ((u8)s0[0x8F] == 0) {
-            arg0[0x91] = 0;
-            *(s32 *)(arg0 + 0x98) = 0;
+            this->unk91 = 0;
+            *(s32 *)&this->unk98 = 0;
             return;
         }
         break;
     }
-    arg0[0x91] = 1;
+    this->unk91 = 1;
     ((u8 *)g)[0xA8D] = 1;
     ((u8 *)g)[0xA88] = 0;
 
@@ -226,16 +228,16 @@ void func_088883C0(u8 *arg0) {
         }
     }
 
-    switch ((u8)arg0[0x9C]) {
+    switch (this->unk9C) {
     case 0:
         vec_copy(&D_08933AC0, &ofs0);
         vec_copy(&D_08933AD0, &ofs1);
         h = 170.0f;
         break;
     case 1:
-        arg0[0x9C]++;
+        this->unk9C++;
     case 2:
-        t = func_0888E3DC((char *)arg0);
+        t = func_0888E3DC((char *)this);
         q = *(char **)(s0 + 0x70);
         u = 1.0f - t;
         ofs0.x = 0.0f;
@@ -268,7 +270,7 @@ void func_088883C0(u8 *arg0) {
     if (func_09C3AAA8(D_09D1A060, &pos.x, cam, &hit, 0x8009, 28.0f) != 0) {
         vec_copy(&hit, (Vec *)cam);
     }
-    y = func_0888E5B8((char *)arg0, cam, s3);
+    y = func_0888E5B8((char *)this, cam, s3);
     y += *(f32 *)(*(char **)(s0 + 0x70) + 0x18);
     if (y > *(f32 *)(cam + 4)) {
         *(f32 *)(cam + 4) = y;
@@ -311,8 +313,8 @@ void func_088883C0(u8 *arg0) {
         q1.z = q1.z + d.z * t;
     }
     vec_copy2((Vec *)(cam + 0x10), &q1);
-    *(f32 *)(arg0 + 0x80) = *(f32 *)(s1 + 0x80);
-    *(f32 *)(arg0 + 0x88) = *(f32 *)(s1 + 0x88);
-    vec_copy((Vec *)cam, (Vec *)arg0);
-    vec_copy((Vec *)(cam + 0x10), (Vec *)(arg0 + 0x10));
+    this->unk80 = *(f32 *)(s1 + 0x80);
+    this->unk88 = *(f32 *)(s1 + 0x88);
+    vec_copy((Vec *)cam, (Vec *)this->unk0);
+    vec_copy((Vec *)(cam + 0x10), (Vec *)this->unk10);
 }

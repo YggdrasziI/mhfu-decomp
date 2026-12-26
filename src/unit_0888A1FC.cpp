@@ -4,53 +4,55 @@
 typedef int s32;
 typedef unsigned char u8;
 
+extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08938234[];
 
 extern s32 func_0888AFEC(char *);
 extern s32 func_0888C9F8(char *);
+}
 
-void func_0888A1FC(char *arg0) {
-    char *s1 = arg0 + 0xA0;
+void Unk089CBBE4_B0::func_0888A1FC() {
+    char *s1 = (char *)this + 0xA0;
     Unk089CBBE4 *s0 = D_089CBBE4;
     s32 ret;
 
-    arg0[0x91] = 0;
-    switch (*(u8 *)(arg0 + 0x98)) {
+    this->unk91 = 0;
+    switch (this->unk98) {
     case 0:
         if (s0->unkA80 != 0) {
             s1[0x4E] = s0->unkA80;
             *(s32 *)(s1 + 0x50) = s0->unkA7C;
             s1[0x9B] = 0;
-            *(s32 *)(arg0 + 0x9C) = 0;
+            *(s32 *)&this->unk9C = 0;
             if (D_08938234[*(u8 *)(s1 + 0x4E)] == -1) {
-                arg0[0x98] = 2;
-                ret = func_0888C9F8(arg0);
+                this->unk98 = 2;
+                ret = func_0888C9F8((char *)this);
             } else {
-                arg0[0x98] = 1;
-                ret = func_0888AFEC(arg0);
+                this->unk98 = 1;
+                ret = func_0888AFEC((char *)this);
             }
-            arg0[0x91] = 1;
+            this->unk91 = 1;
             ((char *)s0)[0xA80] = 0;
         }
         break;
     case 1:
-        ret = func_0888AFEC(arg0);
+        ret = func_0888AFEC((char *)this);
         break;
     case 2:
-        ret = func_0888C9F8(arg0);
+        ret = func_0888C9F8((char *)this);
         break;
     }
-    if (*(u8 *)(arg0 + 0x98) != 0) {
+    if (this->unk98 != 0) {
         if (ret <= 0) {
-            arg0[0x91] = 1;
+            this->unk91 = 1;
             if (ret == 0) {
                 s1[0x4F] = 1;
             } else {
                 s1[0x4F] = -1;
             }
         } else {
-            arg0[0x98] = 0;
+            this->unk98 = 0;
             s1[0x4E] = 0;
             s1[0x4F] = 0;
             *(s32 *)(s1 + 0x50) = 0;

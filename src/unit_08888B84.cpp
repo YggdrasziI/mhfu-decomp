@@ -4,12 +4,12 @@
  */
 #include "unk_camera.h"
 
+#pragma exceptions off /* tail call */
+
 typedef int s32;
 
-extern void func_08888B98(char *);
-
-void func_08888B84(Unk089CBBE4_B0 *arg0) {
-    *(s32 *)&arg0->unk80 = 0;
-    *(s32 *)&arg0->unk88 = 0x3f75be0b;
-    func_08888B98((char *)arg0);
+void Unk089CBBE4_B0::func_08888B84() {
+    *(s32 *)&this->unk80 = 0;
+    *(s32 *)&this->unk88 = 0x3f75be0b;
+    this->func_08888B98();
 }

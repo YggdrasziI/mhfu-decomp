@@ -52,6 +52,7 @@ typedef struct {
     Cam cam;
 } Obj;
 
+extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern char D_08A62DA0[];
 
@@ -66,6 +67,7 @@ extern void *func_08897BD8(Vec *, Vec *, Vec *);
 extern float func_0888C294(Obj *, float, char *);
 extern void func_0888E350(Obj *, char *);
 extern float func_0888E3DC(Obj *);
+}
 
 #define VPFXS_ABS .word 0xDC000FE4
 #define VPFXS_TWO .word 0xDC00F0AA
@@ -284,7 +286,8 @@ static inline s16 vec_yaw(Vec *d) {
     return (s16)(10430.378f * atan2_vfpu(d->x, d->z));
 }
 
-void func_08888B98(Obj *arg0) {
+void Unk089CBBE4_B0::func_08888B98() {
+    Obj *arg0 = (Obj *)this;
     Unk089CBBE4 *g = D_089CBBE4;
     char *w = ((char *)g->unkA84);
     Cam *c;

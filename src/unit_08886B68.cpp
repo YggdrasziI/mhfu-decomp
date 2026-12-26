@@ -31,11 +31,13 @@ typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
 
+extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D1A060 *D_09D1A060;
 extern char D_08933AE0[];
 
 extern float func_09C3DA00(Unk09D1A060 *, char *);
+}
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -162,20 +164,20 @@ typedef struct Obj {
 #define U8(p, o) (*(u8 *)((char *)(p) + (o)))
 #define PTR(p, o) (*(char **)((char *)(p) + (o)))
 
-void func_08886B68(Unk089CBBE4_B0 *arg0) {
+void Unk089CBBE4_B0::func_08886B68() {
     Mtx m;
     Vec v;
     Vec out;
     IVec iang;
     Vec rot;
-    Obj *q = (Obj *)((char *)arg0 + 0xA0);
+    Obj *q = (Obj *)((char *)this + 0xA0);
     Unk089CBBE4 *ctx = D_089CBBE4;
     char *g = PTR((char *)ctx, 0xA84);
     char *t;
     u8 n;
     s32 ix;
 
-    arg0->unk92 = 0xFF;
+    this->unk92 = 0xFF;
     t = PTR((char *)ctx, 0xA90);
     if (U8(t, 2) != 0) {
         q->unk6C = (Elem *)D_08933AE0;
