@@ -24,7 +24,7 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AD9508(Unk09AC46B0 *);
 extern s32 func_09AB9FC8(char *p, u8 id, Vec *out, s32 flag);
 extern u16 func_09AC8AF0(Unk09AC46B0 *o, Vec *a, Vec *b);
-extern void func_09AC8690(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3);
+extern void func_09AC8690(Unk09AC46B0 *o, u16 a1, u16 a2, u8 a3);
 extern void func_09D2E5D8_em01(Unk089BBE7C *p);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -187,7 +187,7 @@ static inline u16 angle_to(f32 y, f32 x) {
     return (s32)(0.5f + 65536.0f * atan2_vfpu(y, x) / 6.2831855f);
 }
 
-void func_09D2DC08_em01(Unk089BBE7C *o, s32 id, u8 a2) {
+void func_09D2DC08_em01(Unk089BBE7C *o, u16 id, u8 a2) {
     Unk089BBE7C_790 *s;
     char *t;
     Vec v0;

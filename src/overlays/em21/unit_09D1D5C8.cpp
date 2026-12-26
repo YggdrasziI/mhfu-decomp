@@ -14,11 +14,11 @@ extern void func_09ACC558(Unk09AC46B0 *p);
 extern void func_09ACC640(Unk09AC46B0 *p);
 extern void func_09ACC7B8(Unk09AC46B0 *p);
 extern void func_09ACC930(Unk09AC46B0 *p);
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09D1D5C8_em21(Unk089BB990 *p, s32 a1, u8 a2);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
+void func_09D1D5C8_em21(Unk089BB990 *p, u16 a1, u8 a2);
 }
 
-void func_09D1D5C8_em21(Unk089BB990 *p, s32 a1, u8 a2) {
+void func_09D1D5C8_em21(Unk089BB990 *p, u16 a1, u8 a2) {
     p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 0x5:

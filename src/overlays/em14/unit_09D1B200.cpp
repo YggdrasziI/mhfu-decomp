@@ -13,7 +13,7 @@ extern void func_09D1B268_em14(Unk089BBD80 *, s32);
 extern void func_09D1B3F0_em14(Unk089BBD80 *, s32);
 }
 
-void Unk089BBD80::func_09D1B200_em14(s32 arg1) {
+void Unk089BBD80::vfunc_6C(int arg1) {
     switch (((u8 *)this)[0x1E8]) {
     case 0xE:
     case 0x2B:

@@ -35,7 +35,8 @@ static inline void mtx_identity(float *dst) {
     }
 }
 
-void Unk089C0284::func_09D63148_stage017(UnkObj_A_50 *arg1, u8 *arg2) {
+void Unk089C0284::vfunc_98(UnkObj_A_50 *arg1, void *arg2_) {
+    u8 *arg2 = (u8 *)arg2_;
     float m[16] __attribute__((aligned(16)));
     f32 x, y, z;
     s32 i;

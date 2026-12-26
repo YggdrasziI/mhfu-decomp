@@ -22,7 +22,7 @@ extern void func_09ACC930(Unk09AC46B0 *p);
 extern void func_09ACF5C8(Unk09AC46B0 *p);
 extern void func_09ACF688(UnkObj_A *p);
 extern void func_09AC92B0(Unk09AC46B0 *p, s32 a, s32 b);
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -35,7 +35,7 @@ static inline s32 has_flag_20(Unk09AC46B0 *p) {
     return (p->unk638 & 0x20) != 0;
 }
 
-void func_09D1D8D0_em17(Unk089BBB88 *p, s32 a1, u8 a2) {
+void func_09D1D8D0_em17(Unk089BBB88 *p, u16 a1, u8 a2) {
     p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 0x1:

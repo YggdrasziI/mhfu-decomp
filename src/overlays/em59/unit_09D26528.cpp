@@ -17,23 +17,23 @@ extern s32 func_09AD7708(UnkObj_A *p, u16 arg1);
 extern s32 func_09D1DC50_em59(Unk089BF0D8 *p);
 }
 
-void Unk089BF0D8::func_09D26528_em59(s16 a1) {
+void Unk089BF0D8::vfunc_6C(int a1) {
     Unk089BF0D8_790 *w;
     s32 n;
     u8 *p;
     s32 i;
     UnkObj_A_50_8 *e;
 
-    n = (u8)func_08862748(this->unk50.unk0, a1);
-    p = func_08862768(this->unk50.unk0, a1, 0);
+    n = (u8)func_08862748(this->unk50.unk0, (s16)a1);
+    p = func_08862768(this->unk50.unk0, (s16)a1, 0);
     w = &this->unk790;
     for (i = 0; i < n; i++, p++) {
         e = &this->unk50.unk8[*p];
         e->unk0[3] = this->unk230;
-        if (a1 != 6 && a1 != 5 && a1 != 7) {
+        if ((s16)a1 != 6 && (s16)a1 != 5 && (s16)a1 != 7) {
             e->unk0[3] = w->unk9;
         }
-        switch (a1) {
+        switch ((s16)a1) {
         case 1:
             switch (i) {
             case 1:

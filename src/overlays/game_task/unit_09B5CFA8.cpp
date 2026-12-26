@@ -11,8 +11,8 @@ typedef float f32;
 
 extern "C" {
 extern void func_09AD10A0_game_task(Unk09AC46B0 *p, char *q);
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09B5CFA8_game_task(Unk09AC46B0 *self, s32 a1, u8 a2);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
+void func_09B5CFA8_game_task(Unk09AC46B0 *self, u16 a1, u8 a2);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -48,7 +48,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09B5CFA8_game_task(Unk09AC46B0 *self, s32 a1, u8 a2) {
+void func_09B5CFA8_game_task(Unk09AC46B0 *self, u16 a1, u8 a2) {
     switch ((u16)a1) {
     case 1:
         func_09AD10A0_game_task(self, (char *)&self->unk5D0);

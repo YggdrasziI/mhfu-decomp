@@ -53,7 +53,7 @@ void func_08865E40(UnkObj_A *);
 u16 func_088900C4(Unk08A631A0 *, s32);
 void func_09ABAEF0(UnkObj_A *o);
 void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-void func_09AC8630(UnkObj_A *, s32, s32);
+void func_09AC8630(UnkObj_A *, u16, u16);
 u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 void func_09AC8CF8(UnkObj_A *, char *);
 void func_09AC8DE0(UnkObj_A *, char *);

@@ -20,7 +20,7 @@ struct ObjData {
 
 #define STATE(o) (((ObjData *)(o))->b1E8)
 
-extern "C" void func_09ACE278_game_task(Unk09AC46B0 *o, u8 mode, s32 arg) {
+extern "C" void func_09ACE278_game_task(Unk09AC46B0 *o, u8 mode, u8 *arg) {
     switch (mode) {
     case 1:
         switch (STATE(o)) {

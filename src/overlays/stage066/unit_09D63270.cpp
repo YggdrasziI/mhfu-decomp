@@ -17,7 +17,7 @@ extern Unk09CFB898 *D_09CFB898;
 extern u8 func_09C1B868(Unk09CFB898 *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
-void Unk089C2680::func_09D63270_stage066(UnkObj_A_50 *mdl) {
+void Unk089C2680::vfunc_98(UnkObj_A_50 *mdl, void *arg2) {
     if (func_09C1B868(D_09CFB898) == 0) {
         func_0886171C(mdl, 0, &this->unk70, 0xB);
         *D_089CC000 = 0xDBFF0006;

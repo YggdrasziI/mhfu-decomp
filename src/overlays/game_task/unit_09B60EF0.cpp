@@ -21,7 +21,7 @@ typedef float f32;
 #define F(T, o) (*(T *)((char *)p + (o)))
 
 extern "C" {
-extern void func_09AC8630_game_task(Unk09AC46B0 *p, s32 a, s32 b);
+extern void func_09AC8630_game_task(Unk09AC46B0 *p, unsigned short a, unsigned short b);
 extern void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 }
 

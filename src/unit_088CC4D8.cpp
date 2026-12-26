@@ -11,7 +11,8 @@ Unk09A4F060_0_28_28 *Unk09A4F060_0::vfunc_34() { return 0; }
 int Unk09A4F060_0::vfunc_38() { return 0; }
 /* func_088CC4E8 */
 Unk09A4F060_0_48 *Unk09A4F060_0::vfunc_48() { return 0; }
-char *Unk09A4F060_0::func_088CC4F0() { return 0; }
+/* func_088CC4F0 */
+char *Unk09A4F060_0::vfunc_3C(unsigned char arg1) { return 0; }
 /* func_088CC4F8 */
 int Unk09A4F060_0::vfunc_40() { return 0; }
 /* func_088CC500 */

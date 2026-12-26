@@ -20,7 +20,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern u16 D_09CE4808[];
 void func_08865E40(Unk09AC46B0 *o);
 void func_09AB9070(Unk09AC46B0 *o, Vec *v);
-void func_09AC8690(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3);
+void func_09AC8690(Unk09AC46B0 *o, u16 a1, u16 a2, u8 a3);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -83,7 +83,7 @@ static inline u16 quest_id(void) {
     return (k != 0xFFFF) ? k : idx;
 }
 
-void func_09D1C918_em82(Unk089BB5A0 *o, s32 id, u8 a2) {
+void func_09D1C918_em82(Unk089BB5A0 *o, u16 id, u8 a2) {
     Unk089BB5A0_790 *s;
 
     o->unk4B0 = 1.0f;

@@ -44,7 +44,7 @@ struct Obj {
     virtual void vfunc_14();
     virtual void vfunc_18();
     virtual void vfunc_1C();
-    virtual s32 vfunc_20(u16);
+    virtual char *vfunc_20(u16);
 
     char pad4[0x7C];
     char unk80[0x3C];
@@ -69,13 +69,13 @@ extern "C" {
 
 extern Rec *D_09BD3780_game_task[];
 
-extern void func_08863E70(UnkObj_A_80 *, s32, s32, s32, s32);
+extern void func_08863E70(UnkObj_A_80 *, char *, s32, s32, s32);
 
 void func_09AC8EE0_game_task(Obj *o, s32 idx, s32 a2, s32 a3) {
     Rec *tbl;
     u32 i;
     s32 v;
-    s32 r;
+    char *r;
     s32 id;
 
     tbl = D_09BD3780_game_task[o->unk1E8];

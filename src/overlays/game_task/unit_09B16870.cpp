@@ -20,11 +20,11 @@ extern void func_09ACC558_game_task(Unk09AC46B0 *p);
 extern void func_09ACC640_game_task(Unk09AC46B0 *p);
 extern void func_09ACC7B8_game_task(Unk09AC46B0 *p);
 extern void func_09ACC930_game_task(Unk09AC46B0 *p);
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09B16870_game_task(Unk09AC46B0 *p, s32 id, u8 arg2);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
+void func_09B16870_game_task(Unk09AC46B0 *p, u16 id, u8 arg2);
 }
 
-void func_09B16870_game_task(Unk09AC46B0 *p, s32 id, u8 arg2) {
+void func_09B16870_game_task(Unk09AC46B0 *p, u16 id, u8 arg2) {
     u16 i;
 
     switch ((u16)id) {

@@ -15,7 +15,7 @@ extern "C" {
 extern s32 *D_089CC000;
 }
 
-s32 Unk089BF0D8::func_09D26788_em59(s16 a1) {
+unsigned char Unk089BF0D8::vfunc_70(short a1) {
     Unk089BF0D8_790 *w = &this->unk790;
     f32 f;
 

@@ -30,7 +30,7 @@ static inline s32 func_test(u16 id) {
     return D_09CE5008[id] == 0;
 }
 
-void Unk089BCC44::func_09B438D0_game_task(s16 mode) {
+void Unk089BCC44::vfunc_6C(int mode) {
     Unk089BCC44_790 *s = &this->unk790;
     s32 n;
     u8 *list;
@@ -39,8 +39,8 @@ void Unk089BCC44::func_09B438D0_game_task(s16 mode) {
     u8 *e;
     f32 f;
 
-    n = (u8)func_08862748(this->unk50.unk0, mode);
-    list = func_08862768(this->unk50.unk0, mode, 0);
+    n = (u8)func_08862748(this->unk50.unk0, (s16)mode);
+    list = func_08862768(this->unk50.unk0, (s16)mode, 0);
     r = func_09B32228_game_task(this);
     for (i = 0; i < n; i++, list++) {
         e = (u8 *)((char *)this->unk50.unk8 + *list * 16);
@@ -48,7 +48,7 @@ void Unk089BCC44::func_09B438D0_game_task(s16 mode) {
         switch (this->unk1E8) {
         case 0x33:
         case 0x54:
-            switch (mode) {
+            switch ((s16)mode) {
             case 0:
                 switch (i) {
                 case 4:
@@ -65,7 +65,7 @@ void Unk089BCC44::func_09B438D0_game_task(s16 mode) {
                 break;
             }
         case 0x3D:
-            switch (mode) {
+            switch ((s16)mode) {
             case 0:
                 switch (i) {
                 case 0:
@@ -95,7 +95,7 @@ void Unk089BCC44::func_09B438D0_game_task(s16 mode) {
         case 0x55:
         case 0x3E:
             if (this->unk1E8 == 0x34 || this->unk1E8 == 0x55) {
-                switch (mode) {
+                switch ((s16)mode) {
                 case 0:
                     switch (i) {
                     case 0:
@@ -168,7 +168,7 @@ void Unk089BCC44::func_09B438D0_game_task(s16 mode) {
                     break;
                 }
             } else {
-                switch (mode) {
+                switch ((s16)mode) {
                 case 0:
                     switch (i) {
                     case 0:
@@ -187,7 +187,7 @@ void Unk089BCC44::func_09B438D0_game_task(s16 mode) {
                     break;
                 }
             }
-            switch (mode) {
+            switch ((s16)mode) {
             case 0:
                 switch (i) {
                 case 1:
@@ -226,7 +226,7 @@ void Unk089BCC44::func_09B438D0_game_task(s16 mode) {
             break;
         case 0x35:
         case 0x59:
-            switch (mode) {
+            switch ((s16)mode) {
             case 0:
                 switch (i) {
                 case 1:

@@ -77,7 +77,8 @@ static inline void mtx_mul3(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-void Unk089C17D0::func_09D63610_stage046(UnkObj_A_50 *a1, Unk089C17D0_98 *r) {
+void Unk089C17D0::vfunc_98(UnkObj_A_50 *a1, void *r_) {
+    Unk089C17D0_98 *r = (Unk089C17D0_98 *)r_;
     Unk089CC438_6A238 *s = &D_089CC438->unk4A0.unk69D98;
     u8 v;
     Mtx m;
@@ -86,7 +87,7 @@ void Unk089C17D0::func_09D63610_stage046(UnkObj_A_50 *a1, Unk089C17D0_98 *r) {
     switch (r->unk0) {
     case 3:
         if (r->unk4[s->unk3] == 1) {
-            this->vfunc_90(a1, D_09D64350_stage046 + r->unk1 * 32, r->unk2);
+            this->vfunc_90(a1, (Unk09A4F060_0_90 *)(D_09D64350_stage046 + r->unk1 * 32), r->unk2);
         }
         return;
     case 0:

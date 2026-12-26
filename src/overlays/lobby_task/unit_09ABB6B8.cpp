@@ -21,7 +21,7 @@ class Obj {
 public:
     virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
     virtual void vfunc_18(); virtual void vfunc_1C();
-    virtual s32 vfunc_20(u16 id);
+    virtual char *vfunc_20(u16 id);
     char pad4[0x7C];
     char unk80[0x4];
     char pad84[0x10];
@@ -266,7 +266,7 @@ extern char D_09B08B90_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 
-extern void func_08863E70(UnkObj_A_80 *, s32, s32, s32, s32);
+extern void func_08863E70(UnkObj_A_80 *, char *, s32, s32, s32);
 extern void func_08865648(Obj *);
 extern void func_08865BD0(Obj *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -286,7 +286,7 @@ extern void func_09ADB550_lobby_task(Unk09B23A98 *, Obj *, u8);
 extern void func_09AF2600_lobby_task(Obj *);
 
 static inline void play(Obj *self, s32 i) {
-    s32 data;
+    char *data;
 
     if ((data = self->vfunc_20(self->unk324[i])) != 0) {
         func_08863E70((UnkObj_A_80 *)self->unk80, data, self->unk32C[i], self->unk334[i], i);

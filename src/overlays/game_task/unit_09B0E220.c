@@ -8,8 +8,8 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, unsigned short arg1, unsigned short arg2, u8 arg3);
 
-void func_09B0E220_game_task(Unk09AC46B0 *arg0, s32 arg1, u8 arg2) {
+void func_09B0E220_game_task(Unk09AC46B0 *arg0, unsigned short arg1, u8 arg2) {
     func_09AC8690_game_task((UnkObj_A *)arg0, 2, arg1, arg2);
 }

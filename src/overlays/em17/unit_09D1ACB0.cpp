@@ -5,14 +5,15 @@
 #include "unk_kinds.h"
 
 typedef short s16;
+typedef int s32;
 typedef unsigned char u8;
 
 extern "C" {
-void func_09D1ACB0_em17(Unk089BBB88 *p, s16 a1, s16 a2, u8 *e);
+void func_09D1ACB0_em17(Unk089BBB88 *p, s32 a1, s16 a2, u8 *e);
 }
 
-void func_09D1ACB0_em17(Unk089BBB88 *p, s16 a1, s16 a2, u8 *e) {
-    switch (a1) {
+void func_09D1ACB0_em17(Unk089BBB88 *p, s32 a1, s16 a2, u8 *e) {
+    switch ((s16)a1) {
     case 0:
         switch (a2) {
         case 3:

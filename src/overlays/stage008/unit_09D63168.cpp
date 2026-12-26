@@ -4,7 +4,7 @@
 #include "unk_areas.h"
 
 typedef int s32;
-signed char Unk089BFBE8::vfunc_30(s32 arg1) {
+signed char Unk089BFBE8::vfunc_30(int arg1) {
     switch (arg1) {
     case 8:
         return 1;

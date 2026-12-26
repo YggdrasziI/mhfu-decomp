@@ -24,7 +24,7 @@ extern s32 func_09AB07D8_lobby_task(UnkObj_A *);
 extern void func_09AB07E8_lobby_task(UnkObj_A *, char *, s32);
 }
 
-void Unk089BAF3C::func_09AAED10_lobby_task(s32 a1, s32 a2, u16 a3) {
+void Unk089BAF3C::vfunc_6C(unsigned short a1, unsigned char a2, int a3) {
     this->unk460 = this->unk298;
     this->unk461 = this->unk299;
     this->unk298 = a1;
@@ -34,7 +34,7 @@ void Unk089BAF3C::func_09AAED10_lobby_task(s32 a1, s32 a2, u16 a3) {
     this->unk1D7 = 0;
     this->unk322 = func_088900C4(D_08A631A0, 1);
     this->unk410 &= ~4;
-    if ((a3 & 1) == 0) {
+    if (((u16)a3 & 1) == 0) {
         this->unk80.unk128[0] = 0;
         this->unk80.unk138[0] = 0;
         this->unk80.unk130[0] = 0;

@@ -20,7 +20,7 @@ extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 }
 
-void Unk089BC368::func_09AF81E0_game_task(s16 a1) {
+void Unk089BC368::vfunc_6C(int a1) {
     Unk089BC368_790 *s;
     s32 n;
     u8 *p;
@@ -28,12 +28,12 @@ void Unk089BC368::func_09AF81E0_game_task(s16 a1) {
     UnkObj_A_50_8 *e;
 
     s = &this->unk790;
-    n = (u8)func_08862748(this->unk50.unk0, a1);
-    p = func_08862768(this->unk50.unk0, a1, 0);
+    n = (u8)func_08862748(this->unk50.unk0, (s16)a1);
+    p = func_08862768(this->unk50.unk0, (s16)a1, 0);
     for (i = 0; i < n; i++, p++) {
         e = &this->unk50.unk8[*p];
         e->unk0[3] = this->unk230;
-        switch (a1) {
+        switch ((s16)a1) {
         case 0:
         case 1:
             switch (s->unk5A) {

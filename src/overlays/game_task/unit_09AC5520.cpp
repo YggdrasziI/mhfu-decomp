@@ -17,17 +17,17 @@ struct VObj {
     virtual void vfunc_14();
     virtual void vfunc_18();
     virtual void vfunc_1C();
-    virtual s32 vfunc_20();
+    virtual char *vfunc_20();
     char pad04[0x324 - 4];
     u16 a324[4]; /* 0x324 */
     u16 a32C[4]; /* 0x32C */
     s16 a334[4]; /* 0x334 */
 };
 
-extern "C" void func_08863E70(char *, s32, s32, s32, s32);
+extern "C" void func_08863E70(char *, char *, s32, s32, s32);
 
 extern "C" void func_09AC5520_game_task(VObj *p, s32 id, s32 a2, s32 a3, s32 i) {
-    s32 r;
+    char *r;
 
     if (p->a324[i] == id || p->a324[i] == 0) {
         a2 = 0;

@@ -17,10 +17,11 @@ typedef union Bits {
 
 extern "C" {
 extern u32 *D_089CC000;
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 }
 
-void Unk09A4F060_0::func_088C9380(s32 arg1, u16 *arg2, s32 arg3) {
+/* func_088C9380 */
+void Unk09A4F060_0::vfunc_78(UnkObj_A_50 *arg1, unsigned short *arg2, unsigned char arg3) {
     u16 v;
     Bits a;
     Bits b;

@@ -23,7 +23,7 @@ extern u8 func_09D1DE90_em21(Unk089BB990 *p, Vec *out);
 extern void func_09AB9070(Unk09AC46B0 *p, char *v);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09AD10A0(Unk09AC46B0 *, char *);
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -58,7 +58,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1D980_em21(Unk089BB990 *p, s32 a1, u8 a2) {
+void func_09D1D980_em21(Unk089BB990 *p, u16 a1, u8 a2) {
     Unk089BB990_790 *q = &p->unk790;
     Vec pt;
     u16 d;

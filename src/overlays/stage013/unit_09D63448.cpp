@@ -53,7 +53,8 @@ static inline void mtx_rot_z(float *m, float ang) {
     }
 }
 
-void Unk089BFF94::func_09D63448_stage013(UnkObj_A_50 *arg1, u8 *arg2) {
+void Unk089BFF94::vfunc_98(UnkObj_A_50 *arg1, void *arg2_) {
+    u8 *arg2 = (u8 *)arg2_;
     float m2[16] __attribute__((aligned(16)));
     float m[16] __attribute__((aligned(16)));
     f32 f;

@@ -20,14 +20,14 @@ extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
  * entry id of the block at o + 0x50 to the byte at o + 0x230 (names are
  * hypotheses). Speed setting (loop unrolled by 8).
  */
-void Unk089BC074::func_09ADAFD8_game_task(s16 id) {
+void Unk089BC074::vfunc_6C(int id) {
     s32 n;
     u8 *idx;
     s32 i;
     u8 *e;
 
-    n = (u8)func_08862748(this->unk50.unk0, id);
-    idx = func_08862768(this->unk50.unk0, id, 0);
+    n = (u8)func_08862748(this->unk50.unk0, (s16)id);
+    idx = func_08862768(this->unk50.unk0, (s16)id, 0);
     for (i = 0; i < n; i++) {
         e = ((u8 *)this->unk50.unk8) + (*idx++ << 4);
         e[3] = this->unk230;

@@ -10,6 +10,6 @@
 
 void Unk089C5118::vfunc_98(UnkObj_A_50 *arg1, void *arg2) {
     if ((this->unk1C0 & 0xC00) == 0) {
-        this->vfunc_64(arg1, arg2, 4);
+        this->vfunc_64(arg1, (Unk09A4F060_0_64 *)arg2, 4);
     }
 }

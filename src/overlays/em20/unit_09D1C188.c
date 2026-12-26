@@ -14,7 +14,7 @@ extern void func_09AD9508(Unk09AC46B0 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 extern void func_09D25288_em20(Unk09AC46B0 *);
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, u16 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

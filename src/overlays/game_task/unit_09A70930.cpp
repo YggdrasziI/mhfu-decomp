@@ -233,7 +233,7 @@ extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern u8 func_088D6A1C(Unk09A652A0 *, u8);
 extern void func_088AB4DC(u8, u8, u8, u8, Msg *);
 
-void Unk09A652A0::func_09A70930_game_task(u8 type, u16 flags, void *arg, u8 arg4) {
+void Unk09A652A0::vfunc_54(unsigned char type, int flags, void *arg, unsigned char arg4) {
     Msg msg;
     u8 size;
     s32 n;
@@ -257,18 +257,18 @@ void Unk09A652A0::func_09A70930_game_task(u8 type, u16 flags, void *arg, u8 arg4
         } else {
             msg.m1.b2D = 0;
         }
-        if ((flags & 4) != 0) {
+        if (((u16)flags & 4) != 0) {
             msg.m1.d28 = 1;
         } else {
             msg.m1.d28 = 0;
         }
-        if ((flags & 8) != 0) {
+        if (((u16)flags & 8) != 0) {
             msg.m1.c26 = 1;
         } else {
             msg.m1.c26 = 0;
         }
         msg.m1.pos = *(Vec3 *)&this->unk200;
-        if (D_09A1DAEC->b0 == 0 && !(flags & 0x40)) {
+        if (D_09A1DAEC->b0 == 0 && !((u16)flags & 0x40)) {
             msg.m1.h14 = this->unk1F4;
         } else {
             msg.m1.h14 = this->unk320;
@@ -347,12 +347,12 @@ void Unk09A652A0::func_09A70930_game_task(u8 type, u16 flags, void *arg, u8 arg4
         } else {
             msg.m6.c18 = 0;
         }
-        if ((flags & 4) != 0) {
+        if (((u16)flags & 4) != 0) {
             msg.m6.d1A = 1;
         } else {
             msg.m6.d1A = 0;
         }
-        if ((flags & 8) != 0) {
+        if (((u16)flags & 8) != 0) {
             msg.m6.b1A = 1;
         } else {
             msg.m6.b1A = 0;
@@ -370,13 +370,13 @@ void Unk09A652A0::func_09A70930_game_task(u8 type, u16 flags, void *arg, u8 arg4
         break;
     case 7:
         msg.m7.c4 = this->unk1E6;
-        msg.m7.d4 = flags;
+        msg.m7.d4 = (u16)flags;
         msg.m7.a4 = this->unk5CA;
         msg.m7.b4 = this->unk5CC;
         size = 4;
         break;
     case 8:
-        msg.m7.e4 = flags;
+        msg.m7.e4 = (u16)flags;
         msg.m7.c4 = this->unk5C8;
         msg.m7.d4 = this->unk1E6;
         msg.m7.a4 = this->unk5CA;
@@ -404,7 +404,7 @@ void Unk09A652A0::func_09A70930_game_task(u8 type, u16 flags, void *arg, u8 arg4
         } else {
             msg.m10.d14 = 0;
         }
-        if (flags == 1) {
+        if ((u16)flags == 1) {
             msg.m10.e14 = 1;
         } else {
             msg.m10.e14 = 0;

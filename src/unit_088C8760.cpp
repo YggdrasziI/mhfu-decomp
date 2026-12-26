@@ -13,10 +13,11 @@ typedef float f32;
 
 extern "C" {
 extern s32 *D_089CC000;
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 }
 
-void Unk09A4F060_0::func_088C8760(UnkObj_A_50 *arg1, Unk09A4F060_0_64 *arg2, s32 arg3) {
+/* func_088C8760 */
+void Unk09A4F060_0::vfunc_64(UnkObj_A_50 *arg1, Unk09A4F060_0_64 *arg2, unsigned char arg3) {
     f32 su;
     f32 sv;
 

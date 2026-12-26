@@ -5,5 +5,5 @@
 #include "unk_objects.h"
 
 /* func_09AD7638_game_task (game_task.ovl, ULES01213) */
-void Unk09AC46B0::vfunc_B4(int arg1) {
+void Unk09AC46B0::vfunc_B4(unsigned char *arg1) {
 }

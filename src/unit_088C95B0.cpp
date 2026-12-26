@@ -22,7 +22,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08862354(char *, char *);
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, u8);
 }
 
 static inline void mtx_identity(float *m) {
@@ -35,7 +35,7 @@ static inline void mtx_identity(float *m) {
     }
 }
 
-void Unk09A4F060_0::func_088C95B0(UnkObj_A_50 *arg1, Unk09A4F060_0_7C *arg2, s32 arg3) {
+void Unk09A4F060_0::vfunc_7C(UnkObj_A_50 *arg1, Unk09A4F060_0_7C *arg2, unsigned char arg3) {
     float m[16];
     Ent *c;
     float x, y, z;

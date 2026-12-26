@@ -18,7 +18,7 @@ typedef float f32;
 
 extern "C" {
 extern void func_08862354(float *, char *);
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 }
 
 static inline void mtx_identity(f32 *dst) {
@@ -31,7 +31,8 @@ static inline void mtx_identity(f32 *dst) {
     }
 }
 
-void Unk09A4F060_0::func_088C9834(UnkObj_A_50 *arg1, Unk09A4F060_0_84 *arg2, s32 arg3) {
+/* func_088C9834 */
+void Unk09A4F060_0::vfunc_84(UnkObj_A_50 *arg1, Unk09A4F060_0_84 *arg2, unsigned char arg3) {
     f32 x;
     f32 r;
     f32 s;

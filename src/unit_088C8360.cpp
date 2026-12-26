@@ -16,7 +16,7 @@ typedef int s32;
 
 extern "C" {
 extern void func_08862354(float *, char *);
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 }
 
 static inline void mtx_identity(Mtx *dst) {
@@ -36,7 +36,7 @@ static inline void mtx_translate(Mtx *dst, float x, float y, float z) {
     dst->m[14] = z;
 }
 
-void Unk09A4F060_0::func_088C8360(UnkObj_A_50 *arg1, float *arg2, s32 arg3) {
+void Unk09A4F060_0::vfunc_58(UnkObj_A_50 *arg1, float *arg2, unsigned char arg3) {
     Mtx m;
 
     mtx_translate(&m, arg2[0], arg2[1], arg2[2]);

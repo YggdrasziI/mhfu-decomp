@@ -9,23 +9,23 @@ typedef float f32;
 
 extern "C" {
 extern void func_09AD0FA8(UnkObj_A *p);
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 extern void func_09AD8638(UnkObj_A *);
 extern void func_09ADA700(Unk09AC46B0 *);
-extern void func_09D1A5D0_em55(Unk089BEE08 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1A610_em55(Unk089BEE08 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1A8B0_em55(Unk089BEE08 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1A8C8_em55(Unk089BEE08 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1A8E0_em55(Unk089BEE08 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1A5D0_em55(Unk089BEE08 *arg0, u16 arg1, u8 arg2);
+extern void func_09D1A610_em55(Unk089BEE08 *arg0, u16 arg1, u8 arg2);
+extern void func_09D1A8B0_em55(Unk089BEE08 *arg0, u16 arg1, u8 arg2);
+extern void func_09D1A8C8_em55(Unk089BEE08 *arg0, u16 arg1, u8 arg2);
+extern void func_09D1A8E0_em55(Unk089BEE08 *arg0, u16 arg1, u8 arg2);
 }
 
-void Unk089BEE08::func_09D1A9C0_em55(s32 a1, s32 a2, u8 a3) {
+void Unk089BEE08::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3) {
     if (this->unk6DB != 0) {
         func_09AD0FA8(this);
     } else if (a3 == 3 || a3 == 4) {
         return;
     }
-    switch ((u16)a1) {
+    switch (a1) {
     case 0:
         func_09D1A5D0_em55(this, a2, a3);
         break;
@@ -42,7 +42,7 @@ void Unk089BEE08::func_09D1A9C0_em55(s32 a1, s32 a2, u8 a3) {
         func_09D1A8E0_em55(this, a2, a3);
         break;
     case 6:
-        switch ((u16)a2) {
+        switch (a2) {
         case 0:
             func_09AD8638(this);
             break;

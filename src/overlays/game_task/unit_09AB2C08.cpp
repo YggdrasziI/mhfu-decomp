@@ -19,8 +19,8 @@ struct VObj {
     virtual void vfunc_14();
     virtual void vfunc_18();
     virtual void vfunc_1C();
-    virtual s32 vfunc_20(s32 a);
-    virtual void vfunc_24(s32 a, s32 b, s32 c);
+    virtual char *vfunc_20(s32 a);
+    virtual void vfunc_24(s32 a, char *b, s32 c);
 
     u8 pad04[0x1C0 - 0x04];
     s32 unk1C0;

@@ -17,7 +17,7 @@ typedef float f32;
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 extern void func_09ACC930_game_task(Unk09AC46B0 *p);
 extern void func_09ACC7B8_game_task(Unk09AC46B0 *p);
 extern void func_09ACC3A0_game_task(Unk09AC46B0 *p);
@@ -62,15 +62,15 @@ static inline f32 xz_dist(Vec *p, Vec *q) {
 }
 
 /* func_09B521F8_game_task (game_task.ovl, ULES01213) */
-void Unk089BCE3C::func_09B521F8_game_task(s32 a1, s32 a2, u8 a3) {
+void Unk089BCE3C::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3) {
     Unk089BCE3C_790 *p;
 
     this->unk790.unkE = 0;
     p = &this->unk790;
-    switch ((u16)a1) {
+    switch (a1) {
     case 0:
         ((char *)this)[0x280] = 0;
-        switch ((u16)a2) {
+        switch (a2) {
         case 8:
             ((char *)this)[0x4B5] = 0;
             ((char *)this)[0x4B4] = 5;
@@ -106,7 +106,7 @@ void Unk089BCE3C::func_09B521F8_game_task(s32 a1, s32 a2, u8 a3) {
         break;
     case 3:
         ((char *)this)[0x280] = 0;
-        if ((u32)((u16)a2 - 0xC) < 3) {
+        if ((u32)(a2 - 0xC) < 3) {
             if ((s8)p->unk52 == 0) {
                 func_09B52478_game_task(this);
                 return;
@@ -115,7 +115,7 @@ void Unk089BCE3C::func_09B521F8_game_task(s32 a1, s32 a2, u8 a3) {
         break;
     case 4:
         ((char *)this)[0x280] = 0;
-        switch ((u16)a2) {
+        switch (a2) {
         case 5:
             func_09ACC8A0_game_task(this);
             break;
@@ -128,7 +128,7 @@ void Unk089BCE3C::func_09B521F8_game_task(s32 a1, s32 a2, u8 a3) {
         }
         break;
     case 5:
-        if ((u16)a2 == 2) {
+        if (a2 == 2) {
             if (func_0886A58C(D_08A62C7C, this) != 0) {
                 func_09ADA340_game_task(this);
             }

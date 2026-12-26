@@ -12,7 +12,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern "C" void func_09ACE4D8_game_task(Unk09AC46B0 *o, u8 kind, s32 a2) {
+extern "C" void func_09ACE4D8_game_task(Unk09AC46B0 *o, u8 kind, u8 *a2) {
     switch (kind) {
     case 1:
         switch (o->unk1E8) {

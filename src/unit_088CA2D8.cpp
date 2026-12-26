@@ -5,5 +5,6 @@
 
 #include "unk_stage.h"
 
-void Unk09A4F060_0::func_088CA2D8() {
+/* func_088CA2D8 */
+void Unk09A4F060_0::vfunc_98(UnkObj_A_50 *arg1, void *arg2) {
 }

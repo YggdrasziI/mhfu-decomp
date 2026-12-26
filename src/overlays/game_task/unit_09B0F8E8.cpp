@@ -21,7 +21,7 @@ extern Unk08A62C7C *D_08A62C7C;
 
 extern void func_08865E40(UnkObj_A *);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 extern void func_09ACC3A0_game_task(Unk09AC46B0 *p);
 extern void func_09ACC558_game_task(Unk09AC46B0 *p);
 extern void func_09ACC728_game_task(Unk09AC46B0 *p);
@@ -116,14 +116,14 @@ static inline void vec_normalize(Vec *v) {
     }
 }
 
-void Unk089BC854::func_09B0F8E8_game_task(s32 a1, s32 a2, u8 a3) {
+void Unk089BC854::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3) {
     Unk089BC854_790 *p = &this->unk790;
     u16 m;
     Vec dir;
 
-    switch ((u16)a1) {
+    switch (a1) {
     case 0:
-        switch ((u16)a2) {
+        switch (a2) {
         case 3:
             func_09ACC3A0_game_task(this);
             break;
@@ -133,7 +133,7 @@ void Unk089BC854::func_09B0F8E8_game_task(s32 a1, s32 a2, u8 a3) {
         }
         break;
     case 1:
-        switch ((u16)a2) {
+        switch (a2) {
         case 0:
             if (this->unk506 == 0) {
                 this->unk637 = 1;
@@ -193,7 +193,7 @@ void Unk089BC854::func_09B0F8E8_game_task(s32 a1, s32 a2, u8 a3) {
             }
             vec_sub(&this->unk200, &this->unk5D0, &dir);
             vec_normalize(&dir);
-            if ((u16)a2 == 10 || (u16)a2 == 11) {
+            if (a2 == 10 || a2 == 11) {
                 this->unk240.x = 30.0f * dir.x;
                 this->unk240.y = 30.0f * dir.y;
                 this->unk240.z = 30.0f * dir.z;
@@ -228,7 +228,7 @@ void Unk089BC854::func_09B0F8E8_game_task(s32 a1, s32 a2, u8 a3) {
         }
         break;
     case 3:
-        switch ((u16)a2) {
+        switch (a2) {
         case 3:
             func_09AD9860_game_task((UnkObj_A *)this, this->unk76C, -100.0f, 2);
             if (this->unk506 == 0) {
@@ -241,7 +241,7 @@ void Unk089BC854::func_09B0F8E8_game_task(s32 a1, s32 a2, u8 a3) {
         }
         break;
     case 4:
-        switch ((u16)a2) {
+        switch (a2) {
         case 6:
             func_09ACC728_game_task(this);
             break;
@@ -251,7 +251,7 @@ void Unk089BC854::func_09B0F8E8_game_task(s32 a1, s32 a2, u8 a3) {
         }
         break;
     case 5:
-        if ((u16)a2 == 2) {
+        if (a2 == 2) {
             if (func_0886A58C(D_08A62C7C, (UnkObj_A *)this) != 0) {
                 func_09ADA340_game_task((UnkObj_A *)this);
             }

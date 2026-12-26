@@ -8,7 +8,7 @@ typedef int s32;
 extern Unk09A4F060_0_30 D_09D63510_stage130[];
 extern Unk09A4F060_0_30 D_09D63578_stage130[];
 
-Unk09A4F060_0_30 *Unk089C5580::vfunc_2C(s32 arg1) {
+Unk09A4F060_0_30 *Unk089C5580::vfunc_2C(int arg1) {
     switch (arg1) {
     case 14:
         return D_09D63510_stage130;

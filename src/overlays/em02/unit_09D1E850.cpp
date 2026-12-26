@@ -6,14 +6,14 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern "C" {
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 extern void func_09ACC3A0(Unk09AC46B0 *p);
 extern void func_09ACC558(Unk09AC46B0 *p);
 extern void func_09ACC7B8(Unk09AC46B0 *p);
-void func_09D1E850_em02(Unk089BE6B0 *p, s32 a1, u8 a2);
+void func_09D1E850_em02(Unk089BE6B0 *p, u16 a1, u8 a2);
 }
 
-void func_09D1E850_em02(Unk089BE6B0 *p, s32 a1, u8 a2) {
+void func_09D1E850_em02(Unk089BE6B0 *p, u16 a1, u8 a2) {
     *(s32 *)&p->unk4B0 = 0x3F800000;
     switch ((u16)a1) {
     case 1:

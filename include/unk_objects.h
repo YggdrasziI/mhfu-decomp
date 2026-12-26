@@ -137,16 +137,16 @@ struct Unk088CE05C : public UnkObj_A {
     /* func_088CEC84 */ virtual void vfunc_0C();
     /* func_088CE298 */ virtual void vfunc_10();
     /* func_088D1DD0 */ virtual void vfunc_1C();
-    /* table +0x20 */ char *func_088D6108(unsigned int arg1);
-    /* func_088D5F30 */ virtual void vfunc_24(int arg1, int arg2, int arg3);
-    /* func_088D5FE4 */ virtual void vfunc_28(int arg1, int arg2, int arg3, float arg4);
-    /* table +0x34 */ void func_088D27BC(int *arg1, int *arg2);
+    /* func_088D6108 */ virtual char *vfunc_20(unsigned int arg1);
+    /* func_088D5F30 */ virtual void vfunc_24(int arg1, char *arg2, int arg3);
+    /* func_088D5FE4 */ virtual void vfunc_28(int arg1, char *arg2, int arg3, float arg4);
+    /* func_088D27BC */ virtual void vfunc_34(float *arg1, float *arg2);
     /* func_088CE754 */ virtual void vfunc_38();
     /* func_088D6488 */ virtual void vfunc_3C();
 
 
 
-    /* table +0x58 */ void func_088D88F8();
+
 
 
 
@@ -199,7 +199,7 @@ struct Unk09A652A0 : public Unk088CE05C {
     /* func_09A68EC8_game_task */ virtual void vfunc_3C();
     /* func_09A654F0_game_task */ virtual void vfunc_40();
     /* func_09A97138_game_task */ virtual void vfunc_50();
-    /* table +0x54 */ void func_09A70930_game_task(unsigned char type, unsigned short flags, void *arg, unsigned char arg4);
+    /* func_09A70930_game_task */ virtual void vfunc_54(unsigned char type, int flags, void *arg, unsigned char arg4);
     /* func_09A719B0_game_task */ virtual void vfunc_58(char *pkt, int idx);
     /* func_09A67530_game_task */ virtual void vfunc_6C(unsigned short a1, unsigned char a2, int a3);
     /* func_09BA6888_game_task */ virtual unsigned char vfunc_70();

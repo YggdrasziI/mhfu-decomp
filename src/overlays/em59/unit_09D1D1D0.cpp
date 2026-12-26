@@ -16,11 +16,11 @@ typedef float f32;
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09D1D1D0_em59(Unk089BF0D8 *s, s32 a1, u8 a2);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
+void func_09D1D1D0_em59(Unk089BF0D8 *s, u16 a1, u8 a2);
 }
 
-void func_09D1D1D0_em59(Unk089BF0D8 *s, s32 a1, u8 a2) {
+void func_09D1D1D0_em59(Unk089BF0D8 *s, u16 a1, u8 a2) {
     Vec v;
 
     s->unk4B0 = 1.0f;

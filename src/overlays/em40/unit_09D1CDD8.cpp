@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-extern void func_09AC8630(UnkObj_A *, s32, s32);
+extern void func_09AC8630(UnkObj_A *, unsigned short, unsigned short);
 void func_09D1CDD8_em40(Unk089BB798 *p, u8 mode);
 }
 

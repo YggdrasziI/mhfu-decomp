@@ -19,12 +19,12 @@ extern void func_09ACF688_game_task(UnkObj_A *p);
 extern void func_09ACC7B8_game_task(Unk09AC46B0 *p);
 extern void func_09ACC930_game_task(Unk09AC46B0 *p);
 extern void func_09AD8780_game_task(UnkObj_A *p, s32 arg);
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09AE84D8_game_task(Unk09AC46B0 *p, s32 a1, u8 a2);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
+void func_09AE84D8_game_task(Unk09AC46B0 *p, u16 a1, u8 a2);
 }
 
 /* func_09AE84D8_game_task (game_task.ovl, ULES01213) */
-void func_09AE84D8_game_task(Unk09AC46B0 *p, s32 a1, u8 a2) {
+void func_09AE84D8_game_task(Unk09AC46B0 *p, u16 a1, u8 a2) {
     p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 1:

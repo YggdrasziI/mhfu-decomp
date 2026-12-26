@@ -9,7 +9,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-unsigned char Unk089BF0D8::vfunc_30() {
+unsigned int Unk089BF0D8::vfunc_30() {
     if (this->vfunc_64() == 1) {
         return 0;
     }

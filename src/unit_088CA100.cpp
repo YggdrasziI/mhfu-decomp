@@ -23,10 +23,10 @@ extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, u8);
 }
 
-void Unk09A4F060_0::func_088CA100(s32 arg1, Unk09A4F060_0_94 *b, s32 arg3) {
+void Unk09A4F060_0::vfunc_94(UnkObj_A_50 *arg1, Unk09A4F060_0_94 *b, unsigned char arg3) {
     u8 lo;
 
     if (func_088567B4(D_089CC438) == 0) {

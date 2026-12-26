@@ -18,7 +18,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 void func_08865E40(Unk09AC46B0 *o);
 void func_09AD9860(Unk09AC46B0 *o, f32 a, f32 b, u16 flags);
-void func_09AC8690(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3);
+void func_09AC8690(Unk09AC46B0 *o, u16 a1, u16 a2, u8 a3);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -42,7 +42,7 @@ static inline f32 dist_pos(Vec *a, Vec *b) {
     return dist_vfpu(a, b);
 }
 
-void func_09D1EE08_em14(Unk089BBD80 *o, s32 id, u8 a2) {
+void func_09D1EE08_em14(Unk089BBD80 *o, u16 id, u8 a2) {
     o->unk4B0 = 1.0f;
     switch ((u16)id) {
     case 0:

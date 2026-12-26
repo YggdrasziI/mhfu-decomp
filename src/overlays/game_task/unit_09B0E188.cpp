@@ -7,12 +7,12 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 extern void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
-void func_09B0E188_game_task(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
+void func_09B0E188_game_task(Unk09AC46B0 *arg0, u16 arg1, u8 arg2);
 }
 
-void func_09B0E188_game_task(Unk09AC46B0 *arg0, s32 arg1, u8 arg2) {
+void func_09B0E188_game_task(Unk09AC46B0 *arg0, u16 arg1, u8 arg2) {
     ((char *)arg0)[0x280] = 0;
     switch ((u16)arg1) {
     case 0:

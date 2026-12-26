@@ -15,7 +15,7 @@ extern "C" {
 extern void func_08865A9C(UnkObj_A *, s32);
 extern f32 func_09AD84C0(UnkObj_A *self);
 extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, u16 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 void func_09D1DAD8_em15(Unk089BBC84 *p, u16 a1, u8 a2);
 }
 

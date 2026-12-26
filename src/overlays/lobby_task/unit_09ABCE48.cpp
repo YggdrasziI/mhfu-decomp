@@ -17,7 +17,7 @@ class Obj {
 public:
     virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
     virtual void vfunc_18(); virtual void vfunc_1C();
-    virtual s32 vfunc_20(u16 id);
+    virtual char *vfunc_20(u16 id);
 };
 
 #define F(type, off) (*(type *)((char *)self + (off)))
@@ -27,10 +27,10 @@ extern Unk09CFB898 *D_09CFB898;
 extern s32 func_09C1B698(Unk09CFB898 *, s32);
 extern u32 func_09C1B720(Unk09CFB898 *, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
-extern void func_08863E70(char *, s32, s32, s32, s32);
+extern void func_08863E70(char *, char *, s32, s32, s32);
 
 static inline void play(Obj *self, s32 i) {
-    s32 data;
+    char *data;
 
     if ((data = self->vfunc_20(*(u16 *)((char *)self + 0x324 + i * 2))) != 0) {
         func_08863E70((char *)self + 0x80, data, *(u16 *)((char *)self + 0x32C + i * 2),

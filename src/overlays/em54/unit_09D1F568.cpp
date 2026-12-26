@@ -32,9 +32,9 @@ void func_09AD8780(Unk09AC46B0 *o, s32 a);
 void func_09ACC640(Unk09AC46B0 *o);
 void func_09ACC930(Unk09AC46B0 *o);
 void func_09D1F3B8_em54(Unk089BECA0 *o, s32 on);
-void func_09AC8690(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3);
+void func_09AC8690(Unk09AC46B0 *o, u16 a1, u16 a2, u8 a3);
 
-void func_09D1F568_em54(Unk089BECA0 *o, s32 id, u8 a2) {
+void func_09D1F568_em54(Unk089BECA0 *o, u16 id, u8 a2) {
     Unk089BECA0_790 *s;
 
     o->unk4B0 = 1.0f;

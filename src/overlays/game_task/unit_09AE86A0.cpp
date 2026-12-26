@@ -14,12 +14,12 @@ typedef float f32;
 extern "C" {
 extern f32 func_09AD84C0_game_task(UnkObj_A *self);
 extern void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09AE86A0_game_task(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
+void func_09AE86A0_game_task(Unk09AC46B0 *arg0, u16 arg1, u8 arg2);
 }
 
 /* func_09AE86A0_game_task (game_task.ovl, ULES01213) */
-void func_09AE86A0_game_task(Unk09AC46B0 *arg0, s32 arg1, u8 arg2) {
+void func_09AE86A0_game_task(Unk09AC46B0 *arg0, u16 arg1, u8 arg2) {
     s16 cur;
 
     arg0->unk280 = 0;

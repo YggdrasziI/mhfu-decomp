@@ -18,7 +18,7 @@ typedef float f32;
 
 extern "C" {
 extern s32 *D_089CC000;
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 extern void func_08862354(float *, char *);
 }
 
@@ -101,7 +101,7 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-void Unk09A4F060_0::func_088C8AE0(UnkObj_A_50 *arg1, Unk09A4F060_0_6C *arg2, s32 arg3) {
+void Unk09A4F060_0::vfunc_6C(UnkObj_A_50 *arg1, Unk09A4F060_0_6C *arg2, unsigned char arg3) {
     float m[16] __attribute__((aligned(16)));
     f32 su;
     f32 sv;

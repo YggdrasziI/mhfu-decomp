@@ -13,7 +13,7 @@ extern void func_09B1D3E0_game_task(Unk09AC46B0 *, s32);
 extern void func_09B1D578_game_task(Unk09AC46B0 *, s32);
 }
 
-void Unk089BCB48::func_09B1D378_game_task(s32 arg1) {
+void Unk089BCB48::vfunc_6C(int arg1) {
     switch (((u8 *)this)[0x1E8]) {
     case 0x30:
     case 0x56:

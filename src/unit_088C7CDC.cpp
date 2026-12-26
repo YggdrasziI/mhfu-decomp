@@ -53,21 +53,21 @@ void func_088C7CDC(Unk09A4F060_0 *arg0) {
         }
         switch (e->unk0) {
         case 1: func_0886171C(b, 0, &arg0->unk70, e->unk3); break;
-        case 2: arg0->vfunc_54(b, e->unk4, e->unk3); break;
-        case 3: arg0->vfunc_58(b, e->unk4, e->unk3); break;
-        case 4: arg0->vfunc_5C(b, e->unk4, e->unk3); break;
-        case 5: arg0->vfunc_60(b, e->unk4, e->unk3); break;
-        case 6: arg0->vfunc_64(b, e->unk4, e->unk3); break;
-        case 7: arg0->vfunc_68(b, e->unk4, e->unk3); break;
-        case 8: arg0->vfunc_6C(b, e->unk4, e->unk3); break;
-        case 9: arg0->vfunc_70(b, e->unk4, e->unk3); break;
-        case 10: arg0->vfunc_74(b, e->unk4, e->unk3); break;
-        case 12: arg0->vfunc_7C(b, e->unk4, e->unk3); break;
-        case 13: arg0->vfunc_80(b, e->unk4, e->unk3); break;
-        case 14: arg0->vfunc_84(b, e->unk4, e->unk3); break;
-        case 15: arg0->vfunc_88(b, e->unk4); break;
-        case 16: arg0->vfunc_8C(b, e->unk4, e->unk3); break;
-        case 17: arg0->vfunc_90(b, e->unk4, e->unk3); break;
+        case 2: arg0->vfunc_54(b, (Unk09A4F060_0_54 *)e->unk4, e->unk3); break;
+        case 3: arg0->vfunc_58(b, (float *)e->unk4, e->unk3); break;
+        case 4: arg0->vfunc_5C(b, (Unk09A4F060_0_5C *)e->unk4, e->unk3); break;
+        case 5: arg0->vfunc_60(b, (Unk09A4F060_0_60 *)e->unk4, e->unk3); break;
+        case 6: arg0->vfunc_64(b, (Unk09A4F060_0_64 *)e->unk4, e->unk3); break;
+        case 7: arg0->vfunc_68(b, (Unk09A4F060_0_68 *)e->unk4, e->unk3); break;
+        case 8: arg0->vfunc_6C(b, (Unk09A4F060_0_6C *)e->unk4, e->unk3); break;
+        case 9: arg0->vfunc_70(b, (Unk09A4F060_0_70 *)e->unk4, e->unk3); break;
+        case 10: arg0->vfunc_74(b, (Unk09A4F060_0_74 *)e->unk4, e->unk3); break;
+        case 12: arg0->vfunc_7C(b, (Unk09A4F060_0_7C *)e->unk4, e->unk3); break;
+        case 13: arg0->vfunc_80(b, (unsigned short *)e->unk4, e->unk3); break;
+        case 14: arg0->vfunc_84(b, (Unk09A4F060_0_84 *)e->unk4, e->unk3); break;
+        case 15: arg0->vfunc_88(b, (Unk09A4F060_0_88 *)e->unk4); break;
+        case 16: arg0->vfunc_8C(b, (Unk09A4F060_0_8C *)e->unk4, e->unk3); break;
+        case 17: arg0->vfunc_90(b, (Unk09A4F060_0_90 *)e->unk4, e->unk3); break;
         case 19: arg0->vfunc_98(b, e->unk4); break;
         }
         if (e->unk1 & 4) {

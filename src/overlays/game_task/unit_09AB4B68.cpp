@@ -9,6 +9,7 @@
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
+typedef unsigned short u16;
 
 extern "C" {
 extern void func_09AB6670_game_task(Unk09AC46B0 *self);
@@ -19,7 +20,7 @@ extern void func_09AB73D0_game_task(Unk09AC46B0 *self, u8 *p);
 extern u8 *func_09ABAA90_game_task(char *self);
 extern void func_09ABAEF0_game_task(UnkObj_A *self);
 extern void func_09AC4418_game_task(Unk09AC46B0 *self);
-extern void func_09AC89F0_game_task(Unk09AC46B0 *self, s32 a, s32 b, s32 c);
+extern void func_09AC89F0_game_task(Unk09AC46B0 *self, u16 a, u16 b, u8 c);
 extern void func_09AC8A78_game_task(UnkObj_A *self);
 extern u8 *func_09AB6688_game_task(Unk09AC46B0 *self, u8 *p);
 extern u8 *func_09AB7410_game_task(Unk09AC46B0 *self, u8 *p);
@@ -154,8 +155,8 @@ void func_09AB4B68_game_task(Unk09AC46B0 *self) {
     s32 cont;
     u8 *p;
     s32 i;
-    s32 a1;
-    s32 a2;
+    u16 a1;
+    u16 a2;
     u8 st;
 
     cont = 1;

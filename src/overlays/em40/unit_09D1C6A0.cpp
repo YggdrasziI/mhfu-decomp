@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 extern void func_09ACC728(Unk09AC46B0 *p);
 extern void func_09ACC7B8(Unk09AC46B0 *p);
 extern void func_09ACC558(Unk09AC46B0 *p);
@@ -19,10 +19,10 @@ extern void func_09ACC930(Unk09AC46B0 *p);
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09AD3C70(UnkObj_A *p);
 extern void func_09AD7F48(UnkObj_A *p, s32 a);
-void func_09D1C6A0_em40(Unk089BB798 *p, s32 a1, u8 a2);
+void func_09D1C6A0_em40(Unk089BB798 *p, u16 a1, u8 a2);
 }
 
-void func_09D1C6A0_em40(Unk089BB798 *p, s32 a1, u8 a2) {
+void func_09D1C6A0_em40(Unk089BB798 *p, u16 a1, u8 a2) {
     p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 4:

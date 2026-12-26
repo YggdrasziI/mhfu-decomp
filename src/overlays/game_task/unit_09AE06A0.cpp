@@ -22,7 +22,7 @@ typedef float f32;
 
 extern "C" void func_09ACF500_game_task(Unk09AC46B0 *p);
 extern "C" void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-extern "C" void func_09AC8630_game_task(Unk09AC46B0 *p, s32 a, s32 b);
+extern "C" void func_09AC8630_game_task(Unk09AC46B0 *p, unsigned short a, unsigned short b);
 extern "C" s32 func_09AC9020_game_task(Unk09AC46B0 *a0, s16 a1);
 extern "C" void func_09ACD2B0_game_task(Unk09AC46B0 *p);
 extern "C" void func_09AC7668_game_task(Unk09AC46B0 *p);

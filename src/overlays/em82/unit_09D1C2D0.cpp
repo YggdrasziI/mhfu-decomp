@@ -17,15 +17,15 @@ extern void func_09AC73B0(UnkObj_A *, s32);
 extern void func_0886CE10(Unk08A62C7C *, s32);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340(UnkObj_A *p);
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern void func_09D1C4E8_em82(Unk089BB5A0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1C6A0_em82(Unk089BB5A0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1C918_em82(Unk089BB5A0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1CD68_em82(Unk089BB5A0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1D008_em82(Unk089BB5A0 *arg0, s32 arg1, u8 arg2);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
+extern void func_09D1C4E8_em82(Unk089BB5A0 *arg0, u16 arg1, u8 arg2);
+extern void func_09D1C6A0_em82(Unk089BB5A0 *arg0, u16 arg1, u8 arg2);
+extern void func_09D1C918_em82(Unk089BB5A0 *arg0, u16 arg1, u8 arg2);
+extern void func_09D1CD68_em82(Unk089BB5A0 *arg0, u16 arg1, u8 arg2);
+extern void func_09D1D008_em82(Unk089BB5A0 *arg0, u16 arg1, u8 arg2);
 }
 
-void Unk089BB5A0::func_09D1C2D0_em82(s32 a1, s32 a2, u8 a3) {
+void Unk089BB5A0::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3) {
     Unk089BB5A0_790 *q = &this->unk790;
 
     if (this->unk6DB != 0) {
@@ -38,7 +38,7 @@ void Unk089BB5A0::func_09D1C2D0_em82(s32 a1, s32 a2, u8 a3) {
         func_0886CE10(D_08A62C7C, q->unk38);
         q->unk38 = -1;
     }
-    switch ((u16)a1) {
+    switch (a1) {
     case 0:
         func_09D1C4E8_em82(this, a2, a3);
         break;
@@ -55,7 +55,7 @@ void Unk089BB5A0::func_09D1C2D0_em82(s32 a1, s32 a2, u8 a3) {
         func_09D1D008_em82(this, a2, a3);
         break;
     case 5:
-        if ((u16)a2 == 3) {
+        if (a2 == 3) {
             if (func_0886A58C(D_08A62C7C, this) != 0) {
                 func_09ADA340(this);
             }
@@ -64,7 +64,7 @@ void Unk089BB5A0::func_09D1C2D0_em82(s32 a1, s32 a2, u8 a3) {
         func_09AC8690(this, a1, a2, a3);
         break;
     case 7:
-        if ((u16)a2 == 0x10) {
+        if (a2 == 0x10) {
             this->unk280 = 2;
             this->unk200.y = D_09BCC5A8[this->unk29A];
         }

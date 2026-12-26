@@ -10,9 +10,9 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 
-void func_09D1A920_em58(Unk09AC46B0 *obj, s32 id, u8 arg)
+void func_09D1A920_em58(Unk09AC46B0 *obj, u16 id, u8 arg)
 {
     obj->unk4B0 = 1.0f;
     switch ((u16)id) {

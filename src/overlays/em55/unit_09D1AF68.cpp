@@ -14,7 +14,7 @@ extern u16 D_09CE5220[];
 
 extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-extern void func_09AC8630(UnkObj_A *, s32, s32);
+extern void func_09AC8630(UnkObj_A *, u16, u16);
 extern void func_09D1AC78_em55(Unk089BEE08 *);
 }
 

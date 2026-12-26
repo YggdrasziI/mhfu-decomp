@@ -28,7 +28,7 @@ typedef unsigned int u32;
 
 extern "C" {
 extern void func_08862354(float *, char *);
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, u8);
 }
 
 #define TO_RAD(a) (6.2831855f * (360.0f * (a) / 65536.0f / 360.0f))
@@ -126,7 +126,7 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-void Unk09A4F060_0::func_088C9D9C(UnkObj_A_50 *arg1, Unk09A4F060_0_90 *arg2, s32 arg3) {
+void Unk09A4F060_0::vfunc_90(UnkObj_A_50 *arg1, Unk09A4F060_0_90 *arg2, unsigned char arg3) {
     Mtx m;
     u32 t;
     float s1;

@@ -30,7 +30,7 @@ extern void func_08865E64(UnkObj_A *);
 extern s32 func_08865DD4(Unk09A652A0 *, s16);
 extern void func_08865E94(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
+extern void func_09AC8630_game_task(UnkObj_A *, u16, u16);
 
 #define F(o, T) (*(T *)(p + (o)))
 

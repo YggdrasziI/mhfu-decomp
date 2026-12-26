@@ -52,34 +52,34 @@ void func_088C7914(Unk09A4F060_0 *self) {
             func_0886171C(s, 0, &self->unk70, e->unk3);
             break;
         case 2:
-            self->vfunc_54(s, e->unk4, e->unk3);
+            self->vfunc_54(s, (Unk09A4F060_0_54 *)e->unk4, e->unk3);
             break;
         case 3:
-            self->vfunc_58(s, e->unk4, e->unk3);
+            self->vfunc_58(s, (float *)e->unk4, e->unk3);
             break;
         case 4:
-            self->vfunc_5C(s, e->unk4, e->unk3);
+            self->vfunc_5C(s, (Unk09A4F060_0_5C *)e->unk4, e->unk3);
             break;
         case 6:
-            self->vfunc_64(s, e->unk4, e->unk3);
+            self->vfunc_64(s, (Unk09A4F060_0_64 *)e->unk4, e->unk3);
             break;
         case 7:
-            self->vfunc_68(s, e->unk4, e->unk3);
+            self->vfunc_68(s, (Unk09A4F060_0_68 *)e->unk4, e->unk3);
             break;
         case 8:
-            self->vfunc_6C(s, e->unk4, e->unk3);
+            self->vfunc_6C(s, (Unk09A4F060_0_6C *)e->unk4, e->unk3);
             break;
         case 9:
-            self->vfunc_70(s, e->unk4, e->unk3);
+            self->vfunc_70(s, (Unk09A4F060_0_70 *)e->unk4, e->unk3);
             break;
         case 0xB:
-            self->vfunc_78(s, e->unk4, e->unk3);
+            self->vfunc_78(s, (unsigned short *)e->unk4, e->unk3);
             break;
         case 0xF:
-            self->vfunc_88(s, e->unk4);
+            self->vfunc_88(s, (Unk09A4F060_0_88 *)e->unk4);
             break;
         case 0x12:
-            self->vfunc_94(s, e->unk4, e->unk3);
+            self->vfunc_94(s, (Unk09A4F060_0_94 *)e->unk4, e->unk3);
         case 0x13:
             self->vfunc_98(s, e->unk4);
             break;

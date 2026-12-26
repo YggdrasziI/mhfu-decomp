@@ -285,34 +285,34 @@ struct Unk09A4F060_0 : public Unk089BAB18 {
     /* func_088CA558 */ virtual void vfunc_20();
     /* func_088CACCC */ virtual void vfunc_24();
     /* func_088CAB2C */ virtual Unk09A4F060_0_28 *vfunc_28();
-    virtual Unk09A4F060_0_30 *vfunc_2C(int);
-    virtual signed char vfunc_30(int);
+    /* func_088CAB34 */ virtual Unk09A4F060_0_30 *vfunc_2C(int);
+    /* func_088CAB64 */ virtual signed char vfunc_30(int);
     /* func_088CC4D8 */ virtual Unk09A4F060_0_28_28 *vfunc_34();
     /* func_088CC4E0 */ virtual int vfunc_38();
-    virtual char *vfunc_3C(unsigned char);
+    /* func_088CC4F0 */ virtual char *vfunc_3C(unsigned char);
     /* func_088CC4F8 */ virtual int vfunc_40();
     /* func_088CC500 */ virtual char *vfunc_44();
     /* func_088CC4E8 */ virtual Unk09A4F060_0_48 *vfunc_48();
     /* func_088CAF54 */ virtual void vfunc_4C();
     /* func_088CB004 */ virtual void vfunc_50();
-    virtual void vfunc_54(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_58(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_5C(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_60(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_64(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_68(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_6C(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_70(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_74(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_78(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_7C(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_80(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_84(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_88(UnkObj_A_50 *, void *);
-    virtual void vfunc_8C(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_90(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_94(UnkObj_A_50 *, void *, unsigned char);
-    virtual void vfunc_98(UnkObj_A_50 *, void *);
+    /* func_088C8114 */ virtual void vfunc_54(UnkObj_A_50 *, Unk09A4F060_0_54 *, unsigned char);
+    /* func_088C8360 */ virtual void vfunc_58(UnkObj_A_50 *, float *, unsigned char);
+    /* func_088C83F0 */ virtual void vfunc_5C(UnkObj_A_50 *, Unk09A4F060_0_5C *, unsigned char);
+    /* func_088C859C */ virtual void vfunc_60(UnkObj_A_50 *, Unk09A4F060_0_60 *, unsigned char);
+    /* func_088C8760 */ virtual void vfunc_64(UnkObj_A_50 *, Unk09A4F060_0_64 *, unsigned char);
+    /* func_088C88FC */ virtual void vfunc_68(UnkObj_A_50 *, Unk09A4F060_0_68 *, unsigned char);
+    /* func_088C8AE0 */ virtual void vfunc_6C(UnkObj_A_50 *, Unk09A4F060_0_6C *, unsigned char);
+    /* func_088C8E5C */ virtual void vfunc_70(UnkObj_A_50 *, Unk09A4F060_0_70 *, unsigned char);
+    /* func_088C9060 */ virtual void vfunc_74(UnkObj_A_50 *, Unk09A4F060_0_74 *, unsigned char);
+    /* func_088C9380 */ virtual void vfunc_78(UnkObj_A_50 *, unsigned short *, unsigned char);
+    /* func_088C95B0 */ virtual void vfunc_7C(UnkObj_A_50 *, Unk09A4F060_0_7C *, unsigned char);
+    /* func_088C96F8 */ virtual void vfunc_80(UnkObj_A_50 *, unsigned short *, unsigned char);
+    /* func_088C9834 */ virtual void vfunc_84(UnkObj_A_50 *, Unk09A4F060_0_84 *, unsigned char);
+    /* func_088C9988 */ virtual void vfunc_88(UnkObj_A_50 *, Unk09A4F060_0_88 *);
+    /* func_088C9B00 */ virtual void vfunc_8C(UnkObj_A_50 *, Unk09A4F060_0_8C *, unsigned char);
+    /* func_088C9D9C */ virtual void vfunc_90(UnkObj_A_50 *, Unk09A4F060_0_90 *, unsigned char);
+    /* func_088CA100 */ virtual void vfunc_94(UnkObj_A_50 *, Unk09A4F060_0_94 *, unsigned char);
+    /* func_088CA2D8 */ virtual void vfunc_98(UnkObj_A_50 *, void *);
     /* func_088CB474 */ virtual void vfunc_9C();
     /* func_08826EEC */ virtual unsigned char vfunc_A0();
     /* func_088CB46C */ virtual unsigned char vfunc_A4();
@@ -352,32 +352,30 @@ struct Unk09A4F060_0 : public Unk089BAB18 {
 
 
 
-    /* table +0x2C */ Unk09A4F060_0_30 *func_088CAB34();
-    /* table +0x30 */ signed char func_088CAB64();
-
-    /* table +0x3C */ char *func_088CC4F0();
 
 
 
 
-    /* table +0x54 */ void func_088C8114(UnkObj_A_50 *, Unk09A4F060_0_54 *, int);
-    /* table +0x58 */ void func_088C8360(UnkObj_A_50 *, float *, int);
-    /* table +0x5C */ void func_088C83F0(UnkObj_A_50 *, Unk09A4F060_0_5C *, int);
-    /* table +0x60 */ void func_088C859C(UnkObj_A_50 *, Unk09A4F060_0_60 *, int);
-    /* table +0x64 */ void func_088C8760(UnkObj_A_50 *, Unk09A4F060_0_64 *, int);
-    /* table +0x68 */ void func_088C88FC(UnkObj_A_50 *, Unk09A4F060_0_68 *, int);
-    /* table +0x6C */ void func_088C8AE0(UnkObj_A_50 *, Unk09A4F060_0_6C *, int);
-    /* table +0x70 */ void func_088C8E5C(UnkObj_A_50 *, Unk09A4F060_0_70 *, int);
-    /* table +0x74 */ void func_088C9060(UnkObj_A_50 *, Unk09A4F060_0_74 *, int);
-    /* table +0x78 */ void func_088C9380(int, unsigned short *, int);
-    /* table +0x7C */ void func_088C95B0(UnkObj_A_50 *, Unk09A4F060_0_7C *, int);
-    /* table +0x80 */ void func_088C96F8(UnkObj_A_50 *, unsigned short *, int);
-    /* table +0x84 */ void func_088C9834(UnkObj_A_50 *, Unk09A4F060_0_84 *, int);
-    /* table +0x88 */ void func_088C9988(UnkObj_A_50 *, Unk09A4F060_0_88 *);
-    /* table +0x8C */ void func_088C9B00(UnkObj_A_50 *, Unk09A4F060_0_8C *, int);
-    /* table +0x90 */ void func_088C9D9C(UnkObj_A_50 *, Unk09A4F060_0_90 *, int);
-    /* table +0x94 */ void func_088CA100(int, Unk09A4F060_0_94 *, int);
-    /* table +0x98 */ void func_088CA2D8();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

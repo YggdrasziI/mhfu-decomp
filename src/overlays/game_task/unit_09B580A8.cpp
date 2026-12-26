@@ -22,7 +22,7 @@ extern Unk08A631A0 *D_08A631A0;
 
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09ACC728_game_task(Unk09AC46B0 *p);
 extern void func_09ACC7B8_game_task(Unk09AC46B0 *p);
@@ -71,14 +71,14 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 #pragma optimize_for_size off
 
-void Unk089BCF38::func_09B580A8_game_task(s32 a1, s32 a2, u8 a3) {
+void Unk089BCF38::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3) {
     Unk089BCF38_790 *p;
     f32 step;
 
     p = &this->unk790;
-    switch ((u16)a1) {
+    switch (a1) {
     case 2:
-        switch ((u16)a2) {
+        switch (a2) {
         case 0xA:
             p->unk3C = func_09AC8AF0_game_task(this, &this->unk200, &this->unk5D0);
             break;
@@ -155,14 +155,14 @@ void Unk089BCF38::func_09B580A8_game_task(s32 a1, s32 a2, u8 a3) {
         }
         break;
     case 5:
-        if ((u16)a2 == 1) {
+        if (a2 == 1) {
             if (func_0886A58C(D_08A62C7C, this) != 0) {
                 func_09ADA340_game_task(this);
             }
         }
         break;
     case 4:
-        switch ((u16)a2) {
+        switch (a2) {
         case 3:
             func_09ACC728_game_task(this);
             break;

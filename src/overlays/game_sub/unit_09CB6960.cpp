@@ -17,9 +17,9 @@ extern "C" {
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
-s32 Unk089BE110::func_09CB6960_game_sub() {
+void Unk089BE110::vfunc_14() {
     Unk09D19760_19BC0 *e = this->unk44;
-    return func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)e, &e->unk10, 0);
+    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)e, &e->unk10, 0);
 }
 
 }

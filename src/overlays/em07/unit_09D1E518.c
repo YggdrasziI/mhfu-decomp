@@ -5,9 +5,9 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, unsigned short arg1, unsigned short arg2, u8 arg3);
 
-void func_09D1E518_em07(Unk09AC46B0 *arg0, s32 arg1, u8 arg2) {
+void func_09D1E518_em07(Unk09AC46B0 *arg0, unsigned short arg1, u8 arg2) {
     arg0->unk4B0 = 1.0f;
     func_09AC8690((UnkObj_A *)arg0, 0, arg1, arg2);
 }

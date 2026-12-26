@@ -17,7 +17,7 @@ extern s32 func_09D1D900_em59(Unk089BF0D8 *p);
 extern s32 func_09D1DAB0_em59(Unk089BF0D8 *p);
 }
 
-s32 Unk089BF0D8::func_09D26400_em59(u8 kind) {
+s32 Unk089BF0D8::vfunc_DC(unsigned char kind) {
     switch (kind) {
     default:
         return 0;

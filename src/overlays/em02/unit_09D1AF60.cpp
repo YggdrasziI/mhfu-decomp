@@ -13,7 +13,8 @@ extern void func_09D1B1F8_em02(Unk089BE6B0 *, s32, s16, UnkObj_A_50_8 *);
 extern void func_09D1B6D8_em02(Unk089BE6B0 *, s32, s16, UnkObj_A_50_8 *);
 }
 
-void Unk089BE6B0::func_09D1AF60_em02(s32 a1) {
+/* func_09D1AF60_em02 */
+void Unk089BE6B0::vfunc_6C(int a1) {
     s32 n;
     u8 *p;
     s32 i;

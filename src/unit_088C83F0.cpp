@@ -93,10 +93,10 @@ static inline void rot_z(float *m, float ang) {
 
 extern "C" {
 extern void func_08862354(float *, char *);
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 }
 
-void Unk09A4F060_0::func_088C83F0(UnkObj_A_50 *b, Unk09A4F060_0_5C *r, s32 d) {
+void Unk09A4F060_0::vfunc_5C(UnkObj_A_50 *b, Unk09A4F060_0_5C *r, unsigned char d) {
     struct {
         float m[12] __attribute__((aligned(16)));
         struct { f32 x, y, z; } t;

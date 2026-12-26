@@ -20,8 +20,8 @@ struct Obj {
     virtual void vfunc_14();
     virtual void vfunc_18();
     virtual void vfunc_1C();
-    virtual s32 vfunc_20(s32);
-    virtual void vfunc_24(s32, s32, s32);
+    virtual char *vfunc_20(s32);
+    virtual void vfunc_24(s32, char *, s32);
 
     s32 w4;
     char pad8[0xB4];

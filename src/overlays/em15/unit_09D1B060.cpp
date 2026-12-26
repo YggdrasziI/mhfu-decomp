@@ -18,7 +18,7 @@ extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 }
 
-void Unk089BBC84::func_09D1B060_em15(s16 a1) {
+void Unk089BBC84::vfunc_6C(int a1) {
     Unk089BBC84_790 *w;
     s32 n;
     u8 *p;
@@ -27,7 +27,7 @@ void Unk089BBC84::func_09D1B060_em15(s16 a1) {
     f32 f;
 
     w = &this->unk790;
-    if (a1 == 2) {
+    if ((s16)a1 == 2) {
         /* GE command 0x4A: texture U offset, as a 24-bit float. */
         f = (f32)(D_089CC438->unk1C & 0x3F) / 64.0f;
         if (this->unk2E4 == 0) {
@@ -42,12 +42,12 @@ void Unk089BBC84::func_09D1B060_em15(s16 a1) {
         *D_089CC000 = (*(s32 *)&f >> 8) | 0x4A000000;
         D_089CC000 += 1;
     }
-    n = (u8)func_08862748(this->unk50.unk0, a1);
-    p = func_08862768(this->unk50.unk0, a1, 0);
+    n = (u8)func_08862748(this->unk50.unk0, (s16)a1);
+    p = func_08862768(this->unk50.unk0, (s16)a1, 0);
     for (i = 0; i < n; i++, p++) {
         e = &this->unk50.unk8[*p];
         e->unk0[3] = this->unk230;
-        switch (a1) {
+        switch ((s16)a1) {
         case 1:
             switch (i) {
             case 1:

@@ -156,7 +156,7 @@ extern s32 func_0886A58C(Unk08A62C7C *, UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09AB3460_game_task(Unk09C121B0 *, Unk09C121B0_0 *);
 extern void func_09AB9070_game_task(UnkObj_A *, Vec *);
-extern void func_09AC8690_game_task(UnkObj_A *, s32, u16, u8);
+extern void func_09AC8690_game_task(UnkObj_A *, u16, u16, u8);
 extern void func_09ACC3A0_game_task(UnkObj_A *);
 extern void func_09ACC480_game_task(UnkObj_A *);
 extern void func_09ACC558_game_task(UnkObj_A *);
@@ -242,7 +242,7 @@ static inline void parts(VObj *o) {
 
 #pragma optimize_for_size off
 
-void func_09B30C98_game_task(VObj *o, s32 a1, u16 a2, u8 a3) {
+void func_09B30C98_game_task(VObj *o, u16 a1, u16 a2, u8 a3) {
     Unk089BCC44_790 *p;
     u8 save;
     f32 f;

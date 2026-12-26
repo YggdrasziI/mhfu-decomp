@@ -14,10 +14,10 @@ typedef float f32;
 
 extern "C" void func_08865A64(UnkObj_A *, s32);
 extern "C" void func_08865A9C(UnkObj_A *, s32);
-extern "C" void func_08863E70(UnkObj_A_80 *, s32, s32, s32, s32);
+extern "C" void func_08863E70(UnkObj_A_80 *, char *, s32, s32, s32);
 
 extern "C" void func_09A75930_game_task(Unk089BB330 *p, s32 id, s32 a2, s32 a3) {
-    s32 r;
+    char *r;
 
     if (id == 0x3F3 || id == 0x3F4 || id == 0x3F7 || id == 0x3F6 || id == 0x3F8 ||
         (p->unk299 == 1 && (u32)(id - 0x455) < 2)) {

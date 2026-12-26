@@ -6,5 +6,5 @@
 
 #include "unk_kinds.h"
 
-void Unk089BD034::vfunc_6C() {
+void Unk089BD034::vfunc_6C(int arg1) {
 }

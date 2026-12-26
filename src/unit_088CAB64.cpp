@@ -11,7 +11,8 @@ typedef signed char s8;
 typedef unsigned char u8;
 extern "C" {
 
-s8 Unk09A4F060_0::func_088CAB64() {
+/* func_088CAB64 */
+s8 Unk09A4F060_0::vfunc_30(int arg1) {
     u8 var_v0;
     Unk09A4F060_0_28 *temp_v0;
 

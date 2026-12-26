@@ -14,7 +14,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09ABAEF0(UnkObj_A *);
 }
 
-void Unk089BBC84::vfunc_C8(int src) {
+void Unk089BBC84::vfunc_C8(unsigned char *src) {
     Unk089BBC84_790 *sub = &this->unk790;
 
     this->unk790.unk50 = *(u8 *)(src + 0x1F);

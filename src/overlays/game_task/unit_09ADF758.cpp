@@ -19,7 +19,7 @@ extern "C" {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern u8 func_09AD8588_game_task(Unk09AC46B0 *);
-extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
+extern void func_09AC8630_game_task(UnkObj_A *, u16, u16);
 extern void func_09C97120(UnkObj_A *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 }
 

@@ -36,7 +36,7 @@ extern "C" {
 extern u32 *D_089CC000;
 extern f32 func_08897D28(f32 x);
 extern void func_08862354(char *, char *);
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 }
 
 static inline void mtx_identity(Mtx *dst) {
@@ -72,7 +72,7 @@ static inline void rot_y(Mtx *m, f32 ang) {
     }
 }
 
-void Unk09A4F060_0::func_088C9B00(UnkObj_A_50 *arg1, Unk09A4F060_0_8C *arg2, s32 arg3) {
+void Unk09A4F060_0::vfunc_8C(UnkObj_A_50 *arg1, Unk09A4F060_0_8C *arg2, unsigned char arg3) {
     Bits a;
     Bits b;
     Mtx m;

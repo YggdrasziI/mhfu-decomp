@@ -28,7 +28,7 @@ extern s32 func_09D1E308_em83(Unk089BB4A4 *p, Vec *out);
 extern void func_09AB9070(Unk09AC46B0 *p, char *v);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09AD10A0(Unk09AC46B0 *, char *);
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -67,7 +67,7 @@ static inline s32 is_busy(Unk09AC46B0 *p) {
     return (p->unk410 & 0x40) ? 1 : 0;
 }
 
-void func_09D1DD58_em83(Unk089BB4A4 *p, s32 a1, u8 a2) {
+void func_09D1DD58_em83(Unk089BB4A4 *p, u16 a1, u8 a2) {
     Unk089BB4A4_790 *q = &p->unk790;
     Vec pt;
     u16 d;

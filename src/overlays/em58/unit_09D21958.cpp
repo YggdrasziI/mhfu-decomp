@@ -8,6 +8,6 @@
 /* func_09D21958_em58 (em07.ovl, ULES01213) */
 typedef unsigned char u8;
 
-int Unk089BEF04::func_09D21958_em58(u8 v) {
+unsigned char Unk089BEF04::vfunc_D8(unsigned char v) {
     return this->unk790.unk0 != v;
 }

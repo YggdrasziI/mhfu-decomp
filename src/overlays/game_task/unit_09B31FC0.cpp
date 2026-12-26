@@ -12,7 +12,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-u32 Unk089BCC44::func_09B31FC0_game_task() {
+unsigned int Unk089BCC44::vfunc_30() {
     f32 s = 1.0f;
     f32 d;
 

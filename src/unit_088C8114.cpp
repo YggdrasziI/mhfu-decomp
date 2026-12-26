@@ -23,7 +23,7 @@ typedef unsigned int u32;
 
 extern "C" {
 extern void func_08862354(char *, char *);
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 }
 
 static inline void mtx_identity(Mtx *dst) {
@@ -104,7 +104,7 @@ static inline void rot_z(Mtx *m, float ang) {
     }
 }
 
-void Unk09A4F060_0::func_088C8114(UnkObj_A_50 *a1, Unk09A4F060_0_54 *p, s32 a3) {
+void Unk09A4F060_0::vfunc_54(UnkObj_A_50 *a1, Unk09A4F060_0_54 *p, unsigned char a3) {
     Mtx m;
     u16 v;
     float ang;

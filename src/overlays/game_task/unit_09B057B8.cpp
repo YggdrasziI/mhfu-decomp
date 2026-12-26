@@ -48,7 +48,7 @@ static inline u16 cur_id(Unk09AC46B0 *p) {
     return base_id(id);
 }
 
-s32 Unk089BC560::func_09B057B8_game_task(u8 mode) {
+s32 Unk089BC560::vfunc_DC(unsigned char mode) {
     Unk089BC560_790 *q = &this->unk790;
 
     switch (mode) {

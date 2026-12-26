@@ -15,10 +15,10 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern "C" {
-void func_09D1A200_em83(Unk089BB4A4 *o, s32 a);
+void func_09D1A200_em83(Unk089BB4A4 *o);
 
-void Unk089BB4A4::func_09D1A318_em83(s32 arg1) {
-    func_09D1A200_em83(this, arg1);
+void Unk089BB4A4::vfunc_74() {
+    func_09D1A200_em83(this);
     this->unk280 = 4;
     this->vfunc_88(2, 0, 0);
 }

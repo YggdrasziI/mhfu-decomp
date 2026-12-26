@@ -7,7 +7,7 @@
 
 typedef unsigned char u8;
 
-void Unk089BBC84::func_09D27AE0_em15(u8 *a1) {
+void Unk089BBC84::vfunc_B4(unsigned char *a1) {
     a1[0x1F] = ((u8 *)this)[0x7E0];
     a1[0x1E] = ((u8 *)this)[0x7E1];
 }

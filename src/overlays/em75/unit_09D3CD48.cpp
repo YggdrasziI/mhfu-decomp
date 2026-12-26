@@ -19,7 +19,7 @@ extern "C" {
 
 void func_08865E40(Unk09AC46B0 *o);
 void func_09AB9070(Unk09AC46B0 *o, Vec *v);
-void func_09AC8690(Unk09AC46B0 *o, s32 a1, u16 a2, u8 a3);
+void func_09AC8690(Unk09AC46B0 *o, u16 a1, u16 a2, u8 a3);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

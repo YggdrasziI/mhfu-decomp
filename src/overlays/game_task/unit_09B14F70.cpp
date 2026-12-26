@@ -25,7 +25,7 @@ static inline char *slot_get(Unk09C121B0 *base, s32 i)
     return (char *)base->unk1220[i];
 }
 
-unsigned char Unk089BC854::vfunc_DC(unsigned char mode) {
+int Unk089BC854::vfunc_DC(unsigned char mode) {
     Unk09C121B0 *base;
     UnkObj_A *e;
     u8 i;

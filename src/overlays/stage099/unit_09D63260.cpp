@@ -10,9 +10,10 @@
 
 typedef int s32;
 typedef unsigned char u8;
-void Unk089C3EBC::func_09D63260_stage099(UnkObj_A_50 *arg1, u8 *arg2) {
+void Unk089C3EBC::vfunc_98(UnkObj_A_50 *arg1, void *arg2_) {
+    u8 *arg2 = (u8 *)arg2_;
     if (this->func_088CB32C() == 1) {
         s32 k = *arg2;
-        this->vfunc_64(arg1, arg2 + 2, k);
+        this->vfunc_64(arg1, (Unk09A4F060_0_64 *)(arg2 + 2), k);
     }
 }

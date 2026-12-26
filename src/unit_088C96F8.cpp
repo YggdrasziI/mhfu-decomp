@@ -15,7 +15,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern "C" {
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 extern void func_08862354(char *, char *);
 }
 
@@ -62,7 +62,8 @@ static inline void mtx_identity(Mtx *m) {
     }
 }
 
-void Unk09A4F060_0::func_088C96F8(UnkObj_A_50 *arg1, u16 *arg2, s32 arg3) {
+/* func_088C96F8 */
+void Unk09A4F060_0::vfunc_80(UnkObj_A_50 *arg1, unsigned short *arg2, unsigned char arg3) {
     Vec v;
     Mtx m;
     f32 s;

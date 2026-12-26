@@ -637,7 +637,8 @@ extern void func_09AC73B0(UnkObj_A *, s32);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340(UnkObj_A *p);
 extern void func_09D1F568_em54(Unk089BECA0 *p, u16 a1, u8 a2);
-void Unk089BECA0::func_09D20478_em54(u16 a1, u16 a2, u8 a3) {
+/* func_09D20478_em54 */
+void Unk089BECA0::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3) {
     Unk089BECA0_790 *q = &((Unk089BECA0 *)this)->unk790;
     s32 flag = 0;
 
@@ -975,7 +976,8 @@ u8 func_09D20B80_em54(char *p) {
 /*
  * Same code as func_08813558 (src/unit_08813558.c) with other symbols.
  */
-void Unk089BECA0::func_09D20C58_em54(s32 arg1) {
+/* func_09D20C58_em54 */
+void Unk089BECA0::vfunc_48() {
     this->Unk09AC46B0::vfunc_48();
 }
 
@@ -1172,7 +1174,7 @@ void func_09D211F8_em54(Unk089BECA0 *p, s32 a1, s32 a2) {
 }
 
 /* ---- unit_09D21200 ---- */
-extern void func_09AC8630(UnkObj_A *, s32, s32);
+extern void func_09AC8630(UnkObj_A *, u16, u16);
 void func_09D21200_em54(Unk089BECA0 *p, u8 a1) {
     p->unk280 = 2;
     p->unk4B5 = 1;
@@ -1191,7 +1193,8 @@ void func_09D21200_em54(Unk089BECA0 *p, u8 a1) {
 
 /* ---- unit_09D21260 ---- */
 extern void func_09AD76E8(Unk09AC46B0 *p, u16 n);
-void Unk089BECA0::func_09D21260_em54(s32 i) {
+/* func_09D21260_em54 */
+void Unk089BECA0::vfunc_E8(signed char i) {
     if ((u32)(this->unk1E8 - 0x40) < 2) {
         switch ((s8)i) {
         case 0:

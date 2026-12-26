@@ -12,7 +12,7 @@ extern "C" {
 s32 func_09D27C10_em15(Unk089BBC84 *self, u16 id);
 }
 
-unsigned char Unk089BBC84::vfunc_DC(unsigned char kind) {
+int Unk089BBC84::vfunc_DC(unsigned char kind) {
     Unk089BBC84_790 *sub = &this->unk790;
 
     switch (kind) {

@@ -15,7 +15,7 @@ typedef float f32;
 extern "C" {
 
 void func_09AD9860(Unk09AC46B0 *o, f32 a, f32 b, u16 flags);
-void func_09AC8690(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3);
+void func_09AC8690(Unk09AC46B0 *o, u16 a1, u16 a2, u8 a3);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -50,7 +50,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1ED68_em02(Unk089BE6B0 *o, s32 id, u8 a2) {
+void func_09D1ED68_em02(Unk089BE6B0 *o, u16 id, u8 a2) {
     Unk089BE6B0_790 *sub;
     f32 d;
 

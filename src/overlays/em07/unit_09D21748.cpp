@@ -19,7 +19,7 @@ extern u16 func_088C77D8(Unk09A4F060 *, u8);
 extern void func_09ABAEF0(UnkObj_A *);
 }
 
-void Unk089BE7F0::func_09D21748_em07(char *p) {
+void Unk089BE7F0::vfunc_C8(unsigned char *p) {
     Unk089BE7F0_790 *s = &this->unk790;
 
     if (s->unk0 < *(u8 *)(p + 0x1F)) {

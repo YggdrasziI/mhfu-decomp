@@ -16,14 +16,14 @@ extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 }
 
-void Unk089BC26C::func_09AE64E8_game_task(s16 kind) {
+void Unk089BC26C::vfunc_6C(int kind) {
     s32 n;
     u8 *p;
     s32 i;
     u8 *q;
 
-    n = (u8)func_08862748(this->unk50.unk0, kind);
-    p = func_08862768(this->unk50.unk0, kind, 0);
+    n = (u8)func_08862748(this->unk50.unk0, (s16)kind);
+    p = func_08862768(this->unk50.unk0, (s16)kind, 0);
     for (i = 0; i < n; i++, p++) {
         q = (u8 *)&this->unk50.unk8[*p];
         if (this->unk1E8 == 8) {
@@ -32,7 +32,7 @@ void Unk089BC26C::func_09AE64E8_game_task(s16 kind) {
             q[2] = 0x41;
         }
         q[3] = this->unk230;
-        switch (kind) {
+        switch ((s16)kind) {
         case 0:
             switch (i) {
             case 2:

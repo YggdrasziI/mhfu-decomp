@@ -20,7 +20,7 @@ extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 }
 
-void Unk089BC65C::func_09B0E460_game_task(s16 id) {
+void Unk089BC65C::vfunc_6C(int id) {
     s16 mode;
     s32 n;
     u8 *p;
@@ -33,8 +33,8 @@ void Unk089BC65C::func_09B0E460_game_task(s16 id) {
     } else {
         mode = D_089CC438->unk1C % 98;
     }
-    n = func_08862748(this->unk50.unk0, id) & 0xFF;
-    p = func_08862768(this->unk50.unk0, id, 0);
+    n = func_08862748(this->unk50.unk0, (s16)id) & 0xFF;
+    p = func_08862768(this->unk50.unk0, (s16)id, 0);
     for (i = 0; i < n; i++, p++) {
         e = &this->unk50.unk8[*p];
         e->unk0[3] = this->unk230;

@@ -33,7 +33,7 @@ struct Unk089BAEFC : public UnkObj_A {
     /* func_09A664D0_edit_task */ virtual void vfunc_0C();
     /* func_09A66398_edit_task */ virtual void vfunc_10();
     /* func_09A66490_edit_task */ virtual void vfunc_14();
-    /* func_09A66A50_edit_task */ virtual void vfunc_24(int arg1, int arg2, int arg3);
+    /* func_09A66A50_edit_task */ virtual void vfunc_24(int arg1, char *arg2, int arg3);
     /* func_09A66888_edit_task */ virtual void vfunc_38();
 };
 
@@ -70,7 +70,7 @@ struct Unk089BAF3C : public Unk088CE05C {
     /* func_09AA97D8_lobby_task */ virtual void vfunc_3C();
     /* func_09AA9370_lobby_task */ virtual void vfunc_40();
     /* func_09AA9910_lobby_task */ virtual void vfunc_50();
-    /* table +0x6C */ void func_09AAED10_lobby_task(int a1, int a2, unsigned short a3);
+    /* func_09AAED10_lobby_task */ virtual void vfunc_6C(unsigned short a1, unsigned char a2, int a3);
     /* func_09AA9FE0_lobby_task */ virtual void vfunc_74();
 };
 
@@ -119,9 +119,9 @@ struct Unk089BB034 : public UnkObj_A {
     /* func_09ABB558_lobby_task */ virtual void vfunc_10();
     /* func_09AD4FA8_lobby_task */ virtual void vfunc_18();
     /* func_09AD45B8_lobby_task */ virtual void vfunc_1C();
-    /* table +0x20 */ char *func_09ABCFD8_lobby_task(unsigned int arg1);
-    /* func_09ABD960_lobby_task */ virtual void vfunc_24(int id, int data, int slot);
-    /* func_09ABDA18_lobby_task */ virtual void vfunc_28(int id, int data, int slot, float frame);
+    /* func_09ABCFD8_lobby_task */ virtual char *vfunc_20(unsigned int arg1);
+    /* func_09ABD960_lobby_task */ virtual void vfunc_24(int id, char *data, int slot);
+    /* func_09ABDA18_lobby_task */ virtual void vfunc_28(int id, char *data, int slot, float frame);
     /* func_09ABDB70_lobby_task */ virtual void vfunc_34(float *a, float *b);
     /* func_09ABB600_lobby_task */ virtual void vfunc_38();
 };

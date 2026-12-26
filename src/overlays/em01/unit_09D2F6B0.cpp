@@ -11,11 +11,11 @@ typedef short s16;
 typedef unsigned char u8;
 
 extern "C" {
-void func_09D2F6B0_em01(Unk089BBE7C *p, s16 a1, s16 a2, u8 *e);
+void func_09D2F6B0_em01(Unk089BBE7C *p, s32 a1, s16 a2, u8 *e);
 }
 
-void func_09D2F6B0_em01(Unk089BBE7C *p, s16 a1, s16 a2, u8 *e) {
-    switch (a1) {
+void func_09D2F6B0_em01(Unk089BBE7C *p, s32 a1, s16 a2, u8 *e) {
+    switch ((s16)a1) {
     case 0:
         switch (a2) {
         case 0:

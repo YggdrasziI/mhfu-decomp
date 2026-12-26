@@ -19,18 +19,18 @@ extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 }
 
-void Unk089BCE3C::func_09B56CF8_game_task(s16 arg1) {
+void Unk089BCE3C::vfunc_6C(int arg1) {
     s32 n;
     u8 *e;
     s32 i;
     char *q;
 
-    n = (u8)func_08862748(this->unk50.unk0, arg1);
-    e = func_08862768(this->unk50.unk0, arg1, 0);
+    n = (u8)func_08862748(this->unk50.unk0, (s16)arg1);
+    e = func_08862768(this->unk50.unk0, (s16)arg1, 0);
     for (i = 0; i < n; i++, e++) {
         q = (char *)&this->unk50.unk8[*e];
         q[3] = this->unk230;
-        switch (arg1) {
+        switch ((s16)arg1) {
         case 0:
             switch (i) {
             case 0:

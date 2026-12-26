@@ -7,6 +7,6 @@
 
 typedef unsigned char u8;
 
-unsigned char Unk089BEE08::vfunc_DC(unsigned char arg1) {
+int Unk089BEE08::vfunc_DC(unsigned char arg1) {
     return this->unk790.unk0;
 }

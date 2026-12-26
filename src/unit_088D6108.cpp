@@ -17,7 +17,8 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *func_08865254(Unk088CE05C *, u32);
 }
 
-char *Unk088CE05C::func_088D6108(u32 arg1) {
+/* func_088D6108 */
+char *Unk088CE05C::vfunc_20(unsigned int arg1) {
     Unk09A4F0C4 *g;
     char *base;
     u32 id;

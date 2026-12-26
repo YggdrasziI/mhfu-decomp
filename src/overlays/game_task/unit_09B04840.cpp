@@ -20,7 +20,7 @@ extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
-extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
+extern void func_09AC8630_game_task(UnkObj_A *, u16, u16);
 extern void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09ADA340_game_task(UnkObj_A *p);
 }
@@ -58,10 +58,10 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void Unk089BC560::func_09B04840_game_task(s32 a, s32 b) {
+void Unk089BC560::vfunc_88(unsigned short a, unsigned short b, unsigned char arg3) {
     Unk089BC560_790 *s = &this->unk790;
 
-    switch ((u16)a) {
+    switch (a) {
     case 0:
     case 2:
     case 3:
@@ -69,7 +69,7 @@ void Unk089BC560::func_09B04840_game_task(s32 a, s32 b) {
     case 6:
         break;
     case 1:
-        switch ((u16)b) {
+        switch (b) {
         case 0:
             vec_copy(&this->unk5D0, (Vec *)&s->unk10);
             ((char *)this)[0x637] = 1;
@@ -91,7 +91,7 @@ void Unk089BC560::func_09B04840_game_task(s32 a, s32 b) {
         }
         break;
     case 5:
-        if ((u16)b == 3 && func_0886A58C(D_08A62C7C, this) != 0) {
+        if (b == 3 && func_0886A58C(D_08A62C7C, this) != 0) {
             func_09ADA340_game_task(this);
         }
         break;

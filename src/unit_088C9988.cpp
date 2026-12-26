@@ -56,7 +56,7 @@ static inline void mtx_identity(Mtx *m) {
     }
 }
 
-void Unk09A4F060_0::func_088C9988(UnkObj_A_50 *arg1, Unk09A4F060_0_88 *arg2) {
+void Unk09A4F060_0::vfunc_88(UnkObj_A_50 *arg1, Unk09A4F060_0_88 *arg2) {
     f32 d;
     Mtx mtx __attribute__((aligned(16)));
     Vec3W cam __attribute__((aligned(16)));

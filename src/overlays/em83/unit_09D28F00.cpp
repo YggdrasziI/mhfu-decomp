@@ -47,7 +47,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-unsigned char Unk089BB4A4::vfunc_DC(unsigned char flag) {
+int Unk089BB4A4::vfunc_DC(unsigned char flag) {
     if (flag != 0) {
         return 0;
     }

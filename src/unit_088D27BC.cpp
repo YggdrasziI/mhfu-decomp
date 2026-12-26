@@ -7,7 +7,8 @@
 
 typedef int s32;
 
-void Unk088CE05C::func_088D27BC(s32 *arg1, s32 *arg2) {
-    *arg1 = 0x40800000;
-    *arg2 = 0x40800000;
+/* func_088D27BC */
+void Unk088CE05C::vfunc_34(float *arg1, float *arg2) {
+    *arg1 = 4.0f;
+    *arg2 = 4.0f;
 }

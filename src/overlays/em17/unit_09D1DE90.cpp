@@ -18,7 +18,7 @@ extern "C" {
 
 void func_08865E40(UnkObj_A *o);
 void func_09AB9070(Unk09AC46B0 *o, Vec *v);
-void func_09AC8690(UnkObj_A *o, s32 a1, s32 a2, u8 a3);
+void func_09AC8690(UnkObj_A *o, u16 a1, u16 a2, u8 a3);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -38,7 +38,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09D1DE90_em17(Unk089BBB88 *o, s32 id, u8 a2) {
+void func_09D1DE90_em17(Unk089BBB88 *o, u16 id, u8 a2) {
     o->unk4B0 = 1.0f;
     switch ((u16)id) {
     case 0:

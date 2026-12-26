@@ -21,7 +21,7 @@ typedef struct Obj {
     virtual void vfunc_14();
     virtual void vfunc_18();
     virtual void vfunc_1C();
-    virtual s32 vfunc_20(s32);
+    virtual char *vfunc_20(s32);
 
     char pad4[0x7C];
     Anim unk80;
@@ -31,9 +31,9 @@ typedef struct Obj {
 
 extern "C" {
 
-extern void func_08863DF4(UnkObj_A_80 *, s32, u32, s32, float);
+extern void func_08863DF4(UnkObj_A_80 *, char *, u32, s32, float);
 
-void func_08865810(Obj *arg0, s32 arg1, s32 arg2, s32 arg3, float arg4) {
+void func_08865810(Obj *arg0, s32 arg1, char *arg2, s32 arg3, float arg4) {
     u32 i;
 
     if (arg3 == -1) {

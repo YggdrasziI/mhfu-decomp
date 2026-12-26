@@ -10,18 +10,19 @@ extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 }
 
-void Unk089BB798::func_09D1ADA0_em40(s16 a1) {
+/* func_09D1ADA0_em40 */
+void Unk089BB798::vfunc_6C(int a1) {
     s32 n;
     u8 *p;
     s32 i;
     UnkObj_A_50_8 *e;
 
-    n = (u8)func_08862748(this->unk50.unk0, a1);
-    p = func_08862768(this->unk50.unk0, a1, 0);
+    n = (u8)func_08862748(this->unk50.unk0, (s16)a1);
+    p = func_08862768(this->unk50.unk0, (s16)a1, 0);
     for (i = 0; i < n; i++, p++) {
         e = &this->unk50.unk8[*p];
         e->unk0[3] = this->unk230;
-        switch (a1) {
+        switch ((s16)a1) {
         case 0:
             switch (i) {
             case 5:

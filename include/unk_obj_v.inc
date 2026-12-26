@@ -7,11 +7,11 @@
     /* func_08864634 */ virtual void vfunc_14();
     /* func_088646A4 */ virtual void vfunc_18();
     /* func_088646AC */ virtual void vfunc_1C();
-    virtual int vfunc_20(int);
-    virtual void vfunc_24(int, int, int);
-    virtual void vfunc_28(int, int, int, float);
+    virtual char *vfunc_20(unsigned int);
+    virtual void vfunc_24(int, char *, int);
+    virtual void vfunc_28(int, char *, int, float);
     /* func_08865EC0 */ virtual void vfunc_2C();
-    virtual unsigned char vfunc_30();
+    virtual unsigned int vfunc_30();
     virtual void vfunc_34(float *, float *);
     virtual void vfunc_38();
     /* func_08865A24 */ virtual void vfunc_3C();

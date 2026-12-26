@@ -15,15 +15,15 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09ACD758_game_task(UnkObj_A *, s32, s32, u8 *);
-extern void func_09AC87E8_game_task(UnkObj_A *, s32, s32);
-void func_09AD1E60_game_task(Unk09AC46B0 *p, s32 a, s32 b, s32 c);
+extern void func_09AC87E8_game_task(UnkObj_A *, u16, u16);
+void func_09AD1E60_game_task(Unk09AC46B0 *p, u16 a, u16 b, s32 c);
 }
 
 static inline u8 has_flag(Unk09AC46B0 *p) {
     return (p->unk638 & 2) != 0;
 }
 
-void func_09AD1E60_game_task(Unk09AC46B0 *p, s32 a, s32 b, s32 c) {
+void func_09AD1E60_game_task(Unk09AC46B0 *p, u16 a, u16 b, s32 c) {
     if (p->unk6DB != 0) {
         if (has_flag(p)) {
             p->unk6DF = a;

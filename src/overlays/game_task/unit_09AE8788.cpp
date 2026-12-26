@@ -20,8 +20,8 @@ extern void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern u8 func_09AE8A90_game_task(Unk09AC46B0 *, Vec *);
 extern void func_09AB9070_game_task(Unk09AC46B0 *, Vec *);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09AE8788_game_task(Unk089BC26C *p, s32 next, u8 arg2);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
+void func_09AE8788_game_task(Unk089BC26C *p, u16 next, u8 arg2);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -57,7 +57,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09AE8788_game_task(Unk089BC26C *p, s32 next, u8 arg2) {
+void func_09AE8788_game_task(Unk089BC26C *p, u16 next, u8 arg2) {
     u16 mode;
     s32 ang;
     Unk089BC26C_790 *q;

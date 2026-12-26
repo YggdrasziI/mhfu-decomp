@@ -15,11 +15,11 @@ typedef float f32;
 
 extern "C" {
 extern s32 *D_089CC000;
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 extern void func_08862354(char *, char *);
 }
 
-void Unk09A4F060_0::func_088C8E5C(UnkObj_A_50 *arg1, Unk09A4F060_0_70 *arg2, s32 arg3) {
+void Unk09A4F060_0::vfunc_70(UnkObj_A_50 *arg1, Unk09A4F060_0_70 *arg2, unsigned char arg3) {
     f32 su;
     f32 sv;
     f32 m[4][4] __attribute__((aligned(16)));

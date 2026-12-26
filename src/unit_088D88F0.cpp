@@ -5,8 +5,9 @@
 #include "unk_objects.h"
 
 /* func_088D88F0 */
-void Unk088CE05C::vfunc_54(int arg1, int arg2, void *arg3, int arg4) {
+void Unk088CE05C::vfunc_54(unsigned char arg1, int arg2, void *arg3, unsigned char arg4) {
 }
 
-void Unk088CE05C::func_088D88F8() {
+/* func_088D88F8 */
+void Unk088CE05C::vfunc_58(char *arg1, int arg2) {
 }

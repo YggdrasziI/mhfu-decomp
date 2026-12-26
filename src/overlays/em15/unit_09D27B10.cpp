@@ -9,7 +9,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 
-void Unk089BBC84::func_09D27B10_em15(u8 *b) {
+void Unk089BBC84::vfunc_BC(unsigned char *b) {
     ((u8 *)this)[0x7E0] = b[0x1F];
     ((u8 *)this)[0x7E1] = ((s8 *)b)[0x1E];
 }

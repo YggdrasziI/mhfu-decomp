@@ -46,7 +46,7 @@ struct Obj {
     virtual void vfunc_14();
     virtual void vfunc_18();
     virtual void vfunc_1C();
-    virtual s32 vfunc_20(u16);
+    virtual char *vfunc_20(u16);
 
     char pad4[0x7C];
     char unk80[0x3C];
@@ -72,7 +72,7 @@ extern Alt D_09BD38E8_game_task[];
 extern Rec D_09BD38F0_game_task[];
 
 extern void func_09AC5200_game_task(Obj *);
-extern void func_08863E70(UnkObj_A_80 *, s32, s32, s32, s32);
+extern void func_08863E70(UnkObj_A_80 *, char *, s32, s32, s32);
 
 static inline bool bit1(Obj *o, s32 i) {
     return (o->unkBC[i].unk0 & 1) != 0;
@@ -90,7 +90,7 @@ void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3) {
     s32 v;
     s32 t;
     u8 kind;
-    s32 r;
+    char *r;
 
     if (o->unk640 == 0) {
         return;

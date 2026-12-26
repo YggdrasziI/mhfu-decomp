@@ -29,7 +29,8 @@ extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
-void Unk089C30C8::func_09D63290_stage080(UnkObj_A_50 *mdl, Unk089C30C8_98 *k) {
+void Unk089C30C8::vfunc_98(UnkObj_A_50 *mdl, void *k_) {
+    Unk089C30C8_98 *k = (Unk089C30C8_98 *)k_;
     f32 fb;
     f32 fa;
 

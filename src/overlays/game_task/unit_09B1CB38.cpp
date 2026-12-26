@@ -27,7 +27,7 @@ extern "C" {
 extern Ent D_09BE6AC8_game_task[];
 void func_09ACF500_game_task(Unk09AC46B0 *p);
 void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-void func_09AC8630_game_task(Unk09AC46B0 *p, s32 a, s32 b);
+void func_09AC8630_game_task(Unk09AC46B0 *p, unsigned short a, unsigned short b);
 void func_09AC7668_game_task(Unk09AC46B0 *p);
 }
 

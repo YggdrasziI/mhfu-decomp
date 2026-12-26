@@ -14,7 +14,7 @@ typedef int s32;
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 extern void func_09ACC930_game_task(Unk09AC46B0 *p);
 extern void func_09ACC8A0_game_task(Unk09AC46B0 *p);
 extern void func_09AB9070_game_task(Unk09AC46B0 *self, char *p);
@@ -22,15 +22,15 @@ extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340_game_task(UnkObj_A *p);
 }
 
-void Unk089BC368::func_09AF40F8_game_task(s32 arg1, s32 arg2, u8 arg3) {
+void Unk089BC368::vfunc_88(unsigned short arg1, unsigned short arg2, unsigned char arg3) {
     Unk089BC368_790 *p;
 
     this->unk790.unk4E = 0;
     p = &this->unk790;
-    switch ((u16)arg1) {
+    switch (arg1) {
     case 0:
         ((char *)this)[0x280] = 0;
-        switch ((u16)arg2) {
+        switch (arg2) {
         case 0xB:
             break;
         case 0xF:
@@ -42,7 +42,7 @@ void Unk089BC368::func_09AF40F8_game_task(s32 arg1, s32 arg2, u8 arg3) {
         break;
     case 1:
         ((char *)this)[0x280] = 0;
-        switch ((u16)arg2) {
+        switch (arg2) {
         case 4:
         default:
             p->unk4E = 1;
@@ -62,7 +62,7 @@ void Unk089BC368::func_09AF40F8_game_task(s32 arg1, s32 arg2, u8 arg3) {
         ((char *)this)[0x280] = 0;
         break;
     case 4:
-        switch ((u16)arg2) {
+        switch (arg2) {
         case 1:
             break;
         case 4:
@@ -75,7 +75,7 @@ void Unk089BC368::func_09AF40F8_game_task(s32 arg1, s32 arg2, u8 arg3) {
         }
         break;
     case 5:
-        if ((u16)arg2 == 2 && func_0886A58C(D_08A62C7C, this) != 0) {
+        if (arg2 == 2 && func_0886A58C(D_08A62C7C, this) != 0) {
             func_09ADA340_game_task(this);
         }
         break;

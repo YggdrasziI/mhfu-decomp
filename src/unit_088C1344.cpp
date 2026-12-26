@@ -14,7 +14,7 @@ typedef short s16;
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct V24 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual s32 vfunc_20(s32); virtual void vfunc_24(s32, s32, s32); } V24;
+typedef struct V24 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual char *vfunc_20(s32); virtual void vfunc_24(s32, char *, s32); } V24;
 
 typedef struct {
     u8 pad[0x40];

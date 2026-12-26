@@ -20,7 +20,7 @@ typedef float f32;
 
 extern "C" {
 extern void func_08862354(char *, char *);
-extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, u8);
 }
 
 static inline void mtx_identity(float *dst) {
@@ -102,7 +102,7 @@ static inline void rot_z(float *m, float ang) {
 }
 
 
-void Unk09A4F060_0::func_088C859C(UnkObj_A_50 *obj, Unk09A4F060_0_60 *xf, s32 arg) {
+void Unk09A4F060_0::vfunc_60(UnkObj_A_50 *obj, Unk09A4F060_0_60 *xf, unsigned char arg) {
     float m[16] __attribute__((aligned(16)));
 
     f32 sx, sy, sz;

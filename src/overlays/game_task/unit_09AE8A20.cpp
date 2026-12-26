@@ -10,11 +10,11 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern "C" {
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09AE8A20_game_task(Unk089BC26C *arg0, s32 arg1, u8 arg2);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
+void func_09AE8A20_game_task(Unk089BC26C *arg0, u16 arg1, u8 arg2);
 }
 
-void func_09AE8A20_game_task(Unk089BC26C *arg0, s32 arg1, u8 arg2) {
+void func_09AE8A20_game_task(Unk089BC26C *arg0, u16 arg1, u8 arg2) {
     Unk089BC26C_790 *p;
 
     arg0->unk4B0 = 1.0f;

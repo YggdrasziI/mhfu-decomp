@@ -38,7 +38,7 @@ typedef struct Obj {
     virtual void vfunc_14();
     virtual void vfunc_18();
     virtual void vfunc_1C();
-    virtual s32 vfunc_20(s32);
+    virtual char *vfunc_20(s32);
 
     char pad4[0x7C];
     Anim unk80;
@@ -66,14 +66,14 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-extern void func_08863D58(UnkObj_A_80 *, s32, s32, float);
-extern void func_08863DF4(UnkObj_A_80 *, s32, u32, s32, float);
-extern void func_08863E70(Anim *, s32, s32, s32, s32);
+extern void func_08863D58(UnkObj_A_80 *, char *, s32, float);
+extern void func_08863DF4(UnkObj_A_80 *, char *, u32, s32, float);
+extern void func_08863E70(Anim *, char *, s32, s32, s32);
 extern void func_08865648(Obj *);
 
 void func_088D5C7C(Obj *arg0) {
     Anim *anim = &arg0->unk80;
-    s32 r;
+    char *r;
     float f;
 
     if (arg0->unk33C != 0) {
@@ -150,7 +150,7 @@ void func_088D5EF0(Obj *arg0, s32 arg1) {
 }
 
 /* func_088D5F30 */
-void Unk088CE05C::vfunc_24(s32 arg1, s32 arg2, s32 arg3) {
+void Unk088CE05C::vfunc_24(s32 arg1, char *arg2, s32 arg3) {
     u32 i;
 
     if (arg3 == -1) {
@@ -165,7 +165,7 @@ void Unk088CE05C::vfunc_24(s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /* func_088D5FE4 */
-void Unk088CE05C::vfunc_28(s32 arg1, s32 arg2, s32 arg3, float arg4) {
+void Unk088CE05C::vfunc_28(s32 arg1, char *arg2, s32 arg3, float arg4) {
     u32 i;
 
     if (arg3 == -1) {

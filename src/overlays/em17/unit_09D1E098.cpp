@@ -15,11 +15,11 @@ typedef float f32;
 extern "C" {
 extern void func_09AD9508(Unk09AC46B0 *);
 extern u8 func_09AD8338(Unk09AC46B0 *p);
-extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09D1E098_em17(Unk089BBB88 *p, s32 id, u8 a2);
+extern void func_09AC8690(char *arg0, u16 arg1, u16 arg2, u8 arg3);
+void func_09D1E098_em17(Unk089BBB88 *p, u16 id, u8 a2);
 }
 
-void func_09D1E098_em17(Unk089BBB88 *p, s32 id, u8 a2) {
+void func_09D1E098_em17(Unk089BBB88 *p, u16 id, u8 a2) {
     p->unk4B0 = 1.0f;
     switch ((u16)id) {
     case 0:

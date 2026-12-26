@@ -20,7 +20,7 @@ extern "C" bool func_09B32860_game_task(Unk09AC46B0 *p) {
         return false;
     }
     if (p->unk613 == 1) {
-        if ((p)->vfunc_DC(1) == 0) {
+        if ((u8)p->vfunc_DC(1) == 0) {
             return true;
         }
     }

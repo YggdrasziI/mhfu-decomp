@@ -10,9 +10,9 @@
 typedef int s32;
 
 extern "C" {
-extern void func_09AC90C0(Unk09AC46B0 *, s32);
+extern void func_09AC90C0(Unk09AC46B0 *);
 }
 
-void Unk089BB798::func_09D2C3A0_em40(s32 arg1) {
-    func_09AC90C0(this, arg1);
+void Unk089BB798::vfunc_F4() {
+    func_09AC90C0(this);
 }

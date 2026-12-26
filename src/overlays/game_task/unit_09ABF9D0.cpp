@@ -61,19 +61,19 @@ extern "C" u8 *func_09ABF9D0_game_task(Unk09AC46B0 *self, u8 *p) {
             }
             break;
         case 5:
-            flag = (self)->vfunc_98();
+            flag = (self)->vfunc_98(v);
             break;
         case 6:
-            flag = (self)->vfunc_A0();
+            flag = (self)->vfunc_A0(v);
             break;
         case 7:
-            flag = (self)->vfunc_A8();
+            flag = (self)->vfunc_A8(v);
             break;
         case 8:
-            flag = (self)->vfunc_D0();
+            flag = (self)->vfunc_D0(v);
             break;
         case 9:
-            flag = (self)->vfunc_D8();
+            flag = (self)->vfunc_D8(v);
             break;
         }
         if (flag) {

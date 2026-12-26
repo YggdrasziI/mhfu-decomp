@@ -37,7 +37,7 @@ extern s32 func_09D1E738_em15(char *p, Vec *out);
 extern void func_09AB9070(UnkObj_A *p, char *v);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09AD10A0(UnkObj_A *, char *);
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_08865E40(UnkObj_A *);
@@ -103,7 +103,7 @@ static inline s32 has_flag_200(char *p) {
     return (*(s32 *)(p + 0x638) & 0x200) ? 1 : 0;
 }
 
-void func_09D1DD40_em15(char *p, s32 a1, u8 a2) {
+void func_09D1DD40_em15(char *p, u16 a1, u8 a2) {
     Unk089BBC84_790 *q = &((Unk089BBC84 *)p)->unk790;
     u16 rec[4];
     f32 h;

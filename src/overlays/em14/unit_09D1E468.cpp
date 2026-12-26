@@ -22,7 +22,7 @@ extern void func_09AD0FA8(UnkObj_A *p);
 extern void func_09AC73B0(UnkObj_A *, s32);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340(UnkObj_A *p);
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
 extern void func_09ACC728(Unk09AC46B0 *p);
 extern void func_09ACC7B8(Unk09AC46B0 *p);
 extern void func_09ACC558(Unk09AC46B0 *p);
@@ -33,10 +33,10 @@ extern void func_09AD3C70(UnkObj_A *p);
 extern void func_09AD7F48(UnkObj_A *p, s32 a);
 extern u8 func_08865BAC(UnkObj_A *);
 extern float func_09C3DA00(Unk09D1A060 *, char *);
-extern void func_09D1E9C0_em14(Unk089BBD80 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1EB38_em14(Unk089BBD80 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1EE08_em14(Unk089BBD80 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1F1A8_em14(Unk089BBD80 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1E9C0_em14(Unk089BBD80 *arg0, u16 arg1, u8 arg2);
+extern void func_09D1EB38_em14(Unk089BBD80 *arg0, u16 arg1, u8 arg2);
+extern void func_09D1EE08_em14(Unk089BBD80 *arg0, u16 arg1, u8 arg2);
+extern void func_09D1F1A8_em14(Unk089BBD80 *arg0, u16 arg1, u8 arg2);
 }
 
 static inline u16 quest_id(void) {
@@ -45,14 +45,14 @@ static inline u16 quest_id(void) {
     return (k != 0xFFFF) ? k : idx;
 }
 
-void Unk089BBD80::func_09D1E468_em14(s32 a1, s32 a2, u8 a3) {
+void Unk089BBD80::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3) {
     if (this->unk6DB != 0) {
         func_09AD0FA8(this);
     } else if (a3 == 3 || a3 == 4) {
         return;
     }
     func_09AC73B0(this, 0);
-    switch ((u16)a1) {
+    switch (a1) {
     case 0:
         func_09D1E9C0_em14(this, a2, a3);
         break;
@@ -66,7 +66,7 @@ void Unk089BBD80::func_09D1E468_em14(s32 a1, s32 a2, u8 a3) {
         func_09D1F1A8_em14(this, a2, a3);
         break;
     case 5:
-        if ((u16)a2 == 3) {
+        if (a2 == 3) {
             if (func_0886A58C(D_08A62C7C, this) != 0) {
                 func_09ADA340(this);
             }
@@ -75,7 +75,7 @@ void Unk089BBD80::func_09D1E468_em14(s32 a1, s32 a2, u8 a3) {
         func_09AC8690(this, a1, a2, a3);
         break;
     case 4:
-        switch ((u16)a2) {
+        switch (a2) {
         case 4:
             this->unk2B8 |= 1;
             this->unk579 += 1;
@@ -115,7 +115,7 @@ void Unk089BBD80::func_09D1E468_em14(s32 a1, s32 a2, u8 a3) {
         func_09AC8690(this, a1, a2, a3);
         break;
     case 7:
-        if ((u16)a2 == 0x10) {
+        if (a2 == 0x10) {
             this->unk4B6 = 2;
             this->unk575 = 2;
             this->unk276 = 2;

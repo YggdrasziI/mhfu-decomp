@@ -220,7 +220,7 @@ extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9F78_game_task(Vec *, IVec *);
 extern void func_09ABAEF0_game_task(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09AC8690_game_task(UnkObj_A *, s32, s32, u8);
+extern void func_09AC8690_game_task(UnkObj_A *, u16, u16, u8);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC8DE0_game_task(UnkObj_A *, void *);
 extern void func_09AC8EE0_game_task(UnkObj_A *, s32, s32, s32);
@@ -2917,7 +2917,7 @@ void func_09B26510_game_task(char *p) {
  */
 #pragma optimize_for_size off
 
-void func_09B265C8_game_task(VObj *o, s32 a1, s32 a2, u8 a3) {
+void func_09B265C8_game_task(VObj *o, u16 a1, u16 a2, u8 a3) {
     Vec in;
     Vec out;
     IVec ang;

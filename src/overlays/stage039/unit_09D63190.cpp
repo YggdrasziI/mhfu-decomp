@@ -18,7 +18,7 @@ extern "C" {
 extern s32 *D_089CC000;
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
-void Unk089C12AC::func_09D63190_stage039(UnkObj_A_50 *mdl) {
+void Unk089C12AC::vfunc_98(UnkObj_A_50 *mdl, void *arg2) {
     f32 fa;
     f32 fb;
     u16 h = this->unk1C0;

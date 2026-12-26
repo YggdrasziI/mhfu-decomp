@@ -9,11 +9,11 @@
 typedef unsigned char u8;
 
 extern "C" {
-extern void func_09AC8818_game_task(UnkObj_A *, int, int);
-void func_09AC87E8_game_task(Unk09AC46B0 *self, int arg1, int arg2);
+extern void func_09AC8818_game_task(UnkObj_A *, unsigned short, unsigned short);
+void func_09AC87E8_game_task(Unk09AC46B0 *self, unsigned short arg1, unsigned short arg2);
 }
 
-void func_09AC87E8_game_task(Unk09AC46B0 *self, int arg1, int arg2) {
+void func_09AC87E8_game_task(Unk09AC46B0 *self, unsigned short arg1, unsigned short arg2) {
     self->unk769 = 0;
     func_09AC8818_game_task(self, arg1, arg2);
     self->unk4B7 = 1;

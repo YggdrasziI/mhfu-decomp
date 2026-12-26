@@ -15,11 +15,11 @@ typedef float f32;
 extern "C" {
 extern void func_09AD10A0_game_task(Unk09AC46B0 *p, char *q);
 extern void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
-extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09B5CEE0_game_task(Unk09AC46B0 *p, s32 mode, u8 arg);
+extern void func_09AC8690_game_task(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
+void func_09B5CEE0_game_task(Unk09AC46B0 *p, u16 mode, u8 arg);
 }
 
-void func_09B5CEE0_game_task(Unk09AC46B0 *p, s32 mode, u8 arg) {
+void func_09B5CEE0_game_task(Unk09AC46B0 *p, u16 mode, u8 arg) {
     switch ((u16)mode) {
     case 2:
         p->unk414 = 0x708;

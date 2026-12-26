@@ -25,11 +25,11 @@ extern void func_09ACC930(Unk09AC46B0 *p);
 extern void func_09ACF5C8(Unk09AC46B0 *p);
 extern void func_09ACF688(UnkObj_A *p);
 extern void func_09AD8780(UnkObj_A *p, s32 a);
-extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09D1D850_em15(Unk089BBC84 *p, s32 a1, u8 a2);
+extern void func_09AC8690(UnkObj_A *arg0, u16 arg1, u16 arg2, u8 arg3);
+void func_09D1D850_em15(Unk089BBC84 *p, u16 a1, u8 a2);
 }
 
-void func_09D1D850_em15(Unk089BBC84 *p, s32 a1, u8 a2) {
+void func_09D1D850_em15(Unk089BBC84 *p, u16 a1, u8 a2) {
     s16 cur;
 
     p->unk4B0 = 1.0f;

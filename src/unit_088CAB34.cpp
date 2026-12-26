@@ -10,7 +10,8 @@
 typedef int s32;
 extern "C" {
 
-Unk09A4F060_0_30 *Unk09A4F060_0::func_088CAB34() {
+/* func_088CAB34 */
+Unk09A4F060_0_30 *Unk09A4F060_0::vfunc_2C(int arg1) {
     Unk09A4F060_0_28 *temp_v0;
 
     temp_v0 = this->vfunc_28();
