@@ -16,7 +16,7 @@ extern f32 func_088526F8(Unk089CC438 *);
 
 typedef struct Src {
     Unk09D19760_19030_0 base;
-    char pad58[0xC];
+    char pad60[0x4];
     f32 f64;
 } Src;
 

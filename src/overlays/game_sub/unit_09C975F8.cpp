@@ -25,7 +25,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
@@ -38,7 +37,6 @@ typedef struct Link {
 } Link;
 
 typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
     Vec v60;            /* 0x60 */
     u16 h70;            /* 0x70 */
     u16 h72;            /* 0x72 */
@@ -161,7 +159,7 @@ static inline void spread(Obj *o, Mtx *m, s16 n) {
             vec_rot_y(&o->links[i]->pos,
                       6.2831855f * (360.0f * (f32)(o->unk3A + i * (0x10000 / n)) / 65536.0f / 360.0f));
             vec_xform(m, &o->links[i]->pos, &o->links[i]->pos);
-            vec_add((Vec *)o->unk10, &o->links[i]->pos, &o->links[i]->pos);
+            vec_add(&o->unk10, &o->links[i]->pos, &o->links[i]->pos);
             o->links[i]->flags &= ~4;
         }
     }
@@ -174,7 +172,7 @@ static inline void spread_flat(Obj *o, s16 n) {
             vec_copy(&o->v60, &o->links[i]->pos);
             vec_rot_y(&o->links[i]->pos,
                       6.2831855f * (360.0f * (f32)(o->unk3A + i * (0x10000 / n)) / 65536.0f / 360.0f));
-            vec_add((Vec *)o->unk10, &o->links[i]->pos, &o->links[i]->pos);
+            vec_add(&o->unk10, &o->links[i]->pos, &o->links[i]->pos);
             o->links[i]->flags &= ~4;
         }
     }
@@ -239,9 +237,9 @@ void func_09C975F8_game_sub(Obj *o) {
         n = 5;
     }
     m = func_08865F68((UnkObj_A *)((UnkObj_A *)o->unkC), o->h74);
-    o->unk10[0] = m->r[3].x;
-    o->unk10[1] = m->r[3].y;
-    o->unk10[2] = m->r[3].z;
+    o->unk10.x = m->r[3].x;
+    o->unk10.y = m->r[3].y;
+    o->unk10.z = m->r[3].z;
     o->unk3A += 0x800;
     for (i = 0; i < 5; i++) {
         if (o->links[i] != 0) {

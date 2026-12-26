@@ -25,10 +25,6 @@ typedef unsigned int u32;
 typedef short s16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
@@ -49,7 +45,7 @@ void func_09C6C388_game_sub(Unk09D19760_19030_0 *o) {
             o->unk4C = pm;
         }
     } else {
-        vec_copy((Vec *)o->unk10, (Vec *)((Unk09D19760_19030_0 *)o->unk44)->unk10);
+        vec_copy(&o->unk10, &((Unk09D19760_19030_0 *)o->unk44)->unk10);
     }
 }
 

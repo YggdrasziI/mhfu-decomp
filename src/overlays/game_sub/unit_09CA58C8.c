@@ -16,10 +16,6 @@ typedef unsigned int u32;
 typedef float f32;
 
 typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct {
     char pad0[0x10];
     Vec pos;
     char pad20[0x1A];

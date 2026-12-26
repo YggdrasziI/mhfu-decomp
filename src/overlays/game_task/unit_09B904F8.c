@@ -12,10 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -363,11 +359,11 @@ void func_09B904F8_game_task(Obj *o, Part *p) {
     n = 0x98;
     white = -1;
     mtx_identity(&m);
-    pitch = -1.0f * func_08897CA8(o->base.unkA0[1] / sqrt_vfpu(o->base.unkA0[2] * o->base.unkA0[2] + o->base.unkA0[0] * o->base.unkA0[0]));
-    z = o->base.unk50[2];
-    pz = o->base.unk40[2];
-    x = o->base.unk50[0];
-    px = o->base.unk40[0];
+    pitch = -1.0f * func_08897CA8(o->base.unkA0.y / sqrt_vfpu(o->base.unkA0.z * o->base.unkA0.z + o->base.unkA0.x * o->base.unkA0.x));
+    z = o->base.unk50.z;
+    pz = o->base.unk40.z;
+    x = o->base.unk50.x;
+    px = o->base.unk40.x;
     d.x = px - x;
     d.y = 0.0f;
     d.z = pz - z;
@@ -377,7 +373,7 @@ void func_09B904F8_game_task(Obj *o, Part *p) {
     rot_y(&m, RAD(yaw));
     mtx_identity(&m2);
     mtx_scale(&m2, 1.0f, 1.0f, 1.0f);
-    mtx_pos(&m2, (Vec *)(f32 *)(f32 *)o->base.unk40);
+    mtx_pos(&m2, (Vec *)(f32 *)&o->base.unk40);
     rot_y(&m2, RAD(o->base.unk90[1]));
     rot_z(&m2, RAD(o->base.unk90[2]));
     mtx_mul3(&m2, &m2, &m);

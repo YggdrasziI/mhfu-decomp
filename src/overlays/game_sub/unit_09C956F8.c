@@ -16,10 +16,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -254,7 +250,6 @@ typedef struct Sub {
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x8];
     Sub sub;            /* 0x60 */
 } Obj;
 
@@ -283,9 +278,9 @@ void func_09C956F8_game_sub(Obj *o) {
                 {
                 f32 sz = s->z;
                 f32 sx = s->x;
-                v.x = o->base.unk10[0] - sx;
+                v.x = o->base.unk10.x - sx;
                 v.y = 0.0f;
-                v.z = o->base.unk10[2] - sz;
+                v.z = o->base.unk10.z - sz;
                 v.w = 0.0f;
                 }
                 vec_normalize(&v);
@@ -309,7 +304,7 @@ void func_09C956F8_game_sub(Obj *o) {
         mtx_identity(&m);
         mtx_euler(&m, rot.x, rot.y, rot.z);
         vec_xform(&dir, &m, &t);
-        vec_add((Vec *)o->base.unk10, &t);
+        vec_add(&o->base.unk10, &t);
         s->f48 = -s->f48;
         s->f48 -= s->f48 / 2;
         done = 0;

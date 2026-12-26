@@ -66,8 +66,8 @@ extern "C" void func_09D1A4A0_em54(char *o, Unk09C18FD0_502C *s, s32 kind, s32 b
             p->unk90[1] = s->unk90[1];
             p->unk90[2] = s->unk90[2];
             p->unk18 = s->unk18;
-            vec_copy((Vec *)s->unk40, (Vec *)p->unk40);
-            vec_copy((Vec *)s->unkA0, (Vec *)p->unkA0);
+            vec_copy(&s->unk40, &p->unk40);
+            vec_copy(&s->unkA0, &p->unkA0);
             p->unk1A = s->unk1A;
             g = D_09C18FD0;
             n = g->unk502C;

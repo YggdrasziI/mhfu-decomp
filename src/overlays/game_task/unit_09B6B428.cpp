@@ -13,8 +13,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
@@ -57,7 +55,7 @@ void func_09B6B428_game_task(Unk09C18FD0_502C *o) {
         func_09B6B5D0_game_task(o);
         o->unkC2 = 0x1E;
     } else {
-        vec_copy((Vec *)o->unk40, &v);
+        vec_copy(&o->unk40, &v);
         if (IS_LOCAL(o)) {
             func_09C7BA90(&v, 0xD, 0x4B, 0xA, 1.0f, 1);
         }

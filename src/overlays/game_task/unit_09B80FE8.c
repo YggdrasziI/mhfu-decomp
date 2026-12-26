@@ -24,7 +24,7 @@ static inline void copy_q(char *d, char *s) {
 void func_09B80FE8_game_task(Unk09C18FD0_502C *o, UnkObj_A *e, char *pos, s32 kind) {
     o->unkD = kind;
     o->unkF = e->unk1E9;
-    copy_q((char *)o->unk40, pos);
+    copy_q((char *)&o->unk40, pos);
     if (e->unk1E9 == 0) {
         if (kind != 2 && kind != 0x16 && kind != 0x23 && kind != 0x29 && kind != 0x38) {
             o->unk15 = e->unk1E6;

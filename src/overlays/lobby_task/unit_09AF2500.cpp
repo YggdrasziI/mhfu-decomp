@@ -26,7 +26,7 @@ typedef struct Vtx {
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x10];
+    char pad60[0x8];
     Vtx vtx[4];
 } Obj;
 

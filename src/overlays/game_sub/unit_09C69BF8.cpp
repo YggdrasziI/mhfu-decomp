@@ -222,9 +222,9 @@ void Unk089BDD00::func_09C69BF8_game_sub() {
         vec_xform(&src, &dst, m);
         a = atan2_vfpu(-(dst.z - m->m[14]), dst.x - m->m[12]);
         this->unk3A = (u16)(s32)(0.5f + 65536.0f * a / 6.2831855f) + 0x4000;
-        this->unk10[0] = m->m[12];
-        this->unk10[1] = *(f32 *)(owner + 0x2CC);
-        this->unk10[2] = m->m[14];
+        this->unk10.x = m->m[12];
+        this->unk10.y = *(f32 *)(owner + 0x2CC);
+        this->unk10.z = m->m[14];
         break;
     }
     for (i = 0; i < n; i++) {
@@ -235,7 +235,7 @@ void Unk089BDD00::func_09C69BF8_game_sub() {
         case 0:
             e->h3C = func_088900C4(D_08A631A0, 1);
             e->h3E = (u8)func_088900C4(D_08A631A0, 1) - 0x80;
-            vec_copy((Vec *)this->unk10, &e->pos);
+            vec_copy(&this->unk10, &e->pos);
             break;
         }
         e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 10, 0);

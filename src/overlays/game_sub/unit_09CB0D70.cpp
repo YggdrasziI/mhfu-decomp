@@ -27,10 +27,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Ent {
@@ -63,7 +59,6 @@ typedef struct Sub {
 } Sub;
 
 typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
     u8 b60;             /* 0x60 */
     char pad61[0x3];
     f32 f64;            /* 0x64 */

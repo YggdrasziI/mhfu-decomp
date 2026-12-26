@@ -14,10 +14,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct V2 {
     f32 x, y;
 } V2;
@@ -320,8 +316,8 @@ void func_09B6F780_game_task(Unk09C18FD0_502C *o) {
     sub->b1 = 0;
     sub->b2 = 0;
     sub->b3 = 0;
-    o->unkB0[0] = 0.0f;
-    o->unkB0[2] = 0.0f;
+    o->unkB0.x = 0.0f;
+    o->unkB0.z = 0.0f;
     switch (e->b0) {
     case 4:
     case 0:
@@ -334,32 +330,32 @@ void func_09B6F780_game_task(Unk09C18FD0_502C *o) {
                 o->unk14 = 0;
             }
         }
-        func_09B6D350_game_task((Vec *)o->unk40, ((char *)o->unk10), (s32 *)o->unk90, o->unkC4);
-        o->unkA0[0] = 0.0f;
-        o->unkA0[1] = 0.0f;
-        o->unkA0[2] = base + amp * func_09B72608_game_task(o, o->unkD0, 0x10);
-        vec_rot_x((Vec *)o->unkA0, ANG(o->unk90[0]));
-        vec_rot_y((Vec *)o->unkA0, ANG(o->unk90[1]));
-        o->unkB0[1] = -(e->f10 + amp2 * func_09B72608_game_task(o, o->unkD0 >> 1, 0xF));
+        func_09B6D350_game_task(&o->unk40, ((char *)o->unk10), (s32 *)o->unk90, o->unkC4);
+        o->unkA0.x = 0.0f;
+        o->unkA0.y = 0.0f;
+        o->unkA0.z = base + amp * func_09B72608_game_task(o, o->unkD0, 0x10);
+        vec_rot_x(&o->unkA0, ANG(o->unk90[0]));
+        vec_rot_y(&o->unkA0, ANG(o->unk90[1]));
+        o->unkB0.y = -(e->f10 + amp2 * func_09B72608_game_task(o, o->unkD0 >> 1, 0xF));
         break;
     case 2:
         func_08865F68((UnkObj_A *)owner, o->unkC4);
-        o->unkA0[0] = base + amp * func_09B72608_game_task(o, o->unkD0 >> 2, 0xE);
+        o->unkA0.x = base + amp * func_09B72608_game_task(o, o->unkD0 >> 2, 0xE);
         if ((o->unkD0 >> 3) & 1) {
-            o->unkA0[0] = -o->unkA0[0];
+            o->unkA0.x = -o->unkA0.x;
         }
-        o->unkA0[1] = 2.0f * (base + amp * func_09B72608_game_task(o, o->unkD0 >> 4, 0xC));
-        o->unkA0[2] = base + amp * func_09B72608_game_task(o, o->unkD0 >> 5, 0xB);
+        o->unkA0.y = 2.0f * (base + amp * func_09B72608_game_task(o, o->unkD0 >> 4, 0xC));
+        o->unkA0.z = base + amp * func_09B72608_game_task(o, o->unkD0 >> 5, 0xB);
         if ((o->unkD0 >> 6) & 1) {
-            o->unkA0[2] = -o->unkA0[2];
+            o->unkA0.z = -o->unkA0.z;
         }
-        o->unk90[0] = TO_ANG(atan2_vfpu(o->unkA0[1], sqrt_vfpu(o->unkA0[0] * o->unkA0[0] + o->unkA0[2] * o->unkA0[2])));
-        o->unk90[1] = TO_ANG(atan2_vfpu(o->unkA0[0], o->unkA0[2])) + 0x7FFF + 1;
-        o->unkB0[1] = -(e->f10 + amp2 * func_09B72608_game_task(o, o->unkD0 >> 7, 9));
+        o->unk90[0] = TO_ANG(atan2_vfpu(o->unkA0.y, sqrt_vfpu(o->unkA0.x * o->unkA0.x + o->unkA0.z * o->unkA0.z)));
+        o->unk90[1] = TO_ANG(atan2_vfpu(o->unkA0.x, o->unkA0.z)) + 0x7FFF + 1;
+        o->unkB0.y = -(e->f10 + amp2 * func_09B72608_game_task(o, o->unkD0 >> 7, 9));
         break;
     }
-    vec_copy((Vec *)o->unk40, (Vec *)o->unk50);
-    vec_copy((Vec *)o->unk40, &sub->v10);
+    vec_copy(&o->unk40, &o->unk50);
+    vec_copy(&o->unk40, &sub->v10);
     func_09B726A0_game_task(o, 1);
     if (e->b3 == 0xFF) {
         sub->b26 = 2;

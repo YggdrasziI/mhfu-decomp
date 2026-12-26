@@ -13,10 +13,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 #define D2R(d) (6.2831855f * ((d) / 360.0f))
@@ -67,7 +63,7 @@ void func_09AF3718_lobby_task(Vec *pos, s32 life) {
         *(u16 *)((char *)o + 0x60) = ((u16)func_088900C4(D_08A631A0, 1) & 1) ? 0x48 : 0x4A;
         *(u16 *)((char *)o + 0x62) = life;
         vec_copy(pos, (Vec *)((char *)o + 0x70));
-        vec_copy(pos, (Vec *)o->unk10);
+        vec_copy(pos, &o->unk10);
         *(f32 *)((char *)o + 0xA0) = 0.0f;
         *(f32 *)((char *)o + 0xA4) = 0.0f;
         *(f32 *)((char *)o + 0xA8) = D2R((f32)((u16)func_088900C4(D_08A631A0, 1) % 360));

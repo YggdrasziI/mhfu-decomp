@@ -29,7 +29,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 typedef struct Owner {
@@ -205,7 +204,6 @@ static inline void vec_rot_y(Vec *v, f32 a) {
         func_09ACB3E0(ow, id, D_089AA1C8[ow->type], func_08866284(o->owner),  \
                       c, &o->pos, n);                                         \
     }
-
 
 void func_09C9C4A0_game_sub(Obj *o) {
     s16 arr[4];

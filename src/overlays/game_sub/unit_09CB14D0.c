@@ -16,10 +16,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09D19760_19030_0 *func_09C307D8_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
@@ -113,8 +109,8 @@ void func_09CB14D0_game_sub(s32 a, char *owner, Vec *pos, f32 x, f32 y, s32 c,
             own = ((char *)o->unkC);
             vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
             vec_rot_y(&v, *(f32 *)((char *)o + 0x68));
-            vec_add((Vec *)((char *)o + 0x70), &v, (Vec *)o->unk10);
-            func_09ACB3E0((UnkObj_A *)own, *(s32 *)((char *)o + 0x88), *(s32 *)((char *)o + 0x8C), func_08866284((UnkObj_A *)own), 1, (Vec *)o->unk10, *(s32 *)((char *)o + 0x90));
+            vec_add((Vec *)((char *)o + 0x70), &v, &o->unk10);
+            func_09ACB3E0((UnkObj_A *)own, *(s32 *)((char *)o + 0x88), *(s32 *)((char *)o + 0x8C), func_08866284((UnkObj_A *)own), 1, &o->unk10, *(s32 *)((char *)o + 0x90));
             break;
         }
     }

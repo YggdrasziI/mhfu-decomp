@@ -18,7 +18,6 @@ typedef float f32;
 
 #include "unk_records.h"
 
-
 extern Unk09D19760 *D_09D19760_game_sub;
 extern f32 D_09CE8FE8_game_sub[];
 extern UnkRec1D0_A D_09BB89B0[];

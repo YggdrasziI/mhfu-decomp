@@ -176,7 +176,7 @@ void Unk089BDDC8::func_09C7A3B0_game_sub() {
             }
             return;
         }
-        func_08865F24((UnkObj_A *)owner, (Vec *)this->unk10, r);
+        func_08865F24((UnkObj_A *)owner, &this->unk10, r);
         lim += (s16)(this->unk2B * 10);
         break;
     default:
@@ -272,7 +272,7 @@ void Unk089BDDC8::func_09C7A3B0_game_sub() {
             e->alpha = (u32)(255.0f * a);
             break;
         case 5:
-            vec_copy((Vec *)this->unk10, &e->pos);
+            vec_copy(&this->unk10, &e->pos);
         case 4:
             kk = D_09CEC0A8_game_sub[k];
             func_08852114(D_089CC438, kk, &e->v20, (f32)e->timer);

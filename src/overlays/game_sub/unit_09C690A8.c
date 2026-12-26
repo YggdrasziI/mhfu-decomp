@@ -19,8 +19,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 typedef struct Owner {
     char pad0[0x1E8];
     u8 kind;
@@ -28,7 +26,7 @@ typedef struct Owner {
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x10];
+    char pad60[0x8];
     u8 b68;
 } Obj;
 
@@ -87,12 +85,12 @@ void func_09C690A8_game_sub(Obj *o, Vec *out) {
     if (o->b68 == 1 && ((Owner *)o->base.unkC)->kind != 0x3B) {
         vec_set(&v, 0.0f, 0.0f, -200.0f, 0.0f);
         rot_yp(&v, 6.2831855f * (360.0f * (f32)*(u16 *)&o->base.unk3A / 65536.0f / 360.0f));
-        vec_add((Vec *)o->base.unk10, &v, out);
+        vec_add(&o->base.unk10, &v, out);
     } else if (((Owner *)o->base.unkC)->kind == 0x4C) {
         vec_set(&v, 0.0f, 0.0f, -140.0f, 0.0f);
         rot_yp(&v, 6.2831855f * (360.0f * (f32)*(u16 *)&o->base.unk3A / 65536.0f / 360.0f));
-        vec_add((Vec *)o->base.unk10, &v, out);
+        vec_add(&o->base.unk10, &v, out);
     } else {
-        vec_copy((Vec *)o->base.unk10, out);
+        vec_copy(&o->base.unk10, out);
     }
 }

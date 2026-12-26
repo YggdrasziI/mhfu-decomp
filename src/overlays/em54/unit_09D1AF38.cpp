@@ -22,10 +22,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 typedef struct Part {
@@ -211,9 +207,9 @@ static inline void spawn_hit(Obj *o) {
     char *owner;
 
     if (o->unk18 == cur_id(D_089CC438) && o->unkC2 % 5 == 0) {
-        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, (Vec *)o->unkA0, (Vec *)o->unk40));
+        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->unkA0, &o->unk40));
         owner = ((char *)o->unk10);
-        func_09ACB3E0((UnkObj_A *)owner, 0x3E, D_089AA1C8[*(u8 *)(owner + 0x1E8)], func_08866284((UnkObj_A *)owner), 0, (Vec *)o->unk40, 0x11);
+        func_09ACB3E0((UnkObj_A *)owner, 0x3E, D_089AA1C8[*(u8 *)(owner + 0x1E8)], func_08866284((UnkObj_A *)owner), 0, &o->unk40, 0x11);
     }
 }
 
@@ -240,7 +236,7 @@ void func_09D1AF38_em54(Obj *o) {
     sub = &o->sub;
     q = sub->parts;
     o->unk1D = 99;
-    vec_copy((Vec *)o->unk40, (Vec *)o->unk50);
+    vec_copy(&o->unk40, &o->unk50);
     func_09B67B98(o);
     if (++o->unkC2 > life) {
         switch (o->unkD) {
@@ -248,20 +244,20 @@ void func_09D1AF38_em54(Obj *o) {
         case 1:
         case 2:
             if (o->unk18 == cur_id(D_089CC438)) {
-                y = func_09C3DA00(D_09D1A060, (Vec *)o->unk40);
-                vec_copy((Vec *)o->unk40, &tmp);
+                y = func_09C3DA00(D_09D1A060, &o->unk40);
+                vec_copy(&o->unk40, &tmp);
                 switch (o->unkD) {
                 case 0:
                 case 2:
                     k = D_09D35000_em54[0].y * D_09D350B0_em54[sub->size];
-                    if (abs_vfpu(o->unk40[1] - (y + k)) <= 50.0f) {
+                    if (abs_vfpu(o->unk40.y - (y + k)) <= 50.0f) {
                         tmp.y = y;
                     } else {
                         tmp.y -= k;
                     }
                     break;
                 case 1:
-                    if (o->unk40[1] <= y && y - o->unk40[1] <= 100.0f) {
+                    if (o->unk40.y <= y && y - o->unk40.y <= 100.0f) {
                         tmp.y = y;
                     }
                     break;
@@ -305,7 +301,7 @@ void func_09D1AF38_em54(Obj *o) {
         break;
     }
     sub->h16 += 0x71C;
-    y = func_09C3DA00(D_09D1A060, (Vec *)o->unk40);
+    y = func_09C3DA00(D_09D1A060, &o->unk40);
     key = D_09D34F88_em54[0];
     func_08852114(D_089CC438, (f32)(o->unkC2 % 4), key, &sub->scale);
     sub->scale.x *= D_09D350B0_em54[sub->size];
@@ -314,28 +310,28 @@ void func_09D1AF38_em54(Obj *o) {
     switch (o->unkD) {
     case 0:
         k = D_09D35000_em54[0].y * D_09D350B0_em54[sub->size];
-        if (abs_vfpu(o->unk40[1] - (y + k)) > 50.0f) {
-            tmp.x = o->unk40[0];
-            tmp.y = o->unk40[1] - k;
-            tmp.z = o->unk40[2];
+        if (abs_vfpu(o->unk40.y - (y + k)) > 50.0f) {
+            tmp.x = o->unk40.x;
+            tmp.y = o->unk40.y - k;
+            tmp.z = o->unk40.z;
             func_09D1CE78_em54(o, &tmp);
             o->unk1D = 0;
             o->unk14 = 0;
             set_pm1(o);
             return;
         } else {
-            o->unk40[1] = y + k;
+            o->unk40.y = y + k;
         }
         break;
     case 1:
-        if (o->unk40[1] <= y) {
-            if (y - o->unk40[1] > 100.0f) {
-                func_09D1CE78_em54(o, (Vec *)o->unk40);
+        if (o->unk40.y <= y) {
+            if (y - o->unk40.y > 100.0f) {
+                func_09D1CE78_em54(o, &o->unk40);
                 o->unk1D = 0;
             } else {
-                tmp.x = o->unk40[0];
+                tmp.x = o->unk40.x;
                 tmp.y = y;
-                tmp.z = o->unk40[2];
+                tmp.z = o->unk40.z;
                 func_09D1CE78_em54(o, &tmp);
                 o->unk1D = 0;
             }
@@ -349,11 +345,11 @@ void func_09D1AF38_em54(Obj *o) {
         switch (o->unk89) {
         case 0:
             top = y + k;
-            d = o->unk40[1] - top;
+            d = o->unk40.y - top;
             if (d < 0.0f) {
-                tmp.x = o->unk40[0];
-                tmp.y = o->unk40[1] - k;
-                tmp.z = o->unk40[2];
+                tmp.x = o->unk40.x;
+                tmp.y = o->unk40.y - k;
+                tmp.z = o->unk40.z;
                 func_09D1CE78_em54(o, &tmp);
                 o->unk1D = 0;
                 o->unk14 = 0;
@@ -363,7 +359,7 @@ void func_09D1AF38_em54(Obj *o) {
             ang = (u16)(u32)((f32)(u32)sub->h14 * (d - k) / (sub->h10 - k));
             if (ang <= 0x200) {
                 o->unk90[0] = 0;
-                o->unk40[1] = top;
+                o->unk40.y = top;
                 o->unk89++;
                 for (i = 0; i < count; i++, q++) {
                     q->active = 1;
@@ -372,38 +368,38 @@ void func_09D1AF38_em54(Obj *o) {
             } else if (ang <= o->unk90[0]) {
                 o->unk90[0] = ang;
             }
-            o->unkA0[0] = 0.0f;
-            o->unkA0[1] = 0.0f;
-            o->unkA0[2] = 100.0f;
-            vec_rot_x((Vec *)o->unkA0, ANG(o->unk90[0]));
-            vec_rot_y((Vec *)o->unkA0, ANG(o->unk90[1]));
+            o->unkA0.x = 0.0f;
+            o->unkA0.y = 0.0f;
+            o->unkA0.z = 100.0f;
+            vec_rot_x(&o->unkA0, ANG(o->unk90[0]));
+            vec_rot_y(&o->unkA0, ANG(o->unk90[1]));
             break;
         case 1:
-            if (abs_vfpu(o->unk40[1] - (y + k)) > 50.0f) {
-                tmp.x = o->unk40[0];
-                tmp.y = o->unk40[1] - k;
-                tmp.z = o->unk40[2];
+            if (abs_vfpu(o->unk40.y - (y + k)) > 50.0f) {
+                tmp.x = o->unk40.x;
+                tmp.y = o->unk40.y - k;
+                tmp.z = o->unk40.z;
                 func_09D1CE78_em54(o, &tmp);
                 o->unk1D = 0;
                 o->unk14 = 0;
                 set_pm4(o);
                 return;
             } else {
-                o->unk40[1] = y + k;
+                o->unk40.y = y + k;
             }
             break;
         }
         break;
     }
     if (((Node *)o->unk84) != 0) {
-        vec_copy((Vec *)o->unk40, &((Node *)o->unk84)->pos);
+        vec_copy(&o->unk40, &((Node *)o->unk84)->pos);
         ((Node *)o->unk84)->flags &= ~4;
     }
     p = sub->parts;
     for (i = 0; i < count; i++, p++) {
         if (p->active != 0) {
             if (p->frame == 0) {
-                vec_copy((Vec *)o->unk40, &p->pos);
+                vec_copy(&o->unk40, &p->pos);
                 p->rz = func_088900C4(D_08A631A0, 1) & 0xFFFF;
                 switch (p->kind) {
                 case 0:

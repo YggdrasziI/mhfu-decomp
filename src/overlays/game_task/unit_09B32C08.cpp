@@ -12,10 +12,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Vec3 {
     f32 x, y, z;
 } Vec3;

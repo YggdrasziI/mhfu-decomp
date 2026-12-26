@@ -28,10 +28,6 @@ typedef unsigned int u32;
 typedef float f32;
 
 typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct {
     f32 f0;
     f32 start0;
     f32 end0;

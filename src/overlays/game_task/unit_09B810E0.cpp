@@ -28,7 +28,7 @@ void func_09B810E0_game_task(Unk09C18FD0_502C *o, Unk09A652A0 *e, char *pos, s32
     o->unk10 = e;
     o->unkF = e->unk1E9;
     o->unk18 = arg4;
-    copy_q((char *)o->unk40, pos);
+    copy_q((char *)&o->unk40, pos);
     func_09B81140_game_task(o);
     o->unk8A = arg5;
 }

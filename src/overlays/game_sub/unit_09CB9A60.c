@@ -12,10 +12,6 @@ typedef int s32;
 typedef short s16;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09D19760 *D_09D19760_game_sub;
 
 extern char *func_09C33570_game_sub(Unk09D19760 *p);

@@ -35,10 +35,10 @@ void func_09D2FE88_em20(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2)
     o->unk3F8 = 0;
     switch (arg2) {
     case 0x16:
-        p->unk40[0] = o->unk200;
-        p->unk40[1] = o->unk204;
-        p->unk40[2] = o->unk208;
-        p->unk40[3] = o->unk20C;
+        p->unk40.x = o->unk200;
+        p->unk40.y = o->unk204;
+        p->unk40.z = o->unk208;
+        p->unk40.w = o->unk20C;
         break;
     case 0x28:
         p->unk66 = o->unk1F4 + 0x8000;

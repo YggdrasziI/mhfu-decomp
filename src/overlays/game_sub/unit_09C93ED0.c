@@ -14,10 +14,6 @@ typedef short s16;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern void func_09C93EA8_game_sub(Unk09D19760_19030_0 *obj, Vec *out, f32 a, f32 b, f32 g, f32 t);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -123,10 +119,10 @@ void func_09C93ED0_game_sub(Unk09D19760_19030_0 *o) {
     switch (*(s16 *)((char *)o + 0x60)) {
     case 0:
         *(f32 *)((char *)o + 0x94) = -2.0f;
-        b.x = o->unk10[0];
+        b.x = o->unk10.x;
         b.y = 0.0f;
         a.y = 0.0f;
-        b.z = o->unk10[2];
+        b.z = o->unk10.z;
         a.x = *(f32 *)((char *)o + 0x80);
         a.z = *(f32 *)((char *)o + 0x88);
         vec_sub(&b, &a, &b);
@@ -135,14 +131,14 @@ void func_09C93ED0_game_sub(Unk09D19760_19030_0 *o) {
             vec_normalize(&b, &b);
             vec_scale((Vec *)((char *)o + 0x70), &b, len / 35.0f);
         }
-        func_09C93EA8_game_sub(o, (Vec *)((char *)o + 0x70), o->unk10[1], *(f32 *)((char *)o + 0x84), *(f32 *)((char *)o + 0x94), 35.0f);
+        func_09C93EA8_game_sub(o, (Vec *)((char *)o + 0x70), o->unk10.y, *(f32 *)((char *)o + 0x84), *(f32 *)((char *)o + 0x94), 35.0f);
         break;
     case 1:
         *(f32 *)((char *)o + 0x94) = -1.0f;
-        b.x = o->unk10[0];
+        b.x = o->unk10.x;
         b.y = 0.0f;
         a.y = 0.0f;
-        b.z = o->unk10[2];
+        b.z = o->unk10.z;
         a.x = *(f32 *)((char *)o + 0x80);
         a.z = *(f32 *)((char *)o + 0x88);
         vec_sub(&b, &a, &b);
@@ -151,7 +147,7 @@ void func_09C93ED0_game_sub(Unk09D19760_19030_0 *o) {
             vec_normalize(&b, &b);
             vec_scale((Vec *)((char *)o + 0x70), &b, len / 27.0f);
         }
-        func_09C93EA8_game_sub(o, (Vec *)((char *)o + 0x70), o->unk10[1], *(f32 *)((char *)o + 0x84), *(f32 *)((char *)o + 0x94), 27.0f);
+        func_09C93EA8_game_sub(o, (Vec *)((char *)o + 0x70), o->unk10.y, *(f32 *)((char *)o + 0x84), *(f32 *)((char *)o + 0x94), 27.0f);
         break;
     default:
         *(f32 *)((char *)o + 0x94) = 0.0f;

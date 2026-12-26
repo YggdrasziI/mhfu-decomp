@@ -18,8 +18,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
         lv.q C000, 0(src)
@@ -86,7 +84,7 @@ void func_09C6E2D8_game_sub(Unk09D19760_19030_0 *obj) {
             e->h32 = i;
             e->h34 = -i * 5;
             e->h36 = func_088900C4(D_08A631A0, 1);
-            vec_copy((Vec *)obj->unk10, &e->pos2);
+            vec_copy(&obj->unk10, &e->pos2);
             break;
         case 6:
             e->h32 = i;
@@ -95,7 +93,7 @@ void func_09C6E2D8_game_sub(Unk09D19760_19030_0 *obj) {
             e->h38 = (func_088900C4(D_08A631A0, 1) & 0x1FF) - 0x100;
             e->f2C = 0.3f;
             e->f24 = 1.6 + 0.6f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF));
-            vec_copy((Vec *)obj->unk10, &e->pos2);
+            vec_copy(&obj->unk10, &e->pos2);
             break;
         }
         e->child = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 12, (obj->unk48 & 4) != 0);

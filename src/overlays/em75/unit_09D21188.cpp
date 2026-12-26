@@ -52,7 +52,7 @@ static inline void set_pm(Unk089BF29C *o) {
 
 void Unk089BF29C::func_09D21188_em75() {
     vec_set(&this->unk70, 0.0f, ANG(((Owner *)this->unkC)->angle), 0.0f, 0.0f);
-    vec_copy((Vec *)this->unk10, &((Owner *)this->unkC)->pos);
+    vec_copy(&this->unk10, &((Owner *)this->unkC)->pos);
     (this)->vfunc_20();
     set_pm(this);
 }

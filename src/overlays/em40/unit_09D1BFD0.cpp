@@ -10,10 +10,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 
@@ -55,7 +51,6 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     tb.y = 0.0f;
     return vec_dist(&ta, &tb);
 }
-
 
 void func_09D1BFD0_em40(Unk089BB798 *s, u16 a1, u8 a2) {
     Unk089BB798_790 *w;

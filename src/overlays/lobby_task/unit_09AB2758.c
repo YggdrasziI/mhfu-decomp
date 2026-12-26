@@ -14,9 +14,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 /* Save data at +0x6A238. */
 
 static inline void vec_normalize(Vec *v) {

@@ -18,10 +18,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;

@@ -14,10 +14,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct V3 {
     f32 x, y, z;
 } V3;
@@ -169,7 +165,6 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
         sv.s S022, 0x28(dst)
     }
 }
-
 
 /* The compiler's assembler has no syntax for these prefixes and constant. */
 #define VPFXS_ABS .word 0xDC000FE4

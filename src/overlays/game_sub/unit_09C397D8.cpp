@@ -16,7 +16,7 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec { f32 x, z, w; s32 pad; } Vec;
+typedef struct VecXZ { f32 x, z, w; s32 pad; } VecXZ;
 
 typedef struct Mat { u8 lo : 5; u8 b5 : 1; u8 hi : 2; char pad[3]; } Mat;
 typedef struct Plane {
@@ -30,8 +30,8 @@ extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 extern u8 func_09C3A360_game_sub(Unk09D1A060 *, f32 *);
 extern Plane **func_09C3B670_game_sub(Unk09D1A060 *, f32 *);
-extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
-extern s32 func_09C39A20_game_sub(f32, Vec *, Vec *, Vec *, f32 *);
+extern f32 func_09C3A220_game_sub(VecXZ *, VecXZ *, VecXZ *);
+extern s32 func_09C39A20_game_sub(f32, VecXZ *, VecXZ *, VecXZ *, f32 *);
 
 s32 func_09C397D8_game_sub(Unk09D1A060 *arg0, f32 *out, f32 *pos) {
     s32 found = 0;
@@ -41,8 +41,8 @@ s32 func_09C397D8_game_sub(Unk09D1A060 *arg0, f32 *out, f32 *pos) {
     if (func_09C3A360_game_sub(arg0, pos) == 1) {
         pp = func_09C3B670_game_sub(arg0, pos);
         while (*(s32 *)pp != -1) {
-            Vec pt;
-            Vec c, b, a;
+            VecXZ pt;
+            VecXZ c, b, a;
             e = *pp;
             pt.x = pos[0];
             pt.z = pos[2];

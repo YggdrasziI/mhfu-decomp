@@ -20,8 +20,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } Vec;
-
 typedef void (Unk089BE1D0::*PMF)();
 
 typedef struct Obj : Unk089BE1D0 {

@@ -8,10 +8,6 @@ typedef short s16;
 typedef float f32;
 
 typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct {
     Vec a;
     Vec pad;
     Vec b;

@@ -7413,8 +7413,9 @@ replaces another one often starts by calling it (`this->func_088CE298();` in fun
   start there (stage017, stage046, stage080, stage097, stage106). Each drawing step (`Unk09A4F060_0_48_4`) holds a kind that selects one of the
   virtual functions 0x54 to 0x98 and a pointer to its record, one type for each (`Unk09A4F060_0_54` to `_94`). 0x3D8 is a pointer to a member
   function: `&Unk09A4F060_0::vfunc_4C` (func_088CA2E0) or `vfunc_50` (func_088CAF54), called by func_088CA908.
-- `include/unk_vec.h`: `Vec`, four floats aligned to 16 bytes, for the fields of the classes (first those of the lists, `include/unk_lists.h`). Its name
+- `include/unk_vec.h`: `Vec`, four floats aligned to 16 bytes, for the fields of the classes (those of the lists: `include/unk_nodes.h`, `include/unk_lists.h`). Its name
   is not proven: it is the one that the units gave to their own copies. A unit that sees this header has no copy of its own.
+  With `unk10` a `Vec`, `Unk09D19760_19030_0` is 0x60 bytes: its classes do begin their own fields at 0x60, none at 0x58.
 - 0x3FC of `UnkObj_A` is a pointer to a member function, `void (UnkObj_A::*unk3FC)()`: func_08864634 calls it when it is set, the set-up
   functions store `&UnkObj_A::vfunc_10` or `vfunc_38` there, and func_09AC4C30_game_task `&Unk09AC46B0::func_09AC49D8_game_task`.
 - The argument types of a virtual function come from its definitions, not from the calls that load a `u16` field: vfunc_20 takes an `int`

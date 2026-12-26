@@ -17,7 +17,6 @@ typedef float f32;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-
 typedef struct Node {
     char pad0[0x10];
     s32 id;         /* 0x10 */

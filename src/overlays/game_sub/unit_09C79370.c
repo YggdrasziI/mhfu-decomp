@@ -17,7 +17,6 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern Unk09D19760_19030_0 *func_09C2E820_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 
-
 void func_09C79370_game_sub(void *obj, u8 a, u8 b, float f) {
     Unk09D19760_19030_0 *n;
     Unk09D19760 *g;

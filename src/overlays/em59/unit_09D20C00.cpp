@@ -16,10 +16,6 @@ typedef float f32;
 
 #include "unk_records.h"
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 struct Ent {
     char pad00[0x10];
     f32 f10;

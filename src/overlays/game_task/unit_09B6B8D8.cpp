@@ -15,8 +15,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 struct Part {
@@ -86,7 +84,7 @@ void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
     } else {
         o->unk1D = 0x63;
     }
-    y = func_09C3FB70(D_09D1A060, (Vec *)o->unk40, 0);
+    y = func_09C3FB70(D_09D1A060, &o->unk40, 0);
     (o->unkC2)++;
     switch (o->unkD) {
     case 1: {
@@ -94,8 +92,8 @@ void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
 
         if (o->unkC2 >= lim) {
             if (is_local(o)) {
-                func_09C75620(((char *)o->unk10), 4, (Vec *)o->unk40, 1.0f);
-                func_08883B54(D_08A62D8C, 1, 0x47, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, (Vec *)o->unk40, 4, 0, 0, 0);
+                func_09C75620(((char *)o->unk10), 4, &o->unk40, 1.0f);
+                func_08883B54(D_08A62D8C, 1, 0x47, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, &o->unk40, 4, 0, 0, 0);
             }
             set_step1(o);
             return;
@@ -104,9 +102,9 @@ void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
     }
     case 9:
         if (o->unkC2 >= 0x10) {
-            func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0xD);
+            func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0xD);
             if (IS_LOCAL(o)) {
-                func_09C79288((Vec *)o->unk40, 4, 0, 0.5f);
+                func_09C79288(&o->unk40, 4, 0, 0.5f);
             }
             set_step2(o);
             return;
@@ -119,13 +117,13 @@ void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
     case 0x15:
         if (o->unk8B == 0 && o->unkC2 > 0xF) {
             o->unk8B++;
-            o->unkB0[1] -= 1.0f;
+            o->unkB0.y -= 1.0f;
         }
         break;
     }
-    if (o->unk40[1] <= y) {
-        if (o->unk40[1] > y - 100.0f) {
-            o->unk40[1] = y;
+    if (o->unk40.y <= y) {
+        if (o->unk40.y > y - 100.0f) {
+            o->unk40.y = y;
         }
         switch (o->unkD) {
         case 0:
@@ -136,25 +134,25 @@ void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
             break;
         case 7:
             if (IS_LOCAL(o)) {
-                func_09C6BBE0((Vec *)o->unk40, 0, 5, 2);
+                func_09C6BBE0(&o->unk40, 0, 5, 2);
             }
             break;
         case 0xB:
             if (IS_LOCAL(o)) {
-                func_09C6BBE0((Vec *)o->unk40, 0, 5, 3);
-                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0x13);
+                func_09C6BBE0(&o->unk40, 0, 5, 3);
+                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0x13);
             }
             break;
         case 0x11:
             if (IS_LOCAL(o)) {
-                func_09C6BBE0((Vec *)o->unk40, 0, 5, 4);
-                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0x1A);
+                func_09C6BBE0(&o->unk40, 0, 5, 4);
+                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0x1A);
             }
             break;
         case 0x17:
             if (IS_LOCAL(o)) {
-                func_09C6BBE0((Vec *)o->unk40, 0, 5, 5);
-                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0x24);
+                func_09C6BBE0(&o->unk40, 0, 5, 5);
+                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0x24);
             }
             break;
         }

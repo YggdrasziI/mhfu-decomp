@@ -219,7 +219,7 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
         mtx_rot_z(&r, 0.08726647f * (f32)o->base.unkC2);
         mul33(&r, &r, func_08865F68((UnkObj_A *)e, 0x1F));
         mul33(&m, &m, &r);
-        v3_set(&m.m[12], o->base.unk50[0], o->base.unk50[1], o->base.unk50[2]);
+        v3_set(&m.m[12], o->base.unk50.x, o->base.unk50.y, o->base.unk50.z);
         func_08862354(&m, mdl + 0x10);
         *D_089CC000 = 0xE7000001;
         dl = D_089CC000;
@@ -245,7 +245,7 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
             mtx_scale(&m, sub->scale, sub->scale, sub->scale);
             mtx_rot_y(&m, sub->ry);
             mtx_rot_z(&m, sub->rz);
-            v3_set(&m.m[12], o->base.unk40[0], o->base.unk40[1], o->base.unk40[2]);
+            v3_set(&m.m[12], o->base.unk40.x, o->base.unk40.y, o->base.unk40.z);
             func_08862354(&m, mdl + 0x10);
             func_088629DC((UnkObj_A_50 *)mdl, 3, 0xFF, 0xFF, 0xFF);
             func_08862BB8((UnkObj_A_50 *)mdl, 3, sub->alpha);
@@ -259,7 +259,7 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
             v3_set(&m.m[12], arg1->pos[0], arg1->pos[1], arg1->pos[2]);
             func_08862354(&m, mdl + 0x10);
             func_088629DC((UnkObj_A_50 *)mdl, 0x32, 0xFF, 0xFF, 0xFF);
-            t = (o->base.unk40[1] - arg1->pos[1]) / 8000.0f;
+            t = (o->base.unk40.y - arg1->pos[1]) / 8000.0f;
             if (t > 0.9f) {
                 t = 0.9f;
             }

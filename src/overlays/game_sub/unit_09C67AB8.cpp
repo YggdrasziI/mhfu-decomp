@@ -37,13 +37,13 @@ void Unk089BDCB0::func_09C67AB8_game_sub() {
     e = this->unk60;
     switch (this->unk24) {
     case 0:
-        this->unk10[1] += 20.0f;
+        this->unk10.y += 20.0f;
         break;
     case 6:
-        y = this->unk10[1];
-        this->unk10[0] = 0.0f;
-        this->unk10[1] = 0.0f;
-        this->unk10[2] = 0.0f;
+        y = this->unk10.y;
+        this->unk10.x = 0.0f;
+        this->unk10.y = 0.0f;
+        this->unk10.z = 0.0f;
         break;
     }
     for (i = 0; i < n; i++, e++) {

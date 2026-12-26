@@ -26,10 +26,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -45,7 +41,7 @@ typedef union Col {
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x40];
+    char pad60[0x38];
     f32 f98;
     char pad9C[0x2];
     u8 b9E;

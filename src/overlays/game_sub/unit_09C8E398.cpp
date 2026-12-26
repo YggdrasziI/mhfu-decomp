@@ -404,8 +404,8 @@ void Unk089BDE90::func_09C8E398_game_sub() {
             tmp.x = 0.0f;
             tmp.y = 0.0f;
             vec_xform(&mm, &tmp);
-            this->unk10[0] = mm.r[3].x + tmp.x;
-            this->unk10[2] = mm.r[3].z + tmp.z;
+            this->unk10.x = mm.r[3].x + tmp.x;
+            this->unk10.z = mm.r[3].z + tmp.z;
             v.w = 1.0f;
             v.z = 1.0f;
             v.y = 0.0f;
@@ -683,7 +683,7 @@ void Unk089BDE90::func_09C8E398_game_sub() {
             if (this->unk24 == 0x10) {
                 vec_copy(&e->v10, &e->child->pos);
             } else {
-                vec_add(&tmp, (Vec *)this->unk10, &e->child->pos);
+                vec_add(&tmp, &this->unk10, &e->child->pos);
             }
             e->child->flags &= ~4;
         }

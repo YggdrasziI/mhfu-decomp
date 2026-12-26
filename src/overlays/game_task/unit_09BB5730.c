@@ -13,10 +13,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09A6F4C0_game_task(Unk09A652A0 *, s32, s16, s16);
 extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);

@@ -90,14 +90,14 @@ void Unk089BF1D4::func_09D1A320_em75() {
     Vec off;
     Vec scl;
 
-    func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), (Vec *)this->unk10, 0x21);
+    func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &this->unk10, 0x21);
     vec_copy(&D_09D51A80_em75, &off);
     vec_rot_y(&off, ANG(((UnkObj_A *)this->unkC)->unk1F4));
-    vec_add3(&off, (Vec *)this->unk10, (Vec *)this->unk10);
+    vec_add3(&off, &this->unk10, &this->unk10);
     vec_set(&this->unk60, 0.0f, ANG(((UnkObj_A *)this->unkC)->unk1F4), 0.0f, 0.0f);
     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
     vec_set(&off, 0.0f, -200.0f, 0.0f, 0.0f);
-    vec_add3(&off, (Vec *)this->unk10, &at);
+    vec_add3(&off, &this->unk10, &at);
     if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)this->unkC)) == 1) {
         func_09CAE3D0(0x100C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 0xD, &at, &this->unk60, &scl,
                       D_09D51AD0_em75, D_09D51AF8_em75);

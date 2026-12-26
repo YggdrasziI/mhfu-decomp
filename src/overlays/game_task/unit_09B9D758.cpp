@@ -141,7 +141,7 @@ void Unk089BDA18::func_09B9D758_game_task(char *node) {
     mdl = (char *)&D_09D19760->unk19040[0];
     pal = &D_09D19760->unk19460[0];
     if (same_id(this->unk18, D_089CC438)) {
-        mtx_scale(&m, this->unkA0[0], this->unkA0[0], this->unkA0[0]);
+        mtx_scale(&m, this->unkA0.x, this->unkA0.x, this->unkA0.x);
         v3_set(&m.m[12], *(f32 *)(node + 0x20), *(f32 *)(node + 0x24), *(f32 *)(node + 0x28));
         rot_xyz(&m, 0.0f, ANG(this->unk90[1]), 0.0f);
         func_08862354(&m, mdl + 0x10);

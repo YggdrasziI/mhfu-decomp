@@ -22,10 +22,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct F2 { f32 a, b; } F2;
 typedef struct F3 { f32 a, b, c; } F3;
 
@@ -51,7 +47,6 @@ struct Node {
     char padB0[0x10];
     Vec vC0;
     char padD0[0x28];
-
 
     s32 unkF8;
     s32 unkFC;

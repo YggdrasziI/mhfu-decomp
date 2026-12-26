@@ -8,10 +8,6 @@
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09D19760 *D_09D19760;
 extern Unk09D19760_19030_0 *func_09C325B0(Unk09D19760 *, s32);
 extern void func_09C56ED8(Unk09D19760_19030_0 *);
@@ -30,7 +26,7 @@ void func_09D24578_em75(Vec *pos, f32 t) {
     c = func_09C325B0(D_09D19760, 0x51);
     if (c != 0) {
         func_09C56ED8((Unk09D19760_19030_0 *)c);
-        vec_copy(pos, (Vec *)c->unk10);
+        vec_copy(pos, &c->unk10);
         *(f32 *)((char *)c + 0x64) = t;
         g = D_09D19760;
         c->unk8 = 0;

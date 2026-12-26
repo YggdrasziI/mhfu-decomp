@@ -32,7 +32,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
@@ -61,7 +60,6 @@ typedef struct Ent {
 } Ent;
 
 typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
     Ent ent[8];         /* 0x60 */
 } Obj;
 
@@ -214,9 +212,9 @@ void func_09C990A8_game_sub(Obj *o) {
         v.z = 70.0f;
         v.y = 0.0f;
         vec_xform(m, &v);
-        o->unk10[0] = m->r[3].x + v.x;
-        o->unk10[1] = m->r[3].y + v.y;
-        o->unk10[2] = m->r[3].z + v.z;
+        o->unk10.x = m->r[3].x + v.x;
+        o->unk10.y = m->r[3].y + v.y;
+        o->unk10.z = m->r[3].z + v.z;
     } else if (o->unk24 == 7) {
         if ((u8)!is_flag2(o) == 0) {
             o->unk48 &= ~0x10;
@@ -234,9 +232,9 @@ void func_09C990A8_game_sub(Obj *o) {
         v.x = 0.0f;
         v.z = 0.0f;
         vec_xform(m, &v);
-        o->unk10[0] = m->r[3].x + v.x;
-        o->unk10[1] = m->r[3].y + v.y;
-        o->unk10[2] = m->r[3].z + v.z;
+        o->unk10.x = m->r[3].x + v.x;
+        o->unk10.y = m->r[3].y + v.y;
+        o->unk10.z = m->r[3].z + v.z;
     }
     for (i = 0; i < n; i++, e++) {
         if (e->child != 0) {
@@ -333,7 +331,7 @@ void func_09C990A8_game_sub(Obj *o) {
             vec_xform((Mtx *)D_089CBBE4->unkC80, &v);
             break;
         case 6:
-            vec_copy((Vec *)o->unk10, &e->v20);
+            vec_copy(&o->unk10, &e->v20);
         case 4:
             key = D_09CF3278_game_sub[k];
             func_08852114(D_089CC438, key, &e->v10, (f32)e->timer);
@@ -354,7 +352,7 @@ void func_09C990A8_game_sub(Obj *o) {
             vec_xform((Mtx *)D_089CBBE4->unkC80, &v);
             break;
         case 8:
-            vec_copy((Vec *)o->unk10, &e->v20);
+            vec_copy(&o->unk10, &e->v20);
             break;
         }
         { s32 d = e->h40; e->h3E += d; }

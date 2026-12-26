@@ -14,10 +14,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -119,7 +115,7 @@ void func_09AF4958_lobby_task(char *src, s16 joint, u8 kind) {
             vec_xform(&ofs, &ofs, (Mtx *)D_089CBBE4->unkC80);
             vec_add(&pos, &ofs, &pos);
             vec_copy(&pos, (Vec *)((char *)o + 0x70));
-            vec_copy(&pos, (Vec *)o->unk10);
+            vec_copy(&pos, &o->unk10);
         }
         vec_set((Vec *)((char *)o + 0x90), 0.0f, 0.0f, 0.0f, 0.0f);
         vec_set((Vec *)((char *)o + 0x80), 0.0f, 0.0f, 0.0f, 0.0f);

@@ -17,10 +17,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s16 func_09C729F0_game_sub(Vec *, UnkObj_A *, s32, s32, void *, s32);
@@ -56,7 +52,7 @@ void func_09C6F068_game_sub(char *ent, s32 a, s32 b, f32 f, s32 c, void *d) {
         o = func_09C2E5B0_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
-            vec_copy(&v, (Vec *)o->unk10);
+            vec_copy(&v, &o->unk10);
             o->unk3C = f;
             func_09C72700_game_sub((Unk09D19760_19030_0 *)o, ent, a, b);
             *(s16 *)((char *)o + 0x2E0) = c;

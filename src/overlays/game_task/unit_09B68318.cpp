@@ -122,9 +122,9 @@ void Unk089BD290::func_09B68318_game_task() {
         v.w = 0.0f;
         m = (Mtx *)((char *)e + 0x10);
         vec_xform(m, &v, &r);
-        this->unk40[0] += r.x;
-        this->unk40[1] += r.y;
-        this->unk40[2] += r.z;
+        this->unk40.x += r.x;
+        this->unk40.y += r.y;
+        this->unk40.z += r.z;
         this->unkC4 = 4;
         func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x60);
         ok = 1;
@@ -137,12 +137,12 @@ void Unk089BD290::func_09B68318_game_task() {
         m = func_08865F68(e, 0xE);
         vec_xform(m, &v, &r);
         m = func_08865F68(e, 0xE);
-        this->unk40[0] = m->r[3].x;
-        this->unk40[1] = m->r[3].y;
-        this->unk40[2] = m->r[3].z;
-        this->unk40[0] += r.x;
-        this->unk40[1] += r.y;
-        this->unk40[2] += r.z;
+        this->unk40.x = m->r[3].x;
+        this->unk40.y = m->r[3].y;
+        this->unk40.z = m->r[3].z;
+        this->unk40.x += r.x;
+        this->unk40.y += r.y;
+        this->unk40.z += r.z;
         ok = 1;
         break;
     }

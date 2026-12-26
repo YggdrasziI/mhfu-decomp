@@ -13,8 +13,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
@@ -39,7 +37,7 @@ void func_09B6D078_game_task(Unk09C18FD0_502C *o) {
     } else {
         func_09B67BB8_game_task((Unk09C18FD0_502C *)o);
     }
-    if (o->unk40[1] <= func_09C3FB70(D_09D1A060, (Vec *)o->unk40, 0)) {
+    if (o->unk40.y <= func_09C3FB70(D_09D1A060, &o->unk40, 0)) {
         o->unk1D = 0;
         set_step(o);
     }

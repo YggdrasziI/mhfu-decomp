@@ -27,10 +27,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Node {
     char pad0[0x20];
     u32 id;
@@ -60,7 +56,6 @@ typedef struct Sub {
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x8];
     Sub sub;
 } Obj;
 
@@ -235,9 +230,9 @@ void func_09C96A48_game_sub(Obj *o) {
             f32 sz;
 
             sz = s->pos.z;
-            oz = o->base.unk10[2];
+            oz = o->base.unk10.z;
             sx = s->pos.x;
-            ox = o->base.unk10[0];
+            ox = o->base.unk10.x;
             v.x = ox - sx;
             v.z = oz - sz;
         }
@@ -262,8 +257,8 @@ void func_09C96A48_game_sub(Obj *o) {
         } else {
             s->cur += st;
         }
-        o->base.unk10[0] = t->pos.x;
-        o->base.unk10[2] = t->pos.z;
+        o->base.unk10.x = t->pos.x;
+        o->base.unk10.z = t->pos.z;
         if (--o->base.unk38 <= 0) {
             o->base.unk38 = 10;
         }
@@ -274,7 +269,7 @@ void func_09C96A48_game_sub(Obj *o) {
         break;
     case 2:
         s->a50 = -0x4000;
-        vec_copy(&t->pos, (Vec *)o->base.unk10);
+        vec_copy(&t->pos, &o->base.unk10);
         break;
     }
 }

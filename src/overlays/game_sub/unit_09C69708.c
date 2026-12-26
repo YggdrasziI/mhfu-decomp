@@ -16,13 +16,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0xC];
+    char pad60[0x4];
     u16 id;
 } Obj;
 
@@ -42,22 +38,22 @@ void func_09C69708_game_sub(Obj *o) {
     Unk089CC438 *g = D_089CC438;
 
     if (o->id == g->unk6AF0E) {
-        vec_copy(&pos, (Vec *)o->base.unk10);
+        vec_copy(&pos, &o->base.unk10);
         pos.y += 100.0f;
-        o->base.unk10[1] = func_09C3DA00_game_sub(D_09D1A060_game_sub, &pos);
+        o->base.unk10.y = func_09C3DA00_game_sub(D_09D1A060_game_sub, &pos);
         switch ((u8)((char *)o->base.unkC)[0x1E8]) {
         case 0x4B:
-            o->base.unk10[1] += 50.0f;
+            o->base.unk10.y += 50.0f;
             break;
         case 0x51:
-            o->base.unk10[1] += 20.0f;
+            o->base.unk10.y += 20.0f;
             break;
         case 0x4C:
         case 0x58:
-            o->base.unk10[1] += 82.0f;
+            o->base.unk10.y += 82.0f;
             break;
         default:
-            o->base.unk10[1] += 30.0f;
+            o->base.unk10.y += 30.0f;
             break;
         }
     }

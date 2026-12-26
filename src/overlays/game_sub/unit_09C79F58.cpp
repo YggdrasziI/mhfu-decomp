@@ -83,7 +83,7 @@ void Unk089BDDC8::func_09C79F58_game_sub() {
         case 0:
             e->unk36 = func_088900C4(D_08A631A0, 1);
             e->unk34 = D_09CEBC68_game_sub[i] - 4;
-            vec_copy((Vec *)this->unk10, &e->unk10);
+            vec_copy(&this->unk10, &e->unk10);
             switch (e->unk3A) {
             case 0:
                 e->unk38 = (func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200;
@@ -100,7 +100,7 @@ void Unk089BDDC8::func_09C79F58_game_sub() {
         case 6:
             e->unk36 = func_088900C4(D_08A631A0, 1);
             e->unk34 = -(i + 1) * 4 - (i + 1);
-            vec_copy((Vec *)this->unk10, &e->unk10);
+            vec_copy(&this->unk10, &e->unk10);
             e->unk30 *= 1.0f - 0.2f * (f32)i;
             e->unk38 = (u8)func_088900C4(D_08A631A0, 1) - 0x80;
             break;
@@ -109,7 +109,7 @@ void Unk089BDDC8::func_09C79F58_game_sub() {
             if (this->unk2B != 1) {
                 e->unk34 = D_09D1A098_game_sub[i] - 5;
             }
-            vec_copy((Vec *)this->unk10, &e->unk10);
+            vec_copy(&this->unk10, &e->unk10);
             switch (e->unk3A) {
             case 0:
             case 1:
@@ -128,7 +128,7 @@ void Unk089BDDC8::func_09C79F58_game_sub() {
                 e->unk34 -= 5;
             }
             e->unk36 = func_088900C4(D_08A631A0, 1);
-            vec_copy((Vec *)this->unk10, &e->unk10);
+            vec_copy(&this->unk10, &e->unk10);
             if (this->unk24 == 8 && e->unk3A == 1) {
                 e->unk30 *= 1.3f;
             }
@@ -145,12 +145,12 @@ void Unk089BDDC8::func_09C79F58_game_sub() {
                 e->unk36 = 0;
                 break;
             }
-            vec_copy((Vec *)this->unk10, &e->unk10);
+            vec_copy(&this->unk10, &e->unk10);
             break;
         case 9:
             e->unk3A = 1;
             e->unk36 = func_088900C4(D_08A631A0, 1);
-            vec_copy((Vec *)this->unk10, &e->unk10);
+            vec_copy(&this->unk10, &e->unk10);
             break;
         }
     }

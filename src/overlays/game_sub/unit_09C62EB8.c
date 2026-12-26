@@ -11,10 +11,6 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -51,8 +47,8 @@ void func_09C62EB8_game_sub(Unk09D19760_19030_0 *o) {
     v.y = 10.0f;
     v.z = 32.0f;
     vec_xform(&v, m, &v);
-    o->unk10[0] = m->r[3].x;
-    o->unk10[1] = m->r[3].y;
-    o->unk10[2] = m->r[3].z;
-    vec_add((Vec *)o->unk10, (Vec *)o->unk10, &v);
+    o->unk10.x = m->r[3].x;
+    o->unk10.y = m->r[3].y;
+    o->unk10.z = m->r[3].z;
+    vec_add(&o->unk10, &o->unk10, &v);
 }

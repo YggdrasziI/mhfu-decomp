@@ -18,10 +18,6 @@ typedef struct { f32 a, b, c; } F3;
 struct C { void m(); };
 typedef void (C::*PMF)();
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 extern "C" {

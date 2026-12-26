@@ -32,14 +32,9 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
-
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -65,7 +60,6 @@ typedef struct Ent {
 } Ent;
 
 typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
     Ent ent[3];
 } Obj;
 
@@ -188,7 +182,7 @@ void func_09C6C878_game_sub(Obj *o) {
     cp.x = cam->unkC80[12];
     cp.y = cam->unkC80[13];
     cp.z = cam->unkC80[14];
-    vec_sub(&diff, &cp, (Vec *)o->unk10);
+    vec_sub(&diff, &cp, &o->unk10);
     d2 = vec_dot(&diff, &diff);
     if (d2 > 3610000.0f) {
         for (i = 0; i < 2; i++) {
@@ -204,7 +198,7 @@ void func_09C6C878_game_sub(Obj *o) {
             }
             if (e->link != 0) {
                 e->h32 = i + 1;
-                vec_add(&v, (Vec *)o->unk10, &e->link->pos);
+                vec_add(&v, &o->unk10, &e->link->pos);
                 e->link->flags &= ~4;
             }
             e++;

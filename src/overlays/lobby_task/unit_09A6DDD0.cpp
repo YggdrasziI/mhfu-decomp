@@ -57,8 +57,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;

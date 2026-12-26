@@ -160,7 +160,7 @@ void Unk089BDCB0::func_09C67DE8_game_sub() {
             break;
         }
         if (e->child != 0) {
-            vec_add(&e->off, (Vec *)this->unk10, &e->child->pos);
+            vec_add(&e->off, &this->unk10, &e->child->pos);
             e->child->flags &= ~4;
         }
         e++;

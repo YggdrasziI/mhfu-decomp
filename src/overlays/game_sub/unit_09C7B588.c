@@ -20,10 +20,6 @@ typedef unsigned short u16;
 typedef short s16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -135,9 +131,9 @@ void func_09C7B588_game_sub(UnkObj_A *ent, u8 node, u8 kind, u8 mode, Vec *pos, 
                 break;
             }
             if (o->unk24 == 6) {
-                o->unk10[0] = pos->x;
-                o->unk10[1] = pos->y;
-                o->unk10[2] = pos->z;
+                o->unk10.x = pos->x;
+                o->unk10.y = pos->y;
+                o->unk10.z = pos->z;
                 o->unk3A = func_088900C4(D_08A631A0, 1);
                 o->unk2B = 0xFF;
                 return;
@@ -164,45 +160,45 @@ void func_09C7B588_game_sub(UnkObj_A *ent, u8 node, u8 kind, u8 mode, Vec *pos, 
                 t.x = m.r[3].x;
                 t.y = m.r[3].y;
                 t.z = m.r[3].z;
-                o->unk10[0] = pos->x - t.x;
-                o->unk10[1] = pos->y - t.y;
-                o->unk10[2] = pos->z - t.z;
+                o->unk10.x = pos->x - t.x;
+                o->unk10.y = pos->y - t.y;
+                o->unk10.z = pos->z - t.z;
                 mtx_inverse(&inv, &m);
-                vec_xform((Vec *)o->unk10, &inv, (Vec *)o->unk10);
+                vec_xform(&o->unk10, &inv, &o->unk10);
                 return;
             } else if (ent->unk1E9 == 0) {
                 o->unk29 |= 1;
                 o->unk2B = 0xA;
                 if ((u32)(o->unk24 - 8) < 2) {
-                    o->unk10[0] = 0.0f;
-                    o->unk10[1] = 0.0f;
-                    o->unk10[2] = 0.0f;
+                    o->unk10.x = 0.0f;
+                    o->unk10.y = 0.0f;
+                    o->unk10.z = 0.0f;
                 } else {
                     mtx_copy(&m, (Mtx *)((s32)((char *)ent->unk80.unk110[0]) + o->unk2B * 0x250 + 0xD0));
                     t.x = m.r[3].x;
                     t.y = m.r[3].y;
                     t.z = m.r[3].z;
-                    o->unk10[0] = pos->x - t.x;
-                    o->unk10[1] = pos->y - t.y;
-                    o->unk10[2] = pos->z - t.z;
+                    o->unk10.x = pos->x - t.x;
+                    o->unk10.y = pos->y - t.y;
+                    o->unk10.z = pos->z - t.z;
                     mtx_inverse(&inv, &m);
-                    vec_xform((Vec *)o->unk10, &inv, (Vec *)o->unk10);
+                    vec_xform(&o->unk10, &inv, &o->unk10);
                 }
                 return;
             } else if (ent->unk1E9 == 2) {
                 o->unk2B = 2;
                 if ((u32)(o->unk24 - 8) < 2) {
-                    o->unk10[0] = 0.0f;
-                    o->unk10[1] = 0.0f;
-                    o->unk10[2] = 0.0f;
+                    o->unk10.x = 0.0f;
+                    o->unk10.y = 0.0f;
+                    o->unk10.z = 0.0f;
                 }
                 return;
             } else {
             none:
                 o->unk2B = 0xFF;
-                o->unk10[0] = pos->x;
-                o->unk10[1] = pos->y;
-                o->unk10[2] = pos->z;
+                o->unk10.x = pos->x;
+                o->unk10.y = pos->y;
+                o->unk10.z = pos->z;
             }
         }
     }

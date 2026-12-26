@@ -11,10 +11,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0;
 
@@ -42,17 +38,17 @@ void func_09D4EFF8_em75(Unk09C18FD0_502C *p, UnkObj_A *o, Vec *pos, s32 flag, f3
     p->unk10 = o;
     p->unk66 = o->unk1F4;
     *(f32 *)((char *)p + 0xE0) = scale;
-    vec_copy(pos, (Vec *)(p->unk40));
-    h = func_09C3DA00(D_09D1A060, (Vec *)(p->unk40));
+    vec_copy(pos, (Vec *)(&p->unk40));
+    h = func_09C3DA00(D_09D1A060, (Vec *)(&p->unk40));
     if ((u8)flag == 1) {
         y = p->unk10->unk2CC;
         if (h > 50.0f + y || h < y - 50.0f) {
-            p->unk40[1] = y;
+            p->unk40.y = y;
         } else {
-            p->unk40[1] = h;
+            p->unk40.y = h;
         }
     } else {
-        p->unk40[1] = h;
+        p->unk40.y = h;
     }
     o->unk33D = 0;
     o->unk3F8 = 0;

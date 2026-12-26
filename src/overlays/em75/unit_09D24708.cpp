@@ -87,21 +87,21 @@ void Unk089BF364::func_09D24708_em75() {
     if (this->unk38 == 0) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&ang, 0.5235988f + 0.08726647f * func_088526B4(D_089CC438), this->unk64, 0.0f, 0.0f);
-        func_09CAD6A8(0x102C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 8, (Vec *)this->unk10, &ang, &scl,
+        func_09CAD6A8(0x102C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 8, &this->unk10, &ang, &scl,
                       D_09D542F0_em75, D_09D54308_em75, D_09D54350_em75);
         this->unk3A++;
     }
     if (this->unk38 == this->unk68) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&ang, 0.5235988f + 0.08726647f * func_088526B4(D_089CC438), this->unk64, 0.0f, 0.0f);
-        func_09CAD6A8(0x102C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 0xC, (Vec *)this->unk10, &ang, &scl,
+        func_09CAD6A8(0x102C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 0xC, &this->unk10, &ang, &scl,
                       D_09D54378_em75, D_09D54390_em75, D_09D543D8_em75);
         this->unk3A++;
     }
     if (this->unk38 == this->unk6A) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&ang, 0.5235988f + 0.08726647f * func_088526B4(D_089CC438), this->unk64, 0.0f, 0.0f);
-        func_09CAD6A8(0x102C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 0xE, (Vec *)this->unk10, &ang, &scl,
+        func_09CAD6A8(0x102C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 0xE, &this->unk10, &ang, &scl,
                       D_09D54400_em75, D_09D54418_em75, D_09D54460_em75);
         this->unk3A++;
     }
@@ -110,7 +110,7 @@ void Unk089BF364::func_09D24708_em75() {
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, (0.017453294f + 0.017453294f * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         func_09CADA50(0x112D, (UnkObj_A_50 *)get_a(), (UnkObj_A_70 *)get_b(), 0x4A, 0x1E,
-                      (Vec *)this->unk10, &ang, &scl, D_09D54488_em75, &rot, D_09D544C0_em75, D_09D544F8_em75);
+                      &this->unk10, &ang, &scl, D_09D54488_em75, &rot, D_09D544C0_em75, D_09D544F8_em75);
         this->unk3A++;
     }
     if (this->unk38 == 4) {
@@ -118,7 +118,7 @@ void Unk089BF364::func_09D24708_em75() {
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, (0.017453294f + 0.017453294f * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         func_09CADA50(0x112D, (UnkObj_A_50 *)get_a(), (UnkObj_A_70 *)get_b(), 0x4A, 0x1E,
-                      (Vec *)this->unk10, &ang, &scl, D_09D54520_em75, &rot, D_09D54558_em75, D_09D54590_em75);
+                      &this->unk10, &ang, &scl, D_09D54520_em75, &rot, D_09D54558_em75, D_09D54590_em75);
         this->unk3A++;
     }
     if (this->unk38 == 4) {
@@ -126,7 +126,7 @@ void Unk089BF364::func_09D24708_em75() {
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, (0.017453294f + 0.017453294f * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         func_09CADA50(0x112D, (UnkObj_A_50 *)get_a(), (UnkObj_A_70 *)get_b(), 0x4A, 0x1E,
-                      (Vec *)this->unk10, &ang, &scl, D_09D545B8_em75, &rot, D_09D545F0_em75, D_09D54628_em75);
+                      &this->unk10, &ang, &scl, D_09D545B8_em75, &rot, D_09D545F0_em75, D_09D54628_em75);
         this->unk3A++;
     }
     if (this->unk38 == 4) {
@@ -134,7 +134,7 @@ void Unk089BF364::func_09D24708_em75() {
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, (0.017453294f + 0.017453294f * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         func_09CADA50(0x112D, (UnkObj_A_50 *)get_a(), (UnkObj_A_70 *)get_b(), 0x4A, 0x1E,
-                      (Vec *)this->unk10, &ang, &scl, D_09D54650_em75, &rot, D_09D54688_em75, D_09D546C0_em75);
+                      &this->unk10, &ang, &scl, D_09D54650_em75, &rot, D_09D54688_em75, D_09D546C0_em75);
         this->unk3A++;
     }
     if (this->unk38 == 2) {
@@ -143,7 +143,7 @@ void Unk089BF364::func_09D24708_em75() {
         vec_set(&rot, 0.0f, (0.08726647f + 0.08726647f * func_088526B4(D_089CC438)) / 20.0f,
                 (0.08726647f + 0.08726647f * func_088526B4(D_089CC438)) / 20.0f, 0.0f);
         func_09CADE18(0x1008, (UnkObj_A_50 *)get_a(), (UnkObj_A_70 *)get_b(), 0x8B, 0x14,
-                      (Vec *)this->unk10, &ang, &scl, D_09D546E8_em75, &rot, D_09D54740_em75, D_09D54778_em75);
+                      &this->unk10, &ang, &scl, D_09D546E8_em75, &rot, D_09D54740_em75, D_09D54778_em75);
         this->unk3A++;
     }
     if (this->unk3A >= 8) {

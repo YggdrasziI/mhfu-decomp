@@ -48,7 +48,6 @@ typedef struct {
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x8];
     Elem e[1];
 } Obj;
 

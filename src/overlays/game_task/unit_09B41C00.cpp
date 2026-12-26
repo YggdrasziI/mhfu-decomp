@@ -23,10 +23,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 struct Sub {
     char pad0[0x44];
     s16 motion; /* 0x44 */

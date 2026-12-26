@@ -13,7 +13,6 @@ typedef unsigned char u8;
 typedef unsigned long long u64;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
@@ -133,21 +132,21 @@ void func_09B9C948_game_task(Unk09C18FD0_502C *o) {
     v.y = *(f32 *)(*(char **)&o->unk34 + 0x14);
     v.z = *(f32 *)(*(char **)&o->unk34 + 0x18);
     vec_xform(&rot, &v, &r);
-    o->unk50[0] = m.r[3].x;
-    o->unk50[1] = m.r[3].y;
-    o->unk50[2] = m.r[3].z;
-    o->unk50[0] += r.x;
-    o->unk50[1] += r.y;
-    o->unk50[2] += r.z;
+    o->unk50.x = m.r[3].x;
+    o->unk50.y = m.r[3].y;
+    o->unk50.z = m.r[3].z;
+    o->unk50.x += r.x;
+    o->unk50.y += r.y;
+    o->unk50.z += r.z;
     v.w = 0.0f;
     v.x = *(f32 *)(*(char **)&o->unk34 + 0x1C);
     v.y = *(f32 *)(*(char **)&o->unk34 + 0x20);
     v.z = *(f32 *)(*(char **)&o->unk34 + 0x24);
     vec_xform(&rot, &v, &r);
-    o->unk40[0] = m.r[3].x;
-    o->unk40[1] = m.r[3].y;
-    o->unk40[2] = m.r[3].z;
-    o->unk40[0] += r.x;
-    o->unk40[1] += r.y;
-    o->unk40[2] += r.z;
+    o->unk40.x = m.r[3].x;
+    o->unk40.y = m.r[3].y;
+    o->unk40.z = m.r[3].z;
+    o->unk40.x += r.x;
+    o->unk40.y += r.y;
+    o->unk40.z += r.z;
 }

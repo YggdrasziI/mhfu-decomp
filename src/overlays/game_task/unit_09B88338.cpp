@@ -14,10 +14,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
@@ -76,21 +72,21 @@ void func_09B88338_game_task(Unk09C18FD0_502C *o) {
         break;
     case 1:
         func_09AB9FC8_game_task((UnkObj_A *)e, *(u8 *)(e + 0x542), &target, 0);
-        d = vec_dist((Vec *)o->unk40, &target);
+        d = vec_dist(&o->unk40, &target);
         if ((o->unkC2 & 0x1F) == 0) {
-            func_09C6F4B8((Vec *)o->unk40, 0x15, 0.5f);
+            func_09C6F4B8(&o->unk40, 0x15, 0.5f);
         }
         if (d <= 150.0f) {
             if (o->unk18 == cur_id(D_089CC438)) {
-                func_09C752D0((Vec *)o->unk40, 0, 1.0f);
-                func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0, o->unk18, 0);
+                func_09C752D0(&o->unk40, 0, 1.0f);
+                func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0, o->unk18, 0);
             }
             set_pm(o, &Unk09C18FD0_502C::vfunc_28);
             return;
         } else if (--o->unkC2 <= 0) {
             if (o->unk18 == cur_id(D_089CC438)) {
-                func_09C752D0((Vec *)o->unk40, 0, 1.0f);
-                func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0, o->unk18, 0);
+                func_09C752D0(&o->unk40, 0, 1.0f);
+                func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0, o->unk18, 0);
             }
             set_pm(o, &Unk09C18FD0_502C::vfunc_28);
         }

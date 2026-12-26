@@ -27,10 +27,6 @@ typedef struct { f32 a, b, c; } F3;
 struct C { void m(); };
 typedef void (C::*PMF)();
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Row {
     s16 h0;
     s16 h2;

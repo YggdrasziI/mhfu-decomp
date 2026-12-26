@@ -160,9 +160,9 @@ void Unk089BDF08::func_09C94878_game_sub() {
     rot_z(&m, az);
     rot_x(&m, ax);
     rot_y(&m, ay);
-    z = this->unk10[2];
-    y = this->unk10[1];
-    x = this->unk10[0];
+    z = this->unk10.z;
+    y = this->unk10.y;
+    x = this->unk10.x;
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;

@@ -11,10 +11,6 @@ typedef unsigned short u16;
 typedef short s16;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09C18FD0 *D_09C18FD0;
 
 static inline void vec_copy(Vec *dst, Vec *src) {

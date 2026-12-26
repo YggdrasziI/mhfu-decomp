@@ -32,10 +32,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 struct Obj {
     char *vt;           /* 0x00 */
     Obj *next;          /* 0x04 */

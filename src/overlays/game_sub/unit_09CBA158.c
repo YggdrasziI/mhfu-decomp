@@ -22,10 +22,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct V3 {
     f32 x, y, z;
 } V3;
@@ -45,7 +41,6 @@ typedef struct Ent {
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x8];
     Ent e;              /* 0x60 */
 } Obj;
 

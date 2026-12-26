@@ -20,10 +20,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -60,7 +56,6 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
     Part parts[8];
     u8 b360;
     u8 b361;
@@ -212,7 +207,7 @@ void func_09CB30B8_game_sub(Obj *o) {
     case 1:
     case 4:
     case 17:
-        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), (Vec *)o->unk10, 10);
+        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &o->unk10, 10);
         break;
     case 2:
         mtx_copy(&m, func_08865F68((UnkObj_A *)((UnkObj_A *)o->unkC), 0x12));
@@ -221,8 +216,8 @@ void func_09CB30B8_game_sub(Obj *o) {
         r = func_088900C4(D_08A631A0, 1);
         break;
     case 6:
-        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), (Vec *)o->unk10, 10);
-        o->unk10[1] = o->unkC->unk2CC + 30.0f * o->unk3C;
+        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &o->unk10, 10);
+        o->unk10.y = o->unkC->unk2CC + 30.0f * o->unk3C;
         r = func_088900C4(D_08A631A0, 1);
         o->unk29 = o->unk2A;
         switch (o->unk2A) {
@@ -241,19 +236,19 @@ void func_09CB30B8_game_sub(Obj *o) {
         mtx_copy(&m, func_08865F68((UnkObj_A *)((UnkObj_A *)o->unkC), 10));
         break;
     case 9:
-        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), (Vec *)o->unk10, 10);
+        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &o->unk10, 10);
         r = func_088900C4(D_08A631A0, 1);
         break;
     case 10:
-        vec_copy((Vec *)&o->unkC->unk200, (Vec *)o->unk10);
+        vec_copy((Vec *)&o->unkC->unk200, &o->unk10);
         vec_set(&v, 25.0f, 0.0f, 120.0f, 0.0f);
         rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unkC->unk1F4 / 65536.0f / 360.0f));
-        vec_add((Vec *)o->unk10, &v, (Vec *)o->unk10);
+        vec_add(&o->unk10, &v, &o->unk10);
         o->h362 = o->unkC->unk1F4;
         break;
     case 11:
         o->unk2A = func_09BB0DA8(owner);
-        func_088D2B90(owner, (Vec *)o->unk10, 3);
+        func_088D2B90(owner, &o->unk10, 3);
         break;
     case 14:
         r = func_088900C4(D_08A631A0, 1);
@@ -282,7 +277,7 @@ void func_09CB30B8_game_sub(Obj *o) {
         switch (o->unk24) {
         case 0:
         case 17:
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             idx = i;
             p->h44 = -D_09CF6CE8_game_sub[idx];
             switch (idx) {
@@ -314,7 +309,7 @@ void func_09CB30B8_game_sub(Obj *o) {
             }
             break;
         case 4:
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             idx = i;
             p->h44 = -D_09CF6CE8_game_sub[idx];
             switch (idx) {
@@ -362,7 +357,7 @@ void func_09CB30B8_game_sub(Obj *o) {
             func_09CB6040_game_sub(o, p, &m, i);
             break;
         case 3:
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             idx = i;
             p->kind = D_09CF71E0_game_sub[idx];
             p->h44 = -D_09CF71E8_game_sub[idx];
@@ -386,7 +381,7 @@ void func_09CB30B8_game_sub(Obj *o) {
             }
             break;
         case 5:
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             p->kind = D_09CF72A8_game_sub[i];
             p->h44 = -D_09CF72B0_game_sub[i];
             switch (p->kind) {
@@ -403,7 +398,7 @@ void func_09CB30B8_game_sub(Obj *o) {
             break;
         case 6:
         case 9:
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             p->pos.x = p->pos.x + o->unk3C * (50.0f * func_088526F8(D_089CC438));
             p->pos.z = p->pos.z + o->unk3C * (50.0f * func_088526F8(D_089CC438));
             p->kind = r & 1;
@@ -422,7 +417,7 @@ void func_09CB30B8_game_sub(Obj *o) {
             p->h50 = (s32)(0.5f + 65536.0f * (360.0f * func_088526F8(D_089CC438) / (f32)D_09CF7398_game_sub[p->kind]) / 360.0f) & 0xFFFF;
             break;
         case 8:
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             p->kind = D_09CF74B8_game_sub[i];
             func_09CB62B8_game_sub(o, p, &m, i);
             switch (p->kind) {
@@ -433,7 +428,7 @@ void func_09CB30B8_game_sub(Obj *o) {
             }
             break;
         case 10:
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             idx = i;
             p->kind = D_09CF7650_game_sub[idx];
             p->h44 = -D_09CF7660_game_sub[idx];
@@ -455,7 +450,7 @@ void func_09CB30B8_game_sub(Obj *o) {
             }
             break;
         case 11:
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             p->kind = D_09CF7898_game_sub[i];
             p->h44 = -D_09CF78A8_game_sub[i];
             switch (p->kind) {
@@ -467,7 +462,7 @@ void func_09CB30B8_game_sub(Obj *o) {
             }
             break;
         case 12:
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             p->kind = D_09CF7980_game_sub[i];
             p->h44 = -D_09CF7988_game_sub[i];
             if (o->unk2A == 0) {
@@ -493,7 +488,7 @@ void func_09CB30B8_game_sub(Obj *o) {
             }
             break;
         case 13:
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             p->h44 = -D_09CF7A48_game_sub[i];
             switch (p->kind) {
             case 1:
@@ -502,7 +497,7 @@ void func_09CB30B8_game_sub(Obj *o) {
             }
             break;
         case 14:
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             idx = i;
             p->kind = D_09CF7B78_game_sub[idx];
             p->h44 = -D_09CF7B80_game_sub[idx];
@@ -530,7 +525,7 @@ void func_09CB30B8_game_sub(Obj *o) {
             }
             break;
         case 15:
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             p->h44 = -i * 4;
             p->pos.x = p->pos.x + o->unk3C * (15.0f * func_088526F8(D_089CC438));
             p->pos.z = p->pos.z + o->unk3C * (15.0f * func_088526F8(D_089CC438));
@@ -545,7 +540,7 @@ void func_09CB30B8_game_sub(Obj *o) {
         case 16:
             p->kind = 0;
             p->f40 = p->f40 * 1.5f;
-            vec_copy((Vec *)o->unk10, &p->pos);
+            vec_copy(&o->unk10, &p->pos);
             p->h4A = func_088900C4(D_08A631A0, 1);
             break;
         }

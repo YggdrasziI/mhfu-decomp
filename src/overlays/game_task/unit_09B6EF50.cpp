@@ -159,12 +159,12 @@ void Unk089BD3A0::func_09B6EF50_game_task() {
         pitch = rad_to_ang(-func_09B6F610_game_task(d.y, func_09B6F5E8_game_task(d.x * d.x + d.z * d.z)));
         pitch = (u16)(pitch + (u16)(-(RND() & 0x7FF) - 0x300));
         yaw = (u16)(yaw + (u16)((RND() & 0x1FFF) - 0x1000));
-        o->unkA0[0] = 0.0f;
-        o->unkA0[1] = (f32)(RND() & 7);
-        o->unkA0[2] = 10.0f + (f32)(RND() & 7);
-        o->unkB0[0] = 0.0f;
-        o->unkB0[1] = -1.5f - (f32)(RND() & 0x1F) / 32.0f;
-        o->unkB0[2] = 0.0f;
+        o->unkA0.x = 0.0f;
+        o->unkA0.y = (f32)(RND() & 7);
+        o->unkA0.z = 10.0f + (f32)(RND() & 7);
+        o->unkB0.x = 0.0f;
+        o->unkB0.y = -1.5f - (f32)(RND() & 0x1F) / 32.0f;
+        o->unkB0.z = 0.0f;
         vec_rot_x((Vec *)((char *)o + 0xA0), ANG(pitch));
         vec_rot_y((Vec *)((char *)o + 0xA0), ANG(yaw));
     } else {
@@ -186,14 +186,14 @@ void Unk089BD3A0::func_09B6EF50_game_task() {
         o->unk90[0] = pitch;
         o->unk90[1] = (u16)yaw;
         o->unk66 = yaw;
-        o->unkA0[0] = 0.0f;
-        o->unkA0[1] = 0.0f;
-        o->unkA0[2] = 100.0f;
+        o->unkA0.x = 0.0f;
+        o->unkA0.y = 0.0f;
+        o->unkA0.z = 100.0f;
         vec_rot_x((Vec *)((char *)o + 0xA0), ANG(o->unk90[0]));
         vec_rot_y((Vec *)((char *)o + 0xA0), ANG(o->unk90[1]));
-        o->unkB0[0] = 0.0f;
-        o->unkB0[1] = -1.5f;
-        o->unkB0[2] = 0.0f;
+        o->unkB0.x = 0.0f;
+        o->unkB0.y = -1.5f;
+        o->unkB0.z = 0.0f;
         vec_copy((Vec *)((char *)o + 0x40), (Vec *)((char *)o + 0x50));
         func_09B726A0_game_task((Unk09C18FD0_502C *)o, 2);
     }

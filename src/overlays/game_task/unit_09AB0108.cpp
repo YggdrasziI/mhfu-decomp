@@ -16,7 +16,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 void Unk089BB42C::func_09AB0108_game_task() {
     Unk09D19760_19030_0 *p = this;
 
-    p->unk10[1] = *(f32 *)(((char *)p->unkC) + 0x2CC);
+    p->unk10.y = *(f32 *)(((char *)p->unkC) + 0x2CC);
     p->unk38 = 0;
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {

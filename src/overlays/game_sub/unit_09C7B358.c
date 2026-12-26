@@ -17,31 +17,31 @@ void func_09C7B358_game_sub(Unk09D19760_19030_0 *p) {
     switch (p->unk24) {
     case 0:
         func_08883B54(D_08A62D8C, 1, 0x5E, 0, 0x60,
-                      (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 1, 0, 0, 0);
+                      (u8)((p->unk20 & 0xFF000000) >> 24), (char *)&p->unk10, 1, 0, 0, 0);
         break;
     case 2:
         if (p->unk2B != 1) {
             func_08883B54(D_08A62D8C, 1, 0x5F, 0, 0x60,
-                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 1, 0, 0, 0);
+                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)&p->unk10, 1, 0, 0, 0);
         }
         break;
     case 3:
     case 7:
         if (p->unk2B != 1) {
             func_08883B54(D_08A62D8C, 1, 0x61, 0, 0x60,
-                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 1, 0, 0, 0);
+                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)&p->unk10, 1, 0, 0, 0);
         }
         break;
     case 8:
         if (p->unk2B != 1) {
             func_08883B54(D_08A62D8C, 1, 0x62, 0, 0x60,
-                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 1, 0, 0, 0);
+                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)&p->unk10, 1, 0, 0, 0);
         }
         break;
     case 4:
         if (p->unk3A == 0) {
             func_08883B54(D_08A62D8C, 1, 0x75, 0, 0x60,
-                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 3, 0, 0, 0);
+                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)&p->unk10, 3, 0, 0, 0);
         }
         break;
     }

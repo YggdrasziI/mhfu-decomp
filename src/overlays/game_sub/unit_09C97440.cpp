@@ -14,12 +14,7 @@ typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
-
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -64,7 +59,7 @@ void func_09C97440_game_sub(Unk09D19760_19030_0 *o) {
         break;
     }
     *(s16 *)((char *)o + 0x74) = o->unk3A;
-    vec_copy((Vec *)o->unk10, (Vec *)((char *)o + 0x60));
+    vec_copy(&o->unk10, (Vec *)((char *)o + 0x60));
     *(f32 *)((char *)o + 0x68) = *(f32 *)((char *)o + 0x68) * o->unk3C;
     o->unk38 = 0;
     o->unk3A = func_088900C4(D_08A631A0, 1);

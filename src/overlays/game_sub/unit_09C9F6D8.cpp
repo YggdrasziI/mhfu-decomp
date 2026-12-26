@@ -48,7 +48,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 struct C {
@@ -241,7 +240,6 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define RAD2U16(r) ((s32)(0.5f + 65536.0f * (r) / 6.2831855f) & 0xFFFF)
-
 
 static inline void set_pm0(Obj *o) {
     PMF pm = &C::v7;
@@ -1745,7 +1743,6 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-
 /* The compiler's assembler has no syntax for these prefixes and constant. */
 #define VPFXS_ABS .word 0xDC000FE4
 #define VPFXS_TWO .word 0xDC00F0AA
@@ -2755,7 +2752,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 typedef struct Ent {
@@ -2773,53 +2769,6 @@ typedef struct Obj {
     char pad3A[0x464 - 0x3A];
     u16 h464;
 } Obj;
-
-static inline void vec_copy(Vec *src, Vec *dst) {
-    asm {
-        lv.q C000, 0(src)
-        sv.q C000, 0(dst)
-    }
-}
-
-static inline void vec_rot_x(Vec *v, f32 ang) {
-    f32 *pa = &ang;
-    asm {
-        lv.q C000, 0(v)
-        lv.q C100, 0(v)
-        lv.s S110, 0(pa)
-        vcst.s S111, VFPU_2_PI
-        vmul.s S122, S110, S111
-        vsin.s S120, S122
-        vcos.s S121, S122
-        vmul.s S001, S121, S101
-        vmul.s S130, S120, S102
-        vsub.s S001, S001, S130
-        vmul.s S002, S120, S101
-        vmul.s S130, S121, S102
-        vadd.s S002, S002, S130
-        sv.q C000, 0(v)
-    }
-}
-
-static inline void vec_rot_y(Vec *v, f32 a) {
-    f32 *pa = &a;
-    asm {
-        lv.q C000, 0(v)
-        lv.q C100, 0(v)
-        lv.s S110, 0(pa)
-        vcst.s S111, VFPU_2_PI
-        vmul.s S122, S110, S111
-        vsin.s S120, S122
-        vcos.s S121, S122
-        vmul.s S000, S121, S100
-        vmul.s S130, S120, S102
-        vadd.s S000, S000, S130
-        vmul.s S002, S120, S100
-        vmul.s S130, S121, S102
-        vsub.s S002, S130, S002
-        sv.q C000, 0(v)
-    }
-}
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define RAD2U16(r) ((s32)(0.5f + 65536.0f * (r) / 6.2831855f) & 0xFFFF)

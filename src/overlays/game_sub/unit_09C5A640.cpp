@@ -78,12 +78,12 @@ void Unk089BDBC0::func_09C5A640_game_sub() {
         v.z = 0.0f;
         node = func_0886421C((UnkObj_A_80 *)(((char *)this->unkC) + 0x80), this->unk29);
         vec_xform(&v, (Mtx *)node->unkD0);
-        this->unk10[0] = node->unkD0[12];
-        this->unk10[1] = node->unkD0[13];
-        this->unk10[2] = node->unkD0[14];
-        this->unk10[0] += v.x;
-        this->unk10[1] += v.y;
-        this->unk10[2] += v.z;
+        this->unk10.x = node->unkD0[12];
+        this->unk10.y = node->unkD0[13];
+        this->unk10.z = node->unkD0[14];
+        this->unk10.x += v.x;
+        this->unk10.y += v.y;
+        this->unk10.z += v.z;
         break;
     case 9:
     case 10:

@@ -25,10 +25,10 @@ void func_09B9BE38_game_task(Unk09C18FD0_502C *p, f32 *pos, s32 kind, s32 delay)
     p->unkF = 0;
     p->unkC2 = 0;
     *(s32 *)&p->unk10 = 0;
-    p->unk40[0] = pos[0];
-    p->unk40[1] = pos[1];
-    p->unk40[2] = pos[2];
-    p->unk40[3] = pos[3];
+    p->unk40.x = pos[0];
+    p->unk40.y = pos[1];
+    p->unk40.z = pos[2];
+    p->unk40.w = pos[3];
     p->unk8B = delay;
     p->unk18 = D_089CC438->unk6AF0E;
     g = D_09C18FD0_game_task;

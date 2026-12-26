@@ -81,15 +81,15 @@ void Unk089BDCD8::func_09C693F8_game_sub() {
     case 0:
         this->unk38 += 2;
         if (this->unk68 == 1) {
-            vec_copy((Vec *)this->unk10, (Vec *)(((char *)this->unkC) + 0x200));
+            vec_copy(&this->unk10, (Vec *)(((char *)this->unkC) + 0x200));
             this->unk3A = this->unkC->unk1F4;
         }
         if (this->unk38 > this->unk60) {
             if (this->unk68 == 0) {
                 m = func_08865F68((UnkObj_A *)this->unkC, this->unk62);
-                this->unk10[0] = *(f32 *)(m + 0x30);
-                this->unk10[1] = *(f32 *)(m + 0x34);
-                this->unk10[2] = *(f32 *)(m + 0x38);
+                this->unk10.x = *(f32 *)(m + 0x30);
+                this->unk10.y = *(f32 *)(m + 0x34);
+                this->unk10.z = *(f32 *)(m + 0x38);
             }
             func_09C69708_game_sub(this);
             r = func_09C68FE8_game_sub(this);
@@ -121,6 +121,6 @@ void Unk089BDCD8::func_09C693F8_game_sub() {
         func_09C69708_game_sub(this);
         break;
     }
-    vec_copy2((Vec *)this->unk10, (Vec *)(this->unk44 + 0x10));
+    vec_copy2(&this->unk10, (Vec *)(this->unk44 + 0x10));
 }
 }

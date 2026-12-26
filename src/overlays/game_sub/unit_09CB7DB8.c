@@ -23,7 +23,7 @@ typedef struct Pair {
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0xA];
+    char pad60[0x2];
     s16 val;        /* 0x62 */
     s8 cur_a;       /* 0x64 */
     s8 cur_b;       /* 0x65 */

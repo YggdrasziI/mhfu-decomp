@@ -16,10 +16,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 #include "unk_game.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"

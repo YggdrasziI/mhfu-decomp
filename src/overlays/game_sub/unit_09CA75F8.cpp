@@ -221,9 +221,9 @@ void Unk089BE020::func_09CA75F8_game_sub() {
     f32 sc;
     f32 deg;
 
-    v.x = this->unk10[0] - this->unk80;
+    v.x = this->unk10.x - this->unk80;
     v.y = 0.0f;
-    v.z = this->unk10[2] - this->unk88;
+    v.z = this->unk10.z - this->unk88;
     v.w = 0.0f;
     vec_normalize(&v);
     ang = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
@@ -236,9 +236,9 @@ void Unk089BE020::func_09CA75F8_game_sub() {
     deg = 360.0f * (f32)(u32)ang / 65536.0f;
     rot_y(&rot, 6.2831855f * (deg / 360.0f));
     mtx_mul3(&m, &rot, &m);
-    z = this->unk10[2];
-    y = this->unk10[1];
-    x = this->unk10[0];
+    z = this->unk10.z;
+    y = this->unk10.y;
+    x = this->unk10.x;
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;

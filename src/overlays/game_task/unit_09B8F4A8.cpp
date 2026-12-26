@@ -95,8 +95,8 @@ void Unk089BD770::func_09B8F4A8_game_task() {
                     this->unk34 = D_09C06DF8_game_task[this->unk26];
                     this->unk1D = 8;
                     *(f32 *)((char *)this + 0xD4) = *(f32 *)(e + 0x220);
-                    vec_copy((Vec *)(e + 0x200), (Vec *)(this->unk40));
-                    this->unk40[1] = *(f32 *)(e + 0x2CC);
+                    vec_copy((Vec *)(e + 0x200), (Vec *)(&this->unk40));
+                    this->unk40.y = *(f32 *)(e + 0x2CC);
                 }
             }
         } else {

@@ -10,10 +10,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Sub {    /* at +0xE0 of the object */
     f32 f0;         /* 0x00 */
     char pad4[0xC];
@@ -82,12 +78,12 @@ void func_09B90380_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, u8 arg2, u8 arg3)
     p->unk90[1] = 0;
     p->unk90[2] = 0xF000;
     func_08865F24((UnkObj_A *)((char *)p->unk10), &v, 0x12);
-    p->unk40[0] = v.x;
-    p->unk40[1] = v.y;
-    p->unk40[2] = v.z;
-    p->unkA0[0] = 0.0f;
-    p->unkA0[1] = 0.0f;
-    p->unkA0[2] = 0.0f;
+    p->unk40.x = v.x;
+    p->unk40.y = v.y;
+    p->unk40.z = v.z;
+    p->unkA0.x = 0.0f;
+    p->unkA0.y = 0.0f;
+    p->unkA0.z = 0.0f;
     s = (Sub *)((char *)p + 0xE0);
     s->h30 = o->unk1F4;
     s->f0 = v.y - *(f32 *)(((char *)p->unk10) + 0x204);

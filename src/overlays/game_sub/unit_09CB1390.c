@@ -24,7 +24,7 @@ typedef struct Rec {
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x14];
+    char pad60[0xC];
     Rec rec[1];
 } Obj;
 

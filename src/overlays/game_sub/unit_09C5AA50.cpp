@@ -74,12 +74,12 @@ void Unk089BDBC0::func_09C5AA50_game_sub() {
     case 0:
     case 2:
         if (t >= 0x10) {
-            this->unk10[1] -= 4.0f;
+            this->unk10.y -= 4.0f;
         }
         break;
     case 3:
         if (t >= 10) {
-            this->unk10[1] -= 5.0f;
+            this->unk10.y -= 5.0f;
         }
         break;
     case 4:
@@ -87,9 +87,9 @@ void Unk089BDBC0::func_09C5AA50_game_sub() {
         v.x = 0.0f;
         v.y = 0.0f;
         vec_xform(&v, &v, (Mtx *)D_089CBBE4->unkC80);
-        ((Pos *)this->unk44)->x = this->unk10[0] + v.x;
-        ((Pos *)this->unk44)->y = this->unk10[1] + v.y;
-        ((Pos *)this->unk44)->z = this->unk10[2] + v.z;
+        ((Pos *)this->unk44)->x = this->unk10.x + v.x;
+        ((Pos *)this->unk44)->y = this->unk10.y + v.y;
+        ((Pos *)this->unk44)->z = this->unk10.z + v.z;
         *(u8 *)((char *)this + 0x60) = 7;
         return;
     case 6:
@@ -98,17 +98,17 @@ void Unk089BDBC0::func_09C5AA50_game_sub() {
         v.x = 0.0f;
         v.y = 0.0f;
         vec_xform(&v, &v, (Mtx *)D_089CBBE4->unkC80);
-        ((Pos *)this->unk44)->x = this->unk10[0] + v.x;
-        ((Pos *)this->unk44)->y = this->unk10[1] + v.y;
-        ((Pos *)this->unk44)->z = this->unk10[2] + v.z;
+        ((Pos *)this->unk44)->x = this->unk10.x + v.x;
+        ((Pos *)this->unk44)->y = this->unk10.y + v.y;
+        ((Pos *)this->unk44)->z = this->unk10.z + v.z;
         *(u8 *)((char *)this + 0x60) = 7;
         return;
     case 8:
-        this->unk10[1] += -0.4f * t;
+        this->unk10.y += -0.4f * t;
         break;
     }
-    ((Pos *)this->unk44)->x = this->unk10[0];
-    ((Pos *)this->unk44)->y = this->unk10[1];
-    ((Pos *)this->unk44)->z = this->unk10[2];
+    ((Pos *)this->unk44)->x = this->unk10.x;
+    ((Pos *)this->unk44)->y = this->unk10.y;
+    ((Pos *)this->unk44)->z = this->unk10.z;
     *(u8 *)((char *)this + 0x60) = 5;
 }

@@ -28,7 +28,7 @@ void Unk089BDAB0::func_09B9EDB0_game_task() {
     }
     p = ((char *)this->unk84);
     if (p != 0) {
-        vec_copy((Vec *)(this->unk40), (Vec *)(p + 0x20));
+        vec_copy((Vec *)(&this->unk40), (Vec *)(p + 0x20));
         *(s32 *)(((char *)this->unk84) + 4) &= ~4;
     }
 }

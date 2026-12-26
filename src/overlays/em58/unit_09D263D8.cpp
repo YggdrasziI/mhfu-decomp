@@ -142,10 +142,10 @@ void Unk089BF044::func_09D263D8_em58() {
         }
         break;
     }
-    func_08865F24((UnkObj_A *)this->unkC, (Vec *)this->unk10, 2);
+    func_08865F24((UnkObj_A *)this->unkC, &this->unk10, 2);
     vec_copy(&D_09D2A8A0_em58, &off);
     vec_rot_y(&off, ANG(this->unkC->unk1F4));
-    vec_add3(&off, (Vec *)this->unk10, (Vec *)(this->unk44 + 0x10));
+    vec_add3(&off, &this->unk10, (Vec *)(this->unk44 + 0x10));
     func_08852114(D_089CC438, D_09D2A8B0_em58, &this->unk70, (f32)(u32)this->unk64);
     func_088522CC(D_089CC438, D_09D2A8F8_em58, this->unk64, &this->unk68);
     this->unk38++;

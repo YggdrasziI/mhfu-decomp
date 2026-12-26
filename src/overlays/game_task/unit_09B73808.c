@@ -20,10 +20,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -516,7 +512,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         t = 2;
         mtx_identity(&m);
         rot_xyz(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), 0.0f);
-        func_09B80A00_game_task(o, &m, (Vec *)(f32 *)(f32 *)o->base.unk50);
+        func_09B80A00_game_task(o, &m, (Vec *)(f32 *)&o->base.unk50);
         SCALE_ROW(0, p->scale.x);
         SCALE_ROW(1, p->scale.y);
         SCALE_ROW(2, p->scale.z);
@@ -855,7 +851,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                 case 0:
                     mtx_identity(&m);
                     rot_xyz(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), 0.0f);
-                    func_09B80A00_game_task(o, &m, (Vec *)(f32 *)(f32 *)o->base.unk40);
+                    func_09B80A00_game_task(o, &m, (Vec *)(f32 *)&o->base.unk40);
                     SCALE_ROW(0, p->scale.x);
                     SCALE_ROW(1, p->scale.y);
                     SCALE_ROW(2, p->scale.z);
@@ -901,7 +897,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             case 0:
                 mtx_identity(&m);
                 rot_xyz(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), 0.0f);
-                func_09B80A00_game_task(o, &m, (Vec *)(f32 *)(f32 *)o->base.unk40);
+                func_09B80A00_game_task(o, &m, (Vec *)(f32 *)&o->base.unk40);
                 SCALE_ROW(0, p->scale.x);
                 SCALE_ROW(2, 2.0f);
                 mode = 5;
@@ -1022,12 +1018,12 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             Mat *mat;
             SCALE(&m, p->scale);
             POS();
-            h = o->base.unk40[1] - nd->pos.y;
+            h = o->base.unk40.y - nd->pos.y;
             num = func_08862748((UnkObj_A_50_0 *)mdl0->w0, 0x32);
             idx = func_08862768((UnkObj_A_50_0 *)mdl0->w0, 0x32, 0);
             for (j = 0; j < num; j++, idx++) {
                 mat = mdl0->mat + *idx;
-                if (o->base.unkA0[1] >= 0.0f) {
+                if (o->base.unkA0.y >= 0.0f) {
                     mat->c0.b3 = 0;
                 } else if (h >= 3500.0f) {
                     mat->c0.b3 = 0;

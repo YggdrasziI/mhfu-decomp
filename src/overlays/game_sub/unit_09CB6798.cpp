@@ -82,7 +82,7 @@ void Unk089BE110::func_09CB6798_game_sub() {
     s = this->unk78;
     vec_set(&scale, s, s, s, 0.0f);
     vec_set(&rot, 0.0f, 6.2831855f * (360.0f * (f32)(u32)this->unk6E / 65536.0f / 360.0f), 0.0f, 0.0f);
-    func_08861E9C(&scale, &rot, (V3 *)(f32 *)(f32 *)this->unk10, 2, &m);
+    func_08861E9C(&scale, &rot, (V3 *)(f32 *)&this->unk10, 2, &m);
     func_08862354(&m, (char *)((Mdl *)((char *)this->unk2C)) + 0x10);
     func_08862800(this->unk2C, this->unk62, this->unk88, this->unk89, this->unk8A);
     func_088629DC(this->unk2C, this->unk62, this->unk88, this->unk89, this->unk8A);

@@ -19,10 +19,6 @@ typedef unsigned int u32;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct {
     u8 pad0[2];
     u8 rank;

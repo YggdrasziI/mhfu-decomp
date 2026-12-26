@@ -31,9 +31,9 @@ void func_09B693F0_game_task(Unk09C18FD0_502C *p, char *a, s32 arg2)
     p->unk90[0] = *(s32 *)(o + 0x1F0);
     p->unk90[1] = *(s32 *)(o + 0x1F4);
     p->unk90[2] = *(s32 *)(o + 0x1F8);
-    p->unk40[0] = *(f32 *)(a + 0x10);
-    p->unk40[1] = *(f32 *)(a + 0x14);
-    p->unk40[2] = *(f32 *)(a + 0x18);
+    p->unk40.x = *(f32 *)(a + 0x10);
+    p->unk40.y = *(f32 *)(a + 0x14);
+    p->unk40.z = *(f32 *)(a + 0x18);
     *(u8 *)(o + 0x33D) = 0;
     *(u8 *)(o + 0x3F8) = 0;
     p->unk89 = 1;

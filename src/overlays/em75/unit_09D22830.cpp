@@ -68,7 +68,7 @@ void Unk089BF2EC::func_09D22830_em75() {
     Owner *owner;
     f32 s;
 
-    this->unk10[1] = ((Owner *)this->unkC)->f2CC;
+    this->unk10.y = ((Owner *)this->unkC)->f2CC;
     this->unk38 = 0;
     this->unk3A = 0;
     owner = ((Owner *)this->unkC);

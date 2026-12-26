@@ -31,9 +31,9 @@ void func_09D4C240_em75(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2)
     p->unk90[0] = o->unk1F0;
     p->unk90[1] = o->unk1F4;
     p->unk90[2] = o->unk1F8;
-    p->unk40[0] = o->unk200;
-    p->unk40[1] = o->unk204;
-    p->unk40[2] = o->unk208;
+    p->unk40.x = o->unk200;
+    p->unk40.y = o->unk204;
+    p->unk40.z = o->unk208;
     o->unk33D = 0;
     o->unk3F8 = 0;
     g = D_09C18FD0;

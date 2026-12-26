@@ -35,10 +35,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -315,9 +311,9 @@ void func_09C57D08_game_sub(Unk09D19760_19030_0 *arg0, Obj2 *arg1) {
         world.m[10] = a;
         world.m[5] = 1.0f;
         world.m[0] = b;
-        z = arg0->unk10[2];
-        y = 3.0f + arg0->unk10[1];
-        x = arg0->unk10[0];
+        z = arg0->unk10.z;
+        y = 3.0f + arg0->unk10.y;
+        x = arg0->unk10.x;
         world.m[12] = x;
         world.m[14] = z;
         world.m[13] = y;
@@ -398,9 +394,9 @@ void func_09C57D08_game_sub(Unk09D19760_19030_0 *arg0, Obj2 *arg1) {
         scale.m[10] = a;
         scale.m[5] = 1.0f;
         scale.m[0] = b;
-        z = arg0->unk10[2];
-        y = 3.0f + arg0->unk10[1];
-        x = arg0->unk10[0];
+        z = arg0->unk10.z;
+        y = 3.0f + arg0->unk10.y;
+        x = arg0->unk10.x;
         mtx_identity(&world);
         world.m[12] = x;
         world.m[13] = y;

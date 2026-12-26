@@ -34,10 +34,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Byte and halfword fields of the global game state. */
 #define U8(p, off) (*(u8 *)((char *)(p) + (off)))
 #define U16(p, off) (*(u16 *)((char *)(p) + (off)))

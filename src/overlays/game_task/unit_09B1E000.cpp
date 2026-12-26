@@ -22,7 +22,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } Vec;
 typedef struct Buf { f32 v[7]; } Buf;
 
 extern "C" {

@@ -34,9 +34,9 @@ void func_09C97020_game_sub(char *owner, u8 kind) {
             o->unkC = (UnkObj_A *)owner;
             o->unk40 = *(u16 *)(owner + 0x1E6);
             o->unk24 = kind;
-            o->unk10[0] = 0.0f;
-            o->unk10[1] = 30.0f;
-            o->unk10[2] = 25.0f;
+            o->unk10.x = 0.0f;
+            o->unk10.y = 30.0f;
+            o->unk10.z = 25.0f;
             o->unk3C = 1.0f;
             o->unk3A = 20;
             o->unk48 |= 4;

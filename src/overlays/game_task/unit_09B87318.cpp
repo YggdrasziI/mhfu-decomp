@@ -15,10 +15,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
@@ -50,16 +46,16 @@ void func_09B87318_game_task(Unk09C18FD0_502C *o) {
     switch (o->unk89) {
     case 0:
         if (o->unkD == 1) {
-            o->unkA0[0] += 0.1f;
+            o->unkA0.x += 0.1f;
         } else {
-            o->unkA0[0] += 0.033333335f;
+            o->unkA0.x += 0.033333335f;
         }
         if (--o->unkC2 <= 0) {
             o->unk89++;
             if (o->unkD == 1) {
-                o->unkA0[0] = 3.0f;
+                o->unkA0.x = 3.0f;
             } else {
-                o->unkA0[0] = 1.0f;
+                o->unkA0.x = 1.0f;
             }
         }
         if (func_09AF42F8_game_task((Unk09AC46B0 *)e) != 1) {
@@ -72,17 +68,17 @@ void func_09B87318_game_task(Unk09C18FD0_502C *o) {
             o->unk89++;
             o->unk8A = 15;
             if (o->unk18 == cur_id(D_089CC438)) {
-                func_08883B54(D_08A62D8C, 1, 0x24, 0, o->unkC, 0, (Vec *)o->unk40, 1, 0, 0, 0);
+                func_08883B54(D_08A62D8C, 1, 0x24, 0, o->unkC, 0, &o->unk40, 1, 0, 0, 0);
             }
         }
     case 2:
         if (++o->unkC2 >= 0x154 || func_09AF42F8_game_task((Unk09AC46B0 *)e) != 1) {
             if (o->unk18 == cur_id(D_089CC438)) {
-                func_09C752D0((Vec *)o->unk40, 0, 1.0f);
+                func_09C752D0(&o->unk40, 0, 1.0f);
                 if (o->unkD == 1) {
-                    func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 2, o->unk18, 0);
+                    func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 2, o->unk18, 0);
                 } else {
-                    func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0, o->unk18, 0);
+                    func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0, o->unk18, 0);
                 }
             }
             set_pm(o, &Unk09C18FD0_502C::vfunc_28);
@@ -99,11 +95,11 @@ void func_09B87318_game_task(Unk09C18FD0_502C *o) {
         if (o->unk18 == cur_id(D_089CC438)) {
             if (o->unkC2 >= 60) {
                 if (o->unkC2 & 1) {
-                    func_09C58C50(0xC000, 0, 2, (Vec *)o->unk40, 1.0f);
+                    func_09C58C50(0xC000, 0, 2, &o->unk40, 1.0f);
                 }
                 if (--o->unk8A <= 0) {
                     o->unk8A = 15;
-                    func_08883B54(D_08A62D8C, 1, 0x25, 0, o->unkC, 0, (Vec *)o->unk40, 1, 0, 0, 0);
+                    func_08883B54(D_08A62D8C, 1, 0x25, 0, o->unkC, 0, &o->unk40, 1, 0, 0, 0);
                 }
             }
         }

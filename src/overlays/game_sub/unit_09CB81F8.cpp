@@ -173,7 +173,7 @@ void Unk089BE138::func_09CB81F8_game_sub() {
     rot_x(&m, 6.2831855f * (360.0f * (f32)this->unk60 / 65536.0f / 360.0f));
     rot_y(&m, 6.2831855f * (360.0f * (f32)this->unk62 / 65536.0f / 360.0f));
     vec_xform(&vel, &m);
-    vec_copy((Vec *)(f32 *)(f32 *)this->unk10, &pos);
+    vec_copy((Vec *)(f32 *)&this->unk10, &pos);
     i = 2;
     for (j = 0; j < 32; j++) {
         if (!(j & 1)) {

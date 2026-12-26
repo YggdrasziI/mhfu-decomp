@@ -83,10 +83,10 @@ void Unk089BDEB8::func_09C91FE0_game_sub() {
                 break;
             case 1:
                 func_09C922D8_game_sub(this, r);
-                if (r->v.y <= this->unk10[1]) {
+                if (r->v.y <= this->unk10.y) {
                     r->state++;
                     r->timer = 100;
-                    r->v.y = this->unk10[1];
+                    r->v.y = this->unk10.y;
                     r->f20 *= 1.8f;
                     r->f28 *= 1.8f;
                     r->f24 = 3.0f + 0.15f * (f32)(func_088900C4(D_08A631A0, 1) & 0x1F);

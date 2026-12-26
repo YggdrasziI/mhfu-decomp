@@ -29,9 +29,9 @@ void func_09D24480_em07(Unk09C18FD0_502C *p, char *d, s32 arg2)
     p->unk90[0] = *(s32 *)(o + 0x1F0);
     p->unk90[1] = *(s32 *)(o + 0x1F4);
     p->unk90[2] = *(s32 *)(o + 0x1F8);
-    p->unk40[0] = *(float *)(d + 0x10);
-    p->unk40[1] = *(float *)(d + 0x14);
-    p->unk40[2] = *(float *)(d + 0x18);
+    p->unk40.x = *(float *)(d + 0x10);
+    p->unk40.y = *(float *)(d + 0x14);
+    p->unk40.z = *(float *)(d + 0x18);
     *(u8 *)(o + 0x33D) = 0;
     *(u8 *)(o + 0x3F8) = 0;
     p->unk89 = 1;

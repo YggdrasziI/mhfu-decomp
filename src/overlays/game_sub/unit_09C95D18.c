@@ -23,10 +23,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -82,7 +78,6 @@ typedef struct Sub {
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x8];
     Sub sub;
 } Obj;
 
@@ -484,7 +479,7 @@ void func_09C95D18_game_sub(Obj *o) {
             o->base.unk2A++;
         }
         o->base.unk38 = 5;
-        vec_copy(&a, (Vec *)o->base.unk10);
+        vec_copy(&a, &o->base.unk10);
         vec_copy(&b, &tgt->pos);
         a.y = 0.0f;
         b.y = 0.0f;
@@ -497,8 +492,8 @@ void func_09C95D18_game_sub(Obj *o) {
         {
             f32 tz = sub->tgt->pos.z;
             f32 tx = sub->tgt->pos.x;
-            f32 oz = o->base.unk10[2];
-            c.x = o->base.unk10[0] - tx;
+            f32 oz = o->base.unk10.z;
+            c.x = o->base.unk10.x - tx;
             c.z = oz - tz;
         }
         sub->ay = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&c) / 6.2831855f) - 0x4000;
@@ -511,7 +506,7 @@ void func_09C95D18_game_sub(Obj *o) {
         vec_rot_x(&v, ANG(sub->ax));
         vec_rot_y(&v, ANG(sub->ay));
         vec_rot_z(&v, ANG(sub->az));
-        vec_add((Vec *)o->base.unk10, (Vec *)o->base.unk10, &v);
+        vec_add(&o->base.unk10, &o->base.unk10, &v);
         if (--o->base.unk38 > 0) {
             break;
         }
@@ -536,7 +531,7 @@ void func_09C95D18_game_sub(Obj *o) {
         vec_rot_x(&v, ANG(sub->ax));
         vec_rot_y(&v, ANG(sub->ay));
         vec_rot_z(&v, ANG(sub->az));
-        vec_add((Vec *)o->base.unk10, (Vec *)o->base.unk10, &v);
+        vec_add(&o->base.unk10, &o->base.unk10, &v);
         o->base.unk3C += sub->v38;
         if (o->base.unk3C >= 0.0f) {
             o->base.unk2A++;
@@ -570,7 +565,7 @@ void func_09C95D18_game_sub(Obj *o) {
         r.w = 0.0f;
         mtx_rot(&m, &r);
         vec_xform(&m, &p, &v);
-        vec_add((Vec *)o->base.unk10, (Vec *)o->base.unk10, &v);
+        vec_add(&o->base.unk10, &o->base.unk10, &v);
         o->base.unk3C += sub->v38;
         if (o->base.unk3C <= 0.0f) {
             o->base.unk29 = 1;

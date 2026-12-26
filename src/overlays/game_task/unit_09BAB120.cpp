@@ -28,10 +28,6 @@ extern s32 func_09BAD8E8_game_task(Unk09A652A0 *, s32, s32, s32);
 void func_09BAB120_game_task(Unk09A652A0 *p, s32 arg1, s32 arg2);
 }
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -57,7 +53,6 @@ static inline s32 in_frames(Unk09A652A0 *p, f32 lo, f32 hi) {
     }
     return r;
 }
-
 
 void func_09BAB120_game_task(Unk09A652A0 *p, s32 arg1, s32 arg2) {
     Vec in;

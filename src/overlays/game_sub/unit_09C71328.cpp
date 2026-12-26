@@ -499,7 +499,7 @@ void Unk089BDD78::func_09C71328_game_sub() {
                     vec_copy(&e->v10, &tmp);
                     tmp.z = 20.0f + e->v10.z;
                     vec_rot_y(&tmp, 6.2831855f * (360.0f * (f32)this->unk3A / 65536.0f / 360.0f));
-                    vec_add((Vec *)this->unk10, &tmp, &e->child->pos);
+                    vec_add(&this->unk10, &tmp, &e->child->pos);
                     break;
                 case 0:
                 case 4:
@@ -521,7 +521,7 @@ void Unk089BDD78::func_09C71328_game_sub() {
                         vec_xform((Mtx *)D_089CBBE4->unkC80, &w);
                         vec_add(&w, &tmp, &tmp);
                     }
-                    vec_add((Vec *)this->unk10, &tmp, &e->child->pos);
+                    vec_add(&this->unk10, &tmp, &e->child->pos);
                     break;
                 case 6:
                 case 7:
@@ -539,16 +539,16 @@ void Unk089BDD78::func_09C71328_game_sub() {
                     { u16 d = e->h3C; e->h3A += d; }
                     vec_copy(&e->v10, &tmp);
                     vec_rot_y(&tmp, 6.2831855f * (360.0f * (f32)(this->unk3A + sp * i) / 65536.0f / 360.0f));
-                    vec_add((Vec *)this->unk10, &tmp, &e->child->pos);
+                    vec_add(&this->unk10, &tmp, &e->child->pos);
                     break;
                 case 0xD:
                     { u16 d = e->h3C; e->h3A += d; }
                     vec_rot_y(&tmp, 6.2831855f * (360.0f * (f32)(u32)e->h38 / 65536.0f / 360.0f));
-                    vec_add((Vec *)this->unk10, &tmp, &e->child->pos);
+                    vec_add(&this->unk10, &tmp, &e->child->pos);
                     break;
                 case 0x14:
                 case 0x1B:
-                    vec_copy((Vec *)this->unk10, &e->child->pos);
+                    vec_copy(&this->unk10, &e->child->pos);
                     break;
                 case 0x15:
                     vec_set(&tmp, 0.0f, 0.0f, 30.0f, 0.0f);
@@ -556,11 +556,11 @@ void Unk089BDD78::func_09C71328_game_sub() {
                         tmp.z = 60.0f;
                     }
                     vec_xform((Mtx *)D_089CBBE4->unkC80, &tmp);
-                    vec_add((Vec *)this->unk10, &tmp, &e->child->pos);
+                    vec_add(&this->unk10, &tmp, &e->child->pos);
                     break;
                 case 0x1A:
                 case 0x1D:
-                    vec_copy((Vec *)this->unk10, &e->child->pos);
+                    vec_copy(&this->unk10, &e->child->pos);
                     break;
                 case 0x22:
                     e->v10.y += 2.0f;
@@ -599,7 +599,7 @@ void Unk089BDD78::func_09C71328_game_sub() {
                         tmp.x = -tmp.x;
                     }
                     vec_rot_y(&tmp, 6.2831855f * (360.0f * (f32)this->unk3A / 65536.0f / 360.0f));
-                    vec_add((Vec *)this->unk10, &tmp, &e->child->pos);
+                    vec_add(&this->unk10, &tmp, &e->child->pos);
                     break;
                 }
                 e->child->flags &= ~4;

@@ -43,7 +43,6 @@ typedef struct Col {
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x8];
     u16 f60;            /* 0x60 */
     char pad62[0xE];
     f32 rot[3];         /* 0x70 */
@@ -284,7 +283,7 @@ void func_09CAF468_game_sub(Obj *o) {
         mul33(&r, &r, func_08865F68((UnkObj_A *)((char *)(((void *)o->base.unkC))), o->h96));
     }
     mul33(&m, &r, &m);
-    v3_set(&m.m[12], o->base.unk10[0], o->base.unk10[1], o->base.unk10[2]);
+    v3_set(&m.m[12], o->base.unk10.x, o->base.unk10.y, o->base.unk10.z);
     if (o->f60 & 2) {
         if (o->f60 & 0x200) {
             rot_zxy(&m, o->rot2[0], 0.0f, o->rot2[2]);

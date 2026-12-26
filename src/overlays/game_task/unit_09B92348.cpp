@@ -247,18 +247,18 @@ void Unk089BD7F8::func_09B92348_game_task() {
     func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)((char *)this->unk10), 1, D_09C08738_game_task);
     this->unk1C = 0;
     s->b39 = 1;
-    s->f3C = vec_dist((Vec *)this->unk40, (Vec *)(((char *)this->unk10) + 0x200));
+    s->f3C = vec_dist(&this->unk40, (Vec *)(((char *)this->unk10) + 0x200));
     z = F32(((char *)this->unk10), 0x208);
-    pz = this->unk40[2];
+    pz = this->unk40.z;
     x = F32(((char *)this->unk10), 0x200);
-    px = this->unk40[0];
+    px = this->unk40.x;
     d.x = px - x;
     d.y = 0.0f;
     d.z = pz - z;
     d.w = 0.0f;
     s->h32 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) + 0x4000;
     s->h42 = (s32)(s->f3C / 30.0f);
-    s->f44 = abs_vfpu(this->unk40[1] - (F32(((char *)this->unk10), 0x204) + s->f0 - 30.0f)) / (f32)s->h42;
+    s->f44 = abs_vfpu(this->unk40.y - (F32(((char *)this->unk10), 0x204) + s->f0 - 30.0f)) / (f32)s->h42;
     ((C *)this)->v24();
     set_pm(this, (PMF)&C::v24);
 }

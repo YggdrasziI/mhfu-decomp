@@ -21,13 +21,8 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x8];
     s8 slot;        /* 0x60 */
     char pad61[0x6];
     s8 dir;         /* 0x67 */
@@ -55,7 +50,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 void func_09CB7FE0_game_sub(Obj *o)
 {
     func_09CB7F40_game_sub((Unk09D19760_19030_0 *)o);
-    vec_copy((Vec *)o->base.unk10, &D_09D1A0E8_game_sub[o->slot]);
+    vec_copy(&o->base.unk10, &D_09D1A0E8_game_sub[o->slot]);
     o->angle = 0;
     o->f84 = 20.0f;
     o->base.unk24 = 0;

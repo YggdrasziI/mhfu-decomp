@@ -98,9 +98,9 @@ void Unk089BDD78::func_09C709F0_game_sub() {
             v.z = -100.0f;
         }
         rot_yp(&v, 6.2831855f * (360.0f * (f32)this->unk3A / 65536.0f / 360.0f));
-        this->unk10[0] += v.x;
-        this->unk10[1] += v.y;
-        this->unk10[2] += v.z;
+        this->unk10.x += v.x;
+        this->unk10.y += v.y;
+        this->unk10.z += v.z;
         break;
     case 0x13:
     case 0x14:
@@ -220,13 +220,13 @@ void Unk089BDD78::func_09C709F0_game_sub() {
             e->unk2 = -i * 3;
             e->unk30 = this->unk3C;
             e->unk3A = func_088900C4(D_08A631A0, 1);
-            vec_copy((Vec *)this->unk10, &e->unk10);
+            vec_copy(&this->unk10, &e->unk10);
             break;
         case 35:
             e->unk2 = D_09CEADB8_game_sub[i];
             e->unk30 = this->unk3C;
             e->unk0 = i;
-            vec_copy((Vec *)this->unk10, &e->unk10);
+            vec_copy(&this->unk10, &e->unk10);
             e->unk10.y += 30.0f;
             switch (e->unk0) {
             case 0:
@@ -251,7 +251,7 @@ void Unk089BDD78::func_09C709F0_game_sub() {
             e->unk2 = D_09CEAE68_game_sub[i];
             e->unk30 = this->unk3C;
             e->unk0 = i & 1;
-            vec_copy((Vec *)this->unk10, &e->unk10);
+            vec_copy(&this->unk10, &e->unk10);
             e->unk3A = func_088900C4(D_08A631A0, 1);
             if (e->unk0 == 0) {
                 e->unk3C = 0x666;

@@ -11,10 +11,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } Mtx;
@@ -140,9 +136,9 @@ void func_09B6DFB8_game_task(Unk09C18FD0_502C *o) {
         mtx_identity(&m);
         rot_x(&m, ANG(o->unk90[0]));
         rot_y(&m, ANG(o->unk90[1]));
-        z = o->unk40[2];
-        y = o->unk40[1];
-        x = o->unk40[0];
+        z = o->unk40.z;
+        y = o->unk40.y;
+        x = o->unk40.x;
         m.r[3].x = x;
         m.r[3].y = y;
         m.r[3].z = z;

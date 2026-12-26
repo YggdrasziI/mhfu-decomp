@@ -8,7 +8,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
@@ -37,7 +36,7 @@ void func_09B694A0_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, Vec *pos, s32 arg
     p->unk90[0] = o->unk1F0;
     p->unk90[1] = o->unk1F4;
     p->unk90[2] = o->unk1F8;
-    vec_copy((Vec *)(p->unk40), pos);
+    vec_copy((Vec *)(&p->unk40), pos);
     o->unk33D = 0;
     o->unk3F8 = 0;
     p->unk89 = 1;

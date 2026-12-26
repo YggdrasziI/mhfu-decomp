@@ -7,10 +7,6 @@
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
 extern f32 func_09C35790(Vec *, Vec *, Vec *, f32 *);
 

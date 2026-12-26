@@ -29,9 +29,9 @@ void func_09C97120_game_sub(char *ent, s32 a, s32 b, f32 x, f32 y, s16 c) {
             o->unk40 = *(u16 *)(ent + 0x1E6);
             o->unk24 = a;
             o->unk38 = c;
-            *(s32 *)o->unk10 = 0;
-            o->unk10[1] = x;
-            o->unk10[2] = 25.0f;
+            *(s32 *)&o->unk10 = 0;
+            o->unk10.y = x;
+            o->unk10.z = 25.0f;
             o->unk3C = y;
             o->unk3A = b;
             o->unk48 |= 4;

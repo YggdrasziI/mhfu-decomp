@@ -56,7 +56,7 @@ static inline void init(char *p, Unk09C18FD0_502C *o, s32 kind) {
     *(u16 *)(p + 0x66) = o->unk66;
     *(u16 *)(p + 0x18) = o->unk18;
     *(u8 *)(p + 0x8A) = 0;
-    copy_q((char *)o->unk40, p + 0x40);
+    copy_q((char *)&o->unk40, p + 0x40);
     link(p);
 }
 

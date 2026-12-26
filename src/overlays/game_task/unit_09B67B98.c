@@ -5,8 +5,8 @@
 #include "unk_nodes.h"
 
 void func_09B67B98_game_task(Unk09C18FD0_502C *arg0) {
-    char *a = (char *)arg0->unk40;
-    char *b = (char *)arg0->unkA0;
+    char *a = (char *)&arg0->unk40;
+    char *b = (char *)&arg0->unkA0;
     asm {
         lv.q C000, 0(a)
         lv.q C010, 0(b)

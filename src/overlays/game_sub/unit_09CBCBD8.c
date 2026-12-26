@@ -23,10 +23,6 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Info {
     u16 kind;
     char pad02[0x04 - 0x02];

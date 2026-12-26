@@ -22,10 +22,6 @@ typedef struct F3 {
     f32 x, y, z;
 } F3;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Ent {
     s16 h0;
     char pad2[0xA];

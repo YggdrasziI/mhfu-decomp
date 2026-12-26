@@ -25,7 +25,6 @@ typedef int s32;
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x8];
     s8 b60;
     char pad61[0x3];
     s8 b64;

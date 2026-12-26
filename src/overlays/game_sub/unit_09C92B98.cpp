@@ -98,8 +98,8 @@ void Unk089BDEE0::func_09C92B98_game_sub() {
     func_08862DAC(this->unk2C, id, 1);
     this->unk29 = 0;
     this->unk2A = 0;
-    func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), (Vec *)this->unk10, 0xE);
-    vec_copy((Vec *)this->unk10, &this->unk80);
+    func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &this->unk10, 0xE);
+    vec_copy(&this->unk10, &this->unk80);
     this->unk3A = ((UnkObj_A *)this->unkC)->unk1F4;
     this->unk62 = 0;
     this->unk70.x = func_088526F8(D_089CC438);

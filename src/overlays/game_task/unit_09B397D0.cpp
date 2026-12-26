@@ -14,10 +14,6 @@ typedef float f32;
 
 #pragma optimize_for_size off
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} Vec;
-
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CBBE4 *D_089CBBE4;

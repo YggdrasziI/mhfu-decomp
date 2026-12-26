@@ -51,7 +51,7 @@ void Unk089BD5D8::func_09B88728_game_task() {
         break;
     }
     if (((Node *)this->unk84) != 0) {
-        vec_copy((Vec *)this->unk40, &((Node *)this->unk84)->pos);
+        vec_copy(&this->unk40, &((Node *)this->unk84)->pos);
         ((Node *)this->unk84)->flags &= ~4;
     }
 }

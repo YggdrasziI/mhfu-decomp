@@ -38,7 +38,7 @@ void func_09CB6408_game_sub(Unk09D19760_19030_0 *p)
     case 6:
         if (*(u8 *)((char *)p + 0x360) == 1 && p->unk29 == 2) {
             func_08883B54(D_08A62D8C, 6, 0x53, 0, 0x60,
-                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 1, 0, 0, 0);
+                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)&p->unk10, 1, 0, 0, 0);
         }
         break;
     case 8:
@@ -47,10 +47,10 @@ void func_09CB6408_game_sub(Unk09D19760_19030_0 *p)
     case 10:
         switch (*(u8 *)(q + 0x1E8)) {
         case 0:
-            func_09C556E0_game_sub((UnkObj_A *)q, 7, 0, (char *)p->unk10, 1, 0);
+            func_09C556E0_game_sub((UnkObj_A *)q, 7, 0, (char *)&p->unk10, 1, 0);
             break;
         case 7:
-            func_09C556E0_game_sub((UnkObj_A *)q, 9, 0, (char *)p->unk10, 1, 0);
+            func_09C556E0_game_sub((UnkObj_A *)q, 9, 0, (char *)&p->unk10, 1, 0);
             break;
         }
         break;

@@ -172,34 +172,34 @@ void Unk089BEB90::func_09D1A640_em54() {
     }
     switch (this->unkD) {
     case 0:
-        this->unk40[1] = func_09C3DA00(D_09D1A060, (Vec *)this->unk40);
-        this->unk40[1] += D_09D35000_em54[0].y * D_09D350B0_em54[sub->idx];
-        this->unkA0[2] = 100.0f;
-        vec_rot_y((Vec *)this->unkA0, ANG(this->unk90[1]));
+        this->unk40.y = func_09C3DA00(D_09D1A060, &this->unk40);
+        this->unk40.y += D_09D35000_em54[0].y * D_09D350B0_em54[sub->idx];
+        this->unkA0.z = 100.0f;
+        vec_rot_y(&this->unkA0, ANG(this->unk90[1]));
         break;
     case 1:
-        this->unkA0[2] = 80.0f;
-        vec_rot_x((Vec *)this->unkA0, ANG(this->unk90[0]));
-        vec_rot_y((Vec *)this->unkA0, ANG(this->unk90[1]));
+        this->unkA0.z = 80.0f;
+        vec_rot_x(&this->unkA0, ANG(this->unk90[0]));
+        vec_rot_y(&this->unkA0, ANG(this->unk90[1]));
         break;
     case 2:
-        sub->height = this->unk40[1] - func_09C3DA00(D_09D1A060, (Vec *)this->unk40);
+        sub->height = this->unk40.y - func_09C3DA00(D_09D1A060, &this->unk40);
         sub->ang = this->unk90[0];
         this->unk90[0] = to_ang(360.0f * (f32)(u32)sub->ang / 65536.0f);
-        this->unkA0[2] = 100.0f;
-        vec_rot_x((Vec *)this->unkA0, ANG(this->unk90[0]));
-        vec_rot_y((Vec *)this->unkA0, ANG(this->unk90[1]));
+        this->unkA0.z = 100.0f;
+        vec_rot_x(&this->unkA0, ANG(this->unk90[0]));
+        vec_rot_y(&this->unkA0, ANG(this->unk90[1]));
         break;
     case 3:
         vec_copy(&D_09D35090_em54, &off);
         vec_rot_y(&off, ANG(this->unk90[1]));
-        this->unk40[0] += off.x;
-        this->unk40[1] += off.y;
-        this->unk40[2] += off.z;
+        this->unk40.x += off.x;
+        this->unk40.y += off.y;
+        this->unk40.z += off.z;
         h1A = this->unk1A;
         break;
     }
-    vec_copy((Vec *)this->unk40, (Vec *)this->unk50);
+    vec_copy(&this->unk40, &this->unk50);
     this->unkC2 = 0;
     n = D_09D350A0_em54[this->unkD];
     for (i = 0; i < n; i++, e++) {

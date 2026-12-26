@@ -40,9 +40,9 @@ void func_09C7BA90_game_sub(f32 *pos, s32 a, s32 h, s32 b, f32 f, s32 c) {
         o->unk3C = f;
         o->unk2A = b;
         o->unk2B = 0xFF;
-        o->unk10[0] = pos[0];
-        o->unk10[1] = pos[1];
-        o->unk10[2] = pos[2];
+        o->unk10.x = pos[0];
+        o->unk10.y = pos[1];
+        o->unk10.z = pos[2];
         *(u8 *)((char *)o + 0x330) = c;
     }
 }

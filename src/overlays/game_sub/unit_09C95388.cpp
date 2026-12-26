@@ -28,10 +28,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Rec {
@@ -131,7 +127,7 @@ void func_09C95388_game_sub(Unk09D19760_19030_0 *o) {
             vec_set(&v, 0.0f, 0.0f,
                     (f32)((s32)func_088900C4(D_08A631A0, 1) % (s32)(0.5f * s->f30)), 0.0f);
             rot_yp(&v, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f));
-            vec_add(&s->v10, &v, (Vec *)o->unk10);
+            vec_add(&s->v10, &v, &o->unk10);
             o->unk38 = 10;
             s->w58 = 0;
             s->w50 = 0;

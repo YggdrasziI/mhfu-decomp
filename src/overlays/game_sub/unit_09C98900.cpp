@@ -93,9 +93,9 @@ void Unk089BDF58::func_09C98900_game_sub() {
         off.z = 25.0f;
         off.x = 0.0f;
         vec_xform(&off, m, &off);
-        this->unk10[0] = m->r[3].x + off.x;
-        this->unk10[1] = m->r[3].y + off.y;
-        this->unk10[2] = m->r[3].z + off.z;
+        this->unk10.x = m->r[3].x + off.x;
+        this->unk10.y = m->r[3].y + off.y;
+        this->unk10.z = m->r[3].z + off.z;
         break;
     case 2:
         if ((this->unkC) == 0) {
@@ -106,9 +106,9 @@ void Unk089BDF58::func_09C98900_game_sub() {
         off.y = 2.8f;
         off.z = 7.7f;
         vec_xform(&off, m, &off);
-        this->unk10[0] = m->r[3].x + off.x;
-        this->unk10[1] = m->r[3].y + off.y;
-        this->unk10[2] = m->r[3].z + off.z;
+        this->unk10.x = m->r[3].x + off.x;
+        this->unk10.y = m->r[3].y + off.y;
+        this->unk10.z = m->r[3].z + off.z;
         break;
     case 3:
     case 4:
@@ -120,9 +120,9 @@ void Unk089BDF58::func_09C98900_game_sub() {
         off.x = 0.0f;
         off.z = 0.0f;
         vec_xform(&off, m, &off);
-        this->unk10[0] = m->r[3].x + off.x;
-        this->unk10[1] = m->r[3].y + off.y;
-        this->unk10[2] = m->r[3].z + off.z;
+        this->unk10.x = m->r[3].x + off.x;
+        this->unk10.y = m->r[3].y + off.y;
+        this->unk10.z = m->r[3].z + off.z;
         this->unk29 = (u16)func_088900C4(D_08A631A0, 1) & 3;
         this->unk2A = (u16)func_088900C4(D_08A631A0, 1) & 3;
         break;
@@ -132,9 +132,9 @@ void Unk089BDF58::func_09C98900_game_sub() {
         off.z = 70.0f;
         off.y = 0.0f;
         vec_xform(&off, m, &off);
-        this->unk10[0] = m->r[3].x + off.x;
-        this->unk10[1] = m->r[3].y + off.y;
-        this->unk10[2] = m->r[3].z + off.z;
+        this->unk10.x = m->r[3].x + off.x;
+        this->unk10.y = m->r[3].y + off.y;
+        this->unk10.z = m->r[3].z + off.z;
         break;
     case 8:
         m = func_08865F68((UnkObj_A *)this->unkC, 0x14);
@@ -142,15 +142,15 @@ void Unk089BDF58::func_09C98900_game_sub() {
         off.x = 0.0f;
         off.z = 0.0f;
         vec_xform(&off, m, &off);
-        this->unk10[0] = m->r[3].x + off.x;
-        this->unk10[1] = m->r[3].y + off.y;
-        this->unk10[2] = m->r[3].z + off.z;
+        this->unk10.x = m->r[3].x + off.x;
+        this->unk10.y = m->r[3].y + off.y;
+        this->unk10.z = m->r[3].z + off.z;
         break;
     }
     for (i = 0; i < n; i++, r++) {
         r->h42 = 0;
         r->f34 = this->unk3C;
-        vec_copy((Vec *)this->unk10, &r->v20);
+        vec_copy(&this->unk10, &r->v20);
         r->h38 = i;
         switch (this->unk24) {
         case 0:

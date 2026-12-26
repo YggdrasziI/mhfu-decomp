@@ -23,8 +23,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 typedef struct Rec {
     Vec pos;
     s32 f1F0;
@@ -104,14 +102,14 @@ void func_09C6BCC8_game_sub(UnkObj_A *ent, u8 a, s32 b) {
             o->unk2A = b;
             *(u16 *)((char *)o + 0x200) = ent->unk29A;
             o->unk3A = ent->unk1F4;
-            vec_copy((Vec *)&ent->unk200, (Vec *)o->unk10);
+            vec_copy((Vec *)&ent->unk200, &o->unk10);
             v.x = 0.0f;
             v.y = 13.0f;
             v.z = 50.0f;
             rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unk3A / 65536.0f / 360.0f));
-            o->unk10[0] += v.x;
-            o->unk10[1] += v.y;
-            o->unk10[2] += v.z;
+            o->unk10.x += v.x;
+            o->unk10.y += v.y;
+            o->unk10.z += v.z;
             o->unk48 |= 4;
             if (a == 3) {
                 o->unk40 = o->unkC->unk1E6;
@@ -120,7 +118,7 @@ void func_09C6BCC8_game_sub(UnkObj_A *ent, u8 a, s32 b) {
                     ((u8 *)h)[0x38D]++;
                 }
                 *(s32 *)((char *)o + 0x1F0) = 0x459C4000;
-                vec_set((Vec *)((char *)o + 0x1E0), o->unk10[0], o->unk10[1], o->unk10[2], 0.0f);
+                vec_set((Vec *)((char *)o + 0x1E0), o->unk10.x, o->unk10.y, o->unk10.z, 0.0f);
                 *(u8 *)((char *)o + 0x1F4) = o->unkC->unk1E6;
                 *(u8 *)((char *)o + 0x1F5) = D_089CC438->unk30[o->unkC->unk1E6].unkB++;
                 *(u8 *)((char *)o + 0x1F7) = 0;

@@ -14,10 +14,6 @@ typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 
 extern Unk09D1A060 *D_09D1A060;
@@ -53,15 +49,15 @@ SET_STATE(set_038, D_09BFF038_game_task, D_09BFF040_game_task)
 void func_09B72498_game_task(Unk09C18FD0_502C *o) {
     f32 y;
 
-    vec_copy((Vec *)(o->unk40), (Vec *)(o->unk50));
+    vec_copy((Vec *)(&o->unk40), (Vec *)(&o->unk50));
     o->unk1D = 99;
     if (o->unkC2 < 20) {
         func_09B67B98_game_task((Unk09C18FD0_502C *)(char *)o);
     } else {
         func_09B67BB8_game_task((Unk09C18FD0_502C *)(char *)o);
     }
-    y = func_09C3FB70(D_09D1A060, (Vec *)(o->unk40), 0);
-    if (o->unk40[1] <= y) {
+    y = func_09C3FB70(D_09D1A060, (Vec *)(&o->unk40), 0);
+    if (o->unk40.y <= y) {
         o->unk1D = 0;
         set_038((char *)o);
     }

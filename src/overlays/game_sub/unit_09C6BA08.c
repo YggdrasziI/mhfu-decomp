@@ -12,10 +12,6 @@ typedef unsigned char u8;
 typedef float f32;
 
 typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct {
     char pad0[0x10];
     s32 owner;
     char pad14[4];
@@ -69,12 +65,12 @@ void func_09C6BA08_game_sub(Src *p, u8 a, u8 b) {
     }
     func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
     o->unk24 = a;
-    vec_copy((Vec *)o->unk10, &p->v40);
+    vec_copy(&o->unk10, &p->v40);
     o->unk2A = b;
     *(s32 *)&o->unkC = p->owner;
     *(u16 *)((char *)o + 0x200) = p->h18;
     if (o->unk24 == 1) {
-        func_09C6BBE0_game_sub((Vec *)o->unk10, 0, 5, o->unk2A);
+        func_09C6BBE0_game_sub(&o->unk10, 0, 5, o->unk2A);
     }
     w = D_09D19760_game_sub;
     o->unk8 = 0;

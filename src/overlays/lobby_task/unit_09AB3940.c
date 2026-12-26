@@ -18,10 +18,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
 extern Unk08A62D8C *D_08A62D8C;

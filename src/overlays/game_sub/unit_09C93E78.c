@@ -10,10 +10,6 @@
 
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Parameter order chosen for the lv.q/sv.q base registers. */
 static inline void vec_add(Vec *a, Vec *b, Vec *dst) {
     asm {

@@ -14,10 +14,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -81,8 +77,6 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
         sv.q C030, 0x30(m)
     }
 }
-
-
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 

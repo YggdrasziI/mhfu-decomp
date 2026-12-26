@@ -21,16 +21,11 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct F3 {
     f32 x, y, z;
 } F3;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
-
 
 typedef struct Node {
     char pad0[0x10];
@@ -180,34 +175,34 @@ void func_09B92C20_game_task(Unk09C18FD0_502C *o) {
         if (o->unkC4 == 0x3E) {
             o->unk8A = 1;
         } else if (o->unk8B == 2) {
-            sound(e, 0x16, (Vec *)o->unk40, 3);
-            sound(e, 0x45, (Vec *)o->unk40, 3);
+            sound(e, 0x16, &o->unk40, 3);
+            sound(e, 0x45, &o->unk40, 3);
         } else {
-            sound(e, 0x25, (Vec *)o->unk40, 3);
-            sound(e, 0x18, (Vec *)o->unk40, 3);
+            sound(e, 0x25, &o->unk40, 3);
+            sound(e, 0x18, &o->unk40, 3);
         }
         break;
     case 7:
-        sound(e, 0x25, (Vec *)o->unk40, 3);
-        sound(e, 0x18, (Vec *)o->unk40, 3);
+        sound(e, 0x25, &o->unk40, 3);
+        sound(e, 0x18, &o->unk40, 3);
         break;
     case 0xA:
         sub->h2 = o->unk90[0];
         sub->h4 = o->unk90[1] - e->unk1F4;
         sub->h0 = e->unk324;
         sub->f8 = e->unk2CC;
-        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, (Vec *)o->unkA0, (Vec *)o->unk50));
-        sound(e, 0x3A, (Vec *)o->unk50, 0x11);
+        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->unkA0, &o->unk50));
+        sound(e, 0x3A, &o->unk50, 0x11);
         break;
     case 0xC:
         if (is_mine(o) == 1) {
-            sound(e, 0x42, (Vec *)o->unk40, 0xE);
+            sound(e, 0x42, &o->unk40, 0xE);
         }
         break;
     case 0xE:
         o->unk1C += 0x1E;
         if (is_mine(o) == 1) {
-            sound(e, 0x42, (Vec *)o->unk40, 0xE);
+            sound(e, 0x42, &o->unk40, 0xE);
         }
         break;
     }
@@ -265,7 +260,7 @@ void func_09B92C20_game_task(Unk09C18FD0_502C *o) {
             }
             break;
         case 2:
-            vec_copy((Vec *)o->unk40, &p->pos);
+            vec_copy(&o->unk40, &p->pos);
             p->h4E = o->unk90[0];
             p->h50 = o->unk90[1];
             switch (p->type) {
@@ -352,7 +347,7 @@ void func_09B92C20_game_task(Unk09C18FD0_502C *o) {
         case 0x11:
             p->h4C = -D_09C09710_game_task[i];
             if (i <= 0) {
-                vec_copy((Vec *)o->unk40, &p->pos);
+                vec_copy(&o->unk40, &p->pos);
                 p->h4E = o->unk90[0];
                 p->h50 = o->unk90[1];
                 p->h52 = func_088900C4(D_08A631A0, 1);
@@ -374,7 +369,7 @@ void func_09B92C20_game_task(Unk09C18FD0_502C *o) {
             F3 v __attribute__((aligned(16)));
 
             p->type = 0;
-            vec_copy((Vec *)o->unk40, &p->pos);
+            vec_copy(&o->unk40, &p->pos);
             p->h4C = -4;
             v = D_09C0AAC8_game_task[o->unkD];
             v.x += (func_088900C4(D_08A631A0, 1) & 0x3F) - 0x20;
@@ -414,7 +409,7 @@ void func_09B92C20_game_task(Unk09C18FD0_502C *o) {
             break;
         case 0xC:
         case 0xE:
-            vec_copy((Vec *)o->unk40, &p->pos);
+            vec_copy(&o->unk40, &p->pos);
             if (o->unkD == 0xC) {
                 p->scale *= 1.5f;
                 if (o->unk8B < 0x18) {
@@ -458,7 +453,7 @@ void func_09B92C20_game_task(Unk09C18FD0_502C *o) {
             }
             break;
         case 0xD:
-            vec_copy((Vec *)o->unk40, &p->pos);
+            vec_copy(&o->unk40, &p->pos);
             p->scale = 1.8f;
             p->h4E = o->unk90[0];
             p->h50 = o->unk90[1];

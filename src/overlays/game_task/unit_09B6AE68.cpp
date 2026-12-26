@@ -81,7 +81,7 @@ void Unk089BD35C::func_09B6AE68_game_task() {
         func_09B6AFE8_game_task((Unk09C18FD0_502C *)this);
         break;
     }
-    vec_copy((Vec *)this->unk40, (Vec *)this->unk50);
+    vec_copy(&this->unk40, &this->unk50);
     *(Part **)&this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
     if (((Part *)this->unk84) != 0) {
         set_draw(((Part *)this->unk84), this);

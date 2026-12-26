@@ -85,9 +85,9 @@ void func_09C7BBA8_game_sub(UnkObj_A *ent, f32 *pos, u8 a, u8 kind, f32 f, s16 i
                 break;
             }
             o->unk3C = f;
-            o->unk10[0] = pos[0];
-            o->unk10[1] = pos[1];
-            o->unk10[2] = pos[2];
+            o->unk10.x = pos[0];
+            o->unk10.y = pos[1];
+            o->unk10.z = pos[2];
             o->unk3A = func_088900C4(D_08A631A0, 1);
             o->unk2B = 0xFF;
         }

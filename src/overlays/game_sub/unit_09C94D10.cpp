@@ -94,17 +94,17 @@ void Unk089BDF08::func_09C94D10_game_sub() {
         break;
     }
     if (this->unk29 < 3) {
-        vec_sub(&d, (Vec *)(f32 *)(f32 *)this->unk10, &an->unk10);
+        vec_sub(&d, (Vec *)(f32 *)&this->unk10, &an->unk10);
         d.y = 0.0f;
         len = vec_len(&d);
         if (len > an->unk30) {
             vec_normalize(&d);
-            this->unk10[0] = an->unk10.x + d.x * an->unk30;
-            this->unk10[1] = an->unk10.y + d.y * an->unk30;
-            this->unk10[2] = an->unk10.z + d.z * an->unk30;
+            this->unk10.x = an->unk10.x + d.x * an->unk30;
+            this->unk10.y = an->unk10.y + d.y * an->unk30;
+            this->unk10.z = an->unk10.z + d.z * an->unk30;
         }
     }
-    vec_copy((Vec *)(f32 *)(f32 *)this->unk10, &((Link *)(this->unk44))->pos);
+    vec_copy((Vec *)(f32 *)&this->unk10, &((Link *)(this->unk44))->pos);
 }
 
 }

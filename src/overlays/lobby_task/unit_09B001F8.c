@@ -12,10 +12,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} Vec;
-
 extern Unk08A631A0 *D_08A631A0;
 extern char D_09B0E2C0_lobby_task[];
 

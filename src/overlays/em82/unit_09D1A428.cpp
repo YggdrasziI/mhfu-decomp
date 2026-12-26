@@ -17,9 +17,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -182,7 +179,7 @@ void func_09D1A428_em82(Unk09D19760_19030_0 *o) {
     case 0:
         s = *(f32 *)((char *)o + 0x60) * (0.8f + 0.2f * func_088526B4(D_089CC438));
         func_09C57110(o, &off, 0x20);
-        vec_add(&off, o->unk10, &pos);
+        vec_add(&off, &o->unk10, &pos);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&scl, s, s, s, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG(256.0f * func_088526F8(D_089CC438)), 0.0f);
@@ -194,7 +191,7 @@ void func_09D1A428_em82(Unk09D19760_19030_0 *o) {
         for (i = 0; i < 4; i++) {
             s = *(f32 *)((char *)o + 0x60) * (0.8f + 0.4f * func_088526B4(D_089CC438));
             func_09C57110(o, &off, 100);
-            vec_add(&off, o->unk10, &pos);
+            vec_add(&off, &o->unk10, &pos);
             vec_set(&off, 0.0f, 0.0f, 5.0f * (f32)i, 0.0f);
             vec_xform((Mtx *)D_089CBBE4->unkC80, &off, &off);
             vec_add(&off, &pos, &pos);
@@ -207,7 +204,7 @@ void func_09D1A428_em82(Unk09D19760_19030_0 *o) {
         }
         break;
     case 2:
-        vec_copy(o->unk10, &pos);
+        vec_copy(&o->unk10, &pos);
         vec_set(&ang, 0.0f, ANG(*(u16 *)((char *)o + 0x66)), 0.0f, 0.0f);
         s = *(f32 *)((char *)o + 0x60);
         vec_set(&scl, s, s, s, 0.0f);
@@ -216,7 +213,7 @@ void func_09D1A428_em82(Unk09D19760_19030_0 *o) {
         (o->unk3A)++;
         break;
     case 3:
-        vec_copy(o->unk10, &pos);
+        vec_copy(&o->unk10, &pos);
         vec_set(&ang, 0.0f, ANG(*(u16 *)((char *)o + 0x66)), 0.0f, 0.0f);
         s = *(f32 *)((char *)o + 0x60);
         vec_set(&scl, s, s, s, 0.0f);
@@ -225,7 +222,7 @@ void func_09D1A428_em82(Unk09D19760_19030_0 *o) {
         (o->unk3A)++;
         break;
     case 4:
-        vec_copy(o->unk10, &pos);
+        vec_copy(&o->unk10, &pos);
         vec_set(&ang, 0.0f, ANG(*(u16 *)((char *)o + 0x66)), 0.0f, 0.0f);
         s = *(f32 *)((char *)o + 0x60);
         vec_set(&scl, s, s, s, 0.0f);
@@ -234,7 +231,7 @@ void func_09D1A428_em82(Unk09D19760_19030_0 *o) {
         (o->unk3A)++;
         break;
     case 5:
-        vec_copy(o->unk10, &pos);
+        vec_copy(&o->unk10, &pos);
         vec_set(&ang, 0.0f, ANG(*(u16 *)((char *)o + 0x66)), 0.0f, 0.0f);
         s = *(f32 *)((char *)o + 0x60);
         vec_set(&scl, s, s, s, 0.0f);
@@ -245,7 +242,7 @@ void func_09D1A428_em82(Unk09D19760_19030_0 *o) {
     case 6:
         s = *(f32 *)((char *)o + 0x60) * (0.8f + 0.4f * func_088526B4(D_089CC438));
         func_09C57110(o, &off, 0x14);
-        vec_add(&off, o->unk10, &pos);
+        vec_add(&off, &o->unk10, &pos);
         vec_set(&ang, 0.0f, ANG(*(u16 *)((char *)o + 0x66)), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&scl, s, s, s, 0.0f);
         func_09CACF28(0x110D, o->unk2C, o->unk30, 0, 0x30, &pos, &ang, &scl,
@@ -259,7 +256,7 @@ void func_09D1A428_em82(Unk09D19760_19030_0 *o) {
         s = *(f32 *)((char *)o + 0x60) * (0.8f + 0.2f * func_088526B4(D_089CC438));
         vec_set(&off, 0.0f, 0.0f, 50.0f, 0.0f);
         vec_rot_y(&off, ANG(*(u16 *)((char *)o + 0x66)));
-        vec_add(&off, o->unk10, &pos);
+        vec_add(&off, &o->unk10, &pos);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&scl, s, s, s, 0.0f);
         vec_set(&v80, 0.0f, 0.0f, 1.1428572f + (f32)(func_088900C4(D_08A631A0, 1) % 15), 0.0f);

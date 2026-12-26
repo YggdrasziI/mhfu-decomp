@@ -184,7 +184,7 @@ static inline void move_node(Unk09C18FD0_502C *o, char *e, Row *row) {
         if (row->b1 == 0x62) {
             vec_copy((Vec *)(e + 0x10), (Vec *)(((char *)o->unk84) + 0x20));
         } else {
-            vec_copy((Vec *)(o->unk40), (Vec *)(((char *)o->unk84) + 0x20));
+            vec_copy((Vec *)(&o->unk40), (Vec *)(((char *)o->unk84) + 0x20));
         }
         *(s32 *)(((char *)o->unk84) + 4) &= ~4;
     }
@@ -199,7 +199,7 @@ static inline void hit_step(Unk09C18FD0_502C *o, char *e) {
     case 0:
         *(u8 *)(e + 0x26) += 1;
         if (*(u8 *)((char *)o + 0xE0) == 0 && o->unk18 == cur_id(D_089CC438)) {
-            func_09C859A8((Vec *)(o->unk40), (s32 *)(o->unk90), (Vec *)(o->unk50), 4, 0);
+            func_09C859A8((Vec *)(&o->unk40), (s32 *)(o->unk90), (Vec *)(&o->unk50), 4, 0);
         }
         break;
     case 1:
@@ -270,13 +270,13 @@ void Unk089BD3A0::func_09B6E730_game_task() {
         t.x = m->r[3].x;
         t.y = m->r[3].y;
         t.z = m->r[3].z;
-        vec_add((Vec *)(this->unk50), (Vec *)(this->unk40), &mid);
+        vec_add((Vec *)(&this->unk50), (Vec *)(&this->unk40), &mid);
         vec_scale(&mid, 0.5f);
         d.x = mid.x - t.x;
         d.y = mid.y - t.y;
         d.z = mid.z - t.z;
         mtx_inverse(&inv, m);
-        vec_xform(&d, &inv, (Vec *)(this->unkA0));
+        vec_xform(&d, &inv, (Vec *)(&this->unkA0));
         set_EF8((char *)this);
         goto draw;
     case 8:

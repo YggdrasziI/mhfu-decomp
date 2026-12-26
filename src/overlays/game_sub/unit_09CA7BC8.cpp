@@ -28,8 +28,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern Unk09CFB898 *D_09CFB898_game_sub;
@@ -77,12 +75,12 @@ extern "C" void func_09CA7BC8_game_sub(Unk09D19760_19030_0 *o)
         return;
     }
     {
-        vec_copy((Vec *)o->unk10, (Vec *)((char *)o + 0x80));
+        vec_copy(&o->unk10, (Vec *)((char *)o + 0x80));
         *(u16 *)((char *)o + 0x64) += 0x1B4;
         a = 6.2831855f * (360.0f * (f32)(u32)*(u16 *)((char *)o + 0x64) / 65536.0f / 360.0f);
-        o->unk10[0] = *(f32 *)((char *)o + 0x70) + 35.0f * sin_vfpu(8.0f * a);
-        o->unk10[1] = *(f32 *)((char *)o + 0x74) + 15.0f * sin_vfpu(4.0f * a);
-        o->unk10[2] = *(f32 *)((char *)o + 0x78) + 20.0f * sin_vfpu(5.0f * a);
-        func_09CA7DE0_game_sub(o, 7, *(s32 *)((char *)o + 0x68), 0, 0x80, o->unk20, (Vec *)o->unk10, 2);
+        o->unk10.x = *(f32 *)((char *)o + 0x70) + 35.0f * sin_vfpu(8.0f * a);
+        o->unk10.y = *(f32 *)((char *)o + 0x74) + 15.0f * sin_vfpu(4.0f * a);
+        o->unk10.z = *(f32 *)((char *)o + 0x78) + 20.0f * sin_vfpu(5.0f * a);
+        func_09CA7DE0_game_sub(o, 7, *(s32 *)((char *)o + 0x68), 0, 0x80, o->unk20, &o->unk10, 2);
     }
 }

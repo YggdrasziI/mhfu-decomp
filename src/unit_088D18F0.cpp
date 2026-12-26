@@ -16,12 +16,12 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Vec {
+typedef struct Vec4 {
     float x;
     float y;
     float z;
     float w;
-} Vec;
+} Vec4;
 
 extern "C" {
 
@@ -32,7 +32,7 @@ extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, u8);
 extern void func_08862354(float *, char *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
-extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
+extern void func_08865044(char *, float *, s32, Vec4 *, Vec4 *, Vec4 *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
 void func_088D18F0(char *arg0, float *arg1, s32 arg2);
@@ -51,9 +51,9 @@ void func_088D18F0(char *arg0, float *arg1, s32 arg2) {
 
 void func_088D1978(Unk09A652A0 *arg0, u16 arg1) {
     float mtx[16] __attribute__((aligned(16)));
-    Vec pos;
-    Vec rot;
-    Vec scale;
+    Vec4 pos;
+    Vec4 rot;
+    Vec4 scale;
     s32 id;
 
     switch (arg1) {

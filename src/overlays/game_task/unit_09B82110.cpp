@@ -18,10 +18,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Sub {
     char pad0[4];
     char *w4;
@@ -122,7 +118,6 @@ static inline void scale_rate(Obj *o) {
     }
     o->b1E = v;
 }
-
 
 static inline void link(Unk09C18FD0 *m, Obj *o) {
     if (m->unk502C == 0) {

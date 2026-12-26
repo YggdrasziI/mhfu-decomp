@@ -69,7 +69,7 @@ static inline void move_node2(Unk09C18FD0_502C *o, Row *row) {
         if (row->b1 == 0x62) {
             vec_copy((Vec *)(e + 0x10), (Vec *)(((char *)o->unk84) + 0x20));
         } else {
-            vec_copy((Vec *)(o->unk40), (Vec *)(((char *)o->unk84) + 0x20));
+            vec_copy((Vec *)(&o->unk40), (Vec *)(((char *)o->unk84) + 0x20));
         }
         *(s32 *)(((char *)o->unk84) + 4) &= ~4;
     }

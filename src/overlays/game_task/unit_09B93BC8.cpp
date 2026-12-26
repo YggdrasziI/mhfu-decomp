@@ -227,24 +227,24 @@ void Unk089BD83C::func_09B93BC8_game_task() {
         break;
     }
     this->unk3C = 0;
-    this->unkA0[0] = 0.0f;
-    this->unkA0[1] = 0.0f;
-    this->unkA0[2] = D_09C0AA10_game_task[this->unkD];
-    rot_x((Vec *)this->unkA0, ANG(this->unk90[0]));
-    rot_y((Vec *)this->unkA0, ANG(this->unk90[1]));
-    this->unkB0[0] = 0.0f;
-    this->unkB0[1] = D_09C0AA60_game_task[this->unkD];
-    this->unkB0[2] = 0.0f;
+    this->unkA0.x = 0.0f;
+    this->unkA0.y = 0.0f;
+    this->unkA0.z = D_09C0AA10_game_task[this->unkD];
+    rot_x(&this->unkA0, ANG(this->unk90[0]));
+    rot_y(&this->unkA0, ANG(this->unk90[1]));
+    this->unkB0.x = 0.0f;
+    this->unkB0.y = D_09C0AA60_game_task[this->unkD];
+    this->unkB0.z = 0.0f;
     if (D_09C0AAB0_game_task[this->unkD] != 0xFF) {
         m = func_08865F68(owner, D_09C0AAB0_game_task[this->unkD]);
         v.x = D_09C0AAC8_game_task[this->unkD].x;
         v.y = D_09C0AACC_game_task[this->unkD].x;
         v.z = D_09C0AAD0_game_task[this->unkD].x;
         vec_xform(&v, m, &v);
-        this->unk40[0] = m->r[3].x;
-        this->unk40[1] = m->r[3].y;
-        this->unk40[2] = m->r[3].z;
-        vec_add((Vec *)this->unk40, &v);
+        this->unk40.x = m->r[3].x;
+        this->unk40.y = m->r[3].y;
+        this->unk40.z = m->r[3].z;
+        vec_add(&this->unk40, &v);
     } else {
         switch (this->unkD) {
         case 8:
@@ -268,16 +268,16 @@ void Unk089BD83C::func_09B93BC8_game_task() {
                 break;
             }
             this->unk8A = this->unkD0 % n;
-            this->unk40[0] = tbl[this->unk8A].x - 60.0f * this->unkA0[0];
-            this->unk40[1] = tbl[this->unk8A].y - (60.0f * this->unkA0[1] + 0.5f * this->unkB0[1] * 60.0f * 60.0f);
-            this->unk40[2] = tbl[this->unk8A].z - 60.0f * this->unkA0[2];
+            this->unk40.x = tbl[this->unk8A].x - 60.0f * this->unkA0.x;
+            this->unk40.y = tbl[this->unk8A].y - (60.0f * this->unkA0.y + 0.5f * this->unkB0.y * 60.0f * 60.0f);
+            this->unk40.z = tbl[this->unk8A].z - 60.0f * this->unkA0.z;
             break;
         case 12:
             this->unk8A = func_088900C4(D_08A631A0, 1) % 3;
             vec_copy(&v, &D_09C09E80_game_task[this->unk8B]);
             rot_y(&v, ANG(this->unk90[1]));
-            vec_sum((Vec *)&owner->unk200, &v, (Vec *)this->unk40);
-            this->unk40[1] = func_09C3FB70(D_09D1A060, (Vec *)this->unk40, 0);
+            vec_sum((Vec *)&owner->unk200, &v, &this->unk40);
+            this->unk40.y = func_09C3FB70(D_09D1A060, &this->unk40, 0);
             break;
         case 14: {
             s8 cnt;
@@ -285,7 +285,7 @@ void Unk089BD83C::func_09B93BC8_game_task() {
             u32 seed;
 
             this->unk8A = func_088900C4(D_08A631A0, 1) % 3;
-            vec_copy((Vec *)this->unk40, &D_09C0A2D0_game_task[this->unk8B]);
+            vec_copy(&this->unk40, &D_09C0A2D0_game_task[this->unk8B]);
             cnt = this->unk8B & 7;
             seed = owner->unk322;
             for (i = 0; i < cnt; i++) {
@@ -296,13 +296,13 @@ void Unk089BD83C::func_09B93BC8_game_task() {
             }
             vec_set(&v, 0.0f, 0.0f, 3.0f * (f32)(seed & 0xFF), 0.0f);
             rot_y(&v, ANG(seed));
-            this->unk40[0] += v.x;
-            this->unk40[2] += v.z;
+            this->unk40.x += v.x;
+            this->unk40.z += v.z;
             break;
         }
         }
     }
-    vec_copy_to((Vec *)this->unk40, (Vec *)this->unk50);
+    vec_copy_to(&this->unk40, &this->unk50);
     *(s32 *)&this->unk84 = 0;
     switch (this->unkD) {
     case 15:

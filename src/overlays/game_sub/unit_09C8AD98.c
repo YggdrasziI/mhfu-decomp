@@ -32,10 +32,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct V3 {
     f32 x, y, z;
 } V3;
@@ -73,7 +69,6 @@ typedef struct Sub {
 
 typedef struct Obj {
     Unk09D19760_19030_0 base;
-    char pad58[0x8];
     Part parts[1];
 } Obj;
 
@@ -309,7 +304,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         scale.x = p->s * p->v.x;
         scale.y = p->s * p->v.y;
         scale.z = p->s * p->v.z;
-        func_08861E9C(&scale, &rot, (V3 *)(f32 *)(f32 *)o->base.unk10, 2, &m);
+        func_08861E9C(&scale, &rot, (V3 *)(f32 *)&o->base.unk10, 2, &m);
         rot_y(&m, ANG(p->ang));
         func_08861C7C(mdl, tex, &m, 0x5D, k, (u32)(255.0f * p->a));
         break;

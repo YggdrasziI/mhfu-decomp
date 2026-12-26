@@ -13,8 +13,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 
 typedef struct Sub {
@@ -331,8 +329,8 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
         n = t->mdl;
     }
     if (e->b0 == 0) {
-        pitch = atan2_vfpu(-o->base.unkA0[1], sqrt_vfpu(o->base.unkA0[0] * o->base.unkA0[0] + o->base.unkA0[2] * o->base.unkA0[2]));
-        yaw = atan2_vfpu(o->base.unkA0[0], o->base.unkA0[2]);
+        pitch = atan2_vfpu(-o->base.unkA0.y, sqrt_vfpu(o->base.unkA0.x * o->base.unkA0.x + o->base.unkA0.z * o->base.unkA0.z));
+        yaw = atan2_vfpu(o->base.unkA0.x, o->base.unkA0.z);
         o->base.unk90[0] = TO_ANG(pitch);
         o->base.unk90[1] = TO_ANG(yaw);
     }

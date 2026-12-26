@@ -117,7 +117,7 @@ void Unk089BDC60::func_09C61D58_game_sub() {
     switch (this->unk24) {
     case 0:
     case 6:
-        func_09C648C8_game_sub(this, (Vec *)this->unk10);
+        func_09C648C8_game_sub(this, &this->unk10);
         break;
     case 4:
         this->unk3A = func_088900C4(D_08A631A0, 1);
@@ -129,7 +129,7 @@ void Unk089BDC60::func_09C61D58_game_sub() {
             e->h36 = i * 240 / 2;
             e->h38 = i * 60 / 2;
             e->f28 = this->unk3C;
-            vec_copy((Vec *)this->unk10, &e->pos);
+            vec_copy(&this->unk10, &e->pos);
             e->w24 = 0xFFFFFFFF;
             e->h30 = func_088900C4(D_08A631A0, 1);
             e->h2C = 0;
@@ -144,7 +144,7 @@ void Unk089BDC60::func_09C61D58_game_sub() {
     case 8:
         this->unk3A = func_088900C4(D_08A631A0, 1);
         this->unk3C -= 0.000400000019f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
-        vec_set((Vec *)this->unk10, 0.0f, 20.0f, 0.0f, 0.0f);
+        vec_set(&this->unk10, 0.0f, 20.0f, 0.0f, 0.0f);
         break;
     case 10:
         func_09C62EB8_game_sub(this);
@@ -168,7 +168,7 @@ void Unk089BDC60::func_09C61D58_game_sub() {
     for (i = 0; i < n; i++, e++) {
         e->h36 = 0;
         e->f28 = this->unk3C;
-        vec_copy((Vec *)this->unk10, &e->pos);
+        vec_copy(&this->unk10, &e->pos);
         e->w24 = 0xFFFFFFFF;
         switch (this->unk24) {
         case 0:

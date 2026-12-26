@@ -9,10 +9,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} Vec;
-
 extern Unk089CBBEC *D_089CBBEC;
 extern char D_09CDEF40[];
 extern f32 D_09BCC5A8_game_task[];

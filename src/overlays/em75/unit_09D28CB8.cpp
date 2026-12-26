@@ -30,10 +30,6 @@ static void func_09D291A0_em75(f32 *dst);
 
 #pragma optimize_for_size off
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Ang {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) Ang;

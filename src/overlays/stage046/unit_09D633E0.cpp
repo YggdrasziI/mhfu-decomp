@@ -19,10 +19,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} Vec;
-
 typedef struct Obj {
     char pad0[0x1C0];
     u16 unk1C0;

@@ -87,7 +87,7 @@ void Unk089BDDF0::func_09C7CE40_game_sub() {
     case 2:
     case 5:
     case 6:
-        func_09C7EF70_game_sub(this, (Vec *)this->unk10);
+        func_09C7EF70_game_sub(this, &this->unk10);
         break;
     case 8:
         if (is_clear(this) == 1 && this->unk2B != 0xFF) {
@@ -183,7 +183,7 @@ void Unk089BDDF0::func_09C7CE40_game_sub() {
             e->unk40 = 0;
             break;
         }
-        vec_copy((Vec *)this->unk10, &e->unk10);
+        vec_copy(&this->unk10, &e->unk10);
     }
     if ((this->unkC) != 0 && is_clear(this) == 0) {
         set_pm7(this);

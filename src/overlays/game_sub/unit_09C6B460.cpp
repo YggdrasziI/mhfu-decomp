@@ -21,10 +21,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -221,15 +217,15 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
     w->unk19030.unk4++;
     switch (k) {
     case 3:
-        vec_copy((Vec *)&owner->unk200, (Vec *)o->unk10);
+        vec_copy((Vec *)&owner->unk200, &o->unk10);
         o->unk2A = 0;
         off.y = 13.0f;
         off.z = 50.0f;
         off.x = 0.0f;
         rot_yp(&off, 6.2831855f * (360.0f * (f32)o->unk3A / 65536.0f / 360.0f));
-        o->unk10[0] += off.x;
-        o->unk10[1] += off.y;
-        o->unk10[2] += off.z;
+        o->unk10.x += off.x;
+        o->unk10.y += off.y;
+        o->unk10.z += off.z;
         o->unk48 |= 4;
         o->unk40 = o->unkC->unk1E6;
         g = D_089CC438;
@@ -276,24 +272,24 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
             break;
         }
         m = func_08865F68(owner, 0xE);
-        func_09C6EDF0_game_sub(o, (Vec *)o->unk10, m, &off);
+        func_09C6EDF0_game_sub(o, &o->unk10, m, &off);
         mtx_scale(mt, scale.x, scale.y, scale.z);
         rot_xyz(mt, ang.x, ang.y, ang.z);
         mul33(mt, mt, m);
         break;
     case 6:
-        func_08865F24(owner, (Vec *)o->unk10, 0xE);
+        func_08865F24(owner, &o->unk10, 0xE);
         func_08865F24(owner, &off, 0x12);
-        o->unk10[0] += off.x;
-        o->unk10[1] += off.y;
-        o->unk10[2] += off.z;
-        o->unk10[0] *= 0.5f;
-        o->unk10[1] *= 0.5f;
-        o->unk10[2] *= 0.5f;
-        o->unk10[1] += 15.0f;
+        o->unk10.x += off.x;
+        o->unk10.y += off.y;
+        o->unk10.z += off.z;
+        o->unk10.x *= 0.5f;
+        o->unk10.y *= 0.5f;
+        o->unk10.z *= 0.5f;
+        o->unk10.y += 15.0f;
         break;
     default:
-        vec_copy((Vec *)&owner->unk200, (Vec *)o->unk10);
+        vec_copy((Vec *)&owner->unk200, &o->unk10);
         break;
     }
 }

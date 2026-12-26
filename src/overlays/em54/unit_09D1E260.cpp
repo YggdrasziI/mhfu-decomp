@@ -186,7 +186,7 @@ void Unk089BEC5C::func_09D1E260_em54() {
         break;
     }
     if (*(u8 *)((char *)this + 0xE0) == 1 && idx == 7) {
-        vec_copy((Vec *)((char *)this + 0xF0), (Vec *)this->unk40);
+        vec_copy((Vec *)((char *)this + 0xF0), &this->unk40);
         vec_copy((Vec *)((char *)this + 0xF0), &sub->v10);
         sub->scale = 0.005f * (90.0f + 20.0f * func_088526B4(D_089CC438));
     } else {
@@ -206,18 +206,18 @@ void Unk089BEC5C::func_09D1E260_em54() {
                 v.y = 0.0f;
                 v.z = 0.0f;
             }
-            *(F3 *)(Vec *)this->unk40 = m.t;
-            vec_copy((Vec *)this->unk40, &sub->v10);
+            *(F3 *)&this->unk40 = m.t;
+            vec_copy(&this->unk40, &sub->v10);
         } else {
-            vec_copy((Vec *)this->unk40, &sub->v10);
+            vec_copy(&this->unk40, &sub->v10);
         }
-        vec_add(&v, (Vec *)this->unk40);
+        vec_add(&v, &this->unk40);
         if (this->unkD == 4) {
             sub->scale = 0.005f * (164.0f + 26.0f * func_088526B4(D_089CC438));
-            sub->v10.y = this->unk40[1] = *(f32 *)(((char *)this->unk10) + 0x2CC);
+            sub->v10.y = this->unk40.y = *(f32 *)(((char *)this->unk10) + 0x2CC);
         } else if (this->unkD == 5) {
             sub->scale = 0.005f * (164.0f + 26.0f * func_088526B4(D_089CC438));
-            sub->v10.y = this->unk40[1] = *(f32 *)(((char *)this->unk10) + 0x2CC);
+            sub->v10.y = this->unk40.y = *(f32 *)(((char *)this->unk10) + 0x2CC);
         } else {
             sub->scale = 0.01f * (100.0f + 20.0f * func_088526B4(D_089CC438));
         }

@@ -14,7 +14,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 
 typedef struct Part {
@@ -161,7 +160,7 @@ void func_09B856F0_game_task(Unk09C18FD0_502C *o, Part *p) {
     if (o->unk8A != 4 && o->unk8A != 5 && o->unk8A != 6) {
         ge_cmd(0xDBFF4007);
         mtx_scale(&m, s.x, s.y, s.z);
-        mtx_trans(&m, o->unk40[0], 2.0f + o->unk40[1], o->unk40[2]);
+        mtx_trans(&m, o->unk40.x, 2.0f + o->unk40.y, o->unk40.z);
         t = v;
         ge_cmd((*(s32 *)&t >> 8) | 0x4B000000);
         func_08862354(&m, mdl + 0x10);
@@ -170,7 +169,7 @@ void func_09B856F0_game_task(Unk09C18FD0_502C *o, Part *p) {
         func_08862BB8((UnkObj_A_50 *)mdl, n + 1, 0xFF);
         ge_cmd(0xDBFF8007);
         mtx_scale(&m, s.x, s.y, s.z);
-        mtx_trans(&m, o->unk40[0], 2.0f + o->unk40[1], o->unk40[2]);
+        mtx_trans(&m, o->unk40.x, 2.0f + o->unk40.y, o->unk40.z);
         func_08862354(&m, mdl + 0x10);
         func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)(n + 1));
         ge_cmd(0x4B000000);
@@ -182,7 +181,7 @@ void func_09B856F0_game_task(Unk09C18FD0_502C *o, Part *p) {
         m.m[0] = k;
         m.m[5] = k;
         m.m[10] = k;
-        mtx_trans(&m, o->unk40[0], o->unk40[1], o->unk40[2]);
+        mtx_trans(&m, o->unk40.x, o->unk40.y, o->unk40.z);
         func_08862354(&m, mdl + 0x10);
         func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)(n + 2));
     }

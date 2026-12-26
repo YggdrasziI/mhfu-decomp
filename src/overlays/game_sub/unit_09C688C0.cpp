@@ -29,7 +29,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 
 typedef struct Part { char pad0[0x10]; } Part;
@@ -52,7 +51,7 @@ typedef struct Model {
 } Model;
 
 typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0xE];
+    char pad60[0x6];
     s8 b66;             /* 0x66 */
     char pad67[0x1];
     u8 b68;             /* 0x68 */
@@ -263,7 +262,7 @@ void func_09C688C0_game_sub(Obj *o, Obj2 *arg1) {
             v.y *= model->sy;
             v.z *= model->sz;
             vec_rot_y(&v, ANG(*(u16 *)&o->unk3A));
-            vec_add(&v, (Vec *)o->unk10, &pos);
+            vec_add(&v, &o->unk10, &pos);
             mtx_scale(&scl, model->sx, model->sy, model->sz);
             mtx_trans(&world, pos.x, pos.y, pos.z);
             rot_y(&world, ANG(*(u16 *)&o->unk3A));

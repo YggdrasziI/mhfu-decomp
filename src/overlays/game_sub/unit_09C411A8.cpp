@@ -18,10 +18,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mat { u8 lo : 4; u8 b4 : 1; u8 hi : 3; char pad[3]; } Mat;
 typedef struct Plane {
     u8 id;

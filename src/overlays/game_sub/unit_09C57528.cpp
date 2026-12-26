@@ -53,9 +53,9 @@ void Unk089BDB70::func_09C57528_game_sub() {
     this->unk29 = 0;
     this->unk38 = 0;
     for (e = (Ent *)((char *)this + 0x60), i = 0; i < 9; i++, e++) {
-        e->pos[0] = this->unk10[0];
-        e->pos[1] = this->unk10[1];
-        e->pos[2] = this->unk10[2];
+        e->pos[0] = this->unk10.x;
+        e->pos[1] = this->unk10.y;
+        e->pos[2] = this->unk10.z;
         e->r[0] = func_088900C4(D_08A631A0, 1);
         e->r[1] = func_088900C4(D_08A631A0, 1);
         e->r[2] = func_088900C4(D_08A631A0, 1);

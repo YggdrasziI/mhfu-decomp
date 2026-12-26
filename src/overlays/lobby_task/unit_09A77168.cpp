@@ -47,8 +47,6 @@ extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_08813388(Unk089CBBE4 *, s32);
 extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
 
-typedef struct { f32 x, y, z, w; } Vec;
-
 static inline s32 busy(void) {
     s32 s = D_089CC01C->unk1C;
     if (s == 0 || s == 3) {

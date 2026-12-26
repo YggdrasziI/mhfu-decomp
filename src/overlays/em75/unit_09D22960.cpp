@@ -93,13 +93,13 @@ void Unk089BF2EC::func_09D22960_em75() {
 
     if (this->unk38 == 0) {
         vec_set(&rot, 0.0f, ANG(this->unkC->unk1F4), 0.0f, 0.0f);
-        func_09CAD6A8(0x102C, this->unk2C, this->unk30, 4, 0x10, (Vec *)this->unk10, &rot, &this->unk60,
+        func_09CAD6A8(0x102C, this->unk2C, this->unk30, 4, 0x10, &this->unk10, &rot, &this->unk60,
                       D_09D539C0_em75, D_09D539E8_em75, D_09D53A30_em75);
         this->unk3A++;
     }
     if (this->unk38 == 0) {
         vec_set(&rot, 0.0f, 0.0f, (D2R(130.0f) + D2R(20.0f) * func_088526B4(D_089CC438)) / 18.0f, 0.0f);
-        func_09CAD6A8(0x102C, this->unk2C, this->unk30, 5, 0x12, (Vec *)this->unk10, &rot, &this->unk60,
+        func_09CAD6A8(0x102C, this->unk2C, this->unk30, 5, 0x12, &this->unk10, &rot, &this->unk60,
                       D_09D53A58_em75, D_09D53AB0_em75, D_09D53AE8_em75);
         this->unk3A++;
     }
@@ -108,7 +108,7 @@ void Unk089BF2EC::func_09D22960_em75() {
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 40.0f, 0.0f);
         pal = &D_09D19760->unk19460[0];
         mdl = &D_09D19760->unk19040[0];
-        func_09CADA50(0x112D, mdl, pal, 0x4A, 0x28, (Vec *)this->unk10, &rot, &this->unk60,
+        func_09CADA50(0x112D, mdl, pal, 0x4A, 0x28, &this->unk10, &rot, &this->unk60,
                       D_09D53B10_em75, &spin, D_09D53B58_em75, D_09D53BA0_em75);
         this->unk3A++;
     }
@@ -117,7 +117,7 @@ void Unk089BF2EC::func_09D22960_em75() {
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 40.0f, 0.0f);
         pal = &D_09D19760->unk19460[0];
         mdl = &D_09D19760->unk19040[0];
-        func_09CADA50(0x112D, mdl, pal, 0x4A, 0x28, (Vec *)this->unk10, &rot, &this->unk60,
+        func_09CADA50(0x112D, mdl, pal, 0x4A, 0x28, &this->unk10, &rot, &this->unk60,
                       D_09D53BC8_em75, &spin, D_09D53C10_em75, D_09D53C58_em75);
         this->unk3A++;
     }
@@ -126,7 +126,7 @@ void Unk089BF2EC::func_09D22960_em75() {
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         pal = &D_09D19760->unk19460[0];
         mdl = &D_09D19760->unk19040[0];
-        func_09CADA50(0x112D, mdl, pal, 0x4A, 0x1E, (Vec *)this->unk10, &rot, &this->unk60,
+        func_09CADA50(0x112D, mdl, pal, 0x4A, 0x1E, &this->unk10, &rot, &this->unk60,
                       D_09D53C80_em75, &spin, D_09D53CB8_em75, D_09D53CF0_em75);
         this->unk3A++;
     }

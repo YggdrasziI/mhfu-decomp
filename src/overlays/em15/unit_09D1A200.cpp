@@ -12,7 +12,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-struct Vec {
+struct VecI {
     s32 x, y, z, w;
 };
 
@@ -26,7 +26,7 @@ extern u16 D_09CE52DC;
 
 extern void func_09D1D798_em15(Unk089BBC84 *p);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern u16 func_09AC8AF0(Unk09AC46B0 *, Vec *, Vec *);
+extern u16 func_09AC8AF0(Unk09AC46B0 *, VecI *, VecI *);
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
     if (D_09CE4808[g->unk284] == 0xFFFF) {
@@ -70,7 +70,7 @@ void Unk089BBC84::func_09D1A200_em15() {
                 *(s32 *)&this->unk5D4 = 0;
                 *(s32 *)&this->unk5D8 = 0x461FF800;
                 this->unk1F0 = 0;
-                this->unk1F4 = func_09AC8AF0(this, (Vec *)&this->unk200, (Vec *)&this->unk5D0);
+                this->unk1F4 = func_09AC8AF0(this, (VecI *)&this->unk200, (VecI *)&this->unk5D0);
                 this->unk1F8 = 0;
             }
             break;

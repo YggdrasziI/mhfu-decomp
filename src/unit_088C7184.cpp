@@ -30,12 +30,12 @@ typedef struct Node : V0C_0 {
     struct Node *next;
 } Node;
 
-typedef struct Vec {
+typedef struct VecI {
     f32 x;
     f32 y;
     f32 z;
     s32 w;
-} Vec;
+} VecI;
 
 typedef struct Area {
     u16 id;
@@ -66,7 +66,7 @@ extern "C" {
 
 extern Table D_09CE4708[];
 extern void func_08859C40(void *, Node *);
-extern s32 func_09C36758(Vec *, Vec *, Vec *, f32, f32);
+extern s32 func_09C36758(VecI *, VecI *, VecI *, f32, f32);
 
 void func_088C7184(Unk09A4F060 *arg0, Node *arg1) {
     Node *next;
@@ -109,11 +109,11 @@ s8 func_088C7298(Unk09A4F060 *arg0) {
 }
 
 #pragma optimize_for_size off
-Area *func_088C72B0(Unk09A4F060 *arg0, Vec *arg1) {
+Area *func_088C72B0(Unk09A4F060 *arg0, VecI *arg1) {
     Area *a;
     s8 i;
-    Vec v1;
-    Vec v2;
+    VecI v1;
+    VecI v2;
     f32 dx;
     f32 dz;
 

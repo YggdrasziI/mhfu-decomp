@@ -27,10 +27,6 @@ typedef unsigned short u16;
 typedef float f32;
 typedef unsigned long long u64;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 struct Sub {
     char pad_0[0x1E8];
     u8 b1E8;

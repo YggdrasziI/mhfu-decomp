@@ -17,11 +17,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -175,7 +170,6 @@ static inline s32 heading(Vec *p, Vec *q) {
     vec_normalize(&v);
     return ((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) & 0xFFFF;
 }
-
 
 #define S8(p, o) (*(s8 *)((p) + (o)))
 #define S16(p, o) (*(s16 *)((p) + (o)))

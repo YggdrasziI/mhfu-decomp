@@ -15,10 +15,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -154,7 +150,7 @@ void func_09D4CA68_em75(Unk09C18FD0_502C *p, UnkObj_A *o, s32 key, s32 kind, u16
         break;
     }
     vec_add(&off, (Vec *)((char *)p + 0xF0));
-    vec_set((Vec *)p->unkA0, scale, scale, scale, 0.0f);
+    vec_set(&p->unkA0, scale, scale, scale, 0.0f);
     o->unk33D = 0;
     o->unk3F8 = 0;
     g = D_09C18FD0;

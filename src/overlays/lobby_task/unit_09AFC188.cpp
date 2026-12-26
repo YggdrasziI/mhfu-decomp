@@ -24,10 +24,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Def {
     u8 flags;
     s8 id;

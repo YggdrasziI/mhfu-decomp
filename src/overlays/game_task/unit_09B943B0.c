@@ -18,10 +18,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -147,10 +143,10 @@ s32 func_09B943B0_game_task(Unk09C18FD0_502C *self) {
             v.y = D_09C0AACC_game_task[self->unkD].x;
             v.z = D_09C0AAD0_game_task[self->unkD].x;
             vec_xform(&v, m, &v);
-            self->unk50[0] = m->r[3].x;
-            self->unk50[1] = m->r[3].y;
-            self->unk50[2] = m->r[3].z;
-            vec_add((Vec *)self->unk50, &v);
+            self->unk50.x = m->r[3].x;
+            self->unk50.y = m->r[3].y;
+            self->unk50.z = m->r[3].z;
+            vec_add(&self->unk50, &v);
         }
         break;
     case 1:
@@ -173,7 +169,7 @@ s32 func_09B943B0_game_task(Unk09C18FD0_502C *self) {
             prev = p;
             step = p->step;
             p->ang += step;
-            vec_copy(&p->pos, (Vec *)self->unk40);
+            vec_copy(&p->pos, &self->unk40);
             moved = 1;
             break;
         case 1:
@@ -220,7 +216,7 @@ s32 func_09B943B0_game_task(Unk09C18FD0_502C *self) {
     }
     if (moved != 0) {
         if (self->unkC2 % 10 == 0) {
-            func_09ACB3E0_game_task((UnkObj_A *)owner, 0x42, D_089AA1C8[owner->unk1E8], func_08866284((UnkObj_A *)owner), 0, (Vec *)self->unk40, 3);
+            func_09ACB3E0_game_task((UnkObj_A *)owner, 0x42, D_089AA1C8[owner->unk1E8], func_08866284((UnkObj_A *)owner), 0, &self->unk40, 3);
         }
     }
     return 0;

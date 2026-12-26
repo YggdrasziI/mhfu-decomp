@@ -66,7 +66,7 @@ void Unk089BD3A0::func_09B6E320_game_task() {
     *(char **)&this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
     if (((char *)this->unk84) != 0) {
         *(s32 *)(((char *)this->unk84) + 0x10) = -1;
-        vec_copy((Vec *)(this->unk40), (Vec *)(((char *)this->unk84) + 0x20));
+        vec_copy((Vec *)(&this->unk40), (Vec *)(((char *)this->unk84) + 0x20));
         set_owner(((char *)this->unk84), this);
     } else {
         set_E48((char *)this);

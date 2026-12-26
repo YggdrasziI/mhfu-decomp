@@ -18,10 +18,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -58,10 +54,10 @@ void func_09AF30A0_lobby_task(Vec *pos, u8 kind) {
     *(s16 *)((char *)o + 0x60) = (func_088900C4(D_08A631A0, 1) & 1) ? 0x48 : 0x4A;
     *(u16 *)((char *)o + 0x62) = 0x10;
     vec_copy(pos, (Vec *)((char *)o + 0x70));
-    vec_copy(pos, (Vec *)o->unk10);
-    o->unk10[0] += 15.0f * func_088526F8(D_089CC438);
-    o->unk10[1] += 15.0f * func_088526F8(D_089CC438);
-    o->unk10[2] += 15.0f * func_088526F8(D_089CC438);
+    vec_copy(pos, &o->unk10);
+    o->unk10.x += 15.0f * func_088526F8(D_089CC438);
+    o->unk10.y += 15.0f * func_088526F8(D_089CC438);
+    o->unk10.z += 15.0f * func_088526F8(D_089CC438);
     *(f32 *)((char *)o + 0xA0) = 0.0f;
     *(f32 *)((char *)o + 0xA4) = 0.0f;
     *(f32 *)((char *)o + 0xA8) = 6.2831855f * ((f32)(func_088900C4(D_08A631A0, 1) % 360) / 360.0f);

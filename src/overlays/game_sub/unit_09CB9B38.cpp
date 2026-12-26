@@ -73,7 +73,7 @@ void Unk089BE188::func_09CB9B38_game_sub() {
             func_09C56DF8_game_sub(e->obj, this);
             e->h34 = func_088900C4(D_08A631A0, 1) % 3;
             e->h36 = 0;
-            vec_copy((Vec *)this->unk10, &e->pos);
+            vec_copy(&this->unk10, &e->pos);
             e->f30 = this->unk3C * (1.5f * (1.0f + 0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF)));
             if (i < n / 2) {
                 e->f10 = 40.0f * this->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));

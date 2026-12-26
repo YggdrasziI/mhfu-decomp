@@ -24,7 +24,7 @@ typedef struct Ent {
 } Ent;
 
 typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x20];
+    char pad60[0x18];
     Ent *ent[5];
 } Obj;
 

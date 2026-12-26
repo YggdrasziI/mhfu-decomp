@@ -22,8 +22,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
     f32 *py = &y;
@@ -90,9 +88,9 @@ void func_09C6C638_game_sub(Unk09D19760_19030_0 *obj) {
     *(s16 *)((char *)obj + 0x1FA) = 0x2B2;
     *(s16 *)((char *)obj + 0x1F8) = *(u16 *)((char *)obj + 0x200);
     w = 0.0f;
-    z = obj->unk10[2];
-    y = obj->unk10[1];
-    x = obj->unk10[0];
+    z = obj->unk10.z;
+    y = obj->unk10.y;
+    x = obj->unk10.x;
     {
         f32 *px = &x;
         Vec *dst = (Vec *)((char *)obj + 0x1E0);

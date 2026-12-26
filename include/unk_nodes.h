@@ -2,6 +2,7 @@
 #define UNK_NODES_H
 
 #include "unk_model.h"
+#include "unk_vec.h"
 
 typedef struct Unk09C18FD0_50A0 {
     /* 0x0 */ int unk0;
@@ -104,8 +105,8 @@ typedef struct Unk09C18FD0_502C {
     /* 0x38 */ int unk38; /* a pointer in some units */
     /* 0x3C */ unsigned char unk3C;
     char pad3D[0x3];
-    /* 0x40 */ float unk40[4]; /* position */
-    /* 0x50 */ float unk50[4];
+    /* 0x40 */ Vec unk40; /* position */
+    /* 0x50 */ Vec unk50;
     char pad60[0x4];
     /* 0x64 */ unsigned char unk64;
     char pad65[0x1];
@@ -131,8 +132,8 @@ typedef struct Unk09C18FD0_502C {
     /* 0x8B */ unsigned char unk8B;
     char pad8C[0x4];
     /* 0x90 */ int unk90[4];
-    /* 0xA0 */ float unkA0[4];
-    /* 0xB0 */ float unkB0[4];
+    /* 0xA0 */ Vec unkA0;
+    /* 0xB0 */ Vec unkB0;
     /* 0xC0 */ unsigned short unkC0;
     /* 0xC2 */ short unkC2;
     /* 0xC4 */ short unkC4;
@@ -200,7 +201,7 @@ typedef struct Unk09D19760_19030_0 {
     /* 0x4 */ struct Unk09D19760_19030_0 *unk4; /* next */
     /* 0x8 */ struct Unk09D19760_19030_0 *unk8; /* previous */
     /* 0xC */ struct UnkObj_A *unkC;
-    /* 0x10 */ float unk10[4];
+    /* 0x10 */ Vec unk10;
     /* 0x20 */ int unk20; /* a number from unk1902C, and the kind in the high byte */
     /* 0x24 */ unsigned char unk24;
     char pad25[0x3];

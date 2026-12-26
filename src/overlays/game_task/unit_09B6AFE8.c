@@ -13,10 +13,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct V3 {
     f32 x, y, z;
 } V3;
@@ -109,7 +105,7 @@ void func_09B6AFE8_game_task(Unk09C18FD0_502C *o) {
         } else {
             t = D_09BFE060_game_task;
         }
-        o->unkB0[1] = -0.8f;
+        o->unkB0.y = -0.8f;
         break;
     case 0xC:
     case 0xD:
@@ -117,7 +113,7 @@ void func_09B6AFE8_game_task(Unk09C18FD0_502C *o) {
     case 0xF:
     case 0x15:
         t = D_09BFE078_game_task;
-        o->unkB0[1] = -0.04f;
+        o->unkB0.y = -0.04f;
         break;
     }
     v.x = 0.0f;
@@ -138,11 +134,11 @@ void func_09B6AFE8_game_task(Unk09C18FD0_502C *o) {
         grow(o);
     }
     rotate(&v, &r, (Mtx *)(owner + 0x10));
-    o->unkA0[0] = 2.0f * r.x;
-    o->unkA0[1] = 2.0f * t[o->unk8B].b;
-    o->unkA0[2] = 2.0f * r.z;
-    o->unkB0[0] = 0.0f;
-    o->unkB0[2] = 0.0f;
+    o->unkA0.x = 2.0f * r.x;
+    o->unkA0.y = 2.0f * t[o->unk8B].b;
+    o->unkA0.z = 2.0f * r.z;
+    o->unkB0.x = 0.0f;
+    o->unkB0.z = 0.0f;
     if (func_088D6A54((UnkObj_A *)owner, 0x19)) {
         o->unk1E <<= 1;
     }

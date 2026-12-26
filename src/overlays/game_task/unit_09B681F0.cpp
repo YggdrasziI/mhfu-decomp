@@ -39,10 +39,10 @@ void func_09B681F0_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2, s32 arg
     p->unk90[1] = o->unk1F4;
     p->unk90[2] = o->unk1F8;
     p->unk90[3] = o->unk1FC;
-    p->unk40[0] = o->unk200;
-    p->unk40[1] = o->unk204;
-    p->unk40[2] = o->unk208;
-    p->unk40[3] = o->unk20C;
+    p->unk40.x = o->unk200;
+    p->unk40.y = o->unk204;
+    p->unk40.z = o->unk208;
+    p->unk40.w = o->unk20C;
     p->unk89 = 0;
     if ((u8)func_088D6A1C(o, 0xBD) == 1 && flag_800((Unk09A652A0 *)o) == 1) {
         p->unk89 = 1;

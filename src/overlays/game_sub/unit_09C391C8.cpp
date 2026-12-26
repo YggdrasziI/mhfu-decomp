@@ -30,10 +30,6 @@ typedef float f32;
 #define VPFXD_SAT_Y .word 0xDE000004
 #define VFIM_S010_M1 .word 0xDF81BC00
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Query {
     Vec pos;
     Vec from;
@@ -130,7 +126,6 @@ static inline void vec_normalize(Vec *v) {
         sv.q C000, 0(v)
     }
 }
-
 
 static inline float atan2_vfpu(float y, float x) {
     float r;

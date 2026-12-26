@@ -21,19 +21,19 @@ void func_09C72430_game_sub(Unk09D19760_19030_0 *p) {
     switch (p->unk24) {
     case 0xF:
         func_08883B54(D_08A62D8C, *(u16 *)(((char *)p->unkC) + 0x1E6) + 2, 7, 0, 0x60,
-                      (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 1, 0, 0, 0);
+                      (u8)((p->unk20 & 0xFF000000) >> 24), (char *)&p->unk10, 1, 0, 0, 0);
         break;
     case 0x13:
         if (*(u16 *)((char *)p + 0x2E0) == 1) {
             func_08883B54(D_08A62D8C, *(u16 *)(((char *)p->unkC) + 0x1E6) + 2, 8, 0, 0x60,
-                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 1, 0, 0, 0);
+                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)&p->unk10, 1, 0, 0, 0);
         }
         break;
     case 0x1A: {
         u8 v = D_089CC438->unk28;
         if (*(u16 *)(((char *)p->unkC) + 0x1E6) == v || p->unk40 == v) {
             func_08883B54(D_08A62D8C, 0, 0x1A, 0, 0x60,
-                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 1, 0, 0, 0);
+                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)&p->unk10, 1, 0, 0, 0);
         }
         break;
     }

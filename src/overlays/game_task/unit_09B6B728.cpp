@@ -56,7 +56,7 @@ static inline void set_step2(Unk09C18FD0_502C *o) {
 }
 
 void Unk089BD35C::func_09B6B728_game_task() {
-    vec_copy((Vec *)this->unk40, (Vec *)this->unk50);
+    vec_copy(&this->unk40, &this->unk50);
     if (this->unk3C != 0) {
         this->unk14 = 0;
         set_step(this);
@@ -83,7 +83,7 @@ void Unk089BD35C::func_09B6B728_game_task() {
         }
     }
     if (((Part *)this->unk84) != 0) {
-        vec_copy((Vec *)this->unk40, &((Part *)this->unk84)->pos);
+        vec_copy(&this->unk40, &((Part *)this->unk84)->pos);
         ((Part *)this->unk84)->flags &= ~4;
     }
 }

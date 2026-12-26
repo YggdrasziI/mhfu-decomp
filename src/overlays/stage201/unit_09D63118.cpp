@@ -11,10 +11,6 @@ extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern char D_09D63530_stage201[];
 
 extern void func_088C473C(Unk09A4F060 *arg0, s32 arg1, char *arg2);

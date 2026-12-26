@@ -30,10 +30,6 @@ typedef struct Rec {
     char pad18[0x1C - 0x18];
 } Rec;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Obj : Unk089BE1D0 {
     char *src;      /* 0x34 */
     char pad38[0x18];

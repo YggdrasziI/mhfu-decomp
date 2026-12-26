@@ -29,7 +29,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
@@ -47,7 +46,6 @@ struct Key {
 };
 
 struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
     u16 h60;            /* 0x60 */
     char pad62[0xE];
     Vec v70;            /* 0x70 */
@@ -226,7 +224,7 @@ void func_09CAFFA0_game_sub(Obj *o) {
         } else {
             vec_rot_y(&v, o->v70.y);
         }
-        vec_add_d(&o->vA0, &v, (Vec *)o->unk10);
+        vec_add_d(&o->vA0, &v, &o->unk10);
     }
     if (o->h60 & 0x80) {
         p = o->keys;
@@ -238,7 +236,7 @@ void func_09CAFFA0_game_sub(Obj *o) {
             o->h92 = p->v;
         }
     }
-    vec_copy((Vec *)o->unk10, &((Child *)o->unk44)->pos);
+    vec_copy(&o->unk10, &((Child *)o->unk44)->pos);
 }
 
 }

@@ -21,10 +21,10 @@ typedef struct Vec3 {
     f32 x, y, z;
 } Vec3;
 
-typedef struct Vec {
+typedef struct Vec3W {
     Vec3 v;
     f32 w;
-} Vec;
+} Vec3W;
 
 typedef struct Mtx {
     f32 m[12];
@@ -36,11 +36,11 @@ extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 func_08816060(Unk089CBBE4 *, char *, f32);
 extern void func_08862354(char *, char *);
-extern void func_088140C4(Unk089CBBE4 *, Vec *);
+extern void func_088140C4(Unk089CBBE4 *, Vec3W *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 }
 
-static inline void dist2(Vec *a, Vec *b, f32 *pr) {
+static inline void dist2(Vec3W *a, Vec3W *b, f32 *pr) {
     asm {
         lv.q C000, 0(a)
         lv.q C010, 0(b)
@@ -64,12 +64,12 @@ static inline void mtx_identity(Mtx *m) {
 void Unk09A4F060_0::func_088C9988(char *arg1, Unk09A4F060_0_88 *arg2) {
     f32 d;
     Mtx mtx __attribute__((aligned(16)));
-    Vec cam __attribute__((aligned(16)));
-    Vec *p;
+    Vec3W cam __attribute__((aligned(16)));
+    Vec3W *p;
     f32 one;
     s32 i;
 
-    p = (Vec *)arg2->unk8;
+    p = (Vec3W *)arg2->unk8;
     one = 1.0f;
     mtx_identity(&mtx);
     mtx.m[0] = one;

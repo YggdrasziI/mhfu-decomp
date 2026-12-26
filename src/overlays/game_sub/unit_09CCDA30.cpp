@@ -17,9 +17,6 @@
  */
 
 typedef unsigned short u16;
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 typedef void (Unk089BE1D0::*PMF)();
 
 static inline void vec_zero(Vec *dst) {

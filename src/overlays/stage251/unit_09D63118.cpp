@@ -7,10 +7,6 @@
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} Vec;
-
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;

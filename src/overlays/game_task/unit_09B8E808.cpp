@@ -14,9 +14,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
@@ -202,7 +199,7 @@ void func_09B8E808_game_task(Unk09C18FD0_502C *o) {
     f32 speed;
     f32 f;
 
-    vec_copy((Vec *)(o->unk40), (Vec *)(o->unk50));
+    vec_copy((Vec *)(&o->unk40), (Vec *)(&o->unk50));
     o->unk1D = 0x63;
     if (o->unk8A > 0) {
         switch (def->b1E) {
@@ -226,10 +223,10 @@ void func_09B8E808_game_task(Unk09C18FD0_502C *o) {
             tr.x = m.r[3].x;
             tr.y = m.r[3].y;
             tr.z = m.r[3].z;
-            vec_xform((Vec *)(o->unkA0), &m, &v);
-            o->unk40[0] = v.x + tr.x;
-            o->unk40[1] = v.y + tr.y;
-            o->unk40[2] = v.z + tr.z;
+            vec_xform((Vec *)(&o->unkA0), &m, &v);
+            o->unk40.x = v.x + tr.x;
+            o->unk40.y = v.y + tr.y;
+            o->unk40.z = v.z + tr.z;
             return;
         case 2:
             if (o->unkC4 != 0) {
@@ -238,16 +235,16 @@ void func_09B8E808_game_task(Unk09C18FD0_502C *o) {
                     func_09B8E1C0_game_task(o);
                     o->unk34 = D_09C05D18_game_task[0];
                     o->unk38 = 0;
-                    o->unkA0[0] *= 0.7f;
-                    o->unkA0[1] *= 0.7f;
-                    o->unkA0[2] *= 0.7f;
+                    o->unkA0.x *= 0.7f;
+                    o->unkA0.y *= 0.7f;
+                    o->unkA0.z *= 0.7f;
                     func_09B8E628_game_task(o);
                 }
             }
             break;
         }
     }
-    speed = sqrt_vfpu(o->unkA0[0] * o->unkA0[0] + o->unkA0[2] * o->unkA0[2]);
+    speed = sqrt_vfpu(o->unkA0.x * o->unkA0.x + o->unkA0.z * o->unkA0.z);
     if (o->unkC2 < 0x14 &&
         func_09B8F038_game_task(o, o->unkD0, o->unkC2, 0x3045, 1) < 0x2000) {
         f = def->f18 * row->f14;
@@ -265,14 +262,14 @@ void func_09B8E808_game_task(Unk09C18FD0_502C *o) {
     acc.z = 0.0f;
     vec_rot_x(&acc, ANG(o->unk90[0]));
     vec_rot_y(&acc, ANG(o->unk90[1]));
-    vec_add3((Vec *)(o->unkA0), &acc, (Vec *)(o->unkA0));
+    vec_add3((Vec *)(&o->unkA0), &acc, (Vec *)(&o->unkA0));
     if (o->unkC2 < def->h1C) {
         func_09B67B98_game_task((Unk09C18FD0_502C *)(char *)o);
     } else {
         func_09B67BB8_game_task((Unk09C18FD0_502C *)(char *)o);
     }
-    f = func_09C3FB70(D_09D1A060, (Vec *)(o->unk40), 0);
-    if (o->unk40[1] <= f) {
+    f = func_09C3FB70(D_09D1A060, (Vec *)(&o->unk40), 0);
+    if (o->unk40.y <= f) {
         o->unk1D = 0;
         set_1D0((char *)o);
         return;

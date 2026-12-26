@@ -25,10 +25,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Item {
     f32 x, y, z, r;
     u16 h10;
@@ -148,7 +144,6 @@ struct Obj {
     u8 b6DE;
 
 };
-
 
 #include "unk_records.h"
 

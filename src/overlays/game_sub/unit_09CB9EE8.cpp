@@ -52,7 +52,6 @@ struct Part {
 };
 
 struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
     Part parts[10];
 };
 

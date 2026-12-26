@@ -28,7 +28,7 @@ typedef float f32;
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x20];
+    char pad60[0x18];
     f32 f78;            /* 0x78 */
     char pad7C[0xC];
     s32 w88;            /* 0x88 */

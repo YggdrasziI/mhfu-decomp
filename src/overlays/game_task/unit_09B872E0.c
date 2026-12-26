@@ -18,5 +18,5 @@ void func_09B872E0_game_task(Unk09C18FD0_502C *o) {
     } else {
         o->unkC2 = 30;
     }
-    o->unkA0[0] = 0.0f;
+    o->unkA0.x = 0.0f;
 }

@@ -16,10 +16,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef union Col {
     u32 w;
     struct {
@@ -85,7 +81,7 @@ void func_09AF6878_lobby_task(s32 kind, s32 time, s32 step, Vec *pos, char *keys
     o->unk28 = step;
     o->unkC = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     *(u16 *)((char *)o + 0x60) = 0x5E;
-    vec_copy(pos, (Vec *)o->unk10);
+    vec_copy(pos, &o->unk10);
     vec_copy(pos, (Vec *)((char *)o + 0x70));
     o->unk3C = 80.0f + (f32)((u16)func_088900C4(D_08A631A0, 1) % 30);
     vec_set((Vec *)((char *)o + 0x90), 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);

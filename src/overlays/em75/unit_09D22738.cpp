@@ -10,10 +10,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
@@ -32,9 +28,9 @@ void func_09D22738_em75(Unk089BB69C *ent) {
         if (o != 0) {
             func_09C56ED8((Unk09D19760_19030_0 *)o);
             o->unkC = ent;
-            func_08865F24(ent, (Vec *)o->unk10, 0x2B);
+            func_08865F24(ent, &o->unk10, 0x2B);
             func_08865F24(ent, (Vec *)((char *)o + 0x70), 0x29);
-            o->unk10[1] = ent->unk2CC;
+            o->unk10.y = ent->unk2CC;
             g = D_09D19760;
             o->unk8 = 0;
             o->unk4 = 0;

@@ -125,7 +125,7 @@ void Unk089BD5D8::func_09B86E90_game_task(char *pos) {
     f32 ang;
 
     if (is_local(this)) {
-        s = this->unkA0[0];
+        s = this->unkA0.x;
         mtx_identity(m);
         m[0] = s;
         m[5] = s;

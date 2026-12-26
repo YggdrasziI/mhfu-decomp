@@ -77,14 +77,14 @@ void Unk089BE138::func_09CB8968_game_sub() {
             v.z = 0.0f;
             m = func_08865F68((UnkObj_A *)owner, 14);
             vec_xform(&v, m);
-            this->unk10[0] = m->r[3].x;
-            this->unk10[1] = m->r[3].y;
-            this->unk10[2] = m->r[3].z;
+            this->unk10.x = m->r[3].x;
+            this->unk10.y = m->r[3].y;
+            this->unk10.z = m->r[3].z;
             yaw = (s32)(0.5f + 65536.0f * func_09CB8B68_game_sub(v.x, v.z) / 6.2831855f);
             this->unk60 = (s32)(0.5f + 65536.0f * -func_09CB8B68_game_sub(v.y, func_09CB8B40_game_sub(v.x * v.x + v.z * v.z)) / 6.2831855f);
             this->unk62 = yaw;
             if (((Tgt *)(this->unk44)) != 0) {
-                vec_copy((Vec *)(f32 *)(f32 *)this->unk10, &((Tgt *)(this->unk44))->pos);
+                vec_copy((Vec *)(f32 *)&this->unk10, &((Tgt *)(this->unk44))->pos);
                 this->unk48 |= 0x10;
             }
         }

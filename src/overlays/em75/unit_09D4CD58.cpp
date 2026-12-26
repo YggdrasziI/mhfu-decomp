@@ -97,7 +97,7 @@ void Unk089BF43C::func_09D4CD58_em75(char *a1) {
         c4 = mat->c4.w;
         mat->c0.w = mat->c4.w = col.w;
         mat->c0.c.b3 = (u32)(255.0f * this->unkEC);
-        func_08861E9C((Vec *)(f32 *)(f32 *)this->unkA0, &this->unk120, (V3 *)(a1 + 0x20), 6, &m);
+        func_08861E9C((Vec *)(f32 *)&this->unkA0, &this->unk120, (V3 *)(a1 + 0x20), 6, &m);
         func_08862354(&m, mdl->mtx);
         func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 0x29);
         mat->c0.w = c0;
@@ -107,7 +107,7 @@ void Unk089BF43C::func_09D4CD58_em75(char *a1) {
         r = func_088DE060(D_09A4F0D0, *(u8 *)(((char *)((char *)((void *)this->unk10))) + 0x1E8));
         mdl = (Mdl *)get_a(D_09D19760, (u8)r);
         tex = (char *)get_b(D_09D19760, (u8)r);
-        vec_mul((Vec *)(f32 *)(f32 *)this->unkA0, &this->unk140, &scale);
+        vec_mul((Vec *)(f32 *)&this->unkA0, &this->unk140, &scale);
         func_08861E9C(&scale, &this->unk120, (V3 *)(a1 + 0x20), 6, &m2);
         func_08862354(&m2, mdl->mtx);
         func_08862BB8((UnkObj_A_50 *)mdl, 3, (u8)(255.0f * this->unkEC));

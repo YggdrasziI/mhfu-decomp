@@ -100,7 +100,7 @@ void Unk089BEC5C::func_09D1E840_em54() {
                 if (this->unk18 == cur_id(D_089CC438)) {
                     owner = ((char *)this->unk10);
                     func_09ACB3E0((UnkObj_A *)owner, 0x24, D_089AA1C8[*(u8 *)(owner + 0x1E8)],
-                                  func_08866284((UnkObj_A *)owner), 0, (Vec *)this->unk40, 0xE);
+                                  func_08866284((UnkObj_A *)owner), 0, &this->unk40, 0xE);
                 }
                 sub->unk3++;
             }
@@ -128,11 +128,11 @@ void Unk089BEC5C::func_09D1E840_em54() {
             break;
         case 2:
             sub->unk4 += sub->unk6;
-            this->unk40[1] += sub->unk8;
+            this->unk40.y += sub->unk8;
             break;
         }
     }
-    vec_copy((Vec *)this->unk40, &((Part *)this->unk84)->pos);
+    vec_copy(&this->unk40, &((Part *)this->unk84)->pos);
     ((Part *)this->unk84)->flags &= ~4;
 }
 

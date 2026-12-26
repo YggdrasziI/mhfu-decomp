@@ -16,14 +16,9 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
     u8 b60;
     u8 b61;
     u8 b62;
