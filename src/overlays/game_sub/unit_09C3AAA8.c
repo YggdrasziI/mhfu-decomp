@@ -3,6 +3,7 @@
  */
 #include "unk_ground.h"
 #include "unk_game.h"
+#include "unk_vec.h"
 
 /* func_09C3AAA8_game_sub: walks the grid cells of an area and collects
  * entries (structure and names are hypotheses read from the code).
@@ -19,10 +20,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Entry {
     u16 unk0;

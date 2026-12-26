@@ -5,14 +5,11 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_vec.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

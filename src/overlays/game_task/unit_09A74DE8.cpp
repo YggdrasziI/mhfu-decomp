@@ -4,14 +4,11 @@
  */
 
 #include "unk_objects.h"
+#include "unk_vec.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} V4;
 
 extern "C" {
 void func_09A85EB0_game_task(Unk089BB330 *);
@@ -45,7 +42,7 @@ void Unk089BB330::func_09A74DE8_game_task() {
     if (this->unk15CF != 0) {
         return;
     }
-    *(V4 *)&this->unk210.x = *(V4 *)&this->unk200.x;
+    *(Vec *)&this->unk210.x = *(Vec *)&this->unk200.x;
     func_09A85EB0_game_task(this);
     func_09A84238_game_task(this);
     func_09A84588_game_task(this);

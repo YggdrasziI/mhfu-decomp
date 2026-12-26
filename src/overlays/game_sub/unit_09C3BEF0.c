@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C3BEF0_game_sub.
  */
 #include "unk_ground.h"
+#include "unk_vec.h"
 
 /* func_09C3BEF0_game_sub: point inside triangle test against the three
  * edge planes (VFPU code in asm blocks). Names are hypotheses read from
@@ -12,10 +13,6 @@
 
 typedef int s32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 static inline void vec_sub(Vec *a, Vec *b, Vec *dst) {
     asm {

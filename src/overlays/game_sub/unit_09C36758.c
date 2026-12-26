@@ -1,14 +1,11 @@
 /* unit_09C36758: 0x09C36758-0x09C368CC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C36758_game_sub.
  */
+#include "unk_vec.h"
 
 #pragma optimize_for_size off
 
 typedef int s32;
-
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 static inline void vec_sub3(Vec *dst, Vec *a, Vec *b) {
     asm {

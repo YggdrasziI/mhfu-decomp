@@ -3,6 +3,7 @@
  */
 #include "unk_ground.h"
 #include "unk_game.h"
+#include "unk_vec.h"
 
 /* func_09C3E2D0_game_sub: segment against the triangles of the grid cells
  * of an area, keeps the last hit point (VFPU code in asm blocks). Names
@@ -16,10 +17,6 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Ent {
     u16 unk0;

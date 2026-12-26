@@ -1,12 +1,12 @@
 /* unit_09BB70C8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB70C8_game_task.
  */
+#include "unk_vec.h"
 
 typedef int s32;
 typedef short s16;
 typedef float f32;
 
-typedef struct { f32 x, y, z, w; } Vec;
 typedef struct {
     f32 unk_00;
     f32 unk_04;

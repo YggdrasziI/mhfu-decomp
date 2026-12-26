@@ -1,6 +1,8 @@
 /* unit_09AFED20: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFED20_lobby_task.
  */
+#include "unk_vec.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -17,10 +19,6 @@ struct C {
     virtual void v4();
 };
 typedef void (C::*PMF)();
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} Vec;
 
 extern "C" {
 void func_09AFED20_lobby_task(char *o, u8 a1, s32 a2, u8 a3, Vec *a4, Vec *a5) {

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B66D50_game_task.
  */
 #include "unk_nodes.h"
+#include "unk_vec.h"
 
 /* func_09B66D50_game_task: among the nodes of the list at +0x502C (count
  * +0x5034) with the given ids and no flag at +0x76, finds the nearest one to
@@ -14,10 +15,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Vec4 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec4;
 
 typedef struct Node {
     void *vt;
@@ -32,16 +29,16 @@ typedef struct Node {
     char pad1A[0x22];
     u8 x3C;
     char pad3D[3];
-    Vec4 pos;
+    Vec pos;
     char pad50[0x26];
     u8 x76;
     char pad77;
 } Node;
 
-static inline f32 dist2(Node *n, Vec4 *b) {
+static inline f32 dist2(Node *n, Vec *b) {
     f32 r;
     f32 *pr = &r;
-    Vec4 *a = &n->pos;
+    Vec *a = &n->pos;
 
     asm {
         lv.q C000, 0(a)
@@ -54,7 +51,7 @@ static inline f32 dist2(Node *n, Vec4 *b) {
     return r;
 }
 
-void func_09B66D50_game_task(Unk09C18FD0 *t, u8 a, u8 b, u16 c, Vec4 *v) {
+void func_09B66D50_game_task(Unk09C18FD0 *t, u8 a, u8 b, u16 c, Vec *v) {
     Node *n;
     Node *best;
     f32 min;

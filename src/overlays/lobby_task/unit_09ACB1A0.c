@@ -1,6 +1,7 @@
 /* unit_09ACB1A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ACB1A0_lobby_task.
  */
+#include "unk_vec.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -9,10 +10,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Step {
     char pad0[0xC];

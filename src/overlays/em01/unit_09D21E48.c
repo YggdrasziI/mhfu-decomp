@@ -1,15 +1,13 @@
 /* unit_09D21E48: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D21E48_em01.
  */
+#include "unk_vec.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Ent {
     char pad[0x3C];

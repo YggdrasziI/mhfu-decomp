@@ -3,6 +3,7 @@
  * Names are hypotheses read from the code.
  */
 #include "unk_village.h"
+#include "unk_vec.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -11,10 +12,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Obj {
     char *vtbl;         /* 0x00 */

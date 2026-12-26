@@ -2,15 +2,12 @@
  * Bounds (hypothesis): one function, func_09BA07B8_game_task.
  */
 #include "unk_sound.h"
+#include "unk_vec.h"
 #pragma optimize_for_size off
 typedef short s16;
 typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 extern Unk08A62D8C *D_08A62D8C;
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);

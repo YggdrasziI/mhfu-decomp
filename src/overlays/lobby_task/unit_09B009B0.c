@@ -3,6 +3,7 @@
  * Sets up a falling particle from an initial state block.
  * Names are hypotheses read from the code.
  */
+#include "unk_vec.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -11,10 +12,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct F2 {
     f32 a, b;
 } F2;
@@ -22,7 +19,6 @@ typedef struct F2 {
 typedef struct F3 {
     f32 a, b, c;
 } F3;
-
 
 typedef struct Obj {
     void *vt;

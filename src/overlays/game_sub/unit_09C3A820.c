@@ -3,6 +3,7 @@
  */
 #include "unk_ground.h"
 #include "unk_game.h"
+#include "unk_vec.h"
 
 /* func_09C3A820_game_sub (game_sub.ovl, ULES01213)
  *
@@ -18,10 +19,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct {
     Vec a;

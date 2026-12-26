@@ -8,6 +8,8 @@
  * float at +0x204. C++ for the virtual call. Names and structures are
  * hypotheses read from the code.
  */
+#include "unk_vec.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,10 +17,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 struct ObjBase {
     virtual void v08();

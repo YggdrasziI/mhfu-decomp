@@ -6,11 +6,9 @@
  * segment a-b to p, written to out; returns the distance from p to it.
  * VFPU code in asm blocks; names are hypotheses read from the code.
  */
-#pragma optimize_for_size off
+#include "unk_vec.h"
 
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
+#pragma optimize_for_size off
 
 static inline void vec_sub(Vec *dst, Vec *a, Vec *b) {
     asm {

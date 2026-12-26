@@ -6,10 +6,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
+#include "unk_vec.h"
 
 void func_09C37768_game_sub(Vec *dst, Vec *src) {
     asm {

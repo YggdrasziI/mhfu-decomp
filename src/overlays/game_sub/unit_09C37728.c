@@ -7,12 +7,9 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Three-component dot product of two vectors (VFPU vdot.t).
  */
+#include "unk_vec.h"
 
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 f32 func_09C37728_game_sub(Vec *a, Vec *b) {
     f32 r;

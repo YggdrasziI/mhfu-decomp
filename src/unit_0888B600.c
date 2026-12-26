@@ -1,11 +1,8 @@
 /* func_0888B600: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
+#include "unk_vec.h"
 
 typedef int s32;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 extern void *func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
 

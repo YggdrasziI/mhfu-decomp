@@ -6,13 +6,11 @@
 /* func_09AD6E28_game_task: segment against triangle plane intersection
  * (VFPU code in asm blocks). Names are hypotheses read from the code.
  */
+#include "unk_vec.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 extern s32 func_09AD6A40_game_task(void *arg0, Vec *tri, Vec *pt);
 

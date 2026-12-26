@@ -2,12 +2,9 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_vec.h"
 
 typedef int s32;
-
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 static inline void vec_sub(Vec *dst, Vec *a, Vec *b) {
     asm {

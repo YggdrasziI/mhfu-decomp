@@ -1,6 +1,7 @@
 /* unit_09AFB7D8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFB7D8_lobby_task.
  */
+#include "unk_vec.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -9,10 +10,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Obj {
     s32 vptr;

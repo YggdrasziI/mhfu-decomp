@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09AFA2F0_lobby_task.
  * Fade in of the effect between its steps 20 and 30.
  */
+#include "unk_vec.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -10,10 +12,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Row {
     u16 anim;

@@ -3,6 +3,8 @@
  * Owns a pointer to virtual member at 0x09B0E230 ({0, 0x14, 0} = C::v3),
  * 12 bytes, 8-aligned. Names are hypotheses read from the code.
  */
+#include "unk_vec.h"
+
 #pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
@@ -11,10 +13,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 struct C {
     virtual void v0();

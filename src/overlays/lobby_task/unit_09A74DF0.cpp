@@ -13,6 +13,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_vec.h"
 
 /* Scene state machine step (state at +0x1C): talk to an npc under its own
  * camera, then sets the next step at +0x2C (pointer to member). C++ for the
@@ -77,8 +78,6 @@ extern void func_09ADC3C8_lobby_task(Unk09B23A98 *);
 extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 }
 
-typedef struct { f32 x, y, z, w; } Vec4;
-
 #define STATE(p) (p->unk1C)
 
 static inline u8 busy(void) {
@@ -129,10 +128,10 @@ extern "C" void func_09A74DF0_lobby_task(Unk09A0FDC4 *arg0) {
             return;
         }
         func_09ABD3B8_lobby_task((UnkObj_A *)r, 0, 0x7E);
-        ((Vec4 *)&pl->unk200)->x = 12244.0f;
-        ((Vec4 *)&pl->unk200)->y = 2.0f;
-        ((Vec4 *)&pl->unk200)->z = 7922.37f;
-        *(Vec4 *)&pl->unk210 = *(Vec4 *)&pl->unk200;
+        ((Vec *)&pl->unk200)->x = 12244.0f;
+        ((Vec *)&pl->unk200)->y = 2.0f;
+        ((Vec *)&pl->unk200)->z = 7922.37f;
+        *(Vec *)&pl->unk210 = *(Vec *)&pl->unk200;
         pl->unk1F4 = *(u16 *)((char *)pl + 0x320) = 0x38E4;
         *(s32 *)((char *)pl + 0x2F4) = 0;
         D_09CFBBF0->unk8 = 0;

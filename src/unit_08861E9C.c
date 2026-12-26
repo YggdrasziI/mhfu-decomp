@@ -4,6 +4,7 @@
  */
 
 /* func_08861E9C: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
+#include "unk_vec.h"
 
 typedef unsigned short u16;
 typedef int s32;
@@ -12,10 +13,6 @@ typedef float f32;
 typedef struct {
     f32 x, y, z;
 } Vec3;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 static inline void mtx_identity(float *dst) {
     asm {

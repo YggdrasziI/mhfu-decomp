@@ -6,14 +6,11 @@
  * placed at a position (VFPU code in asm blocks). Structure and member names
  * are hypotheses read from the code.
  */
+#include "unk_vec.h"
 
 typedef int s32;
 typedef short s16;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct {
     s16 pad0;

@@ -6,12 +6,9 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_vec.h"
 
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} Vec;
 
 typedef struct {
     Vec a;      /* 0x00 */

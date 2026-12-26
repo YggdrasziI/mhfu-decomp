@@ -7,6 +7,7 @@
  * Speed setting, rolled inline clear (opt_unroll_loops off) and the asm base
  * pointers set by hand in the loop pre-header (opt_loop_invariants off). The
  * declaration order pt, pd, i sets the loop registers. */
+#include "unk_vec.h"
 
 #pragma optimize_for_size off
 #pragma opt_unroll_loops off
@@ -16,10 +17,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 static inline void clear(char *q, u32 n) {
     if (q != 0) {

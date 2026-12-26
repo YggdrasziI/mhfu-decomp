@@ -8,6 +8,7 @@
  */
 #include "unk_stage.h"
 #include "unk_objects.h"
+#include "unk_vec.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -15,20 +16,16 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec4 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec4;
-
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 extern char *func_088CC4A8(Unk09A4F060_0 *);
 extern Unk09A4F060_0_28_28 *func_088CC478(Unk09A4F060_0 *);
 
-static inline f32 dist_vfpu(Vec4 *pa, char *pb) {
+static inline f32 dist_vfpu(Vec *pa, char *pb) {
     f32 r;
     f32 *pr = &r;
-    Vec4 *a = pa;
+    Vec *a = pa;
     char *b = pb;
     asm {
         lv.q C000, 0(a)
@@ -43,7 +40,7 @@ static inline f32 dist_vfpu(Vec4 *pa, char *pb) {
 }
 
 static inline void pick(UnkObj_A *arg0, char *base, Unk09A4F060_0_28_28 *z) {
-    Vec4 v;
+    Vec v;
     f32 d;
 
     v.x = z->unk0;

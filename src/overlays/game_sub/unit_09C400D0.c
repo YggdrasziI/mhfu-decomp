@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C400D0_game_sub.
  */
 #include "unk_ground.h"
+#include "unk_vec.h"
 
 /* func_09C400D0_game_sub (game_sub.ovl, ULES01213): for each plane returned
  * by func_09C3B670_game_sub that faces down (f2C < 0) and contains the x/z
@@ -17,10 +18,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Plane {
     u8 id;

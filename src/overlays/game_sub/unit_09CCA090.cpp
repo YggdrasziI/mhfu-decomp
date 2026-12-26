@@ -12,13 +12,11 @@
  * copies the vector argument to +0x40 and the two halfwords to +0x50 and
  * +0x54. Offsets are raw, meanings are hypotheses.
  */
+#include "unk_vec.h"
+
 typedef int s32;
 typedef short s16;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 struct C {
     virtual void v0();
@@ -43,7 +41,6 @@ typedef struct Obj {
 } Obj;
 
 extern "C" {
-
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

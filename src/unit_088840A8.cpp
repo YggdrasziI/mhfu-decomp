@@ -3,6 +3,7 @@
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_game.h"
+#include "unk_vec.h"
 #pragma optimize_for_size off
 /* unit_088840A8: 0x088840A8-0x088846F4 (ULES01213)
  *
@@ -17,15 +18,11 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec4 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec4;
-
 typedef struct Entry {
     s32 type;
     char pad4[0xC];
-    Vec4 a;
-    Vec4 b;
+    Vec a;
+    Vec b;
     s32 unk30;
     char pad34[0xC];
 } Entry;
@@ -37,8 +34,8 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern f32 func_09C35790(Vec4 *, Vec4 *, Vec4 *, f32 *);
-extern s32 func_088846F4(Unk08A62D8C *, f32 *, Vec4 *, s32, s32, f32);
+extern f32 func_09C35790(Vec *, Vec *, Vec *, f32 *);
+extern s32 func_088846F4(Unk08A62D8C *, f32 *, Vec *, s32, s32, f32);
 
 static inline f32 sqrt_vfpu(f32 x) {
     f32 r;
@@ -52,17 +49,17 @@ static inline f32 sqrt_vfpu(f32 x) {
     return r;
 }
 
-static inline void vec_copy(Vec4 *src, Vec4 *dst) {
+static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
         lv.q C000, 0(src)
         sv.q C000, 0(dst)
     }
 }
 
-static inline f32 vec_dist(Vec4 *a, f32 *b) {
+static inline f32 vec_dist(Vec *a, f32 *b) {
     f32 r;
     f32 *pr = &r;
-    Vec4 *pa = a;
+    Vec *pa = a;
     f32 *pb = b;
     asm {
         lv.q C000, 0(pa)
@@ -89,11 +86,11 @@ s32 func_088840A8(Unk08A62D8C *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f
     s32 i;
     s32 count;
     s32 flags;
-    Vec4 vec;
-    Vec4 v90;
-    Vec4 v80;
-    Vec4 out70;
-    Vec4 out60;
+    Vec vec;
+    Vec v90;
+    Vec v80;
+    Vec out70;
+    Vec out60;
     f32 dx;
     f32 dz;
     f32 d;

@@ -2,15 +2,12 @@
  * Bounds (hypothesis): one function, func_09C91320_game_sub.
  */
 #include "unk_sound.h"
+#include "unk_vec.h"
 
 /* func_09C91320_game_sub (game_sub.ovl, ULES01213) */
 typedef int s32;
 typedef short s16;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} Vec;
 
 extern Unk08A62D8C *D_08A62D8C;
 extern void func_09C670A8_game_sub(Vec *, s32, s32, f32, Vec *);

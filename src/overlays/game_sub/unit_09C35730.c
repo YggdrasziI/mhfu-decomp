@@ -6,14 +6,11 @@
  * scaled in place by r / d); a itself when d is near zero (VFPU code in asm
  * blocks).
  */
+#include "unk_vec.h"
 
 #pragma optimize_for_size off
 
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

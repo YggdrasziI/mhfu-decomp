@@ -7,12 +7,9 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * 3D cross product with the VFPU: out = a x b, w cleared.
  */
+#include "unk_vec.h"
 
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 void func_09C37750_game_sub(Vec *out, Vec *a, Vec *b) {
     asm {

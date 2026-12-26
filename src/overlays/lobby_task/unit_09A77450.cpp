@@ -11,6 +11,7 @@
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_vec.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -26,8 +27,6 @@ struct C {
 typedef void (C::*PMF)();
 
 typedef struct { u16 unk0, unk2; } Rec4;
-typedef struct { f32 x, y, z, w; } Vec4;
-
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC01C *D_089CC01C;
@@ -111,10 +110,10 @@ extern "C" void func_09A77450_lobby_task(Unk09A0FDC4 *arg0) {
         }
         func_08865A9C((UnkObj_A *)npc, 0x20000);
         func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x82);
-        ((Vec4 *)&pl->unk200)->x = 10821.0f;
-        ((Vec4 *)&pl->unk200)->y = -2.0f;
-        ((Vec4 *)&pl->unk200)->z = 10151.0f;
-        *(Vec4 *)&pl->unk210 = *(Vec4 *)&pl->unk200;
+        ((Vec *)&pl->unk200)->x = 10821.0f;
+        ((Vec *)&pl->unk200)->y = -2.0f;
+        ((Vec *)&pl->unk200)->z = 10151.0f;
+        *(Vec *)&pl->unk210 = *(Vec *)&pl->unk200;
         pl->unk1F4 = *(u16 *)((char *)pl + 0x320) = 0xF289;
         *(s32 *)((char *)pl + 0x2F4) = 0;
         D_09CFBBF0->unk8 = 0;

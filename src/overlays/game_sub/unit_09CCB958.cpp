@@ -15,13 +15,11 @@
  * virtual function. C is a placeholder class.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_vec.h"
+
 typedef int s32;
 typedef short s16;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 struct C {
     virtual void v0();

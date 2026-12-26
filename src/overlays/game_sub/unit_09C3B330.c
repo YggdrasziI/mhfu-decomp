@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C3B330_game_sub.
  */
 #include "unk_ground.h"
+#include "unk_vec.h"
 
 /* func_09C3B330_game_sub (game_sub.ovl, ULES01213): swept sphere against
  * the three vertices of a triangle (VFPU code in asm blocks); writes the
@@ -14,10 +15,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Seg {
     Vec p0;

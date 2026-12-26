@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C3CF18_game_sub.
  */
 #include "unk_ground.h"
+#include "unk_vec.h"
 
 /* func_09C3CF18_game_sub (game_sub.ovl, ULES01213): computes a point at a
  * given distance from an entry's position along its direction (VFPU code
@@ -17,10 +18,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Entry {
     u8 pad00[0x40];

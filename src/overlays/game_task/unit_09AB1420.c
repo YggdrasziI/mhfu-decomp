@@ -3,22 +3,19 @@
  * Bounds (hypothesis): one function, func_09AB1420_game_task.
  */
 #include "unk_monsters.h"
+#include "unk_vec.h"
 
 /* func_09AB1420_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec4 {
-    f32 x, y, z, w;
-} Vec4;
-
 typedef struct Out {
-    Vec4 v;
+    Vec v;
     f32 f;
 } Out;
 
 typedef struct RowV {
-    Vec4 v;
+    Vec v;
     char pad[0x1C0];
 } RowV;
 

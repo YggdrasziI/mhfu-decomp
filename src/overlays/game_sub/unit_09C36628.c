@@ -5,12 +5,9 @@
 /* func_09C36628_game_sub: closest point on a segment (VFPU code in asm
  * blocks). Parameter names are hypotheses read from the code.
  */
+#include "unk_vec.h"
 
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 static inline void vec_sub(Vec *dst, Vec *a, Vec *b) {
     asm {

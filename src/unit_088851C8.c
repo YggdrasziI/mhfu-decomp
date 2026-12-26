@@ -1,13 +1,10 @@
 /* func_088851C8: heading (radians, 0..2pi) of the direction from the point at
  * +0x5623F0 to a position, relative to the angle at +0x562410. */
 #include "unk_sound.h"
+#include "unk_vec.h"
 #pragma optimize_for_size off
 
 typedef int s32;
-
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 /* The compiler's assembler has no syntax for these prefixes and constant. */
 #define VPFXS_ABS .word 0xDC000FE4

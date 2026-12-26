@@ -10,15 +10,12 @@
  * relocation. Offset 0x14 is the fourth virtual function (8-byte vtable
  * header). C is a placeholder class; v0..v3 are placeholder names.
  */
+#include "unk_vec.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 struct C {
     virtual void v0();

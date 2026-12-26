@@ -3,15 +3,12 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_ground.h"
+#include "unk_vec.h"
 
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} Vec __attribute__((aligned(16)));
 
 extern Unk09D1A060 *D_09D1A060;
 extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Vec *, Vec *, u16);

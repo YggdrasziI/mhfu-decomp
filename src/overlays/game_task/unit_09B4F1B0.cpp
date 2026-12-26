@@ -6,6 +6,7 @@
  * settles (names are hypotheses). Built for speed (constants as lui/ori).
  */
 #include "unk_objects.h"
+#include "unk_vec.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -14,12 +15,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec4 {
-    f32 x, y, z, w;
-} Vec4;
-
 extern "C" {
-extern Vec4 D_09BF5520_game_task[];
+extern Vec D_09BF5520_game_task[];
 extern f32 D_09BF54D0_game_task[];
 
 extern void func_08865E40(UnkObj_A *);
@@ -42,7 +39,7 @@ static inline f32 vfabs(f32 x) {
     return r;
 }
 
-static inline void vec_copy(Vec4 *dst, Vec4 *src) {
+static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
         lv.q C000, 0(src)
         sv.q C000, 0(dst)
@@ -68,7 +65,7 @@ void func_09B4F1B0_game_task(Unk09AC46B0 *o) {
         if (t <= 0) {
             (o->unk1D5)++;
             o->unk414 = (o->unk322 & 3) * 4 + 15;
-            vec_copy((Vec4 *)&o->unk250, &D_09BF5520_game_task[o->unk1D6]);
+            vec_copy((Vec *)&o->unk250, &D_09BF5520_game_task[o->unk1D6]);
         }
         break;
     case 2:

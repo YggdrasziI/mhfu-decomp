@@ -3,13 +3,11 @@
  */
 
 /* func_09C346C8_game_sub (game_sub.ovl, ULES01213) */
+#include "unk_vec.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
-
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 static inline void dist3(Vec *a, Vec *b, float *pr) {
     asm {

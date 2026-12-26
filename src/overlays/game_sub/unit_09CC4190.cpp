@@ -13,6 +13,7 @@
  * placeholder class; v0..v4 are placeholder names never referenced as
  * symbols.
  */
+#include "unk_vec.h"
 
 typedef int s32;
 typedef short s16;
@@ -27,10 +28,6 @@ struct C {
     virtual void v4();
 };
 typedef void (C::*PMF)();
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

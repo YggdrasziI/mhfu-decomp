@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C3A550_game_sub.
  */
 #include "unk_ground.h"
+#include "unk_vec.h"
 
 /* func_09C3A550_game_sub (game_sub.ovl, ULES01213): clips the segment
  * from `org` to `pt` to the grid bounds [8, size - 8] on x and z
@@ -15,10 +16,6 @@
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Grid {
     s32 nx;

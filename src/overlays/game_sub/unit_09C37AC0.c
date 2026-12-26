@@ -6,13 +6,10 @@
  * and the radius of a shape description (VFPU code in asm blocks). Structure
  * and member names are hypotheses read from the code.
  */
+#include "unk_vec.h"
 
 typedef int s32;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct {
     s32 pad0[3];

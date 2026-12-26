@@ -3,15 +3,12 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_game.h"
+#include "unk_vec.h"
 
 /* func_08852834: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
 typedef int s32;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 extern void func_08852740(Unk089CC438 *, Vec *, Vec *);
 

@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09AF8E80_lobby_task.
  * Walks forward inside the radius of the parameter block, else picks a new behaviour.
  */
+#include "unk_vec.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -10,10 +12,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Obj {
     char pad0[0x34];

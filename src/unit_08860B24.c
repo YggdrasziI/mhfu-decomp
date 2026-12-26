@@ -3,16 +3,13 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_pad.h"
+#include "unk_vec.h"
 
 /* func_08860B24 */
 
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    float x, y, z, w;
-} Vec4;
 
 typedef struct {
     float x, y, z;
@@ -24,13 +21,13 @@ typedef struct {
     char pad1[0x30 - 0x1C];
 } Entry;
 
-extern Vec4 D_089A5C14[];
+extern Vec D_089A5C14[];
 extern void func_08860848(Unk08A62C58 *, Vec3 *, s16, u16);
 
 void func_08860B24(Unk08A62C58 *arg0, char *arg1) {
     s32 i;
     Entry *e;
-    Vec4 *src;
+    Vec *src;
     s32 off;
     char *q;
     Vec3 *dst;
@@ -58,9 +55,9 @@ void func_08860B24(Unk08A62C58 *arg0, char *arg1) {
         if (q == 0 || i == 2) {
             func_08860848(arg0, dst, i, 1);
         } else {
-            dst->x = ((Vec4 *)(q + off))->x;
-            dst->y = ((Vec4 *)(q + off))->y;
-            dst->z = ((Vec4 *)(q + off))->z;
+            dst->x = ((Vec *)(q + off))->x;
+            dst->y = ((Vec *)(q + off))->y;
+            dst->z = ((Vec *)(q + off))->z;
         }
     }
 }

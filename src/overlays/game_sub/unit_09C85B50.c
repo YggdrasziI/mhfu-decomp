@@ -1,14 +1,11 @@
 /* unit_09C85B50: 0x09C85B50-0x09C85BAC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C85B50_game_sub.
  */
+#include "unk_vec.h"
 
 typedef int s32;
 typedef signed char s8;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

@@ -8,16 +8,13 @@
  * C++ for the reference parameters of vec_cross2 (operand addresses
  * computed left operand first at the last cross product).
  */
+#include "unk_vec.h"
 
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Capsule {
     Vec p0;

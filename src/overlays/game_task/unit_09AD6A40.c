@@ -10,15 +10,13 @@
  * three pairwise angles (func_08897BF4 of the clamped dot products) into
  * 16-bit angles and returns 1 when their sum reaches 0xF000.
  */
+#include "unk_vec.h"
+
 #pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 typedef int s32;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 extern f32 func_08897BF4(f32);
 
