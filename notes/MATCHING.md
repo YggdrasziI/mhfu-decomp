@@ -7473,6 +7473,27 @@ and a table stored at 0x0 when the result is not 0: `new (mem) T`, with the cons
 - In C++, handing a derived pointer to a function that takes the base class can add a register copy. Where the original has none, the
   variable has the type of the parameter: 27 functions told so when the derived class was given to too many of them.
 
+### The tasks: a class with one object, an inline constructor and its constant (2026-12-26)
+
+`include/unk_task.h`: the base class of the 14 tasks (table D_089BAB98) and their classes. What the
+constructors showed, all of it the same code as the raw forms it replaced:
+
+- `(this + 0x1C) - 0x1C` stored to a global, unfolded (func_088A6FEC, func_088B97BC, func_088CC568,
+  func_08895644): the constructor of a second base class, empty, that keeps the address of the only
+  object. It is written with integers, `instance = (T *)((int)this + ((int)(T *)1 - (int)(Base *)(T *)1))`;
+  its destructor clears the global. The object has no field for it. No integer cast in the unit.
+- `func_08859B44`, then `func_08897290(size, mem)` and a call of the constructor when the result is not
+  null: `new (mem) Class`, with a member `operator new(unsigned int, void *)`. sizeof gives the
+  14 sizes; the constructor of kind 12 is inline.
+- An inline constructor that takes `&Base::vfunc_10` writes its constant in EVERY object that sees
+  it, used or not. The original has it once by task in BOOT.BIN and never in the overlays: it is in a
+  header apart, `unk_task_new.h`, for the units that create a task. Two units that share such a constant are one source file (func_0885A994 and
+  func_0885AAEC); two functions of a unit whose constants are far apart are two (func_0884D158 and func_0884D25C).
+- Two identical constants of an object follow the order of the inline functions that hold them, not of their uses.
+- A register argument that no code sets before a call (func_088901E0): the function is declared with `...`,
+  no parameter of the caller is needed.
+- The inline destructor of the second base class is written after the constructor, for the unwinding: `[compiler.extern_functions]`.
+
 ### Integer or pointer: the object does not tell (2026-12-25)
 
 An argument declared `s32` and one declared `void *` give the same code, so a wrong declaration builds. Decide from the use: a
