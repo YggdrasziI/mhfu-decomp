@@ -6,6 +6,7 @@
  */
 #include "unk_main.h"
 #include "unk_lists.h"
+#include "unk_objects.h"
 
 /* func_09C5D138_game_sub, overlay game_sub.ovl (ULES01213)
  * Initialises the D_09CE6DF0_game_sub[mode] 0x60-byte entries at +0x60
@@ -65,17 +66,16 @@ extern s16 D_09CE6DF0_game_sub[];
 u16 func_088900C4(Unk08A631A0 *, s32);
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
-void func_09C5F120_game_sub(Unk09D19760_19030_0 *o, Vec *pos, Vec *v, s32 k);
 
 void Unk089BDC10::func_09C5D138_game_sub() {
-    char *owner;
+    UnkObj_A *owner;
     Ent *e;
     s16 n;
     s16 i;
     f32 f;
     Vec v;
 
-    owner = ((char *)this->unkC);
+    owner = this->unkC;
     this->unk29 = 0;
     this->unk2A = 0;
     this->unk38 = 0;
@@ -86,13 +86,13 @@ void Unk089BDC10::func_09C5D138_game_sub() {
         v.x = 0.0f;
         v.y = -25.0f;
         v.z = 100.0f;
-        func_09C5F120_game_sub(this, &this->unk10, &v, 0x22);
+        this->func_09C5F120_game_sub(&this->unk10, &v, 0x22);
         break;
     case 9:
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 80.0f;
-        func_09C5F120_game_sub(this, &this->unk10, &v, 0x22);
+        this->func_09C5F120_game_sub(&this->unk10, &v, 0x22);
         break;
     }
     i = 0;
@@ -109,7 +109,7 @@ void Unk089BDC10::func_09C5D138_game_sub() {
         case 11:
         case 12:
         case 13:
-            f = (f32)(u32)*(u16 *)(owner + 0x274) / 100.0f;
+            f = (f32)(u32)owner->unk274 / 100.0f;
             if (i == 0) {
                 e->h40 = 0;
                 e->h44 = func_088900C4(D_08A631A0, 1);
@@ -157,11 +157,11 @@ void Unk089BDC10::func_09C5D138_game_sub() {
             switch (i) {
             case 0:
                 e->h44 = 0;
-                e->h46 = *(s32 *)(owner + 0x1F4);
+                e->h46 = owner->unk1F4;
                 break;
             case 1:
                 e->h44 = 0;
-                e->h46 = *(s32 *)(owner + 0x1F4);
+                e->h46 = owner->unk1F4;
                 e->f4C *= 0.75f;
                 break;
             case 2:
@@ -173,7 +173,7 @@ void Unk089BDC10::func_09C5D138_game_sub() {
                 break;
             case 5:
                 e->h42 = -4;
-                e->h46 = *(s32 *)(owner + 0x1F4) + 0x8000;
+                e->h46 = owner->unk1F4 + 0x8000;
                 e->f4C *= 0.5f;
                 break;
             }

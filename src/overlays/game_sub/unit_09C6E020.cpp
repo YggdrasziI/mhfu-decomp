@@ -4,9 +4,9 @@
  * record of func_09C343B0_game_sub; other kinds use a scaled identity times
  * the matrix at D_089CBBE4 + 0xCC0. Names are hypotheses. */
 #include "unk_camera.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
-#include "unk_mtx.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -15,10 +15,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct B4 {
     u8 b0, b1, b2, b3;
@@ -30,28 +26,7 @@ typedef union Col {
     B4 c;
 } Col;
 
-typedef struct Sub {
-    Mtx mtx;
-    char pad40[0x10];
-    u16 id;
-} Sub;
-
-typedef struct Obj {
-    char pad0[0x29];
-    u8 b29;
-    char pad2A[2];
-    char *mdl;
-    char *unk30;
-    char pad34[0x2C];
-    Sub sub;
-    char padC0[0x140];
-    u16 h200;
-} Obj;
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    V3 pos;
-} Obj2;
+extern "C" {
 
 extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -115,27 +90,27 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     }
 }
 
-void func_09C6E020_game_sub(Obj *o, Obj2 *arg1) {
+void Unk089BDD50::func_09C6E020_game_sub(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     Col col;
     f32 f;
     Col tmp;
-    Sub *mt;
+    Unk089BDD50_60_2 *mt;
     u16 md;
     char *rec;
     s32 mode;
     Unk089CC438 *g;
 
     g = D_089CC438;
-    if (o->h200 != g->unk6AF0E) {
+    if (this->unk200 != g->unk6AF0E) {
         return;
     }
-    mt = &o->sub;
-    switch (o->b29) {
+    mt = &this->unk60_2[0];
+    switch (this->unk29) {
     case 0:
-        v3_set(&mt->mtx.m[12], arg1->pos.x, arg1->pos.y, arg1->pos.z);
-        mtx_copy(&m, &mt->mtx);
-        rec = func_09C343B0_game_sub(D_09D19760_game_sub, mt->id);
+        v3_set(&mt->unk0.m[12], arg1->unk10.x, arg1->unk10.y, arg1->unk10.z);
+        mtx_copy(&m, &mt->unk0);
+        rec = func_09C343B0_game_sub(D_09D19760_game_sub, mt->unk50);
         switch ((u8)rec[2]) {
         case 0:
             f = 0.0625f;
@@ -164,17 +139,19 @@ void func_09C6E020_game_sub(Obj *o, Obj2 *arg1) {
         col.c.b0 = 0xEE;
         col.c.b1 = 0xDC;
         col.c.b2 = 0xA8;
-        v3_set(&m.m[12], arg1->pos.x, arg1->pos.y, arg1->pos.z);
+        v3_set(&m.m[12], arg1->unk10.x, arg1->unk10.y, arg1->unk10.z);
         break;
     }
-    func_08862354(&m, o->mdl + 0x10);
+    func_08862354(&m, ((char *)this->unk2C) + 0x10);
     md = mode;
-    func_08862800((UnkObj_A_50 *)o->mdl, md, col.c.b0, col.c.b1, col.c.b2);
-    func_088629DC((UnkObj_A_50 *)o->mdl, md, 0x80, 0x80, 0x80);
-    func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->unk30, (u8)mode);
-    func_08862800((UnkObj_A_50 *)o->mdl, md, 0xFF, 0xFF, 0xFF);
+    func_08862800((UnkObj_A_50 *)this->unk2C, md, col.c.b0, col.c.b1, col.c.b2);
+    func_088629DC((UnkObj_A_50 *)this->unk2C, md, 0x80, 0x80, 0x80);
+    func_0886171C((UnkObj_A_50 *)this->unk2C, 0, (UnkObj_A_70 *)this->unk30, (u8)mode);
+    func_08862800((UnkObj_A_50 *)this->unk2C, md, 0xFF, 0xFF, 0xFF);
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4B000000;
     D_089CC000 += 1;
+}
+
 }

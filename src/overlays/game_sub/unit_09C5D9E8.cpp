@@ -125,8 +125,6 @@ extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern f32 func_09C3FB70_game_sub(Unk09D1A060 *arg0, Vec *pos, Vec *ref);
 extern void func_09C5B9C8_game_sub(Vec *, s32, s32, f32);
 extern void func_09C6F4B8_game_sub(Vec *, s32, f32);
-void func_09C5F120_game_sub(Unk089BDC10 *, Vec *, Vec *, s32);
-void func_09C5F1A8_game_sub(Unk089BDC10 *, Unk089BDC10_60 *);
 
 void Unk089BDC10::func_09C5D9E8_game_sub() {
     Vec v;
@@ -173,7 +171,7 @@ void Unk089BDC10::func_09C5D9E8_game_sub() {
             func_08885494(D_08A62D8C, 7, func_08866284(own), 0, 0);
             return;
         }
-        func_09C5F1A8_game_sub(this, e);
+        this->func_09C5F1A8_game_sub(e);
         break;
     case 2:
         len = 0x16;
@@ -190,7 +188,7 @@ void Unk089BDC10::func_09C5D9E8_game_sub() {
         v.x = 0.0f;
         v.y = -25.0f;
         v.z = 100.0f;
-        func_09C5F120_game_sub(this, &this->unk10, &v, 0x22);
+        this->func_09C5F120_game_sub(&this->unk10, &v, 0x22);
         break;
     case 7:
         if (this->unk38 == 10) {
@@ -210,7 +208,7 @@ void Unk089BDC10::func_09C5D9E8_game_sub() {
         v.x = 0.0f;
         v.y = 14.0f;
         v.z = 24.0f;
-        func_09C5F120_game_sub(this, &this->unk10, &v, 0x17);
+        this->func_09C5F120_game_sub(&this->unk10, &v, 0x17);
         break;
     }
     case 9:
@@ -235,7 +233,7 @@ void Unk089BDC10::func_09C5D9E8_game_sub() {
             finish(this);
             return;
         }
-        func_09C5F1A8_game_sub(this, e);
+        this->func_09C5F1A8_game_sub(e);
         break;
     case 11:
         if (is_clear(this) == 0) {
@@ -246,7 +244,7 @@ void Unk089BDC10::func_09C5D9E8_game_sub() {
             finish(this);
             return;
         }
-        func_09C5F1A8_game_sub(this, e);
+        this->func_09C5F1A8_game_sub(e);
         break;
     case 12:
         if (is_clear(this) == 0) {
@@ -257,7 +255,7 @@ void Unk089BDC10::func_09C5D9E8_game_sub() {
             finish(this);
             return;
         }
-        func_09C5F1A8_game_sub(this, e);
+        this->func_09C5F1A8_game_sub(e);
         break;
     case 13:
         if (is_clear(this) == 0) {
@@ -268,7 +266,7 @@ void Unk089BDC10::func_09C5D9E8_game_sub() {
             finish(this);
             return;
         }
-        func_09C5F1A8_game_sub(this, e);
+        this->func_09C5F1A8_game_sub(e);
         break;
     }
 
@@ -297,7 +295,7 @@ void Unk089BDC10::func_09C5D9E8_game_sub() {
                     e->unk46 = func_088900C4(D_08A631A0, 1);
                     e->unk48 = func_088900C4(D_08A631A0, 1);
                 }
-                func_09C5F120_game_sub(this, &e->unk10, &v, 3);
+                this->func_09C5F120_game_sub(&e->unk10, &v, 3);
             } else {
                 if (mode) {
                     e->unk50 = 2;
@@ -465,7 +463,7 @@ void Unk089BDC10::func_09C5D9E8_game_sub() {
                     e->unk46 = func_088900C4(D_08A631A0, 1);
                     e->unk48 = func_088900C4(D_08A631A0, 1);
                 }
-                func_09C5F120_game_sub(this, &e->unk10, &v, 3);
+                this->func_09C5F120_game_sub(&e->unk10, &v, 3);
             } else {
                 if (mode) {
                     e->unk50 = 2;
@@ -493,7 +491,7 @@ void Unk089BDC10::func_09C5D9E8_game_sub() {
                     e->unk46 = func_088900C4(D_08A631A0, 1);
                     e->unk48 = func_088900C4(D_08A631A0, 1);
                 }
-                func_09C5F120_game_sub(this, &e->unk10, &v, 3);
+                this->func_09C5F120_game_sub(&e->unk10, &v, 3);
             } else {
                 e->unk50 = mode + 1;
             }
@@ -515,7 +513,7 @@ void Unk089BDC10::func_09C5D9E8_game_sub() {
                     e->unk46 = func_088900C4(D_08A631A0, 1);
                     e->unk48 = func_088900C4(D_08A631A0, 1);
                 }
-                func_09C5F120_game_sub(this, &e->unk10, &v, 3);
+                this->func_09C5F120_game_sub(&e->unk10, &v, 3);
             } else {
                 e->unk50 = mode + 1;
             }

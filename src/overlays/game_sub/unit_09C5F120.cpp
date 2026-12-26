@@ -2,9 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09C5F120_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
-#include "unk_mtx.h"
+#pragma exceptions off
 
 /* func_09C5F120_game_sub: transforms a local offset by the rotation of a
  * node matrix of the owner (VFPU code in an asm block) and adds the node
@@ -13,6 +13,8 @@
 
 typedef int s32;
 typedef float f32;
+
+extern "C" {
 
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 
@@ -28,13 +30,15 @@ static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     }
 }
 
-void func_09C5F120_game_sub(Unk09D19760_19030_0 *o, Vec *out, Vec *ofs, s32 node) {
+void Unk089BDC10::func_09C5F120_game_sub(Vec *out, Vec *ofs, s32 node) {
     Vec v;
     Mtx *m;
 
-    m = func_08865F68((UnkObj_A *)((void *)o->unkC), node);
+    m = func_08865F68((UnkObj_A *)((void *)this->unkC), node);
     vec_xform(ofs, m, &v);
     out->x = m->r[3].x + v.x;
     out->y = m->r[3].y + v.y;
     out->z = m->r[3].z + v.z;
+}
+
 }

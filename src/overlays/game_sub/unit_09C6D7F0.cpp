@@ -4,7 +4,7 @@
  * Owns the pointer-to-member constant D_09CE9F60_game_sub {0, 0x24, 0} in
  * its .data.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_monsters.h"
 
 /* func_09C6D7F0_game_sub (game_sub.ovl, ULES01213)
@@ -39,19 +39,19 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C6D7F0_game_sub(Unk09D19760_19030_0 *o) {
-    o->unk38++;
-    o->unk48 |= 0x10;
-    if (o->unk38 >= 0x1519 || *(u8 *)((char *)o + 0x1F7) != 0) {
-        o->unk48 &= ~0x10;
+void Unk089BDD50::func_09C6D7F0_game_sub() {
+    this->unk38++;
+    this->unk48 |= 0x10;
+    if (this->unk38 >= 0x1519 || *(u8 *)((char *)this + 0x1F7) != 0) {
+        this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
-        func_09AB3AC8(D_09C121B0, (char *)((char *)o + 0x1E0));
+        func_09AB3AC8(D_09C121B0, (char *)((char *)this + 0x1E0));
     } else {
-        o->unk29 = 0;
-        vec_copy(&o->unk10, &o->unk44->unk10);
+        this->unk29 = 0;
+        vec_copy(&this->unk10, &this->unk44->unk10);
     }
 }
 

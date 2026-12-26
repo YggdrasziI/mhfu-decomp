@@ -2,9 +2,8 @@
  * Bounds (hypothesis): one function, func_09C85D80_game_sub.
  */
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
-#include "unk_mtx.h"
 
 /* func_09C85D80_game_sub (game_sub.ovl, ULES01213)
  *
@@ -40,52 +39,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct C {
-    void func_09C867C0_game_sub();
-    void func_09C87638_game_sub();
-    void func_09C886F8_game_sub();
-};
-typedef void (C::*PMF)();
-
-typedef struct Ent {
-    f32 f0;             /* 0x00 */
-    f32 f4;             /* 0x04 */
-    f32 f8;             /* 0x08 */
-    char padC[4];
-    f32 f10;            /* 0x10 */
-    char pad14[0xC];
-    Vec v20;            /* 0x20 */
-    Unk09D19760_19BC0 *obj;          /* 0x30 */
-    s16 h34;            /* 0x34 */
-    s16 h36;            /* 0x36 */
-    s16 h38;            /* 0x38 */
-    s16 h3A;            /* 0x3A */
-    s16 h3C;            /* 0x3C */
-    char pad3E[2];
-} Ent;
-
-typedef struct Obj {
-    char pad0[0xC];
-    UnkObj_A *owner;       /* 0x0C */
-    Vec pos;            /* 0x10 */
-    char pad20[4];
-    u8 kind;            /* 0x24 */
-    char pad25[6];
-    u8 b2B;             /* 0x2B */
-    char pad2C[0xC];
-    s16 h38;            /* 0x38 */
-    s16 h3A;            /* 0x3A */
-    char pad3C[0x10];
-    PMF pm;             /* 0x4C */
-    char pad58[0xC];
-    f32 f64;            /* 0x64 */
-    char pad68[8];
-    Mtx m70;            /* 0x70 */
-    PMF pmB0;           /* 0xB0 */
-    PMF pmBC;           /* 0xBC */
-    char padC8[8];
-    Ent ent[6];         /* 0xD0 */
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
@@ -98,8 +52,7 @@ extern f32 D_09CEE1B0_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
-extern void func_09C867C0_game_sub(Obj *);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDE40 *v);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -238,42 +191,42 @@ static inline void rot_y(Mtx *m, f32 ang) {
     }
 }
 
-static inline void set_pm0(Obj *o) {
-    PMF pm = &C::func_09C867C0_game_sub;
+static inline void set_pm0(Unk089BDE40 *o) {
+    PMF pm = (PMF)&Unk089BDE40::func_09C867C0_game_sub;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
-static inline void set_pm1(Obj *o) {
-    PMF pm = &C::func_09C87638_game_sub;
+static inline void set_pm1(Unk089BDE40 *o) {
+    void (Unk089BDE40::*pm)(Unk09D19760_19BC0 *) = &Unk089BDE40::func_09C87638_game_sub;
     if (pm) {
-        o->pmB0 = pm;
+        o->unkB0 = pm;
     }
 }
 
-static inline void set_pm2(Obj *o) {
-    PMF pm = &C::func_09C886F8_game_sub;
+static inline void set_pm2(Unk089BDE40 *o) {
+    void (Unk089BDE40::*pm)() = &Unk089BDE40::func_09C886F8_game_sub;
     if (pm) {
-        o->pmBC = pm;
+        o->unkBC = pm;
     }
 }
 
-void func_09C85D80_game_sub(Obj *o) {
+void Unk089BDE40::func_09C85D80_game_sub() {
     Vec tmp;
     Mtx m;
     Mtx rot;
     Mtx *mp;
     s16 i;
     u16 h;
-    Ent *e;
+    Unk089BDE40_D0 *e;
     s16 n;
     s16 k;
     u8 kind;
 
-    kind = o->kind;
+    kind = this->unk24;
     n = D_09CEEE10_game_sub[kind];
-    e = o->ent;
+    e = this->unkD0;
     switch (kind) {
     case 0:
     case 1:
@@ -282,149 +235,149 @@ void func_09C85D80_game_sub(Obj *o) {
         tmp.x = -10.0f;
         tmp.y = -15.0f;
         tmp.z = 87.0f;
-        { UnkObj_A *ow = o->owner; mp = func_08865F68(ow, o->h3A); }
-        o->pos.x = mp->r[3].x;
-        o->pos.y = mp->r[3].y;
-        o->pos.z = mp->r[3].z;
+        { UnkObj_A *ow = this->unkC; mp = func_08865F68(ow, this->unk3A); }
+        this->unk10.x = mp->r[3].x;
+        this->unk10.y = mp->r[3].y;
+        this->unk10.z = mp->r[3].z;
         mtx_copy(&m, mp);
         make_rot_y(&rot, 3.1415927f);
         mtx_mul3(&m, &rot, &m);
         vec_xform(&m, &tmp, &tmp);
-        o->pos.x = o->pos.x + tmp.x;
-        o->pos.y = o->pos.y + tmp.y;
-        o->pos.z = o->pos.z + tmp.z;
-        mtx_copy(&o->m70, &m);
+        this->unk10.x = this->unk10.x + tmp.x;
+        this->unk10.y = this->unk10.y + tmp.y;
+        this->unk10.z = this->unk10.z + tmp.z;
+        mtx_copy(&this->unk70, &m);
         break;
     case 10:
     case 11:
-        mtx_identity(&o->m70);
-        rot_x(&o->m70, 6.2831855f * (360.0f * (f32)o->h38 / 65536.0f / 360.0f));
-        rot_y(&o->m70, 6.2831855f * (360.0f * (f32)o->h3A / 65536.0f / 360.0f));
+        mtx_identity(&this->unk70);
+        rot_x(&this->unk70, 6.2831855f * (360.0f * (f32)this->unk38 / 65536.0f / 360.0f));
+        rot_y(&this->unk70, 6.2831855f * (360.0f * (f32)this->unk3A / 65536.0f / 360.0f));
         break;
     }
-    o->h38 = 0;
+    this->unk38 = 0;
     for (i = 0; i < n; i++, e++) {
-        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x12, 0);
-        if (e->obj != 0) {
-            e->obj->unk20 = i;
-            func_09C56DF8_game_sub(e->obj, o);
+        e->unk30 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x12, 0);
+        if (e->unk30 != 0) {
+            e->unk30->unk20 = i;
+            func_09C56DF8_game_sub(e->unk30, this);
         }
-        switch (o->kind) {
+        switch (this->unk24) {
         case 0:
         case 10:
-            e->h34 = i;
-            e->h36 = 0;
+            e->unk34 = i;
+            e->unk36 = 0;
             break;
         case 1:
         case 11:
             k = i / 2;
-            e->h34 = i & 1;
-            if (e->h34 == 0) {
-                e->h3A = func_088900C4(D_08A631A0, 1);
-                h = e->h3A;
+            e->unk34 = i & 1;
+            if (e->unk34 == 0) {
+                *(s16 *)&e->unk3A = func_088900C4(D_08A631A0, 1);
+                h = *(s16 *)&e->unk3A;
                 {
                 f32 *t = &D_09CEE1B0_game_sub[k];
-                e->f0 = o->f64 * *t;
-                e->f4 = o->f64 * *t;
-                e->f8 = o->f64 * *t;
+                e->unk0.x = this->unk64 * *t;
+                e->unk0.y = this->unk64 * *t;
+                e->unk0.z = this->unk64 * *t;
                 }
             } else {
-                e->h3A = h;
+                *(s16 *)&e->unk3A = h;
             }
-            e->h36 = -4;
-            e->f10 = 1.0f;
+            e->unk36 = -4;
+            e->unk10.x = 1.0f;
             if (i == 2) {
-                e->h38 = 1;
+                e->unk38 = 1;
             } else if (i == 4) {
-                e->h38 = 3;
+                e->unk38 = 3;
             } else {
-                e->h38 = -1;
+                e->unk38 = -1;
             }
             break;
         case 2:
-            e->h34 = (s32)((30.0f * (f32)func_088900C4(D_08A631A0, 1) / 65535.0f - 15.0f) / 20.0f);
-            e->h3A = func_088900C4(D_08A631A0, 1);
-            e->h36 = -4 - i * 3;
+            e->unk34 = (s32)((30.0f * (f32)func_088900C4(D_08A631A0, 1) / 65535.0f - 15.0f) / 20.0f);
+            *(s16 *)&e->unk3A = func_088900C4(D_08A631A0, 1);
+            e->unk36 = -4 - i * 3;
             break;
         case 12:
-            e->h34 = (s32)((30.0f * (f32)func_088900C4(D_08A631A0, 1) / 65535.0f - 15.0f) / 20.0f);
-            e->h3A = func_088900C4(D_08A631A0, 1);
-            e->h36 = -(o->b2B + i * 3);
+            e->unk34 = (s32)((30.0f * (f32)func_088900C4(D_08A631A0, 1) / 65535.0f - 15.0f) / 20.0f);
+            *(s16 *)&e->unk3A = func_088900C4(D_08A631A0, 1);
+            e->unk36 = -(this->unk2B + i * 3);
             break;
         case 3:
         case 4:
             break;
         case 5:
-            e->h34 = i;
+            e->unk34 = i;
             switch (i) {
             case 2:
-                e->h36 = 0;
-                e->h3A = func_088900C4(D_08A631A0, 1);
+                e->unk36 = 0;
+                *(s16 *)&e->unk3A = func_088900C4(D_08A631A0, 1);
                 break;
             case 4:
-                e->h36 = -1;
-                e->h3A = func_088900C4(D_08A631A0, 1);
+                e->unk36 = -1;
+                *(s16 *)&e->unk3A = func_088900C4(D_08A631A0, 1);
                 break;
             default:
-                e->h36 = 0;
-                e->h3A = 0;
+                e->unk36 = 0;
+                *(s16 *)&e->unk3A = 0;
                 break;
             }
             break;
         case 6:
-            e->h34 = i;
-            e->h3A = func_088900C4(D_08A631A0, 1);
-            e->h36 = -5 - i * 2;
+            e->unk34 = i;
+            *(s16 *)&e->unk3A = func_088900C4(D_08A631A0, 1);
+            e->unk36 = -5 - i * 2;
             break;
         case 7:
             if (i == 0) {
-                e->h34 = 0;
-                e->h3A = 0;
-                e->h36 = 0;
-                vec_copy(&o->pos, &e->v20);
+                e->unk34 = 0;
+                *(s16 *)&e->unk3A = 0;
+                e->unk36 = 0;
+                vec_copy(&this->unk10, &e->unk20);
             } else {
-                e->h34 = i;
-                e->h3A = func_088900C4(D_08A631A0, 1);
-                e->h3C = ((u16)func_088900C4(D_08A631A0, 1) & 0x1FF) - 0x100;
-                e->h36 = -6 - (i - 1) * 5;
-                e->v20.x = o->pos.x + 0.0100000007f * (f32)(((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
-                e->v20.y = o->pos.y + 0.00500000035f * (f32)(((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
-                e->v20.z = o->pos.z + 0.0100000007f * (f32)(((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+                e->unk34 = i;
+                *(s16 *)&e->unk3A = func_088900C4(D_08A631A0, 1);
+                *(s16 *)&e->unk3C = ((u16)func_088900C4(D_08A631A0, 1) & 0x1FF) - 0x100;
+                e->unk36 = -6 - (i - 1) * 5;
+                e->unk20.x = this->unk10.x + 0.0100000007f * (f32)(((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+                e->unk20.y = this->unk10.y + 0.00500000035f * (f32)(((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+                e->unk20.z = this->unk10.z + 0.0100000007f * (f32)(((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
             }
             break;
         case 8:
-            e->h36 = D_09CEE0F0_game_sub[i];
-            vec_copy(&o->pos, &e->v20);
+            e->unk36 = D_09CEE0F0_game_sub[i];
+            vec_copy(&this->unk10, &e->unk20);
             switch (i) {
             case 0:
             case 1:
-                e->h34 = i;
-                e->h3A = 0;
+                e->unk34 = i;
+                *(s16 *)&e->unk3A = 0;
                 break;
             case 2:
             case 3:
             case 4:
             default:
-                e->h34 = 2;
-                e->h3A = func_088900C4(D_08A631A0, 1);
+                e->unk34 = 2;
+                *(s16 *)&e->unk3A = func_088900C4(D_08A631A0, 1);
                 break;
             }
             break;
         case 9:
-            e->h34 = i + 1;
-            e->h3A = func_088900C4(D_08A631A0, 1);
-            e->h3C = ((u16)func_088900C4(D_08A631A0, 1) & 0x1FF) - 0x100;
-            e->h36 = -6 - (i - 1) * 5;
-            e->v20.x = o->pos.x + 0.0100000007f * (f32)(((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
-            e->v20.y = o->pos.y + 0.00500000035f * (f32)(((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
-            e->v20.z = o->pos.z + 0.0100000007f * (f32)(((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+            e->unk34 = i + 1;
+            *(s16 *)&e->unk3A = func_088900C4(D_08A631A0, 1);
+            *(s16 *)&e->unk3C = ((u16)func_088900C4(D_08A631A0, 1) & 0x1FF) - 0x100;
+            e->unk36 = -6 - (i - 1) * 5;
+            e->unk20.x = this->unk10.x + 0.0100000007f * (f32)(((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+            e->unk20.y = this->unk10.y + 0.00500000035f * (f32)(((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+            e->unk20.z = this->unk10.z + 0.0100000007f * (f32)(((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
             break;
         }
     }
-    func_09C867C0_game_sub(o);
-    set_pm0(o);
-    set_pm1(o);
-    set_pm2(o);
+    this->func_09C867C0_game_sub();
+    set_pm0(this);
+    set_pm1(this);
+    set_pm2(this);
 }
 
 }

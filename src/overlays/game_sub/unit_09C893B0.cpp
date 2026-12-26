@@ -3,12 +3,11 @@
  * Bounds (hypothesis): one function, func_09C893B0_game_sub.
  * VFPU helpers as in unit_09C572D0.c / unit_09C59438.c.
  */
-
+#include "unk_lists.h"
+#pragma exceptions off
 
 #include "unk_model.h"
 #pragma optimize_for_size off
-typedef struct Mtx { float m[16]; } __attribute__((aligned(16))) Mtx;
-
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -16,6 +15,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+extern "C" {
 
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(float *, char *);
@@ -129,14 +129,7 @@ typedef struct Rec {
     u16 az;
 } Rec;
 
-typedef struct Obj2 {
-    char pad0[0x10];
-    f32 x, y, z;
-    char pad1C[4];
-    u8 idx;
-} Obj2;
-
-void func_09C893B0_game_sub(char *arg0, Obj2 *arg1) {
+void Unk089BDE40::func_09C893B0_game_sub(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     Mtx m2;
     Rec *r;
@@ -145,7 +138,7 @@ void func_09C893B0_game_sub(char *arg0, Obj2 *arg1) {
     f32 x, y, z;
 
     k = 0x59;
-    r = (Rec *)(arg0 + arg1->idx * 0x40 + 0xD0);
+    r = (Rec *)((char *)this + arg1->unk20 * 0x40 + 0xD0);
     mtx_identity(&m);
     rot_x(&m, ANG(r->ax));
     rot_y(&m, ANG(r->ay));
@@ -153,12 +146,14 @@ void func_09C893B0_game_sub(char *arg0, Obj2 *arg1) {
     mtx_identity(&m2);
     rot_z4(&m2, az);
     mtx_mul3(&m, &m2, &m);
-    z = arg1->z;
-    y = arg1->y;
-    x = arg1->x;
+    z = arg1->unk10.z;
+    y = arg1->unk10.y;
+    x = arg1->unk10.x;
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(m.m, *(char **)(arg0 + 0x2C) + 0x10);
-    func_0886171C((UnkObj_A_50 *)(*(char **)(arg0 + 0x2C)), 0, (UnkObj_A_70 *)(*(char **)(arg0 + 0x30)), (u8)k);
+    func_08862354(m.m, (char *)this->unk2C + 0x10);
+    func_0886171C((UnkObj_A_50 *)(this->unk2C), 0, (UnkObj_A_70 *)(this->unk30), (u8)k);
+}
+
 }

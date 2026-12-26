@@ -2,26 +2,30 @@
  *
  * Bounds (hypothesis): one function, func_09C89670_game_sub.
  */
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
+#pragma exceptions off
 
 /* func_09C89670_game_sub: 0x09C89670-0x09C89708 (ULES01213, game_sub.ovl) */
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
+extern "C" {
+
 extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09CEEE10_game_sub[];
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09C89670_game_sub(char *p) {
+void Unk089BDE40::func_09C89670_game_sub() {
     char *e;
     s32 i;
     s32 n;
     char *o;
 
-    e = p + 0xD0;
-    n = D_09CEEE10_game_sub[*(u8 *)(p + 0x24)];
+    e = (char *)this + 0xD0;
+    n = D_09CEEE10_game_sub[this->unk24];
     i = 0;
     if (n > 0) {
         do {
@@ -33,4 +37,6 @@ void func_09C89670_game_sub(char *p) {
             e += 0x40;
         } while (i < n);
     }
+}
+
 }

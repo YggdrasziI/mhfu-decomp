@@ -22,12 +22,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09C85030_game_sub();
-    void func_09C852C0_game_sub();
-    void func_09C85568_game_sub();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Ent {
     Unk09D19760_19BC0 *obj;
@@ -105,19 +100,19 @@ void Unk089BDE18::func_09C84BD8_game_sub() {
         }
     }
     {
-        PMF pm = &C::func_09C85030_game_sub;
+        PMF pm = (PMF)&Unk089BDE18::func_09C85030_game_sub;
         if (pm) {
             *(PMF *)&this->unk4C = pm;
         }
     }
     {
-        PMF pm = &C::func_09C852C0_game_sub;
+        PMF pm = (PMF)&Unk089BDE18::func_09C852C0_game_sub;
         if (pm) {
             *(PMF *)((char *)this + 0x1A4) = pm;
         }
     }
     {
-        PMF pm = &C::func_09C85568_game_sub;
+        PMF pm = (PMF)&Unk089BDE18::func_09C85568_game_sub;
         if (pm) {
             *(PMF *)((char *)this + 0x1B0) = pm;
         }

@@ -6,7 +6,7 @@
  * func_09C6C440_game_sub and func_09C6C618_game_sub; their mangled member
  * names are resolved by config/ULES01213/game_sub.aliases.ld.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 
 /* func_09C6C190_game_sub, overlay game_sub.ovl (ULES01213)
@@ -26,81 +26,49 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    void func_09C6C388_game_sub();
-    void func_09C6C440_game_sub();
-    void func_09C6C618_game_sub();
-};
-typedef void (C::*PMF)();
-
-struct Obj {
-    char pad00[0xC];
-    char *owner;        /* 0x0C */
-    Vec pos;            /* 0x10 */
-    char pad20[0x1A];
-    s16 h3A;            /* 0x3A */
-    f32 f3C;            /* 0x3C */
-    char pad40;
-    u8 b41;             /* 0x41 */
-    char pad42[2];
-    Unk09D19760_19BC0 *p44;          /* 0x44 */
-    u32 flags;          /* 0x48 */
-    PMF pm;             /* 0x4C */
-    char pad58[0x204 - 0x58];
-    PMF pm204;          /* 0x204 */
-    PMF pm210;          /* 0x210 */
-};
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 void func_08865F24(UnkObj_A *, Vec *, s16);
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
-void func_09C6C388_game_sub(Obj *o);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDD50 *v);
 
-void func_09C6C190_game_sub(Obj *o) {
-    func_08865F24((UnkObj_A *)o->owner, &o->pos, 0x12);
-    o->pos.y = *(f32 *)(o->owner + 0x2CC);
-    o->h3A = *(s32 *)(o->owner + 0x1F4);
-    *(s32 *)&o->f3C = 0x3FE00000;
-    o->pos.y += 13.0f * o->f3C;
-    if ((o->p44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0xC, (o->flags & 4) != 0)) == 0) {
-        o->flags &= ~0x10;
+void Unk089BDD50::func_09C6C190_game_sub() {
+    func_08865F24(this->unkC, &this->unk10, 0x12);
+    this->unk10.y = this->unkC->unk2CC;
+    this->unk3A = this->unkC->unk1F4;
+    *(s32 *)&this->unk3C = 0x3FE00000;
+    this->unk10.y += 13.0f * this->unk3C;
+    if ((this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0xC, (this->unk48 & 4) != 0)) == 0) {
+        this->unk48 &= ~0x10;
         {
-            PMF pm = &C::v7;
+            PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                o->pm = pm;
+                this->unk4C = pm;
             }
         }
         return;
     }
-    o->b41 = 1;
-    func_09C56DF8_game_sub(o->p44, o);
-    func_09C6C388_game_sub(o);
+    this->unk41 = 1;
+    func_09C56DF8_game_sub(this->unk44, this);
+    this->func_09C6C388_game_sub();
     {
-        PMF pm = &C::func_09C6C388_game_sub;
+        PMF pm = (PMF)&Unk089BDD50::func_09C6C388_game_sub;
         if (pm) {
-            o->pm = pm;
+            this->unk4C = pm;
         }
     }
     {
-        PMF pm = &C::func_09C6C440_game_sub;
+        void (Unk089BDD50::*pm)(Unk09D19760_19BC0 *) = &Unk089BDD50::func_09C6C440_game_sub;
         if (pm) {
-            o->pm204 = pm;
+            this->unk204 = pm;
         }
     }
     {
-        PMF pm = &C::func_09C6C618_game_sub;
+        void (Unk089BDD50::*pm)() = &Unk089BDD50::func_09C6C618_game_sub;
         if (pm) {
-            o->pm210 = pm;
+            this->unk210 = pm;
         }
     }
 }

@@ -53,6 +53,8 @@ struct Unk089BB09C : public Unk09D19760_19030_0 {
     /* table +0x14 */ void func_09AF3FC8_lobby_task();
     /* table +0x1C */ void func_09AF4098_lobby_task();
     /* table +0x20 */ void func_09AF4120_lobby_task();
+    void func_09AF44E0_lobby_task();
+    float func_09AF4608_lobby_task(float, float, float);
 };
 
 /* table D_089BB0C4 */
@@ -914,6 +916,8 @@ struct Unk089BDC10 : public Unk09D19760_19030_0 {
     void func_09C5F418_game_sub(struct Unk089BDC10_60 *);
     void func_09C5F4B8_game_sub(struct Unk089BDC10_60 *);
     void func_09C5F588_game_sub(Vec *, Vec *);
+    void func_09C5F120_game_sub(Vec *, Vec *, int);
+    void func_09C5F1A8_game_sub(struct Unk089BDC10_60 *);
 };
 
 /* table D_089BDC38 */
@@ -1039,6 +1043,7 @@ struct Unk089BDCD8 : public Unk09D19760_19030_0 {
     /* table +0x1C */ void func_09C692D8_game_sub();
     /* table +0x20 */ void func_09C693F8_game_sub();
     void func_09C69708_game_sub();
+    int func_09C68FE8_game_sub();
 };
 
 /* table D_089BDD00 */
@@ -1117,6 +1122,18 @@ struct Unk089BDD50 : public Unk09D19760_19030_0 {
     /* table +0x24 */ void func_09C6C0D0_game_sub();
     void func_09C6C638_game_sub();
     void func_09C6E2D8_game_sub();
+    void func_09C6C190_game_sub();
+    void func_09C6C388_game_sub();
+    void func_09C6C440_game_sub(struct Unk09D19760_19BC0 *);
+    void func_09C6C618_game_sub();
+    void func_09C6D640_game_sub();
+    void func_09C6D7F0_game_sub();
+    void func_09C6D8C8_game_sub(struct Unk09D19760_19BC0 *);
+    void func_09C6DB18_game_sub();
+    void func_09C6DB38_game_sub();
+    void func_09C6DD10_game_sub();
+    void func_09C6E020_game_sub(struct Unk09D19760_19BC0 *);
+    void func_09C6E2B8_game_sub();
 };
 
 /* table D_089BDD78 */
@@ -1205,6 +1222,7 @@ struct Unk089BDDC8 : public Unk09D19760_19030_0 {
     /* table +0x24 */ void func_09C7ACE8_game_sub();
     int func_09C7AE40_game_sub();
     void func_09C7B358_game_sub();
+    unsigned char func_09C7AD80_game_sub(struct Unk089BDDC8_60 *);
 };
 
 /* table D_089BDDF0 */
@@ -1281,6 +1299,10 @@ struct Unk089BDE18 : public Unk09D19760_19030_0 {
     /* table +0x14 */ void func_09C7F630_game_sub();
     /* table +0x1C */ void func_09C7F670_game_sub();
     void func_09C84BD8_game_sub();
+    void func_09C85030_game_sub();
+    void func_09C852C0_game_sub(struct Unk09D19760_19BC0 *);
+    void func_09C85568_game_sub();
+    void func_09C85600_game_sub();
 };
 
 /* table D_089BDE40 */
@@ -1332,6 +1354,18 @@ struct Unk089BDE40 : public Unk09D19760_19030_0 {
     /* table +0x14 */ void func_09C85C28_game_sub();
     /* table +0x1C */ void func_09C85D28_game_sub();
     /* table +0x24 */ void func_09C89708_game_sub();
+    void func_09C85D80_game_sub();
+    void func_09C867C0_game_sub();
+    void func_09C87638_game_sub(struct Unk09D19760_19BC0 *);
+    void func_09C886F8_game_sub();
+    void func_09C88848_game_sub();
+    void func_09C88A10_game_sub();
+    void func_09C88AD0_game_sub(struct Unk09D19760_19BC0 *);
+    void func_09C88C60_game_sub();
+    void func_09C88C98_game_sub();
+    void func_09C890F0_game_sub();
+    void func_09C893B0_game_sub(struct Unk09D19760_19BC0 *);
+    void func_09C89670_game_sub();
 };
 
 /* table D_089BDE68 */

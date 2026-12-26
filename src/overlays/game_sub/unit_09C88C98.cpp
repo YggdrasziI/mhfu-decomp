@@ -1,7 +1,7 @@
 /* unit_09C88C98: 0x09C88C98-0x09C890EC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C88C98_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 /* func_09C88C98_game_sub (game_sub.ovl, ULES01213)
  *
@@ -23,49 +23,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09C890F0_game_sub();
-    void func_09C893B0_game_sub();
-    void func_09C89670_game_sub();
-};
-typedef void (C::*PMF)();
-
-typedef struct Ent {
-    u8 b0;
-    char pad1[3];
-    Unk09D19760_19BC0 *obj;
-    char pad8[8];
-    f32 f10;
-    f32 f14;
-    f32 f18;
-    char pad1C[4];
-    Vec pos;
-    u16 h30;
-    u16 h32;
-    u16 h34;
-    char pad36[0xA];
-} Ent;
-
-typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;
-    char pad20[4];
-    u8 kind;
-    char pad25[4];
-    u8 b29;
-    u8 b2A;
-    char pad2B[0xD];
-    s16 h38;
-    char pad3A[2];
-    f32 f3C;
-    char pad40[0xC];
-    PMF pm4C;
-    char pad58[0x58];
-    PMF pmB0;
-    PMF pmBC;
-    char padC8[8];
-    Ent ent[1];
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
@@ -73,8 +31,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CEEE10_game_sub[];
 
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
-extern void func_09C890F0_game_sub(Obj *o);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDE40 *v);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -123,77 +80,77 @@ static inline void rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void set_pm1(Obj *o) {
-    PMF pm = &C::func_09C890F0_game_sub;
+static inline void set_pm1(Unk089BDE40 *o) {
+    PMF pm = (PMF)&Unk089BDE40::func_09C890F0_game_sub;
     if (pm) {
-        o->pm4C = pm;
+        o->unk4C = pm;
     }
 }
 
-static inline void set_pm2(Obj *o) {
-    PMF pm = &C::func_09C893B0_game_sub;
+static inline void set_pm2(Unk089BDE40 *o) {
+    void (Unk089BDE40::*pm)(Unk09D19760_19BC0 *) = &Unk089BDE40::func_09C893B0_game_sub;
     if (pm) {
-        o->pmB0 = pm;
+        o->unkB0 = pm;
     }
 }
 
-static inline void set_pm3(Obj *o) {
-    PMF pm = &C::func_09C89670_game_sub;
+static inline void set_pm3(Unk089BDE40 *o) {
+    void (Unk089BDE40::*pm)() = &Unk089BDE40::func_09C89670_game_sub;
     if (pm) {
-        o->pmBC = pm;
+        o->unkBC = pm;
     }
 }
 
-void func_09C88C98_game_sub(Obj *o) {
+void Unk089BDE40::func_09C88C98_game_sub() {
     Vec d;
     Vec v;
     s16 n;
     s16 i;
-    Ent *e;
+    Unk089BDE40_D0_2 *e;
     u16 ax;
     u16 ay;
 
-    e = o->ent;
-    n = D_09CEEE10_game_sub[o->kind];
+    e = this->unkD0_2;
+    n = D_09CEEE10_game_sub[this->unk24];
     v.x = 0.0f;
     v.y = 0.0f;
-    v.z = o->f3C;
-    ax = o->b29 << 8;
-    ay = o->b2A << 8;
+    v.z = this->unk3C;
+    ax = this->unk29 << 8;
+    ay = this->unk2A << 8;
     rot_x(&v, 6.2831855f * (360.0f * (f32)ax / 65536.0f / 360.0f));
     rot_y(&v, 6.2831855f * (360.0f * (f32)ay / 65536.0f / 360.0f));
-    o->h38 = 0;
+    this->unk38 = 0;
     for (i = 0; i < n; i++) {
-        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x12, 0);
-        if (e->obj != 0) {
-            func_09C56DF8_game_sub(e->obj, o);
-            e->obj->unk20 = i;
+        e->unk4 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x12, 0);
+        if (e->unk4 != 0) {
+            func_09C56DF8_game_sub(e->unk4, this);
+            e->unk4->unk20 = i;
         }
-        e->b0 = 1;
-        e->f10 = v.x;
-        e->f14 = v.y;
-        e->f18 = v.z;
-        e->h30 = ax;
-        e->h32 = ay;
+        e->unk0 = 1;
+        e->unk10.x = v.x;
+        e->unk10.y = v.y;
+        e->unk10.z = v.z;
+        e->unk30 = ax;
+        e->unk32 = ay;
         if (i == 0) {
-            e->h34 = 0;
+            e->unk34 = 0;
         } else {
-            e->h34 = 0x8000;
+            e->unk34 = 0x8000;
         }
-        vec_copy(&o->pos, &e->pos);
+        vec_copy(&this->unk10, &e->unk20);
         d.x = 0.0f;
         d.y = 3.0f;
         d.z = 10.0f;
-        rot_y(&d, 6.2831855f * (360.0f * (f32)(e->h32 + (i ? -0x4000 : 0x4000)) / 65536.0f / 360.0f));
-        e->f10 += d.x;
-        e->f14 += d.y;
-        e->f18 += d.z;
+        rot_y(&d, 6.2831855f * (360.0f * (f32)(e->unk32 + (i ? -0x4000 : 0x4000)) / 65536.0f / 360.0f));
+        e->unk10.x += d.x;
+        e->unk10.y += d.y;
+        e->unk10.z += d.z;
         e++;
     }
-    func_09C890F0_game_sub(o);
-    set_pm1(o);
-    set_pm2(o);
-    set_pm3(o);
+    this->func_09C890F0_game_sub();
+    set_pm1(this);
+    set_pm2(this);
+    set_pm3(this);
 }
 
 }

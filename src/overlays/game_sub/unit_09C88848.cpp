@@ -5,7 +5,7 @@
  * 0x09CEEEC0, 0x09CEEED0, 0x09CEEEE0 and 0x09CEEEF0.
  */
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -14,37 +14,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    void func_09C88A10_game_sub();
-    void func_09C88AD0_game_sub();
-    void func_09C88C60_game_sub();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;
-    char pad20[0x18];
-    s16 h38;
-    s16 h3A;
-    char pad3C[5];
-    u8 b41;
-    char pad42[2];
-    Unk09D19760_19BC0 *obj;
-    u32 flags;
-    PMF pm4C;
-    char pad58[0x58];
-    PMF pmB0;
-    PMF pmBC;
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
@@ -53,7 +23,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDE40 *v);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -62,37 +32,37 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C88848_game_sub(Obj *o) {
-    o->h3A = func_088900C4(D_08A631A0, 1);
-    o->h38 = 0;
-    o->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x12, 0);
-    if (o->obj == 0) {
-        o->flags &= ~0x10;
-        PMF pm = &C::v7;
+void Unk089BDE40::func_09C88848_game_sub() {
+    this->unk3A = func_088900C4(D_08A631A0, 1);
+    this->unk38 = 0;
+    this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x12, 0);
+    if (this->unk44 == 0) {
+        this->unk48 &= ~0x10;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pm4C = pm;
+            this->unk4C = pm;
         }
         return;
     }
-    o->b41 = 1;
-    func_09C56DF8_game_sub(o->obj, o);
-    vec_copy(&o->pos, &o->obj->unk10);
+    this->unk41 = 1;
+    func_09C56DF8_game_sub(this->unk44, this);
+    vec_copy(&this->unk10, &this->unk44->unk10);
     {
-        PMF pm = &C::func_09C88A10_game_sub;
+        PMF pm = (PMF)&Unk089BDE40::func_09C88A10_game_sub;
         if (pm) {
-            o->pm4C = pm;
+            this->unk4C = pm;
         }
     }
     {
-        PMF pm = &C::func_09C88AD0_game_sub;
+        void (Unk089BDE40::*pm)(Unk09D19760_19BC0 *) = &Unk089BDE40::func_09C88AD0_game_sub;
         if (pm) {
-            o->pmB0 = pm;
+            this->unkB0 = pm;
         }
     }
     {
-        PMF pm = &C::func_09C88C60_game_sub;
+        void (Unk089BDE40::*pm)() = &Unk089BDE40::func_09C88C60_game_sub;
         if (pm) {
-            o->pmBC = pm;
+            this->unkBC = pm;
         }
     }
 }

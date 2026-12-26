@@ -19,7 +19,6 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09CFB898 *D_09CFB898;
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern s32 func_09C1C108(Unk09CFB898 *);
-extern void func_09AF44E0_lobby_task(Unk089BB09C *);
 
 static inline void store_pm(Unk089BB09C *o, PMF pm) {
     if (pm) {
@@ -96,7 +95,7 @@ void Unk089BB09C::func_09AF4120_lobby_task() {
             store_pm(this, &Unk09D19760_19030_0::vfunc_24);
             return;
         }
-        func_09AF44E0_lobby_task(this);
+        this->func_09AF44E0_lobby_task();
         break;
     }
     vec_copy(&this->unk10, &this->unk44->unk10);

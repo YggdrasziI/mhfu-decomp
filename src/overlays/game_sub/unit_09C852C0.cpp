@@ -3,8 +3,8 @@
  * Bounds (hypothesis): one function, func_09C852C0_game_sub.
  */
 #include "unk_camera.h"
-#include "unk_nodes.h"
-#include "unk_mtx.h"
+#include "unk_lists.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -18,26 +18,7 @@ typedef struct V3 {
     f32 x, y, z;
 } V3;
 
-typedef struct Part {
-    char pad0[0x30];
-    f32 s;
-    char pad34[0x36 - 0x34];
-    u16 h36;
-    u16 h38;
-    u16 h3A;
-} Part;
-
-typedef struct Obj {
-    char pad0[0x24];
-    u8 kind;
-    char pad25[0x60 - 0x25];
-    Part part;
-} Obj;
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    V3 pos;
-} Obj2;
+extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -75,28 +56,28 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     *D_089CC000 = (v); \
     D_089CC000++
 
-void func_09C852C0_game_sub(Obj *o, Obj2 *a1) {
+void Unk089BDE18::func_09C852C0_game_sub(Unk09D19760_19BC0 *a1) {
     Mtx m;
     Vec rot;
     Vec scale;
     f32 sc;
     char *mdl;
     UnkObj_A_70 *tex;
-    Part *p;
+    Unk089BDE18_60 *p;
 
     mdl = (char *)&D_09D19760_game_sub->unk19040[0];
     tex = &D_09D19760_game_sub->unk19460[0];
-    p = &o->part;
-    rot.x = ANG((u32)p->h36);
-    rot.y = ANG((u32)p->h38);
-    rot.z = ANG((u32)p->h3A);
-    sc = p->s;
+    p = &this->unk60[0];
+    rot.x = ANG((u32)*(u16 *)&p->unk36);
+    rot.y = ANG((u32)*(u16 *)&p->unk38);
+    rot.z = ANG((u32)*(u16 *)&p->unk3A);
+    sc = p->unk30;
     scale.x = sc;
     scale.y = sc;
     scale.z = sc;
-    func_08861E9C(&scale, &rot, &a1->pos, 6, &m);
+    func_08861E9C(&scale, &rot, &*(V3 *)&a1->unk10, 6, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    switch (o->kind) {
+    switch (this->unk24) {
     case 8:
         func_088629DC((UnkObj_A_50 *)mdl, 0x49, 0xFF, 0xFF, 0xFF);
         break;
@@ -108,4 +89,6 @@ void func_09C852C0_game_sub(Obj *o, Obj2 *a1) {
     func_08862354(&m, mdl + 0x10);
     func_0886171C((UnkObj_A_50 *)mdl, 0, tex, 0x49);
     GE_PUT(0xDBFF8007);
+}
+
 }

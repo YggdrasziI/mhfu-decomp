@@ -16,7 +16,7 @@
  * virtual function. C is a placeholder class.
  * Structure and member names are hypotheses read from the code.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef short s16;
@@ -28,13 +28,13 @@ extern "C" {
 
 extern s16 D_09CEEE30_game_sub[];
 
-void func_09C88A10_game_sub(Unk09D19760_19030_0 *o) {
-    o->unk48 |= 0x10;
-    if (++o->unk38 > D_09CEEE30_game_sub[o->unk24]) {
-        o->unk48 &= ~0x10;
+void Unk089BDE40::func_09C88A10_game_sub() {
+    this->unk48 |= 0x10;
+    if (++this->unk38 > D_09CEEE30_game_sub[this->unk24]) {
+        this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
     }
 }

@@ -18,7 +18,7 @@
  * read from the code.
  */
 
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -36,16 +36,16 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C6C388_game_sub(Unk09D19760_19030_0 *o) {
-    o->unk48 |= 0x10;
-    if (o->unk38++ >= 300) {
-        o->unk48 &= ~0x10;
+void Unk089BDD50::func_09C6C388_game_sub() {
+    this->unk48 |= 0x10;
+    if (this->unk38++ >= 300) {
+        this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
     } else {
-        vec_copy(&o->unk10, &((Unk09D19760_19030_0 *)o->unk44)->unk10);
+        vec_copy(&this->unk10, &((Unk09D19760_19030_0 *)this->unk44)->unk10);
     }
 }
 

@@ -49,7 +49,6 @@ void func_0886CE10(Unk08A62C7C *, s32);
 void func_0886CE4C(Unk08A62C7C *, s32, char *);
 s32 func_0886CDF8(Unk08A62C7C *, s32);
 char *func_08865F68(UnkObj_A *, s16);
-s32 func_09C68FE8_game_sub(Unk089BDCD8 *);
 void func_09C690A8_game_sub(Unk089BDCD8 *, char *);
 
 void Unk089BDCD8::func_09C693F8_game_sub() {
@@ -57,9 +56,9 @@ void Unk089BDCD8::func_09C693F8_game_sub() {
     char *m;
     s32 r;
 
-    char *o = ((char *)this->unkC);
+    UnkObj_A *o = this->unkC;
     this->unk48 |= 0x10;
-    e = func_0886DD3C(D_08A62C7C, (UnkObj_A *)o);
+    e = func_0886DD3C(D_08A62C7C, o);
     if (e != 0 && this->unk67 > e->b4 && e->h2E == 2) {
         this->unk48 &= ~0x10;
         { PMF pm = &Unk09D19760_19030_0::vfunc_24; if (pm) { this->unk4C = pm; } }
@@ -85,13 +84,13 @@ void Unk089BDCD8::func_09C693F8_game_sub() {
         }
         if (this->unk38 > this->unk60) {
             if (this->unk68 == 0) {
-                m = func_08865F68((UnkObj_A *)this->unkC, this->unk62);
+                m = func_08865F68(this->unkC, this->unk62);
                 this->unk10.x = *(f32 *)(m + 0x30);
                 this->unk10.y = *(f32 *)(m + 0x34);
                 this->unk10.z = *(f32 *)(m + 0x38);
             }
             this->func_09C69708_game_sub();
-            r = func_09C68FE8_game_sub(this);
+            r = this->func_09C68FE8_game_sub();
             if (r == -1) {
                 this->unk2B = 0xFF;
                 this->unk66 = 2;

@@ -7,23 +7,19 @@
 
 extern "C" {
 
-extern void func_09C6C190_game_sub(Unk09D19760_19030_0 *);
-extern void func_09C6D640_game_sub(Unk09D19760_19030_0 *);
-extern void func_09C6DB38_game_sub(Unk09D19760_19030_0 *);
-
 void Unk089BDD50::func_09C6C030_game_sub() {
     switch (this->unk24) {
     case 0:
-        func_09C6C190_game_sub((Unk09D19760_19030_0 *)this);
+        this->func_09C6C190_game_sub();
         return;
     case 1:
         this->func_09C6C638_game_sub();
         break;
     case 3:
-        func_09C6D640_game_sub((Unk09D19760_19030_0 *)this);
+        this->func_09C6D640_game_sub();
         break;
     case 4:
-        func_09C6DB38_game_sub((Unk09D19760_19030_0 *)this);
+        this->func_09C6DB38_game_sub();
         break;
     case 5:
     case 6:

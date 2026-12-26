@@ -2,8 +2,10 @@
  *
  * Bounds (hypothesis): one function, func_09C6D8C8_game_sub.
  */
+#include "unk_lists.h"
 #include "unk_model.h"
 #include "unk_game.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -12,29 +14,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
-typedef struct Mdl {
-    char *data;
-    char pad4[4];
-    u8 *cols;
-} Mdl;
-
-typedef struct Obj {
-    char pad0[0x10];
-    f32 x, y, z;
-    char pad1C[0x2A - 0x1C];
-    u8 col;
-    char pad2B[0x2C - 0x2B];
-    Mdl *mdl;
-    char *unk30;
-    char pad34[0x3A - 0x34];
-    s16 ang;
-    char pad3C[0x200 - 0x3C];
-    u16 id;
-} Obj;
+extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern u8 D_09CE9E60_game_sub[];
@@ -91,7 +71,7 @@ static inline void mtx_trans(Mtx *m, f32 x, f32 y, f32 z) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09C6D8C8_game_sub(Obj *o) {
+void Unk089BDD50::func_09C6D8C8_game_sub(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     s32 k;
     s32 n;
@@ -102,24 +82,24 @@ void func_09C6D8C8_game_sub(Obj *o) {
     s32 idx;
     Unk089CC438 *g = D_089CC438;
 
-    if (o->id != g->unk6AF0E) {
+    if (this->unk200 != g->unk6AF0E) {
         return;
     }
     k = 0x3A;
-    mtx_trans(&m, o->x, o->y, o->z);
-    idx = o->col * 4;
+    mtx_trans(&m, this->unk10.x, this->unk10.y, this->unk10.z);
+    idx = this->unk2A * 4;
     r0 = D_09CE9E60_game_sub[idx];
     g0 = D_09CE9E61_game_sub[idx];
     b0 = D_09CE9E62_game_sub[idx];
     r1 = D_09CE9E70_game_sub[idx];
     g1 = D_09CE9E71_game_sub[idx];
     b1 = D_09CE9E72_game_sub[idx];
-    rot_y(&m, ANG(o->ang));
-    func_08862354(&m, (char *)o->mdl + 0x10);
-    n = (u8)func_08862748((UnkObj_A_50_0 *)o->mdl->data, (s16)k);
-    p = func_08862768((UnkObj_A_50_0 *)o->mdl->data, (s16)k, 0);
+    rot_y(&m, ANG(this->unk3A));
+    func_08862354(&m, (char *)this->unk2C + 0x10);
+    n = (u8)func_08862748((UnkObj_A_50_0 *)this->unk2C->unk0, (s16)k);
+    p = func_08862768((UnkObj_A_50_0 *)this->unk2C->unk0, (s16)k, 0);
     for (i = 0; i < n; i++) {
-        c = o->mdl->cols + *p * 16;
+        c = ((u8 *)this->unk2C->unk8) + *p * 16;
         p++;
         switch (i) {
         case 0:
@@ -134,5 +114,7 @@ void func_09C6D8C8_game_sub(Obj *o) {
             break;
         }
     }
-    func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->unk30, k & 0xFF);
+    func_0886171C((UnkObj_A_50 *)this->unk2C, 0, (UnkObj_A_70 *)this->unk30, k & 0xFF);
+}
+
 }

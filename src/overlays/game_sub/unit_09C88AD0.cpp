@@ -1,8 +1,10 @@
 /* unit_09C88AD0: 0x09C88AD0-0x09C88C5C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C88AD0_game_sub.
  */
+#include "unk_lists.h"
 #include "unk_camera.h"
 #include "unk_game.h"
+#pragma exceptions off
 
 /* func_09C88AD0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -28,23 +30,7 @@ typedef struct V3 {
     f32 x, y, z;
 } V3;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
-typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;
-    char *unk30;
-    char pad34[4];
-    s16 h38;
-    s16 h3A;
-} Obj;
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    V3 pos;
-} Obj2;
+extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
@@ -79,7 +65,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09C88AD0_game_sub(Obj *o, Obj2 *a1) {
+void Unk089BDE40::func_09C88AD0_game_sub(Unk09D19760_19BC0 *a1) {
     Vec scale;
     Vec rot;
     Mtx m;
@@ -87,13 +73,15 @@ void func_09C88AD0_game_sub(Obj *o, Obj2 *a1) {
     s32 mode = 0x58;
     u8 k = 2;
 
-    func_08852114(D_089CC438, o->h38, D_09CEE15C_game_sub, &scale);
+    func_08852114(D_089CC438, this->unk38, D_09CEE15C_game_sub, &scale);
     {
         char *kk = D_09CEE160_game_sub;
-        func_08852618(D_089CC438, o->h38, kk, &a);
+        func_08852618(D_089CC438, this->unk38, kk, &a);
     }
-    rot.z = ANG(o->h3A);
-    func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
+    rot.z = ANG(this->unk3A);
+    func_08861E9C(&scale, &rot, &*(V3 *)&a1->unk10, 3, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08861C7C((UnkObj_A_50 *)o->mdl, (UnkObj_A_70 *)o->unk30, &m, mode, k, (u32)(255.0f * a));
+    func_08861C7C((UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, &m, mode, k, (u32)(255.0f * a));
+}
+
 }
