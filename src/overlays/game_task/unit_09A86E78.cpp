@@ -22,16 +22,16 @@ void Unk089BB330::func_09A86E78_game_task() {
     s16 k;
     s16 *p;
 
-    *(float *)((char *)this + 0x39C) = 0.0f;
-    *(float *)((char *)this + 0x3A0) = 0.0f;
-    *(float *)((char *)this + 0x3A4) = 0.0f;
-    *(float *)((char *)this + 0x3A8) = 0.0f;
-    *(float *)((char *)this + 0x3AC) = 0.0f;
+    this->unk39C = 0.0f;
+    this->unk3A0 = 0.0f;
+    this->unk3A4 = 0.0f;
+    this->unk3A8 = 0.0f;
+    this->unk3AC = 0.0f;
     i = 0;
     for (p = D_09BB7648_game_task; i < 5; i++, p++) {
         k = *p;
         if ((u8) func_088DA150(this, k) == 1) {
-            switch (*(u8 *)((char *)this + (s16) k + 0x5F7)) {
+            switch (this->unk5F7[(s16) k]) {
             case 1:
                 func_088D9EB8(this, k, 10.0f);
                 break;

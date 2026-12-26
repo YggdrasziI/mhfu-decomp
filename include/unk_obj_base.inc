@@ -111,13 +111,14 @@
     /* 0x328 */ unsigned short unk328;
     /* 0x32A */ unsigned short unk32A;
     /* 0x32C */ unsigned short unk32C;
-    char pad32E[0x6];
+    /* 0x32E */ unsigned short unk32E;
+    char pad330[0x4];
     /* 0x334 */ short unk334;
     /* 0x336 */ short unk336;
     char pad338[0x4];
     /* 0x33C */ unsigned char unk33C;
     /* 0x33D */ unsigned char unk33D;
-    char pad33E[0x20];
+    /* 0x33E */ short unk33E[16]; /* the size is not proven */
     /* 0x35E */ unsigned short unk35E;
     /* 0x360 */ unsigned short unk360;
     char pad362[0x1E];
@@ -134,7 +135,12 @@
     /* 0x396 */ unsigned char unk396;
     /* 0x397 */ unsigned char unk397;
     /* 0x398 */ unsigned char unk398;
-    char pad399[0x17];
+    char pad399[0x3];
+    /* 0x39C */ float unk39C;
+    /* 0x3A0 */ float unk3A0;
+    /* 0x3A4 */ float unk3A4;
+    /* 0x3A8 */ float unk3A8;
+    /* 0x3AC */ float unk3AC;
     /* 0x3B0 */ unsigned char unk3B0[8]; /* one for each part of unk57C */
     /* 0x3B8 */ short unk3B8;
     /* 0x3BA */ short unk3BA;

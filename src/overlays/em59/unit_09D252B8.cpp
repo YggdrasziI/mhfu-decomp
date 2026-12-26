@@ -19,7 +19,7 @@ extern void func_09AD76E8(Unk09AC46B0 *p, u16 n);
 void Unk089BF0D8::func_09D252B8_em59(s8 i) {
     switch (i) {
     case 0:
-        if (((u8 *)((char *)this + 0x582))[i * 8] > 0 && (((u8 *)((char *)this + 0x3B0))[i] & 0x20)) {
+        if (this->unk57C[i].unk6 > 0 && (this->unk3B0[i] & 0x20)) {
             func_09AD76E8(this, 0);
         }
         break;

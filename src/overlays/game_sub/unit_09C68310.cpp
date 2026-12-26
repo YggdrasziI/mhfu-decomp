@@ -19,7 +19,7 @@ void Unk089BDCB0::func_09C68310_game_sub() {
     switch (this->unk24) {
     case 7:
         func_08883B54(D_08A62D8C, 1, 0x2C, 0, 0x60, (u8)((this->unk20 & 0xFF000000) >> 24),
-                      (char *)this + 0x10, 1, 0, 0, 0);
+                      (char *)&this->unk10, 1, 0, 0, 0);
         break;
     }
 }

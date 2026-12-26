@@ -119,9 +119,9 @@ void Unk089BAE28::func_088DCFCC() {
         o->unk2FF[i] = 0;
     }
     rec = (Rec *)&D_089CC438->unk30[this->unk1E6];
-    *(s8 *)((char *)this + 0x4E0) = rec->unk10;
+    *(s8 *)&this->unk4E0 = rec->unk10;
     this->unk4E1 = rec->unk11;
-    *(s32 *)((char *)this + 0x4E4) = rec->unk2C;
+    *(s32 *)&this->unk4E4[0] = rec->unk2C;
     ITEM_COPY(&o->item[0], &rec->item[0]);
     for (j = 0; j < 5; j++) {
         ITEM_COPY(&o->item[j + 1], &rec->item[j + 1]);

@@ -125,7 +125,7 @@ void Unk089BDEB8::func_09C91628_game_sub(Unk09D19760_19BC0 *arg1) {
     Ent *e;
     s32 k;
 
-    e = (Ent *)((char *)this + arg1->unk20 * 0x50 + 0x60);
+    e = (Ent *)&this->unk60[arg1->unk20];
     switch (this->unk24) {
     case 0:
         k = 0x2B;

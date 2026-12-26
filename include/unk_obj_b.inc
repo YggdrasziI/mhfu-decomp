@@ -84,7 +84,7 @@
     /* 0x550 */ short unk550;
     /* 0x552 */ unsigned char unk552;
     /* 0x553 */ unsigned char unk553;
-    char pad554[0x4];
+    /* 0x554 */ int unk554;
     /* 0x558 */ unsigned char unk558;
     char pad559[0x1];
     /* 0x55A */ short unk55A;

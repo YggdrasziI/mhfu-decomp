@@ -7,16 +7,15 @@
 
 typedef int s32;
 
-typedef struct Ent { s32 f0; char *f4; s32 f8; s32 fC; } Ent;
 
 Unk089BD35C::Unk089BD35C() {
-    Ent *e;
+    Unk089BD35C_E0 *e;
     s32 i;
 
-    e = (Ent *)((char *)this + 0xE0);
+    e = this->unkE0;
     for (i = 0; i < 2; i++, e++) {
-        if (e->f4 != 0) {
-            e->f4 = 0;
+        if (e->unk4 != 0) {
+            e->unk4 = 0;
         }
     }
 }

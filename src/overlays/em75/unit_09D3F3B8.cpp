@@ -19,12 +19,12 @@ void Unk089BB69C::func_09D3F3B8_em75(s8 i) {
     if (this->unk1E8 == 0x4C) {
         switch (i) {
         case 0:
-            if (this->unk2E4 < (s16)(0.5f * this->unk41E) && ((u8 *)((char *)this + 0x582))[i * 8] >= 4) {
+            if (this->unk2E4 < (s16)(0.5f * this->unk41E) && this->unk57C[i].unk6 >= 4) {
                 func_09AD76E8(this, 1);
             }
             break;
         case 1:
-            if (((u8 *)((char *)this + 0x582))[i * 8] >= 2 && (((u8 *)((char *)this + 0x3B0))[i] & 1)) {
+            if (this->unk57C[i].unk6 >= 2 && (this->unk3B0[i] & 1)) {
                 func_09AD76E8(this, 2);
             }
             break;
@@ -32,12 +32,12 @@ void Unk089BB69C::func_09D3F3B8_em75(s8 i) {
     } else if (this->unk1E8 == 0x58) {
         switch (i) {
         case 0:
-            if (this->unk2E4 < (s16)(0.5f * this->unk41E) && ((u8 *)((char *)this + 0x582))[i * 8] >= 4) {
+            if (this->unk2E4 < (s16)(0.5f * this->unk41E) && this->unk57C[i].unk6 >= 4) {
                 func_09AD76E8(this, 1);
             }
             break;
         case 2:
-            if (((u8 *)((char *)this + 0x582))[i * 8] >= 2 && (((u8 *)((char *)this + 0x3B0))[i] & 4)) {
+            if (this->unk57C[i].unk6 >= 2 && (this->unk3B0[i] & 4)) {
                 func_09AD76E8(this, 2);
             }
             break;
@@ -45,7 +45,7 @@ void Unk089BB69C::func_09D3F3B8_em75(s8 i) {
     } else if (this->unk1E8 == 0x51) {
         switch (i) {
         case 3:
-            if (((u8 *)((char *)this + 0x582))[i * 8] >= 2) {
+            if (this->unk57C[i].unk6 >= 2) {
                 func_09AD76E8(this, 3);
             }
             break;

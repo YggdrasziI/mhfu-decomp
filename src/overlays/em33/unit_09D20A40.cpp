@@ -107,7 +107,7 @@ void Unk089BEAFC::func_09D20A40_em33() {
     vec_copy(&this->unk10, &this->unk44->unk10);
     this->unk44->unk10.y = 10.0f + e->unk2CC;
     func_08852114(D_089CC438, D_09D26458_em33, &this->unk70, (f32)this->unk38);
-    func_088522CC(D_089CC438, D_09D26490_em33, this->unk60, (char *)this + 0x64);
+    func_088522CC(D_089CC438, D_09D26490_em33, this->unk60, (char *)&this->unk64);
     (this->unk38)++;
     (this->unk60)++;
     if (this->unk60 >= 16) {

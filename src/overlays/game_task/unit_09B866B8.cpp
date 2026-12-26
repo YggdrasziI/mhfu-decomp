@@ -20,13 +20,13 @@ void Unk089BD548::func_09B866B8_game_task(s32 kind) {
     if (this->unk18 == D_089CC438->unk6AF0E) {
         switch (kind) {
         case 0:
-            func_08883B54(D_08A62D8C, 1, 0x25, 0, ((Unk09C18FD0_502C *)this)->func_09B67BE8_game_task(), 0, (char *)this + 0x40, 1, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 1, 0x25, 0, ((Unk09C18FD0_502C *)this)->func_09B67BE8_game_task(), 0, (char *)&this->unk40, 1, 0, 0, 0);
             break;
         case 1:
-            func_08883B54(D_08A62D8C, 1, 0x26, 0, ((Unk09C18FD0_502C *)this)->func_09B67BE8_game_task(), 0, (char *)this + 0x40, 1, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 1, 0x26, 0, ((Unk09C18FD0_502C *)this)->func_09B67BE8_game_task(), 0, (char *)&this->unk40, 1, 0, 0, 0);
             break;
         case 2:
-            func_08883B54(D_08A62D8C, 1, 0x46, 0, ((Unk09C18FD0_502C *)this)->func_09B67BE8_game_task(), 0, (char *)this + 0x40, 1, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 1, 0x46, 0, ((Unk09C18FD0_502C *)this)->func_09B67BE8_game_task(), 0, (char *)&this->unk40, 1, 0, 0, 0);
             break;
         }
     }

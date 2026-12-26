@@ -43,24 +43,6 @@ struct Rec10 {
     char pad[2];
 };
 
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-};
-
 static inline void mtx_identity(Mtx *dst) {
     asm {
         vmidt.q E000
@@ -128,10 +110,6 @@ static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
         sv.q C000, 0(dst)
     }
 }
-
-struct V4 {
-    f32 x, y, z, w;
-};
 
 static inline f32 a2r(s32 a) {
     return 9.58738e-5f * (f32)(s32)(u16)a;
@@ -264,7 +242,7 @@ void Unk089BB330::func_09A74148_game_task() {
     this->unk200.y = this->unk1214->unk200.y;
     this->unk200.z = this->unk1214->unk200.z + out.z;
     this->unk4B0 = 30.0f;
-    (*(f32 *)((char *)this + 0x4D0)) = 30.0f;
+    (*(f32 *)&this->unk4D0) = 30.0f;
     for (i = 0; i < 32; i++) {
         (&this->unk2FF)[i] = 1;
     }

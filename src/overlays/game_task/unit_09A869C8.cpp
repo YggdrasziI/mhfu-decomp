@@ -27,7 +27,7 @@ void Unk089BB330::func_09A869C8_game_task() {
         this->unk3D4 = 0;
     }
     n = (s32)this->unk11C8 + this->unk38A;
-    n += *(s8 *)((char *)this + 0x3D4);
+    n += *(s8 *)&this->unk3D4;
     if (this->unk11D8 == 5) {
         n += 20;
     }

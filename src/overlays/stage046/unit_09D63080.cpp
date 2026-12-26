@@ -6,5 +6,5 @@
 #pragma exceptions off
 
 Unk089C17D0::Unk089C17D0() {
-    *(short *)((char *)this + 0x460) = 0;
+    *(short *)&this->unk460 = 0;
 }

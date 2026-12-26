@@ -16,7 +16,7 @@ Unk089BD428::~Unk089BD428() {
     if (this->unk84 != 0) {
         func_09B66CF8_game_task(D_09C18FD0_game_task, this->unk84);
     }
-    if (*(char **)((char *)this + 0x114) != 0) {
-        func_09B66CF8_game_task(D_09C18FD0_game_task, *(Unk09C18FD0_50A0 **)((char *)this + 0x114));
+    if (this->unk114 != 0) {
+        func_09B66CF8_game_task(D_09C18FD0_game_task, this->unk114);
     }
 }

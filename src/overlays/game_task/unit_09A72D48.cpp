@@ -15,28 +15,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-} Obj;
-
 extern "C" {
 
 extern s32 *D_089CC000;
@@ -61,7 +39,7 @@ void Unk089BB330::func_09A72D48_game_task() {
     if (this->unk13C9 == 0) {
         return;
     }
-    if (this->unk29A != *(u16 *)(*(char **)((char *)this + 0x1214) + 0x29A)) {
+    if (this->unk29A != this->unk1214->unk29A) {
         return;
     }
     func_08814114(D_089CBBE4, &this->unk230, this);

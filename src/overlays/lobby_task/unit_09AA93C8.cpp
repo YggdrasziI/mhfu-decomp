@@ -76,7 +76,7 @@ void Unk089BAF3C::func_09AA93C8_lobby_task() {
     if (this->unk1E6 == D_089CC438->unk28) {
         func_09C416E0(this, 0);
     }
-    if (func_09C3E598(D_09D1A060, this, (char *)&this->unk200, (char *)((char *)this + 0x290), &h, (char *)&this->unk2A0, 0) == 1) {
+    if (func_09C3E598(D_09D1A060, this, (char *)&this->unk200, (char *)&this->unk290, &h, (char *)&this->unk2A0, 0) == 1) {
         this->unk2CC = h;
     }
     this->unk200.y = this->unk2CC;

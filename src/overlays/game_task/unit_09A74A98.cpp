@@ -14,22 +14,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Inner {
-    char pad[0x1F4];
-    s32 w1F4;
-};
-
-struct EntA {
-    s32 a;
-    u8 b;
-    u8 c;
-};
-
-struct EntB {
-    s32 a;
-    u8 b;
-};
-
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
         lv.q C000, 0(src)
@@ -52,7 +36,7 @@ void Unk089BB330::func_09A74A98_game_task() {
     s32 i;
     s32 j;
 
-    (*(s32 *)((char *)this + 0x1D4)) = 0;
+    (*(s32 *)&this->unk1D4) = 0;
     this->unk1D8 = 0;
     this->unk614 &= ~0x180;
     *(s32 *)&this->unk220.x = 0x3F99999A;
@@ -78,7 +62,7 @@ void Unk089BB330::func_09A74A98_game_task() {
     func_088D2894(this);
     this->unk670 = 0;
     if ((u8)func_08857C2C(D_089CC438) == 1) {
-        if (func_09C3E598(D_09D1A060, this, (char *)&this->unk200, ((char *)((char *)this + 0x290)), &h, ((char *)((char *)this + 0x2A0)), 0) == 1) {
+        if (func_09C3E598(D_09D1A060, this, (char *)&this->unk200, (char *)&this->unk290, &h, (char *)&this->unk2A0, 0) == 1) {
             if (this->unk200.y - h < 300.0f) {
                 this->unk2CC = h;
                 this->unk200.y = h;
@@ -117,8 +101,8 @@ void Unk089BB330::func_09A74A98_game_task() {
     if (this->unk35E < 30) {
         this->unk35E = 30;
     }
-    (*(s32 *)((char *)this + 0x121C)) = 0;
-    (*(s32 *)((char *)this + 0x1220)) = 0;
+    (*(s32 *)&this->unk121C) = 0;
+    (*(s32 *)&this->unk1220) = 0;
     this->unk15D1 = 0;
     this->unk13B4 = 0;
     this->unk15D6 = 0;

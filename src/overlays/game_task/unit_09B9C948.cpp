@@ -123,7 +123,7 @@ void Unk089BD94C::func_09B9C948_game_task() {
     Vec v;
     Vec r;
 
-    mtx_copy(&m, (Mtx *)((char *)this + 0xE0));
+    mtx_copy(&m, &this->unkE0);
     mtx_ident(&rot);
     mtx_euler(&rot, 0.0628318563f, -0.541052103f, -3.0473452f);
     mtx_mul(&rot, &m, &rot);

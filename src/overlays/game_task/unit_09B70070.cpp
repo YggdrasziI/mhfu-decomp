@@ -27,7 +27,7 @@ void Unk089BD3A0::func_09B70070_game_task() {
 
     this->unkF0.unk28 = *(f32 *)(owner + 0x380);
     this->unkF0.unk34 = *(u16 *)(owner + 0x4EC);
-    *(char **)((char *)this + 0x120) = D_08979448[D_08960B9F[*(u16 *)(owner + 0x4EA) * 0x1C]] + (this->unkF0.unk34 & 0xF) * 0x18;
+    this->unkF0.unk30 = D_08979448[D_08960B9F[*(u16 *)(owner + 0x4EA) * 0x1C]] + (this->unkF0.unk34 & 0xF) * 0x18;
     if (func_0885CCE8(D_08A62C54, item) == 1) {
         sub->unk39 = 0;
     } else {

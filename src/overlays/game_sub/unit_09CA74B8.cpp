@@ -17,5 +17,5 @@ extern "C" Unk08A62D8C *D_08A62D8C;
 extern "C" void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 
 Unk089BE020::~Unk089BE020() {
-    func_08885494(D_08A62D8C, 7, 0x80, *(s32 *)((char *)this + 0x20), 0);
+    func_08885494(D_08A62D8C, 7, 0x80, this->unk20, 0);
 }

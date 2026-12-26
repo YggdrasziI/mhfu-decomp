@@ -35,8 +35,6 @@ typedef struct Sub30 {
     Unk089CC438_4C0 unk3C[5];
 } Sub30;
 
-typedef struct V20 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual s32 vfunc_20(u16); } V20;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -164,7 +162,7 @@ void Unk088CE05C::func_088CE5D4() {
     }
     this->unk67E = 0;
     func_08863E70(&this->unk80, this->vfunc_20(this->unk324), this->unk32C, 0, 0);
-    func_08863E70(&this->unk80, this->vfunc_20(this->unk326), *(u16 *)((char *)this + 0x32E), 0, 1);
+    func_08863E70(&this->unk80, this->vfunc_20(this->unk326), this->unk32E, 0, 1);
     func_088D2894(this);
 }
 

@@ -26,10 +26,10 @@ u8 Unk088CE05C::func_088DAEB0() {
         n = 3;
     }
     if ((bool) (this->unk1E6 == D_089CC438->unk28) == 1) {
-        *(u8 *)((char *)this + 0x60E) = n;
+        *(u8 *)&this->unk60E = n;
         return n;
     }
-    return *(u8 *)((char *)this + 0x60E);
+    return *(u8 *)&this->unk60E;
 }
 
 }

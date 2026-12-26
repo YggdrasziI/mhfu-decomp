@@ -546,9 +546,9 @@ void Unk089BAFB8::func_09AB5790_lobby_task() {
         mtx_identity(MTX);
         vec_scale(&scl, *&this->unk220, D_09B07D00_lobby_task[KIND][0]);
         mtx_scale(MTX, scl.x, scl.y, scl.z);
-        rot.x = ANG16(*(u16 *)((char *)this + 0x1F0));
-        rot.y = ANG16(*(u16 *)((char *)this + 0x1F4));
-        rot.z = ANG16(*(u16 *)((char *)this + 0x1F8));
+        rot.x = ANG16(*(u16 *)&this->unk1F0);
+        rot.y = ANG16(*(u16 *)&this->unk1F4);
+        rot.z = ANG16(*(u16 *)&this->unk1F8);
         rot.w = 0.0f;
         switch (MOTION) {
         case 0xE0:

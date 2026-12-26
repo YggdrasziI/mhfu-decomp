@@ -1194,7 +1194,7 @@ void Unk089BECA0::func_09D21260_em54(s32 i) {
         switch ((s8)i) {
         case 0:
             if (this->unk2E4 < (s16)(0.6f * this->unk41E)) {
-                if (this->unk57C[(s8)i].unk6 >= 2 && (((u8 *)((char *)this + 0x3B0))[(s8)i] & 0x20)) {
+                if (this->unk57C[(s8)i].unk6 >= 2 && (this->unk3B0[(s8)i] & 0x20)) {
                     func_09AD76E8(this, 0);
                 }
             }

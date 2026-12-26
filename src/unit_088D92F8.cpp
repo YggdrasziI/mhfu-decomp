@@ -128,16 +128,16 @@ void Unk088CE05C::func_088D96BC() {
     s32 i;
     s16 k;
 
-    *(float *)((char *)this + 0x39C) = func_0885D300(D_08A62C54, (Unk09A652A0 *)this, 2, 0);
-    *(float *)((char *)this + 0x3A0) = func_0885D300(D_08A62C54, (Unk09A652A0 *)this, 3, 0);
-    *(float *)((char *)this + 0x3A4) = func_0885D300(D_08A62C54, (Unk09A652A0 *)this, 4, 0);
-    *(float *)((char *)this + 0x3A8) = func_0885D300(D_08A62C54, (Unk09A652A0 *)this, 5, 0);
-    *(float *)((char *)this + 0x3AC) = func_0885D300(D_08A62C54, (Unk09A652A0 *)this, 0xD, 0);
+    this->unk39C = func_0885D300(D_08A62C54, (Unk09A652A0 *)this, 2, 0);
+    this->unk3A0 = func_0885D300(D_08A62C54, (Unk09A652A0 *)this, 3, 0);
+    this->unk3A4 = func_0885D300(D_08A62C54, (Unk09A652A0 *)this, 4, 0);
+    this->unk3A8 = func_0885D300(D_08A62C54, (Unk09A652A0 *)this, 5, 0);
+    this->unk3AC = func_0885D300(D_08A62C54, (Unk09A652A0 *)this, 0xD, 0);
     func_088D9880(this);
     for (i = 0; i < 5; i++) {
         k = D_089B64F0[i];
         if ((u8) func_088DA150(this, k) == 1) {
-            switch (*(u8 *)((char *)this + (s16) k + 0x5F7)) {
+            switch (this->unk5F7[(s16) k]) {
             case 1:
                 func_088D9EB8(this, k, 10.0f);
                 break;

@@ -20,7 +20,7 @@ void Unk089BAF3C::func_09AA9310_lobby_task() {
     this->unk10F8 = 0;
     this->unk10F8 &= ~1;
     this->unk553 = 0;
-    *(s32 *)((char *)this + 0x554) = 0;
+    this->unk554 = 0;
     this->unk62C = 0;
     this->unk46A = 0;
     func_088D6924(this);

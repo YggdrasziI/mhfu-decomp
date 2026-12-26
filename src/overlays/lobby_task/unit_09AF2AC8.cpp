@@ -27,9 +27,9 @@ static inline f32 depth(Vec *v) {
 
 void Unk089BB074::func_09AF2AC8_lobby_task() {
     if (this->unk60 != 0) {
-        Vec *v = (Vec *)(*(char **)((char *)this + 0x44) + 0x10);
+        Vec *v = &this->unk44->unk10;
         if (depth(v) < -10.0f) {
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)*(char **)((char *)this + 0x44), (char *)v, 0);
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)this->unk44, (char *)v, 0);
         }
     }
 }

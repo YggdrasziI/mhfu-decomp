@@ -51,7 +51,7 @@ void Unk09A652A0::func_09A65398_game_task() {
         break;
     }
     for (i = 0; i < 16; i++) {
-        *(s16 *)((char *)this + 0x33E + i * 2) = 0;
+        this->unk33E[i] = 0;
     }
     this->unk398 = 0;
     this->unk43E = 0;

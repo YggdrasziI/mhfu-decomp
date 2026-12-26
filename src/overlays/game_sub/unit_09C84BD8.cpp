@@ -90,13 +90,13 @@ void Unk089BDE18::func_09C84BD8_game_sub() {
     {
         PMF pm = (PMF)&Unk089BDE18::func_09C852C0_game_sub;
         if (pm) {
-            *(PMF *)((char *)this + 0x1A4) = pm;
+            *(PMF *)&this->unk1A4 = pm;
         }
     }
     {
         PMF pm = (PMF)&Unk089BDE18::func_09C85568_game_sub;
         if (pm) {
-            *(PMF *)((char *)this + 0x1B0) = pm;
+            *(PMF *)&this->unk1B0 = pm;
         }
     }
 }

@@ -41,7 +41,7 @@ void Unk089BD3A0::func_09B6E690_game_task() {
         func_09B66CF8_game_task(D_09C18FD0_game_task, ((char *)this->unk84));
         *(char **)&this->unk84 = 0;
     }
-    if (*(u8 *)((char *)this + 0x117) > 0) {
+    if (this->unkF0.unk27 > 0) {
         func_09B72DB8_game_task(this);
     }
 }

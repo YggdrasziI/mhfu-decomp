@@ -88,7 +88,7 @@ void Unk089BDC38::func_09C600B8_game_sub() {
         m.r[3].y += v.y;
         m.r[3].z += v.z;
         for (k = 0; k < 6; k++) {
-            mtx_copy(&m, (Mtx *)((char *)this + k * 0x80 + i * 0x40 + 0x70));
+            mtx_copy(&m, &this->unk70[k][i]);
         }
     }
     ((C *)this)->v6();

@@ -20,7 +20,7 @@ void Unk089BCC44::func_09B417A8_game_task(s8 i) {
     if (k == 0x33 || k == 0x54) {
         switch (i) {
         case 4:
-            if (((u8 *)((char *)this + 0x582))[i * 8] > 0 && (((u8 *)((char *)this + 0x3B0))[i] & 2)) {
+            if (this->unk57C[i].unk6 > 0 && (this->unk3B0[i] & 2)) {
                 func_09AD76E8_game_task(this, 2);
             }
             break;

@@ -87,11 +87,11 @@ void Unk089BDD50::func_09C6E2D8_game_sub() {
     }
     pm2 = (PMF)&Unk089BDD50::func_09C6EB10_game_sub;
     if (pm2) {
-        *(PMF *)((char *)this + 0x204) = pm2;
+        *(PMF *)&this->unk204 = pm2;
     }
     pm3 = (PMF)&Unk089BDD50::func_09C6ED50_game_sub;
     if (pm3) {
-        *(PMF *)((char *)this + 0x210) = pm3;
+        *(PMF *)&this->unk210 = pm3;
     }
 }
 }

@@ -47,8 +47,6 @@ typedef struct Col {
     u8 b;
 } Col;
 
-typedef struct VObj { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44(); virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54(); virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64(); virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74(); virtual void vfunc_78(); } VObj;
-
 typedef struct VFx { virtual void vfunc_08(); virtual void vfunc_0C(char *, char *, float, float, float); } VFx;
 
 extern "C" {
@@ -81,11 +79,11 @@ void Unk088CE05C::func_088CE75C() {
     s32 i;
     Mat *m;
 
-    part = (Part *)((char *)this + 0x830);
+    part = (Part *)this->unk830;
     ids = func_08862768((UnkObj_A_50_0 *)part->unk0, 0, 0);
     flags = 0;
     if ((u8) func_08851C3C(D_089CC438, this->unk1E6, 2) == 1) {
-        flags = D_089B7B38[this->unk4E0].unk0[*(s16 *)((char *)this + 0x53A)];
+        flags = D_089B7B38[this->unk4E0].unk0[*(s16 *)&this->unk53A];
     }
     n = (u8) func_08862748((UnkObj_A_50_0 *)part->unk0, 0);
     for (i = 0; i < n; i++) {

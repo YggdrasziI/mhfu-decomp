@@ -122,27 +122,20 @@ static inline void mtx_mul3(Mtx *dst, Mtx *a, Mtx *b) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-typedef struct Rec {
-    char pad0[0x30];
-    u16 ax;
-    u16 ay;
-    u16 az;
-} Rec;
-
 void Unk089BDE40::func_09C893B0_game_sub(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     Mtx m2;
-    Rec *r;
+    Unk089BDE40_D0_2 *r;
     s32 k;
     f32 az;
     f32 x, y, z;
 
     k = 0x59;
-    r = (Rec *)((char *)this + arg1->unk20 * 0x40 + 0xD0);
+    r = &this->unkD0_2[arg1->unk20];
     mtx_identity(&m);
-    rot_x(&m, ANG(r->ax));
-    rot_y(&m, ANG(r->ay));
-    az = ANG(r->az);
+    rot_x(&m, ANG(r->unk30));
+    rot_y(&m, ANG(r->unk32));
+    az = ANG(r->unk34);
     mtx_identity(&m2);
     rot_z4(&m2, az);
     mtx_mul3(&m, &m2, &m);

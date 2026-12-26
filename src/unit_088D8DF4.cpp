@@ -67,7 +67,7 @@ void Unk088CE05C::func_088D8ED4() {
             }
         }
         v += this->unk38A;
-        v += *(s8 *)((char *)this + 0x3D4);
+        v += *(s8 *)&this->unk3D4;
         if (this->unk1E8 == 7 && this->unk610 != 0) {
             v += 10;
         }

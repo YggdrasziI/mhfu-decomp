@@ -36,9 +36,9 @@ u8 Unk09A652A0::func_09BA6888_game_task() {
         k = 3;
     }
     if (is_local(this) == 1) {
-        *(u8 *)((char *)this + 0x60E) = k;
+        *(u8 *)&this->unk60E = k;
     } else {
-        k = *(u8 *)((char *)this + 0x60E);
+        k = *(u8 *)&this->unk60E;
     }
     return k;
 }

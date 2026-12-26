@@ -74,7 +74,7 @@ void Unk09A652A0::func_09A67530_game_task(u16 a1, u8 a2, s32 a3) {
     keep = flags & 1;
     if (!keep) {
         func_09A8B2F0_game_task(this);
-        *(u8 *)((char *)this + 0x67E) = 0;
+        *(u8 *)&this->unk67E = 0;
     }
     func_09A68118_game_task((Unk09A652A0 *)this);
     if (this->unk298 == 2) {
