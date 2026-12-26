@@ -4,6 +4,9 @@
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_lists.h"
+
+extern "C" {
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -39,21 +42,6 @@ static inline void vec_mul(Vec *b, Vec *a, Vec *dst) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-typedef struct Obj {
-    char pad0[0x40];
-    Vec pos;
-    char pad50[0xA6];
-    s16 hF6;
-    char padF8[8];
-    Vec scale;
-    char pad110[0x10];
-    u16 h120;
-    u16 h122;
-    u16 h124;
-    u16 h126;
-    f32 f128;
-} Obj;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760;
@@ -65,7 +53,7 @@ extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09CAD4A8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, Vec *, Vec *, char *, char *);
 
-void func_09B9F6D0_game_task(Obj *o) {
+void Unk089BDAB0::func_09B9F6D0_game_task() {
     Vec scale;
     Vec zero;
     Vec rot;
@@ -74,18 +62,20 @@ void func_09B9F6D0_game_task(Obj *o) {
     char *a;
     char *b;
 
-    vec_set(&scale, o->f128, o->f128, o->f128, o->f128);
-    func_08852114(D_089CC438, D_09C0B758_game_task, &o->scale, (f32)o->hF6);
-    vec_mul(&scale, &o->scale, &o->scale);
-    o->h120 += o->h124;
-    if (o->hF6 % 4 == 0) {
+    vec_set(&scale, this->unk128, this->unk128, this->unk128, this->unk128);
+    func_08852114(D_089CC438, D_09C0B758_game_task, &this->unk100, (f32)this->unkF6);
+    vec_mul(&scale, &this->unk100, &this->unk100);
+    this->unk120 += this->unk124;
+    if (this->unkF6 % 4 == 0) {
         base = D_09D19760;
         a = (char *)&base->unk19040[0];
         b = (char *)&base->unk19460[0];
         vec_set(&zero, 0.0f, 0.0f, 0.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        vec_set(&rot2, 0.0f, 0.0f, ANG((u32)o->h126), 0.0f);
-        func_09CAD4A8(0x210D, a, b, 0x55, 6, &o->pos, &rot, &scale, &zero, &rot2, D_09C0B7A0_game_task, D_09C0B7D8_game_task);
+        vec_set(&rot2, 0.0f, 0.0f, ANG((u32)this->unk126), 0.0f);
+        func_09CAD4A8(0x210D, a, b, 0x55, 6, &this->unk40, &rot, &scale, &zero, &rot2, D_09C0B7A0_game_task, D_09C0B7D8_game_task);
     }
-    o->hF6++;
+    this->unkF6++;
+}
+
 }

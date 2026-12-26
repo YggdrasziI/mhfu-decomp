@@ -10,7 +10,10 @@
  */
 
 #include "unk_nodes.h"
+#include "unk_lists.h"
+#include "unk_objects.h"
 
+extern "C" {
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -18,17 +21,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 kind;
-} Owner;
-
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    char pad60[0x8];
-    u8 b68;
-} Obj;
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -80,17 +72,19 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09C690A8_game_sub(Obj *o, Vec *out) {
+void Unk089BDCD8::func_09C690A8_game_sub(Vec *out) {
     Vec v;
-    if (o->b68 == 1 && ((Owner *)o->base.unkC)->kind != 0x3B) {
+    if (this->unk68 == 1 && this->unkC->unk1E8 != 0x3B) {
         vec_set(&v, 0.0f, 0.0f, -200.0f, 0.0f);
-        rot_yp(&v, 6.2831855f * (360.0f * (f32)*(u16 *)&o->base.unk3A / 65536.0f / 360.0f));
-        vec_add(&o->base.unk10, &v, out);
-    } else if (((Owner *)o->base.unkC)->kind == 0x4C) {
+        rot_yp(&v, 6.2831855f * (360.0f * (f32)*(u16 *)&this->unk3A / 65536.0f / 360.0f));
+        vec_add(&this->unk10, &v, out);
+    } else if (this->unkC->unk1E8 == 0x4C) {
         vec_set(&v, 0.0f, 0.0f, -140.0f, 0.0f);
-        rot_yp(&v, 6.2831855f * (360.0f * (f32)*(u16 *)&o->base.unk3A / 65536.0f / 360.0f));
-        vec_add(&o->base.unk10, &v, out);
+        rot_yp(&v, 6.2831855f * (360.0f * (f32)*(u16 *)&this->unk3A / 65536.0f / 360.0f));
+        vec_add(&this->unk10, &v, out);
     } else {
-        vec_copy(&o->base.unk10, out);
+        vec_copy(&this->unk10, out);
     }
+}
+
 }

@@ -46,10 +46,9 @@ extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 Ent *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
 void func_0886CE10(Unk08A62C7C *, s32);
-void func_0886CE4C(Unk08A62C7C *, s32, char *);
+void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
 s32 func_0886CDF8(Unk08A62C7C *, s32);
 char *func_08865F68(UnkObj_A *, s16);
-void func_09C690A8_game_sub(Unk089BDCD8 *, char *);
 
 void Unk089BDCD8::func_09C693F8_game_sub() {
     Ent *e;
@@ -103,9 +102,9 @@ void Unk089BDCD8::func_09C693F8_game_sub() {
     case 1:
         this->func_09C69708_game_sub();
         if (this->unk2B != 0xFF) {
-            char buf[0x18];
-            func_09C690A8_game_sub(this, buf);
-            func_0886CE4C(D_08A62C7C, this->unk2B, buf);
+            Vec buf;
+            this->func_09C690A8_game_sub(&buf);
+            func_0886CE4C(D_08A62C7C, this->unk2B, &buf);
             if (func_0886CDF8(D_08A62C7C, this->unk2B) == 0) {
                 this->unk66 = 2;
                 func_0886CE10(D_08A62C7C, this->unk2B);

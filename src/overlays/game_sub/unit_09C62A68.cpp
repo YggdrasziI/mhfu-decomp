@@ -10,27 +10,19 @@
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_mtx.h"
+#include "unk_lists.h"
 
+extern "C" {
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Dst {
-    char pad0[0x10];
-    Vec pos;
-    char pad20[0x32 - 0x20];
-    u16 u32;
-    char pad34[0x50 - 0x34];
-    Vec old;
-} Dst;
-
 extern Unk08A631A0 *D_08A631A0;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern void func_09C648C8_game_sub(Unk09D19760_19030_0 *, Vec *);
 
 static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     asm {
@@ -51,24 +43,26 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C62A68_game_sub(Unk09D19760_19030_0 *a, Dst *b, s16 n) {
+void Unk089BDC60::func_09C62A68_game_sub(Unk089BDC60_60 *b, s16 n) {
     Mtx *m;
 
-    b->u32 = func_088900C4(D_08A631A0, 1);
-    b->pos.x += a->unk10.x;
-    b->pos.y += a->unk10.y;
-    b->pos.z += a->unk10.z;
-    if (((char *)a->unkC) != 0) {
-        m = func_08865F68((UnkObj_A *)((char *)a->unkC), a->unk2A);
-        vec_xform(&b->pos, m, &b->pos);
-        b->pos.x += m->r[3].x;
-        b->pos.y += m->r[3].y;
-        b->pos.z += m->r[3].z;
+    b->unk32 = func_088900C4(D_08A631A0, 1);
+    b->unk10.x += this->unk10.x;
+    b->unk10.y += this->unk10.y;
+    b->unk10.z += this->unk10.z;
+    if (this->unkC != 0) {
+        m = func_08865F68(this->unkC, this->unk2A);
+        vec_xform(&b->unk10, m, &b->unk10);
+        b->unk10.x += m->r[3].x;
+        b->unk10.y += m->r[3].y;
+        b->unk10.z += m->r[3].z;
     }
     if (n < 5) {
-        vec_copy(&b->pos, &b->old);
+        vec_copy(&b->unk10, &b[1].unk10);
     }
     if (n == 0) {
-        func_09C648C8_game_sub((Unk09D19760_19030_0 *)a, &b->pos);
+        this->func_09C648C8_game_sub(&b->unk10);
     }
+}
+
 }

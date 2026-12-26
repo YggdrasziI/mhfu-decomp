@@ -29,16 +29,6 @@ typedef unsigned int u32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct VB {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-};
-
 static inline void vec_add(Vec *b, Vec *dst, Vec *a) {
     asm {
         lv.q C000, 0(a)
@@ -56,7 +46,6 @@ extern Unk09D19760 *D_09D19760_game_sub;
 u16 func_088900C4(Unk08A631A0 *, s32);
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BE020 *v);
-s32 func_09CA7DE0_game_sub(Unk089BE020 *, s32, s32, s32, s32, s32, Vec *, s32);
 
 void Unk089BE020::func_09CA79F0_game_sub() {
     static Vec ofs = {0.0f, 160.0f, 0.0f, 0.0f};
@@ -84,7 +73,7 @@ void Unk089BE020::func_09CA79F0_game_sub() {
     }
     this->unk64 = func_088900C4(D_08A631A0, 1);
     vec_add(&ofs, &this->unk70, &this->unkC->unk200);
-    func_09CA7DE0_game_sub(this, 7, this->unk68, 0, 0x80, this->unk20, &this->unk10, 2);
+    this->func_09CA7DE0_game_sub(7, this->unk68, 0, 0x80, this->unk20, &this->unk10, 2);
     this->unk48 |= 0x10;
     this->vfunc_20();
     {

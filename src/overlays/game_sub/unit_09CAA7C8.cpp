@@ -233,7 +233,6 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern s32 func_09B28E50(UnkObj_A *);
 extern void func_09C557E8_game_sub(UnkObj_A *);
-extern s32 func_09CACB38_game_sub(Unk089BE048 *);
 
 }
 
@@ -554,7 +553,7 @@ void Unk089BE048::func_09CAA7C8_game_sub() {
             return;
         }
         i = 0;
-        if ((u8)func_09CACB38_game_sub(this) == 1) {
+        if ((u8)this->func_09CACB38_game_sub() == 1) {
             if ((u8)func_09B28E50(own) == 1) {
                 s->unk273 = 1;
             } else {

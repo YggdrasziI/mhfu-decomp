@@ -5,6 +5,9 @@
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_mtx.h"
+#include "unk_lists.h"
+
+extern "C" {
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -15,10 +18,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 typedef struct B4 {
     u8 b0, b1, b2, b3;
 } B4;
@@ -28,35 +27,6 @@ typedef union Col {
     B4 c;
 } Col;
 
-typedef struct Part {
-    s16 h0;         /* 0x00 */
-    char pad2[0x1E];
-    s16 h20;        /* 0x20 */
-    s16 h22;        /* 0x22 */
-    char pad24[4];
-    u16 rz;         /* 0x28 */
-    char pad2A[2];
-    f32 s;          /* 0x2C */
-    char pad30[0x10];
-    Vec v;          /* 0x40 */
-    Col col;        /* 0x50 */
-    char pad54[0x2C];
-    Vec pos;        /* 0x80 */
-    char pad90[0x10];
-} Part;
-
-typedef struct Obj {
-    Unk09C18FD0_502C base;
-    Part parts[1];  /* 0xE0 */
-} Obj;
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    s32 idx;        /* 0x10 */
-    char pad14[0xC];
-    V3 pos;         /* 0x20 */
-} Obj2;
-
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
@@ -64,10 +34,10 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern u16 *D_09C0A948_game_task[];
 
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern s16 D_09C0A8A8_game_task[];
-extern f32 func_09B9B258_game_task(Obj *);
+extern f32 func_09B9B258_game_task(Unk089BD83C *);
 
 static inline f32 sqrt_vfpu(f32 x) {
     f32 r;
@@ -310,7 +280,7 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
     return &g->unk19A20[i];
 }
 
-void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
+void Unk089BD83C::func_09B97EA8_game_task(Unk09C18FD0_50A0 *a1) {
     Col col;
     f32 fb2;
     f32 fb;
@@ -319,7 +289,7 @@ void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
     Vec rot;
     Vec org;
     s16 mode;
-    Part *p;
+    Unk089BD83C_E0 *p;
     u16 k;
     char *tex;
     char *pal;
@@ -328,54 +298,54 @@ void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
     s8 r;
     u16 *tbl;
 
-    p = (Part *)((char *)o->parts + a1->idx * 0xA0);
+    p = (Unk089BD83C_E0 *)((char *)this->unkE0 + a1->unk10 * 0xA0);
     k = 1;
     tex = (char *)&D_09D19760->unk19040[0];
     pal = (char *)&D_09D19760->unk19460[0];
-    tbl = D_09C0A948_game_task[o->base.unkD];
-    if (tbl[p->h0] & 0x8000) {
-        r = func_088DE060(D_09A4F0D0, *(u8 *)&o->base.unkC4);
+    tbl = D_09C0A948_game_task[this->unkD];
+    if (tbl[p->unk0] & 0x8000) {
+        r = func_088DE060(D_09A4F0D0, *(u8 *)&this->unkC4);
         if (r == -1) {
             return;
         }
         tex = (char *)get_a(D_09D19760, (u8)r);
         pal = (char *)get_b(D_09D19760, (u8)r);
     }
-    if (p->h22 < 0) {
-        mode = tbl[p->h0] & ~0x8000;
+    if (p->unk22 < 0) {
+        mode = tbl[p->unk0] & ~0x8000;
     } else {
         mode = 1;
     }
-    s = func_09B9B258_game_task(o);
-    scale.x = s * (p->v.x * p->s);
-    scale.y = s * (p->v.y * p->s);
-    scale.z = s * (p->v.z * p->s);
-    rot.z = ANG((u32)p->rz);
+    s = func_09B9B258_game_task(this);
+    scale.x = s * (p->unk40.x * p->unk2C);
+    scale.y = s * (p->unk40.y * p->unk2C);
+    scale.z = s * (p->unk40.z * p->unk2C);
+    rot.z = ANG((u32)p->unk28);
     order = 3;
-    func_08861E9C(&scale, &rot, &a1->pos, order, &m);
+    func_08861E9C(&scale, &rot, &a1->unk20, order, &m);
     {
-        f32 q = 1.0f - 0.5f * ((f32)p->h0 / (f32)D_09C0A8A8_game_task[o->base.unkD]);
+        f32 q = 1.0f - 0.5f * ((f32)p->unk0 / (f32)D_09C0A8A8_game_task[this->unkD]);
 
-        col.w = p->col.w;
+        col.w = p->unk50;
         col.c.b3 = (u32)(col.c.b3 * q);
     }
-    if (p->h22 < 0) {
+    if (p->unk22 < 0) {
         k = 2;
-        switch (p->h0) {
+        switch (p->unk0) {
         case 0:
             org.z = 0.0f;
             org.y = 0.0f;
             org.x = 0.0f;
-            AIM(&org, &p->pos, &rot);
+            AIM(&org, &p->unk80, &rot);
             rot_x(&m, rot.x);
             rot_y(&m, rot.y);
             fb2 = 0.0f;
-            fb = (f32)(p->h20 & 0xF) / 16.0f;
+            fb = (f32)(p->unk20 & 0xF) / 16.0f;
             break;
         default:
             mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
-            fb2 = 0.25f * (f32)((p->h20 % 15) & 3);
-            fb = 0.25f * (f32)((p->h20 % 15) >> 2);
+            fb2 = 0.25f * (f32)((p->unk20 % 15) & 3);
+            fb = 0.25f * (f32)((p->unk20 % 15) >> 2);
             break;
         }
         GE_PUT((*(u32 *)&fb2 >> 8) | 0x4A000000);
@@ -388,4 +358,6 @@ void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
     GE_PUT(0xE7000000);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);
+}
+
 }

@@ -7,7 +7,9 @@
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_lists.h"
 
+extern "C" {
 /* Impact of a projectile by kind (+0xD) at pos: sounds and effects for the
  * local player, secondary objects for everyone. arg1 is the impact type. */
 #pragma optimize_for_size off
@@ -51,7 +53,7 @@ extern void func_09C9BD10(Vec *, s32, s32, f32, s32);
 extern void func_09CB9A60(Vec *, u16, f32);
 extern void func_09D1A298(Vec *, s32, f32, u16, u16);
 
-static inline s32 is_own(char *self) {
+static inline bool is_own(char *self) {
     Unk089CC438 *g = D_089CC438;
     return *(u16 *)(self + 0x18) == g->unk6AF0E;
 }
@@ -379,4 +381,6 @@ void func_09B7F490_game_task(char *self, s32 arg1, Vec *pos) {
         }
         break;
     }
+}
+
 }

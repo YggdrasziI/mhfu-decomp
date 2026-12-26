@@ -16,14 +16,14 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 extern "C" {
 
-extern void func_09B9EE18_game_task(char *);
+
 
 void Unk089BDAB0::func_09B9EDB0_game_task() {
     char *p;
 
     switch (this->unkD) {
     case 0:
-        func_09B9EE18_game_task((char *)this);
+        this->func_09B9EE18_game_task();
         break;
     }
     p = ((char *)this->unk84);

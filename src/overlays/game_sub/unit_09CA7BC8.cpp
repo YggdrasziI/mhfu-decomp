@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_village.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 /* func_09CA7BC8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -32,7 +33,6 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern Unk09CFB898 *D_09CFB898_game_sub;
 extern "C" s32 func_09C1C108_game_sub(Unk09CFB898 *);
-extern "C" s32 func_09CA7DE0_game_sub(Unk09D19760_19030_0 *, s32, s32, s32, s32, s32, Vec *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -63,7 +63,7 @@ static inline bool is_clear(Unk09D19760_19030_0 *o) {
     return !is_flag2(o);
 }
 
-extern "C" void func_09CA7BC8_game_sub(Unk09D19760_19030_0 *o)
+extern "C" void func_09CA7BC8_game_sub(Unk089BE020 *o)
 {
     f32 a;
 
@@ -75,12 +75,12 @@ extern "C" void func_09CA7BC8_game_sub(Unk09D19760_19030_0 *o)
         return;
     }
     {
-        vec_copy(&o->unk10, (Vec *)((char *)o + 0x80));
-        *(u16 *)((char *)o + 0x64) += 0x1B4;
-        a = 6.2831855f * (360.0f * (f32)(u32)*(u16 *)((char *)o + 0x64) / 65536.0f / 360.0f);
-        o->unk10.x = *(f32 *)((char *)o + 0x70) + 35.0f * sin_vfpu(8.0f * a);
-        o->unk10.y = *(f32 *)((char *)o + 0x74) + 15.0f * sin_vfpu(4.0f * a);
-        o->unk10.z = *(f32 *)((char *)o + 0x78) + 20.0f * sin_vfpu(5.0f * a);
-        func_09CA7DE0_game_sub(o, 7, *(s32 *)((char *)o + 0x68), 0, 0x80, o->unk20, &o->unk10, 2);
+        vec_copy(&o->unk10, (Vec *)&o->unk80);
+        o->unk64 += 0x1B4;
+        a = 6.2831855f * (360.0f * (f32)(u32)o->unk64 / 65536.0f / 360.0f);
+        o->unk10.x = o->unk70.x + 35.0f * sin_vfpu(8.0f * a);
+        o->unk10.y = o->unk70.y + 15.0f * sin_vfpu(4.0f * a);
+        o->unk10.z = o->unk70.z + 20.0f * sin_vfpu(5.0f * a);
+        o->func_09CA7DE0_game_sub(7, o->unk68, 0, 0x80, o->unk20, &o->unk10, 2);
     }
 }

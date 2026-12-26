@@ -2,7 +2,9 @@
  * Bounds (hypothesis): one function, func_09B70AF8_game_task.
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 
+extern "C" {
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -22,21 +24,21 @@ static inline s32 none(u8 n) {
     return 0;
 }
 
-void func_09B70AF8_game_task(Unk09C18FD0_502C *o) {
-    char *e;
+void Unk089BD3A0::func_09B70AF8_game_task() {
+    Unk089BD3A0_F0 *e;
     s16 *t;
     u8 n;
     f32 v;
 
-    e = (char *)o + 0xF0;
-    if (o->unk1E == 0) {
+    e = &this->unkF0;
+    if (this->unk1E == 0) {
         return;
     }
-    n = *(u8 *)(e + 1);
+    n = e->unk1;
     if (n >= 5 || n == 0xFF) {
         return;
     }
-    switch (o->unk2B & 0x3F) {
+    switch (this->unk2B & 0x3F) {
     case 9:
     case 11:
     case 13:
@@ -52,21 +54,23 @@ void func_09B70AF8_game_task(Unk09C18FD0_502C *o) {
     default:
         return;
     }
-    o->unk2B = t[n];
-    if (*(u8 *)(e + 0x38) == 1) {
-        o->unk2B |= 0x80;
-    } else if (*(u8 *)(e + 0x38) == 2) {
-        o->unk2B |= 0x40;
+    this->unk2B = t[n];
+    if (e->unk38 == 1) {
+        this->unk2B |= 0x80;
+    } else if (e->unk38 == 2) {
+        this->unk2B |= 0x40;
     }
-    o->unk27 = D_09BFEDA0_game_task[*(u8 *)(e + 1)];
-    if (0.0f != *(f32 *)(e + 0x20)) {
-        v = *(f32 *)(e + 0x20) * D_09BFED88_game_task[*(u8 *)(e + 1)];
+    this->unk27 = D_09BFEDA0_game_task[e->unk1];
+    if (0.0f != e->unk20) {
+        v = e->unk20 * D_09BFED88_game_task[e->unk1];
         if (v >= 255.0f) {
-            o->unk1E = 0xFF;
+            this->unk1E = 0xFF;
         } else if (v <= 1.0f) {
-            o->unk1E = 1;
+            this->unk1E = 1;
         } else {
-            o->unk1E = (u32)v;
+            this->unk1E = (u32)v;
         }
     }
+}
+
 }

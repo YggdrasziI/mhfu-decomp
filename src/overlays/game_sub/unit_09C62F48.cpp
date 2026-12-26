@@ -163,8 +163,6 @@ extern char *D_09CE8D68_game_sub[];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C60CA0_game_sub(UnkObj_A *, u8, s32, s16, void *, float);
 extern void func_09C6F068_game_sub(UnkObj_A *, s32, s32, s32, void *, float);
-extern void func_09C648C8_game_sub(Unk089BDC60 *, Vec *);
-extern void func_09C62A68_game_sub(Unk089BDC60 *, Unk089BDC60_60 *, s16);
 extern void func_09C62D18_game_sub(Unk089BDC60 *, Unk089BDC60_60 *, s16);
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_088DAC58(UnkObj_A *);
@@ -259,7 +257,7 @@ void Unk089BDC60::func_09C62F48_game_sub() {
         if (this->unk2B != 0xFF) {
             func_08865F24(this->unkC, &this->unk10, this->unk2A);
             if (this->unk38 == 0) {
-                func_09C648C8_game_sub(this, &this->unk10);
+                this->func_09C648C8_game_sub(&this->unk10);
             }
         }
         dur = 12;
@@ -276,7 +274,7 @@ void Unk089BDC60::func_09C62F48_game_sub() {
                 this->unk2B = 2;
             }
             if (prev < this->unk2B) {
-                func_09C648C8_game_sub(this, &this->unk10);
+                this->func_09C648C8_game_sub(&this->unk10);
             }
         }
         break;
@@ -301,7 +299,7 @@ void Unk089BDC60::func_09C62F48_game_sub() {
         if (this->unk2B != 0xFF) {
             func_08865F24(this->unkC, &this->unk10, this->unk2A);
             if (this->unk38 == 0) {
-                func_09C648C8_game_sub(this, &this->unk10);
+                this->func_09C648C8_game_sub(&this->unk10);
             }
         }
         dur = 4;
@@ -585,7 +583,7 @@ rec++;                    continue;
             if (rec->unk36 == 1) {
                 if (this->unk2B != 0xFF) {
                     if (rec->unk2C == 0) {
-                        func_09C62A68_game_sub(this, rec, i);
+                        this->func_09C62A68_game_sub(rec, i);
                     }
                 } else {
                     rec->unk2C = 0xFF;

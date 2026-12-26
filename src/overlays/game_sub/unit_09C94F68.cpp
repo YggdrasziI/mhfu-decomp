@@ -6,6 +6,10 @@
  */
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_objects.h"
+#include "unk_lists.h"
+
+extern "C" {
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -16,34 +20,9 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Owner {
-    char pad0[0x10];
-    Vec pos;
-} Owner;
-
-typedef struct Sub {
-    char pad0[0x1E6];
-    u16 unk1E6;
-    char pad1E8[0x694 - 0x1E8];
-    u16 unk694;
-} Sub;
-
-typedef struct Ent {
-    char pad0[0xC];
-    Sub *sub;
-    Vec pos;
-    u32 unk20;
-    u8 unk24;
-    char pad25[4];
-    u8 unk29;
-    u8 unk2A;
-    u8 unk2B;
-} Ent;
-
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
-extern Ent *func_09C33980_game_sub(Unk09D19760 *p, s32 n);
-extern u8 func_09C94EA0_game_sub(char *self, u16 id, s8 k);
+extern Unk09D19760_19030_0 *func_09C33980_game_sub(Unk09D19760 *p, s32 n);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -195,16 +174,16 @@ static inline u16 vec_angle(Vec *v) {
     return (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v->z, v->x) / 6.2831855f);
 }
 
-Ent *func_09C94F68_game_sub(char *self, s32 mode) {
+Unk09D19760_19030_0 *Unk089BDF08::func_09C94F68_game_sub(s32 mode) {
     s32 n;
     s32 i;
-    Ent *e;
-    char *s;
+    Unk09D19760_19030_0 *e;
+    Unk089BDF08_60 *s;
     u16 ang;
     Vec a, b, v, c, d;
     f32 dist;
 
-    s = self + 0x60;
+    s = &this->unk60;
     n = D_09D19760_game_sub->unk19030.unk4;
     for (i = 0; i < n; i++) {
         e = func_09C33980_game_sub(D_09D19760_game_sub, i);
@@ -224,46 +203,48 @@ Ent *func_09C94F68_game_sub(char *self, s32 mode) {
         if (e->unk2B != 0) {
             continue;
         }
-        if ((s32)(e->sub->unk1E6 == D_089CC438->unk28) != 1) {
+        if ((s32)(e->unkC->unk1E6 == D_089CC438->unk28) != 1) {
             continue;
         }
-        if (func_09C94EA0_game_sub(self, e->sub->unk694, *(s8 *)(s + 0x60)) == 0) {
+        if (this->func_09C94EA0_game_sub(((Unk088CE05C *)e->unkC)->unk694, s->unk60) == 0) {
             continue;
         }
-        vec_copy(&a, (Vec *)(s + 0x10));
-        vec_copy(&b, &e->pos);
+        vec_copy(&a, &s->unk10);
+        vec_copy(&b, &e->unk10);
         a.y = 0.0f;
         b.y = 0.0f;
-        if (!(vec_dist(&a, &b) < *(f32 *)(s + 0x30))) {
+        if (!(vec_dist(&a, &b) < s->unk30)) {
             continue;
         }
         v.y = 0.0f;
         v.w = 0.0f;
         {
-            f32 ez = e->pos.z;
-            f32 ex = e->pos.x;
-            v.x = ((Owner *)self)->pos.x - ex;
-            v.z = ((Owner *)self)->pos.z - ez;
+            f32 ez = e->unk10.z;
+            f32 ex = e->unk10.x;
+            v.x = this->unk10.x - ex;
+            v.z = this->unk10.z - ez;
         }
         vec_normalize(&v);
         ang = vec_angle(&v) - 0x4000;
-        if ((u16)(ang - *(s32 *)(s + 0x54) + 0x3000) >= 0x6000) {
+        if ((u16)(ang - s->unk54 + 0x3000) >= 0x6000) {
             continue;
         }
         if (mode == 0) {
-            *(s32 *)(s + 0x40) = ang;
+            s->unk40 = ang;
             return e;
         }
-        vec_copy(&c, &((Owner *)self)->pos);
-        vec_copy(&d, &e->pos);
+        vec_copy(&c, &this->unk10);
+        vec_copy(&d, &e->unk10);
         c.y = 0.0f;
         d.y = 0.0f;
         dist = vec_dist(&c, &d);
-        *(f32 *)(s + 0x34) = dist;
+        s->unk34 = dist;
         if (dist < 30.0f) {
             e->unk2B = 1;
             return e;
         }
     }
     return 0;
+}
+
 }

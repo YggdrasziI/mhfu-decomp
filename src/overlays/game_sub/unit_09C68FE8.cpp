@@ -38,7 +38,6 @@ extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
 extern Row D_09CD8FB0_game_sub[];
-extern void func_09C690A8_game_sub(Unk09D19760_19030_0 *, Vec *);
 extern s32 func_0886CC24(Unk08A62C7C *, Ent *, Vec *);
 
 s32 Unk089BDCD8::func_09C68FE8_game_sub() {
@@ -60,7 +59,7 @@ s32 Unk089BDCD8::func_09C68FE8_game_sub() {
     e.w = 200.0f;
     e.v1A = 1;
     e.v1C = 0;
-    func_09C690A8_game_sub(this, &pos);
+    this->func_09C690A8_game_sub(&pos);
     return func_0886CC24(D_08A62C7C, &e, &pos);
 }
 

@@ -51,33 +51,23 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Elem {
-    char *target;
-    char pad4[0xC];
-    Vec pos;
-    char pad20[2];
-    s16 flags;
-    char pad24[0xC];
-} Elem;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s16 D_09CE6360_game_sub[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
-extern void func_09C5B808_game_sub(Unk09D19760_19030_0 *o, Vec *v, Elem *e);
-extern void func_09C5B4E8_game_sub(Unk09D19760_19030_0 *o, Mtx *m, Elem *e, u8 k);
+extern void func_09C5B4E8_game_sub(Unk09D19760_19030_0 *o, Mtx *m, Unk089BDBE8_60 *e, u8 k);
 
 void Unk089BDBE8::func_09C5B1C0_game_sub() {
     char *owner;
-    Elem *e;
+    Unk089BDBE8_60 *e;
     s16 i;
     s16 n;
     Mtx m;
     Vec v;
 
     owner = ((char *)this->unkC);
-    e = (Elem *)((char *)this + 0x60);
+    e = this->unk60;
     this->unk48 &= ~0x10;
     if (!(bool)(this->unk48 & 2) == false) {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -105,14 +95,14 @@ void Unk089BDBE8::func_09C5B1C0_game_sub() {
     n = D_09CE6360_game_sub[this->unk24];
     i = 0;
     if (n > 0) do {
-        e->flags ^= 1;
-        func_09C5B808_game_sub(this, &v, e);
+        e->unk22 ^= 1;
+        this->func_09C5B808_game_sub(&v, e);
         func_09C5B4E8_game_sub(this, &m, e, 0);
         vec_xform(&m, &v, &v);
-        vec_add(&e->pos, &m.r[3], &v);
-        if (e->flags & 1) {
-            if (e->target != 0) {
-                vec_copy(&e->pos, (Vec *)(e->target + 0x10));
+        vec_add(&e->unk10, &m.r[3], &v);
+        if (e->unk22 & 1) {
+            if (e->unk0 != 0) {
+                vec_copy(&e->unk10, (Vec *)(e->unk0 + 0x10));
             }
         }
         i++;

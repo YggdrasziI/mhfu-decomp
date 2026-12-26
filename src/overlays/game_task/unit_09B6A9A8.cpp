@@ -14,7 +14,7 @@ extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
 extern s8 D_09BFDF30_game_task[];
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
 void Unk089BD35C::func_09B6A9A8_game_task(s32 arg1) {
     Unk089BD35C_E0 *p;
@@ -26,10 +26,10 @@ void Unk089BD35C::func_09B6A9A8_game_task(s32 arg1) {
         case 0x16:
             p = this->unkE0;
             for (i = 0; i < 2; i++, p++) {
-                if (p->unk4 != 0 && (s32)((*(s32 *)(p->unk4 + 4) & 4) != 0) == 0) {
-                    func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p->unk4, p->unk4 + 0x20, 0);
+                if (p->unk4 != 0 && (s32)((p->unk4->unk4 & 4) != 0) == 0) {
+                    func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p->unk4, &p->unk4->unk20, 0);
                     if ((u8)arg1 == 0) {
-                        *(s32 *)(p->unk4 + 4) |= 4;
+                        p->unk4->unk4 |= 4;
                     }
                 }
             }
@@ -38,7 +38,7 @@ void Unk089BD35C::func_09B6A9A8_game_task(s32 arg1) {
         break;
     }
     if (((char *)this->unk84) != 0 && (s32)((*(s32 *)(((char *)this->unk84) + 4) & 4) != 0) == 0) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)((char *)this->unk84), ((char *)this->unk84) + 0x20, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this->unk84, &this->unk84->unk20, 0);
         if ((u8)arg1 == 0) {
             *(s32 *)(((char *)this->unk84) + 4) |= 4;
         }

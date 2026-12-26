@@ -4,6 +4,7 @@
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_mtx.h"
+#include "unk_lists.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -14,10 +15,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct Ent {
     f32 a, b;
@@ -47,7 +44,7 @@ static inline void rotate(Vec *v, Vec *dst, Mtx *m) {
     }
 }
 
-static inline void grow(Unk09C18FD0_502C *o) {
+static inline void grow(Unk089BD35C *o) {
     u8 n;
     f32 x;
 
@@ -62,19 +59,19 @@ static inline void grow(Unk09C18FD0_502C *o) {
     }
 }
 
-void func_09B6AFE8_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD35C::func_09B6AFE8_game_task() {
     Vec v;
     Vec r;
-    char *owner;
+    UnkObj_A *owner;
     Ent *t;
 
-    owner = ((char *)o->unk10);
-    switch (o->unkD) {
+    owner = this->unk10;
+    switch (this->unkD) {
     case 0x12:
-        o->func_09B67638_game_task(0x400);
+        this->func_09B67638_game_task(0x400);
         break;
     case 8:
-        o->func_09B67638_game_task(0x1010);
+        this->func_09B67638_game_task(0x1010);
         break;
     case 6:
     case 0xA:
@@ -83,27 +80,27 @@ void func_09B6AFE8_game_task(Unk09C18FD0_502C *o) {
     case 0xE:
     case 0xF:
     case 0x15:
-        o->func_09B67638_game_task(0x1000);
+        this->func_09B67638_game_task(0x1000);
         break;
     default:
-        o->func_09B67638_game_task(0);
+        this->func_09B67638_game_task(0);
         break;
     }
-    o->func_09B674C0_game_task((UnkObj_A *)((char *)o->unk10), D_09BFDEF0_game_task[o->unkD], D_09BFDEE8_game_task);
-    o->unk34 = D_09BFDD88_game_task[o->unk26];
-    o->unk38 = 0;
-    o->unk18 = *(u16 *)(owner + 0x29A);
-    if (D_09BFDF10_game_task[o->unkD] == 0) {
-        o->unk14 = 0;
+    this->func_09B674C0_game_task(this->unk10, D_09BFDEF0_game_task[this->unkD], D_09BFDEE8_game_task);
+    this->unk34 = D_09BFDD88_game_task[this->unk26];
+    this->unk38 = 0;
+    this->unk18 = owner->unk29A;
+    if (D_09BFDF10_game_task[this->unkD] == 0) {
+        this->unk14 = 0;
     }
-    switch (o->unkD) {
+    switch (this->unkD) {
     default:
-        if (*(u16 *)(owner + 0x324) == 0x1A1) {
+        if (owner->unk324 == 0x1A1) {
             t = D_09BFE048_game_task;
         } else {
             t = D_09BFE060_game_task;
         }
-        o->unkB0.y = -0.8f;
+        this->unkB0.y = -0.8f;
         break;
     case 0xC:
     case 0xD:
@@ -111,36 +108,36 @@ void func_09B6AFE8_game_task(Unk09C18FD0_502C *o) {
     case 0xF:
     case 0x15:
         t = D_09BFE078_game_task;
-        o->unkB0.y = -0.04f;
+        this->unkB0.y = -0.04f;
         break;
     }
     v.x = 0.0f;
     v.y = 0.0f;
-    v.z = t[o->unk8B].a;
+    v.z = t[this->unk8B].a;
     v.w = 0.0f;
-    o->unk8A = 0;
-    if (func_088D6A1C((UnkObj_A *)owner, 0x2E) == 1) {
+    this->unk8A = 0;
+    if (func_088D6A1C(owner, 0x2E) == 1) {
         v.z *= 1.5f;
-        o->unk8A |= 2;
+        this->unk8A |= 2;
     }
-    if (func_088D6A1C((UnkObj_A *)owner, 0x43) == 1) {
-        o->unk8A |= 4;
-        grow(o);
+    if (func_088D6A1C(owner, 0x43) == 1) {
+        this->unk8A |= 4;
+        grow(this);
     }
-    if (func_088D6A54((UnkObj_A *)owner, 9) == 1) {
-        o->unk8A |= 4;
-        grow(o);
+    if (func_088D6A54(owner, 9) == 1) {
+        this->unk8A |= 4;
+        grow(this);
     }
-    rotate(&v, &r, (Mtx *)(owner + 0x10));
-    o->unkA0.x = 2.0f * r.x;
-    o->unkA0.y = 2.0f * t[o->unk8B].b;
-    o->unkA0.z = 2.0f * r.z;
-    o->unkB0.x = 0.0f;
-    o->unkB0.z = 0.0f;
-    if (func_088D6A54((UnkObj_A *)owner, 0x19)) {
-        o->unk1E <<= 1;
+    rotate(&v, &r, (Mtx *)owner->unk10);
+    this->unkA0.x = 2.0f * r.x;
+    this->unkA0.y = 2.0f * t[this->unk8B].b;
+    this->unkA0.z = 2.0f * r.z;
+    this->unkB0.x = 0.0f;
+    this->unkB0.z = 0.0f;
+    if (func_088D6A54(owner, 0x19)) {
+        this->unk1E <<= 1;
     }
-    o->unk8B = 0;
+    this->unk8B = 0;
 }
 
 }

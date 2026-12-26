@@ -10,32 +10,24 @@
  * Names are hypotheses read from the code.
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 
+extern "C" {
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 
-typedef struct Rec {
-    s8 v;
-    u8 pad[0x13];
-} Rec;
-
-typedef struct Obj {
-    char pad0[0x41];
-    u8 unk41;
-    char pad42[0x2A];
-    Rec rec[1];
-} Obj;
-
-s32 func_09CB1390_game_sub(Obj *o) {
-    Rec *r = o->rec;
+s32 Unk089BE098::func_09CB1390_game_sub() {
+    Unk089BE098_6C_0 *r = this->unk6C.unk0;
     u8 i;
-    for (i = 0; i < o->unk41; i++, r++) {
-        if (r->v < 30) {
+    for (i = 0; i < this->unk41; i++, r++) {
+        if (r->unk0 < 30) {
             return 0;
         }
     }
     return 1;
+}
+
 }

@@ -67,9 +67,6 @@ extern void *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088DA398(UnkObj_A *, u8);
 extern void func_09B6D350_game_task(Vec *, char *, s32 *, s16);
-extern void func_09B703C8_game_task(Unk09C18FD0_502C *);
-extern void func_09B70AF8_game_task(Unk09C18FD0_502C *);
-extern f32 func_09B72608_game_task(Unk09C18FD0_502C *, u16, u16);
 extern void func_09B726A0_game_task(Unk09C18FD0_502C *, s16);
 
 /* The compiler's assembler has no syntax for these prefixes and constant. */
@@ -271,7 +268,7 @@ void Unk089BD3A0::func_09B6F780_game_task() {
         } else if (this->unkD0 % 100 < s) {
             sub->b38 = 1;
         }
-        func_09B703C8_game_task(this);
+        this->func_09B703C8_game_task();
         k = sub->w30;
         base = *(f32 *)(k + 4);
         amp = *(f32 *)(k + 8);
@@ -332,25 +329,25 @@ void Unk089BD3A0::func_09B6F780_game_task() {
         func_09B6D350_game_task(&this->unk40, ((char *)this->unk10), (s32 *)this->unk90, this->unkC4);
         this->unkA0.x = 0.0f;
         this->unkA0.y = 0.0f;
-        this->unkA0.z = base + amp * func_09B72608_game_task(this, this->unkD0, 0x10);
+        this->unkA0.z = base + amp * this->func_09B72608_game_task(this->unkD0, 0x10);
         vec_rot_x(&this->unkA0, ANG(this->unk90[0]));
         vec_rot_y(&this->unkA0, ANG(this->unk90[1]));
-        this->unkB0.y = -(e->f10 + amp2 * func_09B72608_game_task(this, this->unkD0 >> 1, 0xF));
+        this->unkB0.y = -(e->f10 + amp2 * this->func_09B72608_game_task(this->unkD0 >> 1, 0xF));
         break;
     case 2:
         func_08865F68((UnkObj_A *)owner, this->unkC4);
-        this->unkA0.x = base + amp * func_09B72608_game_task(this, this->unkD0 >> 2, 0xE);
+        this->unkA0.x = base + amp * this->func_09B72608_game_task(this->unkD0 >> 2, 0xE);
         if ((this->unkD0 >> 3) & 1) {
             this->unkA0.x = -this->unkA0.x;
         }
-        this->unkA0.y = 2.0f * (base + amp * func_09B72608_game_task(this, this->unkD0 >> 4, 0xC));
-        this->unkA0.z = base + amp * func_09B72608_game_task(this, this->unkD0 >> 5, 0xB);
+        this->unkA0.y = 2.0f * (base + amp * this->func_09B72608_game_task(this->unkD0 >> 4, 0xC));
+        this->unkA0.z = base + amp * this->func_09B72608_game_task(this->unkD0 >> 5, 0xB);
         if ((this->unkD0 >> 6) & 1) {
             this->unkA0.z = -this->unkA0.z;
         }
         this->unk90[0] = TO_ANG(atan2_vfpu(this->unkA0.y, sqrt_vfpu(this->unkA0.x * this->unkA0.x + this->unkA0.z * this->unkA0.z)));
         this->unk90[1] = TO_ANG(atan2_vfpu(this->unkA0.x, this->unkA0.z)) + 0x7FFF + 1;
-        this->unkB0.y = -(e->f10 + amp2 * func_09B72608_game_task(this, this->unkD0 >> 7, 9));
+        this->unkB0.y = -(e->f10 + amp2 * this->func_09B72608_game_task(this->unkD0 >> 7, 9));
         break;
     }
     vec_copy(&this->unk40, &this->unk50);
@@ -363,7 +360,7 @@ void Unk089BD3A0::func_09B6F780_game_task() {
     }
     sub->b27 = 0;
     if (e->h4 != -1) {
-        func_09B70AF8_game_task(this);
+        this->func_09B70AF8_game_task();
     }
 }
 

@@ -5,6 +5,7 @@
  */
 #include "unk_main.h"
 #include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -13,49 +14,14 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09B82FA0_game_task();
-};
-typedef void (C::*PMF)();
-
-struct Obj;
-
-typedef struct Node {
-    char pad0[0x10];
-    s32 id;         /* 0x10 */
-    char pad14[0xC];
-    Vec pos;        /* 0x20 */
-    Obj *owner;     /* 0x30 */
-    PMF pm;         /* 0x34 */
-} Node;
-
-typedef struct Part {
-    s16 kind;       /* 0x0 */
-    s16 h2;
-    Node *node;     /* 0x4 */
-    s16 h8;
-    s16 hA;
-    s16 hC;
-    s16 hE;
-} Part;
-
-struct Obj {
-    char pad0[0x1A];
-    u16 h1A;        /* 0x1A */
-    char pad1C[0x24];
-    Vec pos;        /* 0x40 */
-    char pad50[0x90];
-    u8 bE0, bE1, bE2, bE3;
-    char padE4[0x20];
-    Part part[3];   /* 0x104 */
-};
+typedef void (Unk09C18FD0_502C::*PMF)(Unk09C18FD0_50A0 *);
 
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
+extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -64,51 +30,51 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline void set_owner(Node *n, Obj *o, PMF pm) {
+static inline void set_owner(Unk09C18FD0_50A0 *n, Unk089BD4B0 *o, PMF pm) {
     if (o != 0 && pm) {
-        n->owner = o;
-        n->pm = pm;
+        n->unk30 = o;
+        n->unk34 = pm;
     }
 }
 
-void func_09B837B0_game_task(Obj *o) {
-    Part *p;
+void Unk089BD4B0::func_09B837B0_game_task() {
+    Unk089BD4B0_104 *p;
     s32 i;
 
-    o->h1A = 0xFFFF;
-    o->bE0 = 0;
-    o->bE1 = 0;
-    o->bE2 = 0;
-    o->bE3 = 0;
-    p = o->part;
+    this->unk1A = 0xFFFF;
+    this->unkE0.unk0 = 0;
+    this->unkE0.unk1 = 0;
+    this->unkE0.unk2 = 0;
+    this->unkE0.unk3 = 0;
+    p = this->unkE0.unk24;
     for (i = 0; i < 3; i++, p++) {
-        p->kind = i;
-        p->h8 = 0;
-        p->hA = 0;
-        switch (p->kind) {
+        p->unk0 = i;
+        p->unk8 = 0;
+        p->unkA = 0;
+        switch (p->unk0) {
         case 0:
         case 1:
         default:
-            p->hC = 0;
+            p->unkC = 0;
             break;
         case 2:
-            p->hC = func_088900C4(D_08A631A0, 1);
+            p->unkC = func_088900C4(D_08A631A0, 1);
             break;
         }
-        p->node = func_09B66C68_game_task(D_09C18FD0_game_task);
-        if (p->node != 0) {
-            p->node->id = i;
-            set_owner(p->node, o, (PMF)&C::func_09B82FA0_game_task);
-            vec_copy(&o->pos, &p->node->pos);
-            switch (p->kind) {
+        p->unk4 = func_09B66C68_game_task(D_09C18FD0_game_task);
+        if (p->unk4 != 0) {
+            p->unk4->unk10 = i;
+            set_owner(p->unk4, this, (PMF)&Unk089BD4B0::func_09B82FA0_game_task);
+            vec_copy(&this->unk40, &p->unk4->unk20);
+            switch (p->unk0) {
             default:
                 break;
             case 1:
-                p->node->pos.y += 5.0f;
+                p->unk4->unk20.y += 5.0f;
                 break;
             }
         } else {
-            p->node = 0;
+            p->unk4 = 0;
         }
     }
 }

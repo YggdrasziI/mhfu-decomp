@@ -79,7 +79,6 @@ extern s16 D_09CE8EF0_game_sub[];
 u16 func_088900C4(Unk08A631A0 *, s32);
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
-void func_09C648C8_game_sub(Unk09D19760_19030_0 *p, Vec *v);
 
 void Unk089BDC60::func_09C61D58_game_sub() {
     s16 n;
@@ -117,7 +116,7 @@ void Unk089BDC60::func_09C61D58_game_sub() {
     switch (this->unk24) {
     case 0:
     case 6:
-        func_09C648C8_game_sub(this, &this->unk10);
+        this->func_09C648C8_game_sub(&this->unk10);
         break;
     case 4:
         this->unk3A = func_088900C4(D_08A631A0, 1);

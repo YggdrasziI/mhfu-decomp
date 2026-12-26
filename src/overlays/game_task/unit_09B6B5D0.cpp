@@ -3,6 +3,7 @@
  * Owns the pointer(s) to member at 0x09BFE090 ({0, -1, func_09B6AAF0_game_task}).
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -13,93 +14,12 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-struct Obj;
-typedef void (Obj::*PMF)();
-
-struct Part {
-    s32 w0;
-    s32 flags;      /* 0x04 */
-    char pad8[8];
-    s32 w10;        /* 0x10 */
-    char pad14[0xC];
-    Vec pos;        /* 0x20 */
-    Obj *self;      /* 0x30 */
-    PMF draw;       /* 0x34 */
-};
-
-struct Ent {
-    s16 idx;        /* 0x00 */
-    Part *part;     /* 0x04 */
-    s16 h8;
-    s16 hA;
-    s16 hC;
-};
-
-struct Obj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    char pad4[9];
-    u8 kind;        /* 0x0D */
-    char padE;
-    u8 bF;
-    char *owner;    /* 0x10 */
-    u8 b14;
-    u8 b15;
-    char pad16[2];
-    u16 id;         /* 0x18 */
-    char pad1A[3];
-    u8 b1D;
-    char pad1E[8];
-    u8 b26;
-    char pad27[0xD];
-    s32 w34;
-    s32 w38;
-    u8 b3C;
-    char pad3D[3];
-    Vec pos;        /* 0x40 */
-    Vec old;        /* 0x50 */
-    char pad60[6];
-    u16 h66;
-    char *target;   /* 0x68 */
-    char pad6C[0xC];
-    PMF step;       /* 0x78 */
-    Part *part;     /* 0x84 */
-    char pad88;
-    u8 b89;
-    u8 b8A;
-    u8 state;       /* 0x8B */
-    char pad8C[4];
-    s32 rx;         /* 0x90 */
-    s32 ry;
-    s32 rz;
-    char pad9C[4];
-    Vec vel;        /* 0xA0 */
-    Vec acc;        /* 0xB0 */
-    char padC0[2];
-    s16 timer;      /* 0xC2 */
-    s16 life;       /* 0xC4 */
-    char padC6[0xA];
-    u16 hD0;
-    char padD2[0xE];
-    Ent ent[2];     /* 0xE0 */
-    void func_09B6AAF0_game_task();
-};
+typedef void (Unk09C18FD0_502C::*PMF)(Unk09C18FD0_50A0 *);
 
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern Part *func_09B66C68_game_task(Unk09C18FD0 *);
+extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -108,37 +28,37 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline void bind_draw(Part *p, Obj *o, PMF pm) {
+static inline void bind_draw(Unk09C18FD0_50A0 *p, Unk089BD35C *o, PMF pm) {
     if (o != 0 && pm) {
-        p->self = o;
-        p->draw = pm;
+        p->unk30 = o;
+        p->unk34 = pm;
     }
 }
 
-void func_09B6B5D0_game_task(Obj *o) {
-    Ent *e = o->ent;
+void Unk089BD35C::func_09B6B5D0_game_task() {
+    Unk089BD35C_E0 *e = this->unkE0;
     s16 i;
 
     for (i = 0; i < 2; i++, e++) {
-        e->idx = i;
-        e->h8 = 0;
-        e->hA = 0;
-        e->hC = 0;
-        e->part = func_09B66C68_game_task(D_09C18FD0_game_task);
-        if (e->part != 0) {
-            e->part->w10 = i;
-            bind_draw(e->part, o, &Obj::func_09B6AAF0_game_task);
-            vec_copy(&o->pos, &e->part->pos);
-            switch (e->idx) {
+        e->unk0 = i;
+        e->unk8 = 0;
+        e->unkA = 0;
+        e->unkC = 0;
+        e->unk4 = func_09B66C68_game_task(D_09C18FD0_game_task);
+        if (e->unk4 != 0) {
+            e->unk4->unk10 = i;
+            bind_draw(e->unk4, this, (PMF)&Unk089BD35C::func_09B6AAF0_game_task);
+            vec_copy(&this->unk40, &e->unk4->unk20);
+            switch (e->unk0) {
             case 0:
-                e->part->pos.y += 5.0f;
+                e->unk4->unk20.y += 5.0f;
                 break;
             case 1:
-                e->part->pos.y += 1060.0f;
+                e->unk4->unk20.y += 1060.0f;
                 break;
             }
         } else {
-            e->part = 0;
+            e->unk4 = 0;
         }
     }
 }

@@ -31,7 +31,6 @@ extern "C" {
 extern Vec D_09CF6AA0_game_sub[4];
 
 extern u8 func_08864408(char *, s32, f32);
-extern s32 func_09CB1390_game_sub(Unk089BE098 *);
 extern void func_09CB1218_game_sub(Unk089BE098 *, Unk089BE098_6C_0 *, u8);
 
 static inline void rot_yp(Vec *v, f32 a) {
@@ -91,7 +90,7 @@ void Unk089BE098::func_09CB0D70_game_sub() {
     }
 
     if (this->unk38 >= 30) {
-        if (this->unk29 == 1 && (u8)func_09CB1390_game_sub(this) == 1) {
+        if (this->unk29 == 1 && (u8)this->func_09CB1390_game_sub() == 1) {
             this->unk48 &= ~0x10;
             {
                 PMF pm = &Unk09D19760_19030_0::vfunc_24;

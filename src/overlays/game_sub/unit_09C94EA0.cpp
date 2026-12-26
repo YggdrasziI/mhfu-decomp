@@ -3,12 +3,15 @@
  * Returns whether the value b (signed byte) is accepted for the kind a
  * (0x88-0x8F); other kinds are always accepted. The first parameter is unused.
  */
+#include "unk_lists.h"
+
+extern "C" {
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-u8 func_09C94EA0_game_sub(char *p, u16 a, s8 b)
+u8 Unk089BDF08::func_09C94EA0_game_sub(u16 a, s8 b)
 {
     switch (a) {
     case 0x88:
@@ -35,4 +38,6 @@ u8 func_09C94EA0_game_sub(char *p, u16 a, s8 b)
         return 1;
     }
     return 1;
+}
+
 }

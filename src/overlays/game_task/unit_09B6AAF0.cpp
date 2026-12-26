@@ -5,6 +5,9 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_mtx.h"
+#include "unk_lists.h"
+
+extern "C" {
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,10 +18,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 typedef struct B4 {
     u8 b0, b1, b2, b3;
 } B4;
@@ -27,19 +26,6 @@ typedef union Col {
     s32 w;
     B4 c;
 } Col;
-
-typedef struct Part {
-    s16 h0;
-    char *node;
-    s16 h8;
-    s16 hA;
-    s32 wC;
-} Part;
-
-typedef struct Obj {
-    char pad0[0xE0];
-    Part parts[2];
-} Obj;
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -52,7 +38,7 @@ extern char D_09BFDFF0_game_task[];
 extern s16 D_09BFE020_game_task[];
 extern void func_08852200(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u16 arg4, Col arg5);
 
 static inline void mul33(Mtx *dst, Mtx *a, char *b) {
@@ -80,39 +66,39 @@ static inline u8 is_cur(u16 id, Unk089CC438 *g) {
     return id == g->unk6AF0E;
 }
 
-void func_09B6AAF0_game_task(char *o, char *arg1) {
+void Unk089BD35C::func_09B6AAF0_game_task(Unk09C18FD0_50A0 *arg1) {
     Col col;
     f32 fa;
     f32 fb;
     Vec scale;
     Vec rot;
     Mtx m;
-    Part *part;
+    Unk089BD35C_E0 *part;
     UnkObj_A_50 *mdl;
     UnkObj_A_70 *pal;
     u8 mode;
     u16 k;
     s32 id;
 
-    if (is_cur(*(u16 *)(o + 0x18), D_089CC438) == 0) {
+    if (is_cur(this->unk18, D_089CC438) == 0) {
         return;
     }
     mdl = &D_09D19760->unk19040[0];
     pal = &D_09D19760->unk19460[0];
-    part = &((Obj *)o)->parts[*(s32 *)(arg1 + 0x10)];
+    part = &this->unkE0[arg1->unk10];
     k = 2;
-    switch (part->h0) {
+    switch (part->unk0) {
     case 0:
-        func_08852200(D_089CC438, part->h8, D_09BFDF88_game_task, &scale);
-        func_088522CC(D_089CC438, D_09BFDFD0_game_task, part->hA, &col);
+        func_08852200(D_089CC438, part->unk8, D_09BFDF88_game_task, &scale);
+        func_088522CC(D_089CC438, D_09BFDFD0_game_task, part->unkA, &col);
         mode = 1;
         break;
     case 1:
-        func_08852200(D_089CC438, part->h8, D_09BFDFB0_game_task, &scale);
-        func_088522CC(D_089CC438, D_09BFDFF0_game_task, part->hA, &col);
+        func_08852200(D_089CC438, part->unk8, D_09BFDFB0_game_task, &scale);
+        func_088522CC(D_089CC438, D_09BFDFF0_game_task, part->unkA, &col);
         mode = 2;
-        fa = 0.25f * (part->h8 & 1);
-        fb = 0.0625f * ((part->h8 >> 1) & 1);
+        fa = 0.25f * (part->unk8 & 1);
+        fb = 0.0625f * ((part->unk8 >> 1) & 1);
         *D_089CC000 = (*(u32 *)&fa >> 8) | 0x4A000000;
         D_089CC000 += 1;
         *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
@@ -121,8 +107,8 @@ void func_09B6AAF0_game_task(char *o, char *arg1) {
     default:
         return;
     }
-    func_08861E9C(&scale, &rot, (V3 *)(arg1 + 0x20), 0, &m);
-    id = D_09BFE020_game_task[part->h0];
+    func_08861E9C(&scale, &rot, &arg1->unk20, 0, &m);
+    id = D_09BFE020_game_task[part->unk0];
     switch (mode) {
     case 0:
         break;
@@ -142,4 +128,6 @@ void func_09B6AAF0_game_task(char *o, char *arg1) {
     D_089CC000 += 1;
     *D_089CC000 = 0x4B000000;
     D_089CC000 += 1;
+}
+
 }

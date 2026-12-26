@@ -27,7 +27,6 @@ extern F2 D_09BFE038_game_task;
 extern f32 D_09BFE040_game_task;
 extern s32 __ptmf_test(f32 *);
 extern Part *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B6AFE8_game_task(Unk09C18FD0_502C *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -74,7 +73,7 @@ void Unk089BD35C::func_09B6AE68_game_task() {
         this->func_09B6B528_game_task();
         break;
     default:
-        func_09B6AFE8_game_task((Unk09C18FD0_502C *)this);
+        this->func_09B6AFE8_game_task();
         break;
     }
     vec_copy(&this->unk40, &this->unk50);

@@ -6,7 +6,9 @@
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_lists.h"
 
+extern "C" {
 /* game_sub.ovl 0x09C648C8 */
 typedef int s32;
 typedef unsigned int u32;
@@ -16,20 +18,20 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_08866284(UnkObj_A *);
-extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
-extern s32 func_09C556E0_game_sub(UnkObj_A *, s32, s32, char *, s32, s32);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
+extern s32 func_09C556E0_game_sub(UnkObj_A *, s32, s32, Vec *, s32, s32);
 
 #define PLAY(id) func_08883B54(D_08A62D8C, 1, (id), 0, 0x60, \
-    (u8)((*(s32 *)(p + 0x20) & 0xFF000000) >> 24), arg1, 1, 0, 0, 0)
+    (u8)((this->unk20 & 0xFF000000) >> 24), arg1, 1, 0, 0, 0)
 
-void func_09C648C8_game_sub(char *p, char *arg1) {
-    void *q;
+void Unk089BDC60::func_09C648C8_game_sub(Vec *arg1) {
+    UnkObj_A *q;
 
-    switch (*(u8 *)(p + 0x24)) {
+    switch (this->unk24) {
     case 0:
-        q = *(void **)(p + 0xC);
+        q = this->unkC;
         if ((s32)((*(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1) {
-            if (D_089CC438->unk28 != (func_08866284((UnkObj_A *)q) & 0xF)) {
+            if (D_089CC438->unk28 != (func_08866284(q) & 0xF)) {
                 PLAY(0x9B);
             } else {
                 PLAY(0x39);
@@ -48,17 +50,19 @@ void func_09C648C8_game_sub(char *p, char *arg1) {
         PLAY(0x22);
         break;
     case 6:
-        switch (*(u8 *)(p + 0x2B)) {
+        switch (this->unk2B) {
         case 0:
-            func_09C556E0_game_sub((UnkObj_A *)*(char **)(p + 0xC), 0xC, 0, arg1, 1, 0xA);
+            func_09C556E0_game_sub(this->unkC, 0xC, 0, arg1, 1, 0xA);
             break;
         case 1:
-            func_09C556E0_game_sub((UnkObj_A *)*(char **)(p + 0xC), 0xD, 0, arg1, 1, 0xA);
+            func_09C556E0_game_sub(this->unkC, 0xD, 0, arg1, 1, 0xA);
             break;
         case 2:
-            func_09C556E0_game_sub((UnkObj_A *)*(char **)(p + 0xC), 0xE, 0, arg1, 1, 0xA);
+            func_09C556E0_game_sub(this->unkC, 0xE, 0, arg1, 1, 0xA);
             break;
         }
         break;
     }
+}
+
 }

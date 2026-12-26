@@ -13,15 +13,12 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef void (Unk09C18FD0_502C::*PMF)();
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s8 D_09BFDEF0_game_task[];
 extern char D_09BFDEE8_game_task[];
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern void func_09B6B5D0_game_task(Unk09C18FD0_502C *);
 extern void func_09C7BA90(Vec *, s32, s32, s32, f32, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -50,7 +47,7 @@ void Unk089BD35C::func_09B6B428_game_task() {
     this->unk8B = 0;
     this->unkC4 = 0x4B;
     if (this->unkD == 0x16) {
-        func_09B6B5D0_game_task(this);
+        this->func_09B6B5D0_game_task();
         this->unkC2 = 0x1E;
     } else {
         vec_copy(&this->unk40, &v);

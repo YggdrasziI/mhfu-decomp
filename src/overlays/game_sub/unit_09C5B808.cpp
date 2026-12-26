@@ -3,7 +3,9 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 
+extern "C" {
 typedef short s16;
 typedef float f32;
 
@@ -23,12 +25,14 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C5B808_game_sub(Unk09D19760_19030_0 *obj, Vec *out, char *arg2) {
-    if (*(s16 *)(arg2 + 0x20) == 0) {
-        vec_copy(out, &D_09CE5620_game_sub[*(s16 *)((char *)obj + 0xC0)].a);
+void Unk089BDBE8::func_09C5B808_game_sub(Vec *out, Unk089BDBE8_60 *arg2) {
+    if (arg2->unk20 == 0) {
+        vec_copy(out, &D_09CE5620_game_sub[this->unkC0].a);
         out->x += 10.0f;
     } else {
-        vec_copy(out, &D_09CE5620_game_sub[*(s16 *)((char *)obj + 0xC0)].b);
+        vec_copy(out, &D_09CE5620_game_sub[this->unkC0].b);
         out->x -= 10.0f;
     }
+}
+
 }

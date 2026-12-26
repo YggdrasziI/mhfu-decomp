@@ -218,7 +218,7 @@
     /* 0x68E */ unsigned char unk68E;
     char pad68F[0x1];
     /* 0x690 */ unsigned short unk690;
-    char pad692[0x2];
+    /* 0x692 */ unsigned short unk692;
     /* 0x694 */ unsigned short unk694;
     /* 0x696 */ short unk696;
     /* 0x698 */ short unk698;

@@ -2,6 +2,9 @@
  * Bounds (hypothesis): one function, func_09B9F548_game_task.
  */
 #include "unk_objects.h"
+#include "unk_lists.h"
+
+extern "C" {
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -50,27 +53,29 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
-void func_09B9F548_game_task(char *o, UnkObj_A *owner) {
+void Unk089BDAB0::func_09B9F548_game_task(UnkObj_A *owner) {
     Vec v;
 
-    if (*(u8 *)(o + 0xD) == 0) {
+    if (this->unkD == 0) {
         if (owner->unk1E8 == 0x4F) {
             func_08865F24(owner, &v, 0xB);
-            *(f32 *)(o + 0x40) = v.x;
-            *(f32 *)(o + 0x44) = v.y;
-            *(f32 *)(o + 0x48) = v.z;
+            this->unk40.x = v.x;
+            this->unk40.y = v.y;
+            this->unk40.z = v.z;
         } else {
             func_08865F24(owner, &v, 6);
-            *(f32 *)(o + 0x40) = v.x;
-            *(f32 *)(o + 0x44) = v.y;
-            *(f32 *)(o + 0x48) = v.z;
+            this->unk40.x = v.x;
+            this->unk40.y = v.y;
+            this->unk40.z = v.z;
         }
     }
-    *(s32 *)(o + 0x90) = owner->unk1F0;
-    *(s32 *)(o + 0x94) = owner->unk1F4;
-    *(s32 *)(o + 0x98) = owner->unk1F8;
-    vec_set((Vec *)(o + 0xE0), 0.0f, 0.0f, 1.0f, 1.0f);
-    vec_rot_y((Vec *)(o + 0xE0), ANG(*(s32 *)(o + 0x94) + *(u16 *)(o + 0xF4)));
-    *(f32 *)(o + 0xE0) *= *(f32 *)(o + 0xF0);
-    *(f32 *)(o + 0xE8) *= *(f32 *)(o + 0xF0);
+    this->unk90[0] = owner->unk1F0;
+    this->unk90[1] = owner->unk1F4;
+    this->unk90[2] = owner->unk1F8;
+    vec_set(&this->unkE0, 0.0f, 0.0f, 1.0f, 1.0f);
+    vec_rot_y(&this->unkE0, ANG(this->unk90[1] + this->unkF4));
+    this->unkE0.x *= this->unkF0;
+    this->unkE0.z *= this->unkF0;
+}
+
 }
