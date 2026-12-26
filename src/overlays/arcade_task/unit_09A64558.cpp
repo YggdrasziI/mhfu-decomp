@@ -19,13 +19,8 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct { s8 id[6]; u8 unk6[2]; } Entry;
 typedef struct { s8 unk0, unk1; u8 unk2, unk3, unk4, unk5; } Param;
-struct C {
-    void func_09A638E0_arcade_task();
-    void func_09A65150_arcade_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BAB98::*PMF)();
 
 extern "C" {
 extern Unk089CC01C *D_089CC01C;
@@ -50,27 +45,13 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08899BE8(Unk09A0B544 *, char *, char *, s32, u8, char *, s32);
 extern char *func_08899E80(Unk09A0B544 *, u8);
-extern Entry *func_0889C518(Unk09A0B544 *);
+extern Unk089BAD98_A5 *func_0889C518(Unk09A0B544 *);
 extern s8 func_0889CEB0(Unk09A0B544 *, char *);
 extern void func_088B871C(Unk089CC434 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C2B278(Unk09CFBC28 *);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 extern void func_09C2B998(Unk09CFBC28 *);
-extern void func_09A6A088_arcade_task(char *);
-extern s32 func_09A6B100_arcade_task(char *);
-extern void func_09A6B390_arcade_task(char *);
-extern void func_09A6B790_arcade_task(char *, s32);
-extern void func_09A6CA08_arcade_task(char *);
-extern void func_09A6CA70_arcade_task(char *, char *);
-extern void func_09A6CEB0_arcade_task(char *, char *);
-extern void func_09A6CF20_arcade_task(char *);
-extern void func_09A6D748_arcade_task(char *);
-extern s32 func_09A6D818_arcade_task(char *);
-extern char *func_09A6DE38_arcade_task(char *, u16);
-extern u8 *func_09A6DF80_arcade_task(char *, u16);
-extern void func_09A6E220_arcade_task(char *, s32);
-extern char *func_09A6E348_arcade_task(char *, u16);
 }
 
 static inline u8 busy(void) {
@@ -101,6 +82,7 @@ static inline s32 net_busy(Unk09A0B544 *p) {
 static inline s32 net_ok(Unk09A0B544 *p) {
     return p->unk1AF4 != 0;
 }
+
 static inline u16 rnd(void) {
     return func_088900C4(D_08A631A0, 0);
 }
@@ -108,93 +90,93 @@ static inline u16 rnd(void) {
 #define SE(a, b) func_08883988(D_08A62D8C, a, b, 0, 0, 0, 0, 0, 0)
 #define SET_STATE(f)                   \
     {                                  \
-        PMF pm = &C::f;                \
+        PMF pm = (PMF)&Unk089BAD98::f;                \
         if (pm) {                      \
-            *(PMF *)(arg0 + 0x4) = pm; \
+            this->unk4 = pm;         \
         }                              \
     }
 
-extern "C" void func_09A64558_arcade_task(char *arg0) {
+void Unk089BAD98::func_09A64558_arcade_task() {
     s32 i;
     Param prm;
 
-    if (func_09A6D818_arcade_task(arg0) != 0) {
+    if (func_09A6D818_arcade_task() != 0) {
         return;
     }
-    *(s8 *)(arg0 + 0x8C) = *(s8 *)(arg0 + 0x8D);
+    this->unk8C = this->unk8D;
     func_08850FB8(D_089CC438);
-    switch (*(s8 *)(arg0 + 0x8C)) {
+    switch (this->unk8C) {
     case 0:
-        *(s32 *)(arg0 + 0xEC) = 0;
-        *(s8 *)(arg0 + 0xE8) = *func_09A6DF80_arcade_task(arg0, *(u16 *)(arg0 + 0x9E)) - 1;
-        *(u8 *)(arg0 + 0xF4) = 0;
-        *(s32 *)(arg0 + 0xF0) = 0;
-        memset(arg0 + 0xF5, 0, 0x12);
-        memset(arg0 + 0x107, 0, 0x12);
+        this->unkEC = 0;
+        this->unkE8 = func_09A6DF80_arcade_task(this->unk9E)->unk0 - 1;
+        this->unkF4 = 0;
+        this->unkF0 = 0;
+        memset(this->unkF5, 0, 0x12);
+        memset(this->unk107, 0, 0x12);
         for (i = 0; i < 4; i++) {
-            *(s8 *)(arg0 + i + 0xF5) = 0x30;
-            *(s8 *)(arg0 + i + 0x107) = 0x30;
+            this->unkF5[i] = 0x30;
+            this->unk107[i] = 0x30;
         }
-        *(s8 *)(arg0 + 0x8D) = 2;
+        this->unk8D = 2;
     case 2:
         if (D_08A62C6C & 0x10) {
-            if (--*(s32 *)(arg0 + 0xEC) < 0) {
-                *(s32 *)(arg0 + 0xEC) = 3;
+            if (--this->unkEC < 0) {
+                this->unkEC = 3;
             }
-            if (*(u8 *)(arg0 + 0xF4) == 0 && *(s32 *)(arg0 + 0xEC) == 2) {
-                *(s32 *)(arg0 + 0xEC) -= 1;
+            if (this->unkF4 == 0 && this->unkEC == 2) {
+                this->unkEC -= 1;
             }
             SE(0, 0x17);
         } else if (D_08A62C6C & 0x40) {
-            if (++*(s32 *)(arg0 + 0xEC) > 3) {
-                *(s32 *)(arg0 + 0xEC) = 0;
+            if (++this->unkEC > 3) {
+                this->unkEC = 0;
             }
-            if (*(u8 *)(arg0 + 0xF4) == 0 && *(s32 *)(arg0 + 0xEC) == 2) {
-                *(s32 *)(arg0 + 0xEC) += 1;
+            if (this->unkF4 == 0 && this->unkEC == 2) {
+                this->unkEC += 1;
             }
             SE(0, 0x17);
         } else if (D_08A62C6C & 0x2000) {
             SET_STATE(func_09A638E0_arcade_task);
-            *(s8 *)(arg0 + 0x8D) = 0;
+            this->unk8D = 0;
             SE(0, 0x14);
-            *(u8 *)(arg0 + 0xC4) = 0;
-            *(u8 *)(arg0 + 0xCC) = 0;
-            func_09A6B390_arcade_task(arg0);
-            *(s8 *)(arg0 + 0x8E) = 0;
+            this->unkC4 = 0;
+            this->unkCC = 0;
+            func_09A6B390_arcade_task();
+            this->unk8E = 0;
             func_088B871C(D_089CC434);
         } else {
-            switch (*(s32 *)(arg0 + 0xEC)) {
+            switch (this->unkEC) {
             case 0:
                 if (D_08A62C6C & 0x20) {
-                    if (++*(s8 *)(arg0 + 0xE8) > *func_09A6DF80_arcade_task(arg0, *(u16 *)(arg0 + 0x9E)) - 1) {
-                        *(s8 *)(arg0 + 0xE8) = 0;
+                    if (++this->unkE8 > func_09A6DF80_arcade_task(this->unk9E)->unk0 - 1) {
+                        this->unkE8 = 0;
                     }
                     SE(0, 0x17);
                 } else if (D_08A62C6C & 0x80) {
-                    if (--*(s8 *)(arg0 + 0xE8) < 0) {
-                        *(s8 *)(arg0 + 0xE8) = *func_09A6DF80_arcade_task(arg0, *(u16 *)(arg0 + 0x9E)) - 1;
+                    if (--this->unkE8 < 0) {
+                        this->unkE8 = func_09A6DF80_arcade_task(this->unk9E)->unk0 - 1;
                     }
                     SE(0, 0x17);
                 }
-                if (*(s8 *)(arg0 + 0xE8) == 0) {
-                    *(u8 *)(arg0 + 0xF4) = 0;
+                if (this->unkE8 == 0) {
+                    this->unkF4 = 0;
                 }
                 break;
             case 1:
-                if (*(s8 *)(arg0 + 0xE8) != 0 && (D_08A62C6C & 0xA0)) {
-                    if (*(u8 *)(arg0 + 0xF4) != 0) {
-                        *(u8 *)(arg0 + 0xF4) = 0;
+                if (this->unkE8 != 0 && (D_08A62C6C & 0xA0)) {
+                    if (this->unkF4 != 0) {
+                        this->unkF4 = 0;
                     } else {
-                        *(u8 *)(arg0 + 0xF4) = 1;
+                        this->unkF4 = 1;
                     }
                     SE(0, 0x17);
                 }
                 break;
             case 2:
                 if (D_08A62C6C & 0x4000) {
-                    *(s32 *)(arg0 + 0xF0) = 0;
-                    *(s8 *)(arg0 + 0x8D) = 3;
-                    memcpy(arg0 + 0x107, arg0 + 0xF5, 4);
+                    this->unkF0 = 0;
+                    this->unk8D = 3;
+                    memcpy(this->unk107, this->unkF5, 4);
                     SE(0, 0x13);
                 }
                 break;
@@ -204,8 +186,8 @@ extern "C" void func_09A64558_arcade_task(char *arg0) {
                     char *pass;
                     s32 id;
 
-                    func_09C2B730(D_09CFBC28, 1, func_09A6E348_arcade_task(arg0, D_089B7EDE), 0x12);
-                    e = func_09A6DE38_arcade_task(arg0, (*(u16 **)(arg0 + 0xD0))[*(s8 *)(arg0 + 0x9C)]);
+                    func_09C2B730(D_09CFBC28, 1, func_09A6E348_arcade_task(D_089B7EDE), 0x12);
+                    e = func_09A6DE38_arcade_task((this->unkD0)[this->unk9C]);
                     prm.unk0 = *(s8 *)(e + 0x1A);
                     prm.unk1 = 0;
                     prm.unk2 = rnd();
@@ -213,14 +195,14 @@ extern "C" void func_09A64558_arcade_task(char *arg0) {
                     prm.unk4 = rnd();
                     prm.unk5 = rnd();
                     id = *(u16 *)(e + 0x18);
-                    if (*(u8 *)(arg0 + 0xF4) != 0) {
-                        pass = arg0 + 0xF5;
+                    if (this->unkF4 != 0) {
+                        pass = this->unkF5;
                     } else {
                         pass = 0;
                     }
                     func_08899BE8(D_09A0B544, pass, 0, id,
-                                  *(s8 *)(arg0 + 0xE8) + 1, (char *)&prm, 8);
-                    *(s8 *)(arg0 + 0x8D) = 6;
+                                  this->unkE8 + 1, (char *)&prm, 8);
+                    this->unk8D = 6;
                     SE(0, 0x13);
                 }
                 break;
@@ -229,33 +211,33 @@ extern "C" void func_09A64558_arcade_task(char *arg0) {
         break;
     case 3:
         if (D_08A62C6C & 0x80) {
-            if (--*(s32 *)(arg0 + 0xF0) < 0) {
-                *(s32 *)(arg0 + 0xF0) = 3;
+            if (--this->unkF0 < 0) {
+                this->unkF0 = 3;
             }
             SE(0, 0x17);
         } else if (D_08A62C6C & 0x20) {
-            if (++*(s32 *)(arg0 + 0xF0) > 3) {
-                *(s32 *)(arg0 + 0xF0) = 0;
+            if (++this->unkF0 > 3) {
+                this->unkF0 = 0;
             }
             SE(0, 0x17);
         } else if (D_08A62C6C & 0x40) {
-            ((s8 *)(arg0 + 0xF5))[*(s32 *)(arg0 + 0xF0)] -= 1;
-            if (((s8 *)(arg0 + 0xF5))[*(s32 *)(arg0 + 0xF0)] < 0x30) {
-                ((s8 *)(arg0 + 0xF5))[*(s32 *)(arg0 + 0xF0)] = 0x39;
+            this->unkF5[this->unkF0] -= 1;
+            if (this->unkF5[this->unkF0] < 0x30) {
+                this->unkF5[this->unkF0] = 0x39;
             }
             SE(0, 0x17);
         } else if (D_08A62C6C & 0x10) {
-            ((s8 *)(arg0 + 0xF5))[*(s32 *)(arg0 + 0xF0)] += 1;
-            if (((s8 *)(arg0 + 0xF5))[*(s32 *)(arg0 + 0xF0)] > 0x39) {
-                ((s8 *)(arg0 + 0xF5))[*(s32 *)(arg0 + 0xF0)] = 0x30;
+            this->unkF5[this->unkF0] += 1;
+            if (this->unkF5[this->unkF0] > 0x39) {
+                this->unkF5[this->unkF0] = 0x30;
             }
             SE(0, 0x17);
         } else if (D_08A62C6C & 0x4000) {
-            *(s8 *)(arg0 + 0x8D) = 2;
+            this->unk8D = 2;
             SE(0, 0x13);
         } else if (D_08A62C6C & 0x2000) {
-            memcpy(arg0 + 0xF5, arg0 + 0x107, 4);
-            *(s8 *)(arg0 + 0x8D) = 2;
+            memcpy(this->unkF5, this->unk107, 4);
+            this->unk8D = 2;
             SE(0, 0x14);
         }
         break;
@@ -264,40 +246,40 @@ extern "C" void func_09A64558_arcade_task(char *arg0) {
             s32 err = D_09A0B544->unk1AF8;
 
             if ((net_ok(D_09A0B544) ^ 1) == 0) {
-                *(Entry *)(arg0 + 0xA5) = *func_0889C518(D_09A0B544);
-                func_08899E80(D_09A0B544, func_0889CEB0(D_09A0B544, arg0 + 0xA5));
-                *(s8 *)(arg0 + 0x8D) = 7;
+                this->unkA5 = *func_0889C518(D_09A0B544);
+                func_08899E80(D_09A0B544, func_0889CEB0(D_09A0B544, this->unkA5.unk0));
+                this->unk8D = 7;
                 SE(3, 0x1C);
             } else {
-                func_09C2B730(D_09CFBC28, 2, func_09A6E348_arcade_task(arg0, D_089B7F2A), 0x12);
-                *(s32 *)(arg0 + 0xE4) = err;
-                *(s8 *)(arg0 + 0x8D) = 8;
+                func_09C2B730(D_09CFBC28, 2, func_09A6E348_arcade_task(D_089B7F2A), 0x12);
+                this->unkE4 = err;
+                this->unk8D = 8;
             }
         }
         break;
     case 7:
         if (net_busy(D_09A0B544) == 0) {
             func_09C2B998(D_09CFBC28);
-            func_09A6E220_arcade_task(arg0, 0x2BB);
-            *(s8 *)(arg0 + 0x8D) = 4;
+            func_09A6E220_arcade_task(0x2BB);
+            this->unk8D = 4;
             SE(7, 0x70);
         }
         break;
     case 4:
         if (loading() == 0) {
             func_0884D790(D_089CC01C, 0x10, 1);
-            *(s8 *)(arg0 + 0x8D) = 5;
+            this->unk8D = 5;
         }
         break;
     case 5:
         if (busy() == 0) {
-            func_09A6D748_arcade_task(arg0);
-            *(s8 *)(arg0 + 0x95) = *(s8 *)(arg0 + 0x9C);
+            func_09A6D748_arcade_task();
+            this->unk95 = this->unk9C;
             fade_resume();
             func_0884D790(D_089CC01C, 0x10, 0);
             SET_STATE(func_09A65150_arcade_task);
-            *(s8 *)(arg0 + 0x8D) = 0;
-            *(s8 *)(arg0 + 0x9A) = 0;
+            this->unk8D = 0;
+            this->unk9A = 0;
         }
         break;
     case 8:
@@ -305,36 +287,36 @@ extern "C" void func_09A64558_arcade_task(char *arg0) {
             func_09C2B998(D_09CFBC28);
             SE(0, 0x13);
             SET_STATE(func_09A638E0_arcade_task);
-            *(s8 *)(arg0 + 0x8D) = 0;
+            this->unk8D = 0;
             SE(0, 0x14);
-            *(u8 *)(arg0 + 0xC4) = 0;
-            *(u8 *)(arg0 + 0xCC) = 0;
-            func_09A6B390_arcade_task(arg0);
-            *(s8 *)(arg0 + 0x8E) = 0;
+            this->unkC4 = 0;
+            this->unkCC = 0;
+            func_09A6B390_arcade_task();
+            this->unk8E = 0;
             func_088B871C(D_089CC434);
         }
         break;
     }
-    if (*(u8 *)(arg0 + 0xC4) != 0) {
-        switch (*(s32 *)(arg0 + 0xC8)) {
+    if (this->unkC4 != 0) {
+        switch (this->unkC8) {
         case 0:
             if (D_089CC434->vfunc_38() == 0) {
-                *(s32 *)(arg0 + 0xC8) += 1;
+                this->unkC8 += 1;
             }
             break;
         default:
-            if (func_09A6B100_arcade_task(arg0) != 0) {
-                *(u8 *)(arg0 + 0xCC) = 1;
-                *(u8 *)(arg0 + 0xC4) = 0;
+            if (func_09A6B100_arcade_task() != 0) {
+                this->unkCC = 1;
+                this->unkC4 = 0;
             }
             break;
         }
     }
-    func_09A6CF20_arcade_task(arg0);
-    func_09A6B790_arcade_task(arg0, 3);
-    func_09A6CA08_arcade_task(arg0);
-    func_09A6CEB0_arcade_task(arg0, func_09A6E348_arcade_task(arg0, D_089B7F56));
-    func_09A6A088_arcade_task(arg0);
-    func_09A6CA70_arcade_task(arg0, func_09A6E348_arcade_task(arg0, D_089B7F1E));
+    func_09A6CF20_arcade_task();
+    func_09A6B790_arcade_task(3);
+    func_09A6CA08_arcade_task();
+    func_09A6CEB0_arcade_task(func_09A6E348_arcade_task(D_089B7F56));
+    func_09A6A088_arcade_task();
+    func_09A6CA70_arcade_task(func_09A6E348_arcade_task(D_089B7F1E));
     func_09C2B278(D_09CFBC28);
 }

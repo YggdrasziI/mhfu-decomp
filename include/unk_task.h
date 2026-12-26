@@ -317,6 +317,7 @@ struct Unk089BAB84 : public Unk089BAB98 {
 
 struct Unk089BAEFC;
 struct UnkObj_A;
+struct Unk089BAD98_DF80;
 struct Unk089CC438_390;
 struct Unk089CC438_4C0;
 struct Unk089CC438_47D4;
@@ -533,15 +534,154 @@ struct Unk089BAD98_1C {
     ~Unk089BAD98_1C();
 };
 
+/* address of a console, as the network gives it */
+typedef struct Unk089BAD98_A5 {
+    /* 0x0 */ char unk0[6];
+    /* 0x6 */ char unk6[2];
+} Unk089BAD98_A5;
+
 /* table D_089BAD98; task of kind 13, functions in arcade_task.ovl; 0x218 bytes */
 struct Unk089BAD98 : public Unk089BAB98, public Unk089BAD98_1C {
     Unk089BAD98(); /* func_088CC568 */
     /* func_088CC604 */ virtual ~Unk089BAD98();
     /* func_088CC678 */ virtual void vfunc_10();
     void func_09A5F280_arcade_task();
+    void func_09A5F6C0_arcade_task();
+    void func_09A5FE58_arcade_task();
+    void func_09A60710_arcade_task();
+    void func_09A61180_arcade_task();
+    void func_09A61820_arcade_task();
+    void func_09A62C98_arcade_task();
+    void func_09A638E0_arcade_task();
+    void func_09A64558_arcade_task();
+    void func_09A65150_arcade_task();
+    void func_09A66218_arcade_task();
+    void func_09A66C38_arcade_task();
+    void func_09A674E0_arcade_task();
+    void func_09A67BA0_arcade_task();
+    void func_09A67DD0_arcade_task();
+    void func_09A691C8_arcade_task(signed char, int);
+    void func_09A693F8_arcade_task(signed char);
+    void func_09A69710_arcade_task(signed char);
+    void func_09A69A78_arcade_task(signed char);
+    void func_09A69D38_arcade_task();
+    void func_09A6A088_arcade_task();
+    void func_09A6A470_arcade_task(int, signed char);
+    void func_09A6A790_arcade_task(int, signed char);
+    void func_09A6A880_arcade_task(int);
+    void func_09A6AD40_arcade_task(signed char, signed char);
+    void func_09A6AE90_arcade_task(signed char);
+    void func_09A6AF68_arcade_task();
+    void func_09A6AFE0_arcade_task(unsigned char);
+    int func_09A6B100_arcade_task();
+    int func_09A6B150_arcade_task(signed char);
+    void func_09A6B390_arcade_task();
+    void func_09A6B3F8_arcade_task();
+    void func_09A6B490_arcade_task();
+    void func_09A6B4B0_arcade_task();
+    void func_09A6B6B8_arcade_task(int, int);
+    void func_09A6B790_arcade_task(unsigned char);
+    void func_09A6BDF8_arcade_task();
+    void func_09A6BE68_arcade_task();
+    void func_09A6C048_arcade_task(unsigned short, signed char);
+    void func_09A6C3B0_arcade_task();
+    void func_09A6C420_arcade_task();
+    void func_09A6C770_arcade_task(short, short);
+    void func_09A6CA08_arcade_task();
+    void func_09A6CA70_arcade_task(char *);
+    void func_09A6CAD0_arcade_task(char *, unsigned char);
+    void func_09A6CB40_arcade_task(char *, int);
+    void func_09A6CC38_arcade_task();
+    void func_09A6CEB0_arcade_task(char *);
+    void func_09A6CF20_arcade_task();
+    void func_09A6CFF0_arcade_task();
+    void func_09A6D148_arcade_task();
+    void func_09A6D600_arcade_task();
+    void func_09A6D748_arcade_task();
+    int func_09A6D818_arcade_task();
+    void func_09A6DA80_arcade_task();
+    void func_09A6DC80_arcade_task(int, int, int, int, int, unsigned short *);
+    void func_09A6DDD8_arcade_task();
+    char * func_09A6DE38_arcade_task(unsigned short);
+    char * func_09A6DF00_arcade_task(unsigned short);
+    Unk089BAD98_DF80 * func_09A6DF80_arcade_task(unsigned short);
+    char * func_09A6DFD0_arcade_task(char *, char *);
+    char * func_09A6DFE0_arcade_task(unsigned short, int);
+    char * func_09A6E040_arcade_task(char *, char *, int);
+    char * func_09A6E080_arcade_task(unsigned short);
+    char * func_09A6E118_arcade_task(unsigned short, int);
+    char * func_09A6E1B8_arcade_task(unsigned char);
+    void func_09A6E220_arcade_task(int);
+    char * func_09A6E290_arcade_task(int);
+    char * func_09A6E2D8_arcade_task(int, unsigned short);
+    char * func_09A6E348_arcade_task(unsigned short);
     char pad1C[0x70];
     /* 0x8C */ signed char unk8C; /* step of the function that runs */
-    char pad8D[0x18B];
+    /* 0x8D */ signed char unk8D; /* next step */
+    /* 0x8E */ signed char unk8E;
+    /* 0x90 */ int unk90; /* angle of the character shown */
+    /* 0x94 */ signed char unk94;
+    /* 0x95 */ signed char unk95;
+    /* 0x96 */ signed char unk96; /* lines of the menus */
+    /* 0x97 */ signed char unk97;
+    /* 0x98 */ signed char unk98;
+    /* 0x99 */ signed char unk99;
+    /* 0x9A */ signed char unk9A; /* character chosen, and the one before */
+    /* 0x9B */ signed char unk9B;
+    /* 0x9C */ signed char unk9C; /* place in the list unkD0 */
+    /* 0x9D */ unsigned char unk9D; /* answer: 1 yes */
+    /* 0x9E */ unsigned short unk9E; /* quest */
+    /* 0xA0 */ unsigned char unkA0;
+    /* 0xA1 */ unsigned char unkA1;
+    /* 0xA2 */ unsigned char unkA2; /* 1: the game follows, 0: the lobby */
+    /* 0xA3 */ signed char unkA3;
+    /* 0xA4 */ signed char unkA4;
+    /* 0xA5 */ Unk089BAD98_A5 unkA5;
+    /* 0xAD */ unsigned char unkAD;
+    /* 0xB0 */ int unkB0;
+    /* 0xB4 */ unsigned char unkB4[6]; /* what the save held before: its fields 0x24E and 0x244-0x24D */
+    /* 0xBA */ short unkBA;
+    /* 0xBC */ signed char unkBC;
+    /* 0xBD */ signed char unkBD;
+    /* 0xBE */ signed char unkBE;
+    /* 0xBF */ signed char unkBF;
+    /* 0xC0 */ signed char unkC0;
+    /* 0xC1 */ signed char unkC1;
+    /* 0xC2 */ signed char unkC2;
+    /* 0xC3 */ signed char unkC3;
+    /* 0xC4 */ unsigned char unkC4; /* 1: a character is loading */
+    /* 0xC8 */ int unkC8;
+    /* 0xCC */ unsigned char unkCC;
+    /* 0xD0 */ unsigned short *unkD0; /* list of quests shown, and its length */
+    /* 0xD4 */ int unkD4;
+    /* 0xD8 */ int unkD8;
+    /* 0xDC */ unsigned short unkDC; /* message */
+    /* 0xE0 */ int unkE0; /* frames left */
+    /* 0xE4 */ int unkE4; /* error */
+    /* 0xE8 */ signed char unkE8; /* number of players, less one */
+    /* 0xEC */ int unkEC; /* line of the menu */
+    /* 0xF0 */ int unkF0; /* digit of the password */
+    /* 0xF4 */ unsigned char unkF4; /* 1: with a password */
+    /* 0xF5 */ char unkF5[0x12]; /* the password */
+    /* 0x107 */ char unk107[0x12]; /* the password before the changes */
+    /* 0x11A */ unsigned short unk11A[7]; /* the lists of quests, by kind; their lengths follow */
+    /* 0x128 */ unsigned short unk128[11];
+    /* 0x13E */ unsigned short unk13E[10];
+    /* 0x152 */ unsigned short unk152[5];
+    /* 0x15C */ unsigned short unk15C[8];
+    /* 0x16C */ unsigned short unk16C[6];
+    /* 0x178 */ unsigned short unk178[14]; /* quests of the save */
+    /* 0x194 */ short unk194;
+    /* 0x196 */ short unk196;
+    /* 0x198 */ short unk198;
+    /* 0x19A */ short unk19A;
+    /* 0x19C */ short unk19C;
+    /* 0x19E */ short unk19E;
+    /* 0x1A0 */ short unk1A0; /* number of quests of the save */
+    /* 0x1A2 */ signed char unk1A2;
+    /* 0x1A4 */ char *unk1A4[14]; /* their records */
+    /* 0x1DC */ char *unk1DC[14]; /* their files */
+    /* 0x214 */ unsigned char unk214;
 };
 
 UNK_TASK_ONLY(Unk089BAD98_1C, Unk089BAD98, D_09A4F068)

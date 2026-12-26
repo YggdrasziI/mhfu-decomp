@@ -1,6 +1,7 @@
 /* unit_09A6D600: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6D600_arcade_task.
  */
+#include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_player.h"
 #include "unk_quest.h"
@@ -41,10 +42,9 @@ extern void func_088DBA0C(Unk09A4F0C4 *, s32);
 extern s32 func_08898898(Unk09A0B540 *, s32);
 extern void func_08898748(Unk09A0B540 *, s32);
 extern void func_08870D30(Unk08A62C7C *);
-extern void func_09A6AFE0_arcade_task(char *, u8);
 }
 
-extern "C" void func_09A6D600_arcade_task(char *arg0) {
+void Unk089BAD98::func_09A6D600_arcade_task() {
     s32 i;
     Obj *o;
 
@@ -63,7 +63,7 @@ extern "C" void func_09A6D600_arcade_task(char *arg0) {
         o->vfunc_24(0x2B9, o->vfunc_20(0x2B9), -1);
         o->w4 &= ~4;
     }
-    func_09A6AFE0_arcade_task(arg0, 0);
+    func_09A6AFE0_arcade_task(0);
     if (func_08898898(D_09A0B540, 0x11) != 0) {
         func_08898748(D_09A0B540, 0x11);
     }

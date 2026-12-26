@@ -47,12 +47,6 @@ typedef struct Unk089CC438_30 {
     char pad89[0x3];
 } Unk089CC438_30;
 
-/* 4 bytes: unk390, unk3428, unk43C8, unk6ADFC */
-typedef struct Unk089CC438_390 {
-    /* 0x0 */ unsigned short unk0;
-    /* 0x2 */ short unk2;
-} Unk089CC438_390;
-
 /* Only a few of its fields are written here. */
 typedef struct Unk089CC438_679A8 {
     unsigned int unk0 : 15;

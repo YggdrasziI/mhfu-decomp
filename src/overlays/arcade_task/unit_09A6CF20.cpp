@@ -1,6 +1,7 @@
 /* unit_09A6CF20: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6CF20_arcade_task.
  */
+#include "unk_task.h"
 #include "unk_pad.h"
 #include "unk_player.h"
 #include "unk_camera.h"
@@ -44,7 +45,7 @@ extern void func_08815964(Unk089CBBE4 *);
 extern void func_088607F8(Unk08A62C58 *);
 }
 
-extern "C" void func_09A6CF20_arcade_task(char *arg0) {
+void Unk089BAD98::func_09A6CF20_arcade_task() {
     Obj *o;
 
     o = (Obj *)func_088DCEBC(D_09A4F0C4, 5);

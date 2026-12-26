@@ -1,0 +1,82 @@
+/* unit_09A6A088: module arcade_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A6A088_arcade_task.
+ */
+#include "unk_task.h"
+#include "unk_text.h"
+#include "unk_ui.h"
+#include "unk_game.h"
+
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+
+extern "C" {
+extern s16 D_08939904[];
+extern u16 D_089B7E94[];
+extern u16 D_089B7F0C;
+extern u16 D_089B7F0E;
+extern u16 D_089B7F10;
+extern u16 D_089B7F16[];
+extern Unk089CBBEC *D_089CBBEC;
+extern Unk089CC438 *D_089CC438;
+extern Unk08A631A8 *D_08A631A8;
+extern char D_09A6E648_arcade_task[];
+extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
+extern void func_0882E604(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
+extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
+extern void func_08832B98(Unk089CBBEC *, s32);
+extern s32 func_08853004(Unk089CC438 *, char *, s16, s16);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
+}
+
+void Unk089BAD98::func_09A6A088_arcade_task() {
+    char *str;
+    s32 i;
+    s32 x;
+
+    func_08832B98(D_089CBBEC, 1);
+    func_0882AF70(D_089CBBEC, 0x102, 8, 0xD4, 0xB8, 0xB0);
+    func_08832B98(D_089CBBEC, 0);
+    func_08891474(D_08A631A8, 0x122, 0x20, func_09A6E348_arcade_task(D_089B7F0C));
+    if (this->unkEC == 0) {
+        func_0882E6F0(D_089CBBEC, 0x184, 0x20, 0x2A, 0xF0);
+    } else {
+        func_0882E604(D_089CBBEC, 0x184, 0x20, 0x2A, 0x40, 0xC0, 0, 0x80);
+    }
+    str = func_09A6E348_arcade_task(D_089B7F16[this->unkE8]);
+    func_08891474(D_08A631A8, func_08853004(D_089CC438, str, 0x1A0, 0xE), 0x20, str);
+    func_08891474(D_08A631A8, 0x122, 0x50, func_09A6E348_arcade_task(D_089B7F0E));
+    if (this->unkEC == 1) {
+        func_0882E6F0(D_089CBBEC, 0x184, 0x50, 0x2A, 0xF0);
+    } else {
+        func_0882E604(D_089CBBEC, 0x184, 0x50, 0x2A, 0x40, 0xC0, 0, 0x80);
+    }
+    str = func_09A6E348_arcade_task(D_089B7E94[this->unkF4 != 0 ? 0x3F : 0x40]);
+    func_08891474(D_08A631A8, func_08853004(D_089CC438, str, 0x1A0, 0xE), 0x50, str);
+    if (this->unkF4 != 0) {
+        if (this->unkEC == 2) {
+            func_09A6B6B8_arcade_task(0x16D, 0x71);
+        } else {
+            func_0882B94C(D_089CBBEC, 0x16D, 0x71, 0x40, 0xC0, 0, 0x80, 0x8E);
+        }
+        for (i = 0, x = 0x17D; i < 4; i++) {
+            func_08891474(D_08A631A8, x, 0x71, D_09A6E648_arcade_task, this->unkF5[i]);
+            x += 0xE;
+        }
+        if (this->unk8C == 3) {
+            s16 *sz = (s16 *)(s32)D_08939904;
+            func_0882C7B4(D_089CBBEC, this->unkF0 * 0xE + 0x17A, 0x61, sz[2], sz[3], 0, 0xC0, 0x40, 0xFF, 0x9D, 0);
+            func_0882C7B4(D_089CBBEC, this->unkF0 * 0xE + 0x17A, 0x81, sz[2], sz[3], 0, 0xC0, 0x40, 0xFF, 0x9D, 4);
+        }
+    }
+    if (this->unkEC == 3) {
+        func_09A6B6B8_arcade_task(0x112, 0x98);
+    } else {
+        func_0882B94C(D_089CBBEC, 0x112, 0x98, 0x40, 0xC0, 0, 0x80, 0x8E);
+    }
+    func_08891474(D_08A631A8, 0x122, 0x98, func_09A6E348_arcade_task(D_089B7F10));
+}

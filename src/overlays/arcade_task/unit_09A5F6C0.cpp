@@ -17,57 +17,12 @@ typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
-typedef signed char s8;
 typedef unsigned char u8;
 
 struct C;
-typedef void (C::*PMF)();
+typedef void (Unk089BAB98::*PMF)();
 
 /* Placeholder class: only the fields used here. */
-struct C {
-    char pad00[0x4];
-    PMF next;               /* 0x04 */
-    char pad10[0x7C];
-    s8 state;               /* 0x8C */
-    s8 stateNext;           /* 0x8D */
-    u8 b8E;
-    char pad8F[0x6];
-    s8 b95;
-    s8 b96;
-    s8 b97;
-    u8 b98;
-    u8 b99;
-    char pad9A[0x3];
-    u8 b9D;
-    char pad9E[0x2];
-    u8 bA0;
-    u8 bA1;
-    u8 bA2;
-    char padA3;
-    s8 bA4;
-    char padA5[0x8];
-    u8 bAD;
-    char padAE[0x2];
-    s32 wB0;
-    u8 bB4[6];
-    s16 hBA;
-    s8 bBC;
-    s8 bBD;
-    s8 bBE;
-    s8 bBF;
-    s8 bC0;
-    s8 bC1;
-    s8 bC2;
-    s8 bC3;
-    u8 bC4;
-    char padC5[0x7];
-    u8 bCC;
-
-    void func_09A5FE58_arcade_task();
-    void func_09A60710_arcade_task();
-    void func_09A62C98_arcade_task();
-    void func_09A67DD0_arcade_task();
-};
 
 struct Obj {
     virtual void v08();
@@ -85,7 +40,6 @@ struct Obj {
 };
 
 extern "C" {
-
 extern u16 D_09A6E518_arcade_task[];
 extern Unk089CC434 *D_089CC434;
 extern Unk09A0B540 *D_09A0B540;
@@ -112,12 +66,7 @@ extern Obj *func_088DB608(Unk09A4F0C4 *, s32);
 extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
 extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
-extern void func_09A6AFE0_arcade_task(C *, u8);
-extern void func_09A6BDF8_arcade_task(C *);
-extern void func_09A6C420_arcade_task(C *);
-extern char *func_09A6E348_arcade_task(C *, u16);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
-
 }
 
 static inline s32 loaded(Unk09A4F0D0 *p) {
@@ -127,8 +76,8 @@ static inline s32 loaded(Unk09A4F0D0 *p) {
     return 0;
 }
 
-extern "C" void func_09A5F6C0_arcade_task(C *self) {
-    switch (self->state) {
+void Unk089BAD98::func_09A5F6C0_arcade_task() {
+    switch (this->unk8C) {
     case 0: {
             Unk089CC01C *f = D_089CC01C;
 
@@ -136,7 +85,7 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
             f->unk1C = 0;
             func_088B96D8(D_089CC434, 0, 0);
             func_088DDBD8(D_09A4F0D0, 7, 0x1518, 0);
-            self->state++;
+            this->unk8C++;
             break;
         }
     case 1:
@@ -144,7 +93,7 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
             break;
         }
         *(s32 *)&D_09A4F0C4->unk40 = loaded(D_09A4F0D0);
-        self->state++;
+        this->unk8C++;
         break;
     case 2:
         if ((u8)func_088DBBBC(D_09A4F0C4, 5) == 1) {
@@ -154,12 +103,12 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
             o->w1F4 = 0x800;
             o->v24(0x2B9, o->v20(0x2B9), -1);
             D_089CC434->vfunc_34(0x23, (void *)func_08898694(D_09A0B540, 0xF, 0x51500), -1, 0, 0, 1);
-            self->state++;
+            this->unk8C++;
         }
         break;
     case 3:
         if (D_089CC434->vfunc_38() == 0) {
-            self->state++;
+            this->unk8C++;
         }
         break;
     case 4:
@@ -170,31 +119,31 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
             for (i = 7; i <= 0x14; i++) {
                 func_088865B0(D_08A62D94, i);
             }
-            self->state++;
+            this->unk8C++;
         }
         break;
     case 5:
         if ((u8)func_08881970(D_08A62D8C) == 0) {
             func_088808DC(D_08A62D8C, 1, 0x1537, 0x1536, 0x1538);
-            self->state++;
+            this->unk8C++;
         }
         break;
     case 6:
         if ((u8)func_08881970(D_08A62D8C) == 0) {
             func_088808DC(D_08A62D8C, 3, 0x1557, 0x1556, 0x1558);
-            self->state++;
+            this->unk8C++;
         }
         break;
     case 7:
         if ((u8)func_08881970(D_08A62D8C) == 0) {
             func_088808DC(D_08A62D8C, 6, 0x154F, 0x154E, 0x154D);
-            self->state++;
+            this->unk8C++;
         }
         break;
     case 8:
         if ((u8)func_08881970(D_08A62D8C) == 0) {
             func_088808DC(D_08A62D8C, 7, 0x158B, 0x158A, 0x158C);
-            self->state++;
+            this->unk8C++;
         }
         break;
     case 9:
@@ -202,18 +151,18 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
             u16 id = D_09A6E518_arcade_task[D_08A631A0->unkF7A574];
 
             D_089CC434->vfunc_34(id, (void *)func_08898694(D_09A0B540, 4, D_089CC434->vfunc_18(id)), -1, 0, 0, 1);
-            self->state++;
+            this->unk8C++;
         }
         break;
     case 10:
         if (D_089CC434->vfunc_38() == 0) {
             D_089CC434->vfunc_34(0x14EA, (void *)func_08898694(D_09A0B540, 0x10, D_089CC434->vfunc_18(0x14EA)), -1, 0, 0, 1);
-            self->state++;
+            this->unk8C++;
         }
         break;
     case 11:
         if (D_089CC434->vfunc_38() == 0) {
-            self->state++;
+            this->unk8C++;
         }
         break;
     default: {
@@ -224,57 +173,57 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
                 f->unk1C = f->unk30;
             }
             func_088B97A0(D_089CC434);
-            func_09A6BDF8_arcade_task(self);
+            func_09A6BDF8_arcade_task();
             flags = (s32 *)((char *)D_089CC438 + 0x6AF14);
             if ((s32)((*flags & 4) != 0) == 0 || D_089CC438->unk6AEA4 != 0) {
                 {
-                    PMF pm = &C::func_09A5FE58_arcade_task;
+                    PMF pm = (PMF)&Unk089BAD98::func_09A5FE58_arcade_task;
                     if (pm) {
-                        self->next = pm;
+                        this->unk4 = pm;
                     }
                 }
-                self->stateNext = 0;
+                this->unk8D = 0;
                 D_089CC438->unk6AEA4 = 0;
             } else if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
                 if ((s32)((*flags & 0x100) != 0) == 0) {
                     {
-                        PMF pm = &C::func_09A62C98_arcade_task;
+                        PMF pm = (PMF)&Unk089BAD98::func_09A62C98_arcade_task;
                         if (pm) {
-                            self->next = pm;
+                            this->unk4 = pm;
                         }
                     }
-                    self->stateNext = 0;
+                    this->unk8D = 0;
                 } else {
                     *flags &= ~0x100;
                     {
-                        PMF pm = &C::func_09A67DD0_arcade_task;
+                        PMF pm = (PMF)&Unk089BAD98::func_09A67DD0_arcade_task;
                         if (pm) {
-                            self->next = pm;
+                            this->unk4 = pm;
                         }
                     }
-                    self->stateNext = 0;
+                    this->unk8D = 0;
                 }
             } else {
                 {
-                    PMF pm = &C::func_09A60710_arcade_task;
+                    PMF pm = (PMF)&Unk089BAD98::func_09A60710_arcade_task;
                     if (pm) {
-                        self->next = pm;
+                        this->unk4 = pm;
                     }
                 }
-                self->stateNext = 7;
+                this->unk8D = 7;
                 D_089CC438->unk6AF14 |= 0x80;
-                func_09C2B730(D_09CFBC28, 1, func_09A6E348_arcade_task(self, D_089B7F0A), 0x12);
+                func_09C2B730(D_09CFBC28, 1, func_09A6E348_arcade_task(D_089B7F0A), 0x12);
             }
             func_0884D790(D_089CC01C, 0x10, 0);
-            self->b98 = 0;
-            self->b97 = 0;
+            this->unk98 = 0;
+            this->unk97 = 0;
             if ((s32)((D_089CC438->unk6AF14 & 4) != 0) != 0) {
-                self->bA1 = 0;
+                this->unkA1 = 0;
             } else {
-                self->bA1 = 1;
+                this->unkA1 = 1;
             }
-            func_09A6AFE0_arcade_task(self, 0);
-            func_09A6C420_arcade_task(self);
+            func_09A6AFE0_arcade_task(0);
+            func_09A6C420_arcade_task();
             func_08882D20(D_08A62D8C, 0, 0x19FA);
             break;
         }

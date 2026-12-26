@@ -15,4 +15,19 @@ typedef struct Unk089CC438_4C0 {
     /* 0x6 */ Unk089CC438_4C0_6 unk6;
 } Unk089CC438_4C0;
 
+/* 4 bytes, an item and its number; in Unk089CC438: unk390, unk3428, unk43C8, unk6ADFC */
+typedef struct Unk089CC438_390 {
+    /* 0x0 */ unsigned short unk0;
+    /* 0x2 */ short unk2;
+} Unk089CC438_390;
+
+/* Equipment of a character of a quest (func_09A6DF80_arcade_task gives the five of them); 0x9A bytes */
+typedef struct Unk089BAD98_DF80 {
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ unsigned char unk1;
+    /* 0x2 */ Unk089CC438_4C0 unk2; /* weapon */
+    /* 0xE */ Unk089CC438_4C0 unkE[5]; /* armor */
+    /* 0x4A */ Unk089CC438_390 unk4A[20]; /* items */
+} Unk089BAD98_DF80;
+
 #endif

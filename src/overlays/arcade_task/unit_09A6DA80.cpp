@@ -1,6 +1,7 @@
 /* unit_09A6DA80: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6DA80_arcade_task.
  */
+#include "unk_task.h"
 #include "unk_village.h"
 #include "unk_queue.h"
 #include "unk_heap.h"
@@ -14,14 +15,10 @@ typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
-typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09A5FE58_arcade_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BAB98::*PMF)();
 
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
@@ -48,24 +45,24 @@ extern void func_09C2B998(Unk09CFBC28 *);
 extern void func_09C2B278(Unk09CFBC28 *);
 }
 
-static inline void set_state(char *p) {
-    PMF pm = &C::func_09A5FE58_arcade_task;
+static inline void set_state(Unk089BAD98 *p) {
+    PMF pm = (PMF)&Unk089BAD98::func_09A5FE58_arcade_task;
 
     if (pm) {
-        *(PMF *)(p + 4) = pm;
+        p->unk4 = pm;
     }
 }
 
 /* Steps of the message window opened by func_09A6D818_arcade_task (step at +0x8D). */
-extern "C" void func_09A6DA80_arcade_task(char *arg0) {
+void Unk089BAD98::func_09A6DA80_arcade_task() {
     u16 pad;
 
-    *(s8 *)(arg0 + 0x8C) = *(s8 *)(arg0 + 0x8D);
+    this->unk8C = this->unk8D;
     func_08850FB8(D_089CC438);
     pad = func_0884FB6C(D_089CC438);
-    switch (*(s8 *)(arg0 + 0x8C)) {
+    switch (this->unk8C) {
     case 0:
-        *(s8 *)(arg0 + 0x8D) = 1;
+        this->unk8D = 1;
     case 1:
         if (D_08A62C60->unk74 != 0) {
             break;
@@ -75,20 +72,20 @@ extern "C" void func_09A6DA80_arcade_task(char *arg0) {
         }
         func_08898948(D_09A0B544);
         func_088ADE7C(D_09A1FDDC);
-        *(s8 *)(arg0 + 0x8D) = 2;
+        this->unk8D = 2;
         D_089CC438->unk6AF14 &= ~0x80;
         break;
     case 2:
         if (func_088ADEAC(D_09A1FDDC) != 0 && D_089CC434->vfunc_38() == 0) {
             func_09C2B9A8(D_09CFBC28, 1);
-            *(s8 *)(arg0 + 0x8D) = 3;
+            this->unk8D = 3;
         }
         break;
     case 3:
         if (pad & 0x4000) {
             func_088906DC(D_08A631A0);
-            set_state(arg0);
-            *(s8 *)(arg0 + 0x8D) = 0;
+            set_state(this);
+            this->unk8D = 0;
             func_09C2B998(D_09CFBC28);
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             func_08898748(D_09A0B540, 0x19);
