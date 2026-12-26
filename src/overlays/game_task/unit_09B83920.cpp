@@ -51,8 +51,6 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09B642D0_game_task(Unk09C18FD0 *, UnkObj_A *, void *, s32, u16, u8);
 extern u8 func_09B83E80_game_task(Unk089BD4B0 *);
-extern void func_09B846B8_game_task(Unk089BD4B0 *);
-extern void func_09B84750_game_task(Unk089BD4B0 *);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09CB22E8(Vec *, s32, f32);
 
@@ -122,7 +120,7 @@ void Unk089BD4B0::func_09B83920_game_task() {
                 func_09B642D0_game_task(D_09C18FD0_game_task, this->unk10, &this->unk40, 0x23, this->unk18, this->unk8A);
             }
         } else if (this->unkD == 7) {
-            func_09B84750_game_task(this);
+            this->func_09B84750_game_task();
         }
         break;
     case 4:
@@ -135,7 +133,7 @@ void Unk089BD4B0::func_09B83920_game_task() {
         break;
     case 5:
         if (this->unkC2 <= 0xE0) {
-            func_09B846B8_game_task(this);
+            this->func_09B846B8_game_task();
             this->unk1C = 0x63;
         } else if (this->unkC4 == 0) {
             this->unk1C = 5;

@@ -34,7 +34,6 @@ extern s32 __ptmf_test(f32 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern void func_09B9C948_game_task(Unk09C18FD0_502C *);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -85,7 +84,7 @@ void Unk089BD94C::func_09B9C178_game_task() {
     this->unk38 = 0;
     this->unk18 = *(u16 *)(e + 0x29A);
     if (**(s16 * *)&this->unk34 == 0x7E) {
-        func_09B9C948_game_task(this);
+        this->func_09B9C948_game_task();
     }
     switch (this->unkD) {
     case 1:

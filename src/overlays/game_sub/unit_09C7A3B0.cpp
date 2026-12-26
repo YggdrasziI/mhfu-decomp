@@ -120,15 +120,13 @@ extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);
 extern u8 func_09C7AD80_game_sub(Unk09D19760_19030_0 *o, Ent *e);
-extern s32 func_09C7AE40_game_sub(Unk09D19760_19030_0 *o);
-extern void func_09C7B358_game_sub(Unk09D19760_19030_0 *o);
 
 void Unk089BDDC8::func_09C7A3B0_game_sub() {
     Vec tmp;
     Vec v;
     f32 a;
     Ent *e;
-    char *owner;
+    UnkObj_A *owner;
     char *kk;
     s16 *durs;
     s16 i;
@@ -143,7 +141,7 @@ void Unk089BDDC8::func_09C7A3B0_game_sub() {
     lim = D_09CEC130_game_sub[this->unk24];
     step = D_09CEC148_game_sub[this->unk24];
     k = D_09CEC160_game_sub[this->unk24];
-    owner = ((char *)this->unkC);
+    owner = this->unkC;
     dur = D_09CEC178_game_sub[this->unk24];
     durs = D_09CEC190_game_sub[this->unk24];
     e = (Ent *)((char *)this + 0x60);
@@ -163,7 +161,7 @@ void Unk089BDDC8::func_09C7A3B0_game_sub() {
             }
             return;
         }
-        r = func_09C7AE40_game_sub(this);
+        r = this->func_09C7AE40_game_sub();
         if (r < 0) {
             this->unk48 &= ~0x10;
             {
@@ -174,12 +172,12 @@ void Unk089BDDC8::func_09C7A3B0_game_sub() {
             }
             return;
         }
-        func_08865F24((UnkObj_A *)owner, &this->unk10, r);
+        func_08865F24(owner, &this->unk10, r);
         lim += (s16)(this->unk2B * 10);
         break;
     default:
         if (this->unk38 == 5) {
-            func_09C7B358_game_sub(this);
+            this->func_09C7B358_game_sub();
         }
         break;
     }

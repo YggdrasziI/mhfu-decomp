@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09B84448_game_task.
  */
 #include "unk_sound.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 #pragma exceptions off
 
@@ -27,13 +27,13 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 extern void func_09C752D0(Vec *, s32, f32);
 
-void func_09B84448_game_task(char *o) {
-    Slot *s = (Slot *)(o + 0x104);
+void Unk089BD4B0::func_09B84448_game_task() {
+    Slot *s = (Slot *)((char *)this + 0x104);
     s32 i;
 
-    if (*(u16 *)(o + 0x18) == D_089CC438->unk6AF0E) {
-        func_09C752D0((Vec *)(o + 0x40), 0, 0.5f);
-        func_08883B54(D_08A62D8C, 1, 0x4D, 0, ((Unk09C18FD0_502C *)o)->func_09B67BE8_game_task(), 0, (Vec *)(o + 0x40), 1, 0, 0, 0);
+    if (this->unk18 == D_089CC438->unk6AF0E) {
+        func_09C752D0(&this->unk40, 0, 0.5f);
+        func_08883B54(D_08A62D8C, 1, 0x4D, 0, ((Unk09C18FD0_502C *)this)->func_09B67BE8_game_task(), 0, &this->unk40, 1, 0, 0, 0);
     }
     for (i = 0; i < 3; i++, s++) {
         if (s->node != 0) {

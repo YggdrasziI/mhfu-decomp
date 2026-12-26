@@ -5,7 +5,7 @@
  */
 #include "unk_objects.h"
 #include "unk_sound.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -39,73 +39,73 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-void func_09B87318_game_task(Unk09C18FD0_502C *o) {
-    char *e = ((char *)o->unk10);
+void Unk089BD5D8::func_09B87318_game_task() {
+    char *e = ((char *)this->unk10);
     s32 d;
 
-    switch (o->unk89) {
+    switch (this->unk89) {
     case 0:
-        if (o->unkD == 1) {
-            o->unkA0.x += 0.1f;
+        if (this->unkD == 1) {
+            this->unkA0.x += 0.1f;
         } else {
-            o->unkA0.x += 0.033333335f;
+            this->unkA0.x += 0.033333335f;
         }
-        if (--o->unkC2 <= 0) {
-            o->unk89++;
-            if (o->unkD == 1) {
-                o->unkA0.x = 3.0f;
+        if (--this->unkC2 <= 0) {
+            this->unk89++;
+            if (this->unkD == 1) {
+                this->unkA0.x = 3.0f;
             } else {
-                o->unkA0.x = 1.0f;
+                this->unkA0.x = 1.0f;
             }
         }
         if (func_09AF42F8_game_task((Unk09AC46B0 *)e) != 1) {
-            set_pm(o, &Unk09C18FD0_502C::vfunc_28);
+            set_pm(this, &Unk09C18FD0_502C::vfunc_28);
             return;
         }
         break;
     case 1:
-        if (o->unkC2 >= 60) {
-            o->unk89++;
-            o->unk8A = 15;
-            if (o->unk18 == cur_id(D_089CC438)) {
-                func_08883B54(D_08A62D8C, 1, 0x24, 0, o->unkC, 0, &o->unk40, 1, 0, 0, 0);
+        if (this->unkC2 >= 60) {
+            this->unk89++;
+            this->unk8A = 15;
+            if (this->unk18 == cur_id(D_089CC438)) {
+                func_08883B54(D_08A62D8C, 1, 0x24, 0, this->unkC, 0, &this->unk40, 1, 0, 0, 0);
             }
         }
     case 2:
-        if (++o->unkC2 >= 0x154 || func_09AF42F8_game_task((Unk09AC46B0 *)e) != 1) {
-            if (o->unk18 == cur_id(D_089CC438)) {
-                func_09C752D0(&o->unk40, 0, 1.0f);
-                if (o->unkD == 1) {
-                    func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 2, o->unk18, 0);
+        if (++this->unkC2 >= 0x154 || func_09AF42F8_game_task((Unk09AC46B0 *)e) != 1) {
+            if (this->unk18 == cur_id(D_089CC438)) {
+                func_09C752D0(&this->unk40, 0, 1.0f);
+                if (this->unkD == 1) {
+                    func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)this->unk10), &this->unk40, 2, this->unk18, 0);
                 } else {
-                    func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0, o->unk18, 0);
+                    func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)this->unk10), &this->unk40, 0, this->unk18, 0);
                 }
             }
-            set_pm(o, &Unk09C18FD0_502C::vfunc_28);
+            set_pm(this, &Unk09C18FD0_502C::vfunc_28);
             return;
         }
-        if (o->unk8B == 0) {
-            d = 0x140 - o->unkC2;
-            if (0.8f * (f32)o->unkC4 > (f32)d && d > 2) {
-                o->unk8B = 2;
+        if (this->unk8B == 0) {
+            d = 0x140 - this->unkC2;
+            if (0.8f * (f32)this->unkC4 > (f32)d && d > 2) {
+                this->unk8B = 2;
             }
-        } else if (--o->unk8B == 0) {
-            o->unkC4 = 0x140 - o->unkC2;
+        } else if (--this->unk8B == 0) {
+            this->unkC4 = 0x140 - this->unkC2;
         }
-        if (o->unk18 == cur_id(D_089CC438)) {
-            if (o->unkC2 >= 60) {
-                if (o->unkC2 & 1) {
-                    func_09C58C50(0xC000, 0, 2, &o->unk40, 1.0f);
+        if (this->unk18 == cur_id(D_089CC438)) {
+            if (this->unkC2 >= 60) {
+                if (this->unkC2 & 1) {
+                    func_09C58C50(0xC000, 0, 2, &this->unk40, 1.0f);
                 }
-                if (--o->unk8A <= 0) {
-                    o->unk8A = 15;
-                    func_08883B54(D_08A62D8C, 1, 0x25, 0, o->unkC, 0, &o->unk40, 1, 0, 0, 0);
+                if (--this->unk8A <= 0) {
+                    this->unk8A = 15;
+                    func_08883B54(D_08A62D8C, 1, 0x25, 0, this->unkC, 0, &this->unk40, 1, 0, 0, 0);
                 }
             }
         }
         break;
     }
-    func_09B87180_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)e);
+    func_09B87180_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)e);
 }
 
 }

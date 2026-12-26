@@ -31,7 +31,6 @@ extern s16 D_09C02F88_game_task[];
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B837B0_game_task(Unk089BD4B0 *);
-extern void func_09B846B8_game_task(Unk089BD4B0 *);
 extern void func_09CB22E8(Vec *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -75,7 +74,7 @@ void Unk089BD4B0::func_09B83418_game_task() {
     this->unk68 = 0;
     this->unk70 = 0;
     if (D_09C02F88_game_task[this->unkD] != -1) {
-        this->func_09B674C0_game_task((UnkObj_A *)this->unk10, D_09C02F88_game_task[this->unkD], D_09C02F80_game_task);
+        this->func_09B674C0_game_task(this->unk10, D_09C02F88_game_task[this->unkD], D_09C02F80_game_task);
     }
     switch (this->unkD) {
     case 0:
@@ -104,7 +103,7 @@ void Unk089BD4B0::func_09B83418_game_task() {
         this->unk34 = (int)D_09C02ED0_game_task[this->unkD];
         this->unk38 = 0;
         this->func_09B67638_game_task(4);
-        func_09B846B8_game_task(this);
+        this->func_09B846B8_game_task();
         this->unkC4 = 0;
         switch (this->unk8A) {
         case 1:

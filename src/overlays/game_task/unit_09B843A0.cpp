@@ -16,7 +16,6 @@ extern f32 D_09C030D0_game_task;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 __ptmf_test(f32 *);
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
-extern void func_09B84448_game_task(Unk089BD4B0 *);
 
 void Unk089BD4B0::func_09B843A0_game_task() {
     F3 sp14;
@@ -34,7 +33,7 @@ void Unk089BD4B0::func_09B843A0_game_task() {
         *(char * *)&this->unk84 = 0;
     }
     if (this->unkD == 4) {
-        func_09B84448_game_task(this);
+        this->func_09B84448_game_task();
     }
 }
 

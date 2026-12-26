@@ -35,7 +35,6 @@ extern s16 func_088DA398(UnkObj_A *, u8);
 extern s16 func_088DA740(UnkObj_A *, u16, s16);
 extern s32 func_0885F7D4(Unk08A62C54 *, u8 *);
 extern u16 *func_0885F82C(Unk08A62C54 *, s32);
-extern void func_09B69058_game_task(Unk09C18FD0_502C *, UnkObj_A *);
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     asm {
@@ -105,7 +104,7 @@ void Unk089BD290::func_09B68318_game_task() {
     this->unk38 = 0;
     this->unk18 = e->unk29A;
     if (**(s16 **)&this->unk34 == 0x7E) {
-        func_09B69058_game_task((Unk09C18FD0_502C *)this, e);
+        this->func_09B69058_game_task(e);
     }
     switch (this->unkD) {
     case 0xB:

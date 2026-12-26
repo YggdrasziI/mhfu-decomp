@@ -35,7 +35,6 @@ extern void func_08862354(Mtx *, char *);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
-extern void func_09B6DFB8_game_task(Unk09C18FD0_502C *);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -279,10 +278,10 @@ void Unk089BD3A0::func_09B6D7C8_game_task(Unk09C18FD0_50A0 *p) {
     if (this->unkE0 == 0) {
         switch (e->unk26) {
         case 0:
-            func_09B6DFB8_game_task((Unk09C18FD0_502C *)this);
+            this->func_09B6DFB8_game_task();
             return;
         case 1:
-            func_09B6DFB8_game_task((Unk09C18FD0_502C *)this);
+            this->func_09B6DFB8_game_task();
             break;
         }
     }

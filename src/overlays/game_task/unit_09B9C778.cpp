@@ -16,7 +16,6 @@ extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09C0B280_game_task[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09B9C948_game_task(Unk09C18FD0_502C *);
 extern F2 D_09C0B360_game_task;
 extern f32 D_09C0B368_game_task;
 extern s32 __ptmf_test(f32 *);
@@ -44,7 +43,7 @@ void Unk089BD94C::func_09B9C778_game_task() {
             this->unk8A += 1;
             this->unk26 += 4;
             this->unk34 = D_09C0B280_game_task[this->unk26];
-            func_09B9C948_game_task(this);
+            this->func_09B9C948_game_task();
         }
         break;
     case 4:

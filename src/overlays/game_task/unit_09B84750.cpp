@@ -1,7 +1,7 @@
 /* unit_09B84750: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B84750_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_ground.h"
 #include "unk_sound.h"
 #include "unk_game.h"
@@ -52,82 +52,82 @@ static inline void rot_y(Vec *v, f32 a) {
     }
 }
 
-void func_09B84750_game_task(Unk09C18FD0_502C *o) {
-    o->func_09B67BB8_game_task();
-    o->unk1D = 99;
-    switch (o->unk89) {
+void Unk089BD4B0::func_09B84750_game_task() {
+    this->func_09B67BB8_game_task();
+    this->unk1D = 99;
+    switch (this->unk89) {
     case 0:
-        if (o->unkC2 >= 30) {
-            o->unk89++;
-            o->unk38 = 0;
-            o->unkA0.y = 50.0f;
-            o->unkB0.y = -1.5f;
-            o->unkA0.z = 0.0f;
-            o->unkB0.z = 1.0f;
-            rot_y(&o->unkA0, ANG(o->unk90[1]));
-            rot_y(&o->unkB0, ANG(o->unk90[1]));
-            if (o->unk18 == D_089CC438->unk6AF0E) {
-                func_08883B54(D_08A62D8C, 1, 0x99, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 0xE, 0, 0, 0);
+        if (this->unkC2 >= 30) {
+            this->unk89++;
+            this->unk38 = 0;
+            this->unkA0.y = 50.0f;
+            this->unkB0.y = -1.5f;
+            this->unkA0.z = 0.0f;
+            this->unkB0.z = 1.0f;
+            rot_y(&this->unkA0, ANG(this->unk90[1]));
+            rot_y(&this->unkB0, ANG(this->unk90[1]));
+            if (this->unk18 == D_089CC438->unk6AF0E) {
+                func_08883B54(D_08A62D8C, 1, 0x99, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 0xE, 0, 0, 0);
             }
-        } else if (o->unkC2 == 22) {
-            if (o->unk18 == D_089CC438->unk6AF0E) {
+        } else if (this->unkC2 == 22) {
+            if (this->unk18 == D_089CC438->unk6AF0E) {
                 Vec v;
 
-                v.x = o->unk40.x;
-                v.y = o->unk40.y - 50.0f;
-                v.z = o->unk40.z;
+                v.x = this->unk40.x;
+                v.y = this->unk40.y - 50.0f;
+                v.z = this->unk40.z;
                 v.w = 0.0f;
                 func_09C6F5E8(&v, 7, 1.2f);
             }
         }
-        o->unk90[2] += o->unkC2 << 8;
+        this->unk90[2] += this->unkC2 << 8;
         break;
     case 1:
-        if (o->unkC2 >= 40) {
-            o->unk89++;
-            o->unk14 = 1;
-            o->func_09B67650_game_task(0x100);
+        if (this->unkC2 >= 40) {
+            this->unk89++;
+            this->unk14 = 1;
+            this->func_09B67650_game_task(0x100);
         }
     case 2:
-        if (o->unk18 == D_089CC438->unk6AF0E) {
-            if (func_09C3FB70(D_09D1A060, &o->unk40, 0) > o->unk40.y) {
-                o->unk3C = 1;
+        if (this->unk18 == D_089CC438->unk6AF0E) {
+            if (func_09C3FB70(D_09D1A060, &this->unk40, 0) > this->unk40.y) {
+                this->unk3C = 1;
             }
         }
-        if (o->unkC2 >= 240) {
-            o->unkC2 = 9000;
-            o->unk76 = 1;
+        if (this->unkC2 >= 240) {
+            this->unkC2 = 9000;
+            this->unk76 = 1;
         }
-        *(u16 *)&o->unk90[1] = TO_ANG(func_09B84D48_game_task(o->unkA0.x, o->unkA0.z));
-        *(u16 *)&o->unk90[0] = TO_ANG(-func_09B84D48_game_task(o->unkA0.y,
-            func_09B84D20_game_task(o->unkA0.x * o->unkA0.x + o->unkA0.z * o->unkA0.z)));
-        o->unk90[0] += 0x4000;
-        o->unk90[0] = (u16)o->unk90[0];
-        o->unk90[2] += 0x2000;
-        if (o->unkA0.y < 0.0f) {
-            o->unkB0.y = -3.0f;
+        *(u16 *)&this->unk90[1] = TO_ANG(func_09B84D48_game_task(this->unkA0.x, this->unkA0.z));
+        *(u16 *)&this->unk90[0] = TO_ANG(-func_09B84D48_game_task(this->unkA0.y,
+            func_09B84D20_game_task(this->unkA0.x * this->unkA0.x + this->unkA0.z * this->unkA0.z)));
+        this->unk90[0] += 0x4000;
+        this->unk90[0] = (u16)this->unk90[0];
+        this->unk90[2] += 0x2000;
+        if (this->unkA0.y < 0.0f) {
+            this->unkB0.y = -3.0f;
         }
-        if (o->unk18 == D_089CC438->unk6AF0E) {
-            if (o->unkC2 & 1) {
-                s32 ry = (u16)TO_ANG(func_09B84D48_game_task(o->unkA0.x, o->unkA0.z));
-                u16 rx = TO_ANG(-func_09B84D48_game_task(o->unkA0.y,
-                    func_09B84D20_game_task(o->unkA0.x * o->unkA0.x + o->unkA0.z * o->unkA0.z)));
+        if (this->unk18 == D_089CC438->unk6AF0E) {
+            if (this->unkC2 & 1) {
+                s32 ry = (u16)TO_ANG(func_09B84D48_game_task(this->unkA0.x, this->unkA0.z));
+                u16 rx = TO_ANG(-func_09B84D48_game_task(this->unkA0.y,
+                    func_09B84D20_game_task(this->unkA0.x * this->unkA0.x + this->unkA0.z * this->unkA0.z)));
 
-                func_09C58C50((u16)(rx + 0x8000), ry, 2, &o->unk40, 2.0f);
+                func_09C58C50((u16)(rx + 0x8000), ry, 2, &this->unk40, 2.0f);
             }
         }
         break;
     default:
         return;
     }
-    if (o->unk18 == D_089CC438->unk6AF0E) {
-        if (o->unkC2 == 1) {
-            func_08883B54(D_08A62D8C, 1, 0x24, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 1, 0, 0, 0);
+    if (this->unk18 == D_089CC438->unk6AF0E) {
+        if (this->unkC2 == 1) {
+            func_08883B54(D_08A62D8C, 1, 0x24, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 1, 0, 0, 0);
         }
-        if (o->unkC2 != 0 && o->unkC2 % 15 == 0) {
-            func_08883B54(D_08A62D8C, 1, 0x25, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 1, 0, 0, 0);
-        } else if (o->unkC2 > 1) {
-            func_08884748(D_08A62D8C, 1, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 1, 0, 0);
+        if (this->unkC2 != 0 && this->unkC2 % 15 == 0) {
+            func_08883B54(D_08A62D8C, 1, 0x25, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 1, 0, 0, 0);
+        } else if (this->unkC2 > 1) {
+            func_08884748(D_08A62D8C, 1, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 1, 0, 0);
         }
     }
 }

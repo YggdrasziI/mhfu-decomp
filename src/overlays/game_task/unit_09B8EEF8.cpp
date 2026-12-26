@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09B8EEF8_game_task.
  */
 #include "unk_ground.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -44,20 +44,20 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 SET_STATE(set_1E0, D_09C061E0_game_task, D_09C061E8_game_task)
 
-void func_09B8EEF8_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD72C::func_09B8EEF8_game_task() {
     f32 y;
 
-    vec_copy((Vec *)(&o->unk40), (Vec *)(&o->unk50));
-    o->unk1D = 99;
-    if (o->unkC2 < 20) {
-        o->func_09B67B98_game_task();
+    vec_copy((Vec *)(&this->unk40), (Vec *)(&this->unk50));
+    this->unk1D = 99;
+    if (this->unkC2 < 20) {
+        this->func_09B67B98_game_task();
     } else {
-        o->func_09B67BB8_game_task();
+        this->func_09B67BB8_game_task();
     }
-    y = func_09C3FB70(D_09D1A060, (Vec *)(&o->unk40), 0);
-    if (o->unk40.y <= y) {
-        o->unk1D = 0;
-        set_1E0((char *)o);
+    y = func_09C3FB70(D_09D1A060, (Vec *)(&this->unk40), 0);
+    if (this->unk40.y <= y) {
+        this->unk1D = 0;
+        set_1E0((char *)this);
     }
 }
 

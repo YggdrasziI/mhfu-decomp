@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09B6D078_game_task.
  * Owns the pointer(s) to member at 0x09BFE130 (virtual, +0x28).
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_ground.h"
 
 typedef int s32;
@@ -28,16 +28,16 @@ static inline void set_step(Unk09C18FD0_502C *o) {
     }
 }
 
-void func_09B6D078_game_task(Unk09C18FD0_502C *o) {
-    o->unk1D = 0x63;
-    if (++o->unkC2 < 0) {
-        o->func_09B67B98_game_task();
+void Unk089BD35C::func_09B6D078_game_task() {
+    this->unk1D = 0x63;
+    if (++this->unkC2 < 0) {
+        this->func_09B67B98_game_task();
     } else {
-        o->func_09B67BB8_game_task();
+        this->func_09B67BB8_game_task();
     }
-    if (o->unk40.y <= func_09C3FB70(D_09D1A060, &o->unk40, 0)) {
-        o->unk1D = 0;
-        set_step(o);
+    if (this->unk40.y <= func_09C3FB70(D_09D1A060, &this->unk40, 0)) {
+        this->unk1D = 0;
+        set_step(this);
     }
 }
 

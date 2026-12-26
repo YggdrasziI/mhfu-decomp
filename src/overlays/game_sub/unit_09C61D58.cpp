@@ -16,6 +16,7 @@
  */
 #include "unk_main.h"
 #include "unk_lists.h"
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -79,7 +80,6 @@ u16 func_088900C4(Unk08A631A0 *, s32);
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 void func_09C648C8_game_sub(Unk09D19760_19030_0 *p, Vec *v);
-void func_09C62EB8_game_sub(Unk09D19760_19030_0 *p);
 
 void Unk089BDC60::func_09C61D58_game_sub() {
     s16 n;
@@ -87,7 +87,7 @@ void Unk089BDC60::func_09C61D58_game_sub() {
     s32 half;
     Ent *e;
     s32 m;
-    char *owner;
+    UnkObj_A *owner;
     Unk09D19760_19BC0 *c;
 
     PMF pm;
@@ -100,7 +100,7 @@ void Unk089BDC60::func_09C61D58_game_sub() {
     if (pm) {
         this->unk4C = pm;
     }
-    owner = ((char *)this->unkC);
+    owner = this->unkC;
     if (owner != 0 && (u8)(((this->unk48 & 2) != 0) ^ 1) == 0) {
         if (n > 0) {
             e->child = 0;
@@ -147,7 +147,7 @@ void Unk089BDC60::func_09C61D58_game_sub() {
         vec_set(&this->unk10, 0.0f, 20.0f, 0.0f, 0.0f);
         break;
     case 10:
-        func_09C62EB8_game_sub(this);
+        this->func_09C62EB8_game_sub();
         break;
     case 11:
         this->unk3A = func_088900C4(D_08A631A0, 1);
@@ -162,7 +162,7 @@ void Unk089BDC60::func_09C61D58_game_sub() {
     case 5:
     case 9:
     default:
-        this->unk3A = *(s32 *)(owner + 0x1F4);
+        this->unk3A = owner->unk1F4;
         break;
     }
     for (i = 0; i < n; i++, e++) {

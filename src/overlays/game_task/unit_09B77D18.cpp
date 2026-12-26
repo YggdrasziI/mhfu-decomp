@@ -56,7 +56,6 @@ extern UnkObj_A *func_088DCEBC(void *, s32);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern Unk09C18FD0_50A0 *func_09B66C68_game_task(char *);
 extern void func_09B77C58_game_task(Unk089BD428 *, UnkObj_A *);
-extern void func_09B7EA50_game_task(Unk089BD428 *);
 extern void func_09B7EEF8_game_task(Unk089BD428 *);
 extern f32 func_09C3DA00(char *, Vec *);
 extern f32 func_09C3FB70(char *, Vec *, s32);
@@ -287,7 +286,7 @@ void Unk089BD428::func_09B77D18_game_task() {
         this->unk111 = this->unk90[0] >> 8;
         this->unk123 = (this->unk90[1] - own2->unk1F4) >> 8;
         this->unk120 = this->unk10->unk324;
-        func_09B7EA50_game_task(this);
+        this->func_09B7EA50_game_task();
         q->unk1E = 0x71C;
         break;
     case 22:
@@ -364,7 +363,7 @@ void Unk089BD428::func_09B77D18_game_task() {
         this->unk111 = this->unk90[0] >> 8;
         this->unk123 = (this->unk90[1] - this->unk10->unk1F4) >> 8;
         this->unk120 = this->unk10->unk324;
-        func_09B7EA50_game_task(this);
+        this->func_09B7EA50_game_task();
         this->unk122 = this->unk8A;
         this->unk8A = 0;
         for (i = 0; i < n; i++, q_c++) {

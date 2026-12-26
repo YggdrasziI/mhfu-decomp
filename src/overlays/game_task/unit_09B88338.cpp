@@ -4,7 +4,7 @@
  * 0x09C03D30, 0x09C03D40, 0x09C03D50.
  */
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -55,40 +55,40 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09B88338_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD5D8::func_09B88338_game_task() {
     Vec target;
     f32 d;
-    char *e = ((char *)o->unk10);
+    char *e = ((char *)this->unk10);
 
-    switch (o->unk89) {
+    switch (this->unk89) {
     case 0:
-        o->unk89++;
-        o->unkC2 = 300;
+        this->unk89++;
+        this->unkC2 = 300;
         if (func_09B52158_game_task((UnkObj_A *)e) == -1 || func_09B52158_game_task((UnkObj_A *)e) == 1) {
-            set_pm(o, &Unk09C18FD0_502C::vfunc_28);
+            set_pm(this, &Unk09C18FD0_502C::vfunc_28);
             return;
         }
-        func_09B87180_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)e);
+        func_09B87180_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)e);
         break;
     case 1:
         func_09AB9FC8_game_task((UnkObj_A *)e, *(u8 *)(e + 0x542), &target, 0);
-        d = vec_dist(&o->unk40, &target);
-        if ((o->unkC2 & 0x1F) == 0) {
-            func_09C6F4B8(&o->unk40, 0x15, 0.5f);
+        d = vec_dist(&this->unk40, &target);
+        if ((this->unkC2 & 0x1F) == 0) {
+            func_09C6F4B8(&this->unk40, 0x15, 0.5f);
         }
         if (d <= 150.0f) {
-            if (o->unk18 == cur_id(D_089CC438)) {
-                func_09C752D0(&o->unk40, 0, 1.0f);
-                func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0, o->unk18, 0);
+            if (this->unk18 == cur_id(D_089CC438)) {
+                func_09C752D0(&this->unk40, 0, 1.0f);
+                func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)this->unk10), &this->unk40, 0, this->unk18, 0);
             }
-            set_pm(o, &Unk09C18FD0_502C::vfunc_28);
+            set_pm(this, &Unk09C18FD0_502C::vfunc_28);
             return;
-        } else if (--o->unkC2 <= 0) {
-            if (o->unk18 == cur_id(D_089CC438)) {
-                func_09C752D0(&o->unk40, 0, 1.0f);
-                func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0, o->unk18, 0);
+        } else if (--this->unkC2 <= 0) {
+            if (this->unk18 == cur_id(D_089CC438)) {
+                func_09C752D0(&this->unk40, 0, 1.0f);
+                func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)this->unk10), &this->unk40, 0, this->unk18, 0);
             }
-            set_pm(o, &Unk09C18FD0_502C::vfunc_28);
+            set_pm(this, &Unk09C18FD0_502C::vfunc_28);
         }
         break;
     }

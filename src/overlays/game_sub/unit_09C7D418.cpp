@@ -153,7 +153,6 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C58D68_game_sub(UnkObj_A *, s32, u8, u8, Vec *, f32);
 extern void func_09C7EF70_game_sub(Unk089BDDF0 *, Vec *);
-extern s32 func_09C7EF30_game_sub(Unk089BDDF0 *, s32);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
@@ -544,7 +543,7 @@ void Unk089BDDF0::func_09C7D418_game_sub() {
                 e->unk3E = 0.4f * (f32)(u32)e->unk3E;
                 break;
             }
-            e->unk3C += (u16)func_09C7EF30_game_sub(this, e->unk3A);
+            e->unk3C += (u16)this->func_09C7EF30_game_sub(e->unk3A);
             e->unk10.y += 2.0f + 0.001f * (f32)((u16)func_088900C4(D_08A631A0, 1) & 0x3FF);
             e->unk0->unk10.x = e->unk10.x;
             e->unk0->unk10.y = e->unk10.y;
@@ -552,7 +551,7 @@ void Unk089BDDF0::func_09C7D418_game_sub() {
             break;
         case 12:
         case 13:
-            e->unk3C += (u16)func_09C7EF30_game_sub(this, e->unk3A);
+            e->unk3C += (u16)this->func_09C7EF30_game_sub(e->unk3A);
             if (this->unk24 == 12) {
                 e->unk3E = 0.1f * (f32)(u32)e->unk3E;
             }

@@ -17,8 +17,6 @@ extern F2 D_09D61278_em75;
 extern f32 D_09D61280_em75;
 extern s32 __ptmf_test(f32 *);
 extern Unk09C121B0 *D_09C121B0;
-extern void func_09D4B828_em75(Unk09C18FD0_502C *, char *);
-extern void func_09D4BD28_em75(Unk09C18FD0_502C *, char *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -47,11 +45,11 @@ void Unk089BF3B4::func_09D4B718_em75() {
         switch (*(u8 *)(e + 0x1E8)) {
         case 0x4B:
         case 0x51:
-            func_09D4B828_em75(this, e);
+            this->func_09D4B828_em75(e);
             break;
         case 0x4C:
         case 0x58:
-            func_09D4BD28_em75(this, e);
+            this->func_09D4BD28_em75(e);
             break;
         }
 }

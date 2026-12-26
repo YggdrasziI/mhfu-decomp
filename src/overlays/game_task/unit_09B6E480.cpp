@@ -34,9 +34,7 @@ extern f32 D_09BFEE70_game_task;
 extern F2 D_09BFEE78_game_task;
 extern f32 D_09BFEE80_game_task;
 extern s32 __ptmf_test(f32 *);
-extern u8 func_09B72570_game_task(Unk09C18FD0_502C *);
 extern void func_09B70CA8_game_task(char *);
-extern void func_09B72498_game_task(Unk09C18FD0_502C *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -85,7 +83,7 @@ void Unk089BD3A0::func_09B6E480_game_task() {
     }
     row = &D_09BFE6E0_game_task[this->unkD];
     if (this->unk8B == 0xFE) {
-        if (func_09B72570_game_task(this) != 0) {
+        if (this->func_09B72570_game_task() != 0) {
             set_E68((char *)this);
             return;
         }
@@ -99,7 +97,7 @@ void Unk089BD3A0::func_09B6E480_game_task() {
         if (this->unk8B != 0xFF) {
             func_09B70CA8_game_task((char *)this);
         } else {
-            func_09B72498_game_task(this);
+            this->func_09B72498_game_task();
         }
     }
     move_node2(this, row);

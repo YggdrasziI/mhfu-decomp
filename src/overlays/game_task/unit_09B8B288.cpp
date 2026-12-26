@@ -1,7 +1,7 @@
 /* unit_09B8B288: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8B288_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_monsters.h"
 #include "unk_sound.h"
 #include "unk_objects.h"
@@ -26,7 +26,7 @@ typedef struct Part {
     s32 w10;        /* 0x10 */
     char pad14[0xC];
     Vec pos;        /* 0x20 */
-    struct Obj *self; /* 0x30 */
+    struct Unk089BD6A4 *self; /* 0x30 */
     f32 draw[3];    /* 0x34 */
 } Part;
 
@@ -54,21 +54,21 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void func_09B8B288_game_task(Obj *o, s16 step) {
+void Unk089BD6A4::func_09B8B288_game_task(s16 step) {
     char *e;
     s16 i;
 
-    if (o->unk18 != cur_id(D_089CC438)) {
+    if (this->unk18 != cur_id(D_089CC438)) {
         return;
     }
-    switch (o->unkD) {
+    switch (this->unkD) {
     case 0:
         switch (step) {
         case 0:
-            func_08883B54(D_08A62D8C, 6, 0x38, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 8, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 6, 0x38, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 8, 0, 0, 0);
             break;
         case 1:
-            func_08883B54(D_08A62D8C, 6, 0x30, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 8, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 6, 0x30, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 8, 0, 0, 0);
             break;
         }
         break;
@@ -77,7 +77,7 @@ void func_09B8B288_game_task(Obj *o, s16 step) {
         case 0:
             break;
         case 1:
-            func_08883B54(D_08A62D8C, 6, 0x32, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 8, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 6, 0x32, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 8, 0, 0, 0);
             break;
         }
         break;
@@ -86,7 +86,7 @@ void func_09B8B288_game_task(Obj *o, s16 step) {
     case 8:
         switch (step) {
         case 0:
-            func_08883B54(D_08A62D8C, 6, 0x34, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 8, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 6, 0x34, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 8, 0, 0, 0);
             break;
         }
         break;
@@ -99,23 +99,23 @@ void func_09B8B288_game_task(Obj *o, s16 step) {
         }
         switch (step) {
         case 0:
-            func_09ACB3E0_game_task((UnkObj_A *)e, 0x2C, D_089AA1C8[*(u8 *)(e + 0x1E8)], o->func_09B67BE8_game_task(), 0, &o->unk40, 1);
+            func_09ACB3E0_game_task((UnkObj_A *)e, 0x2C, D_089AA1C8[*(u8 *)(e + 0x1E8)], this->func_09B67BE8_game_task(), 0, &this->unk40, 1);
             break;
         case 1:
-            func_09ACB3E0_game_task((UnkObj_A *)e, 0x2D, D_089AA1C8[*(u8 *)(e + 0x1E8)], o->func_09B67BE8_game_task(), 0, &o->unk40, 1);
+            func_09ACB3E0_game_task((UnkObj_A *)e, 0x2D, D_089AA1C8[*(u8 *)(e + 0x1E8)], this->func_09B67BE8_game_task(), 0, &this->unk40, 1);
             break;
         case 2:
-            func_09ACB3E0_game_task((UnkObj_A *)e, 0x2B, D_089AA1C8[*(u8 *)(e + 0x1E8)], o->func_09B67BE8_game_task(), 0, &o->unk40, 1);
+            func_09ACB3E0_game_task((UnkObj_A *)e, 0x2B, D_089AA1C8[*(u8 *)(e + 0x1E8)], this->func_09B67BE8_game_task(), 0, &this->unk40, 1);
             break;
         }
         break;
     case 7:
         switch (step) {
         case 1:
-            func_08883B54(D_08A62D8C, 6, 0x34, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 8, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 6, 0x34, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 8, 0, 0, 0);
             break;
         case 2:
-            func_08883B54(D_08A62D8C, 6, 0x36, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 8, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 6, 0x36, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 8, 0, 0, 0);
             break;
         }
         break;

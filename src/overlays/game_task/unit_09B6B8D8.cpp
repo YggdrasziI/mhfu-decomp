@@ -4,7 +4,7 @@
  */
 #include "unk_ground.h"
 #include "unk_sound.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -73,38 +73,38 @@ static inline u8 is_local(Unk09C18FD0_502C *o) {
     return IS_LOCAL(o);
 }
 
-void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD35C::func_09B6B8D8_game_task() {
     f32 y;
 
-    o->func_09B67BB8_game_task();
-    if (o->unkD == 1) {
-        o->unk1D = 0;
+    this->func_09B67BB8_game_task();
+    if (this->unkD == 1) {
+        this->unk1D = 0;
     } else {
-        o->unk1D = 0x63;
+        this->unk1D = 0x63;
     }
-    y = func_09C3FB70(D_09D1A060, &o->unk40, 0);
-    (o->unkC2)++;
-    switch (o->unkD) {
+    y = func_09C3FB70(D_09D1A060, &this->unk40, 0);
+    (this->unkC2)++;
+    switch (this->unkD) {
     case 1: {
-        s16 lim = (o->unk8A & 2) ? 8 : 0xD;
+        s16 lim = (this->unk8A & 2) ? 8 : 0xD;
 
-        if (o->unkC2 >= lim) {
-            if (is_local(o)) {
-                func_09C75620(((char *)o->unk10), 4, &o->unk40, 1.0f);
-                func_08883B54(D_08A62D8C, 1, 0x47, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 4, 0, 0, 0);
+        if (this->unkC2 >= lim) {
+            if (is_local(this)) {
+                func_09C75620(((char *)this->unk10), 4, &this->unk40, 1.0f);
+                func_08883B54(D_08A62D8C, 1, 0x47, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 4, 0, 0, 0);
             }
-            set_step1(o);
+            set_step1(this);
             return;
         }
         break;
     }
     case 9:
-        if (o->unkC2 >= 0x10) {
-            func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0xD);
-            if (IS_LOCAL(o)) {
-                func_09C79288(&o->unk40, 4, 0, 0.5f);
+        if (this->unkC2 >= 0x10) {
+            func_09B64140_game_task(D_09C18FD0_game_task, ((char *)this->unk10), &this->unk40, 0xD);
+            if (IS_LOCAL(this)) {
+                func_09C79288(&this->unk40, 4, 0, 0.5f);
             }
-            set_step2(o);
+            set_step2(this);
             return;
         }
         break;
@@ -113,51 +113,51 @@ void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
     case 0xE:
     case 0xF:
     case 0x15:
-        if (o->unk8B == 0 && o->unkC2 > 0xF) {
-            o->unk8B++;
-            o->unkB0.y -= 1.0f;
+        if (this->unk8B == 0 && this->unkC2 > 0xF) {
+            this->unk8B++;
+            this->unkB0.y -= 1.0f;
         }
         break;
     }
-    if (o->unk40.y <= y) {
-        if (o->unk40.y > y - 100.0f) {
-            o->unk40.y = y;
+    if (this->unk40.y <= y) {
+        if (this->unk40.y > y - 100.0f) {
+            this->unk40.y = y;
         }
-        switch (o->unkD) {
+        switch (this->unkD) {
         case 0:
-            func_09C6BA08(o, 1, 0);
+            func_09C6BA08(this, 1, 0);
             break;
         case 5:
-            func_09C6BA08(o, 1, 1);
+            func_09C6BA08(this, 1, 1);
             break;
         case 7:
-            if (IS_LOCAL(o)) {
-                func_09C6BBE0(&o->unk40, 0, 5, 2);
+            if (IS_LOCAL(this)) {
+                func_09C6BBE0(&this->unk40, 0, 5, 2);
             }
             break;
         case 0xB:
-            if (IS_LOCAL(o)) {
-                func_09C6BBE0(&o->unk40, 0, 5, 3);
-                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0x13);
+            if (IS_LOCAL(this)) {
+                func_09C6BBE0(&this->unk40, 0, 5, 3);
+                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)this->unk10), &this->unk40, 0x13);
             }
             break;
         case 0x11:
-            if (IS_LOCAL(o)) {
-                func_09C6BBE0(&o->unk40, 0, 5, 4);
-                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0x1A);
+            if (IS_LOCAL(this)) {
+                func_09C6BBE0(&this->unk40, 0, 5, 4);
+                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)this->unk10), &this->unk40, 0x1A);
             }
             break;
         case 0x17:
-            if (IS_LOCAL(o)) {
-                func_09C6BBE0(&o->unk40, 0, 5, 5);
-                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0x24);
+            if (IS_LOCAL(this)) {
+                func_09C6BBE0(&this->unk40, 0, 5, 5);
+                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)this->unk10), &this->unk40, 0x24);
             }
             break;
         }
-        o->unk14 = 0;
-        func_09B66CF8_game_task(D_09C18FD0_game_task, ((Part *)o->unk84));
-        *(Part **)&o->unk84 = 0;
-        set_step3(o);
+        this->unk14 = 0;
+        func_09B66CF8_game_task(D_09C18FD0_game_task, ((Part *)this->unk84));
+        *(Part **)&this->unk84 = 0;
+        set_step3(this);
     }
 }
 

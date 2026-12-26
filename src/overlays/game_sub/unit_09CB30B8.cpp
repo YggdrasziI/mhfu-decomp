@@ -64,7 +64,6 @@ extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 va
 extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BE0E8 *v);
 extern void func_09CB6040_game_sub(Unk089BE0E8 *, Unk089BE0E8_60 *, Mtx *, s16);
 extern void func_09CB62B8_game_sub(Unk089BE0E8 *, Unk089BE0E8_60 *, Mtx *, s16);
-extern void func_09CB6408_game_sub(Unk089BE0E8 *);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -218,7 +217,7 @@ void Unk089BE0E8::func_09CB30B8_game_sub() {
         bit = 0;
         break;
     }
-    func_09CB6408_game_sub(this);
+    this->func_09CB6408_game_sub();
     for (i = 0; i < count; i++, p++) {
         p->unk44 = 0;
         p->unk4 = i;

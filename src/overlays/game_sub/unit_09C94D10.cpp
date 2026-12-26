@@ -19,11 +19,9 @@ typedef struct Link {
 
 extern "C" {
 
-extern void func_09C95388_game_sub(Unk09D19760_19030_0 *);
 extern void func_09C956F8_game_sub(Unk09D19760_19030_0 *);
 extern void func_09C95D18_game_sub(Unk09D19760_19030_0 *);
 extern void func_09C96A48_game_sub(Unk09D19760_19030_0 *);
-extern void func_09C96E30_game_sub(Unk09D19760_19030_0 *);
 
 static inline void vec_sub(Vec *dst, Vec *a, Vec *b) {
     Vec *pa = a;
@@ -78,7 +76,7 @@ void Unk089BDF08::func_09C94D10_game_sub() {
 
     switch (this->unk29) {
     case 0:
-        func_09C95388_game_sub((Unk09D19760_19030_0 *)this);
+        this->func_09C95388_game_sub();
         break;
     case 1:
         func_09C956F8_game_sub((Unk09D19760_19030_0 *)this);
@@ -90,7 +88,7 @@ void Unk089BDF08::func_09C94D10_game_sub() {
         func_09C96A48_game_sub((Unk09D19760_19030_0 *)this);
         break;
     case 4:
-        func_09C96E30_game_sub((Unk09D19760_19030_0 *)this);
+        this->func_09C96E30_game_sub();
         break;
     }
     if (this->unk29 < 3) {

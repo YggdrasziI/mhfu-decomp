@@ -32,8 +32,6 @@ extern f32 D_09C05094_game_task[];
 extern f32 D_09C05098_game_task[];
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B8B160_game_task(Unk089BD6A4 *);
-extern void func_09B8B288_game_task(Unk089BD6A4 *, s16);
 
 static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
@@ -147,7 +145,7 @@ void Unk089BD6A4::func_09B8A1F8_game_task() {
     }
     vec_rot_x(&this->unkA0, RAD(this->unk90[0]));
     vec_rot_y(&this->unkA0, RAD(this->unk90[1]));
-    func_09B8B288_game_task(this, 0);
+    this->func_09B8B288_game_task(0);
     switch (this->unkD) {
     case 0:
     case 1:
@@ -165,7 +163,7 @@ void Unk089BD6A4::func_09B8A1F8_game_task() {
             }
             if (this->unkD == 4) {
                 if (this->unk18 == cur_id(D_089CC438)) {
-                    func_09B8B160_game_task(this);
+                    this->func_09B8B160_game_task();
                 }
             }
         } else {

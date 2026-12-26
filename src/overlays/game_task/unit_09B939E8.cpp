@@ -6,7 +6,7 @@
  */
 #include "unk_main.h"
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -60,12 +60,12 @@ static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMFNode pm) {
     }
 }
 
-void func_09B939E8_game_task(Unk09C18FD0_502C *o) {
-    char *base = (char *)o + 0xE0;
+void Unk089BD83C::func_09B939E8_game_task() {
+    char *base = (char *)this + 0xE0;
     Part *p = (Part *)base;
     Part *prev;
-    s16 n = D_09C0A8A8_game_task[o->unkD];
-    char *m = func_08865F68((UnkObj_A *)((char *)o->unk10), D_09C0AAB0_game_task[o->unkD]);
+    s16 n = D_09C0A8A8_game_task[this->unkD];
+    char *m = func_08865F68(this->unk10, D_09C0AAB0_game_task[this->unkD]);
     s16 i;
 
     *(s16 *)(base + 0xA02) = 1;
@@ -73,7 +73,7 @@ void func_09B939E8_game_task(Unk09C18FD0_502C *o) {
         p->h20 = 0;
         p->id = i;
         p->scale = 1.0f;
-        func_09B9AE38_game_task(o, p, prev, m, base + 0x80, 0);
+        func_09B9AE38_game_task(this, p, prev, m, base + 0x80, 0);
         p->h20 = n - i;
         p->h22 = -1 - i;
         p->h28 = func_088900C4(D_08A631A0, 1);
@@ -91,7 +91,7 @@ void func_09B939E8_game_task(Unk09C18FD0_502C *o) {
         p->node = func_09B66C68_game_task(D_09C18FD0_game_task);
         if (p->node != 0) {
             p->node->id = i;
-            set_owner(p->node, o, &Unk09C18FD0_502C::vfunc_10);
+            set_owner(p->node, this, &Unk09C18FD0_502C::vfunc_10);
         }
     }
 }

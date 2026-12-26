@@ -27,7 +27,6 @@ extern Unk09CFBBF0 *D_09CFBBF0;
 extern char D_09B0D9A0_lobby_task[];
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern f32 func_09AF5718_lobby_task(Unk089BB0C4 *, f32, f32, f32);
 
 static inline void store_pm(Unk089BB0C4 *o, PMF pm) {
     if (pm) {
@@ -81,7 +80,7 @@ void Unk089BB0C4::func_09AF5350_lobby_task() {
         if (this->unk38 < 0x4C) {
             vec_scale(&this->unk80, &ofs, (f32)this->unk38);
             this->unk10.x = ofs.x + this->unk70.x;
-            this->unk10.y = this->unk70.y + func_09AF5718_lobby_task(this, (f32)this->unk62, this->unk80.y, (f32)this->unk38);
+            this->unk10.y = this->unk70.y + this->func_09AF5718_lobby_task((f32)this->unk62, this->unk80.y, (f32)this->unk38);
             this->unk10.z = ofs.z + this->unk70.z;
             this->unk90.z -= D2R(2.3f);
         }

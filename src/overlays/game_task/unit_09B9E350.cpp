@@ -21,7 +21,6 @@ extern F2 D_09C0B738_game_task;
 extern f32 D_09C0B740_game_task;
 extern s32 __ptmf_test(f32 *);
 extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B9DB40_game_task(Unk089BDA18 *);
 
 static inline void bind_draw(Unk09C18FD0_50A0 *p, Unk089BDA18 *o, F3 *f) {
     f32 *pf = (f32 *)f;
@@ -53,7 +52,7 @@ static inline void set_pmf(char *o) {
 }
 
 void Unk089BDA18::func_09B9E350_game_task() {
-    func_09B9DB40_game_task(this);
+    this->func_09B9DB40_game_task();
     this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
     if (this->unk84 != 0) {
         set_draw(this->unk84, this);

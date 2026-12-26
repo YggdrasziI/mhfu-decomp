@@ -52,9 +52,7 @@ extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern f32 func_088526F8(Unk089CC438 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09D1A4A0_em54(Unk089BEB90 *, Unk09C18FD0_502C *, s32, s32);
-extern void func_09D1C010_em54(Unk089BEB90 *, Unk089BEB90_E0_20 *, s32);
 extern void func_09D1C050_em54(Unk089BEB90 *, Unk089BEB90_E0_20 *);
-extern void func_09D1CE78_em54(Unk089BEB90 *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -222,7 +220,7 @@ void Unk089BEB90::func_09D1AF38_em54() {
                     }
                     break;
                 }
-                func_09D1CE78_em54(this, &tmp);
+                this->func_09D1CE78_em54(&tmp);
             }
             break;
         }
@@ -274,7 +272,7 @@ void Unk089BEB90::func_09D1AF38_em54() {
             tmp.x = this->unk40.x;
             tmp.y = this->unk40.y - k;
             tmp.z = this->unk40.z;
-            func_09D1CE78_em54(this, &tmp);
+            this->func_09D1CE78_em54(&tmp);
             this->unk1D = 0;
             this->unk14 = 0;
             set_pm1(this);
@@ -286,13 +284,13 @@ void Unk089BEB90::func_09D1AF38_em54() {
     case 1:
         if (this->unk40.y <= y) {
             if (y - this->unk40.y > 100.0f) {
-                func_09D1CE78_em54(this, &this->unk40);
+                this->func_09D1CE78_em54(&this->unk40);
                 this->unk1D = 0;
             } else {
                 tmp.x = this->unk40.x;
                 tmp.y = y;
                 tmp.z = this->unk40.z;
-                func_09D1CE78_em54(this, &tmp);
+                this->func_09D1CE78_em54(&tmp);
                 this->unk1D = 0;
             }
             this->unk14 = 0;
@@ -310,7 +308,7 @@ void Unk089BEB90::func_09D1AF38_em54() {
                 tmp.x = this->unk40.x;
                 tmp.y = this->unk40.y - k;
                 tmp.z = this->unk40.z;
-                func_09D1CE78_em54(this, &tmp);
+                this->func_09D1CE78_em54(&tmp);
                 this->unk1D = 0;
                 this->unk14 = 0;
                 set_pm3(this);
@@ -339,7 +337,7 @@ void Unk089BEB90::func_09D1AF38_em54() {
                 tmp.x = this->unk40.x;
                 tmp.y = this->unk40.y - k;
                 tmp.z = this->unk40.z;
-                func_09D1CE78_em54(this, &tmp);
+                this->func_09D1CE78_em54(&tmp);
                 this->unk1D = 0;
                 this->unk14 = 0;
                 set_pm4(this);
@@ -407,12 +405,12 @@ void Unk089BEB90::func_09D1AF38_em54() {
                         p->unk0.x += p->unk20.x;
                         p->unk0.y += p->unk20.y;
                         p->unk0.z += p->unk20.z;
-                        func_09D1C010_em54(this, p, 0x444);
+                        this->func_09D1C010_em54(p, 0x444);
                     }
                     break;
                 case 0:
                     if (p->unk3E < 9) {
-                        func_09D1C010_em54(this, p, 0x444);
+                        this->func_09D1C010_em54(p, 0x444);
                     }
                     break;
                 case 2:

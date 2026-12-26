@@ -5,7 +5,7 @@
  * (12 bytes, split by splat as D_09CF2570_game_sub + D_09CF2578_game_sub)
  * in its .data.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_main.h"
 
 /* func_09C95388_game_sub (game_sub.ovl, ULES01213)
@@ -58,7 +58,6 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern Rec D_09CD3438_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09C96F38_game_sub(Unk09D19760_19030_0 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -103,32 +102,32 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09C95388_game_sub(Unk09D19760_19030_0 *o) {
+void Unk089BDF08::func_09C95388_game_sub() {
     Rec *rec;
     Sub *s;
     s8 r;
     Vec v;
 
-    s = (Sub *)((char *)o + 0x60);
-    rec = &D_09CD3438_game_sub[*(s8 *)((char *)o + 0xC0)];
+    s = (Sub *)((char *)this + 0x60);
+    rec = &D_09CD3438_game_sub[this->unkC0];
 
-    switch (o->unk2A) {
+    switch (this->unk2A) {
     case 0:
-        o->unk2A++;
+        this->unk2A++;
         s->b61 = 0;
-        s->b60 = r = func_09C96F38_game_sub(o);
+        s->b60 = r = this->func_09C96F38_game_sub();
         if (r == 0) {
             PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                o->unk4C = pm;
+                this->unk4C = pm;
             }
             return;
         } else {
             vec_set(&v, 0.0f, 0.0f,
                     (f32)((s32)func_088900C4(D_08A631A0, 1) % (s32)(0.5f * s->f30)), 0.0f);
             rot_yp(&v, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f));
-            vec_add(&s->v10, &v, &o->unk10);
-            o->unk38 = 10;
+            vec_add(&s->v10, &v, &this->unk10);
+            this->unk38 = 10;
             s->w58 = 0;
             s->w50 = 0;
             s->w40 = s->w54 = (func_088900C4(D_08A631A0, 1) & 0xF) << 12;
@@ -143,10 +142,10 @@ void func_09C95388_game_sub(Unk09D19760_19030_0 *o) {
         s->v20.x += rec->f8 / 10.0f;
         s->v20.y += rec->f8 / 10.0f;
         s->v20.z += rec->f8 / 10.0f;
-        if ((f32)--o->unk38 <= 0.0f) {
-            o->unk29 = 1;
-            o->unk2A = 0;
-            o->unk38 = (func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
+        if ((f32)--this->unk38 <= 0.0f) {
+            this->unk29 = 1;
+            this->unk2A = 0;
+            this->unk38 = (func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
             vec_set(&s->v20, rec->f8, rec->f8, rec->f8, 0.0f);
         }
         break;

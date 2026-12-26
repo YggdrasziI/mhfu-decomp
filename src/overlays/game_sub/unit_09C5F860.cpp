@@ -56,7 +56,6 @@ extern u8 D_09CD3389_game_sub[];
 extern u8 D_09CD338A_game_sub[];
 
 extern void func_09C60B50_game_sub(Unk089BDC38 *o, Vec *v, s16 sel);
-extern void func_09C60728_game_sub(Unk089BDC38 *o, Mtx *m, s16 sel);
 extern void func_09C5FF10_game_sub(Mtx *m, Vec *x, Vec *y);
 extern void func_088641C0(UnkObj_A_80 *);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
@@ -193,7 +192,7 @@ void Unk089BDC38::func_09C5F860_game_sub(Unk09D19760_19BC0 *arg) {
     base = *(char **)((char *)this->unk34 + 0x110);
     n = *(s32 *)((char *)this->unk34 + 0x124);
     func_09C60B50_game_sub(this, &v, arg->unk20);
-    func_09C60728_game_sub(this, &m, arg->unk20);
+    this->func_09C60728_game_sub(&m, arg->unk20);
     vec_xform(&m, &v, &v);
     m.m[12] = m.m[12] + v.x;
     m.m[13] = m.m[13] + v.y;

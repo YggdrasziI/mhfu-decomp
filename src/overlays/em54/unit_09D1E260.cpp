@@ -53,7 +53,6 @@ extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern Part *func_09B66C68(Unk09C18FD0 *);
-extern f32 func_09D1F148_em54(Unk09C18FD0_502C *, u16, u16);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -141,17 +140,17 @@ static inline void set_step(Unk09C18FD0_502C *o) {
 void Unk089BEC5C::func_09D1E260_em54() {
     Vec v;
     Mtx m;
-    char *owner;
+    UnkObj_A *owner;
     Sub *sub;
     f32 ang;
     f32 dist;
     u8 idx;
     f32 amp;
 
-    owner = ((char *)this->unk10);
+    owner = this->unk10;
     sub = (Sub *)((char *)this + 0x100);
     this->func_09B67638_game_task(0x200);
-    this->func_09B674C0_game_task((UnkObj_A *)owner, 1, D_09D37540_em54);
+    this->func_09B674C0_game_task(owner, 1, D_09D37540_em54);
     this->unk34 = D_09D37508_em54[this->unk26];
     this->unk38 = 0;
     switch (this->unkD) {
@@ -189,14 +188,14 @@ void Unk089BEC5C::func_09D1E260_em54() {
         v.y = 0.0f;
         v.z = dist;
         vec_rot_y(&v, 6.2831855f * ((ang + 360.0f * (f32)(u32)this->unk66 / 65536.0f) / 360.0f));
-        vec_add_xyz(&v, amp * func_09D1F148_em54(this, this->unkD0 * this->unk8A, 8), 0.0f);
-        v.z += amp * func_09D1F148_em54(this, this->unkD0 * this->unk8A, 0xE);
+        vec_add_xyz(&v, amp * this->func_09D1F148_em54(this->unkD0 * this->unk8A, 8), 0.0f);
+        v.z += amp * this->func_09D1F148_em54(this->unkD0 * this->unk8A, 0xE);
         if (this->unk8A <= 0) {
             if (this->unkD != 4 && this->unkD != 5) {
                 this->unk1C += 7;
-                mtx_copy(&m, func_08865F68((UnkObj_A *)owner, 1));
+                mtx_copy(&m, func_08865F68(owner, 1));
             } else {
-                mtx_copy(&m, func_08865F68((UnkObj_A *)owner, 0x11));
+                mtx_copy(&m, func_08865F68(owner, 0x11));
                 v.x = 0.0f;
                 v.y = 0.0f;
                 v.z = 0.0f;
@@ -209,10 +208,10 @@ void Unk089BEC5C::func_09D1E260_em54() {
         vec_add(&v, &this->unk40);
         if (this->unkD == 4) {
             sub->scale = 0.005f * (164.0f + 26.0f * func_088526B4(D_089CC438));
-            sub->v10.y = this->unk40.y = *(f32 *)(((char *)this->unk10) + 0x2CC);
+            sub->v10.y = this->unk40.y = this->unk10->unk2CC;
         } else if (this->unkD == 5) {
             sub->scale = 0.005f * (164.0f + 26.0f * func_088526B4(D_089CC438));
-            sub->v10.y = this->unk40.y = *(f32 *)(((char *)this->unk10) + 0x2CC);
+            sub->v10.y = this->unk40.y = this->unk10->unk2CC;
         } else {
             sub->scale = 0.01f * (100.0f + 20.0f * func_088526B4(D_089CC438));
         }

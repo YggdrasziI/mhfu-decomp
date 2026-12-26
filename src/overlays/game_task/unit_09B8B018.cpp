@@ -16,7 +16,6 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern void func_09B8B160_game_task(Unk089BD6A4 *);
 extern void func_09C59338(s16, u8, u8, Vec *, f32);
 extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
 
@@ -41,10 +40,10 @@ void Unk089BD6A4::func_09B8B018_game_task() {
         break;
     case 4:
         if (this->unk18 == cur_id(D_089CC438)) {
-            func_09B8B160_game_task(this);
+            this->func_09B8B160_game_task();
             func_09C59338(0, 0xB, 0, &this->unk40, 2.0f);
             func_09C59338(0, 0xB, 1, &this->unk40, 2.0f);
-            func_09C6F590((UnkObj_A *)this->unk10, &this->unk40, 0x22, 16.0f);
+            func_09C6F590(this->unk10, &this->unk40, 0x22, 16.0f);
         }
         this->unk1D = 0;
         this->vfunc_28();

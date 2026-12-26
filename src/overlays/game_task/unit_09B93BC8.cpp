@@ -55,9 +55,6 @@ extern s32 __ptmf_test(f32 *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
-extern void func_09B92BC0_game_task(Unk09C18FD0_502C *, UnkObj_A *);
-extern void func_09B92C20_game_task(Unk09C18FD0_502C *);
-extern void func_09B939E8_game_task(Unk09C18FD0_502C *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -302,13 +299,13 @@ void Unk089BD83C::func_09B93BC8_game_task() {
     switch (this->unkD) {
     case 15:
     case 16:
-        func_09B939E8_game_task((Unk09C18FD0_502C *)this);
+        this->func_09B939E8_game_task();
         break;
     default:
-        func_09B92C20_game_task((Unk09C18FD0_502C *)this);
+        this->func_09B92C20_game_task();
         break;
     }
-    func_09B92BC0_game_task((Unk09C18FD0_502C *)this, ((UnkObj_A *)this->unk10));
+    this->func_09B92BC0_game_task(((UnkObj_A *)this->unk10));
     this->unk34 = D_09C08DB8_game_task[this->unk26];
     this->unk38 = 0;
     switch (this->unkD) {

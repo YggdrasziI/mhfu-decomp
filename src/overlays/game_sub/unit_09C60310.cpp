@@ -56,7 +56,6 @@ extern s16 D_09CE7098_game_sub[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08864408(UnkObj_A_80 *, s32, float);
 extern void func_09C60B50_game_sub(Unk089BDC38 *o, Vec *v, s16 i);
-extern void func_09C60728_game_sub(Unk089BDC38 *o, Mtx *m, s16 i);
 
 void Unk089BDC38::func_09C60310_game_sub() {
     char *owner;
@@ -101,7 +100,7 @@ void Unk089BDC38::func_09C60310_game_sub() {
             mtx_copy(&this->unk70[j][i], d);
         } while (j > 0);
         func_09C60B50_game_sub(this, &v, i);
-        func_09C60728_game_sub(this, &m, i);
+        this->func_09C60728_game_sub(&m, i);
         vec_xform(&m, &v, &v);
         m.r[3].x += v.x;
         m.r[3].y += v.y;

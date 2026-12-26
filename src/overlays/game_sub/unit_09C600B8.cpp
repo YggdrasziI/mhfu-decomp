@@ -53,7 +53,6 @@ extern s16 D_09CE7098_game_sub[];
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 void func_09C60B50_game_sub(Unk089BDC38 *p, Vec *v, s16 i);
-void func_09C60728_game_sub(Unk09D19760_19030_0 *p, Mtx *m, s16 i);
 
 void Unk089BDC38::func_09C600B8_game_sub() {
     s16 n;
@@ -83,7 +82,7 @@ void Unk089BDC38::func_09C600B8_game_sub() {
         func_09C56DF8_game_sub((Unk09D19760_19BC0 *)((char *)*(Unk09D19760_19BC0 * *)&this->unk44 + off), this);
         ((Unk09D19760_19BC0 *)((char *)*(Unk09D19760_19BC0 * *)&this->unk44 + off))->unk20 = i;
         func_09C60B50_game_sub(this, &v, i);
-        func_09C60728_game_sub(this, &m, i);
+        this->func_09C60728_game_sub(&m, i);
         vec_xform(&m, &v, &v);
         m.r[3].x += v.x;
         m.r[3].y += v.y;

@@ -26,11 +26,6 @@ struct Part {
 extern "C" {
 
 extern s8 D_09BFDF30_game_task[];
-extern void func_09B6B8D8_game_task(Unk09C18FD0_502C *);
-extern void func_09B6BDC0_game_task(Unk09C18FD0_502C *);
-extern void func_09B6C198_game_task(Unk09C18FD0_502C *);
-extern void func_09B6D078_game_task(Unk09C18FD0_502C *);
-extern u8 func_09B6D148_game_task(Unk09C18FD0_502C *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -63,22 +58,22 @@ void Unk089BD35C::func_09B6B728_game_task() {
         return;
     }
     if (this->unk8B == 0xFF) {
-        func_09B6D078_game_task(this);
+        this->func_09B6D078_game_task();
     } else if (this->unk8B == 0xFE) {
-        if (func_09B6D148_game_task(this) != 0) {
+        if (this->func_09B6D148_game_task() != 0) {
             set_step2(this);
             return;
         }
     } else {
         switch (D_09BFDF30_game_task[this->unkD]) {
         default:
-            func_09B6B8D8_game_task(this);
+            this->func_09B6B8D8_game_task();
             break;
         case 1:
-            func_09B6BDC0_game_task(this);
+            this->func_09B6BDC0_game_task();
             break;
         case 2:
-            func_09B6C198_game_task(this);
+            this->func_09B6C198_game_task();
             break;
         }
     }

@@ -25,7 +25,6 @@ extern s32 __ptmf_test(f32 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088DA398(UnkObj_A *, u8);
-extern void func_09B69058_game_task(Unk09C18FD0_502C *, UnkObj_A *);
 
 void Unk089BD290::func_09B68D30_game_task() {
     Unk09A652A0 *e;
@@ -33,7 +32,7 @@ void Unk089BD290::func_09B68D30_game_task() {
 
     e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, this->unk15);
     if (**(s16 **)&this->unk34 == 0x7E && this->unkD != 0x44) {
-        func_09B69058_game_task(this, e);
+        this->func_09B69058_game_task(e);
     }
     if (e->unk33C != 0 || e->unk558 != 0) {
         this->unk1D += 1;

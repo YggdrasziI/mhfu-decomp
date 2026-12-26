@@ -23,7 +23,6 @@ extern s16 D_09CE95B0_game_sub[];
 u16 func_088900C4(Unk08A631A0 *, s32);
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDCB0 *v);
-void func_09C68310_game_sub(Unk089BDCB0 *p);
 
 void Unk089BDCB0::func_09C67AB8_game_sub() {
     s16 n;
@@ -98,7 +97,7 @@ void Unk089BDCB0::func_09C67AB8_game_sub() {
             func_09C56DF8_game_sub(e->unk0, this);
         }
     }
-    func_09C68310_game_sub(this);
+    this->func_09C68310_game_sub();
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {

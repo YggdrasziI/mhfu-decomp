@@ -23,8 +23,6 @@ extern s16 D_09C050E0_game_task[];
 extern char D_09C04F78_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09D1A060 *D_09D1A060;
-extern void func_09B8B160_game_task(Unk089BD6A4 *);
-extern void func_09B8B288_game_task(Unk089BD6A4 *, s16);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 extern void func_09C59338(s16, u8, u8, Vec *, f32);
 extern void func_09C6F4B8(Vec *, s32, f32);
@@ -124,7 +122,7 @@ void Unk089BD6A4::func_09B8A748_game_task() {
         }
         if (this->unkC2 < 13) {
             if (this->unkC2 == 5) {
-                func_09B8B288_game_task(this, 1);
+                this->func_09B8B288_game_task(1);
                 if (IS_LOCAL(this)) {
                     func_09C85AF0(&this->unk40, 10, this->unk90[0], this->unk90[1]);
                     func_09C85AF0(&this->unk40, 11, this->unk90[0], this->unk90[1]);
@@ -148,7 +146,7 @@ void Unk089BD6A4::func_09B8A748_game_task() {
                 return;
             }
             this->unk8B++;
-            func_09B8B288_game_task(this, 1);
+            this->func_09B8B288_game_task(1);
             if (IS_LOCAL(this)) {
                 func_09C85AF0(&this->unk40, 10, this->unk90[0], this->unk90[1]);
                 func_09C85AF0(&this->unk40, 11, this->unk90[0], this->unk90[1]);
@@ -193,17 +191,17 @@ void Unk089BD6A4::func_09B8A748_game_task() {
         this->func_09B67BB8_game_task();
         if (this->unkC2 > 5) {
             if (this->unkC2 == 7) {
-                func_09B8B288_game_task(this, 1);
+                this->func_09B8B288_game_task(1);
             }
             y = 50.0f + func_09C3FB70(D_09D1A060, &this->unk40, 0);
             if (this->unk40.y <= y) {
                 this->unk40.y = y;
                 if (IS_LOCAL(this)) {
-                    func_09B8B160_game_task(this);
-                    func_09B8B288_game_task(this, 2);
+                    this->func_09B8B160_game_task();
+                    this->func_09B8B288_game_task(2);
                     func_09C59338(0, 0xB, 0, &this->unk40, 2.0f);
                     func_09C59338(0, 0xB, 1, &this->unk40, 2.0f);
-                    func_09C6F590((UnkObj_A *)this->unk10, &this->unk40, 0x22, 16.0f);
+                    func_09C6F590(this->unk10, &this->unk40, 0x22, 16.0f);
                 }
                 this->unk1D = 0;
                 this->unk14 = 0;
@@ -239,7 +237,7 @@ void Unk089BD6A4::func_09B8A748_game_task() {
                         this->unk40.y = e->unk2CC;
                         this->unk40.z = e->unk200.z;
                         this->unk90[1] = e->unk1F4;
-                        func_09B8B288_game_task(this, 1);
+                        this->func_09B8B288_game_task(1);
                         if (IS_LOCAL(this)) {
                             func_09C6F4B8(&this->unk40, 7, 3.0f);
                         }
@@ -263,7 +261,7 @@ void Unk089BD6A4::func_09B8A748_game_task() {
             if (++this->unkC4 >= 15) {
                 this->unk8B++;
                 this->unkC4 = 0;
-                func_09B8B288_game_task(this, 2);
+                this->func_09B8B288_game_task(2);
             }
             break;
         case 2:

@@ -49,7 +49,6 @@ void func_0886CE10(Unk08A62C7C *, s32);
 void func_0886CE4C(Unk08A62C7C *, s32, char *);
 s32 func_0886CDF8(Unk08A62C7C *, s32);
 char *func_08865F68(UnkObj_A *, s16);
-void func_09C69708_game_sub(Unk089BDCD8 *);
 s32 func_09C68FE8_game_sub(Unk089BDCD8 *);
 void func_09C690A8_game_sub(Unk089BDCD8 *, char *);
 
@@ -91,7 +90,7 @@ void Unk089BDCD8::func_09C693F8_game_sub() {
                 this->unk10.y = *(f32 *)(m + 0x34);
                 this->unk10.z = *(f32 *)(m + 0x38);
             }
-            func_09C69708_game_sub(this);
+            this->func_09C69708_game_sub();
             r = func_09C68FE8_game_sub(this);
             if (r == -1) {
                 this->unk2B = 0xFF;
@@ -103,7 +102,7 @@ void Unk089BDCD8::func_09C693F8_game_sub() {
         }
         break;
     case 1:
-        func_09C69708_game_sub(this);
+        this->func_09C69708_game_sub();
         if (this->unk2B != 0xFF) {
             char buf[0x18];
             func_09C690A8_game_sub(this, buf);
@@ -118,7 +117,7 @@ void Unk089BDCD8::func_09C693F8_game_sub() {
         }
         break;
     case 2:
-        func_09C69708_game_sub(this);
+        this->func_09C69708_game_sub();
         break;
     }
     vec_copy2(&this->unk10, &this->unk44->unk10);
