@@ -11,58 +11,49 @@
  * tested by __ptmf_test.
  */
 
-typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
+typedef void (Unk089BAB98::*PMF)();
 
-extern F2 D_09BB73A0_game_task;
-extern f32 D_09BB73A8_game_task;
+extern "C" {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern s32 __ptmf_test(f32 *);
 extern void func_0884A6CC(Unk089CBBEC *, u8);
 extern void func_08823B58(Unk089CBBEC *);
 extern void func_09C41DA0(void);
-extern void func_09A63380_game_task(char *);
-extern void func_09A626B8_game_task(Unk09A44C5C *);
-extern void func_09A627F8_game_task(Unk09A44C5C *);
+}
 
-void func_09A616A8_game_task(Unk09A44C5C *arg0) {
-    switch (arg0->unk34) {
+void Unk09A44C5C::func_09A616A8_game_task() {
+    switch (this->unk34) {
     case 0:
-        arg0->unk34 = arg0->unk34 + 1;
+        this->unk34 = this->unk34 + 1;
         D_089CC438->unk4 = 0;
         break;
     case 1:
         if (++D_089CC438->unk4 >= 0xC0) {
-            arg0->unk34 = arg0->unk34 + 1;
+            this->unk34 = this->unk34 + 1;
             D_089CC438->unk6 = 0;
             func_0884A6CC(D_089CBBEC, D_089CC438->unk2E);
         }
         break;
     case 2:
         if (++D_089CC438->unk6 >= 0x96) {
-            arg0->unk34 = arg0->unk34 + 1;
+            this->unk34 = this->unk34 + 1;
         }
         break;
     case 3: {
-        F3 sp14;
-        sp14.a = D_09BB73A0_game_task.a;
-        sp14.b = D_09BB73A0_game_task.b;
-        sp14.c = D_09BB73A8_game_task;
-        if (__ptmf_test((f32 *)&sp14) != 0) {
-            *(F3 *)&arg0->unk0.unk4[0] = sp14;
+        PMF pm = (PMF)&Unk09A44C5C::func_09A61A98_game_task;
+
+        if (pm) {
+            this->unk4 = pm;
         }
-        arg0->unk34 = 0;
+        this->unk34 = 0;
         break;
     }
     }
-    func_09A63380_game_task((char *)arg0);
+    func_09A63380_game_task();
     func_08823B58(D_089CBBEC);
     func_09C41DA0();
-    func_09A626B8_game_task(arg0);
-    func_09A627F8_game_task(arg0);
+    func_09A626B8_game_task();
+    func_09A627F8_game_task();
 }

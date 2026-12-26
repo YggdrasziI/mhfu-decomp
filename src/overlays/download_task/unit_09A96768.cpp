@@ -19,23 +19,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct Task {
-    char pad0[0x11];
-    u8 unk11;           /* 0x11 */
-    char pad12[0x18 - 0x12];
-    s32 unk18;          /* 0x18 */
-    s32 step;           /* 0x1C */
-    s32 sub;            /* 0x20 */
-    u8 choice;          /* 0x24 */
-    char pad25[0x30 - 0x25];
-    u8 ready;           /* 0x30 */
-    char pad31[0x38 - 0x31];
-    s32 buffer;         /* 0x38 */
-    s16 unk3C;          /* 0x3C */
-    char pad3E[0x40 - 0x3E];
-    s32 unk40;          /* 0x40 */
-};
-
 struct Pad {
     u32 time;
     u32 buttons;
@@ -45,7 +28,6 @@ struct Pad {
 };
 
 extern "C" {
-
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC434 *D_089CC434;
 extern Unk08A62C40 *D_08A62C40;
@@ -100,12 +82,6 @@ extern void func_09A6AFF8_download_task(char *, u8);
 extern s32 func_09A6B200_download_task(void);
 extern void func_09A6B280_download_task(void);
 extern void func_09A6B2A8_download_task(s32, s32, s32, u8 *);
-extern s32 func_09A96FC0_download_task(Task *);
-extern void func_09A974B8_download_task(Task *);
-extern void func_09A97650_download_task(Task *);
-extern void func_09A98160_download_task(Task *, s32);
-extern void func_09A98288_download_task(Task *);
-
 }
 
 static inline void play_se(s32 id) {
@@ -113,6 +89,7 @@ static inline void play_se(s32 id) {
 }
 
 /* 0 when the screen fade is over (states 0 and 3). */
+
 static inline s32 busy(void) {
     s32 s = D_089CC01C->unk1C;
 
@@ -126,100 +103,100 @@ static inline s32 net_on(void) {
     return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
-extern "C" void func_09A96768_download_task(Task *self) {
+void Unk089BACA8::func_09A96768_download_task() {
     Pad pad;
 
-    switch (self->step) {
+    switch (this->unk1C) {
     case 0:
         func_088812B4(D_08A62D8C, 7, 0x19FB, 0, 0);
         func_088B96D8(D_089CC434, 3, 0);
-        self->step++;
-        func_09A98288_download_task(self);
+        this->unk1C++;
+        func_09A98288_download_task();
         break;
     case 1:
         if ((u8)func_08881970(D_08A62D8C) == 0) {
-            func_09A98160_download_task(self, 0);
-            self->step++;
+            func_09A98160_download_task(0);
+            this->unk1C++;
         }
-        func_09A98288_download_task(self);
+        func_09A98288_download_task();
         break;
     case 2:
-        if (self->ready) {
-            self->step++;
+        if (this->unk30) {
+            this->unk1C++;
             D_09BA4D10_download_task = 10;
         }
-        func_09A98288_download_task(self);
+        func_09A98288_download_task();
         break;
     case 3:
         func_088B97A0(D_089CC434);
-        self->sub = 0;
-        self->choice = 1;
+        this->unk20 = 0;
+        this->unk24 = 1;
         play_se(0x11);
-        self->step++;
+        this->unk1C++;
     case 4:
-        switch (self->sub) {
+        switch (this->unk20) {
         case 0:
             if (D_08A62C6C & 0x80) {
-                if (self->choice == 0) {
+                if (this->unk24 == 0) {
                     play_se(0x17);
                 }
-                self->choice = 1;
+                this->unk24 = 1;
             } else if (D_08A62C6C & 0x20) {
-                if (self->choice == 1) {
+                if (this->unk24 == 1) {
                     play_se(0x17);
                 }
-                self->choice = 0;
-            } else if ((D_08A62C6C & 0x4000) && self->choice != 0) {
-                self->sub++;
+                this->unk24 = 0;
+            } else if ((D_08A62C6C & 0x4000) && this->unk24 != 0) {
+                this->unk20++;
                 func_088BA760(D_09A44C60, 0, 0);
                 play_se(0x13);
-            } else if ((D_08A62C6C & 0x2000) || ((D_08A62C6C & 0x4000) && self->choice == 0)) {
-                self->step = 6;
+            } else if ((D_08A62C6C & 0x2000) || ((D_08A62C6C & 0x4000) && this->unk24 == 0)) {
+                this->unk1C = 6;
                 play_se(0x14);
             }
             func_088BA5BC(0x10, 0x54, 0x1C0, 0x78);
             func_088BA494(0xF0, 0x60, 0x1E);
-            func_088BA2E0(0xB8, 0xB0, self->choice, 1);
+            func_088BA2E0(0xB8, 0xB0, this->unk24, 1);
             break;
         case 1: {
             s32 r = func_088BEEC0(D_09A44C60);
 
             if (r == 1) {
                 func_088BA860(D_09A44C60);
-                self->sub++;
-                self->unk40 = 0;
+                this->unk20++;
+                this->unk40 = 0;
             } else if (r == 2) {
                 func_088BA860(D_09A44C60);
-                self->sub = 3;
+                this->unk20 = 3;
             }
             break;
         }
         case 2:
-            if (func_09A96FC0_download_task(self) != 0) {
-                self->sub++;
+            if (func_09A96FC0_download_task() != 0) {
+                this->unk20++;
             }
             break;
         case 3:
             func_088906A8(D_08A631A0);
             func_088ADDBC(D_09A1FDDC);
-            self->sub++;
+            this->unk20++;
         case 4:
             if (func_088ADE38(D_09A1FDDC) != 0) {
                 if (D_09A1FDDC->unk8 != 3) {
-                    self->step++;
+                    this->unk1C++;
                 } else {
-                    self->step = 6;
+                    this->unk1C = 6;
                 }
             }
             break;
         }
-        func_09A98288_download_task(self);
+        func_09A98288_download_task();
         break;
     case 5: {
         Unk09A44C60 *store;
 
         D_09BA4CF0_download_task = func_08898694(D_09A0B540, 0xC, 0x6800);
-        self->buffer = func_08898694(D_09A0B540, 0xC, 0x50000);
+        this->unk38 = func_08898694(D_09A0B540, 0xC, 0x50000);
         D_09BA4CF8_download_task = func_08898694(D_09A0B540, 0xC, 0x10800);
         D_09BA4CFC_download_task = func_08898694(D_09A0B540, 0xC, 0x24000);
         func_088BA760(D_09A44C60, 0, 0);
@@ -229,11 +206,11 @@ extern "C" void func_09A96768_download_task(Task *self) {
         func_09A6AFF8_download_task(D_09AA80C0_download_task, 1);
         D_08A62C40->unk801A0 = 1;
         func_09A687D0_download_task();
-        func_09A974B8_download_task(self);
+        func_09A974B8_download_task();
         func_08908B58(func_09A69B10_download_task, func_09A69B38_download_task);
         func_08908B9C(func_09A69B10_download_task, func_09A69B38_download_task);
         D_09BA4D00_download_task = 0;
-        self->unk3C = 0;
+        this->unk3C = 0;
         for (;;) {
             u32 old;
 
@@ -255,7 +232,7 @@ extern "C" void func_09A96768_download_task(Task *self) {
                 func_08882F58(D_08A62D8C, 0);
                 D_08A62C40->unk801A0 = 0;
                 func_0884D790(D_089CC01C, 1, 1);
-                self->step += 2;
+                this->unk1C += 2;
                 return;
             case 2:
             case -100:
@@ -267,10 +244,10 @@ extern "C" void func_09A96768_download_task(Task *self) {
                 func_088BA860(D_09A44C60);
                 D_08A62C40->unk801A0 = 0;
                 func_0884D790(D_089CC01C, 1, 1);
-                self->step += 2;
+                this->unk1C += 2;
                 return;
             }
-            func_09A97650_download_task(self);
+            func_09A97650_download_task();
             func_08859218(D_08A62C40);
             func_0890732C();
         }
@@ -278,32 +255,32 @@ extern "C" void func_09A96768_download_task(Task *self) {
     case 6:
         D_08A62C40->unk801A0 = 0;
         func_0884D790(D_089CC01C, 0x10, 1);
-        self->step++;
-        func_09A98288_download_task(self);
+        this->unk1C++;
+        func_09A98288_download_task();
         break;
     case 7:
         if (busy() == 0) {
             if (net_on() != 0) {
                 func_088ADE7C(D_09A1FDDC);
             }
-            self->step++;
+            this->unk1C++;
         }
-        func_09A98288_download_task(self);
+        func_09A98288_download_task();
         break;
     case 8: {
         s32 on = net_on();
 
         if (on == 0 || (on != 0 && func_088ADEAC(D_09A1FDDC) != 0)) {
-            func_09A98160_download_task(self, 1);
+            func_09A98160_download_task(1);
             func_088906DC(D_08A631A0);
-            self->step++;
+            this->unk1C++;
         }
         break;
     }
     case 9:
-        if (self->ready) {
-            self->unk11 = 1;
-            self->unk18 = 3;
+        if (this->unk30) {
+            this->unk11 = 1;
+            this->unk18 = 3;
             func_088B97A0(D_089CC434);
         }
         break;

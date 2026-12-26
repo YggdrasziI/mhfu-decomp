@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A96FC0_download_task.
  * Data: the jump table 0x09AA8800 (27 words).
  */
+#include "unk_task.h"
 #include "unk_text.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
@@ -14,13 +15,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct Menu {
-    char pad0[0x40];
-    s32 step;             /* 0x40 */
-    s32 count[8];         /* 0x44: items of each kind */
-    u8 any;               /* 0x64 */
-} Menu;
-
+extern "C" {
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
@@ -37,6 +32,7 @@ extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA664(s32, s32);
+}
 
 static inline char *store_name(Unk09A44C60 *store, unsigned int i) {
     return store->unk9B0[i].unk0;
@@ -44,7 +40,7 @@ static inline char *store_name(Unk09A44C60 *store, unsigned int i) {
 
 /* Windows shown after a download: names, number of items of each kind, end.
  * Returns 1 when the last one is closed. */
-s32 func_09A96FC0_download_task(Menu *self) {
+s32 Unk089BACA8::func_09A96FC0_download_task() {
     char *names[6];
     s32 row;
     s32 kinds;
@@ -58,7 +54,7 @@ s32 func_09A96FC0_download_task(Menu *self) {
     s32 i1;
     s32 i0;
 
-    switch (self->step) {
+    switch (this->unk40) {
     case 0:
         found = 0;
         n = 0;
@@ -89,26 +85,26 @@ s32 func_09A96FC0_download_task(Menu *self) {
         }
         if (D_08A62C6C & 0x4000) {
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
-            self->count[0] = 0;
-            self->count[1] = 0;
-            self->count[2] = 0;
-            self->count[3] = 0;
-            self->count[4] = 0;
-            self->count[5] = 0;
-            self->count[6] = 0;
-            self->count[7] = 0;
-            self->any = 0;
+            this->unk44[0] = 0;
+            this->unk44[1] = 0;
+            this->unk44[2] = 0;
+            this->unk44[3] = 0;
+            this->unk44[4] = 0;
+            this->unk44[5] = 0;
+            this->unk44[6] = 0;
+            this->unk44[7] = 0;
+            this->unk64 = 0;
             for (i2 = 0; i2 < 27; i2++) {
                 if (i2 == 9 || i2 == 10) {
                     continue;
                 }
                 if ((1 << i2) & D_09A44C60->unk94C->unk20) {
-                    self->any = 1;
+                    this->unk64 = 1;
                     switch (i2) {
                     case 0:
                     case 1:
                     case 2:
-                        self->count[0]++;
+                        this->unk44[0]++;
                         break;
                     case 3:
                     case 4:
@@ -124,37 +120,37 @@ s32 func_09A96FC0_download_task(Menu *self) {
                     case 21:
                     case 22:
                     case 23:
-                        self->count[1]++;
+                        this->unk44[1]++;
                         break;
                     case 7:
                     case 8:
                     case 9:
                     case 13:
-                        self->count[2]++;
+                        this->unk44[2]++;
                         break;
                     case 10:
                     case 24:
-                        self->count[3]++;
+                        this->unk44[3]++;
                         break;
                     case 11:
-                        self->count[4]++;
+                        this->unk44[4]++;
                         break;
                     case 12:
-                        self->count[5]++;
+                        this->unk44[5]++;
                         break;
                     case 25:
-                        self->count[6]++;
+                        this->unk44[6]++;
                         break;
                     case 26:
-                        self->count[7]++;
+                        this->unk44[7]++;
                         break;
                     }
                 }
             }
-            if (self->any != 0) {
-                self->step++;
+            if (this->unk64 != 0) {
+                this->unk40++;
             } else {
-                self->step += 2;
+                this->unk40 += 2;
             }
         }
         break;
@@ -162,7 +158,7 @@ s32 func_09A96FC0_download_task(Menu *self) {
         row = 0;
         kinds = 0;
         for (i3 = 0; i3 < 8; i3++) {
-            if (self->count[i3] > 0) {
+            if (this->unk44[i3] > 0) {
                 kinds++;
             }
         }
@@ -170,7 +166,7 @@ s32 func_09A96FC0_download_task(Menu *self) {
         func_088BA494(0xF0, 0x50, 0x32);
         func_08890E38(D_08A631A8, 5);
         for (i4 = 0; i4 < 8; i4++) {
-            v = self->count[i4];
+            v = this->unk44[i4];
 
             if (v > 0) {
                 sprintf(D_09BA4D20_download_task, func_08851680(D_089CC438, i4 + 0x34), v);

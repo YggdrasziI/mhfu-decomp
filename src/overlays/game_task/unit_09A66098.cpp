@@ -30,7 +30,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-
 extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -41,7 +40,6 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern void func_09A686C0_game_task(Unk09A652A0 *);
 extern void func_08865BD0(UnkObj_A *);
 extern s32 func_08814048(Unk089CBBE4 *, Unk09A652A0 *);
-extern s32 func_09A631A8_game_task(Unk09A44C5C *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void *func_088C72B0(Unk09A4F060 *, char *);
 extern void func_09A635D8_game_task(Unk09A44C5C *);
@@ -58,6 +56,7 @@ extern void func_09A68CB0_game_task(Unk09A652A0 *);
 extern void func_09A664F0_game_task(char *);
 extern s16 func_09A92128_game_task(Unk09A652A0 *, s32);
 extern void func_09A70498_game_task(Unk09A652A0 *, s32);
+}
 
 static inline u16 slot_id(Unk09A4F0D0 *t, s32 i) {
     if (t->unk0[i].unk0 & 3) {
@@ -86,6 +85,7 @@ static inline u16 slot_id2(Unk09A4F0D0 *t, s32 i) {
     }
     return r;
 }
+
 static inline bool same(u16 a, u16 b) { return a == b; }
 
 void Unk09A652A0::vfunc_38() {
@@ -111,7 +111,7 @@ void Unk09A652A0::vfunc_38() {
         this->unk4 |= 4;
     }
     if (this->unk1E6 == D_089CC438->unk28) {
-        if (func_09A631A8_game_task(D_09A44C5C) != 0) {
+        if (D_09A44C5C->func_09A631A8_game_task() != 0) {
             this->unk2A4 = 1;
             D_09A44C5C->unk54 |= 1;
         } else if (this->unk2E4 <= 0 || func_0884FA5C(D_089CC438, 1) == 1) {
@@ -149,4 +149,3 @@ void Unk09A652A0::vfunc_38() {
     func_09A70498_game_task(this, this->unk7F2);
 }
 
-}

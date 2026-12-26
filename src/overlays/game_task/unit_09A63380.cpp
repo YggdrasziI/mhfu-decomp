@@ -2,31 +2,27 @@
  *
  * Bounds (hypothesis): one function, func_09A63380_game_task.
  */
-
+#include "unk_task.h"
 #include "unk_draw.h"
 
-typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    char pad0[0x68];
-    /* 0x68 */ s32 alpha;
-    /* 0x6C */ u8 active;
-} Fade;
-
 /* Vertex words then commands, with their counts. */
+
 typedef struct {
     /* 0x00 */ s32 nVtx;
     /* 0x04 */ s32 nCmd;
     /* 0x08 */ u32 w[14];
 } Packet;
 
+extern "C" {
 extern Unk08A62C40 *D_08A62C40;
 
 extern u32 *func_088597FC(Unk08A62C40 *);
 extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
 extern void func_0885980C(Unk08A62C40 *, u32 *);
+}
 
 static inline void submit(Unk08A62C40 *list, Packet *pkt) {
     s32 i;
@@ -61,15 +57,15 @@ static inline void submit(Unk08A62C40 *list, Packet *pkt) {
     }
 }
 
-void func_09A63380_game_task(Fade *e) {
+void Unk09A44C5C::func_09A63380_game_task() {
     Packet pkt;
     u32 *p;
     u32 c;
 
-    if (e->active == 1) {
-        e->alpha += 0x20;
-        if (e->alpha >= 0xFF) {
-            e->alpha = 0xFF;
+    if (this->unk6C == 1) {
+        this->unk68 += 0x20;
+        if (this->unk68 >= 0xFF) {
+            this->unk68 = 0xFF;
         }
         p = func_088597FC(D_08A62C40);
         p[0] = 0x23000000;
@@ -91,7 +87,7 @@ void func_09A63380_game_task(Fade *e) {
         pkt.w[12] = 0x10000000;
         pkt.w[13] = 0x08000000;
         pkt.w[4] = 0x011001E0;
-        c = e->alpha << 24;
+        c = this->unk68 << 24;
         pkt.w[0] = c;
         pkt.w[3] = c;
         pkt.w[1] = 0;
@@ -99,6 +95,6 @@ void func_09A63380_game_task(Fade *e) {
         pkt.w[5] = 0;
         submit(D_08A62C40, &pkt);
     } else {
-        e->alpha = 0;
+        this->unk68 = 0;
     }
 }

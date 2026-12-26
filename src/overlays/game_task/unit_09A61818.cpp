@@ -25,8 +25,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-struct C { void func_09A61B78_game_task(); };
-typedef void (C::*PMF)();
+typedef void (Unk089BAB98::*PMF)();
+
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CC434 *D_089CC434;
@@ -52,19 +52,19 @@ extern void func_088741D4(Unk08A62CB4 *);
 extern void func_09C2B278(Unk09CFBC28 *);
 }
 
-extern "C" void func_09A61818_game_task(Unk09A44C5C *arg0) {
+void Unk09A44C5C::func_09A61818_game_task() {
     u16 pad = func_0884FB6C(D_089CC438);
 
-    switch (arg0->unk34) {
+    switch (this->unk34) {
     case 0:
         func_08882B58(D_08A62D8C, 0, 4);
         func_08885530(D_08A62D8C, 0);
         func_088ADE7C(D_09A1FDDC);
-        arg0->unk34 = arg0->unk34 + 1;
+        this->unk34 = this->unk34 + 1;
         break;
     case 1:
         if (func_088ADEAC(D_09A1FDDC) != 0) {
-            arg0->unk34 = arg0->unk34 + 1;
+            this->unk34 = this->unk34 + 1;
         }
         break;
     case 2:
@@ -72,7 +72,7 @@ extern "C" void func_09A61818_game_task(Unk09A44C5C *arg0) {
             func_088906DC(D_08A631A0);
             D_089CC434->unk2FBDC = 0;
             func_09C2B9A8(D_09CFBC28, 1);
-            arg0->unk34 = arg0->unk34 + 1;
+            this->unk34 = this->unk34 + 1;
         }
         break;
     case 3:
@@ -97,12 +97,12 @@ extern "C" void func_09A61818_game_task(Unk09A44C5C *arg0) {
                 }
             }
             D_09A0B544->unk1AFC = 0;
-            arg0->unk5D = 1;
-            arg0->unk34 = 0;
+            this->unk5D = 1;
+            this->unk34 = 0;
             {
-                PMF pm = &C::func_09A61B78_game_task;
+                PMF pm = (PMF)&Unk09A44C5C::func_09A61B78_game_task;
                 if (pm) {
-                    *(PMF *)&arg0->unk4 = pm;
+                    *(PMF *)&this->unk4 = pm;
                 }
             }
         }

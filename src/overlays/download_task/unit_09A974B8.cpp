@@ -1,10 +1,13 @@
 /* unit_09A974B8: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A974B8_download_task.
  */
+#include "unk_task.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+extern "C" {
 extern s32 func_08906D08(void);
 extern s32 func_08906E44(s32, char *, s32);
 extern void func_089073F4(s32, s32, s32);
@@ -32,11 +35,12 @@ extern void func_08907F44(s32, s32, s32);
 extern void func_08907F80(s32);
 extern void func_08907FA4(s32, s32, s32, s32);
 extern void func_08907FE0(s32, s32, s32, s32, s32);
+}
 
 /* First display list: buffers, viewport and default drawing state. */
-void func_09A974B8_download_task(char *self) {
+void Unk089BACA8::func_09A974B8_download_task() {
     func_08906D08();
-    func_08906E44(0, *(char **)(self + 0x38), 0x50000);
+    func_08906E44(0, (char *)this->unk38, 0x50000);
     func_089073F4(1, 0, 0x200);
     func_08907908(0x1E0, 0x110, 0x44000, 0x200);
     func_0890797C(0x88000, 0x200);

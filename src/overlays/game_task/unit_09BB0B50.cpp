@@ -12,6 +12,7 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
+extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09A44C5C *D_09A44C5C;
@@ -22,10 +23,10 @@ extern char D_09C0BC18_game_task[];
 extern char D_09C0BC28_game_task[];
 extern u8 D_09C0BC38_game_task[][4];
 extern int sprintf(char *, char *, ...);
-extern char *func_09A63198_game_task(Unk09A44C5C *, u16);
 extern u8 func_08830850(Unk089CBBEC *, char *);
+}
 
-void func_09BB0B50_game_task(char *o, u8 id) {
+extern "C" void func_09BB0B50_game_task(char *o, u8 id) {
     u8 a[4] = {0xE2, 0x99, 0xAA, 0};
     u8 b[4] = {0xEF, 0xBC, 0x9A, 0};
     char buf[256];
@@ -47,7 +48,7 @@ void func_09BB0B50_game_task(char *o, u8 id) {
                 }
             }
         }
-        sprintf(buf, D_09C0BC28_game_task, buf, b, func_09A63198_game_task(D_09A44C5C, D_089B55A4[id]));
+        sprintf(buf, D_09C0BC28_game_task, buf, b, D_09A44C5C->func_09A63198_game_task(D_089B55A4[id]));
         func_08830850(D_089CBBEC, buf);
     }
 }

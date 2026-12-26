@@ -9,12 +9,13 @@ typedef signed int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
+extern "C" {
 extern Unk09A0B540 *D_09A0B540;
 extern void func_08898748(Unk09A0B540 *, s32);
+}
 
-void func_09A63090_game_task(Unk09A44C5C *p)
-{
+void Unk09A44C5C::func_09A63090_game_task() {
     func_08898748(D_09A0B540, 4);
-    p->unk3E = 0;
-    p->unk3C = 0xFFFF;
+    this->unk3E = 0;
+    this->unk3C = 0xFFFF;
 }

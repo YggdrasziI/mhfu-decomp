@@ -14,7 +14,6 @@ typedef unsigned short u16;
 typedef struct Ent { u16 id; u16 pad[3]; } Ent;
 
 extern "C" {
-
 extern Unk08A62D90 *D_08A62D90;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
@@ -42,8 +41,9 @@ extern s32 func_08886048(Unk08A62D90 *);
 extern void func_088817E8(Unk08A62D8C *, s32, s32);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
 extern u16 func_08886050(Unk08A62D90 *, u16);
+}
 
-void func_09A60D80_game_task(Unk09A44C5C *arg0) {
+void Unk09A44C5C::func_09A60D80_game_task() {
     u16 a;
     u16 b;
     s32 found;
@@ -115,4 +115,3 @@ void func_09A60D80_game_task(Unk09A44C5C *arg0) {
     }
 }
 
-}

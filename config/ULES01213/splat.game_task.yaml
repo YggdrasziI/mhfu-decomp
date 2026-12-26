@@ -75,34 +75,34 @@ segments:
       - [0x17D8, cpp, overlays/game_task/unit_09A609D8]
       - [0x1B80, cpp, overlays/game_task/unit_09A60D80]
       - [0x1F80, cpp, overlays/game_task/unit_09A61180]
-      - [0x24A8, c, overlays/game_task/unit_09A616A8]
+      - [0x24A8, cpp, overlays/game_task/unit_09A616A8]
       - [0x2618, cpp, overlays/game_task/unit_09A61818]
-      - [0x2898, c, overlays/game_task/unit_09A61A98]
+      - [0x2898, cpp, overlays/game_task/unit_09A61A98]
       - [0x2978, cpp, overlays/game_task/unit_09A61B78]
-      - [0x3100, c, overlays/game_task/unit_09A62300]
-      - [0x3440, c, overlays/game_task/unit_09A62640]
-      - [0x34B8, c, overlays/game_task/unit_09A626B8]
-      - [0x35C8, c, overlays/game_task/unit_09A627C8]
-      - [0x35F8, c, overlays/game_task/unit_09A627F8]
+      - [0x3100, cpp, overlays/game_task/unit_09A62300]
+      - [0x3440, cpp, overlays/game_task/unit_09A62640]
+      - [0x34B8, cpp, overlays/game_task/unit_09A626B8]
+      - [0x35C8, cpp, overlays/game_task/unit_09A627C8]
+      - [0x35F8, cpp, overlays/game_task/unit_09A627F8]
       - [0x3678, cpp, overlays/game_task/unit_09A62878]
       - [0x3A10, cpp, overlays/game_task/unit_09A62C10]
       - [0x3C70, cpp, overlays/game_task/unit_09A62E70]
-      - [0x3CF0, c, overlays/game_task/unit_09A62EF0]
+      - [0x3CF0, cpp, overlays/game_task/unit_09A62EF0]
       - [0x3D50, cpp, overlays/game_task/unit_09A62F50]
-      - [0x3E90, c, overlays/game_task/unit_09A63090]
-      - [0x3ED0, c, overlays/game_task/unit_09A630D0]
-      - [0x3F18, c, overlays/game_task/unit_09A63118]
-      - [0x3F88, c, overlays/game_task/unit_09A63188]
-      - [0x3F98, c, overlays/game_task/unit_09A63198]
-      - [0x3FA8, c, overlays/game_task/unit_09A631A8]
-      - [0x40B0, c, overlays/game_task/unit_09A632B0]
-      - [0x4180, c, overlays/game_task/unit_09A63380]
+      - [0x3E90, cpp, overlays/game_task/unit_09A63090]
+      - [0x3ED0, cpp, overlays/game_task/unit_09A630D0]
+      - [0x3F18, cpp, overlays/game_task/unit_09A63118]
+      - [0x3F88, cpp, overlays/game_task/unit_09A63188]
+      - [0x3F98, cpp, overlays/game_task/unit_09A63198]
+      - [0x3FA8, cpp, overlays/game_task/unit_09A631A8]
+      - [0x40B0, cpp, overlays/game_task/unit_09A632B0]
+      - [0x4180, cpp, overlays/game_task/unit_09A63380]
       - [0x43D8, cpp, overlays/game_task/unit_09A635D8]
-      - [0x44A8, c, overlays/game_task/unit_09A636A8]
-      - [0x45B0, c, overlays/game_task/unit_09A637B0]
-      - [0x4680, c, overlays/game_task/unit_09A63880]
-      - [0x4788, c, overlays/game_task/unit_09A63988]
-      - [0x4828, c, overlays/game_task/unit_09A63A28]
+      - [0x44A8, cpp, overlays/game_task/unit_09A636A8]
+      - [0x45B0, cpp, overlays/game_task/unit_09A637B0]
+      - [0x4680, cpp, overlays/game_task/unit_09A63880]
+      - [0x4788, cpp, overlays/game_task/unit_09A63988]
+      - [0x4828, cpp, overlays/game_task/unit_09A63A28]
       - [0x4898, cpp, overlays/game_task/unit_09A63A98]
       - [0x54F8, c, overlays/game_task/unit_09A646F8]
       - [0x55C0, c, overlays/game_task/unit_09A647C0]
@@ -205,7 +205,7 @@ segments:
       - [0x10BC8, c, overlays/game_task/unit_09A6FDC8]
       - [0x10C20, cpp, overlays/game_task/unit_09A6FE20]
       - [0x10CE0, cpp, overlays/game_task/unit_09A6FEE0]
-      - [0x10E68, c, overlays/game_task/unit_09A70068]
+      - [0x10E68, cpp, overlays/game_task/unit_09A70068]
       - [0x10F60, cpp, overlays/game_task/unit_09A70160]
       - [0x11010, c, overlays/game_task/unit_09A70210]
       - [0x11020, c, overlays/game_task/unit_09A70220]
@@ -1425,7 +1425,7 @@ segments:
       - [0x9ABB0, cpp, overlays/game_task/unit_09AF9DB0]
       - [0x9AC78, c, overlays/game_task/unit_09AF9E78]
       - [0x9AD38, cpp, overlays/game_task/unit_09AF9F38]
-      - [0x9AEB8, c, overlays/game_task/unit_09AFA0B8]
+      - [0x9AEB8, cpp, overlays/game_task/unit_09AFA0B8]
       - [0x9B8B0, cpp, overlays/game_task/unit_09AFAAB0]
       - [0x9B9D8, cpp, overlays/game_task/unit_09AFABD8]
       - [0x9BA70, cpp, overlays/game_task/unit_09AFAC70]
@@ -2348,11 +2348,11 @@ segments:
       - [0x102750, cpp, overlays/game_task/unit_09B61950]
       - [0x102818, cpp, overlays/game_task/unit_09B61A18]
       - [0x102880, c, overlays/game_task/unit_09B61A80]
-      - [0x102A20, c, overlays/game_task/unit_09B61C20]
+      - [0x102A20, cpp, overlays/game_task/unit_09B61C20]
       - [0x102EE8, cpp, overlays/game_task/unit_09B620E8]
       - [0x102FC8, cpp, overlays/game_task/unit_09B621C8]
       - [0x1030B0, cpp, overlays/game_task/unit_09B622B0]
-      - [0x103188, c, overlays/game_task/unit_09B62388]
+      - [0x103188, cpp, overlays/game_task/unit_09B62388]
       - [0x103618, c, overlays/game_task/unit_09B62818]
       - [0x103648, c, overlays/game_task/unit_09B62848]
       - [0x1036A0, c, overlays/game_task/unit_09B628A0]
@@ -3016,7 +3016,7 @@ segments:
       - [0x151578, cpp, overlays/game_task/unit_09BB0778]
       - [0x1515F8, c, overlays/game_task/unit_09BB07F8]
       - [0x151810, cpp, overlays/game_task/unit_09BB0A10]
-      - [0x151950, c, overlays/game_task/unit_09BB0B50]
+      - [0x151950, cpp, overlays/game_task/unit_09BB0B50]
       - [0x151AD8, c, overlays/game_task/unit_09BB0CD8]
       - [0x151BA8, c, overlays/game_task/unit_09BB0DA8]
       - [0x151C08, c, overlays/game_task/unit_09BB0E08]
@@ -3071,11 +3071,18 @@ segments:
       - [0x158120, .data, overlays/game_task/unit_09A5F768]  # pointer to member {0, -1, func}
       - [0x15812C, .data, overlays/game_task/unit_09BB732C]  # zero word
       - [0x158130, .data, overlays/game_task/unit_09A60198]  # five pointers to members {0, -1, func}
-      - [0x15817C, .data, overlays/game_task/unit_09BB737C]  # zero word; 0x09BB7380 read by func_09A609D8_game_task
+      - [0x15817C, .data, overlays/game_task/unit_09BB737C]  # zero word
+      - [0x158180, .data, overlays/game_task/unit_09A609D8]  # member pointer {0, -1, 0x09A60198}, 8-aligned
+      - [0x15818C, pad, pad_09BB738C]     # 4 bytes, the next one is 8-aligned
       - [0x158190, .data, overlays/game_task/unit_09A61180]  # pointer to member {0, -1, func}
-      - [0x15819C, .data, overlays/game_task/unit_09BB739C]  # zero word; 0x09BB73A0 read by func_09A616A8_game_task
+      - [0x15819C, .data, overlays/game_task/unit_09BB739C]  # zero word
+      - [0x1581A0, .data, overlays/game_task/unit_09A616A8]  # member pointer {0, -1, 0x09A61A98}, 8-aligned
+      - [0x1581AC, pad, pad_09BB73AC]     # 4 bytes, the next one is 8-aligned
       - [0x1581B0, .data, overlays/game_task/unit_09A61818]  # pointer to member {0, -1, func}
-      - [0x1581BC, .data, overlays/game_task/unit_09BB73BC]  # zero word; 0x09BB73C0 read by func_09A61A98_game_task
+      - [0x1581BC, .data, overlays/game_task/unit_09BB73BC]  # zero word
+      - [0x1581C0, .data, overlays/game_task/unit_09A61A98]  # member pointer {0, -1, 0x09A61B78}, 8-aligned
+      - [0x1581CC, pad, pad_09BB73CC]     # 4 bytes, the next one is 8-aligned
+      - [0x1581D0, .data, overlays/game_task/unit_09BB73D0]
       - [0x1583F0, .data, overlays/game_task/unit_09A829E0]  # two float tables (0x24 and 0x2C bytes)
       - [0x158444, .data, overlays/game_task/unit_09BB7644]
       - [0x158960, .data, overlays/game_task/unit_09AAD4A8]  # pointer to member {0, 0x20, 0}

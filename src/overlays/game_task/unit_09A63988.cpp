@@ -10,6 +10,7 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
+extern "C" {
 extern Unk09A4F06C *D_09A4F06C;
 extern Unk08A62D90 *D_08A62D90;
 
@@ -17,8 +18,9 @@ extern s32 func_088CDC8C(Unk09A4F06C *arg0);
 extern void func_08886098(Unk08A62D90 *o, u8 v);
 extern void func_09A647C0_game_task(Unk08A62D90 *);
 extern void func_09A648E0_game_task(Unk08A62D90 *, u16);
+}
 
-void func_09A63988_game_task(Unk09A44C5C *arg0) {
+void Unk09A44C5C::func_09A63988_game_task() {
     Unk09A4F06C *p = D_09A4F06C;
     u16 r;
 

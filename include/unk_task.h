@@ -104,6 +104,38 @@ typedef struct Unk09A44C5C : public Unk089BAB98, public Unk089BAC6C_1C {
     /* func_088B9910 */ virtual void vfunc_0C();
     /* func_088B996C */ virtual void vfunc_10();
     void func_09A5F280_game_task();
+    void func_09A5F768_game_task();
+    void func_09A60198_game_task();
+    void func_09A609D8_game_task();
+    void func_09A60D80_game_task();
+    void func_09A61180_game_task();
+    void func_09A616A8_game_task();
+    void func_09A61818_game_task();
+    void func_09A61A98_game_task();
+    void func_09A61B78_game_task();
+    void func_09A62300_game_task();
+    void func_09A62640_game_task();
+    void func_09A626B8_game_task();
+    void func_09A627C8_game_task();
+    void func_09A627F8_game_task();
+    int func_09A62878_game_task();
+    int func_09A62C10_game_task();
+    void func_09A62E70_game_task(int);
+    void func_09A62EF0_game_task();
+    unsigned char func_09A62F50_game_task();
+    void func_09A63090_game_task();
+    char *func_09A630D0_game_task(int);
+    char *func_09A63118_game_task(int, unsigned short);
+    char *func_09A63188_game_task(unsigned short);
+    char *func_09A63198_game_task(unsigned short);
+    int func_09A631A8_game_task();
+    void func_09A632B0_game_task();
+    void func_09A63380_game_task();
+    int func_09A636A8_game_task();
+    int func_09A637B0_game_task();
+    int func_09A63880_game_task();
+    void func_09A63988_game_task();
+    int func_09A63A28_game_task();
 #else
 typedef struct Unk09A44C5C {
     /* 0x0 */ Unk08A8B1E8_0 unk0;
@@ -453,8 +485,23 @@ struct Unk089BACA8 : public Unk089BAB98 {
     /* func_088BA148 */ virtual ~Unk089BACA8();
     /* func_088BA1A4 */ virtual void vfunc_10();
     void func_09A96768_download_task();
-    /* 0x1C */ int unk1C; /* step of the function that runs */
-    char pad20[0x48];
+    int func_09A96FC0_download_task();
+    void func_09A974B8_download_task();
+    void func_09A97650_download_task();
+    void func_09A98160_download_task(int);
+    void func_09A98288_download_task();
+    /* 0x1C */ int unk1C; /* step of func_09A96768 */
+    /* 0x20 */ int unk20; /* step of the question */
+    /* 0x24 */ unsigned char unk24; /* answer: 1 yes */
+    /* 0x28 */ int unk28; /* memory asked while the network modules are loaded */
+    /* 0x2C */ int unk2C; /* thread that loads or unloads them */
+    /* 0x30 */ unsigned char unk30; /* 1: it has finished */
+    /* 0x34 */ int unk34; /* 0: it loads, else it unloads */
+    /* 0x38 */ int unk38; /* display list */
+    /* 0x3C */ short unk3C; /* opacity of the black cover */
+    /* 0x40 */ int unk40; /* step of func_09A96FC0 */
+    /* 0x44 */ int unk44[8]; /* items received, by kind */
+    /* 0x64 */ unsigned char unk64; /* 1: at least one */
 };
 
 /* a file of the installed data */
@@ -602,19 +649,19 @@ struct Unk089BAD98 : public Unk089BAB98, public Unk089BAD98_1C {
     void func_09A6DA80_arcade_task();
     void func_09A6DC80_arcade_task(int, int, int, int, int, unsigned short *);
     void func_09A6DDD8_arcade_task();
-    char * func_09A6DE38_arcade_task(unsigned short);
-    char * func_09A6DF00_arcade_task(unsigned short);
+    char *func_09A6DE38_arcade_task(unsigned short);
+    char *func_09A6DF00_arcade_task(unsigned short);
     Unk089BAD98_DF80 * func_09A6DF80_arcade_task(unsigned short);
-    char * func_09A6DFD0_arcade_task(char *, char *);
-    char * func_09A6DFE0_arcade_task(unsigned short, int);
-    char * func_09A6E040_arcade_task(char *, char *, int);
-    char * func_09A6E080_arcade_task(unsigned short);
-    char * func_09A6E118_arcade_task(unsigned short, int);
-    char * func_09A6E1B8_arcade_task(unsigned char);
+    char *func_09A6DFD0_arcade_task(char *, char *);
+    char *func_09A6DFE0_arcade_task(unsigned short, int);
+    char *func_09A6E040_arcade_task(char *, char *, int);
+    char *func_09A6E080_arcade_task(unsigned short);
+    char *func_09A6E118_arcade_task(unsigned short, int);
+    char *func_09A6E1B8_arcade_task(unsigned char);
     void func_09A6E220_arcade_task(int);
-    char * func_09A6E290_arcade_task(int);
-    char * func_09A6E2D8_arcade_task(int, unsigned short);
-    char * func_09A6E348_arcade_task(unsigned short);
+    char *func_09A6E290_arcade_task(int);
+    char *func_09A6E2D8_arcade_task(int, unsigned short);
+    char *func_09A6E348_arcade_task(unsigned short);
     char pad1C[0x70];
     /* 0x8C */ signed char unk8C; /* step of the function that runs */
     /* 0x8D */ signed char unk8D; /* next step */

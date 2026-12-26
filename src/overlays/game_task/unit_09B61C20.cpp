@@ -16,6 +16,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
+extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern u8 D_089B54B4[];
@@ -26,17 +27,17 @@ extern Unk09A44C5C *D_09A44C5C;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_09A63198_game_task(Unk09A44C5C *, u16);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern void func_09B628A0_game_task(char *);
 extern void func_09B61A18_game_task(char *, s32);
 extern s32 func_09B62818_game_task(char *);
 extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_09B62388_game_task(char *);
+}
 
 #pragma optimize_for_size off
 
-s32 func_09B61C20_game_task(char *p) {
+extern "C" s32 func_09B61C20_game_task(char *p) {
     u8 *e;
     char *g;
 
@@ -59,7 +60,7 @@ s32 func_09B61C20_game_task(char *p) {
     switch (*(u16 *)(p + 0x46E)) {
     case 0:
         {
-        if (func_0883095C(D_089CBBEC, func_09A63198_game_task(D_09A44C5C, *(u16 *)(e + 4)),
+        if (func_0883095C(D_089CBBEC, D_09A44C5C->func_09A63198_game_task(*(u16 *)(e + 4)),
                                  *(u16 *)(p + 0x472), e[3], *(u8 *)(p + 0x7FA)) == 0) {
             if (*(s16 *)(p + 0x7F8) != 0) {
                 (*(s16 *)(p + 0x7F8))--;
@@ -101,7 +102,7 @@ s32 func_09B61C20_game_task(char *p) {
             (*(s16 *)(p + 0x7F8))--;
         } else if (*(s32 *)(g + 0x484) & 0x4000) {
             func_09B61A18_game_task(p, 6);
-            func_0883095C(D_089CBBEC, func_09A63198_game_task(D_09A44C5C, *(u16 *)(e + 4)), 0, 4, 0);
+            func_0883095C(D_089CBBEC, D_09A44C5C->func_09A63198_game_task(*(u16 *)(e + 4)), 0, 4, 0);
             if (D_089CBBEC->unk528 & 0x400) {
                 D_089CBBEC->unk528 &= ~0x400;
             }
@@ -112,7 +113,7 @@ s32 func_09B61C20_game_task(char *p) {
             (*(u8 *)(p + 0x7FD))--;
         } else if (*(s32 *)(g + 0x484) & 0x2000) {
             func_09B61A18_game_task(p, 6);
-            func_0883095C(D_089CBBEC, func_09A63198_game_task(D_09A44C5C, *(u16 *)(e + 4)), 0, 4, 0);
+            func_0883095C(D_089CBBEC, D_09A44C5C->func_09A63198_game_task(*(u16 *)(e + 4)), 0, 4, 0);
             if (D_089CBBEC->unk528 & 0x400) {
                 D_089CBBEC->unk528 &= ~0x400;
             }

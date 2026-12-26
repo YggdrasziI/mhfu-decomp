@@ -25,6 +25,7 @@ typedef struct Ent {
     u16 rare;
 } Ent;
 
+extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
@@ -39,7 +40,6 @@ extern char D_09C12430_game_task[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_09A63198_game_task(Unk09A44C5C *, u16);
 extern int strcpy(char *, char *);
 extern char *strchr(char *, s32);
 extern int strcat(char *, char *);
@@ -59,8 +59,9 @@ extern s32 func_08866284(UnkObj_A *);
 extern void func_08858F1C(Unk089CC438 *, u16);
 extern void func_09AF9E78_game_task(char *, s32);
 extern void func_09AF9F38_game_task(char *);
+}
 
-s32 func_09AFA0B8_game_task(char *self) {
+extern "C" s32 func_09AFA0B8_game_task(char *self) {
     char *obj;
     u8 *row;
     u8 *sub;
@@ -90,7 +91,7 @@ s32 func_09AFA0B8_game_task(char *self) {
         sub[0x26] = 0;
         return 0;
     }
-    name = func_09A63198_game_task(D_09A44C5C, *(u16 *)(row + 4));
+    name = D_09A44C5C->func_09A63198_game_task(*(u16 *)(row + 4));
     strcpy(D_09C12330_game_task, name);
     p = strchr(D_09C12330_game_task, '#');
     if (p != 0) {

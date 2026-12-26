@@ -11,6 +11,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
+extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
@@ -19,19 +20,20 @@ extern u16 D_09BB73D2_game_task[];
 
 extern u8 func_08881970(Unk08A62D8C *);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
+}
 
-s32 func_09A63880_game_task(Unk09A44C5C *arg0) {
+s32 Unk09A44C5C::func_09A63880_game_task() {
     s32 snd;
     u16 id;
 
     if (D_089CC438->unk480 != 0) {
         return 1;
     }
-    if (arg0->unk40 >= 0) {
+    if (this->unk40 >= 0) {
         if ((u8)func_08881970(D_08A62D8C) == 0) {
-            snd = D_09BB73D0_game_task[arg0->unk40 * 2];
+            snd = D_09BB73D0_game_task[this->unk40 * 2];
             if (snd != 0xFFFF) {
-                id = D_09BB73D2_game_task[arg0->unk40 * 2];
+                id = D_09BB73D2_game_task[this->unk40 * 2];
                 if (D_08A631A0->unkF7A574 != 0) {
                     if (id == 0x18F5) {
                         id = 0x19FE;
@@ -41,9 +43,9 @@ s32 func_09A63880_game_task(Unk09A44C5C *arg0) {
                     }
                 }
                 func_088812B4(D_08A62D8C, snd, id, 0, 0);
-                arg0->unk40 += 1;
+                this->unk40 += 1;
             } else {
-                arg0->unk40 = 0;
+                this->unk40 = 0;
                 return 1;
             }
         }

@@ -35,8 +35,7 @@ typedef float f32;
 typedef struct { u8 cur; u8 n; } Sub;
 typedef struct { char b[0xC8]; } Pl;
 
-struct C { void func_09A5F768_game_task(); };
-typedef void (C::*PMF)();
+typedef void (Unk089BAB98::*PMF)();
 
 extern "C" {
 extern Unk09A4F0D0 *D_09A4F0D0;
@@ -56,7 +55,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC434 *D_089CC434;
 extern s32 D_09BB7180_game_task[];
 
-void *memcpy(void *, const void *, unsigned int);
+extern void *memcpy(void *, const void *, unsigned int);
 extern void func_088DD8A8(Unk09A4F0D0 *);
 extern void func_08812A08(Unk089CBBE4 *);
 extern void func_0884B284(Unk089CBFFC *);
@@ -73,20 +72,21 @@ extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_088AB068(Unk09A1DAEC *, char *);
 extern void func_088698B8(Unk08A62C7C *);
 extern void func_08856550(Unk089CC438 *);
+}
 
-void func_09A5F280_game_task(Unk09A44C5C *arg0) {
+void Unk09A44C5C::func_09A5F280_game_task() {
     s32 i;
     s32 j;
     Sub *s;
     Unk089CC438 *g;
 
-    arg0->unk30 = 0;
-    arg0->unk3C = 0xFFFF;
-    arg0->unk3E = 0;
-    arg0->unk40 = 0;
-    arg0->unk5D = 0;
+    this->unk30 = 0;
+    this->unk3C = 0xFFFF;
+    this->unk3E = 0;
+    this->unk40 = 0;
+    this->unk5D = 0;
     func_088DD8A8(D_09A4F0D0);
-    arg0->unk4C = 0;
+    this->unk4C = 0;
     func_08812A08(D_089CBBE4);
     func_0884B284(D_089CBFFC);
     func_088664F8(D_08A62C5C);
@@ -122,16 +122,15 @@ void func_09A5F280_game_task(Unk09A44C5C *arg0) {
     g->unk6AF14 &= ~1;
     g->unk6AF14 |= 0x200;
     func_088698B8(D_08A62C7C);
-    arg0->unk54 = 0;
+    this->unk54 = 0;
     D_089CC438->unk419 = 0;
     D_089CC438->unk418 = 0;
     D_089CC438->unk38F = 0;
     func_08856550(D_089CC438);
-    PMF pm = &C::func_09A5F768_game_task;
+    PMF pm = (PMF)&Unk09A44C5C::func_09A5F768_game_task;
     if (pm) {
-        *(PMF *)&arg0->unk4 = pm;
+        *(PMF *)&this->unk4 = pm;
     }
-    arg0->unk34 = 0;
+    this->unk34 = 0;
     D_089CC434->unk2FBDC = 0;
-}
 }

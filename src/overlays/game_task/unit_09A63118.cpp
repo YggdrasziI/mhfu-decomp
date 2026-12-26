@@ -7,14 +7,15 @@
 typedef int s32;
 typedef unsigned short u16;
 
-void *memcpy(void *, const void *, unsigned int);
-extern char *func_09A630D0_game_task(Unk09A44C5C *a0, s32 a1);
+extern "C" {
+extern void *memcpy(void *, const void *, unsigned int);
+}
 
-char *func_09A63118_game_task(Unk09A44C5C *a0, s32 a1, u16 a2) {
+char *Unk09A44C5C::func_09A63118_game_task(s32 a1, u16 a2) {
     char *base;
     s32 off;
 
-    base = func_09A630D0_game_task(a0, a1);
+    base = func_09A630D0_game_task(a1);
     if (a2 == 0xFFFF) {
         return 0;
     }

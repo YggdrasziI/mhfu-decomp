@@ -17,6 +17,7 @@
 
 typedef int s32;
 
+extern "C" {
 extern Unk09A4F06C *D_09A4F06C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C121B0 *D_09C121B0_game_task;
@@ -33,7 +34,6 @@ extern void func_088DCD94(Unk09A4F0C4 *);
 extern void func_09AB12D8_game_task(void *);
 extern void func_09C37B68(void);
 extern void func_08885F50(Unk08A62D90 *);
-extern void func_09A632B0_game_task(Unk09A44C5C *);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_088DB39C(Unk09A4F0C4 *);
 extern void func_08812BD0(Unk089CBBE4 *);
@@ -45,8 +45,9 @@ extern void func_09AB3898_game_task(Unk09C121B0 *);
 extern void func_09AB3840_game_task(Unk09C121B0 *);
 extern void func_088C32E8(Unk09A4F060 *);
 extern void func_0883F270(Unk089CBBEC *);
+}
 
-void func_09A626B8_game_task(Unk09A44C5C *arg0) {
+void Unk09A44C5C::func_09A626B8_game_task() {
     if (D_09A4F06C->unk88 == 0) {
         func_088DB068(D_09A4F0C4);
     } else {
@@ -57,7 +58,7 @@ void func_09A626B8_game_task(Unk09A44C5C *arg0) {
         func_09C37B68();
     }
     func_08885F50(D_08A62D90);
-    func_09A632B0_game_task(arg0);
+    func_09A632B0_game_task();
     func_088DB338(D_09A4F0C4);
     func_088DB39C(D_09A4F0C4);
     func_08812BD0(D_089CBBE4);
