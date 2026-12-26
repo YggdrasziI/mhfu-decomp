@@ -4,13 +4,11 @@
  * Owns its pointer-to-member constants (12 bytes each, its .data) at
  * 0x09CE7DF0 and 0x09CE7E00.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
-typedef unsigned int u32;
 typedef unsigned char u8;
-typedef float f32;
 
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
@@ -56,11 +54,11 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CE7098_game_sub[];
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 s16 func_09C57000_game_sub(void *arg0, char *arg1);
-void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, char *v);
-void func_09C60B50_game_sub(char *p, Vec *v, s16 i);
-void func_09C60728_game_sub(char *p, Mtx *m, s16 i);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
+void func_09C60B50_game_sub(Unk089BDC38 *p, Vec *v, s16 i);
+void func_09C60728_game_sub(Unk09D19760_19030_0 *p, Mtx *m, s16 i);
 
-void func_09C600B8_game_sub(char *arg0) {
+void Unk089BDC38::func_09C600B8_game_sub() {
     s16 n;
     s32 i;
     s32 k;
@@ -69,39 +67,39 @@ void func_09C600B8_game_sub(char *arg0) {
     Vec v;
     char *owner;
 
-    owner = *(char **)(arg0 + 0xC);
-    *(u8 *)(arg0 + 0x28) = 0;
-    *(u8 *)(arg0 + 0x29) = 0;
-    *(s16 *)(arg0 + 0x60) = func_09C57000_game_sub(arg0, owner);
-    n = D_09CE7098_game_sub[*(u8 *)(arg0 + 0x24)];
-    if ((*(Unk09D19760_19BC0 **)(arg0 + 0x44) = func_09C336F0_game_sub(D_09D19760_game_sub, n, 5, (*(u32 *)(arg0 + 0x48) & 4) != 0)) == 0) {
-        *(u32 *)(arg0 + 0x48) &= ~0x10;
+    owner = (char *)this->unkC;
+    this->unk28 = 0;
+    this->unk29 = 0;
+    this->unk60 = func_09C57000_game_sub(this, owner);
+    n = D_09CE7098_game_sub[this->unk24];
+    if ((*(Unk09D19760_19BC0 * *)&this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, n, 5, (this->unk48 & 4) != 0)) == 0) {
+        this->unk48 &= ~0x10;
         PMF pm = &C::v7;
         if (pm) {
-            *(PMF *)(arg0 + 0x4C) = pm;
+            *(PMF *)&this->unk4C = pm;
         }
         return;
     }
-    *(u8 *)(arg0 + 0x41) = n;
+    this->unk41 = n;
     for (i = 0; i < n; i++) {
         off = i * 0x30;
-        func_09C56DF8_game_sub((Unk09D19760_19BC0 *)((char *)*(Unk09D19760_19BC0 **)(arg0 + 0x44) + off), arg0);
-        ((Unk09D19760_19BC0 *)((char *)*(Unk09D19760_19BC0 **)(arg0 + 0x44) + off))->unk20 = i;
-        func_09C60B50_game_sub(arg0, &v, i);
-        func_09C60728_game_sub(arg0, &m, i);
+        func_09C56DF8_game_sub((Unk09D19760_19BC0 *)((char *)*(Unk09D19760_19BC0 * *)&this->unk44 + off), this);
+        ((Unk09D19760_19BC0 *)((char *)*(Unk09D19760_19BC0 * *)&this->unk44 + off))->unk20 = i;
+        func_09C60B50_game_sub(this, &v, i);
+        func_09C60728_game_sub(this, &m, i);
         vec_xform(&m, &v, &v);
         m.r[3].x += v.x;
         m.r[3].y += v.y;
         m.r[3].z += v.z;
         for (k = 0; k < 6; k++) {
-            mtx_copy(&m, (Mtx *)(arg0 + k * 0x80 + i * 0x40 + 0x70));
+            mtx_copy(&m, (Mtx *)((char *)this + k * 0x80 + i * 0x40 + 0x70));
         }
     }
-    ((C *)arg0)->v6();
+    ((C *)this)->v6();
     {
         PMF pm = &C::v6;
         if (pm) {
-            *(PMF *)(arg0 + 0x4C) = pm;
+            *(PMF *)&this->unk4C = pm;
         }
     }
 }

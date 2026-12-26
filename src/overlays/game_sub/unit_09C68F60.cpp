@@ -2,29 +2,32 @@
  *
  * Bounds (hypothesis): one function, func_09C68F60_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 #include "unk_game.h"
+#pragma exceptions off
 
-typedef unsigned char u8;
-typedef unsigned short u16;
 typedef signed int s32;
 
 /* func_09C68F60_game_sub: when the halfword +0x64 of the object equals the
  * halfword +0x6AF0E of D_089CC438, calls func_0884CBD8 with mode 5 if the
  * byte +0x230 of the record at +0xC is 0xFF, else mode 7. */
 
+extern "C" {
+
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
-void func_09C68F60_game_sub(Unk09D19760_19030_0 *arg0) {
-    if (*(u16 *)((char *)arg0 + 0x64) == D_089CC438->unk6AF0E) {
-        if (arg0->unkC->unk230 == 0xFF) {
-            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(arg0->unk44), &arg0->unk44->unk10, 0);
+void Unk089BDCD8::func_09C68F60_game_sub() {
+    if (this->unk64 == D_089CC438->unk6AF0E) {
+        if (this->unkC->unk230 == 0xFF) {
+            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(this->unk44), &this->unk44->unk10, 0);
         } else {
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(arg0->unk44), &arg0->unk44->unk10, 0);
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(this->unk44), &this->unk44->unk10, 0);
         }
     }
+}
+
 }

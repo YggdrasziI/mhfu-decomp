@@ -4,7 +4,8 @@
  * Field names are hypotheses read from the code.
  */
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_objects.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef short s16;
@@ -31,50 +32,50 @@ extern u16 func_088900C4(Unk08A631A0 *p, s32 n);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
-void func_09C97440_game_sub(Unk09D19760_19030_0 *o) {
+void Unk089BDF30::func_09C97440_game_sub() {
     s16 i;
     s32 off;
     Unk09D19760_19BC0 **slot;
 
-    o->unk29 = 0;
-    o->unk2A = 0;
-    switch (o->unk24) {
+    this->unk29 = 0;
+    this->unk2A = 0;
+    switch (this->unk24) {
     case 0:
-        *(s16 *)((char *)o + 0x70) = 2;
-        *(s16 *)((char *)o + 0x72) = 0x13;
+        this->unk70 = 2;
+        this->unk72 = 0x13;
         break;
     case 1:
-        *(s16 *)((char *)o + 0x76) = o->unk38;
-        *(s16 *)((char *)o + 0x70) = o->unkC->unk298;
-        *(s16 *)((char *)o + 0x72) = o->unkC->unk299;
+        this->unk76 = this->unk38;
+        this->unk70 = this->unkC->unk298;
+        this->unk72 = this->unkC->unk299;
         break;
     case 2:
-        *(s16 *)((char *)o + 0x76) = o->unk38;
-        *(s16 *)((char *)o + 0x70) = o->unkC->unk298;
-        *(s16 *)((char *)o + 0x72) = o->unkC->unk299;
+        this->unk76 = this->unk38;
+        this->unk70 = this->unkC->unk298;
+        this->unk72 = this->unkC->unk299;
         break;
     case 3:
-        *(s16 *)((char *)o + 0x70) = o->unkC->unk298;
-        *(s16 *)((char *)o + 0x72) = o->unkC->unk299;
+        this->unk70 = this->unkC->unk298;
+        this->unk72 = this->unkC->unk299;
         break;
     }
-    *(s16 *)((char *)o + 0x74) = o->unk3A;
-    vec_copy(&o->unk10, (Vec *)((char *)o + 0x60));
-    *(f32 *)((char *)o + 0x68) = *(f32 *)((char *)o + 0x68) * o->unk3C;
-    o->unk38 = 0;
-    o->unk3A = func_088900C4(D_08A631A0, 1);
+    this->unk74 = this->unk3A;
+    vec_copy(&this->unk10, &this->unk60);
+    this->unk60.z = this->unk60.z * this->unk3C;
+    this->unk38 = 0;
+    this->unk3A = func_088900C4(D_08A631A0, 1);
     for (i = 0, off = 0; i < 5; i++, off += 4) {
         Unk09D19760_19BC0 *c;
-        slot = (Unk09D19760_19BC0 **)((char *)o + off + 0x78);
+        slot = (Unk09D19760_19BC0 **)((char *)this + off + 0x78);
         if ((*slot = c = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x18, 1)) != 0) {
             c->unk20 = i;
-            func_09C56DF8_game_sub(*slot, o);
+            func_09C56DF8_game_sub(*slot, this);
         }
     }
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
     }
 }

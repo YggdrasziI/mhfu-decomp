@@ -3,8 +3,9 @@
  */
 #include "unk_files.h"
 #include "unk_camera.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -51,12 +52,7 @@ typedef struct Sub {
     Part parts[1];  /* 0x20 */
 } Sub;
 
-typedef struct Obj2 {
-    char pad0[0x10];
-    s32 idx;        /* 0x10 */
-    char pad14[0xC];
-    f32 pos[3];     /* 0x20 */
-} Obj2;
+extern "C" {
 
 extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -213,7 +209,7 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
     *D_089CC000 = (v); \
     D_089CC000++
 
-void func_09D1C3E8_em54(Unk09C18FD0_502C *o, Obj2 *a1) {
+void Unk089BEB90::func_09D1C3E8_em54(Unk09C18FD0_50A0 *a1) {
     f32 u;
     f32 v;
     Col col;
@@ -227,14 +223,14 @@ void func_09D1C3E8_em54(Unk09C18FD0_502C *o, Obj2 *a1) {
     s16 mode;
     s8 r;
     Part *p;
-    Sub *sub = (Sub *)((char *)o + 0xE0);
+    Sub *sub = (Sub *)((char *)this + 0xE0);
 
     k = 1;
     g = D_089CC438;
-    if (o->unk18 != g->unk6AF0E) {
+    if (this->unk18 != g->unk6AF0E) {
         return;
     }
-    r = func_088DE060(D_09A4F0D0, *(u8 *)&o->unkC4);
+    r = func_088DE060(D_09A4F0D0, *(u8 *)&this->unkC4);
     if (r == -1) {
         return;
     }
@@ -242,24 +238,24 @@ void func_09D1C3E8_em54(Unk09C18FD0_502C *o, Obj2 *a1) {
     tex = (char *)get_b(D_09D19760, (u8)r);
     GE_PUT(0xE7000001);
     white = -1;
-    if (a1->idx == white) {
+    if (a1->unk10 == white) {
         mode = 0;
         mtx_scale(&m, sub->scale[0], sub->scale[1], sub->scale[2]);
         rot_z(&m, ANG((u32)sub->h16));
-        switch (o->unkD) {
+        switch (this->unkD) {
         case 1:
         case 2:
-            rot_x(&m, ANG(o->unk90[0]));
+            rot_x(&m, ANG(this->unk90[0]));
             break;
         }
-        rot_y(&m, ANG(o->unk90[1]));
-        v = 0.0625f * (f32)(o->unkC2 % 16);
+        rot_y(&m, ANG(this->unk90[1]));
+        v = 0.0625f * (f32)(this->unkC2 % 16);
         GE_PUT((*(s32 *)&v >> 8) | 0x4B000000);
         k = 2;
         col.w = white;
     } else {
         func_09C34320(D_09D19760, &col);
-        p = &sub->parts[a1->idx];
+        p = &sub->parts[a1->unk10];
         switch (p->kind) {
         case 1:
             if ((p->b45 & 2) == 2) {
@@ -288,7 +284,7 @@ void func_09D1C3E8_em54(Unk09C18FD0_502C *o, Obj2 *a1) {
         switch (p->kind) {
         case 0:
         case 2:
-            rot_y(&m, ANG(o->unk90[1]));
+            rot_y(&m, ANG(this->unk90[1]));
             switch (quest_id()) {
             case 3:
             case 0xB:
@@ -317,7 +313,7 @@ void func_09D1C3E8_em54(Unk09C18FD0_502C *o, Obj2 *a1) {
         }
         col.c.b3 &= p->alpha;
     }
-    v3_set(&m.m[12], a1->pos[0], a1->pos[1], a1->pos[2]);
+    v3_set(&m.m[12], a1->unk20.x, a1->unk20.y, a1->unk20.z);
     func_08861D7C((UnkObj_A_50 *)mdl, (UnkObj_A_70 *)tex, &m, mode, k, col);
     *D_089CC000 = 0xE7000000;
     dl = D_089CC000;
@@ -327,4 +323,6 @@ void func_09D1C3E8_em54(Unk09C18FD0_502C *o, Obj2 *a1) {
     D_089CC000 = dl + 1;
     dl[1] = 0x4B000000;
     D_089CC000++;
+}
+
 }

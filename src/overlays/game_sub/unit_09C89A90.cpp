@@ -1,10 +1,11 @@
 /* unit_09C89A90: 0x09C89A90-0x09C89CE8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C89A90_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#pragma exceptions off
 
 /* func_09C89A90_game_sub (game_sub.ovl, ULES01213)
  *
@@ -21,19 +22,13 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Obj2 {
-    char pad0[0x10];
-    f32 x;
-    f32 y;
-    f32 z;
-} Obj2;
+extern "C" {
 
 extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -81,7 +76,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     }
 }
 
-void func_09C89A90_game_sub(Unk09D19760_19030_0 *o, Obj2 *a1) {
+void Unk089BDE68::func_09C89A90_game_sub(Unk09D19760_19BC0 *a1) {
     Mtx m;
     Vec scale;
     f32 ax;
@@ -90,13 +85,13 @@ void func_09C89A90_game_sub(Unk09D19760_19030_0 *o, Obj2 *a1) {
     s16 mode;
     s16 t;
 
-    if ((u8)func_08865BAC((UnkObj_A *)o->unkC) != 0) {
-        switch (o->unk24) {
+    if ((u8)func_08865BAC((UnkObj_A *)this->unkC) != 0) {
+        switch (this->unk24) {
         case 0:
-            if (o->unk38 > 0xF) {
+            if (this->unk38 > 0xF) {
                 t = 0xF;
             } else {
-                t = o->unk38;
+                t = this->unk38;
             }
             func_08852114(D_089CC438, t, D_09CEF110_game_sub, &scale);
             scale.x *= 1.5f;
@@ -104,10 +99,10 @@ void func_09C89A90_game_sub(Unk09D19760_19030_0 *o, Obj2 *a1) {
             scale.z *= 1.5f;
             break;
         case 2:
-            func_08852114(D_089CC438, o->unk38, D_09CEF268_game_sub, &scale);
+            func_08852114(D_089CC438, this->unk38, D_09CEF268_game_sub, &scale);
             break;
         default:
-            func_08852114(D_089CC438, o->unk38, D_09CEF210_game_sub, &scale);
+            func_08852114(D_089CC438, this->unk38, D_09CEF210_game_sub, &scale);
             break;
         }
         az = scale.z;
@@ -117,21 +112,23 @@ void func_09C89A90_game_sub(Unk09D19760_19030_0 *o, Obj2 *a1) {
         m.m[0] = ax;
         m.m[5] = ay;
         m.m[10] = az;
-        az = a1->z;
-        ay = a1->y;
-        ax = a1->x;
+        az = a1->unk10.z;
+        ay = a1->unk10.y;
+        ax = a1->unk10.x;
         m.m[12] = ax;
         m.m[13] = ay;
         m.m[14] = az;
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-        func_08862354(&m, (char *)o->unk2C->unk10);
+        func_08862354(&m, (char *)this->unk2C->unk10);
         *D_089CC000 = 0xDBFF0006;
         D_089CC000 += 1;
-        mode = D_09CEF2C0_game_sub[o->unk29];
-        func_08862BB8(o->unk2C, (u16)mode, 0xFF);
-        func_088629DC(o->unk2C, (u16)mode, 0xFF, 0xFF, 0xFF);
-        func_0886171C(o->unk2C, 0, o->unk30, (u8)mode);
+        mode = D_09CEF2C0_game_sub[this->unk29];
+        func_08862BB8(this->unk2C, (u16)mode, 0xFF);
+        func_088629DC(this->unk2C, (u16)mode, 0xFF, 0xFF, 0xFF);
+        func_0886171C(this->unk2C, 0, this->unk30, (u8)mode);
         *D_089CC000 = 0xDBFF8007;
         D_089CC000 += 1;
     }
+}
+
 }

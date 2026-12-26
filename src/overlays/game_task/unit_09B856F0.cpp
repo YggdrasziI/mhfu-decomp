@@ -3,7 +3,7 @@
  * Owns the jump table 0x09C10388 (7 words, then one zero word).
  */
 #include "unk_stage.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -15,11 +15,6 @@ typedef unsigned char u8;
 typedef float f32;
 
 typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
-
-typedef struct Part {
-    char pad0[0x20];
-    Vec pos;        /* 0x20 */
-} Part;
 
 extern "C" {
 
@@ -87,7 +82,7 @@ static inline void mtx_scale(Mtx *m, f32 x, f32 y, f32 z) {
     m->m[10] = z;
 }
 
-void func_09B856F0_game_task(Unk09C18FD0_502C *o, Part *p) {
+void Unk089BD548::func_09B856F0_game_task(Unk09C18FD0_50A0 *p) {
     Mtx m;
     Vec s;
     Unk09A4F060_0 *q;
@@ -98,37 +93,37 @@ void func_09B856F0_game_task(Unk09C18FD0_502C *o, Part *p) {
     f32 k;
     f32 t;
 
-    if (!is_local(o)) {
+    if (!is_local(this)) {
         return;
     }
     q = D_09A4F060->unk0;
     v = 0.0f;
     mdl = q->unk1D0;
     tex = (char *)&q->unk70;
-    switch (o->unk8A) {
+    switch (this->unk8A) {
     case 0:
         break;
     case 1:
     case 2:
         s.x = 1.0f;
         s.z = 1.0f;
-        if (o->unkC4 < 0xF) {
-            v = 1.0f - 0.3f * ((f32)o->unkC4 / 15.0f);
-        } else if (o->unkC4 < 0x1E) {
-            v = 0.7f - 0.2f * ((f32)(o->unkC4 - 0xF) / 15.0f);
+        if (this->unkC4 < 0xF) {
+            v = 1.0f - 0.3f * ((f32)this->unkC4 / 15.0f);
+        } else if (this->unkC4 < 0x1E) {
+            v = 0.7f - 0.2f * ((f32)(this->unkC4 - 0xF) / 15.0f);
         } else {
             v = 0.5f;
         }
-        if (o->unkC4 > 0x3D) {
+        if (this->unkC4 > 0x3D) {
             s.y = 0.16f;
-        } else if (o->unkC4 > 0xF) {
-            s.y = 1.0f - 0.84f * sin_vfpu(1.5707964f * (f32)(o->unkC4 - 0xF) / 46.0f);
+        } else if (this->unkC4 > 0xF) {
+            s.y = 1.0f - 0.84f * sin_vfpu(1.5707964f * (f32)(this->unkC4 - 0xF) / 46.0f);
         } else {
             s.y = 1.0f;
         }
         break;
     case 3:
-        k = 1.0f - (f32)o->unkC4 / 5.0f;
+        k = 1.0f - (f32)this->unkC4 / 5.0f;
         s.x = k;
         s.z = k;
         s.y = 0.16f * k;
@@ -143,24 +138,24 @@ void func_09B856F0_game_task(Unk09C18FD0_502C *o, Part *p) {
     case 6:
         s.y = 0.0f;
         s.z = 0.0f;
-        s.x = 1.0f - (f32)(5 - o->unkC4) / 5.0f;
+        s.x = 1.0f - (f32)(5 - this->unkC4) / 5.0f;
         break;
     }
     n = D_09A4F060->unk0->vfunc_28()->unk14[0];
-    if (o->unk8A < 3) {
+    if (this->unk8A < 3) {
         char *mdl2 = (char *)&D_09D19760->unk19040[0];
         UnkObj_A_70 *tex2 = &D_09D19760->unk19460[0];
 
         ge_cmd(0xDBFF8007);
         mtx_identity(&m);
-        mtx_set_trans(&m, p->pos.x, p->pos.y, p->pos.z);
+        mtx_set_trans(&m, p->unk20.x, p->unk20.y, p->unk20.z);
         func_08862354(&m, mdl2 + 0x10);
         func_0886171C((UnkObj_A_50 *)mdl2, 0, tex2, 0x74);
     }
-    if (o->unk8A != 4 && o->unk8A != 5 && o->unk8A != 6) {
+    if (this->unk8A != 4 && this->unk8A != 5 && this->unk8A != 6) {
         ge_cmd(0xDBFF4007);
         mtx_scale(&m, s.x, s.y, s.z);
-        mtx_trans(&m, o->unk40.x, 2.0f + o->unk40.y, o->unk40.z);
+        mtx_trans(&m, this->unk40.x, 2.0f + this->unk40.y, this->unk40.z);
         t = v;
         ge_cmd((*(s32 *)&t >> 8) | 0x4B000000);
         func_08862354(&m, mdl + 0x10);
@@ -169,19 +164,19 @@ void func_09B856F0_game_task(Unk09C18FD0_502C *o, Part *p) {
         func_08862BB8((UnkObj_A_50 *)mdl, n + 1, 0xFF);
         ge_cmd(0xDBFF8007);
         mtx_scale(&m, s.x, s.y, s.z);
-        mtx_trans(&m, o->unk40.x, 2.0f + o->unk40.y, o->unk40.z);
+        mtx_trans(&m, this->unk40.x, 2.0f + this->unk40.y, this->unk40.z);
         func_08862354(&m, mdl + 0x10);
         func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)(n + 1));
         ge_cmd(0x4B000000);
     }
     ge_cmd(0xDBFF8007);
-    if ((u32)(o->unk8A - 3) < 4) {
+    if ((u32)(this->unk8A - 3) < 4) {
         mtx_identity(&m);
         k = 1.0f - s.x;
         m.m[0] = k;
         m.m[5] = k;
         m.m[10] = k;
-        mtx_trans(&m, o->unk40.x, o->unk40.y, o->unk40.z);
+        mtx_trans(&m, this->unk40.x, this->unk40.y, this->unk40.z);
         func_08862354(&m, mdl + 0x10);
         func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)(n + 2));
     }

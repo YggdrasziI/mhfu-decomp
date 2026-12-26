@@ -1,7 +1,8 @@
 /* unit_09C92268: 0x09C92268-0x09C922D8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C92268_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
+#pragma exceptions off
 
 /* func_09C92268_game_sub: for each of three 0x50-byte records from
  * obj + 0x60, releases a non-null handle with
@@ -13,19 +14,23 @@
 typedef int s32;
 typedef short s16;
 
+extern "C" {
+
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
 extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
-void func_09C92268_game_sub(Unk09D19760_19030_0 *obj) {
+void Unk089BDEB8::func_09C92268_game_sub() {
     char *p;
     s16 i;
 
-    p = (char *)obj + 0x60;
+    p = (char *)this + 0x60;
     for (i = 0; i < 3; i++, p += 0x50) {
         if (*(s32 *)p != 0) {
             func_09C33870_game_sub(D_09D19760_game_sub, *(char **)p, 1);
         }
     }
-    func_09C56F68_game_sub(obj);
+    func_09C56F68_game_sub(this);
+}
+
 }

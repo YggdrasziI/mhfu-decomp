@@ -1,7 +1,7 @@
 /* unit_09B84510: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B84510_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -44,18 +44,18 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-void func_09B84510_game_task(char *o) {
+void Unk089BD4B0::func_09B84510_game_task() {
     F3 sp14;
 
-    switch (*(u8 *)(o + 0xD)) {
+    switch (this->unkD) {
     case 2:
     case 3:
     case 7:
     default:
-        if (*(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
-            func_09C752D0((Vec *)(o + 0x40), 0x10, 2.0f);
-            func_09B642D0_game_task(D_09C18FD0_game_task, *(char **)(o + 0x10), (Vec *)(o + 0x40), 0x29,
-                                    *(u16 *)(o + 0x18), *(u8 *)(o + 0x8A));
+        if (this->unk18 == cur_id(D_089CC438)) {
+            func_09C752D0(&this->unk40, 0x10, 2.0f);
+            func_09B642D0_game_task(D_09C18FD0_game_task, *(char * *)&this->unk10, &this->unk40, 0x29,
+                                    this->unk18, this->unk8A);
         }
     case 0:
     case 1:
@@ -64,17 +64,17 @@ void func_09B84510_game_task(char *o) {
         sp14.b = D_09C030D8_game_task.b;
         sp14.c = D_09C030E0_game_task;
         if (__ptmf_test((f32 *)&sp14) != 0) {
-            *(PMF *)(o + 0x78) = *(PMF *)&sp14;
+            *(PMF *)&this->unk78 = *(PMF *)&sp14;
         }
         break;
     case 4:
     case 5:
-        ((C *)o)->v24();
+        ((C *)this)->v24();
         return;
     }
-    if (*(char **)(o + 0x84) != 0) {
-        vec_copy((Vec *)(o + 0x40), (Vec *)(*(char **)(o + 0x84) + 0x20));
-        *(s32 *)(*(char **)(o + 0x84) + 4) &= ~4;
+    if (this->unk84 != 0) {
+        vec_copy(&this->unk40, &this->unk84->unk20);
+        *(s32 *)(*(char * *)&this->unk84 + 4) &= ~4;
     }
 }
 

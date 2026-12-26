@@ -1,11 +1,12 @@
 /* unit_09C9A0E0: 0x09C9A0E0-0x09C9A2A8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C9A0E0_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#pragma exceptions off
 
 /* func_09C9A0E0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -22,20 +23,15 @@
 
 typedef unsigned char u8;
 typedef signed char s8;
-typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Pos {
-    char pad0[0x10];
-    f32 x, y, z;
-} Pos;
+extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70;
@@ -81,12 +77,12 @@ static inline void rot_y(Mtx *m, float ang) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09C9A0E0_game_sub(Unk09D19760_19030_0 *arg0, Pos *arg1) {
+void Unk089BDF80::func_09C9A0E0_game_sub(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     char *c;
     f32 x, y, z;
 
-    c = ((char *)arg0->unkC);
+    c = ((char *)this->unkC);
     if (*(s32 *)(c + 0x2F4) == 0) {
         return;
     }
@@ -106,15 +102,17 @@ void func_09C9A0E0_game_sub(Unk09D19760_19030_0 *arg0, Pos *arg1) {
     m.m[0] = 7.0f;
     m.m[5] = 7.0f;
     m.m[10] = 7.0f;
-    rot_y(&m, ANG(arg0->unk38 << 8));
-    z = arg1->z;
-    y = arg1->y;
-    x = arg1->x;
+    rot_y(&m, ANG(this->unk38 << 8));
+    z = arg1->unk10.z;
+    y = arg1->unk10.y;
+    x = arg1->unk10.x;
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, (char *)arg0->unk2C->unk10);
-    func_08862800(arg0->unk2C, 0x86, 0xFF, 0, 0);
-    func_0886171C(arg0->unk2C, 0, arg0->unk30, 0x86);
-    func_08862800(arg0->unk2C, 0x86, 0xFD, 0xFD, 0xFE);
+    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862800(this->unk2C, 0x86, 0xFF, 0, 0);
+    func_0886171C(this->unk2C, 0, this->unk30, 0x86);
+    func_08862800(this->unk2C, 0x86, 0xFD, 0xFD, 0xFE);
+}
+
 }

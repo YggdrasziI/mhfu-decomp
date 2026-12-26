@@ -2,16 +2,14 @@
  * Bounds (hypothesis): one function, func_09B82700_game_task.
  * Owns the jump table 0x09C10308 (8 words).
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef signed int s32;
-typedef unsigned int u32;
-typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef signed char s8;
 typedef float f32;
 
 typedef struct Mtx {
@@ -31,10 +29,7 @@ typedef struct Mdl {
     char m10[1];    /* 0x10 */
 } Mdl;
 
-typedef struct Node {
-    char pad0[0x20];
-    f32 pos[3];     /* 0x20 */
-} Node;
+extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
@@ -170,7 +165,7 @@ static inline u8 same_id(u16 id, Unk089CC438 *g) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
+void Unk089BD4B0::func_09B82700_game_task(Unk09C18FD0_50A0 *node) {
     Mtx m;
     Mdl *mdl;
     UnkObj_A_70 *pal;
@@ -180,17 +175,17 @@ void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
     s32 i;
     E16 *e;
 
-    if (same_id(o->unk18, D_089CC438) && *(u8 *)((char *)o + 0x140) != 0) {
+    if (same_id(this->unk18, D_089CC438) && this->unk140 != 0) {
         mdl = (Mdl *)((char *)&D_09D19760->unk19040[0]);
         pal = &D_09D19760->unk19460[0];
-        switch (o->unkD) {
+        switch (this->unkD) {
         case 0:
         case 2:
         case 3:
         case 5:
         default:
             mtx_scale(&m, 3.0f, 3.0f, 3.0f);
-            rot_y(&m, ANG(o->unk90[1]));
+            rot_y(&m, ANG(this->unk90[1]));
             mode = 0x37;
             n = func_08862748((UnkObj_A_50_0 *)mdl->a, mode);
             t = func_08862768((UnkObj_A_50_0 *)mdl->a, mode, 0);
@@ -203,7 +198,7 @@ void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
             break;
         case 1:
             mtx_scale(&m, 4.5f, 4.5f, 4.5f);
-            rot_y(&m, ANG(o->unk90[1]));
+            rot_y(&m, ANG(this->unk90[1]));
             mode = 0x37;
             n = func_08862748((UnkObj_A_50_0 *)mdl->a, mode);
             t = func_08862768((UnkObj_A_50_0 *)mdl->a, mode, 0);
@@ -216,12 +211,12 @@ void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
             break;
         case 4:
             mtx_scale(&m, 1.0f, 1.0f, 1.0f);
-            rot_y(&m, ANG(o->unk90[1]));
+            rot_y(&m, ANG(this->unk90[1]));
             mode = 0x74;
             break;
         case 6:
             mtx_scale(&m, 2.1f, 2.1f, 2.1f);
-            rot_y(&m, ANG(o->unk90[1]));
+            rot_y(&m, ANG(this->unk90[1]));
             mode = 0x37;
             n = func_08862748((UnkObj_A_50_0 *)mdl->a, mode);
             t = func_08862768((UnkObj_A_50_0 *)mdl->a, mode, 0);
@@ -240,9 +235,9 @@ void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
             break;
         case 7:
             mtx_scale(&m, 3.0f, 3.0f, 3.0f);
-            turn_y(&m, ANG(o->unk90[2]));
-            rot_x(&m, ANG(o->unk90[0]));
-            rot_y(&m, ANG(o->unk90[1]));
+            turn_y(&m, ANG(this->unk90[2]));
+            rot_x(&m, ANG(this->unk90[0]));
+            rot_y(&m, ANG(this->unk90[1]));
             mode = 0x37;
             n = func_08862748((UnkObj_A_50_0 *)mdl->a, mode);
             t = func_08862768((UnkObj_A_50_0 *)mdl->a, mode, 0);
@@ -260,8 +255,10 @@ void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
             }
             break;
         }
-        v3_set(&m.m[12], node->pos[0], node->pos[1], node->pos[2]);
+        v3_set(&m.m[12], node->unk20.x, node->unk20.y, node->unk20.z);
         func_08862354(&m, mdl->m10);
         func_0886171C((UnkObj_A_50 *)mdl, 0, pal, (u8)mode);
     }
+}
+
 }
