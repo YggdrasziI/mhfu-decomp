@@ -6,6 +6,7 @@
  *
  * C++: bool test.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -18,17 +19,17 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-u8 func_088DAEB0(char *arg0) {
-    u8 n = *(s16 *)(arg0 + 0x672) / 30;
+u8 Unk088CE05C::func_088DAEB0() {
+    u8 n = this->unk672 / 30;
 
     if (n > 3) {
         n = 3;
     }
-    if ((bool) (*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 1) {
-        *(u8 *)(arg0 + 0x60E) = n;
+    if ((bool) (this->unk1E6 == D_089CC438->unk28) == 1) {
+        *(u8 *)((char *)this + 0x60E) = n;
         return n;
     }
-    return *(u8 *)(arg0 + 0x60E);
+    return *(u8 *)((char *)this + 0x60E);
 }
 
 }

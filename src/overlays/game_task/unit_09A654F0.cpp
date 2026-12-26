@@ -34,7 +34,6 @@ extern char D_09CE42B0[];
 extern char D_0899D1A0[];
 extern Unk09D1A060 *D_09D1A060;
 
-extern void func_088CE5D4(Unk09A652A0 *);
 extern void func_088DA940(Unk09A652A0 *, char *);
 extern void func_09A70160_game_task(Unk09A652A0 *);
 extern void func_09A6A638_game_task(Unk09A652A0 *, s16);
@@ -75,309 +74,309 @@ static inline void setB(u16 v) {
     func_08856884(D_089CC438, 0x18)->b = v;
 }
 
-void func_09A654F0_game_task(Unk09A652A0 *p) {
+void Unk09A652A0::func_09A654F0_game_task() {
     u16 k;
     f32 h;
 
-    func_088CE5D4(p);
-    switch (p->unk2A4) {
+    this->func_088CE5D4();
+    switch (this->unk2A4) {
     case 0:
     default:
-        func_088DA940(p, D_09CE10A0 + D_09A4F060->unk288 * 16);
-        func_09A70160_game_task(p);
-        p->unk2D0 = p->unk200;
-        p->unk2D4 = p->unk204;
-        p->unk2D8 = p->unk208;
-        p->unk2DC = p->unk20C;
-        p->unk41E = 100;
-        p->unk62E = 300;
-        p->unk38A = 0;
-        p->unk38B = 0;
-        p->unk3D4 = 0;
-        p->unk3D8 = 0;
-        p->unk3D6 = 0;
-        p->unk3DA = 0;
-        if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
-            func_09A6A638_game_task(p, D_089CC438->unk4A0.unk69254.unk244);
-            p->unk38A = D_089CC438->unk4A0.unk69254.unk246;
-            p->unk38B = D_089CC438->unk4A0.unk69254.unk247;
-            p->unk41E += D_089CC438->unk4A0.unk69254.unk248;
-            if ((p->unk41E = p->unk41E + func_08828658(D_089CBBEC, p)) > 0x96) {
-                p->unk41E = 0x96;
+        func_088DA940(this, D_09CE10A0 + D_09A4F060->unk288 * 16);
+        func_09A70160_game_task(this);
+        this->unk2D0 = this->unk200;
+        this->unk2D4 = this->unk204;
+        this->unk2D8 = this->unk208;
+        this->unk2DC = this->unk20C;
+        this->unk41E = 100;
+        this->unk62E = 300;
+        this->unk38A = 0;
+        this->unk38B = 0;
+        this->unk3D4 = 0;
+        this->unk3D8 = 0;
+        this->unk3D6 = 0;
+        this->unk3DA = 0;
+        if ((s32)(this->unk1E6 == D_089CC438->unk28) == 1) {
+            func_09A6A638_game_task(this, D_089CC438->unk4A0.unk69254.unk244);
+            this->unk38A = D_089CC438->unk4A0.unk69254.unk246;
+            this->unk38B = D_089CC438->unk4A0.unk69254.unk247;
+            this->unk41E += D_089CC438->unk4A0.unk69254.unk248;
+            if ((this->unk41E = this->unk41E + func_08828658(D_089CBBEC, this)) > 0x96) {
+                this->unk41E = 0x96;
             }
         }
-        p->unk2E4 = p->unk41E;
-        p->unk41C = p->unk41E;
-        p->unk1142 = p->unk41E;
-        p->unk632 = 0x2A30;
-        p->unk55A = p->unk62E;
-        func_088DAAA0(p);
-        p->unk5F2 = func_088DAB94(p, p->unk10F2 = p->unk60C);
-        p->unk622 = 0;
-        p->unk624 = 0;
-        p->unk626 = 0;
-        p->unk62A = 0;
-        p->unk10F6 = 0;
-        p->unk10F8 = 0;
-        p->unk11B4 = 0;
-        p->unk628 = 0;
-        p->unk442 = 0;
-        p->unk440 = 0;
-        func_09A703A8_game_task(p);
-        p->unk1146 = 0;
-        p->unk1144 = 0;
-        p->unk10FA = 0;
-        p->unk446 = 0;
-        p->unk458 = 0;
-        p->unk113C = 0;
-        p->unk110E = 0;
-        p->unk1112 = 0;
-        p->unk614 &= ~0x2000;
-        p->unk610 = 0;
-        p->unk1140 = 0;
-        p->unk380 = 1.0f;
-        p->unk384 = 1.0f;
-        p->unk114A = 0;
-        func_09A68028_game_task(p);
-        p->unk113E = 0;
-        p->unk46A = 0;
-        p->unk5EF = 0;
-        p->unk10F4 = 0;
-        p->unk410 &= ~8;
-        p->unk67C = 0;
-        p->unk67D = 0;
-        p->unk2E6 = 0;
-        p->unk111C &= ~0x10;
-        if (isA(p) || (s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
-            p->unk298 = 0;
-            p->unk299 = 0;
+        this->unk2E4 = this->unk41E;
+        this->unk41C = this->unk41E;
+        this->unk1142 = this->unk41E;
+        this->unk632 = 0x2A30;
+        this->unk55A = this->unk62E;
+        func_088DAAA0(this);
+        this->unk5F2 = func_088DAB94(this, this->unk10F2 = this->unk60C);
+        this->unk622 = 0;
+        this->unk624 = 0;
+        this->unk626 = 0;
+        this->unk62A = 0;
+        this->unk10F6 = 0;
+        this->unk10F8 = 0;
+        this->unk11B4 = 0;
+        this->unk628 = 0;
+        this->unk442 = 0;
+        this->unk440 = 0;
+        func_09A703A8_game_task(this);
+        this->unk1146 = 0;
+        this->unk1144 = 0;
+        this->unk10FA = 0;
+        this->unk446 = 0;
+        this->unk458 = 0;
+        this->unk113C = 0;
+        this->unk110E = 0;
+        this->unk1112 = 0;
+        this->unk614 &= ~0x2000;
+        this->unk610 = 0;
+        this->unk1140 = 0;
+        this->unk380 = 1.0f;
+        this->unk384 = 1.0f;
+        this->unk114A = 0;
+        func_09A68028_game_task(this);
+        this->unk113E = 0;
+        this->unk46A = 0;
+        this->unk5EF = 0;
+        this->unk10F4 = 0;
+        this->unk410 &= ~8;
+        this->unk67C = 0;
+        this->unk67D = 0;
+        this->unk2E6 = 0;
+        this->unk111C &= ~0x10;
+        if (isA(this) || (s32)(this->unk1E6 == D_089CC438->unk28) == 1) {
+            this->unk298 = 0;
+            this->unk299 = 0;
         } else {
-            p->vfunc_6C(4, 5, 2);
+            this->vfunc_6C(4, 5, 2);
         }
-        p->unk113F = 0;
-        p->unk694 = 0;
-        p->unk1138 = 0;
-        p->unk410 |= 1;
-        p->unk614 &= ~0x10000;
-        func_09A68118_game_task(p);
-        switch (p->unk1E8) {
+        this->unk113F = 0;
+        this->unk694 = 0;
+        this->unk1138 = 0;
+        this->unk410 |= 1;
+        this->unk614 &= ~0x10000;
+        func_09A68118_game_task(this);
+        switch (this->unk1E8) {
         case 9:
-            switch (p->unk5F5 % 3) {
+            switch (this->unk5F5 % 3) {
             case 0:
-                p->unk646 = 5;
+                this->unk646 = 5;
                 break;
             case 1:
-                p->unk646 = 2;
+                this->unk646 = 2;
                 break;
             case 2:
-                p->unk646 = 3;
+                this->unk646 = 3;
                 break;
             }
-            if ((u8)func_088D6A1C(p, 0xAA) == 1) {
-                p->unk646++;
+            if ((u8)func_088D6A1C(this, 0xAA) == 1) {
+                this->unk646++;
             }
-            p->unk67D = p->unk646;
+            this->unk67D = this->unk646;
             break;
         case 10:
             setA(0x80);
             setB(0xFF);
-            p->unk5F2 = 3;
+            this->unk5F2 = 3;
             break;
         }
-        p->unk686 = func_088D7AD8(p, 0, 2);
-        if (p->unk686 != 0xFF) {
-            p->unk646 = func_08856884(D_089CC438, p->unk686)->b;
+        this->unk686 = func_088D7AD8(this, 0, 2);
+        if (this->unk686 != 0xFF) {
+            this->unk646 = func_08856884(D_089CC438, this->unk686)->b;
         } else {
-            p->unk646 = 0;
+            this->unk646 = 0;
         }
-        func_088D8000(p);
-        if (p->unk1E8 == 10) {
-            if ((u8)func_088D6A1C(p, 0xD9) == 1) {
-                k = *(u16 *)((char *)(p->unk686 * 4) + (s32)(char *)D_089CC438 + 0x6AEA6);
+        func_088D8000(this);
+        if (this->unk1E8 == 10) {
+            if ((u8)func_088D6A1C(this, 0xD9) == 1) {
+                k = *(u16 *)((char *)(this->unk686 * 4) + (s32)(char *)D_089CC438 + 0x6AEA6);
                 if (k == 0x80 || k == 0) {
-                    func_088D81F0(p);
+                    func_088D81F0(this);
                 } else {
-                    func_088D81E4(p);
-                    p->unk55C = *(s16 *)(D_0899D1A0 + *(u16 *)((char *)(p->unk5F6 * 4) + (s32)(char *)D_089CC438 + 0x6AEA6) * 0x18);
+                    func_088D81E4(this);
+                    this->unk55C = *(s16 *)(D_0899D1A0 + *(u16 *)((char *)(this->unk5F6 * 4) + (s32)(char *)D_089CC438 + 0x6AEA6) * 0x18);
                 }
             } else {
-                func_088D81F0(p);
+                func_088D81F0(this);
             }
         } else {
-            func_088D81F0(p);
+            func_088D81F0(this);
         }
-        func_09BB0E08_game_task(p);
-        func_09A681B8_game_task(p);
-        func_09A68230_game_task((Unk09A652A0 *)p, 0, 0);
-        p->unk614 &= ~1;
-        p->unk620 = 0;
+        func_09BB0E08_game_task(this);
+        func_09A681B8_game_task(this);
+        func_09A68230_game_task((Unk09A652A0 *)this, 0, 0);
+        this->unk614 &= ~1;
+        this->unk620 = 0;
         break;
     case 1:
-        func_088DA940(p, (char *)&D_09A44C5C->unk20);
-        func_09A70160_game_task(p);
-        p->unk2A4 = 0;
-        p->unk2E6 = 0;
-        if (isA(p) || (s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
-            p->unk298 = 0;
-            p->unk299 = 0;
-            if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
-                if (p->unk2E4 <= 0) {
-                    p->unk2E4 = 1;
+        func_088DA940(this, (char *)&D_09A44C5C->unk20);
+        func_09A70160_game_task(this);
+        this->unk2A4 = 0;
+        this->unk2E6 = 0;
+        if (isA(this) || (s32)(this->unk1E6 == D_089CC438->unk28) == 1) {
+            this->unk298 = 0;
+            this->unk299 = 0;
+            if ((s32)(this->unk1E6 == D_089CC438->unk28) == 1) {
+                if (this->unk2E4 <= 0) {
+                    this->unk2E4 = 1;
                 }
                 if ((u8)func_08857C2C(D_089CC438) == 1 &&
-                    func_09C3E598(D_09D1A060, p, (char *)&p->unk200, (char *)&p->unk290, &h, (char *)(u8 *)&p->unk2A0, 0) == 1 &&
-                    p->unk204 - h >= 300.0f) {
-                    p->unk299 = 0x76;
+                    func_09C3E598(D_09D1A060, this, (char *)&this->unk200, (char *)&this->unk290, &h, (char *)(u8 *)&this->unk2A0, 0) == 1 &&
+                    this->unk204 - h >= 300.0f) {
+                    this->unk299 = 0x76;
                 }
             }
         } else {
-            p->vfunc_6C(4, 5, 2);
+            this->vfunc_6C(4, 5, 2);
         }
-        p->unk113F = 0;
-        if (p->unk1138 != 0) {
-            u16 t = p->unk113A;
-            func_09A68600_game_task(p);
-            p->unk1138 = 5;
-            p->unk113A = t;
-            p->vfunc_6C(5, 0, 0);
-        } else if (p->unk1146 > 0) {
-            p->vfunc_6C(2, 0x1E, 0xC);
+        this->unk113F = 0;
+        if (this->unk1138 != 0) {
+            u16 t = this->unk113A;
+            func_09A68600_game_task(this);
+            this->unk1138 = 5;
+            this->unk113A = t;
+            this->vfunc_6C(5, 0, 0);
+        } else if (this->unk1146 > 0) {
+            this->vfunc_6C(2, 0x1E, 0xC);
         } else {
-            func_09A68600_game_task(p);
-            func_09A68230_game_task((Unk09A652A0 *)p, 0, 0);
+            func_09A68600_game_task(this);
+            func_09A68230_game_task((Unk09A652A0 *)this, 0, 0);
         }
         if (!(D_08A62C68 & 0x100)) {
-            p->unk614 &= ~1;
+            this->unk614 &= ~1;
         }
-        p->unk278 = 0;
+        this->unk278 = 0;
         break;
     case 2:
     case 3:
-        if (p->unk2A4 == 2) {
-            func_088DA940(p, D_09CE42B0 + D_09A4F060->unk284 * 16);
-            func_088D8740(p, (char *)&p->unk200, p->unk1F4);
+        if (this->unk2A4 == 2) {
+            func_088DA940(this, D_09CE42B0 + D_09A4F060->unk284 * 16);
+            func_088D8740(this, (char *)&this->unk200, this->unk1F4);
         } else {
-            func_088DA940(p, (char *)&D_09A44C5C->unk20);
-            func_09A70160_game_task(p);
+            func_088DA940(this, (char *)&D_09A44C5C->unk20);
+            func_09A70160_game_task(this);
         }
-        p->unk2CC = p->unk204;
-        p->unk320 = p->unk1F4;
-        func_088DAAA0(p);
-        p->unk41E = 100;
-        p->unk62E = 300;
-        p->unk38A = 0;
-        p->unk38B = 0;
-        p->unk3D4 = 0;
-        p->unk3D8 = 0;
-        p->unk3D6 = 0;
-        p->unk3DA = 0;
-        if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
-            if ((u8)func_088D6A54(p, 0x2F) == 1) {
-                func_09A6A638_game_task(p, D_089CC438->unk4A0.unk69254.unk244);
-                p->unk38A = D_089CC438->unk4A0.unk69254.unk246;
-                p->unk38B = D_089CC438->unk4A0.unk69254.unk247;
-                p->unk41E += D_089CC438->unk4A0.unk69254.unk248;
+        this->unk2CC = this->unk204;
+        this->unk320 = this->unk1F4;
+        func_088DAAA0(this);
+        this->unk41E = 100;
+        this->unk62E = 300;
+        this->unk38A = 0;
+        this->unk38B = 0;
+        this->unk3D4 = 0;
+        this->unk3D8 = 0;
+        this->unk3D6 = 0;
+        this->unk3DA = 0;
+        if ((s32)(this->unk1E6 == D_089CC438->unk28) == 1) {
+            if ((u8)func_088D6A54(this, 0x2F) == 1) {
+                func_09A6A638_game_task(this, D_089CC438->unk4A0.unk69254.unk244);
+                this->unk38A = D_089CC438->unk4A0.unk69254.unk246;
+                this->unk38B = D_089CC438->unk4A0.unk69254.unk247;
+                this->unk41E += D_089CC438->unk4A0.unk69254.unk248;
             }
-            if ((p->unk41E = p->unk41E + func_08828658(D_089CBBEC, p)) > 0x96) {
-                p->unk41E = 0x96;
+            if ((this->unk41E = this->unk41E + func_08828658(D_089CBBEC, this)) > 0x96) {
+                this->unk41E = 0x96;
             }
         }
-        p->unk2E4 = p->unk41E;
-        p->unk41C = p->unk41E;
-        p->unk1142 = p->unk41E;
-        p->unk632 = 0x2A30;
-        p->unk55A = p->unk62E;
-        p->unk622 = 0;
-        p->unk624 = 0;
-        p->unk626 = 0;
-        p->unk628 = 0;
-        p->unk62A = 0;
-        p->unk10F6 = 0;
-        p->unk10F8 = 0;
-        p->unk442 = 0;
-        p->unk440 = 0;
-        func_09A703A8_game_task(p);
-        p->unk10FA = 0;
-        p->unk1146 = 0;
-        p->unk1144 = 0;
-        p->unk446 = 0;
-        p->unk458 = 0;
-        p->unk113C = 0;
-        p->unk110E = 0;
-        p->unk1112 = 0;
-        p->unk2E6 = 0x14;
-        p->unk46A = 0;
-        p->unk410 &= ~8;
-        func_09BB0E08_game_task(p);
-        func_09A681B8_game_task(p);
-        if (p->unk2A4 == 2) {
-            p->vfunc_6C(4, 0, 0xC);
+        this->unk2E4 = this->unk41E;
+        this->unk41C = this->unk41E;
+        this->unk1142 = this->unk41E;
+        this->unk632 = 0x2A30;
+        this->unk55A = this->unk62E;
+        this->unk622 = 0;
+        this->unk624 = 0;
+        this->unk626 = 0;
+        this->unk628 = 0;
+        this->unk62A = 0;
+        this->unk10F6 = 0;
+        this->unk10F8 = 0;
+        this->unk442 = 0;
+        this->unk440 = 0;
+        func_09A703A8_game_task(this);
+        this->unk10FA = 0;
+        this->unk1146 = 0;
+        this->unk1144 = 0;
+        this->unk446 = 0;
+        this->unk458 = 0;
+        this->unk113C = 0;
+        this->unk110E = 0;
+        this->unk1112 = 0;
+        this->unk2E6 = 0x14;
+        this->unk46A = 0;
+        this->unk410 &= ~8;
+        func_09BB0E08_game_task(this);
+        func_09A681B8_game_task(this);
+        if (this->unk2A4 == 2) {
+            this->vfunc_6C(4, 0, 0xC);
         } else {
-            p->unk298 = 0;
-            p->unk299 = 0;
-            p->vfunc_6C(0, 0, 0xC);
-            func_09A68600_game_task(p);
-            func_09A68230_game_task((Unk09A652A0 *)p, 0, 0);
+            this->unk298 = 0;
+            this->unk299 = 0;
+            this->vfunc_6C(0, 0, 0xC);
+            func_09A68600_game_task(this);
+            func_09A68230_game_task((Unk09A652A0 *)this, 0, 0);
         }
-        if ((u8)func_088D6A54(p, 0x2F) == 0 && (s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
+        if ((u8)func_088D6A54(this, 0x2F) == 0 && (s32)(this->unk1E6 == D_089CC438->unk28) == 1) {
             D_089CC438->unk4A0.unk69254.unk249 = 0;
             D_089CC438->unk4A0.unk69254.unk24A = 0;
             D_089CC438->unk4A0.unk69254.unk24B = 0;
             D_089CC438->unk4A0.unk69254.unk24C = 0;
             D_089CC438->unk4A0.unk69254.unk24D = 0;
         }
-        p->unk2A4 = 0;
-        p->unk614 &= ~1;
-        p->unk620 = 0;
+        this->unk2A4 = 0;
+        this->unk614 &= ~1;
+        this->unk620 = 0;
         break;
     }
-    p->unk68B = 0;
-    p->unk320 = p->unk1F4;
-    p->unk41A = 0;
-    p->unk68C = 0;
-    p->unk280 = 0;
-    p->unk285 = 0;
-    p->unk688 = 0;
-    p->unk29C = 0;
-    p->unk410 &= ~2;
-    p->unk3D0 = 0xFF;
-    p->unk230 = 0xFF;
-    p->unk68E = 0xFF;
-    p->unk614 |= 0x400;
-    p->unk55E = 0;
-    p->unk55D = 0;
-    p->unk565 = 0;
-    p->unk10FE = 0;
-    p->unk552 = 0;
-    p->unk62C = 0;
-    p->unk410 &= ~0x10;
-    p->unk468 = 0;
-    p->unk3F4 = 0;
-    p->unk35E = 0x1E;
-    p->unk80.unk10[0].unk4 = 2.0f;
-    p->unk80.unk10[1].unk4 = 2.0f;
-    p->unk614 &= ~0xA76;
-    p->unk674 = 0;
-    p->unk2C8 = 1;
-    p->unk630 = 0;
-    p->unk641 = 0;
-    p->unk640 = 0;
-    p->unk276 = 0;
-    p->unk696 = 0x5A;
-    p->unk69C = 1.0f;
-    p->unk114B = 0;
-    func_09AA9128_game_task(p);
-    p->vfunc_64();
-    func_08865BD0(p);
-    func_09A6FB80_game_task((Unk09A652A0 *)p);
-    p->unk1120 = 0;
-    p->unk1124 = 0;
-    p->unk1128 = 0;
-    p->unk112C = 0;
-    p->unk1130 = 0;
-    p->unk1134 = 0;
-    p->unk11B0 = 0;
-    func_09A8BB90_game_task(p);
+    this->unk68B = 0;
+    this->unk320 = this->unk1F4;
+    this->unk41A = 0;
+    this->unk68C = 0;
+    this->unk280 = 0;
+    this->unk285 = 0;
+    this->unk688 = 0;
+    this->unk29C = 0;
+    this->unk410 &= ~2;
+    this->unk3D0 = 0xFF;
+    this->unk230 = 0xFF;
+    this->unk68E = 0xFF;
+    this->unk614 |= 0x400;
+    this->unk55E = 0;
+    this->unk55D = 0;
+    this->unk565 = 0;
+    this->unk10FE = 0;
+    this->unk552 = 0;
+    this->unk62C = 0;
+    this->unk410 &= ~0x10;
+    this->unk468 = 0;
+    this->unk3F4 = 0;
+    this->unk35E = 0x1E;
+    this->unk80.unk10[0].unk4 = 2.0f;
+    this->unk80.unk10[1].unk4 = 2.0f;
+    this->unk614 &= ~0xA76;
+    this->unk674 = 0;
+    this->unk2C8 = 1;
+    this->unk630 = 0;
+    this->unk641 = 0;
+    this->unk640 = 0;
+    this->unk276 = 0;
+    this->unk696 = 0x5A;
+    this->unk69C = 1.0f;
+    this->unk114B = 0;
+    func_09AA9128_game_task(this);
+    this->vfunc_64();
+    func_08865BD0(this);
+    func_09A6FB80_game_task((Unk09A652A0 *)this);
+    this->unk1120 = 0;
+    this->unk1124 = 0;
+    this->unk1128 = 0;
+    this->unk112C = 0;
+    this->unk1130 = 0;
+    this->unk1134 = 0;
+    this->unk11B0 = 0;
+    func_09A8BB90_game_task(this);
 }
 
 }

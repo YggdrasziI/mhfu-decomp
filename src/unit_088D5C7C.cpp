@@ -15,6 +15,8 @@
 #include "unk_game.h"
 #pragma optimize_for_size off
 
+#include "unk_objects.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -64,8 +66,8 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-extern void func_08863D58(Anim *, s32, s32, float);
-extern void func_08863DF4(Anim *, s32, u32, s32, float);
+extern void func_08863D58(UnkObj_A_80 *, s32, s32, float);
+extern void func_08863DF4(UnkObj_A_80 *, s32, u32, s32, float);
 extern void func_08863E70(Anim *, s32, s32, s32, s32);
 extern void func_08865648(Obj *);
 
@@ -147,30 +149,30 @@ void func_088D5EF0(Obj *arg0, s32 arg1) {
     }
 }
 
-void func_088D5F30(Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void Unk088CE05C::func_088D5F30(s32 arg1, s32 arg2, s32 arg3) {
     u32 i;
 
     if (arg3 == -1) {
-        for (i = 0; i < arg0->unk1A2; i++) {
-            arg2 = arg0->vfunc_20(arg1 + (s32) (i * 100));
-            func_08863D58(&arg0->unk80, arg2, i, 0.0f);
+        for (i = 0; i < this->unk80.unk122; i++) {
+            arg2 = this->vfunc_20(arg1 + (s32) (i * 100));
+            func_08863D58(&this->unk80, arg2, i, 0.0f);
         }
     } else {
-        func_08863D58(&arg0->unk80, arg2, arg3, 0.0f);
+        func_08863D58(&this->unk80, arg2, arg3, 0.0f);
     }
-    arg0->unk324[0] = arg1;
+    this->unk324 = arg1;
 }
 
-void func_088D5FE4(Obj *arg0, s32 arg1, s32 arg2, s32 arg3, float arg4) {
+void Unk088CE05C::func_088D5FE4(s32 arg1, s32 arg2, s32 arg3, float arg4) {
     u32 i;
 
     if (arg3 == -1) {
-        for (i = 0; i < arg0->unk1A2; i++) {
-            arg2 = arg0->vfunc_20(arg1 + (s32) (i * 100));
-            func_08863DF4(&arg0->unk80, arg2, (u32) arg4, i, 0.0f);
+        for (i = 0; i < this->unk80.unk122; i++) {
+            arg2 = this->vfunc_20(arg1 + (s32) (i * 100));
+            func_08863DF4(&this->unk80, arg2, (u32) arg4, i, 0.0f);
         }
     } else {
-        func_08863DF4(&arg0->unk80, arg2, (u32) arg4, arg3, 0.0f);
+        func_08863DF4(&this->unk80, arg2, (u32) arg4, arg3, 0.0f);
     }
 }
 

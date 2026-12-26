@@ -46,58 +46,58 @@ u8 func_08865CB8(UnkObj_A *, s32, s32);
 void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 void func_09A67910_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09A67530_game_task(Unk09A652A0 *p, u16 a1, u8 a2, s32 a3) {
+void Unk09A652A0::func_09A67530_game_task(u16 a1, u8 a2, s32 a3) {
     u16 flags;
     s32 keep;
     s32 lo;
 
-    if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1 && p->unk2A4 != 0 && a1 != 4) {
+    if ((s32)(this->unk1E6 == D_089CC438->unk28) == 1 && this->unk2A4 != 0 && a1 != 4) {
         return;
     }
     flags = (u16)a3;
-    p->unk460 = p->unk298;
-    p->unk461 = p->unk299;
-    p->unk298 = a1;
-    p->unk299 = a2;
-    p->unk1D5 = 0;
-    p->unk1D6 = 0;
-    p->unk1D7 = 0;
+    this->unk460 = this->unk298;
+    this->unk461 = this->unk299;
+    this->unk298 = a1;
+    this->unk299 = a2;
+    this->unk1D5 = 0;
+    this->unk1D6 = 0;
+    this->unk1D7 = 0;
     if (flags & 0x20) {
-        lo = *(u8 *)&p->unk322;
-        p->unk322 = func_088900C4(D_08A631A0, 1) & 0xFF00;
-        p->unk322 = p->unk322 | lo;
+        lo = *(u8 *)&this->unk322;
+        this->unk322 = func_088900C4(D_08A631A0, 1) & 0xFF00;
+        this->unk322 = this->unk322 | lo;
     } else {
-        p->unk322 = func_088900C4(D_08A631A0, 1);
+        this->unk322 = func_088900C4(D_08A631A0, 1);
     }
-    p->unk410 &= ~4;
-    p->unk69C = 1.0f;
+    this->unk410 &= ~4;
+    this->unk69C = 1.0f;
     keep = flags & 1;
     if (!keep) {
-        func_09A8B2F0_game_task(p);
-        *(u8 *)((char *)p + 0x67E) = 0;
+        func_09A8B2F0_game_task(this);
+        *(u8 *)((char *)this + 0x67E) = 0;
     }
-    func_09A68118_game_task((Unk09A652A0 *)p);
-    if (p->unk298 == 2) {
-        p->unk614 &= ~0x800;
+    func_09A68118_game_task((Unk09A652A0 *)this);
+    if (this->unk298 == 2) {
+        this->unk614 &= ~0x800;
     }
-    func_08865CEC(p, 0);
-    p->unk288 &= 0x80100;
-    p->unk28C = 0;
-    p->unk80.unk10[0].unk4 = 2.0f;
-    p->unk80.unk10[1].unk4 = 2.0f;
-    if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
+    func_08865CEC(this, 0);
+    this->unk288 &= 0x80100;
+    this->unk28C = 0;
+    this->unk80.unk10[0].unk4 = 2.0f;
+    this->unk80.unk10[1].unk4 = 2.0f;
+    if ((s32)(this->unk1E6 == D_089CC438->unk28) == 1) {
         if (!(flags & 2)) {
             if (flags & 0x10) {
-                ((VObj *)p)->vfunc_54(6, a3, 0, 0);
+                ((VObj *)this)->vfunc_54(6, a3, 0, 0);
             } else {
-                ((VObj *)p)->vfunc_54(1, a3, 0, 0);
+                ((VObj *)this)->vfunc_54(1, a3, 0, 0);
             }
         }
-    } else if (func_08865CB8(p, 0, 0) != 0) {
+    } else if (func_08865CB8(this, 0, 0) != 0) {
         if (!keep) {
-            func_09A677F8_game_task(p, 0, 4, 0);
+            func_09A677F8_game_task(this, 0, 4, 0);
         } else {
-            func_09A67910_game_task(p, 0, 4, 0);
+            func_09A67910_game_task(this, 0, 4, 0);
         }
     }
 }

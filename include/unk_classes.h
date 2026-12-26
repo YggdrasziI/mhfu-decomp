@@ -29,7 +29,16 @@ struct Unk089BAFB8 : public Unk088CE05C {
 struct Unk089BAF3C : public Unk088CE05C {
     Unk089BAF3C(); /* func_09AA9218_lobby_task */
     /* func_09AA9250_lobby_task */ virtual ~Unk089BAF3C();
-    /* 0x10F0 */ char pad10F0[0x30];
+    /* 0x10F0 */ char pad10F0[0x8];
+    /* 0x10F8 */ int unk10F8;
+    /* 0x10FC */ char pad10FC[0x24];
+    /* table +0x10 */ void func_09AA9310_lobby_task();
+    /* table +0x38 */ void func_09AA93C8_lobby_task();
+    /* table +0x3C */ void func_09AA97D8_lobby_task();
+    /* table +0x40 */ void func_09AA9370_lobby_task();
+    /* table +0x50 */ void func_09AA9910_lobby_task();
+    /* table +0x6C */ void func_09AAED10_lobby_task(int a1, int a2, unsigned short a3);
+    /* table +0x74 */ void func_09AA9FE0_lobby_task();
 };
 
 /* table D_089BB034 */

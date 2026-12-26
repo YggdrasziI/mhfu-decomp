@@ -41,39 +41,39 @@ void func_09A87068_game_task(Unk089BB330 *);
 void func_09A87118_game_task(Unk089BB330 *);
 void func_09A871E8_game_task(Unk09A652A0 *);
 
-void func_09A74DE8_game_task(Unk089BB330 *t) {
-    if (t->unk15CF != 0) {
+void Unk089BB330::func_09A74DE8_game_task() {
+    if (this->unk15CF != 0) {
         return;
     }
-    *(V4 *)&t->unk210 = *(V4 *)&t->unk200;
-    func_09A85EB0_game_task(t);
-    func_09A84238_game_task(t);
-    func_09A84588_game_task(t);
-    func_09A6E878_game_task(t);
-    func_09A86300_game_task(t);
-    func_09A867F8_game_task(t);
-    func_09A85BD8_game_task(t);
-    func_09A85C98_game_task(t);
-    func_09A74F30_game_task(t);
-    t->vfunc_5C();
-    t->vfunc_60();
-    t->vfunc_64();
-    func_09A85910_game_task(t);
-    func_09A828F0_game_task(t);
-    func_09A86228_game_task(t);
-    func_09A829E0_game_task(t);
-    func_09A75A80_game_task(t);
-    func_09A77AD0_game_task(t);
-    func_08865E94(t);
-    func_08865648(t);
-    func_09A85718_game_task(t);
-    func_09A857D0_game_task(t);
-    func_08865BD0(t);
-    func_09A86FC0_game_task(t);
-    func_09A85848_game_task(t);
-    func_09A86090_game_task(t);
-    func_09A87068_game_task(t);
-    func_09A87118_game_task(t);
-    func_09A871E8_game_task(t);
+    *(V4 *)&this->unk210 = *(V4 *)&this->unk200;
+    func_09A85EB0_game_task(this);
+    func_09A84238_game_task(this);
+    func_09A84588_game_task(this);
+    func_09A6E878_game_task(this);
+    func_09A86300_game_task(this);
+    func_09A867F8_game_task(this);
+    func_09A85BD8_game_task(this);
+    func_09A85C98_game_task(this);
+    func_09A74F30_game_task(this);
+    this->vfunc_5C();
+    this->vfunc_60();
+    this->vfunc_64();
+    func_09A85910_game_task(this);
+    func_09A828F0_game_task(this);
+    func_09A86228_game_task(this);
+    func_09A829E0_game_task(this);
+    func_09A75A80_game_task(this);
+    func_09A77AD0_game_task(this);
+    func_08865E94(this);
+    func_08865648(this);
+    func_09A85718_game_task(this);
+    func_09A857D0_game_task(this);
+    func_08865BD0(this);
+    func_09A86FC0_game_task(this);
+    func_09A85848_game_task(this);
+    func_09A86090_game_task(this);
+    func_09A87068_game_task(this);
+    func_09A87118_game_task(this);
+    func_09A871E8_game_task(this);
 }
 }

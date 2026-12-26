@@ -106,40 +106,40 @@ static inline u16 slot_id2(Unk09A4F0D0 *t, s32 i) {
 }
 static inline bool same(u16 a, u16 b) { return a == b; }
 
-void func_09A66098_game_task(Unk09A652A0 *p) {
+void Unk09A652A0::func_09A66098_game_task() {
     u16 id;
 
-    if (p->unk29A != D_089CC438->unk6AF0E) {
-        p->unk4 |= 4;
-        func_09A686C0_game_task(p);
-        if (p->unk6A0[0] > 0) {
-            p->unk6A0[0]--;
+    if (this->unk29A != D_089CC438->unk6AF0E) {
+        this->unk4 |= 4;
+        func_09A686C0_game_task(this);
+        if (this->unk6A0[0] > 0) {
+            this->unk6A0[0]--;
         }
-        func_08865BD0(p);
+        func_08865BD0(this);
         return;
     }
-    if ((s32)((p->unk4 & 4) != 0) != 0) {
-        p->unk4 &= ~4;
+    if ((s32)((this->unk4 & 4) != 0) != 0) {
+        this->unk4 &= ~4;
     }
     if (D_09A44C5C->unk5C == 0
-        || ((s32)(p->unk1E6 == D_089CC438->unk28) == 1
-            && (u8)func_08814048(D_089CBBE4, p) == 1)
-        || ((s32)(p->unk1E6 == D_089CC438->unk28) == 0
-            && (s32)((p->unk111C & 2) != 0) == 0)) {
-        p->unk4 |= 4;
+        || ((s32)(this->unk1E6 == D_089CC438->unk28) == 1
+            && (u8)func_08814048(D_089CBBE4, this) == 1)
+        || ((s32)(this->unk1E6 == D_089CC438->unk28) == 0
+            && (s32)((this->unk111C & 2) != 0) == 0)) {
+        this->unk4 |= 4;
     }
-    if (p->unk1E6 == D_089CC438->unk28) {
+    if (this->unk1E6 == D_089CC438->unk28) {
         if (func_09A631A8_game_task(D_09A44C5C) != 0) {
-            p->unk2A4 = 1;
+            this->unk2A4 = 1;
             D_09A44C5C->unk54 |= 1;
-        } else if (p->unk2E4 <= 0 || func_0884FA5C(D_089CC438, 1) == 1) {
-            if (func_088C72B0(D_09A4F060, (char *)p + 0x200) != 0) {
+        } else if (this->unk2E4 <= 0 || func_0884FA5C(D_089CC438, 1) == 1) {
+            if (func_088C72B0(D_09A4F060, (char *)this + 0x200) != 0) {
                 func_09A635D8_game_task(D_09A44C5C);
             }
         }
         if (func_088DE7C8(D_09A4F0D0) != 0 && !func_0884FA5C(D_089CC438, 1)) {
-            if (p->unk298 != 3) {
-                id = func_088C7424(D_09A4F060, p->unk29A, (char *)p + 0x200);
+            if (this->unk298 != 3) {
+                id = func_088C7424(D_09A4F060, this->unk29A, (char *)this + 0x200);
             } else {
                 id = (u16)func_088564F8(D_089CC438);
             }
@@ -158,13 +158,13 @@ void func_09A66098_game_task(Unk09A652A0 *p) {
             table_rewind(D_09A4F0D0);
         }
     }
-    func_09A68A70_game_task(p);
-    func_09A702F0_game_task(p);
-    func_09A68AB0_game_task(p);
-    func_09A68CB0_game_task(p);
-    func_09A664F0_game_task((char *)p);
-    p->unk7F2 = func_09A92128_game_task(p, 0);
-    func_09A70498_game_task(p, p->unk7F2);
+    func_09A68A70_game_task(this);
+    func_09A702F0_game_task(this);
+    func_09A68AB0_game_task(this);
+    func_09A68CB0_game_task(this);
+    func_09A664F0_game_task((char *)this);
+    this->unk7F2 = func_09A92128_game_task(this, 0);
+    func_09A70498_game_task(this, this->unk7F2);
 }
 
 }

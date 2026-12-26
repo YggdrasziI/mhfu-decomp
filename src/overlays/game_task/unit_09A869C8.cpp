@@ -20,34 +20,34 @@ typedef unsigned long long u64;
 extern "C" u8 func_088D6A1C(UnkObj_A *, u8);
 extern "C" u8 func_088DAE98(UnkObj_A *, s32);
 
-extern "C" void func_09A869C8_game_task(Unk089BB330 *p) {
+void Unk089BB330::func_09A869C8_game_task() {
     s32 n;
 
-    if (p->unk3D6 <= 0) {
-        p->unk3D4 = 0;
+    if (this->unk3D6 <= 0) {
+        this->unk3D4 = 0;
     }
-    n = (s32)p->unk11C8 + p->unk38A;
-    n += *(s8 *)((char *)p + 0x3D4);
-    if (p->unk11D8 == 5) {
+    n = (s32)this->unk11C8 + this->unk38A;
+    n += *(s8 *)((char *)this + 0x3D4);
+    if (this->unk11D8 == 5) {
         n += 20;
     }
-    if ((bool)(p->unk11E0 & 0x400000) == 1) {
+    if ((bool)(this->unk11E0 & 0x400000) == 1) {
         n += 20;
     }
-    if ((bool)(p->unk11E0 & 0x20000000) == 1) {
+    if ((bool)(this->unk11E0 & 0x20000000) == 1) {
         n += 30;
     }
-    if ((bool)(p->unk11E0 & 0x80000000) == 1) {
-        n += p->unk15CD * 10;
+    if ((bool)(this->unk11E0 & 0x80000000) == 1) {
+        n += this->unk15CD * 10;
     }
-    if ((u8)func_088D6A1C((UnkObj_A *)((char *)p->unk1214), 0xC0) == 1) {
+    if ((u8)func_088D6A1C((UnkObj_A *)((char *)this->unk1214), 0xC0) == 1) {
         n += 40;
     }
-    if ((bool)(p->unk11E0 & 0x100000000LL) == 1) {
+    if ((bool)(this->unk11E0 & 0x100000000LL) == 1) {
         n += 50;
     }
-    if ((u8)func_088DAE98(p, 2) == 1) {
-        switch (p->unk5F7[1]) {
+    if ((u8)func_088DAE98(this, 2) == 1) {
+        switch (this->unk5F7[1]) {
         case 1:
             n = (s32)(1.1f * (f32)n);
             break;
@@ -63,6 +63,6 @@ extern "C" void func_09A869C8_game_task(Unk089BB330 *p) {
     if (n <= 0) {
         n = 1;
     }
-    p->unk420 = n;
-    p->unk380 = (f32)p->unk420 / 100.0f;
+    this->unk420 = n;
+    this->unk380 = (f32)this->unk420 / 100.0f;
 }

@@ -13,22 +13,22 @@ typedef struct V74_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual
 
 extern "C" {
 
-extern u8 func_08865BAC(UnkObj_A *);
+extern u8 func_08865BAC(Unk088CE05C *);
 
-void func_088D1DD0(char *arg0) {
+void Unk088CE05C::func_088D1DD0() {
     u16 temp_v0;
     u16 temp_v1;
 
-    temp_v1 = *(u16 *)(arg0 + 0x324);
-    if (*(u16 *)(arg0 + 0x684) != temp_v1) {
-        *(u16 *)(arg0 + 0x684) = temp_v1;
+    temp_v1 = this->unk324;
+    if (this->unk684 != temp_v1) {
+        this->unk684 = temp_v1;
     }
-    temp_v0 = *(u16 *)(arg0 + 0x682);
+    temp_v0 = this->unk682;
     if (temp_v0 != 0) {
-        *(u16 *)(arg0 + 0x682) = (u16) (temp_v0 - 1);
+        this->unk682 = (u16) (temp_v0 - 1);
     }
-    if ((func_08865BAC((UnkObj_A *)arg0) & 0xFF) == 1) {
-        ((V74_0 *) (arg0))->vfunc_74();
+    if ((func_08865BAC(this) & 0xFF) == 1) {
+        this->vfunc_74();
     }
 }
 

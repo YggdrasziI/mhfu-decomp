@@ -2,9 +2,10 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_objects.h"
 
-void func_088D88F0(void) {
+void Unk088CE05C::func_088D88F0() {
 }
 
-void func_088D88F8(void) {
+void Unk088CE05C::func_088D88F8() {
 }

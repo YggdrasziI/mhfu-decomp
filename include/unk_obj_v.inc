@@ -7,7 +7,7 @@
     virtual void vfunc_14();
     virtual void vfunc_18();
     virtual void vfunc_1C();
-    virtual int vfunc_20(unsigned short);
+    virtual int vfunc_20(int);
     virtual void vfunc_24(int, int, int);
     virtual void vfunc_28(int, int, int, float);
     virtual void vfunc_2C();

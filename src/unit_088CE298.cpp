@@ -72,86 +72,86 @@ extern s32 func_0885CCD0(Unk08A62C54 *, u16);
 extern u8 func_0885CDB8(Unk08A62C54 *, char *);
 extern u8 func_0885CE00(Unk08A62C54 *, u8);
 extern u8 func_0885CE1C(Unk08A62C54 *, u8);
-extern void func_08860CB0(char *, Unk08A62C58 *, char *, s32);
+extern void func_08860CB0(char *, Unk08A62C58 *, Unk088CE05C *, s32);
 extern void func_08863E70(UnkObj_A_80 *, s32, s32, s32, s32);
 extern void func_08864554(UnkObj_A *);
 extern void func_088CF210(Unk088CE05C *, u8);
-extern void func_088D2894(char *);
+extern void func_088D2894(Unk088CE05C *);
 extern void func_088D2C14(Unk088CE05C *);
-extern void func_088D2E04(char *);
-extern void func_088D3A84(char *);
+extern void func_088D2E04(Unk088CE05C *);
+extern void func_088D3A84(Unk088CE05C *);
 extern void func_088D5B54(UnkObj_A *);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_088D897C(UnkObj_A *);
-extern void func_088DA2C4(char *);
+extern void func_088DA2C4(Unk088CE05C *);
 extern void func_088DA940(UnkObj_A *, char *);
 extern void func_088DA974(Unk088CE05C *, char *, s32);
 extern void func_088DAD58(Unk088CE05C *, u16);
-extern void func_09C57BA0(char *, s32);
+extern void func_09C57BA0(Unk088CE05C *, s32);
 
-void func_088CE298(char *arg0) {
+void Unk088CE05C::func_088CE298() {
     s32 i;
     s32 j;
     char *rec;
     Sub30 *p;
 
-    func_08864554((UnkObj_A *)arg0);
-    *(s32 *)(arg0 + 0x1C0) = 2;
-    func_088DA2C4(arg0);
-    *(u8 *)(arg0 + 0x68E) = 0xFF;
-    *(u8 *)(arg0 + 0x298) = 0;
-    *(u8 *)(arg0 + 0x299) = 0;
-    *(u8 *)(arg0 + 0x460) = *(u8 *)(arg0 + 0x298);
-    *(u8 *)(arg0 + 0x461) = *(u8 *)(arg0 + 0x299);
-    *(u8 *)(arg0 + 0x2C8) = 1;
-    *(u8 *)(arg0 + 0x3D0) = 0xFF;
-    *(s32 *)(arg0 + 0x614) |= 0x400;
-    *(s16 *)(arg0 + 0x41E) = 0x64;
-    *(s16 *)(arg0 + 0x2E4) = 0x64;
-    *(s16 *)(arg0 + 0x62E) = 0x12C;
-    *(u16 *)(arg0 + 0x29A) = D_089CC438->unk6AF0E;
-    func_088DA940((UnkObj_A *)arg0, D_09CE10A0 + D_09A4F060->unk288 * 0x10);
-    *(u16 *)(arg0 + 0x320) = *(s32 *)(arg0 + 0x1F4);
+    func_08864554(this);
+    this->unk1C0 = 2;
+    func_088DA2C4(this);
+    this->unk68E = 0xFF;
+    this->unk298 = 0;
+    this->unk299 = 0;
+    this->unk460 = this->unk298;
+    this->unk461 = this->unk299;
+    this->unk2C8 = 1;
+    this->unk3D0 = 0xFF;
+    this->unk614 |= 0x400;
+    this->unk41E = 0x64;
+    this->unk2E4 = 0x64;
+    this->unk62E = 0x12C;
+    this->unk29A = D_089CC438->unk6AF0E;
+    func_088DA940(this, D_09CE10A0 + D_09A4F060->unk288 * 0x10);
+    this->unk320 = this->unk1F4;
     for (i = 0; i < 0x20; i++) {
-        (arg0 + i)[0x2FF] = 0;
+        (&this->unk2FF)[i] = 0;
     }
-    rec = (char *)D_089CC438 + *(u16 *)(arg0 + 0x1E6) * 0x8C;
+    rec = (char *)D_089CC438 + this->unk1E6 * 0x8C;
     p = (Sub30 *) (rec + 0x30);
-    *(u8 *)(arg0 + 0x4E0) = p->unk10;
-    *(u8 *)(arg0 + 0x4E1) = p->unk11;
-    *(s32 *)(arg0 + 0x4E4) = p->unk2C;
-    *(Item *)(arg0 + 0x4E8) = p->unk30;
+    this->unk4E0 = p->unk10;
+    this->unk4E1 = p->unk11;
+    *(s32 *)this->unk4E4 = p->unk2C;
+    *(Item *)((char *)this + 0x4E8) = p->unk30;
     for (j = 0; j < 5; j++) {
-        ((Obj *) arg0)->unk4F4[j] = p->unk3C[j];
+        ((Obj *) this)->unk4F4[j] = p->unk3C[j];
     }
-    *(u8 *)(arg0 + 0x530) = p->unk12;
-    *(u8 *)(arg0 + 0x531) = p->unk13;
-    *(u8 *)(arg0 + 0x532) = p->unk14;
-    *(u16 *)(arg0 + 0x53A) = func_0885187C(D_089CC438, *(u16 *)(arg0 + 0x1E6), 2);
-    *(u16 *)(arg0 + 0x534) = func_08851F20(D_089CC438, *(u16 *)(arg0 + 0x1E6));
-    *(u8 *)(arg0 + 0x1E8) = func_0885CCD0(D_08A62C54, *(u16 *)(arg0 + 0x534));
-    *(u8 *)(arg0 + 0x55C) = 0;
-    *(s16 *)(arg0 + 0x646) = 0x63;
-    *(u8 *)(arg0 + 0x67D) = 0xA;
-    func_088D5C74((UnkObj_A *)arg0, 1, 0, 0);
-    *(u16 *)(arg0 + 0x682) = 0;
-    *(u16 *)(arg0 + 0x684) = 0xFFFF;
-    func_09C57BA0(arg0, 1);
-    func_088D897C((UnkObj_A *)arg0);
-    if ((*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 1) {
-        func_088DA974((Unk088CE05C *)arg0, (char *)&D_089CC438->unk4A0.unk6A79E, 0xFF);
+    this->unk530 = p->unk12;
+    this->unk531 = p->unk13;
+    this->unk532 = p->unk14;
+    this->unk53A = func_0885187C(D_089CC438, this->unk1E6, 2);
+    this->unk534 = func_08851F20(D_089CC438, this->unk1E6);
+    this->unk1E8 = func_0885CCD0(D_08A62C54, this->unk534);
+    this->unk55C = 0;
+    this->unk646 = 0x63;
+    this->unk67D = 0xA;
+    func_088D5C74(this, 1, 0, 0);
+    this->unk682 = 0;
+    this->unk684 = 0xFFFF;
+    func_09C57BA0(this, 1);
+    func_088D897C(this);
+    if ((this->unk1E6 == D_089CC438->unk28) == 1) {
+        func_088DA974(this, (char *)&D_089CC438->unk4A0.unk6A79E, 0xFF);
     } else {
-        func_088DA974((Unk088CE05C *)arg0, p->unk15, 0xFF);
+        func_088DA974(this, p->unk15, 0xFF);
     }
-    func_088D3A84(arg0);
-    *(float *)(arg0 + 0x69C) = 1.0f;
-    *(u8 *)(arg0 + 0x5F3) = func_0885CE00(D_08A62C54, *(u8 *)(arg0 + 0x1E8));
-    *(u8 *)(arg0 + 0x5F5) = func_0885CDB8(D_08A62C54, arg0 + 0x4E8);
-    *(u8 *)(arg0 + 0x5F4) = func_0885CE1C(D_08A62C54, *(u8 *)(arg0 + 0x1E8));
-    func_088D2C14((Unk088CE05C *)arg0);
-    func_088DAD58((Unk088CE05C *)arg0, *(u16 *)(arg0 + 0x534));
-    func_088D5B54((UnkObj_A *)arg0);
-    func_088CF210((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612));
+    func_088D3A84(this);
+    this->unk69C = 1.0f;
+    this->unk5F3 = func_0885CE00(D_08A62C54, this->unk1E8);
+    this->unk5F5 = func_0885CDB8(D_08A62C54, (char *)&this->unk4E4[4]);
+    this->unk5F4 = func_0885CE1C(D_08A62C54, this->unk1E8);
+    func_088D2C14(this);
+    func_088DAD58(this, this->unk534);
+    func_088D5B54(this);
+    func_088CF210(this, this->unk612);
 }
 
 static inline void copy_quad(float *src, float *dst) {
@@ -161,45 +161,45 @@ static inline void copy_quad(float *src, float *dst) {
     }
 }
 
-void func_088CE5D4(char *arg0) {
+void Unk088CE05C::func_088CE5D4() {
     s32 i;
 
-    *(s32 *)(arg0 + 0x1D4) = 0;
-    *(u16 *)(arg0 + 0x1D8) = 0;
-    *(s32 *)(arg0 + 0x614) &= ~0x180;
-    *(float *)(arg0 + 0x220) = 1.0f;
-    *(float *)(arg0 + 0x224) = 1.0f;
-    *(float *)(arg0 + 0x228) = 1.0f;
-    *(float *)(arg0 + 0x94) = 2.0f;
-    *(float *)(arg0 + 0xD4) = 2.0f;
-    *(float *)(arg0 + 0x650) = 0.0f;
-    *(float *)(arg0 + 0x654) = 0.0f;
-    *(float *)(arg0 + 0x658) = 0.0f;
-    *(float *)(arg0 + 0x65C) = 0.0f;
-    copy_quad((float *)(arg0 + 0x650), (float *)(arg0 + 0x660));
-    *(u16 *)(arg0 + 0x670) = 0;
+    *(s32 *)&this->unk1D4 = 0;
+    this->unk1D8 = 0;
+    this->unk614 &= ~0x180;
+    this->unk220 = 1.0f;
+    this->unk224 = 1.0f;
+    this->unk228 = 1.0f;
+    this->unk80.unk10[0].unk4 = 2.0f;
+    this->unk80.unk10[1].unk4 = 2.0f;
+    this->unk650 = 0.0f;
+    this->unk654 = 0.0f;
+    this->unk658 = 0.0f;
+    this->unk65C = 0.0f;
+    copy_quad(&this->unk650, &this->unk660);
+    this->unk670 = 0;
     for (i = 0; i < 4; i++) {
-        *(u8 *)(arg0 + 0x1A8 + i) = 0;
-        ((u16 *)(arg0 + 0x1B8))[i] = 0;
-        ((u16 *)(arg0 + 0x1B0))[i] = 0;
+        this->unk80.unk128[i] = 0;
+        this->unk80.unk138[i] = 0;
+        this->unk80.unk130[i] = 0;
     }
-    *(u8 *)(arg0 + 0x67E) = 0;
-    func_08863E70((UnkObj_A_80 *)(arg0 + 0x80), ((V20 *) arg0)->vfunc_20(*(u16 *)(arg0 + 0x324)), *(u16 *)(arg0 + 0x32C), 0, 0);
-    func_08863E70((UnkObj_A_80 *)(arg0 + 0x80), ((V20 *) arg0)->vfunc_20(*(u16 *)(arg0 + 0x326)), *(u16 *)(arg0 + 0x32E), 0, 1);
-    func_088D2894(arg0);
+    this->unk67E = 0;
+    func_08863E70(&this->unk80, this->vfunc_20(this->unk324), this->unk32C, 0, 0);
+    func_08863E70(&this->unk80, this->vfunc_20(this->unk326), *(u16 *)((char *)this + 0x32E), 0, 1);
+    func_088D2894(this);
 }
 
-void func_088CE6DC(char *arg0) {
+void Unk088CE05C::func_088CE6DC() {
     char buf[4];
     s32 i;
     s32 j;
 
     i = 0;
     do {
-        func_088D2E04(arg0);
+        func_088D2E04(this);
         j = 0;
         do {
-            func_08860CB0(buf, D_08A62C58, arg0, j);
+            func_08860CB0(buf, D_08A62C58, this, j);
             j++;
         } while (j < 3);
         i++;

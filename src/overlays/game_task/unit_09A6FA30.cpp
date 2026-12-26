@@ -6,14 +6,11 @@
 
 typedef short s16;
 
-extern "C" {
-}
-
-extern "C" void func_09A6FA30_game_task(Unk09A652A0 *arg0) {
-    arg0->func_08865EC0();
-    arg0->unk1100 = 0;
-    arg0->unk10FC = 0;
-    arg0->unk110C = 0;
-    arg0->unk1110 = 0;
-    arg0->unk1118 = 0;
+void Unk09A652A0::func_09A6FA30_game_task() {
+    this->func_08865EC0();
+    this->unk1100 = 0;
+    this->unk10FC = 0;
+    this->unk110C = 0;
+    this->unk1110 = 0;
+    this->unk1118 = 0;
 }

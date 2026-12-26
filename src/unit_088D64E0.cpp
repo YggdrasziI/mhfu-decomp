@@ -32,11 +32,11 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern void func_09CB1C58(char *, s32, float);
+extern u8 func_088D6A1C(Unk088CE05C *, u8);
+extern void func_09CB1C58(Unk088CE05C *, s32, float);
 
-static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
+static inline bool is_own(Unk088CE05C *obj) {
+    return obj->unk1E6 == D_089CC438->unk28;
 }
 
 static inline float vec_dist(Vec &ra, Vec &rb) {
@@ -73,8 +73,8 @@ void func_088D64E0(Unk088CE05C *arg0, s32 arg1) {
     }
 }
 
-s32 func_088D6594(char *arg0, s16 arg1) {
-    if (is_own(arg0) == 0) {
+s32 Unk088CE05C::func_088D6594(s16 arg1) {
+    if (is_own(this) == 0) {
         return 0;
     }
     if ((u8) func_0884FA5C(D_089CC438, 0) == 1) {
@@ -82,26 +82,26 @@ s32 func_088D6594(char *arg0, s16 arg1) {
             return 0;
         }
     }
-    if (*(u8 *)(arg0 + 0x298) == 3) {
+    if (this->unk298 == 3) {
         return 0;
     }
-    if ((u8) func_088D6A1C((UnkObj_A *)arg0, 0xC8) == 1 || (u8) func_088D6A1C((UnkObj_A *)arg0, 0xD3) == 1) {
-        if (*(s16 *)(arg0 + 0x2E4) >= 0x40 && *(s16 *)(arg0 + 0x2E4) + arg1 <= 0) {
-            *(s16 *)(arg0 + 0x2E4) = 1;
-            *(s16 *)(arg0 + 0x41C) = 1;
-            func_09CB1C58(arg0, 0x11, 1.0f);
+    if ((u8) func_088D6A1C(this, 0xC8) == 1 || (u8) func_088D6A1C(this, 0xD3) == 1) {
+        if (this->unk2E4 >= 0x40 && this->unk2E4 + arg1 <= 0) {
+            this->unk2E4 = 1;
+            this->unk41C = 1;
+            func_09CB1C58(this, 0x11, 1.0f);
             return 1;
         }
     }
-    *(s16 *)(arg0 + 0x2E4) += arg1;
-    if (*(s16 *)(arg0 + 0x2E4) <= 0) {
-        *(s16 *)(arg0 + 0x2E4) = 0;
+    this->unk2E4 += arg1;
+    if (this->unk2E4 <= 0) {
+        this->unk2E4 = 0;
     }
-    if (*(s16 *)(arg0 + 0x2E4) >= *(s16 *)(arg0 + 0x41E)) {
-        *(s16 *)(arg0 + 0x2E4) = *(s16 *)(arg0 + 0x41E);
+    if (this->unk2E4 >= this->unk41E) {
+        this->unk2E4 = this->unk41E;
     }
-    if (*(s16 *)(arg0 + 0x2E4) >= *(s16 *)(arg0 + 0x41C)) {
-        *(s16 *)(arg0 + 0x41C) = *(s16 *)(arg0 + 0x2E4);
+    if (this->unk2E4 >= this->unk41C) {
+        this->unk41C = this->unk2E4;
     }
     return 0;
 }

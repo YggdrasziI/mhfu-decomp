@@ -13,6 +13,7 @@
  */
 #include "unk_model.h"
 #include "unk_pad.h"
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -60,19 +61,19 @@ extern s32 D_089B7E54[];
 
 extern s32 func_08851C3C(Unk089CC438 *, s32, s32);
 extern s32 func_08856D14(Unk089CC438 *, u8);
-extern void func_08860B24(Unk08A62C58 *, char *);
+extern void func_08860B24(Unk08A62C58 *, Unk088CE05C *);
 extern void func_08860C54(Unk08A62C58 *);
-extern void func_08860EC0(Unk08A62C58 *, char *);
+extern void func_08860EC0(Unk08A62C58 *, Unk088CE05C *);
 extern void func_08861184(Unk08A62C58 *, s8);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
-extern void func_088646F0(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, char *);
-s32 func_088CF094(char *arg0, u8 *arg1, u8 arg2);
-extern void func_088D3B94(char *, char *, char *, s16);
-extern void func_088D3DBC(char *, char *, char *, s16, float *);
+extern void func_088646F0(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, float *);
+s32 func_088CF094(Unk088CE05C *arg0, u8 *arg1, u8 arg2);
+extern void func_088D3B94(Unk088CE05C *, char *, char *, s16);
+extern void func_088D3DBC(Unk088CE05C *, char *, char *, s16, float *);
 extern s32 func_088DCB00(void);
 
-void func_088CE75C(char *arg0) {
+void Unk088CE05C::func_088CE75C() {
     Part *part;
     u8 *ids;
     u8 flags;
@@ -80,11 +81,11 @@ void func_088CE75C(char *arg0) {
     s32 i;
     Mat *m;
 
-    part = (Part *)(arg0 + 0x830);
+    part = (Part *)((char *)this + 0x830);
     ids = func_08862768((UnkObj_A_50_0 *)part->unk0, 0, 0);
     flags = 0;
-    if ((u8) func_08851C3C(D_089CC438, *(u16 *)(arg0 + 0x1E6), 2) == 1) {
-        flags = D_089B7B38[*(u8 *)(arg0 + 0x4E0)].unk0[*(s16 *)(arg0 + 0x53A)];
+    if ((u8) func_08851C3C(D_089CC438, this->unk1E6, 2) == 1) {
+        flags = D_089B7B38[this->unk4E0].unk0[*(s16 *)((char *)this + 0x53A)];
     }
     n = (u8) func_08862748((UnkObj_A_50_0 *)part->unk0, 0);
     for (i = 0; i < n; i++) {
@@ -105,28 +106,28 @@ void func_088CE75C(char *arg0) {
     }
 }
 
-void func_088CEAB8(char *arg0) {
+void func_088CEAB8(Unk088CE05C *arg0) {
     Part *part;
     u8 *ids;
     Mat *m;
 
-    part = (Part *)(arg0 + 0x850);
+    part = (Part *)((char *)arg0 + 0x850);
     ids = func_08862768((UnkObj_A_50_0 *)part->unk0, 0, 0);
     m = &part->unk8[ids[0]];
-    m->unk0[0] = 0.65f * (float) (u32) *(u8 *)(arg0 + 0x4E4);
-    m->unk0[1] = 0.65f * (float) (u32) *(u8 *)(arg0 + 0x4E5);
-    m->unk0[2] = 0.65f * (float) (u32) *(u8 *)(arg0 + 0x4E6);
-    m->unk0[4] = *(u8 *)(arg0 + 0x4E4) >> 1;
-    m->unk0[5] = *(u8 *)(arg0 + 0x4E5) >> 1;
-    m->unk0[6] = *(u8 *)(arg0 + 0x4E6) >> 1;
+    m->unk0[0] = 0.65f * (float) (u32) arg0->unk4E4[0];
+    m->unk0[1] = 0.65f * (float) (u32) arg0->unk4E4[1];
+    m->unk0[2] = 0.65f * (float) (u32) arg0->unk4E4[2];
+    m->unk0[4] = arg0->unk4E4[0] >> 1;
+    m->unk0[5] = arg0->unk4E4[1] >> 1;
+    m->unk0[6] = arg0->unk4E4[2] >> 1;
 }
 
-void func_088CEC84(char *arg0) {
+void Unk088CE05C::func_088CEC84() {
     u8 fog;
 
-    func_08860B24(D_08A62C58, arg0);
-    func_08860EC0(D_08A62C58, arg0);
-    fog = *(u8 *)(arg0 + 0x230);
+    func_08860B24(D_08A62C58, this);
+    func_08860EC0(D_08A62C58, this);
+    fog = this->unk230;
     if (fog != 0xFF) {
         *D_089CC000 = 0x21000001;
         D_089CC000++;
@@ -142,11 +143,11 @@ void func_088CEC84(char *arg0) {
         *D_089CC000 = 0xDBFFC007;
         D_089CC000++;
     }
-    ((VObj *) arg0)->vfunc_4C();
-    if ((bool) (*(s32 *)(arg0 + 0x614) & 0x400) == 1) {
-        ((VObj *) arg0)->vfunc_78();
+    this->vfunc_4C();
+    if ((bool) (this->unk614 & 0x400) == 1) {
+        this->vfunc_78();
     }
-    ((VObj *) arg0)->vfunc_50();
+    this->vfunc_50();
     *D_089CC000 = 0x5D0000FF;
     D_089CC000++;
     *D_089CC000 = 0x21000000;
@@ -167,82 +168,82 @@ static inline void mtx_identity(float *m) {
     }
 }
 
-static inline char *get_anim(char *o, u8 k) {
+static inline UnkObj_A_80 *get_anim(Unk088CE05C *o, u8 k) {
     if (k == 0) {
-        return o + 0x80;
+        return &o->unk80;
     }
-    return o + (k - 1) * 0x140 + 0x8D0;
+    return &o->unk8D0[k - 1];
 }
 
-static inline Part *get_part(char *o, u8 k) {
+static inline UnkObj_A_50 *get_part(Unk088CE05C *o, u8 k) {
     if (k == 0) {
-        return (Part *)(o + 0x50);
+        return &o->unk50;
     }
-    return (Part *)(o + (k - 1) * 0x20 + 0x830);
+    return &o->unk830[k - 1];
 }
 
-static inline char *get_pos(char *o, u8 k) {
+static inline UnkObj_A_70 *get_pos(Unk088CE05C *o, u8 k) {
     if (k == 0) {
-        return o + 0x70;
+        return &o->unk70;
     }
-    return o + (k - 1) * 0x10 + 0xF10;
+    return &o->unkF10[k - 1];
 }
 
-void func_088CEE68(char *arg0) {
+void Unk088CE05C::func_088CEE68() {
     u8 col[4];
     float mtx[16] __attribute__((aligned(16)));
     char *mdl;
     s32 i;
-    char *anim;
-    Part *part;
+    UnkObj_A_80 *anim;
+    UnkObj_A_50 *part;
     char *obj;
     u8 *ids;
     Mat *m;
     char *p0;
     char *p1;
 
-    mdl = *(char **)(arg0 + 0x190);
+    mdl = (char *)this->unk80.unk110[0];
     mtx_identity(mtx);
     i = 0;
     p0 = mdl + 0x2ED0;
     p1 = mdl + 0x2F10;
     for (; i < 6; i++) {
-        anim = get_anim(arg0, i);
-        part = get_part(arg0, i);
-        obj = *(char **)(anim + 0x110);
+        anim = get_anim(this, i);
+        part = get_part(this, i);
+        obj = (char *)anim->unk110[0];
         switch (i) {
         case 0:
         case 1:
         case 4:
-            func_088D3B94(arg0, obj, mdl, i);
+            func_088D3B94(this, obj, mdl, i);
             break;
         case 3:
         case 5:
-            func_088D3DBC(arg0, obj, mdl, i, mtx);
+            func_088D3DBC(this, obj, mdl, i, mtx);
             break;
         case 2:
-            if (*(u32 *)(anim + 0x124) > 4) {
+            if ((u32)anim->unk124 > 4) {
                 ((VFx *)(obj + 0x940))->vfunc_0C(p1, p0, 1.0f, 1.0f, 1.0f);
             }
-            func_088D3DBC(arg0, obj, mdl, i, mtx);
+            func_088D3DBC(this, obj, mdl, i, mtx);
             break;
         }
-        if (i != 1 && (u8) func_088CF094(arg0, col, i) == 1) {
-            ids = func_08862768((UnkObj_A_50_0 *)part->unk0, 0, 0);
-            m = &part->unk8[ids[1]];
+        if (i != 1 && (u8) func_088CF094(this, col, i) == 1) {
+            ids = func_08862768(part->unk0, 0, 0);
+            m = (Mat *)&part->unk8[ids[1]];
             m->unk0[0] = m->unk0[4] = col[0];
             m->unk0[1] = m->unk0[5] = col[1];
             m->unk0[2] = m->unk0[6] = col[2];
         }
-        func_088646F0((UnkObj_A_50 *)part, (UnkObj_A_80 *)anim, (UnkObj_A_70 *)get_pos(arg0, i), arg0 + 0x10);
+        func_088646F0(part, anim, get_pos(this, i), this->unk10);
     }
 }
 
-s32 func_088CF094(char *arg0, u8 *arg1, u8 arg2) {
+s32 func_088CF094(Unk088CE05C *arg0, u8 *arg1, u8 arg2) {
     Col *c;
 
-    c = (Col *)(arg0 + (u8) func_08856D14(D_089CC438, arg2) * 4 + 0x10D0);
-    switch (((u8 *)(arg0 + 0x10E4))[arg2]) {
+    c = (Col *)&arg0->unk10D0[(u8) func_08856D14(D_089CC438, arg2) * 4];
+    switch (arg0->unk10E4[arg2]) {
     case 0:
         return 0;
     case 1:

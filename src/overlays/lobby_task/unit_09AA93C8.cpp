@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09AA93C8_lobby_task.
  */
 #include "unk_ground.h"
-#include "unk_objects.h"
+#include "unk_classes.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -32,10 +32,9 @@ extern void func_09AAF190_lobby_task(UnkObj_A *);
 extern u8 func_09AA9650_lobby_task(UnkObj_A *);
 extern void func_08866050(UnkObj_A *);
 extern void func_09AB0A58_lobby_task(UnkObj_A *);
-void func_09AA93C8_lobby_task(Unk088CE05C *o);
 }
 
-static inline void run_state(Unk088CE05C *o) {
+static inline void run_state(Unk089BAF3C *o) {
     switch (o->unk298) {
     case 0:
         func_09AAA688_lobby_task(o);
@@ -52,44 +51,44 @@ static inline void run_state(Unk088CE05C *o) {
     }
 }
 
-void func_09AA93C8_lobby_task(Unk088CE05C *o) {
+void Unk089BAF3C::func_09AA93C8_lobby_task() {
     f32 h;
 
-    o->unk614 &= ~8;
-    func_08865934(o);
-    o->unk210 = o->unk200;
-    o->unk214 = o->unk204;
-    o->unk218 = o->unk208;
-    o->unk21C = o->unk20C;
-    o->unk410 &= ~2;
-    o->unk614 &= ~4;
-    run_state(o);
-    if ((s32)((o->unk410 & 4) != 0) != 0) {
-        o->unk614 &= ~4;
-        run_state(o);
-        o->unk410 &= ~4;
+    this->unk614 &= ~8;
+    func_08865934(this);
+    this->unk210 = this->unk200;
+    this->unk214 = this->unk204;
+    this->unk218 = this->unk208;
+    this->unk21C = this->unk20C;
+    this->unk410 &= ~2;
+    this->unk614 &= ~4;
+    run_state(this);
+    if ((s32)((this->unk410 & 4) != 0) != 0) {
+        this->unk614 &= ~4;
+        run_state(this);
+        this->unk410 &= ~4;
     }
-    o->unk565 = 0;
-    func_088D6B00(o);
-    func_088D6D10(o);
-    func_088D71B8(o);
-    func_088D5C7C(o);
-    if (o->unk1E6 == D_089CC438->unk28) {
-        func_09C416E0(o, 0);
+    this->unk565 = 0;
+    func_088D6B00(this);
+    func_088D6D10(this);
+    func_088D71B8(this);
+    func_088D5C7C(this);
+    if (this->unk1E6 == D_089CC438->unk28) {
+        func_09C416E0(this, 0);
     }
-    if (func_09C3E598(D_09D1A060, o, (char *)&o->unk200, (char *)((char *)o + 0x290), &h, (char *)&o->unk2A0, 0) == 1) {
-        o->unk2CC = h;
+    if (func_09C3E598(D_09D1A060, this, (char *)&this->unk200, (char *)((char *)this + 0x290), &h, (char *)&this->unk2A0, 0) == 1) {
+        this->unk2CC = h;
     }
-    o->unk204 = o->unk2CC;
-    o->unk614 &= ~0x40;
-    if (o->unk1E6 == D_089CC438->unk28) {
-        func_09AAF190_lobby_task(o);
+    this->unk204 = this->unk2CC;
+    this->unk614 &= ~0x40;
+    if (this->unk1E6 == D_089CC438->unk28) {
+        func_09AAF190_lobby_task(this);
     }
-    if (func_09AA9650_lobby_task(o) == 0) {
-        o->unk614 &= ~0x400;
+    if (func_09AA9650_lobby_task(this) == 0) {
+        this->unk614 &= ~0x400;
     } else {
-        o->unk614 |= 0x400;
+        this->unk614 |= 0x400;
     }
-    func_08866050(o);
-    func_09AB0A58_lobby_task(o);
+    func_08866050(this);
+    func_09AB0A58_lobby_task(this);
 }

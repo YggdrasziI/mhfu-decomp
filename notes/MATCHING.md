@@ -7396,6 +7396,18 @@ group of `member_names` gives it that name.
 - Left as they were: large functions whose registers change with `this` (em01 09D2A8F0, em14 09D1A3B8, em17 09D1AED0...) and
   functions whose first parameter is still a `char *`.
 
+The characters too (2026-12-26): `Unk088CE05C` (table D_089BADAC, 24 functions), `Unk09A652A0` (D_089BB2AC, 13), `Unk089BB330` (D_089BB330, 13)
+and `Unk089BAF3C` of the lobby (7). The tables show the inheritance: `Unk089BB330` keeps seven functions of `Unk09A652A0`, and a function that
+replaces another one often starts by calling it (`this->func_088CE298();` in func_09A65398_game_task and func_09AA9310_lobby_task).
+- **An object typed at last, but other code: write the plain form.** Copies in `temp` variables, made for a `char *`, give other registers
+  once the fields have a type. `if (this->unk62C != 0) { this->unk62C--; }` is the original code of func_088D6488. func_088D3F68 (1787
+  instructions), func_09A932C0_game_task (3840) and func_088CEE68 needed the types of the locals as well: `&this->unkF80` in a
+  `UnkObj_A_80 *`, not in a structure of the unit.
+- One address used twice, written the same way both times, is kept in a saved register. Two spellings of it (a member, a cast) are computed
+  twice, as in func_088CE298 (0x4E8).
+- The argument types of a virtual function come from its definitions, not from the calls that load a `u16` field: vfunc_20 takes an `int`
+  (func_088D5F30 computes it: `unsigned short` adds an `andi`), vfunc_6C takes `(unsigned short, unsigned char, int)`.
+
 ### Destructors (2026-12-25)
 
 A function that stores a table at 0x0, calls another one with (object, 0), frees the object with `func_0886454C` when its second

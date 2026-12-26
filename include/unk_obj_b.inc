@@ -53,7 +53,9 @@
     /* 0x4DC */ int unk4DC;
     /* 0x4E0 */ unsigned char unk4E0;
     /* 0x4E1 */ unsigned char unk4E1;
-    char pad4E2[0x7];
+    char pad4E2[0x2];
+    /* 0x4E4 */ unsigned char unk4E4[4]; /* a color */
+    char pad4E8[0x1];
     /* 0x4E9 */ unsigned char unk4E9;
     /* 0x4EA */ unsigned short unk4EA;
     /* 0x4EC */ unsigned short unk4EC;
@@ -187,7 +189,7 @@
     char pad5DC[0x12];
     /* 0x5EE */ unsigned char unk5EE;
     /* 0x5EF */ unsigned char unk5EF;
-    char pad5F0[0x1];
+    /* 0x5F0 */ signed char unk5F0;
     /* 0x5F1 */ unsigned char unk5F1;
     /* 0x5F2 */ signed char unk5F2;
     /* 0x5F3 */ unsigned char unk5F3;
@@ -313,4 +315,5 @@
     /* 0xF80 */ UnkObj_A_80 unkF80;
     /* 0x10C0 */ UnkObj_A_70 unk10C0;
     /* 0x10D0 */ unsigned char unk10D0[20];
-    char pad10E4[0xC];
+    /* 0x10E4 */ unsigned char unk10E4[6]; /* one for each part */
+    char pad10EA[0x6];

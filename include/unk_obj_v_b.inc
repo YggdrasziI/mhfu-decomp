@@ -11,7 +11,7 @@
     virtual void vfunc_60();
     virtual void vfunc_64();
     virtual unsigned char vfunc_68(short);
-    virtual void vfunc_6C(unsigned short, int, int);
+    virtual void vfunc_6C(unsigned short, unsigned char, int);
     virtual unsigned char vfunc_70();
     virtual void vfunc_74();
     virtual void vfunc_78();

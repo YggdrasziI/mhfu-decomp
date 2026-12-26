@@ -18,26 +18,28 @@ typedef struct Vec {
     float w;
 } Vec;
 
+extern "C" {
 extern Vec D_09BB75C0_game_task;
 extern Vec D_09BB75D0_game_task;
 extern Vec D_09BB75E0_game_task;
 
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
-extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
-extern void func_088D18F0(char *arg0, float *arg1, s32 arg2);
+extern void func_08865044(Unk089BB330 *, float *, s32, Vec *, Vec *, Vec *);
+extern void func_088D18F0(Unk089BB330 *arg0, float *arg1, s32 arg2);
+}
 
-void func_09A73010_game_task(char *arg0) {
+void Unk089BB330::func_09A73010_game_task() {
     float mtx[16] __attribute__((aligned(16)));
 
-    switch (*(u16 *)(arg0 + 0x324)) {
+    switch (this->unk324) {
     case 0x45D:
-        func_08865044(arg0, mtx, 6, &D_09BB75C0_game_task, &D_09BB75D0_game_task, &D_09BB75E0_game_task);
-        func_088D18F0(arg0, mtx, 0x13);
+        func_08865044(this, mtx, 6, &D_09BB75C0_game_task, &D_09BB75D0_game_task, &D_09BB75E0_game_task);
+        func_088D18F0(this, mtx, 0x13);
         break;
     case 0x45E:
-        if (!func_08864408(72.0f, (UnkObj_A_80 *)(arg0 + 0x80), 0)) {
-            func_08865044(arg0, mtx, 6, &D_09BB75C0_game_task, &D_09BB75D0_game_task, &D_09BB75E0_game_task);
-            func_088D18F0(arg0, mtx, 0x13);
+        if (!func_08864408(72.0f, &this->unk80, 0)) {
+            func_08865044(this, mtx, 6, &D_09BB75C0_game_task, &D_09BB75D0_game_task, &D_09BB75E0_game_task);
+            func_088D18F0(this, mtx, 0x13);
         }
         break;
     }

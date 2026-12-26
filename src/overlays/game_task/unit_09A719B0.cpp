@@ -4,6 +4,7 @@
  * Owns the jump table jtbl_09C0C2D0_game_task (16 words, 0x40 bytes) in .rodata.
  * Packet layouts are bit-fields read from the instruction shapes (names unknown).
  */
+#include "unk_objects.h"
 #include "unk_parts.h"
 #include "unk_player.h"
 #include "unk_stage.h"
@@ -19,116 +20,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
-
-struct Obj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual void v54(s32, s32, s32, s32);
-    virtual void v58();
-    virtual void v5C();
-    virtual void v60();
-    virtual void v64();
-    virtual void v68();
-    virtual void v6C(u8, u8, s32);
-    char pad0[0x1F0];
-    u32 w1F4;
-    char pad1[0x8];
-    f32 f200;
-    f32 f204;
-    f32 f208;
-    char pad2[0x84];
-    u8 b290;
-    u8 b291;
-    u16 h292;
-    u8 b294;
-    char pad3[0x3];
-    u8 b298;
-    char pad4[0x1];
-    u16 h29A;
-    char pad5[0x8];
-    u8 b2A4;
-    char pad6[0x27];
-    f32 f2CC;
-    f32 f2D0;
-    f32 f2D4;
-    f32 f2D8;
-    char pad7[0x6];
-    u16 h2E2;
-    u16 h2E4;
-    char pad8[0x3A];
-    u16 h320;
-    u16 h322;
-    char pad9[0x10];
-    s16 h334;
-    s16 h336;
-    char pad10[0xD8];
-    u32 w410;
-    s32 w414;
-    char pad11[0x6];
-    u16 h41E;
-    u16 h420;
-    char pad12[0x2];
-    u16 h424;
-    char pad13[0x134];
-    u16 h55A;
-    u8 b55C;
-    char pad14[0x6B];
-    u8 b5C8;
-    u8 b5C9;
-    u16 h5CA;
-    s16 h5CC;
-    char pad15[0x23];
-    u8 b5F1;
-    u8 b5F2;
-    char pad16[0x1B];
-    u8 b60E;
-    char pad17[0x5];
-    u32 w614;
-    char pad18[0x16];
-    u16 h62E;
-    char pad19[0x20];
-    f32 f650;
-    f32 f654;
-    f32 f658;
-    char pad20[0x14];
-    s16 h670;
-    char pad21[0xA];
-    u8 b67C;
-    char pad22[0x1];
-    s8 b67E;
-    char pad23[0x15];
-    u16 h694;
-    char pad24[0x36];
-    u32 w6CC;
-    char pad25[0xA4C];
-    u32 w111C;
-    char pad26[0x18];
-    u16 h1138;
-    u16 h113A;
-    u16 h113C;
-    u8 b113E;
-    char pad27[0x7];
-    u16 h1146;
-    char pad28[0x1];
-    s8 b1149;
-};
 
 struct P1 {
     char pad0[4];
@@ -260,30 +151,30 @@ extern u8 D_09C0BCF8_game_task[];
 
 extern void func_088AB500(u8 *, u8 *, char *);
 extern u16 func_088C77D8(Unk09A4F060 *, u8);
-extern void func_088D64E0(Obj *, s32);
-extern void func_09A8BB90_game_task(Obj *);
-extern void func_09A91E80_game_task(Obj *);
-extern void func_09AA95D0_game_task(Obj *);
-extern void func_09AA9F68_game_task(Obj *);
-extern void func_09AAADF0_game_task(Obj *);
-extern void func_09AAB080_game_task(Obj *);
-extern void func_09AAB210_game_task(Obj *);
+extern void func_088D64E0(Unk09A652A0 *, s32);
+extern void func_09A8BB90_game_task(Unk09A652A0 *);
+extern void func_09A91E80_game_task(Unk09A652A0 *);
+extern void func_09AA95D0_game_task(Unk09A652A0 *);
+extern void func_09AA9F68_game_task(Unk09A652A0 *);
+extern void func_09AAADF0_game_task(Unk09A652A0 *);
+extern void func_09AAB080_game_task(Unk09A652A0 *);
+extern void func_09AAB210_game_task(Unk09A652A0 *);
 extern void func_09B66FE0_game_task(Unk09C18FD0 *);
-extern void func_09A6D0F0_game_task(Obj *);
-extern void func_09A70160_game_task(Obj *);
-extern void func_09A6CF28_game_task(Obj *);
+extern void func_09A6D0F0_game_task(Unk09A652A0 *);
+extern void func_09A70160_game_task(Unk09A652A0 *);
+extern void func_09A6CF28_game_task(Unk09A652A0 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 func_08865CB8(Obj *, s32, s32);
+extern u8 func_08865CB8(Unk09A652A0 *, s32, s32);
 extern s32 func_088568AC(Unk089CC438 *, u16);
-extern s32 func_088D777C(Obj *, s32, s16);
-extern s16 func_088D72A4(Obj *, u16, s16, u8);
+extern s32 func_088D777C(Unk09A652A0 *, s32, s16);
+extern s16 func_088D72A4(Unk09A652A0 *, u16, s16, u8);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_09B66D50_game_task(Unk09C18FD0 *, u8, u8, u16, Vec4 *);
 extern void func_09B66E30_game_task(Unk09C18FD0 *, u8, u8, u16, Vec4 *);
-extern void func_09BB11B0_game_task(Obj *, u8, u8);
-extern void func_09BB0CD8_game_task(Obj *, u8);
+extern void func_09BB11B0_game_task(Unk09A652A0 *, u8, u8);
+extern void func_09BB0CD8_game_task(Unk09A652A0 *, u8);
 
-void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
+void Unk09A652A0::func_09A719B0_game_task(char *pkt, s32 idx) {
     u8 type;
     u8 mode;
     s32 sub;
@@ -294,106 +185,106 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
     case 1: {
         P1 *p = (P1 *)pkt;
 
-        o->w111C |= 2;
-        o->h424 = p->h24;
-        if (!(o->h424 & 0x2000)) {
-            func_09A8BB90_game_task(o);
+        this->unk111C |= 2;
+        this->unk424 = p->h24;
+        if (!(this->unk424 & 0x2000)) {
+            func_09A8BB90_game_task(this);
         }
-        o->w6CC = p->a28;
+        (*(u32 *)&this->unk6CC) = p->a28;
         if (p->b2D) {
-            o->w410 |= 8;
+            (*(u32 *)&this->unk410) |= 8;
         } else {
-            o->w410 &= ~8;
+            (*(u32 *)&this->unk410) &= ~8;
         }
         if (D_09A1DAEC->unk0 == 0) {
-            o->f200 = p->x;
-            o->f204 = p->y;
-            o->f208 = p->z;
-            o->h670 = 0;
-            o->h320 = o->w1F4 = p->h14;
+            this->unk200 = p->x;
+            this->unk204 = p->y;
+            this->unk208 = p->z;
+            this->unk670 = 0;
+            this->unk320 = (*(u32 *)&this->unk1F4) = p->h14;
         } else {
             if (p->d28) {
-                o->f200 = p->x;
-                o->f204 = p->y;
-                o->f208 = p->z;
-                o->h670 = 0;
+                this->unk200 = p->x;
+                this->unk204 = p->y;
+                this->unk208 = p->z;
+                this->unk670 = 0;
             } else {
-                o->f650 = p->x;
-                o->f654 = p->y;
-                o->f658 = p->z;
-                func_088D64E0(o, 10);
+                this->unk650 = p->x;
+                this->unk654 = p->y;
+                this->unk658 = p->z;
+                func_088D64E0(this, 10);
             }
             if (p->c26) {
-                o->h320 = o->w1F4 = p->h14;
+                this->unk320 = (*(u32 *)&this->unk1F4) = p->h14;
             } else {
-                o->h320 = p->h14;
+                this->unk320 = p->h14;
             }
         }
         sub = p->a2D;
         kind = p->a2E;
         if (kind == 3) {
-            func_09A91E80_game_task(o);
-            if (o->b113E < 99) {
-                o->b113E = o->b113E + 1;
+            func_09A91E80_game_task(this);
+            if (this->unk113E < 99) {
+                this->unk113E = this->unk113E + 1;
             } else {
-                o->b113E = 99;
+                this->unk113E = 99;
             }
         }
-        o->v6C(kind, sub, 0);
-        o->h694 = p->a22;
-        o->b55C = p->b22;
-        o->h322 = p->h18;
-        o->b60E = p->b2E;
-        o->h113A = p->a26;
-        o->h1138 = p->b26;
-        o->h2E4 = p->b28;
-        o->h55A = p->a1C;
-        o->h62E = p->a20;
-        o->h41E = p->b2C;
-        o->b5F2 = p->c20;
-        o->b67E = p->s16;
-        o->h29A = func_088C77D8(D_09A4F060, p->c28);
-        o->h420 = p->h1A;
-        o->f2CC = p->f10;
-        o->b290 = p->c1C;
-        o->b291 = p->b1C;
-        o->b294 = p->b20;
-        o->h292 = p->h1E;
-        o->b1149 = p->s17;
-        o->b67C = p->d26;
+        this->vfunc_6C((u8)kind, sub, 0);
+        this->unk694 = p->a22;
+        this->unk55C = p->b22;
+        this->unk322 = p->h18;
+        (*(u8 *)&this->unk60E) = p->b2E;
+        this->unk113A = p->a26;
+        this->unk1138 = p->b26;
+        (*(u16 *)&this->unk2E4) = p->b28;
+        (*(u16 *)&this->unk55A) = p->a1C;
+        (*(u16 *)&this->unk62E) = p->a20;
+        (*(u16 *)&this->unk41E) = p->b2C;
+        (*(u8 *)&this->unk5F2) = p->c20;
+        this->unk67E = p->s16;
+        this->unk29A = func_088C77D8(D_09A4F060, p->c28);
+        this->unk420 = p->h1A;
+        this->unk2CC = p->f10;
+        this->unk290 = p->c1C;
+        this->unk291 = p->b1C;
+        this->unk294 = p->b20;
+        this->unk292 = p->h1E;
+        this->unk1149 = p->s17;
+        this->unk67C = p->d26;
         if (kind == 0) {
             switch ((u8)sub) {
             case 0x14:
             case 0x18:
             case 0x2:
-                func_09AA95D0_game_task(o);
+                func_09AA95D0_game_task(this);
                 break;
             case 0x2F:
-                func_09AA9F68_game_task(o);
+                func_09AA9F68_game_task(this);
                 break;
             case 0x56:
                 D_089CC438->unk418 = 1;
                 break;
             case 0x63:
-                func_09AAADF0_game_task(o);
+                func_09AAADF0_game_task(this);
                 break;
             case 0x70:
-                func_09AAB080_game_task(o);
+                func_09AAB080_game_task(this);
                 break;
             case 0x71:
             case 0x75:
-                func_09AAB210_game_task(o);
+                func_09AAB210_game_task(this);
                 break;
             }
         }
-        if (o->b67E != 0) {
-            o->h334 = 0;
-            o->h336 = 0;
+        if (this->unk67E != 0) {
+            this->unk334 = 0;
+            this->unk336 = 0;
         }
         if (p->c2E) {
-            o->w614 |= 0x80000;
+            (*(u32 *)&this->unk614) |= 0x80000;
         } else {
-            o->w614 &= ~0x80000;
+            (*(u32 *)&this->unk614) &= ~0x80000;
         }
         D_09A1DAEC->unk2[(u8)idx] = 1;
         break;
@@ -404,20 +295,20 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
         s32 v;
         Unk08A62C7C *g;
 
-        o->w111C |= 2;
+        this->unk111C |= 2;
         if (D_09A1DAEC->unk2[k] == 0) {
-            o->h320 = p->h14;
-            o->f650 = p->x;
-            o->f654 = p->y;
-            o->f658 = p->z;
-            func_088D64E0(o, 0x14);
-            o->h29A = func_088C77D8(D_09A4F060, p->e18);
-            o->f2CC = p->f10;
-            o->b290 = p->c18;
-            o->b291 = p->d18;
-            o->b294 = p->b18;
-            o->h292 = p->h1C;
-            o->b67E = p->s16;
+            this->unk320 = p->h14;
+            this->unk650 = p->x;
+            this->unk654 = p->y;
+            this->unk658 = p->z;
+            func_088D64E0(this, 0x14);
+            this->unk29A = func_088C77D8(D_09A4F060, p->e18);
+            this->unk2CC = p->f10;
+            this->unk290 = p->c18;
+            this->unk291 = p->d18;
+            this->unk294 = p->b18;
+            this->unk292 = p->h1C;
+            this->unk67E = p->s16;
             D_09A1DAEC->unk2[k] = 1;
             v = p->a18;
             g = D_08A62C7C;
@@ -433,37 +324,37 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
         P3 *p = (P3 *)pkt;
         u16 v;
 
-        o->w111C |= 2;
-        o->f2D0 = p->x;
-        o->f2D4 = p->y;
-        o->f2D8 = p->z;
-        o->h2E2 = p->h10;
-        o->h29A = func_088C77D8(D_09A4F060, p->b12);
-        o->h113A = p->a12;
-        o->h1138 = p->b14;
+        this->unk111C |= 2;
+        this->unk2D0 = p->x;
+        this->unk2D4 = p->y;
+        this->unk2D8 = p->z;
+        this->unk2E2 = p->h10;
+        this->unk29A = func_088C77D8(D_09A4F060, p->b12);
+        this->unk113A = p->a12;
+        this->unk1138 = p->b14;
         v = p->a14;
         if (v == 0) {
-            func_09A6D0F0_game_task(o);
+            func_09A6D0F0_game_task(this);
         } else {
-            o->h1146 = v;
+            (*(u16 *)&this->unk1146) = v;
         }
         if (type == 3) {
-            o->b2A4 = 0;
+            this->unk2A4 = 0;
         } else {
-            o->b2A4 = 1;
+            this->unk2A4 = 1;
         }
-        o->v40();
-        o->f200 = o->f2D0;
-        o->f204 = o->f2D4;
-        o->f208 = o->f2D8;
-        o->h320 = o->w1F4 = o->h2E2;
+        this->vfunc_40();
+        this->unk200 = this->unk2D0;
+        this->unk204 = this->unk2D4;
+        this->unk208 = this->unk2D8;
+        this->unk320 = (*(u32 *)&this->unk1F4) = this->unk2E2;
         if (type == 5) {
-            func_09A70160_game_task(o);
+            func_09A70160_game_task(this);
         }
         if (p->c12) {
-            o->w410 |= 8;
+            (*(u32 *)&this->unk410) |= 8;
         } else {
-            o->w410 &= ~8;
+            (*(u32 *)&this->unk410) &= ~8;
         }
         break;
     }
@@ -471,104 +362,104 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
         P3 *p = (P3 *)pkt;
 
         if (func_088C77D8(D_09A4F060, p->b12) == 0x54 || func_088C77D8(D_09A4F060, p->b12) == 0x7F) {
-            o->f2D0 = p->x;
-            o->f2D4 = p->y;
-            o->f2D8 = p->z;
-            o->h2E2 = p->h10;
-            o->h29A = func_088C77D8(D_09A4F060, p->b12);
-            o->h113A = p->a12;
-            o->h1138 = p->b14;
-            func_09A6D0F0_game_task(o);
-            o->b2A4 = 3;
-            o->v40();
-            o->f200 = o->f2D0;
-            o->f204 = o->f2D4;
-            o->f208 = o->f2D8;
-            o->h320 = o->w1F4 = o->h2E2;
-            func_09A70160_game_task(o);
+            this->unk2D0 = p->x;
+            this->unk2D4 = p->y;
+            this->unk2D8 = p->z;
+            this->unk2E2 = p->h10;
+            this->unk29A = func_088C77D8(D_09A4F060, p->b12);
+            this->unk113A = p->a12;
+            this->unk1138 = p->b14;
+            func_09A6D0F0_game_task(this);
+            this->unk2A4 = 3;
+            this->vfunc_40();
+            this->unk200 = this->unk2D0;
+            this->unk204 = this->unk2D4;
+            this->unk208 = this->unk2D8;
+            this->unk320 = (*(u32 *)&this->unk1F4) = this->unk2E2;
+            func_09A70160_game_task(this);
             if (p->c12) {
-                o->w410 |= 8;
+                (*(u32 *)&this->unk410) |= 8;
             } else {
-                o->w410 &= ~8;
+                (*(u32 *)&this->unk410) &= ~8;
             }
         } else {
-            func_09A6CF28_game_task(o);
+            func_09A6CF28_game_task(this);
         }
         break;
     }
     case 6: {
         P6 *p = (P6 *)pkt;
 
-        o->h424 = p->h12;
-        if (!(o->h424 & 0x2000)) {
-            func_09A8BB90_game_task(o);
+        this->unk424 = p->h12;
+        if (!(this->unk424 & 0x2000)) {
+            func_09A8BB90_game_task(this);
         }
         if (p->c18) {
-            o->w410 |= 8;
+            (*(u32 *)&this->unk410) |= 8;
         } else {
-            o->w410 &= ~8;
+            (*(u32 *)&this->unk410) &= ~8;
         }
         if (p->b1B) {
-            o->f200 = p->x;
-            o->f204 = p->y;
-            o->f208 = p->z;
-            o->h670 = 0;
+            this->unk200 = p->x;
+            this->unk204 = p->y;
+            this->unk208 = p->z;
+            this->unk670 = 0;
         } else {
-            o->f650 = p->x;
-            o->f654 = p->y;
-            o->f658 = p->z;
-            func_088D64E0(o, 10);
+            this->unk650 = p->x;
+            this->unk654 = p->y;
+            this->unk658 = p->z;
+            func_088D64E0(this, 10);
         }
         if (p->b1A) {
-            o->h320 = o->w1F4 = p->h10;
+            this->unk320 = (*(u32 *)&this->unk1F4) = p->h10;
         } else {
-            o->h320 = p->h10;
+            this->unk320 = p->h10;
         }
         sub = p->a1A;
         kind = p->b18;
-        o->v6C(kind, sub, 0);
-        o->h694 = p->a16;
-        o->b55C = p->b16;
-        o->h322 = p->h14;
-        o->b5C9 = p->b1C;
-        o->h5CA = p->a18;
-        o->h5CC = p->a1B;
+        this->vfunc_6C((u8)kind, sub, 0);
+        this->unk694 = p->a16;
+        this->unk55C = p->b16;
+        this->unk322 = p->h14;
+        this->unk5C9 = p->b1C;
+        this->unk5CA = p->a18;
+        this->unk5CC = p->a1B;
         break;
     }
     case 7: {
         P7 *p = (P7 *)pkt;
-        Obj *t;
+        Unk09A652A0 *t;
         s32 n;
 
         if (p->d == D_089CC438->unk28) {
-            t = (Obj *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-            t->b5C8 = p->c;
-            if (func_08865CB8(t, 0, 0x67) != 0 && t->b5C9 == p->c && t->h5CA == p->a &&
-                (n = t->h5CC, n == p->b) && func_088568AC(D_089CC438, t->h5CA) >= n) {
-                func_088D777C(t, t->h5CA, -n);
-                func_088D72A4(t, t->h5CA, -t->h5CC, 0);
-                t->v54(8, 1, 0, 0);
-                t->b5C8 = 0xFF;
+            t = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            t->unk5C8 = p->c;
+            if (func_08865CB8(t, 0, 0x67) != 0 && t->unk5C9 == p->c && t->unk5CA == p->a &&
+                (n = t->unk5CC, n == p->b) && func_088568AC(D_089CC438, t->unk5CA) >= n) {
+                func_088D777C(t, t->unk5CA, -n);
+                func_088D72A4(t, t->unk5CA, -t->unk5CC, 0);
+                t->vfunc_54(8, 1, 0, 0);
+                t->unk5C8 = 0xFF;
             } else {
-                t->v54(8, 2, 0, 0);
+                t->vfunc_54(8, 2, 0, 0);
             }
         }
         break;
     }
     case 8: {
         P7 *p = (P7 *)pkt;
-        Obj *t;
+        Unk09A652A0 *t;
         u16 a;
 
         if (p->c == D_089CC438->unk28) {
-            t = (Obj *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            t = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             if (p->e & 1) {
-                t->b5C8 = 1;
+                t->unk5C8 = 1;
                 a = p->a;
                 func_088D72A4(t, a, p->b, 0);
                 func_08830728(D_089CBBEC, 1, 0xD, a);
             } else {
-                t->b5C8 = 2;
+                t->unk5C8 = 2;
             }
         }
         break;
@@ -591,51 +482,51 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
     }
     case 10: {
         P10 *p = (P10 *)pkt;
-        Obj *t;
+        Unk09A652A0 *t;
         u8 c;
 
-        o->h424 = p->h18;
-        if (!(o->h424 & 0x2000)) {
-            func_09A8BB90_game_task(o);
+        this->unk424 = p->h18;
+        if (!(this->unk424 & 0x2000)) {
+            func_09A8BB90_game_task(this);
         }
-        o->w6CC = p->a;
-        o->b5F1 = p->c;
-        o->h29A = func_088C77D8(D_09A4F060, p->b);
+        (*(u32 *)&this->unk6CC) = p->a;
+        this->unk5F1 = p->c;
+        this->unk29A = func_088C77D8(D_09A4F060, p->b);
         if (p->f) {
-            o->w614 |= 0x80000;
+            (*(u32 *)&this->unk614) |= 0x80000;
         } else {
-            o->w614 &= ~0x80000;
+            (*(u32 *)&this->unk614) &= ~0x80000;
         }
         if (p->d) {
-            o->b5F1 |= 0x80;
+            this->unk5F1 |= 0x80;
         }
         if (p->e) {
-            o->b5F1 |= 0x40;
+            this->unk5F1 |= 0x40;
         }
-        t = (Obj *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-        if (t->b298 != 3 && t->b298 != 4 && t->b2A4 == 0) {
-            if (t->h29A == o->h29A) {
-                c = D_09C0BCF8_game_task[o->b5F1 & 0x3F];
+        t = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        if (t->unk298 != 3 && t->unk298 != 4 && t->unk2A4 == 0) {
+            if (t->unk29A == this->unk29A) {
+                c = D_09C0BCF8_game_task[this->unk5F1 & 0x3F];
                 switch (c) {
                 case 0:
-                    func_09BB11B0_game_task(o, o->b5F1, 1);
+                    func_09BB11B0_game_task(this, this->unk5F1, 1);
                 case 0xD:
-                    func_09BB0CD8_game_task(o, c);
+                    func_09BB0CD8_game_task(this, c);
                     break;
                 case 0x29:
-                    func_09BB11B0_game_task(o, o->b5F1, 1);
+                    func_09BB11B0_game_task(this, this->unk5F1, 1);
                     break;
                 default:
                     if ((u32)(c - 3) < 2) {
-                        func_09BB0CD8_game_task(o, c);
+                        func_09BB0CD8_game_task(this, c);
                     }
-                    t->b5F1 = o->b5F1;
-                    func_09BB11B0_game_task(t, o->b5F1, 1);
+                    t->unk5F1 = this->unk5F1;
+                    func_09BB11B0_game_task(t, this->unk5F1, 1);
                     break;
                 }
             } else {
-                if (D_09C0BCF8_game_task[o->b5F1 & 0x3F] == 0) {
-                    func_09BB11B0_game_task(o, o->b5F1, 1);
+                if (D_09C0BCF8_game_task[this->unk5F1 & 0x3F] == 0) {
+                    func_09BB11B0_game_task(this, this->unk5F1, 1);
                 }
             }
         }
@@ -646,33 +537,33 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
 
         if (D_09A1DAEC->unk2[(u8)idx] == 0) {
             if (D_09A1DAEC->unk0 == 0) {
-                o->h320 = o->w1F4 = p->h14;
-                o->f200 = p->x;
-                o->f204 = p->y;
-                o->f208 = p->z;
-                o->h670 = 0;
+                this->unk320 = (*(u32 *)&this->unk1F4) = p->h14;
+                this->unk200 = p->x;
+                this->unk204 = p->y;
+                this->unk208 = p->z;
+                this->unk670 = 0;
             } else {
-                o->h320 = p->h14;
-                o->f650 = p->x;
-                o->f654 = p->y;
-                o->f658 = p->z;
+                this->unk320 = p->h14;
+                this->unk650 = p->x;
+                this->unk654 = p->y;
+                this->unk658 = p->z;
                 if (D_09A1DAEC->unk0 == 1) {
-                    func_088D64E0(o, 5);
+                    func_088D64E0(this, 5);
                 } else if (D_09A1DAEC->unk0 == 2) {
-                    func_088D64E0(o, 10);
+                    func_088D64E0(this, 10);
                 } else {
-                    func_088D64E0(o, 0x14);
+                    func_088D64E0(this, 0x14);
                 }
             }
-            o->h29A = func_088C77D8(D_09A4F060, p->a);
-            o->f2CC = p->f10;
-            o->b67E = p->s16;
-            o->h424 = p->b;
-            if (!(o->h424 & 0x2000)) {
-                func_09A8BB90_game_task(o);
+            this->unk29A = func_088C77D8(D_09A4F060, p->a);
+            this->unk2CC = p->f10;
+            this->unk67E = p->s16;
+            this->unk424 = p->b;
+            if (!(this->unk424 & 0x2000)) {
+                func_09A8BB90_game_task(this);
             }
-            o->b1149 = p->s17;
-            o->h62E = p->c;
+            this->unk1149 = p->s17;
+            (*(u16 *)&this->unk62E) = p->c;
         }
         break;
     }
@@ -682,44 +573,44 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
 
         if (D_09A1DAEC->unk2[(u8)idx] == 0) {
             if (D_09A1DAEC->unk0 == 0) {
-                o->h320 = o->w1F4 = p->h14;
-                o->f200 = p->x;
-                o->f204 = p->y;
-                o->f208 = p->z;
-                o->h670 = 0;
+                this->unk320 = (*(u32 *)&this->unk1F4) = p->h14;
+                this->unk200 = p->x;
+                this->unk204 = p->y;
+                this->unk208 = p->z;
+                this->unk670 = 0;
             } else {
-                o->h320 = p->h14;
-                o->f650 = p->x;
-                o->f654 = p->y;
-                o->f658 = p->z;
+                this->unk320 = p->h14;
+                this->unk650 = p->x;
+                this->unk654 = p->y;
+                this->unk658 = p->z;
                 if (D_09A1DAEC->unk0 == 1) {
-                    func_088D64E0(o, 5);
+                    func_088D64E0(this, 5);
                 } else if (D_09A1DAEC->unk0 == 2) {
-                    func_088D64E0(o, 10);
+                    func_088D64E0(this, 10);
                 } else {
-                    func_088D64E0(o, 0x14);
+                    func_088D64E0(this, 0x14);
                 }
             }
-            o->h29A = func_088C77D8(D_09A4F060, p->lo);
-            o->f2CC = p->f10;
-            o->b67E = p->s16;
-            o->w6CC = p->a;
+            this->unk29A = func_088C77D8(D_09A4F060, p->lo);
+            this->unk2CC = p->f10;
+            this->unk67E = p->s16;
+            (*(u32 *)&this->unk6CC) = p->a;
             v = p->c;
             if (v == 0) {
-                func_09A6D0F0_game_task(o);
+                func_09A6D0F0_game_task(this);
             } else {
-                o->h1146 = v;
+                (*(u16 *)&this->unk1146) = v;
             }
-            o->b67C = p->b4;
+            this->unk67C = p->b4;
             if (p->b5) {
-                o->w410 |= 8;
+                (*(u32 *)&this->unk410) |= 8;
             } else {
-                o->w410 &= ~8;
+                (*(u32 *)&this->unk410) &= ~8;
             }
             if (p->b) {
-                o->w614 |= 0x80000;
+                (*(u32 *)&this->unk614) |= 0x80000;
             } else {
-                o->w614 &= ~0x80000;
+                (*(u32 *)&this->unk614) &= ~0x80000;
             }
         }
         break;
@@ -729,32 +620,32 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
 
         if (D_09A1DAEC->unk2[(u8)idx] == 0) {
             if (D_09A1DAEC->unk0 == 0) {
-                o->h320 = o->w1F4 = p->h14;
-                o->f200 = p->x;
-                o->f204 = p->y;
-                o->f208 = p->z;
-                o->h670 = 0;
+                this->unk320 = (*(u32 *)&this->unk1F4) = p->h14;
+                this->unk200 = p->x;
+                this->unk204 = p->y;
+                this->unk208 = p->z;
+                this->unk670 = 0;
             } else {
-                o->h320 = p->h14;
-                o->f650 = p->x;
-                o->f654 = p->y;
-                o->f658 = p->z;
+                this->unk320 = p->h14;
+                this->unk650 = p->x;
+                this->unk654 = p->y;
+                this->unk658 = p->z;
                 if (D_09A1DAEC->unk0 == 1) {
-                    func_088D64E0(o, 5);
+                    func_088D64E0(this, 5);
                 } else if (D_09A1DAEC->unk0 == 2) {
-                    func_088D64E0(o, 10);
+                    func_088D64E0(this, 10);
                 } else {
-                    func_088D64E0(o, 0x14);
+                    func_088D64E0(this, 0x14);
                 }
             }
-            o->h29A = func_088C77D8(D_09A4F060, p->lo);
-            o->f2CC = p->f10;
-            o->b67E = p->s16;
-            o->b290 = p->b;
-            o->b291 = p->hi;
-            o->b294 = p->a;
-            o->h292 = p->h18;
-            o->h113C = p->c;
+            this->unk29A = func_088C77D8(D_09A4F060, p->lo);
+            this->unk2CC = p->f10;
+            this->unk67E = p->s16;
+            this->unk290 = p->b;
+            this->unk291 = p->hi;
+            this->unk294 = p->a;
+            this->unk292 = p->h18;
+            (*(u16 *)&this->unk113C) = p->c;
         }
         break;
     }
@@ -763,33 +654,33 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
 
         if (D_09A1DAEC->unk2[(u8)idx] == 0) {
             if (D_09A1DAEC->unk0 == 0) {
-                o->h320 = o->w1F4 = p->h14;
-                o->f200 = p->x;
-                o->f204 = p->y;
-                o->f208 = p->z;
-                o->h670 = 0;
+                this->unk320 = (*(u32 *)&this->unk1F4) = p->h14;
+                this->unk200 = p->x;
+                this->unk204 = p->y;
+                this->unk208 = p->z;
+                this->unk670 = 0;
             } else {
-                o->h320 = p->h14;
-                o->f650 = p->x;
-                o->f654 = p->y;
-                o->f658 = p->z;
+                this->unk320 = p->h14;
+                this->unk650 = p->x;
+                this->unk654 = p->y;
+                this->unk658 = p->z;
                 if (D_09A1DAEC->unk0 == 1) {
-                    func_088D64E0(o, 5);
+                    func_088D64E0(this, 5);
                 } else if (D_09A1DAEC->unk0 == 2) {
-                    func_088D64E0(o, 10);
+                    func_088D64E0(this, 10);
                 } else {
-                    func_088D64E0(o, 0x14);
+                    func_088D64E0(this, 0x14);
                 }
             }
-            o->h29A = func_088C77D8(D_09A4F060, p->lo);
-            o->f2CC = p->f10;
-            o->b67E = p->s16;
-            o->b60E = p->b;
+            this->unk29A = func_088C77D8(D_09A4F060, p->lo);
+            this->unk2CC = p->f10;
+            this->unk67E = p->s16;
+            (*(u8 *)&this->unk60E) = p->b;
             if (p->c == 1) {
-                o->w414 = p->a;
+                this->unk414 = p->a;
             }
-            o->h2E4 = p->b8;
-            o->h41E = p->c8;
+            (*(u16 *)&this->unk2E4) = p->b8;
+            (*(u16 *)&this->unk41E) = p->c8;
         }
         break;
     }

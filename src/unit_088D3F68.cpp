@@ -50,18 +50,12 @@ typedef struct Part {
     Mat *unk8;
 } Part;
 
-typedef struct Mdl {
-    char pad0[0x110];
-    UnkObj_A_80_110 *unk110;
-    UnkObj_A_80_110 *unk114;
-} Mdl;
-
 typedef struct Hdr {
     char pad0[5];
     u8 unk5;
 } Hdr;
 
-typedef struct VFx { virtual void vfunc_08(); virtual void vfunc_0C(char *, Mtx *, float, float, float); } VFx;
+typedef struct VFx { virtual void vfunc_08(); virtual void vfunc_0C(float *, Mtx *, float, float, float); } VFx;
 
 #define DEG_TO_RAD(a) (6.2831855f * ((a) / 360.0f))
 
@@ -73,16 +67,16 @@ extern float D_089AD628[][6];
 extern Vec D_089AFB00[][9];
 extern Vec D_089AFC50[][5];
 
-extern void func_0884CDE4(Unk089CBFFC *, char *);
+extern void func_0884CDE4(Unk089CBFFC *, float *);
 extern void func_08860648(UnkObj_A_80_110 *);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
-extern void func_088CF2C8(char *arg0, u8 arg1, u8 arg2);
-extern void func_088D08D4(char *arg0, u8 arg1, s32 arg2, u8 arg3);
+extern void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2);
+extern void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3);
 extern u8 func_088D27F4(UnkObj_A *);
 extern s32 func_088D2830(UnkObj_A *);
-extern s32 func_088D286C(Unk09A652A0 *);
+extern s32 func_088D286C(Unk088CE05C *);
 extern void func_088D5B54(UnkObj_A *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -244,11 +238,11 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
     }
 }
 
-#define KIND (*(u8 *)(arg0 + 0x1E8))
-#define FOG (*(u8 *)(arg0 + 0x230))
+#define KIND (this->unk1E8)
+#define FOG (this->unk230)
 #define POS(b) (&(b)->unk150[0].unk0[12])
 
-void func_088D3F68(char *arg0) {
+void Unk088CE05C::func_088D3F68() {
     /* The stack slots are in the reverse of this order. */
     Vec ofs;
     Vec pos;
@@ -259,11 +253,11 @@ void func_088D3F68(char *arg0) {
     Mtx world;
     Mtx smtx;
     Mtx ident;
-    char *p = *(char **)(arg0 + 0x190);
-    Part *part = (Part *)(arg0 + 0xF60);
-    Mdl *mdl = (Mdl *)(arg0 + 0xF80);
-    char *ctx = arg0 + 0x10C0;
-    UnkObj_A_80_110 *bones = *(UnkObj_A_80_110 **)(arg0 + 0x1090);
+    char *p = (char *)this->unk80.unk110[0];
+    Part *part = (Part *)&this->unkF60;
+    UnkObj_A_80 *mdl = &this->unkF80;
+    UnkObj_A_70 *ctx = &this->unk10C0;
+    UnkObj_A_80_110 *bones = this->unkF80.unk110[0];
     s32 i;
     s32 n;
     u8 *ids;
@@ -291,13 +285,13 @@ void func_088D3F68(char *arg0) {
     }
     switch (KIND) {
     case 6:
-        idx = (*(Hdr **)(arg0 + 0x7F4))->unk5;
+        idx = ((Hdr *)this->unk7F4)->unk5;
         vec_copy(&ofs, &D_089AFB00[idx][5]);
         vec_copy(&rot, &D_089AFB00[idx][6]);
         vec_tfm3(&tmp, (Mtx *)(p + 0x1560), &ofs);
         break;
     case 10:
-        idx = (*(Hdr **)(arg0 + 0x7F4))->unk5;
+        idx = ((Hdr *)this->unk7F4)->unk5;
         vec_copy(&ofs, &D_089AFC50[idx][3]);
         vec_copy(&rot, &D_089AFC50[idx][4]);
         vec_tfm3(&tmp, (Mtx *)(p + 0x17B0), &ofs);
@@ -441,12 +435,12 @@ void func_088D3F68(char *arg0) {
         vec3_copy((Vec *) &m3->m[12], &ofs.x);
         break;
     }
-    func_088D5B54((UnkObj_A *)arg0);
-    func_088CF2C8(arg0, *(u8 *)(arg0 + 0x612), 0x20);
-    ((VFx *) bones)->vfunc_0C(arg0 + 0x10, &world, 1.0f, 1.0f, 1.0f);
+    func_088D5B54(this);
+    func_088CF2C8(this, this->unk612, 0x20);
+    ((VFx *) bones)->vfunc_0C(this->unk10, &world, 1.0f, 1.0f, 1.0f);
     func_08860648(bones);
     if (KIND == 3 || KIND == 9 || KIND == 4 || KIND == 6 || KIND == 10) {
-        bones = mdl->unk114;
+        bones = mdl->unk110[1];
         switch (KIND) {
         case 4:
             mtx_copy(&world, (Mtx *)(p + 0x27E0));
@@ -467,7 +461,7 @@ void func_088D3F68(char *arg0) {
             break;
         case 6:
             mtx_copy(&world, (Mtx *)(p + 0x1560));
-            idx = (*(Hdr **)(arg0 + 0x7F4))->unk5;
+            idx = ((Hdr *)this->unk7F4)->unk5;
             vec_copy(&ofs, &D_089AFB00[idx][7]);
             vec_copy(&rot, &D_089AFB00[idx][8]);
             mtx_identity((Mtx *)bones[0].unk150[0].unk0);
@@ -483,10 +477,10 @@ void func_088D3F68(char *arg0) {
         }
         vec_tfm3(&tmp, &world, &ofs);
         vec_add((Vec *) &world.m[12], *(Vec *) &world.m[12], tmp);
-        ((VFx *) bones)->vfunc_0C(arg0 + 0x10, &world, 1.0f, 1.0f, 1.0f);
+        ((VFx *) bones)->vfunc_0C(this->unk10, &world, 1.0f, 1.0f, 1.0f);
         func_08860648(bones);
     }
-    func_0884CDE4(D_089CBFFC, arg0 + 0x10);
+    func_0884CDE4(D_089CBFFC, this->unk10);
     for (i = 0; i < *(u16 *)(part->unk0 + 0x1C); i++) {
         n = (u8) func_08862748((UnkObj_A_50_0 *)part->unk0, i);
         ids = func_08862768((UnkObj_A_50_0 *)part->unk0, i, 0);
@@ -496,19 +490,19 @@ void func_088D3F68(char *arg0) {
             if (i == 0) {
                 if (KIND == 1 || KIND == 5) {
                     if (j == 1) {
-                        if (!(u8) func_088D286C((Unk09A652A0 *)arg0)) {
+                        if (!(u8) func_088D286C(this)) {
                             m->unk0[3] = 0;
                         }
                     }
                     if (j == 2) {
                         if (KIND == 1) {
-                            if (!(u8) func_088D2830((UnkObj_A *)arg0)) {
+                            if (!(u8) func_088D2830(this)) {
                                 m->unk0[3] = 0;
                                 continue;
                             }
                         }
                         if (KIND == 5) {
-                            if (func_088D27F4((UnkObj_A *)arg0) == 0) {
+                            if (func_088D27F4(this) == 0) {
                                 m->unk0[3] = 0;
                             }
                         }
@@ -527,8 +521,8 @@ void func_088D3F68(char *arg0) {
                 }
             }
         }
-        func_088D08D4(arg0, *(u8 *)(arg0 + 0x612), i, 0x20);
-        func_0886477C((UnkObj_A_50 *)part, (UnkObj_A_80 *)mdl, (UnkObj_A_70 *)ctx, i);
+        func_088D08D4(this, this->unk612, i, 0x20);
+        func_0886477C((UnkObj_A_50 *)part, mdl, ctx, i);
         *D_089CC000 = 0x4A000000;
         D_089CC000++;
         *D_089CC000 = 0x4B000000;

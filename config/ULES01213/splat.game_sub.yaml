@@ -451,7 +451,7 @@ segments:
       - [0x2C090, c, overlays/game_sub/unit_09C45090]
       - [0x2C0E0, c, overlays/game_sub/unit_09C450E0]
       - [0x2C0F0, c, overlays/game_sub/unit_09C450F0]
-      - [0x2C100, c, overlays/game_sub/unit_09C45100]
+      - [0x2C100, cpp, overlays/game_sub/unit_09C45100]
       - [0x2FB78, cpp, overlays/game_sub/unit_09C48B78]
       - [0x2FC30, c, overlays/game_sub/unit_09C48C30]
       - [0x34750, c, overlays/game_sub/unit_09C4D750]
