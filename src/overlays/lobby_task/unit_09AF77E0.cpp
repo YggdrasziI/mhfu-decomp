@@ -1,6 +1,7 @@
 /* unit_09AF77E0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF77E0_lobby_task.
  */
+#include "unk_lists.h"
 #include "unk_player.h"
 #include "unk_main.h"
 #include "unk_objects.h"
@@ -15,10 +16,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 typedef union Col {
     u32 w;
     struct {
@@ -26,51 +23,7 @@ typedef union Col {
     } c;
 } Col;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char *vt;
-    struct Obj *next;
-    struct Obj *prev;
-    char *ent;          /* 0x0C */
-    Vec pos;            /* 0x10 */
-    char pad20[4];
-    u8 kind;            /* 0x24 */
-    char pad25[3];
-    u8 step;            /* 0x28 */
-    char pad29;
-    u8 b2A;
-    u8 b2B;
-    char *mdl;          /* 0x2C */
-    char *anim;         /* 0x30 */
-    char pad34[4];
-    s16 timer;          /* 0x38 */
-    char pad3A[2];
-    f32 f3C;
-    char pad40[4];
-    char *node;         /* 0x44 */
-    s32 flags;          /* 0x48 */
-    PMF pm;             /* 0x4C */
-    char pad58[8];
-    u16 h60;
-    u16 h62;
-    char pad64[0xC];
-    Vec base;           /* 0x70 */
-    Vec v80;
-    Vec v90;
-    Vec vA0;
-    char *keys;         /* 0xB0 */
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define ANGR(x) ((u16)(s32)(0.5f + 65536.0f * (x) / 6.2831855f))
@@ -284,48 +237,48 @@ static inline f32 dist_sq(Vec *a, Vec *b) {
     return r;
 }
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+static inline void set_pm(Unk089BB114 *o) {
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
-void func_09AF77E0_lobby_task(Obj *o) {
+void Unk089BB114::func_09AF77E0_lobby_task() {
     Vec v;
     Mtx m;
     Vec d;
-    char *ent;
+    UnkObj_A *ent;
     u16 cur;
     u16 ang;
     u16 diff;
 
     if (func_08865CB8((UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 8, 0x10)) {
-        set_pm(o);
-        o->flags &= ~0x10;
+        set_pm(this);
+        this->unk48 &= ~0x10;
         return;
     }
-    ent = o->ent;
-    switch (o->step) {
+    ent = this->unkC;
+    switch (this->unk28) {
     case 0:
-        o->b2A = func_088900C4(D_08A631A0, 1) & 0x3F;
-        o->b2B = func_088900C4(D_08A631A0, 1) % 18 + 11;
-        o->step++;
-        o->timer = 0;
+        this->unk2A = func_088900C4(D_08A631A0, 1) & 0x3F;
+        this->unk2B = func_088900C4(D_08A631A0, 1) % 18 + 11;
+        this->unk28++;
+        this->unk38 = 0;
         /* fallthrough */
     case 1:
-        if (o->timer > o->b2A) {
-            o->b2A = func_088900C4(D_08A631A0, 1) & 0xF;
-            o->step++;
+        if (this->unk38 > this->unk2A) {
+            this->unk2A = func_088900C4(D_08A631A0, 1) & 0xF;
+            this->unk28++;
         } else {
-            cur = ANGR(o->v90.y);
-            d.x = *(f32 *)(ent + 0x40) - o->pos.x;
+            cur = ANGR(this->unk90.y);
+            d.x = *(f32 *)((char *)ent + 0x40) - this->unk10.x;
             d.y = 0.0f;
-            d.z = *(f32 *)(ent + 0x48) - o->pos.z;
+            d.z = *(f32 *)((char *)ent + 0x48) - this->unk10.z;
             d.w = 0.0f;
             ang = ANGR(vec_yaw(&d)) + 0x4000;
-            o->v90.y = ANG((u32)ang);
-            diff = ANGR(o->v90.y) - cur;
+            this->unk90.y = ANG((u32)ang);
+            diff = ANGR(this->unk90.y) - cur;
             if (diff < 0xFA00) {
                 if (diff > 0x600) {
                     if (diff < 0x8000) {
@@ -333,23 +286,23 @@ void func_09AF77E0_lobby_task(Obj *o) {
                     } else {
                         diff = 0xFA00;
                     }
-                    o->v90.y = ANG(diff + cur);
+                    this->unk90.y = ANG(diff + cur);
                 }
             }
-            vec_set(&v, 0.0f, 0.0f, (f32)(u32)o->b2B / 2.0f, 0.0f);
-            mtx_make_rot_y(&m, o->v90.y);
+            vec_set(&v, 0.0f, 0.0f, (f32)(u32)this->unk2B / 2.0f, 0.0f);
+            mtx_make_rot_y(&m, this->unk90.y);
             vec_xform(&v, &v, &m);
-            vec_add(&v, &o->pos, &o->pos);
-            if (dist_sq((Vec *)(ent + 0x40), &o->pos) < 400.0f) {
-                if (o->b2A > 1) {
-                    o->b2A = (s32)o->b2A >> 1;
+            vec_add(&v, &this->unk10, &this->unk10);
+            if (dist_sq((Vec *)((char *)ent + 0x40), &this->unk10) < 400.0f) {
+                if (this->unk2A > 1) {
+                    this->unk2A = (s32)this->unk2A >> 1;
                 }
             }
         }
         /* fallthrough */
     case 2:
-        if (o->timer > o->b2A) {
-            o->step = 0;
+        if (this->unk38 > this->unk2A) {
+            this->unk28 = 0;
         }
         break;
     }

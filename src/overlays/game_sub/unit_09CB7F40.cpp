@@ -2,7 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09CB7F40_game_sub.
  */
+#include "unk_lists.h"
 #include "unk_main.h"
+#pragma exceptions off
 
 /* func_09CB7F40_game_sub (game_sub.ovl, ULES01213)
  *
@@ -18,13 +20,15 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 
+extern "C" {
+
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 D_09D1A0C0_game_sub;
 extern u8 D_09D1A0C8_game_sub[];
 extern u8 *D_09D1A0F8_game_sub;
 
-void func_09CB7F40_game_sub(char *o)
+void Unk089BE110::func_09CB7F40_game_sub()
 {
     s32 n;
     s32 r;
@@ -34,8 +38,10 @@ void func_09CB7F40_game_sub(char *o)
         n = D_09D1A0C0_game_sub;
         r = func_088900C4(D_08A631A0, 1) % n;
         slot = &D_09D1A0C8_game_sub[r];
-    } while (*slot != 0 || (D_09D1A0F8_game_sub + r)[*(s8 *)(o + 0x60) * n] != 1);
-    D_09D1A0C8_game_sub[*(s8 *)(o + 0x60)] = 0;
-    *(s8 *)(o + 0x60) = r;
+    } while (*slot != 0 || (D_09D1A0F8_game_sub + r)[this->unk60 * n] != 1);
+    D_09D1A0C8_game_sub[this->unk60] = 0;
+    this->unk60 = r;
     *slot = 1;
+}
+
 }

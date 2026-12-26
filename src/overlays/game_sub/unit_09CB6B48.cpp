@@ -41,7 +41,6 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
 void func_09CB7DB8_game_sub(Unk09D19760_19030_0 *, s32);
-void func_09CB7F40_game_sub(Unk09D19760_19030_0 *);
 void func_09CB7E30_game_sub(Unk09D19760_19030_0 *);
 void func_09CB7B40_game_sub(Unk09D19760_19030_0 *, f32);
 
@@ -375,7 +374,7 @@ void Unk089BE110::func_09CB6B48_game_sub() {
     case 1:
         switch (this->unk28) {
         case 0:
-            func_09CB7F40_game_sub((Unk09D19760_19030_0 *)this);
+            this->func_09CB7F40_game_sub();
             e = &D_09D1A0E8_game_sub[this->unk60];
             vec_copy(e, &this->unkA0);
             this->unkA0.y += 5.0f;

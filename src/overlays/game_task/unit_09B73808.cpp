@@ -86,7 +86,6 @@ extern void func_08861D7C(UnkObj_A_50 *, UnkObj_A_70 *, Mtx *, s16, u16, Col);
 extern void func_09C34320(Unk09D19760 *, Col *);
 extern void func_09B80A00_game_task(Unk089BD428 *, Mtx *, Vec *);
 extern void func_09B80AF8_game_task(Unk089BD428 *, Key *, s32, Col *);
-extern void func_09B80E20_game_task(Unk089BD428 *, char *, char *, Mtx *, s32, u16, s16);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -459,7 +458,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
                 }
                 c.w = col.w;
                 c.c.b3 = alpha;
-                func_09B80E20_game_task(this, mdl, tex, &m, c.w, t, md);
+                this->func_09B80E20_game_task(mdl, tex, &m, c.w, t, md);
                 t = 1;
             }
             break;
@@ -473,7 +472,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
                 rot_x(&m, ANGU(p->unk14));
                 POS();
                 rgb = (cb << 16) | (cr | (cg << 8));
-                func_09B80E20_game_task(this, (char *)mdl0, tex0, &m, ((u8)(u32)(0.3f * (f32)alpha) << 24) | rgb, t, md);
+                this->func_09B80E20_game_task((char *)mdl0, tex0, &m, ((u8)(u32)(0.3f * (f32)alpha) << 24) | rgb, t, md);
                 t = 1;
             }
             GE_PUT(0xE7000000);
@@ -493,7 +492,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
         GE_PUT(0xE7000001);
         v = 0.1f * (f32)(this->unkC2 % 10);
         GE_V(v);
-        func_09B80E20_game_task(this, mdl, tex, &m, -1, t, mode);
+        this->func_09B80E20_game_task(mdl, tex, &m, -1, t, mode);
         break;
     case 0x24:
     case 0x25:
@@ -506,7 +505,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
         rot_y(&m, ANGU(p->unk16));
         POS();
         col.w = -1;
-        func_09B80E20_game_task(this, mdl, tex, &m, col.w, t, 4);
+        this->func_09B80E20_game_task(mdl, tex, &m, col.w, t, 4);
         md = 0x54;
         mtx_scale(&m, p->unk0.x, p->unk0.y, 1.0f);
         POS();
@@ -651,7 +650,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
         rot_z(&m, ANGU(p->unk18));
         POS();
         mul33(CAM, &m, &m);
-        func_09B80E20_game_task(this, (char *)mdl0, tex0, &m, col.w, t, mode);
+        this->func_09B80E20_game_task((char *)mdl0, tex0, &m, col.w, t, mode);
         break;
     case 4:
         GE_PUT(0xE7000001);
@@ -791,7 +790,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
                     rot_zxy(&m, ANGU(p->unk18), ANG(this->unk90[0]), ANG(this->unk90[1]));
                 }
                 POS();
-                func_09B80E20_game_task(this, mdl, tex, &m, col.w, 2, md);
+                this->func_09B80E20_game_task(mdl, tex, &m, col.w, 2, md);
                 GE_PUT(0x4A000000);
                 GE_PUT(0x4B000000);
                 p++;
@@ -802,7 +801,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
         mtx_identity(&m);
         POS();
         mul33(CAM2, &m, &m);
-        func_09B80E20_game_task(this, mdl, tex, &m, -1, t, mode);
+        this->func_09B80E20_game_task(mdl, tex, &m, -1, t, mode);
         break;
     case 6:
         switch (nd->unk10) {
@@ -856,7 +855,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
                     POS();
                     break;
                 }
-                func_09B80E20_game_task(this, mdl, tex, &m, col.w, t, md);
+                this->func_09B80E20_game_task(mdl, tex, &m, col.w, t, md);
                 GE_PUT(0x4A000000);
                 GE_PUT(0x4B000000);
             }
@@ -888,7 +887,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
             }
             POS();
             col.w = 0xFF8AB6D8;
-            func_09B80E20_game_task(this, mdl, tex, &m, col.w, t, mode);
+            this->func_09B80E20_game_task(mdl, tex, &m, col.w, t, mode);
             GE_PUT(0x4A000000);
             GE_PUT(0x4B000000);
         }
@@ -910,7 +909,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
             GE_U(u);
             GE_V(v);
             mul33(CAM2, &m, &m);
-            func_09B80E20_game_task(this, mdl, tex, &m, col.w, t, md);
+            this->func_09B80E20_game_task(mdl, tex, &m, col.w, t, md);
             GE_PUT(0x4A000000);
             GE_PUT(0x4B000000);
         }
@@ -926,7 +925,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
         v = 1.0f;
         GE_PUT((*(u32 *)&u >> 8) | 0x4A000000);
         GE_V(v);
-        func_09B80E20_game_task(this, mdl, tex, &m, col.w, t, mode);
+        this->func_09B80E20_game_task(mdl, tex, &m, col.w, t, mode);
         break;
     case 0x14:
         if (this->unkD == 0x14 && p->unk10 != 0) {
@@ -956,12 +955,12 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
             SCALE(&m, scl);
             rot_xyz(&m, ANGU(p->unk14), ANGU(p->unk16), ANGU(p->unk18));
             POS();
-            func_09B80E20_game_task(this, mdl, tex, &m, col2.w, t, 0);
+            this->func_09B80E20_game_task(mdl, tex, &m, col2.w, t, 0);
         } else {
             SCALE(&m, p->unk0);
             rot_xyz(&m, ANGU(p->unk14), ANGU(p->unk16), ANGU(p->unk18));
             POS();
-            func_09B80E20_game_task(this, (char *)mdl0, tex0, &m, col2.w, t, mode);
+            this->func_09B80E20_game_task((char *)mdl0, tex0, &m, col2.w, t, mode);
         }
         break;
     case 0xF:
@@ -982,7 +981,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
             SCALE(&m, p->unk0);
             rot_xyz(&m, ANGU(p->unk14), ANGU(p->unk16), ANGU(p->unk18));
             POS();
-            func_09B80E20_game_task(this, mdl, tex, &m, col2.w, t, mode);
+            this->func_09B80E20_game_task(mdl, tex, &m, col2.w, t, mode);
             break;
         case 1: {
             s32 j;
@@ -1006,7 +1005,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
                     mat->c0.b3 = (u32)(255.0f * (1.0f - (h - 2000.0f) / 1500.0f));
                 }
             }
-            func_09B80E20_game_task(this, (char *)mdl0, tex0, &m, col2.w, t, 0x32);
+            this->func_09B80E20_game_task((char *)mdl0, tex0, &m, col2.w, t, 0x32);
             break;
         }
         }
@@ -1020,14 +1019,14 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
         v = 0.1f * (f32)(this->unkC2 % 10);
         GE_V(v);
         col.w = -1;
-        func_09B80E20_game_task(this, mdl, tex, &m, col.w, t, mode);
+        this->func_09B80E20_game_task(mdl, tex, &m, col.w, t, mode);
         break;
     case 0x13:
         SCALE(&m, p->unk0);
         rot_xyz(&m, ANGU(p->unk14), ANGU(p->unk16), ANGU(p->unk18));
         POS();
         col.w = 0xFF808080;
-        func_09B80E20_game_task(this, mdl, tex, &m, col.w, t, mode);
+        this->func_09B80E20_game_task(mdl, tex, &m, col.w, t, mode);
         break;
     case 0x15:
         GE_PUT(0xE7000001);
@@ -1114,7 +1113,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
                     rot_zxy(&m, ANGU(p->unk18), ANG(this->unk90[0]), ANG(this->unk90[1]));
                 }
                 POS();
-                func_09B80E20_game_task(this, mdl, tex, &m, col.w, 2, md);
+                this->func_09B80E20_game_task(mdl, tex, &m, col.w, 2, md);
             }
         }
         break;

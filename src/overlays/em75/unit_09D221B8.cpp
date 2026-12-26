@@ -27,7 +27,6 @@ extern f32 D_09D539A8_em75[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_09D22588_em75(Unk089BF2C4 *, Vec *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -87,19 +86,19 @@ void Unk089BF2C4::func_09D221B8_em75() {
         set_pm(this);
         return;
     }
-    owner = ((UnkObj_A *)this->unkC);
+    owner = (this->unkC);
     if (((Unk09AC46B0 *)owner)->unk57C[0].unk6 >= 2) {
         this->unk421[0] = 0;
     }
-    if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)this->unkC)) == 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)(this->unkC)) == 0) {
         return;
     }
-    func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &((Node *)this->unk44)->pos, 0x27);
+    func_08865F24((UnkObj_A *)(this->unkC), &((Node *)this->unk44)->pos, 0x27);
     for (m = 9; m > 0; m--) {
         vec_copy(&this->unk60[0][m - 1], &this->unk60[0][m]);
         vec_copy(&this->unk60[1][m - 1], &this->unk60[1][m]);
     }
-    func_09D22588_em75(this, this->unk60[0], this->unk60[1]);
+    this->func_09D22588_em75(this->unk60[0], this->unk60[1]);
     for (i = 0; i < 2; i++) {
         n = 0;
         {
@@ -119,7 +118,7 @@ void Unk089BF2C4::func_09D221B8_em75() {
         }
         vec_copy(&this->unk60[i][9], &this->unk1A0[i][n]);
     }
-    if (((((Unk09AC46B0 *)owner)->unk638 & 0x20) != 0) == 1 && (u8)func_08865CB8((UnkObj_A *)((UnkObj_A *)this->unkC), 6, 7) == 0) {
+    if (((((Unk09AC46B0 *)owner)->unk638 & 0x20) != 0) == 1 && (u8)func_08865CB8((UnkObj_A *)(this->unkC), 6, 7) == 0) {
         if (this->unk420 < D_09D53953_em75 - 0x10) {
             this->unk420 += 0x10;
         } else {

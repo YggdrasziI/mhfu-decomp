@@ -127,7 +127,6 @@ extern void func_09C5B9C8_game_sub(Vec *, s32, s32, f32);
 extern void func_09C6F4B8_game_sub(Vec *, s32, f32);
 void func_09C5F120_game_sub(Unk089BDC10 *, Vec *, Vec *, s32);
 void func_09C5F1A8_game_sub(Unk089BDC10 *, Unk089BDC10_60 *);
-void func_09C5F4B8_game_sub(Unk089BDC10 *, Unk089BDC10_60 *);
 
 void Unk089BDC10::func_09C5D9E8_game_sub() {
     Vec v;
@@ -422,7 +421,7 @@ void Unk089BDC10::func_09C5D9E8_game_sub() {
                 continue;
             }
             if (len < e->unk42) {
-                func_09C5F4B8_game_sub(this, e);
+                this->func_09C5F4B8_game_sub(e);
             }
             vec_copy(&this->unk10, &e->unk10);
             break;

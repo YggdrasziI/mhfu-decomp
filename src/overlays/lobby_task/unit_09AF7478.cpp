@@ -1,8 +1,10 @@
 /* unit_09AF7478: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF7478_lobby_task.
  */
+#include "unk_lists.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -13,10 +15,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 typedef union Col {
     u32 w;
     struct {
@@ -24,44 +22,13 @@ typedef union Col {
     } c;
 } Col;
 
-typedef struct Obj {
-    char *vt;
-    struct Obj *next;
-    struct Obj *prev;
-    char *ent;          /* 0x0C */
-    Vec pos;            /* 0x10 */
-    char pad20[4];
-    u8 kind;            /* 0x24 */
-    char pad25[3];
-    u8 step;            /* 0x28 */
-    char pad29;
-    u8 b2A;
-    u8 b2B;
-    char *mdl;          /* 0x2C */
-    char *anim;         /* 0x30 */
-    char pad34[4];
-    s16 timer;          /* 0x38 */
-    char pad3A[2];
-    f32 f3C;
-    char pad40[4];
-    char *node;         /* 0x44 */
-    s32 flags;          /* 0x48 */
-    char pad4C[0x14];
-    u16 h60;
-    u16 h62;
-    char pad64[0xC];
-    Vec base;           /* 0x70 */
-    Vec v80;
-    Vec v90;
-    Vec vA0;
-    char *keys;         /* 0xB0 */
-} Obj;
+extern "C" {
 
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
 extern Unk09A4F060 *D_09A4F060;
-extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, Vec *, Vec *);
+extern void func_088C60FC(Unk09A4F060 *, s32, UnkObj_A *, s32, Vec *, Vec *);
 extern void func_09C75800(Vec *, s32, f32);
 
 static inline void mtx_euler(Mtx *m, float x, float y, float z) {
@@ -122,24 +89,26 @@ static inline void vec_xform(Vec *dst, Vec *v, Mtx *m) {
     }
 }
 
-void func_09AF7478_lobby_task(Obj *o) {
+void Unk089BB114::func_09AF7478_lobby_task() {
     Mtx m;
     Vec v;
     f32 fall;
 
-    if (o->timer == 5) {
-        func_08883988(D_08A62D8C, 6, 0x30, 0, 0x80, o->kind, 0, 0, 0);
+    if (this->unk38 == 5) {
+        func_08883988(D_08A62D8C, 6, 0x30, 0, 0x80, this->unk24, 0, 0, 0);
     }
-    mtx_euler(&m, o->v90.x, o->v90.y, o->v90.z);
-    vec_xform(&v, &o->v80, &m);
-    fall = 9.8f * (f32)(o->timer * o->timer) / 30.0f / 2.0f;
-    v.y -= fall - o->f3C;
-    o->f3C = fall;
-    func_08897BD8(&o->pos, &o->pos, &v);
-    o->v90.x += 0.052359883f;
-    if (*(u16 *)&o->timer == 8) {
-        func_088C60FC(D_09A4F060, 1, o->ent, 0, &o->pos, &o->v90);
-        func_09C75800(&o->pos, 0x11, 1.0f);
-        func_08883988(D_08A62D8C, 3, 0x26, 0, 0x80, o->kind, 0, 0, 0);
+    mtx_euler(&m, this->unk90.x, this->unk90.y, this->unk90.z);
+    vec_xform(&v, &this->unk80, &m);
+    fall = 9.8f * (f32)(this->unk38 * this->unk38) / 30.0f / 2.0f;
+    v.y -= fall - this->unk3C;
+    this->unk3C = fall;
+    func_08897BD8(&this->unk10, &this->unk10, &v);
+    this->unk90.x += 0.052359883f;
+    if (*(u16 *)&this->unk38 == 8) {
+        func_088C60FC(D_09A4F060, 1, this->unkC, 0, &this->unk10, &this->unk90);
+        func_09C75800(&this->unk10, 0x11, 1.0f);
+        func_08883988(D_08A62D8C, 3, 0x26, 0, 0x80, this->unk24, 0, 0, 0);
     }
+}
+
 }

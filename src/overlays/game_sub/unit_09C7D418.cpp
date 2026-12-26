@@ -152,7 +152,6 @@ extern s16 D_09CEC548_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C58D68_game_sub(UnkObj_A *, s32, u8, u8, Vec *, f32);
-extern void func_09C7EF70_game_sub(Unk089BDDF0 *, Vec *);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
@@ -280,7 +279,7 @@ void Unk089BDDF0::func_09C7D418_game_sub() {
                 pos.z = pos.z + tmp.z;
                 idx = j;
                 if (idx == 0 && this->unkC->unk1E9 == 1 && (this->unk29 & 0xF0) != 0x20) {
-                    func_09C7EF70_game_sub(this, &pos);
+                    this->func_09C7EF70_game_sub(&pos);
                 }
                 scale = 0.1f * (f32)tbl[idx].val;
                 scale *= this->unk3C * D_09CEC5A0_game_sub[this->unk29 & 0xF];

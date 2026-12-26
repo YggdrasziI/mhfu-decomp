@@ -44,7 +44,6 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDDF0 *v);
 extern void func_08865F24(UnkObj_A *p, Vec *v, s16 k);
-extern void func_09C7EF70_game_sub(Unk089BDDF0 *o, Vec *v);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -87,12 +86,12 @@ void Unk089BDDF0::func_09C7CE40_game_sub() {
     case 2:
     case 5:
     case 6:
-        func_09C7EF70_game_sub(this, &this->unk10);
+        this->func_09C7EF70_game_sub(&this->unk10);
         break;
     case 8:
         if (is_clear(this) == 1 && this->unk2B != 0xFF) {
-            func_08865F24((UnkObj_A *)this->unkC, &v, this->unk2B);
-            func_09C7EF70_game_sub(this, &v);
+            func_08865F24(this->unkC, &v, this->unk2B);
+            this->func_09C7EF70_game_sub(&v);
         }
         break;
     case 3:

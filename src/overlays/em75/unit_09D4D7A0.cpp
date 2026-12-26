@@ -85,7 +85,6 @@ extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
 extern s32 func_09CADA50(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09CAD6A8(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern void func_09D24578_em75(Vec *, f32);
-extern void func_09D4EDA0_em75(Unk089BF43C *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -256,7 +255,7 @@ void Unk089BF43C::func_09D4D7A0_em75() {
     case 1:
         switch (this->unk89) {
         case 0:
-            func_09D4EDA0_em75(this);
+            this->func_09D4EDA0_em75();
             if (func_09C397D8(D_09D1A060, &ground, &this->unk40) != 0) {
                 if (ground >= this->unk40.y) {
                     u8 kind;
@@ -352,7 +351,7 @@ void Unk089BF43C::func_09D4D7A0_em75() {
                 finish4(this);
                 return;
             } else {
-                func_09D4EDA0_em75(this);
+                this->func_09D4EDA0_em75();
                 move_node(this);
             }
             break;

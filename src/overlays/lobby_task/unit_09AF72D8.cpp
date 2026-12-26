@@ -22,9 +22,6 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk09CFBBF0 *D_09CFBBF0;
-extern void func_09AF7478_lobby_task(Unk089BB114 *);
-extern void func_09AF76A0_lobby_task(Unk089BB114 *);
-extern void func_09AF77E0_lobby_task(Unk089BB114 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -59,13 +56,13 @@ void Unk089BB114::func_09AF72D8_lobby_task() {
     }
     switch (this->unk24) {
     case 0:
-        func_09AF7478_lobby_task(this);
+        this->func_09AF7478_lobby_task();
         break;
     case 1:
-        func_09AF76A0_lobby_task(this);
+        this->func_09AF76A0_lobby_task();
         break;
     case 2:
-        func_09AF77E0_lobby_task(this);
+        this->func_09AF77E0_lobby_task();
         break;
     }
     vec_copy(&this->unk10, &this->unk44->unk10);

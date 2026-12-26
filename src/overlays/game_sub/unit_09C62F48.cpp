@@ -164,10 +164,8 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C60CA0_game_sub(UnkObj_A *, u8, s32, s16, void *, float);
 extern void func_09C6F068_game_sub(UnkObj_A *, s32, s32, s32, void *, float);
 extern void func_09C648C8_game_sub(Unk089BDC60 *, Vec *);
-extern s32 func_09C64888_game_sub(Unk089BDC60 *, Unk089BDC60_60 *, s16);
 extern void func_09C62788_game_sub(Unk089BDC60 *, Unk089BDC60_60 *, u8);
 extern void func_09C62A68_game_sub(Unk089BDC60 *, Unk089BDC60_60 *, s16);
-extern void func_09C62B80_game_sub(Unk089BDC60 *, Unk089BDC60_60 *, s16);
 extern void func_09C62D18_game_sub(Unk089BDC60 *, Unk089BDC60_60 *, s16);
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_088DAC58(UnkObj_A *);
@@ -345,7 +343,7 @@ void Unk089BDC60::func_09C62F48_game_sub() {
                     this->unk2B = 0xFF;
                 }
             }
-        } else if (func_09C64888_game_sub(this, rec, n) != 0) {
+        } else if (this->func_09C64888_game_sub(rec, n) != 0) {
             this->unk48 &= ~0x10;
             {
                 PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -636,7 +634,7 @@ rec++;                    continue;
             if (rec->unk36 == 1) {
                 if (rec->unk2C == 0) {
                     if (this->unk2B != 0xFF) {
-                        func_09C62B80_game_sub(this, first, i);
+                        this->func_09C62B80_game_sub(first, i);
                     } else {
                         rec->unk2C = 0xFF;
                         this->func_09C64858_game_sub(rec, &snd, cnt, &eff);
@@ -644,7 +642,7 @@ rec++;                        continue;
                     }
                 } else {
                     if (first->unk2C != 0xFF) {
-                        func_09C62B80_game_sub(this, first, i);
+                        this->func_09C62B80_game_sub(first, i);
                     } else {
                         rec->unk2C = 0xFF;
                         this->func_09C64858_game_sub(rec, &snd, cnt, &eff);

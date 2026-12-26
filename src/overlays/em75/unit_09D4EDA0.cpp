@@ -1,6 +1,8 @@
 /* unit_09D4EDA0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4EDA0_em75.
  */
+#include "unk_lists.h"
+#pragma exceptions off
 typedef int s32;
 #pragma optimize_for_size off
 
@@ -8,33 +10,12 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Ent {
     f32 f0[8];
     Vec v20;
 } Ent;
 
-typedef struct Obj {
-    char pad0[0x40];
-    Vec pos;
-    char pad50[0x40];
-    s32 angX, angY;
-    char pad98[0x2A];
-    s16 hC2;
-    char padC4[0x1C];
-    u8 bE0;
-    char padE1[7];
-    f32 fE8;
-    char padEC[4];
-    Vec vF0;
-    Vec v100;
-    Vec v110;
-    Vec v120;
-    Vec v130;
-} Obj;
+extern "C" {
 
 extern Ent D_09D61790_em75[];
 
@@ -124,22 +105,24 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D4EDA0_em75(Obj *o) {
+void Unk089BF43C::func_09D4EDA0_em75() {
     Vec d;
     Vec a;
     Ent *e;
 
-    e = &D_09D61790_em75[o->bE0];
-    vec_scale(&e->v20, &a, o->fE8 * ((f32)o->hC2 * o->fE8));
+    e = &D_09D61790_em75[this->unkE0];
+    vec_scale(&e->v20, &a, this->unkE8 * ((f32)this->unkC2 * this->unkE8));
     vec_mul(&a, &a);
-    vec_sub(&o->v110, &a, &d);
+    vec_sub(&this->unk110, &a, &d);
     if (d.z < 0.0f) {
         d.z = 0.0f;
     }
-    vec_add(&d, &o->v100);
-    vec_copy(&o->v100, &o->pos);
-    vec_rot_x(&o->pos, ANG(o->angX));
-    vec_rot_y(&o->pos, ANG(o->angY));
-    vec_add(&o->vF0, &o->pos);
-    vec_add(&o->v130, &o->v120);
+    vec_add(&d, &this->unk100);
+    vec_copy(&this->unk100, &this->unk40);
+    vec_rot_x(&this->unk40, ANG(this->unk90[0]));
+    vec_rot_y(&this->unk40, ANG(this->unk90[1]));
+    vec_add(&this->unkF0, &this->unk40);
+    vec_add(&this->unk130, &this->unk120);
+}
+
 }

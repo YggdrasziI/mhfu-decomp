@@ -167,7 +167,6 @@ extern u8 func_08865BAC(Owner *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C94188_game_sub(Unk089BDEE0 *);
 extern void func_09C94650_game_sub(Unk089BDEE0 *, Vec *, f32, f32, u8);
-extern void func_09C945A8_game_sub(Unk089BDEE0 *, Vec *, s16);
 
 void Unk089BDEE0::func_09C930C0_game_sub() {
     Owner *ow;
@@ -215,7 +214,7 @@ void Unk089BDEE0::func_09C930C0_game_sub() {
         }
         if (ow->b5F0 > this->unk62) {
             func_09C94650_game_sub(this, &this->unk10, this->unk90, 1.0f, 0);
-            func_09C945A8_game_sub(this, &this->unk10, 0);
+            this->func_09C945A8_game_sub(&this->unk10, 0);
             { s32 b = ow->b5F0; f32 y = this->unk70.y; this->unk70.y = y - (20.0f + b); }
             this->unk40 |= 0x80;
         }
@@ -296,7 +295,7 @@ void Unk089BDEE0::func_09C930C0_game_sub() {
         }
         if ((this->unk38 & 7) == 0) {
             func_09C94650_game_sub(this, &this->unk10, this->unk90, k, 1);
-            func_09C945A8_game_sub(this, &this->unk10, 0);
+            this->func_09C945A8_game_sub(&this->unk10, 0);
         }
         if (this->unk10.y < this->unk80.y) {
             this->unk94 = 1.0f;
@@ -312,7 +311,7 @@ void Unk089BDEE0::func_09C930C0_game_sub() {
                 this->unk60 = 0;
                 this->func_09C93ED0_game_sub();
                 func_09C94650_game_sub(this, &this->unk10, this->unk90, k, 2);
-                func_09C945A8_game_sub(this, &this->unk10, 1);
+                this->func_09C945A8_game_sub(&this->unk10, 1);
             }
             break;
         default:

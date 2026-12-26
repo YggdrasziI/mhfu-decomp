@@ -31,7 +31,6 @@ extern s32 D_09CF80D0_game_sub[];
 u16 func_088900C4(Unk08A631A0 *, s32);
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BE110 *v);
-void func_09CB7FE0_game_sub(Unk089BE110 *p);
 
 void Unk089BE110::func_09CB6980_game_sub() {
     this->unk2A = 0;
@@ -40,7 +39,7 @@ void Unk089BE110::func_09CB6980_game_sub() {
     this->unk3A = 0;
     this->unk40 = 0;
     this->unk78 = 1.2f;
-    func_09CB7FE0_game_sub(this);
+    this->func_09CB7FE0_game_sub();
     if (func_088900C4(D_08A631A0, 1) % 8 == 2) {
         *(s32 *)&this->unk88 = D_09CF80D0_game_sub[func_088900C4(D_08A631A0, 1) % 3];
     } else {
