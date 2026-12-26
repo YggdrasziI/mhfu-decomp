@@ -16,7 +16,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-struct Vec {
+struct Vec3 {
     f32 x, y, z;
 };
 
@@ -24,10 +24,10 @@ extern "C" {
 void func_09AD8778(Unk09AC46B0 *o, s32 a);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 u8 func_08864408(f32, UnkObj_A_80 *, s32);
-void func_09ACD390(Unk09AC46B0 *, s32, Vec *, f32);
+void func_09ACD390(Unk09AC46B0 *, s32, Vec3 *, f32);
 
 void func_09D1FD50_em02(Unk089BE6B0 *obj) {
-    Vec v __attribute__((aligned(16)));
+    Vec3 v __attribute__((aligned(16)));
 
     func_09AD8778(obj, 2);
     obj->unk4B6 = 2;

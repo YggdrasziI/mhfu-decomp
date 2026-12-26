@@ -46,9 +46,9 @@ u16 func_09AAAA40_game_task(UnkObj_A *self) {
         return 0xFFFF;
     }
     while (r->x != -1.0f) {
-        if (self->unk204 >= r->y - 200.0f && self->unk204 < 100.0f + r->y) {
-            dx = self->unk200 - r->x;
-            dz = self->unk208 - r->z;
+        if (self->unk200.y >= r->y - 200.0f && self->unk200.y < 100.0f + r->y) {
+            dx = self->unk200.x - r->x;
+            dz = self->unk200.z - r->z;
             if (dx * dx + dz * dz <= r->r * r->r) {
                 if (r->n > 0) {
                 id = func_08870AC4(D_08A62C7C, r->id & 0x7FFF);

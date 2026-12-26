@@ -297,7 +297,7 @@ void func_09C7F6D8_game_sub(Obj *o) {
         o->pos.x = o->pos.x + tmp.x;
         o->pos.y = o->pos.y + tmp.y;
         o->pos.z = o->pos.z + tmp.z;
-        o->h3A = o->owner->unk204;
+        o->h3A = o->owner->unk200.y;
         break;
     case 2:
         o->b2B = o->owner->unk1E8;
@@ -319,7 +319,7 @@ void func_09C7F6D8_game_sub(Obj *o) {
         o->pos.x = o->pos.x + tmp.x;
         o->pos.y = o->pos.y + tmp.y;
         o->pos.z = o->pos.z + tmp.z;
-        o->h3A = o->owner->unk204;
+        o->h3A = o->owner->unk200.y;
         break;
     case 3:
         if (o->b29 == 0) {
@@ -349,7 +349,7 @@ void func_09C7F6D8_game_sub(Obj *o) {
         mq = func_08865F68(ow, o->h3A);
         tmp.x = 0.0f;
         tmp.y = 0.0f;
-        tmp.z = 50.0f * o->owner->unk228;
+        tmp.z = 50.0f * o->owner->unk220.z;
         vec_xform(mq, &tmp, &tmp);
         tmp.x = tmp.x + o->pos.x;
         tmp.y = tmp.y + o->pos.y;

@@ -37,7 +37,7 @@ void func_09D22238_em20(Unk089BBA8C *p, s32 idx) {
     }
     t = p->unk80.unk10[0].unk0;
     if (0.0f == t || 1.0f == t) {
-        p->unk244 = k[0].v;
+        p->unk240.y = k[0].v;
     } else {
         i = 1;
         do {
@@ -49,7 +49,7 @@ void func_09D22238_em20(Unk089BBA8C *p, s32 idx) {
             if (0.0f == v) {
                 break;
             }
-            p->unk244 = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / p->unk80.unk10[0].unk4);
+            p->unk240.y = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / p->unk80.unk10[0].unk4);
             i = 0;
         } while (i != 0);
     }

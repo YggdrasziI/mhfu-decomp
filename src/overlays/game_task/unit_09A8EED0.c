@@ -12,10 +12,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
@@ -96,15 +92,12 @@ static inline f32 a2r(s32 a) {
     return 9.58738e-5f * (f32)(s32)(u16)a;
 }
 
-
-
 extern void func_08865CEC(UnkObj_A *arg0, s16 arg1);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_08865E78(char *);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
-
 
 void func_09A8EED0_game_task(Unk09A652A0 *o, s32 flag)
 {

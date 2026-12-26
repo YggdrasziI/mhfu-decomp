@@ -43,9 +43,9 @@ void func_09AEDDA0_game_task(Unk089BC26C *p)
         p->unk280 = 2;
         func_09AC5228_game_task(p, 0x71, 0, 0);
         func_08865E40(p);
-        p->unk244 = 16.0f;
-        p->unk248 = 100.0f;
-        p->unk254 = -0.8f;
+        p->unk240.y = 16.0f;
+        p->unk240.z = 100.0f;
+        p->unk250.y = -0.8f;
         s->unk20 = 0;
         s->unk28 = 0;
         func_08812F90(D_089CBBE4, 3, p);
@@ -53,19 +53,19 @@ void func_09AEDDA0_game_task(Unk089BC26C *p)
     case 1:
         if (func_08864348(&p->unk80, 0, 54.0f)) {
             p->unk414 = 18;
-            p->unk258 = -p->unk248 / (f32)p->unk414;
+            p->unk250.z = -p->unk240.z / (f32)p->unk414;
         }
         if (func_08864408(&p->unk80, 0, 84.0f)) {
-            if (p->unk204 <= p->unk2A0 - p->unk2A8) {
-                p->unk244 = 0.0f;
-                p->unk254 = 0.0f;
+            if (p->unk200.y <= p->unk2A0 - p->unk2A8) {
+                p->unk240.y = 0.0f;
+                p->unk250.y = 0.0f;
             }
         }
         s->unk24 = p->unk1F4;
         func_09AC8DE0_game_task(p, (s32 *)&s->unk20);
-        if (p->unk248 <= 0.0f) {
-            p->unk248 = 0.0f;
-            p->unk258 = 0.0f;
+        if (p->unk240.z <= 0.0f) {
+            p->unk240.z = 0.0f;
+            p->unk250.z = 0.0f;
         }
         if (!test_bit0(p)) {
             p->unk280 = 4;

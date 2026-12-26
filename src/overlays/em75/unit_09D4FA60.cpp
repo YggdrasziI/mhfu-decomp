@@ -39,7 +39,7 @@ void func_09D4FA60_em75(Unk09C18FD0_502C *p, UnkObj_A *o, s32 kind, s32 arg3, s3
     *(u16 *)((char *)p + 0xE0) = arg4;
     *(u16 *)((char *)p + 0xE2) = arg5;
     p->unkC2 = arg6;
-    vec_copy((Vec *)&o->unk200, (Vec *)(&p->unk40));
+    vec_copy(&o->unk200, (Vec *)(&p->unk40));
     o->unk33D = 0;
     o->unk3F8 = 0;
     g = D_09C18FD0;

@@ -38,10 +38,10 @@ void func_09AFE698_game_task(Unk089BC560 *p) {
             p->unk2E4 = v;
             p->unk41E = v;
         }
-        p->unk220 = D_09BD9068_game_task[p->unk4AE];
-        p->unk224 = D_09BD9068_game_task[p->unk4AE];
-        p->unk228 = D_09BD9068_game_task[p->unk4AE];
-        p->unk270 = p->unk220;
+        p->unk220.x = D_09BD9068_game_task[p->unk4AE];
+        p->unk220.y = D_09BD9068_game_task[p->unk4AE];
+        p->unk220.z = D_09BD9068_game_task[p->unk4AE];
+        p->unk270 = p->unk220.x;
     } else if (p->unk1E8 == 0x46) {
         if (p->unk4AE == 2) {
             v = func_09AC9020_game_task(p, 0);
@@ -52,25 +52,25 @@ void func_09AFE698_game_task(Unk089BC560 *p) {
             p->unk2E4 = v;
             p->unk41E = v;
         }
-        p->unk220 = D_09BD9098_game_task[p->unk4AE];
-        p->unk224 = D_09BD9098_game_task[p->unk4AE];
-        p->unk228 = D_09BD9098_game_task[p->unk4AE];
+        p->unk220.x = D_09BD9098_game_task[p->unk4AE];
+        p->unk220.y = D_09BD9098_game_task[p->unk4AE];
+        p->unk220.z = D_09BD9098_game_task[p->unk4AE];
     } else {
         v = func_09AC9020_game_task(p, 0);
         p->unk2E4 = v;
         p->unk41E = v;
-        p->unk220 = 1.0f;
-        p->unk224 = 1.0f;
-        p->unk228 = 1.0f;
+        p->unk220.x = 1.0f;
+        p->unk220.y = 1.0f;
+        p->unk220.z = 1.0f;
     }
-    p->unk270 = p->unk220;
+    p->unk270 = p->unk220.x;
     func_09AC7668_game_task(p);
     p->unk414 = 0;
     p->unk4B5 = 0;
     p->unk4B6 = 1;
-    q->unk10 = p->unk200;
-    q->unk14 = p->unk204;
-    q->unk18 = p->unk208;
+    q->unk10 = p->unk200.x;
+    q->unk14 = p->unk200.y;
+    q->unk18 = p->unk200.z;
     func_09ACF500_game_task(p);
     q->unk50 = 0;
     q->unk51 = 0;

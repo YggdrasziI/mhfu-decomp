@@ -17,10 +17,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -289,8 +285,8 @@ void func_09A8E580_game_task(Unk09A652A0 *t, s32 mode) {
             func_088D5C74(t, 0xDB, 0, 0);
         }
         func_08865F24(t, &a, 2);
-        if (t->unk204 < a.y) {
-            t->unk204 = a.y;
+        if (t->unk200.y < a.y) {
+            t->unk200.y = a.y;
         }
         func_09A6F4C0_game_task(t, 2, 0, 1);
         t->unk29C = 0;
@@ -305,9 +301,9 @@ void func_09A8E580_game_task(Unk09A652A0 *t, s32 mode) {
                 if ((u8)func_08865BAC(e) != 0 && e->unk1E8 == 0x3A) {
                     found = 1;
                     func_08865F24(e, &p, 0x24);
-                    d.x = t->unk200 - p.x;
+                    d.x = t->unk200.x - p.x;
                     d.y = 0.0f;
-                    d.z = t->unk208 - p.z;
+                    d.z = t->unk200.z - p.z;
                     d.w = 0.0f;
                     y = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) + 0x4000;
                     t->unk1F4 = y;
@@ -334,21 +330,21 @@ void func_09A8E580_game_task(Unk09A652A0 *t, s32 mode) {
             }
             a.w = 0.0f;
             vec_xform(&m, &a, &out);
-            t->unk240 = 2.0f * out.x;
-            t->unk248 = 2.0f * out.z;
-            t->unk244 = 20.0f;
-            t->unk254 = -0.72727275f;
+            t->unk240.x = 2.0f * out.x;
+            t->unk240.z = 2.0f * out.z;
+            t->unk240.y = 20.0f;
+            t->unk250.y = -0.72727275f;
         } else {
-            out.x = (p.x - t->unk200) / 50.0f;
-            out.y = (p.y - t->unk204) / 50.0f;
-            out.z = (p.z - t->unk208) / 50.0f;
-            t->unk240 = out.x;
-            t->unk248 = out.z;
+            out.x = (p.x - t->unk200.x) / 50.0f;
+            out.y = (p.y - t->unk200.y) / 50.0f;
+            out.z = (p.z - t->unk200.z) / 50.0f;
+            t->unk240.x = out.x;
+            t->unk240.z = out.z;
             if (out.y <= 15.0f) {
                 out.y = 15.0f;
             }
-            t->unk244 = 2.0f * out.y;
-            t->unk254 = -0.72727275f;
+            t->unk240.y = 2.0f * out.y;
+            t->unk250.y = -0.72727275f;
         }
         break;
     case 1:
@@ -365,15 +361,15 @@ void func_09A8E580_game_task(Unk09A652A0 *t, s32 mode) {
             }
         }
         func_08865E94(t);
-        if (t->unk244 <= 0.0f && t->unk204 <= 63.0f + t->unk2CC) {
+        if (t->unk240.y <= 0.0f && t->unk200.y <= 63.0f + t->unk2CC) {
             if (mode == 2) {
                 t->unk35E = 2;
             }
             t->unk1D5++;
-            func_08865F8C(t, 0x42, 0, func_08866284(t), 0, (Vec *)&t->unk200, 1, 0, 0);
+            func_08865F8C(t, 0x42, 0, func_08866284(t), 0, &t->unk200, 1, 0, 0);
             func_09C55FA0(t, 2);
             func_088D5C74(t, 0xD7, 0, 0);
-            t->unk204 = t->unk2CC;
+            t->unk200.y = t->unk2CC;
             t->unk280 = 3;
         }
         break;

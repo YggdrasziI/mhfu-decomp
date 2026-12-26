@@ -38,8 +38,8 @@ void func_09D1F1D0_em58(Unk089BEF04 *o) {
         o->unk410 &= ~2;
         o->unk280 = 3;
         func_0886AB7C(D_08A62C7C, o);
-        o->unk200 = 9674.0f;
-        o->unk208 = 10182.0f;
+        o->unk200.x = 9674.0f;
+        o->unk200.z = 10182.0f;
         o->unk1F4 = 0xC000;
         break;
     case 1:

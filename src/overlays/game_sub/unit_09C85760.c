@@ -18,10 +18,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;

@@ -23,7 +23,7 @@ extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 
 void func_09A81B28_game_task(Unk089BB330 *s) {
     if (s->unk120C < 4 && (D_089CC438->unk1C & 0x1F) == 0) {
-        func_09C60CA0((char *)s, 5, 0, 2, 0, 0.3f * s->unk220);
+        func_09C60CA0((char *)s, 5, 0, 2, 0, 0.3f * s->unk220.x);
     }
     switch (s->unk120C) {
     case 0:

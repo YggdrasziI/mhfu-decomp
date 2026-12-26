@@ -74,12 +74,12 @@ void func_09D1D870_em33(Unk089BB894 *o) {
         o->unk1D5 += 1;
         o->unk410 &= ~2;
         o->unk280 = 0;
-        o->unk200 = 12773.0f;
-        o->unk204 = 1200.0f;
-        o->unk208 = 3971.0f;
-        o->unk5D0 = 12368.0f;
-        o->unk5D4 = 1240.0f;
-        o->unk5D8 = 4606.0f;
+        o->unk200.x = 12773.0f;
+        o->unk200.y = 1200.0f;
+        o->unk200.z = 3971.0f;
+        o->unk5D0.x = 12368.0f;
+        o->unk5D0.y = 1240.0f;
+        o->unk5D0.z = 4606.0f;
         o->unk1F0 = 0;
         o->unk1F4 = func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk5D0);
         o->unk1F8 = 0;
@@ -89,9 +89,9 @@ void func_09D1D870_em33(Unk089BB894 *o) {
     case 1:
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
-            o->unk200 = 12773.0f;
-            o->unk204 = 1200.0f;
-            o->unk208 = 3971.0f;
+            o->unk200.x = 12773.0f;
+            o->unk200.y = 1200.0f;
+            o->unk200.z = 3971.0f;
             func_09AC5228(o, 9, 0, 0);
             o->unk414 = 600;
         }
@@ -99,7 +99,7 @@ void func_09D1D870_em33(Unk089BB894 *o) {
     case 2:
         o->unk575 = 2;
         o->unk276 = 2;
-        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        d = dist_xz(&o->unk200, &o->unk5D0);
         if (--o->unk414 <= 0 || d <= 100.0f) {
             o->unk1D5 += 1;
             func_09AC5228(o, 4, 0, 0);
@@ -125,12 +125,12 @@ void func_09D1D870_em33(Unk089BB894 *o) {
     case 5:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 = st + 1;
-            o->unk200 = 9964.0f;
-            o->unk204 = 0.0f;
-            o->unk208 = 9481.0f;
-            o->unk5D0 = 9882.0f;
-            o->unk5D4 = 0.0f;
-            o->unk5D8 = 9808.0f;
+            o->unk200.x = 9964.0f;
+            o->unk200.y = 0.0f;
+            o->unk200.z = 9481.0f;
+            o->unk5D0.x = 9882.0f;
+            o->unk5D0.y = 0.0f;
+            o->unk5D0.z = 9808.0f;
             o->unk1F0 = 0;
             o->unk1F4 = func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk5D0);
             o->unk1F8 = 0;

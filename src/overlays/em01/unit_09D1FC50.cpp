@@ -11,7 +11,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
@@ -43,24 +42,24 @@ void func_09D1FC50_em01(Unk089BBE7C *p) {
             s->unk44 = p->unk1F4;
             s->unk48 = 0;
             func_08865E40(p);
-            p->unk244 = 6.0f;
-            p->unk248 = -12.0f;
+            p->unk240.y = 6.0f;
+            p->unk240.z = -12.0f;
         } else if (func_08864408(76.0f, &p->unk80, 0)) {
             p->unk280 = 2;
             func_09D2EFC8_em01(p);
-            p->unk204 += 6.0f;
+            p->unk200.y += 6.0f;
         }
         break;
     case 2:
         func_09AC8CF8(p, (char *)&s->unk40);
-        p->unk204 += 6.0f;
+        p->unk200.y += 6.0f;
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09AC5228(p, 0xF, 8, 0x34);
             s->unk18 = 0;
             s->unk40 = s->unk48 = 0;
             s->unk44 = p->unk1F4;
-            p->unk244 = 13.0f;
+            p->unk240.y = 13.0f;
         }
         break;
     case 3:
@@ -72,7 +71,7 @@ void func_09D1FC50_em01(Unk089BBE7C *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

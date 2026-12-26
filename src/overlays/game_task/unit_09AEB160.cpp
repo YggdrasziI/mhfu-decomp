@@ -33,23 +33,23 @@ void func_09AEB160_game_task(Unk089BC26C *p)
         p->unk280 = 4;
         func_09AC5228_game_task(p, 0x68, 0, 0);
         func_08865E40(p);
-        p->unk248 = 20.0f;
-        p->unk244 = 2.0f;
-        p->unk254 = 4.0f;
+        p->unk240.z = 20.0f;
+        p->unk240.y = 2.0f;
+        p->unk250.y = 4.0f;
         s->unk20 = 0;
         s->unk28 = 0;
         break;
     case 1:
         s->unk24 = p->unk1F4;
         func_09AC8DE0_game_task(p, &s->unk20);
-        if (p->unk244 > 50.0f) {
-            p->unk244 = 50.0f;
-            p->unk254 = 0.0f;
+        if (p->unk240.y > 50.0f) {
+            p->unk240.y = 50.0f;
+            p->unk250.y = 0.0f;
         }
         {
             f32 d = p->unk2A0 - p->unk2A8;
-            if (p->unk204 > d) {
-                p->unk204 = d;
+            if (p->unk200.y > d) {
+                p->unk200.y = d;
                 p->unk1D5++;
                 func_09AC5228_game_task(p, 0x86, 0, 0);
                 func_09AF1808_game_task(p, 8.0f);

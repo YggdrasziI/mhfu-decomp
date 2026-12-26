@@ -23,10 +23,6 @@ struct Obj {
     virtual void v88(s32 a, s32 b, s32 c);
 };
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
@@ -48,7 +44,7 @@ void func_09D21218_em59(Unk089BF0D8 *p) {
         p->unk280 = 2;
         func_09AC5228(p, 0x12, 0, 0);
         s->unk44 = 0x180;
-        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76A = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         s->unk10 = 0;
         p->unk414 = 150;
@@ -73,8 +69,8 @@ void func_09D21218_em59(Unk089BF0D8 *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }
 

@@ -34,7 +34,7 @@ void func_09D22118_em17(Unk089BBB88 *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

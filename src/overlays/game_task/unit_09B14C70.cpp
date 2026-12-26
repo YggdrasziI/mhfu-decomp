@@ -61,16 +61,16 @@ void func_09B14C70_game_task(Unk09AC46B0 *o) {
         }
         if (found == 0) {
             o->unk638 |= 0x80;
-            o->unk200 = o->unk210;
-            o->unk204 = o->unk214;
-            o->unk208 = o->unk218;
+            o->unk200.x = o->unk210;
+            o->unk200.y = o->unk214;
+            o->unk200.z = o->unk218;
             return;
         }
     }
     p = func_09AD1D08_game_task(o, *(char **)D_09BB89B0_game_task[o->unk1E8].unk158);
     if (p != 0) {
-        if (o->unk204 > p->y + 500.0f && o->unk204 > o->unk214) {
-            o->unk204 = o->unk214;
+        if (o->unk200.y > p->y + 500.0f && o->unk200.y > o->unk214) {
+            o->unk200.y = o->unk214;
         }
     }
 }

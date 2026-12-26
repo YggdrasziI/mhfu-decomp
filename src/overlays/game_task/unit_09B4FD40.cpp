@@ -12,10 +12,6 @@ typedef int s32;
 typedef short s16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void copy_to(Vec *dst, Vec *src) {
     asm {
         lv.q C000, 0(src)
@@ -50,7 +46,7 @@ void func_09B4FD40_game_task(Unk09AC46B0 *o, u8 a1) {
             o->unk414 = 0;
         }
         if (o->unk4AE == 0) {
-            copy_to(&tmp, (Vec *)&o->unk200);
+            copy_to(&tmp, &o->unk200);
             tmp.y = o->unk2CC;
             func_09AD7868_game_task(o, &tmp.x);
         }

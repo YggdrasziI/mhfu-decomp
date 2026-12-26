@@ -15,10 +15,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Sphere {
     Vec center;
     f32 radius;
@@ -86,37 +82,37 @@ void func_09C38438_game_sub(UnkObj_A *a, UnkObj_A *b) {
 
     func_09C38988_game_sub(a, 1, &sa);
     func_09C38988_game_sub(b, 1, &sb);
-    vec_mul((Vec *)&a->unk220, &sa.center, &t);
-    vec_add((Vec *)&a->unk200, &t, &ca);
-    ra = sa.radius * a->unk220;
-    vec_mul((Vec *)&a->unk220, &sb.center, &t);
-    vec_add((Vec *)&b->unk200, &t, &cb);
-    rb = sb.radius * b->unk220;
+    vec_mul(&a->unk220, &sa.center, &t);
+    vec_add(&a->unk200, &t, &ca);
+    ra = sa.radius * a->unk220.x;
+    vec_mul(&a->unk220, &sb.center, &t);
+    vec_add(&b->unk200, &t, &cb);
+    rb = sb.radius * b->unk220.x;
     if ((u8)func_09C346C8_game_sub(&ca, &cb, &d, &dist, ra, rb) == 1) {
         if (a->unk2C8 == b->unk2C8) {
             vec_scale(&d, 0.5f, &t);
             if (a->unk280 != 2) {
                 t.y = 0.0f;
             }
-            vec_add_to(&t, (Vec *)&a->unk200);
+            vec_add_to(&t, &a->unk200);
             vec_scale(&d, -0.5f, &t);
             if (b->unk280 != 2) {
                 t.y = 0.0f;
             }
-            vec_add_to(&t, (Vec *)&b->unk200);
+            vec_add_to(&t, &b->unk200);
             a->unk410 |= 0x80;
             b->unk410 |= 0x80;
         } else if (a->unk2C8 < b->unk2C8) {
             if (a->unk280 != 2) {
                 d.y = 0.0f;
             }
-            vec_add_to(&d, (Vec *)&a->unk200);
+            vec_add_to(&d, &a->unk200);
             a->unk410 |= 0x80;
         } else {
             if (b->unk280 != 2) {
                 d.y = 0.0f;
             }
-            vec_sub_to(&d, (Vec *)&b->unk200);
+            vec_sub_to(&d, &b->unk200);
             b->unk410 |= 0x80;
         }
     }

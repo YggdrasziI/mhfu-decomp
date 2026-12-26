@@ -46,7 +46,7 @@ void func_09B12910_game_task(Unk089BC854 *p) {
         sub->unk34 = p->unk1F4;
         sub->unk38 = 0;
         func_08865E40(p);
-        p->unk244 = 10.0f;
+        p->unk240.y = 10.0f;
         break;
     case 1:
         if (p->unk414 == 0x47) {
@@ -73,8 +73,8 @@ void func_09B12910_game_task(Unk089BC854 *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }
 

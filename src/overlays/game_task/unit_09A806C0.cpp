@@ -57,13 +57,13 @@ extern "C" s32 func_09A806C0_game_task(Unk089BB330 *o) {
     case 0:
         o->unk280 = 2;
         o->unk13CB = 0;
-        o->unk240 = 0.0f;
-        o->unk244 = 30.0f;
-        o->unk248 = 5.0f;
-        rot_yp((Vec *)&o->unk240, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
-        o->unk250 = 0.0f;
-        o->unk254 = -3.0f;
-        o->unk258 = 0.0f;
+        o->unk240.x = 0.0f;
+        o->unk240.y = 30.0f;
+        o->unk240.z = 5.0f;
+        rot_yp(&o->unk240, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
+        o->unk250.x = 0.0f;
+        o->unk250.y = -3.0f;
+        o->unk250.z = 0.0f;
         o->unk33D = 0;
         func_09A75930_game_task(o, 0x3FE, 0, 0);
         if (o->unk11E8 == 1) {
@@ -77,11 +77,11 @@ extern "C" s32 func_09A806C0_game_task(Unk089BB330 *o) {
     case 1:
         if (o->unk3F8 != 0 && ((Tgt *)o->unk2E8) != 0 && ((Kind *)o->unk2EC)->bC == 0x30 && (bool)(((Tgt *)o->unk2E8)->w4 & 1) != 0) {
             if (o->unk397 == 1) {
-                o->unk240 = 0.0f;
-                o->unk248 = 0.0f;
-                o->unk250 = 0.0f;
-                o->unk254 = -5.0f;
-                o->unk258 = 0.0f;
+                o->unk240.x = 0.0f;
+                o->unk240.z = 0.0f;
+                o->unk250.x = 0.0f;
+                o->unk250.y = -5.0f;
+                o->unk250.z = 0.0f;
                 o->unk468 = 0;
                 func_09A75930_game_task(o, 0x45B, 8, 0);
                 o->unk120C = 4;
@@ -93,18 +93,18 @@ extern "C" s32 func_09A806C0_game_task(Unk089BB330 *o) {
             }
             break;
         }
-        if (o->unk204 <= o->unk2CC) {
+        if (o->unk200.y <= o->unk2CC) {
             if (o->unk280 == 2) {
                 o->unk280 = 0;
                 o->unk13CB = 1;
-                o->unk204 = o->unk2CC;
+                o->unk200.y = o->unk2CC;
             }
             if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
-                o->unk240 = 0.0f;
-                o->unk248 = 0.0f;
-                o->unk250 = 0.0f;
-                o->unk254 = -5.0f;
-                o->unk258 = 0.0f;
+                o->unk240.x = 0.0f;
+                o->unk240.z = 0.0f;
+                o->unk250.x = 0.0f;
+                o->unk250.y = -5.0f;
+                o->unk250.z = 0.0f;
                 o->unk468 = 0;
                 func_09A75930_game_task(o, 0x400, 4, 0);
                 o->unk120C = 3;
@@ -112,18 +112,18 @@ extern "C" s32 func_09A806C0_game_task(Unk089BB330 *o) {
         }
         break;
     case 2:
-        if (o->unk204 <= o->unk2CC) {
+        if (o->unk200.y <= o->unk2CC) {
             if (o->unk280 == 2) {
                 o->unk280 = 0;
                 o->unk13CB = 1;
-                o->unk204 = o->unk2CC;
+                o->unk200.y = o->unk2CC;
             }
             if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
-                o->unk240 = 0.0f;
-                o->unk248 = 0.0f;
-                o->unk250 = 0.0f;
-                o->unk254 = -5.0f;
-                o->unk258 = 0.0f;
+                o->unk240.x = 0.0f;
+                o->unk240.z = 0.0f;
+                o->unk250.x = 0.0f;
+                o->unk250.y = -5.0f;
+                o->unk250.z = 0.0f;
                 o->unk468 = 0;
                 func_09A75930_game_task(o, 0x400, 4, 0);
                 o->unk120C = 3;
@@ -138,11 +138,11 @@ extern "C" s32 func_09A806C0_game_task(Unk089BB330 *o) {
         break;
     case 4:
     default:
-        if (o->unk204 <= o->unk2CC) {
+        if (o->unk200.y <= o->unk2CC) {
             if (o->unk280 == 2) {
                 o->unk280 = 0;
                 o->unk13CB = 1;
-                o->unk204 = o->unk2CC;
+                o->unk200.y = o->unk2CC;
             }
             if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
                 o->unk120C = 0;

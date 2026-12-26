@@ -9,10 +9,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
@@ -84,8 +80,8 @@ void func_09D1F648_em59(Unk09AC46B0 *p) {
             func_09D1F8C0_em59(m.m, m.m, ang.x);
             func_09D1F810_em59(m.m, m.m, ang.z);
             vec_xform(&m, &v, &out);
-            p->unk200 += out.x;
-            p->unk208 += out.z;
+            p->unk200.x += out.x;
+            p->unk200.z += out.z;
         } else {
             p->unk280 = 0;
         }

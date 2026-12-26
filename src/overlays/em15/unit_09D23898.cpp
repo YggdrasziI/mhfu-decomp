@@ -34,9 +34,9 @@ void func_09D23898_em15(Unk089BBC84 *p, s32 mode) {
             func_09D1E608_em15(p, 0xE);
         } else {
             func_08865E40(p);
-            p->unk248 = 75.0f;
-            p->unk244 = 30.0f;
-            p->unk254 = -1.0f;
+            p->unk240.z = 75.0f;
+            p->unk240.y = 30.0f;
+            p->unk250.y = -1.0f;
         }
         break;
     case 1:
@@ -55,11 +55,11 @@ void func_09D23898_em15(Unk089BBC84 *p, s32 mode) {
             done = func_09D1EB18_em15(p);
         } else {
             func_09AC8DE0(p, (char *)&p->unk1F0);
-            if (p->unk244 < 0.0f) {
+            if (p->unk240.y < 0.0f) {
                 done = 1;
             }
         }
-        if (done != 0 && p->unk204 <= p->unk2CC) {
+        if (done != 0 && p->unk200.y <= p->unk2CC) {
             p->unk1D5 += 1;
             p->unk280 = 0;
             func_09AC5228(p, 0x6B, 0, 0);
@@ -73,7 +73,7 @@ void func_09D23898_em15(Unk089BBC84 *p, s32 mode) {
         break;
     }
     floor = p->unk2CC;
-    if (p->unk204 < floor) {
-        p->unk204 = floor;
+    if (p->unk200.y < floor) {
+        p->unk200.y = floor;
     }
 }

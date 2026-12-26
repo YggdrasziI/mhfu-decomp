@@ -79,7 +79,7 @@ void func_09A91A10_game_task(Unk09A652A0 *t, s32 mode) {
             func_08865A64(t, 0x20000);
         }
         func_08865CEC(t, 0);
-        func_09C556E0(t, 0x22, 0, (f32 *)&t->unk200, 1, 0);
+        func_09C556E0(t, 0x22, 0, (f32 *)&t->unk200.x, 1, 0);
         func_08865A9C(t, 2);
         func_08865A9C(t, 0x8000);
         t->unk410 &= ~8;

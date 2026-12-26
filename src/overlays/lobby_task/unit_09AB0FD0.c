@@ -12,13 +12,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 w;
-} Vec;
-
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u8 *func_0889C518(Unk09A0B544 *);

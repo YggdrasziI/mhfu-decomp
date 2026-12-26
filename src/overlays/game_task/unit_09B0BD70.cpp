@@ -19,10 +19,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 #define H(p, o) (*(s16 *)((char *)(p) + (o)))
 #define F(p, o) (*(f32 *)((char *)(p) + (o)))
 
@@ -73,8 +69,8 @@ extern "C" void func_09B0BD70_game_task(Unk089BC65C *s, Unk089BC65C_790 *p) {
         s->unk1D5 += 1;
         s->unk410 &= ~2;
         func_09AC5228_game_task(s, 2, 0, 0);
-        F((char *)p, 0x78) = s->unk200;
-        F((char *)p, 0x7C) = s->unk208;
+        F((char *)p, 0x78) = s->unk200.x;
+        F((char *)p, 0x7C) = s->unk200.z;
         H((char *)p, 0x80) = 0;
         break;
     case 1:
@@ -82,7 +78,7 @@ extern "C" void func_09B0BD70_game_task(Unk089BC65C *s, Unk089BC65C_790 *p) {
         if (func_09AD9A10_game_task(s, 0x40, 0) == 1) {
             if (s->unk6DB != 0) {
                 v.x = F((char *)p, 0x78);
-                v.y = s->unk204;
+                v.y = s->unk200.y;
                 v.z = F((char *)p, 0x7C);
                 if (dist_xz((Vec *)((char *)s + 0x200), &v) < 100.0f && H((char *)p, 0x80) > 0x3C) {
                     s->vfunc_88(2, 0, 4);

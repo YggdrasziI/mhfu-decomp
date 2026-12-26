@@ -10,10 +10,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 struct Obj {
     virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
     virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
@@ -158,7 +154,7 @@ void func_09D1D980_em21(Unk089BB990 *p, s32 a1, u8 a2) {
                     a1 = 0xB;
                 }
                 p->unk414 =
-                    (s32)(1.5f * (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) / 0.5f) / 50.0f);
+                    (s32)(1.5f * (dist_xz(&p->unk200, &p->unk5D0) / 0.5f) / 50.0f);
             } else {
                 a1 = 9;
             }

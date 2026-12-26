@@ -26,10 +26,6 @@ typedef struct {
 } Ent;
 
 typedef struct {
-    float x, y, z, w;
-} Vec;
-
-typedef struct {
     u16 ids[21];
     u8 b2A;
     u8 pad2B;
@@ -75,7 +71,7 @@ s32 func_09AC93D8_game_task(UnkObj_A *arg0) {
         pos.y = arg0->unk2CC;
         arg0->unk510 = func_0886CC24(D_08A62C7C, &e, &pos.x);
     } else {
-        arg0->unk510 = func_0886CC24(D_08A62C7C, &e, (float *)&arg0->unk200);
+        arg0->unk510 = func_0886CC24(D_08A62C7C, &e, (float *)&arg0->unk200.x);
     }
     return arg0->unk510;
 }

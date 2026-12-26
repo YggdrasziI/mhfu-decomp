@@ -39,7 +39,7 @@ void func_09D21038_em20(Unk089BBA8C *o) {
         }
         break;
     }
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
     }
 }

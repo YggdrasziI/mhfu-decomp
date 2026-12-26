@@ -28,8 +28,8 @@ void func_09D24AD8_em15(Unk089BBC84 *p) {
         p->unk280 = 2;
         func_09AC5228(p, 0x6D, 0, 0);
         func_08865E40(p);
-        p->unk244 = -50.0f;
-        p->unk254 = -5.0f;
+        p->unk240.y = -50.0f;
+        p->unk250.y = -5.0f;
         func_09D27C00_em15(p);
         p->unk529 = 5;
         func_09ABAEF0(p);
@@ -38,14 +38,14 @@ void func_09D24AD8_em15(Unk089BBC84 *p) {
         p->unk529 = 5;
         if (func_08864348(&p->unk80, 0, 12.0f)) {
             p->unk1D5 += 1;
-            p->unk204 -= 580.0f * p->unk220;
+            p->unk200.y -= 580.0f * p->unk220.x;
             p->unk529 = 0;
         }
         break;
     case 2:
         func_09AC8DE0(p, (char *)&p->unk1F0);
-        if (p->unk204 <= p->unk2CC) {
-            p->unk204 = p->unk2CC;
+        if (p->unk200.y <= p->unk2CC) {
+            p->unk200.y = p->unk2CC;
             p->unk1D5 += 1;
             p->unk280 = 0;
             func_09AC5228(p, 0x75, 0, 0);

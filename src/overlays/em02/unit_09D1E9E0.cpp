@@ -103,8 +103,8 @@ void func_09D1E9E0_em02(Unk089BE6B0 *o, s32 id, u8 a2) {
             }
         }
         func_08865E40(o);
-        o->unk248 = 10.0f;
-        o->unk414 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) / o->unk248;
+        o->unk240.z = 10.0f;
+        o->unk414 = dist_xz(&o->unk200, &o->unk5D0) / o->unk240.z;
         if (o->unk414 < 30) {
             o->unk414 = 30;
         }
@@ -117,8 +117,8 @@ void func_09D1E9E0_em02(Unk089BE6B0 *o, s32 id, u8 a2) {
             }
         }
         func_08865E40(o);
-        o->unk248 = 10.0f;
-        o->unk414 = (s32)(dist_pos((Vec *)&o->unk200, (Vec *)&o->unk5D0) / o->unk248) * 3;
+        o->unk240.z = 10.0f;
+        o->unk414 = (s32)(dist_pos(&o->unk200, &o->unk5D0) / o->unk240.z) * 3;
         break;
     case 6:
         if (o->unk6DB != 0) {
@@ -128,8 +128,8 @@ void func_09D1E9E0_em02(Unk089BE6B0 *o, s32 id, u8 a2) {
             }
         }
         func_08865E40(o);
-        o->unk248 = 10.0f;
-        o->unk414 = (s32)(dist_pos((Vec *)&o->unk200, (Vec *)&o->unk5D0) / o->unk248) * 3;
+        o->unk240.z = 10.0f;
+        o->unk414 = (s32)(dist_pos(&o->unk200, &o->unk5D0) / o->unk240.z) * 3;
         break;
     case 7:
         if (o->unk6DB != 0) {
@@ -139,7 +139,7 @@ void func_09D1E9E0_em02(Unk089BE6B0 *o, s32 id, u8 a2) {
             }
         }
         func_08865E40(o);
-        o->unk248 = 10.0f;
+        o->unk240.z = 10.0f;
         o->unk414 = 300;
         break;
     case 8:
@@ -150,13 +150,13 @@ void func_09D1E9E0_em02(Unk089BE6B0 *o, s32 id, u8 a2) {
             }
         }
         func_08865E40(o);
-        o->unk248 = 10.0f;
+        o->unk240.z = 10.0f;
         o->unk414 = 300;
         break;
     case 11:
     case 17:
         func_08865E40(o);
-        o->unk248 = 10.0f;
+        o->unk240.z = 10.0f;
         o->unk414 = 300;
         break;
     case 0: case 1: case 14: case 15:

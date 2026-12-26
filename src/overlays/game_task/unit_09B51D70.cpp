@@ -50,13 +50,13 @@ extern "C" void func_09B51D70_game_task(Unk089BCE3C *p) {
     p->unk41E = v;
     sub->unkE = 0;
     sub->unkC = 0;
-    sub->unk10 = p->unk200;
+    sub->unk10 = p->unk200.x;
     sub->unk14 = 0;
-    sub->unk18 = p->unk208;
+    sub->unk18 = p->unk200.z;
     sub->unk43 = 0;
     p->unk3D0 = 0;
     if (p->unk1E8 == 0x4F) {
-        *(s32 *)&p->unk270 = *(s32 *)&p->unk220 = *(s32 *)&p->unk224 = *(s32 *)&p->unk228 = 0x3FA66666;
+        *(s32 *)&p->unk270 = *(s32 *)&p->unk220.x = *(s32 *)&p->unk220.y = *(s32 *)&p->unk220.z = 0x3FA66666;
         func_09AC7668_game_task(p);
         sub->unk52 = 1;
     } else {
@@ -97,7 +97,7 @@ extern "C" void func_09B51D70_game_task(Unk089BCE3C *p) {
             break;
         case 3:
             func_09C64BD0(p, 4);
-            *(s32 *)&p->unk270 = *(s32 *)&p->unk220 = *(s32 *)&p->unk224 = *(s32 *)&p->unk228 = 0x3FA66666;
+            *(s32 *)&p->unk270 = *(s32 *)&p->unk220.x = *(s32 *)&p->unk220.y = *(s32 *)&p->unk220.z = 0x3FA66666;
             func_09AC7668_game_task(p);
             break;
         case 2:

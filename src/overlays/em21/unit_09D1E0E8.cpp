@@ -47,14 +47,14 @@ s32 func_09D1E0E8_em21(Unk089BB990 *self) {
             } else {
                 if (x == 0.0f) {
                     ret = 2;
-                    f = self->unk244;
+                    f = self->unk240.y;
                     if (f > -50.0f) {
-                        self->unk244 = f - 1.0f;
+                        self->unk240.y = f - 1.0f;
                     }
                     break;
                 }
                 d = (x - tbl[i * 2 - 2]) / self->unk80.unk10[0].unk4;
-                self->unk244 = (tbl[i * 2 + 1] - tbl[i * 2 - 1]) / d;
+                self->unk240.y = (tbl[i * 2 + 1] - tbl[i * 2 - 1]) / d;
                 i = 0;
             }
         } while (i != 0);

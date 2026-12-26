@@ -63,7 +63,7 @@ void func_09B59960_game_task(Unk09AC46B0 *p) {
     }
     func_09B58730_game_task(p);
     y = p->unk2CC;
-    if (p->unk204 <= y) {
-        p->unk204 = y;
+    if (p->unk200.y <= y) {
+        p->unk200.y = y;
     }
 }

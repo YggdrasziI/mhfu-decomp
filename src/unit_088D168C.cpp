@@ -23,13 +23,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Vec {
-    float x;
-    float y;
-    float z;
-    float w;
-} Vec;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;

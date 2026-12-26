@@ -94,7 +94,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
                 q->unk44 = obj->unk1F4;
                 q->unk48 = 0;
                 func_08865E40(obj);
-                obj->unk248 = speed[far];
+                obj->unk240.z = speed[far];
                 break;
             case 3:
                 q->unk1B = 0;
@@ -103,7 +103,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
                 q->unk44 = obj->unk1F4;
                 q->unk48 = 0;
                 func_08865E40(obj);
-                obj->unk248 = speed[far];
+                obj->unk240.z = speed[far];
                 break;
             case 4:
                 q->unk1B = 1;
@@ -112,7 +112,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
                 q->unk44 = obj->unk1F4;
                 q->unk48 = 0;
                 func_08865E40(obj);
-                obj->unk248 = speed[far];
+                obj->unk240.z = speed[far];
                 break;
             }
         } else if (opts & 1) {
@@ -156,7 +156,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
             func_09AC5228(obj, 0x70, 0, 0);
         }
         func_08865E40(obj);
-        obj->unk248 = speed[far];
+        obj->unk240.z = speed[far];
         break;
     case 2:
         obj->unk1D5++;
@@ -233,7 +233,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         if (obj->unk80.unk10[0].unk2E == 0) {
             obj->unk1D5++;
             func_08865E40(obj);
-            obj->unk248 = speed[far];
+            obj->unk240.z = speed[far];
         }
         break;
     case 6:
@@ -289,7 +289,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         if (obj->unk80.unk10[0].unk2E == 0) {
             obj->unk1D5++;
             func_08865E40(obj);
-            obj->unk248 = speed[far];
+            obj->unk240.z = speed[far];
         }
         break;
     case 9:

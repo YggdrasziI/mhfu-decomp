@@ -14,8 +14,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Vec Vec;
-
 extern "C" {
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
@@ -32,7 +30,7 @@ void func_09B5E1E0_game_task(Unk089BD034 *p, s32 fast) {
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
-        d = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        d = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0);
         d = d - p->unk1F4;
         if (d < 0x8000) {
             q->unk32 = 0;

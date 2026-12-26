@@ -332,9 +332,9 @@ void func_09AA63B0_game_task(Unk09A652A0 *p, s32 a1) {
         break;
     case 0x23:
         if (D_089CC438->unk418 == 0) {
-            d.x = p->unk200 - buf.x;
+            d.x = p->unk200.x - buf.x;
             d.y = 0.0f;
-            d.z = p->unk208 - buf.z;
+            d.z = p->unk200.z - buf.z;
             d.w = 0.0f;
             p->unk320 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) - 0x4000;
             func_09A67778_game_task(p, 0, 0x56, 0);

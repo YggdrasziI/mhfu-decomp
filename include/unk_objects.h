@@ -3,6 +3,7 @@
 
 #include "unk_base.h"
 #include "unk_model.h"
+#include "unk_vec.h"
 #include "unk_equip.h"
 
 /* Objects of the game read by many units. Each field is proven by the matched code that

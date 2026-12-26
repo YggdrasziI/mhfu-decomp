@@ -11,10 +11,6 @@
 typedef int s32;
 typedef short s16;
 
-typedef struct Vec {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void vec_set(float *dst, float x, float y, float z, float w) {
     float *px = &x;
     float *py = &y;
@@ -53,14 +49,14 @@ void func_09C37798_game_sub(UnkObj_A *a0, char *a1, char *a2) {
     switch (*(s16 *)(a1 + 2)) {
     case 0:
         out = (float *)(a2 + 0x10);
-        *(float *)(a2 + 0x20) = *(float *)(a1 + 0xC) * a0->unk220;
+        *(float *)(a2 + 0x20) = *(float *)(a1 + 0xC) * a0->unk220.x;
         vec_set(&tmp.x, *(float *)(a1 + 0x10), *(float *)(a1 + 0x14), *(float *)(a1 + 0x18), 1.0f);
         mtx_apply(out, m, &tmp.x);
         *(s32 *)(a2 + 0) = 1;
         break;
     case 1:
         out = (float *)(a2 + 0x10);
-        *(float *)(a2 + 0x30) = *(float *)(a1 + 0xC) * a0->unk220;
+        *(float *)(a2 + 0x30) = *(float *)(a1 + 0xC) * a0->unk220.x;
         vec_set(&tmp.x, *(float *)(a1 + 0x10), *(float *)(a1 + 0x14), *(float *)(a1 + 0x18), 1.0f);
         mtx_apply(out, m, &tmp.x);
         vec_set(&tmp.x, *(float *)(a1 + 0x1C), *(float *)(a1 + 0x20), *(float *)(a1 + 0x24), 1.0f);

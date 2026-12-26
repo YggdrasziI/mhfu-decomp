@@ -32,7 +32,7 @@ u8 func_09B5B1F0_game_task(Unk089BCF38 *self) {
     } else {
         t = sub->unk34;
         if (t == 0.0f || t == 1.0f) {
-            self->unk244 = tbl[1];
+            self->unk240.y = tbl[1];
         } else {
             i = 1;
             do {
@@ -43,7 +43,7 @@ u8 func_09B5B1F0_game_task(Unk089BCF38 *self) {
                     ret = 2;
                     break;
                 } else {
-                    self->unk244 =
+                    self->unk240.y =
                         (e[1] - e[-1]) / ((e[0] - e[-2]) / self->unk80.unk10[0].unk4);
                     i = 0;
                 }

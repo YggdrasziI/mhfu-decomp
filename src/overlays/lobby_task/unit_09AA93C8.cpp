@@ -56,10 +56,10 @@ void Unk089BAF3C::func_09AA93C8_lobby_task() {
 
     this->unk614 &= ~8;
     func_08865934(this);
-    this->unk210 = this->unk200;
-    this->unk214 = this->unk204;
-    this->unk218 = this->unk208;
-    this->unk21C = this->unk20C;
+    this->unk210 = this->unk200.x;
+    this->unk214 = this->unk200.y;
+    this->unk218 = this->unk200.z;
+    this->unk21C = this->unk200.w;
     this->unk410 &= ~2;
     this->unk614 &= ~4;
     run_state(this);
@@ -79,7 +79,7 @@ void Unk089BAF3C::func_09AA93C8_lobby_task() {
     if (func_09C3E598(D_09D1A060, this, (char *)&this->unk200, (char *)((char *)this + 0x290), &h, (char *)&this->unk2A0, 0) == 1) {
         this->unk2CC = h;
     }
-    this->unk204 = this->unk2CC;
+    this->unk200.y = this->unk2CC;
     this->unk614 &= ~0x40;
     if (this->unk1E6 == D_089CC438->unk28) {
         func_09AAF190_lobby_task(this);

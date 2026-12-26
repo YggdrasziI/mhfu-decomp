@@ -20,10 +20,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 func_088160F0(Unk089CBBE4 *, Vec *, f32, f32);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);

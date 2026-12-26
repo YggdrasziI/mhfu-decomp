@@ -83,12 +83,12 @@ void func_09A77168_lobby_task(Unk09A0FDC4 *arg0) {
     case 3:
         o = (UnkObj_A *)func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1B);
         if (o != 0) {
-            o->unk200 = 10792.0f;
-            o->unk204 = -8.0f;
-            o->unk208 = 10266.0f;
-            *(Vec *)&o->unk210 = *(Vec *)&o->unk200;
+            o->unk200.x = 10792.0f;
+            o->unk200.y = -8.0f;
+            o->unk200.z = 10266.0f;
+            *(Vec *)&o->unk210 = *&o->unk200;
             o->unk1F4 = 0x9556;
-            o->unk2CC = o->unk204;
+            o->unk2CC = o->unk200.y;
             func_08865A9C(o, 0x20000);
             func_09ABD3B8_lobby_task(o, 0, 0x75);
         }

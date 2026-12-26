@@ -15,10 +15,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16)));
-
 struct VObj {
     virtual void vfunc_08();
     virtual void vfunc_0C();
@@ -103,9 +99,9 @@ extern "C" void func_09D31838_em75(Unk089BB69C *p) {
     p->unk4B4 = 5;
     p->unk35E = 5;
     if (func_09AD7EA8(p) == 1) {
-        p->unk200 = 7499.2f;
-        p->unk204 = 0.0f;
-        p->unk208 = 7608.1f;
+        p->unk200.x = 7499.2f;
+        p->unk200.y = 0.0f;
+        p->unk200.z = 7608.1f;
         p->unk1F4 = 0xE39;
         p->unk280 = 0;
         func_09AC8EE0(p, 0x33, 0, 0);
@@ -118,12 +114,12 @@ extern "C" void func_09D31838_em75(Unk089BB69C *p) {
         p->unk410 &= ~2;
         p->unk280 = 0;
         func_09AC5228(p, 0x5C, 1, 0);
-        p->unk200 = 3200.0f;
-        p->unk204 = 0.0f;
-        p->unk208 = 5700.0f;
-        p->unk5D0 = 7347.0f;
-        p->unk5D4 = 0.0f;
-        p->unk5D8 = 7190.0f;
+        p->unk200.x = 3200.0f;
+        p->unk200.y = 0.0f;
+        p->unk200.z = 5700.0f;
+        p->unk5D0.x = 7347.0f;
+        p->unk5D0.y = 0.0f;
+        p->unk5D0.z = 7190.0f;
         p->unk1F4 = 0x1C72;
         p->unk414 = 240;
         p->unk575 = 2;
@@ -143,19 +139,19 @@ extern "C" void func_09D31838_em75(Unk089BB69C *p) {
         if (func_08864408(&p->unk80, 0, 70.0f)) {
             p->unk1D5 += 1;
             func_09AC5228(p, 3, 1, 0x18);
-            p->unk1F4 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            p->unk1F4 = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
             p->unk414 = 300;
             p->unk575 = 0;
             p->unk276 = 0;
         }
         break;
     case 3:
-        if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 100.0f || --p->unk414 <= 0) {
+        if (dist_xz(&p->unk200, &p->unk5D0) <= 100.0f || --p->unk414 <= 0) {
             p->unk1D5 += 1;
             func_09AC5228(p, 0x36, 1, 0);
-            p->unk200 = 7347.0f;
-            p->unk204 = 0.0f;
-            p->unk208 = 7190.0f;
+            p->unk200.x = 7347.0f;
+            p->unk200.y = 0.0f;
+            p->unk200.z = 7190.0f;
             p->unk1F4 = 0xE39;
         }
         break;

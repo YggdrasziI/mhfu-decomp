@@ -11,10 +11,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern u8 func_09AAF358_lobby_task(UnkObj_A *, Vec *, s32);
 
 u8 func_09AAF308_lobby_task(UnkObj_A *p, char *e) {

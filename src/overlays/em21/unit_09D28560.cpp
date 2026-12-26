@@ -6,10 +6,6 @@ typedef int s32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
@@ -36,8 +32,8 @@ void func_09D28560_em21(Unk089BB990 *self, f32 f) {
     Unk089CC438 *g = D_089CC438;
 
     if (self->unk29A == g->unk6AF0E) {
-        vec_set(&v, self->unk200, 10.0f + (self->unk2A0 + self->unk2A8),
-                self->unk208, 1.0f);
+        vec_set(&v, self->unk200.x, 10.0f + (self->unk2A0 + self->unk2A8),
+                self->unk200.z, 1.0f);
         func_09C670A8(&v, 5, 0, f, 0);
         func_09D27D70_em21(self, 0x1E, 6);
     }

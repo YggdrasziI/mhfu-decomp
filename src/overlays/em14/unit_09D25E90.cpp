@@ -143,7 +143,7 @@ void func_09D25E90_em14(Unk089BBD80 *p) {
                 p->vfunc_88(2, 2, 0);
                 break;
             default:
-                p->unk204 = D_09BCC5A8[p->unk29A];
+                p->unk200.y = D_09BCC5A8[p->unk29A];
                 p->unk280 = 2;
                 p->vfunc_88(2, 0xC, 0);
                 break;

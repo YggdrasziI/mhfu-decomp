@@ -11,8 +11,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Vec Vec;
-
 extern "C" {
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -28,7 +26,7 @@ void func_09D1AF00_em33(Unk089BB894 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        p->unk464 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk464 = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         func_09AC5228(p, 9, 0, 0);
         break;
     case 1:

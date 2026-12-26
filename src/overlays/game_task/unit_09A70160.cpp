@@ -24,13 +24,13 @@ extern s32 func_09C3E598(Unk09D1A060 *, UnkObj_A *, char *, char *, f32 *, char 
 void func_09A70160_game_task(UnkObj_A *o) {
     f32 h;
 
-    o->unk2CC = o->unk204;
+    o->unk2CC = o->unk200.y;
     func_088D8740(o, (char *)&o->unk200, *(u16 *)&o->unk1F4);
     if ((u8)func_08857C2C(D_089CC438) == 1) {
         if (func_09C3E598(D_09D1A060, o, (char *)&o->unk200, (char *)((char *)o + 0x290), &h, (char *)&o->unk2A0, 0) == 1) {
-            if (o->unk204 - h < 300.0f) {
+            if (o->unk200.y - h < 300.0f) {
                 o->unk2CC = h;
-                o->unk204 = h;
+                o->unk200.y = h;
             }
         }
     }

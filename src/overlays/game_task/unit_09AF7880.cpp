@@ -21,10 +21,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} Vec;
-
 extern "C" {
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
@@ -194,8 +190,8 @@ void Unk089BC368::func_09AF7880_game_task() {
         p->unk4E = 0;
         b->unk4B6 = 0;
         if (p->unk5B == 0) {
-            vec_set((Vec *)&p->unk20, b->unk200, b->unk204,
-                    b->unk208, 1.0f);
+            vec_set((Vec *)&p->unk20, b->unk200.x, b->unk200.y,
+                    b->unk200.z, 1.0f);
             p->unk20.unk10 = 3000.0f;
             p->unk20.unk18 = b->unk29A;
             p->unk20.unk16 = 1;

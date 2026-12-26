@@ -72,9 +72,9 @@ void Unk089BEA24::func_09D2BE78_em17() {
     this->unk38 = 0;
     this->unk3A = 0;
     s = 0.8f + 0.3f * func_088526B4(D_089CC438);
-    s = s * (this->unkC->unk220 / D_09BB89B0[this->unkC->unk1E8].unk40[0]);
+    s = s * (this->unkC->unk220.x / D_09BB89B0[this->unkC->unk1E8].unk40[0]);
     vec_set(&this->unk70, s, s, s, 0.0f);
-    vec_copy(&this->unk80, (Vec *)&this->unkC->unk200);
+    vec_copy(&this->unk80, &this->unkC->unk200);
     this->unk60 = ANG(func_088900C4(D_08A631A0, 1));
     set_pm(this);
     (this)->vfunc_20();

@@ -7,19 +7,19 @@
 typedef int s32;
 
 void func_08865E40(UnkObj_A *arg0) {
-    *(s32 *)&arg0->unk240 = 0;
-    *(s32 *)&arg0->unk244 = 0;
-    *(s32 *)&arg0->unk248 = 0;
-    arg0->unk24C = 0;
-    *(s32 *)&arg0->unk250 = 0;
-    *(s32 *)&arg0->unk254 = 0;
-    *(s32 *)&arg0->unk258 = 0;
-    arg0->unk25C = 0;
+    *(s32 *)&arg0->unk240.x = 0;
+    *(s32 *)&arg0->unk240.y = 0;
+    *(s32 *)&arg0->unk240.z = 0;
+    arg0->unk240.w = 0;
+    *(s32 *)&arg0->unk250.x = 0;
+    *(s32 *)&arg0->unk250.y = 0;
+    *(s32 *)&arg0->unk250.z = 0;
+    arg0->unk250.w = 0;
 }
 
 void func_08865E64(UnkObj_A *arg0) {
-    *(s32 *)&arg0->unk250 = 0;
-    *(s32 *)&arg0->unk254 = 0;
-    *(s32 *)&arg0->unk258 = 0;
-    arg0->unk25C = 0;
+    *(s32 *)&arg0->unk250.x = 0;
+    *(s32 *)&arg0->unk250.y = 0;
+    *(s32 *)&arg0->unk250.z = 0;
+    arg0->unk250.w = 0;
 }

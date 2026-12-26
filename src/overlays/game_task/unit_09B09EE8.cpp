@@ -42,16 +42,16 @@ void func_09B09EE8_game_task(Unk089BC65C *p, Unk089BC65C_790 *a) {
         a->unk34 = p->unk1F4;
         a->unk38 = 0;
         func_08865E40(p);
-        p->unk244 = 23.35f;
-        p->unk248 = -27.0f;
-        p->unk254 = -2.0f;
+        p->unk240.y = 23.35f;
+        p->unk240.z = -27.0f;
+        p->unk250.y = -2.0f;
         func_09ABAEF0_game_task(p);
         break;
     case 1:
         if (func_08864408(10.0f, &p->unk80, 0)) {
             p->unk280 = 2;
             func_09AC8DE0_game_task(p, (IVec *)&a->unk30);
-            if (p->unk204 <= p->unk2CC) {
+            if (p->unk200.y <= p->unk2CC) {
                 p->unk1D5++;
                 p->unk280 = 0;
                 func_09AC5228_game_task(p, 0x20, 0, 0);

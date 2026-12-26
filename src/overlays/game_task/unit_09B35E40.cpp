@@ -78,7 +78,7 @@ void func_09B35E40_game_task(Unk09AC46B0 *p, s32 mode) {
             }
             if (--p->unk414 <= 0 ||
                 (p->unk637 != 0 &&
-                 (dist_to((f32 *)&p->unk5D0, (f32 *)&p->unk200, &d), d) < 700.0f * p->unk220)) {
+                 (dist_to((f32 *)&p->unk5D0.x, (f32 *)&p->unk200.x, &d), d) < 700.0f * p->unk220.x)) {
                 (p->unk1D5)++;
                 func_09B31A10_game_task(p, 0, 0);
             }

@@ -51,7 +51,7 @@ void Unk089BCA4C::func_09B1CB38_game_task() {
         sub->unk4 = 0;
         this->unk41E = this->unk2E4 = e->h2;
     }
-    this->unk270 = this->unk220 = this->unk224 = this->unk228 = e->f4;
+    this->unk270 = this->unk220.x = this->unk220.y = this->unk220.z = e->f4;
     func_09AC7668_game_task(this);
     this->unk2FF = 0;
     this->unk300 = 0;

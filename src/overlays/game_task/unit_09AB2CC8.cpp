@@ -37,9 +37,9 @@ void func_09AB2CC8_game_task(Unk09C121B0 *arg0, UnkObj_A *obj, char *arg2) {
     o->unk498 = *(s32 *)(arg2 + 0x10);
     *(s32 *)((char *)o + 0x49C) = *(s32 *)(arg2 + 0x14);
     *(s8 *)((char *)o + 0x492) = *(s8 *)(arg2 + 0x6);
-    o->unk200 = *(f32 *)(arg2 + 0x20);
-    o->unk204 = *(f32 *)(arg2 + 0x24);
-    o->unk208 = *(f32 *)(arg2 + 0x28);
+    o->unk200.x = *(f32 *)(arg2 + 0x20);
+    o->unk200.y = *(f32 *)(arg2 + 0x24);
+    o->unk200.z = *(f32 *)(arg2 + 0x28);
     o->unk1F4 = *(s32 *)(arg2 + 0x1C);
     o->unk274 = *(u16 *)(arg2 + 0x30);
     o->unk5F3 = *(s32 *)(arg2 + 0x18);

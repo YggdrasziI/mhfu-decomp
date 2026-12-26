@@ -187,7 +187,7 @@ void func_09C660A0_game_sub(Obj *o) {
             if ((s32)((((Unk09AC46B0 *)own)->unk638 & 0x20) != 0) != 0) {
                 if (--o->unk38 <= 0) {
                     func_09ACB3E0(own, 0x19, D_089AA1C8[own->unk1E8], 0x60,
-                                  (u8)((o->unk20 & 0xFF000000) >> 24), (Vec *)&own->unk200, 1);
+                                  (u8)((o->unk20 & 0xFF000000) >> 24), &own->unk200, 1);
                     if ((func_088900C4(D_08A631A0, 1) & 3) == 0) {
                         o->unk29 = 1;
                         o->unk3A = func_088900C4(D_08A631A0, 1);
@@ -225,7 +225,7 @@ void func_09C660A0_game_sub(Obj *o) {
         s16 t = ++o->unk38;
         f32 s = sin_vfpu(6.2831855f * (360.0f * (f32)(t << 10) / 65536.0f / 360.0f));
         o->unk3C = 1.0f + 0.1f * s;
-        o->unk3C *= own->unk220;
+        o->unk3C *= own->unk220.x;
         func_08865F24(own, &o->unk10, 0xD);
         vec_copy(&o->unk10, &((Link *)o->unk44)->pos);
         break;
@@ -340,7 +340,7 @@ void func_09C660A0_game_sub(Obj *o) {
                 sub->v.y = D_09CE9250_game_sub[i].y;
                 sub->v.z = D_09CE9250_game_sub[i].z;
                 vec_rot_y(&sub->v, 6.2831855f * (360.0f * (f32)own->unk1F4 / 65536.0f / 360.0f));
-                vec_copy((Vec *)&own->unk200, &sub->links[i]->pos);
+                vec_copy(&own->unk200, &sub->links[i]->pos);
                 vec_add(&sub->v, &sub->links[i]->pos, &sub->links[i]->pos);
             }
         }

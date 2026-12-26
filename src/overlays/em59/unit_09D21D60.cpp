@@ -11,10 +11,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Placeholder class; only the virtual method at vtable +0x88 is used. */
 struct Obj {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -53,16 +49,16 @@ void func_09D21D60_em59(Unk089BF0D8 *p) {
         q->unk30 = 0;
         q->unk38 = 0;
         func_08865E40(p);
-        p->unk244 = 20.0f;
+        p->unk240.y = 20.0f;
         if (p->unk299 == 0x1A) {
             p->unk769 = 100;
         }
         break;
     case 1:
-        q->unk34 = func_09AC8AF0(p, (Vec *)&p->unk200, &v);
+        q->unk34 = func_09AC8AF0(p, &p->unk200, &v);
         func_09AC8CF8(p, (char *)&q->unk30);
         if (--p->unk414 <= 0 ||
-            p->unk204 > 1000.0f + p->unk5D4) {
+            p->unk200.y > 1000.0f + p->unk5D0.y) {
             p->unk1D5 += 1;
             func_08865E40(p);
             if (p->unk299 == 0x1A) {
@@ -78,8 +74,8 @@ void func_09D21D60_em59(Unk089BF0D8 *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }
 

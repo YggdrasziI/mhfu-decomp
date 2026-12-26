@@ -14,10 +14,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern char *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_xform(char *m, Vec *src, Vec *dst) {

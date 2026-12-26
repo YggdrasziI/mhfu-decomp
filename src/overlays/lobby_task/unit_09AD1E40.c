@@ -38,16 +38,16 @@ void func_09AD1E40_lobby_task(UnkObj_A *self, s32 mode) {
         }
         self->unk488 = 1.0f;
         self->unk4EE = 0;
-        self->unk200 = 65.0f * self->unk1E6 + 4900.0f;
+        self->unk200.x = 65.0f * self->unk1E6 + 4900.0f;
         func_09C1B7B0(D_09CFB898, self->unk1E6, 1);
         if (D_089CC438->unk4A0.unk69254.unk8[self->unk1E6].unk0 == 3) {
             self->unk4FB = 1;
-            self->unk204 = 90.0f;
-            self->unk208 = 4940.0f;
+            self->unk200.y = 90.0f;
+            self->unk200.z = 4940.0f;
         } else {
             self->unk4FB = 0;
-            self->unk204 = 0.0f;
-            self->unk208 = 5025.0f;
+            self->unk200.y = 0.0f;
+            self->unk200.z = 5025.0f;
         }
         self->unk1F4 = 0;
         func_09ABD108_lobby_task((UnkObj_A *)(char *)self, 0x3E9, 1, 0, 0);

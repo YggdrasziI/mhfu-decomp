@@ -46,7 +46,7 @@ void func_09B0A030_game_task(Unk089BC65C *obj, Unk089BC65C_790 *arg) {
         if (func_08864408(10.0f, &b->unk80, 0)) {
             b->unk280 = 2;
             func_09AC8DE0_game_task(obj, (char *)&arg->unk30);
-            if (b->unk204 <= b->unk2CC) {
+            if (b->unk200.y <= b->unk2CC) {
                 b->unk1D5 = b->unk1D5 + 1;
                 b->unk280 = 0;
                 func_09AC5228_game_task(obj, 0x22, 0, 0);

@@ -17,8 +17,6 @@ typedef int s32;
 typedef short s16;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 static inline void vec_add(Vec *dst, Vec *a, Vec *b) {
     asm {
         lv.q C000, 0(a)
@@ -64,8 +62,8 @@ s16 func_09B4E2F0_game_task(Unk09AC46B0 *o)
     vec_copy(&v, p);
     rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
     vec_add((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x200), &v);
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
         return -1;
     }
     return 0;

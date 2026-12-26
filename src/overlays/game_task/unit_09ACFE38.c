@@ -63,12 +63,12 @@ void func_09ACFE38_game_task(Unk09AC46B0 *self) {
         x = 0.0f;
         break;
     }
-    self->unk200 = x;
-    self->unk208 = z;
+    self->unk200.x = x;
+    self->unk200.z = z;
     self->unk210 = x;
     self->unk218 = z;
-    *(s32 *)&self->unk248 = 0x42480000;
+    *(s32 *)&self->unk240.z = 0x42480000;
     v = D_09BCC5A8_game_task[self->unk29A];
     self->unk214 = v;
-    self->unk204 = v;
+    self->unk200.y = v;
 }

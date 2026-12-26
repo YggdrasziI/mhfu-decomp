@@ -11,10 +11,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[12];
     Vec t;
@@ -123,9 +119,9 @@ s16 func_09C729F0_game_sub(Vec *pos, UnkObj_A *ent, s32 idx, s32 kind, Vec *ofs,
         break;
     case 8:
     case 39:
-        pos->x = ent->unk200;
+        pos->x = ent->unk200.x;
         pos->y = ent->unk2CC;
-        pos->z = ent->unk208;
+        pos->z = ent->unk200.z;
         if (ent->unk324 == 0x13) {
             vec_set(&tmp, 0.0f, 0.0f, 50.0f, 0.0f);
             rot_yp(&tmp, ANGLE((char *)ent));
@@ -170,7 +166,7 @@ s16 func_09C729F0_game_sub(Vec *pos, UnkObj_A *ent, s32 idx, s32 kind, Vec *ofs,
         if (ent->unk1E9 == 1) {
             func_08865F24(ent, pos, idx);
         } else {
-            vec_set(pos, ent->unk200, ent->unk2CC, ent->unk208, 0.0f);
+            vec_set(pos, ent->unk200.x, ent->unk2CC, ent->unk200.z, 0.0f);
         }
         vec_set(&tmp, 0.0f, 0.0f, -50.0f, 0.0f);
         rot_yp(&tmp, ANGLE((char *)ent));
@@ -240,7 +236,7 @@ s16 func_09C729F0_game_sub(Vec *pos, UnkObj_A *ent, s32 idx, s32 kind, Vec *ofs,
     case 25:
         vec_set(&tmp, 0.0f, 0.0f, 125.0f, 0.0f);
         rot_yp(&tmp, ANGLE((char *)ent));
-        vec_add((Vec *)&ent->unk200, &tmp, pos);
+        vec_add(&ent->unk200, &tmp, pos);
         break;
     case 26:
         m = func_08865F68(ent, idx);
@@ -269,9 +265,9 @@ s16 func_09C729F0_game_sub(Vec *pos, UnkObj_A *ent, s32 idx, s32 kind, Vec *ofs,
     case 38:
         vec_set(&tmp, 0.0f, 0.0f, 130.0f, 0.0f);
         rot_yp(&tmp, ANGLE((char *)ent));
-        pos->x = ent->unk200 + tmp.x;
+        pos->x = ent->unk200.x + tmp.x;
         pos->y = ent->unk2CC;
-        pos->z = ent->unk208 + tmp.z;
+        pos->z = ent->unk200.z + tmp.z;
         break;
     case 1:
     case 2:

@@ -28,21 +28,21 @@ void func_09D20140_em21(Unk089BB990 *p)
         func_09D1E460_em21(p, 4, 0);
         func_09AC5228(p, 0x69, 0, 0);
         func_08865E40(p);
-        p->unk248 = 20.0f;
-        p->unk244 = -2.0f;
-        p->unk254 = -4.0f;
+        p->unk240.z = 20.0f;
+        p->unk240.y = -2.0f;
+        p->unk250.y = -4.0f;
         q->unk20 = 0;
         q->unk28 = 0;
         break;
     case 1:
         q->unk24 = p->unk1F4;
         func_09AC8DE0(p, &q->unk20);
-        if (p->unk244 < -50.0f) {
-            p->unk244 = -50.0f;
-            p->unk254 = 0.0f;
+        if (p->unk240.y < -50.0f) {
+            p->unk240.y = -50.0f;
+            p->unk250.y = 0.0f;
         }
-        if (p->unk204 < p->unk2CC) {
-            p->unk204 = p->unk2CC;
+        if (p->unk200.y < p->unk2CC) {
+            p->unk200.y = p->unk2CC;
             (p->unk1D5)++;
             func_09AC5228(p, 0x87, 0, 0);
         }

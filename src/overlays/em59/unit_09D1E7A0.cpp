@@ -18,10 +18,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
@@ -100,7 +96,7 @@ void func_09D1E7A0_em59(Unk089BF0D8 *p, u8 kind) {
                 if (func_08865BAC(p)) {
                     off.x = 0.0f;
                     off.y = 0.0f;
-                    off.z = 200.0f * p->unk228;
+                    off.z = 200.0f * p->unk220.z;
                     func_08865F24(p, &pos, 0x29);
                     rot_y(&off, ANG(p->unk1F4));
                     pos.x += off.x;

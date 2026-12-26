@@ -14,16 +14,16 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 void func_09AB3110_lobby_task(UnkObj_A *o) {
     switch (o->unk1D5) {
     case 0:
-        o->unk200 = 11814.0f;
-        o->unk204 = 1.0f;
-        o->unk208 = 11034.0f;
-        o->unk20C = 0.0f;
+        o->unk200.x = 11814.0f;
+        o->unk200.y = 1.0f;
+        o->unk200.z = 11034.0f;
+        o->unk200.w = 0.0f;
         o->unk1F4 = 0xAAB;
         *(u16 *)((char *)o + 0x320) = 0xAAB;
-        o->unk210 = o->unk200;
-        o->unk214 = o->unk204;
-        o->unk218 = o->unk208;
-        o->unk21C = o->unk20C;
+        o->unk210 = o->unk200.x;
+        o->unk214 = o->unk200.y;
+        o->unk218 = o->unk200.z;
+        o->unk21C = o->unk200.w;
         func_088D5C74(o, 0x730, 0, 0);
         o->unk1D5 += 1;
         break;

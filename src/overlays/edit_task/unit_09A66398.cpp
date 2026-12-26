@@ -11,7 +11,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-
 extern "C" {
 extern void *memset(void *, s32, u32);
 extern void func_088626E4(char *);
@@ -24,9 +23,9 @@ void Unk089BAEFC::func_09A66398_edit_task() {
     *(u16 *)((char *)this + 0x320) = 0;
     memset((char *)this + 0x200, 0, 0x10);
     memset((char *)this + 0x210, 0, 0x10);
-    *(s32 *)&this->unk228 = 0x3F800000;
-    *(s32 *)&this->unk224 = 0x3F800000;
-    *(s32 *)&this->unk220 = 0x3F800000;
+    *(s32 *)&this->unk220.z = 0x3F800000;
+    *(s32 *)&this->unk220.y = 0x3F800000;
+    *(s32 *)&this->unk220.x = 0x3F800000;
     this->unk32A = 0;
     this->unk328 = 0;
     this->unk326 = 0;

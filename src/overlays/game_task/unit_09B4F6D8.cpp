@@ -67,30 +67,30 @@ void func_09B4F6D8_game_task(Unk089BCD40 *o, u8 k) {
             }
             func_09B65D18_game_task(D_09C18FD0_game_task, o, m);
             o->unk1F4 = func_09AC8AF0_game_task(o, (Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0));
-            *(s32 *)&o->unk254 = 0;
+            *(s32 *)&o->unk250.y = 0;
             p = &D_09BF54E8_game_task[o->unk4AE][k];
             func_09AD9860_game_task(o, 500.0f, -400.0f, 0);
             if (o->unk76C > p->a) {
                 o->unk76C = p->a;
             }
-            o->unk258 = p->b;
+            o->unk250.z = p->b;
             s->unk14 = 0;
-            *(s32 *)&o->unk254 = 0;
+            *(s32 *)&o->unk250.y = 0;
         }
         break;
     case 2:
-        o->unk244 *= 0.6f;
-        o->unk76C -= o->unk248;
+        o->unk240.y *= 0.6f;
+        o->unk76C -= o->unk240.z;
         if (o->unk76C < 0.0f) {
             s->unk3B = 0;
             s->unk3C = 0;
-            o->unk258 = 0.025f * -o->unk248;
+            o->unk250.z = 0.025f * -o->unk240.z;
             (o->unk1D5)++;
         }
         break;
     case 3:
         s->unk3C = 0;
-        if (o->unk248 - o->unk258 <= 0.0f) {
+        if (o->unk240.z - o->unk250.z <= 0.0f) {
             s->unk14 = 1.0f;
             func_08865E40(o);
             func_09B4E768_game_task(o);

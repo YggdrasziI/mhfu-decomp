@@ -96,10 +96,10 @@ extern "C" void func_09A72DA0_lobby_task(Unk09A0FDC4 *arg0) {
             func_08882BB8(D_08A62D8C, 0, 8);
             o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             func_09AAF0B0_lobby_task(o, 0, 0, 0);
-            o->unk200 = 5035.0f;
-            o->unk204 = 0.0f;
-            o->unk208 = 5150.0f;
-            o->unk20C = 0.0f;
+            o->unk200.x = 5035.0f;
+            o->unk200.y = 0.0f;
+            o->unk200.z = 5150.0f;
+            o->unk200.w = 0.0f;
             *(s32 *)((char *)o + 0x554) = 0;
             o->unk1F4 = *(u16 *)((char *)o + 0x320) = 0;
             func_09C1C0F0(D_09CFB898, 0);

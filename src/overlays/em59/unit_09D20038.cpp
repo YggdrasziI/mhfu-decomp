@@ -14,10 +14,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16)));
-
 struct Obj {
     virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
     virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
@@ -85,11 +81,11 @@ extern "C" void func_09D20038_em59(Unk089BF0D8 *p) {
         p->unk1D5 += 1;
         p->unk1D7 = 0;
         p->unk410 &= ~2;
-        *(s32 *)&p->unk240 = 0;
-        *(s32 *)&p->unk244 = 0;
+        *(s32 *)&p->unk240.x = 0;
+        *(s32 *)&p->unk240.y = 0;
         func_08865E64(p);
-        if (p->unk248 <= 50.0f) {
-            p->unk248 = 50.0f;
+        if (p->unk240.z <= 50.0f) {
+            p->unk240.z = 50.0f;
         }
         q->unk10 = 1;
         break;
@@ -100,7 +96,7 @@ extern "C" void func_09D20038_em59(Unk089BF0D8 *p) {
                 func_09AC5228(p, 0xC, 0, 0);
             }
         }
-        if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 3000.0f ||
+        if (dist_xz(&p->unk200, &p->unk5D0) <= 3000.0f ||
             --p->unk414 <= 0) {
             if (--q->unk5 <= 0) {
                 func_09D1DFE8_em59(p, 1);
@@ -109,7 +105,7 @@ extern "C" void func_09D20038_em59(Unk089BF0D8 *p) {
                 p->unk50E &= 3;
                 func_09AD10A0(p, (char *)&p->unk5D0);
                 p->unk414 =
-                    (s32)(1.5f * dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) / 50.0f);
+                    (s32)(1.5f * dist_xz(&p->unk200, &p->unk5D0) / 50.0f);
                 ((Obj *)p)->vfunc_88(2, 6, 0);
             }
         }
@@ -122,7 +118,7 @@ extern "C" void func_09D20038_em59(Unk089BF0D8 *p) {
         func_09AC8CF8(p, (char *)&q->unk30);
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

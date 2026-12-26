@@ -20,10 +20,6 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk089CC438 *D_089CC438;
 extern s8 D_09CD3278_game_sub[];
 extern s16 D_09CEB0F8_game_sub[];

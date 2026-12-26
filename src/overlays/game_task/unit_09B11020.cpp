@@ -19,8 +19,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;
     asm {
@@ -71,13 +69,13 @@ void func_09B11020_game_task(Unk089BC854 *o)
         (o->unk1D5)++;
         func_08865E40(o);
         if (o->unk322 & 1) {
-            o->unk240 = 8.0f;
+            o->unk240.x = 8.0f;
         } else {
-            o->unk240 = -8.0f;
+            o->unk240.x = -8.0f;
         }
-        o->unk244 = (f32)((o->unk322 & 7) - 4);
+        o->unk240.y = (f32)((o->unk322 & 7) - 4);
         v = (f32)(((o->unk322 >> 4) & 7) - 4);
-        o->unk248 = v;
+        o->unk240.z = v;
         if (v >= 0.0f) {
             func_09AC5228_game_task(o, 2, 0, 0);
         } else {
@@ -95,9 +93,9 @@ void func_09B11020_game_task(Unk089BC854 *o)
         }
         if (--o->unk414 <= 0) {
             o->unk414 = ((o->unk322 >> 1) & 3) + 4;
-            o->unk250 = -o->unk250;
-            o->unk254 = -o->unk254;
-            o->unk258 = -o->unk258;
+            o->unk250.x = -o->unk250.x;
+            o->unk250.y = -o->unk250.y;
+            o->unk250.z = -o->unk250.z;
             (o->unk1D5)++;
         }
         break;
@@ -123,10 +121,10 @@ void func_09B11020_game_task(Unk089BC854 *o)
         break;
     }
     lo = o->unk2CC;
-    y = o->unk204;
+    y = o->unk200.y;
     if (y < lo) {
-        o->unk204 = lo;
+        o->unk200.y = lo;
     } else if (y > lo + 1000.0f) {
-        o->unk204 = y - 20.0f;
+        o->unk200.y = y - 20.0f;
     }
 }

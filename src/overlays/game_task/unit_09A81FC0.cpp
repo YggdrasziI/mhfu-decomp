@@ -12,10 +12,6 @@ typedef unsigned short u16;
 typedef float f32;
 typedef unsigned long long u64;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
@@ -124,9 +120,9 @@ void func_09A81FC0_game_task(Unk089BB330 *o) {
         in.y = 0.0f;
         in.z = -10.0f;
         vec_xform(&in, &m, &out);
-        o->unk240 = out.x;
-        *(s32 *)&o->unk244 = 0;
-        o->unk248 = out.z;
+        o->unk240.x = out.x;
+        *(s32 *)&o->unk240.y = 0;
+        o->unk240.z = out.z;
         ang.x = 0;
         ang.y = o->unk360 + 0x8000;
         ang.z = 0;
@@ -141,8 +137,8 @@ void func_09A81FC0_game_task(Unk089BB330 *o) {
         in.y = 0.0f;
         in.z = 0.2f;
         vec_xform(&in, &m, &out);
-        o->unk250 = out.x;
-        o->unk258 = out.z;
+        o->unk250.x = out.x;
+        o->unk250.z = out.z;
         o->unk15FC = 0;
         o->unk280 = 2;
         o->unk120C = 1;
@@ -155,10 +151,10 @@ void func_09A81FC0_game_task(Unk089BB330 *o) {
     case 2:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             if (++o->unk15FC >= 4) {
-                o->unk240 = 0;
-                o->unk248 = 0;
-                o->unk250 = 0;
-                o->unk258 = 0;
+                o->unk240.x = 0;
+                o->unk240.z = 0;
+                o->unk250.x = 0;
+                o->unk250.z = 0;
                 func_09A75930_game_task((Unk089BB330 *)o, 0x40A, 6, 0);
                 o->unk120C = 3;
             } else {

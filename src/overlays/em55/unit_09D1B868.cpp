@@ -27,7 +27,7 @@ void func_09D1B868_em55(Unk09AC46B0 *p) {
         break;
     case 1:
         if (p->unk637 != 0) {
-            d = (u16)((u16)(func_09AC8AF0(p, (f32 *)&p->unk200, (f32 *)&p->unk5D0) + 0x8000) - p->unk1F4);
+            d = (u16)((u16)(func_09AC8AF0(p, (f32 *)&p->unk200.x, (f32 *)&p->unk5D0.x) + 0x8000) - p->unk1F4);
             if (d <= 0x8000) {
                 if (d < 0x40) {
                     p->unk1F4 += d;

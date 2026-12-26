@@ -45,21 +45,21 @@ void func_09D290A0_em83(Unk089BB4A4 *obj) {
     t += 1.0f;
     s->time = t;
     if (t < s->end) {
-        obj->unk240 = s->d[0] * (1.0f / s->dur);
-        obj->unk244 = s->d[1] * (1.0f / s->dur);
-        obj->unk248 = s->d[2] * (1.0f / s->dur);
+        obj->unk240.x = s->d[0] * (1.0f / s->dur);
+        obj->unk240.y = s->d[1] * (1.0f / s->dur);
+        obj->unk240.z = s->d[2] * (1.0f / s->dur);
         return;
     }
     diff = t - s->end;
     k = s->keys;
     if (0.0f == diff) {
-        obj->unk240 = s->d[0] * (1.0f / s->dur);
-        obj->unk244 = s->d[1] * (1.0f / s->dur);
-        obj->unk248 = s->d[2] * (1.0f / s->dur);
+        obj->unk240.x = s->d[0] * (1.0f / s->dur);
+        obj->unk240.y = s->d[1] * (1.0f / s->dur);
+        obj->unk240.z = s->d[2] * (1.0f / s->dur);
     } else {
-        obj->unk240 = s->d[0] * (diff / s->dur);
-        obj->unk244 = s->d[1] * (diff / s->dur);
-        obj->unk248 = s->d[2] * (diff / s->dur);
+        obj->unk240.x = s->d[0] * (diff / s->dur);
+        obj->unk240.y = s->d[1] * (diff / s->dur);
+        obj->unk240.z = s->d[2] * (diff / s->dur);
     }
     s->idx++;
     e = (Key *)((char *)(s->idx * 16) + (s32)k);
@@ -74,8 +74,8 @@ void func_09D290A0_em83(Unk089BB4A4 *obj) {
     s->d[1] = e[1].v[1] - e[0].v[1];
     s->d[2] = e[1].v[2] - e[0].v[2];
     if (diff > 0.0f) {
-        obj->unk240 = s->d[0] * (diff / s->dur);
-        obj->unk244 = s->d[1] * (diff / s->dur);
-        obj->unk248 = s->d[2] * (diff / s->dur);
+        obj->unk240.x = s->d[0] * (diff / s->dur);
+        obj->unk240.y = s->d[1] * (diff / s->dur);
+        obj->unk240.z = s->d[2] * (diff / s->dur);
     }
 }

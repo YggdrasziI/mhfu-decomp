@@ -35,15 +35,15 @@ void func_09B130E8_game_task(Unk09AC46B0 *o) {
     case 1:
         func_09B11F80_game_task(o);
         t = o->unk2CC;
-        c = o->unk204;
+        c = o->unk200.y;
         if (c <= t) {
             o->unk1D5 += 1;
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             o->unk280 = 0;
             func_09AC5228_game_task(o, 0xE, 0, 0);
             func_08865E40(o);
         } else if (c > t + 1000.0f) {
-            o->unk204 = c - 20.0f;
+            o->unk200.y = c - 20.0f;
         }
         break;
     case 2:

@@ -38,7 +38,7 @@ void func_09B55938_game_task(Unk09AC46B0 *o) {
     case 0:
         o->unk1D5 = st + 1;
         o->unk280 = 0;
-        o->unk204 = o->unk2CC;
+        o->unk200.y = o->unk2CC;
         func_09AC5228_game_task(o, 0x44, 0, 0);
         func_0886AB7C(D_08A62C7C, o);
         o->unk4B0 = 1.0f;

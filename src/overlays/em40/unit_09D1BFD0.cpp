@@ -91,7 +91,7 @@ void func_09D1BFD0_em40(Unk089BB798 *s, u16 a1, u8 a2) {
             break;
         }
         s->unk637 = 1;
-        d = dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0);
+        d = dist_xz(&s->unk200, &s->unk5D0);
         s->unk76C = d;
         s->unk414 = (s32)(d / 30.0f) + 30;
         break;
@@ -107,25 +107,25 @@ void func_09D1BFD0_em40(Unk089BB798 *s, u16 a1, u8 a2) {
                     func_09AB9FC8(s, s->unk542, &v0, 0);
                     r = ((f32 *)(s->unk668))[s->unk542];
                     if (r <= 1000.0f) {
-                        if (v0.y <= s->unk204 + 50.0f) {
+                        if (v0.y <= s->unk200.y + 50.0f) {
                             a1 = 8;
-                        } else if (v0.y <= s->unk204 + 150.0f) {
+                        } else if (v0.y <= s->unk200.y + 150.0f) {
                             if (a1 == 7) { a1 = 7; } else { a1 = 14; }
                         } else {
                             if (a1 == 7) { a1 = 9; } else { a1 = 15; }
                         }
                     } else if (r <= 2000.0f) {
-                        if (v0.y <= s->unk204 - 150.0f) {
+                        if (v0.y <= s->unk200.y - 150.0f) {
                             a1 = 8;
-                        } else if (v0.y <= s->unk204 + 300.0f) {
+                        } else if (v0.y <= s->unk200.y + 300.0f) {
                             if (a1 == 7) { a1 = 7; } else { a1 = 14; }
                         } else {
                             if (a1 == 7) { a1 = 9; } else { a1 = 15; }
                         }
                     } else {
-                        if (v0.y <= s->unk204 - 200.0f) {
+                        if (v0.y <= s->unk200.y - 200.0f) {
                             a1 = 8;
-                        } else if (v0.y <= s->unk204 + 400.0f) {
+                        } else if (v0.y <= s->unk200.y + 400.0f) {
                             if (a1 == 7) { a1 = 7; } else { a1 = 14; }
                         } else {
                             if (a1 == 7) { a1 = 9; } else { a1 = 15; }
@@ -149,25 +149,25 @@ void func_09D1BFD0_em40(Unk089BB798 *s, u16 a1, u8 a2) {
                     func_09AB9FC8(s, s->unk542, &v1, 0);
                     r = ((f32 *)(s->unk668))[s->unk542];
                     if (r <= 1000.0f) {
-                        if (v1.y <= s->unk204 + 50.0f) {
+                        if (v1.y <= s->unk200.y + 50.0f) {
                             a1 = 0x10;
-                        } else if (v1.y <= s->unk204 + 150.0f) {
+                        } else if (v1.y <= s->unk200.y + 150.0f) {
                             a1 = 0x1E;
                         } else {
                             a1 = 0x1F;
                         }
                     } else if (r <= 2000.0f) {
-                        if (v1.y <= s->unk204 - 150.0f) {
+                        if (v1.y <= s->unk200.y - 150.0f) {
                             a1 = 0x10;
-                        } else if (v1.y <= s->unk204 + 300.0f) {
+                        } else if (v1.y <= s->unk200.y + 300.0f) {
                             a1 = 0x1E;
                         } else {
                             a1 = 0x1F;
                         }
                     } else {
-                        if (v1.y <= s->unk204 - 200.0f) {
+                        if (v1.y <= s->unk200.y - 200.0f) {
                             a1 = 0x10;
-                        } else if (v1.y <= s->unk204 + 400.0f) {
+                        } else if (v1.y <= s->unk200.y + 400.0f) {
                             a1 = 0x1E;
                         } else {
                             a1 = 0x1F;

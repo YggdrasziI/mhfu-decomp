@@ -19,10 +19,6 @@ typedef float f32;
 #define S32(p, o) (*(s32 *)((p) + (o)))
 #define F32(p, o) (*(f32 *)((p) + (o)))
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void vec_xform(void *mtx, Vec *src, Vec *dst) {
     asm {
         lv.q C100, 0(src)

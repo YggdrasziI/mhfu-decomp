@@ -21,7 +21,7 @@ void func_09D22C98_em15(Unk089BBC84 *p);
 
 void func_09D22C98_em15(Unk089BBC84 *p) {
     p->unk529 = 5;
-    p->unk204 = p->unk2A0;
+    p->unk200.y = p->unk2A0;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

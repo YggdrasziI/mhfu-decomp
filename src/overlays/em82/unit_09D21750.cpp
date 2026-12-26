@@ -16,10 +16,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
@@ -76,8 +72,8 @@ void func_09D21750_em82(Unk089BB5A0 *o) {
         }
         break;
     }
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
     }
 }
 

@@ -18,10 +18,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -70,21 +66,21 @@ void func_09A904F0_game_task(Unk09A652A0 *o, s32 kind)
         case 0:
         default:
             func_088D5C74(o, 0x38, 0, 0);
-            o->unk240 = 0.0f;
-            o->unk248 = 20.0f;
-            o->unk244 = 18.0f;
-            o->unk250 = 0.0f;
-            o->unk258 = -(o->unk248 / 80.0f);
+            o->unk240.x = 0.0f;
+            o->unk240.z = 20.0f;
+            o->unk240.y = 18.0f;
+            o->unk250.x = 0.0f;
+            o->unk250.z = -(o->unk240.z / 80.0f);
             func_08865DD4(o, 0x13);
             break;
         case 1:
             func_088D5C74(o, 0x38, 8, 0x20);
             o->unk29C = 0;
-            o->unk240 = 0.0f;
-            o->unk248 = 8.0f;
-            o->unk244 = -10.0f;
-            o->unk250 = 0.0f;
-            o->unk258 = 0.0f;
+            o->unk240.x = 0.0f;
+            o->unk240.z = 8.0f;
+            o->unk240.y = -10.0f;
+            o->unk250.x = 0.0f;
+            o->unk250.z = 0.0f;
             W((char *)o, 0x254) = 0xBF3A2E8C;
             break;
         }
@@ -95,27 +91,27 @@ void func_09A904F0_game_task(Unk09A652A0 *o, s32 kind)
         break;
     case 1:
     default:
-        o->unk240 += o->unk250;
-        o->unk244 += o->unk254;
-        o->unk248 += o->unk258;
-        if (o->unk240 < 0.0f) {
-            o->unk240 = 0.0f;
+        o->unk240.x += o->unk250.x;
+        o->unk240.y += o->unk250.y;
+        o->unk240.z += o->unk250.z;
+        if (o->unk240.x < 0.0f) {
+            o->unk240.x = 0.0f;
         }
-        if (o->unk248 < 0.0f) {
-            o->unk248 = 0.0f;
+        if (o->unk240.z < 0.0f) {
+            o->unk240.z = 0.0f;
         }
-        in.x = o->unk240;
-        in.y = o->unk244;
-        in.z = o->unk248;
+        in.x = o->unk240.x;
+        in.y = o->unk240.y;
+        in.z = o->unk240.z;
         in.w = 0.0f;
         vec_xform((Mtx *)(o->unk10), &in, &out);
-        o->unk200 += out.x;
-        o->unk204 += out.y;
-        o->unk208 += out.z;
-        if (o->unk244 < 0.0f) {
+        o->unk200.x += out.x;
+        o->unk200.y += out.y;
+        o->unk200.z += out.z;
+        if (o->unk240.y < 0.0f) {
             o->unk414++;
-            if (o->unk2CC >= o->unk204) {
-                o->unk204 = o->unk2CC;
+            if (o->unk2CC >= o->unk200.y) {
+                o->unk200.y = o->unk2CC;
                 o->unk280 = 0;
                 o->unk29C = 0;
                 if (o->unk414 >= 50 && func_088D6A54(o, 0x2A) == 0) {

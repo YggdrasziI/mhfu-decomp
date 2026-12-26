@@ -14,10 +14,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
@@ -51,10 +47,10 @@ void func_09A81CF0_game_task(Unk089BB330 *arg0)
         u16 k;
         *(s32 *)&v.x = 0;
         *(s32 *)&v.y = 0;
-        v.z = 10.0f * arg0->unk220;
+        v.z = 10.0f * arg0->unk220.x;
         k = D_089CC438->unk1C % 90;
         if (k == 0 || k == 10 || k == 20) {
-            func_09C60E48(arg0, 4, 10, &v, 0.6f * arg0->unk220);
+            func_09C60E48(arg0, 4, 10, &v, 0.6f * arg0->unk220.x);
         }
         if (arg0->unk15FC % 135 == 68) {
             func_09A8AC40_game_task(arg0, 0x26, (char *)arg0 + 0x200);

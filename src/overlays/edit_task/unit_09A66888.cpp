@@ -114,9 +114,9 @@ void Unk089BAEFC::func_09A66888_edit_task() {
 
     func_08865648(this);
     func_09A66B20_edit_task(this);
-    z = this->unk228;
-    y = this->unk224;
-    x = this->unk220;
+    z = this->unk220.z;
+    y = this->unk220.y;
+    x = this->unk220.x;
     mtx_identity((f32 *)this->unk10);
     this->unk10[0] = x;
     this->unk10[5] = y;
@@ -125,9 +125,9 @@ void Unk089BAEFC::func_09A66888_edit_task() {
     rot_x((f32 *)this->unk10, rot[0]);
     rot_y((f32 *)this->unk10, rot[1]);
     rot_z((f32 *)this->unk10, rot[2]);
-    z = this->unk208;
-    y = this->unk204;
-    x = this->unk200;
+    z = this->unk200.z;
+    y = this->unk200.y;
+    x = this->unk200.x;
     this->unk10[12] = x;
     this->unk10[13] = y;
     this->unk10[14] = z;

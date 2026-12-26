@@ -11,10 +11,6 @@
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
     asm {
         lv.q C000, 0(a)

@@ -9,10 +9,6 @@
 
 typedef int s32;
 
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk089CBBE4 *D_089CBBE4;
 
 static inline void vec_sub3(Vec *dst, Vec *a, Vec *b) {

@@ -111,8 +111,8 @@ void func_09BB5730_game_task(Unk09A652A0 *p, s32 mode) {
             in.y = 0.0f;
             in.z = 3.0f;
             vec_xform((Vec *)p->unk10, &in, &out);
-            p->unk200 += out.x;
-            p->unk208 += out.z;
+            p->unk200.x += out.x;
+            p->unk200.z += out.z;
         }
         break;
     }

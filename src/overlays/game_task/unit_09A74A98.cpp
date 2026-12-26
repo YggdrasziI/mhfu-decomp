@@ -14,10 +14,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 struct Inner {
     char pad[0x1F4];
     s32 w1F4;
@@ -59,19 +55,19 @@ void Unk089BB330::func_09A74A98_game_task() {
     (*(s32 *)((char *)this + 0x1D4)) = 0;
     this->unk1D8 = 0;
     this->unk614 &= ~0x180;
-    *(s32 *)&this->unk220 = 0x3F99999A;
-    *(s32 *)&this->unk224 = 0x3F99999A;
-    *(s32 *)&this->unk228 = 0x3F99999A;
+    *(s32 *)&this->unk220.x = 0x3F99999A;
+    *(s32 *)&this->unk220.y = 0x3F99999A;
+    *(s32 *)&this->unk220.z = 0x3F99999A;
     this->unk650 = 0.0f;
     this->unk654 = 0.0f;
     this->unk658 = 0.0f;
     this->unk65C = 0.0f;
-    this->unk240 = 0.0f;
-    this->unk244 = 0.0f;
-    this->unk248 = 0.0f;
-    this->unk250 = 0.0f;
-    this->unk254 = -5.0f;
-    this->unk258 = 0.0f;
+    this->unk240.x = 0.0f;
+    this->unk240.y = 0.0f;
+    this->unk240.z = 0.0f;
+    this->unk250.x = 0.0f;
+    this->unk250.y = -5.0f;
+    this->unk250.z = 0.0f;
     vec_copy((Vec *)&this->unk650, (Vec *)&this->unk660);
     for (i = 0; i < 4; i++) {
         this->unk80.unk128[i] = 0;
@@ -83,9 +79,9 @@ void Unk089BB330::func_09A74A98_game_task() {
     this->unk670 = 0;
     if ((u8)func_08857C2C(D_089CC438) == 1) {
         if (func_09C3E598(D_09D1A060, this, (char *)&this->unk200, ((char *)((char *)this + 0x290)), &h, ((char *)((char *)this + 0x2A0)), 0) == 1) {
-            if (this->unk204 - h < 300.0f) {
+            if (this->unk200.y - h < 300.0f) {
                 this->unk2CC = h;
-                this->unk204 = h;
+                this->unk200.y = h;
             }
         }
     }
@@ -126,10 +122,10 @@ void Unk089BB330::func_09A74A98_game_task() {
     this->unk15D1 = 0;
     this->unk13B4 = 0;
     this->unk15D6 = 0;
-    this->unk15E0 = this->unk200;
-    this->unk15E4 = this->unk204;
-    this->unk15E8 = this->unk208;
-    this->unk15EC = this->unk20C;
+    this->unk15E0 = this->unk200.x;
+    this->unk15E4 = this->unk200.y;
+    this->unk15E8 = this->unk200.z;
+    this->unk15EC = this->unk200.w;
     (*(s32 *)&this->unk15F0) = 0;
     func_08865BD0(this);
 }

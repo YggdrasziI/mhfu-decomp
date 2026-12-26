@@ -37,8 +37,8 @@ extern "C" void func_09B5D5D8_game_task(Unk089BD034 *p) {
     p->unk4B6 = 0;
     sub->unk1C = 0;
     sub->unk1E = 0;
-    sub->unk0 = p->unk200;
+    sub->unk0 = p->unk200.x;
     sub->unk4 = 0;
-    sub->unk8 = p->unk208;
+    sub->unk8 = p->unk200.z;
     p->vfunc_F4();
 }

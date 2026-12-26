@@ -51,14 +51,14 @@ void func_09AB1190_lobby_task(Unk088CE05C *o, char *m) {
     *(u16 *)((char *)o + 0x320) = angle;
     o->unk650 = *(f32 *)(m + 0xC);
     o->unk658 = *(f32 *)(m + 0x10);
-    o->unk200 = o->unk650;
-    o->unk204 = o->unk654;
-    o->unk208 = o->unk658;
-    o->unk20C = o->unk65C;
-    o->unk210 = o->unk200;
-    o->unk214 = o->unk204;
-    o->unk218 = o->unk208;
-    o->unk21C = o->unk20C;
+    o->unk200.x = o->unk650;
+    o->unk200.y = o->unk654;
+    o->unk200.z = o->unk658;
+    o->unk200.w = o->unk65C;
+    o->unk210 = o->unk200.x;
+    o->unk214 = o->unk200.y;
+    o->unk218 = o->unk200.z;
+    o->unk21C = o->unk200.w;
     if (*(u8 *)(m + 0x19) != 0) {
         *(s32 *)((char *)o + 0x10F8) |= 1;
     } else {

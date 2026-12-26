@@ -16,10 +16,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 
@@ -141,11 +137,11 @@ void Unk089BC854::func_09B0F8E8_game_task(s32 a1, s32 a2, u8 a3) {
         case 0:
             if (this->unk506 == 0) {
                 this->unk637 = 1;
-                vec_copy((Vec *)&this->unk5D0, (Vec *)&p->unk20);
-                this->unk76C = 600.0f + dist_xz((Vec *)&this->unk200, (Vec *)&this->unk5D0);
+                vec_copy(&this->unk5D0, (Vec *)&p->unk20);
+                this->unk76C = 600.0f + dist_xz(&this->unk200, &this->unk5D0);
             } else {
                 this->unk637 = 1;
-                this->unk76C = 600.0f + dist_xz((Vec *)&this->unk200, (Vec *)&this->unk5D0);
+                this->unk76C = 600.0f + dist_xz(&this->unk200, &this->unk5D0);
                 if (this->unk50A == 1 && this->unk50C == 0) {
                     if ((this->unk76C -= 50.0f) <= 0.0f) {
                         this->unk4B5 = 1;
@@ -179,12 +175,12 @@ void Unk089BC854::func_09B0F8E8_game_task(s32 a1, s32 a2, u8 a3) {
             }
             this->unk637 = 1;
             if (this->unk1E8 != 0x50) {
-                this->unk5D4 += 20.0f;
+                this->unk5D0.y += 20.0f;
             }
             if (m == 10) {
                 char *t = ((char *)this->unk5C4);
                 if (t != 0) {
-                    vec_copy_from((Vec *)(t + 0x200), (Vec *)&this->unk5D0);
+                    vec_copy_from((Vec *)(t + 0x200), &this->unk5D0);
                 }
                 func_09AD9860_game_task((UnkObj_A *)this, this->unk76C, 100.0f, 10);
             } else {
@@ -195,16 +191,16 @@ void Unk089BC854::func_09B0F8E8_game_task(s32 a1, s32 a2, u8 a3) {
                     return;
                 }
             }
-            vec_sub((Vec *)&this->unk200, (Vec *)&this->unk5D0, &dir);
+            vec_sub(&this->unk200, &this->unk5D0, &dir);
             vec_normalize(&dir);
             if ((u16)a2 == 10 || (u16)a2 == 11) {
-                this->unk240 = 30.0f * dir.x;
-                this->unk244 = 30.0f * dir.y;
-                this->unk248 = 30.0f * dir.z;
+                this->unk240.x = 30.0f * dir.x;
+                this->unk240.y = 30.0f * dir.y;
+                this->unk240.z = 30.0f * dir.z;
             } else {
-                this->unk240 = 10.0f * dir.x;
-                this->unk244 = 10.0f * dir.y;
-                this->unk248 = 10.0f * dir.z;
+                this->unk240.x = 10.0f * dir.x;
+                this->unk240.y = 10.0f * dir.y;
+                this->unk240.z = 10.0f * dir.z;
             }
             break;
         case 8:
@@ -216,12 +212,12 @@ void Unk089BC854::func_09B0F8E8_game_task(s32 a1, s32 a2, u8 a3) {
             break;
         case 9:
             func_08865E40((UnkObj_A *)this);
-            vec_copy((Vec *)&this->unk5D0, (Vec *)&p->unk20);
-            this->unk5D4 += 20.0f;
-            this->unk76C = dist3((Vec *)&this->unk200, (Vec *)&this->unk5D0);
-            *(s32 *)&this->unk240 = 0;
-            *(s32 *)&this->unk244 = 0;
-            this->unk248 = 10.0f;
+            vec_copy(&this->unk5D0, (Vec *)&p->unk20);
+            this->unk5D0.y += 20.0f;
+            this->unk76C = dist3(&this->unk200, &this->unk5D0);
+            *(s32 *)&this->unk240.x = 0;
+            *(s32 *)&this->unk240.y = 0;
+            this->unk240.z = 10.0f;
             break;
         case 14:
             this->unk638 &= ~0x8000;

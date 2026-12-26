@@ -60,11 +60,11 @@ void func_09B5F640_game_task(Unk09AC46B0 *o) {
         }
         break;
     case 2:
-        if (o->unk248 * o->unk258 >= 0.0f) {
-            o->unk258 = 0.0f;
+        if (o->unk240.z * o->unk250.z >= 0.0f) {
+            o->unk250.z = 0.0f;
         }
-        if (o->unk240 * o->unk250 >= 0.0f) {
-            o->unk250 = 0.0f;
+        if (o->unk240.x * o->unk250.x >= 0.0f) {
+            o->unk250.x = 0.0f;
         }
         if (func_09AD4BD0_game_task(o) != 0) {
             o->unk1D5++;

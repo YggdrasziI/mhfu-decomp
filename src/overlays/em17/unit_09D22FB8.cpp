@@ -72,17 +72,17 @@ void func_09D22FB8_em17(Unk09AC46B0 *p, s32 kind) {
             switch ((s16)kind) {
             case 0:
             default:
-                func_09C8A430(p->unk220, p, 0x1D, 0);
+                func_09C8A430(p->unk220.x, p, 0x1D, 0);
                 break;
             case 1:
-                func_09C8A430(p->unk220, p, 0x1D, 1);
+                func_09C8A430(p->unk220.x, p, 0x1D, 1);
                 break;
             case 2:
             case 3:
-                func_09C8A430(1.1f * p->unk220, p, 0x1D, 2);
+                func_09C8A430(1.1f * p->unk220.x, p, 0x1D, 2);
                 break;
             case 4:
-                func_09C8A430(p->unk220, p, 0x1D, 3);
+                func_09C8A430(p->unk220.x, p, 0x1D, 3);
                 if (window(p, 124.0f, 172.0f)) {
                     func_09D2BDA8_em17(p);
                 }
@@ -98,17 +98,17 @@ void func_09D22FB8_em17(Unk09AC46B0 *p, s32 kind) {
         if (!func_08864408(50.0f, &p->unk80, 0) && D_089CC438->unk1C % 24 == 0) {
             switch ((s16)kind) {
             case 0:
-                func_09C8A430(p->unk220, p, 0x1D, 0);
+                func_09C8A430(p->unk220.x, p, 0x1D, 0);
                 break;
             case 1:
-                func_09C8A430(p->unk220, p, 0x1D, 1);
+                func_09C8A430(p->unk220.x, p, 0x1D, 1);
                 break;
             case 2:
             case 3:
-                func_09C8A430(1.1f * p->unk220, p, 0x1D, 2);
+                func_09C8A430(1.1f * p->unk220.x, p, 0x1D, 2);
                 break;
             case 4:
-                func_09C8A430(p->unk220, p, 0x1D, 3);
+                func_09C8A430(p->unk220.x, p, 0x1D, 3);
                 break;
             }
         }

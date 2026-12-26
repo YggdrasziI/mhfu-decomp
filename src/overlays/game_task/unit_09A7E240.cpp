@@ -13,10 +13,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} Vec;
-
 extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern s32 func_08865DD4(Unk09A652A0 *, s16);
 extern void func_09A75930_game_task(Unk089BB330 *p, s32 id, s32 a2, s32 a3);
@@ -51,14 +47,14 @@ void func_09A7E240_game_task(Unk089BB330 *p) {
     case 1:
         if (func_08864348(5.0f, &p->unk80, 0)) {
             p->unk15FC = 0x46;
-            p->unk240 = 0.0f;
-            p->unk244 = 18.0f;
-            p->unk248 = 20.0f;
-            rot_yp((Vec *)&p->unk240, 6.2831855f * (360.0f * (f32)p->unk1F4 / 65536.0f / 360.0f));
-            p->unk250 = 0.0f;
+            p->unk240.x = 0.0f;
+            p->unk240.y = 18.0f;
+            p->unk240.z = 20.0f;
+            rot_yp(&p->unk240, 6.2831855f * (360.0f * (f32)p->unk1F4 / 65536.0f / 360.0f));
+            p->unk250.x = 0.0f;
             func_08865DD4(p, 0x13);
-            p->unk258 = -(p->unk248 / (f32)p->unk15FC);
-            rot_yp((Vec *)&p->unk250, 6.2831855f * (360.0f * (f32)p->unk1F4 / 65536.0f / 360.0f));
+            p->unk250.z = -(p->unk240.z / (f32)p->unk15FC);
+            rot_yp(&p->unk250, 6.2831855f * (360.0f * (f32)p->unk1F4 / 65536.0f / 360.0f));
             p->unk280 = 2;
             p->unk120C = 2;
         }
@@ -70,31 +66,31 @@ void func_09A7E240_game_task(Unk089BB330 *p) {
         break;
     case 3:
         if (--p->unk15FC <= 0) {
-            p->unk240 = 0.0f;
-            p->unk248 = 0.0f;
-            p->unk250 = 0.0f;
-            p->unk258 = 0.0f;
+            p->unk240.x = 0.0f;
+            p->unk240.z = 0.0f;
+            p->unk250.x = 0.0f;
+            p->unk250.z = 0.0f;
         }
-        if (p->unk204 <= 300.0f + p->unk2CC) {
+        if (p->unk200.y <= 300.0f + p->unk2CC) {
             func_09A75930_game_task((Unk089BB330 *)p, 0x453, 4, 0);
             p->unk120C = 4;
         }
         break;
     case 4:
         if (--p->unk15FC <= 0) {
-            p->unk240 = 0.0f;
-            p->unk248 = 0.0f;
-            p->unk250 = 0.0f;
-            p->unk258 = 0.0f;
+            p->unk240.x = 0.0f;
+            p->unk240.z = 0.0f;
+            p->unk250.x = 0.0f;
+            p->unk250.z = 0.0f;
         }
-        if (p->unk204 <= p->unk2CC) {
-            p->unk204 = p->unk2CC;
-            p->unk240 = 0.0f;
-            p->unk244 = 0.0f;
-            p->unk248 = 0.0f;
-            p->unk250 = 0.0f;
-            p->unk254 = -5.0f;
-            p->unk258 = 0.0f;
+        if (p->unk200.y <= p->unk2CC) {
+            p->unk200.y = p->unk2CC;
+            p->unk240.x = 0.0f;
+            p->unk240.y = 0.0f;
+            p->unk240.z = 0.0f;
+            p->unk250.x = 0.0f;
+            p->unk250.y = -5.0f;
+            p->unk250.z = 0.0f;
             p->unk280 = 0;
             func_09A75930_game_task((Unk089BB330 *)p, 0x454, 4, 0);
             p->unk120C = 5;

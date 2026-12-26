@@ -4,7 +4,6 @@
  */
 #include "unk_objects.h"
 
-
 typedef float f32;
 
 typedef struct {
@@ -17,6 +16,6 @@ extern D_09BBB3A0_t D_09BBB3A0_game_task;
 }
 
 void Unk089BB330::func_09A86F90_game_task(f32 *a1, f32 *a2) {
-    *a1 = D_09BBB3A0_game_task.y * this->unk220;
-    *a2 = D_09BBB3A0_game_task.y * this->unk228;
+    *a1 = D_09BBB3A0_game_task.y * this->unk220.x;
+    *a2 = D_09BBB3A0_game_task.y * this->unk220.z;
 }

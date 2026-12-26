@@ -134,14 +134,14 @@ void Unk089BBB88::func_09D1D298_em17(s32 a1, s32 a2, u8 a3) {
         if ((u16)a2 == 0x10) {
             if (cur_quest() == 0x16) {
                 this->unk4B6 = 2;
-                this->unk200 = 6270.0f;
-                this->unk204 = 300.0f;
-                this->unk208 = 5398.0f;
+                this->unk200.x = 6270.0f;
+                this->unk200.y = 300.0f;
+                this->unk200.z = 5398.0f;
                 a2 = 0;
                 this->unk1F4 = 0x2000;
                 this->unk280 = 0;
             } else {
-                this->unk204 = D_09BCC5A8[this->unk29A];
+                this->unk200.y = D_09BCC5A8[this->unk29A];
                 this->unk280 = 2;
             }
         }

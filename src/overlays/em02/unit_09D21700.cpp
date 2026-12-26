@@ -48,7 +48,7 @@ void func_09D21700_em02(Unk089BE6B0 *o) {
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             func_08865E40(o);
-            o->unk244 = 20.0f;
+            o->unk240.y = 20.0f;
             func_09AC5228(o, 10, 0, 0);
             o->unk414 = 0;
             o->unk1D6 = 0;
@@ -68,14 +68,14 @@ void func_09D21700_em02(Unk089BE6B0 *o) {
             o->unk1D6 += 1;
             break;
         }
-        if (o->unk204 >= 6000.0f) {
+        if (o->unk200.y >= 6000.0f) {
             o->unk1D5 += 1;
             func_08865E40(o);
             func_09D1FAA0_em02(o, 0);
         }
         break;
     }
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
     }
 }

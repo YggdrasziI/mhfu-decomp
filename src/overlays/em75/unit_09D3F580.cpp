@@ -20,10 +20,6 @@ typedef float f32;
 #include "unk_records.h"
 #include "unk_kinds.h"
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkRec1D0_A D_09BB89B0[];
@@ -97,14 +93,14 @@ void Unk089BB69C::func_09D3F580_em75() {
         if (this->unk29A == e->unk29A && e->unk298 != 3) {
             row = D_09BC83C0[D_09BB89B0[this->unk1E8].unk14C[4]];
             func_09AB9FC8((UnkObj_A *)this, i, &t, 1);
-            vec_set(&a, this->unk200, 0.0f, this->unk208, 1.0f);
+            vec_set(&a, this->unk200.x, 0.0f, this->unk200.z, 1.0f);
             vec_set(&b, t.x, 0.0f, t.z, 1.0f);
             *(f32 *)((char *)this + 0x668 + i * 4) = vec_dist(&a, &b);
             this->unk698[i] = func_09AC8AF0((UnkObj_A *)this, &a, &b);
             if (this->unk1E8 == 0x51 && this->unk3CF == 2) {
                 *(f32 *)((char *)this + 0x658 + i * 4) = *(f32 *)((char *)this + 0x668 + i * 4);
             } else {
-                *(f32 *)((char *)this + 0x658 + i * 4) = vec_dist((Vec *)&this->unk200, &t);
+                *(f32 *)((char *)this + 0x658 + i * 4) = vec_dist(&this->unk200, &t);
             }
             d = (f32 *)((char *)this + 0x658 + i * 4);
             if (*d <= *(f32 *)(this->unk644 + 0x1C)) {

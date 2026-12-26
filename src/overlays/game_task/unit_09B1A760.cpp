@@ -49,14 +49,14 @@ void func_09B1A760_game_task(Unk089BC950 *o) {
         s->unk24 = (u16)(o->unk1F4 + 0x8000);
         s->unk28 = 0;
         func_08865E40(o);
-        o->unk244 = 23.35f;
-        o->unk248 = -27.0f;
-        o->unk254 = -2.0f;
+        o->unk240.y = 23.35f;
+        o->unk240.z = -27.0f;
+        o->unk250.y = -2.0f;
         o->unk280 = 2;
         break;
     case 1:
         func_09AC8DE0_game_task(o, &s->unk20);
-        if (o->unk204 <= o->unk2CC) {
+        if (o->unk200.y <= o->unk2CC) {
             o->unk1D5++;
             o->unk280 = 0;
             func_09AC5228_game_task(o, 0x22, 0, 0);

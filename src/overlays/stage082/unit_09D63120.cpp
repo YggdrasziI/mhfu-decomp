@@ -79,8 +79,8 @@ void Unk089C3240::func_09D63120_stage082() {
     n = 2;
     i = 0;
     do {
-        dx = obj->unk200 - e->x;
-        dz = obj->unk208 - e->z;
+        dx = obj->unk200.x - e->x;
+        dz = obj->unk200.z - e->z;
         period = e->period;
         kind = e->kind;
         arg = e->arg;

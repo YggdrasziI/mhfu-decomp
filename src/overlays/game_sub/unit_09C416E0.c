@@ -18,10 +18,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Sphere {
     Vec center;
     f32 radius;
@@ -128,7 +124,7 @@ void func_09C416E0_game_sub(UnkObj_A *o, s32 keep) {
         scale.y = 1.0f;
         scale.z = 1.0f;
     } else {
-        vec_copy((Vec *)&o->unk220, &scale);
+        vec_copy(&o->unk220, &scale);
     }
     if (o->unk1E9 == 1) {
         if (o->unk274 >= 0x3C && o->unk274 <= 0xC8) {
@@ -153,12 +149,12 @@ void func_09C416E0_game_sub(UnkObj_A *o, s32 keep) {
         vec_mul(&scale, &t, &from);
         vec_add_to((Vec *)&o->unk210, &from);
         vec_mul(&scale, &t, &pos);
-        vec_add_to((Vec *)&o->unk200, &pos);
+        vec_add_to(&o->unk200, &pos);
     } else {
         vec_mul(&scale, &s.center, &from);
         vec_add_to((Vec *)&o->unk210, &from);
         vec_mul(&scale, &s.center, &pos);
-        vec_add_to((Vec *)&o->unk200, &pos);
+        vec_add_to(&o->unk200, &pos);
     }
     if (o->unk1E9 == 1) {
         mask = o->unk27C;

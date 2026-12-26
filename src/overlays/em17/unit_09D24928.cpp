@@ -34,18 +34,18 @@ void func_09D24928_em17(Unk089BBB88 *o) {
         o->unk410 &= ~2;
         func_09ABAEF0(o);
         func_09AC5228(o, 0x4D, 0, 0);
-        if (o->unk244 > -50.0f) {
-            o->unk244 = -50.0f;
+        if (o->unk240.y > -50.0f) {
+            o->unk240.y = -50.0f;
         }
-        o->unk254 = -10.0f;
+        o->unk250.y = -10.0f;
         sub->unk40 = 0;
         sub->unk48 = 0;
         break;
     case 1:
         func_09AC8DE0(o, &sub->unk40);
-        if (o->unk204 <= o->unk2CC) {
+        if (o->unk200.y <= o->unk2CC) {
             o->unk1D5++;
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             o->unk280 = 0;
             func_09AC5228(o, 0x4E, 0, 0);
             func_08865E40(o);

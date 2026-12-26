@@ -118,10 +118,10 @@ void func_09AC7228_lobby_task(UnkObj_A *obj) {
         if (obj->unk4EF != obj->unk299) {
             n = func_09C1B6F0(D_09CFB898, obj->unk1E6);
             obj->unk4EF = obj->unk299;
-            obj->unk200 = D_09B08888_lobby_task[n].v;
-            obj->unk204 = D_09B0888C_lobby_task[n].v;
-            obj->unk208 = D_09B08890_lobby_task[n].v;
-            obj->unk20C = 0.0f;
+            obj->unk200.x = D_09B08888_lobby_task[n].v;
+            obj->unk200.y = D_09B0888C_lobby_task[n].v;
+            obj->unk200.z = D_09B08890_lobby_task[n].v;
+            obj->unk200.w = 0.0f;
             obj->unk1F0 = 0;
             obj->unk1F4 = D_09B08894_lobby_task[n].v;
             obj->unk1F8 = 0;

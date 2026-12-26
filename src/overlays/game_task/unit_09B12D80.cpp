@@ -44,11 +44,11 @@ void func_09B12D80_game_task(Unk09AC46B0 *o, s8 dir)
     case 1:
         func_08865E94(o);
         lo = o->unk2CC;
-        y = o->unk204;
+        y = o->unk200.y;
         if (y <= lo) {
-            o->unk204 = lo;
+            o->unk200.y = lo;
         } else if (y > lo + 1000.0f) {
-            o->unk204 = y - 20.0f;
+            o->unk200.y = y - 20.0f;
         }
         if (func_08864408(96.0f, &o->unk80, 0)) {
             if (dir == 0) {

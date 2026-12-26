@@ -99,12 +99,12 @@ void func_09B02500_game_task(Unk089BC560 *o, s32 flag) {
         }
         break;
     case 1:
-        v.x = -10.909091f * o->unk220;
+        v.x = -10.909091f * o->unk220.x;
         v.y = 0.0f;
         v.z = 0.0f;
         rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
-        o->unk200 = o->unk200 + v.x;
-        o->unk208 = o->unk208 + v.z;
+        o->unk200.x = o->unk200.x + v.x;
+        o->unk200.z = o->unk200.z + v.z;
         if (func_08864348(12.0f, &o->unk80, 0) == 0) {
             o->unk1D5 = 2;
             func_09AC5228_game_task(o, 0x43, 0, 0);
@@ -113,21 +113,21 @@ void func_09B02500_game_task(Unk089BC560 *o, s32 flag) {
     case 2:
         if (flag == 0) {
             if (func_08864408(8.0f, &o->unk80, 0) == 0 && o->unk80.unk10[0].unk2E == 0) {
-                v.x = -10.909091f * o->unk220;
+                v.x = -10.909091f * o->unk220.x;
                 v.y = 0.0f;
                 v.z = 0.0f;
                 rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
-                o->unk200 = o->unk200 + v.x;
-                o->unk208 = o->unk208 + v.z;
+                o->unk200.x = o->unk200.x + v.x;
+                o->unk200.z = o->unk200.z + v.z;
             }
         } else {
             if (func_08864408(30.0f, &o->unk80, 0) == 0 && o->unk80.unk10[0].unk2E == 0) {
-                v.x = 21.428572f * o->unk220;
+                v.x = 21.428572f * o->unk220.x;
                 v.y = 0.0f;
                 v.z = 0.0f;
                 rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
-                o->unk200 = o->unk200 + v.x;
-                o->unk208 = o->unk208 + v.z;
+                o->unk200.x = o->unk200.x + v.x;
+                o->unk200.z = o->unk200.z + v.z;
             }
         }
         if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {

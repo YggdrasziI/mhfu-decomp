@@ -317,7 +317,7 @@ void Unk089BF43C::func_09D4D7A0_em75() {
                     Unk088CE05C *q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
                     if (q != 0 && is_active(q) && owner->unk29A == q->unk29A) {
-                        if (vec_dist(&this->unk40, (Vec *)&q->unk200) <= 500.0f) {
+                        if (vec_dist(&this->unk40, &q->unk200) <= 500.0f) {
                             say(owner, 0x3B, &this->unk40);
                             this->unk8A = 1;
                         }

@@ -189,9 +189,9 @@ void func_09B89318_game_task(Obj *o, Unk09A652A0 *owner, u8 kind, s16 side) {
     o->timer = 0;
     switch (kind) {
     case 0:
-        o->pos.x = owner->unk200;
-        o->pos.y = owner->unk204;
-        o->pos.z = owner->unk208;
+        o->pos.x = owner->unk200.x;
+        o->pos.y = owner->unk200.y;
+        o->pos.z = owner->unk200.z;
         b = owner->unk1149;
         if (b >= 0) {
             o->rx = -DEG(0.01f * (45.0f * (f32)b));

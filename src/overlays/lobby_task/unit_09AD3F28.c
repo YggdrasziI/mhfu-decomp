@@ -42,7 +42,7 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
             if ((p->unk80.unk10[0].unk2C & 1) == 0) {
                 func_09ABD108_lobby_task(p, 0x442, 2, 0, 0);
                 p->unk1D5 += 1;
-                p->unk204 = 74.0f;
+                p->unk200.y = 74.0f;
             }
             break;
         case 2:
@@ -64,9 +64,9 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
         case 0:
             p->unk1D5 += 1;
             p->unk4 |= 4;
-            p->unk200 = 5028.0f;
-            p->unk204 = 74.0f;
-            p->unk208 = 5379.0f;
+            p->unk200.x = 5028.0f;
+            p->unk200.y = 74.0f;
+            p->unk200.z = 5379.0f;
             p->unk2CC -= 100.0f;
             break;
         case 2:
@@ -124,7 +124,7 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
         case 0:
             p->unk1D5 += 1;
             p->unk4 |= 4;
-            p->unk204 = 263.0f;
+            p->unk200.y = 263.0f;
             func_09ABD108_lobby_task(p, 0x41A, 0, 0, 0);
             p->unk488 = 0.0f;
             p->unk2CC -= 100.0f;
@@ -137,11 +137,11 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
             p->unk1D5 += 1;
             break;
         case 4:
-            p->unk204 -= 26.266666f;
-            if (p->unk204 <= 74.0f) {
+            p->unk200.y -= 26.266666f;
+            if (p->unk200.y <= 74.0f) {
                 p->unk1D5 += 1;
                 p->unk1D6 = 0x10;
-                p->unk204 = 74.0f;
+                p->unk200.y = 74.0f;
                 func_09C6F4B8((char *)&p->unk200, 7, 1.0f);
             }
             break;

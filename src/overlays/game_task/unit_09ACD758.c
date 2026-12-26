@@ -275,9 +275,9 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
     case 0:
         break;
     case 1:
-        msg.m1.hd.pos.x = o->unk200;
-        msg.m1.hd.pos.y = o->unk204;
-        msg.m1.hd.pos.z = o->unk208;
+        msg.m1.hd.pos.x = o->unk200.x;
+        msg.m1.hd.pos.y = o->unk200.y;
+        msg.m1.hd.pos.z = o->unk200.z;
         msg.m1.hd.h18 = o->unk1F0;
         msg.m1.hd.h1A = o->unk1F4;
         msg.m1.hd.h1C = o->unk1F8;
@@ -313,9 +313,9 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
         func_09ACE750_game_task(o, (u8)arg2);
         break;
     case 2:
-        msg.m2.hd.pos.x = o->unk200;
-        msg.m2.hd.pos.y = o->unk204;
-        msg.m2.hd.pos.z = o->unk208;
+        msg.m2.hd.pos.x = o->unk200.x;
+        msg.m2.hd.pos.y = o->unk200.y;
+        msg.m2.hd.pos.z = o->unk200.z;
         msg.m2.hd.h18 = o->unk1F0;
         msg.m2.hd.h1A = o->unk1F4;
         msg.m2.hd.h1C = o->unk1F8;
@@ -341,9 +341,9 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
         break;
     case 3:
         size = 0x3C;
-        msg.m3.hd.pos.x = o->unk200;
-        msg.m3.hd.pos.y = o->unk204;
-        msg.m3.hd.pos.z = o->unk208;
+        msg.m3.hd.pos.x = o->unk200.x;
+        msg.m3.hd.pos.y = o->unk200.y;
+        msg.m3.hd.pos.z = o->unk200.z;
         msg.m3.hd.h18 = o->unk1F0;
         msg.m3.hd.h1A = o->unk1F4;
         msg.m3.hd.h1C = o->unk1F8;
@@ -371,9 +371,9 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
         break;
     case 4:
         msg.m4.hd.b4 = o->unk1E6;
-        msg.m4.hd.pos.x = o->unk200;
-        msg.m4.hd.pos.y = o->unk204;
-        msg.m4.hd.pos.z = o->unk208;
+        msg.m4.hd.pos.x = o->unk200.x;
+        msg.m4.hd.pos.y = o->unk200.y;
+        msg.m4.hd.pos.z = o->unk200.z;
         msg.m4.hd.h18 = o->unk1F0;
         msg.m4.hd.h1A = o->unk1F4;
         msg.m4.hd.h1C = o->unk1F8;

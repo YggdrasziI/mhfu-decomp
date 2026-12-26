@@ -197,16 +197,16 @@ void Unk09A652A0::func_09A719B0_game_task(char *pkt, s32 idx) {
             (*(u32 *)&this->unk410) &= ~8;
         }
         if (D_09A1DAEC->unk0 == 0) {
-            this->unk200 = p->x;
-            this->unk204 = p->y;
-            this->unk208 = p->z;
+            this->unk200.x = p->x;
+            this->unk200.y = p->y;
+            this->unk200.z = p->z;
             this->unk670 = 0;
             this->unk320 = (*(u32 *)&this->unk1F4) = p->h14;
         } else {
             if (p->d28) {
-                this->unk200 = p->x;
-                this->unk204 = p->y;
-                this->unk208 = p->z;
+                this->unk200.x = p->x;
+                this->unk200.y = p->y;
+                this->unk200.z = p->z;
                 this->unk670 = 0;
             } else {
                 this->unk650 = p->x;
@@ -344,9 +344,9 @@ void Unk09A652A0::func_09A719B0_game_task(char *pkt, s32 idx) {
             this->unk2A4 = 1;
         }
         this->vfunc_40();
-        this->unk200 = this->unk2D0;
-        this->unk204 = this->unk2D4;
-        this->unk208 = this->unk2D8;
+        this->unk200.x = this->unk2D0;
+        this->unk200.y = this->unk2D4;
+        this->unk200.z = this->unk2D8;
         this->unk320 = (*(u32 *)&this->unk1F4) = this->unk2E2;
         if (type == 5) {
             func_09A70160_game_task(this);
@@ -372,9 +372,9 @@ void Unk09A652A0::func_09A719B0_game_task(char *pkt, s32 idx) {
             func_09A6D0F0_game_task(this);
             this->unk2A4 = 3;
             this->vfunc_40();
-            this->unk200 = this->unk2D0;
-            this->unk204 = this->unk2D4;
-            this->unk208 = this->unk2D8;
+            this->unk200.x = this->unk2D0;
+            this->unk200.y = this->unk2D4;
+            this->unk200.z = this->unk2D8;
             this->unk320 = (*(u32 *)&this->unk1F4) = this->unk2E2;
             func_09A70160_game_task(this);
             if (p->c12) {
@@ -400,9 +400,9 @@ void Unk09A652A0::func_09A719B0_game_task(char *pkt, s32 idx) {
             (*(u32 *)&this->unk410) &= ~8;
         }
         if (p->b1B) {
-            this->unk200 = p->x;
-            this->unk204 = p->y;
-            this->unk208 = p->z;
+            this->unk200.x = p->x;
+            this->unk200.y = p->y;
+            this->unk200.z = p->z;
             this->unk670 = 0;
         } else {
             this->unk650 = p->x;
@@ -538,9 +538,9 @@ void Unk09A652A0::func_09A719B0_game_task(char *pkt, s32 idx) {
         if (D_09A1DAEC->unk2[(u8)idx] == 0) {
             if (D_09A1DAEC->unk0 == 0) {
                 this->unk320 = (*(u32 *)&this->unk1F4) = p->h14;
-                this->unk200 = p->x;
-                this->unk204 = p->y;
-                this->unk208 = p->z;
+                this->unk200.x = p->x;
+                this->unk200.y = p->y;
+                this->unk200.z = p->z;
                 this->unk670 = 0;
             } else {
                 this->unk320 = p->h14;
@@ -574,9 +574,9 @@ void Unk09A652A0::func_09A719B0_game_task(char *pkt, s32 idx) {
         if (D_09A1DAEC->unk2[(u8)idx] == 0) {
             if (D_09A1DAEC->unk0 == 0) {
                 this->unk320 = (*(u32 *)&this->unk1F4) = p->h14;
-                this->unk200 = p->x;
-                this->unk204 = p->y;
-                this->unk208 = p->z;
+                this->unk200.x = p->x;
+                this->unk200.y = p->y;
+                this->unk200.z = p->z;
                 this->unk670 = 0;
             } else {
                 this->unk320 = p->h14;
@@ -621,9 +621,9 @@ void Unk09A652A0::func_09A719B0_game_task(char *pkt, s32 idx) {
         if (D_09A1DAEC->unk2[(u8)idx] == 0) {
             if (D_09A1DAEC->unk0 == 0) {
                 this->unk320 = (*(u32 *)&this->unk1F4) = p->h14;
-                this->unk200 = p->x;
-                this->unk204 = p->y;
-                this->unk208 = p->z;
+                this->unk200.x = p->x;
+                this->unk200.y = p->y;
+                this->unk200.z = p->z;
                 this->unk670 = 0;
             } else {
                 this->unk320 = p->h14;
@@ -655,9 +655,9 @@ void Unk09A652A0::func_09A719B0_game_task(char *pkt, s32 idx) {
         if (D_09A1DAEC->unk2[(u8)idx] == 0) {
             if (D_09A1DAEC->unk0 == 0) {
                 this->unk320 = (*(u32 *)&this->unk1F4) = p->h14;
-                this->unk200 = p->x;
-                this->unk204 = p->y;
-                this->unk208 = p->z;
+                this->unk200.x = p->x;
+                this->unk200.y = p->y;
+                this->unk200.z = p->z;
                 this->unk670 = 0;
             } else {
                 this->unk320 = p->h14;

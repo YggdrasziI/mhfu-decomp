@@ -42,7 +42,7 @@ void func_09C60F18_game_sub(UnkObj_A *p, u8 a, s32 b) {
                 if (p->unk1E9 == 0) {
                     *(f32 *)(o + 0x3C) = 4.0f;
                 } else {
-                    *(f32 *)(o + 0x3C) = p->unk220 * D_09CE8FE8_game_sub[p->unk1E8];
+                    *(f32 *)(o + 0x3C) = p->unk220.x * D_09CE8FE8_game_sub[p->unk1E8];
                 }
                 func_09C60CA0_game_sub(p, 1, b, *(u8 *)(o + 0x2A), 0, *(f32 *)(o + 0x3C));
                 break;
@@ -50,7 +50,7 @@ void func_09C60F18_game_sub(UnkObj_A *p, u8 a, s32 b) {
                 if (p->unk1E9 == 0) {
                     *(f32 *)(o + 0x3C) = 0.75f;
                 } else {
-                    *(f32 *)(o + 0x3C) = p->unk220 * D_09BB89B0[p->unk1E8].unk40[3];
+                    *(f32 *)(o + 0x3C) = p->unk220.x * D_09BB89B0[p->unk1E8].unk40[3];
                 }
                 break;
             default:

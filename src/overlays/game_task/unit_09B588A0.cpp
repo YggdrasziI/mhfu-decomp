@@ -40,9 +40,9 @@ void func_09B588A0_game_task(Unk09AC46B0 *p) {
             func_09B585A0_game_task(p);
             return;
         }
-        y = p->unk204;
+        y = p->unk200.y;
         if (y - p->unk2CC <= 400.0f && p->unk1D6 == 0) {
-            p->unk204 += 18.0f;
+            p->unk200.y += 18.0f;
             return;
         }
         p->unk1D6 = 1;

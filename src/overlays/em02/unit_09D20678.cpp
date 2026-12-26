@@ -7,10 +7,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern void func_09D1F000_em02(Unk089BE6B0 *p, s32 idx);
@@ -51,13 +47,13 @@ void func_09D20678_em02(Unk089BE6B0 *p) {
             func_09AC5520(p, 0x582, 0, 0, 2);
         }
         q->unk18 = 0;
-        vec_set((Vec *)((char *)q + 0x30), p->unk200, p->unk204,
-                p->unk208, 1.0f);
+        vec_set((Vec *)((char *)q + 0x30), p->unk200.x, p->unk200.y,
+                p->unk200.z, 1.0f);
         break;
     case 1:
         func_09D1F000_em02(p, 1);
-        if (p->unk204 >= q->unk34) {
-            p->unk204 = q->unk34;
+        if (p->unk200.y >= q->unk34) {
+            p->unk200.y = q->unk34;
         }
         if (--p->unk414 <= 0) {
             (p->unk1D5)++;
@@ -66,12 +62,12 @@ void func_09D20678_em02(Unk089BE6B0 *p) {
         break;
     case 2:
         func_09D1F000_em02(p, 1);
-        if (p->unk204 >= q->unk34) {
-            p->unk204 = q->unk34;
+        if (p->unk200.y >= q->unk34) {
+            p->unk200.y = q->unk34;
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

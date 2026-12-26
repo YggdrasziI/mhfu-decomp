@@ -48,22 +48,22 @@ void func_09AEEC20_game_task(Unk089BC26C *p, s32 mode)
         func_09ABAEF0_game_task(p);
         func_09AC5228_game_task(p, 0x7E, 0, 0);
         func_08865E40(p);
-        p->unk244 = 100.0f;
-        p->unk254 = -2.75f;
+        p->unk240.y = 100.0f;
+        p->unk250.y = -2.75f;
         s->unk20 = 0;
         s->unk28 = 0;
         if (p->unk1E8 == 8 && (u8)mode == 1) {
-            v[0] = p->unk200;
+            v[0] = p->unk200.x;
             v[1] = p->unk2A0;
-            v[2] = p->unk208;
+            v[2] = p->unk200.z;
             func_09AD7A08_game_task(p, v, 0);
         }
         break;
     case 1:
         s->unk24 = p->unk1F4;
-        if (p->unk204 >= p->unk2A0 - p->unk2A8) {
+        if (p->unk200.y >= p->unk2A0 - p->unk2A8) {
             p->unk280 = 2;
-            p->unk244 = 80.0f;
+            p->unk240.y = 80.0f;
             func_09AC8DE0_game_task(p, (s32 *)&s->unk20);
             p->unk1D5++;
             func_09AF18D8_game_task(p, 8.0f);
@@ -75,10 +75,10 @@ void func_09AEEC20_game_task(Unk089BC26C *p, s32 mode)
     case 2:
         s->unk24 = p->unk1F4;
         func_09AC8DE0_game_task(p, (s32 *)&s->unk20);
-        if (p->unk204 < p->unk2A0 && p->unk244 < 0.0f) {
+        if (p->unk200.y < p->unk2A0 && p->unk240.y < 0.0f) {
             p->unk1D5++;
             p->unk280 = 0;
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             func_09AC5228_game_task(p, 0x79, 0, 0);
         }
         break;

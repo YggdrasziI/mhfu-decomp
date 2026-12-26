@@ -12,8 +12,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx { f32 m[16]; } Mtx;
 
 extern Mtx *func_08865F68(UnkObj_A *, s32);

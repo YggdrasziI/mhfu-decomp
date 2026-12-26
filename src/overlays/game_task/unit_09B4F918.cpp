@@ -66,7 +66,7 @@ void func_09B4F918_game_task(Unk089BCD40 *self) {
         func_09B4E4C8_game_task(self, 1);
         if (--self->unk414 <= 0) {
             (self->unk1D5)++;
-            self->unk258 = 0.4f;
+            self->unk250.z = 0.4f;
             self->unk1F4 = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
             func_09AD9860_game_task(self, 500.0f, -50.0f, 0);
             if (self->unk76C > 1600.0f) {
@@ -77,8 +77,8 @@ void func_09B4F918_game_task(Unk089BCD40 *self) {
         break;
     case 2:
         func_09B4E4C8_game_task(self, 1);
-        if (self->unk248 > 9.6f) {
-            self->unk248 = 9.6f;
+        if (self->unk240.z > 9.6f) {
+            self->unk240.z = 9.6f;
         }
         if (func_09AD9A10_game_task(self, 0x20, 2) == 1) {
             if (func_08865BAC(self) != 0) {
@@ -93,7 +93,7 @@ void func_09B4F918_game_task(Unk089BCD40 *self) {
     }
     sc = sin_vfpu(9.58738019e-05f * (f32)s->unk40);
     sc = s->unk1C * (1.0f + 0.4f * sc);
-    self->unk220 = self->unk224 = self->unk228 = sc;
+    self->unk220.x = self->unk220.y = self->unk220.z = sc;
     s->unk40 += 0x777;
     func_09B4E2F0_game_task(self);
 }

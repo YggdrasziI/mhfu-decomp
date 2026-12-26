@@ -10,8 +10,6 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Vec Vec;
-
 extern "C" {
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);

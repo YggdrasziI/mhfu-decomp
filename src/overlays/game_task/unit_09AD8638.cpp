@@ -24,9 +24,9 @@ void func_09AD8638_game_task(Unk09AC46B0 *p) {
     f32 s;
     p->unk274 = 100;
     s = (f32)p->unk274 / 100.0f;
-    p->unk220 = p->unk270 * s;
-    p->unk224 = p->unk270 * s;
-    p->unk228 = p->unk270 * s;
+    p->unk220.x = p->unk270 * s;
+    p->unk220.y = p->unk270 * s;
+    p->unk220.z = p->unk270 * s;
     func_09AD4F18_game_task(p);
     func_09AD4F08_game_task(p);
     func_09ACF688_game_task(p);

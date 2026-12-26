@@ -30,7 +30,7 @@ void func_09B34C08_game_task(Unk09AC46B0 *p) {
         break;
     case 1:
         if (func_08864348(128.0f, &p->unk80, 0) != 0) {
-            func_09C79370(p, 5, 1, 0.4f * p->unk220);
+            func_09C79370(p, 5, 1, 0.4f * p->unk220.x);
             func_09B653C8_game_task(D_09C18FD0_game_task, p, 0x22);
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {

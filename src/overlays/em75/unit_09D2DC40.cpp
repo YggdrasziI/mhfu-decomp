@@ -41,9 +41,9 @@ void func_09D2DC40_em75(Unk089BB69C *o, s32 arg1) {
         o->unk1D5 += 1;
         o->unk280 = 2;
         func_08865E40(o);
-        o->unk248 = 60.0f;
+        o->unk240.z = 60.0f;
         if (arg1 == 1) {
-            o->unk244 = (o->unk2CC - o->unk204) / 17.0f;
+            o->unk240.y = (o->unk2CC - o->unk200.y) / 17.0f;
         }
         s->unk40 = 0;
         s->unk44 = o->unk1F4;
@@ -53,12 +53,12 @@ void func_09D2DC40_em75(Unk089BB69C *o, s32 arg1) {
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             o->unk280 = 0;
-            o->unk258 = -5.0f;
+            o->unk250.z = -5.0f;
             func_09AC5228(o, 0x78, 0, 0);
         }
         break;
     case 3:
-        if (o->unk248 > 0.0f) {
+        if (o->unk240.z > 0.0f) {
             func_09AC8DE0(o, &s->unk40);
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {

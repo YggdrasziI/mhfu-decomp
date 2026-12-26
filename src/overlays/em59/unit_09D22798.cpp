@@ -42,8 +42,8 @@ void func_09D22798_em59(Unk089BF0D8 *p) {
             q->unk34 = p->unk1F4;
             q->unk38 = 0;
             func_08865E40(p);
-            p->unk244 = 12.0f;
-            p->unk248 = -7.0f;
+            p->unk240.y = 12.0f;
+            p->unk240.z = -7.0f;
             func_09B658B8(D_09C18FD0, p, 9, 1, 0x4000, 0);
         }
         break;

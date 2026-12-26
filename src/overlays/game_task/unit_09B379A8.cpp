@@ -72,7 +72,7 @@ void func_09B379A8_game_task(Unk089BCC44 *o) {
         func_09AC5228_game_task(o, 4, 0, 0);
         if (o->unk579 <= 0) {
             p = &o->unk790;
-            vec_set((char *)p + 0x20, o->unk200, o->unk204, o->unk208, 1.0f);
+            vec_set((char *)p + 0x20, o->unk200.x, o->unk200.y, o->unk200.z, 1.0f);
             o->unk790.unk20.unk10 = 6000.0f;
             o->unk790.unk20.unk18 = o->unk29A;
             o->unk790.unk20.unk16 = 3;

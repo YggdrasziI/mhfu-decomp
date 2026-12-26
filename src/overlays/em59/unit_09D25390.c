@@ -15,10 +15,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C6F5E8(Vec *, s32, f32);
@@ -58,9 +54,9 @@ void func_09D25390_em59(Unk09AC46B0 *p, s16 k, u8 type, f32 scale, Vec *off) {
         func_08865F24((UnkObj_A *)p, &w, k);
         vec_copy(off, &v);
         rot_yp(&v, 6.2831855f * (360.0f * (f32)p->unk1F4 / 65536.0f / 360.0f));
-        w.x = w.x + v.x * p->unk220;
-        w.y = p->unk2CC + v.y * p->unk224;
-        w.z = w.z + v.z * p->unk228;
-        func_09C6F5E8(&w, type, scale * p->unk220);
+        w.x = w.x + v.x * p->unk220.x;
+        w.y = p->unk2CC + v.y * p->unk220.y;
+        w.z = w.z + v.z * p->unk220.z;
+        func_09C6F5E8(&w, type, scale * p->unk220.x);
     }
 }

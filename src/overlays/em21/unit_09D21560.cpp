@@ -12,10 +12,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Ang {
     s32 a[3];
 } __attribute__((aligned(16))) Ang;
@@ -155,18 +151,18 @@ void func_09D21560_em21(Unk089BB990 *p) {
         func_09D21980_em21(m.m, m.m, rad.x);
         func_09D218D0_em21(m.m, m.m, rad.z);
         vec_xform(&m, &off, &res);
-        p->unk5D0 = t->unk200 + res.x;
-        p->unk5D4 = t->unk204 + res.y;
-        p->unk5D8 = t->unk208 + res.z;
+        p->unk5D0.x = t->unk200.x + res.x;
+        p->unk5D0.y = t->unk200.y + res.y;
+        p->unk5D0.z = t->unk200.z + res.z;
         func_08865E40(p);
         p->unk1F4 = func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0);
-        p->unk244 = (p->unk5D4 - p->unk204) / (f32)p->unk414;
-        vec_copy(&ta, (Vec *)&p->unk200);
-        vec_copy(&tb, (Vec *)&p->unk5D0);
+        p->unk240.y = (p->unk5D0.y - p->unk200.y) / (f32)p->unk414;
+        vec_copy(&ta, &p->unk200);
+        vec_copy(&tb, &p->unk5D0);
         ta.y = 0.0f;
         tb.y = 0.0f;
         vec_dist(&d, &ta, &tb);
-        p->unk248 = d / (f32)p->unk414;
+        p->unk240.z = d / (f32)p->unk414;
         q->unk20 = 0;
         q->unk28 = 0;
         func_09D28560_em21(p, 8.0f);

@@ -16,10 +16,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk08A62D8C *D_08A62D8C;
 
@@ -80,17 +76,17 @@ void func_09A77750_game_task(Unk089BB330 *s, u8 mode) {
         } else {
             s->unk15D6 = 1;
         }
-        s->unk15E0 = s->unk200;
-        s->unk15E4 = s->unk204;
-        s->unk15E8 = s->unk208;
-        s->unk15EC = s->unk20C;
+        s->unk15E0 = s->unk200.x;
+        s->unk15E4 = s->unk200.y;
+        s->unk15E8 = s->unk200.z;
+        s->unk15EC = s->unk200.w;
     } else if (mode == 0x11) {
         if (s->unk15D6 == 1) {
             s->unk15F0 = dist_xz((Vec *)((char *)s + 0x200), (Vec *)((char *)s + 0x15E0));
-            s->unk15E0 = s->unk200;
-            s->unk15E4 = s->unk204;
-            s->unk15E8 = s->unk208;
-            s->unk15EC = s->unk20C;
+            s->unk15E0 = s->unk200.x;
+            s->unk15E4 = s->unk200.y;
+            s->unk15E8 = s->unk200.z;
+            s->unk15EC = s->unk200.w;
         }
     } else {
         s->unk15D6 = 0;
@@ -131,12 +127,12 @@ void func_09A77750_game_task(Unk089BB330 *s, u8 mode) {
         *(s32 *)((char *)s + 0x1364 + i * 4) = 0;
     }
     s->unk15FC = 0;
-    *(s32 *)&s->unk240 = 0;
-    *(s32 *)&s->unk244 = 0;
-    *(s32 *)&s->unk248 = 0;
-    *(s32 *)&s->unk250 = 0;
-    s->unk254 = -5.0f;
-    *(s32 *)&s->unk258 = 0;
+    *(s32 *)&s->unk240.x = 0;
+    *(s32 *)&s->unk240.y = 0;
+    *(s32 *)&s->unk240.z = 0;
+    *(s32 *)&s->unk250.x = 0;
+    s->unk250.y = -5.0f;
+    *(s32 *)&s->unk250.z = 0;
     if (mode == 0x1D) {
         s->unk1210 = 0;
     } else if (mode == 0x19) {

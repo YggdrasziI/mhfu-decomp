@@ -33,37 +33,37 @@ void func_09D239C0_em83(Unk089BB4A4 *o)
         func_09ABAEF0(o);
         func_09AC5228(o, 0x7E, 0, 0);
         func_09D1E958_em83(o, 2, 0);
-        o->unk250 = 0.0f;
-        o->unk254 = -10.0f;
-        o->unk258 = 0.0f;
+        o->unk250.x = 0.0f;
+        o->unk250.y = -10.0f;
+        o->unk250.z = 0.0f;
         w->unk20 = 0;
         w->unk28 = 0;
         break;
     case 1:
         w->unk24 = o->unk1F4;
         func_09AC8DE0(o, &w->unk20);
-        if (o->unk204 >= o->unk2A0) {
+        if (o->unk200.y >= o->unk2A0) {
             o->unk280 = 2;
         } else {
             o->unk280 = 4;
         }
         if ((u8)func_09D28EA0_em83(o, 1) == 1) {
-            if (o->unk204 < o->unk2A0) {
+            if (o->unk200.y < o->unk2A0) {
                 o->unk280 = 4;
-                o->unk204 = o->unk2A0;
+                o->unk200.y = o->unk2A0;
                 func_09D1E8D0_em83(o, 0);
             }
-        } else if (o->unk204 < o->unk2CC) {
+        } else if (o->unk200.y < o->unk2CC) {
             o->unk1D5++;
             o->unk280 = 0;
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             o->vfunc_88(4, 0x10, 3);
         }
         break;
     case 2:
         if (o->unk6DB) {
             o->unk280 = 0;
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             o->vfunc_88(4, 0x10, 3);
         }
         break;

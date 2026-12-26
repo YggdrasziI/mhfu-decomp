@@ -15,10 +15,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk089CC438 *D_089CC438;
 
 extern "C" u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
@@ -73,21 +69,21 @@ extern "C" void func_09B5FED0_game_task(Unk09AC46B0 *self) {
         self->unk410 &= ~2;
         self->unk280 = 0;
         self->unk410 &= ~1;
-        *(s32 *)&self->unk200 = 0x4623AC00;
-        *(s32 *)&self->unk204 = 0;
-        *(s32 *)&self->unk208 = 0x460D0800;
-        *(s32 *)&self->unk5D0 = 0x46381000;
-        *(s32 *)&self->unk5D4 = 0;
-        *(s32 *)&self->unk5D8 = 0x45DC6800;
-        self->unk1F4 = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        *(s32 *)&self->unk200.x = 0x4623AC00;
+        *(s32 *)&self->unk200.y = 0;
+        *(s32 *)&self->unk200.z = 0x460D0800;
+        *(s32 *)&self->unk5D0.x = 0x46381000;
+        *(s32 *)&self->unk5D0.y = 0;
+        *(s32 *)&self->unk5D0.z = 0x45DC6800;
+        self->unk1F4 = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
         func_09AD8638_game_task(self);
         func_09AC5228_game_task(self, 3, 0, 0);
         self->unk414 = 300;
         break;
     case 1:
-        self->unk1F4 = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        self->unk1F4 = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
         if (--self->unk414 <= 0 ||
-            dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0) <= 100.0f) {
+            dist_xz(&self->unk200, &self->unk5D0) <= 100.0f) {
             self->unk1D5 += 1;
             func_09AC5228_game_task(self, 1, 10, 0);
             self->unk414 = 0xF0;
@@ -104,20 +100,20 @@ extern "C" void func_09B5FED0_game_task(Unk09AC46B0 *self) {
         if ((bool)(self->unk80.unk10[0].unk2C & 1) == 0) {
             self->unk1D5 += 1;
             func_09AC5228_game_task(self, 0xE, 6, 0);
-            *(s32 *)&self->unk5D0 = 0x461AC400;
-            *(s32 *)&self->unk5D4 = 0;
-            *(s32 *)&self->unk5D8 = 0x462CA000;
+            *(s32 *)&self->unk5D0.x = 0x461AC400;
+            *(s32 *)&self->unk5D0.y = 0;
+            *(s32 *)&self->unk5D0.z = 0x462CA000;
         }
         break;
     case 4:
-        v = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        v = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
         t = self->unk1F4;
         self->unk1F4 = t + ((v - t) >> 4);
         if ((bool)(self->unk80.unk10[0].unk2C & 1) == 0) {
             self->unk1D5 += 1;
             func_09AC5228_game_task(self, 0xF, 10, 0);
             self->unk414 = 0x5A;
-            self->unk1F4 = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+            self->unk1F4 = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
         }
         break;
     case 5:

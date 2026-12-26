@@ -217,7 +217,7 @@ void func_09C975F8_game_sub(Obj *o) {
         n = ((UnkObj_A *)o->unkC)->unk1D7;
         if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)o->unkC)) == 1 && o->unk38 % 23 == 1) {
             u32 c = o->unk20 & 0xFF000000;
-            func_08883B54(D_08A62D8C, 1, 0x38, 0, 0x60, (u8)(c >> 24), (Vec *)&((UnkObj_A *)o->unkC)->unk200, 1, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 1, 0x38, 0, 0x60, (u8)(c >> 24), &((UnkObj_A *)o->unkC)->unk200, 1, 0, 0, 0);
         }
         break;
     case 1:

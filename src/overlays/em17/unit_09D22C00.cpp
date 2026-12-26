@@ -69,10 +69,10 @@ void func_09D22C00_em17(Unk09AC46B0 *p, s32 idx) {
         break;
     case 2:
         if (window(p, 64.0f, 88.0f) && (D_089CC438->unk1C & 3) == 0) {
-            func_09C8A430(p->unk220 / D_09BB89B0[p->unk1E8].unk40[0], p, 0x1A, 0);
+            func_09C8A430(p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0], p, 0x1A, 0);
         }
         if (window(p, 208.0f, 268.0f) && (D_089CC438->unk1C & 3) == 0) {
-            func_09C8A430(p->unk220 / D_09BB89B0[p->unk1E8].unk40[0], p, 0x1A, 1);
+            func_09C8A430(p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0], p, 0x1A, 1);
         }
         if (func_08864348(136.0f, &p->unk80, 0)) {
             func_09D2B860_em17(p);

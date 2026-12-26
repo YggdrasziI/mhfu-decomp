@@ -120,9 +120,9 @@ s32 func_0886A8AC(Unk08A62C7C *arg0, Unk09AC46B0 *arg1) {
         }
     case 0:
     default:
-        arg1->unk200 = *(float *)(p + 0x20);
-        arg1->unk204 = *(float *)(p + 0x24);
-        arg1->unk208 = *(float *)(p + 0x28);
+        arg1->unk200.x = *(float *)(p + 0x20);
+        arg1->unk200.y = *(float *)(p + 0x24);
+        arg1->unk200.z = *(float *)(p + 0x28);
         arg1->unk1F4 = *(s32 *)(p + 0x1C);
         break;
     }

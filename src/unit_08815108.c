@@ -31,9 +31,9 @@ s32 func_08815108(Unk089CBBE4 *arg0, u8 *arg1, s32 arg2) {
             continue;
         }
         b = arg0->unkA84;
-        d[0] = b->unk200 - *(f32 *)(e + 0x20);
-        d[1] = b->unk204 - *(f32 *)(e + 0x24);
-        d[2] = b->unk208 - *(f32 *)(e + 0x28);
+        d[0] = b->unk200.x - *(f32 *)(e + 0x20);
+        d[1] = b->unk200.y - *(f32 *)(e + 0x24);
+        d[2] = b->unk200.z - *(f32 *)(e + 0x28);
         {
         f32 *pr = &r;
         f32 *pa = (f32 *)(e + 0x30);
@@ -55,7 +55,7 @@ s32 func_08815108(Unk089CBBE4 *arg0, u8 *arg1, s32 arg2) {
         if (r > *(f32 *)(e + 0x3C)) {
             continue;
         }
-        if (func_08815260(arg0, (f32 *)e, (f32 *)&b->unk200) == 0) {
+        if (func_08815260(arg0, (f32 *)e, (f32 *)&b->unk200.x) == 0) {
             return 0;
         }
     }

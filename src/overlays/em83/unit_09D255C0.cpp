@@ -21,10 +21,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16)));
-
 struct Ext {
     char pad00[0x10];
     s16 counter; /* 0x10 */

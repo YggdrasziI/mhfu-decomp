@@ -56,16 +56,16 @@ void func_09B3DDF8_game_task(Unk09AC46B0 *o) {
                     func_09AC8EE0_game_task(o, 4, 0, 0);
                     o->vfunc_88(7, 0, 0);
                 } else {
-                    o->unk200 = 5722.0f;
-                    o->unk204 = 2300.0f;
-                    o->unk208 = 4846.0f;
+                    o->unk200.x = 5722.0f;
+                    o->unk200.y = 2300.0f;
+                    o->unk200.z = 4846.0f;
                     o->unk1F4 = 0x2000;
                     o->unk280 = 2;
                     func_09AC8EE0_game_task(o, 0x12, 0, 0);
                     o->vfunc_88(7, 1, 0);
                 }
             } else {
-                o->unk204 = D_09BCC5A8_game_task[o->unk29A];
+                o->unk200.y = D_09BCC5A8_game_task[o->unk29A];
                 o->unk280 = 2;
                 func_09AC8EE0_game_task(o, 0x12, 0, 0);
                 o->vfunc_88(2, 9, 0);

@@ -37,9 +37,9 @@ void func_09D31228_em75(Unk089BB69C *p) {
         p->unk638 &= ~0x8000;
         p->unk4 |= 4;
         p->unk280 = 0;
-        p->unk200 = 6200.0f;
-        p->unk204 = 0.0f;
-        p->unk208 = 8800.0f;
+        p->unk200.x = 6200.0f;
+        p->unk200.y = 0.0f;
+        p->unk200.z = 8800.0f;
         p->unk1F4 = 0x4000;
         p->unk414 = 540;
         break;

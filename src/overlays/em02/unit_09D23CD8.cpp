@@ -19,7 +19,6 @@ extern void func_09D1FA78_em02(Unk089BE6B0 *);
 void func_09D23CD8_em02(Unk089BE6B0 *p);
 }
 
-
 void func_09D23CD8_em02(Unk089BE6B0 *p)
 {
     u8 st = p->unk1D5;
@@ -31,17 +30,17 @@ void func_09D23CD8_em02(Unk089BE6B0 *p)
         p->unk280 = 2;
         p->unk410 &= ~2;
         func_09AC5228(p, 0x19, 0, 0);
-        if (p->unk244 > -50.0f) {
-            p->unk244 = -50.0f;
+        if (p->unk240.y > -50.0f) {
+            p->unk240.y = -50.0f;
         }
-        p->unk254 = -10.0f;
+        p->unk250.y = -10.0f;
         func_09ABAEF0(p);
         break;
     case 1:
         func_09AC8DE0(p, (s32 *)&s->unk40);
-        if (p->unk204 + 180.0f <= p->unk2CC) {
+        if (p->unk200.y + 180.0f <= p->unk2CC) {
             p->unk1D5++;
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             p->unk280 = 0;
             func_09AC5228(p, 0x1A, 0, 0);
             func_08865E40(p);

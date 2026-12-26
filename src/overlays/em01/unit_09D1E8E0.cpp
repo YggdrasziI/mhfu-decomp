@@ -101,45 +101,45 @@ extern "C" void func_09D1E8E0_em01(Unk089BBE7C *p) {
         s->unk54 = 0x100;
         func_09AC5228(p, 0xF, 0, 0);
         func_08865E40(p);
-        p->unk248 = 80.0f;
-        p->unk5D4 = *(f32 *)(e + 0x18);
+        p->unk240.z = 80.0f;
+        p->unk5D0.y = *(f32 *)(e + 0x18);
         v = func_09AD1D08(p, *(s32 *)D_09BB89B0[p->unk1E8].unk158);
         if (v == 0) {
-            p->unk5D0 = *(f32 *)(e + 0x10) / 2.0f;
-            p->unk5D8 = *(f32 *)(e + 0x14) / 2.0f;
+            p->unk5D0.x = *(f32 *)(e + 0x10) / 2.0f;
+            p->unk5D0.z = *(f32 *)(e + 0x14) / 2.0f;
         } else {
-            p->unk5D0 = v->x;
-            p->unk5D8 = v->z;
+            p->unk5D0.x = v->x;
+            p->unk5D0.z = v->z;
         }
-        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76A = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         p->unk1F4 = p->unk76A;
         s->unk18 = 1;
         p->unk414 = 900;
         break;
     case 1:
-        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76A = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0xE5, D_09D355A0_em01);
         s->unk40 = p->unk1F0;
         s->unk44 = p->unk1F4;
         s->unk48 = 0;
         func_09AC8CF8(p, (char *)&s->unk40);
-        if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 1000.0f ||
+        if (dist_xz(&p->unk200, &p->unk5D0) <= 1000.0f ||
             --p->unk414 <= 0) {
             p->unk1D5 += 1;
             p->unk414 = 900;
-            func_09ACFC00(p, (Vec *)&p->unk5D0);
+            func_09ACFC00(p, &p->unk5D0);
         }
         break;
     case 2:
-        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76A = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0xE1, D_09D355A0_em01);
         s->unk40 = p->unk1F0;
         s->unk44 = p->unk1F4;
         s->unk48 = 0;
         func_09AC8CF8(p, (char *)&s->unk40);
-        if ((u8)func_09C40040(p->unk29A, (Vec *)&p->unk200) == 0 ||
+        if ((u8)func_09C40040(p->unk29A, &p->unk200) == 0 ||
             --p->unk414 <= 0) {
             p->unk1D5 += 1;
         }
@@ -155,7 +155,7 @@ extern "C" void func_09D1E8E0_em01(Unk089BBE7C *p) {
             if (p->unk6DB != 0) {
                 p->unk504 = p->unk2E0 = p->unk540;
                 p->unk506 = 3;
-                func_09AB9070(p, (Vec *)&p->unk5D0);
+                func_09AB9070(p, &p->unk5D0);
             }
             ((Obj *)p)->v88(2, 0xD, 1);
             func_08844390(D_089CBBEC, p);
@@ -167,7 +167,7 @@ extern "C" void func_09D1E8E0_em01(Unk089BBE7C *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

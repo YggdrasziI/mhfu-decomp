@@ -22,10 +22,6 @@
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -62,18 +58,18 @@ void func_09AC8CF8_game_task(UnkObj_A *o, IVec *ang) {
     Mtx m;
     Vec fa;
 
-    in.x = o->unk240;
-    in.y = o->unk244;
-    in.z = o->unk248;
+    in.x = o->unk240.x;
+    in.y = o->unk240.y;
+    in.z = o->unk240.z;
     func_09AB9F78_game_task(&fa, ang);
     func_09AC8DC8_game_task((float *)&m);
     func_09AB9EB0_game_task(&m, &m, fa.y);
     func_09AB9E00_game_task(&m, &m, fa.x);
     func_09AB9D50_game_task(&m, &m, fa.z);
     vec_xform(&m, &in, &out);
-    o->unk200 += out.x;
-    o->unk204 += out.y;
-    o->unk208 += out.z;
+    o->unk200.x += out.x;
+    o->unk200.y += out.y;
+    o->unk200.z += out.z;
 }
 
 static void func_09AC8DC8_game_task(float *dst) {
@@ -105,14 +101,14 @@ void func_09AC8DE0_game_task(UnkObj_A *o, IVec *ang) {
     func_09AB9EB0_game_task(&m, &m, fa.y);
     func_09AB9E00_game_task(&m, &m, fa.x);
     func_09AB9D50_game_task(&m, &m, fa.z);
-    in.x = o->unk240;
-    in.y = o->unk244;
-    in.z = o->unk248;
+    in.x = o->unk240.x;
+    in.y = o->unk240.y;
+    in.z = o->unk240.z;
     vec_xform(&m, &in, &out);
-    o->unk200 += out.x;
-    o->unk204 += out.y;
-    o->unk208 += out.z;
-    o->unk240 += o->unk250;
-    o->unk244 += o->unk254;
-    o->unk248 += o->unk258;
+    o->unk200.x += out.x;
+    o->unk200.y += out.y;
+    o->unk200.z += out.z;
+    o->unk240.x += o->unk250.x;
+    o->unk240.y += o->unk250.y;
+    o->unk240.z += o->unk250.z;
 }

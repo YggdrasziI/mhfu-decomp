@@ -13,10 +13,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 static inline void dist3(Vec *a, Vec *b, f32 *pr) {

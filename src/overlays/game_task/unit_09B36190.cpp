@@ -11,10 +11,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 
@@ -95,10 +91,10 @@ void func_09B36190_game_task(Unk089BCC44 *o, s32 mode) {
             o->unk280 = 2;
             o->unk1D5 += 1;
             if ((u8)mode == 2) {
-                *(s32 *)&o->unk254 = 0xC0CCCCCD;
-                o->unk244 = (o->unk5D4 - o->unk204) / 60.0f
-                    - 60.0f * (0.5f * o->unk254);
-                o->unk248 = dist_xz((Vec *)&o->unk5D0, (Vec *)&o->unk200) / 60.0f;
+                *(s32 *)&o->unk250.y = 0xC0CCCCCD;
+                o->unk240.y = (o->unk5D0.y - o->unk200.y) / 60.0f
+                    - 60.0f * (0.5f * o->unk250.y);
+                o->unk240.z = dist_xz(&o->unk5D0, &o->unk200) / 60.0f;
             } else {
                 switch (o->unk1E8) {
                 case 0x33:
@@ -108,21 +104,21 @@ void func_09B36190_game_task(Unk089BCC44 *o, s32 mode) {
                 default:
                 case 0x59:
                     if ((u8)mode != 1) {
-                        *(s32 *)&o->unk244 = 0x42D20000;
-                        *(s32 *)&o->unk248 = 0x41F00000;
-                        *(s32 *)&o->unk254 = 0xC0CCCCCD;
+                        *(s32 *)&o->unk240.y = 0x42D20000;
+                        *(s32 *)&o->unk240.z = 0x41F00000;
+                        *(s32 *)&o->unk250.y = 0xC0CCCCCD;
                     } else {
-                        *(s32 *)&o->unk244 = 0x43160000;
-                        *(s32 *)&o->unk248 = 0x42340000;
-                        *(s32 *)&o->unk254 = 0xC0A00000;
+                        *(s32 *)&o->unk240.y = 0x43160000;
+                        *(s32 *)&o->unk240.z = 0x42340000;
+                        *(s32 *)&o->unk250.y = 0xC0A00000;
                     }
                     break;
                 case 0x34:
                 case 0x55:
                 case 0x3E:
-                    *(s32 *)&o->unk244 = 0x42A00000;
-                    *(s32 *)&o->unk248 = 0x42340000;
-                    *(s32 *)&o->unk254 = 0xC0800000;
+                    *(s32 *)&o->unk240.y = 0x42A00000;
+                    *(s32 *)&o->unk240.z = 0x42340000;
+                    *(s32 *)&o->unk250.y = 0xC0800000;
                     break;
                 }
             }
@@ -133,15 +129,15 @@ void func_09B36190_game_task(Unk089BCC44 *o, s32 mode) {
         break;
     case 2:
         func_09AC8DE0_game_task(o, (char *)&sub->unk10);
-        if (o->unk244 <= 0.0f) {
+        if (o->unk240.y <= 0.0f) {
             func_09AC5228_game_task(o, 0x12, 0, 0);
             o->unk1D5 += 1;
         }
         break;
     case 3:
         func_09AC8DE0_game_task(o, (char *)&sub->unk10);
-        if (o->unk204 <= o->unk2CC) {
-            o->unk204 = o->unk2CC;
+        if (o->unk200.y <= o->unk2CC) {
+            o->unk200.y = o->unk2CC;
             o->unk1D5 += 1;
             o->unk280 = 0;
             func_08812F90(D_089CBBE4, 5, o);

@@ -20,8 +20,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -56,9 +54,9 @@ void func_09B0D3E8_game_task(Unk09AC46B0 *o) {
     case 1:
         if (--o->unk414 <= 0) {
             o->unk1D5++;
-            *(s32 *)&o->unk200 = 0x45E74000;
-            o->unk204 = 0.0f;
-            *(s32 *)&o->unk208 = 0x46002000;
+            *(s32 *)&o->unk200.x = 0x45E74000;
+            o->unk200.y = 0.0f;
+            *(s32 *)&o->unk200.z = 0x46002000;
             o->unk1F4 = 0x31C7;
             func_09AC5520_game_task(o, 0x3F3, 0, 0, 0);
             o->unk638 |= 0x8000;

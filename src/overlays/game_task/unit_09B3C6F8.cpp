@@ -24,7 +24,6 @@ extern void func_08865E40(UnkObj_A *);
 void func_09B3C6F8_game_task(Unk09AC46B0 *p);
 }
 
-
 void func_09B3C6F8_game_task(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
@@ -37,9 +36,9 @@ void func_09B3C6F8_game_task(Unk09AC46B0 *p) {
         break;
     case 1:
         func_09B32B50_game_task(p);
-        if (p->unk204 <= p->unk2CC + 180.0f * p->unk220) {
+        if (p->unk200.y <= p->unk2CC + 180.0f * p->unk220.x) {
             p->unk1D5++;
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             p->unk280 = 0;
             func_09AC5228_game_task(p, 0x43, 0, 0);
             func_08865E40(p);

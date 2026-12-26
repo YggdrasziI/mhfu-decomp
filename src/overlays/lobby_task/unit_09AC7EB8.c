@@ -15,10 +15,6 @@ typedef float f32;
 #define U8(p, o) (*(u8 *)((char *)(p) + (o)))
 #define VEC(p, o) ((Vec *)((char *)(p) + (o)))
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Actor {
     char pad0[0xBC];
     /* 0x0BC */ u16 unkBC;

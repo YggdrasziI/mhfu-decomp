@@ -276,7 +276,7 @@ void Unk089BD83C::func_09B93BC8_game_task() {
             this->unk8A = func_088900C4(D_08A631A0, 1) % 3;
             vec_copy(&v, &D_09C09E80_game_task[this->unk8B]);
             rot_y(&v, ANG(this->unk90[1]));
-            vec_sum((Vec *)&owner->unk200, &v, &this->unk40);
+            vec_sum(&owner->unk200, &v, &this->unk40);
             this->unk40.y = func_09C3FB70(D_09D1A060, &this->unk40, 0);
             break;
         case 14: {

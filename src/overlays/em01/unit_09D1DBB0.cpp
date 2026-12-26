@@ -21,10 +21,6 @@ extern void func_09D2EB80_em01(Unk089BBE7C *, s32);
 void func_09D1DBB0_em01(Unk089BBE7C *p);
 }
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
         lv.q C000, 0(src)
@@ -85,7 +81,7 @@ void func_09D1DBB0_em01(Unk089BBE7C *p) {
         func_09ACF980(p, (char *)&q->unk40, 0.0f, 0.0f);
         func_09AC8CF8(p, (char *)&q->unk40);
         func_09D2EB80_em01(p, 1);
-        d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        d = dist_xz(&p->unk200, &p->unk5D0);
         if (q->unk5C != 0) {
             if (q->unk5C == 1) {
                 p->unk1F8 -= 0xA0;
@@ -101,7 +97,7 @@ void func_09D1DBB0_em01(Unk089BBE7C *p) {
                 }
             }
         }
-        if (--p->unk414 <= 0 || d <= 10.0f * p->unk248) {
+        if (--p->unk414 <= 0 || d <= 10.0f * p->unk240.z) {
             p->unk1D5 += 1;
             func_08865E40(p);
             if (p->unk1F8 > 0) {
@@ -112,7 +108,7 @@ void func_09D1DBB0_em01(Unk089BBE7C *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

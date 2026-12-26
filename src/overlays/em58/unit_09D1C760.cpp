@@ -41,7 +41,7 @@ void func_09D1C760_em58(Unk089BEF04 *o, s32 flag) {
         }
         break;
     }
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
     }
 }

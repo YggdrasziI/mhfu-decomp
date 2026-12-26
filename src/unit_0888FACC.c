@@ -9,10 +9,6 @@
 typedef int s32;
 typedef short s16;
 
-typedef struct {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);

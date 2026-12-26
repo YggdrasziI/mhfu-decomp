@@ -16,10 +16,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern void func_08815348(Unk089CBBE4 *);
 extern void func_08815D84(char *, char *, char *, f32);
 extern void func_08814268(Unk089CBBE4 *, char *, char *, char *);
@@ -224,7 +220,6 @@ static inline float atan2_vfpu(float y, float x) {
     }
     return r;
 }
-
 
 #define TO_RAD(a) (6.2831855f * (360.0f * (a) / 65536.0f / 360.0f))
 

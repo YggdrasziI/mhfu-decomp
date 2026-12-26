@@ -135,7 +135,7 @@ void func_09CBDA88_game_sub(char *o) {
 
     *(u16 *)(o + 0x38) = (*(u16 *)(o + 0x38) + 1) % 1024;
     e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    if (func_09C366C0_game_sub((f32 *)&e->unk200, (f32 *)(*(char **)(o + 0x34) + 0x10), 4000.0f, -1.0f, -1.0f)) {
+    if (func_09C366C0_game_sub((f32 *)&e->unk200.x, (f32 *)(*(char **)(o + 0x34) + 0x10), 4000.0f, -1.0f, -1.0f)) {
         *(f32 *)(o + 0x50) -= 0.015f;
         if (*(f32 *)(o + 0x50) < 0.125f) {
             *(f32 *)(o + 0x50) = 0.125f;

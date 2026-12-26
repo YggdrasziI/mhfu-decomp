@@ -8,11 +8,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-
 extern "C" {
 extern void func_09AD9508(Unk09AC46B0 *);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, u16 arg2, u8 arg3);
@@ -69,7 +64,7 @@ void func_09D1F1A8_em14(Unk089BBD80 *s, u16 a1, u8 a2) {
             break;
         }
         s->unk637 = 1;
-        s->unk76C = 500.0f + dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0);
+        s->unk76C = 500.0f + dist_xz(&s->unk200, &s->unk5D0);
         break;
     case 17:
         if (s->unk542 == 0xFF) {
@@ -78,7 +73,7 @@ void func_09D1F1A8_em14(Unk089BBD80 *s, u16 a1, u8 a2) {
             break;
         }
         s->unk637 = 1;
-        d = dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0);
+        d = dist_xz(&s->unk200, &s->unk5D0);
         s->unk76C = d;
         s->unk414 = (s32)(d / 30.0f) + 30;
         break;

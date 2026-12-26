@@ -12,10 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk089CC438 *D_089CC438;
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
@@ -68,12 +64,12 @@ void func_09B1BED8_game_task(Unk09AC46B0 *p) {
         func_09AD8638_game_task((UnkObj_A *)p);
         p->unk410 &= ~2;
         p->unk280 = 0;
-        *(s32 *)&p->unk200 = 0x464B3C00;
-        *(s32 *)&p->unk204 = 0;
-        *(s32 *)&p->unk208 = 0x4545F000;
-        *(s32 *)&p->unk5D0 = 0x4650C000;
-        *(s32 *)&p->unk5D4 = 0;
-        *(s32 *)&p->unk5D8 = 0x45B2E000;
+        *(s32 *)&p->unk200.x = 0x464B3C00;
+        *(s32 *)&p->unk200.y = 0;
+        *(s32 *)&p->unk200.z = 0x4545F000;
+        *(s32 *)&p->unk5D0.x = 0x4650C000;
+        *(s32 *)&p->unk5D0.y = 0;
+        *(s32 *)&p->unk5D0.z = 0x45B2E000;
         p->unk1F4 = 0xC00;
         func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
         p->unk414 = 0x5A;
@@ -86,8 +82,8 @@ void func_09B1BED8_game_task(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
-        p->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        d = dist_xz(&p->unk200, &p->unk5D0);
+        p->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)p, &p->unk200, &p->unk5D0);
         if (--p->unk414 <= 0 || d <= 100.0f) {
             p->unk1D5 += 1;
             func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);

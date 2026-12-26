@@ -22,10 +22,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -154,15 +150,15 @@ void func_09AE2FD8_game_task(Unk09AC46B0 *obj) {
         dir.z = -21.0f;
         vec_xform(&dir, &m, &t);
         func_08865E64(obj);
-        obj->unk240 = t.x;
-        obj->unk244 = t.y;
-        obj->unk248 = t.z;
-        obj->unk254 = -1.09f;
-        obj->unk258 = 0.28f;
+        obj->unk240.x = t.x;
+        obj->unk240.y = t.y;
+        obj->unk240.z = t.z;
+        obj->unk250.y = -1.09f;
+        obj->unk250.z = 0.28f;
         break;
     case 1:
-        if (obj->unk248 * obj->unk258 >= 0.0f) {
-            obj->unk258 = 0.0f;
+        if (obj->unk240.z * obj->unk250.z >= 0.0f) {
+            obj->unk250.z = 0.0f;
         }
         if (func_09AD4BD0_game_task(obj) != 0) {
             obj->unk1D5++;

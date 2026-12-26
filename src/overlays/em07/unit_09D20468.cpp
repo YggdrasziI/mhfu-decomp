@@ -29,7 +29,7 @@ void func_09D20468_em07(Unk089BE7F0 *p) {
         func_09AC5228(p, 0x3F, 0, 0);
         func_09ABAEF0(p);
         func_08865E40(p);
-        *(s32 *)&p->unk248 = 0xC1D74DEA;
+        *(s32 *)&p->unk240.z = 0xC1D74DEA;
         break;
     case 1:
         if (p->unk80.unk10[0].unk2E == 0) {

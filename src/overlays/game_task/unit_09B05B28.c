@@ -49,21 +49,21 @@ void func_09B05B28_game_task(Unk09AC46B0 *obj, s8 sel) {
     }
     p->time += 1.0f;
     if (p->time < p->end) {
-        obj->unk240 = p->d[0] * (1.0f / p->len);
-        obj->unk244 = p->d[1] * (1.0f / p->len);
-        obj->unk248 = p->d[2] * (1.0f / p->len);
+        obj->unk240.x = p->d[0] * (1.0f / p->len);
+        obj->unk240.y = p->d[1] * (1.0f / p->len);
+        obj->unk240.z = p->d[2] * (1.0f / p->len);
         return;
     }
     r = p->time - p->end;
     k = p->keys;
     if (0.0f == r) {
-        obj->unk240 = p->d[0] * (1.0f / p->len);
-        obj->unk244 = p->d[1] * (1.0f / p->len);
-        obj->unk248 = p->d[2] * (1.0f / p->len);
+        obj->unk240.x = p->d[0] * (1.0f / p->len);
+        obj->unk240.y = p->d[1] * (1.0f / p->len);
+        obj->unk240.z = p->d[2] * (1.0f / p->len);
     } else {
-        obj->unk240 = p->d[0] * (r / p->len);
-        obj->unk244 = p->d[1] * (r / p->len);
-        obj->unk248 = p->d[2] * (r / p->len);
+        obj->unk240.x = p->d[0] * (r / p->len);
+        obj->unk240.y = p->d[1] * (r / p->len);
+        obj->unk240.z = p->d[2] * (r / p->len);
     }
     p->idx++;
     p->end = t = k[p->idx + 1].t;
@@ -77,8 +77,8 @@ void func_09B05B28_game_task(Unk09AC46B0 *obj, s8 sel) {
     p->d[1] = k[p->idx + 1].v[1] - k[p->idx].v[1];
     p->d[2] = k[p->idx + 1].v[2] - k[p->idx].v[2];
     if (r > 0.0f) {
-        obj->unk240 = p->d[0] * (r / p->len);
-        obj->unk244 = p->d[1] * (r / p->len);
-        obj->unk248 = p->d[2] * (r / p->len);
+        obj->unk240.x = p->d[0] * (r / p->len);
+        obj->unk240.y = p->d[1] * (r / p->len);
+        obj->unk240.z = p->d[2] * (r / p->len);
     }
 }

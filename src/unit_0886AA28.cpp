@@ -82,8 +82,8 @@ extern "C" u8 func_0886AA28(Unk08A62C7C *arg0, Unk09AC46B0 *arg1) {
     p = (Pt *)(e->off + base);
     p += (u16)func_088900C4(D_08A631A0, 0) % e->n;
     arg1->unk1F4 = p->a;
-    arg1->unk200 = p->x;
-    arg1->unk204 = p->y;
-    arg1->unk208 = p->z;
+    arg1->unk200.x = p->x;
+    arg1->unk200.y = p->y;
+    arg1->unk200.z = p->z;
     return 1;
 }

@@ -43,15 +43,15 @@ extern "C" void func_09A6E8E0_game_task(UnkObj_A *p) {
     f32 r;
     f32 h;
 
-    if (p->unk29C != 0 || p->unk204 - p->unk2CC > 100.0f) {
+    if (p->unk29C != 0 || p->unk200.y - p->unk2CC > 100.0f) {
         p->unk410 &= ~0x100;
         return;
     }
     for (i = 0; i < 20; i++) {
         e = get_entry(D_09C121B0_game_task, i);
         if (e != 0 && is_active(e) && e->unk2C8 >= 3) {
-            dx = p->unk200 - e->unk200;
-            dz = p->unk208 - e->unk208;
+            dx = p->unk200.x - e->unk200.x;
+            dz = p->unk200.z - e->unk200.z;
             d = dx * dx + dz * dz;
             if (e->unk2C8 == 3) {
                 r = 300.0f;
@@ -60,7 +60,7 @@ extern "C" void func_09A6E8E0_game_task(UnkObj_A *p) {
                 r = 500.0f;
                 h = 300.0f;
             }
-            if (d <= r * r && p->unk204 - e->unk204 < h) {
+            if (d <= r * r && p->unk200.y - e->unk200.y < h) {
                 p->unk410 |= 0x100;
                 return;
             }

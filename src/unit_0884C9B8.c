@@ -33,16 +33,16 @@ void func_0884C9B8(Unk089CBFFC *arg0, s32 arg1, UnkObj_A *arg2, s32 arg3) {
     f32 r;
     arg2->unk4 = (s32)(arg2->unk4 & ~2);
     if (!(arg3 & 0xFF)) {
-        r = arg2->unk220;
-        if (r < arg2->unk224) {
-            r = arg2->unk224;
+        r = arg2->unk220.x;
+        if (r < arg2->unk220.y) {
+            r = arg2->unk220.y;
         }
-        if (r < arg2->unk228) {
-            r = arg2->unk228;
+        if (r < arg2->unk220.z) {
+            r = arg2->unk220.z;
         }
-        vec_set(v, arg2->unk200,
-                arg2->unk204 + 0.5f * (r * *(f32 *)(((char *)arg2->unk50.unk0) + 0x14)),
-                arg2->unk208, 0.0f);
+        vec_set(v, arg2->unk200.x,
+                arg2->unk200.y + 0.5f * (r * *(f32 *)(((char *)arg2->unk50.unk0) + 0x14)),
+                arg2->unk200.z, 0.0f);
         if (!(func_088160E8(D_089CBBE4, v, r * *(f32 *)(((char *)arg2->unk50.unk0) + 0xC)) & 0xFF)) {
             return;
         }

@@ -26,8 +26,8 @@ void func_09D21148_em59(Unk089BF0D8 *p) {
         p->unk280 = 2;
         func_09AC5228(p, 0xC, 0, 0);
         func_08865E64(p);
-        *(s32 *)&p->unk244 = 0;
-        *(s32 *)&p->unk240 = 0;
+        *(s32 *)&p->unk240.y = 0;
+        *(s32 *)&p->unk240.x = 0;
         s->unk10 = 1;
         break;
     case 1:
@@ -37,7 +37,7 @@ void func_09D21148_em59(Unk089BF0D8 *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

@@ -95,7 +95,7 @@ void func_088392F4(Unk089CBBEC *arg0, Unk089CC438 *arg1) {
             goto next;
         }
         mtx_identity(mtx);
-        vec_set(in, obj->unk200, 110.0f + obj->unk204, obj->unk208, 0.0f);
+        vec_set(in, obj->unk200.x, 110.0f + obj->unk200.y, obj->unk200.z, 0.0f);
         func_08814674(D_089CBBE4, out, in);
         if (out[2] < 0.0f) {
             goto next;

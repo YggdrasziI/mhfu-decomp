@@ -112,7 +112,7 @@ void Unk089BC26C::func_09AE57A8_game_task() {
             this->vfunc_88(5, 2, 2);
             break;
         case 2:
-            if (this->unk204 >= this->unk2A0) {
+            if (this->unk200.y >= this->unk2A0) {
                 this->vfunc_88(5, 5, 2);
             } else {
                 this->vfunc_88(5, 2, 2);
@@ -317,21 +317,21 @@ void Unk089BC26C::func_09AE57A8_game_task() {
     if ((s32)((this->unk410 & 0x40) != 0) != 0 || (s32)((this->unk410 & 0x20) != 0) != 0) {
         if (this->unk29A == D_089CC438->unk6AF0E) {
             if (this->unk280 == 4) {
-                if (this->unk204 > this->unk2A0 - this->unk2A8) {
-                    this->unk204 = this->unk2A0 - this->unk2A8;
+                if (this->unk200.y > this->unk2A0 - this->unk2A8) {
+                    this->unk200.y = this->unk2A0 - this->unk2A8;
                 }
                 t = this->unk2A0 - 1000.0f;
                 if (this->unk2CC >= t) {
                     this->unk2CC = t;
                 }
-                if (this->unk204 < this->unk2CC) {
-                    this->unk204 = this->unk2CC;
+                if (this->unk200.y < this->unk2CC) {
+                    this->unk200.y = this->unk2CC;
                 }
             }
             if (this->unk280 == 0) {
                 this->unk2CC = this->unk2A0;
-                if (this->unk204 < this->unk2CC) {
-                    this->unk204 = this->unk2CC;
+                if (this->unk200.y < this->unk2CC) {
+                    this->unk200.y = this->unk2CC;
                 }
             }
         }

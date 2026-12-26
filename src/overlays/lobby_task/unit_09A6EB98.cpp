@@ -110,9 +110,9 @@ static inline u8 busy(void) {
 
 static inline void place(UnkObj_A *o, s32 motion, s32 angle) {
     ((Actor *)(char *)o)->v6C(0, motion, 0);
-    o->unk200 = 2340.0f;
-    o->unk204 = 0.0f;
-    o->unk208 = 640.0f;
+    o->unk200.x = 2340.0f;
+    o->unk200.y = 0.0f;
+    o->unk200.z = 640.0f;
     o->unk1F4 = *(u16 *)((char *)o + 0x320) = angle;
 }
 

@@ -25,10 +25,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Vec {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
@@ -161,8 +157,8 @@ s32 func_088D852C(UnkObj_A *arg0, u16 arg1, float arg2, float arg3) {
     mtx_identity(&m);
     mtx_euler(&m, rot.x, rot.y, rot.z);
     vec_tfm3(&out, &m, &v);
-    vec3_add(&v.x, (float *)&arg0->unk200, &out);
-    lim = arg0->unk204 + arg3;
+    vec3_add(&v.x, (float *)&arg0->unk200.x, &out);
+    lim = arg0->unk200.y + arg3;
     r = func_09C3F640(D_09D1A060, arg0, &v, &res);
     if (r != 1) {
         return 0;

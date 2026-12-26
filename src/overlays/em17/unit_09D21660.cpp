@@ -36,7 +36,7 @@ void func_09D21660_em17(Unk089BBB88 *p) {
         p->unk1F8 = 0;
         func_09AC5228(p, 0xF, 0, 0);
         func_08865E40(p);
-        *(s32 *)&p->unk244 = 0xC1200000;
+        *(s32 *)&p->unk240.y = 0xC1200000;
         q->unk18 = 0;
         break;
     case 1:
@@ -44,15 +44,15 @@ void func_09D21660_em17(Unk089BBB88 *p) {
         q->unk44 = p->unk1F4;
         q->unk48 = 0;
         func_09AC8CF8(p, (char *)&q->unk40);
-        if (p->unk2CC + 630.0f > p->unk204) {
+        if (p->unk2CC + 630.0f > p->unk200.y) {
             if (func_08864348(&p->unk80, 0, 10.0f) || func_08864348(&p->unk80, 0, 86.0f) ||
                 func_08864348(&p->unk80, 0, 160.0f)) {
                 p->unk1D5 += 1;
                 func_09AC5228(p, 0xB, 0, 0);
-                v = (p->unk2CC - p->unk204) / 30.0f;
-                p->unk244 = v;
+                v = (p->unk2CC - p->unk200.y) / 30.0f;
+                p->unk240.y = v;
                 if (v >= 0.0f) {
-                    *(s32 *)&p->unk244 = 0xC1200000;
+                    *(s32 *)&p->unk240.y = 0xC1200000;
                 }
                 p->unk414 = 0x1E;
             }
@@ -66,7 +66,7 @@ void func_09D21660_em17(Unk089BBB88 *p) {
         if (--p->unk414 < 0) {
             p->unk1D5 += 1;
             func_09AC5228(p, 0x13, 0, 0);
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             p->unk1F0 = 0;
             p->unk1F8 = 0;
             ((char *)p)[0x280] = 0;
@@ -80,7 +80,7 @@ void func_09D21660_em17(Unk089BBB88 *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

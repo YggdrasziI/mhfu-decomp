@@ -108,7 +108,7 @@ void func_09A84588_game_task(Unk089BB330 *s) {
             {
             Vec out;
             func_09A84CE0_game_task((char *)s, (UnkObj_A *)o, p, &out);
-            if (dist_xz((Vec *)&s->unk200, &out) - *(f32 *)(p + 0xC) * *(f32 *)(o + 0x220) < 1000.0f) {
+            if (dist_xz(&s->unk200, &out) - *(f32 *)(p + 0xC) * *(f32 *)(o + 0x220) < 1000.0f) {
                 t = *(u8 *)(o + 0x1E8);
                 if ((t == 12 && *(u8 *)(o + 0x544) != 1) ||
                     (t == 3 && *(u8 *)(o + 0x4B9) == 0) ||
@@ -151,7 +151,7 @@ void func_09A84588_game_task(Unk089BB330 *s) {
             {
             Vec out;
             func_09A84CE0_game_task((char *)s, (UnkObj_A *)o, p, &out);
-            if (dist_xz((Vec *)&s->unk200, &out) - *(f32 *)(p + 0xC) * *(f32 *)(o + 0x220) < 200000.0f &&
+            if (dist_xz(&s->unk200, &out) - *(f32 *)(p + 0xC) * *(f32 *)(o + 0x220) < 200000.0f &&
                 *(u8 *)(o + 0x503) == 0 && *(u8 *)(o + 0x4B9) != 1) {
                 if (j == 20) {
                     for (k = 0; k < 20; k++) {

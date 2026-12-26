@@ -246,9 +246,9 @@ s32 func_09A80A70_game_task(Unk089BB330 *self, u8 flag) {
             in.z = 480.0f;
             vec_xform(&in, &m, &out);
             pp = (Vec *)(((char *)self->unk1214) + 0x200);
-            dst.x = self->unk200 + out.x;
-            dst.y = self->unk204 + out.y;
-            dst.z = self->unk208 + out.z;
+            dst.x = self->unk200.x + out.x;
+            dst.y = self->unk200.y + out.y;
+            dst.z = self->unk200.z + out.z;
             vec_copy(&dst, &a2);
             vec_copy(pp, &b2);
             a2.y = 0.0f;

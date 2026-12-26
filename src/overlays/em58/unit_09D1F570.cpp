@@ -85,9 +85,9 @@ static inline u16 conv_id(u16 id, u16 *a, u16 *b) {
 static inline void leave(Unk09AC46B0 *p) {
     p->unk29A = conv_id(0xC5, &D_09CE5192, &D_09CE53AA);
     p->unk1F4 = 0x74CB;
-    p->unk200 = 7540.0f;
-    p->unk204 = 240.0f;
-    p->unk208 = 17740.0f;
+    p->unk200.x = 7540.0f;
+    p->unk200.y = 240.0f;
+    p->unk200.z = 17740.0f;
     p->vfunc_88(2, 0x14, 4);
 }
 
@@ -106,43 +106,43 @@ extern "C" void func_09D1F570_em58(Unk089BEF04 *p) {
         func_09AC5228(p, 0x16, 0, 0);
         p->unk414 = 300;
         func_08865E40(p);
-        p->unk248 = 20.0f;
-        p->unk200 = 12650.0f;
-        p->unk204 = 3360.0f;
-        p->unk208 = 8900.0f;
-        p->unk5D0 = 4010.0f;
-        p->unk5D4 = 3360.0f;
-        p->unk5D8 = 10544.0f;
-        p->unk1F4 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk240.z = 20.0f;
+        p->unk200.x = 12650.0f;
+        p->unk200.y = 3360.0f;
+        p->unk200.z = 8900.0f;
+        p->unk5D0.x = 4010.0f;
+        p->unk5D0.y = 3360.0f;
+        p->unk5D0.z = 10544.0f;
+        p->unk1F4 = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         break;
     case 1:
         func_09AC8CF8(p, (char *)p + 0x1F0);
-        d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        d = dist_xz(&p->unk200, &p->unk5D0);
         if (--p->unk414 <= 0 || d <= 100.0f) {
             p->unk1D5++;
             p->unk414 = 300;
-            p->unk200 = 12650.0f;
-            p->unk204 = 3360.0f;
-            p->unk208 = 8900.0f;
-            p->unk5D0 = 695.0f;
-            p->unk5D4 = 3360.0f;
-            p->unk5D8 = 11203.0f;
-            p->unk1F4 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            p->unk200.x = 12650.0f;
+            p->unk200.y = 3360.0f;
+            p->unk200.z = 8900.0f;
+            p->unk5D0.x = 695.0f;
+            p->unk5D0.y = 3360.0f;
+            p->unk5D0.z = 11203.0f;
+            p->unk1F4 = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         }
         break;
     case 2:
         func_09AC8CF8(p, (char *)p + 0x1F0);
-        d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        d = dist_xz(&p->unk200, &p->unk5D0);
         if (--p->unk414 <= 0 || d <= 100.0f) {
             p->unk1D5++;
             p->unk414 = 900;
-            p->unk200 = 4123.0f;
-            p->unk204 = 5000.0f;
-            p->unk208 = 14785.0f;
-            p->unk5D0 = -3000.0f;
-            p->unk5D4 = 5000.0f;
-            p->unk5D8 = 8036.0f;
-            p->unk1F4 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            p->unk200.x = 4123.0f;
+            p->unk200.y = 5000.0f;
+            p->unk200.z = 14785.0f;
+            p->unk5D0.x = -3000.0f;
+            p->unk5D0.y = 5000.0f;
+            p->unk5D0.z = 8036.0f;
+            p->unk1F4 = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         }
         break;
     case 3:

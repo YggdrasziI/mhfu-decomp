@@ -25,8 +25,8 @@ void Unk089BB034::func_09ABDB70_lobby_task(f32 *a, f32 *b) {
 
     *a = D_09B08A80_lobby_task[i].a;
     *b = D_09B08A84_lobby_task[i].a;
-    *a *= this->unk220;
-    *b *= this->unk228;
+    *a *= this->unk220.x;
+    *b *= this->unk220.z;
 }
 
 }

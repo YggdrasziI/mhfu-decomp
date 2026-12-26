@@ -80,15 +80,15 @@ void func_09B4F1B0_game_task(Unk09AC46B0 *o) {
             break;
         }
         (o->unk1D5)++;
-        *(s32 *)&o->unk258 = 0;
-        *(s32 *)&o->unk250 = 0;
+        *(s32 *)&o->unk250.z = 0;
+        *(s32 *)&o->unk250.x = 0;
     case 3:
-        o->unk240 *= 0.876f;
-        o->unk248 *= 0.876f;
-        if (vfabs(o->unk248) + vfabs(o->unk248) < 0.03f) {
+        o->unk240.x *= 0.876f;
+        o->unk240.z *= 0.876f;
+        if (vfabs(o->unk240.z) + vfabs(o->unk240.z) < 0.03f) {
             (o->unk1D5)++;
-            o->unk248 = 0.0f;
-            o->unk240 = 0.0f;
+            o->unk240.z = 0.0f;
+            o->unk240.x = 0.0f;
             func_09B4E768_game_task(o);
             return;
         }

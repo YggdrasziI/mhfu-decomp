@@ -12,13 +12,13 @@ s32 func_08865DD4(Unk09A652A0 *arg0, s16 arg1) {
     float f;
     s16 n;
 
-    f = arg0->unk244;
+    f = arg0->unk240.y;
     v = -1.0f * f;
     n = arg1 / 2;
     if (n <= 1 || f < 0.0f) {
-        arg0->unk254 = v;
+        arg0->unk250.y = v;
         return 0;
     }
-    arg0->unk254 = v / (float)n;
+    arg0->unk250.y = v / (float)n;
     return 1;
 }

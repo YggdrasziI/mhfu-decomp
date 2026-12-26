@@ -31,9 +31,9 @@ void func_09D1A208_em14(Unk089BBD80 *p) {
     func_09AD3108(p, 8);
     if (D_089CC438->unk6AF12 == 0) {
         p->unk1F4 = 0x8000;
-        p->unk200 = 5000.0f + 1500.0f * (f32)(u32)p->unk1E4;
-        p->unk204 = 0.0f;
-        *(s32 *)&p->unk208 = 0x460CA000; /* 9000.0f */
+        p->unk200.x = 5000.0f + 1500.0f * (f32)(u32)p->unk1E4;
+        p->unk200.y = 0.0f;
+        *(s32 *)&p->unk200.z = 0x460CA000; /* 9000.0f */
     }
     func_09AC8EE0(p, 1, 0, 0);
     p->unk280 = 4;

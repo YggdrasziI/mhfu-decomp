@@ -14,10 +14,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -165,12 +161,12 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         o->unk1D5++;
         break;
     case 1:
-        if (o->unk208 <= 5716.0f) {
+        if (o->unk200.z <= 5716.0f) {
             Vec d;
             f32 z;
 
-            z = o->unk208;
-            d.x = o->unk200 - 5170.0f;
+            z = o->unk200.z;
+            d.x = o->unk200.x - 5170.0f;
             d.y = 0.0f;
             d.z = z - 5250.0f;
             d.w = 0.0f;
@@ -184,8 +180,8 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
             Vec d;
             f32 z;
 
-            z = o->unk208;
-            d.x = o->unk200 - 5334.0f;
+            z = o->unk200.z;
+            d.x = o->unk200.x - 5334.0f;
             d.y = 0.0f;
             d.z = z - 5264.0f;
             d.w = 0.0f;
@@ -195,12 +191,12 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         }
         break;
     case 3:
-        if (o->unk200 >= 5334.0f) {
+        if (o->unk200.x >= 5334.0f) {
             Vec d;
             f32 z;
 
-            z = o->unk208;
-            d.x = o->unk200 - 5380.0f;
+            z = o->unk200.z;
+            d.x = o->unk200.x - 5380.0f;
             d.y = 0.0f;
             d.z = z - 5650.0f;
             d.w = 0.0f;
@@ -209,7 +205,7 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         }
         break;
     case 4:
-        if (o->unk208 >= 5650.0f) {
+        if (o->unk200.z >= 5650.0f) {
             o->unk1F4 = 0x4000;
             func_09ABD108_lobby_task((UnkObj_A *)o, 0x3EA, 4, 0, 0);
             o->unk1D5++;
@@ -220,8 +216,8 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
             Vec d;
             f32 z;
 
-            z = o->unk208;
-            d.x = o->unk200 - 4684.0f;
+            z = o->unk200.z;
+            d.x = o->unk200.x - 4684.0f;
             d.y = 0.0f;
             d.z = z - 5460.0f;
             d.w = 0.0f;
@@ -233,7 +229,7 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         break;
     case 6:
         o->unk414++;
-        if (o->unk200 <= 4684.0f) {
+        if (o->unk200.x <= 4684.0f) {
             o->unk1F4 = 0xC001;
             func_09ABD108_lobby_task((UnkObj_A *)o, 0x3EA, 4, 0, 0);
             o->unk1D5++;
@@ -244,8 +240,8 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
             Vec d;
             f32 z;
 
-            z = o->unk208;
-            d.x = o->unk200 - 4885.0f;
+            z = o->unk200.z;
+            d.x = o->unk200.x - 4885.0f;
             d.y = 0.0f;
             d.z = z - 5251.0f;
             d.w = 0.0f;
@@ -255,12 +251,12 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         }
         break;
     case 8:
-        if (o->unk200 >= 4885.0f) {
+        if (o->unk200.x >= 4885.0f) {
             Vec d;
             f32 z;
 
-            z = o->unk208;
-            d.x = o->unk200 - 5028.0f;
+            z = o->unk200.z;
+            d.x = o->unk200.x - 5028.0f;
             d.y = 0.0f;
             d.z = z - 5183.0f;
             d.w = 0.0f;
@@ -269,12 +265,12 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         }
         break;
     case 9:
-        if (o->unk200 >= 5028.0f) {
+        if (o->unk200.x >= 5028.0f) {
             Vec d;
             f32 z;
 
-            z = o->unk208;
-            d.x = o->unk200 - 5172.0f;
+            z = o->unk200.z;
+            d.x = o->unk200.x - 5172.0f;
             d.y = 0.0f;
             d.z = z - 5251.0f;
             d.w = 0.0f;
@@ -283,12 +279,12 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         }
         break;
     case 10:
-        if (o->unk200 >= 5172.0f) {
+        if (o->unk200.x >= 5172.0f) {
             Vec d;
             f32 z;
 
-            z = o->unk208;
-            d.x = o->unk200 - 5172.0f;
+            z = o->unk200.z;
+            d.x = o->unk200.x - 5172.0f;
             d.y = 0.0f;
             d.z = z - 5508.0f;
             d.w = 0.0f;
@@ -297,24 +293,24 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         }
         break;
     case 11:
-        if (o->unk208 >= 5508.0f) {
+        if (o->unk200.z >= 5508.0f) {
             Vec d;
 
-            d.z = o->unk208 - 5508.0f;
+            d.z = o->unk200.z - 5508.0f;
             d.y = 0.0f;
-            d.x = o->unk200 - 4885.0f;
+            d.x = o->unk200.x - 4885.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
             o->unk1D5++;
         }
         break;
     case 12:
-        if (o->unk200 <= 4885.0f) {
+        if (o->unk200.x <= 4885.0f) {
             Vec d;
             f32 z;
 
-            z = o->unk208;
-            d.x = o->unk200 - 4885.0f;
+            z = o->unk200.z;
+            d.x = o->unk200.x - 4885.0f;
             d.y = 0.0f;
             d.z = z - 5251.0f;
             d.w = 0.0f;
@@ -323,12 +319,12 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         }
         break;
     case 13:
-        if (o->unk208 <= 5251.0f) {
+        if (o->unk200.z <= 5251.0f) {
             Vec d;
             f32 z;
 
-            z = o->unk208;
-            d.x = o->unk200 - 5028.0f;
+            z = o->unk200.z;
+            d.x = o->unk200.x - 5028.0f;
             d.y = 0.0f;
             d.z = z - 5183.0f;
             d.w = 0.0f;
@@ -337,15 +333,15 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         }
         break;
     case 14:
-        if (o->unk200 >= 5028.0f) {
+        if (o->unk200.x >= 5028.0f) {
             Vec d;
             f32 z;
 
-            o->unk200 = 5028.0f;
-            o->unk204 = 1.0f;
-            o->unk208 = 5183.0f;
-            z = o->unk208;
-            d.x = o->unk200 - 5040.0f;
+            o->unk200.x = 5028.0f;
+            o->unk200.y = 1.0f;
+            o->unk200.z = 5183.0f;
+            z = o->unk200.z;
+            d.x = o->unk200.x - 5040.0f;
             d.y = 0.0f;
             d.z = z - 5379.0f;
             d.w = 0.0f;
@@ -369,7 +365,7 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         break;
     }
     if (o->unk1D5 < 15) {
-        o->unk2CC = o->unk204;
+        o->unk2CC = o->unk200.y;
     } else {
         o->unk2CC = 71.6875f;
     }

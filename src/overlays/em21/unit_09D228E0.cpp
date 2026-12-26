@@ -35,9 +35,9 @@ extern "C" void func_09D228E0_em21(Unk089BB990 *p) {
         func_09AC5228(p, 0x6C, 0, 0);
         func_09D1E460_em21(p, 4, 0);
         func_08865E40(p);
-        p->unk248 = 100.0f;
-        p->unk244 = 100.0f;
-        p->unk254 = -5.0f;
+        p->unk240.z = 100.0f;
+        p->unk240.y = 100.0f;
+        p->unk250.y = -5.0f;
         q->unk20 = 0;
         q->unk28 = 0;
         p->unk414 = 150;
@@ -45,7 +45,7 @@ extern "C" void func_09D228E0_em21(Unk089BB990 *p) {
     case 1:
         q->unk24 = p->unk1F4;
         func_09AC8DE0(p, &q->unk20);
-        if (p->unk204 >= p->unk2A0) {
+        if (p->unk200.y >= p->unk2A0) {
             p->unk1D5++;
             p->unk280 = 2;
         }
@@ -57,39 +57,39 @@ extern "C" void func_09D228E0_em21(Unk089BB990 *p) {
     case 2:
         q->unk24 = p->unk1F4;
         func_09AC8DE0(p, &q->unk20);
-        if (p->unk204 < p->unk2CC) {
-            p->unk204 = p->unk2CC;
-            p->unk254 = 0.0f;
+        if (p->unk200.y < p->unk2CC) {
+            p->unk200.y = p->unk2CC;
+            p->unk250.y = 0.0f;
         }
-        if (p->unk204 <= p->unk2A0 && func_09D288F0_em21(p, 0) == 1) {
+        if (p->unk200.y <= p->unk2A0 && func_09D288F0_em21(p, 0) == 1) {
             p->unk1D5++;
             p->unk280 = 4;
-            p->unk204 = p->unk2A0;
-            p->unk244 = 0.0f;
-            p->unk254 = 0.0f;
+            p->unk200.y = p->unk2A0;
+            p->unk240.y = 0.0f;
+            p->unk250.y = 0.0f;
             func_09AC5228(p, 0x67, 10, 0);
             p->unk76C = 1000.0f;
             p->unk414 = 60;
-            p->unk258 = (p->unk76C - (f32)p->unk414 * p->unk248) / (f32)(p->unk414 * p->unk414 / 2);
+            p->unk250.z = (p->unk76C - (f32)p->unk414 * p->unk240.z) / (f32)(p->unk414 * p->unk414 / 2);
             func_09D28560_em21(p, 8.0f);
         } else if (--p->unk414 <= 0) {
             p->unk1D5 = 0x63;
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             p->vfunc_88(0, 4, 4);
         }
         break;
     case 3:
         q->unk24 = p->unk1F4;
         func_09AC8DE0(p, &q->unk20);
-        p->unk76C -= p->unk248;
-        if (p->unk76C <= 0.0f || p->unk248 <= 0.0f) {
+        p->unk76C -= p->unk240.z;
+        if (p->unk76C <= 0.0f || p->unk240.z <= 0.0f) {
             p->unk1D5++;
             func_09D1E418_em21(p);
         }
         break;
     case 0x63:
         if (p->unk6DB) {
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             p->vfunc_88(0, 4, 4);
         }
         break;

@@ -9,10 +9,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern void func_09AD9508(Unk09AC46B0 *);
@@ -116,8 +112,8 @@ void func_09D1CD68_em82(Unk09AC46B0 *s, s32 a1, u8 a2) {
         }
         s->unk2F4 = (char *)p;
         func_09AB9FC8((UnkObj_A *)s, s->unk542, &v, 0);
-        vec_set((Vec *)&s->unk5D0, v.x, v.y, v.z, 1.0f);
-        d = dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0);
+        vec_set(&s->unk5D0, v.x, v.y, v.z, 1.0f);
+        d = dist_xz(&s->unk200, &s->unk5D0);
         s->unk76C = d;
         if (d > 5000.0f) {
             s->unk76C = 5000.0f;
@@ -128,11 +124,11 @@ void func_09D1CD68_em82(Unk09AC46B0 *s, s32 a1, u8 a2) {
     case 4: case 5:
         if (s->unk6DB != 0) {
             func_09D25AE8_em82(s);
-            s->unk414 = 1.5f * dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0) / 50.0f;
+            s->unk414 = 1.5f * dist_xz(&s->unk200, &s->unk5D0) / 50.0f;
         }
         break;
     }
     /* Dead inlined copy: reserves the 0x20 bytes at sp+0x10..0x2F of the original frame. */
-    if (0) { d = dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0); }
+    if (0) { d = dist_xz(&s->unk200, &s->unk5D0); }
     func_09AC8690((UnkObj_A *)s, 3, a1, a2);
 }

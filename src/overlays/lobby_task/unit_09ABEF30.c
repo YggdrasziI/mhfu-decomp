@@ -11,11 +11,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -202,10 +197,10 @@ void func_09ABEF30_lobby_task(UnkObj_A *o, s32 kind) {
         pos.y = pt->y;
         pos.z = pt->z;
         pos.w = 0.0f;
-        *(s16 *)((char *)o + 0x320) = heading(&pos, (Vec *)&o->unk200) - o->unk1F4;
+        *(s16 *)((char *)o + 0x320) = heading(&pos, &o->unk200) - o->unk1F4;
         o->unk502 = *(s16 *)((char *)o + 0x320) / 10;
         o->unk1F4 += o->unk502;
-        dist = vec_dist((Vec *)&o->unk200, &pos);
+        dist = vec_dist(&o->unk200, &pos);
         if (dist < 0.0f) {
             dist *= -1.0f;
         }

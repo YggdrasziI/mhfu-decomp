@@ -11,10 +11,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -139,6 +135,6 @@ void func_09BB07F8_game_task(Unk09A652A0 *o, s32 step, f32 dist) {
     in.y = 0.0f;
     in.z = dist;
     vec_xform((Mtx *)((char *)o + 0x10), &in, &out);
-    o->unk200 += out.x;
-    o->unk208 += out.z;
+    o->unk200.x += out.x;
+    o->unk200.z += out.z;
 }

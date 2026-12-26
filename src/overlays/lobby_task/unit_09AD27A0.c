@@ -18,9 +18,9 @@ void func_09AD27A0_lobby_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk4EE = 0;
-        p->unk200 = 4900.0f + 65.0f * p->unk1E6;
-        p->unk204 = 0.0f;
-        p->unk208 = 5025.0f;
+        p->unk200.x = 4900.0f + 65.0f * p->unk1E6;
+        p->unk200.y = 0.0f;
+        p->unk200.z = 5025.0f;
         p->unk1F4 = 0x8000;
         func_09ABD108_lobby_task(p, 0x445, 1, 0, 0);
         p->unk1D5 += 1;

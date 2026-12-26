@@ -75,9 +75,9 @@ void Unk089BDF80::func_09C9A3C8_game_sub() {
     }
     {
         f32 s = 4.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(u16)(this->unk38 << 10) / 65536.0f / 360.0f));
-        (((f32 *)this->unk44))[4] = p->unk200;
-        (((f32 *)this->unk44))[5] = s + (p->unk204 + D_09CF3448_game_sub[k]);
-        (((f32 *)this->unk44))[6] = p->unk208;
+        (((f32 *)this->unk44))[4] = p->unk200.x;
+        (((f32 *)this->unk44))[5] = s + (p->unk200.y + D_09CF3448_game_sub[k]);
+        (((f32 *)this->unk44))[6] = p->unk200.z;
     }
     this->unk48 |= 0x10;
 }

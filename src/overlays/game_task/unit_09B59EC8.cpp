@@ -31,8 +31,8 @@ void func_09B59EC8_game_task(Unk09AC46B0 *p) {
         break;
     case 1:
         func_09B5B3D0_game_task(p);
-        if (p->unk204 <= p->unk2CC) {
-            p->unk204 = p->unk2CC;
+        if (p->unk200.y <= p->unk2CC) {
+            p->unk200.y = p->unk2CC;
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09B585A0_game_task(p);

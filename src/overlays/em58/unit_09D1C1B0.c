@@ -19,10 +19,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
@@ -93,7 +89,7 @@ void func_09D1C1B0_em58(Unk09AC46B0 *p, s32 kind) {
         p->unk410 &= ~2;
         p->unk280 = 2;
         func_08865E40((UnkObj_A *)p);
-        p->unk76C = dist_vfpu((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76C = dist_vfpu(&p->unk200, &p->unk5D0);
         func_09D1B1A8_em58(p);
         if (p->unk50A == 0) {
             p->unk637 = 0;
@@ -124,31 +120,31 @@ void func_09D1C1B0_em58(Unk09AC46B0 *p, s32 kind) {
     case 2:
         switch (kind) {
         case 1:
-            p->unk248 = 20.0f + 2.0f * vsin(ANG(p->unk414 << 10));
+            p->unk240.z = 20.0f + 2.0f * vsin(ANG(p->unk414 << 10));
             break;
         case 2:
         case 0:
-            p->unk248 = 10.0f + vsin(ANG(p->unk414 << 10));
+            p->unk240.z = 10.0f + vsin(ANG(p->unk414 << 10));
             break;
         case 3:
-            p->unk248 = 15.0f + 1.5f * vsin(ANG(p->unk414 << 10));
+            p->unk240.z = 15.0f + 1.5f * vsin(ANG(p->unk414 << 10));
             break;
         }
         p->unk414 += 1;
         func_09D1B1A8_em58(p);
         func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk10);
-        vec_copy(&a, (Vec *)&p->unk200);
-        vec_copy(&b, (Vec *)&p->unk5D0);
+        vec_copy(&a, &p->unk200);
+        vec_copy(&b, &p->unk5D0);
         a.y = 0.0f;
         b.y = 0.0f;
         if (dist_vfpu(&a, &b) < 10.0f) {
-            p->unk200 = p->unk5D0;
-            p->unk208 = p->unk5D8;
+            p->unk200.x = p->unk5D0.x;
+            p->unk200.z = p->unk5D0.z;
         }
-        if (abs_vfpu(p->unk5D4 - p->unk204) < 10.0f) {
-            p->unk204 = p->unk5D4;
+        if (abs_vfpu(p->unk5D0.y - p->unk200.y) < 10.0f) {
+            p->unk200.y = p->unk5D0.y;
         }
-        p->unk76C -= p->unk248;
+        p->unk76C -= p->unk240.z;
         if (p->unk76C <= 0.0f) {
             p->unk1D5 = 3;
             if (kind == 1) {

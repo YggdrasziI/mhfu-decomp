@@ -10,8 +10,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Vec Vec;
-
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09AE0AD0_game_task(Unk09AC46B0 *);
@@ -27,7 +25,7 @@ void func_09AE0D58_game_task(Unk09AC46B0 *p, s32 count) {
         p->unk280 = 0;
         p->unk414 = count;
         func_09AC5228_game_task((UnkObj_A *)p, 0xE, 6, 0);
-        p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, &p->unk200, &p->unk5D0);
         break;
     case 1:
         p->unk464 = *(u16 *)&p->unk464;

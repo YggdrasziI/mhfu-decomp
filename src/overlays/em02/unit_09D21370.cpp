@@ -43,13 +43,13 @@ void func_09D21370_em02(Unk089BE6B0 *p) {
         if (func_09D1F3D0_em02(p) != 0) {
             p->unk1D5 += 1;
             func_08865E40(p);
-            *(s32 *)&p->unk244 = 0x41200000;
+            *(s32 *)&p->unk240.y = 0x41200000;
         }
         break;
     case 3:
         q->unk44 = func_09AC8AF0(p, (char *)p + 0x200, buf);
         func_09AC8CF8(p, (char *)&q->unk40);
-        if (p->unk204 >= 6000.0f) {
+        if (p->unk200.y >= 6000.0f) {
             p->unk1D5 += 1;
             func_08865E40(p);
             func_09D1FAA0_em02(p, 0);

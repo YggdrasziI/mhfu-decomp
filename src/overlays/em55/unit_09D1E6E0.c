@@ -29,7 +29,7 @@ void func_09D1E6E0_em55(Unk09AC46B0 *p, s16 k, u8 type, f32 scale, s32 flags) {
     if (func_08865BAC((UnkObj_A *)p)) {
         func_08865F24((UnkObj_A *)p, &v, k);
         v.y = p->unk2CC;
-        func_09C6F5E8(&v, type, scale * p->unk220);
+        func_09C6F5E8(&v, type, scale * p->unk220.x);
         if (flags & 2) {
             func_08813024(D_089CBBE4, 2, (UnkObj_A *)p, 2);
         }

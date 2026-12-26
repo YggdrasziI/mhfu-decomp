@@ -33,20 +33,20 @@ void func_09B4E4C8_game_task(Unk09AC46B0 *o, u8 k) {
         k = 2;
     }
     t = &D_09BF5508_game_task[k];
-    base = o->unk5D4;
-    y = o->unk204;
+    base = o->unk5D0.y;
+    y = o->unk200.y;
     if (y < 20.0f + base) {
-        o->unk254 = t->a;
+        o->unk250.y = t->a;
     } else if (y > 60.0f + base) {
-        o->unk254 = -t->a;
+        o->unk250.y = -t->a;
     } else {
-        *(s32 *)&o->unk254 = 0;
-        o->unk244 *= 0.8f;
+        *(s32 *)&o->unk250.y = 0;
+        o->unk240.y *= 0.8f;
     }
-    if (o->unk244 > t->b) {
-        o->unk244 = t->b;
+    if (o->unk240.y > t->b) {
+        o->unk240.y = t->b;
     }
-    if (o->unk244 < -t->b) {
-        o->unk244 = -t->b;
+    if (o->unk240.y < -t->b) {
+        o->unk240.y = -t->b;
     }
 }

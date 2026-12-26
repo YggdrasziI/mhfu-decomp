@@ -51,9 +51,9 @@ u16 func_09AA6A18_game_task(UnkObj_A *o, f32 *pos, u16 *h, u8 *b) {
     i = 0;
     if (n > 0) {
         do {
-            if (o->unk204 >= e->unk8 - 50.0f && o->unk204 < 50.0f + e->unk8) {
-                dx = o->unk200 - e->unk4;
-                dz = o->unk208 - e->unkC;
+            if (o->unk200.y >= e->unk8 - 50.0f && o->unk200.y < 50.0f + e->unk8) {
+                dx = o->unk200.x - e->unk4;
+                dz = o->unk200.z - e->unkC;
                 if (sqrt_vfpu(dx * dx + dz * dz) <= e->unk10) {
                     pos[0] = e->unk4;
                     pos[1] = e->unk8;

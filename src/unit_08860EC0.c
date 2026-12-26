@@ -17,10 +17,6 @@ typedef union Color {
     u8 c[4];
 } Color;
 
-typedef struct Vec {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Ent { float f[12]; } Ent;
 
 extern Unk089CBBE4 *D_089CBBE4;

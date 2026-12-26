@@ -21,9 +21,9 @@ void func_09A857D0_game_task(Unk089BB330 *obj) {
                   (s32 *)((char *)obj + 0x2A0), 0);
     if (obj->unk13CB == 1) {
         f32 h = obj->unk2CC;
-        if (obj->unk204 < h) {
-            obj->unk204 = h;
-            *(s32 *)&obj->unk244 = 0;
+        if (obj->unk200.y < h) {
+            obj->unk200.y = h;
+            *(s32 *)&obj->unk240.y = 0;
         }
     }
 }

@@ -48,24 +48,24 @@ void func_09D22F98_em83(Unk089BB4A4 *o, s32 kind) {
         o->unk410 &= ~2;
         func_09AC5228(o, 0x68, 0, 0);
         func_08865E40(o);
-        o->unk244 = 150.0f;
+        o->unk240.y = 150.0f;
         *(f32 *)&p->unk20 = 0.0f;
         *(f32 *)&p->unk28 = 0.0f;
         break;
     case 1:
         p->unk24 = o->unk1F4;
         func_09AC8DE0(o, (char *)&p->unk20);
-        if (o->unk204 >= o->unk2A0) {
+        if (o->unk200.y >= o->unk2A0) {
             o->unk1D5 += 1;
             func_09AC5228(o, 0x92, 0, 0);
-            o->unk254 = -10.0f;
+            o->unk250.y = -10.0f;
             o->unk280 = 2;
         }
         break;
     case 2:
         p->unk24 = o->unk1F4;
         func_09AC8DE0(o, (char *)&p->unk20);
-        if (o->unk204 <= o->unk2A0 && o->unk244 < 0.0f) {
+        if (o->unk200.y <= o->unk2A0 && o->unk240.y < 0.0f) {
             func_09D28A78_em83(o, 0);
             switch (kind) {
             case 0:

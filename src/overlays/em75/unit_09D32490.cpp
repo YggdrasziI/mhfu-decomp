@@ -15,7 +15,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-
 extern "C" {
 extern f32 D_09D54B10_em75[4];
 extern f32 D_09D54B20_em75[4];
@@ -52,9 +51,9 @@ void func_09D32490_em75(Unk089BB69C *p) {
         p->unk280 = 2;
         p->unk410 &= ~2;
         func_09AD8638(p);
-        p->unk200 = 12064.4f;
-        p->unk204 = 1621.8f;
-        p->unk208 = 13149.8f;
+        p->unk200.x = 12064.4f;
+        p->unk200.y = 1621.8f;
+        p->unk200.z = 13149.8f;
         p->unk1F0 = 0x11A3;
         p->unk1F4 = 0x7ECB;
         p->unk1F8 = 0xFFA6;
@@ -86,9 +85,9 @@ void func_09D32490_em75(Unk089BB69C *p) {
     case 3:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            p->unk200 = 11998.0f;
-            p->unk204 = 2025.9f;
-            p->unk208 = 13750.8f;
+            p->unk200.x = 11998.0f;
+            p->unk200.y = 2025.9f;
+            p->unk200.z = 13750.8f;
             p->unk1F4 = 0x8CCE;
             p->unk1F0 = 0xCCD;
             p->unk1F8 = 0xA3D;
@@ -113,7 +112,7 @@ void func_09D32490_em75(Unk089BB69C *p) {
         p->unk414 -= 1;
         p->unk1F8 += 0xFF27;
         p->unk1F0 += 0xFF82;
-        p->unk204 += 6.13616f;
+        p->unk200.y += 6.13616f;
         if (p->unk414 <= 0) {
             p->unk1D5++;
             p->unk414 = 0xB;
@@ -126,9 +125,9 @@ void func_09D32490_em75(Unk089BB69C *p) {
             q->unk40 = 0;
             q->unk44 = p->unk1F4;
             func_08865E40(p);
-            p->unk248 = 222.0f;
-            p->unk244 = -10.0f;
-            p->unk254 = -5.0f;
+            p->unk240.z = 222.0f;
+            p->unk240.y = -10.0f;
+            p->unk250.y = -5.0f;
             q->unk44 += 0x2000;
             q->unk54 = 0xF99A;
             p->unk414 = 5;
@@ -140,9 +139,9 @@ void func_09D32490_em75(Unk089BB69C *p) {
         p->unk1F4 += q->unk54;
         if (p->unk414 <= 0) {
             p->unk1D5++;
-            p->unk200 = 12787.459f;
-            p->unk204 = -4.1501f;
-            p->unk208 = 11285.628f;
+            p->unk200.x = 12787.459f;
+            p->unk200.y = -4.1501f;
+            p->unk200.z = 11285.628f;
             p->unk1F8 = 0;
             p->unk1F0 = 0;
             p->unk1F4 = 0x8556;
@@ -152,8 +151,8 @@ void func_09D32490_em75(Unk089BB69C *p) {
             func_09AC5520(p, 0x5DC, 0, 0x2C, 2);
             p->unk414 = 7;
             func_08865E40(p);
-            p->unk240 = 165.86429f;
-            p->unk248 = 52.478573f;
+            p->unk240.x = 165.86429f;
+            p->unk240.z = 52.478573f;
         }
         break;
     case 8:
@@ -179,9 +178,9 @@ void func_09D32490_em75(Unk089BB69C *p) {
     case 10:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            p->unk200 = 11593.8f;
-            p->unk204 = -119.4f;
-            p->unk208 = 11076.0f;
+            p->unk200.x = 11593.8f;
+            p->unk200.y = -119.4f;
+            p->unk200.z = 11076.0f;
             p->unk1F8 = 0;
             p->unk1F0 = 0;
             p->unk1F4 = 0x5F81;
@@ -198,13 +197,13 @@ void func_09D32490_em75(Unk089BB69C *p) {
         p->unk414 -= 1;
         p->unk4B0 = 0.4f;
         if (p->unk414 >= 0x1C) {
-            p->unk204 += 1.8304347f;
+            p->unk200.y += 1.8304347f;
         }
         if (p->unk414 <= 0) {
             p->unk1D5++;
-            p->unk200 = 12865.557f;
-            p->unk204 = 0.0f;
-            p->unk208 = 13834.851f;
+            p->unk200.x = 12865.557f;
+            p->unk200.y = 0.0f;
+            p->unk200.z = 13834.851f;
             p->unk1F8 = 0;
             p->unk1F0 = 0;
             p->unk1F4 = 0x2B33;
@@ -267,9 +266,9 @@ void func_09D32490_em75(Unk089BB69C *p) {
     case 15:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            p->unk200 = 12984.726f;
-            p->unk204 = 0.0f;
-            p->unk208 = 15542.871f;
+            p->unk200.x = 12984.726f;
+            p->unk200.y = 0.0f;
+            p->unk200.z = 15542.871f;
             p->unk1F8 = 0;
             p->unk1F0 = 0;
             p->unk1F4 = 0x85DF;
@@ -284,9 +283,9 @@ void func_09D32490_em75(Unk089BB69C *p) {
     case 16:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            p->unk200 = 13121.055f;
-            p->unk204 = 0.0f;
-            p->unk208 = 15185.645f;
+            p->unk200.x = 13121.055f;
+            p->unk200.y = 0.0f;
+            p->unk200.z = 15185.645f;
             p->unk1F8 = 0;
             p->unk1F0 = 0;
             p->unk1F4 = 0x8001;

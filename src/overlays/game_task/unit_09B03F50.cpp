@@ -59,9 +59,9 @@ void func_09B03F50_game_task(Unk089BC560 *p) {
         p->unk410 &= ~2;
         p->unk280 = 0;
         func_09AC5228_game_task(p, 0xB, 0, 0);
-        *(s32 *)&p->unk200 = 0x464D842B;
-        *(s32 *)&p->unk204 = 0xC2B00000;
-        *(s32 *)&p->unk208 = 0x464B8714;
+        *(s32 *)&p->unk200.x = 0x464D842B;
+        *(s32 *)&p->unk200.y = 0xC2B00000;
+        *(s32 *)&p->unk200.z = 0x464B8714;
         p->unk1F4 = 0x4333;
         *(s32 *)&p->unk4B0 = 0;
         p->unk414 = 0x160;
@@ -85,9 +85,9 @@ void func_09B03F50_game_task(Unk089BC560 *p) {
             break;
         }
         p->unk1D5++;
-        *(s32 *)&p->unk200 = 0x463123B8;
-        *(s32 *)&p->unk204 = 0xC2B00000;
-        *(s32 *)&p->unk208 = 0x462019F6;
+        *(s32 *)&p->unk200.x = 0x463123B8;
+        *(s32 *)&p->unk200.y = 0xC2B00000;
+        *(s32 *)&p->unk200.z = 0x462019F6;
         p->unk1F4 = 0x85B0;
         func_09AC5520_game_task(p, 0x3F3, 0, 0x4F, 0);
         p->unk414 = 0xB6;
@@ -95,9 +95,9 @@ void func_09B03F50_game_task(Unk089BC560 *p) {
     case 4:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            *(s32 *)&p->unk200 = 0x463CABB8;
-            *(s32 *)&p->unk204 = 0xC2B00000;
-            *(s32 *)&p->unk208 = 0x4643DDF6;
+            *(s32 *)&p->unk200.x = 0x463CABB8;
+            *(s32 *)&p->unk200.y = 0xC2B00000;
+            *(s32 *)&p->unk200.z = 0x4643DDF6;
             p->unk1F4 = 0xA9F5;
             func_09AC5520_game_task(p, 0x3F5, 0, 0x17, 0);
             p->unk414 = 0x79;
@@ -106,9 +106,9 @@ void func_09B03F50_game_task(Unk089BC560 *p) {
     case 5:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            *(s32 *)&p->unk200 = 0x4644EF33;
-            *(s32 *)&p->unk204 = 0xC2B00000;
-            *(s32 *)&p->unk208 = 0x4623D600;
+            *(s32 *)&p->unk200.x = 0x4644EF33;
+            *(s32 *)&p->unk200.y = 0xC2B00000;
+            *(s32 *)&p->unk200.z = 0x4623D600;
             p->unk1F4 = 0xAC45;
             func_09AC5520_game_task(p, 0x3F5, 0, 0x13, 0);
             p->unk414 = 0x23;
@@ -117,9 +117,9 @@ void func_09B03F50_game_task(Unk089BC560 *p) {
     case 6:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            *(s32 *)&p->unk200 = 0x46364666;
-            *(s32 *)&p->unk204 = 0xC2B00000;
-            *(s32 *)&p->unk208 = 0x46305000;
+            *(s32 *)&p->unk200.x = 0x46364666;
+            *(s32 *)&p->unk200.y = 0xC2B00000;
+            *(s32 *)&p->unk200.z = 0x46305000;
             p->unk1F4 = 0xA800;
             func_09AC5520_game_task(p, 0x3F5, 0, 0x37, 0);
             p->unk414 = 0x33;
@@ -160,9 +160,9 @@ void func_09B03F50_game_task(Unk089BC560 *p) {
     case 10:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            *(s32 *)&p->unk200 = 0x46050771;
-            *(s32 *)&p->unk204 = 0xC2B00000;
-            *(s32 *)&p->unk208 = 0x45FE0148;
+            *(s32 *)&p->unk200.x = 0x46050771;
+            *(s32 *)&p->unk200.y = 0xC2B00000;
+            *(s32 *)&p->unk200.z = 0x45FE0148;
             p->unk1F4 = 0xDBBD;
             sub->unk68 = 0;
             sub->unk60 = 0;
@@ -189,9 +189,9 @@ void func_09B03F50_game_task(Unk089BC560 *p) {
         func_09B05E68_game_task(p, *(s8 *)&p->unk4AE);
         if (p->unk414 <= 0) {
             p->unk1D5++;
-            *(s32 *)&p->unk200 = 0x4612839A;
-            *(s32 *)&p->unk204 = 0xC2B00000;
-            *(s32 *)&p->unk208 = 0x46081C00;
+            *(s32 *)&p->unk200.x = 0x4612839A;
+            *(s32 *)&p->unk200.y = 0xC2B00000;
+            *(s32 *)&p->unk200.z = 0x46081C00;
             p->unk1F4 = 0xDBBD;
             func_09AC5520_game_task(p, 0x429, 0, 0, 0);
             p->unk280 = 0;
@@ -201,9 +201,9 @@ void func_09B03F50_game_task(Unk089BC560 *p) {
     case 13:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            *(s32 *)&p->unk200 = 0x461C1329;
-            *(s32 *)&p->unk204 = 0xC2B00000;
-            *(s32 *)&p->unk208 = 0x4604C6CD;
+            *(s32 *)&p->unk200.x = 0x461C1329;
+            *(s32 *)&p->unk200.y = 0xC2B00000;
+            *(s32 *)&p->unk200.z = 0x4604C6CD;
             p->unk1F4 = 0x1000;
             p->unk414 = 0xBE;
         }

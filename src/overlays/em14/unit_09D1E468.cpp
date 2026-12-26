@@ -124,23 +124,23 @@ void Unk089BBD80::func_09D1E468_em14(s32 a1, s32 a2, u8 a3) {
             case 9:
                 switch ((s16)(this->unk322 % 4)) {
                 case 0:
-                    this->unk200 = 8906.7f;
-                    this->unk208 = 10742.6f;
+                    this->unk200.x = 8906.7f;
+                    this->unk200.z = 10742.6f;
                     this->unk1F4 = 0x5BB5;
                     break;
                 case 1:
-                    this->unk200 = 9543.8f;
-                    this->unk208 = 8015.6f;
+                    this->unk200.x = 9543.8f;
+                    this->unk200.z = 8015.6f;
                     this->unk1F4 = 0x24FB;
                     break;
                 case 2:
-                    this->unk200 = 12451.3f;
-                    this->unk208 = 8123.4f;
+                    this->unk200.x = 12451.3f;
+                    this->unk200.z = 8123.4f;
                     this->unk1F4 = 0xCB61;
                     break;
                 case 3:
-                    this->unk200 = 12719.6f;
-                    this->unk208 = 9693.3f;
+                    this->unk200.x = 12719.6f;
+                    this->unk200.z = 9693.3f;
                     this->unk1F4 = 0xCFA3;
                     break;
                 }
@@ -148,30 +148,30 @@ void Unk089BBD80::func_09D1E468_em14(s32 a1, s32 a2, u8 a3) {
             case 0x16:
                 switch ((s16)(this->unk322 % 4)) {
                 case 0:
-                    this->unk200 = 10887.1f;
-                    this->unk208 = 11446.7f;
+                    this->unk200.x = 10887.1f;
+                    this->unk200.z = 11446.7f;
                     this->unk1F4 = 0x91D3;
                     break;
                 case 1:
-                    this->unk200 = 9829.4f;
-                    this->unk208 = 8721.6f;
+                    this->unk200.x = 9829.4f;
+                    this->unk200.z = 8721.6f;
                     this->unk1F4 = 0x1B78;
                     break;
                 case 2:
-                    this->unk200 = 8540.6f;
-                    this->unk208 = 10211.4f;
+                    this->unk200.x = 8540.6f;
+                    this->unk200.z = 10211.4f;
                     this->unk1F4 = 0x73BF;
                     break;
                 case 3:
-                    this->unk200 = 9405.6f;
-                    this->unk208 = 10075.2f;
+                    this->unk200.x = 9405.6f;
+                    this->unk200.z = 10075.2f;
                     this->unk1F4 = 0x7556;
                     break;
                 }
                 break;
             }
             if (func_08865BAC(this)) {
-                this->unk204 = func_09C3DA00(D_09D1A060, (char *)&this->unk200) - this->unk2A8;
+                this->unk200.y = func_09C3DA00(D_09D1A060, (char *)&this->unk200) - this->unk2A8;
             }
         }
         this->unk4B0 = 1.0f;

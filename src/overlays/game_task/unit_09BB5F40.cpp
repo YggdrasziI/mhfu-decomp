@@ -14,7 +14,6 @@ typedef float f32;
 #define U16(p, o) (*(u16 *)((p) + (o)))
 #define U32(p, o) (*(u32 *)((p) + (o)))
 
-typedef struct { f32 x, y, z, w; } Vec;
 typedef struct { Vec r[4]; } Mtx;
 
 extern "C" {
@@ -120,8 +119,8 @@ void func_09BB5F40_game_task(Unk09A652A0 *p, s32 kind) {
                     v.z += -10.0f;
                 }
                 vec_xform((Mtx *)((char *)p + 0x10), &v, &out);
-                p->unk200 += out.x;
-                p->unk208 += out.z;
+                p->unk200.x += out.x;
+                p->unk200.z += out.z;
             }
             if (between((char *)&p->unk80, 32.0f, 42.0f) != 0) {
                 if ((p->unk484 & 0x4000) && p->unk1D6 == 0) {

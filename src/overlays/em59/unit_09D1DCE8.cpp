@@ -11,8 +11,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern void func_09ACD390(char *, s32, Vec *, f32);
 void func_09D1DCE8_em59(Unk089BF0D8 *p);

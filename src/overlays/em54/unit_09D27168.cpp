@@ -119,7 +119,7 @@ void func_09D27168_em54(Unk089BECA0 *p, s32 arg) {
         break;
     }
     floor = p->unk2CC;
-    if (p->unk204 < floor) {
-        p->unk204 = floor;
+    if (p->unk200.y < floor) {
+        p->unk200.y = floor;
     }
 }

@@ -35,14 +35,14 @@ void Unk089BEF04::func_09D1B5E0_em58() {
 
     if (D_089CC438->unk6AF12 == 0) {
         Vec *v = &D_09CE10A0[D_09A4F060->unk288];
-        this->unk200 = v->x;
-        this->unk204 = v->y;
-        this->unk208 = v->z;
+        this->unk200.x = v->x;
+        this->unk200.y = v->y;
+        this->unk200.z = v->z;
     }
     if (this->unk1E8 == 0x48) {
-        this->unk200 = D_09D27480_em58;
-        this->unk204 = D_09D27484_em58;
-        this->unk208 = D_09D27488_em58;
+        this->unk200.x = D_09D27480_em58;
+        this->unk200.y = D_09D27484_em58;
+        this->unk200.z = D_09D27488_em58;
         this->unk4B6 = 2;
         this->unk4B9 = 1;
         q->unk47 = 0;

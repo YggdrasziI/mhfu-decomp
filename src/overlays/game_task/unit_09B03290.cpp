@@ -37,9 +37,9 @@ void func_09B03290_game_task(Unk09AC46B0 *o) {
         o->unk410 &= ~2;
         o->unk280 = 0;
         func_09AC5228_game_task(o, 1, 0, 0);
-        *(s32 *)&o->unk200 = 0x4628C000;
-        *(s32 *)&o->unk204 = 0x43960000;
-        *(s32 *)&o->unk208 = 0x4626B800;
+        *(s32 *)&o->unk200.x = 0x4628C000;
+        *(s32 *)&o->unk200.y = 0x43960000;
+        *(s32 *)&o->unk200.z = 0x4626B800;
         o->unk1F4 = 0x8E39;
         o->unk414 = 0x8C;
         break;
@@ -61,9 +61,9 @@ void func_09B03290_game_task(Unk09AC46B0 *o) {
     case 3:
         if (--o->unk414 <= 0) {
             o->unk1D5++;
-            *(s32 *)&o->unk200 = 0x46107800;
-            *(s32 *)&o->unk204 = 0x43888000;
-            *(s32 *)&o->unk208 = 0x46379C00;
+            *(s32 *)&o->unk200.x = 0x46107800;
+            *(s32 *)&o->unk200.y = 0x43888000;
+            *(s32 *)&o->unk200.z = 0x46379C00;
         }
         break;
     case 4:

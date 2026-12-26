@@ -34,7 +34,7 @@ u8 func_09B5B2E0_game_task(Unk089BCF38 *self) {
     }
     x = sub->unk34;
     if (x == 0.0f || x == 1.0f) {
-        self->unk248 = tbl[1];
+        self->unk240.z = tbl[1];
     } else {
         i = 1;
         do {
@@ -47,7 +47,7 @@ u8 func_09B5B2E0_game_task(Unk089BCF38 *self) {
                     ret = 4;
                     break;
                 }
-                self->unk248 = (e[1] - e[-1]) / ((a - e[-2]) / self->unk80.unk10[0].unk4);
+                self->unk240.z = (e[1] - e[-1]) / ((a - e[-2]) / self->unk80.unk10[0].unk4);
                 i = 0;
             }
         } while (i != 0);

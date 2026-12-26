@@ -12,10 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Placeholder class; only the virtual method at vtable +0x88 is used. */
 struct Obj {
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -86,21 +82,21 @@ extern "C" void func_09D1E0B8_em01(Unk089BBE7C *p) {
         s->unk54 = 0x100;
         func_09AC5228(p, 0xF, 0, 0);
         func_08865E40(p);
-        p->unk248 = 80.0f;
-        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk240.z = 80.0f;
+        p->unk76A = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         p->unk1F4 = p->unk76A;
         p->unk540 = 0xFFFF;
         s->unk18 = 1;
         break;
     case 1:
-        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76A = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0xE5, D_09D355A0_em01);
         s->unk40 = p->unk1F0;
         s->unk44 = p->unk1F4;
         s->unk48 = 0;
         func_09AC8CF8(p, (char *)&s->unk40);
-        dist = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        dist = dist_xz(&p->unk200, &p->unk5D0);
         p->unk414 -= 1;
         if (dist <= 1000.0f || p->unk414 < 0) {
             p->unk1D5 += 1;
@@ -115,7 +111,7 @@ extern "C" void func_09D1E0B8_em01(Unk089BBE7C *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

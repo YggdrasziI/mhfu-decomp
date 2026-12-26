@@ -87,14 +87,14 @@ void func_09AB4540_lobby_task(UnkObj_A *p) {
     }
     switch (p->unk1D5) {
     case 0:
-        p->unk200 = 8170.0f;
-        p->unk204 = 98.0f;
-        p->unk208 = 9690.0f;
-        p->unk20C = 0.0f;
-        p->unk210 = p->unk200;
-        p->unk214 = p->unk204;
-        p->unk218 = p->unk208;
-        p->unk21C = p->unk20C;
+        p->unk200.x = 8170.0f;
+        p->unk200.y = 98.0f;
+        p->unk200.z = 9690.0f;
+        p->unk200.w = 0.0f;
+        p->unk210 = p->unk200.x;
+        p->unk214 = p->unk200.y;
+        p->unk218 = p->unk200.z;
+        p->unk21C = p->unk200.w;
         UH((char *)p, 0x320) = p->unk1F4 = 0x8000;
         func_088D5C74(p, 0x729, 0, 0);
         func_088C60FC(D_09A4F060, 2, (char *)p, B((char *)D_09B23940_lobby_task, 6), 0, 0);

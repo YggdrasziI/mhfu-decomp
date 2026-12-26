@@ -12,10 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -91,8 +87,6 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
         sv.q C000, 0(dst)
     }
 }
-
-
 
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_08865E64(UnkObj_A *);

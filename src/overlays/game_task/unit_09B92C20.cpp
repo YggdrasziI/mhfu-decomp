@@ -211,7 +211,7 @@ void func_09B92C20_game_task(Unk09C18FD0_502C *o) {
         p->h4C = 0;
         p->type = i;
         p->b5B = 0;
-        p->scale = e->unk220;
+        p->scale = e->unk220.x;
         p->b1 = 1;
         p->b5A = 1;
         p->h4E = 0;

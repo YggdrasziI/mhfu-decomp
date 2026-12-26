@@ -54,9 +54,9 @@ void func_09D28EE0_em82(Unk089BB5A0 *self) {
         (q->unk5E)++;
         if (self->unk414 <= 0) {
             (self->unk1D5)++;
-            *(s32 *)&self->unk200 = 0x45F87000;
-            *(s32 *)&self->unk204 = 0x3F4CCCCD;
-            *(s32 *)&self->unk208 = 0x4602F000;
+            *(s32 *)&self->unk200.x = 0x45F87000;
+            *(s32 *)&self->unk200.y = 0x3F4CCCCD;
+            *(s32 *)&self->unk200.z = 0x4602F000;
             self->unk1F4 = 0x638E;
             func_09AC5520(self, 0x41B, 0, 0, 0);
             func_09AC5520(self, 0x4E3, 0, 0, 1);
@@ -109,7 +109,7 @@ void func_09D28EE0_em82(Unk089BB5A0 *self) {
         func_09AC8CF8(self, &q->unk10);
         if (func_08864348(&self->unk80, 0, 180.0f)) {
             (self->unk1D5)++;
-            self->unk204 = self->unk2CC;
+            self->unk200.y = self->unk2CC;
             self->unk280 = 0;
             func_09AC5520(self, 0x421, 6, 0, 0);
             func_09AC5520(self, 0x4E9, 6, 0, 1);
@@ -137,9 +137,9 @@ void func_09D28EE0_em82(Unk089BB5A0 *self) {
     case 9:
         if (++q->unk5E >= 0x36B) {
             (self->unk1D5)++;
-            *(s32 *)&self->unk200 = 0x45F3C000;
-            *(s32 *)&self->unk204 = 0x3F4CCCCD;
-            *(s32 *)&self->unk208 = 0x4602F000;
+            *(s32 *)&self->unk200.x = 0x45F3C000;
+            *(s32 *)&self->unk200.y = 0x3F4CCCCD;
+            *(s32 *)&self->unk200.z = 0x4602F000;
             self->unk1F4 = 0xC001;
             func_09AC5520(self, 0x45A, 0, 0, 0);
             func_09AC5520(self, 0x522, 0, 0, 1);
@@ -162,9 +162,9 @@ void func_09D28EE0_em82(Unk089BB5A0 *self) {
         (q->unk5E)++;
         if (func_08864348(&self->unk80, 0, 30.0f)) {
             (self->unk1D5)++;
-            *(s32 *)&self->unk200 = 0x45F3C000;
-            *(s32 *)&self->unk204 = 0x3F4CCCCD;
-            *(s32 *)&self->unk208 = 0x4602F000;
+            *(s32 *)&self->unk200.x = 0x45F3C000;
+            *(s32 *)&self->unk200.y = 0x3F4CCCCD;
+            *(s32 *)&self->unk200.z = 0x4602F000;
             q->unk14 = self->unk1F4 = 0xC001;
             func_09AC5520(self, 0x456, 0, 0, 0);
             func_09AC5520(self, 0x51E, 0, 0, 1);

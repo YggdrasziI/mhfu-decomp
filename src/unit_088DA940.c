@@ -9,9 +9,9 @@ typedef int s32;
 typedef float f32;
 
 void func_088DA940(UnkObj_A *arg0, char *arg1) {
-    arg0->unk200 = *(f32 *)arg1;
-    arg0->unk204 = *(f32 *)(arg1 + 4);
-    arg0->unk208 = *(f32 *)(arg1 + 8);
+    arg0->unk200.x = *(f32 *)arg1;
+    arg0->unk200.y = *(f32 *)(arg1 + 4);
+    arg0->unk200.z = *(f32 *)(arg1 + 8);
     arg0->unk1F0 = 0;
     arg0->unk1F4 = (s32) *(u16 *)(arg1 + 0xC);
     arg0->unk1F8 = 0;

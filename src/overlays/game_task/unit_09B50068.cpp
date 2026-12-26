@@ -23,16 +23,16 @@ void func_09B50068_game_task(Unk09AC46B0 *o) {
         o->unk5F7 = 0;
         o->unk280 = 2;
         func_08865E40(o);
-        o->unk244 = -10.0f;
+        o->unk240.y = -10.0f;
         o->unk414 = 30;
         break;
     case 1:
         o->unk230 = (u32)(255.0f * ((30.0f - (f32)o->unk414) / 30.0f));
         func_08865E94(o);
-        if (o->unk204 < o->unk2CC) {
-            o->unk204 = o->unk2CC;
-        } else if (o->unk204 > 1000.0f + o->unk2CC) {
-            o->unk204 -= 20.0f;
+        if (o->unk200.y < o->unk2CC) {
+            o->unk200.y = o->unk2CC;
+        } else if (o->unk200.y > 1000.0f + o->unk2CC) {
+            o->unk200.y -= 20.0f;
         }
         if (--o->unk414 <= 0) {
             o->unk414 = 0;

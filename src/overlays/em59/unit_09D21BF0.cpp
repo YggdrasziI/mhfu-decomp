@@ -60,7 +60,7 @@ void func_09D21BF0_em59(Unk089BF0D8 *p) {
         func_09D1D7D8_em59(p);
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

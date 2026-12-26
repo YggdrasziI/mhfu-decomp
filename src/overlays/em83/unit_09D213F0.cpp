@@ -39,7 +39,7 @@ void func_09D213F0_em83(Unk089BB4A4 *o) {
         func_09AC5228(o, 0x73, 0, 0);
         o->unk414 = 0x84;
         func_08865E40(o);
-        o->unk248 = 40.0f;
+        o->unk240.z = 40.0f;
         break;
     case 1:
         if (--o->unk414 <= 0) {

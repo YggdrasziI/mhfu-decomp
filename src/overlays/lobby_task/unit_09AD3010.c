@@ -29,7 +29,7 @@ void func_09AD3010_lobby_task(UnkObj_A *p) {
         }
         break;
     case 2:
-        if (p->unk208 >= 5180.0f) {
+        if (p->unk200.z >= 5180.0f) {
             p->unk1F4 -= 0xE39;
             p->unk1D5 += 1;
         }

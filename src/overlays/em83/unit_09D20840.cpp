@@ -42,8 +42,8 @@ void func_09D20840_em83(Unk089BB4A4 *o, s32 kind) {
         func_09D1E958_em83(o, 4, 0);
         func_09AC5228(o, 0x67, 0, 0);
         func_08865E40(o);
-        o->unk248 = 30.0f;
-        o->unk258 = 10.0f;
+        o->unk240.z = 30.0f;
+        o->unk250.z = 10.0f;
         if (kind == 1) {
             o->unk410 &= ~1;
         }
@@ -54,8 +54,8 @@ void func_09D20840_em83(Unk089BB4A4 *o, s32 kind) {
             p->unk24 = o->unk1F4;
             p->unk28 = 0;
             func_09AC8CF8(o, (char *)&p->unk20);
-            if (o->unk248 >= 100.0f) {
-                o->unk248 = 100.0f;
+            if (o->unk240.z >= 100.0f) {
+                o->unk240.z = 100.0f;
             }
             if ((u8)func_09AD9A10(o, 0x40, 2) == 1) {
                 o->unk1D5 += 1;

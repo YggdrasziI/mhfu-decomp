@@ -263,9 +263,9 @@ void Unk089BB330::func_09A74148_game_task() {
     in.y = 0.0f;
     in.w = 0.0f;
     vec_xform(&in, &m, &out);
-    this->unk200 = p->unk200 + out.x;
-    this->unk204 = this->unk1214->unk204;
-    this->unk208 = this->unk1214->unk208 + out.z;
+    this->unk200.x = p->unk200.x + out.x;
+    this->unk200.y = this->unk1214->unk200.y;
+    this->unk200.z = this->unk1214->unk200.z + out.z;
     this->unk4B0 = 30.0f;
     (*(f32 *)((char *)this + 0x4D0)) = 30.0f;
     for (i = 0; i < 32; i++) {
@@ -299,10 +299,10 @@ void Unk089BB330::func_09A74148_game_task() {
     this->unk15C9 = 0;
     this->unk13CD = this->unk1214->unk299;
     p = this->unk1214;
-    this->unk13D0 = p->unk200;
-    this->unk13D4 = p->unk204;
-    this->unk13D8 = p->unk208;
-    this->unk13DC = p->unk20C;
+    this->unk13D0 = p->unk200.x;
+    this->unk13D4 = p->unk200.y;
+    this->unk13D8 = p->unk200.z;
+    this->unk13DC = p->unk200.w;
     this->unk13E0 = this->unk1214->unk29A;
     for (j = 0; j < 26; j++) {
         this->unk13F0[j].unk0 = this->unk13D0;

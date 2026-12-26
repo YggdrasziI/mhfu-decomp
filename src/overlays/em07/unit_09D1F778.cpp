@@ -7,7 +7,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct Vec {
+struct Vec3 {
     f32 x, y, z, w;
     void set(f32 x, f32 y, f32 z, f32 w);
 } __attribute__((aligned(16)));
@@ -18,8 +18,8 @@ extern "C" void func_09ACD460(UnkObj_A *arg0, void *arg1);
 extern "C" void func_09AC8CF8(UnkObj_A *, s32 *);
 extern "C" void func_09D1EC00_em07(Unk09AC46B0 *);
 
-inline void Vec::set(f32 x, f32 y, f32 z, f32 w) {
-    Vec *dst = this;
+inline void Vec3::set(f32 x, f32 y, f32 z, f32 w) {
+    Vec3 *dst = this;
     f32 *px = &x;
     f32 *py = &y;
     f32 *pz = &z;
@@ -38,7 +38,7 @@ struct Ang {
 } __attribute__((aligned(16)));
 
 extern "C" void func_09D1F778_em07(Unk09AC46B0 *p) {
-    Vec buf;
+    Vec3 buf;
     Ang ang;
     u8 s = p->unk1D5;
 
@@ -56,7 +56,7 @@ extern "C" void func_09D1F778_em07(Unk09AC46B0 *p) {
         break;
     case 2:
         func_09ACD460(p, &buf);
-        ((Vec *)&p->unk240)->set(buf.x, buf.y, -buf.z, 1.0f);
+        ((Vec3 *)&p->unk240)->set(buf.x, buf.y, -buf.z, 1.0f);
         ang.x = 0;
         ang.y = p->unk1F4;
         ang.z = 0;

@@ -24,7 +24,7 @@ void func_09D27F88_em40(Unk089BB798 *p) {
     switch (p->unk1D5) {
     case 0:
         if (func_0886A58C(D_08A62C7C, p) != 0) {
-            p->unk204 = D_09BCC5A8[p->unk29A];
+            p->unk200.y = D_09BCC5A8[p->unk29A];
             p->unk280 = 2;
             p->vfunc_88(2, 1, 0);
         } else {

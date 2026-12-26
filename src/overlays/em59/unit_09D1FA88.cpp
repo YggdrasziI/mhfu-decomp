@@ -52,8 +52,8 @@ void func_09D1FA88_em59(Unk089BF0D8 *o) {
         }
         break;
     case 3:
-        o->unk204 += 30.0f;
-        if (o->unk204 >= o->unk2CC + 600.0f * o->unk224) {
+        o->unk200.y += 30.0f;
+        if (o->unk200.y >= o->unk2CC + 600.0f * o->unk220.y) {
             o->unk1D5++;
             func_09AC5228(o, 0x13, 0, 0);
         }

@@ -30,11 +30,11 @@ void func_09AC4FC8_lobby_task(UnkObj_A *obj) {
         obj->unk4EF = obj->unk299;
         obj->unk4EE = 0;
         func_09ABD108_lobby_task(obj, 0x444, 4, 0, 0);
-        obj->unk200 = 15310.0f;
-        obj->unk204 = -18.0f;
-        obj->unk208 = 2216.0f;
+        obj->unk200.x = 15310.0f;
+        obj->unk200.y = -18.0f;
+        obj->unk200.z = 2216.0f;
         obj->unk1F4 = 0xD1C8;
-        obj->unk2CC = obj->unk204;
+        obj->unk2CC = obj->unk200.y;
         D_09CFBBF0->unk4 = 1;
         (obj->unk1D5)++;
         break;

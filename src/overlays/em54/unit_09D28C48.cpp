@@ -33,27 +33,27 @@ void func_09D28C48_em54(Unk089BECA0 *o) {
         func_09AC5228(o, 0xB, 0, 0);
         q->unk49 = 0;
         func_08865E40(o);
-        o->unk244 = 10.0f;
+        o->unk240.y = 10.0f;
         func_09AC92B0(o, 0, 0);
         break;
     case 1:
         func_09AC8CF8(o, (char *)&o->unk1F0);
-        if (o->unk204 > 500.0f + o->unk2CC) {
-            if (o->unk244 < 30.0f) {
-                o->unk244 += 0.75f;
+        if (o->unk200.y > 500.0f + o->unk2CC) {
+            if (o->unk240.y < 30.0f) {
+                o->unk240.y += 0.75f;
             }
         }
-        if (o->unk204 >= 20000.0f) {
+        if (o->unk200.y >= 20000.0f) {
             o->unk1D5 += 1;
             func_08865E40(o);
-            o->unk248 = 10.0f;
+            o->unk240.z = 10.0f;
         }
         break;
     case 2:
         func_09AC8CF8(o, (char *)&o->unk1F0);
         break;
     }
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
     }
 }

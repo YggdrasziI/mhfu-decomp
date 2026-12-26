@@ -42,7 +42,7 @@ void func_09D24650_em15(Unk089BBC84 *p) {
         }
         break;
     case 3:
-        if (func_09D1EB18_em15(p) != 0 && p->unk204 <= p->unk2CC) {
+        if (func_09D1EB18_em15(p) != 0 && p->unk200.y <= p->unk2CC) {
             p->unk1D5 += 1;
             p->unk280 = 0;
             func_09AC5228(p, 0x6B, 0, 0);
@@ -55,7 +55,7 @@ void func_09D24650_em15(Unk089BBC84 *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

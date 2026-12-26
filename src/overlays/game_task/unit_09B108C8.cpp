@@ -40,11 +40,11 @@ void func_09B108C8_game_task(Unk09AC46B0 *p, s16 arg1) {
         }
         func_09B11F80_game_task(p);
         a = p->unk2CC;
-        b = p->unk204;
+        b = p->unk200.y;
         if (b < a) {
-            p->unk204 = a;
+            p->unk200.y = a;
         } else if (b > a + 1000.0f) {
-            p->unk204 = b - 20.0f;
+            p->unk200.y = b - 20.0f;
         }
         if (--p->unk414 <= 0) {
             func_09B0FF38_game_task(p);

@@ -27,8 +27,8 @@ void func_09CBEF48_game_sub(Unk089BE1D0 *arg0) {
     Unk088CE05C *e;
 
     e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    *(f32 *)((char *)arg0 + 0x40) = e->unk200;
+    *(f32 *)((char *)arg0 + 0x40) = e->unk200.x;
     *(s32 *)((char *)arg0 + 0x44) = 0;
-    *(f32 *)((char *)arg0 + 0x48) = e->unk208;
+    *(f32 *)((char *)arg0 + 0x48) = e->unk200.z;
     *(u16 *)((char *)arg0 + 0x50) += 1;
 }

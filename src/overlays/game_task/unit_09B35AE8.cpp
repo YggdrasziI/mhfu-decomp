@@ -31,7 +31,7 @@ extern "C" void func_09B35AE8_game_task(Unk09AC46B0 *o, u8 a1) {
         *(u8 *)((char *)p + 0x5F7) = 0;
         switch (a1) {
         case 1:
-            func_09ACFC00_game_task(o, (f32 *)&p->unk5D0);
+            func_09ACFC00_game_task(o, (f32 *)&p->unk5D0.x);
             func_09AD9DD0_game_task(o, D_09BF460C_game_task);
             break;
         case 2:

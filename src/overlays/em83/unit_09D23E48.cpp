@@ -31,37 +31,37 @@ extern "C" void func_09D23E48_em83(Unk089BB4A4 *p) {
         func_09ABAEF0(p);
         func_09AC5228(p, 0x7E, 0, 0);
         func_09D1E958_em83(p, 2, 0);
-        p->unk250 = 0.0f;
-        p->unk254 = -10.0f;
-        p->unk258 = 0.0f;
+        p->unk250.x = 0.0f;
+        p->unk250.y = -10.0f;
+        p->unk250.z = 0.0f;
         w->unk20 = 0;
         w->unk28 = 0;
         break;
     case 1:
         w->unk24 = p->unk1F4;
         func_09AC8DE0(p, &w->unk20);
-        if (p->unk204 >= p->unk2A0) {
+        if (p->unk200.y >= p->unk2A0) {
             p->unk280 = 2;
         } else {
             p->unk280 = 4;
         }
         if ((u8)func_09D28EA0_em83(p, 1) == 1) {
-            if (p->unk204 < p->unk2A0) {
+            if (p->unk200.y < p->unk2A0) {
                 p->unk280 = 4;
-                p->unk204 = p->unk2A0;
+                p->unk200.y = p->unk2A0;
                 func_09D1E8D0_em83(p, 0);
             }
-        } else if (p->unk204 < p->unk2CC) {
+        } else if (p->unk200.y < p->unk2CC) {
             p->unk1D5++;
             p->unk280 = 0;
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             p->vfunc_88(4, 0x10, 3);
         }
         break;
     case 2:
         if (p->unk6DB != 0) {
             p->unk280 = 0;
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             p->vfunc_88(4, 0x10, 3);
         }
         break;

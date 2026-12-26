@@ -43,16 +43,16 @@ extern "C" void func_09AF3CB0_game_task(Unk089BC368 *p) {
     p->unk41E = v;
     sub->unk4E = 0;
     sub->unk4C = 0;
-    sub->unk10 = p->unk200;
+    sub->unk10 = p->unk200.x;
     sub->unk14 = 0;
-    sub->unk18 = p->unk208;
+    sub->unk18 = p->unk200.z;
     sub->unk5B = 0;
     sub->unk56 = -1;
     p->unk3D0 = 0;
     if (p->unk4AE & 0x80) {
-        p->unk228 = 10.0f;
-        p->unk224 = 10.0f;
-        p->unk220 = 10.0f;
+        p->unk220.z = 10.0f;
+        p->unk220.y = 10.0f;
+        p->unk220.x = 10.0f;
         p->unk270 = 10.0f;
         func_09AC7668_game_task(p);
     }

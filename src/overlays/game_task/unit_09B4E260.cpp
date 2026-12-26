@@ -29,8 +29,8 @@ void func_09B4E260_game_task(Unk089BCD40 *o)
     }
     s->unkC += s->unk10;
     s->unk8 += s->unkC;
-    o->unk204 += s->unkC * s->unk18;
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    o->unk200.y += s->unkC * s->unk18;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
     }
 }

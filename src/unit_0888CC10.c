@@ -16,10 +16,6 @@ typedef int s32;
 typedef float f32;
 
 typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct {
     u16 id;
     u16 size;
     u16 flags;

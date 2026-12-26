@@ -11,10 +11,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 void func_09A7E718_game_task(Unk089BB330 *p);
 void func_09A7E840_game_task(Unk089BB330 *p, Unk09A652A0 *t);
 void func_09A7E8F0_game_task(Unk089BB330 *p, Unk09A652A0 *t);
@@ -45,10 +41,10 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 void func_09A7C6C8_game_task(Unk089BB330 *p) {
     Vec a;
     Vec b;
-    Vec *tpos = (Vec *)&p->unk1214->unk200;
+    Vec *tpos = &p->unk1214->unk200;
     f32 dist;
 
-    vec_copy(&a, (Vec *)&p->unk200);
+    vec_copy(&a, &p->unk200);
     vec_copy(&b, tpos);
     a.y = 0.0f;
     b.y = 0.0f;
@@ -69,7 +65,7 @@ void func_09A7C6C8_game_task(Unk089BB330 *p) {
         } else {
             p->unk120D = 3;
             p->unk120C = 0;
-            func_09A7E9A0_game_task(p, (Vec *)&p->unk1214->unk200, 0);
+            func_09A7E9A0_game_task(p, &p->unk1214->unk200, 0);
         }
         break;
     case 1:
@@ -86,7 +82,7 @@ void func_09A7C6C8_game_task(Unk089BB330 *p) {
         } else {
             p->unk120D = 3;
             p->unk120C = 0;
-            func_09A7E9A0_game_task(p, (Vec *)&p->unk1214->unk200, 0);
+            func_09A7E9A0_game_task(p, &p->unk1214->unk200, 0);
         }
         break;
     case 2:
@@ -103,7 +99,7 @@ void func_09A7C6C8_game_task(Unk089BB330 *p) {
         } else {
             p->unk120D = 3;
             p->unk120C = 0;
-            func_09A7E9A0_game_task(p, (Vec *)&p->unk1214->unk200, 0);
+            func_09A7E9A0_game_task(p, &p->unk1214->unk200, 0);
         }
         break;
     case 3:
@@ -120,7 +116,7 @@ void func_09A7C6C8_game_task(Unk089BB330 *p) {
             p->unk120C = 0;
             func_09A7E8F0_game_task(p, p->unk1214);
         } else {
-            func_09A7E9A0_game_task(p, (Vec *)&p->unk1214->unk200, 0);
+            func_09A7E9A0_game_task(p, &p->unk1214->unk200, 0);
         }
         break;
     }

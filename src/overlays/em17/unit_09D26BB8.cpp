@@ -40,14 +40,14 @@ void func_09D26BB8_em17(Unk089BBB88 *p) {
     switch (k) {
     case 9:
         if (p->unk4AE != 1) {
-            *(s32 *)&p->unk200 = 0x467936CD;
-            *(s32 *)&p->unk204 = 0x447C8000;
-            *(s32 *)&p->unk208 = 0x45E1CE66;
+            *(s32 *)&p->unk200.x = 0x467936CD;
+            *(s32 *)&p->unk200.y = 0x447C8000;
+            *(s32 *)&p->unk200.z = 0x45E1CE66;
             p->unk1F4 = 0xDA3D;
         } else {
-            *(s32 *)&p->unk200 = 0x463AB39A;
-            *(s32 *)&p->unk204 = 0x447C8000;
-            *(s32 *)&p->unk208 = 0x4678CF33;
+            *(s32 *)&p->unk200.x = 0x463AB39A;
+            *(s32 *)&p->unk200.y = 0x447C8000;
+            *(s32 *)&p->unk200.z = 0x4678CF33;
             p->unk1F4 = 0x8A76;
         }
         p->vfunc_88(0, 1, 0);
@@ -61,18 +61,18 @@ void func_09D26BB8_em17(Unk089BBB88 *p) {
             func_09AC5228(p, 0x12, 0, 0);
             func_09D1E2D0_em17(p, 3);
             q->unk18 = 0;
-            p->unk248 = 20.0f;
+            p->unk240.z = 20.0f;
             break;
         case 1:
             if (func_08864408(&p->unk80, 0, 90.0f)) {
                 p->unk280 = 2;
                 ok = func_09D1E610_em17(p);
             }
-            if (ok != 0 && p->unk204 <= p->unk2CC) {
+            if (ok != 0 && p->unk200.y <= p->unk2CC) {
                 func_09AC5228(p, 0x13, 0, 0);
                 p->unk1D5 += 1;
                 p->unk280 = 0;
-                p->unk204 = p->unk2CC;
+                p->unk200.y = p->unk2CC;
                 func_08812F90(D_089CBBE4, 2, p);
             }
             break;
@@ -85,8 +85,8 @@ void func_09D26BB8_em17(Unk089BBB88 *p) {
             }
             break;
         }
-        if (p->unk204 < p->unk2CC) {
-            p->unk204 = p->unk2CC;
+        if (p->unk200.y < p->unk2CC) {
+            p->unk200.y = p->unk2CC;
         }
         break;
     default:

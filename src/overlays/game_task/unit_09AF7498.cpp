@@ -60,7 +60,7 @@ void func_09AF7498_game_task(Unk089BC368 *o) {
             }
             o->unk638 &= ~0x8000;
             if (o->unk1E8 == 0x17) {
-                func_09AD7868_game_task(o, (float *)&o->unk200);
+                func_09AD7868_game_task(o, (float *)&o->unk200.x);
             }
             o->vfunc_88(5, 2, 4);
         }

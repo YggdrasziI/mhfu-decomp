@@ -13,10 +13,6 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);
@@ -27,6 +23,6 @@ void func_09D2C5E8_em54(Unk09AC46B0 *p, s32 k, u8 type, f32 scale) {
     if (func_08865BAC((UnkObj_A *)p)) {
         func_08865F24((UnkObj_A *)p, &v, (s32)k);
         v.y = p->unk2CC;
-        func_09C6F5E8(&v, type, scale * p->unk220);
+        func_09C6F5E8(&v, type, scale * p->unk220.x);
     }
 }

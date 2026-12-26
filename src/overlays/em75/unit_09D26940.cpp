@@ -11,10 +11,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec row[4];
 } Mtx;
@@ -57,7 +53,7 @@ void func_09D26940_em75(Unk089BB69C *p) {
             off.y = 0.0f;
             m = func_08865F68(p, 1);
             vec_xform(m, &off, &off);
-            func_09AD7A08(p, (Vec *)&p->unk200, 0);
+            func_09AD7A08(p, &p->unk200, 0);
         }
         func_09ABAEF0(p);
         break;

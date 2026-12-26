@@ -34,8 +34,8 @@ extern "C" void func_09D250B0_em21(Unk089BB990 *p) {
         func_09ABAEF0(p);
         func_09AC5228(p, 0x7E, 0, 0);
         func_08865E40(p);
-        p->unk244 = 60.0f;
-        p->unk254 = -2.75f;
+        p->unk240.y = 60.0f;
+        p->unk250.y = -2.75f;
         q->unk20 = 0;
         q->unk28 = 0;
         p->unk523 = 1;
@@ -43,7 +43,7 @@ extern "C" void func_09D250B0_em21(Unk089BB990 *p) {
     case 1:
         q->unk24 = p->unk1F4;
         func_09AC8CF8(p, &q->unk20);
-        if (p->unk204 > p->unk2A0) {
+        if (p->unk200.y > p->unk2A0) {
             p->unk280 = 2;
             p->unk1D5++;
             func_09D28560_em21(p, 8.0f);
@@ -52,7 +52,7 @@ extern "C" void func_09D250B0_em21(Unk089BB990 *p) {
     case 2:
         q->unk24 = p->unk1F4;
         func_09AC8DE0(p, &q->unk20);
-        if (p->unk204 <= p->unk2A0) {
+        if (p->unk200.y <= p->unk2A0) {
             p->unk1D5++;
             p->unk280 = 4;
             func_09D28560_em21(p, 8.0f);
@@ -61,9 +61,9 @@ extern "C" void func_09D250B0_em21(Unk089BB990 *p) {
     case 3:
         q->unk24 = p->unk1F4;
         func_09AC8DE0(p, &q->unk20);
-        if (p->unk204 < p->unk2A0) {
+        if (p->unk200.y < p->unk2A0) {
             p->unk1D5++;
-            p->unk204 = p->unk2A0;
+            p->unk200.y = p->unk2A0;
             p->unk410 &= ~2;
             p->unk280 = 4;
             func_09AC5228(p, 0x82, 0, 0);

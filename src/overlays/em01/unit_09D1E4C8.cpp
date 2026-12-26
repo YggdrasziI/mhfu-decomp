@@ -12,10 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* VObj: placeholder class; the method at vtable offset 0x88 is called. */
 extern "C" {
 extern char D_09D355A0_em01[];
@@ -70,22 +66,22 @@ void func_09D1E4C8_em01(Unk089BBE7C *o)
         o->unk280 = 2;
         o->unk410 &= ~2;
         func_09AC5228(o, 0xC, 0, 0);
-        if (o->unk248 > 100.0f) {
-            o->unk248 = 100.0f;
+        if (o->unk240.z > 100.0f) {
+            o->unk240.z = 100.0f;
         }
         s->unk18 = 1;
         break;
     case 1:
-        if (dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) <= 1000.0f) {
-            if (o->unk248 > 50.0f) {
-                o->unk248 = 50.0f;
+        if (dist_xz(&o->unk200, &o->unk5D0) <= 1000.0f) {
+            if (o->unk240.z > 50.0f) {
+                o->unk240.z = 50.0f;
             }
             o->unk1D5++;
             o->unk414 = 300;
             o->vfunc_88(2, 1, 1);
             break;
         }
-        o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk76A = func_09AC8AF0(o, &o->unk200, &o->unk5D0);
         o->unk76A = o->unk76A - o->unk1F4;
         func_09AD8880(o, 0xE1, D_09D355A0_em01);
         s->unk40 = o->unk1F0;
@@ -99,7 +95,7 @@ void func_09D1E4C8_em01(Unk089BBE7C *o)
         }
         break;
     case 2:
-        o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk76A = func_09AC8AF0(o, &o->unk200, &o->unk5D0);
         o->unk76A = o->unk76A - o->unk1F4;
         func_09AD8880(o, 0xE1, D_09D355A0_em01);
         s->unk40 = o->unk1F0;
@@ -114,7 +110,7 @@ void func_09D1E4C8_em01(Unk089BBE7C *o)
         }
         break;
     }
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
     }
 }

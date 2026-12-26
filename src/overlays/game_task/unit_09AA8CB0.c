@@ -22,10 +22,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -133,10 +129,10 @@ s32 func_09AA8CB0_game_task(UnkObj_A *o, f32 *dst, f32 dist, f32 lo, f32 range) 
     mtx_identity(&m);
     mtx_euler(&m, fv.x, fv.y, fv.z);
     vec_xform2(&m, &in, &out);
-    in.x = o->unk200 + out.x;
-    in.y = o->unk204 + out.y;
-    top = o->unk204 + lo;
-    in.z = o->unk208 + out.z;
+    in.x = o->unk200.x + out.x;
+    in.y = o->unk200.y + out.y;
+    top = o->unk200.y + lo;
+    in.z = o->unk200.z + out.z;
     if (func_09C3F640(D_09D1A060, o, &in, &h) != 1) {
         return 1;
     }

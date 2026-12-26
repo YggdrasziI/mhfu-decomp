@@ -67,7 +67,7 @@ void func_09CCDAC0_game_sub(Obj *o) {
     f = *o->flags;
     if (f & 1) {
         Unk088CE05C *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-        vec_set(&o->pos, p->unk200, 0.0f, p->unk208, 0.0f);
+        vec_set(&o->pos, p->unk200.x, 0.0f, p->unk200.z, 0.0f);
     } else if (f & 2) {
         char *m = (char *)D_089CBBE4->unkC80;
         Vec v;

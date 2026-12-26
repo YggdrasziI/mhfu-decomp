@@ -7,11 +7,11 @@
 typedef int s32;
 
 void func_09A68698_game_task(UnkObj_A *p) {
-    *(s32 *)&p->unk240 = 0;
-    *(s32 *)&p->unk244 = 0;
-    *(s32 *)&p->unk248 = 0;
-    *(s32 *)&p->unk250 = 0;
-    *(s32 *)&p->unk254 = 0;
-    *(s32 *)&p->unk258 = 0;
+    *(s32 *)&p->unk240.x = 0;
+    *(s32 *)&p->unk240.y = 0;
+    *(s32 *)&p->unk240.z = 0;
+    *(s32 *)&p->unk250.x = 0;
+    *(s32 *)&p->unk250.y = 0;
+    *(s32 *)&p->unk250.z = 0;
     p->unk288 &= 0x104;
 }

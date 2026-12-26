@@ -63,12 +63,12 @@ void Unk089BC170::func_09AE0830_game_task(s32 a1, s32 a2, u8 a3) {
         case 4:
             this->unk414 = 0x258;
             e = &D_09BD44E0_game_task[this->unk4AE];
-            this->unk200 = e->a[0];
-            this->unk204 = e->a[1];
-            this->unk208 = e->a[2];
-            this->unk5D0 = e->b[0];
-            this->unk5D4 = e->b[1];
-            this->unk5D8 = e->b[2];
+            this->unk200.x = e->a[0];
+            this->unk200.y = e->a[1];
+            this->unk200.z = e->a[2];
+            this->unk5D0.x = e->b[0];
+            this->unk5D0.y = e->b[1];
+            this->unk5D0.z = e->b[2];
             break;
         }
         break;

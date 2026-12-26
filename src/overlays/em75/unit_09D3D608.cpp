@@ -174,7 +174,7 @@ void Unk089BB69C::func_09D3D608_em75(s32 a1, u16 a2, u8 a3) {
         break;
     case 7:
         if ((u16)a2 == 0x10) {
-            this->unk204 = D_09BCC5A8[this->unk29A];
+            this->unk200.y = D_09BCC5A8[this->unk29A];
             this->unk280 = 2;
         }
         this->unk4B0 = 1.0f;

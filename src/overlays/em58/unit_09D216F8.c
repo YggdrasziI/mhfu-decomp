@@ -26,7 +26,7 @@ void func_09D216F8_em58(UnkObj_A *p, s8 mode, s32 frames, f32 f) {
 
     rec = func_09AD1D08(p, *(s32 *)((char *)D_09BB89B0[p->unk1E8].unk158 + 4));
     if (rec == 0) {
-        y = p->unk204;
+        y = p->unk200.y;
     } else {
         y = *(f32 *)(rec + 4);
     }
@@ -41,5 +41,5 @@ void func_09D216F8_em58(UnkObj_A *p, s8 mode, s32 frames, f32 f) {
         break;
     }
     sub->unk58 = frames;
-    sub->unk54 = (y - p->unk204) / (f32)frames;
+    sub->unk54 = (y - p->unk200.y) / (f32)frames;
 }

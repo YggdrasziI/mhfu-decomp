@@ -220,7 +220,7 @@ void func_09D2DC08_em01(Unk089BBE7C *o, s32 id, u8 a2) {
         break;
     case 20:
         if (o->unk1E8 == 0x25 || o->unk1E8 == 0x2A) {
-            k = (u16)(func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0) - o->unk1F4);
+            k = (u16)(func_09AC8AF0(o, &o->unk200, &o->unk5D0) - o->unk1F4);
             if (k >= 0x2000 && k <= 0xE001) {
                 id = 0x22;
             }
@@ -234,8 +234,8 @@ void func_09D2DC08_em01(Unk089BBE7C *o, s32 id, u8 a2) {
         }
         o->unk2F4 = t;
         func_09AB9FC8((char *)o, o->unk542, &v0, 0);
-        vec_set((Vec *)&o->unk5D0, v0.x, v0.y, v0.z, 1.0f);
-        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        vec_set(&o->unk5D0, v0.x, v0.y, v0.z, 1.0f);
+        d = dist_xz(&o->unk200, &o->unk5D0);
         o->unk76C = d;
         if (d > 5000.0f) {
             o->unk76C = 5000.0f;
@@ -255,25 +255,25 @@ void func_09D2DC08_em01(Unk089BBE7C *o, s32 id, u8 a2) {
                     func_09AB9FC8((char *)o, o->unk542, &v1, 0);
                     r = o->unk668[o->unk542];
                     if (r <= 1000.0f) {
-                        if (v1.y <= o->unk204 + 50.0f) {
+                        if (v1.y <= o->unk200.y + 50.0f) {
                             id = 0x18;
-                        } else if (v1.y <= o->unk204 + 150.0f) {
+                        } else if (v1.y <= o->unk200.y + 150.0f) {
                             id = 4;
                         } else {
                             id = 0x19;
                         }
                     } else if (r <= 2000.0f) {
-                        if (v1.y <= o->unk204 - 150.0f) {
+                        if (v1.y <= o->unk200.y - 150.0f) {
                             id = 0x18;
-                        } else if (v1.y <= o->unk204 + 300.0f) {
+                        } else if (v1.y <= o->unk200.y + 300.0f) {
                             id = 4;
                         } else {
                             id = 0x19;
                         }
                     } else {
-                        if (v1.y <= o->unk204 - 200.0f) {
+                        if (v1.y <= o->unk200.y - 200.0f) {
                             id = 0x18;
-                        } else if (v1.y <= o->unk204 + 400.0f) {
+                        } else if (v1.y <= o->unk200.y + 400.0f) {
                             id = 4;
                         } else {
                             id = 0x19;
@@ -290,11 +290,11 @@ void func_09D2DC08_em01(Unk089BBE7C *o, s32 id, u8 a2) {
         if (o->unk6DB != 0) {
             if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (o->unk50A == 1 && o->unk50C == 0) {
-                    d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) - 225.0f;
+                    d = dist_xz(&o->unk200, &o->unk5D0) - 225.0f;
                     if (d < 10.0f) {
                         d = 10.0f;
                     }
-                    k = (s16)angle_to(35.0f + o->unk5D4 - o->unk204, d);
+                    k = (s16)angle_to(35.0f + o->unk5D0.y - o->unk200.y, d);
                     if (k > 0x2000) {
                         k = 0x2000;
                     }
@@ -310,7 +310,7 @@ void func_09D2DC08_em01(Unk089BBE7C *o, s32 id, u8 a2) {
     case 8: case 21:
         if (o->unk6DB != 0) {
             func_09D2E5D8_em01(o);
-            o->unk414 = 1.5f * dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) / 50.0f;
+            o->unk414 = 1.5f * dist_xz(&o->unk200, &o->unk5D0) / 50.0f;
         }
         break;
     case 10: case 17: case 22: case 29: case 36:
@@ -340,7 +340,7 @@ void func_09D2DC08_em01(Unk089BBE7C *o, s32 id, u8 a2) {
             o->unk637 = 0;
         } else {
             o->unk637 = 1;
-            d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            d = dist_xz(&o->unk200, &o->unk5D0);
             o->unk76C = d - 500.0f;
             o->unk414 = (s32)(d / 30.0f) + 30;
         }
@@ -355,7 +355,7 @@ void func_09D2DC08_em01(Unk089BBE7C *o, s32 id, u8 a2) {
             break;
         }
         o->unk637 = 1;
-        d = 700.0f + dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        d = 700.0f + dist_xz(&o->unk200, &o->unk5D0);
         o->unk76C = d;
         o->unk414 = (s32)(d / 30.0f) + 30;
         break;

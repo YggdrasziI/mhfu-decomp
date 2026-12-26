@@ -7,10 +7,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 #include "unk_objects.h"
 #include "unk_kinds.h"
 #include "unk_records.h"
@@ -78,12 +74,12 @@ void func_09D24958_em21(Unk089BB990 *o)
         func_09D1E460_em21(o, 4, 0);
         func_08865E40(o);
         func_09AC5228(o, 0x7E, 0, 0);
-        o->unk1F4 = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk1F4 = func_09AC8AF0(o, &o->unk200, &o->unk5D0);
         o->unk638 &= ~0x40;
         o->unk414 = 30;
-        o->unk254 = -10.0f;
-        o->unk244 = (o->unk5D4 - o->unk204) / (f32)o->unk414 - o->unk254 * (f32)o->unk414 / 2.0f;
-        o->unk248 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) / (f32)o->unk414;
+        o->unk250.y = -10.0f;
+        o->unk240.y = (o->unk5D0.y - o->unk200.y) / (f32)o->unk414 - o->unk250.y * (f32)o->unk414 / 2.0f;
+        o->unk240.z = dist_xz(&o->unk200, &o->unk5D0) / (f32)o->unk414;
         func_09AC92B0(o, 1, D_09BB89B0[o->unk1E8].unk148);
         w->unk20 = 0;
         w->unk28 = 0;
@@ -93,7 +89,7 @@ void func_09D24958_em21(Unk089BB990 *o)
     case 1:
         w->unk24 = o->unk1F4;
         func_09AC8DE0(o, &w->unk20);
-        if (o->unk204 >= o->unk2A0) {
+        if (o->unk200.y >= o->unk2A0) {
             o->unk1D5++;
             o->unk280 = 2;
             func_09D28560_em21(o, 8.0f);
@@ -102,16 +98,16 @@ void func_09D24958_em21(Unk089BB990 *o)
     case 2:
         w->unk24 = o->unk1F4;
         func_09AC8DE0(o, &w->unk20);
-        if (o->unk244 < 0.0f && o->unk204 < o->unk2CC) {
+        if (o->unk240.y < 0.0f && o->unk200.y < o->unk2CC) {
             o->unk1D5++;
             o->unk280 = 0;
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             func_09AC5228(o, 0x79, 0, 0);
         }
         break;
     case 3:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09AD7A08(o, (Vec *)&o->unk200, 0);
+            func_09AD7A08(o, &o->unk200, 0);
             o->unk2E4 -= 100;
             if (o->unk6DB != 0 && o->unk2E4 <= 0) {
                 o->unk2E4 = 0;

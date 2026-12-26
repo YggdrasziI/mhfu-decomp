@@ -39,10 +39,10 @@ void func_09D22620_em15(Unk089BBC84 *p) {
             p->unk280 = 2;
             ok = func_09D1EB18_em15(p);
         }
-        if (ok != 0 && p->unk204 <= p->unk2CC) {
+        if (ok != 0 && p->unk200.y <= p->unk2CC) {
             p->unk1D5 += 1;
             p->unk280 = 0;
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             func_09D279B8_em15(p);
             func_08812F90(D_089CBBE4, 2, p);
         }
@@ -54,7 +54,7 @@ void func_09D22620_em15(Unk089BBC84 *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

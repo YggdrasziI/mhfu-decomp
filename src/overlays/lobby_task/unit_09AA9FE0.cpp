@@ -104,7 +104,7 @@ void Unk089BAF3C::func_09AA9FE0_lobby_task() {
         if (func_08864348(50.0f, &this->unk80, 0) && func_08865BAC(this) == 1) {
             vec_set(&pos, 0.0f, 0.0f, 120.0f, 0.0f);
             vec_xform((Mtx *)this->unk10, &pos, &tmp);
-            vec_add(&tmp, (Vec *)&this->unk200, &pos);
+            vec_add(&tmp, &this->unk200, &pos);
             func_09C59258(&pos, 7, this->unk1F4);
         }
         break;

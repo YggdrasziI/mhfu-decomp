@@ -48,15 +48,15 @@ void func_09AF6878_game_task(Unk09AC46B0 *o) {
     case 0:
         b->unk1D5 = b->unk1D5 + 1;
         b->unk280 = 2;
-        ((Vec *)&b->unk240)->x = 0.0f;
-        ((Vec *)&b->unk240)->y = 16.0f;
-        ((Vec *)&b->unk240)->y = 30.0f;
-        ((Vec *)&b->unk240)->z = 5.0f;
-        rot_yp((Vec *)&b->unk240, 6.2831855f * (360.0f * (f32)b->unk1F4 / 65536.0f / 360.0f));
-        ((Vec *)&b->unk250)->x = 0.0f;
-        ((Vec *)&b->unk250)->y = -1.0f;
-        ((Vec *)&b->unk250)->y = -3.0f;
-        ((Vec *)&b->unk250)->z = 0.0f;
+        (&b->unk240)->x = 0.0f;
+        (&b->unk240)->y = 16.0f;
+        (&b->unk240)->y = 30.0f;
+        (&b->unk240)->z = 5.0f;
+        rot_yp(&b->unk240, 6.2831855f * (360.0f * (f32)b->unk1F4 / 65536.0f / 360.0f));
+        (&b->unk250)->x = 0.0f;
+        (&b->unk250)->y = -1.0f;
+        (&b->unk250)->y = -3.0f;
+        (&b->unk250)->z = 0.0f;
         func_09AC5228_game_task(o, 0x16, 0, 0);
         func_09B63140_game_task(D_09C18FD0_game_task, o, 1);
         b->unk1D6 = 0;
@@ -64,12 +64,12 @@ void func_09AF6878_game_task(Unk09AC46B0 *o) {
     case 1:
         func_08865E94(o);
         if ((bool)(b->unk80.unk10[0].unk2C & 1) == 0) {
-            if (b->unk204 - 50.0f <= b->unk2CC) {
+            if (b->unk200.y - 50.0f <= b->unk2CC) {
                 if (b->unk33D == 0) {
                     b->unk1D5 = b->unk1D5 + 1;
                     func_09AC5228_game_task(o, 0x18, 0, 0);
-                    ((Vec *)&b->unk240)->y = ((Vec *)&b->unk240)->y * 0.5f;
-                    ((Vec *)&b->unk250)->y = -0.5f;
+                    (&b->unk240)->y = (&b->unk240)->y * 0.5f;
+                    (&b->unk250)->y = -0.5f;
                     b->unk1D7 = 0;
                 } else {
                     b->unk1D5 = b->unk1D5 + 1;
@@ -81,15 +81,15 @@ void func_09AF6878_game_task(Unk09AC46B0 *o) {
         break;
     case 2:
         if (b->unk280 != 0) {
-            if (b->unk204 <= b->unk2CC && b->unk280 != 0) {
-                b->unk204 = b->unk2CC;
+            if (b->unk200.y <= b->unk2CC && b->unk280 != 0) {
+                b->unk200.y = b->unk2CC;
                 b->unk280 = 0;
             } else {
                 func_08865E94(o);
             }
         }
         if ((bool)(b->unk80.unk10[0].unk2C & 1) == 0) {
-            b->unk204 = b->unk2CC;
+            b->unk200.y = b->unk2CC;
             b->unk280 = 0;
             if (b->unk1D7 != 0) {
                 b->unk1D7 = 0;

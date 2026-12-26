@@ -17,9 +17,9 @@ void func_09ABD318_lobby_task(Unk09AC46B0 *self);
 
 void func_09ABD318_lobby_task(Unk09AC46B0 *self) {
     if (self->unk4D0 != 0) {
-        self->unk200 += *(f32 *)&self->unk4C0;
-        self->unk204 += *(f32 *)&self->unk4C4;
-        self->unk208 += self->unk4C8;
+        self->unk200.x += *(f32 *)&self->unk4C0;
+        self->unk200.y += *(f32 *)&self->unk4C4;
+        self->unk200.z += self->unk4C8;
         (self->unk4D0)--;
     }
 }

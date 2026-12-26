@@ -18,6 +18,6 @@ extern void func_09C60CA0(char *, s32, s32, s32, s32, float);
 void func_09ACD3F0_game_task(UnkObj_A *p, s32 a1) {
     if ((D_089CC438->unk1C & 0x1F) == 0) {
         func_09C60CA0((char *)p, 5, 0, (u8)a1, 0,
-                      p->unk220 * D_09BB89B0_game_task[p->unk1E8].unk40[3]);
+                      p->unk220.x * D_09BB89B0_game_task[p->unk1E8].unk40[3]);
     }
 }

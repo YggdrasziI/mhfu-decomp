@@ -16,10 +16,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
@@ -167,23 +163,23 @@ void func_09AE2AE8_game_task(Unk09AC46B0 *o) {
             in.z = -19.0f;
             vec_xform(&in, &m, &out);
             func_08865E64(o);
-            o->unk244 = 20.0f;
-            o->unk240 = out.x;
-            o->unk248 = out.z;
+            o->unk240.y = 20.0f;
+            o->unk240.x = out.x;
+            o->unk240.z = out.z;
             in.z = 0.4f;
             vec_xform2(&m, &in, &out);
-            o->unk254 = -2.08f;
-            o->unk250 = out.x;
-            o->unk258 = out.z;
+            o->unk250.y = -2.08f;
+            o->unk250.x = out.x;
+            o->unk250.z = out.z;
             o->unk280 = 2;
         }
         break;
     case 2:
-        if (o->unk248 * o->unk258 >= 0.0f) {
-            o->unk258 = 0.0f;
+        if (o->unk240.z * o->unk250.z >= 0.0f) {
+            o->unk250.z = 0.0f;
         }
-        if (o->unk240 * o->unk250 >= 0.0f) {
-            o->unk250 = 0.0f;
+        if (o->unk240.x * o->unk250.x >= 0.0f) {
+            o->unk250.x = 0.0f;
         }
         if (func_09AD4BD0_game_task(o) != 0) {
             o->unk1D5++;

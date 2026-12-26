@@ -68,7 +68,7 @@ extern "C" void func_09D1F870_em20(Unk089BBA8C *p) {
         func_09AD9B50(p, (u16)s->unk24, 1);
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

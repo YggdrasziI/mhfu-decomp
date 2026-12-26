@@ -16,10 +16,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
@@ -61,8 +57,8 @@ void func_09D20950_em59(Unk089BF0D8 *o) {
         o->unk280 = 2;
         o->unk410 &= ~2;
         func_09AC5228(o, 0xC, 0, 0);
-        if (o->unk248 > 100.0f) {
-            o->unk248 = 100.0f;
+        if (o->unk240.z > 100.0f) {
+            o->unk240.z = 100.0f;
         }
         s->unk10 = 1;
         break;
@@ -70,20 +66,20 @@ void func_09D20950_em59(Unk089BF0D8 *o) {
         Vec a;
         Vec b;
         f32 d;
-        vec_copy((Vec *)&o->unk200, &a);
-        vec_copy((Vec *)&o->unk5D0, &b);
+        vec_copy(&o->unk200, &a);
+        vec_copy(&o->unk5D0, &b);
         a.y = 0.0f;
         b.y = 0.0f;
         d = vec_dist(&a, &b);
         if (d <= 1000.0f) {
-            if (o->unk248 > 50.0f) {
-                o->unk248 = 50.0f;
+            if (o->unk240.z > 50.0f) {
+                o->unk240.z = 50.0f;
             }
             o->unk1D5++;
             o->unk414 = 300;
             o->vfunc_88(2, 1, 1);
         } else {
-            o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            o->unk76A = func_09AC8AF0(o, &o->unk200, &o->unk5D0);
             o->unk76A = o->unk76A - o->unk1F4;
             func_09AD8880(o, 0xE1, D_09D296F0_em59);
             s->unk30 = o->unk1F0;
@@ -99,7 +95,7 @@ void func_09D20950_em59(Unk089BF0D8 *o) {
         break;
     }
     case 2:
-        o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk76A = func_09AC8AF0(o, &o->unk200, &o->unk5D0);
         o->unk76A = o->unk76A - o->unk1F4;
         func_09AD8880(o, 0xE1, D_09D296F0_em59);
         s->unk30 = o->unk1F0;
@@ -114,8 +110,8 @@ void func_09D20950_em59(Unk089BF0D8 *o) {
         }
         break;
     }
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
     }
 }
 

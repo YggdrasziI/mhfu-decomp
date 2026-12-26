@@ -25,10 +25,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 void func_08865E40(Unk09AC46B0 *o);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
@@ -84,13 +80,13 @@ void func_09AEC930_game_task(Unk089BC26C *o)
         func_08865E40(o);
         func_09AC5228_game_task(o, 0x77, 0, 0);
         o->unk414 = 150;
-        *(s32 *)&o->unk5D0 = 0x45BB8000; /* 6000.0f */
-        o->unk5D4 = -1000.0f;
-        *(s32 *)&o->unk5D8 = 0x461C4000; /* 10000.0f */
-        o->unk1F4 = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
-        o->unk254 = -2.0f;
-        o->unk244 = (o->unk5D4 - o->unk204) / (f32)o->unk414 - o->unk254 * (f32)o->unk414 / 2.0f;
-        o->unk248 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) / (f32)o->unk414;
+        *(s32 *)&o->unk5D0.x = 0x45BB8000; /* 6000.0f */
+        o->unk5D0.y = -1000.0f;
+        *(s32 *)&o->unk5D0.z = 0x461C4000; /* 10000.0f */
+        o->unk1F4 = func_09AC8AF0_game_task(o, &o->unk200, &o->unk5D0);
+        o->unk250.y = -2.0f;
+        o->unk240.y = (o->unk5D0.y - o->unk200.y) / (f32)o->unk414 - o->unk250.y * (f32)o->unk414 / 2.0f;
+        o->unk240.z = dist_xz(&o->unk200, &o->unk5D0) / (f32)o->unk414;
         s->unk20 = 0;
         s->unk28 = 0;
         break;
@@ -99,13 +95,13 @@ void func_09AEC930_game_task(Unk089BC26C *o)
         func_09AC8DE0_game_task(o, &s->unk20);
         if (--o->unk414 <= 0) {
             o->unk1D5++;
-            o->unk204 = -1000.0f;
+            o->unk200.y = -1000.0f;
             o->vfunc_88(2, 0, 4);
         }
         break;
     case 2:
         if (o->unk6DB) {
-            o->unk204 = -1000.0f;
+            o->unk200.y = -1000.0f;
             o->vfunc_88(2, 0, 4);
         }
         break;

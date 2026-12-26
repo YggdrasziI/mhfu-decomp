@@ -30,7 +30,7 @@ void func_09B11B48_game_task(Unk09AC46B0 *o) {
         func_09AC5228_game_task(o, 3, 0, 0);
         o->unk280 = 2;
         func_08865E40(o);
-        o->unk244 = -10.0f;
+        o->unk240.y = -10.0f;
         o->unk414 = 300;
     case 1:
         a = (s32)(8.5f + (f32)o->unk230);
@@ -41,10 +41,10 @@ void func_09B11B48_game_task(Unk09AC46B0 *o) {
         }
         func_08865E94(o);
         f = o->unk2CC;
-        if (o->unk204 < 30.0f + f) {
-            o->unk204 = 30.0f + f;
-        } else if (o->unk204 > 1000.0f + f) {
-            o->unk204 -= 20.0f;
+        if (o->unk200.y < 30.0f + f) {
+            o->unk200.y = 30.0f + f;
+        } else if (o->unk200.y > 1000.0f + f) {
+            o->unk200.y -= 20.0f;
         }
         n = o->unk414 - 1;
         o->unk414 = n;

@@ -267,7 +267,7 @@ void Unk089BC560::func_09AFEA90_game_task() {
                 func_09AFE970_game_task(this, 2);
             }
             if (s->unk50 == 0) {
-                vec_set((Vec *)&s->unk30, this->unk200, this->unk204, this->unk208, 0.0f);
+                vec_set((Vec *)&s->unk30, this->unk200.x, this->unk200.y, this->unk200.z, 0.0f);
                 s->unk30.unk10 = 2000.0f;
                 s->unk30.unk18 = this->unk29A;
                 s->unk30.unk16 = 2;

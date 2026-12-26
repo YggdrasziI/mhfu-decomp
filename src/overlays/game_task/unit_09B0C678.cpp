@@ -31,7 +31,7 @@ s32 func_09B0C678_game_task(Unk089BC65C *self, Unk089BC65C_790 *arg1) {
     }
     t = arg1->unk6C;
     if (t == 0.0f || t == 1.0f) {
-        self->unk244 = tbl[1];
+        self->unk240.y = tbl[1];
     } else {
         i = 1;
         do {
@@ -42,12 +42,12 @@ s32 func_09B0C678_game_task(Unk089BC65C *self, Unk089BC65C_790 *arg1) {
             } else {
                 if (cur == 0.0f) {
                     ret = 2;
-                    if (self->unk244 > -50.0f) {
-                        self->unk244 -= 1.0f;
+                    if (self->unk240.y > -50.0f) {
+                        self->unk240.y -= 1.0f;
                     }
                     break;
                 }
-                self->unk244 = (p[1] - p[-1]) / ((cur - p[-2]) / self->unk80.unk10[0].unk4);
+                self->unk240.y = (p[1] - p[-1]) / ((cur - p[-2]) / self->unk80.unk10[0].unk4);
                 i = 0;
             }
         } while (i != 0);

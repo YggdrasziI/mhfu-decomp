@@ -23,6 +23,6 @@ void func_09D217C8_em58(Unk089BEF04 *self) {
 
     if (work->unk58 > 0) {
         work->unk58--;
-        self->unk204 += work->unk54;
+        self->unk200.y += work->unk54;
     }
 }

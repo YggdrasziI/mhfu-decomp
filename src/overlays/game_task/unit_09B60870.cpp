@@ -16,10 +16,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern u8 func_08865BAC(UnkObj_A *);
@@ -67,7 +63,7 @@ void Unk089BD034::func_09B60870_game_task() {
             if ((KEY(54.0f) || KEY(168.0f)) && func_08865BAC(this) != 0) {
                 func_08865F24(this, &v, 10);
                 v.y = this->unk2CC;
-                func_09C6F5E8(&v, 7, 0.8f * this->unk220);
+                func_09C6F5E8(&v, 7, 0.8f * this->unk220.x);
             }
         }
         break;
@@ -76,29 +72,29 @@ void Unk089BD034::func_09B60870_game_task() {
             if (KEY(34.0f) && func_08865BAC(this) != 0) {
                 func_08865F24(this, &v, 6);
                 v.y = this->unk2CC;
-                func_09C6F5E8(&v, 4, 2.4f * this->unk220);
+                func_09C6F5E8(&v, 4, 2.4f * this->unk220.x);
             }
         }
         break;
     case 0x3FE:
         if (this->unk1E8 == 0x44) {
             if (KEY(24.0f) || KEY(94.0f) || KEY(154.0f)) {
-                func_09C8A430(0.5f * this->unk220, this, 2, 0x2E);
+                func_09C8A430(0.5f * this->unk220.x, this, 2, 0x2E);
             }
             if (KEY(62.0f) || KEY(118.0f) || KEY(178.0f)) {
-                func_09C8A430(0.5f * this->unk220, this, 3, 0x2D);
+                func_09C8A430(0.5f * this->unk220.x, this, 3, 0x2D);
             }
             if (KEY(234.0f) && func_08865BAC(this) != 0) {
                 func_08865F24(this, &v, 3);
                 v.y = this->unk2CC;
-                func_09C6F5E8(&v, 7, this->unk220);
+                func_09C6F5E8(&v, 7, this->unk220.x);
             }
         }
         break;
     case 0x3FF:
         if (this->unk1E8 == 0x44) {
             if (KEY(24.0f)) {
-                func_09C8A430(0.25f * this->unk220, this, 0xB, 0);
+                func_09C8A430(0.25f * this->unk220.x, this, 0xB, 0);
             }
         }
         break;

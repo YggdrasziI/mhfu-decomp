@@ -49,12 +49,12 @@ void func_09D1F308_em58(Unk089BEF04 *p) {
             p->unk1D5 += 1;
             func_09AC5228(p, 8, 0, 0);
             func_09D1A200_em58(p, 0xA);
-            p->unk200 = 9674.0f;
-            p->unk208 = 10182.0f;
+            p->unk200.x = 9674.0f;
+            p->unk200.z = 10182.0f;
             p->unk1F4 = 0xC000;
-            p->unk250 = 0.0f;
-            p->unk254 = -10.0f;
-            p->unk258 = 0.0f;
+            p->unk250.x = 0.0f;
+            p->unk250.y = -10.0f;
+            p->unk250.z = 0.0f;
         }
         break;
     case 2:
@@ -65,9 +65,9 @@ void func_09D1F308_em58(Unk089BEF04 *p) {
         break;
     case 3:
         func_09D1A530_em58(p);
-        if (p->unk204 <= p->unk2CC) {
+        if (p->unk200.y <= p->unk2CC) {
             p->unk1D5 += 1;
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             p->unk280 = 3;
             func_09AC5228(p, 9, 0xA, 0xA);
             func_08865E40(p);

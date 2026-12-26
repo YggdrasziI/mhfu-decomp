@@ -97,9 +97,9 @@ void func_09B32C08_game_task(Unk09AC46B0 *o) {
     pts = h->pts;
     if (pts == 0) {
         Vec *p = &D_09CE10A0[D_09A4F060->unk288];
-        o->unk200 = p->x;
-        o->unk204 = p->y;
-        o->unk208 = p->z;
+        o->unk200.x = p->x;
+        o->unk200.y = p->y;
+        o->unk200.z = p->z;
         o->unk1F4 = 0;
     } else {
         switch (get_id(o->unk29A)) {
@@ -333,10 +333,10 @@ void func_09B32C08_game_task(Unk09AC46B0 *o) {
             }
             break;
         }
-        vec_set((Vec *)&o->unk200, pts[a].x, pts[a].y, pts[a].z, 0.0f);
+        vec_set(&o->unk200, pts[a].x, pts[a].y, pts[a].z, 0.0f);
         vec_set(&tmp, pts[b].x, pts[b].y, pts[b].z, 0.0f);
-        o->unk1F4 = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, &tmp);
+        o->unk1F4 = func_09AC8AF0_game_task(o, &o->unk200, &tmp);
     }
-    o->unk204 += 5000.0f;
-    vec_copy((Vec *)&o->unk200, (Vec *)&o->unk210);
+    o->unk200.y += 5000.0f;
+    vec_copy(&o->unk200, (Vec *)&o->unk210);
 }

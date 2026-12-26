@@ -35,31 +35,31 @@ void func_09D20C18_em15(Unk09AC46B0 *p) {
         p->unk1F8 = 0;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         func_08865E40((UnkObj_A *)p);
-        *(s32 *)&p->unk244 = 0xC1200000;
+        *(s32 *)&p->unk240.y = 0xC1200000;
         func_09D27C00_em15(p);
-        d = p->unk204 - (1000.0f + p->unk2CC);
+        d = p->unk200.y - (1000.0f + p->unk2CC);
         if (d > 0.0f) {
             do {
-                v = p->unk244 - 0.75f;
+                v = p->unk240.y - 0.75f;
                 d += v;
-                p->unk244 = v;
+                p->unk240.y = v;
             } while (!(d <= 0.0f) && (v < -200.0f) ^ 1);
         }
         break;
     case 1:
         func_09AC8CF8((UnkObj_A *)p, (char *)p + 0x1F0);
-        if (p->unk244 < -10.0f) {
-            p->unk244 += 0.75f;
+        if (p->unk240.y < -10.0f) {
+            p->unk240.y += 0.75f;
         }
-        if (p->unk2CC + 630.0f * p->unk224 > p->unk204) {
+        if (p->unk2CC + 630.0f * p->unk220.y > p->unk200.y) {
             if (func_08864348(&p->unk80, 0, 10.0f) || func_08864348(&p->unk80, 0, 86.0f) ||
                 func_08864348(&p->unk80, 0, 160.0f)) {
                 p->unk1D5 += 1;
                 func_09AC5228((UnkObj_A *)p, 0xB, 0, 0);
-                v = (p->unk2CC - p->unk204) / 30.0f;
-                p->unk244 = v;
+                v = (p->unk2CC - p->unk200.y) / 30.0f;
+                p->unk240.y = v;
                 if (v >= 0.0f) {
-                    *(s32 *)&p->unk244 = 0xC1200000;
+                    *(s32 *)&p->unk240.y = 0xC1200000;
                 }
                 p->unk414 = 0x1E;
             }
@@ -68,12 +68,12 @@ void func_09D20C18_em15(Unk09AC46B0 *p) {
     case 2:
         func_09AC8CF8((UnkObj_A *)p, (char *)p + 0x1F0);
         if (--p->unk414 < 0) {
-            *(s32 *)&p->unk244 = 0xC1200000;
+            *(s32 *)&p->unk240.y = 0xC1200000;
         }
-        if (p->unk204 <= p->unk2CC) {
+        if (p->unk200.y <= p->unk2CC) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x13, 0, 0);
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             p->unk1F0 = 0;
             p->unk1F8 = 0;
             ((char *)p)[0x280] = 0;
@@ -87,7 +87,7 @@ void func_09D20C18_em15(Unk09AC46B0 *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

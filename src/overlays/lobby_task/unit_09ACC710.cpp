@@ -22,10 +22,10 @@ void func_09ACC710_lobby_task(Unk09AC46B0 *self) {
     switch (self->unk1D6) {
     case 0:
         self->unk4EE = 0;
-        self->unk4B0 = self->unk200;
-        *(f32 *)&self->unk4B4 = self->unk204;
-        *(f32 *)((char *)self + 0x4B8) = self->unk208;
-        *(f32 *)((char *)self + 0x4BC) = self->unk20C;
+        self->unk4B0 = self->unk200.x;
+        *(f32 *)&self->unk4B4 = self->unk200.y;
+        *(f32 *)((char *)self + 0x4B8) = self->unk200.z;
+        *(f32 *)((char *)self + 0x4BC) = self->unk200.w;
         self->unk4D2 = self->unk1F4;
         self->unk1D6 += 1;
     case 1:
@@ -92,10 +92,10 @@ void func_09ACC710_lobby_task(Unk09AC46B0 *self) {
         break;
     case 8:
         if ((self->unk80.unk10[0].unk2C & 1) == 0) {
-            self->unk200 = self->unk4B0;
-            self->unk204 = *(f32 *)&self->unk4B4;
-            self->unk208 = *(f32 *)((char *)self + 0x4B8);
-            self->unk20C = *(f32 *)((char *)self + 0x4BC);
+            self->unk200.x = self->unk4B0;
+            self->unk200.y = *(f32 *)&self->unk4B4;
+            self->unk200.z = *(f32 *)((char *)self + 0x4B8);
+            self->unk200.w = *(f32 *)((char *)self + 0x4BC);
             self->unk1F4 = self->unk4D2;
             func_09ABD108_lobby_task(self, 0x41E, 0, 0, 0);
             self->unk1D6 = 2;

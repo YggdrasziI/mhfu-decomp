@@ -61,22 +61,22 @@ void func_09B12700_game_task(Unk09AC46B0 *o)
         o->unk280 = 2;
         (o->unk1D5)++;
         func_09AC5228_game_task(o, 0xB, 0, 0);
-        o->unk240 = 0.0f;
-        o->unk244 = 0.0f;
-        o->unk248 = 2.0f;
-        o->unk250 = 0.0f;
-        o->unk254 = 0.0f;
-        o->unk258 = 0.0f;
+        o->unk240.x = 0.0f;
+        o->unk240.y = 0.0f;
+        o->unk240.z = 2.0f;
+        o->unk250.x = 0.0f;
+        o->unk250.y = 0.0f;
+        o->unk250.z = 0.0f;
         rot_yp((Vec *)((char *)o + 0x240), 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
         break;
     case 1:
         func_08865E94(o);
         lo = o->unk2CC;
-        y = o->unk204;
+        y = o->unk200.y;
         if (y <= lo) {
-            o->unk204 = lo;
+            o->unk200.y = lo;
         } else if (y > lo + 1000.0f) {
-            o->unk204 = y - 20.0f;
+            o->unk200.y = y - 20.0f;
         }
         if (func_08864348(34.0f, &o->unk80, 0)) {
             if (o->unk1E8 == 0x50) {

@@ -20,10 +20,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E94(Unk09AC46B0 *o);
@@ -59,26 +55,26 @@ void func_09B12B40_game_task(Unk09AC46B0 *obj) {
         b->unk280 = 2;
         b->unk1D5 = b->unk1D5 + 1;
         func_09AC5228_game_task(obj, 0x1E, 0, 0);
-        b->unk240 = 0.0f;
-        b->unk244 = 0.0f;
-        b->unk248 = -2.0f;
-        b->unk250 = 0.0f;
-        b->unk254 = 0.0f;
-        b->unk258 = 0.0f;
-        rot_yp((Vec *)&b->unk240, 6.2831855f * (360.0f * (f32)b->unk1F4 / 65536.0f / 360.0f));
+        b->unk240.x = 0.0f;
+        b->unk240.y = 0.0f;
+        b->unk240.z = -2.0f;
+        b->unk250.x = 0.0f;
+        b->unk250.y = 0.0f;
+        b->unk250.z = 0.0f;
+        rot_yp(&b->unk240, 6.2831855f * (360.0f * (f32)b->unk1F4 / 65536.0f / 360.0f));
         break;
     case 1:
         func_08865E94(obj);
         g = b->unk2CC;
-        y = b->unk204;
+        y = b->unk200.y;
         if (y <= g) {
-            b->unk204 = g;
+            b->unk200.y = g;
         } else if (y > 1000.0f + g) {
-            b->unk204 = y - 20.0f;
+            b->unk200.y = y - 20.0f;
         }
         if (func_08864408(96.0f, &b->unk80, 0)) {
             b->unk1D5 = b->unk1D5 + 1;
-            if ((u16)(func_09AC8AF0_game_task(obj, (Vec *)&b->unk200, (Vec *)&b->unk5D0) - b->unk1F4) < 0x8000) {
+            if ((u16)(func_09AC8AF0_game_task(obj, &b->unk200, &b->unk5D0) - b->unk1F4) < 0x8000) {
                 b->unk1D6 = 0;
                 obj->vfunc_88(3, 8, 4);
             } else {

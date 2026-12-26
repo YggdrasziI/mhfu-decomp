@@ -14,10 +14,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
@@ -75,19 +71,19 @@ extern "C" void func_09B1B948_game_task(Unk089BC950 *p) {
         p->unk410 &= ~2;
         p->unk280 = 0;
         p->unk410 &= ~1;
-        p->unk200 = 7370.0f;
-        p->unk204 = 680.0f;
-        p->unk208 = 5800.0f;
-        p->unk5D0 = 7550.0f;
-        p->unk5D4 = 680.0f;
-        p->unk5D8 = 7200.0f;
-        p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk200.x = 7370.0f;
+        p->unk200.y = 680.0f;
+        p->unk200.z = 5800.0f;
+        p->unk5D0.x = 7550.0f;
+        p->unk5D0.y = 680.0f;
+        p->unk5D0.z = 7200.0f;
+        p->unk1F4 = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0);
         func_09AC5228_game_task(p, 2, 0, 0);
         p->unk414 = 300;
         break;
     case 1:
-        d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
-        p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        d = dist_xz(&p->unk200, &p->unk5D0);
+        p->unk1F4 = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0);
         if (--p->unk414 <= 0 || d <= 100.0f) {
             p->unk1D5 += 1;
             func_09AC5228_game_task(p, 1, 0, 0);
@@ -102,9 +98,9 @@ extern "C" void func_09B1B948_game_task(Unk089BC950 *p) {
     case 3:
         if (!((bool)(p->unk80.unk10[0].unk2C & 1) != 0)) {
             p->unk1D5 += 1;
-            p->unk5D0 = 9150.0f;
-            p->unk5D4 = 0.0f;
-            p->unk5D8 = 9850.0f;
+            p->unk5D0.x = 9150.0f;
+            p->unk5D0.y = 0.0f;
+            p->unk5D0.z = 9850.0f;
             func_09AC5228_game_task(p, 3, 0, 0);
         }
         break;
@@ -113,10 +109,10 @@ extern "C" void func_09B1B948_game_task(Unk089BC950 *p) {
             p->unk1D5 += 1;
             p->unk280 = 2;
             func_08865E40(p);
-            p->unk244 = 75.0f;
-            p->unk254 = -5.0f;
-            p->unk248 = 69.0f;
-            p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            p->unk240.y = 75.0f;
+            p->unk250.y = -5.0f;
+            p->unk240.z = 69.0f;
+            p->unk1F4 = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0);
             q->unk20 = 0;
             q->unk28 = 0;
             p->unk410 &= ~1;
@@ -125,7 +121,7 @@ extern "C" void func_09B1B948_game_task(Unk089BC950 *p) {
     case 5:
         q->unk24 = p->unk1F4;
         func_09AC8DE0_game_task(p, (char *)&q->unk20);
-        if (p->unk204 <= p->unk2CC) {
+        if (p->unk200.y <= p->unk2CC) {
             p->unk1D5 += 1;
             p->unk280 = 0;
             func_09AC5228_game_task(p, 5, 0, 0);

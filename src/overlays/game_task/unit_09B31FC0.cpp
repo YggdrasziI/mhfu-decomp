@@ -20,7 +20,7 @@ u32 Unk089BCC44::func_09B31FC0_game_task() {
         switch (this->unk299) {
         case 8:
         case 9:
-            d = this->unk204 - this->unk2CC;
+            d = this->unk200.y - this->unk2CC;
             if (d < 2000.0f) {
                 s = 1.0f;
             } else if (d < 3500.0f) {

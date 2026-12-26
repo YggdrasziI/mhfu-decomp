@@ -32,9 +32,9 @@ extern "C" void func_09D32078_em75(Unk089BB69C *p) {
     p->unk4B4 = 5;
     p->unk35E = 5;
     if (func_09AD7EA8(p) == 1) {
-        p->unk200 = 9264.21f;
-        p->unk204 = 3.0f;
-        p->unk208 = 9992.87f;
+        p->unk200.x = 9264.21f;
+        p->unk200.y = 3.0f;
+        p->unk200.z = 9992.87f;
         p->unk1F4 = 0xFA5;
         p->unk280 = 0;
         func_09AC8EE0(p, 0x33, 0, 0);
@@ -48,9 +48,9 @@ extern "C" void func_09D32078_em75(Unk089BB69C *p) {
         p->unk410 &= ~2;
         p->unk280 = 0;
         p->unk410 &= ~1;
-        p->unk200 = 13150.0f;
-        p->unk204 = 0.0f;
-        p->unk208 = 10200.0f;
+        p->unk200.x = 13150.0f;
+        p->unk200.y = 0.0f;
+        p->unk200.z = 10200.0f;
         p->unk1F4 = 0x8E39;
         func_09AC8EE0(p, 0x5C, 0, 0);
         p->unk414 = 0xB4;
@@ -59,9 +59,9 @@ extern "C" void func_09D32078_em75(Unk089BB69C *p) {
         if (--p->unk414 <= 0) {
             p->unk1D5++;
             func_09AC5228(p, 0x54, 0, 0);
-            p->unk200 = 13500.0f;
-            p->unk204 = 0.0f;
-            p->unk208 = 11000.0f;
+            p->unk200.x = 13500.0f;
+            p->unk200.y = 0.0f;
+            p->unk200.z = 11000.0f;
             p->unk1F4 = 0x8E39;
             func_09D23210_em75(p);
         }
@@ -101,9 +101,9 @@ extern "C" void func_09D32078_em75(Unk089BB69C *p) {
             p->unk1D5++;
             func_09AC8EE0(p, 0x5A, 0, 0);
             p->unk414 = 0x5A;
-            p->unk200 = 8400.0f;
-            p->unk204 = 0.0f;
-            p->unk208 = 7700.0f;
+            p->unk200.x = 8400.0f;
+            p->unk200.y = 0.0f;
+            p->unk200.z = 7700.0f;
             p->unk1F4 = 0xFA5;
         }
         break;

@@ -12,7 +12,6 @@
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
-
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -65,9 +64,9 @@ void func_08842628(Unk089CBBEC *arg0) {
         if ((u8)func_08865BAC((UnkObj_A *)e) == 0) continue;
         if (e->unk1E8 == 0xC) continue;
         mtx_identity(mtx);
-        in[0] = e->unk200;
-        in[1] = 200.0f + e->unk204;
-        in[2] = e->unk208;
+        in[0] = e->unk200.x;
+        in[1] = 200.0f + e->unk200.y;
+        in[2] = e->unk200.z;
         in[3] = 1.0f;
         func_08814674(D_089CBBE4, out, in);
         if (out[3] <= 0.0f) continue;

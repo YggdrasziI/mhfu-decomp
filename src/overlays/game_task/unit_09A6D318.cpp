@@ -107,7 +107,7 @@ void func_09A6D318_game_task(Unk09A652A0 *o) {
         }
         if ((s32)(o->unk1E6 == G_B28) == 1 && (s32)((o->unk111C & 0x8000) != 0) == 1) {
             if (--o->unk11B6 <= 0) {
-                func_09C556E0(o, func_0888553C(D_08A62D8C, 0x27, 2, 0x28, 2), 0, &o->unk200, 1, 0);
+                func_09C556E0(o, func_0888553C(D_08A62D8C, 0x27, 2, 0x28, 2), 0, &o->unk200.x, 1, 0);
                 o->unk11B6 = 20;
             }
         }

@@ -12,10 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} Vec;
-
 typedef struct List {
     s16 n;
     s16 idx[1];
@@ -61,7 +57,7 @@ static inline u16 conv_id(u16 id) {
 }
 
 static inline u8 is_far(Unk09AC46B0 *o) {
-    if (o->unk208 <= 9000.0f) {
+    if (o->unk200.z <= 9000.0f) {
         return 0;
     }
     return 1;

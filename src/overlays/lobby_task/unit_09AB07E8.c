@@ -53,8 +53,8 @@ void func_09AB07E8_lobby_task(UnkObj_A *o, char *id, s32 force) {
                 return;
             }
         default:
-            r.x = o->unk200;
-            r.y = o->unk208;
+            r.x = o->unk200.x;
+            r.y = o->unk200.z;
             break;
         case 15:
             r.x = o->unk650;
@@ -72,19 +72,19 @@ void func_09AB07E8_lobby_task(UnkObj_A *o, char *id, s32 force) {
         case 25:
         case 26:
         case 27:
-            r.x = o->unk200;
-            r.y = o->unk208;
+            r.x = o->unk200.x;
+            r.y = o->unk200.z;
             r.bA = D_09B22D70_lobby_task->unk20;
             break;
         case 17:
-            r.x = o->unk200;
-            r.y = o->unk208;
+            r.x = o->unk200.x;
+            r.y = o->unk200.z;
             r.bA = **(u16 **)((char *)o + 0x554);
             break;
         }
     } else {
-        r.x = (f32)(s32)o->unk200;
-        r.y = (f32)(s32)o->unk208;
+        r.x = (f32)(s32)o->unk200.x;
+        r.y = (f32)(s32)o->unk200.z;
     }
     D_09B22D70_lobby_task->unk2A = 20;
     func_0889D8A8(D_09A0B544, id, 9, (s32 *)&r);

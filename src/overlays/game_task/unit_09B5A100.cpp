@@ -33,17 +33,17 @@ void func_09B5A100_game_task(Unk09AC46B0 *obj, s32 flag) {
         obj->unk280 = 2;
         func_09AC5228_game_task(obj, 0x13, 0, 0);
         func_09ABAEF0_game_task(obj);
-        obj->unk244 = 10.0f;
+        obj->unk240.y = 10.0f;
         break;
     case 1:
         if (func_08864348(66.0f, &obj->unk80, 0) != 0) {
-            obj->unk244 = 40.0f;
+            obj->unk240.y = 40.0f;
         }
-        obj->unk204 -= obj->unk244;
-        if (obj->unk204 <= obj->unk2CC) {
+        obj->unk200.y -= obj->unk240.y;
+        if (obj->unk200.y <= obj->unk2CC) {
             obj->unk1D5++;
             obj->unk280 = 0;
-            obj->unk204 = obj->unk2CC;
+            obj->unk200.y = obj->unk2CC;
             func_09AC5228_game_task(obj, 0x14, 0, 0);
         }
         break;

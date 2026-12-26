@@ -14,11 +14,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -204,11 +199,11 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
         } else {
             o->unk504 = 10;
             p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-            pos.x = p->unk200;
-            pos.y = p->unk204;
-            pos.z = p->unk208;
+            pos.x = p->unk200.x;
+            pos.y = p->unk200.y;
+            pos.z = p->unk200.z;
             pos.w = 0.0f;
-            *(s16 *)((char *)o + 0x320) = heading(&pos, (Vec *)&o->unk200) - o->unk1F4;
+            *(s16 *)((char *)o + 0x320) = heading(&pos, &o->unk200) - o->unk1F4;
             o->unk502 = *(s16 *)((char *)o + 0x320) / 10;
         }
         switch (o->unk324) {

@@ -620,7 +620,7 @@ void Unk089BDE90::func_09C8E398_game_sub() {
             if ((this->unk2B & 1) == 1) {
                 tmp.x = -tmp.x;
             }
-            tmp.y += ((UnkObj_A *)this->unkC)->unk204 - e->v10.y;
+            tmp.y += ((UnkObj_A *)this->unkC)->unk200.y - e->v10.y;
             vec_rot_y(&tmp, ANG(this->unk3A));
             { s32 d = e->h2C; e->h2A += d; }
             break;

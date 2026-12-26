@@ -149,7 +149,7 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
     case 0x3fa:
         func_09D28390_em21(p, 0x1);
         if (func_08864348(42.0f, &p->unk80, 0) || func_08864348(102.0f, &p->unk80, 0) || func_08864348(156.0f, &p->unk80, 0)) {
-            if (p->unk204 <= 1000.0f + p->unk2CC) {
+            if (p->unk200.y <= 1000.0f + p->unk2CC) {
                 func_09C8A430(1.0f, p, 0x1, 0x0);
             }
         }

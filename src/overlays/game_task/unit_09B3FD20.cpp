@@ -22,10 +22,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
@@ -52,9 +48,9 @@ void func_09B3FD20_game_task(Unk089BCC44 *o) {
         o->unk523 = 1;
         func_09AC8EE0_game_task(o, 0x12, 0, 0);
         func_08865E40(o);
-        o->unk244 = -30.0f;
-        o->unk248 = 0.0f;
-        *(s32 *)&o->unk254 = 0xC0966666;
+        o->unk240.y = -30.0f;
+        o->unk240.z = 0.0f;
+        *(s32 *)&o->unk250.y = 0xC0966666;
         s->unk10 = o->unk1F0;
         s->unk14 = o->unk1F4;
         s->unk18 = 0;
@@ -66,8 +62,8 @@ void func_09B3FD20_game_task(Unk089BCC44 *o) {
         break;
     case 1:
         func_09AC8DE0_game_task(o, &s->unk10);
-        if (o->unk204 <= o->unk2CC) {
-            o->unk204 = o->unk2CC;
+        if (o->unk200.y <= o->unk2CC) {
+            o->unk200.y = o->unk2CC;
             o->unk1D5++;
             o->unk280 = 0;
             func_08812F90(D_089CBBE4, 5, o);

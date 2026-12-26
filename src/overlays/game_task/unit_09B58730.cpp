@@ -43,11 +43,11 @@ void func_09B58730_game_task(Unk089BCF38 *p) {
         }
         if (q->unk4A > 0) {
             (q->unk4A)--;
-            if (p->unk204 <= 800.0f + q->unk24) {
-                p->unk204 = p->unk204 + q->unk40;
+            if (p->unk200.y <= 800.0f + q->unk24) {
+                p->unk200.y = p->unk200.y + q->unk40;
                 q->unk40 = q->unk40 + q->unk44;
             } else {
-                p->unk204 = p->unk204 - q->unk40;
+                p->unk200.y = p->unk200.y - q->unk40;
             }
         }
     }

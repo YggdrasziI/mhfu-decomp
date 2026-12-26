@@ -58,8 +58,8 @@ void func_09D218A8_em17(Unk089BBB88 *p) {
         func_09AD9B50(p, (u16)q->unk54, 1);
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }
 

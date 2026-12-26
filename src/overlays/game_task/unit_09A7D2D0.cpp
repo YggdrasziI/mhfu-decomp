@@ -16,10 +16,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern u8 func_09A85200_game_task(Unk09A652A0 *p, Vec *pos, s32 r, u8 f);
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09A75930_game_task(Unk089BB330 *p, s32 a, s32 b, s32 c);

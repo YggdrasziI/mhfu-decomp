@@ -16,11 +16,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -259,11 +254,11 @@ void func_09AC4938_lobby_task(UnkObj_A *obj) {
         D_09CFBBF0->unk4 = 1;
         obj->unk4EE = 0;
         func_09ABD108_lobby_task(obj, 0x3E9, 4, 0, 0);
-        obj->unk200 = 7730.0f;
-        obj->unk204 = 110.0f;
-        obj->unk208 = 9580.0f;
+        obj->unk200.x = 7730.0f;
+        obj->unk200.y = 110.0f;
+        obj->unk200.z = 9580.0f;
         obj->unk1F4 = 0x8000;
-        obj->unk2CC = obj->unk204;
+        obj->unk2CC = obj->unk200.y;
         (obj->unk1D5)++;
         break;
     case 1:
@@ -274,16 +269,16 @@ void func_09AC4938_lobby_task(UnkObj_A *obj) {
         break;
     case 2:
         if (flag1000(pl) == 1) {
-            vec_sub((Vec *)&pl->unk200, (Vec *)&obj->unk200, (Vec *)&obj->unk4B0);
+            vec_sub(&pl->unk200, &obj->unk200, (Vec *)&obj->unk4B0);
             obj->unk4D4 = pl->unk1F4;
             (obj->unk1D5)++;
         }
         break;
     case 3:
         if (flag1000(pl) == 0) {
-            obj->unk200 = 8250.0f;
-            obj->unk204 = 105.0f;
-            obj->unk208 = 9600.0f;
+            obj->unk200.x = 8250.0f;
+            obj->unk200.y = 105.0f;
+            obj->unk200.z = 9600.0f;
             obj->unk1F4 = 0x8E39;
             (obj->unk1D5)++;
         } else {
@@ -296,8 +291,8 @@ void func_09AC4938_lobby_task(UnkObj_A *obj) {
             ang = 9.58738019107841e-05f * (f32)(d & 0xFFFF);
             mtx_rot_y(&m, ang);
             vec_xform(&off, &m, (Vec *)&obj->unk4B0);
-            vec_add(&off, (Vec *)&pl->unk200, (Vec *)&obj->unk200);
-            obj->unk1F4 = heading((Vec *)&obj->unk200, (Vec *)&pl->unk200);
+            vec_add(&off, &pl->unk200, &obj->unk200);
+            obj->unk1F4 = heading(&obj->unk200, &pl->unk200);
         }
         break;
     case 4:

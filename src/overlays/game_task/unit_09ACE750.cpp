@@ -56,9 +56,9 @@ void func_09ACE750_game_task(Unk09AC46B0 *p, u8 b) {
         if (*(s16 *)(q + 0x6E8) == 0) {
             o->slot[i].active = 1;
             o->slot[i].b2 = b;
-            o->slot[i].pos[0] = p->unk200;
-            o->slot[i].pos[1] = p->unk204;
-            o->slot[i].pos[2] = p->unk208;
+            o->slot[i].pos[0] = p->unk200.x;
+            o->slot[i].pos[1] = p->unk200.y;
+            o->slot[i].pos[2] = p->unk200.z;
             o->slot[i].rot[0] = p->unk1F0;
             o->slot[i].rot[1] = p->unk1F4;
             o->slot[i].rot[2] = p->unk1F8;

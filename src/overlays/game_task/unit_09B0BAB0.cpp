@@ -48,9 +48,9 @@ void func_09B0BAB0_game_task(Unk089BC65C *o, Unk089BC65C_790 *a) {
         a->unk34 = (u16)(o->unk1F4 + 0x4000);
         a->unk38 = 0;
         func_08865E40(o);
-        o->unk244 = 23.35f;
-        o->unk248 = -27.0f;
-        o->unk254 = -2.0f;
+        o->unk240.y = 23.35f;
+        o->unk240.z = -27.0f;
+        o->unk250.y = -2.0f;
         o->unk414 = 40;
         break;
     case 1:

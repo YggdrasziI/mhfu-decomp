@@ -78,7 +78,7 @@ void func_09B203F0_game_task(Unk09AC46B0 *p, s32 mode, s32 flag) {
             } else {
                 flag = 0x40;
             }
-            d = (u16)(func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4);
+            d = (u16)(func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0) - p->unk1F4);
             if (mode != 0) {
                 d += 0x8000;
             }
@@ -99,8 +99,8 @@ void func_09B203F0_game_task(Unk09AC46B0 *p, s32 mode, s32 flag) {
         if ((p->unk1E8 == 0x42 || p->unk1E8 == 0x49) &&
             p->unk50A == 1 && p->unk50C == 0) {
             pr = &r;
-            a = (Vec *)&p->unk200;
-            b = (Vec *)&p->unk5D0;
+            a = &p->unk200;
+            b = &p->unk5D0;
             vec_dist(a, b, pr);
             if (r < 200.0f ||
                 --p->unk414 <= 0) {

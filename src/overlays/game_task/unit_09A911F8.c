@@ -27,10 +27,10 @@ void func_09A911F8_game_task(UnkObj_A *obj) {
     case 1:
         obj->unk276 = 10;
         if (func_08864408(&obj->unk80, 0, 28.0f)) {
-            obj->unk204 -= 4.0f;
+            obj->unk200.y -= 4.0f;
         }
-        if (obj->unk204 < obj->unk2CC) {
-            obj->unk204 = obj->unk2CC;
+        if (obj->unk200.y < obj->unk2CC) {
+            obj->unk200.y = obj->unk2CC;
         }
         if (!(obj->unk80.unk10[0].unk2C & 1)) {
             obj->unk1D5 += 1;

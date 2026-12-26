@@ -102,7 +102,7 @@ void func_09C6BCC8_game_sub(UnkObj_A *ent, u8 a, s32 b) {
             o->unk2A = b;
             *(u16 *)((char *)o + 0x200) = ent->unk29A;
             o->unk3A = ent->unk1F4;
-            vec_copy((Vec *)&ent->unk200, &o->unk10);
+            vec_copy(&ent->unk200, &o->unk10);
             v.x = 0.0f;
             v.y = 13.0f;
             v.z = 50.0f;

@@ -24,7 +24,7 @@ extern "C" void func_09D28BC0_em01(Unk089BBE7C *obj) {
     switch (p->unk1D5) {
     case 0:
         if (func_0886A58C(D_08A62C7C, p) != 0) {
-            p->unk204 = D_09BCC5A8[p->unk29A];
+            p->unk200.y = D_09BCC5A8[p->unk29A];
             p->unk280 = 2;
             obj->vfunc_88(2, 1, 0);
         } else {

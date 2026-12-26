@@ -193,8 +193,8 @@ void func_09A9B948_game_task(Unk09A652A0 *o, s32 mode) {
             in.y = 0.0f;
             in.w = 0.0f;
             vec_xform((Mtx *)o->unk10, &in, &out);
-            o->unk200 = o->unk200 + out.x;
-            o->unk208 = o->unk208 + out.z;
+            o->unk200.x = o->unk200.x + out.x;
+            o->unk200.z = o->unk200.z + out.z;
         }
         if (mode == 2 && o->unk1E8 == 6 &&
             (s32)(o->unk1E6 == D_089CC438->unk28) == 1 && o->unk324 == 0x3EC &&
@@ -204,8 +204,8 @@ void func_09A9B948_game_task(Unk09A652A0 *o, s32 mode) {
             in.y = 0.0f;
             in.w = 0.0f;
             vec_xform((Mtx *)o->unk10, &in, &out);
-            o->unk200 = o->unk200 + out.x;
-            o->unk208 = o->unk208 + out.z;
+            o->unk200.x = o->unk200.x + out.x;
+            o->unk200.z = o->unk200.z + out.z;
         }
         switch (mode) {
         default:

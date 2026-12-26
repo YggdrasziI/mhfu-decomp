@@ -15,10 +15,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
@@ -68,7 +64,7 @@ u8 func_09A6DF60_game_task(Unk09A652A0 *self) {
         }
         func_08865F24((UnkObj_A *)e, &v, 2);
         dist3(&v, (Vec *)((char *)self + 0x200), &d);
-        if (d <= 750.0f * e->unk220) {
+        if (d <= 750.0f * e->unk220.x) {
             return 1;
         }
     }

@@ -22,11 +22,11 @@ u8 *func_09AC2FE8_game_task(Unk09AC46B0 *self, u8 *p) {
 
     t = (Vec3 *)D_09BB89B0_game_task[i].unk160;
     t += *p;
-    self->unk200 = t->x;
-    self->unk204 = t->y;
-    self->unk208 = t->z;
-    self->unk210 = self->unk200;
-    self->unk214 = self->unk204;
-    self->unk218 = self->unk208;
+    self->unk200.x = t->x;
+    self->unk200.y = t->y;
+    self->unk200.z = t->z;
+    self->unk210 = self->unk200.x;
+    self->unk214 = self->unk200.y;
+    self->unk218 = self->unk200.z;
     return p + 1;
 }

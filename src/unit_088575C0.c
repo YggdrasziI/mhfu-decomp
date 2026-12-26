@@ -9,10 +9,6 @@
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct Vec {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -64,7 +60,7 @@ float func_088575C0(Unk089CC438 *arg0, Vec *arg1, Vec *arg2) {
     a = *arg1;
     b = *arg2;
     obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    vec_sub3(&b, (Vec *)&obj->unk200, &diff);
+    vec_sub3(&b, &obj->unk200, &diff);
     vec_normalize(&dir, &diff);
     vec_normalize(&na, &a);
     return vec_dot(&dir, &na);

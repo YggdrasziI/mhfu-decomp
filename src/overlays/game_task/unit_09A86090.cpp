@@ -49,7 +49,7 @@ void func_09A86090_game_task(Unk089BB330 *o)
         if (o->unk15C4 == 0) {
             o->vfunc_40();
             func_09C3E598(D_09D1A060, o, (char *)(Vec4 *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, 0);
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
         }
     }
     *(Vec4 *)&o->unk13D0 = *(Vec4 *)&o->unk1214->unk200;

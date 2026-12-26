@@ -12,8 +12,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec Vec;
-
 extern "C" {
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09ADBF50_game_task(Unk09AC46B0 *, s32, s32, s32);
@@ -36,7 +34,7 @@ void func_09ADC868_game_task(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        v = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        v = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0);
         p->unk464 = v;
         a = (u16)(v - p->unk1F4);
         c = p->unk1E8;

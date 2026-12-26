@@ -37,14 +37,14 @@ void func_09AB4CE0_lobby_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         if (*step == 1) {
-            p->unk200 = 15175.0f;
-            p->unk204 = -17.0f;
-            p->unk208 = 2214.0f;
-            p->unk20C = 0.0f;
-            p->unk210 = p->unk200;
-            p->unk214 = p->unk204;
-            p->unk218 = p->unk208;
-            p->unk21C = p->unk20C;
+            p->unk200.x = 15175.0f;
+            p->unk200.y = -17.0f;
+            p->unk200.z = 2214.0f;
+            p->unk200.w = 0.0f;
+            p->unk210 = p->unk200.x;
+            p->unk214 = p->unk200.y;
+            p->unk218 = p->unk200.z;
+            p->unk21C = p->unk200.w;
             p->unk1F4 = UH((char *)p, 0x320) = 0;
             func_08813560(D_089CBBE4, 0x5E, 0, 0);
             func_088D5C74(p, 0xFA, 0, 0);

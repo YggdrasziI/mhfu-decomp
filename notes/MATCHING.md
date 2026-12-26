@@ -7413,7 +7413,8 @@ replaces another one often starts by calling it (`this->func_088CE298();` in fun
   start there (stage017, stage046, stage080, stage097, stage106). Each drawing step (`Unk09A4F060_0_48_4`) holds a kind that selects one of the
   virtual functions 0x54 to 0x98 and a pointer to its record, one type for each (`Unk09A4F060_0_54` to `_94`). 0x3D8 is a pointer to a member
   function: `&Unk09A4F060_0::vfunc_4C` (func_088CA2E0) or `vfunc_50` (func_088CAF54), called by func_088CA908.
-- `include/unk_vec.h`: `Vec`, four floats aligned to 16 bytes, for the fields of the classes (those of the lists: `include/unk_nodes.h`, `include/unk_lists.h`). Its name
+- `include/unk_vec.h`: `Vec`, four floats aligned to 16 bytes, for the fields of the classes: those of the lists (`include/unk_nodes.h`, `include/unk_lists.h`)
+  and 0x200, 0x220, 0x240, 0x250 and 0x5D0 of `UnkObj_A`. Its name
   is not proven: it is the one that the units gave to their own copies. A unit that sees this header has no copy of its own.
   With `unk10` a `Vec`, `Unk09D19760_19030_0` is 0x60 bytes: its classes do begin their own fields at 0x60, none at 0x58.
 - The argument of `vfunc_10` of the two bases of the lists is an element of the tables: `Unk09D19760_19BC0` (func_09C56DC0 calls

@@ -112,8 +112,8 @@ void func_09BA54F0_game_task(Unk09A652A0 *o, s32 kind) {
             v.z = 18.0f * cos_vfpu(6.2831855f * (90.0f * (o->unk80.unk10[0].unk0 / 24.0f) / 360.0f));
             v.w = 0.0f;
             vec_xform((Mtx *)o->unk10, &v, &out);
-            o->unk200 += out.x;
-            o->unk208 += out.z;
+            o->unk200.x += out.x;
+            o->unk200.z += out.z;
         }
         if (kind == 0 || kind == 3) {
             if (func_08864348(60.0f, &o->unk80, 0)) {

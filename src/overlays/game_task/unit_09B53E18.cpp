@@ -17,10 +17,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -97,7 +93,7 @@ void func_09B53E18_game_task(Unk09AC46B0 *o) {
         break;
     case 1:
         if (o->unk637 != 0) {
-            d = (u16)(func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0) -
+            d = (u16)(func_09AC8AF0_game_task(o, &o->unk200, &o->unk5D0) -
                       o->unk1F4);
             if (d < 0x8001) {
                 if (d > 0x400) {
@@ -120,10 +116,10 @@ void func_09B53E18_game_task(Unk09AC46B0 *o) {
         func_09AB9E00_game_task(&m, &m, fa.x);
         func_09AB9D50_game_task(&m, &m, fa.z);
         vec_xform(&m, &in, &out);
-        o->unk200 += out.x;
-        o->unk208 += out.z;
-        vec_copy((Vec *)&o->unk200, &a);
-        vec_copy((Vec *)&o->unk5D0, &b);
+        o->unk200.x += out.x;
+        o->unk200.z += out.z;
+        vec_copy(&o->unk200, &a);
+        vec_copy(&o->unk5D0, &b);
         a.y = 0.0f;
         b.y = 0.0f;
         dist3(&b, &a, &dist);

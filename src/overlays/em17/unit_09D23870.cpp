@@ -36,7 +36,7 @@ static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
 }
 
 static inline void effect(Unk09AC46B0 *p, s32 kind) {
-    func_09C8A430(p->unk220 / D_09BB89B0[p->unk1E8].unk40[0], p, 0x1A, kind);
+    func_09C8A430(p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0], p, 0x1A, kind);
 }
 
 void func_09D23870_em17(Unk09AC46B0 *p, s32 arg1) {

@@ -24,7 +24,7 @@ extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3)
 
 void Unk089BCD40::func_09B4DF10_game_task(s32 a1, s32 a2, u8 a3) {
     this->unk790.unk3B = 0;
-    this->unk220 = this->unk224 = this->unk228 = this->unk790.unk1C;
+    this->unk220.x = this->unk220.y = this->unk220.z = this->unk790.unk1C;
     switch ((u16)a1) {
     case 0:
         break;
@@ -41,9 +41,9 @@ void Unk089BCD40::func_09B4DF10_game_task(s32 a1, s32 a2, u8 a3) {
             break;
         case 10:
             this->unk523 = 1;
-            *(s32 *)&this->unk228 = 0;
-            *(s32 *)&this->unk224 = 0;
-            *(s32 *)&this->unk220 = 0;
+            *(s32 *)&this->unk220.z = 0;
+            *(s32 *)&this->unk220.y = 0;
+            *(s32 *)&this->unk220.x = 0;
             break;
         }
         break;

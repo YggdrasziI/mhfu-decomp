@@ -79,9 +79,9 @@ extern "C" void func_09B0B910_game_task(Unk089BC65C *p, Unk089BC65C_790 *q) {
         q->unk34 = (u16)(p->unk1F4 - 0x4000);
         q->unk38 = 0;
         func_08865E40(p);
-        *(s32 *)&p->unk244 = 0x41BACCCD; /* 23.35f */
-        *(s32 *)&p->unk248 = 0xC1D80000; /* -27.0f */
-        *(s32 *)&p->unk254 = 0xC0000000; /* -2.0f */
+        *(s32 *)&p->unk240.y = 0x41BACCCD; /* 23.35f */
+        *(s32 *)&p->unk240.z = 0xC1D80000; /* -27.0f */
+        *(s32 *)&p->unk250.y = 0xC0000000; /* -2.0f */
         p->unk414 = 0x28;
         break;
     case 1:

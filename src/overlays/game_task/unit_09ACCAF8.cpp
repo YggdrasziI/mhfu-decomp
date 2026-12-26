@@ -16,10 +16,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 #include "unk_objects.h"
 #include "unk_records.h"
 
@@ -96,8 +92,8 @@ void Unk09AC46B0::func_09ACCAF8_game_task() {
         if (this->unk29A == e->unk29A && e->unk298 != 3) {
             row = D_09BC83C0_game_task[D_09BB89B0_game_task[this->unk1E8].unk14C[4]];
             func_09AB9FC8_game_task((UnkObj_A *)this, i, &t, 1);
-            this->unk658[i] = vec_dist((Vec *)&this->unk200, &t);
-            vec_set(&a, this->unk200, 0.0f, this->unk208, 1.0f);
+            this->unk658[i] = vec_dist(&this->unk200, &t);
+            vec_set(&a, this->unk200.x, 0.0f, this->unk200.z, 1.0f);
             vec_set(&b, t.x, 0.0f, t.z, 1.0f);
             this->unk668[i] = vec_dist(&a, &b);
             this->unk698[i] = func_09AC8AF0_game_task((UnkObj_A *)this, &a, &b);

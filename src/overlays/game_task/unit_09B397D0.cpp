@@ -85,7 +85,7 @@ void func_09B397D0_game_task(Unk09AC46B0 *p, u8 mode) {
                 func_08812F90(D_089CBBE4, 5, p);
                 func_09B65030_game_task(D_09C18FD0_game_task, p);
                 if (func_08865BAC(p) != 0) {
-                    func_09C7F420(&v, *(u16 *)&p->unk1F4, 10, 0, 0.4f * p->unk220);
+                    func_09C7F420(&v, *(u16 *)&p->unk1F4, 10, 0, 0.4f * p->unk220.x);
                 }
             }
         }

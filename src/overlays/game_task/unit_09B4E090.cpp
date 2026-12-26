@@ -21,9 +21,9 @@ void func_09B4E090_game_task(Unk089BCD40 *self) {
     u16 flags = self->unk322;
     f32 v = (f32)(-15 - ((flags >> 8) & 3) * 3);
 
-    if (self->unk204 > self->unk2CC + 300.0f) {
+    if (self->unk200.y > self->unk2CC + 300.0f) {
         v = -v;
-    } else if (self->unk204 > self->unk2CC + 60.0f) {
+    } else if (self->unk200.y > self->unk2CC + 60.0f) {
         if (flags & 0x8000) {
             v = -v;
         }

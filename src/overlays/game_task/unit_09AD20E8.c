@@ -21,10 +21,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Ent {
     u8 pad0[0x8];
     s32 w8;
@@ -112,7 +108,7 @@ u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
             do {
                 e = (Pt *)D_09C121B0_game_task->unk88[(u8)j];
                 if (e != 0 && e->h18 == o->unk29A) {
-                    dist3(&e->pos, (Vec *)&o->unk200, &d);
+                    dist3(&e->pos, &o->unk200, &d);
                     if (!(d > e->r)) {
                         found = 1;
                         if (best == -1.0f) {
@@ -135,10 +131,10 @@ u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
         return 0;
     }
     e = (Pt *)D_09C121B0_game_task->unk88[sel];
-    a.x = o->unk200;
-    a.y = o->unk204;
-    a.z = o->unk208;
-    a.w = o->unk20C;
+    a.x = o->unk200.x;
+    a.y = o->unk200.y;
+    a.z = o->unk200.z;
+    a.w = o->unk200.w;
     if ((s32)((D_089CC438->unk6AF14 & 2) != 0) != 0) {
         r = func_09C3E2D0(D_09D1A060, &a, e, &hit, o->unk27C | 0x4000);
     } else {

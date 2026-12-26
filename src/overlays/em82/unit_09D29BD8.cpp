@@ -179,7 +179,7 @@ void func_09D29BD8_em82(Unk09AC46B0 *p) {
         }
         break;
     case 0x3f7:
-        if ((func_08864348(8.0f, &p->unk80, 0) || func_08864348(86.0f, &p->unk80, 0) || func_08864348(160.0f, &p->unk80, 0)) && p->unk204 <= p->unk2CC + 1000.0f) {
+        if ((func_08864348(8.0f, &p->unk80, 0) || func_08864348(86.0f, &p->unk80, 0) || func_08864348(160.0f, &p->unk80, 0)) && p->unk200.y <= p->unk2CC + 1000.0f) {
             func_09C8A430(1.0f, p, 0x1, 0x0);
         }
         if (flag20(p) != 0 && (window(p, 70.0f, 84.0f) || window(p, 146.0f, 156.0f) || window(p, 220.0f, 234.0f)) && (D_089CC438->unk1C & 3) == 0) {
@@ -198,7 +198,7 @@ void func_09D29BD8_em82(Unk09AC46B0 *p) {
         }
         break;
     case 0x3fa:
-        if ((func_08864348(42.0f, &p->unk80, 0) || func_08864348(102.0f, &p->unk80, 0) || func_08864348(156.0f, &p->unk80, 0)) && p->unk204 <= p->unk2CC + 1000.0f) {
+        if ((func_08864348(42.0f, &p->unk80, 0) || func_08864348(102.0f, &p->unk80, 0) || func_08864348(156.0f, &p->unk80, 0)) && p->unk200.y <= p->unk2CC + 1000.0f) {
             func_09C8A430(1.0f, p, 0x1, 0x0);
         }
         if (flag20(p) != 0 && func_08864348(38.0f, &p->unk80, 0)) {
@@ -298,7 +298,7 @@ void func_09D29BD8_em82(Unk09AC46B0 *p) {
             func_09B66650(D_09C18FD0, p, 0x14);
             func_09B66650(D_09C18FD0, p, 0x15);
         }
-        if ((func_08864348(20.0f, &p->unk80, 0) || func_08864348(68.0f, &p->unk80, 0) || func_08864348(114.0f, &p->unk80, 0)) && p->unk204 <= p->unk2CC + 1000.0f) {
+        if ((func_08864348(20.0f, &p->unk80, 0) || func_08864348(68.0f, &p->unk80, 0) || func_08864348(114.0f, &p->unk80, 0)) && p->unk200.y <= p->unk2CC + 1000.0f) {
             func_09C8A430(1.0f, p, 0x9, 0x0);
             func_09C8A430(1.0f, p, 0xe, 0x0);
         }
@@ -412,11 +412,11 @@ void func_09D29BD8_em82(Unk09AC46B0 *p) {
         }
         break;
     case 0x442:
-        if (func_08864348(50.0f, &p->unk80, 0) && p->unk204 <= p->unk2CC + 1000.0f) {
+        if (func_08864348(50.0f, &p->unk80, 0) && p->unk200.y <= p->unk2CC + 1000.0f) {
             func_09C8A430(1.0f, p, 0x9, 0x0);
             func_09C8A430(1.0f, p, 0xe, 0x0);
         }
-        if (func_08864348(102.0f, &p->unk80, 0) && p->unk204 <= p->unk2CC + 1000.0f) {
+        if (func_08864348(102.0f, &p->unk80, 0) && p->unk200.y <= p->unk2CC + 1000.0f) {
             func_09C8A430(1.0f, p, 0x9, 0x0);
             func_09C8A430(1.0f, p, 0xe, 0x0);
         }
@@ -536,7 +536,7 @@ void func_09D29BD8_em82(Unk09AC46B0 *p) {
         break;
     case 0x456:
         if (func_08864348(33.0f, &p->unk80, 0)) {
-            func_09C8A430(p->unk220, p, 0x2, 0x23);
+            func_09C8A430(p->unk220.x, p, 0x2, 0x23);
         }
         if (frame_scaled(p, 2.0f)) {
             func_09B66650(D_09C18FD0, p, 0x28);
@@ -547,7 +547,7 @@ void func_09D29BD8_em82(Unk09AC46B0 *p) {
         break;
     case 0x457:
         if (func_08864348(13.0f, &p->unk80, 0)) {
-            func_09C8A430(p->unk220, p, 0x2, 0x1d);
+            func_09C8A430(p->unk220.x, p, 0x2, 0x1d);
         }
         if (func_08864348(26.0f, &p->unk80, 0)) {
             func_09B66650(D_09C18FD0, p, 0x25);
@@ -558,12 +558,12 @@ void func_09D29BD8_em82(Unk09AC46B0 *p) {
         break;
     case 0x458:
         if (func_08864348(30.0f, &p->unk80, 0)) {
-            func_09C8A430(p->unk220, p, 0x2, 0x0);
+            func_09C8A430(p->unk220.x, p, 0x2, 0x0);
         }
         break;
     case 0x459:
         if (func_08864348(55.0f, &p->unk80, 0)) {
-            func_09C8A430(p->unk220, p, 0x2, 0x0);
+            func_09C8A430(p->unk220.x, p, 0x2, 0x0);
         }
         break;
     case 0x3e9:

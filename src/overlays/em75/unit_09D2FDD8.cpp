@@ -38,21 +38,21 @@ void func_09D2FDD8_em75(Unk089BB69C *p, s32 kind) {
         p->unk410 &= ~2;
         func_09ABAEF0(p);
         func_09AC5228(p, 0x4D, 0, 0);
-        if (p->unk244 > -50.0f) {
-            p->unk244 = -50.0f;
+        if (p->unk240.y > -50.0f) {
+            p->unk240.y = -50.0f;
         }
-        p->unk250 = 0.0f;
-        p->unk254 = -10.0f;
-        p->unk258 = 0.0f;
+        p->unk250.x = 0.0f;
+        p->unk250.y = -10.0f;
+        p->unk250.z = 0.0f;
         q->unk40 = 0;
         q->unk48 = 0;
         break;
     case 1:
         q->unk44 = p->unk1F4;
         func_09AC8DE0(p, (char *)&q->unk40);
-        if (p->unk204 <= p->unk2CC) {
+        if (p->unk200.y <= p->unk2CC) {
             p->unk1D5 += 1;
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             p->unk280 = 0;
             func_09AC5228(p, 0x4E, 0, 0);
             func_08865E40(p);

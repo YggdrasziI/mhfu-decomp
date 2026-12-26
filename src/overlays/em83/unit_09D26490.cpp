@@ -105,9 +105,9 @@ void func_09D26490_em83(Unk089BB4A4 *o) {
     switch (st) {
     case 0:
         o->unk1D5 = st + 1;
-        o->unk200 = 18574.0f;
-        o->unk204 = -969.0f;
-        o->unk208 = 10512.5f;
+        o->unk200.x = 18574.0f;
+        o->unk200.y = -969.0f;
+        o->unk200.z = 10512.5f;
         o->unk1F4 = 0xC88A;
         o->unk280 = 2;
         o->unk410 &= ~2;
@@ -117,9 +117,9 @@ void func_09D26490_em83(Unk089BB4A4 *o) {
     case 1:
         if (--o->unk414 <= 0) {
             o->unk1D5++;
-            o->unk200 = 18574.0f;
-            o->unk204 = -969.0f;
-            o->unk208 = 10512.5f;
+            o->unk200.x = 18574.0f;
+            o->unk200.y = -969.0f;
+            o->unk200.z = 10512.5f;
             o->unk1F4 = 0xC88A;
             func_09D29000_em83(o, 0);
             sub->unk28 = 0;
@@ -146,9 +146,9 @@ void func_09D26490_em83(Unk089BB4A4 *o) {
     case 3:
         if (--o->unk414 <= 0) {
             o->unk1D5++;
-            o->unk200 = 11453.48f;
-            o->unk204 = -1055.2f;
-            o->unk208 = 10385.2f;
+            o->unk200.x = 11453.48f;
+            o->unk200.y = -1055.2f;
+            o->unk200.z = 10385.2f;
             o->unk1F4 = 0xC3BD;
             o->unk414 = 0x34;
         }
@@ -158,7 +158,7 @@ void func_09D26490_em83(Unk089BB4A4 *o) {
             Vec pos;
             Vec off;
 
-            vec_copy((Vec *)&o->unk200, &pos);
+            vec_copy(&o->unk200, &pos);
             pos.y = o->unk2A0;
             vec_set(&off, 0.0f, 0.0f, 250.0f, 0.0f);
             vec_rot_y(&off, ANG(o->unk1F4));
@@ -182,9 +182,9 @@ void func_09D26490_em83(Unk089BB4A4 *o) {
         func_09AC8CF8(o, &sub->unk20);
         if (o->unk414 <= 0) {
             o->unk1D5++;
-            o->unk200 = 10736.2f;
-            o->unk204 = 648.5f;
-            o->unk208 = 10451.1f;
+            o->unk200.x = 10736.2f;
+            o->unk200.y = 648.5f;
+            o->unk200.z = 10451.1f;
             o->unk1F4 = 0xC3BD;
             func_09AC5228(o, 0x77, 0, 0x12);
             sub->unk28 = 0;
@@ -200,8 +200,8 @@ void func_09D26490_em83(Unk089BB4A4 *o) {
         func_09D290A0_em83(o);
         func_09AC8CF8(o, &sub->unk20);
         func_09D29348_em83(o);
-        if (o->unk204 <= o->unk2CC) {
-            o->unk204 = o->unk2CC;
+        if (o->unk200.y <= o->unk2CC) {
+            o->unk200.y = o->unk2CC;
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
@@ -223,9 +223,9 @@ void func_09D26490_em83(Unk089BB4A4 *o) {
     case 8:
         if (--o->unk414 <= 0) {
             o->unk1D5++;
-            o->unk200 = 9159.1f;
-            o->unk204 = -108.3f;
-            o->unk208 = 10632.3f;
+            o->unk200.x = 9159.1f;
+            o->unk200.y = -108.3f;
+            o->unk200.z = 10632.3f;
             o->unk1F4 = 0xA99B;
             func_09AC5520(o, 0x462, 0, 0x10, 0);
             func_09AC5520(o, 0x52A, 0, 0x10, 1);
@@ -236,9 +236,9 @@ void func_09D26490_em83(Unk089BB4A4 *o) {
     case 9:
         if (--o->unk414 <= 0) {
             o->unk1D5++;
-            o->unk200 = 7722.773f;
-            o->unk204 = -91.3421f;
-            o->unk208 = 7820.3325f;
+            o->unk200.x = 7722.773f;
+            o->unk200.y = -91.3421f;
+            o->unk200.z = 7820.3325f;
             o->unk1F4 = 0x2D84;
             o->unk410 &= ~2;
             func_09AC5520(o, 0x40C, 0, 8, 0);
@@ -251,9 +251,9 @@ void func_09D26490_em83(Unk089BB4A4 *o) {
     case 10:
         if (--o->unk414 <= 0) {
             o->unk1D5++;
-            o->unk200 = 7869.66f;
-            o->unk204 = -91.3421f;
-            o->unk208 = 7853.628f;
+            o->unk200.x = 7869.66f;
+            o->unk200.y = -91.3421f;
+            o->unk200.z = 7853.628f;
             o->unk1F4 = 0x2912;
             o->unk410 &= ~2;
             func_09AC5520(o, 0x40C, 0, 0x30, 0);
@@ -265,9 +265,9 @@ void func_09D26490_em83(Unk089BB4A4 *o) {
     case 11:
         if (--o->unk414 <= 0) {
             o->unk1D5++;
-            o->unk200 = 8543.9f;
-            o->unk204 = -91.34f;
-            o->unk208 = 8298.2f;
+            o->unk200.x = 8543.9f;
+            o->unk200.y = -91.34f;
+            o->unk200.z = 8298.2f;
             o->unk1F4 = 0x2912;
             func_09AC5228(o, 0x8F, 0, 0xE);
             o->unk414 = 0x64;
@@ -276,9 +276,9 @@ void func_09D26490_em83(Unk089BB4A4 *o) {
     case 12:
         if (--o->unk414 <= 0) {
             o->unk1D5++;
-            o->unk200 = 8476.9f;
-            o->unk204 = -91.34f;
-            o->unk208 = 8338.7f;
+            o->unk200.x = 8476.9f;
+            o->unk200.y = -91.34f;
+            o->unk200.z = 8338.7f;
             o->unk1F4 = 0x2911;
             o->unk410 &= ~2;
             func_09AC5520(o, 0x417, 0, 0, 0);

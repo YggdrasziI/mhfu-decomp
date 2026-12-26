@@ -66,7 +66,7 @@ void func_09D247A0_em40(Unk09AC46B0 *p) {
                 func_09C8A430(1.0f, (UnkObj_A *)p, 0x1A, func_088900C4(D_08A631A0, 1) & 1);
             }
         } else if (func_08864348(&p->unk80, 0, 78.0f)) {
-            d = vec_dist((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            d = vec_dist(&p->unk200, &p->unk5D0);
             func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
             func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
             if ((s32)(p->unk1E8 == 0x28) == 1) {

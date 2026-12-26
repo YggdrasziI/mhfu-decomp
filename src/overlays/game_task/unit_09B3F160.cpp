@@ -24,10 +24,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Placeholder struct; field names are their offsets. */
 static inline void copy_vec(Vec *src, Vec *dst) {
     asm {
@@ -65,10 +61,10 @@ void func_09B3F160_game_task(Unk089BCC44 *o) {
         o->unk1D5++;
         o->unk5F7 = 0;
         o->unk280 = 0;
-        *(s32 *)&o->unk200 = 0x45F0A000;
-        *(s32 *)&o->unk204 = 0x42700000;
-        *(s32 *)&o->unk208 = 0x45F3C000;
-        copy_vec((Vec *)&o->unk200, (Vec *)&o->unk210);
+        *(s32 *)&o->unk200.x = 0x45F0A000;
+        *(s32 *)&o->unk200.y = 0x42700000;
+        *(s32 *)&o->unk200.z = 0x45F3C000;
+        copy_vec(&o->unk200, (Vec *)&o->unk210);
         o->unk1F0 = 0;
         o->unk1F4 = 0x2AAB;
         o->unk1F8 = 0;
@@ -87,9 +83,9 @@ void func_09B3F160_game_task(Unk089BCC44 *o) {
         o->unk1D5++;
         o->unk280 = 2;
         func_09AC5228_game_task(o, 0x11, 0, 0x30);
-        *(s32 *)&o->unk244 = 0x42D20000;
-        *(s32 *)&o->unk248 = 0x41F00000;
-        *(s32 *)&o->unk254 = 0xC0CCCCCD;
+        *(s32 *)&o->unk240.y = 0x42D20000;
+        *(s32 *)&o->unk240.z = 0x41F00000;
+        *(s32 *)&o->unk250.y = 0xC0CCCCCD;
         s->unk10 = o->unk1F0;
         s->unk14 = o->unk1F4;
         s->unk18 = 0;
@@ -100,7 +96,7 @@ void func_09B3F160_game_task(Unk089BCC44 *o) {
         o->unk575 = 2;
         o->unk276 = 2;
         func_09AC8DE0_game_task(o, &s->unk10);
-        if (o->unk1D6 == 0 && o->unk244 <= 0.0f) {
+        if (o->unk1D6 == 0 && o->unk240.y <= 0.0f) {
             func_09AC5228_game_task(o, 0x12, 0, 0);
             o->unk1D6++;
         }
@@ -109,9 +105,9 @@ void func_09B3F160_game_task(Unk089BCC44 *o) {
         }
         o->unk1D5++;
         o->unk280 = 0;
-        *(s32 *)&o->unk200 = 0x46160000;
-        *(s32 *)&o->unk204 = 0;
-        *(s32 *)&o->unk208 = 0x4604D000;
+        *(s32 *)&o->unk200.x = 0x46160000;
+        *(s32 *)&o->unk200.y = 0;
+        *(s32 *)&o->unk200.z = 0x4604D000;
         o->unk1F0 = 0;
         o->unk1F4 = 0x4000;
         o->unk1F8 = 0;

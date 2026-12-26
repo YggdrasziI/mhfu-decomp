@@ -23,7 +23,7 @@ void func_09D20DF0_em21(Unk089BB990 *p) {
         func_09D1E460_em21(p, 4, 0);
         func_09AC5228(p, 0x79, 0, 0);
         func_08865E40(p);
-        p->unk204 = p->unk2A0;
+        p->unk200.y = p->unk2A0;
         break;
     case 1:
         p->unk1D5 += 1;

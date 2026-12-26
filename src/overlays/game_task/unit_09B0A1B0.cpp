@@ -36,16 +36,16 @@ void func_09B0A1B0_game_task(Unk089BC65C *obj, Unk089BC65C_790 *arg) {
         arg->unk34 = (u16)(obj->unk1F4 - 0x4000);
         arg->unk38 = 0;
         func_08865E40(obj);
-        *(s32 *)&obj->unk244 = 0x41BACCCD; /* 23.35f */
-        *(s32 *)&obj->unk248 = 0xC1D80000; /* -27.0f */
-        *(s32 *)&obj->unk254 = 0xC0000000; /* -2.0f */
+        *(s32 *)&obj->unk240.y = 0x41BACCCD; /* 23.35f */
+        *(s32 *)&obj->unk240.z = 0xC1D80000; /* -27.0f */
+        *(s32 *)&obj->unk250.y = 0xC0000000; /* -2.0f */
         func_09ABAEF0_game_task(obj);
         break;
     case 1:
         if (func_08864408(&obj->unk80, 0, 10.0f)) {
             obj->unk280 = 2;
             func_09AC8DE0_game_task(obj, &arg->unk30);
-            if (obj->unk204 <= obj->unk2CC) {
+            if (obj->unk200.y <= obj->unk2CC) {
                 obj->unk1D5++;
                 obj->unk280 = 0;
                 func_09AC5228_game_task(obj, 0x26, 0, 0);

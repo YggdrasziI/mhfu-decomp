@@ -43,9 +43,9 @@ void func_09D29E10_em54(Unk089BECA0 *o) {
         func_09AC5228(o, 0x26, 0, 0);
         o->unk414 = 0xB4;
         func_08865E40(o);
-        o->unk200 = 11600.0f;
-        o->unk204 = -20.0f;
-        o->unk208 = 13000.0f;
+        o->unk200.x = 11600.0f;
+        o->unk200.y = -20.0f;
+        o->unk200.z = 13000.0f;
         o->unk1F4 = 0x6800;
         break;
     case 1:
@@ -66,9 +66,9 @@ void func_09D29E10_em54(Unk089BECA0 *o) {
             o->unk1D5 = st + 1;
             func_09AC5228(o, 0x3B, 0, 0);
             o->unk414 = 2;
-            o->unk200 = 10018.0f;
-            o->unk204 = 0.0f;
-            o->unk208 = 11470.0f;
+            o->unk200.x = 10018.0f;
+            o->unk200.y = 0.0f;
+            o->unk200.z = 11470.0f;
             o->unk1F4 = 0xB000;
         }
         break;

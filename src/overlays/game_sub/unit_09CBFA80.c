@@ -82,7 +82,7 @@ void func_09CBFA80_game_sub(Obj *o) {
             o->timer = 0x10;
             func_08812F64(D_089CBBE4, 0);
             info = o->info;
-            vec_add(&v, (Vec *)&pl->unk200, &info->pts[func_088900C4(D_08A631A0, 1) % info->count]);
+            vec_add(&v, &pl->unk200, &info->pts[func_088900C4(D_08A631A0, 1) % info->count]);
             func_08883B54(D_08A62D8C, 6, 0x60, 0, 0x80, o->b18, &v, 9, 0, 0, 0);
         }
         break;
@@ -95,7 +95,7 @@ void func_09CBFA80_game_sub(Obj *o) {
             if (o->timer == 0xD) {
                 Vec v;
                 Info *info = o->info;
-                vec_add(&v, (Vec *)&pl->unk200, &info->pts[func_088900C4(D_08A631A0, 1) % info->count]);
+                vec_add(&v, &pl->unk200, &info->pts[func_088900C4(D_08A631A0, 1) % info->count]);
                 func_08883B54(D_08A62D8C, 6, 0x61, 0, 0x80, o->b18, &v, 9, 0, 0, 0);
             }
             o->f44 -= 62.5f;

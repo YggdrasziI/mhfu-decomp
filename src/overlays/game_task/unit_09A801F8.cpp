@@ -13,10 +13,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern void func_09A77750_game_task(Unk089BB330 *, u8);
 extern u8 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
 extern s8 func_09A85910_game_task(Unk089BB330 *);
@@ -63,12 +59,12 @@ void func_09A801F8_game_task(Unk089BB330 *p) {
             Vec b;
             Vec *tp;
             f32 d;
-            func_09A7E9A0_game_task(p, (Vec *)&p->unk1214->unk200, 0);
+            func_09A7E9A0_game_task(p, &p->unk1214->unk200, 0);
             if (p->unk13B4 > 0) {
-                func_09A85200_game_task(p, (Vec *)&p->unk1214->unk200, (s32)(2048.0f * p->unk11D0), 0);
+                func_09A85200_game_task(p, &p->unk1214->unk200, (s32)(2048.0f * p->unk11D0), 0);
             }
-            tp = (Vec *)&p->unk1214->unk200;
-            vec_copy(&a, (Vec *)&p->unk200);
+            tp = &p->unk1214->unk200;
+            vec_copy(&a, &p->unk200);
             vec_copy(&b, tp);
             a.y = 0.0f;
             b.y = 0.0f;
@@ -95,14 +91,14 @@ void func_09A801F8_game_task(Unk089BB330 *p) {
             Vec b;
             Vec *tp;
             f32 d;
-            tp = (Vec *)&p->unk1214->unk200;
-            vec_copy(&a, (Vec *)&p->unk200);
+            tp = &p->unk1214->unk200;
+            vec_copy(&a, &p->unk200);
             vec_copy(&b, tp);
             a.y = 0.0f;
             b.y = 0.0f;
             d = vec_dist(&a, &b);
             if (p->unk13B4 > 0) {
-                func_09A85200_game_task(p, (Vec *)&p->unk1214->unk200, (s32)(2048.0f * p->unk11D0), 0);
+                func_09A85200_game_task(p, &p->unk1214->unk200, (s32)(2048.0f * p->unk11D0), 0);
                 p->unk1210 = 1;
             } else if (d > 380.0f) {
                 p->unk1210 = 1;
@@ -118,7 +114,7 @@ void func_09A801F8_game_task(Unk089BB330 *p) {
         }
         break;
     case 4:
-        func_09A85200_game_task(p, (Vec *)&p->unk1214->unk200, 0x600, 0);
+        func_09A85200_game_task(p, &p->unk1214->unk200, 0x600, 0);
         if ((u8)func_09A806C0_game_task(p) == 1) {
             func_09A77750_game_task(p, 0x11);
         }

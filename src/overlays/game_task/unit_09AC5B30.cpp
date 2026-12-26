@@ -124,16 +124,16 @@ void func_09AC5B30_game_task(Unk09AC46B0 *o) {
     if ((s32)((fl & 0x800) != 0) == 0) {
         if (o->unk29A == cur_area()) {
             o->unk638 = fl | 0x800;
-            func_09C3ED98(D_09D1A060, o, (char *)(Vec *)&o->unk200, (char *)&o->unk290, (char *)&o->unk2CC, (char *)&o->unk2A0);
+            func_09C3ED98(D_09D1A060, o, (char *)&o->unk200, (char *)&o->unk290, (char *)&o->unk2CC, (char *)&o->unk2A0);
             if (o->unk280 == 0) {
-                o->unk204 = o->unk2CC;
+                o->unk200.y = o->unk2CC;
             }
         }
     } else if (o->unk29A != cur_area()) {
         o->unk638 = fl & ~0x800;
     }
     if ((s32)((o->unk638 & 0x80) != 0) == 0) {
-        vec_copy((Vec *)&o->unk200, (Vec *)&o->unk210);
+        vec_copy(&o->unk200, (Vec *)&o->unk210);
     }
     if (o->unk29A != cur_area()) {
         o->unk576 = 2;
@@ -215,7 +215,7 @@ void func_09AC5B30_game_task(Unk09AC46B0 *o) {
             p = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, o->unk542);
             if (p != 0 && p->unk2A4 == 0 && o->unk29A == p->unk29A) {
                 func_09AB9FC8_game_task(o, o->unk542, &v, 0);
-                vec_set((Vec *)&o->unk5D0, v.x, v.y, v.z, 1.0f);
+                vec_set(&o->unk5D0, v.x, v.y, v.z, 1.0f);
             }
         }
         break;
@@ -313,8 +313,8 @@ void func_09AC5B30_game_task(Unk09AC46B0 *o) {
         func_09AD2598_game_task(o);
     }
     if (o->unk278 != 0) {
-        if (o->unk298 == 2 && o->unk244 >= 0.0f && o->unk248 > 0.0f) {
-            o->unk204 += 30.0f;
+        if (o->unk298 == 2 && o->unk240.y >= 0.0f && o->unk240.z > 0.0f) {
+            o->unk200.y += 30.0f;
         }
         o->unk2BC = 2;
     } else {
@@ -344,7 +344,7 @@ void func_09AC5B30_game_task(Unk09AC46B0 *o) {
         func_08865A9C(o, 0x20000);
     }
     func_09C416E0(o, 0);
-    func_09C3ED98(D_09D1A060, o, (char *)(Vec *)&o->unk200, (char *)&o->unk290, (char *)&o->unk2CC, (char *)&o->unk2A0);
+    func_09C3ED98(D_09D1A060, o, (char *)&o->unk200, (char *)&o->unk290, (char *)&o->unk2CC, (char *)&o->unk2A0);
     if (o->unk575 == 0) {
         if (o->unk280 == 4) {
             o->unk276 = 1;
@@ -366,11 +366,11 @@ void func_09AC5B30_game_task(Unk09AC46B0 *o) {
             }
         }
         if (o->unk6DB != 0) {
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             o->unk1F0 = 0;
             o->unk1F8 = 0;
         } else if (o->unk29A == cur_area()) {
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             o->unk1F0 = 0;
             o->unk1F8 = 0;
         }

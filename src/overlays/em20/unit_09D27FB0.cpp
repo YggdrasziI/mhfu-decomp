@@ -15,10 +15,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 
@@ -79,20 +75,20 @@ void func_09D27FB0_em20(Unk089BBA8C *self) {
         self->unk1D5 = s + 1;
         self->unk410 &= ~2;
         self->unk280 = 2;
-        self->unk200 = 10051.0f;
-        self->unk204 = 1040.0f;
-        self->unk208 = 8395.0f;
-        self->unk5D0 = 12865.0f;
-        self->unk5D4 = 1040.0f;
-        self->unk5D8 = 9646.0f;
+        self->unk200.x = 10051.0f;
+        self->unk200.y = 1040.0f;
+        self->unk200.z = 8395.0f;
+        self->unk5D0.x = 12865.0f;
+        self->unk5D0.y = 1040.0f;
+        self->unk5D0.z = 9646.0f;
         self->unk1F0 = 0;
         self->unk1F4 =
-            func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+            func_09AC8AF0(self, &self->unk200, &self->unk5D0);
         self->unk1F8 = 0;
         func_09AD8638(self);
         func_09AC5228(self, 0xE, 0, 0);
         func_08865E40(self);
-        self->unk248 = 50.0f;
+        self->unk240.z = 50.0f;
         q->unk10 = 0;
         q->unk18 = 0;
         self->unk414 = 300;
@@ -102,22 +98,22 @@ void func_09D27FB0_em20(Unk089BBA8C *self) {
         f32 d;
         q->unk14 = self->unk1F4;
         func_09AC8CF8(self, &q->unk10);
-        d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        d = dist_xz(&self->unk200, &self->unk5D0);
         if (--self->unk414 <= 0 || d <= 500.0f) {
             self->unk1D5++;
-            self->unk200 = 11375.0f;
-            self->unk204 = 1840.0f;
-            self->unk208 = 8983.0f;
-            self->unk5D0 = 12865.0f;
-            self->unk5D4 = 1840.0f;
-            self->unk5D8 = 9646.0f;
+            self->unk200.x = 11375.0f;
+            self->unk200.y = 1840.0f;
+            self->unk200.z = 8983.0f;
+            self->unk5D0.x = 12865.0f;
+            self->unk5D0.y = 1840.0f;
+            self->unk5D0.z = 9646.0f;
             self->unk1F0 = 0;
             self->unk1F4 =
-                func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+                func_09AC8AF0(self, &self->unk200, &self->unk5D0);
             self->unk1F8 = 0;
             func_09AC5228(self, 0xC, 0, 0);
             func_08865E40(self);
-            self->unk248 = 50.0f;
+            self->unk240.z = 50.0f;
             q->unk10 = 0;
             q->unk18 = 0;
             self->unk414 = 300;
@@ -128,20 +124,20 @@ void func_09D27FB0_em20(Unk089BBA8C *self) {
         f32 d;
         q->unk14 = self->unk1F4;
         func_09AC8CF8(self, &q->unk10);
-        d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        d = dist_xz(&self->unk200, &self->unk5D0);
         if (--self->unk414 <= 0 || d <= 500.0f) {
             self->unk1D5++;
             self->unk410 |= 1;
             func_09AC5228(self, 0xF, 0, 0);
             func_08865E40(self);
-            self->unk244 = -8.0f;
+            self->unk240.y = -8.0f;
         }
         break;
     }
     case 3:
         q->unk14 = self->unk1F4;
         func_09AC8CF8(self, &q->unk10);
-        if (self->unk2CC > self->unk204) {
+        if (self->unk2CC > self->unk200.y) {
             self->unk1D5++;
             self->unk280 = 0;
             func_09AC5228(self, 0x13, 0, 0);
@@ -152,15 +148,15 @@ void func_09D27FB0_em20(Unk089BBA8C *self) {
             self->unk1D5 = s + 1;
             func_09AC5228(self, 6, 0, 0);
             self->unk414 = 0;
-            self->unk200 = 12426.0f;
-            self->unk204 = 1040.0f;
-            self->unk208 = 9451.0f;
-            self->unk5D0 = 10051.0f;
-            self->unk5D4 = 1040.0f;
-            self->unk5D8 = 8395.0f;
+            self->unk200.x = 12426.0f;
+            self->unk200.y = 1040.0f;
+            self->unk200.z = 9451.0f;
+            self->unk5D0.x = 10051.0f;
+            self->unk5D0.y = 1040.0f;
+            self->unk5D0.z = 8395.0f;
             self->unk1F0 = 0;
             self->unk1F4 =
-                func_09AC8AF0(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0) - 0x4000;
+                func_09AC8AF0(self, &self->unk200, &self->unk5D0) - 0x4000;
             self->unk1F8 = 0;
         }
         break;
@@ -203,7 +199,7 @@ void func_09D27FB0_em20(Unk089BBA8C *self) {
         }
         break;
     }
-    if (self->unk204 < self->unk2CC) {
-        self->unk204 = self->unk2CC;
+    if (self->unk200.y < self->unk2CC) {
+        self->unk200.y = self->unk2CC;
     }
 }

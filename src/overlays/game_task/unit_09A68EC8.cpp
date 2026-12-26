@@ -162,7 +162,7 @@ void Unk09A652A0::func_09A68EC8_game_task() {
         if (this->unk672 > 0) {
             if (--this->unk672 == 0) {
                 this->unk111C &= ~0x10;
-                func_09C556E0(this, 0x15, 0, &this->unk200, 1, 0);
+                func_09C556E0(this, 0x15, 0, &this->unk200.x, 1, 0);
                 if ((s32)(this->unk1E6 == D_089CC438->unk28) == 1) {
                     func_08883988(D_08A62D8C, 1, 0x21, 0, 0, 0, 0, 0, 0);
                 }

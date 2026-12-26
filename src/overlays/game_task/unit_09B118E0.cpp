@@ -36,7 +36,7 @@ void func_09B118E0_game_task(Unk09AC46B0 *o, s8 flag) {
         o->unk280 = 2;
         o->unk1D5 += 1;
         if (flag == 0) {
-            o->unk5D4 += 50.0f;
+            o->unk5D0.y += 50.0f;
         }
         o->unk414 = ((o->unk322 & 3) + 1) * 30;
         if (o->unk324 != 0x3E9) {
@@ -45,17 +45,17 @@ void func_09B118E0_game_task(Unk09AC46B0 *o, s8 flag) {
         break;
     case 1:
         if (o->unk637 != 0) {
-            if (o->unk204 > o->unk5D4) {
-                o->unk204 -= 5.0f;
+            if (o->unk200.y > o->unk5D0.y) {
+                o->unk200.y -= 5.0f;
             } else {
-                o->unk204 += 5.0f;
+                o->unk200.y += 5.0f;
             }
-            if (vfabs(o->unk204 - o->unk5D4) <= 10.0f) {
+            if (vfabs(o->unk200.y - o->unk5D0.y) <= 10.0f) {
                 o->unk414 = 1;
             }
         }
-        if (o->unk204 < o->unk2CC) {
-            o->unk204 = o->unk2CC;
+        if (o->unk200.y < o->unk2CC) {
+            o->unk200.y = o->unk2CC;
         }
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;

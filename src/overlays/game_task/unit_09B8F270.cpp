@@ -78,16 +78,16 @@ void Unk089BD770::func_09B8F270_game_task() {
     *(u16 *)(o + 0x18) = e->unk29A;
     switch (*(u8 *)(o + 0xD)) {
     default:
-        vec_copy((Vec *)&e->unk200, (Vec *)(o + 0x40));
+        vec_copy(&e->unk200, (Vec *)(o + 0x40));
         break;
     case 0xB:
-        vec_copy((Vec *)&e->unk200, (Vec *)(o + 0x40));
+        vec_copy(&e->unk200, (Vec *)(o + 0x40));
         *(f32 *)(o + 0x44) = e->unk2CC;
         break;
     }
     switch (*(u8 *)(o + 0x26)) {
     case 5:
-        *(f32 *)(o + 0xD4) = e->unk220;
+        *(f32 *)(o + 0xD4) = e->unk220.x;
         break;
     default:
         *(f32 *)(o + 0xD4) = 1.0f;

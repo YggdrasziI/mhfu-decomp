@@ -11,7 +11,7 @@ typedef float f32;
 
 void func_09AC7668_game_task(UnkObj_A *p) {
     f32 s = (f32)p->unk274 / 100.0f;
-    p->unk220 = p->unk270 * s;
-    p->unk224 = p->unk270 * s;
-    p->unk228 = p->unk270 * s;
+    p->unk220.x = p->unk270 * s;
+    p->unk220.y = p->unk270 * s;
+    p->unk220.z = p->unk270 * s;
 }

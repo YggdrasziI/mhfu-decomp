@@ -14,10 +14,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
@@ -83,15 +79,15 @@ void func_09D22508_em14(Unk089BBD80 *self) {
         func_09ACF980(self, (char *)&q->unk40, 0.0f, 0.0f);
         func_09AC8CF8(self, (char *)&q->unk40);
         func_09D1F3A0_em14(self, 1);
-        d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
-        if (--self->unk414 <= 0 || d <= 10.0f * self->unk248) {
+        d = dist_xz(&self->unk200, &self->unk5D0);
+        if (--self->unk414 <= 0 || d <= 10.0f * self->unk240.z) {
             (self->unk1D5)++;
             func_08865E40(self);
             func_09D1FB30_em14(self, 0);
         }
         break;
     }
-    if (self->unk204 < self->unk2CC) {
-        self->unk204 = self->unk2CC;
+    if (self->unk200.y < self->unk2CC) {
+        self->unk200.y = self->unk2CC;
     }
 }

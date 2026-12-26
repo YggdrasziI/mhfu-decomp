@@ -26,7 +26,7 @@ extern "C" void func_08865A9C(Unk09AC46B0 *o, s32);
 
 extern "C" void func_09D23340_em15(Unk089BBC84 *o) {
     o->unk529 = 5;
-    o->unk204 = o->unk2A0;
+    o->unk200.y = o->unk2A0;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

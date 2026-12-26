@@ -36,31 +36,31 @@ void func_09D26CF8_em15(Unk09AC46B0 *o) {
         o->unk1F8 = 0;
         func_09AC5228((UnkObj_A *)o, 0xF, 0, 0);
         func_08865E40((UnkObj_A *)o);
-        o->unk244 = -10.0f;
+        o->unk240.y = -10.0f;
         func_09D27C00_em15(o);
-        d = o->unk204 - (1000.0f + o->unk2CC);
+        d = o->unk200.y - (1000.0f + o->unk2CC);
         if (d > 0.0f) {
             do {
-                v = o->unk244 - 0.75f;
+                v = o->unk240.y - 0.75f;
                 d += v;
-                o->unk244 = v;
+                o->unk240.y = v;
             } while (!(d <= 0.0f) && (v < -200.0f) ^ 1);
         }
         break;
     case 1:
         func_09AC8CF8((UnkObj_A *)o, (s32 *)&o->unk1F0);
-        if (o->unk244 < -10.0f) {
-            o->unk244 += 0.75f;
+        if (o->unk240.y < -10.0f) {
+            o->unk240.y += 0.75f;
         }
-        if (o->unk2CC + 630.0f * o->unk224 > o->unk204) {
+        if (o->unk2CC + 630.0f * o->unk220.y > o->unk200.y) {
             if (func_08864348(10.0f, &o->unk80, 0) || func_08864348(86.0f, &o->unk80, 0) ||
                 func_08864348(160.0f, &o->unk80, 0)) {
                 o->unk1D5++;
                 func_09AC5228((UnkObj_A *)o, 0xB, 0, 0);
-                v = (o->unk2CC - o->unk204) / 30.0f;
-                o->unk244 = v;
+                v = (o->unk2CC - o->unk200.y) / 30.0f;
+                o->unk240.y = v;
                 if (v >= 0.0f) {
-                    o->unk244 = -10.0f;
+                    o->unk240.y = -10.0f;
                 }
                 o->unk414 = 0x1E;
             }
@@ -71,7 +71,7 @@ void func_09D26CF8_em15(Unk09AC46B0 *o) {
         if (--o->unk414 < 0) {
             o->unk1D5++;
             func_09AC5228((UnkObj_A *)o, 0x13, 0, 0);
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             o->unk1F0 = 0;
             o->unk1F8 = 0;
             o->unk280 = 0;
@@ -84,7 +84,7 @@ void func_09D26CF8_em15(Unk09AC46B0 *o) {
         func_09D1EBE8_em15((Unk09AC46B0 *)(UnkObj_A *)o);
         break;
     }
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
     }
 }

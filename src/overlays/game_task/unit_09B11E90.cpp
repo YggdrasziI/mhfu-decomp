@@ -34,7 +34,7 @@ u8 func_09B11E90_game_task(Unk089BC854 *self, Unk089BC854_790 *arg) {
     }
     v = arg->unk44;
     if (v == 0.0f || v == 1.0f) {
-        self->unk248 = p[0].y;
+        self->unk240.z = p[0].y;
     } else {
         i = 1;
         do {
@@ -46,7 +46,7 @@ u8 func_09B11E90_game_task(Unk089BC854 *self, Unk089BC854_790 *arg) {
                     ret = 4;
                     break;
                 }
-                self->unk248 = (p[i].y - p[i - 1].y) / ((x - p[i - 1].x) / self->unk80.unk10[0].unk4);
+                self->unk240.z = (p[i].y - p[i - 1].y) / ((x - p[i - 1].x) / self->unk80.unk10[0].unk4);
                 i = 0;
             }
         } while (i != 0);

@@ -84,10 +84,10 @@ void Unk09A652A0::func_09A654F0_game_task() {
     default:
         func_088DA940(this, D_09CE10A0 + D_09A4F060->unk288 * 16);
         func_09A70160_game_task(this);
-        this->unk2D0 = this->unk200;
-        this->unk2D4 = this->unk204;
-        this->unk2D8 = this->unk208;
-        this->unk2DC = this->unk20C;
+        this->unk2D0 = this->unk200.x;
+        this->unk2D4 = this->unk200.y;
+        this->unk2D8 = this->unk200.z;
+        this->unk2DC = this->unk200.w;
         this->unk41E = 100;
         this->unk62E = 300;
         this->unk38A = 0;
@@ -225,7 +225,7 @@ void Unk09A652A0::func_09A654F0_game_task() {
                 }
                 if ((u8)func_08857C2C(D_089CC438) == 1 &&
                     func_09C3E598(D_09D1A060, this, (char *)&this->unk200, (char *)&this->unk290, &h, (char *)(u8 *)&this->unk2A0, 0) == 1 &&
-                    this->unk204 - h >= 300.0f) {
+                    this->unk200.y - h >= 300.0f) {
                     this->unk299 = 0x76;
                 }
             }
@@ -259,7 +259,7 @@ void Unk09A652A0::func_09A654F0_game_task() {
             func_088DA940(this, (char *)&D_09A44C5C->unk20);
             func_09A70160_game_task(this);
         }
-        this->unk2CC = this->unk204;
+        this->unk2CC = this->unk200.y;
         this->unk320 = this->unk1F4;
         func_088DAAA0(this);
         this->unk41E = 100;

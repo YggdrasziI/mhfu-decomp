@@ -23,10 +23,6 @@ typedef float f32;
 #include "unk_objects.h"
 #include "unk_records.h"
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Pt {
     f32 x, y, z;
 } Pt;
@@ -110,7 +106,7 @@ u8 func_09AE8A90_game_task(Unk09AC46B0 *o, Pt *out) {
     } else {
         for (i = 0; i < hdr->h2; i++) {
             vec_set(&v, pts[i].x, pts[i].y, pts[i].z, 0.0f);
-            d = vec_dist_xz((Vec *)&o->unk200, &v);
+            d = vec_dist_xz(&o->unk200, &v);
             if (sel == i) {
                 best = d;
             } else if (best > d) {

@@ -94,7 +94,7 @@ extern "C" void func_09A755A8_lobby_task(Unk09A0FDC4 *arg0) {
     Unk089CC438_6A238 *quest = &D_089CC438->unk4A0.unk69D98;
 
     if (func_088855C4(D_08A62D8C, 6, 0xC0, 0xB) != 0) {
-        func_08884748(D_08A62D8C, 6, 0, 0xC0, 0xB, (Vec *)&pl->unk200, 2, 0, 0);
+        func_08884748(D_08A62D8C, 6, 0, 0xC0, 0xB, &pl->unk200, 2, 0, 0);
     }
     switch (STATE(arg0)) {
     case 0:
@@ -196,7 +196,7 @@ extern "C" void func_09A755A8_lobby_task(Unk09A0FDC4 *arg0) {
             func_09C29E40(D_09CFBBF0);
             func_08823DB0(D_089CBBEC);
             STATE(arg0) = 0xC8;
-            func_08883B54(D_08A62D8C, 6, 0x65, 0, 0xC0, 0xB, (Vec *)&pl->unk200, 2, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 6, 0x65, 0, 0xC0, 0xB, &pl->unk200, 2, 0, 0, 0);
         }
         break;
     case 0xC8:

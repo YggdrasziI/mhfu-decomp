@@ -12,10 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void func_09A84CE0_game_task(char *, UnkObj_A *, char *, Vec *);
@@ -116,7 +112,7 @@ char *func_09A83870_game_task(Unk09A652A0 *self, u32 best0, u32 lim, s32 flag) {
             }
         } else if (*(u8 *)(e + 0x280) == 2) {
             if (d < (f32)lim &&
-                v.y - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220) < 300.0f + self->unk204 &&
+                v.y - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220) < 300.0f + self->unk200.y &&
                 d < (f32)best) {
                 res = e;
                 best = (u32)d;

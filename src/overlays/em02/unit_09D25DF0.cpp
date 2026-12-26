@@ -63,8 +63,8 @@ void func_09D25DF0_em02(Unk089BE6B0 *p) {
         break;
     case 5:
         func_09D1F000_em02(p, 1);
-        p->unk204 += 10.0f;
-        if (p->unk204 >= 500000.0f) {
+        p->unk200.y += 10.0f;
+        if (p->unk200.y >= 500000.0f) {
             p->unk1D5 += 1;
         }
         break;

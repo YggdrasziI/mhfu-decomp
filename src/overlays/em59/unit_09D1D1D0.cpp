@@ -30,7 +30,7 @@ void func_09D1D1D0_em59(Unk089BF0D8 *s, s32 a1, u8 a2) {
             if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || a2 != 0) {
                 if (s->unk50A == 1 && s->unk50C == 0 && s->unk542 != 0xFF) {
                     func_09AB9FC8(s, s->unk542, &v, 0);
-                    if (v.y <= 50.0f + s->unk204) {
+                    if (v.y <= 50.0f + s->unk200.y) {
                         a1 = 1;
                     } else {
                         a1 = 5;

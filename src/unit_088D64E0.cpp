@@ -23,10 +23,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Vec {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -59,17 +55,17 @@ static inline float vec_dist(Vec &ra, Vec &rb) {
 void func_088D64E0(Unk088CE05C *arg0, s32 arg1) {
     float n;
 
-    if (vec_dist(*(Vec *)&arg0->unk200, *(Vec *)&arg0->unk650) >= 800.0f) {
+    if (vec_dist(*&arg0->unk200, *(Vec *)&arg0->unk650) >= 800.0f) {
         arg0->unk670 = 0;
-        arg0->unk200 = arg0->unk650;
-        arg0->unk204 = arg0->unk654;
-        arg0->unk208 = arg0->unk658;
+        arg0->unk200.x = arg0->unk650;
+        arg0->unk200.y = arg0->unk654;
+        arg0->unk200.z = arg0->unk658;
     } else {
         n = arg1;
         arg0->unk670 = arg1;
-        arg0->unk660 = (arg0->unk650 - arg0->unk200) / n;
-        arg0->unk664 = (arg0->unk654 - arg0->unk204) / n;
-        arg0->unk668 = (arg0->unk658 - arg0->unk208) / n;
+        arg0->unk660 = (arg0->unk650 - arg0->unk200.x) / n;
+        arg0->unk664 = (arg0->unk654 - arg0->unk200.y) / n;
+        arg0->unk668 = (arg0->unk658 - arg0->unk200.z) / n;
     }
 }
 

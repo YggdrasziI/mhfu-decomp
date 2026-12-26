@@ -28,9 +28,9 @@ void func_09D23FF8_em59(Unk089BF0D8 *o) {
     case 0:
         if (func_0886A58C(D_08A62C7C, o) != 0) {
             o->unk1F4 = 0x4861;
-            o->unk200 = 3743.2f;
-            o->unk204 = 1010.0f;
-            o->unk208 = 11415.0f;
+            o->unk200.x = 3743.2f;
+            o->unk200.y = 1010.0f;
+            o->unk200.z = 11415.0f;
             o->vfunc_88(0, 1, 0);
         } else {
             o->unk1D4 = 2;

@@ -26,10 +26,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -200,10 +196,10 @@ void func_09A7AD08_game_task(Unk089BB330 *o) {
         in0.y = 0.0f;
         in0.z = 150.0f;
         vec_xform(&in0, &m0, &out0);
-        pos0 = *(Vec *)&o->unk1214->unk200;
+        pos0 = *&o->unk1214->unk200;
         pos0.x += out0.x;
         pos0.z += out0.z;
-        dist_xz((Vec *)&o->unk200, &pos0, &d0);
+        dist_xz(&o->unk200, &pos0, &d0);
         if (d0 >= 150.0f) {
             func_09A75930_game_task(o, 0x3E9, 4, 0);
             o->unk120C = 2;
@@ -228,10 +224,10 @@ void func_09A7AD08_game_task(Unk089BB330 *o) {
         in1.y = 0.0f;
         in1.z = 150.0f;
         vec_xform(&in1, &m1, &out1);
-        pos1 = *(Vec *)&o->unk1214->unk200;
+        pos1 = *&o->unk1214->unk200;
         pos1.x += out1.x;
         pos1.z += out1.z;
-        dist_xz((Vec *)&o->unk200, &pos1, &d1);
+        dist_xz(&o->unk200, &pos1, &d1);
         if (d1 >= 150.0f) {
             func_09A75930_game_task(o, 0x3E9, 4, 0);
             o->unk120C = 2;
@@ -261,7 +257,7 @@ void func_09A7AD08_game_task(Unk089BB330 *o) {
         in2.y = 0.0f;
         in2.z = 150.0f;
         vec_xform(&in2, &m2, &out2);
-        pos2 = *(Vec *)&o->unk1214->unk200;
+        pos2 = *&o->unk1214->unk200;
         pos2.x += out2.x;
         pos2.z += out2.z;
         func_09A85200_game_task(o, &pos2, k, 0);

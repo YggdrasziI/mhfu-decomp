@@ -98,9 +98,9 @@ void func_09B99F28_game_task(Obj *o, Ent *e)
     case 0:
         break;
     case 1:
-        v.x = p->unk220 * (f32)((RND() & 0x7F) - 0x40);
-        v.y = p->unk224 * (f32)((RND() & 0x3F) - 0x20);
-        v.z = 230.0f + p->unk228 * (f32)((RND() & 0x7F) - 0x40);
+        v.x = p->unk220.x * (f32)((RND() & 0x7F) - 0x40);
+        v.y = p->unk220.y * (f32)((RND() & 0x3F) - 0x20);
+        v.z = 230.0f + p->unk220.z * (f32)((RND() & 0x7F) - 0x40);
         if (o->kind == 0x12) {
             v.z *= 2.0f;
         }

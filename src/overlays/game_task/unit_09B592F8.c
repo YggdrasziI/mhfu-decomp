@@ -42,10 +42,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -113,7 +109,7 @@ void func_09B592F8_game_task(Unk09AC46B0 *o) {
         break;
     case 1:
         if (s->unk3F != 0) {
-            d = (u16)(func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0) - o->unk1F4);
+            d = (u16)(func_09AC8AF0_game_task((UnkObj_A *)o, &o->unk200, &o->unk5D0) - o->unk1F4);
             if (d < 0x8001) {
                 if (d < 0x280) {
                     o->unk1F4 += d;
@@ -138,10 +134,10 @@ void func_09B592F8_game_task(Unk09AC46B0 *o) {
         func_09AB9E00_game_task(&m, &m, fa.x);
         func_09AB9D50_game_task(&m, &m, fa.z);
         vec_xform(&m, &in, &out);
-        o->unk200 += out.x;
-        o->unk208 += out.z;
+        o->unk200.x += out.x;
+        o->unk200.z += out.z;
         if (o->unk50A == 1 && o->unk50C == 0) {
-            dist3((Vec *)&o->unk5D0, (Vec *)&o->unk200, &dist);
+            dist3(&o->unk5D0, &o->unk200, &dist);
             if (dist < 300.0f || --o->unk414 <= 0) {
                 o->unk1D5++;
                 func_09B585A0_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
@@ -175,7 +171,7 @@ void func_09B59588_game_task(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk280 = 2;
-        if (o->unk204 <= o->unk2CC + 400.0f) {
+        if (o->unk200.y <= o->unk2CC + 400.0f) {
             o->unk1D5 = o->unk1D5 + 1;
             if (o->unk324 != 0x3E9) {
                 func_09AC5228_game_task((UnkObj_A *)o, 1, 0, 0);
@@ -186,9 +182,9 @@ void func_09B59588_game_task(Unk09AC46B0 *o) {
         }
         break;
     case 1:
-        v = o->unk204;
+        v = o->unk200.y;
         if (v - o->unk2CC <= 400.0f) {
-            o->unk204 += 24.0f;
+            o->unk200.y += 24.0f;
         } else {
             o->unk1D5 = o->unk1D5 + 1;
             func_09AC5228_game_task((UnkObj_A *)o, 0x1A, 0, 0);
@@ -210,15 +206,15 @@ void func_09B596A0_game_task(Unk09AC46B0 *o) {
         o->unk414 = (o->unk322 & 3) * 15 + 30;
         func_09AC5228_game_task((UnkObj_A *)o, 1, 0, 0);
         func_08865E40((UnkObj_A *)o);
-        *(s32 *)&o->unk240 = 0;
-        *(s32 *)&o->unk244 = 0;
-        *(s32 *)&o->unk248 = 0x41A00000;
+        *(s32 *)&o->unk240.x = 0;
+        *(s32 *)&o->unk240.y = 0;
+        *(s32 *)&o->unk240.z = 0x41A00000;
         break;
     case 1:
         func_09AD9B50_game_task((UnkObj_A *)o, 0x5B0, 0);
         func_09B5B0F0_game_task(o);
-        if (o->unk204 < o->unk2CC) {
-            o->unk204 = o->unk2CC;
+        if (o->unk200.y < o->unk2CC) {
+            o->unk200.y = o->unk2CC;
         }
         if (--o->unk414 <= 0) {
             o->unk1D5 = o->unk1D5 + 1;
@@ -246,20 +242,20 @@ void func_09B59780_game_task(Unk09AC46B0 *o, s8 dir) {
         func_08865E40((UnkObj_A *)o);
         switch (dir) {
         case 0:
-            o->unk248 = 20.0f;
+            o->unk240.z = 20.0f;
             break;
         case 1:
-            o->unk248 = -23.0f;
+            o->unk240.z = -23.0f;
             break;
         case 2:
-            o->unk240 = 20.0f;
+            o->unk240.x = 20.0f;
             break;
         case 3:
-            o->unk240 = -20.0f;
+            o->unk240.x = -20.0f;
             break;
         case 4:
-            o->unk244 = 20.0f;
-            o->unk248 = -23.0f;
+            o->unk240.y = 20.0f;
+            o->unk240.z = -23.0f;
             break;
         }
         break;
@@ -272,10 +268,10 @@ void func_09B59780_game_task(Unk09AC46B0 *o, s8 dir) {
         func_09AB9EB0_game_task(&m, &m, fa.y);
         func_09AB9E00_game_task(&m, &m, fa.x);
         func_09AB9D50_game_task(&m, &m, fa.z);
-        vec_xform(&m, (Vec *)&o->unk240, &out);
-        o->unk200 += out.x;
-        o->unk204 += out.y;
-        o->unk208 += out.z;
+        vec_xform(&m, &o->unk240, &out);
+        o->unk200.x += out.x;
+        o->unk200.y += out.y;
+        o->unk200.z += out.z;
         if (--o->unk414 <= 0) {
             o->unk1D5++;
             func_09B585A0_game_task((Unk09AC46B0 *)(UnkObj_A *)o);

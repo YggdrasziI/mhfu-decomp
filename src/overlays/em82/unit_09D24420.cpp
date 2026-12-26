@@ -70,7 +70,7 @@ extern "C" void func_09D24420_em82(Unk089BB5A0 *obj, s32 a1, s32 a2, s32 a3) {
             spd = obj->unk4B0 * (f32)(obj->unk769 + 100) / 100.0f;
             q->unk24 = (u16)(s32)(0.5f + 65536.0f * (deg * spd) / 360.0f) / 30;
             func_08865E40(obj);
-            obj->unk248 = 32.0f;
+            obj->unk240.z = 32.0f;
         } else {
             obj->unk1D5 = 3;
             func_09AC5228(obj, 0x70, 0, 0);
@@ -115,7 +115,7 @@ extern "C" void func_09D24420_em82(Unk089BB5A0 *obj, s32 a1, s32 a2, s32 a3) {
             deg = t[1][a2];
             spd = obj->unk4B0 * (f32)(obj->unk769 + 100) / 100.0f;
             q->unk24 = (u16)(s32)(0.5f + 65536.0f * (deg * spd) / 360.0f) / 30;
-            obj->unk248 = t2[a3];
+            obj->unk240.z = t2[a3];
             func_09AC5228(obj, 0x6F, 0, 0);
         }
         break;

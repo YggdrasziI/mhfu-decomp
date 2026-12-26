@@ -50,7 +50,7 @@ void func_09AFB9D0_game_task(Unk09AC46B0 *p) {
         if (p->unk414 <= 0) {
             func_09AC8630_game_task(p, 0, 0xB);
         } else {
-            p->unk464 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)(t + 0x10));
+            p->unk464 = func_09AC8AF0_game_task(p, &p->unk200, (Vec *)(t + 0x10));
             p->unk464 = *(u16 *)&p->unk464;
             diff = (u16)(p->unk464 - p->unk1F4);
             step = 0x80;

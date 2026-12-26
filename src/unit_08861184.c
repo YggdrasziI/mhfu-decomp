@@ -23,14 +23,14 @@ typedef union Color {
     u8 c[4];
 } Color;
 
-typedef struct Vec {
+typedef struct Vec3 {
     u32 w[4];
-} __attribute__((aligned(16))) Vec;
+} __attribute__((aligned(16))) Vec3;
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 
-static inline void xform(Vec *out, float *m, float *v) {
+static inline void xform(Vec3 *out, float *m, float *v) {
     asm {
         lv.q C100, 0x0(v)
         lv.q C200, 0x0(m)
@@ -47,7 +47,7 @@ void func_08861184(Unk08A62C58 *arg0, s8 arg1) {
     s32 i;
     u32 k;
     float *e;
-    Vec v;
+    Vec3 v;
     Color col;
 
     base = (char *)&arg0->unk10[arg1];

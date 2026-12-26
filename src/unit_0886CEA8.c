@@ -26,10 +26,10 @@ char *func_0886CEA8(Unk08A62C7C *arg0, UnkObj_A *arg1) {
 loop_1:
     if ((*(u16 *)(var_v0 + 0x10) != 0xFFFF) && (*(u16 *)(var_v0 + 0x18) == arg1->unk29A)) {
         temp_f2 = *(f32 *)(var_v0 + 4);
-        temp_f1 = arg1->unk204;
+        temp_f1 = arg1->unk200.y;
         if ((temp_f1 >= (temp_f2 - 200.0f)) && (temp_f1 < (100.0f + temp_f2))) {
-            temp_f3 = arg1->unk200 - *(f32 *)var_v0;
-            temp_f0 = arg1->unk208 - *(f32 *)(var_v0 + 8);
+            temp_f3 = arg1->unk200.x - *(f32 *)var_v0;
+            temp_f0 = arg1->unk200.z - *(f32 *)(var_v0 + 8);
             temp_f2_2 = *(f32 *)(var_v0 + 0xC);
             if ((temp_f2_2 * temp_f2_2) >= ((temp_f3 * temp_f3) + (temp_f0 * temp_f0))) {
                 return var_v0;

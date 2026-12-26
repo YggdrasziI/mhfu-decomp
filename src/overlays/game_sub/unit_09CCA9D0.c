@@ -25,8 +25,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 typedef struct Child {
     char pad0[8];
     u8 b8;              /* 0x08 */
@@ -113,10 +111,10 @@ void func_09CCA9D0_game_sub(Obj *o) {
             if (!func_08864408(&e->unk80, 0, 66.0f)) {
                 continue;
             }
-            v.y = e->unk204;
+            v.y = e->unk200.y;
             v.x = o->child->pos.x;
             v.z = o->child->pos.z;
-            if (vec_dist(&v, (Vec *)&e->unk200) <= 200.0f) {
+            if (vec_dist(&v, &e->unk200) <= 200.0f) {
                 if (o->t38 == 0 && o->h3C != e->unk1F4) {
                     if (o->w28 & 1) {
                         func_08883988(D_08A62D8C, 6, o->child->b8, 0, 0x80, o->b18, 0, 0, 0);

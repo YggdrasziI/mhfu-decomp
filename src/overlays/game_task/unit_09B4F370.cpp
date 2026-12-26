@@ -18,8 +18,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern void func_08865E40(UnkObj_A *);
 extern void func_09B4E4C8_game_task(Unk09AC46B0 *o, u8 k);
@@ -75,7 +73,7 @@ void func_09B4F370_game_task(Unk089BCD40 *o)
         o->unk1F0 += (o->unk322 & 0xF00) + 0x600;
         o->unk1F4 += ((o->unk322 >> 4) & 0xF00) - 0x780;
         func_08865E40(o);
-        o->unk248 = 50.0f + 7.0f * (f32)((o->unk322 >> 2) & 3);
+        o->unk240.z = 50.0f + 7.0f * (f32)((o->unk322 >> 2) & 3);
         vec_rot_x((Vec *)((char *)o + 0x240), 6.2831855f * (360.0f * (f32)o->unk1F0 / 65536.0f / 360.0f));
         o->unk2BA = 5;
         func_09B4E5F0_game_task(o, 2);
@@ -85,22 +83,22 @@ void func_09B4F370_game_task(Unk089BCD40 *o)
         o->unk2BA = 5;
         s->unk3A = 1;
         f = s->unk1C * (f32)(s->unk3E - o->unk414) / (f32)s->unk3E;
-        o->unk228 = f;
-        o->unk224 = f;
-        o->unk220 = f;
+        o->unk220.z = f;
+        o->unk220.y = f;
+        o->unk220.x = f;
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
             vec_scale((Vec *)((char *)o + 0x240), (Vec *)((char *)o + 0x250), -0.025f);
             f = s->unk1C;
-            o->unk228 = f;
-            o->unk224 = f;
-            o->unk220 = f;
+            o->unk220.z = f;
+            o->unk220.y = f;
+            o->unk220.x = f;
             s->unk14 = 1.0f;
         }
         break;
     case 2:
         s->unk3A = 1;
-        if (o->unk248 - o->unk258 <= 0.0f) {
+        if (o->unk240.z - o->unk250.z <= 0.0f) {
             o->unk1D5 += 1;
             o->unk523 = 0;
             func_08865E40(o);

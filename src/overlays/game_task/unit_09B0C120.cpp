@@ -40,10 +40,10 @@ void func_09B0C120_game_task(Unk089BC65C *o, Unk089BC65C_790 *arg1)
             o->unk280 = 2;
             flag = func_09B0C5B0_game_task(o);
         }
-        if (flag && o->unk204 <= o->unk2CC) {
+        if (flag && o->unk200.y <= o->unk2CC) {
             (o->unk1D5)++;
             o->unk280 = 0;
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             func_09AC5228_game_task(o, 5, 0, 0);
         }
         break;

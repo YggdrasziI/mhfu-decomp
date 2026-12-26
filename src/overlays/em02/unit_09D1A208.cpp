@@ -51,9 +51,9 @@ void Unk089BE6B0::func_09D1A208_em02() {
     if (D_089CC438->unk6AF12 == 0) {
         switch (this->unk29A) {
         case 0x19:
-            this->unk200 = 12000.0f - 300.0f * (f32)(u32)this->unk1E4;
-            this->unk204 = 0.0f;
-            this->unk208 = 16000.0f - 300.0f * (f32)(u32)this->unk1E4;
+            this->unk200.x = 12000.0f - 300.0f * (f32)(u32)this->unk1E4;
+            this->unk200.y = 0.0f;
+            this->unk200.z = 16000.0f - 300.0f * (f32)(u32)this->unk1E4;
             break;
         }
     }

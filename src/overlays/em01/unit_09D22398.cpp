@@ -12,7 +12,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0;
 
@@ -87,7 +86,7 @@ void func_09D22398_em01(Unk089BBE7C *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

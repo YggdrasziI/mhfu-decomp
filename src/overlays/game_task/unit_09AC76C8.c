@@ -13,10 +13,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
@@ -99,7 +95,7 @@ s32 func_09AC76C8_game_task(Unk09AC46B0 *self, Unk09C121B0_0 *other) {
             }
             break;
         }
-        dist3((Vec *)&self->unk200, (Vec *)e, &d);
+        dist3(&self->unk200, (Vec *)e, &d);
         if (e->unk10 >= d) {
             vec_set((Vec *)((char *)self + 0x5E0), e->unk0, e->unk4, e->unk8, 0.0f);
             return 1;

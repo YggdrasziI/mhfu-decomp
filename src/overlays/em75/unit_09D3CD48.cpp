@@ -14,10 +14,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
@@ -95,7 +91,7 @@ void func_09D3CD48_em75(Unk089BB69C *o, u16 id, u8 a2) {
         break;
     case 1:
         if (o->unk6DB != 0) {
-            if (o->unk248 >= 50.0f) {
+            if (o->unk240.z >= 50.0f) {
                 id = 0x12;
             }
         }
@@ -103,8 +99,8 @@ void func_09D3CD48_em75(Unk089BB69C *o, u16 id, u8 a2) {
     case 4:
     case 7:
         func_08865E40(o);
-        o->unk248 = 20.0f;
-        o->unk414 = (s32)(dist_pos((Vec *)&o->unk200, (Vec *)&o->unk5D0) / o->unk248) * 3;
+        o->unk240.z = 20.0f;
+        o->unk414 = (s32)(dist_pos(&o->unk200, &o->unk5D0) / o->unk240.z) * 3;
         break;
     case 13:
         o->vfunc_48();
@@ -125,7 +121,7 @@ void func_09D3CD48_em75(Unk089BB69C *o, u16 id, u8 a2) {
             } else {
                 o->unk508 = 0;
             }
-            func_09AB9070(o, (Vec *)&o->unk5D0);
+            func_09AB9070(o, &o->unk5D0);
         }
         o->unk414 = 500;
         o->vfunc_48();
@@ -137,22 +133,22 @@ void func_09D3CD48_em75(Unk089BB69C *o, u16 id, u8 a2) {
                 o->unk508 = 3;
                 o->unk504 = 0;
             }
-            func_09AB9070(o, (Vec *)&o->unk5D0);
+            func_09AB9070(o, &o->unk5D0);
         }
         o->unk414 = 500;
         break;
     case 19:
         s->unk5 = 1;
         if (o->unk6DB != 0) {
-            o->unk414 = 1.5f * dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) / 50.0f;
+            o->unk414 = 1.5f * dist_xz(&o->unk200, &o->unk5D0) / 50.0f;
         }
         break;
     case 24:
-        if (o->unk248 <= 0.0f) {
-            o->unk248 = 20.0f;
+        if (o->unk240.z <= 0.0f) {
+            o->unk240.z = 20.0f;
         }
         if (o->unk6DB != 0) {
-            o->unk414 = dist_pos((Vec *)&o->unk200, (Vec *)&o->unk5D0) / o->unk248;
+            o->unk414 = dist_pos(&o->unk200, &o->unk5D0) / o->unk240.z;
         }
         break;
     case 2: case 3: case 5: case 6: case 10: case 14: case 15:

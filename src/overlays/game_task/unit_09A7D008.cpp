@@ -21,8 +21,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;
     asm {
@@ -58,13 +56,13 @@ void func_09A7D008_game_task(Unk089BB330 *o)
     case 1:
         if (!func_08864348(5.0f, &o->unk80, 0)) return;
         o->unk15FC = 0x32;
-        o->unk240 = 0.0f;
-        o->unk244 = 18.0f;
-        o->unk248 = 15.0f;
+        o->unk240.x = 0.0f;
+        o->unk240.y = 18.0f;
+        o->unk240.z = 15.0f;
         rot_yp((Vec *)((char *)o + 0x240), 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
-        o->unk250 = 0.0f;
+        o->unk250.x = 0.0f;
         func_08865DD4(o, 0x13);
-        o->unk258 = -(o->unk248 / (f32)o->unk15FC);
+        o->unk250.z = -(o->unk240.z / (f32)o->unk15FC);
         rot_yp((Vec *)((char *)o + 0x250), 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
         o->unk280 = 2;
         o->unk120C = 2;
@@ -76,19 +74,19 @@ void func_09A7D008_game_task(Unk089BB330 *o)
         break;
     case 3:
         if (--o->unk15FC <= 0) {
-            o->unk240 = 0.0f;
-            o->unk248 = 0.0f;
-            o->unk250 = 0.0f;
-            o->unk258 = 0.0f;
+            o->unk240.x = 0.0f;
+            o->unk240.z = 0.0f;
+            o->unk250.x = 0.0f;
+            o->unk250.z = 0.0f;
         }
-        if (o->unk204 <= o->unk2CC) {
-            o->unk204 = o->unk2CC;
-            o->unk240 = 0.0f;
-            o->unk244 = 0.0f;
-            o->unk248 = 0.0f;
-            o->unk250 = 0.0f;
-            o->unk254 = -5.0f;
-            o->unk258 = 0.0f;
+        if (o->unk200.y <= o->unk2CC) {
+            o->unk200.y = o->unk2CC;
+            o->unk240.x = 0.0f;
+            o->unk240.y = 0.0f;
+            o->unk240.z = 0.0f;
+            o->unk250.x = 0.0f;
+            o->unk250.y = -5.0f;
+            o->unk250.z = 0.0f;
             o->unk280 = 0;
             func_09A75930_game_task((Unk089BB330 *)(char *)o, 0x44D, 4, 0);
             o->unk120C = 4;

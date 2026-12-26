@@ -29,7 +29,6 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 void func_09B39DA0_game_task(Unk09AC46B0 *p, u8 mode);
 }
 
-
 void func_09B39DA0_game_task(Unk09AC46B0 *p, u8 mode) {
     u8 r;
     f32 lim;
@@ -54,7 +53,7 @@ void func_09B39DA0_game_task(Unk09AC46B0 *p, u8 mode) {
         if (func_08864348(24.0f, &p->unk80, 0)) {
             p->unk1D5++;
             p->unk280 = 2;
-            p->unk204 += 170.0f;
+            p->unk200.y += 170.0f;
             func_09B328D0_game_task(p, 1);
         }
         break;
@@ -74,13 +73,13 @@ void func_09B39DA0_game_task(Unk09AC46B0 *p, u8 mode) {
         r = func_09B32B50_game_task(p);
         lim = 345.0f + p->unk2CC;
         if (r == 0) {
-            if (p->unk204 <= lim) {
-                p->unk204 = lim;
+            if (p->unk200.y <= lim) {
+                p->unk200.y = lim;
             }
         } else if (r != 0) {
-            if (p->unk204 <= lim) {
+            if (p->unk200.y <= lim) {
                 p->unk1D5++;
-                p->unk204 = p->unk2CC;
+                p->unk200.y = p->unk2CC;
                 p->unk280 = 0;
                 func_09AC5228_game_task(p, 0x54, 0, 0);
                 func_08865E40(p);

@@ -85,7 +85,7 @@ void func_09D23D98_em15(Unk09AC46B0 *p, s32 kind) {
         if (kind == 1 && func_08865BAC((UnkObj_A *)p) == 1 && func_08864348(&p->unk80, 0, 10.0f)) {
             idx = func_088DE060(D_09A4F0D0, p->unk1E8);
             if (idx >= 0) {
-                s = p->unk220 / D_09BB89B0[p->unk1E8].unk40[0];
+                s = p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0];
                 vec_set(&scl, s, s, s, 0.0f);
                 func_08865F68((UnkObj_A *)p, 0xC);
                 vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);

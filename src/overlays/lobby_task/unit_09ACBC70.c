@@ -53,10 +53,10 @@ void func_09ACBC70_lobby_task(UnkObj_A *self) {
         if (mode == 1) {
             s32 i = func_09C1B640(D_09CFB898, self->unk1E6);
 
-            self->unk200 = D_09B08918_lobby_task[i].v;
-            self->unk204 = D_09B0891C_lobby_task[i].v;
-            self->unk208 = D_09B08920_lobby_task[i].v;
-            *(s32 *)&self->unk20C = 0;
+            self->unk200.x = D_09B08918_lobby_task[i].v;
+            self->unk200.y = D_09B0891C_lobby_task[i].v;
+            self->unk200.z = D_09B08920_lobby_task[i].v;
+            *(s32 *)&self->unk200.w = 0;
             self->unk1F0 = 0;
             self->unk1F4 = D_09B08924_lobby_task[i].v;
             self->unk1F8 = 0;

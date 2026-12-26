@@ -585,7 +585,7 @@ void Unk089BDE90::func_09C8C990_game_sub() {
             e->unk2A = RND();
             e->unk2C = ANG(0.2f);
             e->unk30 = this->unk3C * (0.8f + 0.00070000003f * (f32)(RND() & 0x3FF));
-            vec_copy((Vec *)&((UnkObj_A *)this->unkC)->unk200, &e->unk10);
+            vec_copy(&((UnkObj_A *)this->unkC)->unk200, &e->unk10);
             break;
         case 0x1A:
         case 0x1F:

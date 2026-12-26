@@ -130,8 +130,8 @@ void func_09CBB178_game_sub(Obj *obj) {
     flag = func_09CBB388_game_sub((Unk089BE1D0 *)obj, &v);
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     a = obj->area;
-    if (pl->unk200 < a->x0 || pl->unk200 > a->x1
-        || pl->unk208 < a->z0 || pl->unk208 > a->z1) {
+    if (pl->unk200.x < a->x0 || pl->unk200.x > a->x1
+        || pl->unk200.z < a->z0 || pl->unk200.z > a->z1) {
         flag = 1;
     }
     if (flag == 0) {

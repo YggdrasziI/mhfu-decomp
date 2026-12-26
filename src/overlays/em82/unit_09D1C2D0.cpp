@@ -66,7 +66,7 @@ void Unk089BB5A0::func_09D1C2D0_em82(s32 a1, s32 a2, u8 a3) {
     case 7:
         if ((u16)a2 == 0x10) {
             this->unk280 = 2;
-            this->unk204 = D_09BCC5A8[this->unk29A];
+            this->unk200.y = D_09BCC5A8[this->unk29A];
         }
         this->unk4B0 = 1.0f;
         func_09AC8690(this, a1, a2, a3);

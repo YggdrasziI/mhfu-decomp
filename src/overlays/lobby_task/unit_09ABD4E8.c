@@ -13,11 +13,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -161,7 +156,6 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
@@ -200,9 +194,9 @@ void func_09ABD4E8_lobby_task(UnkObj_A *self) {
         rot.y = func_088147C8(D_089CBBE4);
         rot.z = 0;
         rot.w = 0;
-        v.x = self->unk200 - pos.x;
+        v.x = self->unk200.x - pos.x;
         v.y = 0.0f;
-        v.z = self->unk208 - pos.z;
+        v.z = self->unk200.z - pos.z;
         v.w = 0.0f;
         vec_normalize(&v);
         ang = vec_yaw(&v);

@@ -146,9 +146,9 @@ void Unk088CE05C::func_088CE5D4() {
     *(s32 *)&this->unk1D4 = 0;
     this->unk1D8 = 0;
     this->unk614 &= ~0x180;
-    this->unk220 = 1.0f;
-    this->unk224 = 1.0f;
-    this->unk228 = 1.0f;
+    this->unk220.x = 1.0f;
+    this->unk220.y = 1.0f;
+    this->unk220.z = 1.0f;
     this->unk80.unk10[0].unk4 = 2.0f;
     this->unk80.unk10[1].unk4 = 2.0f;
     this->unk650 = 0.0f;

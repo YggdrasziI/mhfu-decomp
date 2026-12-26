@@ -38,8 +38,8 @@ void func_09AB0A58_lobby_task(UnkObj_A *o) {
     if (--D_09B22D70_lobby_task->unk2A > 0) {
         return;
     }
-    r.x = o->unk200;
-    r.y = o->unk208;
+    r.x = o->unk200.x;
+    r.y = o->unk200.z;
     r.angle = o->unk1F4;
     if (func_09AB0C50_lobby_task(o, &r) != 0 || o->unk299 == 4) {
         D_09B22D70_lobby_task->unk2A = 20;

@@ -11,7 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 typedef struct Ent {
@@ -244,7 +243,7 @@ void func_09B9A910_game_task(Obj *o)
     case 0:
         v.x = 0.0f;
         v.y = 0.0f;
-        v.z = 700.0f * o->own->unk228;
+        v.z = 700.0f * o->own->unk220.z;
         vec_rot_y(&v, RAD(o->w94));
         o->v50.x += v.x;
         o->v50.y += v.y;

@@ -385,9 +385,9 @@ void Unk09A652A0::func_09C45100_game_sub() {
         if (func_08864348(&this->unk80, 0, 50.0f) && func_08865BAC(this) == 1) {
             vec_set(&world, 0.0f, 0.0f, 120.0f, 0.0f);
             vec_xform((char *)this->unk10, &world, &pos);
-            world.x = this->unk200 + pos.x;
-            world.y = this->unk204 + pos.y;
-            world.z = this->unk208 + pos.z;
+            world.x = this->unk200.x + pos.x;
+            world.y = this->unk200.y + pos.y;
+            world.z = this->unk200.z + pos.z;
             func_09C59258_game_sub(&world, 7, *(u16 *)&this->unk1F4);
         }
         break;

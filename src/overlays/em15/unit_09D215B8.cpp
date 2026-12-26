@@ -10,10 +10,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
         lv.q C000, 0(src)
@@ -73,15 +69,15 @@ void func_09D215B8_em15(Unk089BBC84 *p) {
     case 1:
         func_09AD9B50(p, (u16)s->unk34, 1);
         func_09AC8CF8(p, (char *)&p->unk1F0);
-        d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
-        if (--p->unk414 <= 0 || d <= 10.0f * p->unk248) {
+        d = dist_xz(&p->unk200, &p->unk5D0);
+        if (--p->unk414 <= 0 || d <= 10.0f * p->unk240.z) {
             p->unk1D5 += 1;
             func_08865E40(p);
             func_09D1EC70_em15(p);
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

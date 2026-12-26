@@ -14,10 +14,6 @@ typedef int s32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
         lv.q C000, 0(a)
@@ -179,10 +175,10 @@ void func_09D1B1A8_em58(Unk089BEF04 *p) {
 
     q = &p->unk790;
     dist = dist_vfpu((Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
-    hsub(&v, dist, p->unk204, 0.0f, p->unk5D4);
+    hsub(&v, dist, p->unk200.y, 0.0f, p->unk5D0.y);
     vec_normalize(&v);
     q->unk10 = 0x10000 - (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f);
-    hsub(&w, p->unk200, p->unk208, p->unk5D0, p->unk5D8);
+    hsub(&w, p->unk200.x, p->unk200.z, p->unk5D0.x, p->unk5D0.z);
     vec_normalize(&w);
     q->unk14 = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-w.z, w.x) / 6.2831855f) - 0x4000;
     q->unk18 = 0;

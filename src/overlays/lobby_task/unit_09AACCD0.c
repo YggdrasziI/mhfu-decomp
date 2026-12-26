@@ -16,11 +16,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -191,7 +186,7 @@ void func_09AACCD0_lobby_task(UnkObj_A *p) {
         break;
     case 1:
         p->unk698 += 1;
-        *(u16 *)((char *)p + 0x320) += (u16)((s16)(u16)(heading((Vec *)(npc + 0x200), (Vec *)&p->unk200) - p->unk1F4) / 5);
+        *(u16 *)((char *)p + 0x320) += (u16)((s16)(u16)(heading((Vec *)(npc + 0x200), &p->unk200) - p->unk1F4) / 5);
         if (p->unk698 >= 0x118) {
             p->unk69A = 3;
         } else if (p->unk698 >= 0x10C && p->unk698 <= 0x110) {

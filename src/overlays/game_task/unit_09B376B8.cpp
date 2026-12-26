@@ -21,10 +21,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
@@ -53,9 +49,9 @@ void func_09B376B8_game_task(Unk089BCC44 *o) {
         o->unk523 = 1;
         func_09AC5228_game_task(o, 0x11, 0, 0x38);
         func_08865E40(o);
-        o->unk248 = 70.0f;
-        func_09ACFC00_game_task(o, (Vec *)&o->unk5D0);
-        o->unk76A = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk240.z = 70.0f;
+        func_09ACFC00_game_task(o, &o->unk5D0);
+        o->unk76A = func_09AC8AF0_game_task(o, &o->unk200, &o->unk5D0);
         o->unk1F4 = o->unk76A;
         o->unk414 = 300;
         s->unk10 = o->unk1F0;
@@ -64,7 +60,7 @@ void func_09B376B8_game_task(Unk089BCC44 *o) {
         break;
     case 1:
         func_09AC8CF8_game_task(o, &s->unk10);
-        if ((u8)func_09C40040(o->unk29A, (Vec *)&o->unk200) == 0 || --o->unk414 <= 0) {
+        if ((u8)func_09C40040(o->unk29A, &o->unk200) == 0 || --o->unk414 <= 0) {
             o->unk1D5++;
         }
         break;
@@ -83,7 +79,7 @@ void func_09B376B8_game_task(Unk089BCC44 *o) {
             if (o->unk6DB != 0) {
                 o->unk504 = o->unk2E0 = o->unk540;
                 o->unk506 = 3;
-                func_09AB9070_game_task(o, (Vec *)&o->unk5D0);
+                func_09AB9070_game_task(o, &o->unk5D0);
             }
             o->vfunc_88(2, 0xB, 1);
         }

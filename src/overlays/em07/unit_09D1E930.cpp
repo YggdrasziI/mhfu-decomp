@@ -22,10 +22,6 @@ typedef struct {
     u16 pad1E;
 } Ent;
 
-typedef struct {
-    float x, y, z, w;
-} Vec;
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern s8 D_09D24900_em07[][2];

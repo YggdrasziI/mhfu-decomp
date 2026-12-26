@@ -82,9 +82,9 @@ extern "C" void func_09B6A158_game_task(char *self, UnkObj_A *owner, s32 kind, s
         switch (D_09BFDF30_game_task[kind]) {
         case 1:
         case 2:
-            *(f32 *)(p + 0x40) = owner->unk200;
-            *(f32 *)(p + 0x44) = 21.0f + owner->unk204;
-            *(f32 *)(p + 0x48) = owner->unk208;
+            *(f32 *)(p + 0x40) = owner->unk200.x;
+            *(f32 *)(p + 0x44) = 21.0f + owner->unk200.y;
+            *(f32 *)(p + 0x48) = owner->unk200.z;
             *(f32 *)(p + 0x4C) = 0.0f;
             *(u8 *)(p + 0x75) = 1;
             break;

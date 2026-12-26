@@ -9,8 +9,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec Vec;
-
 extern "C" {
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -32,7 +30,7 @@ void func_09D1B7A0_em33(Unk089BB894 *p) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        v = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        v = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         p->unk464 = v;
         a = (u16)(v - p->unk1F4);
         if (a <= 0x3000 || a >= 0xD000) {

@@ -44,11 +44,11 @@ extern "C" void func_09ADA890_game_task(Unk089BC074 *p) {
             v = func_09AC9020_game_task(p, 1);
             p->unk2E4 = v;
             p->unk41E = v;
-            p->unk220 *= 0.85f;
-            p->unk224 *= 0.85f;
-            p->unk228 *= 0.85f;
+            p->unk220.x *= 0.85f;
+            p->unk220.y *= 0.85f;
+            p->unk220.z *= 0.85f;
         }
-        p->unk270 = p->unk220;
+        p->unk270 = p->unk220.x;
         ((u8 *)&p->unk2FF)[(u8)!(p->unk418 != 0)] = 0;
     }
     func_09AC7668_game_task(p);

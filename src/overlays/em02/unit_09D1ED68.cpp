@@ -11,10 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
@@ -101,7 +97,7 @@ void func_09D1ED68_em02(Unk089BE6B0 *o, s32 id, u8 a2) {
             o->unk414 = (o->unk322 % 120 + 180) / 2;
         } else {
             sub->unk17 = 1;
-            d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            d = dist_xz(&o->unk200, &o->unk5D0);
             sub->unk10 = d;
             o->unk414 = (s32)d / 7;
         }

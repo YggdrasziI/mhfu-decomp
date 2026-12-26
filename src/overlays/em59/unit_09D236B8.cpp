@@ -67,8 +67,8 @@ void func_09D236B8_em59(Unk089BF0D8 *o) {
         }
         break;
     case 5:
-        o->unk204 += 30.0f;
-        if (o->unk204 >= o->unk2CC + 600.0f * o->unk224) {
+        o->unk200.y += 30.0f;
+        if (o->unk200.y >= o->unk2CC + 600.0f * o->unk220.y) {
             o->unk1D5 += 1;
             func_09AC5228(o, 0x13, 0, 0);
         }
@@ -78,28 +78,28 @@ void func_09D236B8_em59(Unk089BF0D8 *o) {
             func_09AC5228(o, 0x12, 0, 0);
             q->unk10 = 0;
             func_08865E40(o);
-            o->unk244 = 10.0f;
+            o->unk240.y = 10.0f;
             func_09AC92B0(o, 0, 0);
         }
         break;
     case 7:
         func_09AC8CF8(o, (char *)&o->unk1F0);
-        if (o->unk204 > 500.0f + o->unk2CC) {
-            if (o->unk244 < 100.0f) {
-                o->unk244 += 0.75f;
+        if (o->unk200.y > 500.0f + o->unk2CC) {
+            if (o->unk240.y < 100.0f) {
+                o->unk240.y += 0.75f;
             }
         }
-        if (o->unk204 >= 50000.0f) {
+        if (o->unk200.y >= 50000.0f) {
             o->unk1D5 += 1;
             func_08865E40(o);
-            o->unk248 = 10.0f;
+            o->unk240.z = 10.0f;
         }
         break;
     case 8:
         func_09AC8CF8(o, (char *)&o->unk1F0);
         break;
     }
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
     }
 }

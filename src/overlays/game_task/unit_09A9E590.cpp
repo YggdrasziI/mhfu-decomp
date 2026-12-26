@@ -112,8 +112,8 @@ void func_09A9E590_game_task(Unk09A652A0 *o, s32 mode) {
     v.y = 0.0f;
     v.w = 0.0f;
     vec_xform((Vec *)o->unk10, &v, &t);
-    o->unk200 += t.x;
-    o->unk208 += t.z;
+    o->unk200.x += t.x;
+    o->unk200.z += t.z;
     if ((s32)(o->unk1E6 == D_089CC438->unk28) != 0) {
         r = func_09AA5EB0_game_task(o);
         if (r != 5 && ((o->unk1E6 == D_089CC438->unk28) == 1 ||

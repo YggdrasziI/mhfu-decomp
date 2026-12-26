@@ -33,16 +33,16 @@ void func_09D20660_em83(Unk089BB4A4 *p) {
         func_09D1E958_em83(p, 4, 0);
         func_09AC5228(p, 0x65, 0, 0);
         func_08865E40(p);
-        p->unk248 = 5.0f;
-        p->unk258 = 1.0f;
+        p->unk240.z = 5.0f;
+        p->unk250.z = 1.0f;
         break;
     case 1:
         func_09ACF980(p, (char *)&sub->unk20, 0.0f, 0.0f);
         sub->unk24 = p->unk1F4;
         sub->unk28 = 0;
         func_09AC8CF8(p, (char *)&sub->unk20);
-        if (p->unk248 >= 50.0f) {
-            p->unk248 = 50.0f;
+        if (p->unk240.z >= 50.0f) {
+            p->unk240.z = 50.0f;
         }
         if ((u8)func_09AD9A10(p, 0x40, 2) == 1) {
             func_09D1E8D0_em83(p, 0);
@@ -57,10 +57,10 @@ void func_09D20660_em83(Unk089BB4A4 *p) {
         sub->unk24 = p->unk1F4;
         sub->unk28 = 0;
         func_09AC8CF8(p, (char *)&sub->unk20);
-        if (p->unk248 >= 50.0f) {
-            p->unk248 = 50.0f;
+        if (p->unk240.z >= 50.0f) {
+            p->unk240.z = 50.0f;
         }
-        p->unk76C -= p->unk248;
+        p->unk76C -= p->unk240.z;
         if (p->unk76C <= 0.0f) {
             p->unk1D5 += 1;
             func_09D1E8D0_em83(p, 0);

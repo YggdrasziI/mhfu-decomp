@@ -16,10 +16,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
@@ -64,8 +60,8 @@ void func_09D20730_em59(Unk089BF0D8 *o) {
         s->unk44 = 0x100;
         func_09AC5228(o, 0x12, 0, 0);
         func_08865E40(o);
-        o->unk248 = 80.0f;
-        o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk240.z = 80.0f;
+        o->unk76A = func_09AC8AF0(o, &o->unk200, &o->unk5D0);
         o->unk1F4 = o->unk76A;
         o->unk540 = 0xFFFF;
         s->unk10 = 1;
@@ -74,15 +70,15 @@ void func_09D20730_em59(Unk089BF0D8 *o) {
         Vec a;
         Vec b;
         f32 d;
-        o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk76A = func_09AC8AF0(o, &o->unk200, &o->unk5D0);
         o->unk76A = o->unk76A - o->unk1F4;
         func_09AD8880(o, 0xE5, D_09D296F0_em59);
         s->unk30 = o->unk1F0;
         s->unk34 = o->unk1F4;
         s->unk38 = 0;
         func_09AC8CF8(o, &s->unk30);
-        vec_copy((Vec *)&o->unk200, &a);
-        vec_copy((Vec *)&o->unk5D0, &b);
+        vec_copy(&o->unk200, &a);
+        vec_copy(&o->unk5D0, &b);
         a.y = 0.0f;
         b.y = 0.0f;
         d = vec_dist(&a, &b);
@@ -103,8 +99,8 @@ void func_09D20730_em59(Unk089BF0D8 *o) {
         }
         break;
     }
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
     }
 }
 

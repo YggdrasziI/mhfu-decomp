@@ -178,7 +178,7 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
             }
         }
         if (p->unk280 == 4) {
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
         }
     } else {
         if (flag20(p)) {

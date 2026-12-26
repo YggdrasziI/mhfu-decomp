@@ -13,10 +13,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 
@@ -76,14 +72,14 @@ void func_09D25938_em15(Unk089BBC84 *o) {
         func_09AD8638(o);
         o->unk1D5++;
         o->unk280 = 0;
-        o->unk200 = 12220.0f;
-        o->unk204 = 0.0f;
-        o->unk208 = 10119.0f;
-        o->unk5D0 = 9290.0f;
-        o->unk5D4 = 0.0f;
-        o->unk5D8 = 10238.0f;
+        o->unk200.x = 12220.0f;
+        o->unk200.y = 0.0f;
+        o->unk200.z = 10119.0f;
+        o->unk5D0.x = 9290.0f;
+        o->unk5D0.y = 0.0f;
+        o->unk5D0.z = 10238.0f;
         o->unk1F0 = 0;
-        o->unk1F4 = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk1F4 = func_09AC8AF0(o, &o->unk200, &o->unk5D0);
         o->unk1F8 = 0;
         func_09AC5228(o, 1, 0, 0);
         o->unk414 = 0xB4;
@@ -96,7 +92,7 @@ void func_09D25938_em15(Unk089BBC84 *o) {
         }
         break;
     case 2:
-        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        d = dist_xz(&o->unk200, &o->unk5D0);
         if (--o->unk414 <= 0 || d <= 200.0f) {
             o->unk1D5++;
             o->unk1F4 = 0x1800;
@@ -120,12 +116,12 @@ void func_09D25938_em15(Unk089BBC84 *o) {
         break;
     case 5:
         if (func_09D1EB18_em15(o) != 0) {
-            if (o->unk204 <= o->unk2CC) {
+            if (o->unk200.y <= o->unk2CC) {
                 o->unk1D5++;
                 o->unk280 = 0;
-                o->unk200 = 9700.0f;
-                o->unk204 = 0.0f;
-                o->unk208 = 10855.0f;
+                o->unk200.x = 9700.0f;
+                o->unk200.y = 0.0f;
+                o->unk200.z = 10855.0f;
                 func_09AC5228(o, 0x6B, 0, 0);
             }
         }

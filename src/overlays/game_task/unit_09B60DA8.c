@@ -34,7 +34,7 @@ void func_09B60DA8_game_task(Unk09AC46B0 *p, s16 id) {
     case 0x3F9:
         if ((s32)((p->unk638 & 0x20) != 0) != 0) {
             if (G_H1C % 0x2D == 0) {
-                func_09C9BAF0((char *)p, 0xD, 0.4f * p->unk220);
+                func_09C9BAF0((char *)p, 0xD, 0.4f * p->unk220.x);
             }
         }
         break;

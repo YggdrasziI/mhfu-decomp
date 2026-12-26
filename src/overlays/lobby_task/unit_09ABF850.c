@@ -23,9 +23,9 @@ void func_09ABF850_lobby_task(UnkObj_A *o) {
 
     if (path != 0) {
         pt = &path[o->unk4D6];
-        o->unk200 = pt->x;
-        o->unk204 = pt->y;
-        o->unk208 = pt->z;
+        o->unk200.x = pt->x;
+        o->unk200.y = pt->y;
+        o->unk200.z = pt->z;
         func_09ABEBF0_lobby_task(o, 1);
     } else {
         func_09ABD3B8_lobby_task(o, 0, 0x66);

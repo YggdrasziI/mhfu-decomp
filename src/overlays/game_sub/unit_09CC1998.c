@@ -219,8 +219,8 @@ void func_09CC1998_game_sub(Obj *obj) {
 
         r = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         info = obj->info;
-        if (r->unk200 < info->f04 || r->unk200 > info->f0C ||
-            r->unk208 < info->f08 || r->unk208 > info->f10) {
+        if (r->unk200.x < info->f04 || r->unk200.x > info->f0C ||
+            r->unk200.z < info->f08 || r->unk200.z > info->f10) {
             v = obj->a64[i] - 0.025f;
             obj->a64[i] = v;
             if (v < 0.0f) {

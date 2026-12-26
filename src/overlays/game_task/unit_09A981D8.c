@@ -331,9 +331,9 @@ void func_09A981D8_game_task(Unk09A652A0 *o, u16 mode) {
     }
     p = &D_09D19760->unk19040[0];
     if (n != 0) {
-        f32 z = o->unk208;
+        f32 z = o->unk200.z;
         f32 y = o->unk2CC;
-        f32 x = o->unk200;
+        f32 x = o->unk200.x;
         mtx_identity(&m);
         m.m[12] = x;
         m.m[13] = y;
@@ -353,7 +353,7 @@ void func_09A981D8_game_task(Unk09A652A0 *o, u16 mode) {
     } else {
         vec_set(&v, 0.0f, 0.0f, 128.0f, 0.0f);
         vec_rot_y(&v, ANG(o->unk1F4));
-        vec_set(&a, o->unk200 + v.x, 77.0f + o->unk2CC, o->unk208 + v.z, 0.0f);
+        vec_set(&a, o->unk200.x + v.x, 77.0f + o->unk2CC, o->unk200.z + v.z, 0.0f);
         vec_set(&v, -52.0f, 0.0f, 0.0f, 0.0f);
         r.y = ANG(o->unk1F4 + 0xC000);
         vec_rot_y(&v, r.y);

@@ -74,7 +74,7 @@ void Unk089BF0D8::func_09D25700_em59() {
         break;
     case 0x3F1:
         if (FRAME(50.0f)) {
-            func_09C8A430(this, 2, 0x29, 1.5f * this->unk220);
+            func_09C8A430(this, 2, 0x29, 1.5f * this->unk220.x);
         }
         if (FRAME(86.0f)) {
             func_09D25310_em59(this, 1, 7, 8.0f);
@@ -82,7 +82,7 @@ void Unk089BF0D8::func_09D25700_em59() {
         break;
     case 0x3F2:
         if (FRAME(60.0f)) {
-            func_09C8A430(this, 0x13, 0, this->unk220);
+            func_09C8A430(this, 0x13, 0, this->unk220.x);
         }
         break;
     case 0x3F3:
@@ -121,7 +121,7 @@ void Unk089BF0D8::func_09D25700_em59() {
             func_09B66058(D_09C18FD0, this, 8);
         }
         if (FRAME(74.0f) || FRAME(102.0f)) {
-            func_09C8A430(this, 2, 0x2B, 1.5f * this->unk220);
+            func_09C8A430(this, 2, 0x2B, 1.5f * this->unk220.x);
         }
         break;
     case 0x412:
@@ -137,7 +137,7 @@ void Unk089BF0D8::func_09D25700_em59() {
             func_09D25310_em59(this, 0x1F, 0x14, 8.0f);
         }
         if (FRAME(50.0f)) {
-            func_09C8A430(this, 2, 0x2F, 1.5f * this->unk220);
+            func_09C8A430(this, 2, 0x2F, 1.5f * this->unk220.x);
         }
         break;
     case 0x416:
@@ -151,7 +151,7 @@ void Unk089BF0D8::func_09D25700_em59() {
             if (func_08865BAC(this) != 0) {
                 func_09C7F420(&pos, *(u16 *)&this->unk1F4, 0xA, 0, 1.0f);
             }
-            func_09B63C58(D_09C18FD0, this, (Vec *)&this->unk200, 3);
+            func_09B63C58(D_09C18FD0, this, &this->unk200, 3);
         }
         break;
     case 0x418:
@@ -162,7 +162,7 @@ void Unk089BF0D8::func_09D25700_em59() {
             if (func_08865BAC(this) != 0) {
                 func_09C7F420(&pos, *(u16 *)&this->unk1F4, 0xA, 0, 1.0f);
             }
-            func_09B63C58(D_09C18FD0, this, (Vec *)&this->unk200, 3);
+            func_09B63C58(D_09C18FD0, this, &this->unk200, 3);
         }
         if (FRAME(64.0f) || FRAME(160.0f) || FRAME(256.0f) || FRAME(354.0f)) {
             func_09B66058(D_09C18FD0, this, 7);
@@ -214,7 +214,7 @@ void Unk089BF0D8::func_09D25700_em59() {
         break;
     case 0x429:
         if (FRAME(12.0f)) {
-            func_09C8A430(this, 0xB, 0, this->unk220);
+            func_09C8A430(this, 0xB, 0, this->unk220.x);
         }
         break;
     case 0x42A:
@@ -224,22 +224,22 @@ void Unk089BF0D8::func_09D25700_em59() {
         break;
     case 0x42C:
         if (FRAME(468.0f)) {
-            func_09C8A430(this, 0, 0, this->unk220);
+            func_09C8A430(this, 0, 0, this->unk220.x);
         }
         break;
     case 0x42F:
         if (FRAME(182.0f)) {
-            func_09C8A430(this, 0, 0, this->unk220);
+            func_09C8A430(this, 0, 0, this->unk220.x);
         }
         break;
     case 0x431:
         if (FRAME(166.0f)) {
-            func_09C8A430(this, 0, 0, this->unk220);
+            func_09C8A430(this, 0, 0, this->unk220.x);
         }
         break;
     case 0x432:
         if (FRAME(54.0f)) {
-            func_09C8A430(this, 0, 0, this->unk220);
+            func_09C8A430(this, 0, 0, this->unk220.x);
         }
         break;
     }

@@ -15,11 +15,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -223,11 +218,11 @@ void func_09AC3638_lobby_task(UnkObj_A *p) {
         D_09CFBBF0->unk4 = 1;
         p->unk4EE = 0;
         func_09ABD108_lobby_task((UnkObj_A *)p, 0x3E9, 4, 0, 0);
-        p->unk200 = 11941.0f;
-        p->unk204 = 1.0f;
-        p->unk208 = 11079.0f;
+        p->unk200.x = 11941.0f;
+        p->unk200.y = 1.0f;
+        p->unk200.z = 11079.0f;
         p->unk1F4 = 0x9555;
-        p->unk2CC = p->unk204;
+        p->unk2CC = p->unk200.y;
         p->unk1D5++;
         break;
     case 1:
@@ -237,36 +232,36 @@ void func_09AC3638_lobby_task(UnkObj_A *p) {
         break;
     case 2:
         func_08865ADC((UnkObj_A *)p, 2, 0, 0);
-        p->unk244 = 10.0f;
-        p->unk254 = -1.5f;
+        p->unk240.y = 10.0f;
+        p->unk250.y = -1.5f;
         p->unk1D5++;
         break;
     case 3:
-        p->unk204 += p->unk244;
-        p->unk244 += p->unk254;
-        if (p->unk204 <= p->unk2CC) {
+        p->unk200.y += p->unk240.y;
+        p->unk240.y += p->unk250.y;
+        if (p->unk200.y <= p->unk2CC) {
             func_08865ADC((UnkObj_A *)p, 0, 0, 0);
-            p->unk204 = p->unk2CC;
-            p->unk244 = 3.0f;
-            p->unk254 = -0.8f;
+            p->unk200.y = p->unk2CC;
+            p->unk240.y = 3.0f;
+            p->unk250.y = -0.8f;
             p->unk1D5++;
         }
         break;
     case 4:
-        p->unk204 += p->unk244;
-        p->unk244 += p->unk254;
-        if (p->unk204 <= p->unk2CC) {
-            p->unk204 = p->unk2CC;
-            p->unk244 = 2.0f;
-            p->unk254 = -0.8f;
+        p->unk200.y += p->unk240.y;
+        p->unk240.y += p->unk250.y;
+        if (p->unk200.y <= p->unk2CC) {
+            p->unk200.y = p->unk2CC;
+            p->unk240.y = 2.0f;
+            p->unk250.y = -0.8f;
             p->unk1D5++;
         }
         break;
     case 5:
-        p->unk204 += p->unk244;
-        p->unk244 += p->unk254;
-        if (p->unk204 <= p->unk2CC) {
-            p->unk204 = p->unk2CC;
+        p->unk200.y += p->unk240.y;
+        p->unk240.y += p->unk250.y;
+        if (p->unk200.y <= p->unk2CC) {
+            p->unk200.y = p->unk2CC;
             p->unk1D5++;
         }
         break;

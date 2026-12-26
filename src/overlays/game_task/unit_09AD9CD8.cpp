@@ -10,8 +10,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Vec Vec;
-
 typedef struct {
     u8 pad0[0xE];
     u16 range;
@@ -32,9 +30,9 @@ void func_09AD9CD8_game_task(Unk09AC46B0 *p, TurnArgs *q, s32 flip) {
     u16 r;
 
     if (flip == 0) {
-        p->unk76A = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76A = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0);
     } else {
-        p->unk76A = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - 0x8000;
+        p->unk76A = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0) - 0x8000;
     }
     diff = (u16)(p->unk76A - p->unk1F4);
     r = q->range;

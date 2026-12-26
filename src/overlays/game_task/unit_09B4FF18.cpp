@@ -27,7 +27,7 @@ extern "C" void func_09B4FF18_game_task(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         if (func_0886A58C(D_08A62C7C, (char *)p)) {
-            p->unk204 += 300.0f;
+            p->unk200.y += 300.0f;
             p->unk230 = 0;
             p->vfunc_88(7, 0, 0);
         } else {

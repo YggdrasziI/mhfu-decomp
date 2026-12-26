@@ -35,10 +35,10 @@ void func_09B9C0B0_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, s32 kind) {
     p->unk90[1] = o->unk1F4;
     p->unk90[2] = o->unk1F8;
     p->unk90[3] = o->unk1FC;
-    p->unk40.x = o->unk200;
-    p->unk40.y = o->unk204;
-    p->unk40.z = o->unk208;
-    p->unk40.w = o->unk20C;
+    p->unk40.x = o->unk200.x;
+    p->unk40.y = o->unk200.y;
+    p->unk40.z = o->unk200.z;
+    p->unk40.w = o->unk200.w;
     o->unk33D = 0;
     o->unk3F8 = 0;
     g = D_09C18FD0_game_task;

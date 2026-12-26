@@ -25,10 +25,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -207,9 +203,9 @@ u8 func_09AD4318_game_task(Unk09AC46B0 *self, f32 range, f32 height, u16 ang) {
     *(s32 *)&self->unk2F4 = 0;
     self->unk542 = 0xFF;
     *(s32 *)&self->unk2C4 = 0;
-    x = self->unk200;
-    y = self->unk204;
-    z = self->unk208;
+    x = self->unk200.x;
+    y = self->unk200.y;
+    z = self->unk200.z;
     best = 0.0f;
     found = 0xFF;
     for (i = 0; i < 4; i++) {

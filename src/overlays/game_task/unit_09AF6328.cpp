@@ -57,15 +57,15 @@ extern "C" void func_09AF6328_game_task(Unk09AC46B0 *obj)
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk1D5 = s + 1;
         o->unk280 = 2;
-        o->unk240 = 0.0f;
-        o->unk244 = 16.0f;
-        o->unk244 = 30.0f;
-        o->unk248 = 5.0f;
+        o->unk240.x = 0.0f;
+        o->unk240.y = 16.0f;
+        o->unk240.y = 30.0f;
+        o->unk240.z = 5.0f;
         rot_yp((Vec *)((char *)o + 0x240), 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
-        o->unk250 = 0.0f;
-        o->unk254 = -1.0f;
-        o->unk254 = -3.0f;
-        o->unk258 = 0.0f;
+        o->unk250.x = 0.0f;
+        o->unk250.y = -1.0f;
+        o->unk250.y = -3.0f;
+        o->unk250.z = 0.0f;
         func_09AC5228_game_task(o, 0x16, 0, 0);
         func_09B63140_game_task(D_09C18FD0_game_task, o, 1);
         o->unk1D6 = 0;
@@ -73,12 +73,12 @@ extern "C" void func_09AF6328_game_task(Unk09AC46B0 *obj)
     case 2:
         func_08865E94(o);
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
-        if (o->unk204 - 50.0f <= o->unk2CC) {
+        if (o->unk200.y - 50.0f <= o->unk2CC) {
             if (o->unk33D == 0) {
                 (o->unk1D5)++;
                 func_09AC5228_game_task(o, 0x18, 0, 0);
-                o->unk244 *= 0.5f;
-                o->unk254 = -0.5f;
+                o->unk240.y *= 0.5f;
+                o->unk250.y = -0.5f;
                 o->unk1D7 = 0;
             } else {
                 (o->unk1D5)++;
@@ -89,15 +89,15 @@ extern "C" void func_09AF6328_game_task(Unk09AC46B0 *obj)
         break;
     case 3:
         if (o->unk280 != 0) {
-            if (o->unk204 <= o->unk2CC && o->unk280 != 0) {
-                o->unk204 = o->unk2CC;
+            if (o->unk200.y <= o->unk2CC && o->unk280 != 0) {
+                o->unk200.y = o->unk2CC;
                 o->unk280 = 0;
             } else {
                 func_08865E94(o);
             }
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
-        o->unk204 = o->unk2CC;
+        o->unk200.y = o->unk2CC;
         o->unk280 = 0;
         if (o->unk1D7 != 0) {
             o->unk1D7 = 0;

@@ -16,10 +16,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk09C121B0 *D_09C121B0_game_task;
 
@@ -66,8 +62,8 @@ void func_09B340D0_game_task(Unk089BCC44 *p, u8 mode) {
             if (!func_08864348(&p->unk80, 0, 120.0f)) {
                 break;
             }
-            vec_set((Vec *)(&e->unk20), p->unk200, p->unk204,
-                    p->unk208, 1.0f);
+            vec_set((Vec *)(&e->unk20), p->unk200.x, p->unk200.y,
+                    p->unk200.z, 1.0f);
             e->unk20.unk10 = 3000.0f;
             e->unk20.unk18 = p->unk29A;
             e->unk20.unk16 = 3;

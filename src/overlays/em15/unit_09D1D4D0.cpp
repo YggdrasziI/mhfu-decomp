@@ -113,7 +113,7 @@ void Unk089BBC84::func_09D1D4D0_em15(s32 a1, s32 a2, u8 a3) {
         }
     case 7:
         if ((u16)a2 == 0x10) {
-            this->unk204 = D_09BCC5A8[this->unk29A];
+            this->unk200.y = D_09BCC5A8[this->unk29A];
             this->unk280 = 2;
             if (cur_quest() == 0x16) {
                 a2 = 0;

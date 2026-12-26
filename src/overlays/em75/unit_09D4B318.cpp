@@ -39,9 +39,9 @@ void func_09D4B318_em75(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2) {
     if (p->unkD == 0x18) {
         func_08865F24(o, (Vec *)(&p->unk40), 0x2B);
     } else {
-        p->unk40.x = o->unk200;
-        p->unk40.y = o->unk204;
-        p->unk40.z = o->unk208;
+        p->unk40.x = o->unk200.x;
+        p->unk40.y = o->unk200.y;
+        p->unk40.z = o->unk200.z;
     }
     o->unk33D = 0;
     o->unk3F8 = 0;

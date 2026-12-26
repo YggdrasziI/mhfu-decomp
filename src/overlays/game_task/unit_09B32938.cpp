@@ -52,18 +52,18 @@ u8 func_09B32938_game_task(Unk089BCC44 *p) {
             }
             if (0.0f == v) {
                 r = 2;
-                if (!(p->unk244 > -50.0f)) {
+                if (!(p->unk240.y > -50.0f)) {
                     goto end;
                 }
-                p->unk244 -= 1.0f;
+                p->unk240.y -= 1.0f;
                 goto end;
             } else if (v < 0.0f) {
                 s->unk46 = 0;
-                p->unk244 = 0.0f;
+                p->unk240.y = 0.0f;
                 r = 2;
                 goto end;
             } else {
-                p->unk244 = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / p->unk80.unk10[0].unk4);
+                p->unk240.y = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / p->unk80.unk10[0].unk4);
                 i = 0;
             }
         } while (i != 0);

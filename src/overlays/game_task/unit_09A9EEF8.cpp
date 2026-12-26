@@ -62,7 +62,7 @@ void func_09A9EEF8_game_task(Unk09A652A0 *obj, s32 arg1) {
         func_09A67778_game_task(obj, 0, 0x30, 0);
         return;
     }
-    if (obj->unk204 <= obj->unk2CC) {
+    if (obj->unk200.y <= obj->unk2CC) {
         func_09A67778_game_task(obj, 0, 0x2A, 0);
     }
     func_09AA9810_game_task(obj, 1);

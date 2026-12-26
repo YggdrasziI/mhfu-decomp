@@ -29,9 +29,9 @@ void func_09D1A298_em55(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2)
     p->unkC2 = o->unk324;
     p->unk10 = o;
     p->unk66 = o->unk1F4;
-    p->unk40.x = o->unk200;
-    p->unk40.y = o->unk204;
-    p->unk40.z = o->unk208;
+    p->unk40.x = o->unk200.x;
+    p->unk40.y = o->unk200.y;
+    p->unk40.z = o->unk200.z;
     p->unk90[0] = o->unk1F0;
     p->unk90[1] = o->unk1F4;
     p->unk90[2] = o->unk1F8;

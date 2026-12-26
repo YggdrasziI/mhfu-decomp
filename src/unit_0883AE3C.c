@@ -62,7 +62,7 @@ void func_0883AE3C(Unk089CBBEC *a, char *b) {
         g->unk62C = 0x5A;
         return;
     }
-    *(s32 *)&g->unk5D8 = -1;
+    *(s32 *)&g->unk5D0.z = -1;
     free = 0;
     found = 0;
     p = (char *)&D_089CC438->unk4A0.unk69254.unk8;
@@ -81,8 +81,8 @@ void func_0883AE3C(Unk089CBBEC *a, char *b) {
             }
         } else if (j >= 3) {
             free = 1;
-            if (*(s32 *)&g->unk5D8 < 0) {
-                *(s32 *)&g->unk5D8 = j;
+            if (*(s32 *)&g->unk5D0.z < 0) {
+                *(s32 *)&g->unk5D0.z = j;
             }
         }
     }

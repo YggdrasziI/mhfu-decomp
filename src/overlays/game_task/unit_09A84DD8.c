@@ -16,10 +16,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Rec {
     f32 x;
     f32 y;
@@ -137,13 +133,13 @@ Rec *func_09A84DD8_game_task(UnkObj_A *self) {
             while (r->x != -1.0f) {
                 if (r->n > 0) {
                     vec_set(&pos, r->x, r->y, r->z, 1.0f);
-                    vec_copy((Vec *)&self->unk200, &a);
+                    vec_copy(&self->unk200, &a);
                     vec_copy(&pos, &b);
                     a.y = 0.0f;
                     b.y = 0.0f;
                     dd = dist3(&b, &a);
-                    if (dd <= best_d && self->unk204 >= r->y - 600.0f &&
-                        self->unk204 <= 600.0f + r->y) {
+                    if (dd <= best_d && self->unk200.y >= r->y - 600.0f &&
+                        self->unk200.y <= 600.0f + r->y) {
                         hit = 0;
                         for (i = 0; i < 20; i++) {
                             e = (UnkObj_A *)get_entry(D_09C121B0_game_task, i);
@@ -151,10 +147,10 @@ Rec *func_09A84DD8_game_task(UnkObj_A *self) {
                                 if ((s32)(e->unk1E8 == 0x1D) == 1 &&
                                     (s32)(self->unk29A == e->unk29A) == 1) {
                                     func_09AB1420_game_task(D_09C121B0_game_task, e->unk1E8, 1, buf);
-                                    vec_mul((Vec *)&e->unk220, (Vec *)buf, &t);
-                                    vec_add(&t, (Vec *)&e->unk200, &t);
+                                    vec_mul(&e->unk220, (Vec *)buf, &t);
+                                    vec_add(&t, &e->unk200, &t);
                                     {
-                                        f32 rad = *(f32 *)(buf + 0x10) * e->unk220;
+                                        f32 rad = *(f32 *)(buf + 0x10) * e->unk220.x;
                                         if (dist3r(&pos, &t) <= rad) {
                                             hit = 1;
                                         }

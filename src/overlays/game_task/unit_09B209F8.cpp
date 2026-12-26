@@ -13,8 +13,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec Vec;
-
 extern "C" {
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
@@ -35,19 +33,19 @@ void func_09B209F8_game_task(Unk09AC46B0 *p, s32 dir) {
         p->unk410 &= ~2;
         switch (dir) {
         case 0:
-            p->unk76A = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            p->unk76A = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0);
             break;
         case 1:
-            p->unk76A = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0x8000;
+            p->unk76A = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0) + 0x8000;
             break;
         case 2:
-            p->unk76A = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0x4000;
+            p->unk76A = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0) + 0x4000;
             break;
         case 3:
-            p->unk76A = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0xC000;
+            p->unk76A = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0) + 0xC000;
             break;
         case 4:
-            p->unk76A = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0x9555;
+            p->unk76A = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0) + 0x9555;
             break;
         }
         if ((u16)(p->unk76A - p->unk1F4) >= 0x8000U) {

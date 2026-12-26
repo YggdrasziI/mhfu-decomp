@@ -16,10 +16,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -109,20 +105,20 @@ extern "C" void func_09A9D378_game_task(UnkObj_A *o, s32 mode)
             func_09A6F4C0_game_task(o, 0, 0, 0);
             break;
         case 2:
-            o->unk204 -= 195.0f;
+            o->unk200.y -= 195.0f;
             in.z = -30.0f;
             in.x = 0.0f;
             in.y = 0.0f;
             in.w = 0.0f;
             vec_xform((char *)o->unk10, &in, &out);
-            o->unk200 += out.x;
-            o->unk208 += out.z;
+            o->unk200.x += out.x;
+            o->unk200.z += out.z;
         case 1:
             o->unk1D5 = 2;
             o->unk1D6 = 0;
             func_09A6F4C0_game_task(o, 2, 0, 0);
             func_08865E40(o);
-            o->unk244 = -9.0f;
+            o->unk240.y = -9.0f;
             W((char *)o, 0x254) = 0xBF3A2E8C;
             if (mode == 1) {
                 func_088D5C74(o, 0xC, 4, 0x16);
@@ -146,7 +142,7 @@ extern "C" void func_09A9D378_game_task(UnkObj_A *o, s32 mode)
         } else {
             f = 1.0f;
         }
-        o->unk244 = 2.0f * (15.0f * f);
+        o->unk240.y = 2.0f * (15.0f * f);
         func_08865DD4((Unk09A652A0 *)o, 0x14);
         func_088D5C74(o, 0xC, 2, 0);
         o->unk280 = 2;
@@ -158,7 +154,7 @@ extern "C" void func_09A9D378_game_task(UnkObj_A *o, s32 mode)
         break;
     case 2:
         func_08865E94(o);
-        if (!(o->unk244 < 0.0f)) {
+        if (!(o->unk240.y < 0.0f)) {
             break;
         }
         if (mode != 2) {
@@ -168,10 +164,10 @@ extern "C" void func_09A9D378_game_task(UnkObj_A *o, s32 mode)
                 break;
             }
         }
-        if (!(o->unk2CC >= o->unk204)) {
+        if (!(o->unk2CC >= o->unk200.y)) {
             break;
         }
-        o->unk204 = o->unk2CC;
+        o->unk200.y = o->unk2CC;
         o->unk280 = 0;
         o->unk29C = 0;
         if (o->unk2E4 <= 0) {

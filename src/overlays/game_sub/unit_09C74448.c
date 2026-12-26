@@ -159,9 +159,9 @@ s16 func_09C74448_game_sub(Vec *out, UnkObj_A *o, s32 node, s32 mode) {
         case 0xC:
         case 0x46:
         case 0x19:
-            out->x = o->unk200;
+            out->x = o->unk200.x;
             out->y = o->unk2CC;
-            out->z = o->unk208;
+            out->z = o->unk200.z;
             break;
         }
         break;

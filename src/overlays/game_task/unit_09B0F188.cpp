@@ -38,10 +38,10 @@ extern "C" void func_09B0F188_game_task(Unk089BC854 *p) {
     p->unk2E4 = v;
     p->unk41E = v;
     if ((s32)(p->unk1E8 == 0x13) == 1 || (s32)(p->unk1E8 == 0x18) == 1) {
-        p->unk220 = D_09BDB678_game_task[p->unk4AE];
-        p->unk224 = D_09BDB678_game_task[p->unk4AE];
-        p->unk228 = D_09BDB678_game_task[p->unk4AE];
-        p->unk270 = p->unk220;
+        p->unk220.x = D_09BDB678_game_task[p->unk4AE];
+        p->unk220.y = D_09BDB678_game_task[p->unk4AE];
+        p->unk220.z = D_09BDB678_game_task[p->unk4AE];
+        p->unk270 = p->unk220.x;
         func_09AC7668_game_task(p);
         func_09ACD2B0_game_task(p);
     }
@@ -49,12 +49,12 @@ extern "C" void func_09B0F188_game_task(Unk089BC854 *p) {
     p->unk4B6 = 0;
     sub->unkC = 0;
     sub->unkE = 0;
-    sub->unk20 = p->unk200;
+    sub->unk20 = p->unk200.x;
     sub->unk24 = 0;
-    sub->unk28 = p->unk208;
-    p->unk210 = p->unk200;
-    p->unk214 = p->unk204;
-    p->unk218 = p->unk208;
+    sub->unk28 = p->unk200.z;
+    p->unk210 = p->unk200.x;
+    p->unk214 = p->unk200.y;
+    p->unk218 = p->unk200.z;
     p->vfunc_F4();
     func_09ACF500_game_task(p);
 }

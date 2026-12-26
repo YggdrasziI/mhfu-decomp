@@ -60,15 +60,15 @@ extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, char *, char *);
 void func_09AB3DF0_lobby_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
-        p->unk200 = 7849.0f;
-        p->unk204 = 113.0f;
-        p->unk208 = 9586.0f;
-        p->unk20C = 0.0f;
+        p->unk200.x = 7849.0f;
+        p->unk200.y = 113.0f;
+        p->unk200.z = 9586.0f;
+        p->unk200.w = 0.0f;
         UH((char *)p, 0x320) = p->unk1F4 = 0xE39;
-        p->unk210 = p->unk200;
-        p->unk214 = p->unk204;
-        p->unk218 = p->unk208;
-        p->unk21C = p->unk20C;
+        p->unk210 = p->unk200.x;
+        p->unk214 = p->unk200.y;
+        p->unk218 = p->unk200.z;
+        p->unk21C = p->unk200.w;
         func_088C60FC(D_09A4F060, 4, (char *)p, 0, 0, 0);
         func_088D5C74(p, 1, 0, 0);
         p->unk1D5++;

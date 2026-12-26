@@ -77,19 +77,19 @@ void func_09B193A0_game_task(Unk089BC950 *o)
         o->unk280 = 0;
         func_09AC5228_game_task(o, 0x14, 0, 0);
         func_08865E40(o);
-        if (o->unk204 >= o->unk5D4) {
-            o->unk244 = 75.0f;
-            o->unk254 = -10.0f;
-            o->unk248 = 50.0f;
-            o->unk258 = -1.5f;
+        if (o->unk200.y >= o->unk5D0.y) {
+            o->unk240.y = 75.0f;
+            o->unk250.y = -10.0f;
+            o->unk240.z = 50.0f;
+            o->unk250.z = -1.5f;
         } else {
             f32 d = dist_xz((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0));
-            o->unk248 = 100.0f;
-            o->unk254 = -10.0f;
-            o->unk414 = d / o->unk248;
-            o->unk244 =
-                (1000.0f + o->unk5D4 - o->unk204) / (f32)o->unk414
-                - o->unk254 * (f32)o->unk414 / 2.0f;
+            o->unk240.z = 100.0f;
+            o->unk250.y = -10.0f;
+            o->unk414 = d / o->unk240.z;
+            o->unk240.y =
+                (1000.0f + o->unk5D0.y - o->unk200.y) / (f32)o->unk414
+                - o->unk250.y * (f32)o->unk414 / 2.0f;
         }
         sub->unk20 = 0;
         sub->unk28 = 0;
@@ -109,23 +109,23 @@ void func_09B193A0_game_task(Unk089BC950 *o)
             sub->unk24 = o->unk1F4;
             flag = 1;
             if (o->unk278 & 0xF000000F) {
-                sub->unk8 = o->unk248;
-                *(s32 *)&o->unk248 = 0;
+                sub->unk8 = o->unk240.z;
+                *(s32 *)&o->unk240.z = 0;
             }
             func_09AC8DE0_game_task(o, (char *)&sub->unk20);
             if (sub->unk8 != 0.0f) {
-                o->unk248 = sub->unk8;
+                o->unk240.z = sub->unk8;
                 sub->unk8 = 0.0f;
             }
-            if (o->unk248 < 10.0f) {
-                o->unk248 = 10.0f;
-                *(s32 *)&o->unk258 = 0;
+            if (o->unk240.z < 10.0f) {
+                o->unk240.z = 10.0f;
+                *(s32 *)&o->unk250.z = 0;
             }
         }
-        if (flag && o->unk204 <= o->unk2CC) {
+        if (flag && o->unk200.y <= o->unk2CC) {
             (o->unk1D5)++;
             o->unk280 = 0;
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             func_09AC5228_game_task(o, 0x15, 0, 0);
         }
         break;

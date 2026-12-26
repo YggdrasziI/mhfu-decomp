@@ -35,9 +35,9 @@ void func_09D31538_em75(Unk089BB69C *p) {
         p->unk1D5 += 1;
         func_09AC5228(p, 0x33, 1, 0);
         p->unk280 = 0;
-        p->unk200 = 11815.0f;
-        p->unk204 = 300.0f;
-        p->unk208 = 10200.0f;
+        p->unk200.x = 11815.0f;
+        p->unk200.y = 300.0f;
+        p->unk200.z = 10200.0f;
         p->unk1F4 = 0xCE39;
         p->unk414 = 120;
         break;
@@ -52,9 +52,9 @@ void func_09D31538_em75(Unk089BB69C *p) {
             p->unk1D5 += 1;
             func_09AC5228(p, 0x3A, 1, 0);
             p->unk414 = 2;
-            p->unk200 = 11330.0f;
-            p->unk204 = 300.0f;
-            p->unk208 = 10530.0f;
+            p->unk200.x = 11330.0f;
+            p->unk200.y = 300.0f;
+            p->unk200.z = 10530.0f;
             p->unk1F4 = 0xCAAB;
         }
         break;
@@ -70,9 +70,9 @@ void func_09D31538_em75(Unk089BB69C *p) {
         if (func_08864408(&p->unk80, 0, 350.0f)) {
             p->unk1D5 += 1;
             func_09AC5228(p, 0x2E, 1, 0);
-            p->unk200 = 9550.0f;
-            p->unk204 = 300.0f;
-            p->unk208 = 11950.0f;
+            p->unk200.x = 9550.0f;
+            p->unk200.y = 300.0f;
+            p->unk200.z = 11950.0f;
             p->unk1F4 = 0x5B06;
         }
         break;
@@ -83,9 +83,9 @@ void func_09D31538_em75(Unk089BB69C *p) {
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09AC5228(p, 0x11, 0, 0);
-            p->unk5D0 = 10170.0f;
-            p->unk5D4 = 300.0f;
-            p->unk5D8 = 12070.0f;
+            p->unk5D0.x = 10170.0f;
+            p->unk5D0.y = 300.0f;
+            p->unk5D0.z = 12070.0f;
             p->unk1F0 = 0;
             p->unk1F8 = 0;
             p->unk414 = 80;

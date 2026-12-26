@@ -11,13 +11,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Vec {
-    float x;
-    float y;
-    float z;
-    float w;
-} Vec;
-
 extern "C" {
 extern Vec D_09BB75C0_game_task;
 extern Vec D_09BB75D0_game_task;

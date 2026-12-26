@@ -9,10 +9,6 @@ typedef int s32;
 typedef short s16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Scene {
     char pad00[0x40];
     Vec eye;

@@ -13,24 +13,20 @@
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09D1A060 *D_09D1A060;
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 
 s32 func_09AD4BD0_game_task(Unk09AC46B0 *o) {
     f32 h;
-    o->unk240 += o->unk250;
-    o->unk244 += o->unk254;
-    o->unk248 += o->unk258;
-    o->unk200 += o->unk240;
-    o->unk204 += o->unk244;
-    o->unk208 += o->unk248;
+    o->unk240.x += o->unk250.x;
+    o->unk240.y += o->unk250.y;
+    o->unk240.z += o->unk250.z;
+    o->unk200.x += o->unk240.x;
+    o->unk200.y += o->unk240.y;
+    o->unk200.z += o->unk240.z;
     h = func_09C3DA00(D_09D1A060, (Vec *)((char *)o + 0x200));
-    if (o->unk204 <= h) {
-        o->unk204 = h;
+    if (o->unk200.y <= h) {
+        o->unk200.y = h;
         return 1;
     }
     return 0;

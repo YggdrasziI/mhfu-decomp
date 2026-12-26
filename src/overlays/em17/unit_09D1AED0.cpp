@@ -90,7 +90,7 @@ void func_09D1AED0_em17(Unk09AC46B0 *p) {
     if (p->unk324 != s->unk2) {
         s->unk2 = p->unk324;
     }
-    s->unk1B = func_09C411A8(D_09D1A060, (Vec *)&p->unk200);
+    s->unk1B = func_09C411A8(D_09D1A060, &p->unk200);
     switch (s->unk2) {
     case 0x3e9:
         break;
@@ -378,10 +378,10 @@ void func_09D1AED0_em17(Unk09AC46B0 *p) {
             func_09B64AA0(D_09C18FD0, p, 0x18);
         }
         if (window(p, 64.0f, 88.0f) && ((D_089CC438->unk1C & 3) == 0)) {
-            func_09C8A430(p, 0x1a, 0x0, p->unk220 / D_09BB89B0[p->unk1E8].unk40[0]);
+            func_09C8A430(p, 0x1a, 0x0, p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0]);
         }
         if (window(p, 208.0f, 268.0f) && ((D_089CC438->unk1C & 3) == 0)) {
-            func_09C8A430(p, 0x1a, 0x1, p->unk220 / D_09BB89B0[p->unk1E8].unk40[0]);
+            func_09C8A430(p, 0x1a, 0x1, p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0]);
         }
         break;
     case 0x452:
@@ -445,10 +445,10 @@ void func_09D1AED0_em17(Unk09AC46B0 *p) {
             func_09B64AA0(D_09C18FD0, p, 0x20);
         }
         if (func_08864348(&p->unk80, 0, 64.0f)) {
-            func_09C8A430(p, 0xd, 0x0, p->unk220);
+            func_09C8A430(p, 0xd, 0x0, p->unk220.x);
         }
         if (func_08864348(&p->unk80, 0, 66.0f)) {
-            func_09C8A430(p, 0x15, 0x0, p->unk220);
+            func_09C8A430(p, 0x15, 0x0, p->unk220.x);
         }
         break;
     case 0x45c:

@@ -41,7 +41,7 @@ void func_09D24420_em83(Unk089BB4A4 *obj, u8 arg) {
         func_09ABAEF0(obj);
         if (arg == 1) {
             func_09C97120(obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk80.unk10[0].unkC / 2.0f));
-            func_09AD7A08(obj, (f32 *)&obj->unk200, 0);
+            func_09AD7A08(obj, (f32 *)&obj->unk200.x, 0);
         }
         break;
     case 1:

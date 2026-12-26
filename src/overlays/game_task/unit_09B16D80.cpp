@@ -35,7 +35,7 @@ s32 func_09B16D80_game_task(Unk089BC950 *self) {
     }
     f = sub->unk56;
     if (f == 0.0f || f == 1.0f) {
-        self->unk248 = t[1];
+        self->unk240.z = t[1];
     } else {
         i = 1;
         do {
@@ -48,13 +48,13 @@ s32 func_09B16D80_game_task(Unk089BC950 *self) {
                     r = 4;
                     break;
                 }
-                self->unk248 = (e[1] - e[-1]) / ((x - e[-2]) / self->unk80.unk10[0].unk4);
+                self->unk240.z = (e[1] - e[-1]) / ((x - e[-2]) / self->unk80.unk10[0].unk4);
                 i = 0;
             }
         } while (i != 0);
     }
     if (self->unk278 & 0xF000000F) {
-        *(s32 *)&self->unk248 = 0;
+        *(s32 *)&self->unk240.z = 0;
     }
     return r;
 }

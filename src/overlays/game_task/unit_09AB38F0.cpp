@@ -16,10 +16,6 @@ typedef float f32;
 
 #include "unk_records.h"
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern "C" UnkRec1D0_A D_09BB89B0_game_task[];
 

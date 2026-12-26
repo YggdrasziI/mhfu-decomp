@@ -13,10 +13,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Step {
     char pad0[0xC];
     u16 hC;
@@ -140,7 +136,7 @@ void func_09ACB910_lobby_task(UnkObj_A *self) {
     }
     if (D_089CC438->unk4A0.unk69254.unk0 == 1) {
         if (func_09C1B810(D_09CFB898, self->unk1E6) != 0) {
-            self->unk2CC = self->unk204;
+            self->unk2CC = self->unk200.y;
         } else {
             self->unk2CC = -100.0f;
         }

@@ -46,9 +46,9 @@ extern "C" void func_09AE06A0_game_task(Unk089BC170 *p) {
         case 1:
         case 3:
         case 5:
-            p->unk220 = 2.7f;
-            p->unk224 = 2.7f;
-            p->unk228 = 2.7f;
+            p->unk220.x = 2.7f;
+            p->unk220.y = 2.7f;
+            p->unk220.z = 2.7f;
             p->unk270 = 2.7f;
             break;
         }
@@ -78,8 +78,8 @@ extern "C" void func_09AE06A0_game_task(Unk089BC170 *p) {
     func_09AC7668_game_task(p);
     sub->unk1C = 0;
     sub->unk1E = 0;
-    sub->unk0 = p->unk200;
+    sub->unk0 = p->unk200.x;
     sub->unk4 = 0;
-    sub->unk8 = p->unk208;
+    sub->unk8 = p->unk200.z;
     p->vfunc_F4();
 }

@@ -15,10 +15,6 @@ typedef signed char s8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Vec3 {
     f32 x, y, z;
 } Vec3;
@@ -78,7 +74,7 @@ void func_09B14E18_game_task(Unk09AC46B0 *self) {
     v.x = r->x;
     v.y = r->y;
     v.z = r->z;
-    dist3(&v, (Vec *)&self->unk200, &d);
+    dist3(&v, &self->unk200, &d);
     if (!(d >= 5000.0f)) {
         return;
     }

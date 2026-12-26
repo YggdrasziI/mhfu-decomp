@@ -17,10 +17,6 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk089CBBE4 *D_089CBBE4;
 
 #define F32(p, o) (*(f32 *)((char *)(p) + (o)))

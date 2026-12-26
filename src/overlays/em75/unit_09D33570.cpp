@@ -43,10 +43,10 @@ void func_09D33570_em75(Unk089BB69C *o) {
         o->unk280 = 2;
         o->unk410 &= ~2;
         func_09AC5228(o, 0x4D, 0, 0);
-        if (o->unk244 > -50.0f) {
-            o->unk244 = -50.0f;
+        if (o->unk240.y > -50.0f) {
+            o->unk240.y = -50.0f;
         }
-        o->unk254 = -10.0f;
+        o->unk250.y = -10.0f;
         q->unk40 = 0;
         q->unk48 = 0;
         if (o->unk1E8 == 0x51 && (s32)((o->unk638 & 0x20) != 0) != 0) {
@@ -56,9 +56,9 @@ void func_09D33570_em75(Unk089BB69C *o) {
     case 1:
         q->unk44 = o->unk1F4;
         func_09AC8DE0(o, &q->unk40);
-        if (o->unk204 <= o->unk2CC) {
+        if (o->unk200.y <= o->unk2CC) {
             o->unk1D5++;
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             o->unk280 = 0;
             func_09AC5228(o, 0x4E, 0, 0);
             func_08865E40(o);

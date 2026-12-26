@@ -93,8 +93,8 @@ void func_09AAAF88_lobby_task(Unk088CE05C *p) {
         }
         vec_xform((Mtx *)((char *)p + 0x10), &v, &d);
         if (D_089CC438->unk28 == p->unk1E6) {
-            p->unk200 += d.x;
-            p->unk208 += d.z;
+            p->unk200.x += d.x;
+            p->unk200.z += d.z;
         }
         if ((s32)(p->unk1E6 == D_089CC438->unk28) != 0) {
             r = func_09AA97E0_lobby_task(p);

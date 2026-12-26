@@ -324,7 +324,7 @@ sw:
         if (func_0886A30C(D_08A62C7C, 0) == 1) {
             if (this->unk298 != 6 && this->unk298 != 5) {
                 this->unk4B5 = 0;
-                if (this->unk29A == D_089CC438->unk6AF0E && this->unk204 <= 3500.0f) {
+                if (this->unk29A == D_089CC438->unk6AF0E && this->unk200.y <= 3500.0f) {
                     func_08813B3C(D_089CBBE4, this);
                 }
                 if (this->unk280 == 2) {

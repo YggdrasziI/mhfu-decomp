@@ -69,9 +69,9 @@ void func_09C75620_game_sub(UnkObj_A *ent, u8 kind, Vec *pos, f32 f) {
                 v.y = 0.0f;
                 v.z = 128.0f;
                 rot_yp(&v, 6.2831855f * (360.0f * (f32)ent->unk1F4 / 65536.0f / 360.0f));
-                o->unk10.x = ent->unk200 + v.x;
+                o->unk10.x = ent->unk200.x + v.x;
                 o->unk10.y = ent->unk2CC + v.y;
-                o->unk10.z = ent->unk208 + v.z;
+                o->unk10.z = ent->unk200.z + v.z;
             } else if (pos != 0) {
                 vec_copy(&o->unk10, pos);
             }

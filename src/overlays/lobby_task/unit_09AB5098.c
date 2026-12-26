@@ -107,9 +107,9 @@ void func_09AB5098_lobby_task(UnkObj_A *o) {
     mtx_identity(&m);
     mtx_euler(&m, 9.58738e-5f * (f32)-*(s16 *)((char *)o + 0x680), 9.58738e-5f * (f32)o->unk1F4, 0.0f);
     vec_xform(&in, &m, &in);
-    in.x += o->unk200;
-    in.y += 100.0f + o->unk204;
-    in.z += o->unk208;
+    in.x += o->unk200.x;
+    in.y += 100.0f + o->unk200.y;
+    in.z += o->unk200.z;
     func_08814674(D_089CBBE4, &out.x, &in.x);
     if (out.w > 0.0f) {
         g = D_089CBBEC;

@@ -17,8 +17,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern u16 D_09CE5008[];
@@ -147,24 +145,24 @@ void Unk089BC950::func_09B161B8_game_task(s32 a1, s32 a2, u8 a3) {
             switch (conv_id(this->unk29A)) {
             case 0x22:
                 i = 1;
-                vec_set((Vec *)&this->unk200, D_09BE0228_game_task, D_09BE022C_game_task, D_09BE0230_game_task, 0.0f);
+                vec_set(&this->unk200, D_09BE0228_game_task, D_09BE022C_game_task, D_09BE0230_game_task, 0.0f);
                 vec_set((Vec *)(((char *)this + 0x210)), D_09BE0210_game_task[i * 6], D_09BE0214_game_task[i * 6], D_09BE0218_game_task[i * 6], 0.0f);
                 vec_set(&b, D_09BE021C_game_task[i * 6], D_09BE0220_game_task[i * 6], D_09BE0224_game_task[i * 6], 0.0f);
-                this->unk1F4 = func_09AC8AF0_game_task(this, (Vec *)&this->unk200, &b);
+                this->unk1F4 = func_09AC8AF0_game_task(this, &this->unk200, &b);
                 break;
             case 0x64:
                 i = 0;
-                vec_set((Vec *)&this->unk200, D_09BE02D0_game_task[0], D_09BE02D4_game_task[0], D_09BE02D8_game_task[0], 0.0f);
+                vec_set(&this->unk200, D_09BE02D0_game_task[0], D_09BE02D4_game_task[0], D_09BE02D8_game_task[0], 0.0f);
                 vec_set((Vec *)(((char *)this + 0x210)), D_09BE02D0_game_task[i * 6], D_09BE02D4_game_task[i * 6], D_09BE02D8_game_task[i * 6], 0.0f);
                 vec_set(&b, D_09BE02D8_game_task[i * 6 + 1], D_09BE02E0_game_task[i * 6], D_09BE02E4_game_task[i * 6], 0.0f);
-                this->unk1F4 = func_09AC8AF0_game_task(this, (Vec *)&this->unk200, &b);
+                this->unk1F4 = func_09AC8AF0_game_task(this, &this->unk200, &b);
                 break;
             case 0xA7:
                 i = 0;
-                vec_set((Vec *)&this->unk200, D_09BE02E8_game_task[0], D_09BE02EC_game_task[0], D_09BE02F0_game_task[0], 0.0f);
+                vec_set(&this->unk200, D_09BE02E8_game_task[0], D_09BE02EC_game_task[0], D_09BE02F0_game_task[0], 0.0f);
                 vec_set((Vec *)(((char *)this + 0x210)), D_09BE02E8_game_task[i * 6], D_09BE02EC_game_task[i * 6], D_09BE02F0_game_task[i * 6], 0.0f);
                 vec_set(&b, D_09BE02F0_game_task[i * 6 + 1], D_09BE02F8_game_task[i * 6], D_09BE02FC_game_task[i * 6], 0.0f);
-                this->unk1F4 = func_09AC8AF0_game_task(this, (Vec *)&this->unk200, &b);
+                this->unk1F4 = func_09AC8AF0_game_task(this, &this->unk200, &b);
                 break;
             }
         }

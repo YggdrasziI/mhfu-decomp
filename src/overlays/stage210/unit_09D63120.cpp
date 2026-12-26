@@ -75,8 +75,8 @@ void Unk089C9040::func_09D63120_stage210() {
             a = e->a;
             b = e->b;
             c = e->c;
-            dx = ent->unk200 - e->x;
-            dz = ent->unk208 - e->z;
+            dx = ent->unk200.x - e->x;
+            dz = ent->unk200.z - e->z;
             d = fsqrt(dx * dx + dz * dz);
             if (bestd < 0.0f || bestd > d) {
                 bestd = d;

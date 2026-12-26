@@ -18,11 +18,11 @@ void func_09A819D8_game_task(Unk089BB330 *p)
     switch (p->unk120C) {
     case 0:
         func_09A75930_game_task((Unk089BB330 *)(char *)p, 0x424, 4, 0);
-        *(s32 *)&p->unk240 = 0;
-        *(s32 *)&p->unk244 = 0;
-        *(s32 *)&p->unk248 = 0;
-        *(s32 *)&p->unk250 = 0;
-        *(s32 *)&p->unk258 = 0;
+        *(s32 *)&p->unk240.x = 0;
+        *(s32 *)&p->unk240.y = 0;
+        *(s32 *)&p->unk240.z = 0;
+        *(s32 *)&p->unk250.x = 0;
+        *(s32 *)&p->unk250.z = 0;
         p->unk35E = 30000;
         p->unk280 = 3;
         p->unk120C = 1;

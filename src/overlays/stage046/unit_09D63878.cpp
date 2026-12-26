@@ -81,7 +81,7 @@ void Unk089C17D0::func_09D63888_stage046() {
     bestd = -1.0f;
     e = D_09D63F60_stage046;
     n = 13 - q->unk1;
-    pos = *(Vec *)&ent->unk200;
+    pos = *&ent->unk200;
     if ((u8)func_08813E20(D_089CBBE4) == 1) {
         pos = vget(D_08A62D8C);
     }

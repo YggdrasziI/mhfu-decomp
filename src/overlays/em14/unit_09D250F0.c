@@ -9,10 +9,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk089CC438 *D_089CC438;
 extern void func_09AD8638(UnkObj_A *);
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
@@ -65,14 +61,14 @@ void func_09D250F0_em14(Unk09AC46B0 *p) {
         func_09AD8638((UnkObj_A *)p);
         p->unk1D5++;
         p->unk280 = 4;
-        p->unk200 = 8492.0f;
-        p->unk204 = 50.0f;
-        p->unk208 = 5247.0f;
-        p->unk5D0 = 6040.0f;
-        p->unk5D4 = 50.0f;
-        p->unk5D8 = 8236.0f;
+        p->unk200.x = 8492.0f;
+        p->unk200.y = 50.0f;
+        p->unk200.z = 5247.0f;
+        p->unk5D0.x = 6040.0f;
+        p->unk5D0.y = 50.0f;
+        p->unk5D0.z = 8236.0f;
         p->unk1F0 = 0;
-        p->unk1F4 = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk1F4 = func_09AC8AF0((UnkObj_A *)p, &p->unk200, &p->unk5D0);
         p->unk1F8 = 0;
         func_09AC5228((UnkObj_A *)p, 1, 0, 0);
         p->unk414 = 500;
@@ -81,16 +77,16 @@ void func_09D250F0_em14(Unk09AC46B0 *p) {
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5++;
             p->unk280 = 4;
-            p->unk5D0 = 5237.0f;
-            p->unk5D4 = 50.0f;
-            p->unk5D8 = 10800.0f;
-            p->unk1F4 = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            p->unk5D0.x = 5237.0f;
+            p->unk5D0.y = 50.0f;
+            p->unk5D0.z = 10800.0f;
+            p->unk1F4 = func_09AC8AF0((UnkObj_A *)p, &p->unk200, &p->unk5D0);
             p->unk414 = 300;
             func_09AC5228((UnkObj_A *)p, 0x11, 0, 100);
         }
         break;
     case 2:
-        d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        d = dist_xz(&p->unk200, &p->unk5D0);
         if ((p->unk414 & 7) == 0) {
             func_09D26CA0_em14(p, 0x22, 0x23);
         }
@@ -117,18 +113,18 @@ void func_09D250F0_em14(Unk09AC46B0 *p) {
     case 4:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5++;
-            p->unk200 = 7100.0f;
-            p->unk204 = 50.0f;
-            p->unk208 = 13545.0f;
-            p->unk5D0 = 10000.0f;
-            p->unk5D4 = 50.0f;
-            p->unk5D8 = 9100.0f;
-            p->unk1F4 = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            p->unk200.x = 7100.0f;
+            p->unk200.y = 50.0f;
+            p->unk200.z = 13545.0f;
+            p->unk5D0.x = 10000.0f;
+            p->unk5D0.y = 50.0f;
+            p->unk5D0.z = 9100.0f;
+            p->unk1F4 = func_09AC8AF0((UnkObj_A *)p, &p->unk200, &p->unk5D0);
             func_09AC5228((UnkObj_A *)p, 0x11, 0, 0);
         }
         break;
     case 5:
-        d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        d = dist_xz(&p->unk200, &p->unk5D0);
         if (--p->unk414 <= 0 || d <= 200.0f) {
             p->unk1D5++;
             func_09AC5228((UnkObj_A *)p, 1, 0, 0);

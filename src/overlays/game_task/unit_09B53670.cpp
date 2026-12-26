@@ -26,10 +26,6 @@ typedef unsigned char u8;
 typedef float f32;
 typedef unsigned int u32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -115,9 +111,9 @@ void func_09B53670_game_task(Unk09AC46B0 *p, s8 kind) {
         e = func_088DCEBC(D_09A4F0C4, p->unk542);
         if (e != 0) {
             rot_yp(&pos, 6.2831855f * (360.0f * (f32)e->unk1F4 / 65536.0f / 360.0f));
-            pos.x += e->unk200;
-            pos.y += e->unk204;
-            pos.z += e->unk208;
+            pos.x += e->unk200.x;
+            pos.y += e->unk200.y;
+            pos.z += e->unk200.z;
         }
         lim = 300.0f;
         if (vec_dist((Vec *)((char *)p + 0x200), &pos) < lim ||

@@ -9,10 +9,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 void func_09AD8778(Unk09AC46B0 *o, s32 a);
 void func_09ABAEF0(Unk09AC46B0 *o);
@@ -38,8 +34,8 @@ void func_09D21B48_em21(Unk089BB990 *obj) {
         func_09ABAEF0(obj);
         func_09AC5228(obj, 0x7E, 0, 0);
         func_08865E40(obj);
-        obj->unk244 = 60.0f;
-        obj->unk254 = -2.75f;
+        obj->unk240.y = 60.0f;
+        obj->unk250.y = -2.75f;
         q->unk20 = 0;
         q->unk28 = 0;
         obj->unk4B6 = 2;
@@ -49,7 +45,7 @@ void func_09D21B48_em21(Unk089BB990 *obj) {
         func_09AC8CF8(obj, (s32 *)&q->unk20);
         func_09AD8778(obj, 2);
         obj->unk4B6 = 2;
-        if (obj->unk204 > obj->unk2A0) {
+        if (obj->unk200.y > obj->unk2A0) {
             obj->unk280 = 2;
             obj->unk1D5++;
             func_09D28560_em21(obj, 8.0f);
@@ -60,7 +56,7 @@ void func_09D21B48_em21(Unk089BB990 *obj) {
         func_09AC8DE0(obj, (s32 *)&q->unk20);
         func_09AD8778(obj, 2);
         obj->unk4B6 = 2;
-        if (obj->unk204 <= obj->unk2A0) {
+        if (obj->unk200.y <= obj->unk2A0) {
             obj->unk1D5++;
             obj->unk280 = 4;
             func_09D28560_em21(obj, 8.0f);
@@ -69,7 +65,7 @@ void func_09D21B48_em21(Unk089BB990 *obj) {
     case 3:
         func_09AD8778(obj, 2);
         obj->unk4B6 = 2;
-        if (obj->unk204 <= obj->unk2A0) {
+        if (obj->unk200.y <= obj->unk2A0) {
             obj->unk1D5++;
             obj->unk410 &= ~2;
             obj->unk280 = 4;

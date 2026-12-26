@@ -161,7 +161,7 @@ extern "C" void func_09AE1B70_game_task(Unk09AC46B0 *s, s32 mode) {
             break;
         }
         ia.x = 0;
-        ia.y = func_09AC8AF0_game_task(s, (Vec *)&s->unk200, (Vec *)&s->unk5D0);
+        ia.y = func_09AC8AF0_game_task(s, &s->unk200, &s->unk5D0);
         ia.z = 0;
         ia.w = 0;
         ang_to_vec(&fa, &ia);
@@ -171,12 +171,12 @@ extern "C" void func_09AE1B70_game_task(Unk09AC46B0 *s, s32 mode) {
         in.x = 0.0f;
         in.y = 0.0f;
         vec_xform(&in, &m, &out);
-        s->unk5D0 += out.x;
-        s->unk5D8 += out.z;
-        s->unk464 = func_09AC8AF0_game_task(s, (Vec *)&s->unk200, (Vec *)&s->unk5D0);
+        s->unk5D0.x += out.x;
+        s->unk5D0.z += out.z;
+        s->unk464 = func_09AC8AF0_game_task(s, &s->unk200, &s->unk5D0);
         break;
     case 1:
-        dist3((Vec *)&s->unk5D0, (Vec *)&s->unk200, &d);
+        dist3(&s->unk5D0, &s->unk200, &d);
         if (d < 100.0f ||
             --s->unk414 <= 0) {
             s->unk1D5 += 1;

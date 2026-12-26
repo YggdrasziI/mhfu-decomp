@@ -35,23 +35,23 @@ void func_09D22B00_em15(Unk089BBC84 *p, s32 arg1) {
             p->unk1D5 += 1;
             p->unk280 = 2;
             func_08865E40(p);
-            p->unk244 = 100.0f;
-            p->unk254 = -5.0f;
+            p->unk240.y = 100.0f;
+            p->unk250.y = -5.0f;
             if (arg1 == 1) {
-                p->unk248 = 100.0f;
+                p->unk240.z = 100.0f;
             }
             func_09D27C00_em15(p);
         }
         break;
     case 2:
         func_09AC8DE0(p, (char *)&p->unk1F0);
-        if (p->unk244 < 50.0f) {
-            p->unk244 = 50.0f;
-            p->unk254 = 0.0f;
+        if (p->unk240.y < 50.0f) {
+            p->unk240.y = 50.0f;
+            p->unk250.y = 0.0f;
         }
-        if (p->unk204 > p->unk2A0 - 580.0f) {
+        if (p->unk200.y > p->unk2A0 - 580.0f) {
             p->unk1D5 += 1;
-            p->unk204 = p->unk2A0;
+            p->unk200.y = p->unk2A0;
             func_09AC5228(p, 0x76, 0, 0);
             p->unk529 = 5;
         }

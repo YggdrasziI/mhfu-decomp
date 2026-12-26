@@ -382,20 +382,20 @@ skip:
         if (p->unk29A == D_089CC438->unk6AF0E) {
             if (p->unk280 == 4) {
                 f32 d = p->unk2A0 - p->unk2A8;
-                if (p->unk204 > d) {
-                    p->unk204 = d;
+                if (p->unk200.y > d) {
+                    p->unk200.y = d;
                 }
                 if (p->unk2CC >= p->unk2A0 - 1000.0f) {
                     p->unk2CC = p->unk2A0 - 1000.0f;
                 }
-                if (p->unk204 < p->unk2CC) {
-                    p->unk204 = p->unk2CC;
+                if (p->unk200.y < p->unk2CC) {
+                    p->unk200.y = p->unk2CC;
                 }
             }
             if (p->unk280 == 0 || p->unk280 == 3) {
                 p->unk2CC = p->unk2A0;
-                if (p->unk204 < p->unk2CC) {
-                    p->unk204 = p->unk2CC;
+                if (p->unk200.y < p->unk2CC) {
+                    p->unk200.y = p->unk2CC;
                 }
             }
         }

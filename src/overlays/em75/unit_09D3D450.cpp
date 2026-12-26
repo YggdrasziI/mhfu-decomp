@@ -43,7 +43,7 @@ s32 func_09D3D450_em75(Unk089BB69C *self) {
                     r = 4;
                     break;
                 }
-                self->unk248 = (e->b - e[-1].b) / ((e->a - e[-1].a) / self->unk80.unk10[0].unk4);
+                self->unk240.z = (e->b - e[-1].b) / ((e->a - e[-1].a) / self->unk80.unk10[0].unk4);
                 i = 0;
             }
         } while (i != 0);

@@ -49,14 +49,14 @@ void func_09D29508_em54(Unk089BECA0 *o) {
         o->unk414 = 0xC8;
         s->unk49 = 0;
         func_08865E40(o);
-        o->unk244 = -10.0f;
-        o->unk200 = 9329.0f;
-        o->unk204 = 3000.0f;
-        o->unk208 = 9973.0f;
+        o->unk240.y = -10.0f;
+        o->unk200.x = 9329.0f;
+        o->unk200.y = 3000.0f;
+        o->unk200.z = 9973.0f;
         o->unk1F4 = 0xFC00;
-        o->unk5D0 = 9329.0f;
-        o->unk5D4 = 100.0f;
-        o->unk5D8 = 9973.0f;
+        o->unk5D0.x = 9329.0f;
+        o->unk5D0.y = 100.0f;
+        o->unk5D0.z = 9973.0f;
         break;
     case 1:
         if (--o->unk414 <= 0) {
@@ -65,12 +65,12 @@ void func_09D29508_em54(Unk089BECA0 *o) {
         break;
     case 2:
         func_09AC8CF8(o, (s32 *)&o->unk1F0);
-        if (o->unk204 <= o->unk5D4) {
+        if (o->unk200.y <= o->unk5D0.y) {
             o->unk1D5++;
             o->unk414 = 0xAA;
-            o->unk200 = 9329.0f;
-            o->unk204 = 100.0f;
-            o->unk208 = 9973.0f;
+            o->unk200.x = 9329.0f;
+            o->unk200.y = 100.0f;
+            o->unk200.z = 9973.0f;
             o->unk1F4 = 0xFC00;
         }
         break;
@@ -78,9 +78,9 @@ void func_09D29508_em54(Unk089BECA0 *o) {
         if (--o->unk414 <= 0) {
             o->unk1D5++;
             func_09AC8EE0(o, 0x11, 0, 0);
-            o->unk200 = 9329.0f;
-            o->unk204 = 0.0f;
-            o->unk208 = 9973.0f;
+            o->unk200.x = 9329.0f;
+            o->unk200.y = 0.0f;
+            o->unk200.z = 9973.0f;
             o->unk1F4 = 0xFC00;
         }
         break;

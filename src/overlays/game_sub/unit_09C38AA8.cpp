@@ -248,7 +248,7 @@ void func_09C38AA8_game_sub(Unk09D1A060 *arg0, Vec *arg1, Vec *arg2, f32 f, u16 
     loc.f = f;
     loc.a = 1;
     loc.b = 1;
-    pos = (Vec *)&arg4->unk200;
+    pos = &arg4->unk200;
     n = 0;
     loc.dist = vec_dist(&loc.p0, &loc.p1);
     mask = func_088DA324(arg4, arg4) == 1 ? 0x7FFF : 0xFFFF;

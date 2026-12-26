@@ -21,10 +21,6 @@ typedef float f32;
 #include "unk_objects.h"
 #include "unk_records.h"
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Rec {
     s16 id;
     s16 pad2[3];
@@ -156,7 +152,7 @@ void func_09C37F30_game_sub(UnkObj_A *a, UnkObj_A *b) {
     f32 lim;
     f32 y;
 
-    vec_copy_s((Vec *)&a->unk200, &saved);
+    vec_copy_s(&a->unk200, &saved);
     n = 0;
     rec = (Rec *)D_09BB89B0[b->unk1E8].unk50;
     while (rec->id != -1) {
@@ -220,30 +216,30 @@ void func_09C37F30_game_sub(UnkObj_A *a, UnkObj_A *b) {
         }
     }
     if (b->unk2C8 < a->unk2C8) {
-        vec_sub_s((Vec *)&b->unk200, &sum, (Vec *)&b->unk200);
+        vec_sub_s(&b->unk200, &sum, &b->unk200);
         b->unk410 |= 0x80;
     } else if (b->unk2C8 == a->unk2C8) {
         vec_scale_s(&sum, &tmp, 0.5f);
-        vec_add((Vec *)&a->unk200, (Vec *)&a->unk200, &tmp);
+        vec_add(&a->unk200, &a->unk200, &tmp);
         vec_scale_s(&sum, &tmp, -0.5f);
-        vec_add((Vec *)&b->unk200, (Vec *)&b->unk200, &tmp);
+        vec_add(&b->unk200, &b->unk200, &tmp);
         a->unk410 |= 0x80;
         b->unk410 |= 0x80;
     } else {
-        vec_add_s((Vec *)&a->unk200, &sum, (Vec *)&a->unk200);
+        vec_add_s(&a->unk200, &sum, &a->unk200);
         a->unk410 |= 0x80;
     }
     lim = a->unk2CC;
-    y = a->unk204;
+    y = a->unk200.y;
     if (y < lim) {
-        a->unk204 = lim;
+        a->unk200.y = lim;
     } else {
         f32 top = 480.0f + lim;
         if (saved.y < top && y > top) {
-            a->unk204 = top;
+            a->unk200.y = top;
         }
     }
-    vec_sub_r(&saved, (Vec *)&a->unk200, &sum);
+    vec_sub_r(&saved, &a->unk200, &sum);
     vec_add((Vec *)((char *)a + 0x4A0), (Vec *)((char *)a + 0x4A0), &sum);
     vec_add((Vec *)&a->unk4C0, (Vec *)&a->unk4C0, &sum);
 }

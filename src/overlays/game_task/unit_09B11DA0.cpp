@@ -35,7 +35,7 @@ u8 func_09B11DA0_game_task(Unk089BC854 *self, Unk089BC854_790 *obj) {
     {
         t = (f32)obj->unk44;
         if (t == 0.0f || t == 1.0f) {
-            self->unk244 = tbl[0].y;
+            self->unk240.y = tbl[0].y;
         } else {
             i = 1;
             do {
@@ -50,7 +50,7 @@ u8 func_09B11DA0_game_task(Unk089BC854 *self, Unk089BC854_790 *obj) {
                     ret = 2;
                     break;
                 }
-                self->unk244 = (p->y - p[-1].y) / ((p->x - p[-1].x) / self->unk80.unk10[0].unk4);
+                self->unk240.y = (p->y - p[-1].y) / ((p->x - p[-1].x) / self->unk80.unk10[0].unk4);
                 i = 0;
             } while (i != 0);
         }

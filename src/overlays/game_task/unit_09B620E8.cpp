@@ -9,10 +9,6 @@
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct Vec {
-    float x, y, z, w;
-} Vec;
-
 extern "C" {
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);

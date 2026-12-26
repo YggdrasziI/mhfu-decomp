@@ -154,7 +154,7 @@ void Unk089BC26C::func_09AE6BA0_game_task() {
     case 0x3FA:
         func_09AF1728_game_task(this, 1);
         if ((KEY(42.0f) || KEY(102.0f) || KEY(156.0f)) &&
-            this->unk204 <= 1000.0f + this->unk2CC) {
+            this->unk200.y <= 1000.0f + this->unk2CC) {
             func_09C8A430(1.0f, this, 1, 0);
         }
         break;

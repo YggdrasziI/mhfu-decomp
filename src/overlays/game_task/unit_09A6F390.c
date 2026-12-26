@@ -35,9 +35,9 @@ s32 func_09A6F390_game_task(UnkObj_A *p, u16 *out, f32 *pos)
         return 0xFFFF;
     }
     while (e->x != -1.0f) {
-        if (p->unk204 >= e->y - 200.0f && p->unk204 < 100.0f + e->y) {
-            dx = p->unk200 - e->x;
-            dz = p->unk208 - e->z;
+        if (p->unk200.y >= e->y - 200.0f && p->unk200.y < 100.0f + e->y) {
+            dx = p->unk200.x - e->x;
+            dz = p->unk200.z - e->z;
             if (dx * dx + dz * dz <= e->r * e->r) {
                 id = e->id;
                 *out = e->v;

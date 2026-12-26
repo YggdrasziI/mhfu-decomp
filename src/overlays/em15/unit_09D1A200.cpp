@@ -63,12 +63,12 @@ void Unk089BBC84::func_09D1A200_em15() {
         case 0x27DB:
             if ((u8)func_0884FB38(D_089CC438, 0x149) == 0) {
                 this->unk29A = base_id(D_09A4F060);
-                *(s32 *)&this->unk200 = 0x463EF000;
-                *(s32 *)&this->unk204 = 0;
-                *(s32 *)&this->unk208 = 0x461E1C00;
-                *(s32 *)&this->unk5D0 = 0x46112800;
-                *(s32 *)&this->unk5D4 = 0;
-                *(s32 *)&this->unk5D8 = 0x461FF800;
+                *(s32 *)&this->unk200.x = 0x463EF000;
+                *(s32 *)&this->unk200.y = 0;
+                *(s32 *)&this->unk200.z = 0x461E1C00;
+                *(s32 *)&this->unk5D0.x = 0x46112800;
+                *(s32 *)&this->unk5D0.y = 0;
+                *(s32 *)&this->unk5D0.z = 0x461FF800;
                 this->unk1F0 = 0;
                 this->unk1F4 = func_09AC8AF0(this, (VecI *)&this->unk200, (VecI *)&this->unk5D0);
                 this->unk1F8 = 0;

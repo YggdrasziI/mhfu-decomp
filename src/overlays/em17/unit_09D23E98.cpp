@@ -37,7 +37,7 @@ static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
 }
 
 static inline f32 scale_ratio(Unk09AC46B0 *p) {
-    return p->unk220 / D_09BB89B0[p->unk1E8].unk40[0];
+    return p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0];
 }
 
 void func_09D23E98_em17(Unk09AC46B0 *p, s32 flag) {

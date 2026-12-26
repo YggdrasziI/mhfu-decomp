@@ -11,10 +11,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} Vec;
-
 extern "C" {
 extern s8 D_089AA1C8[];
 UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);

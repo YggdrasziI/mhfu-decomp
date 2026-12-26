@@ -61,10 +61,10 @@ void func_09D22588_em75(Unk09D19760_19030_0 *o, Vec *a, Vec *b) {
     func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &pos, 0x27);
     m = func_08865F68((UnkObj_A *)((UnkObj_A *)o->unkC), 0x24);
     vec_xform(m, &D_09D53930_em75, &off);
-    vec_scale(&off, ((UnkObj_A *)o->unkC)->unk220);
+    vec_scale(&off, ((UnkObj_A *)o->unkC)->unk220.x);
     vec_add3(&off, &pos, a);
     m = func_08865F68((UnkObj_A *)((UnkObj_A *)o->unkC), 0x24);
     vec_xform(m, &D_09D53940_em75, &off);
-    vec_scale(&off, ((UnkObj_A *)o->unkC)->unk220);
+    vec_scale(&off, ((UnkObj_A *)o->unkC)->unk220.x);
     vec_add3(&off, &pos, b);
 }

@@ -8,10 +8,6 @@
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
         lv.q C000, 0(src)
@@ -42,9 +38,9 @@ static inline void vec_rot_y(Vec *v, f32 ang) {
 void func_09B12058_game_task(Unk09AC46B0 *p) {
     Vec v;
 
-    vec_copy((Vec *)&p->unk240, &v);
+    vec_copy(&p->unk240, &v);
     vec_rot_y(&v, 6.2831855f * ((360.0f * (f32)p->unk1F4 / 65536.0f) / 360.0f));
-    p->unk200 += v.x;
-    p->unk204 += v.y;
-    p->unk208 += v.z;
+    p->unk200.x += v.x;
+    p->unk200.y += v.y;
+    p->unk200.z += v.z;
 }

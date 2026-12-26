@@ -13,10 +13,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Placeholder struct; field names are their offsets. */
 extern "C" {
 
@@ -57,8 +53,8 @@ void func_09D1DE90_em17(Unk089BBB88 *o, s32 id, u8 a2) {
     case 7:
     case 21:
         func_08865E40(o);
-        o->unk248 = 20.0f;
-        o->unk414 = (s32)(vec_dist((Vec *)&o->unk200, (Vec *)&o->unk5D0) / o->unk248) * 3;
+        o->unk240.z = 20.0f;
+        o->unk414 = (s32)(vec_dist(&o->unk200, &o->unk5D0) / o->unk240.z) * 3;
         break;
     case 9:
         if (o->unk6DB != 0) {
@@ -69,18 +65,18 @@ void func_09D1DE90_em17(Unk089BBB88 *o, s32 id, u8 a2) {
             } else {
                 o->unk508 = 0;
             }
-            func_09AB9070(o, (Vec *)&o->unk5D0);
+            func_09AB9070(o, &o->unk5D0);
         }
         o->unk414 = 500;
         break;
     case 16:
         break;
     case 20:
-        if (o->unk248 <= 0.0f) {
-            o->unk248 = 20.0f;
+        if (o->unk240.z <= 0.0f) {
+            o->unk240.z = 20.0f;
         }
         if (o->unk6DB != 0) {
-            o->unk414 = vec_dist((Vec *)&o->unk200, (Vec *)&o->unk5D0) / o->unk248;
+            o->unk414 = vec_dist(&o->unk200, &o->unk5D0) / o->unk240.z;
         }
         break;
     }

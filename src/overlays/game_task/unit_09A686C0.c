@@ -16,10 +16,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
@@ -191,8 +187,8 @@ void func_09A686C0_game_task(Unk09A652A0 *self) {
         self->unk2F4 = e;
         v.y = 0.0f;
         v.w = 0.0f;
-        v.x = *(f32 *)(e + 0x200) - self->unk200;
-        v.z = *(f32 *)(e + 0x208) - self->unk208;
+        v.x = *(f32 *)(e + 0x200) - self->unk200.x;
+        v.z = *(f32 *)(e + 0x208) - self->unk200.z;
         vec_normalize(&v);
         self->unk2C0 = (u16)(vec_angle(&v) + 0x4000);
         t = *(u8 *)(e + 0x1E8);

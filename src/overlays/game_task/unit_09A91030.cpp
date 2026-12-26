@@ -63,9 +63,9 @@ void func_09A91030_game_task(UnkObj_A *p) {
         if (func_088DDF94(D_09A4F0D0, 0x12) != 0) {
             prm.type = 0x12;
             prm.h2 = 0;
-            prm.x = p->unk200;
-            prm.y = p->unk204;
-            prm.z = p->unk208;
+            prm.x = p->unk200.x;
+            prm.y = p->unk200.y;
+            prm.z = p->unk200.z;
             prm.rot = p->unk1F4;
             prm.h32 = 100;
             prm.h2C = r;

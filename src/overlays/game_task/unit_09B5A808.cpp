@@ -32,15 +32,15 @@ void func_09B5A808_game_task(Unk09AC46B0 *o) {
         o->unk1D5 = st + 1;
         o->unk280 = 2;
         func_09AC5228_game_task(o, 0x13, 0, 0);
-        o->unk244 = 10.0f;
+        o->unk240.y = 10.0f;
         break;
     case 1:
         if ((u8)func_08864348(66.0f, &o->unk80, 0) != 0) {
-            o->unk244 = 40.0f;
+            o->unk240.y = 40.0f;
         }
-        o->unk204 -= o->unk244;
-        if (o->unk204 <= o->unk2CC) {
-            o->unk204 = o->unk2CC;
+        o->unk200.y -= o->unk240.y;
+        if (o->unk200.y <= o->unk2CC) {
+            o->unk200.y = o->unk2CC;
             o->unk1D5++;
             func_09AC5228_game_task(o, 0x14, 0, 0);
         }

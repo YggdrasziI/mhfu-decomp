@@ -84,7 +84,7 @@ void Unk089BE9FC::func_09D2BA48_em17() {
     p = D_09D31FA8_em17;
     while (p->frame != -1) {
         if (p->frame == this->unk38) {
-            vec_copy((Vec *)&this->unkC->unk200, &pos);
+            vec_copy(&this->unkC->unk200, &pos);
             pos.y = this->unkC->unk2CC;
             vec_set(&ang, 0.0f, p->ang + this->unk64, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, 0.008726647f * func_088526F8(D_089CC438), 0.0f);

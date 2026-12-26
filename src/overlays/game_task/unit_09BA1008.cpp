@@ -135,9 +135,9 @@ void func_09BA1008_game_task(Unk09A652A0 *obj, s32 kind) {
             v.y = 0.0f;
             v.z = -150.0f;
             vec_xform((Mtx *)((char *)obj + 0x10), &v, &r);
-            v.x = obj->unk200 + r.x;
-            v.y = 15.0f + (obj->unk204 + r.y);
-            v.z = obj->unk208 + r.z;
+            v.x = obj->unk200.x + r.x;
+            v.y = 15.0f + (obj->unk200.y + r.y);
+            v.z = obj->unk200.z + r.z;
             func_09C571D0(obj, 0, &v, 1);
             func_08812F90(D_089CBBE4, 0, obj);
         }

@@ -43,10 +43,10 @@ void func_09D219C8_em20(Unk089BBA8C *p) {
             r = func_09D22340_em20(p);
         }
         if (r != 0) {
-            if (p->unk204 <= p->unk2CC) {
+            if (p->unk200.y <= p->unk2CC) {
                 p->unk1D5 += 1;
                 ((char *)p)[0x280] = 0;
-                p->unk204 = p->unk2CC;
+                p->unk200.y = p->unk2CC;
                 func_09D2C668_em20(p);
                 func_08812F90(D_089CBBE4, 2, p);
             }
@@ -59,7 +59,7 @@ void func_09D219C8_em20(Unk089BBA8C *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

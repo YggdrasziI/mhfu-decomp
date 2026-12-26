@@ -35,7 +35,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
@@ -70,7 +69,6 @@ typedef struct Ent {
     u16 h3C;            /* 0x3C */
     char pad3E[2];
 } Ent;
-
 
 typedef struct Obj {
     char pad0[0xC];

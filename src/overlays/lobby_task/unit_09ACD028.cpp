@@ -27,9 +27,9 @@ void func_09ACD028_lobby_task(Unk09AC46B0 *self) {
         self->unk1F4 = 0xA38E;
         break;
     }
-    self->unk200 = *(f32 *)(*(char **)((char *)self + 0x4E0) + 0x0);
-    self->unk204 = *(f32 *)(*(char **)((char *)self + 0x4E0) + 0x4);
-    self->unk208 = *(f32 *)(*(char **)((char *)self + 0x4E0) + 0x8);
+    self->unk200.x = *(f32 *)(*(char **)((char *)self + 0x4E0) + 0x0);
+    self->unk200.y = *(f32 *)(*(char **)((char *)self + 0x4E0) + 0x4);
+    self->unk200.z = *(f32 *)(*(char **)((char *)self + 0x4E0) + 0x8);
     func_09ABD3B8_lobby_task(self, 0, *(u16 *)(*(char **)((char *)self + 0x4E0) + 0xC));
     self->unk4DC = 0;
     self->unk4D6 = 0;

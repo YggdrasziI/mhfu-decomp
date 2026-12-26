@@ -67,18 +67,18 @@ void func_09D1E998_em58(Unk089BEF04 *self) {
         self->unk410 &= ~2;
         func_09ABAEF0(self);
         func_09AC5228(self, 8, 0, 0);
-        if (self->unk244 > -50.0f) {
-            self->unk244 = -50.0f;
+        if (self->unk240.y > -50.0f) {
+            self->unk240.y = -50.0f;
         }
         self->unk76C = 1000.0f;
-        self->unk250 = 0.0f;
-        self->unk254 = -10.0f;
-        self->unk258 = 0.0f;
+        self->unk250.x = 0.0f;
+        self->unk250.y = -10.0f;
+        self->unk250.z = 0.0f;
         break;
     case 1:
         func_08865E94(self);
-        self->unk76C -= self->unk244;
-        if (self->unk76C <= 0.0f || self->unk204 <= self->unk2CC) {
+        self->unk76C -= self->unk240.y;
+        if (self->unk76C <= 0.0f || self->unk200.y <= self->unk2CC) {
             self->unk1D5++;
             self->unk280 = 0;
             func_09AC5228(self, 10, 0, 0);
@@ -100,8 +100,8 @@ void func_09D1E998_em58(Unk089BEF04 *self) {
         }
         break;
     }
-    if (self->unk204 < self->unk2CC) {
-        self->unk204 = self->unk2CC;
+    if (self->unk200.y < self->unk2CC) {
+        self->unk200.y = self->unk2CC;
     }
 }
 }

@@ -66,10 +66,10 @@ void func_09ABFDF0_lobby_task(UnkObj_A *o) {
         o->unk482 = 1;
         o->unk1F4 -= o->unk502;
         if (--*(s16 *)&o->unk504 <= 0) {
-            o->unk200 = o->unk490;
-            o->unk204 = *(f32 *)&o->unk494;
-            o->unk208 = *(f32 *)&o->unk498;
-            o->unk20C = *(f32 *)((char *)o + 0x49C);
+            o->unk200.x = o->unk490;
+            o->unk200.y = *(f32 *)&o->unk494;
+            o->unk200.z = *(f32 *)&o->unk498;
+            o->unk200.w = *(f32 *)((char *)o + 0x49C);
             path = *(Point * *)((char *)o + 0x4E0);
             if (path != 0) {
                 pt = &path[o->unk4D6];

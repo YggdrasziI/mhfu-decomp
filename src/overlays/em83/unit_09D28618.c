@@ -14,10 +14,6 @@ typedef int s32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -89,11 +85,11 @@ void func_09D28618_em83(Unk09AC46B0 *p, s32 kind) {
     if (g->unk1C & 3) {
         return;
     }
-    if (kind == 0 && p->unk204 < p->unk2A0 - 100.0f) {
+    if (kind == 0 && p->unk200.y < p->unk2A0 - 100.0f) {
         return;
     }
-    vec_set(&pos, p->unk200, 10.0f + (p->unk2A0 + p->unk2A8),
-            p->unk208, 1.0f);
+    vec_set(&pos, p->unk200.x, 10.0f + (p->unk2A0 + p->unk2A8),
+            p->unk200.z, 1.0f);
     if (kind == 2) {
         vec_copy(&D_09D2D180_em83, &off);
     } else {

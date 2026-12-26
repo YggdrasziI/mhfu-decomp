@@ -33,8 +33,8 @@ void func_09B11308_game_task(Unk09AC46B0 *o) {
     case 1:
         func_09AD9B50_game_task(o, 0x71C, 0);
         func_09B12058_game_task(o);
-        if (o->unk204 < o->unk2CC) {
-            o->unk204 = o->unk2CC;
+        if (o->unk200.y < o->unk2CC) {
+            o->unk200.y = o->unk2CC;
         }
         t = o->unk414 - 1;
         o->unk414 = t;

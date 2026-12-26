@@ -85,9 +85,9 @@ extern "C" void func_09B1DC38_game_task(Unk089BCB48 *p, s32 a1) {
                     n = get_529E();
                 }
                 p->unk29A = n;
-                p->unk200 = 10100.0f;
-                p->unk204 = 1500.0f;
-                p->unk208 = 6580.0f;
+                p->unk200.x = 10100.0f;
+                p->unk200.y = 1500.0f;
+                p->unk200.z = 6580.0f;
                 p->unk1F4 = 0;
                 p->unk280 = 2;
                 p->unk2A0 = 1500.0f;

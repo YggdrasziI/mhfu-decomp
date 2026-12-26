@@ -36,27 +36,27 @@ void func_09B3EDF8_game_task(Unk09AC46B0 *self, s32 arg1) {
         func_09AC5228_game_task(self, 4, 0, 0);
         switch ((u8)arg1) {
         default:
-            self->unk200 = 11000.0f;
-            self->unk204 = 288.0f;
-            self->unk208 = 11500.0f;
+            self->unk200.x = 11000.0f;
+            self->unk200.y = 288.0f;
+            self->unk200.z = 11500.0f;
             self->unk1F0 = 0;
             self->unk1F4 = 0x1000;
             self->unk1F8 = 0;
             self->unk414 = 0x1B8;
             break;
         case 1:
-            self->unk200 = 10000.0f;
-            self->unk204 = 288.0f;
-            self->unk208 = 10380.0f;
+            self->unk200.x = 10000.0f;
+            self->unk200.y = 288.0f;
+            self->unk200.z = 10380.0f;
             self->unk1F0 = 0;
             self->unk1F4 = 0x1400;
             self->unk1F8 = 0;
             self->unk414 = 0x1E0;
             break;
         case 2:
-            self->unk200 = 9900.0f;
-            self->unk204 = 288.0f;
-            self->unk208 = 11819.0f;
+            self->unk200.x = 9900.0f;
+            self->unk200.y = 288.0f;
+            self->unk200.z = 11819.0f;
             self->unk1F0 = 0;
             self->unk1F4 = 0x2000;
             self->unk1F8 = 0;

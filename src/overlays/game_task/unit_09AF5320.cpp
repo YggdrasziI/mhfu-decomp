@@ -10,10 +10,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} Vec;
-
 extern "C" void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern "C" u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern "C" void func_09AF4090_game_task(Unk09AC46B0 *);
@@ -59,8 +55,8 @@ extern "C" void func_09AF5320_game_task(Unk09AC46B0 *o) {
         break;
     case 2:
         func_09AF4090_game_task(o);
-        vec_copy(&a, (Vec *)&o->unk200);
-        vec_copy(&b, (Vec *)&o->unk5D0);
+        vec_copy(&a, &o->unk200);
+        vec_copy(&b, &o->unk5D0);
         a.y = 0.0f;
         b.y = 0.0f;
         if (vec_dist(&a, &b) <= 200.0f || --o->unk414 <= 0) {

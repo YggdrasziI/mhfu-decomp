@@ -11,10 +11,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* VObj: placeholder class; the method at vtable offset 0x88 is called. */
 extern "C" {
 extern void func_09D1E958_em83(Unk089BB4A4 *, u8, u8);
@@ -64,7 +60,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 static inline void set_accel(Unk09AC46B0 *o, s32 n)
 {
     o->unk414 = n;
-    o->unk258 = (o->unk76C - (f32)o->unk414 * o->unk248) / (f32)(o->unk414 * o->unk414 / 2);
+    o->unk250.z = (o->unk76C - (f32)o->unk414 * o->unk240.z) / (f32)(o->unk414 * o->unk414 / 2);
 }
 
 void func_09D21A68_em83(Unk089BB4A4 *o, u8 a1)
@@ -81,7 +77,7 @@ void func_09D21A68_em83(Unk089BB4A4 *o, u8 a1)
         func_08865E40(o);
         switch (a1) {
         case 1:
-            o->unk1F4 = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            o->unk1F4 = func_09AC8AF0(o, &o->unk200, &o->unk5D0);
             break;
         }
         break;
@@ -90,19 +86,19 @@ void func_09D21A68_em83(Unk089BB4A4 *o, u8 a1)
             o->unk1D5++;
             o->unk280 = 2;
             func_09AC5228(o, 0x77, 0, 0);
-            o->unk254 = -4.0f;
+            o->unk250.y = -4.0f;
             switch (a1) {
             default:
-                o->unk244 = 50.0f;
-                o->unk248 = 100.0f;
+                o->unk240.y = 50.0f;
+                o->unk240.z = 100.0f;
                 break;
             case 1:
-                o->unk244 = 60.0f * (-0.5f * o->unk254);
-                o->unk248 = dist_xz((Vec *)&o->unk5D0, (Vec *)&o->unk200) / 60.0f;
+                o->unk240.y = 60.0f * (-0.5f * o->unk250.y);
+                o->unk240.z = dist_xz(&o->unk5D0, &o->unk200) / 60.0f;
                 break;
             case 2:
-                o->unk248 = 100.0f;
-                o->unk244 = -(o->unk254 * (dist_xz((Vec *)&o->unk5D0, (Vec *)&o->unk200) / o->unk248)) / 2.0f;
+                o->unk240.z = 100.0f;
+                o->unk240.y = -(o->unk250.y * (dist_xz(&o->unk5D0, &o->unk200) / o->unk240.z)) / 2.0f;
                 break;
             }
         }
@@ -112,23 +108,23 @@ void func_09D21A68_em83(Unk089BB4A4 *o, u8 a1)
         w->unk24 = o->unk1F4;
         w->unk28 = 0;
         func_09AC8DE0(o, &w->unk20);
-        if (o->unk1D6 == 0 && o->unk204 <= o->unk2A0 + o->unk2A8 &&
+        if (o->unk1D6 == 0 && o->unk200.y <= o->unk2A0 + o->unk2A8 &&
             (u8)func_09D28EA0_em83(o, 0) == 1) {
             o->unk1D6++;
             func_09D28A78_em83(o, 0);
         }
-        if (o->unk204 <= o->unk2A0) {
+        if (o->unk200.y <= o->unk2A0) {
             o->unk280 = 4;
         }
-        if (o->unk244 < 0.0f) {
+        if (o->unk240.y < 0.0f) {
             if ((a1 != 0 && (u8)func_09D28EA0_em83(o, 0) == 1) ||
                 (a1 == 0 && (u8)func_09D28EA0_em83(o, 1) == 1)) {
-                if (o->unk204 < o->unk2A0) {
+                if (o->unk200.y < o->unk2A0) {
                     o->unk1D5++;
-                    o->unk204 = o->unk2A0;
+                    o->unk200.y = o->unk2A0;
                     o->unk280 = 4;
-                    o->unk244 = 0.0f;
-                    o->unk254 = 0.0f;
+                    o->unk240.y = 0.0f;
+                    o->unk250.y = 0.0f;
                     func_09AC5228(o, 0x67, 10, 0);
                     if (a1 != 1) {
                         o->unk76C = 1000.0f;
@@ -137,9 +133,9 @@ void func_09D21A68_em83(Unk089BB4A4 *o, u8 a1)
                     }
                     set_accel(o, 60);
                 }
-            } else if (o->unk204 < o->unk2CC) {
+            } else if (o->unk200.y < o->unk2CC) {
                 o->unk1D5 = 0x63;
-                o->unk204 = o->unk2CC;
+                o->unk200.y = o->unk2CC;
                 o->vfunc_88(1, 4, 4);
             }
         }
@@ -147,15 +143,15 @@ void func_09D21A68_em83(Unk089BB4A4 *o, u8 a1)
     case 3:
         w->unk24 = o->unk1F4;
         func_09AC8DE0(o, &w->unk20);
-        o->unk76C -= o->unk248;
-        if (o->unk76C <= 0.0f || o->unk248 <= 0.0f) {
+        o->unk76C -= o->unk240.z;
+        if (o->unk76C <= 0.0f || o->unk240.z <= 0.0f) {
             o->unk1D5++;
             func_09D1E8D0_em83(o, 0);
         }
         break;
     case 0x63:
         if (o->unk6DB) {
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             o->vfunc_88(1, 4, 4);
         }
         break;

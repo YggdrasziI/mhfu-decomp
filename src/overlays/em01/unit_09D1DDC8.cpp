@@ -57,35 +57,35 @@ extern "C" void func_09D1DDC8_em01(Unk089BBE7C *p) {
         s->unk40 = 0;
         s->unk48 = 0;
         func_08865E40(p);
-        p->unk244 = 20.0f;
-        func_09ACFC00(p, (Vec *)&p->unk5D0);
+        p->unk240.y = 20.0f;
+        func_09ACFC00(p, &p->unk5D0);
         break;
     case 1:
         func_09AC8CF8(p, (char *)&p->unk1F0);
-        if (p->unk204 > 500.0f + p->unk2CC) {
-            if (p->unk244 < 100.0f) {
-                p->unk244 += 0.75f;
+        if (p->unk200.y > 500.0f + p->unk2CC) {
+            if (p->unk240.y < 100.0f) {
+                p->unk240.y += 0.75f;
             }
         }
-        if (p->unk204 >= p->unk5D4) {
+        if (p->unk200.y >= p->unk5D0.y) {
             p->unk1D5 += 1;
             p->unk280 = 2;
             p->unk410 &= ~2;
             func_08865E40(p);
-            p->unk248 = 50.0f;
+            p->unk240.z = 50.0f;
             func_09AC5228(p, 0xC, 0, 0);
             s->unk18 = 1;
         }
         break;
     case 2:
-        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76A = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0x4E1, D_09D355A0_em01);
         s->unk40 = p->unk1F0;
         s->unk44 = p->unk1F4;
         s->unk48 = 0;
         func_09AC8CF8(p, (char *)&s->unk40);
-        if ((u8)func_09C40040(p->unk29A, (Vec *)&p->unk200) == 0) {
+        if ((u8)func_09C40040(p->unk29A, &p->unk200) == 0) {
             p->unk1D5 += 1;
         }
         break;
@@ -103,7 +103,7 @@ extern "C" void func_09D1DDC8_em01(Unk089BBE7C *p) {
             if (p->unk6DB != 0) {
                 p->unk504 = p->unk2E0 = p->unk540;
                 p->unk506 = 3;
-                func_09AB9070(p, (Vec *)&p->unk5D0);
+                func_09AB9070(p, &p->unk5D0);
             }
             ((Obj *)p)->v88(2, 0xD, 1);
             func_08844390(D_089CBBEC, p);
@@ -115,7 +115,7 @@ extern "C" void func_09D1DDC8_em01(Unk089BBE7C *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

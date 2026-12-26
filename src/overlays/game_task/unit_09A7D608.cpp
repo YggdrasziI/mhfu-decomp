@@ -19,10 +19,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
@@ -154,19 +150,19 @@ void func_09A7D608_game_task(Unk089BB330 *o) {
     in.y = 0.0f;
     in.z = 160.0f;
     vec_xform(&in, &m, &out);
-    o->unk200 = o->unk1214->unk200 + out.x;
-    o->unk208 = o->unk1214->unk208 + out.z;
-    o->unk204 = o->unk1214->unk204;
-    *(Vec *)((char *)o + 0x210) = *(Vec *)&o->unk1214->unk200;
-    o->unk240 = o->unk200 - o->unk210;
-    o->unk248 = o->unk208 - o->unk218;
+    o->unk200.x = o->unk1214->unk200.x + out.x;
+    o->unk200.z = o->unk1214->unk200.z + out.z;
+    o->unk200.y = o->unk1214->unk200.y;
+    *(Vec *)((char *)o + 0x210) = *&o->unk1214->unk200;
+    o->unk240.x = o->unk200.x - o->unk210;
+    o->unk240.z = o->unk200.z - o->unk218;
     func_09A85718_game_task(o);
-    func_09C3E598(D_09D1A060, o, (char *)(Vec *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, &n);
+    func_09C3E598(D_09D1A060, o, (char *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, &n);
     if (n >= 2) {
-        o->unk200 = o->unk1214->unk200;
-        o->unk204 = o->unk1214->unk204;
-        o->unk208 = o->unk1214->unk208;
-        *(Vec *)&o->unk210 = *(Vec *)&o->unk200;
+        o->unk200.x = o->unk1214->unk200.x;
+        o->unk200.y = o->unk1214->unk200.y;
+        o->unk200.z = o->unk1214->unk200.z;
+        *(Vec *)&o->unk210 = *&o->unk200;
     }
     ((Unk09A652A0 *)o)->vfunc_40();
     o->unk15C4 = 0;

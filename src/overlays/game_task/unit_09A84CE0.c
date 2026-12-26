@@ -12,10 +12,6 @@
 typedef int s32;
 typedef short s16;
 
-typedef struct Vec {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     float *px = &x;
     float *py = &y;
@@ -47,9 +43,9 @@ void func_09A84CE0_game_task(char *self, UnkObj_A *e, char *rec, Vec *out) {
     float *m;
 
     if (*(s16 *)(rec + 0) == 0x7F) {
-        vec_set(out, e->unk200 + *(float *)(rec + 0x10),
-                e->unk204 + *(float *)(rec + 0x14),
-                e->unk208 + *(float *)(rec + 0x18), 0.0f);
+        vec_set(out, e->unk200.x + *(float *)(rec + 0x10),
+                e->unk200.y + *(float *)(rec + 0x14),
+                e->unk200.z + *(float *)(rec + 0x18), 0.0f);
         return;
     }
     m = (float *)(char *)(e->unk80.unk110[0][*(s16 *)(rec + 0)].unkD0);

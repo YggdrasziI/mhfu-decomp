@@ -267,7 +267,7 @@ void func_09D50308_em75(Obj *o) {
         sub->spin.z = 0.08726647f * func_088526F8(D_089CC438);
         sub->ang = ANG(e->unk1F4) + ANG((u32)o->hE2);
         func_08865F24(e, &sub->pos, 2);
-        vec_set(&off, 0.0f, 0.0f, 800.0f * e->unk228, 0.0f);
+        vec_set(&off, 0.0f, 0.0f, 800.0f * e->unk220.z, 0.0f);
         vec_rot_y(&off, ANG(e->unk1F4));
         vec_add(&off, &sub->pos);
         break;

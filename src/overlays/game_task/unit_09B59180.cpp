@@ -53,21 +53,21 @@ void func_09B59180_game_task(Unk09AC46B0 *self, s8 flag) {
             break;
         }
         lim = self->unk2CC + 180.0f;
-        if (self->unk204 < lim) {
-            self->unk204 = lim;
+        if (self->unk200.y < lim) {
+            self->unk200.y = lim;
             func_09B585A0_game_task(self);
         }
         if (flag == 0) {
             target = 600.0f - (f32)(self->unk322 % 400);
         } else {
-            target = self->unk5D4;
+            target = self->unk5D0.y;
         }
-        v = self->unk204;
+        v = self->unk200.y;
         if (vfabs(v - target) >= 50.0f) {
             if (v <= target) {
-                self->unk204 += 18.0f;
+                self->unk200.y += 18.0f;
             } else {
-                self->unk204 -= 18.0f;
+                self->unk200.y -= 18.0f;
             }
         } else {
             func_09B585A0_game_task(self);

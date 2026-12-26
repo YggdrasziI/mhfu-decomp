@@ -217,7 +217,7 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
     w->unk19030.unk4++;
     switch (k) {
     case 3:
-        vec_copy((Vec *)&owner->unk200, &o->unk10);
+        vec_copy(&owner->unk200, &o->unk10);
         o->unk2A = 0;
         off.y = 13.0f;
         off.z = 50.0f;
@@ -289,7 +289,7 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
         o->unk10.y += 15.0f;
         break;
     default:
-        vec_copy((Vec *)&owner->unk200, &o->unk10);
+        vec_copy(&owner->unk200, &o->unk10);
         break;
     }
 }

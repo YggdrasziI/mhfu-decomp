@@ -26,9 +26,9 @@ void Unk089BC758::func_09B0E840_game_task() {
     this->unk4B5 = 1;
     this->unk790.unkC = 0;
     this->unk790.unkE = 0;
-    this->unk790.unk10 = this->unk200;
+    this->unk790.unk10 = this->unk200.x;
     this->unk790.unk14 = 0;
-    this->unk790.unk18 = this->unk204;
+    this->unk790.unk18 = this->unk200.y;
     func_09ACF500_game_task(this);
     this->unk4B4 = 5;
 }

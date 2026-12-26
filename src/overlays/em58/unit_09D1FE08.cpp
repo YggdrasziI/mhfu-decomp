@@ -179,7 +179,7 @@ void Unk089BEF04::func_09D1FE08_em58() {
             case 2:
                 switch ((s8)s->unk44) {
                 case 0:
-                    if (this->unk204 > 1100.0f + this->unk2CC) {
+                    if (this->unk200.y > 1100.0f + this->unk2CC) {
                         this->vfunc_88(4, 1, 2);
                     } else {
                         this->vfunc_88(4, 0, 2);

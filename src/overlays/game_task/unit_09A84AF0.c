@@ -16,10 +16,6 @@ typedef float f32;
 
 #include "unk_records.h"
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Rec {
     s16 id;
     s16 pad2[3];
@@ -84,8 +80,8 @@ Rec *func_09A84AF0_game_task(Unk09A652A0 *self, Unk09A652A0 *e) {
         } else if (!(rec->f8 & 4) && !(rec->f9 & 0xE) && !(rec->fA & 0xF) && !(rec->fB & 1)) {
             func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, rec, &v);
             if (func_09A87428_game_task((char *)self, (UnkObj_A *)e) != 0 ||
-                !(v.y - rec->fC * e->unk220 > 300.0f + self->unk204)) {
-                d = dist_xz((Vec *)((char *)self + 0x200), &v) - rec->fC * e->unk220;
+                !(v.y - rec->fC * e->unk220.x > 300.0f + self->unk200.y)) {
+                d = dist_xz((Vec *)((char *)self + 0x200), &v) - rec->fC * e->unk220.x;
                 if (d < best_d) {
                     best = rec;
                     best_d = d;

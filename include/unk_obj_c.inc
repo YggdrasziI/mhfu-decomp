@@ -159,10 +159,7 @@
     /* 0x5CA */ unsigned short unk5CA;
     /* 0x5CC */ short unk5CC;
     char pad5CE[0x2];
-    /* 0x5D0 */ float unk5D0;
-    /* 0x5D4 */ float unk5D4;
-    /* 0x5D8 */ float unk5D8;
-    char pad5DC[0x4];
+    /* 0x5D0 */ Vec unk5D0;
     /* 0x5E0 */ float unk5E0;
     /* 0x5E4 */ float unk5E4;
     /* 0x5E8 */ float unk5E8;

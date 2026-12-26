@@ -16,7 +16,6 @@
 #pragma optimize_for_size off
 #pragma opt_propagation off
 
-
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;
@@ -136,9 +135,9 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
             kind = rec[0x604];
         }
         mtx_identity(mtx);
-        in[0] = e->unk200;
-        in[1] = e->unk204 + 190.0f;
-        in[2] = e->unk208;
+        in[0] = e->unk200.x;
+        in[1] = e->unk200.y + 190.0f;
+        in[2] = e->unk200.z;
         in[3] = 1.0f;
         func_08814674(D_089CBBE4, out, in);
         if (out[0] >= 700.0f) continue;

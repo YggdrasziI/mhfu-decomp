@@ -32,11 +32,11 @@ void func_09B107E8_game_task(Unk09AC46B0 *o, s32 arg1) {
     case 1:
         func_09B11F80_game_task(o);
         t = o->unk2CC;
-        c = o->unk204;
+        c = o->unk200.y;
         if (c < t) {
-            o->unk204 = t;
+            o->unk200.y = t;
         } else if (c > t + 1000.0f) {
-            o->unk204 = c - 20.0f;
+            o->unk200.y = c - 20.0f;
         }
         if (--o->unk414 <= 0) {
             func_09B0FF38_game_task(o);

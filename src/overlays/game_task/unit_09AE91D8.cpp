@@ -54,7 +54,7 @@ s32 func_09AE91D8_game_task(Unk089BC26C *p) {
                 goto end;
             }
             i = 0;
-            p->unk248 = (e[1] - e[-1]) / ((v - e[-2]) / p->unk80.unk10[0].unk4);
+            p->unk240.z = (e[1] - e[-1]) / ((v - e[-2]) / p->unk80.unk10[0].unk4);
         }
     } while (i != 0);
 end:

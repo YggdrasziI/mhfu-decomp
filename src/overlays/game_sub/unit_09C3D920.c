@@ -29,7 +29,7 @@ s32 func_09C3D920_game_sub(Unk09D1A060 *unused, f32 *out, Plane *pl, UnkObj_A *p
         *cnt = 0;
     }
     den = pl->a * pl->a + pl->b * pl->b + pl->c * pl->c;
-    num = pl->a * pos->unk200 + pl->b * (pos->unk204 - 0.4f * ((f32)*cnt / 10000.0f)) + pl->c * pos->unk208 + pl->d;
+    num = pl->a * pos->unk200.x + pl->b * (pos->unk200.y - 0.4f * ((f32)*cnt / 10000.0f)) + pl->c * pos->unk200.z + pl->d;
     out[0] = -(pl->a * num / den);
     out[1] = -(pl->b * num / den);
     out[2] = -(pl->c * num / den);

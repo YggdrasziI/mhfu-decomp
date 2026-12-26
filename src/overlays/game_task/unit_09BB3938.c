@@ -129,8 +129,8 @@ void func_09BB3938_game_task(Unk09A652A0 *p) {
             if (func_08864408(120.0f, &p->unk80, 0) == 0) {
                 vec_set(&v, 0.0f, 0.0f, -5.0f, 0.0f);
                 vec_xform((Vec *)p->unk10, &v, &v);
-                p->unk200 += v.x;
-                p->unk208 += v.z;
+                p->unk200.x += v.x;
+                p->unk200.z += v.z;
             }
         }
         break;

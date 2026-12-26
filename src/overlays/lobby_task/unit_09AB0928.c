@@ -20,7 +20,7 @@ void func_09AB0928_lobby_task(UnkObj_A *o, char *m) {
     s32 kind;
     u16 angle = *(u16 *)(m + 0x14);
 
-    if (o->unk200 == 0.0f && o->unk204 == 0.0f) {
+    if (o->unk200.x == 0.0f && o->unk200.y == 0.0f) {
         o->unk1F4 = angle;
         *(u16 *)((char *)o + 0x320) = angle;
     } else {

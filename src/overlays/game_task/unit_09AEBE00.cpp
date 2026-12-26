@@ -32,7 +32,7 @@ void func_09AEBE00_game_task(Unk09AC46B0 *o) {
         o->unk280 = 4;
         func_09AC5228_game_task(o, 0x79, 0, 0);
         func_08865E40(o);
-        o->unk204 = o->unk2A0 - o->unk2A8;
+        o->unk200.y = o->unk2A0 - o->unk2A8;
         break;
     case 1:
         if (func_08864348(&o->unk80, 0, 10.0f)) {

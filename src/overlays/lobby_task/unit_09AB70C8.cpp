@@ -32,9 +32,9 @@ extern void func_09AB7200_lobby_task(UnkObj_A *);
 void Unk089BAFB8::func_09AB70C8_lobby_task() {
     func_09AB7200_lobby_task(this);
     if (this->unk10FD == 1) {
-        vec_set((Vec *)&this->unk220, 2.0f, 2.0f, 2.0f, 0.0f);
+        vec_set(&this->unk220, 2.0f, 2.0f, 2.0f, 0.0f);
     } else {
-        vec_set((Vec *)&this->unk220, 1.0f, 1.0f, 1.0f, 0.0f);
+        vec_set(&this->unk220, 1.0f, 1.0f, 1.0f, 0.0f);
     }
 }
 

@@ -8,7 +8,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 
 #include "unk_objects.h"
@@ -26,6 +25,6 @@ u8 *func_09AC3060_game_task(Unk09AC46B0 *self, u8 *cmd) {
     v.x = t[*cmd].x;
     v.y = t[*cmd].y;
     v.z = t[*cmd].z;
-    self->unk1F4 = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, &v);
+    self->unk1F4 = func_09AC8AF0_game_task(self, &self->unk200, &v);
     return cmd + 1;
 }

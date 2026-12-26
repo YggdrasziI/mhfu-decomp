@@ -45,13 +45,13 @@ void func_09AD1AE8_lobby_task(UnkObj_A *self) {
         case 7:
             if (func_08864348(196.0f, &self->unk80, 0)) {
                 (other->unk1D5)++;
-                self->unk204 -= 500.0f;
+                self->unk200.y -= 500.0f;
                 self->unk1D5++;
             }
             break;
         case 3:
         case 6:
-            self->unk204 += 500.0f;
+            self->unk200.y += 500.0f;
             func_09ABD158_lobby_task(self, 0x41A, 0, 0xC2, 0);
             self->unk1D5++;
             break;
@@ -65,7 +65,7 @@ void func_09AD1AE8_lobby_task(UnkObj_A *self) {
         switch (self->unk1D5) {
         case 0:
             func_09ABE3A8_lobby_task(self);
-            self->unk204 -= 500.0f;
+            self->unk200.y -= 500.0f;
             self->unk1D5++;
             break;
         case 2:
@@ -80,7 +80,7 @@ void func_09AD1AE8_lobby_task(UnkObj_A *self) {
                 func_088C5E9C(D_09A4F060, 0, (char *)self, 0x1C, 8, 0, 0);
                 func_088C5E9C(D_09A4F060, 1, (char *)self, 0x3C, 8, 0, 0);
             }
-            self->unk204 += 500.0f;
+            self->unk200.y += 500.0f;
             func_09ABD158_lobby_task(self, 0x40B, 0, 10, 0);
             self->unk1D5++;
             break;
@@ -88,7 +88,7 @@ void func_09AD1AE8_lobby_task(UnkObj_A *self) {
         case 6:
             if (func_08864348(28.0f, &self->unk80, 0)) {
                 (other->unk1D5)++;
-                self->unk204 -= 500.0f;
+                self->unk200.y -= 500.0f;
                 self->unk1D5++;
             }
             break;
@@ -111,5 +111,5 @@ void func_09AD1AE8_lobby_task(UnkObj_A *self) {
             break;
         }
     }
-    self->unk2CC = self->unk204;
+    self->unk2CC = self->unk200.y;
 }

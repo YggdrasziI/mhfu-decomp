@@ -13,10 +13,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABD158_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
@@ -26,9 +22,9 @@ void func_09AD2308_lobby_task(UnkObj_A *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk4EE = 0;
-        self->unk200 = 5053.0f;
-        self->unk204 = 50.0f;
-        self->unk208 = 4860.0f;
+        self->unk200.x = 5053.0f;
+        self->unk200.y = 50.0f;
+        self->unk200.z = 4860.0f;
         self->unk1F4 = 0;
         self->unk4FB = 2;
         func_09ABD108_lobby_task((UnkObj_A *)(char *)self, 0x43E, 1, 0, 0);

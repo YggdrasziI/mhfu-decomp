@@ -12,11 +12,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-
 /* The compiler's assembler has no syntax for these prefixes and constant. */
 #define VPFXS_ABS .word 0xDC000FE4
 #define VPFXS_TWO .word 0xDC00F0AA
@@ -164,10 +159,10 @@ void func_09AAE308_lobby_task(Unk088CE05C *p) {
     if (p->unk280 == 1) {
         return;
     }
-    p->unk654 = p->unk204;
-    dist = vec_dist((Vec *)&p->unk200, (Vec *)&p->unk650);
-    v.x = p->unk650 - p->unk200;
-    v.z = p->unk658 - p->unk208;
+    p->unk654 = p->unk200.y;
+    dist = vec_dist(&p->unk200, (Vec *)&p->unk650);
+    v.x = p->unk650 - p->unk200.x;
+    v.z = p->unk658 - p->unk200.z;
     switch (p->unk299) {
     case 5:
     case 6:

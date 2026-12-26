@@ -34,11 +34,11 @@ void func_09D22500_em02(Unk089BE6B0 *p) {
         break;
     case 2:
         func_09D1F3D0_em02(p);
-        q->unk10 -= p->unk248;
+        q->unk10 -= p->unk240.z;
         if (q->unk10 <= 0.0f) {
             p->unk1D5 += 1;
             ((char *)p)[0x280] = 0;
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             func_09AC5228(p, 0x24, 0, 0);
         }
         break;
@@ -55,7 +55,7 @@ void func_09D22500_em02(Unk089BE6B0 *p) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

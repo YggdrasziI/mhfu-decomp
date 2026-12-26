@@ -231,7 +231,7 @@ char *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
                 goto set;
             }
             vec_set(&v, items->x, items->y, items->z, 0.0f);
-            d = vec_dist_xz((Vec *)&o->unk200, &v);
+            d = vec_dist_xz(&o->unk200, &v);
             if (best == -1.0f) {
                 best = d;
                 sel = i;
@@ -262,7 +262,7 @@ char *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
         for (i = 0; n = recs[get_b568(o)].h2, i < n; i++, items++) {
             if (items->h10 != 0) {
                 vec_set(&v, items->x, items->y, items->z, 0.0f);
-                d = vec_dist_xz((Vec *)&o->unk200, &v);
+                d = vec_dist_xz(&o->unk200, &v);
                 if (best < 0.0f) {
                     best = d;
                     sel = i;
@@ -281,7 +281,7 @@ char *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
     } else {
         for (sel = 0; sel < recs[get_b568(o)].h2; sel++, items++) {
             if (items->h10 != 0) {
-                vec_set(&a, o->unk200, o->unk204 + h, o->unk208, 0.0f);
+                vec_set(&a, o->unk200.x, o->unk200.y + h, o->unk200.z, 0.0f);
                 vec_set(&b, items->x, items->y + h, items->z, 0.0f);
                 if ((u8)func_09C3E2D0(D_09D1A060, &a, &b, &hit, o->unk27C) == 0) {
                     found = 1;

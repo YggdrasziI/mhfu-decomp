@@ -145,7 +145,7 @@ void Unk089BEE08::func_09D1E908_em55() {
             func_09D1E6E0_em55(this, 0x1a, 0x7, 2.0f, 0x0);
         }
         if (func_08864348(&this->unk80, 0, 160.0f)) {
-            func_09C8A430(this->unk220, (UnkObj_A *)this, 0xb, 0x26);
+            func_09C8A430(this->unk220.x, (UnkObj_A *)this, 0xb, 0x26);
         }
         break;
     case 0x3f3:
@@ -156,7 +156,7 @@ void Unk089BEE08::func_09D1E908_em55() {
             func_09D1E6E0_em55(this, 0x12, 0x7, 2.0f, 0x0);
         }
         if (func_08864348(&this->unk80, 0, 160.0f)) {
-            func_09C8A430(this->unk220, (UnkObj_A *)this, 0xb, 0x27);
+            func_09C8A430(this->unk220.x, (UnkObj_A *)this, 0xb, 0x27);
         }
         break;
     case 0x3f4:
@@ -247,7 +247,7 @@ void Unk089BEE08::func_09D1E908_em55() {
             func_09B65740(D_09C18FD0, this, 0x2);
         }
         if (func_08864348(&this->unk80, 0, 144.0f)) {
-            func_09C8A430(this->unk220, (UnkObj_A *)this, 0xb, 0x26);
+            func_09C8A430(this->unk220.x, (UnkObj_A *)this, 0xb, 0x26);
         }
         break;
     case 0x3fc:
@@ -266,7 +266,7 @@ void Unk089BEE08::func_09D1E908_em55() {
         break;
     case 0x3fe:
         if (func_08864348(&this->unk80, 0, 94.0f)) {
-            func_09C8A430(this->unk220, (UnkObj_A *)this, 0x0, 0x0);
+            func_09C8A430(this->unk220.x, (UnkObj_A *)this, 0x0, 0x0);
         }
         if (func_08864348(&this->unk80, 0, 50.0f)) {
             func_09B65740(D_09C18FD0, this, 0x18);
@@ -328,12 +328,12 @@ void Unk089BEE08::func_09D1E908_em55() {
                 f32 ang;
                 v.x = 0.0f;
                 v.y = 0.0f;
-                v.z = 1100.0f * this->unk228;
+                v.z = 1100.0f * this->unk220.z;
                 ang = 6.2831855f * (360.0f * (f32)this->unk1F4 / 65536.0f / 360.0f);
                 rot_yp(&ang, &v);
-                pos.x = this->unk200 + v.x;
+                pos.x = this->unk200.x + v.x;
                 pos.y = this->unk2CC;
-                pos.z = this->unk208 + v.z;
+                pos.z = this->unk200.z + v.z;
                 func_09C9BD10(&pos, (u16)this->unk1F4, 0x11, f, this->unk1E8);
             }
         }
@@ -362,10 +362,10 @@ void Unk089BEE08::func_09D1E908_em55() {
             func_09D1E888_em55(this, 0x1a);
         }
         if (func_08864348(&this->unk80, 0, 160.0f)) {
-            func_09C8A430(this->unk220, (UnkObj_A *)this, 0x2, 0x26);
+            func_09C8A430(this->unk220.x, (UnkObj_A *)this, 0x2, 0x26);
         }
         if (func_08864348(&this->unk80, 0, 176.0f)) {
-            func_09C8A430(this->unk220, (UnkObj_A *)this, 0x3, 0x27);
+            func_09C8A430(this->unk220.x, (UnkObj_A *)this, 0x3, 0x27);
             func_09D1E6E0_em55(this, 0x16, 0x7, 2.0f, 0x0);
         }
         if (func_08864348(&this->unk80, 0, 256.0f)) {
@@ -429,7 +429,7 @@ void Unk089BEE08::func_09D1E908_em55() {
         break;
     case 0x41c:
         if (func_08864348(&this->unk80, 0, 116.0f)) {
-            func_09C8A430(this->unk220, (UnkObj_A *)this, 0x0, 0x0);
+            func_09C8A430(this->unk220.x, (UnkObj_A *)this, 0x0, 0x0);
         }
         if (func_08864348(&this->unk80, 0, 90.0f)) {
             func_09B65740(D_09C18FD0, this, 0x19);
@@ -471,7 +471,7 @@ void Unk089BEE08::func_09D1E908_em55() {
         break;
     case 0x423:
         if (func_08864348(&this->unk80, 0, 414.0f)) {
-            func_09C8A430(this->unk220, (UnkObj_A *)this, 0x0, 0x28);
+            func_09C8A430(this->unk220.x, (UnkObj_A *)this, 0x0, 0x28);
         }
         break;
 

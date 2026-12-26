@@ -61,7 +61,7 @@ void func_09D22CC8_em40(Unk09AC46B0 *self) {
         }
         break;
     case 2:
-        d = vec_dist((Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        d = vec_dist(&self->unk200, &self->unk5D0);
         if (func_08864408(256.0f, &self->unk80, 0) && !func_08864408(316.0f, &self->unk80, 0)) {
             if ((D_089CC438->unk1C & 3) == 0) {
                 func_09C8A430(1.0f, (UnkObj_A *)self, 0x1A, 1);

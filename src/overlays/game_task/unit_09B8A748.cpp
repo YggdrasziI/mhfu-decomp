@@ -238,9 +238,9 @@ void Unk089BD6A4::func_09B8A748_game_task() {
                 for (i = 0; i < 20; i++) {
                     e = (UnkObj_A *)get_entry(D_09C121B0_game_task, i);
                     if (e != 0 && (s32)((e->unk4 & 1) != 0) != 0) {
-                        this->unk40.x = e->unk200;
+                        this->unk40.x = e->unk200.x;
                         this->unk40.y = e->unk2CC;
-                        this->unk40.z = e->unk208;
+                        this->unk40.z = e->unk200.z;
                         this->unk90[1] = e->unk1F4;
                         func_09B8B288_game_task(this, 1);
                         if (IS_LOCAL(this)) {

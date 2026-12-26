@@ -12,11 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
@@ -73,14 +68,14 @@ extern "C" void func_09D25338_em02(Unk089BE6B0 *p) {
     case 0:
         p->unk1D5 = st + 1;
         p->unk280 = 0;
-        p->unk200 = 15779.0f;
-        p->unk204 = 571.0f;
-        p->unk208 = 3495.0f;
-        p->unk5D0 = 9896.0f;
-        p->unk5D4 = 46.0f;
-        p->unk5D8 = 15107.0f;
+        p->unk200.x = 15779.0f;
+        p->unk200.y = 571.0f;
+        p->unk200.z = 3495.0f;
+        p->unk5D0.x = 9896.0f;
+        p->unk5D0.y = 46.0f;
+        p->unk5D0.z = 15107.0f;
         p->unk1F0 = 0;
-        p->unk1F4 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk1F4 = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         p->unk1F8 = 0;
         func_09AC5228(p, 0x1D, 0, 0x27E);
         p->unk414 = 0x5A;
@@ -143,22 +138,22 @@ extern "C" void func_09D25338_em02(Unk089BE6B0 *p) {
         break;
     case 9:
         func_09D1F3D0_em02(p);
-        if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 1000.0f) {
+        if (dist_xz(&p->unk200, &p->unk5D0) <= 1000.0f) {
             p->unk1D5++;
-            p->unk200 = 12021.0f;
-            p->unk204 = 100.0f;
-            p->unk208 = 7469.0f;
+            p->unk200.x = 12021.0f;
+            p->unk200.y = 100.0f;
+            p->unk200.z = 7469.0f;
             p->unk1F0 = 0;
-            p->unk1F4 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            p->unk1F4 = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
             p->unk1F8 = 0;
         }
         break;
     case 10:
         func_09D1F3D0_em02(p);
-        if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 1000.0f) {
+        if (dist_xz(&p->unk200, &p->unk5D0) <= 1000.0f) {
             p->unk1D5++;
             p->unk280 = 0;
-            p->unk204 = p->unk2CC;
+            p->unk200.y = p->unk2CC;
             func_09AC5228(p, 0x24, 0, 0);
         }
         break;
@@ -174,17 +169,17 @@ extern "C" void func_09D25338_em02(Unk089BE6B0 *p) {
         break;
     case 13:
         p->unk1D5 = st + 1;
-        p->unk200 = 10262.0f;
-        p->unk204 = 0.0f;
-        p->unk208 = 13207.7f;
+        p->unk200.x = 10262.0f;
+        p->unk200.y = 0.0f;
+        p->unk200.z = 13207.7f;
         p->unk1F4 = 0xFA8C;
         func_09D1FA78_em02(p);
         return;
     }
     if (func_09AD7EA8(p) == 1) {
-        p->unk200 = 10262.0f;
-        p->unk204 = 0.0f;
-        p->unk208 = 13207.7f;
+        p->unk200.x = 10262.0f;
+        p->unk200.y = 0.0f;
+        p->unk200.z = 13207.7f;
         p->unk1F4 = 0xFA8C;
         p->unk280 = 0;
         func_09AC8EE0(p, 1, 0, 0);

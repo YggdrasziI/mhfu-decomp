@@ -15,10 +15,9 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
+typedef struct Vec3 {
     f32 x, y, z;
-} Vec;
-
+} Vec3;
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
@@ -26,7 +25,7 @@ void func_0886AD0C(Unk08A62C7C *arg0, Unk09AC46B0 *arg1);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09AD8638_game_task(UnkObj_A *self);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
+extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec3 *, Vec3 *);
 void func_09B03458_game_task(Unk09AC46B0 *p);
 }
 
@@ -42,23 +41,23 @@ void func_09B03458_game_task(Unk09AC46B0 *p) {
         switch (p->unk4AE) {
         case 3:
             func_09AC5228_game_task(p, 4, 0, 0);
-            p->unk200 = 10300.0f;
-            p->unk204 = 0.0f;
-            p->unk208 = 6200.0f;
+            p->unk200.x = 10300.0f;
+            p->unk200.y = 0.0f;
+            p->unk200.z = 6200.0f;
             p->unk1F4 = 0x1555;
             break;
         case 2:
             func_09AC5228_game_task(p, 6, 0, 0);
-            p->unk200 = 11100.0f;
-            p->unk204 = 0.0f;
-            p->unk208 = 5700.0f;
+            p->unk200.x = 11100.0f;
+            p->unk200.y = 0.0f;
+            p->unk200.z = 5700.0f;
             p->unk1F4 = 0xAAAB;
             break;
         default:
             func_09AC5228_game_task(p, 1, 0, 0);
-            p->unk200 = 10800.0f;
-            p->unk204 = 0.0f;
-            p->unk208 = 5000.0f;
+            p->unk200.x = 10800.0f;
+            p->unk200.y = 0.0f;
+            p->unk200.z = 5000.0f;
             p->unk1F4 = 0xD555;
             break;
         }
@@ -123,22 +122,22 @@ void func_09B03458_game_task(Unk09AC46B0 *p) {
         func_09AC5228_game_task(p, 0xD, 1, 0);
         switch (p->unk4AE) {
         case 3:
-            p->unk5D0 = 10400.0f;
-            p->unk5D4 = 0.0f;
-            p->unk5D8 = 2500.0f;
+            p->unk5D0.x = 10400.0f;
+            p->unk5D0.y = 0.0f;
+            p->unk5D0.z = 2500.0f;
             break;
         case 2:
-            p->unk5D0 = 10400.0f;
-            p->unk5D4 = 0.0f;
-            p->unk5D8 = 3000.0f;
+            p->unk5D0.x = 10400.0f;
+            p->unk5D0.y = 0.0f;
+            p->unk5D0.z = 3000.0f;
             break;
         default:
-            p->unk5D0 = 10600.0f;
-            p->unk5D4 = 0.0f;
-            p->unk5D8 = 2400.0f;
+            p->unk5D0.x = 10600.0f;
+            p->unk5D0.y = 0.0f;
+            p->unk5D0.z = 2400.0f;
             break;
         }
-        p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
+        p->unk1F4 = func_09AC8AF0_game_task(p, (Vec3 *)((char *)p + 0x200), (Vec3 *)((char *)p + 0x5D0));
         p->unk414 = 0xDC;
         break;
     case 5:

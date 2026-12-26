@@ -14,10 +14,6 @@ typedef float f32;
 #include "unk_objects.h"
 #include "unk_records.h"
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
@@ -246,8 +242,8 @@ void func_09AD52C8_game_task(Unk09AC46B0 *p, f32 *pos, s32 on) {
         a.y = 0.0f;
         a.z = r->f0;
         vec_xform((Mtx *)p->unk10, &a, &out);
-        a.x = p->unk200 + out.x;
-        a.z = p->unk208 + out.z;
+        a.x = p->unk200.x + out.x;
+        a.z = p->unk200.z + out.z;
         d0.y = 0.0f;
         d0.w = 0.0f;
         vec_sub_xz(&d0, a.x, a.z, pos[0], pos[2]);

@@ -64,7 +64,7 @@ void func_09B3B068_game_task(Unk09AC46B0 *p, s32 a1) {
         func_09B63D30_game_task(D_09C18FD0_game_task, p, 8, 0x20, y, x, 0);
     case 2:
         if ((u8)func_08864348(24.0f, &p->unk80, 0) == 1) {
-            func_09C8A430(p->unk220, p, 0x13, 0);
+            func_09C8A430(p->unk220.x, p, 0x13, 0);
         }
         if ((u8)func_08864408(58.0f, &p->unk80, 0) == 0) {
             p->unk4C0 = 2;

@@ -15,10 +15,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 
@@ -47,14 +43,14 @@ void func_09D29128_em54(Unk089BECA0 *o) {
         o->unk414 = 0x12C;
         s->unk49 = 0;
         func_08865E40(o);
-        o->unk244 = 10.0f;
-        o->unk200 = 9947.0f;
-        o->unk204 = -3000.0f;
-        o->unk208 = 8326.0f;
+        o->unk240.y = 10.0f;
+        o->unk200.x = 9947.0f;
+        o->unk200.y = -3000.0f;
+        o->unk200.z = 8326.0f;
         o->unk1F4 = 0x8000;
-        o->unk5D0 = 9947.0f;
-        o->unk5D4 = 0.0f;
-        o->unk5D8 = 8326.0f;
+        o->unk5D0.x = 9947.0f;
+        o->unk5D0.y = 0.0f;
+        o->unk5D0.z = 8326.0f;
         break;
     case 1:
         if (--o->unk414 <= 0) {
@@ -63,12 +59,12 @@ void func_09D29128_em54(Unk089BECA0 *o) {
         break;
     case 2:
         func_09AC8CF8(o, (s32 *)&o->unk1F0);
-        if (o->unk204 >= o->unk5D4) {
+        if (o->unk200.y >= o->unk5D0.y) {
             o->unk1D5++;
             o->unk414 = 0xAA;
-            o->unk200 = 9749.0f;
-            o->unk204 = 0.0f;
-            o->unk208 = 8665.0f;
+            o->unk200.x = 9749.0f;
+            o->unk200.y = 0.0f;
+            o->unk200.z = 8665.0f;
             o->unk1F4 = 0x8000;
         }
         break;
@@ -76,9 +72,9 @@ void func_09D29128_em54(Unk089BECA0 *o) {
         if (--o->unk414 <= 0) {
             o->unk1D5++;
             func_09AC5228(o, 0x11, 0, 0);
-            o->unk200 = 9855.0f;
-            o->unk204 = 0.0f;
-            o->unk208 = 4996.0f;
+            o->unk200.x = 9855.0f;
+            o->unk200.y = 0.0f;
+            o->unk200.z = 4996.0f;
             o->unk1F4 = 0x8000;
         }
         break;

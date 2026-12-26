@@ -13,10 +13,6 @@ typedef short s16;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Q {
     f32 x, y, z, r;
 } Q;
@@ -71,8 +67,8 @@ s8 func_09A850C0_game_task(Unk089BB330 *o, Q *q) {
     Vec v;
 
     if (q != 0) {
-        if (o->unk204 >= q->y - 200.0f) {
-            if (o->unk204 < q->y + 100.0f) {
+        if (o->unk200.y >= q->y - 200.0f) {
+            if (o->unk200.y < q->y + 100.0f) {
                 vec_set(&v, q->x, q->y, q->z, 1.0f);
                 d = dist_xz((Vec *)((char *)o + 0x200), &v);
                 if (d <= 100.0f || d <= q->r / 5.0f) {

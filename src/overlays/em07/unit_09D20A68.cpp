@@ -12,11 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
@@ -75,14 +70,14 @@ extern "C" void func_09D20A68_em07(Unk089BE7F0 *p) {
         p->unk280 = 1;
         func_09AC5228(p, 1, 0, 0);
         p->unk414 = 0xF0;
-        p->unk200 = 8150.0f;
-        p->unk204 = 0.0f;
-        p->unk208 = 9310.0f;
-        p->unk5D0 = 10660.0f;
-        p->unk5D4 = 0.0f;
-        p->unk5D8 = 9250.0f;
-        p->unk1F4 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
-        p->unk76C = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk200.x = 8150.0f;
+        p->unk200.y = 0.0f;
+        p->unk200.z = 9310.0f;
+        p->unk5D0.x = 10660.0f;
+        p->unk5D0.y = 0.0f;
+        p->unk5D0.z = 9250.0f;
+        p->unk1F4 = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
+        p->unk76C = dist_xz(&p->unk200, &p->unk5D0);
         s->unk0 = 1;
         p->unk4B5 = 0;
         break;
@@ -97,9 +92,9 @@ extern "C" void func_09D20A68_em07(Unk089BE7F0 *p) {
         p->unk76C -= v.z;
         if (p->unk76C <= 0.0f) {
             p->unk1D5++;
-            p->unk200 = 13600.0f;
-            p->unk204 = 0.0f;
-            p->unk208 = 10750.0f;
+            p->unk200.x = 13600.0f;
+            p->unk200.y = 0.0f;
+            p->unk200.z = 10750.0f;
             p->unk1F4 = 0x25E0;
             func_09AC5228(p, 8, 0, 0);
         }
@@ -126,9 +121,9 @@ extern "C" void func_09D20A68_em07(Unk089BE7F0 *p) {
         if (p->unk1E8 == 7) {
             if (func_0884FB38(D_089CC438, 0x158) == 1) {
                 p->unk1D5++;
-                p->unk200 = 12489.7f;
-                p->unk204 = -266.8f;
-                p->unk208 = 9921.2f;
+                p->unk200.x = 12489.7f;
+                p->unk200.y = -266.8f;
+                p->unk200.z = 9921.2f;
                 p->unk1F4 = 0x25E0;
                 func_09D1EC00_em07(p);
                 return;
@@ -136,9 +131,9 @@ extern "C" void func_09D20A68_em07(Unk089BE7F0 *p) {
         } else {
             if (func_0884FB38(D_089CC438, 0x159) == 1) {
                 p->unk1D5++;
-                p->unk200 = 12489.7f;
-                p->unk204 = -266.8f;
-                p->unk208 = 9921.2f;
+                p->unk200.x = 12489.7f;
+                p->unk200.y = -266.8f;
+                p->unk200.z = 9921.2f;
                 p->unk1F4 = 0x25E0;
                 func_09D1EC00_em07(p);
                 return;
@@ -147,9 +142,9 @@ extern "C" void func_09D20A68_em07(Unk089BE7F0 *p) {
         break;
     }
     if (func_09AD7EA8(p) == 1) {
-        p->unk200 = 12489.7f;
-        p->unk204 = -266.8f;
-        p->unk208 = 9921.2f;
+        p->unk200.x = 12489.7f;
+        p->unk200.y = -266.8f;
+        p->unk200.z = 9921.2f;
         p->unk1F4 = 0x25E0;
         func_09AC8EE0(p, 1, 0, 0);
         p->vfunc_88(6, 0x99, 4);

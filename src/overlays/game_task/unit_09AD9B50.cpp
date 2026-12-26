@@ -10,10 +10,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 
@@ -51,7 +47,7 @@ u8 func_09AD9B50_game_task(Unk09AC46B0 *self, u16 step, u8 flags) {
         func_08865C2C(self, &dst, obj->unk29A, &src);
         ang = func_09AC8AF0_game_task(self, (Vec *)&self->unk260, &dst);
     } else {
-        ang = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        ang = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
     }
     if (flags & 4) {
         ang += 0x8000;

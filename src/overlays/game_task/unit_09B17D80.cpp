@@ -40,7 +40,7 @@ void func_09B17D80_game_task(Unk09AC46B0 *p) {
             ((char *)p)[0x280] = 2;
             r = func_09B16E90_game_task(p);
         }
-        if (r && p->unk204 <= p->unk2CC) {
+        if (r && p->unk200.y <= p->unk2CC) {
             (p->unk1D5)++;
             ((char *)p)[0x280] = 0;
             func_09AC5228_game_task(p, 5, 0, 0);

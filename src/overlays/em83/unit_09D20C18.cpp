@@ -35,21 +35,21 @@ void func_09D20C18_em83(Unk089BB4A4 *o) {
         func_09D1E958_em83(o, 4, 0);
         func_09AC5228(o, 0x69, 0, 0);
         func_08865E40(o);
-        o->unk248 = 20.0f;
-        o->unk244 = -2.0f;
-        o->unk254 = -4.0f;
+        o->unk240.z = 20.0f;
+        o->unk240.y = -2.0f;
+        o->unk250.y = -4.0f;
         p->unk20 = 0;
         p->unk28 = 0;
         break;
     case 1:
         p->unk24 = o->unk1F4;
         func_09AC8DE0(o, (char *)&p->unk20);
-        if (o->unk244 < -50.0f) {
-            o->unk244 = -50.0f;
-            *(s32 *)&o->unk254 = 0;
+        if (o->unk240.y < -50.0f) {
+            o->unk240.y = -50.0f;
+            *(s32 *)&o->unk250.y = 0;
         }
-        if (o->unk204 < o->unk2CC) {
-            o->unk204 = o->unk2CC;
+        if (o->unk200.y < o->unk2CC) {
+            o->unk200.y = o->unk2CC;
             o->unk1D5 += 1;
             func_09AC5228(o, 0x87, 0, 0);
         }

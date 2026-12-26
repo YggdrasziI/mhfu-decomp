@@ -362,10 +362,10 @@ void func_09AC1C18_lobby_task(UnkObj_A *p) {
         }
         break;
     case 0xF:
-        p->unk200 = p->unk4B0;
-        p->unk204 = F32((char *)p, 0x4B4);
-        p->unk208 = F32((char *)p, 0x4B8);
-        p->unk20C = F32((char *)p, 0x4BC);
+        p->unk200.x = p->unk4B0;
+        p->unk200.y = F32((char *)p, 0x4B4);
+        p->unk200.z = F32((char *)p, 0x4B8);
+        p->unk200.w = F32((char *)p, 0x4BC);
         if (func_09A9F6B0_lobby_task((Unk09B22D70 *)m, (UnkObj_A *)p) == 1) {
             p->unk1D5 = 0xC8;
         }
@@ -378,9 +378,9 @@ void func_09AC1C18_lobby_task(UnkObj_A *p) {
         } else {
             S16((char *)p, 0x504) = 10;
             t = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-            q.x = t->unk200;
-            q.y = t->unk204;
-            q.z = t->unk208;
+            q.x = t->unk200.x;
+            q.y = t->unk200.y;
+            q.z = t->unk200.z;
             q.w = 0.0f;
             S16((char *)p, 0x320) = heading(&q, VEC((char *)p, 0x200)) - p->unk1F4;
             p->unk502 = S16((char *)p, 0x320) / 10;

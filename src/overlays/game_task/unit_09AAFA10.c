@@ -21,10 +21,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Vec D_09C10F00_game_task;
 extern char D_09BB81E0_game_task[];
 extern char D_09BB8208_game_task[];

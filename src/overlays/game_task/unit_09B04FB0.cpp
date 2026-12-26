@@ -96,12 +96,12 @@ void Unk089BC560::func_09B04FB0_game_task() {
                     func_09B64480_game_task(D_09C18FD0_game_task, this, 0x12);
                 }
                 if (KEY(24.0f)) {
-                    func_09C8A430(this->unk220, this, 2, 0x2C);
+                    func_09C8A430(this->unk220.x, this, 2, 0x2C);
                 }
                 if (KEY(52.0f) && func_08865BAC(this)) {
                     func_08865F24(this, &v1, 7);
                     v1.y = this->unk2CC;
-                    func_09C6F5E8(&v1, 4, 4.0f * this->unk220);
+                    func_09C6F5E8(&v1, 4, 4.0f * this->unk220.x);
                 }
             } else {
                 if (KEY(20.0f)) {
@@ -124,7 +124,7 @@ void Unk089BC560::func_09B04FB0_game_task() {
             break;
         case 0x427:
             if (KEY(28.0f)) {
-                func_09C8A430(0.4f * this->unk220, this, 0, 0);
+                func_09C8A430(0.4f * this->unk220.x, this, 0, 0);
             }
             break;
         case 0x428:

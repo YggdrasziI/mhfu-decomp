@@ -203,7 +203,7 @@ void Unk089BE0E8::func_09CB30B8_game_sub() {
         r = func_088900C4(D_08A631A0, 1);
         break;
     case 10:
-        vec_copy((Vec *)&this->unkC->unk200, &this->unk10);
+        vec_copy(&this->unkC->unk200, &this->unk10);
         vec_set(&v, 25.0f, 0.0f, 120.0f, 0.0f);
         rot_yp(&v, 6.2831855f * (360.0f * (f32)this->unkC->unk1F4 / 65536.0f / 360.0f));
         vec_add(&this->unk10, &v, &this->unk10);

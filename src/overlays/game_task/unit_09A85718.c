@@ -15,8 +15,8 @@ void func_09A85718_game_task(Unk089BB330 *p) {
     if (p->unk13CA == 1) {
         v = *(Vec4 *)&p->unk200;
         func_09C416E0((UnkObj_A *)p, 0);
-        if (v.x != p->unk200 || v.y != p->unk204 ||
-            v.z != p->unk208) {
+        if (v.x != p->unk200.x || v.y != p->unk200.y ||
+            v.z != p->unk200.z) {
             if (p->unk13B4 < 0x5A) {
                 p->unk13B4 += 1;
             }

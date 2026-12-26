@@ -9,10 +9,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} Vec;
-
 extern "C" {
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
@@ -26,15 +22,15 @@ void func_09AC70A8_lobby_task(Unk09AC46B0 *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk4EF = obj->unk299;
-        obj->unk200 = 10619.0f;
-        obj->unk204 = -23.0f;
-        obj->unk208 = 10156.0f;
-        ((Vec *)&obj->unk4B0)->x = ((Vec *)&obj->unk200)->x;
-        ((Vec *)&obj->unk4B0)->y = ((Vec *)&obj->unk200)->y;
-        ((Vec *)&obj->unk4B0)->z = ((Vec *)&obj->unk200)->z;
-        ((Vec *)&obj->unk4B0)->w = ((Vec *)&obj->unk200)->w;
+        obj->unk200.x = 10619.0f;
+        obj->unk200.y = -23.0f;
+        obj->unk200.z = 10156.0f;
+        ((Vec *)&obj->unk4B0)->x = (&obj->unk200)->x;
+        ((Vec *)&obj->unk4B0)->y = (&obj->unk200)->y;
+        ((Vec *)&obj->unk4B0)->z = (&obj->unk200)->z;
+        ((Vec *)&obj->unk4B0)->w = (&obj->unk200)->w;
         obj->unk1F4 = 0x638E;
-        obj->unk2CC = obj->unk204;
+        obj->unk2CC = obj->unk200.y;
         if (obj->unk324 == 0x418) {
             obj->unk1D5 = 2;
         } else {

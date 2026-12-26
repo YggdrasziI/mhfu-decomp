@@ -117,7 +117,7 @@ void func_09BA71F8_game_task(Unk09A652A0 *o, s32 mode) {
                 o->unk10F0 = 0x70;
                 o->unk10F1 = 0x51;
             } else if (o->unk414 == 10) {
-                vec_copy(&pos, (Vec *)&o->unk200);
+                vec_copy(&pos, &o->unk200);
                 vec_set(&ofs, 0.0f, 0.0f, 30.0f, 0.0f);
                 vec_xform((Vec *)o->unk10, &ofs, &t);
                 pos.x += t.x;

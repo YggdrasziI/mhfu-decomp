@@ -95,9 +95,9 @@ void func_09B855A0_game_task(Obj *o, UnkObj_A *owner, s32 kind) {
     v.z = 80.0f;
     v.w = 0.0f;
     vec_rot_y(&v, ANG(owner->unk1F4));
-    o->pos.x = owner->unk200 + v.x;
-    o->pos.y = owner->unk204 + v.y;
-    o->pos.z = owner->unk208 + v.z;
+    o->pos.x = owner->unk200.x + v.x;
+    o->pos.y = owner->unk200.y + v.y;
+    o->pos.z = owner->unk200.z + v.z;
     o->owner = (char *)owner;
     o->b15 = owner->unk1E6;
     o->id = owner->unk29A;

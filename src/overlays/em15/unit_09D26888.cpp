@@ -45,7 +45,7 @@ void func_09D26888_em15(Unk089BBC84 *p) {
                 p->unk280 = 2;
                 p->vfunc_88(7, 0, 0);
             } else {
-                p->unk204 = D_09BCC5A8[p->unk29A];
+                p->unk200.y = D_09BCC5A8[p->unk29A];
                 p->unk280 = 2;
                 p->vfunc_88(2, 1, 0);
             }

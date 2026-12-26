@@ -50,9 +50,9 @@ u16 func_09AACFC8_game_task(UnkObj_A *o) {
     i = 0;
     if (n > 0) {
         do {
-            if (o->unk204 >= e->unk8 - 50.0f && o->unk204 < 50.0f + e->unk8) {
-                dx = o->unk200 - e->unk4;
-                dz = o->unk208 - e->unkC;
+            if (o->unk200.y >= e->unk8 - 50.0f && o->unk200.y < 50.0f + e->unk8) {
+                dx = o->unk200.x - e->unk4;
+                dz = o->unk200.z - e->unkC;
                 d = sqrt_vfpu(dx * dx + dz * dz);
                 if (d <= e->unk10) {
                     return e->unk16;

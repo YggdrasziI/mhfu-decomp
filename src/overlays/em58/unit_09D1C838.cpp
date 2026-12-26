@@ -42,7 +42,7 @@ void func_09D1C838_em58(Unk089BEF04 *p, s32 arg1) {
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

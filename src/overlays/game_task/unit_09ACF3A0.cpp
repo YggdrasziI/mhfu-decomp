@@ -42,9 +42,9 @@ void func_09ACF3A0_game_task(Unk09AC46B0 *self) {
                 }
                 if (self->unk1D4 > 0 && self->unk298 != 4 && self->unk298 != 5 &&
                     *(u8 *)(p + 0x6EA) == 0) {
-                    self->unk200 = *(f32 *)(p + 0x6F4);
-                    self->unk204 = *(f32 *)(p + 0x6F8);
-                    self->unk208 = *(f32 *)(p + 0x6FC);
+                    self->unk200.x = *(f32 *)(p + 0x6F4);
+                    self->unk200.y = *(f32 *)(p + 0x6F8);
+                    self->unk200.z = *(f32 *)(p + 0x6FC);
                     self->unk1F0 = *(u16 *)(p + 0x700);
                     self->unk1F4 = *(u16 *)(p + 0x702);
                     self->unk1F8 = *(u16 *)(p + 0x704);

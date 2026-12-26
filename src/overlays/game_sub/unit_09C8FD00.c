@@ -188,8 +188,8 @@ s16 func_09C8FD00_game_sub(Vec *out, UnkObj_A *ent, u8 kind, u8 flag, Vec *src) 
                 func_08865F24((UnkObj_A *)ent, out, 4);
                 break;
             default:
-                out->x = ent->unk200;
-                out->z = ent->unk208;
+                out->x = ent->unk200.x;
+                out->z = ent->unk200.z;
                 break;
             }
             out->y = ent->unk2CC;
@@ -211,8 +211,8 @@ s16 func_09C8FD00_game_sub(Vec *out, UnkObj_A *ent, u8 kind, u8 flag, Vec *src) 
                 func_08865F24((UnkObj_A *)ent, out, 0xD);
                 break;
             default:
-                out->x = ent->unk200;
-                out->z = ent->unk208;
+                out->x = ent->unk200.x;
+                out->z = ent->unk200.z;
                 break;
             }
             out->y = ent->unk2CC;
@@ -229,8 +229,8 @@ s16 func_09C8FD00_game_sub(Vec *out, UnkObj_A *ent, u8 kind, u8 flag, Vec *src) 
                 func_08865F24((UnkObj_A *)ent, out, 0x1F);
                 break;
             default:
-                out->x = ent->unk200;
-                out->z = ent->unk208;
+                out->x = ent->unk200.x;
+                out->z = ent->unk200.z;
                 break;
             }
             out->y = ent->unk2CC;
@@ -247,17 +247,17 @@ s16 func_09C8FD00_game_sub(Vec *out, UnkObj_A *ent, u8 kind, u8 flag, Vec *src) 
                 func_08865F24((UnkObj_A *)ent, out, 2);
                 break;
             default:
-                out->x = ent->unk200;
-                out->z = ent->unk208;
+                out->x = ent->unk200.x;
+                out->z = ent->unk200.z;
                 break;
             }
             out->y = ent->unk2CC;
             break;
         default:
             if (flag != 9) {
-                out->x = ent->unk200;
+                out->x = ent->unk200.x;
                 out->y = ent->unk2CC;
-                out->z = ent->unk208;
+                out->z = ent->unk200.z;
             } else {
                 func_08865F24((UnkObj_A *)ent, out, 4);
                 out->y = ent->unk2CC;
@@ -340,7 +340,7 @@ s16 func_09C8FD00_game_sub(Vec *out, UnkObj_A *ent, u8 kind, u8 flag, Vec *src) 
             out->z += v.z;
             break;
         case 5:
-            vec_copy(out, (Vec *)&ent->unk200);
+            vec_copy(out, &ent->unk200);
             if (kind == 2) {
                 v.x = -85.0f;
             } else {
@@ -568,9 +568,9 @@ s16 func_09C8FD00_game_sub(Vec *out, UnkObj_A *ent, u8 kind, u8 flag, Vec *src) 
     case 0x1D:
     case 0x20:
     case 0x21:
-        out->x = ent->unk200;
+        out->x = ent->unk200.x;
         out->y = ent->unk2CC;
-        out->z = ent->unk208;
+        out->z = ent->unk200.z;
         break;
     case 0x19:
         if (ent->unk1E8 == 2 || ent->unk1E8 == 0x24 || ent->unk1E8 == 0x47) {
@@ -583,7 +583,7 @@ s16 func_09C8FD00_game_sub(Vec *out, UnkObj_A *ent, u8 kind, u8 flag, Vec *src) 
         out->z = m.r[3].z;
         v.x = 0.0f;
         v.y = 0.0f;
-        v.z = 80.0f * ent->unk228;
+        v.z = 80.0f * ent->unk220.z;
         vec_xform(&m, &v, &v);
         out->x += v.x;
         out->y += v.y;
@@ -600,7 +600,7 @@ s16 func_09C8FD00_game_sub(Vec *out, UnkObj_A *ent, u8 kind, u8 flag, Vec *src) 
             mtx_copy(&m, func_08865F68((UnkObj_A *)ent, 0x24));
             v.x = 0.0f;
             v.y = 0.0f;
-            v.z = 50.0f * ent->unk228;
+            v.z = 50.0f * ent->unk220.z;
         }
         out->x = m.r[3].x;
         out->y = m.r[3].y;

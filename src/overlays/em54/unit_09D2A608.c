@@ -37,13 +37,13 @@ void func_09D2A608_em54(Unk09AC46B0 *o) {
         o->unk1F8 = 0;
         func_09AC5228((UnkObj_A *)o, 0xB, 0, 0);
         func_08865E40((UnkObj_A *)o);
-        o->unk244 = -10.0f;
-        d = o->unk204 - (1000.0f + o->unk2CC);
+        o->unk240.y = -10.0f;
+        d = o->unk200.y - (1000.0f + o->unk2CC);
         if (d > 0.0f) {
             do {
-                o->unk244 -= 0.75f;
-                d += o->unk244;
-            } while (!(d <= 0.0f) && (o->unk244 < -200.0f) ^ 1);
+                o->unk240.y -= 0.75f;
+                d += o->unk240.y;
+            } while (!(d <= 0.0f) && (o->unk240.y < -200.0f) ^ 1);
         }
         s->unk49 = 0;
         s->unk20 = 0;
@@ -54,22 +54,22 @@ void func_09D2A608_em54(Unk09AC46B0 *o) {
         s->unk24 = o->unk1F4;
         s->unk28 = 0;
         func_09AC8CF8((UnkObj_A *)o, &s->unk20);
-        if (o->unk244 < -10.0f) {
-            o->unk244 += 0.75f;
+        if (o->unk240.y < -10.0f) {
+            o->unk240.y += 0.75f;
         }
-        if (o->unk2CC >= o->unk204) {
-            o->unk244 = 0.0f;
-            o->unk204 = o->unk2CC;
+        if (o->unk2CC >= o->unk200.y) {
+            o->unk240.y = 0.0f;
+            o->unk200.y = o->unk2CC;
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            if (0.0f == o->unk244) {
+            if (0.0f == o->unk240.y) {
                 o->unk1D5++;
                 func_09AC5228((UnkObj_A *)o, 0x11, 0, 0);
                 o->unk1F0 = 0;
                 o->unk1F8 = 0;
                 o->unk280 = 0;
                 func_08812F90(D_089CBBE4, 1, (UnkObj_A *)o);
-                o->unk204 = o->unk2CC;
+                o->unk200.y = o->unk2CC;
             }
         }
         break;
@@ -85,7 +85,7 @@ void func_09D2A608_em54(Unk09AC46B0 *o) {
         }
         break;
     }
-    if (o->unk204 < o->unk2CC) {
-        o->unk204 = o->unk2CC;
+    if (o->unk200.y < o->unk2CC) {
+        o->unk200.y = o->unk2CC;
     }
 }

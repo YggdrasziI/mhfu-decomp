@@ -103,10 +103,10 @@ void func_09AC6A60_game_task(Unk09AC46B0 *p) {
     *(s32 *)&p->unk80.unk10[1].unk4 = 0x40000000;
     *(s32 *)&p->unk80.unk10[2].unk4 = 0x40000000;
     *(s32 *)&p->unk80.unk10[3].unk4 = 0x40000000;
-    p->unk220 = p->unk270 = D_09BB89B0_game_task[p->unk1E8].unk40[0];
-    p->unk224 = p->unk270;
-    p->unk228 = p->unk270;
-    p->unk22C = 0;
+    p->unk220.x = p->unk270 = D_09BB89B0_game_task[p->unk1E8].unk40[0];
+    p->unk220.y = p->unk270;
+    p->unk220.z = p->unk270;
+    p->unk220.w = 0;
     k = p->unk1E8;
     if (k != 0x12 && k != 0xA && k != 0x4A) {
         func_09AC7668_game_task(p);

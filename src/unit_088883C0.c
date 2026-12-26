@@ -21,10 +21,6 @@ typedef unsigned int u32;
 typedef float f32;
 
 typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct {
     s32 x, y, z;
 } __attribute__((aligned(16))) Ang;
 

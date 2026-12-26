@@ -14,10 +14,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -228,7 +224,7 @@ void func_09ABC588_lobby_task(UnkObj_A *self) {
             bone += 0x150;
         }
         ang = to_deg(heading((Vec *)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x200),
-                                     (Vec *)&self->unk200) - self->unk1F4);
+                                     &self->unk200) - self->unk1F4);
         ang = to_rad(ang);
         if (ang > 3.1415927f) {
             ang += -6.2831855f;

@@ -11,10 +11,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 extern void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 extern void func_09D1A200_em58(Unk089BEF04 *p, s32 a1);
@@ -73,13 +69,13 @@ void func_09D1C918_em58(Unk089BEF04 *p, s32 arg1) {
         break;
     case 1:
         func_09D1A530_em58(p);
-        if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) < 500.0f) {
+        if (dist_xz(&p->unk200, &p->unk5D0) < 500.0f) {
             p->unk1D5 += 1;
             func_09D1B788_em58(p);
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

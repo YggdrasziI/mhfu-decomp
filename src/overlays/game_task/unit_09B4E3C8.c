@@ -24,16 +24,16 @@ static inline f32 vfabs(f32 x) {
 
 /* func_09B4E3C8_game_task (game_task.ovl, ULES01213) */
 void func_09B4E3C8_game_task(Unk09AC46B0 *o, f32 *lim) {
-    if (vfabs(o->unk240) > lim[0]) {
-        o->unk240 = (o->unk240 > 0.0f) ? lim[0] : -lim[0];
-        *(s32 *)&o->unk250 = 0;
+    if (vfabs(o->unk240.x) > lim[0]) {
+        o->unk240.x = (o->unk240.x > 0.0f) ? lim[0] : -lim[0];
+        *(s32 *)&o->unk250.x = 0;
     }
-    if (vfabs(o->unk244) > lim[1]) {
-        o->unk244 = (o->unk244 > 0.0f) ? lim[1] : -lim[1];
-        *(s32 *)&o->unk254 = 0;
+    if (vfabs(o->unk240.y) > lim[1]) {
+        o->unk240.y = (o->unk240.y > 0.0f) ? lim[1] : -lim[1];
+        *(s32 *)&o->unk250.y = 0;
     }
-    if (vfabs(o->unk248) > lim[2]) {
-        o->unk248 = (o->unk248 > 0.0f) ? lim[2] : -lim[2];
-        *(s32 *)&o->unk258 = 0;
+    if (vfabs(o->unk240.z) > lim[2]) {
+        o->unk240.z = (o->unk240.z > 0.0f) ? lim[2] : -lim[2];
+        *(s32 *)&o->unk250.z = 0;
     }
 }

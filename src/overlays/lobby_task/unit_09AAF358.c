@@ -12,9 +12,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -156,9 +153,9 @@ u8 func_09AAF358_lobby_task(UnkObj_A *p, Vec *q, s32 deg) {
     u16 lim;
 
     lim = (s32)(0.5f + 65536.0f * deg / 360.0f);
-    v.x = p->unk200 - q->x;
+    v.x = p->unk200.x - q->x;
     v.y = 0.0f;
-    v.z = p->unk208 - q->z;
+    v.z = p->unk200.z - q->z;
     v.w = 0.0f;
     vec_normalize(&v);
     return in_range(lim, (u16)(p->unk1F4 - (u16)(to_angle(atan2_vfpu(-v.z, v.x)) + 0x4000)));

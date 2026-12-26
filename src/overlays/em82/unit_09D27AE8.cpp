@@ -42,19 +42,19 @@ void func_09D27AE8_em82(Unk089BB5A0 *o) {
         o->unk280 = 2;
         o->unk410 &= ~2;
         func_09AC5228(o, 0x4D, 0, 0);
-        if (o->unk244 > -50.0f) {
-            o->unk244 = -50.0f;
+        if (o->unk240.y > -50.0f) {
+            o->unk240.y = -50.0f;
         }
-        o->unk254 = -10.0f;
+        o->unk250.y = -10.0f;
         s->unk10 = 0;
         s->unk18 = 0;
         break;
     case 1:
         s->unk14 = o->unk1F4;
         func_09AC8DE0(o, (s32 *)&s->unk10);
-        if (o->unk204 <= o->unk2CC) {
+        if (o->unk200.y <= o->unk2CC) {
             o->unk1D5++;
-            o->unk204 = o->unk2CC;
+            o->unk200.y = o->unk2CC;
             o->unk280 = 0;
             func_09AC5228(o, 0x4E, 0, 0);
             func_08865E40(o);

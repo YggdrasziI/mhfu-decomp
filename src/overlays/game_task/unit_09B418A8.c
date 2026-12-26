@@ -14,10 +14,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C6F5E8(Vec *, s32, f32);
@@ -28,6 +24,6 @@ void func_09B418A8_game_task(UnkObj_A *p, s16 k, u8 type, f32 scale) {
     if (func_08865BAC((UnkObj_A *)(char *)p) == 1) {
         func_08865F24((UnkObj_A *)(char *)p, &v, k);
         v.y = p->unk2CC;
-        func_09C6F5E8(&v, type, scale * p->unk220);
+        func_09C6F5E8(&v, type, scale * p->unk220.x);
     }
 }

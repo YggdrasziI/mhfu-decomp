@@ -111,7 +111,7 @@ void Unk089BCE3C::func_09B56620_game_task() {
         if (KEY(4.0f) && func_08865BAC((UnkObj_A *)this)) {
             v.x = 0.0f;
             v.y = 0.0f;
-            v.z = 55.0f * this->unk228;
+            v.z = 55.0f * this->unk220.z;
             sc = 0.2f;
             func_09B564E8_game_task(this, 1, 0x28, &v, sc);
             func_09B564E8_game_task(this, 1, 0xE, &v, 0.4f);
@@ -121,7 +121,7 @@ void Unk089BCE3C::func_09B56620_game_task() {
             p.x += v.x;
             p.y += v.y;
             p.z += v.z;
-            func_09C7F420(&p, *(u16 *)&this->unk1F4, 0xA, 0, sc * this->unk220);
+            func_09C7F420(&p, *(u16 *)&this->unk1F4, 0xA, 0, sc * this->unk220.x);
             func_09B63C58_game_task(D_09C18FD0_game_task, (UnkObj_A *)this, &p, 0xD);
         }
         break;
@@ -147,7 +147,7 @@ void Unk089BCE3C::func_09B56620_game_task() {
         if (KEY(16.0f) || KEY(46.0f) || KEY(76.0f) || KEY(106.0f) || KEY(132.0f) || KEY(152.0f)) {
             v.x = 0.0f;
             v.y = 0.0f;
-            v.z = 55.0f * this->unk228;
+            v.z = 55.0f * this->unk220.z;
             func_09B564E8_game_task(this, 1, 4, &v, 2.0f);
         }
         if (KEY(218.0f)) {

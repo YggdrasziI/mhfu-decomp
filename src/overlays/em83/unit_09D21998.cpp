@@ -27,7 +27,7 @@ void func_09D21998_em83(Unk089BB4A4 *o) {
         func_09D1E958_em83(o, 4, 0);
         func_09AC5228(o, 0x79, 0, 0);
         func_08865E40(o);
-        o->unk204 = o->unk2A0;
+        o->unk200.y = o->unk2A0;
         break;
     case 1:
         o->unk1D5++;

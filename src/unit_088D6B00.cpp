@@ -26,10 +26,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Vec {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -269,7 +265,7 @@ void func_088D6D10(Unk088CE05C *arg0) {
             for (i = 0; i < 0x14; i++) {
                 obj = func_09ADC408(D_09B23A98, i);
                 if (obj != 0) {
-                    d = vec_dist(*(Vec *)&arg0->unk200, *(Vec *)(obj + 0x200));
+                    d = vec_dist(*&arg0->unk200, *(Vec *)(obj + 0x200));
                     if (d <= best) {
                         *(u8 *)((char *)arg0 + 0x68B) = 1;
                         best = d;
@@ -282,7 +278,7 @@ void func_088D6D10(Unk088CE05C *arg0) {
                 obj = slot_get(D_09C121B0, i);
                 if (obj != 0) {
                     if ((bool) (*(s32 *)(obj + 0x638) & 4) != 0) {
-                        d = vec_dist(*(Vec *)&arg0->unk200, *(Vec *)(obj + 0x200));
+                        d = vec_dist(*&arg0->unk200, *(Vec *)(obj + 0x200));
                         if (d <= best) {
                             best = d;
                             target = obj;
@@ -305,10 +301,10 @@ void func_088D6D10(Unk088CE05C *arg0) {
             }
         }
     } else {
-        v.x = *(float *)(target + 0x200) - arg0->unk200;
+        v.x = *(float *)(target + 0x200) - arg0->unk200.x;
         v.y = 0.0f;
         v.w = 0.0f;
-        v.z = *(float *)(target + 0x208) - arg0->unk208;
+        v.z = *(float *)(target + 0x208) - arg0->unk200.z;
         vec_normalize(&v, &v);
         ang = atan2_vfpu(-v.z, v.x);
         dir = (u16) (s32) (0.5f + 65536.0f * ang / 6.2831855f) + 0x4000;
@@ -346,7 +342,7 @@ void func_088D6D10(Unk088CE05C *arg0) {
 void func_088D71B8(Unk088CE05C *arg0) {
     if (arg0->unk670 > 0) {
         if ((arg0->unk670)-- > 0) {
-            vec_add(*(Vec *)&arg0->unk200, *(Vec *)&arg0->unk660);
+            vec_add(*&arg0->unk200, *(Vec *)&arg0->unk660);
         }
     }
 }

@@ -189,9 +189,9 @@ void func_09A8BCF0_game_task(Unk09A652A0 *t) {
                 Vec *p = (Vec *)((*(Unk09A4F060 * volatile *)&D_09A4F060)->unkA2D0);
                 f32 a;
                 u16 d;
-                v.x = p->x - t->unk200;
+                v.x = p->x - t->unk200.x;
                 v.y = 0.0f;
-                v.z = p->z - t->unk208;
+                v.z = p->z - t->unk200.z;
                 v.w = 0.0f;
                 vec_normalize(&v);
                 a = atan2_vfpu(-v.z, v.x);

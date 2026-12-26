@@ -59,7 +59,7 @@ void func_09D1D078_em58(Unk09AC46B0 *p) {
             }
         }
         func_08865E40(p);
-        p->unk248 = 20.0f;
+        p->unk240.z = 20.0f;
         break;
     case 1:
         if (in_range(p, 10.0f, 80.0f)) {
@@ -76,7 +76,7 @@ void func_09D1D078_em58(Unk09AC46B0 *p) {
             } else {
                 p->unk1D5 += 1;
                 func_09AC5228(p, 0x32, 0, 0);
-                p->unk248 *= -1.0f;
+                p->unk240.z *= -1.0f;
             }
         }
         break;

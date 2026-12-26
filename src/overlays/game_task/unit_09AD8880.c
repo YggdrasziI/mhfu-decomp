@@ -96,7 +96,7 @@ void func_09AD8880_game_task(Unk09AC46B0 *o, s32 flags, Param *p) {
         } else if (abs <= p->unk30) {
             lim = p->unk34;
         }
-        if (o->unk248 <= 130.0f) {
+        if (o->unk240.z <= 130.0f) {
             break;
         }
     case 1:
@@ -196,13 +196,13 @@ void func_09AD8880_game_task(Unk09AC46B0 *o, s32 flags, Param *p) {
             step = 6.2831855f * ((360.0f * (f32)abs / 65536.0f) / 360.0f);
         }
         if (!(flags & 4)) {
-            o->unk204 = o->unk204 - step;
-            if (o->unk248 >= 50.0f && step != 0.1f) {
-                o->unk248 = o->unk248 - step;
+            o->unk200.y = o->unk200.y - step;
+            if (o->unk240.z >= 50.0f && step != 0.1f) {
+                o->unk240.z = o->unk240.z - step;
             }
         }
-        if (o->unk204 < o->unk2CC) {
-            o->unk204 = o->unk2CC;
+        if (o->unk200.y < o->unk2CC) {
+            o->unk200.y = o->unk2CC;
         }
     }
 
@@ -220,30 +220,30 @@ void func_09AD8880_game_task(Unk09AC46B0 *o, s32 flags, Param *p) {
                 if (!busy(o)) {
                     func_09AC5228_game_task((UnkObj_A *)o, p->unk3E, 0, 0);
                 }
-                if (1000.0f + base >= o->unk204) {
-                    o->unk204 = o->unk204 + 5.0f;
-                    if (o->unk248 < p->unk58) {
-                        o->unk248 = o->unk248 + 1.0f;
+                if (1000.0f + base >= o->unk200.y) {
+                    o->unk200.y = o->unk200.y + 5.0f;
+                    if (o->unk240.z < p->unk58) {
+                        o->unk240.z = o->unk240.z + 1.0f;
                     }
-                } else if (1500.0f + base >= o->unk204) {
-                    o->unk204 = o->unk204 + 3.0f;
-                    if (o->unk248 < p->unk58) {
-                        o->unk248 = o->unk248 + 0.5f;
+                } else if (1500.0f + base >= o->unk200.y) {
+                    o->unk200.y = o->unk200.y + 3.0f;
+                    if (o->unk240.z < p->unk58) {
+                        o->unk240.z = o->unk240.z + 0.5f;
                     }
-                } else if (2000.0f + base >= o->unk204) {
-                    o->unk204 = o->unk204 + 2.0f;
-                    if (o->unk248 < p->unk58) {
-                        o->unk248 = o->unk248 + 0.5f;
+                } else if (2000.0f + base >= o->unk200.y) {
+                    o->unk200.y = o->unk200.y + 2.0f;
+                    if (o->unk240.z < p->unk58) {
+                        o->unk240.z = o->unk240.z + 0.5f;
                     }
                 } else {
-                    if (2100.0f + base >= o->unk204) {
-                        o->unk204 = o->unk204 + 1.0f;
+                    if (2100.0f + base >= o->unk200.y) {
+                        o->unk200.y = o->unk200.y + 1.0f;
                     }
-                    if (o->unk248 < p->unk58) {
-                        o->unk248 = o->unk248 + 1.0f;
+                    if (o->unk240.z < p->unk58) {
+                        o->unk240.z = o->unk240.z + 1.0f;
                     }
                 }
-            } else if (2000.0f + base >= o->unk204 || o->unk248 <= p->unk5C) {
+            } else if (2000.0f + base >= o->unk200.y || o->unk240.z <= p->unk5C) {
                 func_09AC5228_game_task((UnkObj_A *)o, p->unk3C & 0xFFFF, 0, 0);
             }
         } else if (flags & 0x200) {
@@ -251,30 +251,30 @@ void func_09AD8880_game_task(Unk09AC46B0 *o, s32 flags, Param *p) {
                 if (!busy(o)) {
                     func_09AC5228_game_task((UnkObj_A *)o, p->unk3E, 0, 0);
                 }
-                if (o->unk5D4 >= o->unk204) {
-                    o->unk204 = o->unk204 + 5.0f;
-                    if (o->unk248 < p->unk58) {
-                        o->unk248 = o->unk248 + 1.0f;
+                if (o->unk5D0.y >= o->unk200.y) {
+                    o->unk200.y = o->unk200.y + 5.0f;
+                    if (o->unk240.z < p->unk58) {
+                        o->unk240.z = o->unk240.z + 1.0f;
                     }
-                } else if (1500.0f + base >= o->unk204) {
-                    o->unk204 = o->unk204 + 3.0f;
-                    if (o->unk248 < p->unk58) {
-                        o->unk248 = o->unk248 + 0.5f;
+                } else if (1500.0f + base >= o->unk200.y) {
+                    o->unk200.y = o->unk200.y + 3.0f;
+                    if (o->unk240.z < p->unk58) {
+                        o->unk240.z = o->unk240.z + 0.5f;
                     }
-                } else if (2000.0f + base >= o->unk204) {
-                    o->unk204 = o->unk204 + 2.0f;
-                    if (o->unk248 < p->unk58) {
-                        o->unk248 = o->unk248 + 0.5f;
+                } else if (2000.0f + base >= o->unk200.y) {
+                    o->unk200.y = o->unk200.y + 2.0f;
+                    if (o->unk240.z < p->unk58) {
+                        o->unk240.z = o->unk240.z + 0.5f;
                     }
                 } else {
-                    if (2100.0f + base >= o->unk204) {
-                        o->unk204 = o->unk204 + 1.0f;
+                    if (2100.0f + base >= o->unk200.y) {
+                        o->unk200.y = o->unk200.y + 1.0f;
                     }
-                    if (o->unk248 < p->unk58) {
-                        o->unk248 = o->unk248 + 1.0f;
+                    if (o->unk240.z < p->unk58) {
+                        o->unk240.z = o->unk240.z + 1.0f;
                     }
                 }
-            } else if (2000.0f + base >= o->unk204 || o->unk248 <= p->unk5C) {
+            } else if (2000.0f + base >= o->unk200.y || o->unk240.z <= p->unk5C) {
                 func_09AC5228_game_task((UnkObj_A *)o, p->unk3C & 0xFFFF, 0, 0);
             }
         } else {
@@ -282,20 +282,20 @@ void func_09AD8880_game_task(Unk09AC46B0 *o, s32 flags, Param *p) {
                 if (!busy(o)) {
                     func_09AC5228_game_task((UnkObj_A *)o, p->unk3E, 0, 0);
                 }
-                if (o->unk5D4 >= o->unk204) {
-                    o->unk204 = o->unk204 + 5.0f;
-                    if (o->unk248 < p->unk58) {
-                        o->unk248 = o->unk248 + 1.0f;
+                if (o->unk5D0.y >= o->unk200.y) {
+                    o->unk200.y = o->unk200.y + 5.0f;
+                    if (o->unk240.z < p->unk58) {
+                        o->unk240.z = o->unk240.z + 1.0f;
                     }
                 } else {
-                    if (o->unk5D4 >= o->unk204) {
-                        o->unk204 = o->unk204 + 1.0f;
+                    if (o->unk5D0.y >= o->unk200.y) {
+                        o->unk200.y = o->unk200.y + 1.0f;
                     }
-                    if (o->unk248 < p->unk58) {
-                        o->unk248 = o->unk248 + 1.0f;
+                    if (o->unk240.z < p->unk58) {
+                        o->unk240.z = o->unk240.z + 1.0f;
                     }
                 }
-            } else if (o->unk5D4 >= o->unk204 || o->unk248 <= p->unk5C) {
+            } else if (o->unk5D0.y >= o->unk200.y || o->unk240.z <= p->unk5C) {
                 func_09AC5228_game_task((UnkObj_A *)o, p->unk3C & 0xFFFF, 0, 0);
             }
         }

@@ -11,10 +11,6 @@ typedef unsigned short u16;
 typedef float f32;
 typedef signed char s8;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* VObj: placeholder class; the method at vtable offset 0x88 is called. */
 extern "C" {
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
@@ -111,11 +107,11 @@ static inline f32 vsqrt(f32 x) {
 }
 
 static inline f32 goal_dist(Unk09AC46B0 *o, Unk089BBE7C_790 *s) {
-    return vec_dist_from((Vec *)&o->unk200, (Vec *)&s->unk30);
+    return vec_dist_from(&o->unk200, (Vec *)&s->unk30);
 }
 
 static inline s32 stop_frames(Unk09AC46B0 *o) {
-    return (s32)((vsqrt(2.0f * o->unk258 * o->unk2C4 + o->unk248 * o->unk248) - o->unk248) / o->unk258) + 1;
+    return (s32)((vsqrt(2.0f * o->unk250.z * o->unk2C4 + o->unk240.z * o->unk240.z) - o->unk240.z) / o->unk250.z) + 1;
 }
 
 void func_09D217C0_em01(Unk089BBE7C *o) {
@@ -125,7 +121,7 @@ void func_09D217C0_em01(Unk089BBE7C *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk280 = 2;
-        vec_set((Vec *)&s->unk30, o->unk200, o->unk204, o->unk208, 1.0f);
+        vec_set((Vec *)&s->unk30, o->unk200.x, o->unk200.y, o->unk200.z, 1.0f);
         func_09AD9B50(o, (u16)s->unk54, 2);
         func_09AD9470(o);
         o->unk410 &= ~2;
@@ -165,12 +161,12 @@ void func_09D217C0_em01(Unk089BBE7C *o) {
         break;
     case 3:
         func_09AD9B50(o, (u16)s->unk54, 2);
-        o->unk2C4 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) - 300.0f;
+        o->unk2C4 = dist_xz(&o->unk200, &o->unk5D0) - 300.0f;
         if (o->unk2C4 < 0.0f) {
             o->unk2C4 = 0.0f;
         }
-        o->unk248 = 100.0f;
-        o->unk258 = 10.0f;
+        o->unk240.z = 100.0f;
+        o->unk250.z = 10.0f;
         if (--o->unk414 <= stop_frames(o)) {
             o->unk1D5++;
         }
@@ -184,18 +180,18 @@ void func_09D217C0_em01(Unk089BBE7C *o) {
                 if (o->unk414 < 5 && o->unk414 != 0) {
                     f32 d;
 
-                    o->unk258 = 0.0f;
-                    o->unk2C4 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) - 300.0f;
+                    o->unk250.z = 0.0f;
+                    o->unk2C4 = dist_xz(&o->unk200, &o->unk5D0) - 300.0f;
                     if (o->unk2C4 < 0.0f) {
                         o->unk2C4 = 0.0f;
                     }
                     d = o->unk2C4 / (f32)o->unk414--;
-                    if (1.2f * o->unk248 >= d && d <= 0.8f * o->unk248) {
-                        o->unk248 = d;
-                    } else if (o->unk248 < d) {
-                        o->unk248 *= 1.2f;
+                    if (1.2f * o->unk240.z >= d && d <= 0.8f * o->unk240.z) {
+                        o->unk240.z = d;
+                    } else if (o->unk240.z < d) {
+                        o->unk240.z *= 1.2f;
                     } else {
-                        o->unk248 *= 0.8f;
+                        o->unk240.z *= 0.8f;
                     }
                 }
                 s->unk44 = o->unk1F4;
@@ -203,11 +199,11 @@ void func_09D217C0_em01(Unk089BBE7C *o) {
                 func_09ACF6B0(o, &s->unk40, -200.0f, -300.0f);
                 func_09AC8DE0(o, &s->unk40);
                 func_09AB9FC8(o, o->unk542, &v, 0);
-                if (o->unk204 < v.y) {
-                    o->unk204 = v.y;
+                if (o->unk200.y < v.y) {
+                    o->unk200.y = v.y;
                 }
-                if (o->unk204 < o->unk2CC) {
-                    o->unk204 = o->unk2CC;
+                if (o->unk200.y < o->unk2CC) {
+                    o->unk200.y = o->unk2CC;
                 }
             }
             if (func_08864408(&o->unk80, 0, 120.0f)) {
@@ -221,11 +217,11 @@ void func_09D217C0_em01(Unk089BBE7C *o) {
         f32 d = goal_dist(o, s);
 
         s->unk40 = 0;
-        s->unk44 = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&s->unk30);
+        s->unk44 = func_09AC8AF0(o, &o->unk200, (Vec *)&s->unk30);
         s->unk48 = 0;
         if (o->unk414 != 0) {
-            o->unk248 = d / (f32)o->unk414;
-            o->unk244 = (s->unk34 - o->unk204) / (f32)o->unk414--;
+            o->unk240.z = d / (f32)o->unk414;
+            o->unk240.y = (s->unk34 - o->unk200.y) / (f32)o->unk414--;
             func_09AC8CF8(o, &s->unk40);
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {

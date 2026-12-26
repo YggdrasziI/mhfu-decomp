@@ -28,21 +28,21 @@ extern "C" void func_09B555B0_game_task(Unk089BCE3C *self) {
         func_09ABAEF0_game_task(self);
         func_09AC5228_game_task(self, 0x45, 0, 0);
         func_08865E40(self);
-        if (self->unk244 > -5.0f) {
-            self->unk244 = -5.0f;
+        if (self->unk240.y > -5.0f) {
+            self->unk240.y = -5.0f;
         }
-        *(s32 *)&self->unk250 = 0;
-        self->unk254 = -1.0f;
-        *(s32 *)&self->unk258 = 0;
+        *(s32 *)&self->unk250.x = 0;
+        self->unk250.y = -1.0f;
+        *(s32 *)&self->unk250.z = 0;
         w->unk20 = 0;
         w->unk28 = 0;
         break;
     case 1:
         w->unk24 = self->unk1F4;
         func_09AC8DE0_game_task(self, (char *)&w->unk20);
-        if (self->unk204 <= self->unk2CC) {
+        if (self->unk200.y <= self->unk2CC) {
             self->unk1D5 = self->unk1D5 + 1;
-            self->unk204 = self->unk2CC;
+            self->unk200.y = self->unk2CC;
             self->unk280 = 0;
             func_09AC5228_game_task(self, 0x46, 0, 0);
             func_08865E40(self);

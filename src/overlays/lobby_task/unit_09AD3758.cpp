@@ -52,7 +52,7 @@ void func_09AD3758_lobby_task(Unk09AC46B0 *p) {
         func_09ABE3A8_lobby_task(p);
         p->unk2CC -= 100.0f;
         func_09ABD108_lobby_task(p, 0x3E9, 0, 0, 0);
-        p->unk204 -= 500.0f;
+        p->unk200.y -= 500.0f;
         p->unk1D6 = 0x2E;
         p->unk1D5 += 1;
         break;
@@ -60,7 +60,7 @@ void func_09AD3758_lobby_task(Unk09AC46B0 *p) {
         p->unk1D6 -= 1;
         if (p->unk1D6 == 0) {
             p->unk1D6 = 7;
-            p->unk204 += 500.0f;
+            p->unk200.y += 500.0f;
             func_088C5DA4(D_09A4F060, p);
             p->unk1D7 = 0;
             p->unk1D5 += 1;
@@ -162,10 +162,10 @@ void func_09AD3758_lobby_task(Unk09AC46B0 *p) {
     case 12:
         p->unk1D6 -= 1;
         if (p->unk1D6 == 0) {
-            p->unk4B0 = p->unk200;
-            *(f32 *)&p->unk4B4 = p->unk204;
-            *(f32 *)((char *)p + 0x4B8) = p->unk208;
-            *(f32 *)((char *)p + 0x4BC) = p->unk20C;
+            p->unk4B0 = p->unk200.x;
+            *(f32 *)&p->unk4B4 = p->unk200.y;
+            *(f32 *)((char *)p + 0x4B8) = p->unk200.z;
+            *(f32 *)((char *)p + 0x4BC) = p->unk200.w;
             *(void **)&D_09B22D70_lobby_task->unk2C.unk0 = func_09A9F320_lobby_task(D_09B22D70_lobby_task, p->unk480);
             D_09B22D70_lobby_task->unk2C.unkF = p->unk480;
             D_09B22D70_lobby_task->unk2C.unk12 = func_09A9F850_lobby_task(D_09B22D70_lobby_task);
@@ -175,10 +175,10 @@ void func_09AD3758_lobby_task(Unk09AC46B0 *p) {
         }
         break;
     case 13:
-        p->unk200 = p->unk4B0;
-        p->unk204 = *(f32 *)&p->unk4B4;
-        p->unk208 = *(f32 *)((char *)p + 0x4B8);
-        p->unk20C = *(f32 *)((char *)p + 0x4BC);
+        p->unk200.x = p->unk4B0;
+        p->unk200.y = *(f32 *)&p->unk4B4;
+        p->unk200.z = *(f32 *)((char *)p + 0x4B8);
+        p->unk200.w = *(f32 *)((char *)p + 0x4BC);
         switch (func_09A9F0C0_lobby_task(D_09B22D70_lobby_task, 0)) {
         case 0:
             func_09ABD108_lobby_task(p, 0x417, 0x18, 0x34, 0);

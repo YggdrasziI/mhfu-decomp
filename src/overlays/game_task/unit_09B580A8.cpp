@@ -80,16 +80,16 @@ void Unk089BCF38::func_09B580A8_game_task(s32 a1, s32 a2, u8 a3) {
     case 2:
         switch ((u16)a2) {
         case 0xA:
-            p->unk3C = func_09AC8AF0_game_task(this, (Vec *)&this->unk200, (Vec *)&this->unk5D0);
+            p->unk3C = func_09AC8AF0_game_task(this, &this->unk200, &this->unk5D0);
             break;
         case 0x12:
-            p->unk3C = func_09AC8AF0_game_task(this, (Vec *)&this->unk200, (Vec *)&p->unk20);
-            if (dist_xz((Vec *)&this->unk200, (Vec *)&p->unk20) >= 1200.0f) {
-                this->unk5D0 = p->unk20;
-                this->unk5D4 = p->unk24;
-                this->unk5D8 = p->unk28;
-                func_09AD10A0_game_task(this, (char *)(Vec *)&this->unk5D0);
-                p->unk3C = func_09AC8AF0_game_task(this, (Vec *)&this->unk200, (Vec *)&this->unk5D0);
+            p->unk3C = func_09AC8AF0_game_task(this, &this->unk200, (Vec *)&p->unk20);
+            if (dist_xz(&this->unk200, (Vec *)&p->unk20) >= 1200.0f) {
+                this->unk5D0.x = p->unk20;
+                this->unk5D0.y = p->unk24;
+                this->unk5D0.z = p->unk28;
+                func_09AD10A0_game_task(this, (char *)&this->unk5D0);
+                p->unk3C = func_09AC8AF0_game_task(this, &this->unk200, &this->unk5D0);
             }
             break;
         case 2:
@@ -105,7 +105,7 @@ void Unk089BCF38::func_09B580A8_game_task(s32 a1, s32 a2, u8 a3) {
                 p->unk38 = 1000.0f;
             } else {
                 p->unk3F = 1;
-                p->unk38 = dist_xz((Vec *)&this->unk200, (Vec *)&this->unk5D0);
+                p->unk38 = dist_xz(&this->unk200, &this->unk5D0);
                 if (this->unk50A == 1 && this->unk50C == 0) {
                     if (this->unk542 == 0xFF) {
                         p->unk3F = 0;
@@ -137,20 +137,20 @@ void Unk089BCF38::func_09B580A8_game_task(s32 a1, s32 a2, u8 a3) {
         case 0xD:
             this->unk414 = 120;
             if (this->unk50A == 0) {
-                this->unk5D4 = this->unk204;
-                this->unk5D4 += (f32)(func_088900C4(D_08A631A0, 1) % 200) - 50.0f;
+                this->unk5D0.y = this->unk200.y;
+                this->unk5D0.y += (f32)(func_088900C4(D_08A631A0, 1) % 200) - 50.0f;
             }
             break;
         case 0xE:
             func_09ACC7B8_game_task(this);
             break;
         case 0x11:
-            copy_to((Vec *)&this->unk5D0, (Vec *)&p->unk20);
-            this->unk5D4 += 20.0f;
-            p->unk38 = dist_3d((Vec *)&this->unk200, (Vec *)&this->unk5D0);
+            copy_to(&this->unk5D0, (Vec *)&p->unk20);
+            this->unk5D0.y += 20.0f;
+            p->unk38 = dist_3d(&this->unk200, &this->unk5D0);
             break;
         case 0x1A:
-            this->unk5D4 = 500.0f + this->unk2CC;
+            this->unk5D0.y = 500.0f + this->unk2CC;
             break;
         }
         break;

@@ -41,8 +41,8 @@ void func_09AEAF60_game_task(Unk089BC26C *self, u8 flag) {
         self->unk280 = 4;
         func_09AC5228_game_task(self, 0x67, 0, 0);
         func_08865E40(self);
-        self->unk248 = 30.0f;
-        self->unk258 = 10.0f;
+        self->unk240.z = 30.0f;
+        self->unk250.z = 10.0f;
         break;
     case 1:
         if (func_08864408(&self->unk80, 0, 30.0f)) {
@@ -50,8 +50,8 @@ void func_09AEAF60_game_task(Unk089BC26C *self, u8 flag) {
             w->unk24 = self->unk1F4;
             w->unk28 = 0;
             func_09AC8CF8_game_task(self, (char *)&w->unk20);
-            if (self->unk248 >= 100.0f) {
-                self->unk248 = 100.0f;
+            if (self->unk240.z >= 100.0f) {
+                self->unk240.z = 100.0f;
             }
             if (func_09AD9A10_game_task(self, 0x40, 2) == 1) {
                 self->unk1D5 = self->unk1D5 + 1;

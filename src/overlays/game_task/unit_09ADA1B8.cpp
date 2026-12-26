@@ -13,10 +13,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern "C" u8 func_09ACC350_game_task(char *self, u8 a, u8 b);
@@ -76,7 +72,7 @@ extern "C" u8 func_09ADA1B8_game_task(Unk09AC46B0 *self, u16 id, f32 range, s32 
             if (same_area(self, e) != 0 &&
                 e->unk280 != 2) {
                 vec_copy(&a, (Vec *)((char *)self + 0x200));
-                vec_copy(&b, (Vec *)&e->unk200);
+                vec_copy(&b, &e->unk200);
                 a.y = 0.0f;
                 b.y = 0.0f;
                 if (vec_dist(&a, &b) <= range) {

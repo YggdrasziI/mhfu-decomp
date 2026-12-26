@@ -92,8 +92,8 @@ void func_09BB4098_game_task(Unk09A652A0 *p, s32 mode) {
                 in.z = 4.0f;
                 in.w = 0.0f;
                 vec_xform((Vec *)p->unk10, &in, &out);
-                p->unk200 += out.x;
-                p->unk208 += out.z;
+                p->unk200.x += out.x;
+                p->unk200.z += out.z;
             }
             if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
                 if (p->unk1D7 == 0xFF) {

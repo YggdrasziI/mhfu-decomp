@@ -423,11 +423,11 @@ skip:
         this->unk4B7 = 0;
     }
     if (this->unk280 == 4) {
-        if (this->unk204 > this->unk2A0) {
-            this->unk204 = this->unk2A0;
+        if (this->unk200.y > this->unk2A0) {
+            this->unk200.y = this->unk2A0;
         }
-        if (this->unk204 < this->unk2CC) {
-            this->unk204 = this->unk2CC;
+        if (this->unk200.y < this->unk2CC) {
+            this->unk200.y = this->unk2CC;
         }
     }
 }

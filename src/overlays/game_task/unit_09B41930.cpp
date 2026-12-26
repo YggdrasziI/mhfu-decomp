@@ -50,7 +50,7 @@ void func_09B41930_game_task(Unk09AC46B0 *p, s16 id) {
                 }
             } else {
                 if (G_H1C % 0x2D == p->unk1E6 * 2) {
-                    func_09C9BAF0((char *)p, 7, p->unk220);
+                    func_09C9BAF0((char *)p, 7, p->unk220.x);
                 }
             }
         }

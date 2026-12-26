@@ -421,28 +421,28 @@ skip:
     }
     if (flag40(this) && this->unk29A == D_089CC438->unk6AF0E) {
         if (this->unk280 == 4) {
-            if (this->unk204 > this->unk2A0 - this->unk2A8) {
-                this->unk204 = this->unk2A0 - this->unk2A8;
+            if (this->unk200.y > this->unk2A0 - this->unk2A8) {
+                this->unk200.y = this->unk2A0 - this->unk2A8;
             }
             if (this->unk2CC >= this->unk2A0 - 1000.0f) {
                 this->unk2CC = this->unk2A0 - 1000.0f;
             }
-            if (this->unk204 < this->unk2CC) {
-                this->unk204 = this->unk2CC;
+            if (this->unk200.y < this->unk2CC) {
+                this->unk200.y = this->unk2CC;
             }
         }
         if (this->unk280 == 0 && !(this->unk298 == 2 && this->unk299 == 0x22)) {
             this->unk2CC = this->unk2A0;
-            if (this->unk204 < this->unk2CC) {
-                this->unk204 = this->unk2CC;
+            if (this->unk200.y < this->unk2CC) {
+                this->unk200.y = this->unk2CC;
             }
         }
     } else if (this->unk280 == 4) {
-        if (this->unk204 > this->unk2A0) {
-            this->unk204 = this->unk2A0;
+        if (this->unk200.y > this->unk2A0) {
+            this->unk200.y = this->unk2A0;
         }
-        if (this->unk204 < this->unk2CC) {
-            this->unk204 = this->unk2CC;
+        if (this->unk200.y < this->unk2CC) {
+            this->unk200.y = this->unk2CC;
         }
     }
 }

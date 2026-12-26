@@ -48,9 +48,9 @@ void func_09A6E638_game_task(UnkObj_A *o) {
     i = 0;
     if (D_09A4F060->unk0->vfunc_28()->unk3E > 0) {
         do {
-            if (o->unk204 >= e->unk8 - 50.0f && o->unk204 < 50.0f + e->unk8) {
-                dx = o->unk200 - e->unk4;
-                dz = o->unk208 - e->unkC;
+            if (o->unk200.y >= e->unk8 - 50.0f && o->unk200.y < 50.0f + e->unk8) {
+                dx = o->unk200.x - e->unk4;
+                dz = o->unk200.z - e->unkC;
                 d = sqrt_vfpu(dx * dx + dz * dz);
                 if (e->unk2 == 0x17 && func_08865C88(o, 0x80000) != 0) {
                     d -= 30.0f;

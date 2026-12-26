@@ -20,7 +20,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
@@ -55,43 +54,43 @@ void func_09B365A0_game_task(Unk089BCC44 *o, u8 kind) {
             o->unk280 = 2;
             switch (kind) {
             case 0:
-                o->unk248 = 4.0f;
+                o->unk240.z = 4.0f;
                 break;
             default:
             case 1:
-                o->unk248 = 44.0f;
+                o->unk240.z = 44.0f;
                 break;
             case 2:
-                o->unk248 = 76.0f;
+                o->unk240.z = 76.0f;
                 break;
             case 3:
-                o->unk248 = 75.0f;
+                o->unk240.z = 75.0f;
                 break;
             case 4:
-                o->unk248 = o->unk76C / 37.0f;
+                o->unk240.z = o->unk76C / 37.0f;
                 break;
             }
             switch (kind) {
             default:
-                if (o->unk224 < 1.0f) {
-                    o->unk244 = 70.0f * o->unk224;
-                    o->unk254 = -5.5f * o->unk224;
+                if (o->unk220.y < 1.0f) {
+                    o->unk240.y = 70.0f * o->unk220.y;
+                    o->unk250.y = -5.5f * o->unk220.y;
                 } else {
-                    o->unk244 = 70.0f;
-                    o->unk254 = -5.5f;
+                    o->unk240.y = 70.0f;
+                    o->unk250.y = -5.5f;
                 }
                 if (o->unk1E8 == 0x3E && kind - 1 < 2u) {
-                    o->unk244 = 50.0f;
-                    o->unk254 = -5.5f;
+                    o->unk240.y = 50.0f;
+                    o->unk250.y = -5.5f;
                 }
                 break;
             case 3:
-                o->unk244 = 30.0f;
-                o->unk254 = -1.0f;
+                o->unk240.y = 30.0f;
+                o->unk250.y = -1.0f;
                 break;
             case 4:
-                o->unk244 = 100.0f;
-                o->unk254 = -5.5f;
+                o->unk240.y = 100.0f;
+                o->unk250.y = -5.5f;
                 break;
             }
             q->unk10 = o->unk1F0;
@@ -109,8 +108,8 @@ void func_09B365A0_game_task(Unk089BCC44 *o, u8 kind) {
             }
         }
         func_09AC8DE0_game_task(o, (s32 *)&q->unk10);
-        if (o->unk204 <= o->unk2CC) {
-            o->unk204 = o->unk2CC;
+        if (o->unk200.y <= o->unk2CC) {
+            o->unk200.y = o->unk2CC;
             o->unk1D5++;
             o->unk280 = 0;
             if (o->vfunc_54() == 1) {

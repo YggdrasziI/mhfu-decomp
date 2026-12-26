@@ -93,14 +93,14 @@ void func_09D25520_em17(Unk09AC46B0 *o) {
         o->unk1D5++;
         o->unk410 &= ~2;
         o->unk280 = 0;
-        o->unk200 = 9840.0f;
-        o->unk204 = 2.0f;
-        o->unk208 = 13000.0f;
-        o->unk5D0 = 10740.0f;
-        o->unk5D4 = 2.0f;
-        o->unk5D8 = 14275.0f;
+        o->unk200.x = 9840.0f;
+        o->unk200.y = 2.0f;
+        o->unk200.z = 13000.0f;
+        o->unk5D0.x = 10740.0f;
+        o->unk5D0.y = 2.0f;
+        o->unk5D0.z = 14275.0f;
         o->unk1F0 = 0;
-        o->unk1F4 = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk1F4 = func_09AC8AF0(o, &o->unk200, &o->unk5D0);
         o->unk1F8 = 0;
         func_09AC5228(o, 1, 0, 0);
         o->unk414 = 0x128;
@@ -118,7 +118,7 @@ void func_09D25520_em17(Unk09AC46B0 *o) {
         if ((s32)((o->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             func_09AC5520(o, 0x4C9, 0, 0, 1);
         }
-        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        d = dist_xz(&o->unk200, &o->unk5D0);
         if (--o->unk414 <= 0 || d <= 200.0f) {
             o->unk1D5++;
             func_09AC5228(o, 0x68, 0, 0);

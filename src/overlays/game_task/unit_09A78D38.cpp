@@ -26,10 +26,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
@@ -240,31 +236,31 @@ void func_09A78D38_game_task(Unk089BB330 *p) {
         in.y = 0.0f;
         in.z = 40.0f * p->unk11D0;
         vec_xform(&in, &m, &out);
-        p->unk240 = out.x;
-        p->unk248 = out.z;
-        vec_copy((Vec *)&p->unk200, &a);
+        p->unk240.x = out.x;
+        p->unk240.z = out.z;
+        vec_copy(&p->unk200, &a);
         vec_copy(&v, &b);
         a.y = 0.0f;
         b.y = 0.0f;
         if (dist3(&b, &a) <= 200.0f) {
             func_088695F4(D_08A62C7C, w, ((Q *)p->unk1220));
-            p->unk200 = w[0];
-            p->unk204 = w[1];
-            p->unk208 = w[2];
-            p->unk210 = p->unk200;
-            p->unk214 = p->unk204;
-            p->unk218 = p->unk208;
-            p->unk21C = p->unk20C;
-            p->unk240 = 0.0f;
-            p->unk248 = 0.0f;
+            p->unk200.x = w[0];
+            p->unk200.y = w[1];
+            p->unk200.z = w[2];
+            p->unk210 = p->unk200.x;
+            p->unk214 = p->unk200.y;
+            p->unk218 = p->unk200.z;
+            p->unk21C = p->unk200.w;
+            p->unk240.x = 0.0f;
+            p->unk240.z = 0.0f;
             p->unk120C = 4;
         }
         break;
     case 4:
-        p->unk244 = 28.0f;
-        p->unk254 = -2.0f;
-        func_09C3E598(D_09D1A060, p, (char *)(Vec *)&p->unk200, (char *)&p->unk290, &p->unk2CC, (char *)&p->unk2A0, 0);
-        p->unk204 = p->unk2CC - 78.0f;
+        p->unk240.y = 28.0f;
+        p->unk250.y = -2.0f;
+        func_09C3E598(D_09D1A060, p, (char *)&p->unk200, (char *)&p->unk290, &p->unk2CC, (char *)&p->unk2A0, 0);
+        p->unk200.y = p->unk2CC - 78.0f;
         p->unk13CB = 0;
         func_09A75930_game_task(p, 0x44C, 0, 0);
         p->unk276 = 0;
@@ -280,8 +276,8 @@ void func_09A78D38_game_task(Unk089BB330 *p) {
             p->unk13CB = 1;
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
-        p->unk244 = 0.0f;
-        p->unk254 = -5.0f;
+        p->unk240.y = 0.0f;
+        p->unk250.y = -5.0f;
         p->unk2BA = 0;
         p->unk280 = 0;
         func_09A75930_game_task(p, 0x44D, 0, 0);

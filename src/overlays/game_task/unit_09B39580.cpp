@@ -87,10 +87,10 @@ void func_09B39580_game_task(Unk09AC46B0 *p, s32 arg1) {
         if (p->unk1D7 == 0) {
             if (func_08864348(98.0f, &p->unk80, 0)) {
                 if (arg1 == 0) {
-                    func_09C9BAF0((char *)p, 8, 0.75f * p->unk220);
+                    func_09C9BAF0((char *)p, 8, 0.75f * p->unk220.x);
                     func_09B653C8_game_task(D_09C18FD0_game_task, p, 10);
                 } else {
-                    func_09C9BAF0((char *)p, 0x2A, 0.75f * p->unk220);
+                    func_09C9BAF0((char *)p, 0x2A, 0.75f * p->unk220.x);
                     func_09B653C8_game_task(D_09C18FD0_game_task, p, 0x2D);
                 }
                 if ((u8)func_08865BAC(p) == 1) {

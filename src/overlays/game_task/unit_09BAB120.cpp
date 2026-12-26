@@ -135,8 +135,8 @@ void func_09BAB120_game_task(Unk09A652A0 *p, s32 arg1, s32 arg2) {
             in.x = 0.0f;
             in.y = 0.0f;
             vec_xform((Mtx *)(p->unk10), &in, &out);
-            p->unk200 = p->unk200 + out.x;
-            p->unk208 = p->unk208 + out.z;
+            p->unk200.x = p->unk200.x + out.x;
+            p->unk200.z = p->unk200.z + out.z;
         }
         if (func_08864408(80.0f, &p->unk80, 0) != 0 && p->unk1D7 != 0xFF) {
             func_09BAD8E8_game_task(p, 1, p->unk1D7, 0);

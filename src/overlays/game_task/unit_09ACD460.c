@@ -22,9 +22,9 @@ static inline void mtx_identity(Mtx *dst) {
 
 void func_09ACD460_game_task(UnkObj_A *arg0, void *arg1) {
     Mtx m;
-    float z = arg0->unk228;
-    float y = arg0->unk224;
-    float x = arg0->unk220;
+    float z = arg0->unk220.z;
+    float y = arg0->unk220.y;
+    float x = arg0->unk220.x;
 
     mtx_identity(&m);
     m.m[0] = x;

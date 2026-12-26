@@ -15,10 +15,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void vec_normalize(Vec *v) {
     asm {
         lv.q C000, 0(v)
@@ -153,9 +149,9 @@ u8 func_09A85200_game_task(Unk09A652A0 *t, Vec *p, s32 step, u8 back) {
 
     if (back == 0) {
         Vec v;
-        v.x = t->unk200 - p->x;
+        v.x = t->unk200.x - p->x;
         v.y = 0.0f;
-        v.z = t->unk208 - p->z;
+        v.z = t->unk200.z - p->z;
         v.w = 0.0f;
         vec_normalize(&v);
         a = atan2_vfpu(-v.z, v.x);
@@ -163,9 +159,9 @@ u8 func_09A85200_game_task(Unk09A652A0 *t, Vec *p, s32 step, u8 back) {
         t->unk320 = (u16)(s32)(0.5f + 65536.0f * a / 6.2831855f) - 0x4000;
     } else {
         Vec v;
-        v.x = t->unk200 - p->x;
+        v.x = t->unk200.x - p->x;
         v.y = 0.0f;
-        v.z = t->unk208 - p->z;
+        v.z = t->unk200.z - p->z;
         v.w = 0.0f;
         vec_normalize(&v);
         a = atan2_vfpu(-v.z, v.x);

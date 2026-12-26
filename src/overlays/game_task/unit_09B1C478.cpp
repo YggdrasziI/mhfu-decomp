@@ -36,7 +36,7 @@ void func_09B1C478_game_task(Unk09AC46B0 *p) {
             p->unk280 = 2;
             done = (u8)func_09B16E90_game_task(p);
         }
-        if (done != 0 && p->unk204 <= p->unk2CC) {
+        if (done != 0 && p->unk200.y <= p->unk2CC) {
             p->unk1D5 += 1;
             p->unk280 = 0;
             func_09AC5228_game_task(p, 5, 0, 0);

@@ -33,7 +33,7 @@ void func_09B58F88_game_task(Unk09AC46B0 *o, s8 mode) {
         if (func_08864348(196.0f, &o->unk80, 0) != 0) {
             o->unk1D5 += 1;
             o->unk280 = 2;
-            o->unk204 += 400.0f;
+            o->unk200.y += 400.0f;
             func_09AC8EE0_game_task(o, 1, 0, 0);
             if (mode == 2) {
                 o->unk523 = 0;

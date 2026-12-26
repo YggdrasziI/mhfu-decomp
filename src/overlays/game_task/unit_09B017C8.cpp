@@ -19,10 +19,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 void func_09ABAEF0_game_task(UnkObj_A *);
@@ -60,12 +56,12 @@ void func_09B017C8_game_task(Unk09AC46B0 *b) {
         break;
     case 1:
         if (func_08864408(22.0f, &b->unk80, 0) == 0 && b->unk80.unk10[0].unk2E == 0) {
-            v.x = -10.909091f * b->unk220;
+            v.x = -10.909091f * b->unk220.x;
             v.y = 0.0f;
             v.z = 0.0f;
             rot_yp(&v, 6.2831855f * (360.0f * (f32)b->unk1F4 / 65536.0f / 360.0f));
-            b->unk200 = b->unk200 + v.x;
-            b->unk208 = b->unk208 + v.z;
+            b->unk200.x = b->unk200.x + v.x;
+            b->unk200.z = b->unk200.z + v.z;
         }
         if ((bool)(b->unk80.unk10[0].unk2C & 1) == 0) {
             func_09B049F0_game_task(b);

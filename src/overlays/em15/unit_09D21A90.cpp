@@ -17,10 +17,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
@@ -64,8 +60,8 @@ void func_09D21A90_em15(Unk089BBC84 *o) {
         s->unk34 = 0x100;
         func_09AC5228(o, 0xF, 0, 0);
         func_08865E40(o);
-        o->unk248 = 40.0f;
-        s->unk14 = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk240.z = 40.0f;
+        s->unk14 = func_09AC8AF0(o, &o->unk200, &o->unk5D0);
         o->unk1F4 = s->unk14;
         o->unk540 = 0xFFFF;
         break;
@@ -78,8 +74,8 @@ void func_09D21A90_em15(Unk089BBC84 *o) {
         s->unk24 = o->unk1F4;
         s->unk28 = 0;
         func_09AC8CF8(o, &s->unk20);
-        vec_copy((Vec *)&o->unk200, &a);
-        vec_copy((Vec *)&o->unk5D0, &b);
+        vec_copy(&o->unk200, &a);
+        vec_copy(&o->unk5D0, &b);
         a.y = 0.0f;
         b.y = 0.0f;
         d = vec_dist(&a, &b);

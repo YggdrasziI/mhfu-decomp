@@ -42,7 +42,7 @@ void func_09D2C838_em54(Unk089BECA0 *p, s16 id) {
     case 0x433:
         if ((s32)((p->unk638 & 0x20) != 0) != 0) {
             if (D_089CC438->unk1C % 0x2D == 0) {
-                func_09C9BAF0((char *)p, 0xD, 2.0f * p->unk220);
+                func_09C9BAF0((char *)p, 0xD, 2.0f * p->unk220.x);
             }
         }
         break;

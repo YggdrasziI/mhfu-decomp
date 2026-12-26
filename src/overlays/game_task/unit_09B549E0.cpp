@@ -63,7 +63,7 @@ void func_09B549E0_game_task(Unk089BCE3C *o, s16 kind) {
     case 0:
         (o->unk1D5)++;
         func_09AC5228_game_task(o, 0x47, 0, 0);
-        if (vec_dist((Vec *)&o->unk200, (Vec *)&o->unk5D0) <= 700.0f) {
+        if (vec_dist(&o->unk200, &o->unk5D0) <= 700.0f) {
             s->unk44 = o->unk322 & 1;
         } else {
             s->unk44 = (o->unk322 & 1) + 2;
@@ -86,7 +86,7 @@ void func_09B549E0_game_task(Unk089BCE3C *o, s16 kind) {
             s->unk50 = 0x6AAB;
             break;
         }
-        o->unk464 = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk464 = func_09AC8AF0_game_task(o, &o->unk200, &o->unk5D0);
         break;
     case 1:
         if (!func_08864408(50.0f, &o->unk80, 0)) {

@@ -38,7 +38,7 @@ void func_09D1C610_em58(Unk089BEF04 *p, s32 a1)
         break;
     case 1:
         func_09D1A530_em58(p);
-        if ((s32) ((p->unk80.unk10[0].unk2C & 1) != 0) == 0 || p->unk204 > p->unk5D4) {
+        if ((s32) ((p->unk80.unk10[0].unk2C & 1) != 0) == 0 || p->unk200.y > p->unk5D0.y) {
             p->unk1D5++;
             func_09AC5228(p, 0xB, 0, 0);
             func_09D1A200_em58(p, 3);
@@ -52,7 +52,7 @@ void func_09D1C610_em58(Unk089BEF04 *p, s32 a1)
         }
         break;
     }
-    if (p->unk204 < p->unk2CC) {
-        p->unk204 = p->unk2CC;
+    if (p->unk200.y < p->unk2CC) {
+        p->unk200.y = p->unk2CC;
     }
 }

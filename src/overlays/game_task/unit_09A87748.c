@@ -63,10 +63,10 @@ u8 func_09A87748_game_task(Unk09A652A0 *self) {
                     b.y = 0.0f;
                     dist3p(&b, &a, &d);
                     dd = d;
-                    if (self->unk204 > n->pos.y) {
-                        dy = self->unk204 - n->pos.y;
+                    if (self->unk200.y > n->pos.y) {
+                        dy = self->unk200.y - n->pos.y;
                     } else {
-                        dy = n->pos.y - self->unk204;
+                        dy = n->pos.y - self->unk200.y;
                     }
                     k = n->kind;
                     if ((k == 0 && dd <= 500.0f && dy <= 500.0f) ||

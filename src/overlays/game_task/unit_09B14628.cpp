@@ -32,7 +32,7 @@ void func_09B14628_game_task(Unk09AC46B0 *o)
     case 1:
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
-            *(u32 *)&o->unk244 = 0xC1200000;
+            *(u32 *)&o->unk240.y = 0xC1200000;
             o->unk414 = 30;
         }
         break;
@@ -44,10 +44,10 @@ void func_09B14628_game_task(Unk09AC46B0 *o)
             o->unk230 = n;
         }
         func_08865E94(o);
-        if (o->unk204 < o->unk2CC) {
-            o->unk204 = o->unk2CC;
-        } else if (o->unk204 > 1000.0f + o->unk2CC) {
-            o->unk204 = o->unk204 - 20.0f;
+        if (o->unk200.y < o->unk2CC) {
+            o->unk200.y = o->unk2CC;
+        } else if (o->unk200.y > 1000.0f + o->unk2CC) {
+            o->unk200.y = o->unk200.y - 20.0f;
         }
         if (--o->unk414 <= 0) {
             o->unk414 = 0;

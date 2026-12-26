@@ -11,10 +11,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern Unk089CC438 *D_089CC438;
 
 extern void func_09AD8638(UnkObj_A *);
@@ -70,12 +66,12 @@ void func_09D23308_em59(Unk09AC46B0 *o) {
         o->unk280 = 0;
         o->unk410 &= ~2;
         func_09AD8638((UnkObj_A *)o);
-        o->unk200 = 9712.0f;
-        o->unk204 = 0.0f;
-        o->unk208 = 13303.0f;
-        o->unk5D0 = 10091.0f;
-        o->unk5D4 = 0.0f;
-        o->unk5D8 = 7312.0f;
+        o->unk200.x = 9712.0f;
+        o->unk200.y = 0.0f;
+        o->unk200.z = 13303.0f;
+        o->unk5D0.x = 10091.0f;
+        o->unk5D0.y = 0.0f;
+        o->unk5D0.z = 7312.0f;
         o->unk1F0 = 0;
         o->unk1F4 = func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk5D0);
         o->unk1F8 = 0;
@@ -84,12 +80,12 @@ void func_09D23308_em59(Unk09AC46B0 *o) {
         o->unk414 = 600;
         break;
     case 1:
-        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        d = dist_xz(&o->unk200, &o->unk5D0);
         if (--o->unk414 <= 0 || d <= 200.0f) {
             o->unk1D5 += 1;
-            o->unk5D0 = 10384.0f;
-            o->unk5D4 = 0.0f;
-            o->unk5D8 = 5541.0f;
+            o->unk5D0.x = 10384.0f;
+            o->unk5D0.y = 0.0f;
+            o->unk5D0.z = 5541.0f;
             o->unk1F0 = 0;
             o->unk1F4 = func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk5D0);
             o->unk1F8 = 0;
@@ -109,7 +105,7 @@ void func_09D23308_em59(Unk09AC46B0 *o) {
         }
         break;
     case 4:
-        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        d = dist_xz(&o->unk200, &o->unk5D0);
         if (--o->unk414 <= 0 || d <= 1300.0f) {
             o->unk1D5 += 1;
             o->unk414 = 600;
@@ -117,7 +113,7 @@ void func_09D23308_em59(Unk09AC46B0 *o) {
         }
         break;
     case 5:
-        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        d = dist_xz(&o->unk200, &o->unk5D0);
         if (--o->unk414 <= 0 || d <= 2000.0f) {
             o->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)o, 1, 0, 0);
