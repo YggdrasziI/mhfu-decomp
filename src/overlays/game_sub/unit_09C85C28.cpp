@@ -5,16 +5,10 @@
  */
 
 /* func_09C85C28_game_sub: calls the pointer to member at +0xBC when set. */
+#include "unk_lists.h"
 
-typedef struct PBC { char pad[0xBC]; void (PBC::*pmf)(); } PBC;
-
-extern "C" {
-
-void func_09C85C28_game_sub(PBC *arg0)
-{
-    if (arg0->pmf) {
-        (arg0->*arg0->pmf)();
+void Unk089BDE40::func_09C85C28_game_sub() {
+    if (this->unkBC) {
+        (this->*this->unkBC)();
     }
-}
-
 }

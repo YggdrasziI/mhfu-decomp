@@ -12,15 +12,13 @@
 typedef int s32;
 typedef unsigned char u8;
 
-struct C { void m(); };
-typedef void (C::*PMF)();
 
 static inline Unk09C18FD0_50A0 *init_entry(Unk09C18FD0_50A0 *e) {
     e->unk4 = 3;
     e->unk8 = 0;
     e->unkC = 0;
     e->unk30 = 0;
-    *(PMF *)e->unk34 = 0;
+    e->unk34 = 0;
     e->unk4 |= 4;
     return e;
 }

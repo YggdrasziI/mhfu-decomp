@@ -4,16 +4,10 @@
  */
 /* func_09C6BFA0_game_sub: calls the pointer to member at +0x204 with one
  * argument when set. */
+#include "unk_lists.h"
 
-typedef struct P204 { char pad[0x204]; void (P204::*pmf)(int); } P204;
-
-extern "C" {
-
-void func_09C6BFA0_game_sub(P204 *arg0, int arg1)
-{
-    if (arg0->pmf) {
-        (arg0->*arg0->pmf)(arg1);
+void Unk089BDD50::func_09C6BFA0_game_sub(Unk09D19760_19BC0 *arg1) {
+    if (this->unk204) {
+        (this->*this->unk204)(arg1);
     }
-}
-
 }

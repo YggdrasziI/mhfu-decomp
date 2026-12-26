@@ -3,16 +3,10 @@
  * Bounds (hypothesis): one function, func_09C6BFF0_game_sub.
  */
 /* func_09C6BFF0_game_sub: calls the pointer to member at +0x210 when set. */
+#include "unk_lists.h"
 
-typedef struct P210 { char pad[0x210]; void (P210::*pmf)(); } P210;
-
-extern "C" {
-
-void func_09C6BFF0_game_sub(P210 *arg0)
-{
-    if (arg0->pmf) {
-        (arg0->*arg0->pmf)();
+void Unk089BDD50::func_09C6BFF0_game_sub() {
+    if (this->unk210) {
+        (this->*this->unk210)();
     }
-}
-
 }

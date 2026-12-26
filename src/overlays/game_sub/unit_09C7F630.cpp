@@ -5,16 +5,10 @@
  */
 
 /* func_09C7F630_game_sub: calls the pointer to member at +0x1B0 when set. */
+#include "unk_lists.h"
 
-typedef struct P1B0 { char pad[0x1B0]; void (P1B0::*pmf)(); } P1B0;
-
-extern "C" {
-
-void func_09C7F630_game_sub(P1B0 *arg0)
-{
-    if (arg0->pmf) {
-        (arg0->*arg0->pmf)();
+void Unk089BDE18::func_09C7F630_game_sub() {
+    if (this->unk1B0) {
+        (this->*this->unk1B0)();
     }
-}
-
 }

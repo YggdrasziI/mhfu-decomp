@@ -22,8 +22,6 @@ struct Node {
     Node *next;
 };
 
-struct C { void m(); };
-typedef void (C::*PMF)();
 
 extern "C" {
 
@@ -57,7 +55,7 @@ void func_09B62A80_game_task(Unk09C18FD0 *arg0) {
         arg0->unk50A0[i].unk8 = 0;
         arg0->unk50A0[i].unkC = 0;
         arg0->unk50A0[i].unk30 = 0;
-        *(PMF *)arg0->unk50A0[i].unk34 = 0;
+        arg0->unk50A0[i].unk34 = 0;
     }
     D_089CC438->unk38C = 0;
     D_089CC438->unk38E = 0;

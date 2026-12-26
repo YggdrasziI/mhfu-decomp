@@ -10,16 +10,11 @@
  * D_089BDE40, two pointers to member at +0xB0 and +0xBC cleared from
  * __ptmf_null), frees the block if construction failed, then numbers it from
  * the counter at p + 0x1902C and registers it with func_09C56EB8_game_sub.
- * C++ for the pointer-to-member copies; the second member is typed with a
- * different PMF type so the null constant is not shared through a stack
- * temporary. */
+ * The two members have different types (the first takes an argument), so the
+ * null constant is not shared through a stack temporary. */
 
 typedef int s32;
 typedef unsigned int u32;
-
-typedef void (Unk09D19760_19030_0::*PMF)();
-typedef void (Unk09D19760_19030_0::*PMF2)(s32); /* distinct type: keeps the two
-                                    * null copies apart (no shared temporary) */
 
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;

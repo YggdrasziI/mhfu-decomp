@@ -4,6 +4,7 @@
 #include "unk_model.h"
 #include "unk_vec.h"
 
+struct Unk09C18FD0_502C;
 typedef struct Unk09C18FD0_50A0 {
     /* 0x0 */ int unk0;
     /* 0x4 */ int unk4;
@@ -13,7 +14,11 @@ typedef struct Unk09C18FD0_50A0 {
     char pad14[0xC];
     /* 0x20 */ Vec unk20;
     /* 0x30 */ struct Unk09C18FD0_502C *unk30; /* its object */
-    /* 0x34 */ int unk34[3]; /* a pointer to a member function of unk30 in the C++ units, given this element: often its vfunc_10 */
+#ifdef __cplusplus
+    /* 0x34 */ void (Unk09C18FD0_502C::*unk34)(struct Unk09C18FD0_50A0 *); /* given this element: often vfunc_10 */
+#else
+    /* 0x34 */ int unk34[3]; /* a pointer to member function in the C++ units */
+#endif
 } Unk09C18FD0_50A0;
 
 typedef struct Unk09C18FD0_502C_C8 {
