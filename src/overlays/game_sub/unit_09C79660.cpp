@@ -14,9 +14,10 @@
  * func_088522CC after setting them; `k = 1` before vec_scale; in the kind 2
  * record case 1 the mode is computed first.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_camera.h"
 #include "unk_game.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -43,29 +44,7 @@ typedef union Col {
     B4 c;
 } Col;
 
-typedef struct Part {
-    char pad0[0x20];
-    Vec v;
-    f32 s;
-    s16 h34;
-    u16 h36;
-    char pad38[2];
-    s16 h3A;
-    u8 b3C;
-    char pad3D[3];
-} Part;
-
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    Part parts[1];
-} Obj;
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    V3 pos;
-    char pad1C[4];
-    u8 idx;
-} Obj2;
+extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -75,7 +54,7 @@ extern char D_09CEC078_game_sub[];
 extern char D_09CEBD68_game_sub[];
 
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 
 static inline void vec_scale(Vec *src, f32 s, Vec *dst) {
@@ -115,29 +94,29 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     *D_089CC000 = (v); \
     D_089CC000++
 
-void func_09C79660_game_sub(Obj *o, Obj2 *a1) {
+void Unk089BDDC8::func_09C79660_game_sub(Unk09D19760_19BC0 *a1) {
     Col col;
     f32 fa;
     f32 fb;
     Mtx m;
     Vec scale;
     Vec rot;
-    Part *p;
+    Unk089BDDC8_60 *p;
     u16 k;
     s16 mode;
     s32 order;
 
-    p = &o->parts[a1->idx];
+    p = &this->unk60[a1->unk20];
     k = 1;
-    vec_scale(&p->v, p->s, &scale);
-    switch (o->base.unk24) {
+    vec_scale(&p->unk20, p->unk30, &scale);
+    switch (this->unk24) {
     case 0:
-        switch (p->h3A) {
+        switch (p->unk3A) {
         case 0:
             k = 2;
             mode = 0x36;
-            fa = 0.25f * (f32)((p->h34 - 1) & 3);
-            fb = 0.25f * (f32)((p->h34 - 1) >> 2);
+            fa = 0.25f * (f32)((p->unk34 - 1) & 3);
+            fb = 0.25f * (f32)((p->unk34 - 1) >> 2);
             break;
         case 1:
             k = 2;
@@ -153,27 +132,27 @@ void func_09C79660_game_sub(Obj *o, Obj2 *a1) {
         }
         GE_PUT((*(u32 *)&fa >> 8) | 0x4A000000);
         GE_PUT((*(u32 *)&fb >> 8) | 0x4B000000);
-        rot.z = ANG((u32)p->h36);
+        rot.z = ANG((u32)p->unk36);
         order = 3;
-        col.w = (p->b3C << 24) | 0xFFFFFF;
+        col.w = (p->unk3C << 24) | 0xFFFFFF;
         break;
     case 1:
     case 6:
         mode = 0x48;
-        rot.z = ANG((u32)p->h36);
+        rot.z = ANG((u32)p->unk36);
         order = 3;
-        func_088522CC(D_089CC438, o->base.unk24 == 1 ? D_09CEBCB8_game_sub : D_09CEC078_game_sub, p->h34, &col);
+        func_088522CC(D_089CC438, this->unk24 == 1 ? D_09CEBCB8_game_sub : D_09CEC078_game_sub, p->unk34, &col);
         break;
     case 2:
-        switch (p->h3A) {
+        switch (p->unk3A) {
         case 0:
             fa = 0.5f;
             fb = 0.124f;
-            mode = p->h34;
+            mode = p->unk34;
             col.w = -1;
             break;
         case 1:
-            mode = p->h34 + 0x1B;
+            mode = p->unk34 + 0x1B;
             fa = 0.5f;
             fb = 0.004f;
             col.w = -1;
@@ -183,27 +162,27 @@ void func_09C79660_game_sub(Obj *o, Obj2 *a1) {
             mode = 0x5E;
             fa = 0.75f;
             fb = 0.75f;
-            func_088522CC(D_089CC438, D_09CEBD68_game_sub, p->h34, &col);
+            func_088522CC(D_089CC438, D_09CEBD68_game_sub, p->unk34, &col);
             break;
         }
         GE_PUT(0xE7000001);
         GE_PUT((*(u32 *)&fa >> 8) | 0x4A000000);
         GE_PUT((*(u32 *)&fb >> 8) | 0x4B000000);
-        rot.z = ANG((u32)p->h36);
+        rot.z = ANG((u32)p->unk36);
         order = 3;
         break;
     case 3:
     case 7:
     case 8:
     case 9:
-        if (o->base.unk24 == 8) {
+        if (this->unk24 == 8) {
             k = 3;
         } else {
             k = 2;
         }
-        if (p->h3A == 0) {
+        if (p->unk3A == 0) {
             mode = 0x42;
-            if (o->base.unk24 == 3 || (u32)(o->base.unk24 - 8) < 2) {
+            if (this->unk24 == 3 || (u32)(this->unk24 - 8) < 2) {
                 fa = 0.25f;
                 fb = 0.75f;
             } else {
@@ -212,26 +191,26 @@ void func_09C79660_game_sub(Obj *o, Obj2 *a1) {
             }
         } else {
             mode = 0x4B;
-            if (o->base.unk24 == 3 || (u32)(o->base.unk24 - 8) < 2) {
+            if (this->unk24 == 3 || (u32)(this->unk24 - 8) < 2) {
                 fa = 0.0f;
-                fb = 0.046875f * (f32)p->h34;
+                fb = 0.046875f * (f32)p->unk34;
             } else {
                 fa = 0.0625f;
-                fb = 0.5f + 0.046875f * (f32)p->h34;
+                fb = 0.5f + 0.046875f * (f32)p->unk34;
             }
         }
         GE_PUT(0xE7000001);
         GE_PUT((*(u32 *)&fa >> 8) | 0x4A000000);
         GE_PUT((*(u32 *)&fb >> 8) | 0x4B000000);
-        rot.z = ANG((u32)p->h36);
+        rot.z = ANG((u32)p->unk36);
         order = 3;
-        col.w = (p->b3C << 24) | 0xFFFFFF;
+        col.w = (p->unk3C << 24) | 0xFFFFFF;
         break;
     case 4:
     case 5:
-        switch (p->h3A) {
+        switch (p->unk3A) {
         case 0:
-            if (o->base.unk24 == 5) {
+            if (this->unk24 == 5) {
                 return;
             }
             fa = 0.125f;
@@ -254,15 +233,17 @@ void func_09C79660_game_sub(Obj *o, Obj2 *a1) {
             mode = 0x23;
             break;
         }
-        rot.z = ANG((u32)p->h36);
+        rot.z = ANG((u32)p->unk36);
         order = 3;
-        col.w = (p->b3C << 24) | 0xFFFFFF;
+        col.w = (p->unk3C << 24) | 0xFFFFFF;
         break;
     }
-    func_08861E9C(&scale, &rot, &a1->pos, order, &m);
+    func_08861E9C(&scale, &rot, &a1->unk10, order, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08861D7C(o->base.unk2C, o->base.unk30, &m, mode, k, col);
+    func_08861D7C(this->unk2C, this->unk30, &m, mode, k, col);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);
     GE_PUT(0xE7000000);
+}
+
 }

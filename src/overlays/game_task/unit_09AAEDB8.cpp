@@ -3,12 +3,12 @@
  * Bounds (hypothesis): one function, func_09AAEDB8_game_task.
  */
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09AAEDB8_game_task: when bit 1 of +0x48 is set, sets the pointer to
- * member at +0x4C ({0, 0x24, 0} = &C::v7, unit's .data at 0x09BB82D0).
+ * member at +0x4C ({0, 0x24, 0} = &Unk09D19760_19030_0::vfunc_24, unit's .data at 0x09BB82D0).
  * Otherwise, when the owner (+0xC) passes func_08865BAC and has bit 0x20 of
  * +0x638 set: every fourth step of the counter at +0x38 it spawns an effect
  * (func_09CADE18) at the owner's position with random angles, then looks up
@@ -20,36 +20,12 @@
 #pragma optimize_for_size off
 
 typedef int s32;
-typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
-typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[0xC];
-    UnkObj_A *owner;       /* 0xC */
-    char pad10[0x28];
-    s16 h38;            /* 0x38 */
-    char pad3A[0xE];
-    u32 w48;            /* 0x48 */
-    PMF pm;             /* 0x4C */
-    char pad58[8];
-    Vec v60;            /* 0x60 */
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Ent {
     s16 id;
@@ -71,9 +47,9 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
-extern void func_09AAF0A0_game_task(Obj *);
-extern void func_09AAF490_game_task(Obj *, s32);
-extern void func_09AAFA10_game_task(Obj *);
+extern void func_09AAF0A0_game_task(Unk089BB404 *);
+extern void func_09AAF490_game_task(Unk089BB404 *, s32);
+extern void func_09AAFA10_game_task(Unk089BB404 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -89,14 +65,14 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+static inline void set_pm(Unk089BB404 *o) {
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
-void func_09AAEDB8_game_task(Obj *o) {
+void Unk089BB404::func_09AAEDB8_game_task() {
     Vec pos;
     Vec rot;
     Vec rot2;
@@ -106,23 +82,23 @@ void func_09AAEDB8_game_task(Obj *o) {
     u16 key;
     s16 id;
 
-    if (!(bool)(o->w48 & 2) == 0) {
-        set_pm(o);
+    if (!(bool)(this->unk48 & 2) == 0) {
+        set_pm(this);
         return;
     }
-    if ((u8)func_08865BAC((UnkObj_A *)o->owner) != 0 && (s32)((((Unk09AC46B0 *)o->owner)->unk638 & 0x20) != 0) == 1) {
-        if (o->h38 % 4 == 0) {
-            func_08865F24((UnkObj_A *)o->owner, &pos, 0x10);
+    if ((u8)func_08865BAC((UnkObj_A *)this->unkC) != 0 && (s32)((((Unk09AC46B0 *)this->unkC)->unk638 & 0x20) != 0) == 1) {
+        if (this->unk38 % 4 == 0) {
+            func_08865F24((UnkObj_A *)this->unkC, &pos, 0x10);
             vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
             vec_set(&rot2, 0.0f, 0.0f, (0.0034906587f + 0.008726647f * func_088526B4(D_089CC438)) / 6.0f, 0.0f);
             base = D_09D19760;
-            func_09CADE18(0x214D, &base->unk19040[0], &base->unk19460[0], 0x20, 6, &pos, &rot, &o->v60,
+            func_09CADE18(0x214D, &base->unk19040[0], &base->unk19460[0], 0x20, 6, &pos, &rot, &this->unk60,
                           D_09BB8038_game_task, &rot2, D_09BB8060_game_task, D_09BB8088_game_task);
         }
         found = -1;
         i = 0;
         if (D_09BB8168_game_task[0].id >= 0) {
-            key = o->owner->unk324;
+            key = this->unkC->unk324;
             for (; D_09BB8168_game_task[i].id >= 0; i++) {
                 id = D_09BB8168_game_task[i].id;
                 if (id == key) {
@@ -131,12 +107,12 @@ void func_09AAEDB8_game_task(Obj *o) {
             }
         }
         if (found < 0) {
-            func_09AAF0A0_game_task(o);
+            func_09AAF0A0_game_task(this);
         } else {
-            func_09AAF490_game_task(o, found);
+            func_09AAF490_game_task(this, found);
         }
-        func_09AAFA10_game_task(o);
-        o->h38++;
+        func_09AAFA10_game_task(this);
+        this->unk38++;
     }
 }
 

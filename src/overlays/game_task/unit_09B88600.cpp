@@ -9,6 +9,7 @@ typedef int s32;
 typedef float f32;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
 typedef struct Node {
     char pad0[4];
@@ -16,7 +17,7 @@ typedef struct Node {
     char pad8[0x18];
     Vec pos;        /* 0x20 */
     Unk09C18FD0_502C *owner;     /* 0x30 */
-    PMF pm;         /* 0x34 */
+    PMFNode pm;         /* 0x34 */
 } Node;
 
 extern "C" {
@@ -27,7 +28,7 @@ extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
 extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
 extern void func_09B872E0_game_task(Unk09C18FD0_502C *);
 
-static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMF pm) {
+static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMFNode pm) {
     if (o != 0 && pm) {
         n->owner = o;
         n->pm = pm;

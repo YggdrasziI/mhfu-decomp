@@ -2,14 +2,13 @@
  * Bounds (hypothesis): one function, func_09B9FAC8_game_task.
  */
 #include "unk_camera.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;
-typedef short s16;
 typedef unsigned short u16;
-typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
@@ -30,45 +29,15 @@ typedef union Col {
     B4 c;
 } Col;
 
-typedef struct Part {
-    s16 kind;
-    char pad2[0x1E];
-    Vec v;
-    f32 s;
-    f32 a;
-    char pad38[2];
-    u16 h3A;
-    char pad3C[0x14];
-} Part;
-
-typedef struct Obj {
-    char pad0[0x24];
-    u8 kind;
-    char pad25[7];
-    char *mdl;
-    char *unk30;
-    char pad34[6];
-    s16 h3A;
-    char pad3C[4];
-    u8 b40;
-    char pad41[0x1F];
-    Part parts[1];
-} Obj;
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    V3 pos;
-    char pad1C[4];
-    u8 idx;
-} Obj2;
+extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
 
 extern void func_09C34320(Unk09D19760 *unused, Col *out);
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08862354(Mtx *, char *);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
+extern void func_08862354(Mtx *, f32 *);
 extern void func_08861C7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u8 arg4, u32 arg5);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u8 arg4, Col arg5);
 
@@ -109,36 +78,38 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     *D_089CC000 = (v); \
     D_089CC000++
 
-void func_09B9FAC8_game_task(Obj *o, Obj2 *a1) {
+void Unk089BDAF4::func_09B9FAC8_game_task(Unk09D19760_19BC0 *a1) {
     Col col;
     Vec rot;
     Vec scale;
     Mtx m;
-    Part *p;
+    Unk089BDAF4_60 *p;
     u8 k;
     s32 mode;
 
-    p = &o->parts[a1->idx];
+    p = &this->unk60[a1->unk20];
     k = 1;
     func_09C34320(D_09D19760, &col);
-    switch (o->kind) {
+    switch (this->unk24) {
     case 0:
     case 1:
         mode = 0x4A;
-        vec_scale(&p->v, p->s, &scale);
-        rot.z = ANG((u32)p->h3A);
-        func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
+        vec_scale(&p->unk20, p->unk30, &scale);
+        rot.z = ANG((u32)p->unk3A);
+        func_08861E9C(&scale, &rot, &a1->unk10, 3, &m);
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         GE_PUT(0xE7000001);
         break;
     }
-    func_08862354(&m, o->mdl + 0x10);
+    func_08862354(&m, this->unk2C->unk10);
     GE_PUT(0xDBFF0006);
-    if ((u32)o->kind < 2) {
-        col.c.b3 = (u32)(255.0f * p->a);
-        func_08861D7C((UnkObj_A_50 *)o->mdl, (UnkObj_A_70 *)o->unk30, &m, mode, k, col);
+    if ((u32)this->unk24 < 2) {
+        col.c.b3 = (u32)(255.0f * p->unk34);
+        func_08861D7C((UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, &m, mode, k, col);
     } else {
-        func_08861C7C((UnkObj_A_50 *)o->mdl, (UnkObj_A_70 *)o->unk30, &m, mode, k, (u32)(255.0f * p->a));
+        func_08861C7C((UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, &m, mode, k, (u32)(255.0f * p->unk34));
     }
     GE_PUT(0xE7000000);
+}
+
 }

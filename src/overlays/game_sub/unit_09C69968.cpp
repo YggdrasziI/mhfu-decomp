@@ -3,7 +3,8 @@
  * Bounds (hypothesis): one function, func_09C69968_game_sub.
  */
 #include "unk_camera.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
+#pragma exceptions off
 
 /* func_09C69968_game_sub (game_sub.ovl, ULES01213)
  *
@@ -22,7 +23,6 @@
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
-typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
@@ -45,34 +45,13 @@ typedef union Col {
     B4 c;
 } Col;
 
-typedef struct Ent {
-    char pad0[0x20];
-    f32 vx, vy, vz;
-    char pad2C[4];
-    f32 f30;
-    f32 f34;
-    char pad38[4];
-    u16 h3C;
-    char pad3E[2];
-} Ent;
-
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    Ent ent[1];
-} Obj;
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    V3 pos;
-    char pad1C[4];
-    u8 idx;
-} Obj2;
+extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760_game_sub;
 
 extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u16 arg4, Col arg5);
 
 static inline void mul33(Mtx *dst, Mtx *a, char *b) {
@@ -98,7 +77,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09C69968_game_sub(Obj *arg0, Obj2 *arg1) {
+void Unk089BDD00::func_09C69968_game_sub(Unk09D19760_19BC0 *arg1) {
     Col col;
     Mtx m;
     Vec scale;
@@ -106,23 +85,25 @@ void func_09C69968_game_sub(Obj *arg0, Obj2 *arg1) {
     u16 k;
     s32 order;
     s32 mode;
-    Ent *e;
+    Unk089BDD00_60 *e;
 
-    e = &arg0->ent[arg1->idx];
+    e = &this->unk60[arg1->unk20];
     k = 1;
     func_09C34320_game_sub(D_09D19760_game_sub, &col);
-    scale.x = e->f34 * e->vx;
-    scale.y = e->f34 * e->vy;
-    scale.z = e->f34 * e->vz;
-    switch (arg0->base.unk24) {
+    scale.x = e->unk34 * e->unk20;
+    scale.y = e->unk34 * e->unk24;
+    scale.z = e->unk34 * e->unk28;
+    switch (this->unk24) {
     case 0:
         mode = 0x4A;
-        rot.z = ANG((u32)e->h3C);
+        rot.z = ANG((u32)e->unk3C);
         order = 3;
-        col.c.b3 = (u8)(u32)((f32)col.c.b3 * e->f30);
+        col.c.b3 = (u8)(u32)((f32)col.c.b3 * e->unk30);
         break;
     }
-    func_08861E9C(&scale, &rot, &arg1->pos, order, &m);
+    func_08861E9C(&scale, &rot, &arg1->unk10, order, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08861D7C(arg0->base.unk2C, arg0->base.unk30, &m, mode, k, col);
+    func_08861D7C(this->unk2C, this->unk30, &m, mode, k, col);
+}
+
 }

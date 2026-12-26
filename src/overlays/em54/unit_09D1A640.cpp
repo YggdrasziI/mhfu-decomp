@@ -23,13 +23,14 @@ typedef unsigned int u32;
 typedef float f32;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
 typedef struct Node {
     char pad0[0x10];
     s32 id;
     char pad14[0x1C];
     Unk09C18FD0_502C *owner;
-    PMF pm;
+    PMFNode pm;
 } Node;
 
 typedef struct Part {
@@ -118,7 +119,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMF pm) {
+static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMFNode pm) {
     if (o != 0 && pm) {
         n->owner = o;
         n->pm = pm;

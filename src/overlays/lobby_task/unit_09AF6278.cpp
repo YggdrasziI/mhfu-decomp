@@ -1,21 +1,15 @@
 /* unit_09AF6278: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF6278_lobby_task.
  */
+#include "unk_lists.h"
 #include "unk_village.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
-typedef signed char s8;
 typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Mtx {
     f32 m[16];
@@ -28,53 +22,7 @@ typedef union Col {
     } c;
 } Col;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char *vt;
-    struct Obj *next;
-    struct Obj *prev;
-    char *ent;          /* 0x0C */
-    Vec pos;            /* 0x10 */
-    char pad20[4];
-    u8 kind;            /* 0x24 */
-    char pad25[3];
-    u8 step;            /* 0x28 */
-    char pad29;
-    u8 b2A;
-    u8 b2B;
-    char *mdl;          /* 0x2C */
-    char *anim;         /* 0x30 */
-    char pad34[4];
-    s16 timer;          /* 0x38 */
-    char pad3A[2];
-    f32 f3C;
-    char pad40[4];
-    char *node;         /* 0x44 */
-    s32 flags;          /* 0x48 */
-    PMF pm;             /* 0x4C */
-    char pad58[8];
-    u16 h60;
-    u16 h62;
-    char pad64[0xC];
-    Vec base;           /* 0x70 */
-    Vec v80;
-    Vec v90;
-    Vec vA0;
-    Vec vB0;
-    char *keys;         /* 0xC0 */
-    char *keysCol;      /* 0xC4 */
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
@@ -108,47 +56,47 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline s32 has_flag8(Obj *o) {
-    return (o->flags & 8) != 0;
+static inline s32 has_flag8(Unk089BB0EC *o) {
+    return (o->unk48 & 8) != 0;
 }
 
-static inline void set_pm0(Obj *o) {
-    PMF pm = &C::v7;
+static inline void set_pm0(Unk089BB0EC *o) {
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
-static inline void set_pm1(Obj *o) {
-    PMF pm = &C::v7;
+static inline void set_pm1(Unk089BB0EC *o) {
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
-void func_09AF6278_lobby_task(Obj *o) {
+void Unk089BB0EC::func_09AF6278_lobby_task() {
     Vec v;
 
     if (D_09CFBBF0->unk5 != 3) {
-        set_pm0(o);
-        o->flags &= ~0x10;
+        set_pm0(this);
+        this->unk48 &= ~0x10;
         return;
     }
-    vec_add(&o->v90, &o->vA0, &o->vA0);
-    if (o->keys != 0) {
-        func_08852114(D_089CC438, (f32)o->timer, o->keys, &o->vB0);
+    vec_add(&this->unk90, &this->unkA0, &this->unkA0);
+    if (this->unkC0 != 0) {
+        func_08852114(D_089CC438, (f32)this->unk38, this->unkC0, &this->unkB0);
     }
-    if (1.0f != o->vB0.w) {
-        o->vB0.x *= o->vB0.w;
-        o->vB0.y *= o->vB0.w;
-        o->vB0.z *= o->vB0.w;
+    if (1.0f != this->unkB0.w) {
+        this->unkB0.x *= this->unkB0.w;
+        this->unkB0.y *= this->unkB0.w;
+        this->unkB0.z *= this->unkB0.w;
     }
-    vec_scale(&v, &o->v80, (f32)o->timer);
-    vec_add(&o->base, &v, &o->pos);
-    vec_copy(&o->pos, (Vec *)(o->node + 0x10));
-    if (++o->timer > o->h62 || has_flag8(o) == 1) {
-        set_pm1(o);
-        o->flags &= ~0x10;
+    vec_scale(&v, &this->unk80, (f32)this->unk38);
+    vec_add(&this->unk70, &v, &this->unk10);
+    vec_copy(&this->unk10, (Vec *)(this->unk44 + 0x10));
+    if (++this->unk38 > this->unk62 || has_flag8(this) == 1) {
+        set_pm1(this);
+        this->unk48 &= ~0x10;
     }
 }
 

@@ -2,8 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09CBA158_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_camera.h"
+#pragma exceptions off
 
 /* func_09CBA158_game_sub (game_sub.ovl, ULES01213)
  *
@@ -16,10 +17,8 @@
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
-typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef struct V3 {
@@ -30,29 +29,12 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Ent {
-    char pad0[0x30];
-    f32 scale;          /* 0x30 */
-    char pad34[4];
-    u16 ax;             /* 0x38 */
-    u16 ay;             /* 0x3A */
-    u16 az;             /* 0x3C */
-} Ent;
-
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    Ent e;              /* 0x60 */
-} Obj;
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    V3 pos;
-} Obj2;
+extern "C" {
 
 extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -80,23 +62,25 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09CBA158_game_sub(Obj *o, Obj2 *b) {
+void Unk089BE188::func_09CBA158_game_sub(Unk09D19760_19BC0 *b) {
     Mtx m;
     Vec rot;
     Vec scale;
-    Ent *e = &o->e;
+    Unk089BE188_60 *e = &this->unk60[0];
 
-    rot.x = ANG(e->ax);
-    rot.y = ANG(e->ay);
-    rot.z = ANG(e->az);
-    scale.z = scale.y = scale.x = e->scale;
-    func_08861E9C(&scale, &rot, &b->pos, 6, &m);
+    rot.x = ANG(e->unk38);
+    rot.y = ANG(e->unk3A);
+    rot.z = ANG(e->unk3C);
+    scale.z = scale.y = scale.x = e->unk30;
+    func_08861E9C(&scale, &rot, &b->unk10, 6, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_088629DC(o->base.unk2C, 0x49, 0xFF, 0xFF, 0xFF);
+    func_088629DC(this->unk2C, 0x49, 0xFF, 0xFF, 0xFF);
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
-    func_08862354(&m, (char *)o->base.unk2C->unk10);
-    func_0886171C(o->base.unk2C, 0, o->base.unk30, 0x49);
+    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_0886171C(this->unk2C, 0, this->unk30, 0x49);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;
+}
+
 }

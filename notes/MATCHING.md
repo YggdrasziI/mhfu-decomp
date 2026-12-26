@@ -7416,6 +7416,8 @@ replaces another one often starts by calling it (`this->func_088CE298();` in fun
 - `include/unk_vec.h`: `Vec`, four floats aligned to 16 bytes, for the fields of the classes (those of the lists: `include/unk_nodes.h`, `include/unk_lists.h`). Its name
   is not proven: it is the one that the units gave to their own copies. A unit that sees this header has no copy of its own.
   With `unk10` a `Vec`, `Unk09D19760_19030_0` is 0x60 bytes: its classes do begin their own fields at 0x60, none at 0x58.
+- The argument of `vfunc_10` of the two bases of the lists is an element of the tables: `Unk09D19760_19BC0` (func_09C56DC0 calls
+  `unk24->vfunc_10(this element)`) and `Unk09C18FD0_50A0` (0x30 is its object, 0x34 a pointer to a member function, often `&Unk09C18FD0_502C::vfunc_10`).
 - 0x3FC of `UnkObj_A` is a pointer to a member function, `void (UnkObj_A::*unk3FC)()`: func_08864634 calls it when it is set, the set-up
   functions store `&UnkObj_A::vfunc_10` or `vfunc_38` there, and func_09AC4C30_game_task `&Unk09AC46B0::func_09AC49D8_game_task`.
 - The argument types of a virtual function come from its definitions, not from the calls that load a `u16` field: vfunc_20 takes an `int`

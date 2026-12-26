@@ -1,8 +1,9 @@
 /* unit_09B904F8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B904F8_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -25,16 +26,7 @@ typedef struct Ent {
     u8 c[16];
 } Ent;
 
-typedef struct Obj {
-    Unk09C18FD0_502C base;
-    char padE0[0x4C];
-    u8 b12C;        /* 0x12C */
-} Obj;
-
-typedef struct Part {
-    char pad0[0x20];
-    Vec pos;        /* 0x20 */
-} Part;
+extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
@@ -299,8 +291,8 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline u8 is_local(Obj *o) {
-    return o->base.unk18 == cur_id(D_089CC438);
+static inline u8 is_local(Unk089BD7F8 *o) {
+    return o->unk18 == cur_id(D_089CC438);
 }
 
 static inline void mtx_scale(Mtx *m, f32 x, f32 y, f32 z) {
@@ -332,7 +324,7 @@ static inline void touch_parts(char *mdl, s16 n) {
     }
 }
 
-void func_09B904F8_game_task(Obj *o, Part *p) {
+void Unk089BD7F8::func_09B904F8_game_task(Unk09C18FD0_50A0 *p) {
     Mtx m;
     Mtx m2;
     Vec d;
@@ -348,22 +340,22 @@ void func_09B904F8_game_task(Obj *o, Part *p) {
     f32 pitch;
     u32 yaw;
 
-    if (!is_local(o)) {
+    if (!is_local(this)) {
         return;
     }
     mdl = (char *)&D_09D19760->unk19040[0];
     tex = &D_09D19760->unk19460[0];
-    if (o->b12C == 1) {
-        o->base.unk90[2] = 0;
+    if (this->unk12C == 1) {
+        this->unk90[2] = 0;
     }
     n = 0x98;
     white = -1;
     mtx_identity(&m);
-    pitch = -1.0f * func_08897CA8(o->base.unkA0.y / sqrt_vfpu(o->base.unkA0.z * o->base.unkA0.z + o->base.unkA0.x * o->base.unkA0.x));
-    z = o->base.unk50.z;
-    pz = o->base.unk40.z;
-    x = o->base.unk50.x;
-    px = o->base.unk40.x;
+    pitch = -1.0f * func_08897CA8(this->unkA0.y / sqrt_vfpu(this->unkA0.z * this->unkA0.z + this->unkA0.x * this->unkA0.x));
+    z = this->unk50.z;
+    pz = this->unk40.z;
+    x = this->unk50.x;
+    px = this->unk40.x;
     d.x = px - x;
     d.y = 0.0f;
     d.z = pz - z;
@@ -373,16 +365,18 @@ void func_09B904F8_game_task(Obj *o, Part *p) {
     rot_y(&m, RAD(yaw));
     mtx_identity(&m2);
     mtx_scale(&m2, 1.0f, 1.0f, 1.0f);
-    mtx_pos(&m2, (Vec *)(f32 *)&o->base.unk40);
-    rot_y(&m2, RAD(o->base.unk90[1]));
-    rot_z(&m2, RAD(o->base.unk90[2]));
+    mtx_pos(&m2, (Vec *)(f32 *)&this->unk40);
+    rot_y(&m2, RAD(this->unk90[1]));
+    rot_z(&m2, RAD(this->unk90[2]));
     mtx_mul3(&m2, &m2, &m);
     col.w = white;
     func_08862800((UnkObj_A_50 *)mdl, n, col.c.r, col.c.g, col.c.b);
     func_088629DC((UnkObj_A_50 *)mdl, (u16)n, col.c.r, col.c.g, col.c.b);
     func_08862BB8((UnkObj_A_50 *)mdl, n, col.c.a);
-    mtx_pos(&m2, &p->pos);
+    mtx_pos(&m2, &p->unk20);
     func_08862354(&m2, mdl + 0x10);
     touch_parts(mdl, n);
     func_0886171C((UnkObj_A_50 *)mdl, 0, tex, (u8)n);
+}
+
 }

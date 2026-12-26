@@ -4,10 +4,11 @@
  * Owns the jump tables jtbl_09CF9BD8_game_sub and jtbl_09CF9BF0_game_sub
  * (6 words each) in its .rodata.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#pragma exceptions off
 
 /* func_09C64D10_game_sub (game_sub.ovl, ULES01213)
  *
@@ -53,17 +54,7 @@ typedef union Col {
     B4 c;
 } Col;
 
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    u16 h60;
-} Obj;
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    V3 pos;
-    char pad1C[4];
-    u8 idx;
-} Obj2;
+extern "C" {
 
 extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -232,7 +223,7 @@ static inline void mtx_scale(Mtx *m, f32 x, f32 y, f32 z) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
+void Unk089BDC88::func_09C64D10_game_sub(Unk09D19760_19BC0 *arg1) {
     Col col;
     f32 fb;
     Mtx m;
@@ -246,33 +237,33 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
     s16 n;
     u16 k;
 
-    owner = ((char *)(((void *)o->base.unkC)));
+    owner = ((char *)(((void *)this->unkC)));
     k = 1;
-    switch (o->base.unk24) {
+    switch (this->unk24) {
     case 0:
         mtx_identity(&m);
         col.c.b0 = 0xFF;
         col.c.b1 = 0xFF;
         col.c.b2 = 0xFF;
         col.c.b3 = 0xFF;
-        switch (o->base.unk29) {
+        switch (this->unk29) {
         case 1:
             n = 10;
             src = func_08865F68((UnkObj_A *)owner, 2);
             mtx33_copy(&m, src);
-            rot_xyz(&m, ANG(o->base.unk3A), ANG(o->base.unk2A << 8), ANG(o->base.unk2B << 8));
+            rot_xyz(&m, ANG(this->unk3A), ANG(this->unk2A << 8), ANG(this->unk2B << 8));
             break;
         case 2:
             n = 12;
-            fb = 0.1875f * (o->base.unk38 / (f32)n);
+            fb = 0.1875f * (this->unk38 / (f32)n);
             *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
             D_089CC000 += 1;
             m2 = 8;
             src = func_08865F68((UnkObj_A *)owner, 2);
             mtx_copy(&m, src);
-            func_08862354(&m, (char *)o->base.unk2C->unk10);
-            func_088629DC(o->base.unk2C, (u16)m2, col.c.b0, col.c.b1, col.c.b2);
-            func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)m2);
+            func_08862354(&m, (char *)this->unk2C->unk10);
+            func_088629DC(this->unk2C, (u16)m2, col.c.b0, col.c.b1, col.c.b2);
+            func_0886171C(this->unk2C, 0, this->unk30, (u8)m2);
             mtx_identity(&m);
             src = func_08865F68((UnkObj_A *)owner, 0x17);
             mtx33_copy(&m, src);
@@ -280,15 +271,15 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
         default:
             return;
         }
-        fb = 0.1875f * (o->base.unk38 / (f32)n);
+        fb = 0.1875f * (this->unk38 / (f32)n);
         *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
         D_089CC000 += 1;
-        mode = o->base.unk29 - 1;
+        mode = this->unk29 - 1;
         break;
     case 1:
         mode = 2;
         k = 2;
-        mtx_scale(&m, o->base.unk3C, o->base.unk3C, o->base.unk3C);
+        mtx_scale(&m, this->unk3C, this->unk3C, this->unk3C);
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         col.c.b0 = 0xFF;
         col.c.b1 = 0xFF;
@@ -297,17 +288,17 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
         break;
     case 2:
         k = 2;
-        switch (arg1->idx) {
+        switch (arg1->unk20) {
         case 0:
-            if (o->base.unk3A == 0) {
+            if (this->unk3A == 0) {
                 a = 1.0f;
-            } else if (o->base.unk3A == 15) {
+            } else if (this->unk3A == 15) {
                 a = 0.0f;
             } else {
-                a = 1.0f - o->base.unk3A / 15.0f;
+                a = 1.0f - this->unk3A / 15.0f;
             }
             mode = 0x40;
-            scale.x = scale.y = scale.z = D_09CE91A0_game_sub[o->base.unk38 & 1];
+            scale.x = scale.y = scale.z = D_09CE91A0_game_sub[this->unk38 & 1];
             col.c.b0 = 0xA0;
             col.c.b1 = 0xA0;
             col.c.b2 = 0xFF;
@@ -315,36 +306,36 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
             ang = 0;
             break;
         case 1:
-            if (o->base.unk3A == 0) {
+            if (this->unk3A == 0) {
                 a = 0.0f;
-            } else if (o->base.unk3A == 15) {
+            } else if (this->unk3A == 15) {
                 a = 1.0f;
             } else {
-                a = o->base.unk3A / 15.0f;
+                a = this->unk3A / 15.0f;
             }
-            scale.x = scale.y = scale.z = D_09CE91A8_game_sub[o->base.unk38 & 1];
+            scale.x = scale.y = scale.z = D_09CE91A8_game_sub[this->unk38 & 1];
             col.c.b0 = 0xFF;
             col.c.b1 = 0xFF;
             col.c.b2 = 0xFF;
             col.c.b3 = 0xFF;
             mode = 0x51;
-            ang = o->base.unk38 << 11;
+            ang = this->unk38 << 11;
             break;
         case 2:
             a = 1.0f;
             mode = 0x51;
-            func_08852200(D_089CC438, o->base.unk2A, D_09CE91B0_game_sub, (V3 *)&scale);
-            func_088522CC(D_089CC438, D_09CE91D0_game_sub, o->base.unk2A, &col);
+            func_08852200(D_089CC438, this->unk2A, D_09CE91B0_game_sub, (V3 *)&scale);
+            func_088522CC(D_089CC438, D_09CE91D0_game_sub, this->unk2A, &col);
             ang = 0;
             break;
         default:
             return;
         }
-        scale.x *= o->base.unk3C * *(f32 *)(owner + 0x220);
-        scale.y *= o->base.unk3C * *(f32 *)(owner + 0x224);
-        scale.z *= o->base.unk3C * *(f32 *)(owner + 0x228);
+        scale.x *= this->unk3C * *(f32 *)(owner + 0x220);
+        scale.y *= this->unk3C * *(f32 *)(owner + 0x224);
+        scale.z *= this->unk3C * *(f32 *)(owner + 0x228);
         a = a * (*(u8 *)(owner + 0x230) / 255.0f);
-        a = a * (-1.0f + 2.0f * o->base.unk3C);
+        a = a * (-1.0f + 2.0f * this->unk3C);
         if (a < 0.0f) {
             a = 0.0f;
         }
@@ -356,44 +347,44 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
         D_089CC000 += 1;
         break;
     case 3:
-        if (o->base.unk2B == 0) {
+        if (this->unk2B == 0) {
             return;
         }
         mtx_identity(&m);
-        rot_x(&m, ANG(o->h60));
-        rot_y(&m, ANG(o->base.unk3A));
-        mode = o->base.unk2B - 1;
+        rot_x(&m, ANG(this->unk60));
+        rot_y(&m, ANG(this->unk3A));
+        mode = this->unk2B - 1;
         col.c.b0 = col.c.b1 = col.c.b2 = 0xFF;
         col.c.b3 = *(u8 *)(owner + 0x230);
         break;
     case 4:
         src = func_08865F68((UnkObj_A *)owner, 0xB);
         mtx_copy(&m, src);
-        mode = o->base.unk2B - 1;
+        mode = this->unk2B - 1;
         col.c.b0 = col.c.b1 = col.c.b2 = 0xFF;
         col.c.b3 = *(u8 *)(owner + 0x230);
         break;
     case 5:
         k = 2;
-        mtx_scale(&m, o->base.unk3C, o->base.unk3C, o->base.unk3C);
-        rot_z(&m, ANG(o->h60));
+        mtx_scale(&m, this->unk3C, this->unk3C, this->unk3C);
+        rot_z(&m, ANG(this->unk60));
         mode = 0;
         col.w = -1;
         break;
     }
-    v3_set(&m.m[12], arg1->pos.x, arg1->pos.y, arg1->pos.z);
-    switch (o->base.unk24) {
+    v3_set(&m.m[12], arg1->unk10.x, arg1->unk10.y, arg1->unk10.z);
+    switch (this->unk24) {
     case 0:
     case 5:
     default:
-        func_08862354(&m, (char *)o->base.unk2C->unk10);
-        func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)mode);
+        func_08862354(&m, (char *)this->unk2C->unk10);
+        func_0886171C(this->unk2C, 0, this->unk30, (u8)mode);
         break;
     case 1:
     case 2:
     case 3:
     case 4:
-        func_08861D7C(o->base.unk2C, o->base.unk30, &m, mode, k, col);
+        func_08861D7C(this->unk2C, this->unk30, &m, mode, k, col);
         break;
     }
     *D_089CC000 = 0x4B000000;
@@ -402,4 +393,6 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
     D_089CC000 += 1;
     *D_089CC000 = 0xDBFF8007;
     D_089CC000 += 1;
+}
+
 }

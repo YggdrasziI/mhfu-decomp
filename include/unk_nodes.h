@@ -9,9 +9,11 @@ typedef struct Unk09C18FD0_50A0 {
     /* 0x4 */ int unk4;
     /* 0x8 */ int unk8;
     /* 0xC */ int unkC;
-    char pad10[0x20];
-    /* 0x30 */ int unk30;
-    /* 0x34 */ int unk34[3]; /* a pointer to member function in the C++ units */
+    /* 0x10 */ int unk10;
+    char pad14[0xC];
+    /* 0x20 */ Vec unk20;
+    /* 0x30 */ struct Unk09C18FD0_502C *unk30; /* its object */
+    /* 0x34 */ int unk34[3]; /* a pointer to a member function of unk30 in the C++ units, given this element: often its vfunc_10 */
 } Unk09C18FD0_50A0;
 
 typedef struct Unk09C18FD0_502C_C8 {
@@ -49,7 +51,7 @@ typedef struct Unk09C18FD0_502C {
     static void *operator new(unsigned int, void *); /* func_09B67158 */
     static void operator delete(void *); /* func_09B67160 */
     virtual void vfunc_0C();
-    virtual void vfunc_10();
+    virtual void vfunc_10(struct Unk09C18FD0_50A0 *);
     virtual void vfunc_14(int);
     virtual int vfunc_18();
     virtual void vfunc_1C();
@@ -173,8 +175,10 @@ typedef struct Unk09D19760_19BC0 {
     /* 0x4 */ int unk4;
     /* 0x8 */ int unk8;
     /* 0xC */ int unkC;
-    char pad10[0x14];
-    /* 0x24 */ int unk24;
+    /* 0x10 */ Vec unk10;
+    /* 0x20 */ unsigned char unk20;
+    char pad21[0x3];
+    /* 0x24 */ struct Unk09D19760_19030_0 *unk24; /* func_09C56DC0 calls its vfunc_10 with this element */
     char pad28[0x8];
 } Unk09D19760_19BC0;
 
@@ -189,7 +193,7 @@ typedef struct Unk09D19760_19030_0 {
     static void *operator new(unsigned int, void *); /* func_09C56EC8 */
     static void operator delete(void *); /* func_09C56ED0 */
     virtual void vfunc_0C();
-    virtual void vfunc_10();
+    virtual void vfunc_10(struct Unk09D19760_19BC0 *);
     virtual void vfunc_14();
     virtual void vfunc_18();
     virtual void vfunc_1C();

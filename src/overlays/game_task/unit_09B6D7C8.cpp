@@ -1,8 +1,9 @@
 /* unit_09B6D7C8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6D7C8_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,30 +16,14 @@ typedef float f32;
 
 typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 
-typedef struct Sub {
-    u8 b0;
-    char pad1[0x25];
-    u8 b26;
-} Sub;
-
-typedef struct Obj {
-    Unk09C18FD0_502C base;
-    u8 bE0;
-    char padE1[0xF];
-    Sub sub;        /* 0xF0 */
-} Obj;
-
-typedef struct Part {
-    char pad0[0x20];
-    Vec pos;        /* 0x20 */
-} Part;
-
 typedef struct Info {
     u8 b0;
     u8 mdl;
     s8 col;
     char pad3[0x21];
 } Info;
+
+extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
@@ -264,8 +249,8 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline u8 is_local(Obj *o) {
-    return o->base.unk18 == cur_id(D_089CC438);
+static inline u8 is_local(Unk089BD3A0 *o) {
+    return o->unk18 == cur_id(D_089CC438);
 }
 
 static inline void tex_scale(f32 v, f32 u) {
@@ -277,9 +262,9 @@ static inline void tex_scale(f32 v, f32 u) {
     dl[1] = (*(s32 *)&v >> 8) | 0x4B000000;
 }
 
-void func_09B6D7C8_game_task(Obj *o, Part *p) {
+void Unk089BD3A0::func_09B6D7C8_game_task(Unk09C18FD0_50A0 *p) {
     Mtx m;
-    Sub *e;
+    Unk089BD3A0_F0 *e;
     Info *t;
     char *mdl;
     UnkObj_A_70 *tex;
@@ -289,28 +274,28 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
     f32 yaw;
     f32 x, y, z;
 
-    if (!is_local(o)) {
+    if (!is_local(this)) {
         return;
     }
-    e = &o->sub;
-    if (o->bE0 == 0) {
-        switch (e->b26) {
+    e = &this->unkF0;
+    if (this->unkE0 == 0) {
+        switch (e->unk26) {
         case 0:
-            func_09B6DFB8_game_task((Unk09C18FD0_502C *)o);
+            func_09B6DFB8_game_task((Unk09C18FD0_502C *)this);
             return;
         case 1:
-            func_09B6DFB8_game_task((Unk09C18FD0_502C *)o);
+            func_09B6DFB8_game_task((Unk09C18FD0_502C *)this);
             break;
         }
     }
-    t = &D_09BFE6E0_game_task[o->base.unkD];
+    t = &D_09BFE6E0_game_task[this->unkD];
     if (t->mdl == 0xFF) {
         return;
     }
     mdl = (char *)&D_09D19760->unk19040[0];
     tex = &D_09D19760->unk19460[0];
     if (t->mdl == 0x62) {
-        if (o->base.unkC2 > 0xE) {
+        if (this->unkC2 > 0xE) {
             return;
         }
         tex_scale(0.375f, 0.5f);
@@ -320,25 +305,25 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
         m.m[0] = 2.25f;
         m.m[5] = 2.25f;
         m.m[10] = 2.25f;
-        rot_z(&m, RAD(o->base.unk90[2]));
-        n = t->mdl + o->base.unkC2;
+        rot_z(&m, RAD(this->unk90[2]));
+        n = t->mdl + this->unkC2;
         dl[1] = 0xDBFF8007;
         D_089CC000++;
     } else {
         mtx_identity(&m);
         n = t->mdl;
     }
-    if (e->b0 == 0) {
-        pitch = atan2_vfpu(-o->base.unkA0.y, sqrt_vfpu(o->base.unkA0.x * o->base.unkA0.x + o->base.unkA0.z * o->base.unkA0.z));
-        yaw = atan2_vfpu(o->base.unkA0.x, o->base.unkA0.z);
-        o->base.unk90[0] = TO_ANG(pitch);
-        o->base.unk90[1] = TO_ANG(yaw);
+    if (e->unk0 == 0) {
+        pitch = atan2_vfpu(-this->unkA0.y, sqrt_vfpu(this->unkA0.x * this->unkA0.x + this->unkA0.z * this->unkA0.z));
+        yaw = atan2_vfpu(this->unkA0.x, this->unkA0.z);
+        this->unk90[0] = TO_ANG(pitch);
+        this->unk90[1] = TO_ANG(yaw);
     }
-    rot_x(&m, RAD(o->base.unk90[0]));
-    rot_y(&m, RAD(o->base.unk90[1]));
-    z = p->pos.z;
-    y = p->pos.y;
-    x = p->pos.x;
+    rot_x(&m, RAD(this->unk90[0]));
+    rot_y(&m, RAD(this->unk90[1]));
+    z = p->unk20.z;
+    y = p->unk20.y;
+    x = p->unk20.x;
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
@@ -353,4 +338,6 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
     D_089CC000 = dl + 1;
     dl[1] = 0x4B000000;
     D_089CC000++;
+}
+
 }

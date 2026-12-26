@@ -25,14 +25,14 @@ typedef struct F3 {
     f32 x, y, z;
 } F3;
 
-typedef void (Unk09C18FD0_502C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
 typedef struct Node {
     char pad0[0x10];
     s32 id;         /* 0x10 */
     char pad14[0x1C];
     Unk09C18FD0_502C *owner;     /* 0x30 */
-    PMF pm;         /* 0x34 */
+    PMFNode pm;         /* 0x34 */
 } Node;
 
 typedef struct Part {
@@ -101,7 +101,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMF pm) {
+static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMFNode pm) {
     if (o != 0 && pm) {
         n->owner = o;
         n->pm = pm;

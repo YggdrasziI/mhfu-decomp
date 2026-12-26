@@ -15,14 +15,14 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef void (Unk09C18FD0_502C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
 typedef struct Node {
     char pad0[0x10];
     s32 id;         /* 0x10 */
     char pad14[0x1C];
     Unk09C18FD0_502C *owner;     /* 0x30 */
-    PMF pm;         /* 0x34 */
+    PMFNode pm;         /* 0x34 */
 } Node;
 
 typedef struct Part {
@@ -53,7 +53,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B9AE38_game_task(Unk09C18FD0_502C *, Part *, Part *, char *, char *, s32);
 
-static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMF pm) {
+static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMFNode pm) {
     if (o != 0 && pm) {
         n->owner = o;
         n->pm = pm;
