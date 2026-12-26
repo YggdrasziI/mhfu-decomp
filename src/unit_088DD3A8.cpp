@@ -5,13 +5,13 @@
  * C++: the code only matches when compiled as C++.
  */
 
-typedef struct P3FC { char pad[0x3FC]; void (P3FC::*pmf)(); } P3FC;
+#include "unk_classes.h"
 
 extern "C" {
 
-void func_088DD3A8(P3FC *arg0) {
-    if (arg0->pmf) {
-        (arg0->*arg0->pmf)();
+void Unk089BAE28::func_088DD3A8() {
+    if (this->unk3FC) {
+        (this->*this->unk3FC)();
     }
 }
 

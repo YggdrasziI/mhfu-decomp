@@ -4,7 +4,7 @@
 #include "unk_draw.h"
 #include "unk_camera.h"
 #include "unk_nodes.h"
-#include "unk_objects.h"
+#include "unk_classes.h"
 
 /* Draws a model in a window: GE state, scissor and vertices by the index at
  * +0x10FE, a camera of its own, the bone matrices (tables by the kind at
@@ -40,11 +40,6 @@ typedef struct Part {
     s32 unk4;
     Mat *unk8;
 } Part;
-
-typedef struct Mdl {
-    char pad0[0x110];
-    UnkObj_A_80_110 *unk110[1];
-} Mdl;
 
 typedef struct Hdr {
     char pad0[5];
@@ -99,7 +94,7 @@ extern void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2);
 extern void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3);
 extern u8 func_088D27F4(UnkObj_A *);
 extern s32 func_088D2830(UnkObj_A *);
-extern s32 func_088D286C(Unk09A652A0 *);
+extern s32 func_088D286C(Unk088CE05C *);
 
 static inline void ge_put(u32 v) {
     *D_089CC000 = v;
@@ -315,8 +310,8 @@ static inline void vec3_set(float *d, float x, float y, float z) {
     d[2] = z;
 }
 
-static inline float draw_scale(char *arg0) {
-    if (*(u8 *)(arg0 + 0x10FD) == 1) {
+static inline float draw_scale(Unk089BAFB8 *arg0) {
+    if (arg0->unk10FD == 1) {
         return 2.0f;
     }
     return 1.0f;
@@ -347,14 +342,14 @@ static inline void vec_add_to(Vec &b0, Vec *dst) {
     }
 }
 
-#define KIND (*(u8 *)(arg0 + 0x10F0))
-#define MODE (*(u8 *)(arg0 + 0x10F1))
-#define POSE (*(u8 *)(arg0 + 0x10F2))
-#define MOTION (*(u16 *)(arg0 + 0x10F4))
-#define WIN (*(u8 *)(arg0 + 0x10FE))
-#define MTX ((Mtx *)(arg0 + 0x10))
+#define KIND (this->unk10F0)
+#define MODE (this->unk10F1)
+#define POSE (this->unk10F2)
+#define MOTION (this->unk10F4)
+#define WIN (this->unk10FE)
+#define MTX ((Mtx *)this->unk10)
 
-void func_09AB5790_lobby_task(char *arg0) {
+void Unk089BAFB8::func_09AB5790_lobby_task() {
     /* The stack slots are in the reverse of this order. */
     Vec cam0;
     Vec cam1;
@@ -368,7 +363,7 @@ void func_09AB5790_lobby_task(char *arg0) {
     Vec pos;
     Mtx world;
     Vec ofs;
-    Mdl *mdl;
+    UnkObj_A_80 *mdl;
     Part *part;
     UnkObj_A_80_110 *bone;
     float scale;
@@ -414,18 +409,18 @@ void func_09AB5790_lobby_task(char *arg0) {
     ge_put(0x22000001);
     ge_put(0x21000000);
     ge_put(0xDBFFC007);
-    scale = draw_scale(arg0);
-    mdl = (Mdl *)((MODE < 5) ? arg0 + 0x80 : arg0 + 0xF80);
+    scale = draw_scale(this);
+    mdl = ((MODE < 5) ? &this->unk80 : &this->unkF80);
     bone = mdl->unk110[0];
     mtx_identity(&ident);
     func_0884CDE4(D_089CBFFC, &ident);
     for (i = 0; bone != 0; i++) {
         mtx_identity(MTX);
-        vec_scale(&scl, *(Vec *)(arg0 + 0x220), D_09B07CD0_lobby_task[KIND].scale);
+        vec_scale(&scl, *(Vec *)&this->unk220, D_09B07CD0_lobby_task[KIND].scale);
         mtx_scale(MTX, scl.x, scl.y, scl.z);
-        rot.x = ANG16(*(s32 *)(arg0 + 0x1F0) & 0xFFFF);
-        rot.y = ANG16(*(s32 *)(arg0 + 0x1F4) & 0xFFFF);
-        rot.z = ANG16(*(s32 *)(arg0 + 0x1F8) & 0xFFFF);
+        rot.x = ANG16(this->unk1F0 & 0xFFFF);
+        rot.y = ANG16(this->unk1F4 & 0xFFFF);
+        rot.z = ANG16(this->unk1F8 & 0xFFFF);
         rot.w = 0.0f;
         switch (MODE) {
         case 0:
@@ -435,7 +430,7 @@ void func_09AB5790_lobby_task(char *arg0) {
         case 4:
             vec_add(&rot, rot, D_09B07CD0_lobby_task[KIND].rot);
             rot_xyz(MTX, rot.x, rot.y, rot.z);
-            vec_add(&pos, *(Vec *)(arg0 + 0x1100), D_09B07CD0_lobby_task[KIND].ofs);
+            vec_add(&pos, *(Vec *)this->unk1100, D_09B07CD0_lobby_task[KIND].ofs);
             break;
         case 5:
         case 6:
@@ -453,23 +448,23 @@ void func_09AB5790_lobby_task(char *arg0) {
             }
             rot_xyz(MTX, rot.x, rot.y, rot.z);
             vec_scale(&pos, D_09B082B0_lobby_task[POSE][i], scale);
-            vec_add(&pos, pos, *(Vec *)(arg0 + 0x1100));
+            vec_add(&pos, pos, *(Vec *)this->unk1100);
             vec_add(&pos, pos, D_09B07CD0_lobby_task[KIND].ofs);
             vec_scale(&pos, pos, D_09B07CD0_lobby_task[KIND].scale);
             break;
         }
-        vec_add(&pos, pos, *(Vec *)(arg0 + 0x200));
-        vec3_set((float *)(arg0 + 0x40), pos.x, pos.y, pos.z);
+        vec_add(&pos, pos, *(Vec *)&this->unk200);
+        vec3_set(&this->unk10[12], pos.x, pos.y, pos.z);
         mtx_mul3(MTX, MTX, (Mtx *)D_089CBBE4->unkC80);
         mtx_copy(MTX, (Mtx *)bone->unk150[0].unk0);
         bone = mdl->unk110[i + 1];
     }
     if (MODE == 5 || MODE == 6) {
-        func_088CF2C8((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), 0x20);
+        func_088CF2C8(this, this->unk612, 0x20);
     }
-    func_088640F8((UnkObj_A_80 *)mdl, 0, 1.0f, 1.0f, 1.0f);
-    func_088641C0((UnkObj_A_80 *)mdl);
-    part = (Part *)((MODE < 5) ? arg0 + 0x50 : arg0 + 0xF60);
+    func_088640F8(mdl, 0, 1.0f, 1.0f, 1.0f);
+    func_088641C0(mdl);
+    part = (Part *)((MODE < 5) ? &this->unk50 : &this->unkF60);
     for (k = 0; k < ((Grp *)part)->hdr->count; k++) {
         n = func_08862748((UnkObj_A_50_0 *)part->unk0, k);
         ids = func_08862768((UnkObj_A_50_0 *)part->unk0, k, 0);
@@ -489,17 +484,17 @@ void func_09AB5790_lobby_task(char *arg0) {
                 switch (POSE) {
                 case 1:
                 case 5:
-                    if (k == 0 && l == 1 && (u8)func_088D286C((Unk09A652A0 *)arg0) == 0) {
+                    if (k == 0 && l == 1 && (u8)func_088D286C(this) == 0) {
                         m->unk0[3] = 0;
                     }
                     switch (POSE) {
                     case 1:
-                        if (k == 0 && l == 2 && (u8)func_088D2830((UnkObj_A *)arg0) == 0) {
+                        if (k == 0 && l == 2 && (u8)func_088D2830(this) == 0) {
                             m->unk0[3] = 0;
                         }
                         break;
                     case 5:
-                        if (k == 0 && l == 2 && (u8)func_088D27F4((UnkObj_A *)arg0) == 0) {
+                        if (k == 0 && l == 2 && (u8)func_088D27F4(this) == 0) {
                             m->unk0[3] = 0;
                         }
                         break;
@@ -513,22 +508,22 @@ void func_09AB5790_lobby_task(char *arg0) {
                     }
                     break;
                 }
-                func_088D08D4((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), k, 0x20);
+                func_088D08D4(this, this->unk612, k, 0x20);
                 break;
             }
-            if (l == 1 && MODE < 5 && *(u8 *)(arg0 + 0x10FC) == 1) {
-                *(s32 *)&m->unk0[0] = *(s32 *)(arg0 + 0x10F8);
-                *(s32 *)&m->unk0[4] = *(s32 *)(arg0 + 0x10F8);
+            if (l == 1 && MODE < 5 && this->unk10FC == 1) {
+                *(s32 *)&m->unk0[0] = this->unk10F8;
+                *(s32 *)&m->unk0[4] = this->unk10F8;
             }
         }
-        if (MODE == 5 && POSE == 7 && k > 0 && (*(Hdr **)(arg0 + 0x7F4))->unk5 == 1) {
+        if (MODE == 5 && POSE == 7 && k > 0 && ((Hdr *)this->unk7F4)->unk5 == 1) {
             break;
         }
-        func_0886477C((UnkObj_A_50 *)part, (UnkObj_A_80 *)mdl, (UnkObj_A_70 *)((MODE < 5) ? arg0 + 0x70 : arg0 + 0x10C0), k);
+        func_0886477C((UnkObj_A_50 *)part, mdl, (MODE < 5) ? &this->unk70 : &this->unk10C0, k);
         ge_put(0x4A000000);
         ge_put(0x4B000000);
         ge_put(0xE0FFFFFF);
-        if (*(u8 *)(arg0 + 0x230) == 0xFF) {
+        if (this->unk230 == 0xFF) {
             ge_put(0x21000000);
             ge_put(0xDBFFC007);
         }
@@ -538,11 +533,11 @@ void func_09AB5790_lobby_task(char *arg0) {
         b = (char *)&D_09D19760->unk19460[0];
         mtx_copy(MTX, &world);
         vec_set(&ofs, 0.0f, D_09B08620_lobby_task, D_09B08628_lobby_task, 0.0f);
-        vec_rot_y(&ofs, 6.2831855f * (360.0f * (float)*(s32 *)(arg0 + 0x1F4) / 65536.0f / 360.0f) +
+        vec_rot_y(&ofs, 6.2831855f * (360.0f * (float)this->unk1F4 / 65536.0f / 360.0f) +
                             D_09B07CE4_lobby_task[KIND][0]);
         vec_add((Vec *)&world.m[12], *(Vec *)&world.m[12], ofs);
         func_08862354(&world, a + 0x10);
-        func_0886171C((UnkObj_A_50 *)a, 0, (UnkObj_A_70 *)b, (u8)(*(u8 *)(arg0 + 0x4E0) + 0x11));
+        func_0886171C((UnkObj_A_50 *)a, 0, (UnkObj_A_70 *)b, (u8)(this->unk4E0 + 0x11));
     }
     bone2 = mdl->unk110[0];
     if (MODE == 5 && POSE == 7) {
@@ -557,11 +552,11 @@ void func_09AB5790_lobby_task(char *arg0) {
             }
         }
         mtx_identity(MTX);
-        vec_scale(&scl, *(Vec *)(arg0 + 0x220), D_09B07D00_lobby_task[KIND][0]);
+        vec_scale(&scl, *(Vec *)&this->unk220, D_09B07D00_lobby_task[KIND][0]);
         mtx_scale(MTX, scl.x, scl.y, scl.z);
-        rot.x = ANG16(*(u16 *)(arg0 + 0x1F0));
-        rot.y = ANG16(*(u16 *)(arg0 + 0x1F4));
-        rot.z = ANG16(*(u16 *)(arg0 + 0x1F8));
+        rot.x = ANG16(*(u16 *)((char *)this + 0x1F0));
+        rot.y = ANG16(*(u16 *)((char *)this + 0x1F4));
+        rot.z = ANG16(*(u16 *)((char *)this + 0x1F8));
         rot.w = 0.0f;
         switch (MOTION) {
         case 0xE0:
@@ -591,7 +586,7 @@ void func_09AB5790_lobby_task(char *arg0) {
         case 0xE0:
             vec_set(&pos, -50.0f, -50.0f, 0.0f, 0.0f);
             vec_scale(&pos, pos, scale);
-            vec_add(&pos, pos, *(Vec *)(arg0 + 0x1100));
+            vec_add(&pos, pos, *(Vec *)this->unk1100);
             vec_add(&pos, pos, D_09B07CD0_lobby_task[KIND].ofs);
             break;
         case 0x161:
@@ -599,45 +594,45 @@ void func_09AB5790_lobby_task(char *arg0) {
         case 0x203:
             vec_set(&pos, -84.0f, -60.0f, 2.0f, 0.0f);
             vec_scale(&pos, pos, scale);
-            vec_add(&pos, pos, *(Vec *)(arg0 + 0x1100));
+            vec_add(&pos, pos, *(Vec *)this->unk1100);
             vec_add(&pos, pos, D_09B07CD0_lobby_task[KIND].ofs);
             break;
         case 0x17A:
             vec_set(&pos, -75.0f, -55.0f, 10.0f, 0.0f);
             vec_scale(&pos, pos, scale);
-            vec_add(&pos, pos, *(Vec *)(arg0 + 0x1100));
+            vec_add(&pos, pos, *(Vec *)this->unk1100);
             vec_add(&pos, pos, D_09B07CD0_lobby_task[KIND].ofs);
             break;
         case 0x17B:
             vec_set(&pos, -80.0f, -70.0f, 10.0f, 0.0f);
             vec_scale(&pos, pos, scale);
-            vec_add(&pos, pos, *(Vec *)(arg0 + 0x1100));
+            vec_add(&pos, pos, *(Vec *)this->unk1100);
             vec_add(&pos, pos, D_09B07CD0_lobby_task[KIND].ofs);
             break;
         default:
             vec_scale(&pos, D_09B082B0_lobby_task[POSE][1], scale);
-            vec_add(&pos, pos, *(Vec *)(arg0 + 0x1100));
+            vec_add(&pos, pos, *(Vec *)this->unk1100);
             vec_add(&pos, pos, D_09B07CD0_lobby_task[KIND].ofs);
             break;
         }
         vec_scale(&pos, pos, D_09B07D00_lobby_task[KIND][0]);
-        vec_add(&pos, pos, *(Vec *)(arg0 + 0x200));
-        vec3_set((float *)(arg0 + 0x40), pos.x, pos.y, pos.z);
+        vec_add(&pos, pos, *(Vec *)&this->unk200);
+        vec3_set(&this->unk10[12], pos.x, pos.y, pos.z);
         mtx_mul3(MTX, MTX, (Mtx *)D_089CBBE4->unkC80);
         func_0884CDE4(D_089CBFFC, &ident);
         mtx_copy(MTX, (Mtx *)bone2->unk150[0].unk0);
-        func_088CF2C8((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), 0x20);
-        func_088640F8((UnkObj_A_80 *)mdl, 0, 1.0f, 1.0f, 1.0f);
-        func_088641C0((UnkObj_A_80 *)mdl);
+        func_088CF2C8(this, this->unk612, 0x20);
+        func_088640F8(mdl, 0, 1.0f, 1.0f, 1.0f);
+        func_088641C0(mdl);
         for (k = 0; k < *(u16 *)(part->unk0 + 0x1C); k++) {
-            if (k > 0 && (*(Hdr **)(arg0 + 0x7F4))->unk5 != 1) {
+            if (k > 0 && ((Hdr *)this->unk7F4)->unk5 != 1) {
                 break;
             }
-            func_088D08D4((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), k, 0x20);
-            func_0886477C((UnkObj_A_50 *)part, (UnkObj_A_80 *)mdl, (UnkObj_A_70 *)((MODE < 5) ? arg0 + 0x70 : arg0 + 0x10C0), k);
+            func_088D08D4(this, this->unk612, k, 0x20);
+            func_0886477C((UnkObj_A_50 *)part, mdl, (MODE < 5) ? &this->unk70 : &this->unk10C0, k);
             ge_put(0x4A000000);
             ge_put(0x4B000000);
-            if (*(u8 *)(arg0 + 0x230) == 0xFF) {
+            if (this->unk230 == 0xFF) {
                 ge_put(0x21000000);
                 ge_put(0xDBFFC007);
             }

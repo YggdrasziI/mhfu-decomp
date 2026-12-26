@@ -11,15 +11,10 @@
  */
 
 extern "C" {
-typedef int s32;
-}
-struct C { void m(); };
-typedef void (C::*PMF)();
-extern "C" {
 
 void func_08865D84(UnkObj_A *arg0) {
     arg0->unk4 &= ~1;
-    *(PMF *)((char *)arg0 + 0x3FC) = 0;
+    arg0->unk3FC = 0;
 }
 
 }

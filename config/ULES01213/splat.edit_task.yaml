@@ -112,7 +112,7 @@ segments:
       - [0x7168, c, overlays/edit_task/unit_09A66368]
       - [0x7198, cpp, overlays/edit_task/unit_09A66398]
       - [0x7290, cpp, overlays/edit_task/unit_09A66490]
-      - [0x72D0, c, overlays/edit_task/unit_09A664D0]
+      - [0x72D0, cpp, overlays/edit_task/unit_09A664D0]
       - [0x7688, cpp, overlays/edit_task/unit_09A66888]
       - [0x7850, cpp, overlays/edit_task/unit_09A66A50]
       - [0x7908, c, overlays/edit_task/unit_09A66B08]

@@ -1,6 +1,8 @@
 /* unit_09AB70C8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB70C8_lobby_task.
  */
+#include "unk_classes.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -27,13 +29,17 @@ static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     }
 }
 
-extern void func_09AB7200_lobby_task(char *);
+extern "C" {
 
-void func_09AB70C8_lobby_task(char *o) {
-    func_09AB7200_lobby_task(o);
-    if (*(u8 *)(o + 0x10FD) == 1) {
-        vec_set((Vec *)(o + 0x220), 2.0f, 2.0f, 2.0f, 0.0f);
+extern void func_09AB7200_lobby_task(UnkObj_A *);
+
+void Unk089BAFB8::func_09AB70C8_lobby_task() {
+    func_09AB7200_lobby_task(this);
+    if (this->unk10FD == 1) {
+        vec_set((Vec *)&this->unk220, 2.0f, 2.0f, 2.0f, 0.0f);
     } else {
-        vec_set((Vec *)(o + 0x220), 1.0f, 1.0f, 1.0f, 0.0f);
+        vec_set((Vec *)&this->unk220, 1.0f, 1.0f, 1.0f, 0.0f);
     }
+}
+
 }

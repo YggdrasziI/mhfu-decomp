@@ -8,6 +8,7 @@
  *
  * C++: virtual calls and bool conversion.
  */
+#include "unk_classes.h"
 #include "unk_pad.h"
 
 typedef int s32;
@@ -19,14 +20,14 @@ extern "C" {
 extern s32 *D_089CC000;
 extern Unk08A62C58 *D_08A62C58;
 
-extern void func_08860B24(Unk08A62C58 *, char *);
+extern void func_08860B24(Unk08A62C58 *, Unk089BAE28 *);
 extern void func_08860C54(Unk08A62C58 *);
-extern void func_08860EC0(Unk08A62C58 *, char *);
+extern void func_08860EC0(Unk08A62C58 *, Unk089BAE28 *);
 extern void func_08861184(Unk08A62C58 *, signed char);
 
-void func_088DD26C(char *arg0) {
-    func_08860B24(D_08A62C58, arg0);
-    func_08860EC0(D_08A62C58, arg0);
+void Unk089BAE28::func_088DD26C() {
+    func_08860B24(D_08A62C58, this);
+    func_08860EC0(D_08A62C58, this);
     *D_089CC000 = 0x23000001;
     D_089CC000++;
     *D_089CC000 = 0xDE000005;
@@ -37,9 +38,9 @@ void func_088DD26C(char *arg0) {
     D_089CC000++;
     *D_089CC000 = 0xDBFFC007;
     D_089CC000++;
-    ((VObj *) arg0)->vfunc_4C();
-    if ((bool) (*(s32 *)(arg0 + 0x614) & 0x400) == 1) {
-        ((VObj *) arg0)->vfunc_78();
+    this->vfunc_4C();
+    if ((bool) (this->unk614 & 0x400) == 1) {
+        this->vfunc_78();
     }
     func_08860C54(D_08A62C58);
     func_08861184(D_08A62C58, 1);

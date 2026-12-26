@@ -4,7 +4,6 @@
  */
 #include "unk_objects.h"
 
-typedef void (UnkObj_A::*Unk3FC)();
 typedef int s32;
 
 extern "C" {
@@ -13,7 +12,7 @@ extern void func_088626E4(void *);
 }
 
 extern "C" void func_08864554(UnkObj_A *arg0) {
-    Unk3FC f;
+    void (UnkObj_A::*f)();
 
     func_088626E4(arg0);
     memset((void *) ((s32)arg0 + 0x1F0), 0, 0x10);
@@ -32,8 +31,8 @@ extern "C" void func_08864554(UnkObj_A *arg0) {
     arg0->unk2BA = 0;
     arg0->unk2BC = 0;
     arg0->unk230 = 0xFF;
-    f = (Unk3FC)&UnkObj_A::vfunc_38;
+    f = &UnkObj_A::vfunc_38;
     if (f != 0) {
-        *(Unk3FC *)((char *)arg0 + 0x3FC) = f;
+        arg0->unk3FC = f;
     }
 }

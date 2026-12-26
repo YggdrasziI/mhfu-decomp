@@ -6,10 +6,8 @@
 
 #pragma exceptions off
 
-typedef void (UnkObj_A::*Unk3FC)();
-
 UnkObj_A::UnkObj_A() {
-    Unk3FC f;
+    void (UnkObj_A::*f)();
 
     this->unk1C4 = 0;
     this->unk1C8 = 0;
@@ -20,8 +18,8 @@ UnkObj_A::UnkObj_A() {
     this->unk414 = 0;
     this->unk1E9 = 3;
     this->unk410 = 0;
-    f = (Unk3FC)&UnkObj_A::vfunc_10;
+    f = &UnkObj_A::vfunc_10;
     if (f != 0) {
-        *(Unk3FC *)((char *)this + 0x3FC) = f;
+        this->unk3FC = f;
     }
 }

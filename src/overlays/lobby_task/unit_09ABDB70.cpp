@@ -1,7 +1,7 @@
 /* unit_09ABDB70: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABDB70_lobby_task.
  */
-#include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -15,14 +15,18 @@ typedef struct Pair {
     f32 a, b;
 } Pair;
 
+extern "C" {
+
 extern Pair D_09B08A80_lobby_task[];
 extern Pair D_09B08A84_lobby_task[];
 
-void func_09ABDB70_lobby_task(UnkObj_A *self, f32 *a, f32 *b) {
-    s32 i = self->unk1E8;
+void Unk089BB034::func_09ABDB70_lobby_task(f32 *a, f32 *b) {
+    s32 i = this->unk1E8;
 
     *a = D_09B08A80_lobby_task[i].a;
     *b = D_09B08A84_lobby_task[i].a;
-    *a *= self->unk220;
-    *b *= self->unk228;
+    *a *= this->unk220;
+    *b *= this->unk228;
+}
+
 }

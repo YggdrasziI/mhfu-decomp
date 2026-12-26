@@ -35,6 +35,7 @@ struct UnkObj_A : public Unk089BAB18 {
 #include "unk_obj_base.inc"
     static void *operator new(unsigned int, void *); /* func_08864544 */
     static void operator delete(void *); /* func_0886454C */
+    /* table +0x14 */ void func_08864634();
     /* table +0x18 */ void func_088646A4();
     /* table +0x1C */ void func_088646AC();
     /* table +0x2C */ void func_08865EC0();
@@ -68,6 +69,7 @@ struct Unk09AC46B0 : public UnkObj_A {
 #include "unk_obj_v_c.inc"
 #include "unk_obj_c.inc"
     /* table +0x10 */ void func_09AC47C0_game_task();
+    /* set at 0x3FC by func_09AC4C30_game_task */ void func_09AC49D8_game_task();
     /* table +0x2C */ void func_09ADA4B0_game_task();
     /* table +0x34 */ void func_09AC5130_game_task(float *a1, float *a2);
     /* table +0x38 */ void func_09AC4850_game_task();

@@ -3,7 +3,7 @@
  * VFPU helpers as in src/overlays/game_sub/unit_09C572D0.c.
  */
 
-#include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -11,11 +11,10 @@ typedef int s32;
 typedef float f32;
 
 extern "C" {
-extern void func_08865648(UnkObj_A *);
+extern void func_08865648(Unk089BAEFC *);
 extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);
 extern void func_088641C0(UnkObj_A_80 *);
-extern void func_09A66B20_edit_task(UnkObj_A *);
-void func_09A66888_edit_task(UnkObj_A *arg0);
+extern void func_09A66B20_edit_task(Unk089BAEFC *);
 }
 
 static inline void mtx_identity(float *dst) {
@@ -109,29 +108,29 @@ static inline void angle_vec(f32 *dst, u16 *src) {
     ((s32 *)dst)[3] = 0;
 }
 
-void func_09A66888_edit_task(UnkObj_A *arg0) {
+void Unk089BAEFC::func_09A66888_edit_task() {
     f32 rot[4] __attribute__((aligned(16)));
     f32 x, y, z;
 
-    func_08865648(arg0);
-    func_09A66B20_edit_task(arg0);
-    z = arg0->unk228;
-    y = arg0->unk224;
-    x = arg0->unk220;
-    mtx_identity((f32 *)arg0->unk10);
-    arg0->unk10[0] = x;
-    arg0->unk10[5] = y;
-    arg0->unk10[10] = z;
-    angle_vec(rot, (u16 *)&arg0->unk1F0);
-    rot_x((f32 *)arg0->unk10, rot[0]);
-    rot_y((f32 *)arg0->unk10, rot[1]);
-    rot_z((f32 *)arg0->unk10, rot[2]);
-    z = arg0->unk208;
-    y = arg0->unk204;
-    x = arg0->unk200;
-    arg0->unk10[12] = x;
-    arg0->unk10[13] = y;
-    arg0->unk10[14] = z;
-    func_088640F8((UnkObj_A_80 *)(char *)&arg0->unk80, 0, 1.0f, 1.0f, 1.0f);
-    func_088641C0((UnkObj_A_80 *)(char *)&arg0->unk80);
+    func_08865648(this);
+    func_09A66B20_edit_task(this);
+    z = this->unk228;
+    y = this->unk224;
+    x = this->unk220;
+    mtx_identity((f32 *)this->unk10);
+    this->unk10[0] = x;
+    this->unk10[5] = y;
+    this->unk10[10] = z;
+    angle_vec(rot, (u16 *)&this->unk1F0);
+    rot_x((f32 *)this->unk10, rot[0]);
+    rot_y((f32 *)this->unk10, rot[1]);
+    rot_z((f32 *)this->unk10, rot[2]);
+    z = this->unk208;
+    y = this->unk204;
+    x = this->unk200;
+    this->unk10[12] = x;
+    this->unk10[13] = y;
+    this->unk10[14] = z;
+    func_088640F8((UnkObj_A_80 *)(char *)&this->unk80, 0, 1.0f, 1.0f, 1.0f);
+    func_088641C0((UnkObj_A_80 *)(char *)&this->unk80);
 }

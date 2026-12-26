@@ -7397,7 +7397,7 @@ group of `member_names` gives it that name.
   functions whose first parameter is still a `char *`.
 
 The characters too (2026-12-26): `Unk088CE05C` (table D_089BADAC, 24 functions), `Unk09A652A0` (D_089BB2AC, 13), `Unk089BB330` (D_089BB330, 13)
-and `Unk089BAF3C` of the lobby (7). The tables show the inheritance: `Unk089BB330` keeps seven functions of `Unk09A652A0`, and a function that
+`Unk089BAF3C` of the lobby (7), `Unk089BAFB8` (4), `Unk089BAE28` (5); also `Unk089BB034` (9) and `Unk089BAEFC` (5), made from `UnkObj_A`. The tables show the inheritance: `Unk089BB330` keeps seven functions of `Unk09A652A0`, and a function that
 replaces another one often starts by calling it (`this->func_088CE298();` in func_09A65398_game_task and func_09AA9310_lobby_task).
 - **An object typed at last, but other code: write the plain form.** Copies in `temp` variables, made for a `char *`, give other registers
   once the fields have a type. `if (this->unk62C != 0) { this->unk62C--; }` is the original code of func_088D6488. func_088D3F68 (1787
@@ -7405,6 +7405,8 @@ replaces another one often starts by calling it (`this->func_088CE298();` in fun
   `UnkObj_A_80 *`, not in a structure of the unit.
 - One address used twice, written the same way both times, is kept in a saved register. Two spellings of it (a member, a cast) are computed
   twice, as in func_088CE298 (0x4E8).
+- 0x3FC of `UnkObj_A` is a pointer to a member function, `void (UnkObj_A::*unk3FC)()`: func_08864634 calls it when it is set, the set-up
+  functions store `&UnkObj_A::vfunc_10` or `vfunc_38` there, and func_09AC4C30_game_task `&Unk09AC46B0::func_09AC49D8_game_task`.
 - The argument types of a virtual function come from its definitions, not from the calls that load a `u16` field: vfunc_20 takes an `int`
   (func_088D5F30 computes it: `unsigned short` adds an `andi`), vfunc_6C takes `(unsigned short, unsigned char, int)`.
 

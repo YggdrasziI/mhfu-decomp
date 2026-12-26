@@ -1,64 +1,47 @@
 /* unit_09A66398: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66398_edit_task.
  */
-#include "unk_objects.h"
+#include "unk_classes.h"
 
 /* Same shape as func_08864554 (src/unit_08864554.c), with a pointer to a
- * virtual member {0, 0x38, 0} (vtable slot 0x38). C and v08..v38 are
- * placeholders. */
+ * virtual member {0, 0x38, 0} (vtable slot 0x38). */
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct C {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-};
-typedef void (C::*PMF)();
 
 extern "C" {
 extern void *memset(void *, s32, u32);
 extern void func_088626E4(char *);
 
-void func_09A66398_edit_task(Unk088CE05C *arg0) {
-    PMF pm;
+void Unk089BAEFC::func_09A66398_edit_task() {
+    void (UnkObj_A::*pm)();
 
-    func_088626E4((char *)arg0);
-    memset((char *)arg0 + 0x1F0, 0, 0x10);
-    *(u16 *)((char *)arg0 + 0x320) = 0;
-    memset((char *)arg0 + 0x200, 0, 0x10);
-    memset((char *)arg0 + 0x210, 0, 0x10);
-    *(s32 *)&arg0->unk228 = 0x3F800000;
-    *(s32 *)&arg0->unk224 = 0x3F800000;
-    *(s32 *)&arg0->unk220 = 0x3F800000;
-    arg0->unk32A = 0;
-    arg0->unk328 = 0;
-    arg0->unk326 = 0;
-    arg0->unk324 = 0;
-    arg0->unk2AC = -1;
-    arg0->unk2B0 = -1;
-    arg0->unk2B4 = -1;
-    arg0->unk230 = 0xFF;
-    arg0->unk482 = 0;
-    *(u8 *)((char *)arg0 + 0x483) = 0;
-    *(u8 *)&arg0->unk484 = 0;
-    *(s32 *)&arg0->unk488 = 0xFFFFFF;
-    pm = &C::v38;
+    func_088626E4((char *)this);
+    memset((char *)this + 0x1F0, 0, 0x10);
+    *(u16 *)((char *)this + 0x320) = 0;
+    memset((char *)this + 0x200, 0, 0x10);
+    memset((char *)this + 0x210, 0, 0x10);
+    *(s32 *)&this->unk228 = 0x3F800000;
+    *(s32 *)&this->unk224 = 0x3F800000;
+    *(s32 *)&this->unk220 = 0x3F800000;
+    this->unk32A = 0;
+    this->unk328 = 0;
+    this->unk326 = 0;
+    this->unk324 = 0;
+    this->unk2AC = -1;
+    this->unk2B0 = -1;
+    this->unk2B4 = -1;
+    this->unk230 = 0xFF;
+    this->unk482 = 0;
+    this->unk483 = 0;
+    this->unk484 = 0;
+    *(s32 *)this->unk488 = 0xFFFFFF;
+    pm = &UnkObj_A::vfunc_38;
     if (pm) {
-        *(PMF *)((char *)arg0 + 0x3FC) = pm;
+        this->unk3FC = pm;
     }
 }
 }

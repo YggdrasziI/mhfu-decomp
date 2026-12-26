@@ -186,7 +186,12 @@
     char pad3F2[0x2];
     /* 0x3F4 */ int unk3F4;
     /* 0x3F8 */ unsigned char unk3F8;
-    char pad3F9[0xF];
+    char pad3F9[0x3];
+#ifdef __cplusplus
+    /* 0x3FC */ void (UnkObj_A::*unk3FC)(); /* called by func_08864634, when it is set */
+#else
+    /* 0x3FC */ char unk3FC[0xC]; /* pointer to a member function */
+#endif
     /* 0x408 */ int unk408;
     /* 0x40C */ int unk40C;
     /* 0x410 */ int unk410;
