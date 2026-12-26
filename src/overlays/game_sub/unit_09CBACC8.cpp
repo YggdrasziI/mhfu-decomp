@@ -1,4 +1,4 @@
-/* unit_09CBACC8: 0x09CBACC8-0x09CBB388, module game_sub (ULES01213)
+/* unit_09CBACC8: 0x09CBACC8-0x09CBB470, module game_sub (ULES01213)
  *
  * The class Unk089BE1F0, but for its initialisation and its destructor, which are just
  * before.
@@ -6,6 +6,7 @@
 #pragma exceptions off
 #pragma optimize_for_size off
 
+#include "unk_nodes.h"
 #include "unk_draw.h"
 #include "unk_camera.h"
 #include "unk_mtx.h"
@@ -24,6 +25,23 @@ typedef unsigned int u32;
 typedef float f32;
 typedef void (Unk089BACBC::*PMF)();
 
+typedef struct Src {
+    Vec a;      /* 0x00 */
+    Vec b;      /* 0x10 */
+    f32 r;      /* 0x20 */
+} Src;
+
+typedef struct Dst {
+    Vec a;      /* 0x00 */
+    Vec b;      /* 0x10 */
+    f32 r;      /* 0x20 */
+    f32 pad[3];
+    Vec d;      /* 0x30 */
+    Vec c;      /* 0x40 */
+    f32 len;    /* 0x50 */
+    f32 pad54[3];
+} Dst;
+
 extern "C" {
 
 extern s32 *D_089CC000;
@@ -40,7 +58,8 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 func_09CBB388_game_sub(Unk089BACBC *, Vec *);
+extern void func_09C344D8_game_sub(Src *src, Dst *dst);
+extern u8 func_09C35D88_game_sub(Dst *seg, Unk089BE1F0_1C *b, Vec *out, f32 *outd, f32 r);
 
 }
 
@@ -269,7 +288,7 @@ void Unk089BE1F0::vfunc_18() {
 
     p = (char *)D_09A4F060->unk0;
     vec_set(&v, *(f32 *)(p + 0x3A4), *(f32 *)(p + 0x3A8), *(f32 *)(p + 0x3AC), 0.0f);
-    flag = func_09CBB388_game_sub(this, &v);
+    flag = this->func_09CBB388_game_sub(&v);
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     a = this->unk34;
     if (pl->unk200.x < a->unk0 || pl->unk200.x > a->unk8
@@ -295,4 +314,40 @@ void Unk089BE1F0::vfunc_18() {
     if (this->unk34->unk16 != 0) {
         this->unk38 = (this->unk38 + 1) % this->unk34->unk16;
     }
+}
+
+/* func_09CBB388_game_sub (game_sub.ovl, ULES01213)
+ *
+ * Builds a capsule from the camera point (D_089CBBE4 + 0xCB0) to the given
+ * point with radius 5, then tests it against each capsule of the object's
+ * area list; returns 1 on the first hit, else 0. Names are hypotheses read
+ * from the code. Optimized for speed.
+ */
+u8 Unk089BE1F0::func_09CBB388_game_sub(Vec *v) {
+    f32 outd;
+    Src src;
+    Dst seg;
+    Vec out;
+    Unk089BE1F0_1C *c;
+    Vec *cam;
+    s32 i;
+
+    cam = (Vec *)&D_089CBBE4->unkC80[12];
+    src.a.x = cam->x;
+    src.a.y = cam->y;
+    src.a.z = cam->z;
+    src.a.w = cam->w;
+    src.b.x = v->x;
+    src.b.y = v->y;
+    src.b.z = v->z;
+    src.b.w = v->w;
+    src.r = 5.0f;
+    func_09C344D8_game_sub(&src, &seg);
+    c = this->unk34->unk1C;
+    for (i = 0; i < this->unk34->unk18; i++, c++) {
+        if (func_09C35D88_game_sub(&seg, c, &out, &outd, c->unk10) == 1) {
+            return 1;
+        }
+    }
+    return 0;
 }

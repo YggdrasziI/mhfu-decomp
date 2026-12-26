@@ -1,15 +1,20 @@
-/* unit_09AF91C0: module lobby_task (ULES01213)
- * Bounds (hypothesis): one function, func_09AF91C0_lobby_task.
- * Draws the effect: projection set by GE words, frame, letters, pieces.
+/* unit_09AF91C0: 0x09AF91C0-0x09AFA768, module lobby_task (ULES01213)
+ *
+ * The class Unk089BB1AC, but for its initialisation, which is just before. The
+ * compiler writes its implicit destructor (func_09AFA728_lobby_task) after its
+ * functions.
  */
+#pragma exceptions off
+#pragma optimize_for_size off
+
 #include "unk_model.h"
 #include "unk_camera.h"
 #include "unk_mtx.h"
 #include "unk_effects.h"
-
-#pragma exceptions off
-
-#pragma optimize_for_size off
+#include "unk_objects.h"
+#include "unk_draw.h"
+#include "unk_main.h"
+#include "unk_vec.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -17,6 +22,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
+typedef void (Unk089BACBC::*PMF)();
 
 typedef struct Row {
     u16 anim;
@@ -31,6 +37,26 @@ typedef struct Frame {
     s16 x, y, rx, ry;
 } Frame;
 
+typedef struct Ent2 {
+    u8 state;
+    u16 time;
+    f32 ang;
+    f32 step;
+    f32 x;
+    f32 y;
+    char pad14[0xC];
+    Vec pos;
+} Ent2;
+
+typedef struct Ent {
+    u8 state;
+    u16 start;
+    f32 scale;
+    f32 ang;
+    f32 step;
+    Vec pos;
+} Ent;
+
 extern "C" {
 
 extern u32 *D_089CC000;
@@ -44,6 +70,16 @@ extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
 extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s16 D_09B0DC88_lobby_task[20][2];
+extern s16 D_09B0DC8A_lobby_task[20][2];
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
+
+}
+
+#define DEG(x) (6.2831855f * ((f32)(x) / 360.0f))
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -193,8 +229,61 @@ static inline void mtx_trans(Mtx *d, f32 x, f32 y, f32 z) {
     d->m[14] = z;
 }
 
-#define DEG(x) (6.2831855f * ((f32)(x) / 360.0f))
+static inline void vec_scale(Vec *dst, Vec *src, f32 s) {
+    f32 *ps = &s;
+    asm {
+        lv.q C000, 0(src)
+        lv.s S010, 0(ps)
+        vscl.t C000, C000, S010
+        sv.q C000, 0(dst)
+    }
+}
 
+static inline void vec_add(Vec *a, Vec *b, Vec *dst) {
+    asm {
+        lv.q C000, 0(a)
+        lv.q C010, 0(b)
+        vadd.t C000, C000, C010
+        sv.q C000, 0(dst)
+    }
+}
+
+static inline Vec *mtx_z(Mtx *m) {
+    return (Vec *)&m->m[8];
+}
+
+static inline Vec *mtx_t(Mtx *m) {
+    return (Vec *)&m->m[12];
+}
+
+static inline void set_handler(Unk089BB1AC *o, PMF pm) {
+    if (pm) {
+        o->unk1C = pm;
+    }
+}
+
+static inline void vec_mul(Vec *src, Vec *dst, f32 s) {
+    f32 *ps = &s;
+    asm {
+        lv.q C000, 0(src)
+        lv.s S010, 0(ps)
+        vscl.t C000, C000, S010
+        sv.q C000, 0(dst)
+    }
+}
+
+static inline f32 sin_vfpu(f32 a) {
+    f32 r;
+    f32 *pr = &r;
+    f32 *pa = &a;
+    asm {
+        lv.s S000, 0(pa)
+        vcst.s S001, VFPU_2_PI
+        vmul.s S000, S000, S001
+        vsin.s S010, S000
+        sv.s S010, 0(pr)
+    }
+    return r;
 }
 
 /* func_09AF91C0_lobby_task */
@@ -357,4 +446,155 @@ void Unk089BB1AC::vfunc_0C() {
     D_089CC000++;
     *D_089CC000 = (*(u32 *)&cam->unkC00[15] >> 8) | 0x3F000000;
     D_089CC000++;
+}
+
+/* func_09AF9EA0_lobby_task */
+void Unk089BB1AC::vfunc_10() {
+    PMF pm = &Unk089BACBC::vfunc_18;
+    bool eq = (*(PMF *)((char *)(this) + 0x1C)) == pm;
+
+    if (eq == true) {
+        func_0884CBD8(D_089CBFFC, 8, (UnkObj_A *)this, (char *)this + 0x590, 1);
+    }
+}
+
+/* func_09AF9F20_lobby_task */
+void Unk089BB1AC::vfunc_14() {
+    s32 i;
+
+    this->unk580 = 0;
+    this->unk34 = 0;
+    for (i = 0; i < 12; i++) {
+        this->unk40[i].unk0 = 0;
+        this->unk40[i].unk2 = D_09B0DC10_lobby_task[i].start;
+        this->unk40[i].unk4 = 0.0f;
+        this->unk40[i].unk8 = 0.0f;
+        switch (D_09B0DC10_lobby_task[i].kind & 0xF) {
+        case 0:
+            this->unk40[i].unkC = 0.03897902f;
+            break;
+        case 1:
+            this->unk40[i].unkC = 0.0209439527f;
+            break;
+        case 2:
+            this->unk40[i].unkC = 0.0104719764f;
+            break;
+        }
+        if (D_09B0DC10_lobby_task[i].kind & 0x10) {
+            this->unk40[i].unkC *= -1.0f;
+        }
+    }
+    for (i = 0; i < 20; i++) {
+        this->func_09AFA0B8_lobby_task(i);
+    }
+    vec_scale(&this->unk590, mtx_z((Mtx *)D_089CBBE4->unkC80), -40.0f);
+    vec_add(&this->unk590, mtx_t((Mtx *)D_089CBBE4->unkC80), &this->unk590);
+    this->vfunc_18();
+    set_handler(this, &Unk089BACBC::vfunc_18);
+}
+
+/* One table of 20 pairs (x, delay), named at its first two halfwords. */
+/* func_09AFA0B8_lobby_task */
+void Unk089BB1AC::func_09AFA0B8_lobby_task(s32 i) {
+    this->unk1C0[i].unk0 = 0;
+    this->unk1C0[i].unk4 = 6.2831855f * ((f32)(func_088900C4(D_08A631A0, 1) % 360) / 360.0f);
+    this->unk1C0[i].unk8 = 0.0523598827f;
+    this->unk1C0[i].unkC = (f32)D_09B0DC88_lobby_task[i][0] + ((f32)(func_088900C4(D_08A631A0, 1) % 20) - 10.0f);
+    this->unk1C0[i].unk10 = 100.0f + (f32)(func_088900C4(D_08A631A0, 1) % 10);
+    this->unk1C0[i].unk2 = D_09B0DC8A_lobby_task[i][0] * 3 + func_088900C4(D_08A631A0, 1) % 20;
+}
+
+/* func_09AFA238_lobby_task */
+void Unk089BB1AC::vfunc_18() {
+    this->unk580++;
+    if (this->unk580 > 0x92) {
+        this->unk4 &= ~1;
+    } else {
+        this->func_09AFA2F0_lobby_task();
+        this->func_09AFA368_lobby_task();
+        this->func_09AFA4E8_lobby_task();
+        vec_scale(&this->unk590, mtx_z((Mtx *)D_089CBBE4->unkC80), -40.0f);
+        vec_add(&this->unk590, mtx_t((Mtx *)D_089CBBE4->unkC80), &this->unk590);
+    }
+}
+
+void Unk089BB1AC::func_09AFA2F0_lobby_task() {
+    switch (this->unk34) {
+    case 0:
+        if (this->unk580 < 0x14) {
+            break;
+        }
+        this->unk34++;
+    case 1:
+        if (this->unk580 < 0x1E) {
+            this->unk38 = 0.1f * (f32)(this->unk580 - 0x14);
+        } else {
+            this->unk38 = 1.0f;
+        }
+        break;
+    }
+}
+
+/* func_09AFA368_lobby_task */
+void Unk089BB1AC::func_09AFA368_lobby_task() {
+    s32 i;
+
+    for (i = 0; i < 12; i++) {
+        switch (this->unk40[i].unk0) {
+        case 0:
+            if (this->unk580 < this->unk40[i].unk2) {
+                break;
+            }
+            this->unk40[i].unk0++;
+        case 1:
+            if (this->unk580 <= this->unk40[i].unk2 + 5) {
+                this->unk40[i].unk4 += 0.3f;
+            } else if (this->unk580 <= this->unk40[i].unk2 + 7) {
+                this->unk40[i].unk4 -= 0.25f;
+            } else {
+                this->unk40[i].unk4 = 1.0f;
+            }
+            vec_mul((Vec *)&D_089CBBE4->unkC80[8], &this->unk40[i].unk10, D_09B0DC10_lobby_task[i].dist);
+            vec_add(&this->unk40[i].unk10, (Vec *)&D_089CBBE4->unkC80[12], &this->unk40[i].unk10);
+            this->unk40[i].unk10.x += D_09B0DC10_lobby_task[i].x;
+            this->unk40[i].unk10.y += D_09B0DC10_lobby_task[i].y;
+            if (this->unk580 >= 0x28) {
+                this->unk40[i].unk8 += this->unk40[i].unkC;
+            }
+            break;
+        }
+    }
+}
+
+/* func_09AFA4E8_lobby_task */
+void Unk089BB1AC::func_09AFA4E8_lobby_task() {
+    s32 i;
+    f32 s;
+
+    for (i = 0; i < 20; i++) {
+        switch (this->unk1C0[i].unk0) {
+        case 0:
+            if (this->unk580 < 0x3C) {
+                break;
+            }
+            if (--this->unk1C0[i].unk2 > 0) {
+                break;
+            }
+            this->unk1C0[i].unk0++;
+            this->unk1C0[i].unk2 = func_088900C4(D_08A631A0, 1) % 10;
+        case 1:
+            this->unk1C0[i].unk10 -= 6.0f;
+            s = 30.0f * sin_vfpu(6.2831855f * (6.0f * (f32)(this->unk1C0[i].unk2 % 60) / 360.0f));
+            this->unk1C0[i].unk4 += this->unk1C0[i].unk8;
+            vec_mul((Vec *)&D_089CBBE4->unkC80[8], &this->unk1C0[i].unk20, -230.0f);
+            vec_add(&this->unk1C0[i].unk20, (Vec *)&D_089CBBE4->unkC80[12], &this->unk1C0[i].unk20);
+            this->unk1C0[i].unk20.x += this->unk1C0[i].unkC - s;
+            this->unk1C0[i].unk20.y += this->unk1C0[i].unk10;
+            if (this->unk1C0[i].unk10 < -100.0f) {
+                this->func_09AFA0B8_lobby_task(i);
+            }
+            this->unk1C0[i].unk2++;
+            break;
+        }
+    }
 }

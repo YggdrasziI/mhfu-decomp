@@ -1,4 +1,4 @@
-/* unit_09CF8CDC: module game_sub (ULES01213), data 0x09CF8CDC-0x09CF8CE0
+/* unit_09B0DBDC: module lobby_task (ULES01213), data 0x09B0DBDC-0x09B0DBE0
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label, raw words until their types are known.
  */
@@ -6,6 +6,6 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-u32 D_09CF8CDC_game_sub[1] = {
+u32 D_09B0DBDC_lobby_task[1] = {
     0x00000000,
 };

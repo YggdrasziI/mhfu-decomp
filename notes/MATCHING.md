@@ -7610,3 +7610,7 @@ of the original in the three modules. An explicit `D::~D() {}` in a unit of its 
   a helper that stores a pointer to member takes it as a parameter (`set_pm(this, &Unk089BACBC::vfunc_18)`), or is
   defined just before the function that uses it (`finish` of unit_09CC7C20, `play` of unit_09AFDF08).
 - `vec_copy(dst, src)` and `vec_copy(src, dst)` do not give the same code: the arguments are evaluated in another order.
+- A local `Vec` with initial values is aligned on 16 bytes in `.data`: `compile.py --section-align` raises an alignment, it
+  does not lower it (8 bytes of zero before 0x09B0DD30 of lobby_task, unit_09AFA890).
+- C and C++ differ on `!flag(x & 4)` with `flag` returning `x != 0` as an int: C++ keeps a second `sltu`. `!(x & 4)` gives
+  the original (func_09AF8C00 and func_09AF8E80 of lobby_task).
