@@ -5,9 +5,9 @@
     virtual void vfunc_4C();
     virtual void vfunc_50();
     virtual unsigned char vfunc_54();
-    virtual unsigned char vfunc_58();
-    virtual unsigned char vfunc_5C();
-    virtual unsigned char vfunc_60();
+    virtual int vfunc_58();
+    virtual int vfunc_5C();
+    virtual int vfunc_60();
     virtual unsigned char vfunc_64();
     virtual void vfunc_68();
     virtual void vfunc_6C();

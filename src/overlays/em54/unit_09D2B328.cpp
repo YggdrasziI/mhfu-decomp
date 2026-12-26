@@ -18,13 +18,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct Ent {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    char pad3[5];
-};
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
@@ -152,14 +145,14 @@ void Unk089BECA0::func_09D2B328_em54() {
     if (this->unk1E8 == 0x36 || this->unk1E8 == 0x3C) {
         this->unk481 = 0;
         this->unk635 = 0;
-        if (this->vfunc_58() == 1) {
+        if ((u8)this->vfunc_58() == 1) {
             this->unk481 = 1;
             this->unk635 = 2;
         }
     } else {
         this->unk481 = 0;
         this->unk635 = 0;
-        if (this->vfunc_5C() != 0) {
+        if ((u8)this->vfunc_5C() != 0) {
             this->unk481 = 1;
             this->unk635 = 2;
         }
