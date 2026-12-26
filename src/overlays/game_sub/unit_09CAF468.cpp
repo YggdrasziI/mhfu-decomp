@@ -3,9 +3,10 @@
  * Bounds (hypothesis): one function, func_09CAF468_game_sub.
  */
 #include "unk_camera.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#pragma exceptions off
 
 /* func_09CAF468_game_sub (game_sub.ovl, ULES01213)
  *
@@ -26,9 +27,7 @@
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
-typedef signed char s8;
 typedef short s16;
-typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
@@ -41,26 +40,7 @@ typedef struct Col {
     u8 r, g, b, a;
 } Col;
 
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    u16 f60;            /* 0x60 */
-    char pad62[0xE];
-    f32 rot[3];         /* 0x70 */
-    char pad7C[0x4];
-    f32 scale[3];       /* 0x80 */
-    char pad8C[0x4];
-    u16 f90;            /* 0x90 */
-    u16 mode;           /* 0x92 */
-    char pad94[0x2];
-    s16 h96;            /* 0x96 */
-    char pad98[0x18];
-    f32 rot2[3];        /* 0xB0 */
-    char padBC[0x40];
-    char *kcol;         /* 0xFC */
-    char *kalpha;       /* 0x100 */
-    char *ku;           /* 0x104 */
-    char *kv;           /* 0x108 */
-} Obj;
+extern "C" {
 
 extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -251,7 +231,7 @@ static inline void v3_set(f32 *d, f32 x, f32 y, f32 z) {
     d[2] = z;
 }
 
-void func_09CAF468_game_sub(Obj *o) {
+void Unk089BE070::func_09CAF468_game_sub() {
     Mtx m;
     Mtx r;
     Mtx tmp;
@@ -265,77 +245,77 @@ void func_09CAF468_game_sub(Obj *o) {
 
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
-    if (o->f90 & 4) {
+    if (this->unk90 & 4) {
         *D_089CC000 = 0xE7000001;
         D_089CC000++;
     }
-    mtx_scale(&m, o->scale[0], o->scale[1], o->scale[2]);
+    mtx_scale(&m, this->unk80.x, this->unk80.y, this->unk80.z);
     mtx_identity(&r);
-    if (!(o->f90 & 0x100)) {
-        mk_rot_y(&tmp, o->rot[1]);
+    if (!(this->unk90 & 0x100)) {
+        mk_rot_y(&tmp, this->unk70.y);
         mul33(&r, &tmp, &r);
     }
-    mk_rot_x(&tmp, o->rot[0]);
+    mk_rot_x(&tmp, this->unk70.x);
     mul33(&r, &tmp, &r);
-    mk_rot_z(&tmp, o->rot[2]);
+    mk_rot_z(&tmp, this->unk70.z);
     mul33(&r, &tmp, &r);
-    if ((o->f60 & 0x1000) && (o->f90 & 0x200)) {
-        mul33(&r, &r, func_08865F68((UnkObj_A *)((char *)(((void *)o->base.unkC))), o->h96));
+    if ((this->unk60 & 0x1000) && (this->unk90 & 0x200)) {
+        mul33(&r, &r, func_08865F68((UnkObj_A *)((char *)(this->unkC)), this->unk96));
     }
     mul33(&m, &r, &m);
-    v3_set(&m.m[12], o->base.unk10.x, o->base.unk10.y, o->base.unk10.z);
-    if (o->f60 & 2) {
-        if (o->f60 & 0x200) {
-            rot_zxy(&m, o->rot2[0], 0.0f, o->rot2[2]);
+    v3_set(&m.m[12], this->unk10.x, this->unk10.y, this->unk10.z);
+    if (this->unk60 & 2) {
+        if (this->unk60 & 0x200) {
+            rot_zxy(&m, this->unkB0.x, 0.0f, this->unkB0.z);
         } else {
-            rot_zxy(&m, o->rot2[0], o->rot2[1], o->rot2[2]);
+            rot_zxy(&m, this->unkB0.x, this->unkB0.y, this->unkB0.z);
         }
     }
-    if (o->f90 & 1) {
+    if (this->unk90 & 1) {
         mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
-    } else if (o->f90 & 2) {
+    } else if (this->unk90 & 2) {
         mul33(&m, &m, (Mtx *)D_089CBBE4->unkCC0);
     }
-    func_08862354(&m, (char *)o->base.unk2C->unk10);
-    if (o->f60 & 8) {
-        func_088522CC(D_089CC438, o->kcol, o->base.unk38, &col);
+    func_08862354(&m, (char *)this->unk2C->unk10);
+    if (this->unk60 & 8) {
+        func_088522CC(D_089CC438, this->unkFC, this->unk38, &col);
     }
-    if (o->f90 & 0x20) {
+    if (this->unk90 & 0x20) {
         func_09C34320_game_sub(D_09D19760_game_sub, &col);
     }
-    if (o->f60 & 0x10) {
-        func_08852618(D_089CC438, o->kalpha, &fa, (f32)o->base.unk38);
+    if (this->unk60 & 0x10) {
+        func_08852618(D_089CC438, this->unk100, &fa, (f32)this->unk38);
         col.a = (u32)(255.0f * fa);
     }
-    if ((o->f60 & 8) || (o->f90 & 0x20)) {
-        func_08862800(o->base.unk2C, o->mode, col.r, col.g, col.b);
-        func_088629DC(o->base.unk2C, o->mode, col.r, col.g, col.b);
+    if ((this->unk60 & 8) || (this->unk90 & 0x20)) {
+        func_08862800(this->unk2C, this->unk92, col.r, col.g, col.b);
+        func_088629DC(this->unk2C, this->unk92, col.r, col.g, col.b);
     }
-    if ((o->f60 & 8) || (o->f60 & 0x10)) {
-        func_08862BB8(o->base.unk2C, o->mode, col.a);
+    if ((this->unk60 & 8) || (this->unk60 & 0x10)) {
+        func_08862BB8(this->unk2C, this->unk92, col.a);
     }
-    func_08862D34(o->base.unk2C, o->mode, (u8)((o->f90 & 0xF000) >> 12));
-    if (o->f90 & 0x80) {
-        fu = 0.25f * (f32)(o->base.unk38 % 4);
-        fv = 0.25f * (f32)(o->base.unk38 / 4);
+    func_08862D34(this->unk2C, this->unk92, (u8)((this->unk90 & 0xF000) >> 12));
+    if (this->unk90 & 0x80) {
+        fu = 0.25f * (f32)(this->unk38 % 4);
+        fv = 0.25f * (f32)(this->unk38 / 4);
         *D_089CC000 = (*(u32 *)&fu >> 8) | 0x4A000000;
         dl = D_089CC000;
         D_089CC000 = dl + 1;
         dl[1] = (*(u32 *)&fv >> 8) | 0x4B000000;
         D_089CC000++;
     } else {
-        if (o->f60 & 0x20) {
-            func_08852618(D_089CC438, o->ku, &fu2, (f32)o->base.unk38);
+        if (this->unk60 & 0x20) {
+            func_08852618(D_089CC438, this->unk104, &fu2, (f32)this->unk38);
             *D_089CC000 = (*(u32 *)&fu2 >> 8) | 0x4A000000;
             D_089CC000++;
         }
-        if (o->f60 & 0x40) {
-            func_08852618(D_089CC438, o->kv, &fv2, (f32)o->base.unk38);
+        if (this->unk60 & 0x40) {
+            func_08852618(D_089CC438, this->unk108, &fv2, (f32)this->unk38);
             *D_089CC000 = (*(u32 *)&fv2 >> 8) | 0x4B000000;
             D_089CC000++;
         }
     }
-    func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)o->mode);
+    func_0886171C(this->unk2C, 0, this->unk30, (u8)this->unk92);
     *D_089CC000 = 0xE7000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;
@@ -347,4 +327,6 @@ void func_09CAF468_game_sub(Obj *o) {
     D_089CC000 = dl + 1;
     dl[1] = 0x4B000000;
     D_089CC000++;
+}
+
 }

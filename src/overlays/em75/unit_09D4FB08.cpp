@@ -1,14 +1,14 @@
 #include "unk_monsters.h"
 #include "unk_files.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 /* unit_09D4FB08: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4FB08_em75.
  */
 typedef unsigned char u8;
 typedef signed char s8;
-typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
@@ -18,30 +18,7 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Sub {
-    char pad0;
-    u8 alpha;       /* 0x01 */
-    char pad2[6];
-    f32 v;          /* 0x08 */
-    f32 scale;      /* 0x0C */
-    f32 scl[3];     /* 0x10 */
-    char pad1C[0x28];
-    f32 ry;         /* 0x44 */
-    f32 rz;         /* 0x48 */
-} Sub;
-
-typedef struct Obj {
-    Unk09C18FD0_502C base;
-    char padE0[0x10];
-    Sub sub;        /* 0xF0 */
-} Obj;
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    s32 idx;        /* 0x10 */
-    char pad14[0xC];
-    f32 pos[3];     /* 0x20 */
-} Obj2;
+extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk09A4F0D0 *D_09A4F0D0;
@@ -194,7 +171,7 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, u8 i) {
     return &g->unk19A20[i];
 }
 
-void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
+void Unk089BF4C4::func_09D4FB08_em75(Unk09C18FD0_50A0 *arg1) {
     Mtx m;
     Mtx r;
     char *e;
@@ -204,27 +181,27 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
     s8 idx;
     f32 t;
 
-    e = get_entry(D_09C121B0, o->base.unk15);
+    e = get_entry(D_09C121B0, this->unk15);
     idx = func_088DE060(D_09A4F0D0, *(u8 *)(e + 0x1E8));
     mdl = (char *)get_a(D_09D19760, idx);
     tex = (char *)get_b(D_09D19760, idx);
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
-    switch (o->base.unkD) {
+    switch (this->unkD) {
     case 1: {
-        Sub *sub = &o->sub;
+        Unk089BF4C4_F0 *sub = &this->unkF0;
 
-        mtx_scale(&m, sub->scl[0], sub->scl[1], sub->scl[2]);
+        mtx_scale(&m, sub->unk10[0], sub->unk10[1], sub->unk10[2]);
         set_rot_x(&r, -0.08726647f);
-        mtx_rot_z(&r, 0.08726647f * (f32)o->base.unkC2);
+        mtx_rot_z(&r, 0.08726647f * (f32)this->unkC2);
         mul33(&r, &r, func_08865F68((UnkObj_A *)e, 0x1F));
         mul33(&m, &m, &r);
-        v3_set(&m.m[12], o->base.unk50.x, o->base.unk50.y, o->base.unk50.z);
+        v3_set(&m.m[12], this->unk50.x, this->unk50.y, this->unk50.z);
         func_08862354(&m, mdl + 0x10);
         *D_089CC000 = 0xE7000001;
         dl = D_089CC000;
         D_089CC000 = dl + 1;
-        dl[1] = (*(u32 *)&sub->v >> 8) | 0x4B000000;
+        dl[1] = (*(u32 *)&sub->unk8 >> 8) | 0x4B000000;
         D_089CC000++;
         func_088629DC((UnkObj_A_50 *)mdl, 0, 0xFF, 0xFF, 0xFF);
         func_08862BB8((UnkObj_A_50 *)mdl, 0, 0xFF);
@@ -238,28 +215,28 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
     }
     case 2:
     case 3: {
-        Sub *sub = &o->sub;
+        Unk089BF4C4_F0 *sub = &this->unkF0;
 
-        switch (arg1->idx) {
+        switch (arg1->unk10) {
         case 0:
-            mtx_scale(&m, sub->scale, sub->scale, sub->scale);
-            mtx_rot_y(&m, sub->ry);
-            mtx_rot_z(&m, sub->rz);
-            v3_set(&m.m[12], o->base.unk40.x, o->base.unk40.y, o->base.unk40.z);
+            mtx_scale(&m, sub->unkC, sub->unkC, sub->unkC);
+            mtx_rot_y(&m, sub->unk44);
+            mtx_rot_z(&m, sub->unk48);
+            v3_set(&m.m[12], this->unk40.x, this->unk40.y, this->unk40.z);
             func_08862354(&m, mdl + 0x10);
             func_088629DC((UnkObj_A_50 *)mdl, 3, 0xFF, 0xFF, 0xFF);
-            func_08862BB8((UnkObj_A_50 *)mdl, 3, sub->alpha);
+            func_08862BB8((UnkObj_A_50 *)mdl, 3, sub->unk1);
             func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 3);
             break;
         case 1:
             mdl = (char *)&D_09D19760->unk19040[0];
             tex = (char *)&D_09D19760->unk19460[0];
-            t = 5.5f * sub->scale;
+            t = 5.5f * sub->unkC;
             mtx_scale(&m, t, t, t);
-            v3_set(&m.m[12], arg1->pos[0], arg1->pos[1], arg1->pos[2]);
+            v3_set(&m.m[12], arg1->unk20.x, arg1->unk20.y, arg1->unk20.z);
             func_08862354(&m, mdl + 0x10);
             func_088629DC((UnkObj_A_50 *)mdl, 0x32, 0xFF, 0xFF, 0xFF);
-            t = (o->base.unk40.y - arg1->pos[1]) / 8000.0f;
+            t = (this->unk40.y - arg1->unk20.y) / 8000.0f;
             if (t > 0.9f) {
                 t = 0.9f;
             }
@@ -270,4 +247,6 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
         break;
     }
     }
+}
+
 }

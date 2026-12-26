@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB9EE8_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_ground.h"
 #pragma optimize_for_size off /* speed: -9.8f built by lui/ori */
 
@@ -18,99 +18,65 @@
  */
 
 typedef short s16;
-typedef unsigned short u16;
-typedef int s32;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-struct Node {
-    char pad0[4];
-    u32 flags;
-    char pad8[8];
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-struct Part {
-    Node *n;
-    char pad4[0xC];
-    f32 vx;
-    f32 vy;
-    f32 vz;
-    char pad1C[4];
-    f32 px;
-    f32 py;
-    f32 pz;
-    char pad2C[8];
-    s16 h34;
-    char pad36[6];
-    u16 h3C;
-    s16 h3E;
-};
-
-struct Obj : Unk09D19760_19030_0 {
-    Part parts[10];
-};
 
 extern "C" {
 
 extern Unk09D1A060 *D_09D1A060_game_sub;
 extern f32 func_09C3DA00_game_sub(Unk09D1A060 *a, f32 *p);
 
-void func_09CB9EE8_game_sub(Obj *o)
-{
-    Part *e;
+void Unk089BE188::func_09CB9EE8_game_sub() {
+    Unk089BE188_60 *e;
     s16 i;
     s16 done;
     f32 g;
 
-    e = o->parts;
-    if (++o->unk38 > 150) {
-        o->unk48 &= ~0x10;
+    e = this->unk60;
+    if (++this->unk38 > 150) {
+        this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
         return;
     }
-    o->unk48 |= 0x10;
+    this->unk48 |= 0x10;
     done = 0;
     for (i = 0; i < 10; i++, e++) {
-        if (e->n) {
-            e->n->flags |= 4;
+        if (e->unk0) {
+            e->unk0->unk4 |= 4;
         }
-        if (e->h34 == -1) {
+        if (e->unk34 == -1) {
             done++;
             continue;
         }
-        e->px += e->vx;
-        e->py += e->vy;
-        e->pz += e->vz;
-        e->vy += -9.8f;
-        e->h3C += e->h3E;
-        g = func_09C3DA00_game_sub(D_09D1A060_game_sub, &e->px);
-        if (e->py <= g) {
-            if (--e->h34 < 0) {
+        e->unk20 += e->unk10;
+        e->unk24 += e->unk14;
+        e->unk28 += e->unk18;
+        e->unk14 += -9.8f;
+        e->unk3C += e->unk3E;
+        g = func_09C3DA00_game_sub(D_09D1A060_game_sub, &e->unk20);
+        if (e->unk24 <= g) {
+            if (--e->unk34 < 0) {
                 continue;
             }
-            e->py = g;
-            e->vy *= -0.5f;
+            e->unk24 = g;
+            e->unk14 *= -0.5f;
         }
-        if (e->n) {
-            e->n->x = e->px;
-            e->n->y = e->py;
-            e->n->z = e->pz;
-            e->n->flags &= ~4;
+        if (e->unk0) {
+            e->unk0->unk10.x = e->unk20;
+            e->unk0->unk10.y = e->unk24;
+            e->unk0->unk10.z = e->unk28;
+            e->unk0->unk4 &= ~4;
         }
     }
     if (done >= 10) {
-        o->unk48 &= ~0x10;
+        this->unk48 &= ~0x10;
         PMF pm2 = &Unk09D19760_19030_0::vfunc_24;
         if (pm2) {
-            o->unk4C = pm2;
+            this->unk4C = pm2;
         }
     }
 }

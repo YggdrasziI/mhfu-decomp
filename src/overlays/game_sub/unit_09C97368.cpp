@@ -9,7 +9,7 @@
  * the local initialised PMF (compiled as @N; only its name differs).
  * C is a placeholder class; structure and member names are hypotheses.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_draw.h"
 #include "unk_objects.h"
 
@@ -17,16 +17,6 @@ typedef int s32;
 typedef unsigned char u8;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Ent {
-    char pad0[4];
-    s32 flags;
-} Ent;
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad60[0x18];
-    Ent *ent[5];
-} Obj;
 
 #pragma optimize_for_size off
 
@@ -36,16 +26,16 @@ extern Unk089CBFFC *D_089CBFFC;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09C97368_game_sub(Obj *o) {
+void Unk089BDF30::func_09C97368_game_sub() {
     s32 i;
-    Ent *e;
+    Unk09D19760_19BC0 *e;
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
 
-    if ((u8)(o->unk4C == pm) == 1) {
-        if ((u8)func_08865BAC((UnkObj_A *)o->unkC) == 1) {
+    if ((u8)(this->unk4C == pm) == 1) {
+        if ((u8)func_08865BAC((UnkObj_A *)this->unkC) == 1) {
             for (i = 0; i < 5; i++) {
-                e = o->ent[i];
-                if (e != 0 && (s32)((e->flags & 4) != 0) == 0) {
+                e = this->unk78[i];
+                if (e != 0 && (s32)((e->unk4 & 4) != 0) == 0) {
                     func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)e, (char *)e + 0x10, 0);
                 }
             }

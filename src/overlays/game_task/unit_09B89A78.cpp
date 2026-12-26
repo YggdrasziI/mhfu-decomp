@@ -2,15 +2,14 @@
  * Bounds (hypothesis): one function, func_09B89A78_game_task.
  */
 #include "unk_stage.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;
-typedef short s16;
 typedef unsigned short u16;
-typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
@@ -18,66 +17,7 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-struct Obj;
-
-typedef struct Part {
-    s32 w0;
-    s32 flags;      /* 0x04 */
-    char pad8[8];
-    s32 w10;        /* 0x10 */
-    char pad14[0xC];
-    Vec pos;        /* 0x20 */
-    struct Obj *self; /* 0x30 */
-    f32 draw[3];    /* 0x34 */
-} Part;
-
-typedef struct Obj {
-    void *vtbl;
-    struct Obj *next; /* 0x04 */
-    struct Obj *prev; /* 0x08 */
-    u8 bC;
-    u8 kind;        /* 0x0D */
-    u8 bE;
-    u8 bF;
-    char *owner;    /* 0x10 */
-    u8 b14;
-    u8 b15;
-    char pad16[2];
-    u16 id;         /* 0x18 */
-    char pad1A[3];
-    u8 b1D;
-    char pad1E[8];
-    u8 b26;
-    char pad27[0xD];
-    s32 w34;
-    s32 w38;
-    char pad3C[4];
-    Vec pos;        /* 0x40 */
-    Vec old;        /* 0x50 */
-    char pad60[6];
-    u16 h66;
-    char pad68[0xF];
-    u8 b77;
-    f32 step[3];    /* 0x78 */
-    Part *part;     /* 0x84 */
-    char pad88[2];
-    u8 b8A;
-    u8 state;       /* 0x8B */
-    char pad8C[4];
-    s32 rx;         /* 0x90 */
-    s32 ry;
-    s32 rz;
-    char pad9C[4];
-    Vec vel;        /* 0xA0 */
-    Vec acc;        /* 0xB0 */
-    char padC0[2];
-    s16 timer;      /* 0xC2 */
-    s16 hC4;
-    char padC6[0xA];
-    u16 hD0;
-    char padD2[0xE];
-    u8 bE0;
-} Obj;
+extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
@@ -164,7 +104,7 @@ static inline u8 same_id(u16 id, Unk089CC438 *g) {
 #define RAD(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define TO_ANG(r) ((u16)(s32)(0.5f + 65536.0f * (r) / 6.2831855f))
 
-void func_09B89A78_game_task(Obj *o, Part *part) {
+void Unk089BD6A4::func_09B89A78_game_task(Unk09C18FD0_50A0 *part) {
     Mtx m;
     char *mdl;
     char *pal;
@@ -172,13 +112,13 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
     u32 ry;
     u32 rx;
 
-    if (same_id(o->id, D_089CC438)) {
-        switch (o->kind) {
+    if (same_id(this->unk18, D_089CC438)) {
+        switch (this->unkD) {
         case 0:
             mdl = D_09A4F060->unk0->unk1D0;
-            pal = D_09A4F060->unk0->unk70;
+            pal = (char *)&D_09A4F060->unk0->unk70;
             mtx_scale(&m, 2.0f, 2.0f, 1.0f);
-            switch (o->id) {
+            switch (this->unk18) {
             case 0xC:
             case 0x4E:
                 n = 4;
@@ -197,8 +137,8 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
             default:
                 return;
             }
-            ry = TO_ANG(func_09B8A000_game_task(o->vel.x, o->vel.z));
-            rx = TO_ANG(-func_09B8A000_game_task(o->vel.y, func_09B89FD8_game_task(o->vel.x * o->vel.x + o->vel.z * o->vel.z)));
+            ry = TO_ANG(func_09B8A000_game_task(this->unkA0.x, this->unkA0.z));
+            rx = TO_ANG(-func_09B8A000_game_task(this->unkA0.y, func_09B89FD8_game_task(this->unkA0.x * this->unkA0.x + this->unkA0.z * this->unkA0.z)));
             rot_x(&m, RAD(rx));
             rot_y(&m, RAD(ry));
             break;
@@ -210,9 +150,9 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
             break;
         case 4:
             mdl = D_09A4F060->unk0->unk1D0;
-            pal = D_09A4F060->unk0->unk70;
+            pal = (char *)&D_09A4F060->unk0->unk70;
             mtx_identity(&m);
-            switch (o->id) {
+            switch (this->unk18) {
             case 0xB:
             case 0x1E:
                 n = 2;
@@ -233,9 +173,9 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
             break;
         case 6:
             mdl = D_09A4F060->unk0->unk1D0;
-            pal = D_09A4F060->unk0->unk70;
+            pal = (char *)&D_09A4F060->unk0->unk70;
             mtx_scale(&m, 1.7f, 1.0f, 1.7f);
-            switch (o->id) {
+            switch (this->unk18) {
             case 0x5E:
             case 0x67:
             default:
@@ -249,7 +189,7 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
             break;
         case 7:
             mtx_identity(&m);
-            switch (o->id) {
+            switch (this->unk18) {
             case 0x39:
             case 0x5A:
                 n = 0x16;
@@ -261,8 +201,10 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
         default:
             return;
         }
-        v3_set(&m.m[12], part->pos.x, part->pos.y, part->pos.z);
+        v3_set(&m.m[12], part->unk20.x, part->unk20.y, part->unk20.z);
         func_08862354(&m, mdl + 0x10);
         func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)pal, (u8)n);
     }
+}
+
 }

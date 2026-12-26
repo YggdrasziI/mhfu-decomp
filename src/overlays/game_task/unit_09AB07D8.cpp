@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB07D8_game_task.
  */
+#include "unk_lists.h"
 #include "unk_model.h"
 #include "unk_main.h"
 
@@ -14,30 +15,14 @@
 #pragma optimize_for_size off
 
 typedef int s32;
-typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
-typedef unsigned char u8;
 typedef float f32;
 
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 
-struct C { void m(); };
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;            /* 0x10 */
-    char pad20[0x2C - 0x20];
-    char *f2C;
-    char *f30;
-    char pad34[0x38 - 0x34];
-    s16 f38;
-    s16 f3A;
-    char pad3C[0x4C - 0x3C];
-    PMF f4C;
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
@@ -55,7 +40,7 @@ extern f32 D_09BB87D8_game_task;
 extern s32 __ptmf_test(f32 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
-extern s32 func_09CAEEE8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern s32 func_09CAEEE8(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -78,47 +63,47 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-static inline void set_next(Obj *o) {
+static inline void set_next(Unk089BB454 *o) {
     F3 pm;
     pm.a = D_09BB87D0_game_task.a;
     pm.b = D_09BB87D0_game_task.b;
     pm.c = D_09BB87D8_game_task;
     if (__ptmf_test((f32 *)&pm) != 0) {
-        o->f4C = *(PMF *)&pm;
+        o->unk4C = *(PMF *)&pm;
     }
 }
 
-void func_09AB07D8_game_task(Obj *o) {
+void Unk089BB454::func_09AB07D8_game_task() {
     Vec pos;
     Vec rot;
     Vec scale;
 
     vec_set(&scale, 1.0f, 1.0f, 1.0f, 0.0f);
-    if (o->f38 == 0) {
-        vec_copy(&pos, &o->pos);
+    if (this->unk38 == 0) {
+        vec_copy(&pos, &this->unk10);
         pos.y += -40.0f;
         vec_set(&rot, 1.5707964f, 0.0f, 0.0f, 0.0f);
-        func_09CAE3D0(0x200C, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 3, 8, &pos, &rot, &scale,
+        func_09CAE3D0(0x200C, (UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, 3, 8, &pos, &rot, &scale,
                       D_09BB86A8_game_task, D_09BB86E0_game_task);
-        o->f3A++;
+        this->unk3A++;
     }
-    if (o->f38 == 0) {
-        vec_copy(&pos, &o->pos);
+    if (this->unk38 == 0) {
+        vec_copy(&pos, &this->unk10);
         pos.y += -25.0f;
         vec_set(&rot, -1.5707964f, -0.8726647f, 0.0f, 0.0f);
-        func_09CAE3D0(0x200C, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 2, 6, &pos, &rot, &scale,
+        func_09CAE3D0(0x200C, (UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, 2, 6, &pos, &rot, &scale,
                       D_09BB8700_game_task, D_09BB8738_game_task);
-        o->f3A++;
+        this->unk3A++;
     }
-    if (o->f38 == 5) {
+    if (this->unk38 == 5) {
         vec_set(&rot, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f, 0.0f);
-        func_09CAEEE8(0x200C, o->f2C, o->f30, (s16)(0x11 + (u16)func_088900C4(D_08A631A0, 1) % 2), 6,
-                      &o->pos, &rot, &scale, D_09BB8780_game_task, D_09BB87A8_game_task, D_09BB8758_game_task);
-        o->f3A++;
+        func_09CAEEE8(0x200C, this->unk2C, this->unk30, (s16)(0x11 + (u16)func_088900C4(D_08A631A0, 1) % 2), 6,
+                      &this->unk10, &rot, &scale, D_09BB8780_game_task, D_09BB87A8_game_task, D_09BB8758_game_task);
+        this->unk3A++;
     }
-    o->f38++;
-    if (o->f3A >= 3) {
-        set_next(o);
+    this->unk38++;
+    if (this->unk3A >= 3) {
+        set_next(this);
     }
 }
 
