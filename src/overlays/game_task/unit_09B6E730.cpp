@@ -246,7 +246,7 @@ void Unk089BD3A0::func_09B6E730_game_task() {
         this->unk8A += 1;
         this->unk14 = 0;
         *(u8 *)e += 1;
-        if (*(char **)&this->unk68 == 0) {
+        if (this->unk68 == 0) {
             set_EB8((char *)this);
             return;
         }
@@ -266,7 +266,7 @@ void Unk089BD3A0::func_09B6E730_game_task() {
             return;
         }
         this->unkC4 = **(s16 **)&this->unk70;
-        m = func_08865F68((UnkObj_A *)*(char **)&this->unk68, this->unkC4);
+        m = func_08865F68(this->unk68, this->unkC4);
         t.x = m->r[3].x;
         t.y = m->r[3].y;
         t.z = m->r[3].z;

@@ -208,7 +208,7 @@ void func_09B8E808_game_task(Unk09C18FD0_502C *o) {
                 set_1A0((char *)o);
                 return;
             }
-            if (*(char **)&o->unk68 == 0 || *(u8 *)(*(char **)&o->unk68 + 0x1D4) == 3) {
+            if (o->unk68 == 0 || *(u8 *)((char *)o->unk68 + 0x1D4) == 3) {
                 set_1B0((char *)o);
                 return;
             }
@@ -218,7 +218,7 @@ void func_09B8E808_game_task(Unk09C18FD0_502C *o) {
                     return;
                 }
             }
-            src = func_08865F68((UnkObj_A *)*(char **)&o->unk68, o->unkC4);
+            src = func_08865F68(o->unk68, o->unkC4);
             mtx_copy(src, &m);
             tr.x = m.r[3].x;
             tr.y = m.r[3].y;

@@ -1,4 +1,4 @@
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_ground.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -23,45 +23,6 @@ typedef unsigned int u32;
 typedef float f32;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
-
-typedef struct Part {
-    Vec pos;
-    Vec scale;
-    Vec vel;
-    char *node;
-    char pad34[4];
-    s16 rx;
-    s16 ry;
-    s16 rz;
-    s16 frame;
-    char pad40[2];
-    s8 kind;
-    u8 active;
-    u8 alpha;
-    u8 flags;
-    char pad46[0xA];
-} Part;
-
-typedef struct Sub {
-    Vec scale;
-    f32 h10;
-    u16 h14;
-    s16 h16;
-    u8 size;
-    char pad19[7];
-    Part parts[6];
-} Sub;
-
-typedef struct Node {
-    char pad0[4];
-    s32 flags;
-    char pad8[0x18];
-    Vec pos;
-} Node;
-
-typedef struct Obj : Unk09C18FD0_502C {
-    Sub sub;
-} Obj;
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -91,10 +52,10 @@ extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern f32 func_088526F8(Unk089CC438 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09D1A4A0_em54(Obj *, Unk09C18FD0_502C *, s32, s32);
-extern void func_09D1C010_em54(Obj *, Part *, s32);
-extern void func_09D1C050_em54(Obj *, Part *);
-extern void func_09D1CE78_em54(Obj *, Vec *);
+extern void func_09D1A4A0_em54(Unk089BEB90 *, Unk09C18FD0_502C *, s32, s32);
+extern void func_09D1C010_em54(Unk089BEB90 *, Unk089BEB90_E0_20 *, s32);
+extern void func_09D1C050_em54(Unk089BEB90 *, Unk089BEB90_E0_20 *);
+extern void func_09D1CE78_em54(Unk089BEB90 *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -164,35 +125,35 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-static inline void set_pm0(Obj *o) {
+static inline void set_pm0(Unk089BEB90 *o) {
     PMF pm = &Unk09C18FD0_502C::vfunc_28;
     if (pm) {
         o->unk78 = pm;
     }
 }
 
-static inline void set_pm1(Obj *o) {
+static inline void set_pm1(Unk089BEB90 *o) {
     PMF pm = &Unk09C18FD0_502C::vfunc_28;
     if (pm) {
         o->unk78 = pm;
     }
 }
 
-static inline void set_pm2(Obj *o) {
+static inline void set_pm2(Unk089BEB90 *o) {
     PMF pm = &Unk09C18FD0_502C::vfunc_28;
     if (pm) {
         o->unk78 = pm;
     }
 }
 
-static inline void set_pm3(Obj *o) {
+static inline void set_pm3(Unk089BEB90 *o) {
     PMF pm = &Unk09C18FD0_502C::vfunc_28;
     if (pm) {
         o->unk78 = pm;
     }
 }
 
-static inline void set_pm4(Obj *o) {
+static inline void set_pm4(Unk089BEB90 *o) {
     PMF pm = &Unk09C18FD0_502C::vfunc_28;
     if (pm) {
         o->unk78 = pm;
@@ -203,7 +164,7 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline void spawn_hit(Obj *o) {
+static inline void spawn_hit(Unk089BEB90 *o) {
     char *owner;
 
     if (o->unk18 == cur_id(D_089CC438) && o->unkC2 % 5 == 0) {
@@ -213,16 +174,16 @@ static inline void spawn_hit(Obj *o) {
     }
 }
 
-void func_09D1AF38_em54(Obj *o) {
+void Unk089BEB90::func_09D1AF38_em54() {
     Vec off;
     Vec rnd;
     Vec tmp;
     s16 count;
-    Sub *sub;
-    Part *p;
+    Unk089BEB90_E0 *sub;
+    Unk089BEB90_E0_20 *p;
     s16 i;
     s16 life;
-    Part *q;
+    Unk089BEB90_E0_20 *q;
     f32 y;
     f32 k;
     f32 d;
@@ -231,180 +192,180 @@ void func_09D1AF38_em54(Obj *o) {
     s32 ang;
     char *key;
 
-    life = D_09D350A8_em54[o->unkD];
-    count = D_09D350A0_em54[o->unkD];
-    sub = &o->sub;
-    q = sub->parts;
-    o->unk1D = 99;
-    vec_copy(&o->unk40, &o->unk50);
-    func_09B67B98(o);
-    if (++o->unkC2 > life) {
-        switch (o->unkD) {
+    life = D_09D350A8_em54[this->unkD];
+    count = D_09D350A0_em54[this->unkD];
+    sub = &this->unkE0;
+    q = sub->unk20;
+    this->unk1D = 99;
+    vec_copy(&this->unk40, &this->unk50);
+    func_09B67B98(this);
+    if (++this->unkC2 > life) {
+        switch (this->unkD) {
         case 0:
         case 1:
         case 2:
-            if (o->unk18 == cur_id(D_089CC438)) {
-                y = func_09C3DA00(D_09D1A060, &o->unk40);
-                vec_copy(&o->unk40, &tmp);
-                switch (o->unkD) {
+            if (this->unk18 == cur_id(D_089CC438)) {
+                y = func_09C3DA00(D_09D1A060, &this->unk40);
+                vec_copy(&this->unk40, &tmp);
+                switch (this->unkD) {
                 case 0:
                 case 2:
-                    k = D_09D35000_em54[0].y * D_09D350B0_em54[sub->size];
-                    if (abs_vfpu(o->unk40.y - (y + k)) <= 50.0f) {
+                    k = D_09D35000_em54[0].y * D_09D350B0_em54[sub->unk18];
+                    if (abs_vfpu(this->unk40.y - (y + k)) <= 50.0f) {
                         tmp.y = y;
                     } else {
                         tmp.y -= k;
                     }
                     break;
                 case 1:
-                    if (o->unk40.y <= y && y - o->unk40.y <= 100.0f) {
+                    if (this->unk40.y <= y && y - this->unk40.y <= 100.0f) {
                         tmp.y = y;
                     }
                     break;
                 }
-                func_09D1CE78_em54(o, &tmp);
+                func_09D1CE78_em54(this, &tmp);
             }
             break;
         }
-        o->unk1D = 0;
-        o->unk14 = 0;
-        set_pm0(o);
+        this->unk1D = 0;
+        this->unk14 = 0;
+        set_pm0(this);
         return;
     }
-    if (o->unkD == 3) {
+    if (this->unkD == 3) {
         return;
     }
-    switch (o->unkD) {
+    switch (this->unkD) {
     case 0:
-        if (o->unkC2 > 5 && (o->unkC2 - 5) % 4 == 0) {
-            func_09D1A4A0_em54(o, o, 3, 0);
+        if (this->unkC2 > 5 && (this->unkC2 - 5) % 4 == 0) {
+            func_09D1A4A0_em54(this, this, 3, 0);
         }
-        spawn_hit(o);
+        spawn_hit(this);
         break;
     case 2:
-        switch (o->unk8A) {
+        switch (this->unk8A) {
         case 1:
-            if (o->unkC2 % 4 == 0) {
-                switch (sub->size) {
+            if (this->unkC2 % 4 == 0) {
+                switch (sub->unk18) {
                 case 2:
                 case 5:
-                    func_09D1A4A0_em54(o, o, 3, 1);
+                    func_09D1A4A0_em54(this, this, 3, 1);
                     break;
                 default:
-                    func_09D1A4A0_em54(o, o, 3, 0);
+                    func_09D1A4A0_em54(this, this, 3, 0);
                     break;
                 }
             }
-            spawn_hit(o);
+            spawn_hit(this);
             break;
         }
         break;
     }
-    sub->h16 += 0x71C;
-    y = func_09C3DA00(D_09D1A060, &o->unk40);
+    sub->unk16 += 0x71C;
+    y = func_09C3DA00(D_09D1A060, &this->unk40);
     key = D_09D34F88_em54[0];
-    func_08852114(D_089CC438, (f32)(o->unkC2 % 4), key, &sub->scale);
-    sub->scale.x *= D_09D350B0_em54[sub->size];
-    sub->scale.y *= D_09D350B0_em54[sub->size];
-    sub->scale.z *= D_09D350B0_em54[sub->size];
-    switch (o->unkD) {
+    func_08852114(D_089CC438, (f32)(this->unkC2 % 4), key, &sub->unk0);
+    sub->unk0.x *= D_09D350B0_em54[sub->unk18];
+    sub->unk0.y *= D_09D350B0_em54[sub->unk18];
+    sub->unk0.z *= D_09D350B0_em54[sub->unk18];
+    switch (this->unkD) {
     case 0:
-        k = D_09D35000_em54[0].y * D_09D350B0_em54[sub->size];
-        if (abs_vfpu(o->unk40.y - (y + k)) > 50.0f) {
-            tmp.x = o->unk40.x;
-            tmp.y = o->unk40.y - k;
-            tmp.z = o->unk40.z;
-            func_09D1CE78_em54(o, &tmp);
-            o->unk1D = 0;
-            o->unk14 = 0;
-            set_pm1(o);
+        k = D_09D35000_em54[0].y * D_09D350B0_em54[sub->unk18];
+        if (abs_vfpu(this->unk40.y - (y + k)) > 50.0f) {
+            tmp.x = this->unk40.x;
+            tmp.y = this->unk40.y - k;
+            tmp.z = this->unk40.z;
+            func_09D1CE78_em54(this, &tmp);
+            this->unk1D = 0;
+            this->unk14 = 0;
+            set_pm1(this);
             return;
         } else {
-            o->unk40.y = y + k;
+            this->unk40.y = y + k;
         }
         break;
     case 1:
-        if (o->unk40.y <= y) {
-            if (y - o->unk40.y > 100.0f) {
-                func_09D1CE78_em54(o, &o->unk40);
-                o->unk1D = 0;
+        if (this->unk40.y <= y) {
+            if (y - this->unk40.y > 100.0f) {
+                func_09D1CE78_em54(this, &this->unk40);
+                this->unk1D = 0;
             } else {
-                tmp.x = o->unk40.x;
+                tmp.x = this->unk40.x;
                 tmp.y = y;
-                tmp.z = o->unk40.z;
-                func_09D1CE78_em54(o, &tmp);
-                o->unk1D = 0;
+                tmp.z = this->unk40.z;
+                func_09D1CE78_em54(this, &tmp);
+                this->unk1D = 0;
             }
-            o->unk14 = 0;
-            set_pm2(o);
+            this->unk14 = 0;
+            set_pm2(this);
             return;
         }
         break;
     case 2:
-        k = D_09D35000_em54[0].y * D_09D350B0_em54[sub->size];
-        switch (o->unk89) {
+        k = D_09D35000_em54[0].y * D_09D350B0_em54[sub->unk18];
+        switch (this->unk89) {
         case 0:
             top = y + k;
-            d = o->unk40.y - top;
+            d = this->unk40.y - top;
             if (d < 0.0f) {
-                tmp.x = o->unk40.x;
-                tmp.y = o->unk40.y - k;
-                tmp.z = o->unk40.z;
-                func_09D1CE78_em54(o, &tmp);
-                o->unk1D = 0;
-                o->unk14 = 0;
-                set_pm3(o);
+                tmp.x = this->unk40.x;
+                tmp.y = this->unk40.y - k;
+                tmp.z = this->unk40.z;
+                func_09D1CE78_em54(this, &tmp);
+                this->unk1D = 0;
+                this->unk14 = 0;
+                set_pm3(this);
                 return;
             }
-            ang = (u16)(u32)((f32)(u32)sub->h14 * (d - k) / (sub->h10 - k));
+            ang = (u16)(u32)((f32)(u32)sub->unk14 * (d - k) / (sub->unk10 - k));
             if (ang <= 0x200) {
-                o->unk90[0] = 0;
-                o->unk40.y = top;
-                o->unk89++;
+                this->unk90[0] = 0;
+                this->unk40.y = top;
+                this->unk89++;
                 for (i = 0; i < count; i++, q++) {
-                    q->active = 1;
+                    q->unk43 = 1;
                 }
-                o->unk8A++;
-            } else if (ang <= o->unk90[0]) {
-                o->unk90[0] = ang;
+                this->unk8A++;
+            } else if (ang <= this->unk90[0]) {
+                this->unk90[0] = ang;
             }
-            o->unkA0.x = 0.0f;
-            o->unkA0.y = 0.0f;
-            o->unkA0.z = 100.0f;
-            vec_rot_x(&o->unkA0, ANG(o->unk90[0]));
-            vec_rot_y(&o->unkA0, ANG(o->unk90[1]));
+            this->unkA0.x = 0.0f;
+            this->unkA0.y = 0.0f;
+            this->unkA0.z = 100.0f;
+            vec_rot_x(&this->unkA0, ANG(this->unk90[0]));
+            vec_rot_y(&this->unkA0, ANG(this->unk90[1]));
             break;
         case 1:
-            if (abs_vfpu(o->unk40.y - (y + k)) > 50.0f) {
-                tmp.x = o->unk40.x;
-                tmp.y = o->unk40.y - k;
-                tmp.z = o->unk40.z;
-                func_09D1CE78_em54(o, &tmp);
-                o->unk1D = 0;
-                o->unk14 = 0;
-                set_pm4(o);
+            if (abs_vfpu(this->unk40.y - (y + k)) > 50.0f) {
+                tmp.x = this->unk40.x;
+                tmp.y = this->unk40.y - k;
+                tmp.z = this->unk40.z;
+                func_09D1CE78_em54(this, &tmp);
+                this->unk1D = 0;
+                this->unk14 = 0;
+                set_pm4(this);
                 return;
             } else {
-                o->unk40.y = y + k;
+                this->unk40.y = y + k;
             }
             break;
         }
         break;
     }
-    if (((Node *)o->unk84) != 0) {
-        vec_copy(&o->unk40, &((Node *)o->unk84)->pos);
-        ((Node *)o->unk84)->flags &= ~4;
+    if (this->unk84 != 0) {
+        vec_copy(&this->unk40, &this->unk84->unk20);
+        this->unk84->unk4 &= ~4;
     }
-    p = sub->parts;
+    p = sub->unk20;
     for (i = 0; i < count; i++, p++) {
-        if (p->active != 0) {
-            if (p->frame == 0) {
-                vec_copy(&o->unk40, &p->pos);
-                p->rz = func_088900C4(D_08A631A0, 1) & 0xFFFF;
-                switch (p->kind) {
+        if (p->unk43 != 0) {
+            if (p->unk3E == 0) {
+                vec_copy(&this->unk40, &p->unk0);
+                p->unk3C = func_088900C4(D_08A631A0, 1) & 0xFFFF;
+                switch (p->unk42) {
                 case 0:
-                    p->rz = func_088900C4(D_08A631A0, 1) & 0xFFFF;
-                    p->flags = func_088900C4(D_08A631A0, 1) & 4;
+                    p->unk3C = func_088900C4(D_08A631A0, 1) & 0xFFFF;
+                    p->unk45 = func_088900C4(D_08A631A0, 1) & 4;
                     vec_copy(&D_09D35050_em54, &rnd);
                     rnd.x *= func_088526F8(D_089CC438);
                     rnd.y *= func_088526F8(D_089CC438);
@@ -413,14 +374,14 @@ void func_09D1AF38_em54(Obj *o) {
                     vec_add3(&rnd, &off, &off);
                     break;
                 case 1:
-                    p->rz = func_088900C4(D_08A631A0, 1) & 0xFFFF;
-                    p->flags = func_088900C4(D_08A631A0, 1) & 6;
+                    p->unk3C = func_088900C4(D_08A631A0, 1) & 0xFFFF;
+                    p->unk45 = func_088900C4(D_08A631A0, 1) & 6;
                     vec_copy(&D_09D35000_em54[i + 1], &off);
                     break;
                 case 2:
-                    p->rx = (s16)(func_088900C4(D_08A631A0, 1) % 0x38E) - 0x38E;
-                    p->ry = (s16)(func_088900C4(D_08A631A0, 1) % 0x71C) - 0x71C;
-                    p->rz = (s16)(func_088900C4(D_08A631A0, 1) % 0x71C) - 0x71C;
+                    p->unk38 = (s16)(func_088900C4(D_08A631A0, 1) % 0x38E) - 0x38E;
+                    p->unk3A = (s16)(func_088900C4(D_08A631A0, 1) % 0x71C) - 0x71C;
+                    p->unk3C = (s16)(func_088900C4(D_08A631A0, 1) % 0x71C) - 0x71C;
                     vec_copy(&D_09D35070_em54, &rnd);
                     rnd.x *= func_088526F8(D_089CC438);
                     rnd.y *= func_088526F8(D_089CC438);
@@ -429,70 +390,70 @@ void func_09D1AF38_em54(Obj *o) {
                     vec_add3(&rnd, &off, &off);
                     break;
                 }
-                s = D_09D350B0_em54[sub->size];
+                s = D_09D350B0_em54[sub->unk18];
                 off.x *= s;
                 off.y *= s;
                 off.z *= s;
-                vec_rot_y(&off, ANG(o->unk90[1]));
-                vec_add3(&off, &p->pos, &p->pos);
-                switch (p->kind) {
+                vec_rot_y(&off, ANG(this->unk90[1]));
+                vec_add3(&off, &p->unk0, &p->unk0);
+                switch (p->unk42) {
                 case 1:
-                    p->pos.y = func_09C3DA00(D_09D1A060, &p->pos);
+                    p->unk0.y = func_09C3DA00(D_09D1A060, &p->unk0);
                     break;
                 }
-            } else if (p->frame > 0) {
-                switch (p->kind) {
+            } else if (p->unk3E > 0) {
+                switch (p->unk42) {
                 case 1:
-                    if (p->frame < 11) {
-                        p->pos.x += p->vel.x;
-                        p->pos.y += p->vel.y;
-                        p->pos.z += p->vel.z;
-                        func_09D1C010_em54(o, p, 0x444);
+                    if (p->unk3E < 11) {
+                        p->unk0.x += p->unk20.x;
+                        p->unk0.y += p->unk20.y;
+                        p->unk0.z += p->unk20.z;
+                        func_09D1C010_em54(this, p, 0x444);
                     }
                     break;
                 case 0:
-                    if (p->frame < 9) {
-                        func_09D1C010_em54(o, p, 0x444);
+                    if (p->unk3E < 9) {
+                        func_09D1C010_em54(this, p, 0x444);
                     }
                     break;
                 case 2:
-                    if (p->frame < 7) {
-                        p->pos.x += p->vel.x;
-                        p->pos.y += p->vel.y;
-                        p->pos.z += p->vel.z;
+                    if (p->unk3E < 7) {
+                        p->unk0.x += p->unk20.x;
+                        p->unk0.y += p->unk20.y;
+                        p->unk0.z += p->unk20.z;
                     }
                     break;
                 }
             }
-            if (p->frame >= 0) {
-                func_09D1C050_em54(o, p);
+            if (p->unk3E >= 0) {
+                func_09D1C050_em54(this, p);
             }
-            p->frame++;
-            switch (p->kind) {
+            p->unk3E++;
+            switch (p->unk42) {
             case 1:
-                if (p->frame >= 10) {
-                    if (o->unkC2 + 10 > life) {
-                        p->active = 0;
+                if (p->unk3E >= 10) {
+                    if (this->unkC2 + 10 > life) {
+                        p->unk43 = 0;
                     } else {
-                        p->frame = 0;
+                        p->unk3E = 0;
                     }
                 }
                 break;
             case 0:
-                if (p->frame >= 8) {
-                    if (o->unkC2 + 8 > life) {
-                        p->active = 0;
+                if (p->unk3E >= 8) {
+                    if (this->unkC2 + 8 > life) {
+                        p->unk43 = 0;
                     } else {
-                        p->frame = 0;
+                        p->unk3E = 0;
                     }
                 }
                 break;
             case 2:
-                if (p->frame >= 6) {
-                    if (o->unkC2 + 6 > life) {
-                        p->active = 0;
+                if (p->unk3E >= 6) {
+                    if (this->unkC2 + 6 > life) {
+                        p->unk43 = 0;
                     } else {
-                        p->frame = 0;
+                        p->unk3E = 0;
                     }
                 }
                 break;

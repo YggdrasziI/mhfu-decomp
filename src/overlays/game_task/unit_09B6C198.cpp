@@ -442,11 +442,11 @@ void Unk089BD35C::func_09B6CA18_game_task() {
     } else {
         this->unk8B = 0xFF;
         old = ((char *)this->unk10);
-        this->unk15 = *(u16 *)(*(char **)&this->unk68 + 0x1E6);
-        this->unkF = *(u8 *)(*(char **)&this->unk68 + 0x1E9);
-        this->unk10 = (UnkObj_A *)*(char **)&this->unk68;
+        this->unk15 = this->unk68->unk1E6;
+        this->unkF = this->unk68->unk1E9;
+        this->unk10 = this->unk68;
         func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x1000);
-        func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)*(char **)&this->unk68, 0xC, D_09BFDEE8_game_task);
+        func_09B674C0_game_task((Unk09C18FD0_502C *)this, this->unk68, 0xC, D_09BFDEE8_game_task);
         this->unk34 = D_09BFDD88_game_task[this->unk26];
         this->unk38 = 0;
         vec_copy((Vec *)(old + 0x200), &p);

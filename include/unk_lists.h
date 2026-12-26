@@ -380,8 +380,12 @@ struct Unk089BD504 : public Unk09C18FD0_502C {
 struct Unk089BD548 : public Unk09C18FD0_502C {
     Unk089BD548(); /* func_09B854F0_game_task */
     /* func_09B85528_game_task */ virtual ~Unk089BD548();
+    virtual void vfunc_44();
+    virtual void vfunc_48(); /* called by func_09B86678 and func_09B85EC8 */
     /* table +0x14 */ void func_09B85CF0_game_task(int);
     /* table +0x20 */ void func_09B85D78_game_task();
+    /* table +0x24 */ void func_09B85EC8_game_task();
+    /* table +0x38 */ void func_09B86678_game_task();
 };
 
 /* table D_089BD594 */
@@ -1775,6 +1779,7 @@ struct Unk089BEB90 : public Unk09C18FD0_502C {
     /* 0xE0 */ Unk089BEB90_E0 unkE0;
     /* table +0x14 */ void func_09D1CD20_em54(int);
     /* table +0x20 */ void func_09D1A640_em54();
+    /* table +0x24 */ void func_09D1AF38_em54();
     /* table +0x28 */ void func_09D1C2E0_em54();
     /* table +0x38 */ void func_09D1C3E0_em54(int);
 };

@@ -118,7 +118,7 @@ typedef struct Unk09C18FD0_502C {
     /* 0x64 */ unsigned char unk64;
     char pad65[0x1];
     /* 0x66 */ unsigned short unk66;
-    /* 0x68 */ int unk68;
+    /* 0x68 */ struct UnkObj_A *unk68;
     /* 0x6C */ unsigned char unk6C;
     /* 0x6D */ unsigned char unk6D;
     char pad6E[0x2];

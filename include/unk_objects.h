@@ -28,8 +28,7 @@
  * The signedness of the 32-bit fields is the most frequent one, not proven. The other
  * offsets stay raw in the units: their type is not settled, or they are past the last field
  * and may belong to a larger object that starts with this one. The size is not known.
- * 0x790 holds a smaller object, only seen here through its address. 0x1F0, 0x200, 0x220, 0x240, 0x250 and 0x5D0
- * are the starts of vectors: (Vec *)&p->unk200. */
+ * 0x790 holds a smaller object, only seen here through its address. 0x1F0 is the start of four integers used together. */
 #ifdef __cplusplus
 struct UnkObj_A : public Unk089BAB18 {
     UnkObj_A(); /* func_08864440 */

@@ -170,11 +170,11 @@ void Unk089BD3A0::func_09B6EF50_game_task() {
     } else {
         o->unk8B = 0xFF;
         old = ((char *)o->unk10);
-        o->unk15 = *(u16 *)(*(char **)&o->unk68 + 0x1E6);
-        o->unkF = *(u8 *)(*(char **)&o->unk68 + 0x1E9);
-        o->unk10 = (UnkObj_A *)*(char **)&o->unk68;
+        o->unk15 = o->unk68->unk1E6;
+        o->unkF = o->unk68->unk1E9;
+        o->unk10 = o->unk68;
         func_09B67638_game_task(this, 0x1200);
-        func_09B674C0_game_task(this, (UnkObj_A *)*(char **)&o->unk68, 0x22, D_09BFE6D8_game_task);
+        func_09B674C0_game_task(this, o->unk68, 0x22, D_09BFE6D8_game_task);
         o->unk34 = D_09BFE370_game_task[o->unk26];
         o->unk38 = 0;
         vec_copy((Vec *)((char *)o + 0x40), (Vec *)(e + 0x10));
