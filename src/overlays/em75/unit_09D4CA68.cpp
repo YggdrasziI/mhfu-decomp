@@ -8,6 +8,9 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_mtx.h"
+#include "unk_lists.h"
+
+extern "C" {
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -113,53 +116,55 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D4CA68_em75(Unk09C18FD0_502C *p, UnkObj_A *o, s32 key, s32 kind, u16 ax, u16 ay, s32 idx, f32 scale, f32 speed) {
+void Unk089BF43C::func_09D4CA68_em75(UnkObj_A *o, s32 key, s32 kind, s32 ax, u16 ay, f32 scale, f32 speed, s32 idx) {
     Vec off;
     Mtx inv;
     Vec local;
     Unk09C18FD0 *g;
     Unk09C18FD0_502C *n;
 
-    p->unkC = 0x2C;
-    p->unkD = kind;
-    p->unk15 = o->unk1E6;
-    p->unkF = o->unk1E9;
-    p->unk10 = (UnkObj_A *)o;
-    p->unk66 = o->unk1F4;
-    p->unk90[0] = ax;
-    p->unk90[1] = o->unk1F4 + ay;
-    p->unk90[2] = 0;
-    *(u8 *)((char *)p + 0xE0) = idx;
-    *(f32 *)((char *)p + 0xE8) = speed;
+    this->unkC = 0x2C;
+    this->unkD = kind;
+    this->unk15 = o->unk1E6;
+    this->unkF = o->unk1E9;
+    this->unk10 = o;
+    this->unk66 = o->unk1F4;
+    this->unk90[0] = (u16)ax;
+    this->unk90[1] = o->unk1F4 + ay;
+    this->unk90[2] = 0;
+    this->unkE0 = idx;
+    this->unkE8 = speed;
     vec_set(&off, 40.0f, 0.0f, 0.0f, 0.0f);
     vec_rot_y(&off, ANG(o->unk1F4));
-    func_08865F24(o, (Vec *)((char *)p + 0xF0), key);
-    switch (p->unkD) {
+    func_08865F24(o, &this->unkF0, key);
+    switch (this->unkD) {
     case 1:
         break;
     case 3:
         mtx_inverse(&inv, (Mtx *)(o->unk10));
-        vec_xform(&inv, (Vec *)((char *)p + 0xF0), &local);
+        vec_xform(&inv, &this->unkF0, &local);
         local.x = -54.5156f;
         local.y = 559.978f;
         local.z = 443.577f;
-        vec_xform((Mtx *)(o->unk10), &local, (Vec *)((char *)p + 0xF0));
+        vec_xform((Mtx *)(o->unk10), &local, &this->unkF0);
         break;
     }
-    vec_add(&off, (Vec *)((char *)p + 0xF0));
-    vec_set(&p->unkA0, scale, scale, scale, 0.0f);
+    vec_add(&off, &this->unkF0);
+    vec_set(&this->unkA0, scale, scale, scale, 0.0f);
     o->unk33D = 0;
     o->unk3F8 = 0;
     g = D_09C18FD0;
     n = g->unk502C;
     if (n == 0) {
-        g->unk502C = (Unk09C18FD0_502C *)p;
+        g->unk502C = this;
     } else {
-        *(char **)&p->unk4 = (void *)n;
-        *(char **)&p->unk8 = 0;
-        g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
-        g->unk502C = (Unk09C18FD0_502C *)p;
+        this->unk4 = n;
+        this->unk8 = 0;
+        g->unk502C->unk8 = this;
+        g->unk502C = this;
     }
-    g->unk5030 = (Unk09C18FD0_502C *)p;
+    g->unk5030 = this;
     g->unk5034 += 1;
+}
+
 }

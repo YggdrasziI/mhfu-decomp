@@ -41,7 +41,6 @@ extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09D1E0D8_em54(Unk089BEC5C *, Unk09C18FD0_502C *, Vec *, u8);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -105,7 +104,7 @@ void Unk089BEC5C::func_09D1E840_em54() {
                 sub->unk3++;
             }
             if (this->unkD != 4 && this->unkD != 5 && this->unk8A < 7) {
-                func_09D1E0D8_em54(this, this, &sub->unk10, (u8)(f32)(this->unk8A + 1));
+                this->func_09D1E0D8_em54(this, &sub->unk10, (u8)(f32)(this->unk8A + 1));
             }
             break;
         case 1:

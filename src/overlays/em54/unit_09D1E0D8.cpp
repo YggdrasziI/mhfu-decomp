@@ -49,7 +49,7 @@ static inline void link(Unk089BEC5C *p) {
     g->unk5034 += 1;
 }
 
-extern "C" void func_09D1E0D8_em54(char *self, Unk09C18FD0_502C *src, Vec *pos, u8 step) {
+void Unk089BEC5C::func_09D1E0D8_em54(Unk09C18FD0_502C *src, Vec *pos, u8 step) {
     char *mem;
     Unk089BEC5C *p;
 

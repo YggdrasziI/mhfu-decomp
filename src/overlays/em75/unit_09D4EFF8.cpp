@@ -4,6 +4,7 @@
 #include "unk_ground.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef short s16;
@@ -16,7 +17,6 @@ extern Unk09C18FD0 *D_09C18FD0;
 
 extern Unk09D1A060 *D_09D1A060;
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
-void func_09D4EFF8_em75(Unk09C18FD0_502C *p, UnkObj_A *o, Vec *pos, s32 flag, f32 scale);
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -26,42 +26,42 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09D4EFF8_em75(Unk09C18FD0_502C *p, UnkObj_A *o, Vec *pos, s32 flag, f32 scale) {
+void Unk089BF480::func_09D4EFF8_em75(UnkObj_A *o, Vec *pos, f32 scale, s32 flag) {
     Unk09C18FD0 *g;
     Unk09C18FD0_502C *n;
     f32 h;
     f32 y;
 
-    p->unkC = 0x2D;
-    p->unk15 = o->unk1E6;
-    p->unkF = o->unk1E9;
-    p->unk10 = o;
-    p->unk66 = o->unk1F4;
-    *(f32 *)((char *)p + 0xE0) = scale;
-    vec_copy(pos, (Vec *)(&p->unk40));
-    h = func_09C3DA00(D_09D1A060, (Vec *)(&p->unk40));
+    this->unkC = 0x2D;
+    this->unk15 = o->unk1E6;
+    this->unkF = o->unk1E9;
+    this->unk10 = o;
+    this->unk66 = o->unk1F4;
+    *(f32 *)((char *)this + 0xE0) = scale;
+    vec_copy(pos, (Vec *)(&this->unk40));
+    h = func_09C3DA00(D_09D1A060, (Vec *)(&this->unk40));
     if ((u8)flag == 1) {
-        y = p->unk10->unk2CC;
+        y = this->unk10->unk2CC;
         if (h > 50.0f + y || h < y - 50.0f) {
-            p->unk40.y = y;
+            this->unk40.y = y;
         } else {
-            p->unk40.y = h;
+            this->unk40.y = h;
         }
     } else {
-        p->unk40.y = h;
+        this->unk40.y = h;
     }
     o->unk33D = 0;
     o->unk3F8 = 0;
     g = D_09C18FD0;
     n = g->unk502C;
     if (n == 0) {
-        g->unk502C = p;
+        g->unk502C = this;
     } else {
-        p->unk4 = n;
-        p->unk8 = 0;
-        g->unk502C->unk8 = p;
-        g->unk502C = p;
+        this->unk4 = n;
+        this->unk8 = 0;
+        g->unk502C->unk8 = this;
+        g->unk502C = this;
     }
-    g->unk5030 = p;
+    g->unk5030 = this;
     g->unk5034 += 1;
 }

@@ -100,7 +100,7 @@ segments:
       - [0x3DD0, cpp, overlays/em54/unit_09D1DF50]
       - [0x3E18, cpp, overlays/em54/unit_09D1DF98]
       - [0x3E20, cpp, overlays/em54/unit_09D1DFA0]
-      - [0x3E98, c, overlays/em54/unit_09D1E018]
+      - [0x3E98, cpp, overlays/em54/unit_09D1E018]
       - [0x3F58, cpp, overlays/em54/unit_09D1E0D8]
       - [0x40E0, cpp, overlays/em54/unit_09D1E260]
       - [0x46C0, cpp, overlays/em54/unit_09D1E840]
