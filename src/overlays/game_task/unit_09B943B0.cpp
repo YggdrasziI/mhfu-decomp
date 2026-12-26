@@ -25,39 +25,6 @@ typedef struct V3 {
     f32 x, y, z;
 } V3;
 
-typedef struct Node {
-    s32 f0;
-    s32 flags;      /* 0x04 */
-    char pad8[0x18];
-    Vec pos;        /* 0x20 */
-} Node;
-
-typedef struct Part {
-    char pad0[0x10];
-    Vec pos;        /* 0x10 */
-    s16 life;       /* 0x20 */
-    s16 time;       /* 0x22 */
-    char pad24[4];
-    u16 ang;        /* 0x28 */
-    u16 step;       /* 0x2A */
-    char pad2C[4];
-    Node *node;     /* 0x30 */
-    char pad34[0xC];
-    Vec scale;      /* 0x40 */
-    u32 color;      /* 0x50 */
-    char pad54[0xC];
-    Vec v60;        /* 0x60 */
-    char pad70[0x10];
-    Vec v80;        /* 0x80 */
-    char pad90[0x10];
-} Part;
-
-typedef struct Sub {
-    Part part[16];
-    s16 count;      /* 0xA00 */
-    u16 hA02;       /* 0xA02 */
-} Sub;
-
 extern Unk089CC438 *D_089CC438;
 extern s8 D_089AA1C8[];
 extern char *D_09C0A6E8_game_task[];
@@ -75,8 +42,6 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09B9AE38_game_task(Unk09C18FD0_502C *, Part *, Part *, Mtx *, Vec *, s32);
-extern void func_09B9B200_game_task(Unk09C18FD0_502C *, Part *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -111,20 +76,20 @@ static inline u8 alive(UnkObj_A *p) {
 }
 
 s32 Unk089BD83C::func_09B943B0_game_task() {
-    Part *p;
+    Unk089BD83C_E0 *p;
     UnkObj_A *owner = ((UnkObj_A *)this->unk10);
-    Sub *sub = (Sub *)((char *)this + 0xE0);
+    Unk089BD83C_E0_1 *sub = &this->unkE0_1;
     s16 n;
     s16 sk;
     s16 ck;
     u8 moved;
-    Part *prev;
+    Unk089BD83C_E0 *prev;
     Mtx *m;
     Vec v;
     s16 i;
     s32 step;
 
-    p = sub->part;
+    p = sub->unk0;
     n = D_09C0A8A8_game_task[this->unkD];
     sk = D_09C0A8F8_game_task[this->unkD];
     ck = D_09C0A920_game_task[this->unkD];
@@ -132,8 +97,8 @@ s32 Unk089BD83C::func_09B943B0_game_task() {
     switch (this->unk8A) {
     case 0:
         if (alive(owner) == 0 || owner->unk1D4 == 3 || (owner->unk324 != 0x417 && owner->unk324 != 0x41A) || this->unkC2 >= 300) {
-            sub->count = 0;
-            vec_copy(&sub->part[0].v60, &sub->part[0].pos);
+            sub->unkA00 = 0;
+            vec_copy(&sub->unk0[0].unk60[0], &sub->unk0[0].unk10);
             this->unk8A++;
             this->unk14 = 0;
         } else {
@@ -150,67 +115,67 @@ s32 Unk089BD83C::func_09B943B0_game_task() {
         break;
     case 1:
         if (this->unkD == 15) {
-            if (++sub->count >= 0x26) {
+            if (++sub->unkA00 >= 0x26) {
                 return 1;
             }
         } else if (this->unkD == 16) {
-            if (++sub->count >= 0x2E) {
+            if (++sub->unkA00 >= 0x2E) {
                 return 1;
             }
         }
         break;
     }
     for (i = 0; i < n; i++, p++) {
-        p->life++;
+        p->unk20++;
         switch (this->unk8A) {
         case 0:
-            func_09B9AE38_game_task(this, p, prev, m, &sub->part[0].v80, 1);
+            this->func_09B9AE38_game_task(p, prev, m, &sub->unk0[0].unk80[0], 1);
             prev = p;
-            step = p->step;
-            p->ang += step;
-            vec_copy(&p->pos, &this->unk40);
+            step = p->unk2A;
+            p->unk28 += step;
+            vec_copy(&p->unk10, &this->unk40);
             moved = 1;
             break;
         case 1:
         default:
-            p->time++;
-            if (p->time == 0) {
-                func_09B9B200_game_task(this, p);
+            p->unk22++;
+            if (p->unk22 == 0) {
+                this->func_09B9B200_game_task(p);
             }
-            if (p->time > 29) {
+            if (p->unk22 > 29) {
                 continue;
             }
-            if (p->time >= 0) {
-                func_08852200(D_089CC438, (f32)p->time, D_09C0A6E8_game_task[sk], &p->scale);
-                func_088522CC(D_089CC438, D_09C0A7A8_game_task[ck], (s32)(f32)p->time, &p->color);
-                p->pos.y += 2.0f;
+            if (p->unk22 >= 0) {
+                func_08852200(D_089CC438, (f32)p->unk22, D_09C0A6E8_game_task[sk], &p->unk40);
+                func_088522CC(D_089CC438, D_09C0A7A8_game_task[ck], (s32)(f32)p->unk22, &p->unk50);
+                p->unk10.y += 2.0f;
             }
             break;
         case 2:
-            p->time++;
-            if (p->time == 0) {
-                if (sub->hA02 != 0) {
+            p->unk22++;
+            if (p->unk22 == 0) {
+                if (sub->unkA02 != 0) {
                     if (alive(owner) != 0 || owner->unk1D4 != 3) {
-                        func_08865F24((UnkObj_A *)owner, &p->pos, 0x25);
+                        func_08865F24((UnkObj_A *)owner, &p->unk10, 0x25);
                     } else {
-                        sub->hA02 = 0;
-                        p->time = 30;
+                        sub->unkA02 = 0;
+                        p->unk22 = 30;
                     }
                 } else {
-                    p->time = 30;
+                    p->unk22 = 30;
                 }
             }
-            if (p->time > 29 || p->time <= 0) {
+            if (p->unk22 > 29 || p->unk22 <= 0) {
                 continue;
             }
-            func_08852200(D_089CC438, (f32)p->time, D_09C0A6E8_game_task[sk], &p->scale);
-            func_088522CC(D_089CC438, D_09C0A7A8_game_task[ck], (s32)(f32)p->time, &p->color);
-            p->pos.y += 2.0f;
+            func_08852200(D_089CC438, (f32)p->unk22, D_09C0A6E8_game_task[sk], &p->unk40);
+            func_088522CC(D_089CC438, D_09C0A7A8_game_task[ck], (s32)(f32)p->unk22, &p->unk50);
+            p->unk10.y += 2.0f;
             break;
         }
-        if (p->node != 0) {
-            vec_copy(&p->pos, &p->node->pos);
-            p->node->flags &= ~4;
+        if (p->unk30 != 0) {
+            vec_copy(&p->unk10, &p->unk30->unk20);
+            p->unk30->unk4 &= ~4;
         }
     }
     if (moved != 0) {

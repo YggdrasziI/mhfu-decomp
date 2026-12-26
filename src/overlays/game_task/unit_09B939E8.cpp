@@ -7,6 +7,7 @@
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_lists.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -17,81 +18,55 @@ typedef float f32;
 
 typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
-typedef struct Node {
-    char pad0[0x10];
-    s32 id;         /* 0x10 */
-    char pad14[0x1C];
-    Unk09C18FD0_502C *owner;     /* 0x30 */
-    PMFNode pm;         /* 0x34 */
-} Node;
-
-typedef struct Part {
-    s16 id;         /* 0x0 */
-    char pad2[0x1E];
-    s16 h20;
-    s16 h22;
-    char pad24[4];
-    s16 h28;
-    s16 h2A;
-    f32 scale;      /* 0x2C */
-    Node *node;     /* 0x30 */
-    char pad34[0xC];
-    f32 sx, sy, sz; /* 0x40 */
-    char pad4C[4];
-    s32 w50;
-    char pad54[0x4C];
-} Part;
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 D_09C0AAB0_game_task[];
 extern s16 D_09C0A8A8_game_task[];
-extern char *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B9AE38_game_task(Unk09C18FD0_502C *, Part *, Part *, char *, char *, s32);
+extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
 
-static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMFNode pm) {
+static inline void set_owner(Unk09C18FD0_50A0 *n, Unk09C18FD0_502C *o, PMFNode pm) {
     if (o != 0 && pm) {
-        n->owner = o;
-        n->pm = pm;
+        n->unk30 = o;
+        n->unk34 = pm;
     }
 }
 
 void Unk089BD83C::func_09B939E8_game_task() {
-    char *base = (char *)this + 0xE0;
-    Part *p = (Part *)base;
-    Part *prev;
+    Unk089BD83C_E0_1 *t = &this->unkE0_1;
+    Unk089BD83C_E0 *p = t->unk0;
+    Unk089BD83C_E0 *prev;
     s16 n = D_09C0A8A8_game_task[this->unkD];
-    char *m = func_08865F68(this->unk10, D_09C0AAB0_game_task[this->unkD]);
+    Mtx *m = func_08865F68(this->unk10, D_09C0AAB0_game_task[this->unkD]);
     s16 i;
 
-    *(s16 *)(base + 0xA02) = 1;
+    t->unkA02 = 1;
     for (i = 0; i < n; i++, p++) {
-        p->h20 = 0;
-        p->id = i;
-        p->scale = 1.0f;
-        func_09B9AE38_game_task(this, p, prev, m, base + 0x80, 0);
-        p->h20 = n - i;
-        p->h22 = -1 - i;
-        p->h28 = func_088900C4(D_08A631A0, 1);
-        if (p->id == 0) {
-            p->h2A = 0xB6;
+        p->unk20 = 0;
+        p->unk0 = i;
+        p->unk2C = 1.0f;
+        this->func_09B9AE38_game_task(p, prev, m, &t->unk0[0].unk80[0], 0);
+        p->unk20 = n - i;
+        p->unk22 = -1 - i;
+        *(s16 *)&p->unk28 = func_088900C4(D_08A631A0, 1);
+        if (p->unk0 == 0) {
+            *(s16 *)&p->unk2A = 0xB6;
         } else {
-            p->h2A = 0;
+            *(s16 *)&p->unk2A = 0;
         }
-        p->scale += 0.2f * i;
-        p->sx = 1.0f;
-        p->sy = 1.0f;
-        p->sz = 1.0f;
-        p->w50 = -1;
+        p->unk2C += 0.2f * i;
+        p->unk40.x = 1.0f;
+        p->unk40.y = 1.0f;
+        p->unk40.z = 1.0f;
+        p->unk50 = -1;
         prev = p;
-        p->node = func_09B66C68_game_task(D_09C18FD0_game_task);
-        if (p->node != 0) {
-            p->node->id = i;
-            set_owner(p->node, this, &Unk09C18FD0_502C::vfunc_10);
+        p->unk30 = func_09B66C68_game_task(D_09C18FD0_game_task);
+        if (p->unk30 != 0) {
+            p->unk30->unk10 = i;
+            set_owner(p->unk30, this, &Unk09C18FD0_502C::vfunc_10);
         }
     }
 }

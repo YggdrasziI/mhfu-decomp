@@ -3,6 +3,9 @@
  */
 #include "unk_objects.h"
 #include "unk_mtx.h"
+#include "unk_lists.h"
+
+extern "C" {
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -11,40 +14,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Ent {
-    u8 b0;
-    u8 b1;
-    char pad2[0x10 - 0x2];
-    Vec pos;            /* 0x10 */
-    char pad20[0x40 - 0x20];
-    f32 f40;
-    char pad44[0x48 - 0x44];
-    f32 f48;
-    char pad4C[0x4E - 0x4C];
-    u16 h4E;
-    u16 h50;
-    u16 h52;
-    char pad54[0x58 - 0x54];
-    s16 h58;
-    char pad5A;
-    u8 b5B;
-} Ent;
-
-typedef struct Obj {
-    char pad0[0xD];
-    u8 kind;            /* 0x0D */
-    char padE[0x10 - 0xE];
-    UnkObj_A *own;         /* 0x10 */
-    char pad14[0x40 - 0x14];
-    Vec v40;
-    Vec v50;
-    char pad60[0x8B - 0x60];
-    u8 b8B;
-    char pad8C[0x90 - 0x8C];
-    s32 w90;
-    s32 w94;
-} Obj;
 
 typedef struct Row3 { f32 f; f32 pad[2]; } Row3;
 extern u8 D_09C0AAB0_game_task[];
@@ -224,32 +193,34 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 
 #define RAD(a) (6.2831855f * ((360.0f * (f32)(a) / 65536.0f) / 360.0f))
 
-void func_09B9A910_game_task(Obj *o)
+void Unk089BD83C::func_09B9A910_game_task()
 {
     Vec v;
     Mtx *m;
-    u16 *t = (u16 *)((char *)o + 0xE0);
+    u16 *t = (u16 *)((char *)this + 0xE0);
 
-    m = func_08865F68((UnkObj_A *)o->own, D_09C0AAB0_game_task[o->kind]);
-    v.x = D_09C0AAC8_game_task[o->kind].f;
-    v.y = D_09C0AACC_game_task[o->kind].f;
-    v.z = D_09C0AAD0_game_task[o->kind].f;
+    m = func_08865F68((UnkObj_A *)this->unk10, D_09C0AAB0_game_task[this->unkD]);
+    v.x = D_09C0AAC8_game_task[this->unkD].f;
+    v.y = D_09C0AACC_game_task[this->unkD].f;
+    v.z = D_09C0AAD0_game_task[this->unkD].f;
     vec_xform(m, &v, &v);
-    vec_add(&o->v40, &m->r[3], &v);
-    vec_copy(&o->v40, &o->v50);
-    o->w94 = t[2] + angle_of(m->r[2].x, m->r[2].z);
-    switch (o->kind) {
+    vec_add(&this->unk40, &m->r[3], &v);
+    vec_copy(&this->unk40, &this->unk50);
+    this->unk90[1] = t[2] + angle_of(m->r[2].x, m->r[2].z);
+    switch (this->unkD) {
     case 0:
         v.x = 0.0f;
         v.y = 0.0f;
-        v.z = 700.0f * o->own->unk220.z;
-        vec_rot_y(&v, RAD(o->w94));
-        o->v50.x += v.x;
-        o->v50.y += v.y;
-        o->v50.z += v.z;
+        v.z = 700.0f * this->unk10->unk220.z;
+        vec_rot_y(&v, RAD(this->unk90[1]));
+        this->unk50.x += v.x;
+        this->unk50.y += v.y;
+        this->unk50.z += v.z;
         break;
     case 10:
-        o->w90 = t[1] + angle_of(m->r[2].y, sqrt_vfpu(m->r[2].x * m->r[2].x + m->r[2].z * m->r[2].z));
+        this->unk90[0] = t[1] + angle_of(m->r[2].y, sqrt_vfpu(m->r[2].x * m->r[2].x + m->r[2].z * m->r[2].z));
         break;
     }
+}
+
 }

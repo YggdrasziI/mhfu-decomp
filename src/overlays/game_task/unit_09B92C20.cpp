@@ -27,45 +27,6 @@ typedef struct F3 {
 
 typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
-typedef struct Node {
-    char pad0[0x10];
-    s32 id;         /* 0x10 */
-    char pad14[0x1C];
-    Unk09C18FD0_502C *owner;     /* 0x30 */
-    PMFNode pm;         /* 0x34 */
-} Node;
-
-typedef struct Part {
-    u8 type;        /* 0x00 */
-    u8 b1;
-    char pad2[0xE];
-    Vec pos;        /* 0x10 */
-    char pad20[0x20];
-    f32 scale;      /* 0x40 */
-    Node *node;     /* 0x44 */
-    char pad48[4];
-    s16 h4C;
-    s16 h4E;
-    s16 h50;
-    s16 h52;
-    s16 h54;
-    s16 h56;
-    s16 h58;
-    u8 b5A;
-    u8 b5B;
-    char pad5C[4];
-} Part;
-
-typedef struct Sub {
-    s16 h0;
-    s16 h2;
-    s16 h4;
-    s16 h6;
-    f32 f8;
-    char padC[4];
-    Part part[1];   /* 0x10 */
-} Sub;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -91,8 +52,7 @@ extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(Unk08A62D8C *, f32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B9A4E8_game_task(Unk09C18FD0_502C *, Part *);
+extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -101,10 +61,10 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMFNode pm) {
+static inline void set_owner(Unk09C18FD0_50A0 *n, Unk09C18FD0_502C *o, PMFNode pm) {
     if (o != 0 && pm) {
-        n->owner = o;
-        n->pm = pm;
+        n->unk30 = o;
+        n->unk34 = pm;
     }
 }
 
@@ -152,14 +112,14 @@ static inline u16 conv_id(u16 id) {
 }
 
 void Unk089BD83C::func_09B92C20_game_task() {
-    Part *p;
+    Unk089BD83C_E0_2_10 *p;
     UnkObj_A *e = (this->unk10);
-    Sub *sub = (Sub *)((char *)this + 0xE0);
+    Unk089BD83C_E0_2 *sub = &this->unkE0_2;
     s16 i;
     s16 n;
     u16 r;
 
-    p = sub->part;
+    p = sub->unk10;
     switch (this->unkD) {
     case 0:
     case 1:
@@ -167,8 +127,8 @@ void Unk089BD83C::func_09B92C20_game_task() {
     case 4:
     case 0xB:
     case 0x11:
-        sub->h4 = this->unk90[1] - e->unk1F4;
-        sub->h0 = e->unk324;
+        sub->unk4 = this->unk90[1] - e->unk1F4;
+        sub->unk0 = e->unk324;
         break;
     case 6:
         this->unk66 = this->unk90[1] + 0x8000;
@@ -187,10 +147,10 @@ void Unk089BD83C::func_09B92C20_game_task() {
         sound(e, 0x18, &this->unk40, 3);
         break;
     case 0xA:
-        sub->h2 = this->unk90[0];
-        sub->h4 = this->unk90[1] - e->unk1F4;
-        sub->h0 = e->unk324;
-        sub->f8 = e->unk2CC;
+        sub->unk2 = this->unk90[0];
+        sub->unk4 = this->unk90[1] - e->unk1F4;
+        sub->unk0 = e->unk324;
+        sub->unk8 = e->unk2CC;
         func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &this->unkA0, &this->unk50));
         sound(e, 0x3A, &this->unk50, 0x11);
         break;
@@ -208,70 +168,70 @@ void Unk089BD83C::func_09B92C20_game_task() {
     }
     n = D_09C0A8A8_game_task[this->unkD];
     for (i = 0; i < n; i++, p++) {
-        p->h4C = 0;
-        p->type = i;
-        p->b5B = 0;
-        p->scale = e->unk220.x;
-        p->b1 = 1;
-        p->b5A = 1;
-        p->h4E = 0;
-        p->h50 = 0;
-        p->h52 = 0;
-        p->h54 = 0;
-        p->h56 = 0;
-        p->h58 = 0;
+        p->unk4C = 0;
+        p->unk0 = i;
+        p->unk5B = 0;
+        p->unk40 = e->unk220.x;
+        p->unk1 = 1;
+        p->unk5A = 1;
+        *(s16 *)&p->unk4E = 0;
+        *(s16 *)&p->unk50 = 0;
+        *(s16 *)&p->unk52 = 0;
+        *(s16 *)&p->unk54 = 0;
+        *(s16 *)&p->unk56 = 0;
+        p->unk58 = 0;
         switch (this->unkD) {
         case 0:
-            p->h4C = -D_09C09248_game_task[p->type];
+            p->unk4C = -D_09C09248_game_task[p->unk0];
             switch (i) {
             case 0:
             default:
-                p->type = 0;
-                p->b1 = 0;
+                p->unk0 = 0;
+                p->unk1 = 0;
                 break;
             case 1:
             case 2:
-                p->type = 1;
-                p->b1 = 0;
+                p->unk0 = 1;
+                p->unk1 = 0;
                 break;
             case 3:
             case 4:
             case 5:
-                p->type = 2;
+                p->unk0 = 2;
                 break;
             case 6:
             case 7:
-                p->type = 3;
-                p->b1 = 0;
-                p->b5A = 0;
+                p->unk0 = 3;
+                p->unk1 = 0;
+                p->unk5A = 0;
                 break;
             }
             break;
         case 1:
         case 0x12:
-            p->h4C = -D_09C09450_game_task[i];
+            p->unk4C = -D_09C09450_game_task[i];
             if (i <= 0) {
-                p->type = 0;
-                p->b1 = 0;
-                p->h52 = func_088900C4(D_08A631A0, 1);
-                p->h58 = 0x444;
+                p->unk0 = 0;
+                p->unk1 = 0;
+                *(s16 *)&p->unk52 = func_088900C4(D_08A631A0, 1);
+                p->unk58 = 0x444;
             } else {
-                p->type = 1;
+                p->unk0 = 1;
             }
             break;
         case 2:
-            vec_copy(&this->unk40, &p->pos);
-            p->h4E = this->unk90[0];
-            p->h50 = this->unk90[1];
-            switch (p->type) {
+            vec_copy(&this->unk40, &p->unk10);
+            *(s16 *)&p->unk4E = this->unk90[0];
+            *(s16 *)&p->unk50 = this->unk90[1];
+            switch (p->unk0) {
             case 0:
-                p->b1 = 0;
-                p->h52 = func_088900C4(D_08A631A0, 1);
-                p->h58 = 0x1000;
+                p->unk1 = 0;
+                *(s16 *)&p->unk52 = func_088900C4(D_08A631A0, 1);
+                p->unk58 = 0x1000;
                 break;
             case 1:
-                p->b1 = 0;
-                p->h52 = func_088900C4(D_08A631A0, 1);
+                p->unk1 = 0;
+                *(s16 *)&p->unk52 = func_088900C4(D_08A631A0, 1);
                 break;
             case 2:
                 break;
@@ -282,30 +242,30 @@ void Unk089BD83C::func_09B92C20_game_task() {
         case 3:
         case 5:
         case 8:
-            p->scale *= 5.0f;
+            p->unk40 *= 5.0f;
             switch (i) {
             case 0:
-                p->type = 1;
-                p->b5B = 1;
-                p->h54 = 0x1222;
-                p->h56 = 0x234;
-                p->h58 = 0;
+                p->unk0 = 1;
+                p->unk5B = 1;
+                *(s16 *)&p->unk54 = 0x1222;
+                *(s16 *)&p->unk56 = 0x234;
+                p->unk58 = 0;
                 break;
             case 1:
-                p->scale *= 0.9f;
-                p->b5B = 0;
-                p->h54 = -0xACE;
-                p->h56 = -0x40D;
-                p->h58 = 0;
+                p->unk40 *= 0.9f;
+                p->unk5B = 0;
+                *(s16 *)&p->unk54 = -0xACE;
+                *(s16 *)&p->unk56 = -0x40D;
+                p->unk58 = 0;
                 break;
             case 2:
-                p->type = 0;
+                p->unk0 = 0;
                 break;
             case 3: {
                 Vec *t;
 
-                p->type = 2;
-                p->h4E = 0x4000;
+                p->unk0 = 2;
+                *(s16 *)&p->unk4E = 0x4000;
                 switch (conv_id(this->unk18)) {
                 case 0xC:
                 default:
@@ -321,23 +281,23 @@ void Unk089BD83C::func_09B92C20_game_task() {
                     t = D_09C09910_game_task;
                     break;
                 }
-                p->pos.x = t[this->unk8A].x;
-                p->pos.y = 20.0f + t[this->unk8A].y;
-                p->pos.z = t[this->unk8A].z;
+                p->unk10.x = t[this->unk8A].x;
+                p->unk10.y = 20.0f + t[this->unk8A].y;
+                p->unk10.z = t[this->unk8A].z;
                 break;
             }
             }
-            switch (p->type) {
+            switch (p->unk0) {
             case 0:
-                p->h52 = func_088900C4(D_08A631A0, 1);
+                *(s16 *)&p->unk52 = func_088900C4(D_08A631A0, 1);
                 break;
             case 1:
             default:
                 r = func_088900C4(D_08A631A0, 1);
-                p->h4E = r & 0xF000;
-                p->h50 = (r << 4) & 0xF000;
-                p->h52 = (r << 8) & 0xF000;
-                p->b1 = 0;
+                *(s16 *)&p->unk4E = r & 0xF000;
+                *(s16 *)&p->unk50 = (r << 4) & 0xF000;
+                *(s16 *)&p->unk52 = (r << 8) & 0xF000;
+                p->unk1 = 0;
                 break;
             case 2:
                 break;
@@ -345,148 +305,148 @@ void Unk089BD83C::func_09B92C20_game_task() {
             break;
         case 4:
         case 0x11:
-            p->h4C = -D_09C09710_game_task[i];
+            p->unk4C = -D_09C09710_game_task[i];
             if (i <= 0) {
-                vec_copy(&this->unk40, &p->pos);
-                p->h4E = this->unk90[0];
-                p->h50 = this->unk90[1];
-                p->h52 = func_088900C4(D_08A631A0, 1);
-                p->h58 = 0xE39;
-                p->b1 = 0;
-                p->b5B = 0;
-                p->type = 0;
+                vec_copy(&this->unk40, &p->unk10);
+                *(s16 *)&p->unk4E = this->unk90[0];
+                *(s16 *)&p->unk50 = this->unk90[1];
+                *(s16 *)&p->unk52 = func_088900C4(D_08A631A0, 1);
+                p->unk58 = 0xE39;
+                p->unk1 = 0;
+                p->unk5B = 0;
+                p->unk0 = 0;
             } else if (i < 5) {
-                p->type = 1;
+                p->unk0 = 1;
             } else {
-                p->type = func_088900C4(D_08A631A0, 1) % 3 + 1;
+                p->unk0 = func_088900C4(D_08A631A0, 1) % 3 + 1;
             }
             break;
         case 6:
-            func_09B9A4E8_game_task(this, p);
-            p->pos.y = e->unk2CC;
+            this->func_09B9A4E8_game_task(p);
+            p->unk10.y = e->unk2CC;
             break;
         case 7: {
             F3 v __attribute__((aligned(16)));
 
-            p->type = 0;
-            vec_copy(&this->unk40, &p->pos);
-            p->h4C = -4;
+            p->unk0 = 0;
+            vec_copy(&this->unk40, &p->unk10);
+            p->unk4C = -4;
             v = D_09C0AAC8_game_task[this->unkD];
             v.x += (func_088900C4(D_08A631A0, 1) & 0x3F) - 0x20;
             v.y += (func_088900C4(D_08A631A0, 1) & 0x1F) - 0x10;
             v.x += (func_088900C4(D_08A631A0, 1) & 0x3F) - 0x20; /* x again, as the original */
-            p->pos.x += v.x;
-            p->pos.y += v.y;
-            p->pos.z += v.z;
-            p->h52 = func_088900C4(D_08A631A0, 1);
-            p->h58 = 0x5B;
+            p->unk10.x += v.x;
+            p->unk10.y += v.y;
+            p->unk10.z += v.z;
+            *(s16 *)&p->unk52 = func_088900C4(D_08A631A0, 1);
+            p->unk58 = 0x5B;
             r = func_088900C4(D_08A631A0, 1);
             if (r & 1) {
-                p->h58 = -p->h58;
+                p->unk58 = -p->unk58;
             }
-            p->b5B = (r >> 1) & 1;
+            p->unk5B = (r >> 1) & 1;
             break;
         }
         case 9:
-            p->type = 0;
-            p->h4C = -i * 2;
+            p->unk0 = 0;
+            p->unk4C = -i * 2;
             break;
         case 0xA:
             if (this->unk8B == 1) {
-                p->h58 = 0x38E;
-                p->scale = 0.055999998f;
+                p->unk58 = 0x38E;
+                p->unk40 = 0.055999998f;
             } else {
-                p->scale = 1.0f;
+                p->unk40 = 1.0f;
             }
-            p->b5B = 0;
-            p->b1 = 0;
+            p->unk5B = 0;
+            p->unk1 = 0;
             break;
         case 0xB:
-            p->b5B = 0;
-            p->h52 = func_088900C4(D_08A631A0, 1);
-            p->h58 = 0xB61;
-            p->b1 = 0;
+            p->unk5B = 0;
+            *(s16 *)&p->unk52 = func_088900C4(D_08A631A0, 1);
+            p->unk58 = 0xB61;
+            p->unk1 = 0;
             break;
         case 0xC:
         case 0xE:
-            vec_copy(&this->unk40, &p->pos);
+            vec_copy(&this->unk40, &p->unk10);
             if (this->unkD == 0xC) {
-                p->scale *= 1.5f;
+                p->unk40 *= 1.5f;
                 if (this->unk8B < 0x18) {
-                    p->h4C -= 0x1E;
+                    p->unk4C -= 0x1E;
                 }
             } else {
-                p->scale *= 2.0f;
-                p->h4C -= 0x1E;
+                p->unk40 *= 2.0f;
+                p->unk4C -= 0x1E;
             }
-            switch (p->type) {
+            switch (p->unk0) {
             case 0:
-                p->h52 = D_09C09E50_game_task[this->unk8A];
+                *(s16 *)&p->unk52 = D_09C09E50_game_task[this->unk8A];
                 break;
             case 1:
-                p->h52 = func_088900C4(D_08A631A0, 1);
+                *(s16 *)&p->unk52 = func_088900C4(D_08A631A0, 1);
                 break;
             case 2:
-                p->b1 = 0;
-                p->h50 = func_088900C4(D_08A631A0, 1);
-                p->pos.y += 5.0f * p->scale;
+                p->unk1 = 0;
+                *(s16 *)&p->unk50 = func_088900C4(D_08A631A0, 1);
+                p->unk10.y += 5.0f * p->unk40;
                 break;
             case 4:
-                p->h52 = func_088900C4(D_08A631A0, 1);
+                *(s16 *)&p->unk52 = func_088900C4(D_08A631A0, 1);
                 break;
             case 5:
                 if (this->unkD == 0xC) {
                     if (this->unk8B < 0x18) {
-                        p->h4C = 0;
+                        p->unk4C = 0;
                     } else {
-                        p->h4C = D_09C09E68_game_task[p->type];
+                        p->unk4C = D_09C09E68_game_task[p->unk0];
                     }
                 } else {
-                    p->h4C = 0;
+                    p->unk4C = 0;
                 }
-                p->h4E = 0x4000;
-                p->pos.y += 5.0f;
+                *(s16 *)&p->unk4E = 0x4000;
+                p->unk10.y += 5.0f;
                 break;
             case 6:
-                p->h50 = func_088900C4(D_08A631A0, 1);
+                *(s16 *)&p->unk50 = func_088900C4(D_08A631A0, 1);
                 break;
             }
             break;
         case 0xD:
-            vec_copy(&this->unk40, &p->pos);
-            p->scale = 1.8f;
-            p->h4E = this->unk90[0];
-            p->h50 = this->unk90[1];
-            switch (p->type) {
+            vec_copy(&this->unk40, &p->unk10);
+            p->unk40 = 1.8f;
+            *(s16 *)&p->unk4E = this->unk90[0];
+            *(s16 *)&p->unk50 = this->unk90[1];
+            switch (p->unk0) {
             case 0:
-                p->b1 = 0;
-                p->h52 = func_088900C4(D_08A631A0, 1);
-                p->h58 = 0x1000;
+                p->unk1 = 0;
+                *(s16 *)&p->unk52 = func_088900C4(D_08A631A0, 1);
+                p->unk58 = 0x1000;
                 break;
             case 1:
-                p->b1 = 0;
-                p->h52 = func_088900C4(D_08A631A0, 1);
-                p->h58 = 0x71C;
+                p->unk1 = 0;
+                *(s16 *)&p->unk52 = func_088900C4(D_08A631A0, 1);
+                p->unk58 = 0x71C;
                 break;
             case 2:
-                p->h4C = -0xF;
-                p->b1 = 0;
-                p->h52 = func_088900C4(D_08A631A0, 1);
-                p->h58 = 0x71C;
+                p->unk4C = -0xF;
+                p->unk1 = 0;
+                *(s16 *)&p->unk52 = func_088900C4(D_08A631A0, 1);
+                p->unk58 = 0x71C;
                 break;
             case 3:
             case 4:
                 break;
             case 5:
-                p->b1 = 0;
+                p->unk1 = 0;
                 break;
             }
             break;
         }
-        p->node = func_09B66C68_game_task(D_09C18FD0_game_task);
-        if (p->node != 0) {
-            p->node->id = i;
-            set_owner(p->node, this, &Unk09C18FD0_502C::vfunc_10);
+        p->unk44 = func_09B66C68_game_task(D_09C18FD0_game_task);
+        if (p->unk44 != 0) {
+            p->unk44->unk10 = i;
+            set_owner(p->unk44, this, &Unk09C18FD0_502C::vfunc_10);
         }
     }
 }

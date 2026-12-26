@@ -3,6 +3,9 @@
  */
 #include "unk_main.h"
 #include "unk_game.h"
+#include "unk_lists.h"
+
+extern "C" {
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -17,14 +20,16 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk089CC438 *D_089CC438;
 extern f32 func_088526F8(Unk089CC438 *);
 
-void func_09B9A838_game_task(char *o, char *e)
+void Unk089BD83C::func_09B9A838_game_task(Unk089BD83C_E0_2_10 *e)
 {
-    *(u16 *)(e + 0x52) = func_088900C4(D_08A631A0, 1);
-    *(s16 *)(e + 0x58) = 0x71C;
+    e->unk52 = func_088900C4(D_08A631A0, 1);
+    e->unk58 = 0x71C;
     if (func_088900C4(D_08A631A0, 1) & 1) {
-        *(s16 *)(e + 0x58) = -*(s16 *)(e + 0x58);
+        e->unk58 = -e->unk58;
     }
-    *(f32 *)(e + 0x10) = *(f32 *)(e + 0x40) * (40.0f * func_088526F8(D_089CC438));
-    *(f32 *)(e + 0x14) = *(f32 *)(e + 0x40) * (40.0f * func_088526F8(D_089CC438));
-    *(f32 *)(e + 0x18) = *(f32 *)(e + 0x40) * (40.0f * func_088526F8(D_089CC438));
+    e->unk10.x = e->unk40 * (40.0f * func_088526F8(D_089CC438));
+    e->unk10.y = e->unk40 * (40.0f * func_088526F8(D_089CC438));
+    e->unk10.z = e->unk40 * (40.0f * func_088526F8(D_089CC438));
+}
+
 }

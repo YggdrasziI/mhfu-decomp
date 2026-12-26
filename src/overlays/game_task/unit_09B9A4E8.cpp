@@ -3,7 +3,9 @@
  */
 #include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_lists.h"
 
+extern "C" {
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -18,7 +20,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 D_09C097D8_game_task[];
 extern u16 D_09C097E8_game_task[];
 
-void func_09B9A4E8_game_task(Unk09C18FD0_502C *obj, u8 *out)
+void Unk089BD83C::func_09B9A4E8_game_task(Unk089BD83C_E0_2_10 *out)
 {
     const u16 *tbl;
     const u8 *kinds;
@@ -28,27 +30,29 @@ void func_09B9A4E8_game_task(Unk09C18FD0_502C *obj, u8 *out)
 
     tbl = D_09C097E8_game_task;
     kinds = D_09C097D8_game_task;
-    idx = obj->unk8A;
+    idx = this->unk8A;
     kinds += idx;
     v = *kinds;
     if (v == 0xFF) {
-        out[0] = 0xFF;
+        out->unk0 = 0xFF;
     } else {
-        out[0] = v;
-        *(s16 *)(out + 0x4C) = obj->unkC2 - tbl[obj->unk8A];
-        switch (out[0]) {
+        out->unk0 = v;
+        out->unk4C = this->unkC2 - tbl[this->unk8A];
+        switch (out->unk0) {
         case 1:
-            base = obj->unk90[1] + 0x8000 + (obj->unk8A % 3 - 1) * 0x18E4;
-            *(s16 *)(out + 0x50) = base + ((func_088900C4(D_08A631A0, 1) & 0x1FFF) - 0x1000);
+            base = this->unk90[1] + 0x8000 + (this->unk8A % 3 - 1) * 0x18E4;
+            out->unk50 = base + ((func_088900C4(D_08A631A0, 1) & 0x1FFF) - 0x1000);
             break;
         case 2:
-            base = obj->unk90[1] + 0x8000 + (((obj->unk8A & 1) - 1) << 13);
-            *(s16 *)(out + 0x50) = base + (func_088900C4(D_08A631A0, 1) & 0x1FFF);
+            base = this->unk90[1] + 0x8000 + (((this->unk8A & 1) - 1) << 13);
+            out->unk50 = base + (func_088900C4(D_08A631A0, 1) & 0x1FFF);
             break;
         default:
-            *(s16 *)(out + 0x50) = obj->unk90[1];
+            out->unk50 = this->unk90[1];
             break;
         }
-        obj->unk8A += 1;
+        this->unk8A += 1;
     }
+}
+
 }

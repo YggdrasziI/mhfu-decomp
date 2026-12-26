@@ -5,7 +5,9 @@
  * the original file probably holds them too, with functions that do not match yet.
  */
 #include "unk_mtx.h"
+#include "unk_lists.h"
 
+extern "C" {
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -14,15 +16,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Elem {
-    s16 h0;
-    char pad2[0x10 - 2];
-    Vec pos;            /* 0x10 */
-    char pad20[0x60 - 0x20];
-    Vec v60[2];
-    Vec v80[2];
-} Elem;
 
 /* Copies of the functions of unit_09B97AB0.c and unit_09B97AD8.c, not in the image twice:
  * the build removes them and binds the calls to the others (decomp.toml
@@ -196,7 +189,6 @@ static inline void vec_rot_y(Vec *v, f32 ang) {
 
 #define RAD(a) (6.2831855f * ((360.0f * (f32)(a) / 65536.0f) / 360.0f))
 
-extern f32 func_09B9B258_game_task(char *);
 
 #define angle_of(y, x) ((s32)(0.5f + 65536.0f * func_09B97AD8_game_task(y, x) / 6.2831855f) & 0xFFFF)
 
@@ -210,7 +202,7 @@ static inline f32 ramp(s16 t) {
     return 100.0f;
 }
 
-void func_09B9AE38_game_task(char *o, Elem *e, Elem *prev, Mtx *m, Vec *v, s32 mode)
+void Unk089BD83C::func_09B9AE38_game_task(Unk089BD83C_E0 *e, Unk089BD83C_E0 *prev, Mtx *m, Vec *v, s32 mode)
 {
     Vec d;
     f32 scale;
@@ -218,49 +210,51 @@ void func_09B9AE38_game_task(char *o, Elem *e, Elem *prev, Mtx *m, Vec *v, s32 m
     u32 yaw;
     u32 pitch;
 
-    switch (e->h0) {
+    switch (e->unk0) {
     case 0:
-        e->pos.x = m->r[3].x;
-        e->pos.y = m->r[3].y;
-        e->pos.z = m->r[3].z;
+        e->unk10.x = m->r[3].x;
+        e->unk10.y = m->r[3].y;
+        e->unk10.z = m->r[3].z;
         vec_copy(&m->r[2], &d);
         yaw = angle_of(d.x, d.z);
         pitch = angle_of(d.y, func_09B97AB0_game_task(d.x * d.x + d.z * d.z));
         v->x = 0.0f;
         v->y = 0.0f;
         v->z = 1.0f;
-        vec_rot_x(v, RAD(*(s32 *)(o + 0x90)));
+        vec_rot_x(v, RAD(this->unk90[0]));
         vec_rot_y(v, RAD(yaw));
-        e->v60[0].x = e->pos.x + 150.0f * v->x;
-        e->v60[0].y = e->pos.y + 150.0f * v->y;
-        e->v60[0].z = e->pos.z + 150.0f * v->z;
+        e->unk60[0].x = e->unk10.x + 150.0f * v->x;
+        e->unk60[0].y = e->unk10.y + 150.0f * v->y;
+        e->unk60[0].z = e->unk10.z + 150.0f * v->z;
         return;
     case 1:
-        scale = 300.0f * func_09B9B258_game_task(o);
+        scale = 300.0f * this->func_09B9B258_game_task();
         break;
     default:
-        scale = ramp(*(s16 *)(o + 0xC2));
+        scale = ramp(this->unkC2);
         break;
     }
     if ((s16)mode == 0) {
         for (i = 0; i < 2; i++) {
-            vec_copy(v, &e->v80[i]);
-            vec_copy(&prev->pos, &e->v60[i]);
+            vec_copy(v, &e->unk80[i]);
+            vec_copy(&prev->unk10, &e->unk60[i]);
         }
     } else {
         for (i = 0; i < 1; i++) {
-            if (e->h0 == 1) {
-                vec_copy(v, &e->v80[i]);
-                vec_copy(&prev->pos, &e->v60[i]);
+            if (e->unk0 == 1) {
+                vec_copy(v, &e->unk80[i]);
+                vec_copy(&prev->unk10, &e->unk60[i]);
             } else {
-                vec_copy(&e->v80[i + 1], &e->v80[i]);
-                vec_copy(&e->v60[i + 1], &e->v60[i]);
+                vec_copy(&e->unk80[i + 1], &e->unk80[i]);
+                vec_copy(&e->unk60[i + 1], &e->unk60[i]);
             }
         }
-        vec_copy(v, &e->v80[1]);
-        vec_copy(&prev->pos, &e->v60[1]);
+        vec_copy(v, &e->unk80[1]);
+        vec_copy(&prev->unk10, &e->unk60[1]);
     }
-    e->pos.x = e->v60[0].x + e->v80[0].x * scale;
-    e->pos.y = e->v60[0].y + e->v80[0].y * scale;
-    e->pos.z = e->v60[0].z + e->v80[0].z * scale;
+    e->unk10.x = e->unk60[0].x + e->unk80[0].x * scale;
+    e->unk10.y = e->unk60[0].y + e->unk80[0].y * scale;
+    e->unk10.z = e->unk60[0].z + e->unk80[0].z * scale;
+}
+
 }
