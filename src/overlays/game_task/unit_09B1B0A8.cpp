@@ -22,18 +22,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-};
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern u16 D_09CE5008[];
@@ -143,19 +131,19 @@ extern "C" void func_09B1B0A8_game_task(Unk09AC46B0 *p) {
             }
             switch (conv_id(p->unk29A)) {
             case 0x22:
-                ((Obj *)p)->vfunc_88(7, 0, 0);
+                p->vfunc_88(7, 0, 0);
                 break;
             case 0x26:
-                ((Obj *)p)->vfunc_88(7, 0, 0);
+                p->vfunc_88(7, 0, 0);
                 break;
             case 0x27:
-                ((Obj *)p)->vfunc_88(7, 0, 0);
+                p->vfunc_88(7, 0, 0);
                 break;
             case 0x75:
-                ((Obj *)p)->vfunc_88(7, 1, 0);
+                p->vfunc_88(7, 1, 0);
                 break;
             default:
-                ((Obj *)p)->vfunc_88(0, 0xB, 0);
+                p->vfunc_88(0, 0xB, 0);
                 break;
             }
         } else {

@@ -8,8 +8,7 @@
 /* func_09B0B910_game_task: two-step sequence on p[0x1D5]; step 0 sets up
  * the record at q (+0x30..+0x38, angle from +0x1F4) and a 40-frame countdown
  * at +0x414; step 1 fades the byte at +0x230 (255 * t / 40) and, when the
- * countdown ends, calls the virtual function at vtable offset 0x88.
- * VObj is a placeholder class. Names are hypotheses.
+ * countdown ends, calls the virtual function at vtable offset 0x88. Names are hypotheses.
  */
 typedef int s32;
 typedef short s16;
@@ -17,42 +16,6 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C();
-    virtual void vfunc_70();
-    virtual void vfunc_74();
-    virtual void vfunc_78();
-    virtual void vfunc_7C();
-    virtual void vfunc_80();
-    virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-};
 
 extern Unk08A62C7C *D_08A62C7C;
 extern "C" s32 func_09AC92B0_game_task(Unk09AC46B0 *p, u8 mode, s16 t);
@@ -90,7 +53,7 @@ extern "C" void func_09B0B910_game_task(Unk089BC65C *p, Unk089BC65C_790 *q) {
             p->unk230 = 0;
             p->unk638 &= ~0x8000;
             p->unk1D5 += 1;
-            ((VObj *)p)->vfunc_88(5, 4, 4);
+            p->vfunc_88(5, 4, 4);
         } else {
             p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 40.0f));
         }

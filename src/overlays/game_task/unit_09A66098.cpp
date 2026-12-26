@@ -29,24 +29,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct Mgr {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual s32 vfunc_18(u16);
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34(u16, s32, s32, s32, s32 *, s32);
-    virtual s32 vfunc_38();
-    virtual s32 vfunc_3C(u16);
-    virtual s32 vfunc_40(s32);
-};
-
 extern "C" {
 
 extern Unk089CC434 *D_089CC434;

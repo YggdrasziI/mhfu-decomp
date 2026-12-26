@@ -5,7 +5,7 @@
 #include "unk_kinds.h"
 
 /* Scripted sequence on the byte at +0x1D5 (0 to 5), left early when
- * func_09AD7EA8 returns 1. VObj is a placeholder class. */
+ * func_09AD7EA8 returns 1. */
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -14,42 +14,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C();
-    virtual void vfunc_70();
-    virtual void vfunc_74();
-    virtual void vfunc_78();
-    virtual void vfunc_7C();
-    virtual void vfunc_80();
-    virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-};
 
 extern "C" {
 extern u8 func_09AD7EA8(Unk09AC46B0 *);
@@ -105,7 +69,7 @@ extern "C" void func_09D31838_em75(Unk089BB69C *p) {
         p->unk1F4 = 0xE39;
         p->unk280 = 0;
         func_09AC8EE0(p, 0x33, 0, 0);
-        ((VObj *)p)->vfunc_88(6, 0x99, 4);
+        p->vfunc_88(6, 0x99, 4);
         return;
     }
     switch (p->unk1D5) {

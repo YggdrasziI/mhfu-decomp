@@ -10,18 +10,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-};
-
 extern "C" {
 
 extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
@@ -116,21 +104,21 @@ void func_09D1D980_em21(Unk089BB990 *p, s32 a1, u8 a2) {
             break;
         }
         if (p->unk6DB && func_09D288F0_em21(p, 0) == 0) {
-            ((Obj *)p)->vfunc_88(0, 1, 1);
+            p->vfunc_88(0, 1, 1);
             return;
         }
         break;
     case 0x4:
     case 0x5:
         if (p->unk6DB && func_09D288F0_em21(p, 0) == 0) {
-            ((Obj *)p)->vfunc_88(0, 1, 1);
+            p->vfunc_88(0, 1, 1);
             return;
         }
         func_09AD9860(p, 1000.0f, 500.0f, 0);
         break;
     case 0x6:
         if (p->unk6DB && func_09D288F0_em21(p, 0) == 0) {
-            ((Obj *)p)->vfunc_88(0, 1, 1);
+            p->vfunc_88(0, 1, 1);
             return;
         }
         a1 = 8;
@@ -138,7 +126,7 @@ void func_09D1D980_em21(Unk089BB990 *p, s32 a1, u8 a2) {
     case 0xA:
     case 0xB:
         if (p->unk6DB && func_09D288F0_em21(p, 0) == 0) {
-            ((Obj *)p)->vfunc_88(0, 1, 1);
+            p->vfunc_88(0, 1, 1);
             return;
         }
         q->unk7 = 4;

@@ -29,25 +29,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-struct VObj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual char *v3C(u8);
-    virtual s32 v40();
-    virtual char *v44();
-};
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CC01C *D_089CC01C;

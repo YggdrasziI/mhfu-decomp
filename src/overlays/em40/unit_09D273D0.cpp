@@ -1,6 +1,6 @@
 /* func_09D273D0_em40: same code as func_09D28A30_em20
  * (src/overlays/em20/unit_09D28A30.cpp), the every-135-ticks call going to
- * func_09D2BDB0_em40 and step 0 also clears the byte at +0x4B6. VObj is a placeholder class. Names are hypotheses.
+ * func_09D2BDB0_em40 and step 0 also clears the byte at +0x4B6. Names are hypotheses.
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
@@ -12,42 +12,6 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C();
-    virtual void vfunc_70();
-    virtual void vfunc_74();
-    virtual void vfunc_78();
-    virtual void vfunc_7C();
-    virtual void vfunc_80();
-    virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-};
 
 extern Unk08A62C7C *D_08A62C7C;
 extern "C" void func_09AD8708(UnkObj_A *p, int b);
@@ -103,7 +67,7 @@ extern "C" void func_09D273D0_em40(Unk089BB798 *p) {
         }
         if (p->unk414 <= 0) {
             if (p->unk6DB != 0) {
-                ((VObj *)p)->vfunc_88(5, 3, 4);
+                p->vfunc_88(5, 3, 4);
             }
         } else {
             p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 150.0f));

@@ -18,17 +18,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C(s32, s32, s32);
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -101,7 +90,7 @@ void func_09AABFA8_lobby_task(Unk088CE05C *p, s32 mode) {
     default:
         if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1 && *(s32 *)D_09B22D70_lobby_task == 0) {
             if (p->unk484 & 0x8000) {
-                ((Obj *)p)->vfunc_6C(0, 0x11, 0);
+                p->vfunc_6C(0, 0x11, 0);
                 if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
                     member_clear(D_09A0B544);
                     func_0889D6EC(D_09A0B544);

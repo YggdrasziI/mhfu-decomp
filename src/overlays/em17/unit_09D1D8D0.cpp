@@ -11,14 +11,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48();
-};
-
 extern "C" {
 
 extern void func_09ACC3A0(Unk09AC46B0 *p);
@@ -95,7 +87,7 @@ void func_09D1D8D0_em17(Unk089BBB88 *p, s32 a1, u8 a2) {
         vec_copy(&p->unk5D0, &p->unk200);
         break;
     case 0x26:
-        ((Obj *)p)->vfunc_48();
+        p->vfunc_48();
         break;
     }
     p->unk280 = 0;

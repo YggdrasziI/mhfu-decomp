@@ -12,29 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54(s32, s32, void *, s32);
-};
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
@@ -88,9 +65,9 @@ void Unk09A652A0::func_09A67530_game_task(u16 a1, u8 a2, s32 a3) {
     if ((s32)(this->unk1E6 == D_089CC438->unk28) == 1) {
         if (!(flags & 2)) {
             if (flags & 0x10) {
-                ((VObj *)this)->vfunc_54(6, a3, 0, 0);
+                this->vfunc_54(6, a3, 0, 0);
             } else {
-                ((VObj *)this)->vfunc_54(1, a3, 0, 0);
+                this->vfunc_54(1, a3, 0, 0);
             }
         }
     } else if (func_08865CB8(this, 0, 0) != 0) {

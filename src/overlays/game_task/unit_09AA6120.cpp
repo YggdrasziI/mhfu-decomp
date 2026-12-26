@@ -25,29 +25,6 @@ typedef struct {
     u8 pad[0x15];
 } Item18;
 
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54(s32, u16, s32, s32);
-};
-
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern "C" Unk089CC438 *D_089CC438;
@@ -119,7 +96,7 @@ extern "C" s32 func_09AA6120_game_task(Unk09A652A0 *self) {
             if (func_088D722C(self) & 0xFF) {
                 self->unk5CA = e->unk5CA;
                 self->unk5CC = e->unk5CC;
-                ((VObj *)self)->vfunc_54(7, e->unk1E6, 0, 0);
+                self->vfunc_54(7, e->unk1E6, 0, 0);
                 func_09A67778_game_task(self, 0, 0x68, 0);
                 return 1;
             }
@@ -129,7 +106,7 @@ extern "C" s32 func_09AA6120_game_task(Unk09A652A0 *self) {
             if (func_08856920(D_089CC438, e->unk5CA) >= e->unk5CC) {
                 self->unk5CA = e->unk5CA;
                 self->unk5CC = e->unk5CC;
-                ((VObj *)self)->vfunc_54(7, e->unk1E6, 0, 0);
+                self->vfunc_54(7, e->unk1E6, 0, 0);
                 self->unk5EE = D_089CC438->unk420;
                 func_09A67778_game_task(self, 0, 0x68, 0);
                 return 1;

@@ -11,37 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct Obj {
-    virtual void v_0();
-    virtual void v_1();
-    virtual void v_2();
-    virtual void v_3();
-    virtual void v_4();
-    virtual void v_5();
-    virtual void v_6();
-    virtual void v_7();
-    virtual void v_8();
-    virtual void v_9();
-    virtual void v_10();
-    virtual void v_11();
-    virtual void v_12();
-    virtual void v_13();
-    virtual void v_14();
-    virtual void v_15();
-    virtual void v_16();
-    virtual void v_17();
-    virtual void v_18();
-    virtual void v_19();
-    virtual void v_20();
-    virtual void v_21();
-    virtual void v_22();
-    virtual void v_23();
-    virtual void v_24();
-    virtual void v_25(s32, s32, s32);
-};
-
-#define VCALL(p, a, b, c) ((Obj *)(p))->v_25(a, b, c)
-
 extern "C" {
 extern void func_09A8BB90_game_task(Unk09A652A0 *);
 extern void func_09BA8E40_game_task(Unk09A652A0 *);
@@ -51,7 +20,7 @@ extern "C" void func_09BA8DD0_game_task(Unk09A652A0 *p) {
     p->unk111C &= ~0x800;
     func_09A8BB90_game_task(p);
     if (p->unk1120 == 1) {
-        VCALL((char *)p, 1, 3, 4);
+        p->vfunc_6C(1, 3, 4);
     } else {
         func_09BA8E40_game_task(p);
     }

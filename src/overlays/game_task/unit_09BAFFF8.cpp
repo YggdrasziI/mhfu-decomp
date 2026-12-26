@@ -10,35 +10,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct VObj {
-    virtual void v_08();
-    virtual void v_0C();
-    virtual void v_10();
-    virtual void v_14();
-    virtual void v_18();
-    virtual void v_1C();
-    virtual void v_20();
-    virtual void v_24();
-    virtual void v_28();
-    virtual void v_2C();
-    virtual void v_30();
-    virtual void v_34();
-    virtual void v_38();
-    virtual void v_3C();
-    virtual void v_40();
-    virtual void v_44();
-    virtual void v_48();
-    virtual void v_4C();
-    virtual void v_50();
-    virtual void v_54();
-    virtual void v_58();
-    virtual void v_5C();
-    virtual void v_60();
-    virtual void v_64();
-    virtual void v_68();
-    virtual void v_6C(s32, s32, s32);
-};
-
 extern "C" {
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
@@ -67,7 +38,7 @@ void func_09BAFFF8_game_task(Unk09A652A0 *p) {
             func_088D5C74(p, 0x579, 0, 0x44);
         } else if (p->unk1D6 != 0) {
             if (func_08864408(32.0f, &p->unk80, 0) != 0) {
-                ((VObj *)p)->v_6C(1, 0x25, 0xC);
+                p->vfunc_6C(1, 0x25, 0xC);
             }
         } else if ((u8)in_frames(p, 2.0f, 30.0f) && p->unk1D6 == 0 && (s32)((p->unk614 & 1) != 0) == 0) {
             if (*(u32 *)((char *)p + 0x1120) - 1 < 3) {

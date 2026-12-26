@@ -14,35 +14,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C(s32, s32, s32);
-};
-
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
@@ -61,7 +32,6 @@ static inline s32 is_own(UnkObj_A *p) {
     return p->unk1E6 == D_089CC438->unk28;
 }
 
-
 void func_09BAA5E8_game_task(Unk09A652A0 *p) {
     s32 i;
 
@@ -79,7 +49,7 @@ void func_09BAA5E8_game_task(Unk09A652A0 *p) {
     if (!(p->unk80.unk10[0].unk2C & 1)) {
         func_09A677F8_game_task(p, 0, 4, 0);
     } else if ((u8)func_08864348(58.0f, &p->unk80, 0) != 0 && *(u8 *)&p->unk5F2 < 2) {
-        ((Obj *)p)->vfunc_6C(1, 7, 4);
+        p->vfunc_6C(1, 7, 4);
     } else {
         for (i = 0; D_09C0BAE0_game_task[i] != -1.0f; i++) {
             if ((u8)func_08864348(D_09C0BAE0_game_task[i], &p->unk80, 0) != 0) {

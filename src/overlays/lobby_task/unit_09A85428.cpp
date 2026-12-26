@@ -17,13 +17,6 @@ typedef unsigned char u8;
 
 /* Creates the object at +0x9E0C. */
 
-struct Obj {
-    virtual void v08(s32);
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-};
-
 extern "C" {
 extern Unk08A62C5C *D_08A62C5C;
 
@@ -55,6 +48,6 @@ extern "C" void func_09A85428_lobby_task(Unk09B23698 *arg0) {
         r = 0;
     }
     *(Unk089BAFB8 **)((char *)arg0 + 0x9E0C) = r;
-    ((Obj *)r)->v10();
+    r->vfunc_10();
     func_09A85AE8_lobby_task(arg0, 1);
 }

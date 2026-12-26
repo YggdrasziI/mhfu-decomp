@@ -8,8 +8,7 @@
 /* func_09D27FE8_em01: four-step sequence on p[0x1D5] with a countdown at
  * +0x414, the last step fading the byte at +0x230 (same shape as
  * func_09D28220_em01); while the step is below 3, an effect call each frame
- * and a sound every 0x87 frames (counter at +0x1D6). VObj is a placeholder
- * class. Names are hypotheses.
+ * and a sound every 0x87 frames (counter at +0x1D6). Names are hypotheses.
  */
 #pragma optimize_for_size off
 typedef int s32;
@@ -17,42 +16,6 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C();
-    virtual void vfunc_70();
-    virtual void vfunc_74();
-    virtual void vfunc_78();
-    virtual void vfunc_7C();
-    virtual void vfunc_80();
-    virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-};
 
 extern Unk08A62C7C *D_08A62C7C;
 extern "C" void func_09AD8708(UnkObj_A *p, int b);
@@ -102,7 +65,7 @@ extern "C" void func_09D27FE8_em01(Unk089BBE7C *p) {
         }
         if (p->unk414 <= 0) {
             if (p->unk6DB != 0) {
-                ((VObj *)p)->vfunc_88(5, 3, 4);
+                p->vfunc_88(5, 3, 4);
             }
         } else {
             p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 150.0f));

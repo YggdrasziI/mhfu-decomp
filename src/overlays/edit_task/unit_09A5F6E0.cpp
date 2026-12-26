@@ -29,17 +29,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-struct Obj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual s32 v20(s32);
-    virtual void v24(s32, s32, s32);
-};
-
 extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
@@ -130,12 +119,12 @@ extern "C" void func_09A5F6E0_edit_task(char *arg0) {
             Unk089BAEFC *obj = alloc_make<Unk089BAEFC>();
 
             ((Unk089BAEFC **)(arg0 + 0x60))[(u8)n] = obj;
-            ((Obj *)obj)->v10();
+            obj->vfunc_10();
             *(u8 *)((char *)obj + 0x480) = n;
             func_088676D8(D_08A62C5C, obj, n);
             *(char **)((char *)obj + 0x1AC) = entry(D_09A4F0D0, 7);
             n = n == 0 ? 1 : 0x32B;
-            ((Obj *)obj)->v24(n, ((Obj *)obj)->v20(n), -1);
+            obj->vfunc_24(n, obj->vfunc_20(n), -1);
             STATE(arg0)++;
         }
         break;

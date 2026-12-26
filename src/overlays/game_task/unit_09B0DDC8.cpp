@@ -14,7 +14,8 @@
  * clears the byte at +0x280 and bit 1 of the word at +0x410, sets the byte at
  * +0x4B5, then tail-calls virtual slot 0x88 with (0, 1, 0).
  * func_09B0DE58_game_task: dispatches on the low halfword of its second
- * argument. VObj is a placeholder class; names are hypotheses. */
+ * argument.
+ * Names are hypotheses. */
 
 #pragma exceptions off
 
@@ -23,42 +24,6 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-struct VObj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual void v54();
-    virtual void v58();
-    virtual void v5C();
-    virtual void v60();
-    virtual void v64();
-    virtual void v68();
-    virtual void v6C();
-    virtual void v70();
-    virtual void v74();
-    virtual void v78();
-    virtual void v7C();
-    virtual void v80();
-    virtual void v84();
-    virtual void v88(s32 a, s32 b, s32 c);
-};
 
 extern "C" {
 
@@ -91,7 +56,7 @@ void func_09B0DDC8_game_task(Unk089BC65C *p) {
     p->unk280 = 0;
     p->unk410 &= ~2;
     p->unk4B5 = 1;
-    ((VObj *)p)->v88(0, 1, 0);
+    p->vfunc_88(0, 1, 0);
 }
 
 void Unk089BC65C::func_09B0DE58_game_task(s32 a1, s32 a2, u8 a3) {

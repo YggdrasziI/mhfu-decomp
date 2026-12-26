@@ -17,43 +17,6 @@ typedef struct Ang {
     s32 a[3];
 } __attribute__((aligned(16))) Ang;
 
-/* VObj: placeholder class; the method at vtable offset 0x88 is called. */
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C();
-    virtual void vfunc_70();
-    virtual void vfunc_74();
-    virtual void vfunc_78();
-    virtual void vfunc_7C();
-    virtual void vfunc_80();
-    virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-};
-
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
@@ -177,12 +140,12 @@ void func_09D21560_em21(Unk089BB990 *p) {
         }
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            ((VObj *)p)->vfunc_88(4, 0xF, 3);
+            p->vfunc_88(4, 0xF, 3);
         }
         break;
     case 2:
         if (p->unk6DB != 0) {
-            ((VObj *)p)->vfunc_88(4, 0xF, 3);
+            p->vfunc_88(4, 0xF, 3);
         }
         break;
     }
