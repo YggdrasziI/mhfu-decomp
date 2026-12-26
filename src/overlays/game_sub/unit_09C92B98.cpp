@@ -1,7 +1,7 @@
 /* unit_09C92B98: 0x09C92B98-0x09C930C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C92B98_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -24,29 +24,12 @@
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
-typedef signed char s8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0xA];
-    s16 h62;            /* 0x62 */
-    char pad64[0xC];
-    Vec v70;            /* 0x70 */
-    Vec v80;            /* 0x80 */
-    f32 f90;            /* 0x90 */
-    f32 f94;            /* 0x94 */
-    f32 f98;            /* 0x98 */
-    char pad9C[0x2];
-    u8 b9E;             /* 0x9E */
-} Obj;
 
 extern "C" {
 
@@ -58,7 +41,7 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern f32 func_088526F8(Unk089CC438 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Obj *v);
+extern void func_09C56DF8_game_sub(char *p, Unk089BDEE0 *v);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -87,24 +70,24 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void set_pm7(Obj *o) {
+static inline void set_pm7(Unk089BDEE0 *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
         o->unk4C = pm;
     }
 }
 
-static inline void set_pm6(Obj *o) {
+static inline void set_pm6(Unk089BDEE0 *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
         o->unk4C = pm;
     }
 }
 
-void func_09C92B98_game_sub(Obj *o) {
+void Unk089BDEE0::func_09C92B98_game_sub() {
     s32 id;
 
-    switch (o->unk24) {
+    switch (this->unk24) {
     case 1:
         id = 0x18;
         break;
@@ -112,116 +95,116 @@ void func_09C92B98_game_sub(Obj *o) {
         id = 0x71;
         break;
     }
-    func_08862DAC(o->unk2C, id, 1);
-    o->unk29 = 0;
-    o->unk2A = 0;
-    func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), (Vec *)o->unk10, 0xE);
-    vec_copy((Vec *)o->unk10, &o->v80);
-    o->unk3A = ((UnkObj_A *)o->unkC)->unk1F4;
-    o->h62 = 0;
-    o->v70.x = func_088526F8(D_089CC438);
-    o->v70.y = 2.0f + 2.0f * func_088526B4(D_089CC438);
-    o->v70.z = 30.0f + 2.0f * func_088526B4(D_089CC438);
-    o->f94 = -2.0f;
-    if (o->unk24 != 1) {
-        o->f98 = 1.0f;
+    func_08862DAC(this->unk2C, id, 1);
+    this->unk29 = 0;
+    this->unk2A = 0;
+    func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), (Vec *)this->unk10, 0xE);
+    vec_copy((Vec *)this->unk10, &this->unk80);
+    this->unk3A = ((UnkObj_A *)this->unkC)->unk1F4;
+    this->unk62 = 0;
+    this->unk70.x = func_088526F8(D_089CC438);
+    this->unk70.y = 2.0f + 2.0f * func_088526B4(D_089CC438);
+    this->unk70.z = 30.0f + 2.0f * func_088526B4(D_089CC438);
+    this->unk94 = -2.0f;
+    if (this->unk24 != 1) {
+        this->unk98 = 1.0f;
     } else {
-        o->f98 = 0.3f;
+        this->unk98 = 0.3f;
     }
     switch (D_089CC438->unk6AF0E) {
     case 4:
     case 0x71:
-        o->f90 = -12.0f;
+        this->unk90 = -12.0f;
         break;
     case 5:
     case 0x72:
-        o->f90 = -64.0f;
+        this->unk90 = -64.0f;
         break;
     case 0x10:
     case 0x97:
-        o->f90 = -47.5f;
+        this->unk90 = -47.5f;
         break;
     case 0x13:
     case 0x74:
-        o->f90 = -37.0f;
+        this->unk90 = -37.0f;
         break;
     case 0x15:
     case 0xB8:
-        o->f90 = -10.0f;
+        this->unk90 = -10.0f;
         break;
     case 0x2A:
     case 0xC3:
-        o->f90 = -45.0f;
+        this->unk90 = -45.0f;
         break;
     case 0x2E:
-        o->f90 = -25.0f;
+        this->unk90 = -25.0f;
         break;
     case 0x30:
-        o->f90 = -20.0f;
+        this->unk90 = -20.0f;
         break;
     case 0x8E:
-        o->f90 = 30.0f;
+        this->unk90 = 30.0f;
         break;
     case 0x34:
     case 0x92:
-        o->f90 = 5.0f;
+        this->unk90 = 5.0f;
         break;
     case 0x44:
     case 0x9A:
-        o->f90 = -10.0f;
+        this->unk90 = -10.0f;
         break;
     case 0x63:
     case 0x6C:
-        o->f90 = -50.0f;
+        this->unk90 = -50.0f;
         break;
     case 0x6E:
-        o->f90 = -57.0f;
+        this->unk90 = -57.0f;
         break;
     case 0x79:
-        o->f90 = -447.0f;
+        this->unk90 = -447.0f;
         break;
     case 0x82:
-        o->f90 = -270.0f;
+        this->unk90 = -270.0f;
         break;
     case 0x90:
-        o->f90 = 0.0f;
+        this->unk90 = 0.0f;
         break;
     case 0xB3:
-        o->f90 = 820.0f;
+        this->unk90 = 820.0f;
         break;
     case 0xEF:
-        o->f90 = -222.0f;
+        this->unk90 = -222.0f;
         break;
     case 0xC9:
-        o->f90 = -94.0f;
+        this->unk90 = -94.0f;
         break;
     case 0xCB:
-        o->f90 = -131.0f;
+        this->unk90 = -131.0f;
         break;
     case 0xF1:
-        o->f90 = -56.0f;
+        this->unk90 = -56.0f;
         break;
     case 0xF9:
-        o->f90 = 2.0f;
+        this->unk90 = 2.0f;
         break;
     case 0xFB:
-        o->f90 = -30.0f;
+        this->unk90 = -30.0f;
         break;
     default:
-        o->f90 = 0.0f;
+        this->unk90 = 0.0f;
         break;
     }
-    o->b9E = 0;
-    vec_rot_y(&o->v70, 6.2831855f * (360.0f * (f32)o->unk3A / 65536.0f / 360.0f));
-    *(char **)&o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x16, 0);
-    if (o->unk44 == 0) {
-        set_pm7(o);
+    this->unk9E = 0;
+    vec_rot_y(&this->unk70, 6.2831855f * (360.0f * (f32)this->unk3A / 65536.0f / 360.0f));
+    *(char **)&this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x16, 0);
+    if (this->unk44 == 0) {
+        set_pm7(this);
         return;
     }
-    o->unk41 = 1;
-    func_09C56DF8_game_sub(o->unk44, o);
-    o->unk48 |= 0x10;
-    set_pm6(o);
+    this->unk41 = 1;
+    func_09C56DF8_game_sub(this->unk44, this);
+    this->unk48 |= 0x10;
+    set_pm6(this);
 }
 
 }

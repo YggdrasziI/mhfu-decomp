@@ -1,4 +1,4 @@
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 #pragma optimize_for_size off
 /* unit_09D21188: module em75 (ULES01213)
@@ -9,16 +9,7 @@
  * 12 bytes, 8-aligned (split as D_09D53910_em75 + D_09D53918_em75).
  */
 typedef int s32;
-typedef short s16;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -29,14 +20,7 @@ typedef struct Owner {
     Vec pos;
 } Owner;
 
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x18];
-    Vec ang;
-} Obj;
-
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
-
-extern "C" {
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -59,18 +43,16 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BF29C *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
         o->unk4C = pm;
     }
 }
 
-void func_09D21188_em75(Obj *o) {
-    vec_set(&o->ang, 0.0f, ANG(((Owner *)o->unkC)->angle), 0.0f, 0.0f);
-    vec_copy((Vec *)o->unk10, &((Owner *)o->unkC)->pos);
-    (o)->vfunc_20();
-    set_pm(o);
-}
-
+void Unk089BF29C::func_09D21188_em75() {
+    vec_set(&this->unk70, 0.0f, ANG(((Owner *)this->unkC)->angle), 0.0f, 0.0f);
+    vec_copy((Vec *)this->unk10, &((Owner *)this->unkC)->pos);
+    (this)->vfunc_20();
+    set_pm(this);
 }

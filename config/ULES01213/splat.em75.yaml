@@ -316,7 +316,7 @@ segments:
       - [0x32830, cpp, overlays/em75/unit_09D4C9B0]
       - [0x32868, cpp, overlays/em75/unit_09D4C9E8]
       - [0x328E8, c, overlays/em75/unit_09D4CA68]
-      - [0x32BD8, c, overlays/em75/unit_09D4CD58]
+      - [0x32BD8, cpp, overlays/em75/unit_09D4CD58]
       - [0x32E28, cpp, overlays/em75/unit_09D4CFA8]
       - [0x32EE0, cpp, overlays/em75/unit_09D4D060]
       - [0x33620, cpp, overlays/em75/unit_09D4D7A0]

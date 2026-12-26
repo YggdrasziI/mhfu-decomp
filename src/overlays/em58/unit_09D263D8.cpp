@@ -1,4 +1,4 @@
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -16,27 +16,10 @@
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
-typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    u8 state;
-    char pad61[0x1];
-    u16 anim;
-    u16 timer;
-    char pad66[0x2];
-    u32 col;
-    char pad6C[0x4];
-    Vec scale;
-} Obj;
 
 extern "C" {
 
@@ -109,7 +92,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void end_effect(Obj *o) {
+static inline void end_effect(Unk089BF044 *o) {
     PMF pm;
 
     o->unk48 &= ~0x10;
@@ -121,52 +104,52 @@ static inline void end_effect(Obj *o) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D263D8_em58(Obj *o) {
+void Unk089BF044::func_09D263D8_em58() {
     Vec rot;
     Vec spin;
     Vec scl;
     Vec off;
 
-    switch (o->state) {
+    switch (this->unk60) {
     case 0: {
-        u16 id = o->unkC->unk324;
-        if (o->anim != id) {
-            o->state = 1;
+        u16 id = this->unkC->unk324;
+        if (this->unk62 != id) {
+            this->unk60 = 1;
             break;
         }
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        if (o->unk38 % 5 == 0) {
+        if (this->unk38 % 5 == 0) {
             vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&spin, 0.0f, 0.0f, 0.008726647f + 0.008726647f * func_088526B4(D_089CC438), 0.0f);
-            func_09CAE948(0x110D, ((char *)o->unkC), o->unk2C, o->unk30, 2, 0xF, 2, &rot, &scl,
+            func_09CAE948(0x110D, ((char *)this->unkC), this->unk2C, this->unk30, 2, 0xF, 2, &rot, &scl,
                           D_09D2A768_em58, &spin, D_09D2A7A0_em58, D_09D2A7D8_em58);
         }
-        if ((o->unk38 - 3) % 5 == 0) {
+        if ((this->unk38 - 3) % 5 == 0) {
             vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&spin, 0.0f, 0.0f, 0.008726647f + 0.008726647f * func_088526B4(D_089CC438), 0.0f);
-            func_09CAE948(0x110D, ((char *)o->unkC), o->unk2C, o->unk30, 2, 0xD, 2, &rot, &scl,
+            func_09CAE948(0x110D, ((char *)this->unkC), this->unk2C, this->unk30, 2, 0xD, 2, &rot, &scl,
                           D_09D2A800_em58, &spin, D_09D2A838_em58, D_09D2A870_em58);
         }
-        if (o->timer >= 20) {
-            o->timer = 5;
+        if (this->unk64 >= 20) {
+            this->unk64 = 5;
         }
         break;
     }
     case 1:
-        if (o->timer >= 30) {
-            end_effect(o);
+        if (this->unk64 >= 30) {
+            end_effect(this);
             return;
         }
         break;
     }
-    func_08865F24((UnkObj_A *)o->unkC, (Vec *)o->unk10, 2);
+    func_08865F24((UnkObj_A *)this->unkC, (Vec *)this->unk10, 2);
     vec_copy(&D_09D2A8A0_em58, &off);
-    vec_rot_y(&off, ANG(o->unkC->unk1F4));
-    vec_add3(&off, (Vec *)o->unk10, (Vec *)(o->unk44 + 0x10));
-    func_08852114(D_089CC438, D_09D2A8B0_em58, &o->scale, (f32)(u32)o->timer);
-    func_088522CC(D_089CC438, D_09D2A8F8_em58, o->timer, &o->col);
-    o->unk38++;
-    o->timer++;
+    vec_rot_y(&off, ANG(this->unkC->unk1F4));
+    vec_add3(&off, (Vec *)this->unk10, (Vec *)(this->unk44 + 0x10));
+    func_08852114(D_089CC438, D_09D2A8B0_em58, &this->unk70, (f32)(u32)this->unk64);
+    func_088522CC(D_089CC438, D_09D2A8F8_em58, this->unk64, &this->unk68);
+    this->unk38++;
+    this->unk64++;
 }
 
 }

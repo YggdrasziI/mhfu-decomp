@@ -1,4 +1,4 @@
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -12,14 +12,8 @@
  */
 typedef int s32;
 typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -36,12 +30,6 @@ typedef struct Rec {
     s32 frame;
     f32 ang;
 } Rec;
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    f32 scale;
-    f32 ang;
-} Obj;
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -79,14 +67,14 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BE9FC *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
         o->unk4C = pm;
     }
 }
 
-void func_09D2BA48_em17(Obj *o) {
+void Unk089BE9FC::func_09D2BA48_em17() {
     Vec pos;
     Vec ang;
     Vec rot;
@@ -95,22 +83,22 @@ void func_09D2BA48_em17(Obj *o) {
 
     p = D_09D31FA8_em17;
     while (p->frame != -1) {
-        if (p->frame == o->unk38) {
-            vec_copy((Vec *)&o->unkC->unk200, &pos);
-            pos.y = o->unkC->unk2CC;
-            vec_set(&ang, 0.0f, p->ang + o->ang, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+        if (p->frame == this->unk38) {
+            vec_copy((Vec *)&this->unkC->unk200, &pos);
+            pos.y = this->unkC->unk2CC;
+            vec_set(&ang, 0.0f, p->ang + this->unk64, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, 0.008726647f * func_088526F8(D_089CC438), 0.0f);
-            vec_set(&scl, o->scale, o->scale, 1.0f, 0.0f);
-            func_09CADE18(0x110D, (UnkObj_A_50 *)(*(s32 *)&o->unk2C), (UnkObj_A_70 *)(*(s32 *)&o->unk30), 0x4A, 0x19, &pos, &ang, &scl,
+            vec_set(&scl, this->unk60, this->unk60, 1.0f, 0.0f);
+            func_09CADE18(0x110D, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 0x4A, 0x19, &pos, &ang, &scl,
                           D_09D31F10_em17, &rot, D_09D31F48_em17, D_09D31F80_em17);
-        } else if (p->frame > o->unk38) {
+        } else if (p->frame > this->unk38) {
             break;
         }
         p++;
     }
-    o->unk38++;
-    if (o->unkC->unk298 != 3 || p->frame == -1) {
-        set_pm(o);
+    this->unk38++;
+    if (this->unkC->unk298 != 3 || p->frame == -1) {
+        set_pm(this);
     }
 }
 

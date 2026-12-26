@@ -6,10 +6,9 @@
  * Owns one pointer to virtual member {0, 0x20, 0} (C::v6) at 0x09D54A98,
  * 12 bytes, 8-aligned. Names are hypotheses read from the code.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
@@ -19,36 +18,22 @@ typedef struct Owner {
     u16 h324;
 } Owner;
 
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    u16 h60;
-    char pad62[0x2];
-    s32 h64;
-    char *h68;
-    s32 h6C;
-    char *h70;
-} Obj;
-
-extern "C" {
-
 extern Unk09D19760 *D_09D19760;
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BF38C *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
         o->unk4C = pm;
     }
 }
 
-void func_09D254D8_em75(Obj *o) {
-    o->unk3A = 0;
-    o->h60 = ((Owner *)o->unkC)->h324;
-    o->h64 = *(s32 *)&o->unk2C;
-    o->h6C = *(s32 *)&o->unk30;
-    o->h68 = (char *)&D_09D19760->unk19040[0];
-    o->h70 = (char *)&D_09D19760->unk19460[0];
-    set_pm(o);
-    (o)->vfunc_20();
-}
-
+void Unk089BF38C::func_09D254D8_em75() {
+    this->unk3A = 0;
+    this->unk60 = ((Owner *)this->unkC)->h324;
+    this->unk64 = *(s32 *)&this->unk2C;
+    this->unk6C = *(s32 *)&this->unk30;
+    this->unk68 = (char *)&D_09D19760->unk19040[0];
+    this->unk70 = (char *)&D_09D19760->unk19460[0];
+    set_pm(this);
+    (this)->vfunc_20();
 }

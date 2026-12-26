@@ -17,8 +17,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 struct Part {

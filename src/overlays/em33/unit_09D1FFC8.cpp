@@ -11,10 +11,6 @@ typedef struct { f32 a, b, c; } F3;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} Vec;
-
 #include "unk_records.h"
 
 extern "C" {

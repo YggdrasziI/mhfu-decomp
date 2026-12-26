@@ -1,4 +1,4 @@
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D1A320: module em75 (ULES01213)
@@ -10,22 +10,11 @@
  * Names are hypotheses read from the code.
  */
 typedef int s32;
-typedef unsigned int u32;
 typedef short s16;
-typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    Vec ang;
-};
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -89,32 +78,32 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BF1D4 *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
         o->unk4C = pm;
     }
 }
 
-void func_09D1A320_em75(Obj *o) {
+void Unk089BF1D4::func_09D1A320_em75() {
     Vec at;
     Vec off;
     Vec scl;
 
-    func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), (Vec *)o->unk10, 0x21);
+    func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), (Vec *)this->unk10, 0x21);
     vec_copy(&D_09D51A80_em75, &off);
-    vec_rot_y(&off, ANG(((UnkObj_A *)o->unkC)->unk1F4));
-    vec_add3(&off, (Vec *)o->unk10, (Vec *)o->unk10);
-    vec_set(&o->ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4), 0.0f, 0.0f);
+    vec_rot_y(&off, ANG(((UnkObj_A *)this->unkC)->unk1F4));
+    vec_add3(&off, (Vec *)this->unk10, (Vec *)this->unk10);
+    vec_set(&this->unk60, 0.0f, ANG(((UnkObj_A *)this->unkC)->unk1F4), 0.0f, 0.0f);
     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
     vec_set(&off, 0.0f, -200.0f, 0.0f, 0.0f);
-    vec_add3(&off, (Vec *)o->unk10, &at);
-    if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)o->unkC)) == 1) {
-        func_09CAE3D0(0x100C, (UnkObj_A_50 *)(*(s32 *)&o->unk2C), (UnkObj_A_70 *)(*(s32 *)&o->unk30), 2, 0xD, &at, &o->ang, &scl,
+    vec_add3(&off, (Vec *)this->unk10, &at);
+    if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)this->unkC)) == 1) {
+        func_09CAE3D0(0x100C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 0xD, &at, &this->unk60, &scl,
                       D_09D51AD0_em75, D_09D51AF8_em75);
     }
-    o->vfunc_20();
-    set_pm(o);
+    this->vfunc_20();
+    set_pm(this);
 }
 
 }

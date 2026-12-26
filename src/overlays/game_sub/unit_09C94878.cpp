@@ -11,16 +11,15 @@
  * +4, index into the colour table D_09CD33F0_game_sub at +6).
  * Field and helper names are hypotheses read from the code.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
+#pragma exceptions off
 
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
-typedef signed char s8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef struct Mtx {
@@ -39,19 +38,7 @@ typedef struct Rec {
     char pad8[4];
 } Rec;
 
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    char pad58[0x28];
-    f32 sx, sy, sz;
-    char pad8C[0x1C];
-    s32 hA8;
-    char padAC[0x4];
-    s32 hB0;
-    s32 hB4;
-    s32 hB8;
-    char padBC[0x4];
-    s8 kind;
-} Obj;
+extern "C" {
 
 extern Rec D_09CD3438_game_sub[];
 extern f32 D_09CD33F0_game_sub[];
@@ -149,7 +136,7 @@ typedef union Col {
     B4 c;
 } Col;
 
-void func_09C94878_game_sub(Obj *arg0) {
+void Unk089BDF08::func_09C94878_game_sub() {
     Mtx m;
     Col col;
     Rec *r;
@@ -158,31 +145,33 @@ void func_09C94878_game_sub(Obj *arg0) {
     f32 az, ax, ay;
     f32 x, y, z;
 
-    r = &D_09CD3438_game_sub[arg0->kind];
-    sz = arg0->sz;
-    sy = arg0->sy;
-    sx = arg0->sx;
+    r = &D_09CD3438_game_sub[this->unkC0];
+    sz = this->unk88;
+    sy = this->unk84;
+    sx = this->unk80;
     mode = r->mode;
     mtx_identity(&m);
     m.m[0] = sx;
     m.m[5] = sy;
     m.m[10] = sz;
-    az = ANG(arg0->hB8);
-    ay = ANG(arg0->hB4 + arg0->hA8);
-    ax = ANG(arg0->hB0);
+    az = ANG(this->unkB8);
+    ay = ANG(this->unkB4 + this->unkA8);
+    ax = ANG(this->unkB0);
     rot_z(&m, az);
     rot_x(&m, ax);
     rot_y(&m, ay);
-    z = arg0->base.unk10[2];
-    y = arg0->base.unk10[1];
-    x = arg0->base.unk10[0];
+    z = this->unk10[2];
+    y = this->unk10[1];
+    x = this->unk10[0];
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, (char *)arg0->base.unk2C->unk10);
+    func_08862354(&m, (char *)this->unk2C->unk10);
     col.f = D_09CD33F0_game_sub[r->col];
-    func_08862800(arg0->base.unk2C, (u16)mode, col.c.b0, col.c.b1, col.c.b2);
-    func_088629DC(arg0->base.unk2C, (u16)mode, D_09CF2548_game_sub, D_09CF2548_game_sub, D_09CF2548_game_sub);
-    func_08862BB8(arg0->base.unk2C, (u16)mode, col.c.b3);
-    func_0886171C(arg0->base.unk2C, 0, arg0->base.unk30, (u8)mode);
+    func_08862800(this->unk2C, (u16)mode, col.c.b0, col.c.b1, col.c.b2);
+    func_088629DC(this->unk2C, (u16)mode, D_09CF2548_game_sub, D_09CF2548_game_sub, D_09CF2548_game_sub);
+    func_08862BB8(this->unk2C, (u16)mode, col.c.b3);
+    func_0886171C(this->unk2C, 0, this->unk30, (u8)mode);
+}
+
 }

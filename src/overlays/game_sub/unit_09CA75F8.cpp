@@ -12,35 +12,22 @@
  * local (two separate 360.0f loads, the first before the u32 conversion);
  * the matrices are declared m, v, rot (stack order).
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
+#pragma exceptions off
 
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
-typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    char pad58[0x8];
-    u16 kind;
-    s16 mode;
-    char pad64[0x8];
-    f32 scale;
-    char pad70[0x10];
-    f32 tx, ty, tz;
-} Obj;
+extern "C" {
 
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
@@ -225,7 +212,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void func_09CA75F8_game_sub(Obj *obj) {
+void Unk089BE020::func_09CA75F8_game_sub() {
     Mtx m;
     Vec v;
     Mtx rot;
@@ -234,13 +221,13 @@ void func_09CA75F8_game_sub(Obj *obj) {
     f32 sc;
     f32 deg;
 
-    v.x = obj->base.unk10[0] - obj->tx;
+    v.x = this->unk10[0] - this->unk80;
     v.y = 0.0f;
-    v.z = obj->base.unk10[2] - obj->tz;
+    v.z = this->unk10[2] - this->unk88;
     v.w = 0.0f;
     vec_normalize(&v);
     ang = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
-    sc = obj->scale;
+    sc = this->unk6C;
     mtx_identity(&m);
     m.m[0] = sc;
     m.m[5] = sc;
@@ -249,21 +236,23 @@ void func_09CA75F8_game_sub(Obj *obj) {
     deg = 360.0f * (f32)(u32)ang / 65536.0f;
     rot_y(&rot, 6.2831855f * (deg / 360.0f));
     mtx_mul3(&m, &rot, &m);
-    z = obj->base.unk10[2];
-    y = obj->base.unk10[1];
-    x = obj->base.unk10[0];
+    z = this->unk10[2];
+    y = this->unk10[1];
+    x = this->unk10[0];
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, (char *)obj->base.unk2C->unk10);
-    switch (obj->kind) {
+    func_08862354(&m, (char *)this->unk2C->unk10);
+    switch (this->unk60) {
     case 0xD:
-        func_088629DC(obj->base.unk2C, obj->mode, 0xFF, 0xFF, 0xFF);
+        func_088629DC(this->unk2C, this->unk62, 0xFF, 0xFF, 0xFF);
         break;
     case 0x2E:
-        func_088629DC(obj->base.unk2C, obj->mode, 0x40, 0x40, 0x40);
-        func_08862BB8(obj->base.unk2C, obj->mode, 0xFF);
+        func_088629DC(this->unk2C, this->unk62, 0x40, 0x40, 0x40);
+        func_08862BB8(this->unk2C, this->unk62, 0xFF);
         break;
     }
-    func_0886171C(obj->base.unk2C, 0, obj->base.unk30, (u8)obj->mode);
+    func_0886171C(this->unk2C, 0, this->unk30, (u8)this->unk62);
+}
+
 }

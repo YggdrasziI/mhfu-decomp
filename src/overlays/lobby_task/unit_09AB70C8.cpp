@@ -11,10 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     float *px = &x;
     float *py = &y;

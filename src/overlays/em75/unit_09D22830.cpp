@@ -6,18 +6,11 @@
 #pragma optimize_for_size off
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_records.h"
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Owner {
     char pad0[0x1E8];
@@ -37,13 +30,6 @@ typedef struct Owner {
 } Owner;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    Vec scale;      /* 0x60 */
-};
-
-extern "C" {
 
 extern UnkRec1D0_A D_09BB89B0[];
 
@@ -71,28 +57,26 @@ static inline void vec_scale(Vec *v, f32 s) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BF2EC *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
         o->unk4C = pm;
     }
 }
 
-void func_09D22830_em75(Obj *o) {
+void Unk089BF2EC::func_09D22830_em75() {
     Owner *owner;
     f32 s;
 
-    o->unk10[1] = ((Owner *)o->unkC)->f2CC;
-    o->unk38 = 0;
-    o->unk3A = 0;
-    owner = ((Owner *)o->unkC);
+    this->unk10[1] = ((Owner *)this->unkC)->f2CC;
+    this->unk38 = 0;
+    this->unk3A = 0;
+    owner = ((Owner *)this->unkC);
     s = owner->scale / D_09BB89B0[owner->b1E8].unk40[0];
-    vec_set(&o->scale, s, s, s, 0.0f);
+    vec_set(&this->unk60, s, s, s, 0.0f);
     if (owner->b2B8 & 1) {
-        vec_scale(&o->scale, 0.8f);
+        vec_scale(&this->unk60, 0.8f);
     }
-    o->vfunc_20();
-    set_pm(o);
-}
-
+    this->vfunc_20();
+    set_pm(this);
 }

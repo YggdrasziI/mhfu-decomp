@@ -17,10 +17,6 @@ typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 extern "C" {
 
 extern char D_09BFE6D8_game_task[];

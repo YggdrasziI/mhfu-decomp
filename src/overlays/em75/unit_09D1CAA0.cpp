@@ -1,4 +1,4 @@
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 #pragma optimize_for_size off
 /* unit_09D1CAA0: module em75 (ULES01213)
@@ -10,24 +10,10 @@
  * Names are hypotheses read from the code.
  */
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    s16 action;     /* 0x60 */
-    char pad62[0x2E];
-    Vec ang;        /* 0x90 */
-};
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -45,7 +31,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BF224 *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
 
     if (pm) {
@@ -53,13 +39,9 @@ static inline void set_pm(Obj *o) {
     }
 }
 
-extern "C" {
-
-void func_09D1CAA0_em75(Obj *o) {
-    vec_set(&o->ang, 0.0f, ANG(*(s32 *)(((char *)o->unkC) + 0x1F4)), 0.0f, 0.0f);
-    o->action = *(u16 *)(((char *)o->unkC) + 0x324);
-    o->vfunc_20();
-    set_pm(o);
-}
-
+void Unk089BF224::func_09D1CAA0_em75() {
+    vec_set(&this->unk90, 0.0f, ANG(*(s32 *)(((char *)this->unkC) + 0x1F4)), 0.0f, 0.0f);
+    this->unk60 = *(u16 *)(((char *)this->unkC) + 0x324);
+    this->vfunc_20();
+    set_pm(this);
 }

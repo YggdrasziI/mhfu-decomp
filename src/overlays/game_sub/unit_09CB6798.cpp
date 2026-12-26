@@ -11,21 +11,16 @@
  * position at +0x10) and draws the part. Field names are hypotheses.
  */
 
-#include "unk_nodes.h"
+#include "unk_lists.h"
+#pragma exceptions off
 
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
-typedef signed char s8;
-typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct V3 {
     f32 x, y, z;
@@ -41,20 +36,7 @@ typedef struct Mdl {
     u8 *cols;
 } Mdl;
 
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    char pad58[0xA];
-    s16 h62;
-    s8 b64;
-    char pad65[0x9];
-    u16 h6E;
-    char pad70[0x8];
-    f32 scale;
-    char pad7C[0xC];
-    u8 b88;
-    u8 b89;
-    u8 b8A;
-} Obj;
+extern "C" {
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
@@ -78,7 +60,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void func_09CB6798_game_sub(Obj *o) {
+void Unk089BE110::func_09CB6798_game_sub() {
     Mtx m;
     Vec scale;
     Vec rot;
@@ -87,22 +69,24 @@ void func_09CB6798_game_sub(Obj *o) {
     s32 i;
     f32 s;
 
-    n = (u8)func_08862748((UnkObj_A_50_0 *)(((Mdl *)((char *)o->base.unk2C))->data), o->h62);
-    p = func_08862768((UnkObj_A_50_0 *)(((Mdl *)((char *)o->base.unk2C))->data), o->h62, 0);
+    n = (u8)func_08862748((UnkObj_A_50_0 *)(((Mdl *)((char *)this->unk2C))->data), this->unk62);
+    p = func_08862768((UnkObj_A_50_0 *)(((Mdl *)((char *)this->unk2C))->data), this->unk62, 0);
     for (i = 0; i < n; i++, p++) {
-        u8 *e = ((Mdl *)((char *)o->base.unk2C))->cols + *p * 16;
-        if (i == 0 || i == o->b64) {
+        u8 *e = ((Mdl *)((char *)this->unk2C))->cols + *p * 16;
+        if (i == 0 || i == this->unk64) {
             e[3] = 0xFF;
         } else {
             e[3] = 0;
         }
     }
-    s = o->scale;
+    s = this->unk78;
     vec_set(&scale, s, s, s, 0.0f);
-    vec_set(&rot, 0.0f, 6.2831855f * (360.0f * (f32)(u32)o->h6E / 65536.0f / 360.0f), 0.0f, 0.0f);
-    func_08861E9C(&scale, &rot, (V3 *)(f32 *)(f32 *)o->base.unk10, 2, &m);
-    func_08862354(&m, (char *)((Mdl *)((char *)o->base.unk2C)) + 0x10);
-    func_08862800(o->base.unk2C, o->h62, o->b88, o->b89, o->b8A);
-    func_088629DC(o->base.unk2C, o->h62, o->b88, o->b89, o->b8A);
-    func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)o->h62);
+    vec_set(&rot, 0.0f, 6.2831855f * (360.0f * (f32)(u32)this->unk6E / 65536.0f / 360.0f), 0.0f, 0.0f);
+    func_08861E9C(&scale, &rot, (V3 *)(f32 *)(f32 *)this->unk10, 2, &m);
+    func_08862354(&m, (char *)((Mdl *)((char *)this->unk2C)) + 0x10);
+    func_08862800(this->unk2C, this->unk62, this->unk88, this->unk89, this->unk8A);
+    func_088629DC(this->unk2C, this->unk62, this->unk88, this->unk89, this->unk8A);
+    func_0886171C(this->unk2C, 0, this->unk30, (u8)this->unk62);
+}
+
 }

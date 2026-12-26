@@ -1,5 +1,5 @@
 #include "unk_model.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_draw.h"
 #pragma optimize_for_size off
 /* unit_09D21D58: module em75 (ULES01213)
@@ -10,16 +10,10 @@
  * Names are hypotheses read from the code.
  */
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef signed char s8;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Mtx {
     f32 m[16];
@@ -29,13 +23,6 @@ typedef struct Mdl {
     char pad0[0x110];
     UnkObj_A_80_110 *bones;
 } Mdl;
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x148];
-    Vec pts[2][20];
-    u8 alpha;
-    u8 on[2];
-} Obj;
 
 extern "C" {
 
@@ -91,7 +78,7 @@ static inline void mtx_trans(Mtx *m, f32 x, f32 y, f32 z) {
     m->m[14] = z;
 }
 
-void func_09D21D58_em75(Obj *o) {
+void Unk089BF2C4::func_09D21D58_em75() {
     Mtx m;
     Vec v;
     s32 i;
@@ -102,24 +89,24 @@ void func_09D21D58_em75(Obj *o) {
     D_089CC000++;
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
-    func_088629DC(o->unk2C, 0, D_09D53950_em75, D_09D53951_em75, D_09D53952_em75);
-    func_08862BB8(o->unk2C, 0, o->alpha);
+    func_088629DC(this->unk2C, 0, D_09D53950_em75, D_09D53951_em75, D_09D53952_em75);
+    func_08862BB8(this->unk2C, 0, this->unk420);
     for (i = 0; i < 2; i++) {
-        if (o->on[i] != 0) {
-            UnkObj_A_80_110 *p = &((Mdl *)o->unk34)->bones[3];
+        if (this->unk421[i] != 0) {
+            UnkObj_A_80_110 *p = &((Mdl *)this->unk34)->bones[3];
             UnkObj_A_80_110 *b = p;
             s32 j;
 
             vec_zero(&v);
             for (j = 0; j < 20; j++) {
-                vec_sub(&v, &o->pts[i][j], &v);
+                vec_sub(&v, &this->unk1A0[i][j], &v);
                 mtx_trans((Mtx *)p->unk150[0].unk0, v.x, v.y, v.z);
-                vec_copy(&v, &o->pts[i][j]);
+                vec_copy(&v, &this->unk1A0[i][j]);
                 p++;
             }
             b->vfunc_0C(m.m, m.m, 1.0f, 1.0f, 1.0f);
             func_08860648((UnkObj_A_80_110 *)b);
-            func_0886477C(o->unk2C, o->unk34, o->unk30, 0);
+            func_0886477C(this->unk2C, this->unk34, this->unk30, 0);
         }
     }
     *D_089CC000 = 0xE7000000;

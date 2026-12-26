@@ -1,4 +1,4 @@
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
 /* unit_09D2C018: module em17 (ULES01213)
@@ -12,13 +12,8 @@
 typedef int s32;
 typedef unsigned short u16;
 typedef short s16;
-typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -27,14 +22,6 @@ typedef struct Rec {
     s16 kind;
     f32 ang;
 } Rec;
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    f32 ang;
-    char pad64[0xC];
-    Vec scl;
-    Vec pos;
-} Obj;
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -64,29 +51,29 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BEA24 *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
         o->unk4C = pm;
     }
 }
 
-void func_09D2C018_em17(Obj *o) {
+void Unk089BEA24::func_09D2C018_em17() {
     Vec ang;
     u32 i;
 
     for (i = 0; i < 18; i++) {
-        if (o->unk38 == D_09D32120_em17[i].frame) {
-            vec_set(&ang, 0.0f, o->ang + D_09D32120_em17[i].ang, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-            func_09CAD0F8(0x214D, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 0x11, &o->pos, &ang, &o->scl,
+        if (this->unk38 == D_09D32120_em17[i].frame) {
+            vec_set(&ang, 0.0f, this->unk60 + D_09D32120_em17[i].ang, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+            func_09CAD0F8(0x214D, *(s32 *)&this->unk2C, *(s32 *)&this->unk30, 0x11, &this->unk80, &ang, &this->unk70,
                           D_09D32030_em17, D_09D32088_em17, D_09D320C0_em17,
                           D_09D32118_em17[D_09D32120_em17[i].kind]);
-            o->unk3A++;
+            this->unk3A++;
         }
     }
-    o->unk38++;
-    if ((u32)o->unk3A >= 18) {
-        set_pm(o);
+    this->unk38++;
+    if ((u32)this->unk3A >= 18) {
+        set_pm(this);
     }
 }
 

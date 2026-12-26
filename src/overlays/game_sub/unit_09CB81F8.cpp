@@ -3,9 +3,10 @@
  * Bounds (hypothesis): one function, func_09CB81F8_game_sub.
  */
 #include "unk_model.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_draw.h"
 #include "unk_game.h"
+#pragma exceptions off
 
 /* func_09CB81F8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -32,10 +33,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -44,14 +41,7 @@ typedef struct Col {
     u8 r, g, b, a;
 } Col;
 
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    char pad58[0x8];
-    u16 ax;             /* 0x60 */
-    u16 ay;             /* 0x62 */
-    char pad64[0x2];
-    u8 kind;            /* 0x66 */
-} Obj;
+extern "C" {
 
 extern s32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
@@ -160,16 +150,16 @@ static inline void v3_set(f32 *d, f32 x, f32 y, f32 z) {
     d[2] = z;
 }
 
-void func_09CB81F8_game_sub(Obj *o) {
+void Unk089BE138::func_09CB81F8_game_sub() {
     s16 cnt;
     f32 grav;
     Col col;
     Vec pos;
     Vec vel;
     Mtx m;
-    char *owner = ((char *)(((void *)o->base.unkC)));
+    char *owner = ((char *)(((void *)this->unkC)));
     s32 mode = 0;
-    UnkObj_A_80_110 *bones = *(UnkObj_A_80_110 **)((char *)o->base.unk34 + 0x110);
+    UnkObj_A_80_110 *bones = *(UnkObj_A_80_110 **)((char *)this->unk34 + 0x110);
     s32 j;
     s32 i;
 
@@ -180,10 +170,10 @@ void func_09CB81F8_game_sub(Obj *o) {
     m.m[5] = 1.75f;
     m.m[10] = 1.0f;
     func_09BB70C8(owner, 0, &vel, &grav, &cnt);
-    rot_x(&m, 6.2831855f * (360.0f * (f32)o->ax / 65536.0f / 360.0f));
-    rot_y(&m, 6.2831855f * (360.0f * (f32)o->ay / 65536.0f / 360.0f));
+    rot_x(&m, 6.2831855f * (360.0f * (f32)this->unk60 / 65536.0f / 360.0f));
+    rot_y(&m, 6.2831855f * (360.0f * (f32)this->unk62 / 65536.0f / 360.0f));
     vec_xform(&vel, &m);
-    vec_copy((Vec *)(f32 *)(f32 *)o->base.unk10, &pos);
+    vec_copy((Vec *)(f32 *)(f32 *)this->unk10, &pos);
     i = 2;
     for (j = 0; j < 32; j++) {
         if (!(j & 1)) {
@@ -214,7 +204,7 @@ void func_09CB81F8_game_sub(Obj *o) {
     col.g = 0x40;
     col.b = 0x40;
     col.a = 0xC0;
-    switch (o->kind) {
+    switch (this->unk66) {
     case 0:
         col.r = (u8)(u32)(63.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(s32)((D_089CC438->unk1C & 0xF) << 12) / 65536.0f / 360.0f))) + 0xA0;
         col.g = (u8)(u32)(63.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(s32)((D_089CC438->unk1C & 0xF) << 12) / 65536.0f / 360.0f))) + 0xA0;
@@ -223,10 +213,12 @@ void func_09CB81F8_game_sub(Obj *o) {
         col.r = (u8)(u32)(63.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(s32)((D_089CC438->unk1C & 0xF) << 12) / 65536.0f / 360.0f))) + 0xB0;
         break;
     }
-    func_088629DC(o->base.unk2C, mode & 0xFFFF, col.r, col.g, col.b);
-    func_08862800(o->base.unk2C, mode, col.r, col.g, col.b);
-    func_08862BB8(o->base.unk2C, mode & 0xFFFF, col.a);
-    func_0886477C(o->base.unk2C, o->base.unk34, o->base.unk30, mode);
+    func_088629DC(this->unk2C, mode & 0xFFFF, col.r, col.g, col.b);
+    func_08862800(this->unk2C, mode, col.r, col.g, col.b);
+    func_08862BB8(this->unk2C, mode & 0xFFFF, col.a);
+    func_0886477C(this->unk2C, this->unk34, this->unk30, mode);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;
+}
+
 }

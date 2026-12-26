@@ -2,8 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09CB8968_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
+#pragma exceptions off
 
 /* func_09CB8968_game_sub: places an attached object on bone 14 of its owner:
  * advances a frame counter, transforms the unit X axis by the bone matrix,
@@ -16,13 +17,10 @@
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
-typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 typedef struct Tgt {
@@ -30,14 +28,7 @@ typedef struct Tgt {
     Vec pos;
 } Tgt;
 
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    char pad58[0x8];
-    s16 pitch;
-    u16 yaw;
-    s16 timer;
-    u8 frame;
-} Obj;
+extern "C" {
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
@@ -64,21 +55,21 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09CB8968_game_sub(Obj *o) {
+void Unk089BE138::func_09CB8968_game_sub() {
     char *owner;
     Vec v;
     Mtx *m;
     u16 yaw;
 
-    owner = ((char *)(((void *)o->base.unkC)));
-    o->base.unk48 &= ~0x10;
-    if ((u8)(((o->base.unk48 & 2) != 0) ^ 1)) {
-        if ((u8)func_08865BAC((UnkObj_A *)((char *)(((void *)o->base.unkC)))) != 0 && func_09BB6ED8((UnkObj_A *)owner, 0) != 0) {
-            if (++o->timer >= 24) {
-                o->frame++;
-                o->timer = 0;
-                if (o->frame >= 2) {
-                    o->frame = 0;
+    owner = ((char *)(((void *)this->unkC)));
+    this->unk48 &= ~0x10;
+    if ((u8)(((this->unk48 & 2) != 0) ^ 1)) {
+        if ((u8)func_08865BAC((UnkObj_A *)((char *)(((void *)this->unkC)))) != 0 && func_09BB6ED8((UnkObj_A *)owner, 0) != 0) {
+            if (++this->unk64 >= 24) {
+                this->unk66++;
+                this->unk64 = 0;
+                if (this->unk66 >= 2) {
+                    this->unk66 = 0;
                 }
             }
             v.x = 1.0f;
@@ -86,16 +77,18 @@ void func_09CB8968_game_sub(Obj *o) {
             v.z = 0.0f;
             m = func_08865F68((UnkObj_A *)owner, 14);
             vec_xform(&v, m);
-            o->base.unk10[0] = m->r[3].x;
-            o->base.unk10[1] = m->r[3].y;
-            o->base.unk10[2] = m->r[3].z;
+            this->unk10[0] = m->r[3].x;
+            this->unk10[1] = m->r[3].y;
+            this->unk10[2] = m->r[3].z;
             yaw = (s32)(0.5f + 65536.0f * func_09CB8B68_game_sub(v.x, v.z) / 6.2831855f);
-            o->pitch = (s32)(0.5f + 65536.0f * -func_09CB8B68_game_sub(v.y, func_09CB8B40_game_sub(v.x * v.x + v.z * v.z)) / 6.2831855f);
-            o->yaw = yaw;
-            if (((Tgt *)(o->base.unk44)) != 0) {
-                vec_copy((Vec *)(f32 *)(f32 *)o->base.unk10, &((Tgt *)(o->base.unk44))->pos);
-                o->base.unk48 |= 0x10;
+            this->unk60 = (s32)(0.5f + 65536.0f * -func_09CB8B68_game_sub(v.y, func_09CB8B40_game_sub(v.x * v.x + v.z * v.z)) / 6.2831855f);
+            this->unk62 = yaw;
+            if (((Tgt *)(this->unk44)) != 0) {
+                vec_copy((Vec *)(f32 *)(f32 *)this->unk10, &((Tgt *)(this->unk44))->pos);
+                this->unk48 |= 0x10;
             }
         }
     }
+}
+
 }

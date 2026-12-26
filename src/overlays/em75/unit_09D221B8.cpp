@@ -3,20 +3,14 @@
  * Owns a pointer to virtual member at 0x09D53998 ({0, 0x24, 0} = C::v7),
  * 12 bytes, 8-aligned.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
-typedef unsigned int u32;
 typedef short s16;
-typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -24,14 +18,6 @@ typedef struct Node {
     char pad0[0x10];
     Vec pos;
 } Node;
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    Vec key[2][10]; /* 0x60 */
-    Vec pts[2][20]; /* 0x1A0 */
-    u8 alpha;       /* 0x420 */
-    u8 b421;
-} Obj;
 
 extern "C" {
 
@@ -41,7 +27,7 @@ extern f32 D_09D539A8_em75[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_09D22588_em75(Obj *, Vec *, Vec *);
+extern void func_09D22588_em75(Unk089BF2C4 *, Vec *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -76,14 +62,14 @@ static inline void vec_lerp(Vec *b, Vec *a, Vec *dst, f32 t) {
     vec_blend(b, a, dst, 1.0f - t, t);
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BF2C4 *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
         o->unk4C = pm;
     }
 }
 
-void func_09D221B8_em75(Obj *o) {
+void Unk089BF2C4::func_09D221B8_em75() {
     Vec q[3];
     Vec r[2];
     UnkObj_A *owner;
@@ -94,56 +80,56 @@ void func_09D221B8_em75(Obj *o) {
     s32 l;
     s32 m;
 
-    bool on = (o->unk48 & 2) != 0;
+    bool on = (this->unk48 & 2) != 0;
     bool idle = !on;
     if (!idle) {
-        o->unk48 &= ~0x10;
-        set_pm(o);
+        this->unk48 &= ~0x10;
+        set_pm(this);
         return;
     }
-    owner = ((UnkObj_A *)o->unkC);
+    owner = ((UnkObj_A *)this->unkC);
     if (((Unk09AC46B0 *)owner)->unk57C[0].unk6 >= 2) {
-        o->b421 = 0;
+        this->unk421[0] = 0;
     }
-    if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)o->unkC)) == 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)this->unkC)) == 0) {
         return;
     }
-    func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &((Node *)o->unk44)->pos, 0x27);
+    func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &((Node *)this->unk44)->pos, 0x27);
     for (m = 9; m > 0; m--) {
-        vec_copy(&o->key[0][m - 1], &o->key[0][m]);
-        vec_copy(&o->key[1][m - 1], &o->key[1][m]);
+        vec_copy(&this->unk60[0][m - 1], &this->unk60[0][m]);
+        vec_copy(&this->unk60[1][m - 1], &this->unk60[1][m]);
     }
-    func_09D22588_em75(o, o->key[0], o->key[1]);
+    func_09D22588_em75(this, this->unk60[0], this->unk60[1]);
     for (i = 0; i < 2; i++) {
         n = 0;
         {
             s32 z = n++;
-            vec_copy(&o->key[i][0], &o->pts[i][z]);
+            vec_copy(&this->unk60[i][0], &this->unk1A0[i][z]);
         }
         for (j = 0; j < 3; j++) {
             for (k = 0; k < 6; k++) {
                 for (l = 0; l < 3; l++) {
-                    vec_lerp(&o->key[i][j * 3 + l + 1], &o->key[i][j * 3 + l], &q[l], D_09D539A8_em75[k]);
+                    vec_lerp(&this->unk60[i][j * 3 + l + 1], &this->unk60[i][j * 3 + l], &q[l], D_09D539A8_em75[k]);
                 }
                 for (l = 0; l < 2; l++) {
                     vec_lerp(&q[l + 1], &q[l], &r[l], D_09D539A8_em75[k]);
                 }
-                vec_lerp(&r[1], &r[0], &o->pts[i][n++], D_09D539A8_em75[k]);
+                vec_lerp(&r[1], &r[0], &this->unk1A0[i][n++], D_09D539A8_em75[k]);
             }
         }
-        vec_copy(&o->key[i][9], &o->pts[i][n]);
+        vec_copy(&this->unk60[i][9], &this->unk1A0[i][n]);
     }
-    if (((((Unk09AC46B0 *)owner)->unk638 & 0x20) != 0) == 1 && (u8)func_08865CB8((UnkObj_A *)((UnkObj_A *)o->unkC), 6, 7) == 0) {
-        if (o->alpha < D_09D53953_em75 - 0x10) {
-            o->alpha += 0x10;
+    if (((((Unk09AC46B0 *)owner)->unk638 & 0x20) != 0) == 1 && (u8)func_08865CB8((UnkObj_A *)((UnkObj_A *)this->unkC), 6, 7) == 0) {
+        if (this->unk420 < D_09D53953_em75 - 0x10) {
+            this->unk420 += 0x10;
         } else {
-            o->alpha = D_09D53953_em75;
+            this->unk420 = D_09D53953_em75;
         }
-    } else if (o->alpha != 0) {
-        if (o->alpha < 0x10) {
-            o->alpha = 0;
+    } else if (this->unk420 != 0) {
+        if (this->unk420 < 0x10) {
+            this->unk420 = 0;
         } else {
-            o->alpha -= 0x10;
+            this->unk420 -= 0x10;
         }
     }
 }

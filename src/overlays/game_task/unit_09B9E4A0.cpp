@@ -7,8 +7,6 @@
 typedef int s32;
 typedef float f32;
 
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
 extern "C" {
 
 extern void func_09B9DB60_game_task(Unk09C18FD0_502C *);

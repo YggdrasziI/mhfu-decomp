@@ -23,10 +23,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Vec {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -278,7 +274,6 @@ static inline void vec_rot_y(Vec *v, float a) {
         sv.q C000, 0(v)
     }
 }
-
 
 static inline void vec_scale(Vec *dst, Vec &rs, float s) {
     Vec *src = &rs;

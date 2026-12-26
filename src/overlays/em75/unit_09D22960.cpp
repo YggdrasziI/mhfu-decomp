@@ -4,20 +4,14 @@
  * 12 bytes, 8-aligned.
  */
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Owner {
     char pad0[0x1E8];
@@ -37,12 +31,6 @@ typedef struct Owner {
 } Owner;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    Vec scale;      /* 0x60 */
-    Vec pos2;       /* 0x70 */
-} Obj;
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define D2R(d) (6.2831855f * ((d) / 360.0f))
@@ -90,68 +78,68 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BF2EC *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
         o->unk4C = pm;
     }
 }
 
-void func_09D22960_em75(Obj *o) {
+void Unk089BF2EC::func_09D22960_em75() {
     Vec rot;
     Vec spin;
     UnkObj_A_50 *mdl;
     UnkObj_A_70 *pal;
 
-    if (o->unk38 == 0) {
-        vec_set(&rot, 0.0f, ANG(o->unkC->unk1F4), 0.0f, 0.0f);
-        func_09CAD6A8(0x102C, o->unk2C, o->unk30, 4, 0x10, (Vec *)o->unk10, &rot, &o->scale,
+    if (this->unk38 == 0) {
+        vec_set(&rot, 0.0f, ANG(this->unkC->unk1F4), 0.0f, 0.0f);
+        func_09CAD6A8(0x102C, this->unk2C, this->unk30, 4, 0x10, (Vec *)this->unk10, &rot, &this->unk60,
                       D_09D539C0_em75, D_09D539E8_em75, D_09D53A30_em75);
-        o->unk3A++;
+        this->unk3A++;
     }
-    if (o->unk38 == 0) {
+    if (this->unk38 == 0) {
         vec_set(&rot, 0.0f, 0.0f, (D2R(130.0f) + D2R(20.0f) * func_088526B4(D_089CC438)) / 18.0f, 0.0f);
-        func_09CAD6A8(0x102C, o->unk2C, o->unk30, 5, 0x12, (Vec *)o->unk10, &rot, &o->scale,
+        func_09CAD6A8(0x102C, this->unk2C, this->unk30, 5, 0x12, (Vec *)this->unk10, &rot, &this->unk60,
                       D_09D53A58_em75, D_09D53AB0_em75, D_09D53AE8_em75);
-        o->unk3A++;
+        this->unk3A++;
     }
-    if (o->unk38 == 6) {
+    if (this->unk38 == 6) {
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 40.0f, 0.0f);
         pal = &D_09D19760->unk19460[0];
         mdl = &D_09D19760->unk19040[0];
-        func_09CADA50(0x112D, mdl, pal, 0x4A, 0x28, (Vec *)o->unk10, &rot, &o->scale,
+        func_09CADA50(0x112D, mdl, pal, 0x4A, 0x28, (Vec *)this->unk10, &rot, &this->unk60,
                       D_09D53B10_em75, &spin, D_09D53B58_em75, D_09D53BA0_em75);
-        o->unk3A++;
+        this->unk3A++;
     }
-    if (o->unk38 == 6) {
+    if (this->unk38 == 6) {
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 40.0f, 0.0f);
         pal = &D_09D19760->unk19460[0];
         mdl = &D_09D19760->unk19040[0];
-        func_09CADA50(0x112D, mdl, pal, 0x4A, 0x28, (Vec *)o->unk10, &rot, &o->scale,
+        func_09CADA50(0x112D, mdl, pal, 0x4A, 0x28, (Vec *)this->unk10, &rot, &this->unk60,
                       D_09D53BC8_em75, &spin, D_09D53C10_em75, D_09D53C58_em75);
-        o->unk3A++;
+        this->unk3A++;
     }
-    if (o->unk38 == 0) {
+    if (this->unk38 == 0) {
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         pal = &D_09D19760->unk19460[0];
         mdl = &D_09D19760->unk19040[0];
-        func_09CADA50(0x112D, mdl, pal, 0x4A, 0x1E, (Vec *)o->unk10, &rot, &o->scale,
+        func_09CADA50(0x112D, mdl, pal, 0x4A, 0x1E, (Vec *)this->unk10, &rot, &this->unk60,
                       D_09D53C80_em75, &spin, D_09D53CB8_em75, D_09D53CF0_em75);
-        o->unk3A++;
+        this->unk3A++;
     }
-    if (o->unk38 == 0) {
+    if (this->unk38 == 0) {
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
-        func_09CADA50(0x112D, &D_09D19760->unk19040[0], &D_09D19760->unk19460[0], 0x48, 0x1E, &o->pos2, &rot, &o->scale,
+        func_09CADA50(0x112D, &D_09D19760->unk19040[0], &D_09D19760->unk19460[0], 0x48, 0x1E, &this->unk70, &rot, &this->unk60,
                       D_09D53D18_em75, &spin, D_09D53D50_em75, D_09D53D88_em75);
-        o->unk3A++;
+        this->unk3A++;
     }
-    o->unk38++;
-    if (o->unk3A >= 6) {
-        set_pm(o);
+    this->unk38++;
+    if (this->unk3A >= 6) {
+        set_pm(this);
     }
 }
 

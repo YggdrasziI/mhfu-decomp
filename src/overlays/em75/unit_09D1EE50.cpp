@@ -1,5 +1,5 @@
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D1EE50: module em75 (ULES01213)
@@ -14,27 +14,9 @@
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    s16 action;     /* 0x60 */
-    char pad62[0xE];
-    Vec v70;
-    char pad80[0x10];
-    Vec v90;
-    Vec ang;        /* 0xA0 */
-    char *wB0[3];
-    char *wBC[3];
-};
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -110,7 +92,7 @@ static inline void vec_rot_y(Vec *v, f32 ang) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BF274 *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
 
     if (pm) {
@@ -126,38 +108,38 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
     return &g->unk19460[i];
 }
 
-void func_09D1EE50_em75(Obj *o) {
+void Unk089BF274::func_09D1EE50_em75() {
     Vec pos;
     Vec ang;
     Vec rot;
     Vec scl;
 
-    o->action = o->unkC->unk324;
-    o->wB0[0] = (char *)o->unk2C;
-    o->wB0[1] = (char *)get_a(D_09D19760, 0);
-    o->wBC[0] = (char *)o->unk30;
-    o->wBC[1] = (char *)get_b(D_09D19760, 0);
+    this->unk60 = this->unkC->unk324;
+    this->unkB0[0] = (char *)this->unk2C;
+    this->unkB0[1] = (char *)get_a(D_09D19760, 0);
+    this->unkBC[0] = (char *)this->unk30;
+    this->unkBC[1] = (char *)get_b(D_09D19760, 0);
     vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-    vec_set(&o->ang, 0.0f, ANG(o->unkC->unk1F4), 0.0f, 0.0f);
-    vec_copy((Vec *)o->unk10, (Vec *)(((char *)o->unkC) + 0x200));
-    switch (o->unk24) {
+    vec_set(&this->unkA0, 0.0f, ANG(this->unkC->unk1F4), 0.0f, 0.0f);
+    vec_copy((Vec *)this->unk10, (Vec *)(((char *)this->unkC) + 0x200));
+    switch (this->unk24) {
     case 0:
-        func_08865F24((UnkObj_A *)o->unkC, &pos, 2);
-        pos.y = 5.0f + o->unkC->unk2CC;
-        func_09CACF28(0x100C, o->unk2C, o->unk30, 6, 0x5A, &pos, &o->ang, &scl,
+        func_08865F24((UnkObj_A *)this->unkC, &pos, 2);
+        pos.y = 5.0f + this->unkC->unk2CC;
+        func_09CACF28(0x100C, this->unk2C, this->unk30, 6, 0x5A, &pos, &this->unkA0, &scl,
                       D_09D53208_em75, D_09D53220_em75, D_09D53258_em75);
     case 1:
-        func_08865F24((UnkObj_A *)o->unkC, &o->v70, 2);
-        vec_set(&ang, 0.0f, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+        func_08865F24((UnkObj_A *)this->unkC, &this->unk70, 2);
+        vec_set(&ang, 0.0f, this->unkA0.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)(func_088900C4(D_08A631A0, 1) % 46)), 0.0f);
-        func_09CADA50(0x112D, (UnkObj_A_50 *)(o->wB0[D_09D52C30_em75[o->unk24]]), (UnkObj_A_70 *)(o->wBC[D_09D52C30_em75[o->unk24]]),
-                      D_09D52C38_em75[o->unk24], 0xF, &o->v70, &ang, &scl,
-                      D_09D52CE0_em75, &rot, D_09D52CB0_em75[o->unk24], D_09D52CC0_em75);
-        func_08865F24((UnkObj_A *)o->unkC, &o->v90, 2);
+        func_09CADA50(0x112D, (UnkObj_A_50 *)(this->unkB0[D_09D52C30_em75[this->unk24]]), (UnkObj_A_70 *)(this->unkBC[D_09D52C30_em75[this->unk24]]),
+                      D_09D52C38_em75[this->unk24], 0xF, &this->unk70, &ang, &scl,
+                      D_09D52CE0_em75, &rot, D_09D52CB0_em75[this->unk24], D_09D52CC0_em75);
+        func_08865F24((UnkObj_A *)this->unkC, &this->unk90, 2);
         vec_set(&pos, 37.0f, 750.0f, 340.0f, 0.0f);
-        vec_rot_y(&pos, o->ang.y);
-        vec_add(&pos, &o->v90, &pos);
+        vec_rot_y(&pos, this->unkA0.y);
+        vec_add(&pos, &this->unk90, &pos);
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
         func_09CAD6A8(0x1028, (UnkObj_A_50 *)get_a(D_09D19760, 0), (UnkObj_A_70 *)get_b(D_09D19760, 0), 0x8B, 0xD, &pos, &ang, &scl,
                       D_09D53198_em75, D_09D531D0_em75, D_09D531F8_em75);
@@ -165,8 +147,8 @@ void func_09D1EE50_em75(Obj *o) {
     case 2:
         break;
     }
-    o->vfunc_20();
-    set_pm(o);
+    this->vfunc_20();
+    set_pm(this);
 }
 
 }

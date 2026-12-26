@@ -1,4 +1,4 @@
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -11,14 +11,8 @@
  */
 typedef int s32;
 typedef unsigned short u16;
-typedef short s16;
 typedef unsigned char u8;
-typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -30,14 +24,6 @@ typedef struct Owner {
     char pad210[0x10];
     f32 size;
 } Owner;
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    f32 ang;
-    char pad64[0xC];
-    Vec scl;
-    Vec pos;
-} Obj;
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -73,25 +59,25 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BEA24 *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
         o->unk4C = pm;
     }
 }
 
-void func_09D2BE78_em17(Obj *o) {
+void Unk089BEA24::func_09D2BE78_em17() {
     f32 s;
 
-    o->unk38 = 0;
-    o->unk3A = 0;
+    this->unk38 = 0;
+    this->unk3A = 0;
     s = 0.8f + 0.3f * func_088526B4(D_089CC438);
-    s = s * (o->unkC->unk220 / D_09BB89B0[o->unkC->unk1E8].unk40[0]);
-    vec_set(&o->scl, s, s, s, 0.0f);
-    vec_copy(&o->pos, (Vec *)&o->unkC->unk200);
-    o->ang = ANG(func_088900C4(D_08A631A0, 1));
-    set_pm(o);
-    (o)->vfunc_20();
+    s = s * (this->unkC->unk220 / D_09BB89B0[this->unkC->unk1E8].unk40[0]);
+    vec_set(&this->unk70, s, s, s, 0.0f);
+    vec_copy(&this->unk80, (Vec *)&this->unkC->unk200);
+    this->unk60 = ANG(func_088900C4(D_08A631A0, 1));
+    set_pm(this);
+    (this)->vfunc_20();
 }
 
 }
