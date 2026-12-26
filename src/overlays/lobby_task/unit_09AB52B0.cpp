@@ -39,8 +39,8 @@ extern void func_088626E4(char *);
 void Unk089BAFB8::func_09AB52B0_lobby_task() {
     func_088626E4((char *)this);
     memset((char *)this + 0x1F0, 0, 0x10);
-    memset((char *)this + 0x200, 0, 0x10);
-    memset((char *)this + 0x210, 0, 0x10);
+    memset((char *)&this->unk200, 0, 0x10);
+    memset((char *)&this->unk210, 0, 0x10);
     *(s32 *)&this->unk220.z = 0x3F800000;
     *(s32 *)&this->unk220.y = 0x3F800000;
     *(s32 *)&this->unk220.x = 0x3F800000;

@@ -190,8 +190,8 @@ void func_09ACF980_game_task(Unk09AC46B0 *self, u32 *out, f32 dy, f32 dd) {
     f32 y1;
     f32 zero;
 
-    vec_copy(&a, (Vec *)((char *)self + 0x200));
-    vec_copy(&b, (Vec *)((char *)self + 0x5D0));
+    vec_copy(&a, &self->unk200);
+    vec_copy(&b, &self->unk5D0);
     a.y = 0.0f;
     b.y = 0.0f;
     zero = 0.0f;

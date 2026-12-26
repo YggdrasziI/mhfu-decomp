@@ -28,7 +28,7 @@ void func_09D22A88_em59(Unk089BF0D8 *p, u8 arg) {
         func_09ABAEF0(p);
         func_09AC5228(p, 0x49, 0, 0);
         if (arg == 1) {
-            func_09AD7A08(p, (char *)p + 0x200, 0);
+            func_09AD7A08(p, (char *)&p->unk200, 0);
         }
         break;
     case 1:

@@ -32,7 +32,7 @@ u8 *func_09ABF558_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
         lim = 100.0f * (f32)(u32)*p++;
-        dist3((Vec *)((char *)self + 0x5D0), (Vec *)((char *)self + 0x200), &d);
+        dist3(&self->unk5D0, &self->unk200, &d);
         if (d > lim) {
             while (1) {
                 if (p[0] == 0x36 && p[1] == 1) {

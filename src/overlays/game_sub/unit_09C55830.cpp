@@ -22,7 +22,7 @@ s32 func_09C55830_game_sub(UnkObj_A *obj, s32 frame, s32 id) {
     s32 r = 0;
 
     if (func_08864348(&obj->unk80, 0, frame)) {
-        r = func_08865F8C(obj, id, 0, func_08866284(obj), 0, (char *)obj + 0x200,
+        r = func_08865F8C(obj, id, 0, func_08866284(obj), 0, (char *)&obj->unk200,
                           obj->unk408, obj->unk40C, 0);
     }
     return r;

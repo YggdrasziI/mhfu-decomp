@@ -82,12 +82,12 @@ void func_09B52EF8_game_task(Unk09AC46B0 *o, u8 mode) {
             thr = 200.0f;
             break;
         }
-        dist3((Vec *)((char *)o + 0x5D0), (Vec *)((char *)o + 0x200), &d);
+        dist3(&o->unk5D0, &o->unk200, &d);
         if (d < thr || --o->unk414 <= 0) {
             func_09B52478_game_task(o);
             break;
         }
-        o->unk464 = func_09AC8AF0_game_task(o, (Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0));
+        o->unk464 = func_09AC8AF0_game_task(o, &o->unk200, &o->unk5D0);
         o->unk464 = *(u16 *)&o->unk464;
         diff = (u16)(o->unk464 - o->unk1F4);
         step = 0x800;

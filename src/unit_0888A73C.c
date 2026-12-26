@@ -60,11 +60,11 @@ u8 func_0888A73C(char *arg0, void *arg1) {
     v.y = t->a[1];
     v.z = t->a[2];
     vec_rot_y(&v, ang);
-    func_08897BD8(arg0, (char *)e + 0x200, &v);
+    func_08897BD8(arg0, (char *)&e->unk200, &v);
     v.x = t->b[0];
     v.y = t->b[1];
     v.z = t->b[2];
     vec_rot_y(&v, ang);
-    func_08897BD8(arg0 + 0x10, (char *)e + 0x200, &v);
+    func_08897BD8(arg0 + 0x10, (char *)&e->unk200, &v);
     return 1;
 }

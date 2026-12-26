@@ -143,8 +143,8 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
             func_0882C11C(arg0, bx, by, (152.0f * scale), (152.0f * scale), 0xFF, 0xFF, 0xFF, 0xC8, D_0893B608[arg0->unk578]);
         }
     } else {
-        x = 150.0f * (p->unk260 * arg0->unk564);
-        y = 150.0f * (p->unk268 * arg0->unk568);
+        x = 150.0f * (p->unk260.x * arg0->unk564);
+        y = 150.0f * (p->unk260.z * arg0->unk568);
         x = x + (f32)(u16)off;
         y = y + (f32)(u16)off;
         x0 = x - 20.0f;
@@ -186,9 +186,9 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
         if ((u8)func_08844578(arg0, ent) == 0) {
             continue;
         }
-        y = ent->unk268 * sy;
+        y = ent->unk260.z * sy;
         if (!(y < 0.0f)) {
-            x = ent->unk260 * sx;
+            x = ent->unk260.x * sx;
             func_08844744(arg0, ent, (f32)arg1 + x, (f32)arg2 + y, scale);
         }
     }
@@ -200,15 +200,15 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
         if ((bool)(ent->unk4 & 1) != 0 && i != D_089CC438->unk28) {
             side = arg0->unk578;
             if (side == (u8)func_088446CC(arg0, ent->unk29A)) {
-                x = ent->unk260 * sx;
-                y = ent->unk268 * sy;
+                x = ent->unk260.x * sx;
+                y = ent->unk260.z * sy;
                 func_08844FC8(arg0, *(u16 *)&ent->unk1F4, ent->unk1E6, (f32)arg1 + x, (f32)arg2 + y, scale);
             }
         }
     }
     p = (Unk09AC46B0 *)arg0->unk530;
-    x = p->unk260 * sx;
-    y = p->unk268 * sy;
+    x = p->unk260.x * sx;
+    y = p->unk260.z * sy;
     func_08844FC8(arg0, *(u16 *)&p->unk1F4, p->unk1E6, (f32)arg1 + x, (f32)arg2 + y, scale);
     func_08832B98(arg0, 0);
 }

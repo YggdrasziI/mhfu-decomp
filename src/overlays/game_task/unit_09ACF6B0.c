@@ -199,7 +199,7 @@ void func_09ACF6B0_game_task(Unk09AC46B0 *self, s32 *out, f32 dy, f32 dx) {
         return;
     }
     func_09AB9FC8_game_task((UnkObj_A *)self, self->unk542, &t, 0);
-    vec_copy(&a, (Vec *)((char *)self + 0x200));
+    vec_copy(&a, &self->unk200);
     vec_copy(&b, &t);
     a.y = 0.0f;
     b.y = 0.0f;

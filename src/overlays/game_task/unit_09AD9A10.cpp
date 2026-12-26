@@ -31,7 +31,7 @@ extern "C" bool func_09AD9A10_game_task(Unk09AC46B0 *p, u16 arg1, u8 flags) {
     }
     if ((flags & 1) != 1 || (p->unk637 != 0 && (flags & 1) == 1)) {
         if ((flags & 2) == 2) {
-            apply(p, (f32 *)((char *)p + 0x248), flags);
+            apply(p, &p->unk240.z, flags);
         } else {
             func_09ACD460_game_task(p, buf);
             apply(p, &buf[2], flags);

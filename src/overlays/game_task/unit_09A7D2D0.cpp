@@ -59,7 +59,7 @@ void func_09A7D2D0_game_task(Unk089BB330 *self) {
         }
         break;
     case 1:
-        func_09A85200_game_task(self, (Vec *)(((char *)self->unk1214) + 0x200),
+        func_09A85200_game_task(self, &self->unk1214->unk200,
                                 (s32)(1024.0f * self->unk11D0), 0);
         if (func_08864348(&self->unk80, 0, 46.0f)) {
             func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x3F6, 4, 0);
@@ -67,10 +67,10 @@ void func_09A7D2D0_game_task(Unk089BB330 *self) {
         }
         break;
     case 2:
-        func_09A85200_game_task(self, (Vec *)(((char *)self->unk1214) + 0x200),
+        func_09A85200_game_task(self, &self->unk1214->unk200,
                                 (s32)(1024.0f * self->unk11D0), 0);
-        t = (Vec *)(((char *)self->unk1214) + 0x200);
-        vec_copy((Vec *)((char *)self + 0x200), &a2);
+        t = &self->unk1214->unk200;
+        vec_copy(&self->unk200, &a2);
         vec_copy(t, &b2);
         a2.y = 0.0f;
         b2.y = 0.0f;
@@ -87,8 +87,8 @@ void func_09A7D2D0_game_task(Unk089BB330 *self) {
         }
         break;
     case 3:
-        t = (Vec *)(((char *)self->unk1214) + 0x200);
-        vec_copy((Vec *)((char *)self + 0x200), &a3);
+        t = &self->unk1214->unk200;
+        vec_copy(&self->unk200, &a3);
         vec_copy(t, &b3);
         a3.y = z;
         b3.y = z;

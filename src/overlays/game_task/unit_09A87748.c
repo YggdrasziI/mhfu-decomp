@@ -57,7 +57,7 @@ u8 func_09A87748_game_task(Unk09A652A0 *self) {
             if (n->type == 10) {
                 k = n->kind;
                 if (k == 0 || k == 1 || k == 6 || k == 7) {
-                    vec_copy((Vec *)((char *)self + 0x200), &a);
+                    vec_copy(&self->unk200, &a);
                     vec_copy(&n->pos, &b);
                     a.y = 0.0f;
                     b.y = 0.0f;

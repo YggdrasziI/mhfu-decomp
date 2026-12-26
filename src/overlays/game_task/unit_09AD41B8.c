@@ -43,7 +43,7 @@ s32 func_09AD41B8_game_task(Unk09AC46B0 *self) {
         if (!(*(u8 *)(e + 0x16) & 1)) {
             continue;
         }
-        dist3((Vec *)e, (Vec *)((char *)self + 0x200), &d);
+        dist3((Vec *)e, &self->unk200, &d);
         if (d <= *(f32 *)(e + 0x10)) {
             return 1;
         }

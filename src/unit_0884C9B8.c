@@ -50,7 +50,7 @@ void func_0884C9B8(Unk089CBFFC *arg0, s32 arg1, UnkObj_A *arg2, s32 arg3) {
     if (arg2->unk230 != 0xFF && (arg1 & 0xFF) == 5) {
         arg1 = 7;
     }
-    if ((func_0884CBD8(arg0, arg1, arg2, (char *)arg2 + 0x200, arg3) & 0xFF) == 1) {
+    if ((func_0884CBD8(arg0, arg1, arg2, (char *)&arg2->unk200, arg3) & 0xFF) == 1) {
         arg2->unk4 = (s32)(arg2->unk4 | 2);
     }
 }

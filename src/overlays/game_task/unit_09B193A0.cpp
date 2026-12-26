@@ -83,7 +83,7 @@ void func_09B193A0_game_task(Unk089BC950 *o)
             o->unk240.z = 50.0f;
             o->unk250.z = -1.5f;
         } else {
-            f32 d = dist_xz((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0));
+            f32 d = dist_xz(&o->unk200, &o->unk5D0);
             o->unk240.z = 100.0f;
             o->unk250.y = -10.0f;
             o->unk414 = d / o->unk240.z;

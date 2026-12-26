@@ -39,9 +39,9 @@ void func_09B19B58_game_task(Unk09AC46B0 *obj) {
         arg->unk24 = (u16)(b->unk1F4 + 0x8000);
         arg->unk28 = 0;
         func_08865E40(obj);
-        *(s32 *)((char *)b + 0x244) = 0x41BACCCD; /* 23.35f */
-        *(s32 *)((char *)b + 0x248) = 0xC1D80000; /* -27.0f */
-        *(s32 *)((char *)b + 0x254) = 0xC0000000; /* -2.0f */
+        *(s32 *)&b->unk240.y = 0x41BACCCD; /* 23.35f */
+        *(s32 *)&b->unk240.z = 0xC1D80000; /* -27.0f */
+        *(s32 *)&b->unk250.y = 0xC0000000; /* -2.0f */
         func_09ABAEF0_game_task(obj);
         break;
     case 1:

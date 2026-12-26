@@ -71,9 +71,9 @@ void Unk089BC560::func_09B04840_game_task(s32 a, s32 b) {
     case 1:
         switch ((u16)b) {
         case 0:
-            vec_copy((Vec *)((char *)this + 0x5D0), (Vec *)&s->unk10);
+            vec_copy(&this->unk5D0, (Vec *)&s->unk10);
             ((char *)this)[0x637] = 1;
-            this->unk76C = dist_xz((Vec *)((char *)this + 0x200), (Vec *)((char *)this + 0x5D0));
+            this->unk76C = dist_xz(&this->unk200, &this->unk5D0);
             break;
         case 4:
             break;
@@ -85,8 +85,8 @@ void Unk089BC560::func_09B04840_game_task(s32 a, s32 b) {
             }
             break;
         case 9:
-            vec_copy((Vec *)((char *)this + 0x200), (Vec *)((char *)this + 0x5D0));
-            vec_copy((Vec *)((char *)this + 0x210), (Vec *)((char *)this + 0x5D0));
+            vec_copy(&this->unk200, &this->unk5D0);
+            vec_copy(&this->unk210, &this->unk5D0);
             break;
         }
         break;

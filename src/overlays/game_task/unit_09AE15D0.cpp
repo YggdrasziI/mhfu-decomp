@@ -45,12 +45,12 @@ void func_09AE15D0_game_task(Unk09AC46B0 *s) {
         func_09AC5228_game_task(s, 3, 6, 0);
         break;
     case 1:
-        if (vec_dist3((Vec *)((char *)s + 0x200), (Vec *)((char *)s + 0x5D0)) < 100.0f ||
+        if (vec_dist3(&s->unk200, &s->unk5D0) < 100.0f ||
             --s->unk414 <= 0) {
             func_09AE0AD0_game_task(s);
             break;
         }
-        s->unk464 = func_09AC8AF0_game_task(s, (Vec *)((char *)s + 0x200), (Vec *)((char *)s + 0x5D0));
+        s->unk464 = func_09AC8AF0_game_task(s, &s->unk200, &s->unk5D0);
         s->unk464 = *(u16 *)&s->unk464;
         d = s->unk464 - s->unk1F4;
         step = 0x200;

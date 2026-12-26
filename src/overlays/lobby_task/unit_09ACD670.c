@@ -22,13 +22,13 @@ void func_09ACD670_lobby_task(UnkObj_A *self) {
     switch (self->unk1D6) {
     case 0:
         func_08885494(D_08A62D8C, 3, 10, 0, 0);
-        func_08883B54(D_08A62D8C, 3, 0x24, 0, 10, 0, (Vec *)((char *)self + 0x200), 2, 0, 0, 0);
+        func_08883B54(D_08A62D8C, 3, 0x24, 0, 10, 0, &self->unk200, 2, 0, 0, 0);
         self->unk4EE = 0;
         func_09ABD108_lobby_task(self, 0x441, 4, 0, 0);
         self->unk1D6++;
         break;
     case 1:
-        func_08884748(D_08A62D8C, 3, 0, 10, 0, (Vec *)((char *)self + 0x200), 2, 0, 0);
+        func_08884748(D_08A62D8C, 3, 0, 10, 0, &self->unk200, 2, 0, 0);
         break;
     }
 }

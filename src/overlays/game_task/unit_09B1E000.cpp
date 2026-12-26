@@ -139,7 +139,7 @@ void Unk089BCB48::func_09B1E000_game_task() {
     if (this->unk1E8 != 0x42 && this->unk1E8 != 0x49) {
         if (this->unk1E8 == 0x43 || this->unk1E8 == 0x57) {
             if (this->unk29A == D_089CC438->unk6AF0E) {
-                q->unk6D = func_09C400D0(D_09D1A060, (char *)this + 0x200, (char *)this + 0x2A0, (char *)q + 0x60);
+                q->unk6D = func_09C400D0(D_09D1A060, (char *)&this->unk200, (char *)this + 0x2A0, (char *)q + 0x60);
             } else if ((u8)func_09B28EE8_game_task(this, this->unk29A) == 1) {
                 q->unk6D = 1;
                 *(s32 *)&this->unk2A0 = 0x44BB8000; /* 1500.0f */
@@ -397,7 +397,7 @@ void Unk089BCB48::func_09B1E000_game_task() {
     case 14:
         if (this->unk1E8 == 0x30 || this->unk1E8 == 0x56) {
             if (this->unk634 != 0) {
-                func_09ACB3E0_game_task(this, 0x2D, D_089AA1C8[this->unk1E8], func_08866284(this), 0, (Vec *)((char *)this + 0x200), 3);
+                func_09ACB3E0_game_task(this, 0x2D, D_089AA1C8[this->unk1E8], func_08866284(this), 0, &this->unk200, 3);
                 q->unk68 = 30;
             }
         }

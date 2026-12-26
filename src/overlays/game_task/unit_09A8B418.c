@@ -17,7 +17,7 @@ void func_09A8B418_game_task(Unk09A652A0 *arg0)
     if (v < 1000) {
         arg0->unk672 = v + 1;
         if (arg0->unk672 == 60) {
-            func_09C556E0((char *)arg0, 9, 0, (f32 *)((char *)arg0 + 0x200), 1, 10);
+            func_09C556E0((char *)arg0, 9, 0, &arg0->unk200.x, 1, 10);
         }
     } else {
         arg0->unk672 = 1000;

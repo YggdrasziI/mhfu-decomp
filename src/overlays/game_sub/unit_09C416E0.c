@@ -147,12 +147,12 @@ void func_09C416E0_game_sub(UnkObj_A *o, s32 keep) {
         func_09C41B00_game_sub(&m, &m, rot.z);
         vec_xform(&s.center, &m, &t);
         vec_mul(&scale, &t, &from);
-        vec_add_to((Vec *)&o->unk210, &from);
+        vec_add_to(&o->unk210, &from);
         vec_mul(&scale, &t, &pos);
         vec_add_to(&o->unk200, &pos);
     } else {
         vec_mul(&scale, &s.center, &from);
-        vec_add_to((Vec *)&o->unk210, &from);
+        vec_add_to(&o->unk210, &from);
         vec_mul(&scale, &s.center, &pos);
         vec_add_to(&o->unk200, &pos);
     }

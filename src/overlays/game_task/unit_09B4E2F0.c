@@ -55,13 +55,13 @@ static inline void rot_yp(Vec *v, f32 a) {
 
 s16 func_09B4E2F0_game_task(Unk09AC46B0 *o)
 {
-    Vec *p = (Vec *)((char *)o + 0x240);
+    Vec *p = &o->unk240;
     Vec v;
 
-    vec_add(p, p, (Vec *)((char *)o + 0x250));
+    vec_add(p, p, &o->unk250);
     vec_copy(&v, p);
     rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
-    vec_add((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x200), &v);
+    vec_add(&o->unk200, &o->unk200, &v);
     if (o->unk200.y < o->unk2CC) {
         o->unk200.y = o->unk2CC;
         return -1;

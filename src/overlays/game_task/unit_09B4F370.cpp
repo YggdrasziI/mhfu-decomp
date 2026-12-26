@@ -74,7 +74,7 @@ void func_09B4F370_game_task(Unk089BCD40 *o)
         o->unk1F4 += ((o->unk322 >> 4) & 0xF00) - 0x780;
         func_08865E40(o);
         o->unk240.z = 50.0f + 7.0f * (f32)((o->unk322 >> 2) & 3);
-        vec_rot_x((Vec *)((char *)o + 0x240), 6.2831855f * (360.0f * (f32)o->unk1F0 / 65536.0f / 360.0f));
+        vec_rot_x(&o->unk240, 6.2831855f * (360.0f * (f32)o->unk1F0 / 65536.0f / 360.0f));
         o->unk2BA = 5;
         func_09B4E5F0_game_task(o, 2);
         break;
@@ -88,7 +88,7 @@ void func_09B4F370_game_task(Unk089BCD40 *o)
         o->unk220.x = f;
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
-            vec_scale((Vec *)((char *)o + 0x240), (Vec *)((char *)o + 0x250), -0.025f);
+            vec_scale(&o->unk240, &o->unk250, -0.025f);
             f = s->unk1C;
             o->unk220.z = f;
             o->unk220.y = f;

@@ -201,7 +201,7 @@ void func_09ABD4E8_lobby_task(UnkObj_A *self) {
         vec_normalize(&v);
         ang = vec_yaw(&v);
         if (180.0f * to_rad((ang - rot.y) & 0xFFFF) / 3.1415927f >= 0.0f && (self->unk4 & 2)) {
-                if (vec_dist((Vec *)((char *)self + 0x200), &pos) >= 2264.9875f) {
+                if (vec_dist(&self->unk200, &pos) >= 2264.9875f) {
                     self->unk4E9 |= 2;
                 } else {
                     self->unk4E9 &= ~2;
@@ -212,7 +212,7 @@ void func_09ABD4E8_lobby_task(UnkObj_A *self) {
     }
     if ((self->unk4E9 & 0x10) || (self->unk4E9 & 0x20)) {
         func_088140C4(D_089CBBE4, &pos2);
-        dist = vec_dist((Vec *)((char *)self + 0x200), &pos2);
+        dist = vec_dist(&self->unk200, &pos2);
         if (self->unk4E9 & 0x10) {
             range = 2000.0f;
         } else if (self->unk4E9 & 0x20) {

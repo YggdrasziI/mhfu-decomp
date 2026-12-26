@@ -21,7 +21,7 @@ s32 func_09C56740_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2) {
     s32 r = 0;
 
     if (func_08864348(arg1, &arg0->unk80, 0)) {
-        r = func_08883DE4(D_08A62D8C, 1, arg2, 0, func_08866284(arg0), 0, (char *)arg0 + 0x200,
+        r = func_08883DE4(D_08A62D8C, 1, arg2, 0, func_08866284(arg0), 0, (char *)&arg0->unk200,
                           arg0->unk408, arg0->unk40C, 0, 0);
     }
     return r;

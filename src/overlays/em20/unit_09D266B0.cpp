@@ -25,7 +25,7 @@ void func_09D266B0_em20(Unk089BBA8C *p) {
         p->unk410 &= ~2;
         func_09ABAEF0(p);
         func_09AC5228(p, 0x6C, 0, 0);
-        func_09AD7A08(p, (char *)p + 0x200, 0);
+        func_09AD7A08(p, (char *)&p->unk200, 0);
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {

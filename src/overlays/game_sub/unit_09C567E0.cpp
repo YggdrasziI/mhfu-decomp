@@ -31,7 +31,7 @@ s32 func_09C567E0_game_sub(UnkObj_A *p, s32 x, s32 y) {
         if (func_08864348(&p->unk80, 0, (float)x)) {
             r = y * 2 + (func_088900C4(D_08A631A0, 1) & 1);
             r = func_08883DE4(D_08A62D8C, 6, r, p->unk291, func_08866284(p), 0,
-                              (char *)p + 0x200, p->unk408, p->unk40C, 0, 0);
+                              (char *)&p->unk200, p->unk408, p->unk40C, 0, 0);
         }
     }
     return r;

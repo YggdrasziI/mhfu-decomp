@@ -44,17 +44,17 @@ void func_09AF5C40_game_task(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk414 = 100;
         func_09AC5228_game_task(p, 0x10, 0, 0);
-        p->unk464 = func_09AC8AF0_game_task(p, (Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
+        p->unk464 = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0);
         break;
     case 1:
-        if (vec_dist((Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0)) < 100.0f ||
+        if (vec_dist(&p->unk200, &p->unk5D0) < 100.0f ||
             (p->unk3F8 != 0 && *(u8 *)(((char *)p->unk2EC) + 0xC) == 2 &&
              *(u8 *)(((char *)p->unk2E8) + 0x1E9) == 0) ||
             --p->unk414 <= 0) {
             func_09AF4288_game_task(p);
             break;
         }
-        p->unk464 = func_09AC8AF0_game_task(p, (Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
+        p->unk464 = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0);
         p->unk464 = *(u16 *)&p->unk464;
         diff = (u16)(p->unk464 - p->unk1F4);
         step = 0x800;

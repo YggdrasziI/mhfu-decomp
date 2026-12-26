@@ -45,7 +45,7 @@ u8 *func_09ABF040_game_task(Unk09AC46B0 *self, u8 *p) {
             if (obj != 0) {
                 func_09AB9FC8_game_task(self, ((char *)self)[0x504], &a, 0);
                 func_08865C2C(self, &b, obj->unk29A, &a);
-                lim = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x260), &b) - self->unk1F4;
+                lim = func_09AC8AF0_game_task(self, &self->unk260, &b) - self->unk1F4;
             } else {
                 flag = 1;
             }

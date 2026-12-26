@@ -77,7 +77,6 @@ typedef struct {
     B16 name;
 } Rec;
 
-
 /* One line of the list: price, state (0 can be taken, 1 locked, 2 empty), record. */
 typedef struct {
     /* 0x00 */ s32 price;

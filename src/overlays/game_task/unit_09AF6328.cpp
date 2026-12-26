@@ -61,7 +61,7 @@ extern "C" void func_09AF6328_game_task(Unk09AC46B0 *obj)
         o->unk240.y = 16.0f;
         o->unk240.y = 30.0f;
         o->unk240.z = 5.0f;
-        rot_yp((Vec *)((char *)o + 0x240), 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
+        rot_yp(&o->unk240, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
         o->unk250.x = 0.0f;
         o->unk250.y = -1.0f;
         o->unk250.y = -3.0f;

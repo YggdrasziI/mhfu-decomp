@@ -30,10 +30,10 @@ void func_09ABC460_lobby_task(Unk088CE05C *self) {
     self->unk2BA = 10;
     func_09ABD270_lobby_task(self);
     func_09ABD2E0_lobby_task(self);
-    self->unk210 = self->unk200.x;
-    self->unk214 = self->unk200.y;
-    self->unk218 = self->unk200.z;
-    self->unk21C = self->unk200.w;
+    self->unk210.x = self->unk200.x;
+    self->unk210.y = self->unk200.y;
+    self->unk210.z = self->unk200.z;
+    self->unk210.w = self->unk200.w;
     func_09ABEA68_lobby_task(self);
     func_09ABD318_lobby_task(self);
     if ((self->unk4E8.unk1 & 2) == 0) {

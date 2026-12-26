@@ -64,7 +64,7 @@ void func_09B3F160_game_task(Unk089BCC44 *o) {
         *(s32 *)&o->unk200.x = 0x45F0A000;
         *(s32 *)&o->unk200.y = 0x42700000;
         *(s32 *)&o->unk200.z = 0x45F3C000;
-        copy_vec(&o->unk200, (Vec *)&o->unk210);
+        copy_vec(&o->unk200, &o->unk210);
         o->unk1F0 = 0;
         o->unk1F4 = 0x2AAB;
         o->unk1F8 = 0;

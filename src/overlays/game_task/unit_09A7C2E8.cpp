@@ -68,7 +68,7 @@ void func_09A7C2E8_game_task(Unk089BB330 *self) {
     case 0:
         e = (UnkObj_A *)find_entry(D_09C121B0_game_task, self->unk1218);
         func_09AB1420_game_task(D_09C121B0_game_task, e->unk1E8, 0, buf0);
-        vec_copy((Vec *)((char *)self + 0x200), &a0);
+        vec_copy(&self->unk200, &a0);
         vec_copy(&e->unk200, &b0);
         a0.y = 0.0f;
         b0.y = 0.0f;
@@ -95,7 +95,7 @@ void func_09A7C2E8_game_task(Unk089BB330 *self) {
         }
         e = (UnkObj_A *)find_entry(D_09C121B0_game_task, self->unk1218);
         func_09AB1420_game_task(D_09C121B0_game_task, e->unk1E8, 0, buf1);
-        vec_copy((Vec *)((char *)self + 0x200), &a1);
+        vec_copy(&self->unk200, &a1);
         vec_copy(&e->unk200, &b1);
         a1.y = 0.0f;
         b1.y = 0.0f;

@@ -177,8 +177,8 @@ u8 func_09A79DF0_lobby_task(Unk09B22D70 *arg0, UnkObj_A *arg1, UnkObj_A *arg2, c
 
     *(s32 *)((char *)arg2 + 0x2F4) = 0;
     arg2->unk2FE = 0;
-    diff = (u16)(heading((Vec *)((char *)arg2 + 0x200), (Vec *)((char *)arg1 + 0x200)) - arg1->unk1F4);
-    dist = vec_dist((Vec *)((char *)arg1 + 0x200), (Vec *)((char *)arg2 + 0x200));
+    diff = (u16)(heading(&arg2->unk200, &arg1->unk200) - arg1->unk1F4);
+    dist = vec_dist(&arg1->unk200, &arg2->unk200);
     if ((diff < (u16)arg5 || diff > 0xFFFF - (u16)arg5) && dist < range) {
         arg2->unk2F8 = dist;
         func_09A7A0C8_lobby_task(arg0, arg1, arg2, diff, arg5);

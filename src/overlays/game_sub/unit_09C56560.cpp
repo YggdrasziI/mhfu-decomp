@@ -62,7 +62,7 @@ void func_09C56560_game_sub(Unk088CE05C *arg0) {
             }
             if (v != -1 && e->done == 0) {
                 if (e->time == (v & 0xFFFF00) >> 8) {
-                    func_09C556E0_game_sub(arg0, v & 0xFF, 0, (char *)arg0 + 0x200, arg0->unk408, 0);
+                    func_09C556E0_game_sub(arg0, v & 0xFF, 0, (char *)&arg0->unk200, arg0->unk408, 0);
                     e->done = 1;
                 }
                 e->time += 2;
@@ -74,12 +74,12 @@ void func_09C56560_game_sub(Unk088CE05C *arg0) {
                 e->done = 0;
                 w = *(s32 *)((char *)row + arg0->unk7F0 * 4 + 4);
                 if (w != -1) {
-                    func_09C556E0_game_sub(arg0, w & 0xFF, 0, (char *)arg0 + 0x200, arg0->unk408, 0);
+                    func_09C556E0_game_sub(arg0, w & 0xFF, 0, (char *)&arg0->unk200, arg0->unk408, 0);
                 }
             }
             if (v != -1 && e->done == 0) {
                 if (e->time == (u32)(v & 0xFFFF0000) >> 16) {
-                    func_09C556E0_game_sub(arg0, v & 0xFF, 0, (char *)arg0 + 0x200, arg0->unk408, 0);
+                    func_09C556E0_game_sub(arg0, v & 0xFF, 0, (char *)&arg0->unk200, arg0->unk408, 0);
                     e->done = 1;
                 }
                 e->time += 2;

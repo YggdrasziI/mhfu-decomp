@@ -165,11 +165,11 @@ void func_08889CAC(char *arg0) {
     switch (*(s8 *)(s + 0x68)) {
     case 0:
         if ((u8)func_09A8B8F8(p) == 0) {
-            copy_q((char *)p + 0x200, s + 0x40);
+            copy_q((char *)&p->unk200, s + 0x40);
             copy_m((char *)func_08865F68(p, 0xE), s);
             *(f32 *)(s + 0x34) += 20.0f;
         } else {
-            copy_q((char *)p + 0x200, s + 0x40);
+            copy_q((char *)&p->unk200, s + 0x40);
             r = (char *)func_09A8B998(p);
             mul_m((char *)func_08865F68(p, 0), r, s);
             *(f32 *)(s + 0x34) += 20.0f;
@@ -177,12 +177,12 @@ void func_08889CAC(char *arg0) {
         *(f32 *)(arg0 + 0x88) = *(f32 *)(s + 0x5C);
         break;
     case 1:
-        func_0888D958(arg0, s, *(s16 *)((char *)p + 0x680), (s16)(p->unk1F4 + 0x8000), (char *)p + 0x200);
+        func_0888D958(arg0, s, *(s16 *)((char *)p + 0x680), (s16)(p->unk1F4 + 0x8000), (char *)&p->unk200);
         *(f32 *)(arg0 + 0x88) = *(f32 *)(s + 0x60);
         break;
     case 2:
     case 3:
-        func_0888D958(arg0, s, *(s16 *)((char *)p + 0x680), (s16)(p->unk1F4 + 0x8000), (char *)p + 0x200);
+        func_0888D958(arg0, s, *(s16 *)((char *)p + 0x680), (s16)(p->unk1F4 + 0x8000), (char *)&p->unk200);
         break;
     }
 tail:

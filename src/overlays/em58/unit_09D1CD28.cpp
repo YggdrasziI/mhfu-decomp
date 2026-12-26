@@ -74,7 +74,7 @@ void func_09D1CD28_em58(Unk089BEF04 *o)
         o->unk410 &= ~2;
         o->unk280 = 2;
         func_08865E40(o);
-        o->unk76C = vec_dist((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0));
+        o->unk76C = vec_dist(&o->unk200, &o->unk5D0);
         o->unk414 = 0;
         func_09AC5228(o, 0x16, 0, 0);
         break;

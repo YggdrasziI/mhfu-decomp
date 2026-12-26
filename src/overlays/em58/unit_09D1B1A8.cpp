@@ -174,7 +174,7 @@ void func_09D1B1A8_em58(Unk089BEF04 *p) {
     Vec w;
 
     q = &p->unk790;
-    dist = dist_vfpu((Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
+    dist = dist_vfpu(&p->unk200, &p->unk5D0);
     hsub(&v, dist, p->unk200.y, 0.0f, p->unk5D0.y);
     vec_normalize(&v);
     q->unk10 = 0x10000 - (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f);

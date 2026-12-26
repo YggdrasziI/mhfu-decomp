@@ -48,7 +48,7 @@ void Unk089BC368::func_09AF40F8_game_task(s32 arg1, s32 arg2, u8 arg3) {
             p->unk4E = 1;
         case 5:
         case 6:
-            func_09AB9070_game_task(this, (char *)this + 0x5D0);
+            func_09AB9070_game_task(this, (char *)&this->unk5D0);
             break;
         case 2:
             this->unk414 = 600;

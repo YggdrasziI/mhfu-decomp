@@ -338,5 +338,5 @@ void func_09B32C08_game_task(Unk09AC46B0 *o) {
         o->unk1F4 = func_09AC8AF0_game_task(o, &o->unk200, &tmp);
     }
     o->unk200.y += 5000.0f;
-    vec_copy(&o->unk200, (Vec *)&o->unk210);
+    vec_copy(&o->unk200, &o->unk210);
 }

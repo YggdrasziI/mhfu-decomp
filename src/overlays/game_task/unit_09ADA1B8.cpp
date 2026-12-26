@@ -71,7 +71,7 @@ extern "C" u8 func_09ADA1B8_game_task(Unk09AC46B0 *self, u16 id, f32 range, s32 
             }
             if (same_area(self, e) != 0 &&
                 e->unk280 != 2) {
-                vec_copy(&a, (Vec *)((char *)self + 0x200));
+                vec_copy(&a, &self->unk200);
                 vec_copy(&b, &e->unk200);
                 a.y = 0.0f;
                 b.y = 0.0f;

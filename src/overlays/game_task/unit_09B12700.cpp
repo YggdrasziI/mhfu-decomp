@@ -67,7 +67,7 @@ void func_09B12700_game_task(Unk09AC46B0 *o)
         o->unk250.x = 0.0f;
         o->unk250.y = 0.0f;
         o->unk250.z = 0.0f;
-        rot_yp((Vec *)((char *)o + 0x240), 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
+        rot_yp(&o->unk240, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
         break;
     case 1:
         func_08865E94(o);

@@ -64,14 +64,14 @@ s32 func_09C55C68_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2) {
                 }
                 x = (func_088900C4(D_08A631A0, 1) & 1) + arg2 * 2;
                 t = func_08866284(arg0);
-                r = func_08883B54(D_08A62D8C, 6, x, v, t, 0, (char *)arg0 + 0x200,
+                r = func_08883B54(D_08A62D8C, 6, x, v, t, 0, (char *)&arg0->unk200,
                                   arg0->unk408, arg0->unk40C, 0, 0);
                 *(u8 *)((char *)arg0 + 0x294) = v;
             } else {
                 x = (func_088900C4(D_08A631A0, 1) & 1) + arg2 * 2;
                 t = func_08866284(arg0);
                 r = func_08883B54(D_08A62D8C, 6, x, *(u8 *)((char *)arg0 + 0x294), t, 0,
-                                  (char *)arg0 + 0x200, arg0->unk408, arg0->unk40C, 0, 0);
+                                  (char *)&arg0->unk200, arg0->unk408, arg0->unk40C, 0, 0);
             }
         }
     }

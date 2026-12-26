@@ -137,7 +137,7 @@ void func_09B03458_game_task(Unk09AC46B0 *p) {
             p->unk5D0.z = 2400.0f;
             break;
         }
-        p->unk1F4 = func_09AC8AF0_game_task(p, (Vec3 *)((char *)p + 0x200), (Vec3 *)((char *)p + 0x5D0));
+        p->unk1F4 = func_09AC8AF0_game_task(p, (Vec3 *)&p->unk200, (Vec3 *)&p->unk5D0);
         p->unk414 = 0xDC;
         break;
     case 5:

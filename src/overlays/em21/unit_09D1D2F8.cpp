@@ -91,7 +91,7 @@ void Unk089BB990::func_09D1D2F8_em21(s32 a1, s32 a2, u8 a3) {
             this->unk506 = 2;
             this->unk508 = 1;
             this->unk504 = 1;
-            func_09AB9070(this, (char *)this + 0x5D0);
+            func_09AB9070(this, (char *)&this->unk5D0);
             func_09AD7F48(this, 2);
             break;
         case 0x11:

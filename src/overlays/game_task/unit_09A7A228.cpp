@@ -261,13 +261,13 @@ void func_09A7A228_game_task(Unk089BB330 *o) {
         if (!(dist_xz(&o->unk200, pp) <= 190.0f)) {
             break;
         }
-        o->unk210 = pp->x;
-        o->unk214 = pp->y;
-        o->unk218 = pp->z;
-        o->unk21C = pp->w;
+        o->unk210.x = pp->x;
+        o->unk210.y = pp->y;
+        o->unk210.z = pp->z;
+        o->unk210.w = pp->w;
         o->unk200.y = o->unk1214->unk200.y;
-        o->unk240.x = o->unk200.x - o->unk210;
-        o->unk240.z = o->unk200.z - o->unk218;
+        o->unk240.x = o->unk200.x - o->unk210.x;
+        o->unk240.z = o->unk200.z - o->unk210.z;
         o->unk13CA = 1;
         func_09A85718_game_task(o);
         o->unk240.x = 0.0f;
@@ -281,19 +281,19 @@ void func_09A7A228_game_task(Unk089BB330 *o) {
             o->unk200.x = o->unk1214->unk200.x;
             o->unk200.y = o->unk1214->unk200.y;
             o->unk200.z = o->unk1214->unk200.z;
-            o->unk210 = o->unk200.x;
-            o->unk214 = o->unk200.y;
-            o->unk218 = o->unk200.z;
-            o->unk21C = o->unk200.w;
+            o->unk210.x = o->unk200.x;
+            o->unk210.y = o->unk200.y;
+            o->unk210.z = o->unk200.z;
+            o->unk210.w = o->unk200.w;
             func_09C3E598(D_09D1A060, o, (char *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, 0);
         } else if (o->unk1214->unk2CC - o->unk2CC >= 150.0f) {
             o->unk200.x = o->unk1214->unk200.x;
             o->unk200.y = o->unk1214->unk200.y;
             o->unk200.z = o->unk1214->unk200.z;
-            o->unk210 = o->unk200.x;
-            o->unk214 = o->unk200.y;
-            o->unk218 = o->unk200.z;
-            o->unk21C = o->unk200.w;
+            o->unk210.x = o->unk200.x;
+            o->unk210.y = o->unk200.y;
+            o->unk210.z = o->unk200.z;
+            o->unk210.w = o->unk200.w;
             func_09C3E598(D_09D1A060, o, (char *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, 0);
         }
         o->unk200.y = o->unk2CC - 78.0f;

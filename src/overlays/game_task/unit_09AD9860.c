@@ -78,9 +78,9 @@ void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags) {
     }
     s->unk637 = 1;
     if ((flags & 8) == 8) {
-        s->unk76C = vec_dist3((Vec *)((char *)s + 0x200), (Vec *)((char *)s + 0x5D0));
+        s->unk76C = vec_dist3(&s->unk200, &s->unk5D0);
     } else {
-        s->unk76C = dist_xz((Vec *)((char *)s + 0x200), (Vec *)((char *)s + 0x5D0));
+        s->unk76C = dist_xz(&s->unk200, &s->unk5D0);
     }
     if ((flags & 4) != 4) {
         if (s->unk50A == 1 && s->unk50C == 0) {

@@ -56,10 +56,10 @@ void Unk089BAF3C::func_09AA93C8_lobby_task() {
 
     this->unk614 &= ~8;
     func_08865934(this);
-    this->unk210 = this->unk200.x;
-    this->unk214 = this->unk200.y;
-    this->unk218 = this->unk200.z;
-    this->unk21C = this->unk200.w;
+    this->unk210.x = this->unk200.x;
+    this->unk210.y = this->unk200.y;
+    this->unk210.z = this->unk200.z;
+    this->unk210.w = this->unk200.w;
     this->unk410 &= ~2;
     this->unk614 &= ~4;
     run_state(this);

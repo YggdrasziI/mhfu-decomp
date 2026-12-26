@@ -20,10 +20,10 @@ void func_09AB3110_lobby_task(UnkObj_A *o) {
         o->unk200.w = 0.0f;
         o->unk1F4 = 0xAAB;
         *(u16 *)((char *)o + 0x320) = 0xAAB;
-        o->unk210 = o->unk200.x;
-        o->unk214 = o->unk200.y;
-        o->unk218 = o->unk200.z;
-        o->unk21C = o->unk200.w;
+        o->unk210.x = o->unk200.x;
+        o->unk210.y = o->unk200.y;
+        o->unk210.z = o->unk200.z;
+        o->unk210.w = o->unk200.w;
         func_088D5C74(o, 0x730, 0, 0);
         o->unk1D5 += 1;
         break;

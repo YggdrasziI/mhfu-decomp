@@ -59,11 +59,11 @@ void func_09A7D008_game_task(Unk089BB330 *o)
         o->unk240.x = 0.0f;
         o->unk240.y = 18.0f;
         o->unk240.z = 15.0f;
-        rot_yp((Vec *)((char *)o + 0x240), 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
+        rot_yp(&o->unk240, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
         o->unk250.x = 0.0f;
         func_08865DD4(o, 0x13);
         o->unk250.z = -(o->unk240.z / (f32)o->unk15FC);
-        rot_yp((Vec *)((char *)o + 0x250), 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
+        rot_yp(&o->unk250, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
         o->unk280 = 2;
         o->unk120C = 2;
         break;

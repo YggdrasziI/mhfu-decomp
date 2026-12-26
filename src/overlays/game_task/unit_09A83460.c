@@ -113,7 +113,7 @@ char *func_09A83460_game_task(Unk09A652A0 *self, u32 a0, u32 b, s32 c) {
             continue;
         }
         func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, r, &v);
-        d = dist_xz((Vec *)((char *)self + 0x200), &v) - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220);
+        d = dist_xz(&self->unk200, &v) - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220);
         k = func_09A87428_game_task((char *)self, (UnkObj_A *)e);
         if (k == 1) {
             if (d < (f32)a) {

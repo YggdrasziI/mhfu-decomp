@@ -216,7 +216,7 @@ s32 func_09A80A70_game_task(Unk089BB330 *self, u8 flag) {
             break;
         }
         func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, self->unk121C, &v120);
-        vec_copy((Vec *)((char *)self + 0x200), &a1);
+        vec_copy(&self->unk200, &a1);
         vec_copy(&v120, &b1);
         a1.y = 0.0f;
         b1.y = 0.0f;
@@ -245,7 +245,7 @@ s32 func_09A80A70_game_task(Unk089BB330 *self, u8 flag) {
             in.y = 0.0f;
             in.z = 480.0f;
             vec_xform(&in, &m, &out);
-            pp = (Vec *)(((char *)self->unk1214) + 0x200);
+            pp = &self->unk1214->unk200;
             dst.x = self->unk200.x + out.x;
             dst.y = self->unk200.y + out.y;
             dst.z = self->unk200.z + out.z;
@@ -281,7 +281,7 @@ s32 func_09A80A70_game_task(Unk089BB330 *self, u8 flag) {
             break;
         }
         func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, self->unk121C, &v90);
- vec_copy((Vec *)((char *)self + 0x200), &a3);
+ vec_copy(&self->unk200, &a3);
         vec_copy(&v90, &b3);
         a3.y = 0.0f;
         b3.y = 0.0f;
@@ -298,7 +298,7 @@ s32 func_09A80A70_game_task(Unk089BB330 *self, u8 flag) {
         }
         break;
     case 5:
-        if (func_09A85200_game_task((Unk09A652A0 *)(char *)self, (Vec *)(((char *)self->unk1214) + 0x200),
+        if (func_09A85200_game_task((Unk09A652A0 *)(char *)self, &self->unk1214->unk200,
                                     (s32)(1536.0f * self->unk11D0), 1) == 1 ||
             --self->unk15FC <= 0) {
             func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x432, 4, 0);

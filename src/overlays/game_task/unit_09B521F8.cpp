@@ -91,16 +91,16 @@ void Unk089BCE3C::func_09B521F8_game_task(s32 a1, s32 a2, u8 a3) {
         break;
     case 1:
         ((char *)this)[0x280] = 0;
-        func_09AD10A0_game_task(this, (char *)this + 0x5D0);
+        func_09AD10A0_game_task(this, (char *)&this->unk5D0);
     case 2:
         switch (this->unk299) {
         case 1:
-            func_09AD10A0_game_task(this, (char *)this + 0x5D0);
+            func_09AD10A0_game_task(this, (char *)&this->unk5D0);
             break;
         case 2:
-            func_09AD10A0_game_task(this, (char *)this + 0x5D0);
+            func_09AD10A0_game_task(this, (char *)&this->unk5D0);
             ((char *)this)[0x637] = 1;
-            this->unk76C = xz_dist((Vec *)((char *)this + 0x200), (Vec *)((char *)this + 0x5D0));
+            this->unk76C = xz_dist(&this->unk200, &this->unk5D0);
             break;
         }
         break;

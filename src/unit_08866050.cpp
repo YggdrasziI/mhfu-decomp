@@ -50,7 +50,7 @@ static inline void pick(UnkObj_A *arg0, char *base, Unk09A4F060_0_28_28 *z) {
     v.y = z->unk4;
     v.z = z->unk8;
     v.w = 0;
-    d = dist_vfpu(&v, (char *)arg0 + 0x200);
+    d = dist_vfpu(&v, (char *)&arg0->unk200);
     if (d <= z->unk10) {
         if (d <= z->unkC) {
             arg0->unk1DC = base + z->unk14 * 32;

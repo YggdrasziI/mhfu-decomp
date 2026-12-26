@@ -64,7 +64,7 @@ void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1) {
         done = 0;
     }
     if (arg1 == 0) {
-        vec_copy((Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x650));
+        vec_copy(&p->unk200, (Vec *)((char *)p + 0x650));
         H((char *)p, 0x320) = p->unk1F4;
         p->unk670 = 0;
         W((char *)p, 0x660) = 0;

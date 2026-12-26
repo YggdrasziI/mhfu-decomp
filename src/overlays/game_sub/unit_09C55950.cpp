@@ -22,7 +22,7 @@ s32 func_09C55950_game_sub(Unk088CE05C *p, s32 frame, s32 a, s32 b) {
     if (p->unk46A == 0) {
         if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {
             if (func_08864348((float)frame, &p->unk80, 0)) {
-                r = func_09C556E0_game_sub(p, a, 0, (char *)p + 0x200, p->unk408, b);
+                r = func_09C556E0_game_sub(p, a, 0, (char *)&p->unk200, p->unk408, b);
             }
         }
     }

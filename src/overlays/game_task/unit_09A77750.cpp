@@ -68,7 +68,7 @@ void func_09A77750_game_task(Unk089BB330 *s, u8 mode) {
     if (mode == 0x17 || mode == 0x13) {
         if (s->unk15D6 == 1) {
             if (s->unk15F0 <= 100.0f) {
-                if (dist_xz((Vec *)((char *)s + 0x200), (Vec *)((char *)s + 0x15E0)) <= 50.0f) {
+                if (dist_xz(&s->unk200, (Vec *)((char *)s + 0x15E0)) <= 50.0f) {
                     s->unk15D6 = 0;
                     mode = 0x12;
                 }
@@ -82,7 +82,7 @@ void func_09A77750_game_task(Unk089BB330 *s, u8 mode) {
         s->unk15EC = s->unk200.w;
     } else if (mode == 0x11) {
         if (s->unk15D6 == 1) {
-            s->unk15F0 = dist_xz((Vec *)((char *)s + 0x200), (Vec *)((char *)s + 0x15E0));
+            s->unk15F0 = dist_xz(&s->unk200, (Vec *)((char *)s + 0x15E0));
             s->unk15E0 = s->unk200.x;
             s->unk15E4 = s->unk200.y;
             s->unk15E8 = s->unk200.z;

@@ -30,7 +30,7 @@ s32 func_09AC9558_game_task(UnkObj_A *p) {
             v.y = p->unk2CC;
             func_0886CE4C(D_08A62C7C, p->unk510, (char *)&v);
         } else {
-            func_0886CE4C(D_08A62C7C, p->unk510, (char *)p + 0x200);
+            func_0886CE4C(D_08A62C7C, p->unk510, (char *)&p->unk200);
         }
         return D_09A4F060->unk4[p->unk510].unk12;
     }

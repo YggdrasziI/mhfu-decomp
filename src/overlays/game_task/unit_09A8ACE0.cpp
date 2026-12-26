@@ -32,7 +32,7 @@ void func_09A8ACE0_game_task(Unk089BB330 *p, s32 a) {
         c = p->unk11EE;
         b = (func_088900C4(D_08A631A0, 1) & 1);
         b = b + c * 2 + 0x50;
-        func_08883B54(D_08A62D8C, id, b, 0, func_08866284(p), 0, (char *)p + 0x200,
+        func_08883B54(D_08A62D8C, id, b, 0, func_08866284(p), 0, (char *)&p->unk200,
                       p->unk408, p->unk40C, 0, 0);
     }
 }

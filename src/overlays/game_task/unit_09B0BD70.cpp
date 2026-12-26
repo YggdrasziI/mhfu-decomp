@@ -80,7 +80,7 @@ extern "C" void func_09B0BD70_game_task(Unk089BC65C *s, Unk089BC65C_790 *p) {
                 v.x = F((char *)p, 0x78);
                 v.y = s->unk200.y;
                 v.z = F((char *)p, 0x7C);
-                if (dist_xz((Vec *)((char *)s + 0x200), &v) < 100.0f && H((char *)p, 0x80) > 0x3C) {
+                if (dist_xz(&s->unk200, &v) < 100.0f && H((char *)p, 0x80) > 0x3C) {
                     s->vfunc_88(2, 0, 4);
                 } else {
                     func_09B0DDC8_game_task(s);

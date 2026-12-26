@@ -186,7 +186,7 @@ void func_0888D36C(Obj *p) {
     }
     w = g->unkA84;
     s->b8B = 0x3C;
-    vec_sub((Vec *)((char *)w + 0x200), (Vec *)((char *)w + 0x210), &v);
+    vec_sub(&w->unk200, &w->unk210, &v);
     if (s->b8D != 0) {
         return;
     }

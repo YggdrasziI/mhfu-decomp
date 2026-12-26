@@ -55,7 +55,7 @@ void func_09B543E8_game_task(Unk089BCE3C *o)
         break;
     case 3:
         func_09AC8DE0_game_task(o, (s32 *)&o->unk1F0);
-        if (o->unk200.y < o->unk214 && o->unk200.y < o->unk2CC + 160.0f) {
+        if (o->unk200.y < o->unk210.y && o->unk200.y < o->unk2CC + 160.0f) {
             o->unk1D5++;
             func_09AC5228_game_task(o, 0x1C, 0, 0);
         }

@@ -54,7 +54,7 @@ void func_09ADCBC8_game_task(Unk089BC074 *o)
         if (func_08864408(36.0f, &o->unk80, 0)) {
             o->unk4B0 = 0.0f;
         }
-        func_09C3F640(D_09D1A060, o, (Vec *)((char *)o + 0x200), (float *)((char *)o + 0x2CC));
+        func_09C3F640(D_09D1A060, o, &o->unk200, (float *)((char *)o + 0x2CC));
         if (flag && o->unk200.y <= o->unk2CC) {
             (o->unk1D5)++;
             o->unk280 = 0;

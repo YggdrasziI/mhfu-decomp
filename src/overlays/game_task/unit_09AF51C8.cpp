@@ -47,12 +47,12 @@ void func_09AF51C8_game_task(Unk089BC368 *p) {
         func_09AC5228_game_task(p, 0xC, 0, 0);
         break;
     case 1:
-        dist3((Vec *)((char *)p + 0x5D0), (Vec *)((char *)p + 0x200), &d);
+        dist3(&p->unk5D0, &p->unk200, &d);
         if (d < 100.0f || --p->unk414 <= 0) {
             func_09AF4288_game_task(p);
             break;
         }
-        p->unk464 = func_09AC8AF0_game_task(p, (Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
+        p->unk464 = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0);
         p->unk464 = *(u16 *)&p->unk464;
         diff = (u16)(p->unk464 - p->unk1F4);
         step = 0x800;

@@ -52,9 +52,9 @@ extern "C" void func_09B0F188_game_task(Unk089BC854 *p) {
     sub->unk20 = p->unk200.x;
     sub->unk24 = 0;
     sub->unk28 = p->unk200.z;
-    p->unk210 = p->unk200.x;
-    p->unk214 = p->unk200.y;
-    p->unk218 = p->unk200.z;
+    p->unk210.x = p->unk200.x;
+    p->unk210.y = p->unk200.y;
+    p->unk210.z = p->unk200.z;
     p->vfunc_F4();
     func_09ACF500_game_task(p);
 }

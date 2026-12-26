@@ -45,8 +45,8 @@ void func_09AE1490_game_task(Unk09AC46B0 *p) {
         func_09AC5228_game_task(p, 2, 6, 0);
         break;
     case 1:
-        a = (Vec *)((char *)p + 0x200);
-        b = (Vec *)((char *)p + 0x5D0);
+        a = &p->unk200;
+        b = &p->unk5D0;
         if (vec_dist(a, b) < 200.0f ||
             --p->unk414 <= 0) {
             func_09AE0AD0_game_task(p);

@@ -51,7 +51,7 @@ u8 *func_09AC3EE0_game_task(Unk09AC46B0 *self, u8 *p) {
             if (obj != 0) {
                 func_09AB9FC8_game_task(self, *(u8 *)&self->unk504, &pos, 0);
                 func_08865C2C(self, &dir, obj->unk29A, &pos);
-                d = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x260), &dir) -
+                d = func_09AC8AF0_game_task(self, &self->unk260, &dir) -
                     self->unk1F4;
                 if ((u16)(lo << 8) > d || (u16)(hi << 8) < d) {
                     hit = 1;

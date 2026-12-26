@@ -41,10 +41,10 @@ void func_09AB4CE0_lobby_task(UnkObj_A *p) {
             p->unk200.y = -17.0f;
             p->unk200.z = 2214.0f;
             p->unk200.w = 0.0f;
-            p->unk210 = p->unk200.x;
-            p->unk214 = p->unk200.y;
-            p->unk218 = p->unk200.z;
-            p->unk21C = p->unk200.w;
+            p->unk210.x = p->unk200.x;
+            p->unk210.y = p->unk200.y;
+            p->unk210.z = p->unk200.z;
+            p->unk210.w = p->unk200.w;
             p->unk1F4 = UH((char *)p, 0x320) = 0;
             func_08813560(D_089CBBE4, 0x5E, 0, 0);
             func_088D5C74(p, 0xFA, 0, 0);

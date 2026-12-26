@@ -153,16 +153,16 @@ void func_09A7D608_game_task(Unk089BB330 *o) {
     o->unk200.x = o->unk1214->unk200.x + out.x;
     o->unk200.z = o->unk1214->unk200.z + out.z;
     o->unk200.y = o->unk1214->unk200.y;
-    *(Vec *)((char *)o + 0x210) = *&o->unk1214->unk200;
-    o->unk240.x = o->unk200.x - o->unk210;
-    o->unk240.z = o->unk200.z - o->unk218;
+    *&o->unk210 = *&o->unk1214->unk200;
+    o->unk240.x = o->unk200.x - o->unk210.x;
+    o->unk240.z = o->unk200.z - o->unk210.z;
     func_09A85718_game_task(o);
     func_09C3E598(D_09D1A060, o, (char *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, &n);
     if (n >= 2) {
         o->unk200.x = o->unk1214->unk200.x;
         o->unk200.y = o->unk1214->unk200.y;
         o->unk200.z = o->unk1214->unk200.z;
-        *(Vec *)&o->unk210 = *&o->unk200;
+        *&o->unk210 = *&o->unk200;
     }
     ((Unk09A652A0 *)o)->vfunc_40();
     o->unk15C4 = 0;

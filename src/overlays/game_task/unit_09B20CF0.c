@@ -128,9 +128,9 @@ lim = mode >= 2 ? 0x800 : 0x600;
                 }
             }
             if (mode == 0 || mode == 2) {
-                ang = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0)) + 0x4000;
+                ang = func_09AC8AF0_game_task((UnkObj_A *)p, &p->unk200, &p->unk5D0) + 0x4000;
             } else {
-                ang = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0)) + 0xC000;
+                ang = func_09AC8AF0_game_task((UnkObj_A *)p, &p->unk200, &p->unk5D0) + 0xC000;
             }
             d = ang - p->unk1F4;
             if (d <= 0x8000) {
@@ -148,7 +148,7 @@ lim = mode >= 2 ? 0x800 : 0x600;
             }
         }
         if ((p->unk1E8 == 0x42 || p->unk1E8 == 0x49) && p->unk50A == 1 && p->unk50C == 0) {
-            dist3((Vec *)((char *)p + 0x5D0), (Vec *)((char *)p + 0x200), &dist);
+            dist3(&p->unk5D0, &p->unk200, &dist);
             if (!(dist < 200.0f)) {
                 if (--p->unk414 > 0) {
                     break;

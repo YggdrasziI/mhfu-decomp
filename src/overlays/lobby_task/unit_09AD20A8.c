@@ -42,7 +42,7 @@ void func_09AD20A8_lobby_task(UnkObj_A *self) {
         }
         if (self->unk1D7 != 0) {
             if (self->unk414 > D_09B089A0_lobby_task && self->unk414 % 20 == 0) {
-                func_09C75620(3.0f, (char *)self, 15, (Vec *)((char *)self + 0x200));
+                func_09C75620(3.0f, (char *)self, 15, &self->unk200);
             }
             self->unk414++;
         }

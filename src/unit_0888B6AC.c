@@ -72,7 +72,7 @@ void func_0888B6AC(char *arg0, Vec *arg1, char *arg2, Vec *arg3) {
         v.x = *(f32 *)(arg2 + 0x29C);
         v.y = *(f32 *)(arg2 + 0x2A0);
         v.z = *(f32 *)(arg2 + 0x2A4);
-        func_08897BD8(arg1, (Vec *)((char *)pl + 0x200), &v);
+        func_08897BD8(arg1, &pl->unk200, &v);
         break;
     }
     switch (*(u8 *)(arg2 + 3)) {

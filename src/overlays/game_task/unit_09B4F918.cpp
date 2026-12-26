@@ -67,7 +67,7 @@ void func_09B4F918_game_task(Unk089BCD40 *self) {
         if (--self->unk414 <= 0) {
             (self->unk1D5)++;
             self->unk250.z = 0.4f;
-            self->unk1F4 = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
+            self->unk1F4 = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
             func_09AD9860_game_task(self, 500.0f, -50.0f, 0);
             if (self->unk76C > 1600.0f) {
                 self->unk76C = 1600.0f;

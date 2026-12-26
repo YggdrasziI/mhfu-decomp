@@ -70,7 +70,7 @@ s8 func_09A850C0_game_task(Unk089BB330 *o, Q *q) {
         if (o->unk200.y >= q->y - 200.0f) {
             if (o->unk200.y < q->y + 100.0f) {
                 vec_set(&v, q->x, q->y, q->z, 1.0f);
-                d = dist_xz((Vec *)((char *)o + 0x200), &v);
+                d = dist_xz(&o->unk200, &v);
                 if (d <= 100.0f || d <= q->r / 5.0f) {
                     return 2;
                 } else if (o->unk13B4 > 0 && d <= q->r) {

@@ -99,7 +99,7 @@ void func_09D20A40_em33(char *o) {
         return;
     }
     if ((u8)func_08864408((UnkObj_A_80 *)(*(char **)(o + 0xC) + 0x80), 0, 90.0f) == 0) {
-        vec_copy((char *)e + 0x200, o + 0x10);
+        vec_copy((char *)&e->unk200, o + 0x10);
     }
     if (*(s16 *)(o + 0x3A) < 6) {
         for (i = 0; i < 6; i++) {

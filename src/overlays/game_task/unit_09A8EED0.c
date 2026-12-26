@@ -132,7 +132,7 @@ void func_09A8EED0_game_task(Unk09A652A0 *o, s32 flag)
         in.y = 0.0f;
         in.z = flag ? 4.0f : -4.0f;
         in.w = 0.0f;
-        vec_xform(&m, &in, (Vec *)((char *)o + 0x240));
+        vec_xform(&m, &in, &o->unk240);
         break;
     case 1:
     default:

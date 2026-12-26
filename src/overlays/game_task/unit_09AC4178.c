@@ -53,7 +53,7 @@ u8 *func_09AC4178_game_task(Unk09AC46B0 *self, u8 *p) {
             if (e == 0) {
                 d = -1.0f;
             } else {
-                dist3((Vec *)(e + 0x200), (Vec *)((char *)self + 0x200), &tmp);
+                dist3((Vec *)(e + 0x200), &self->unk200, &tmp);
                 d = tmp;
             }
         } else {

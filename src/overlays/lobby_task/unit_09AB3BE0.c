@@ -54,7 +54,7 @@ void func_09AB3BE0_lobby_task(UnkObj_A *p) {
             func_088C5FE4(D_09A4F060, 0, B((char *)D_09B23938_lobby_task, 4), -1);
             func_088C5FE4(D_09A4F060, 1, 0, -1);
             func_088C5FE4(D_09A4F060, 5, 1, -1);
-            func_08883B54(D_08A62D8C, 3, 0x1B, 0, func_08866284(p), 0, (Vec *)((char *)p + 0x200), p->unk408, p->unk40C, 0, 0);
+            func_08883B54(D_08A62D8C, 3, 0x1B, 0, func_08866284(p), 0, &p->unk200, p->unk408, p->unk40C, 0, 0);
             D_09CFBBF0->unk8 = 1;
             func_088D5C74(p, 0x738, 0, 0);
             p->unk1D5++;

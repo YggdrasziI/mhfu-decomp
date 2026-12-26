@@ -38,7 +38,7 @@ void func_09B5E620_game_task(Unk09AC46B0 *self) {
         (self->unk1D5)++;
         ((char *)self)[0x280] = 0;
         self->unk410 &= ~2;
-        self->unk76A = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
+        self->unk76A = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
         func_09AC5228_game_task(self, 0x18, 0, 0);
         break;
     case 1:

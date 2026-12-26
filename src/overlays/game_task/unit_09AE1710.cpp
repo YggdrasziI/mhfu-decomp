@@ -42,12 +42,12 @@ void func_09AE1710_game_task(Unk09AC46B0 *self) {
         func_09AC5228_game_task(self, 8, 6, 0);
         break;
     case 1:
-        dist3((Vec *)((char *)self + 0x5D0), (Vec *)((char *)self + 0x200), &d);
+        dist3(&self->unk5D0, &self->unk200, &d);
         if (d < 200.0f || --self->unk414 <= 0) {
             func_09AE0AD0_game_task(self);
             break;
         }
-        self->unk464 = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
+        self->unk464 = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
         self->unk464 = *(u16 *)&self->unk464;
         diff = (u16)(self->unk464 - self->unk1F4);
         step = 0x200;

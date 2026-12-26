@@ -40,7 +40,7 @@ extern "C" void func_09D234A0_em15(Unk089BBC84 *o) {
             o->unk50A = o->unk506;
             o->unk50C = o->unk508;
             o->unk50E = o->unk504;
-            func_09AB9070(o, (char *)o + 0x5D0);
+            func_09AB9070(o, (char *)&o->unk5D0);
             o->unk414 = 300;
             o->vfunc_88(2, 0x21, 1);
         }

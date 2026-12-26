@@ -81,7 +81,7 @@ void Unk089BDCD8::func_09C693F8_game_sub() {
     case 0:
         this->unk38 += 2;
         if (this->unk68 == 1) {
-            vec_copy(&this->unk10, (Vec *)(((char *)this->unkC) + 0x200));
+            vec_copy(&this->unk10, &this->unkC->unk200);
             this->unk3A = this->unkC->unk1F4;
         }
         if (this->unk38 > this->unk60) {

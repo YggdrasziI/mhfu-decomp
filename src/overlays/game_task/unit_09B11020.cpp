@@ -81,8 +81,8 @@ void func_09B11020_game_task(Unk089BC854 *o)
         } else {
             func_09AC5228_game_task(o, 3, 0, 0);
         }
-        rot_yp((Vec *)((char *)o + 0x240), 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
-        vec_copy((Vec *)((char *)o + 0x250), (Vec *)((char *)o + 0x240));
+        rot_yp(&o->unk240, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
+        vec_copy(&o->unk250, &o->unk240);
         o->unk414 = 3;
         sub->unk50 = 3;
         break;

@@ -29,7 +29,7 @@ void func_09B117C0_game_task(Unk09AC46B0 *self) {
         self->unk1D5 = self->unk1D5 + 1;
         self->unk410 &= ~2;
         ((char *)self)[0x280] = 2;
-        self->unk76A = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
+        self->unk76A = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
         self->unk76A = self->unk76A - self->unk1F4;
         self->unk414 = 0x96;
         if (self->unk324 != 0x3E9) {

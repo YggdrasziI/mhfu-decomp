@@ -52,7 +52,7 @@ s32 func_09D24E38_em20(Unk089BBA8C *p) {
         return 0;
     }
     func_09AB9FC8(p, id, &pos, 0);
-    dist = dist_vfpu((Vec *)((char *)p + 0x200), &pos);
+    dist = dist_vfpu(&p->unk200, &pos);
     if (p->unk324 == 0x415) {
         return 1;
     }

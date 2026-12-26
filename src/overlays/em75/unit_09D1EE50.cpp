@@ -122,7 +122,7 @@ void Unk089BF274::func_09D1EE50_em75() {
     vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
     vec_set(&this->unkA0, 0.0f, ANG(this->unkC->unk1F4), 0.0f, 0.0f);
-    vec_copy(&this->unk10, (Vec *)(((char *)this->unkC) + 0x200));
+    vec_copy(&this->unk10, &this->unkC->unk200);
     switch (this->unk24) {
     case 0:
         func_08865F24((UnkObj_A *)this->unkC, &pos, 2);

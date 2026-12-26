@@ -48,7 +48,7 @@ void func_09AD4FC0_game_task(Unk09AC46B0 *self, u16 a, u16 b) {
     }
     if (self->unk298 != a || self->unk299 != b) {
         self->unk638 |= 0x80;
-        self->unk200.x = self->unk210;
-        self->unk200.z = self->unk218;
+        self->unk200.x = self->unk210.x;
+        self->unk200.z = self->unk210.z;
     }
 }

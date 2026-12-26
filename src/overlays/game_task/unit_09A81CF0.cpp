@@ -53,7 +53,7 @@ void func_09A81CF0_game_task(Unk089BB330 *arg0)
             func_09C60E48(arg0, 4, 10, &v, 0.6f * arg0->unk220.x);
         }
         if (arg0->unk15FC % 135 == 68) {
-            func_09A8AC40_game_task(arg0, 0x26, (char *)arg0 + 0x200);
+            func_09A8AC40_game_task(arg0, 0x26, (char *)&arg0->unk200);
         }
         if (--arg0->unk15FC <= 0) {
             func_09A75930_game_task((Unk089BB330 *)arg0, 0x427, 4, 0);

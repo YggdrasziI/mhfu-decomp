@@ -95,7 +95,7 @@ s32 func_09D1E308_em83(Unk089BB4A4 *p, Vec3 *out) {
     } else {
         for (i = 0; i < 4; i++) {
             vec_set(&pt, v[i].x, v[i].y, v[i].z, 0.0f);
-            d[i] = dist_xz((Vec *)((char *)p + 0x200), &pt);
+            d[i] = dist_xz(&p->unk200, &pt);
         }
         best = d[0];
         k = 0;

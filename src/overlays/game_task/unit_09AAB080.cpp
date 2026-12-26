@@ -29,23 +29,23 @@ void func_09AAB080_game_task(Unk09A652A0 *p) {
     switch (p->unk694) {
     case 0x56:
         if (func_088D6A54(p, 8)) {
-            func_09B643B0_game_task(D_09C18FD0_game_task, (char *)p, (char *)p + 0x200, 1, p->unk29A);
+            func_09B643B0_game_task(D_09C18FD0_game_task, (char *)p, (char *)&p->unk200, 1, p->unk29A);
         } else {
-            func_09B643B0_game_task(D_09C18FD0_game_task, (char *)p, (char *)p + 0x200, 0, p->unk29A);
+            func_09B643B0_game_task(D_09C18FD0_game_task, (char *)p, (char *)&p->unk200, 0, p->unk29A);
         }
         break;
     case 0x57:
     case 0x368:
-        func_09B643B0_game_task(D_09C18FD0_game_task, (char *)p, (char *)p + 0x200, 1, p->unk29A);
+        func_09B643B0_game_task(D_09C18FD0_game_task, (char *)p, (char *)&p->unk200, 1, p->unk29A);
         break;
     case 0x5A:
-        func_09B643B0_game_task(D_09C18FD0_game_task, (char *)p, (char *)p + 0x200, 5, p->unk29A);
+        func_09B643B0_game_task(D_09C18FD0_game_task, (char *)p, (char *)&p->unk200, 5, p->unk29A);
         break;
     case 0x5B:
-        func_09B643B0_game_task(D_09C18FD0_game_task, (char *)p, (char *)p + 0x200, 6, p->unk29A);
+        func_09B643B0_game_task(D_09C18FD0_game_task, (char *)p, (char *)&p->unk200, 6, p->unk29A);
         break;
     case 0x5C:
-        func_09B643B0_game_task(D_09C18FD0_game_task, (char *)p, (char *)p + 0x200, 7, p->unk29A);
+        func_09B643B0_game_task(D_09C18FD0_game_task, (char *)p, (char *)&p->unk200, 7, p->unk29A);
         break;
     default:
         return;

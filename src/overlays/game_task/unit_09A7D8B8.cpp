@@ -287,13 +287,13 @@ extern "C" void func_09A7D8B8_game_task(Unk089BB330 *o) {
         pp = (V4 *)&o->unk1214->unk200.x;
         d3 = dist_xz((Vec *)(V4 *)&o->unk200.x, (Vec *)pp);
         if (d3 <= 160.0f - 48.0f * o->unk220.x) {
-            o->unk210 = pp->x;
-            o->unk214 = pp->y;
-            o->unk218 = pp->z;
-            o->unk21C = pp->w;
+            o->unk210.x = pp->x;
+            o->unk210.y = pp->y;
+            o->unk210.z = pp->z;
+            o->unk210.w = pp->w;
             o->unk200.y = o->unk1214->unk200.y;
-            o->unk240.x = o->unk200.x - o->unk210;
-            o->unk240.z = o->unk200.z - o->unk218;
+            o->unk240.x = o->unk200.x - o->unk210.x;
+            o->unk240.z = o->unk200.z - o->unk210.z;
             o->unk13CA = 1;
             func_09A85718_game_task(o);
             o->unk240.x = 0.0f;
@@ -307,10 +307,10 @@ extern "C" void func_09A7D8B8_game_task(Unk089BB330 *o) {
                 o->unk200.x = o->unk1214->unk200.x;
                 o->unk200.y = o->unk1214->unk200.y;
                 o->unk200.z = o->unk1214->unk200.z;
-                o->unk210 = o->unk200.x;
-                o->unk214 = o->unk200.y;
-                o->unk218 = o->unk200.z;
-                o->unk21C = o->unk200.w;
+                o->unk210.x = o->unk200.x;
+                o->unk210.y = o->unk200.y;
+                o->unk210.z = o->unk200.z;
+                o->unk210.w = o->unk200.w;
                 func_09C3E598(D_09D1A060, o, (V4 *)&o->unk200.x, (u8 *)&o->unk290, &o->unk2CC, (u8 *)&o->unk2A0, 0);
             }
             o->unk200.y = o->unk2CC - 78.0f;

@@ -37,7 +37,7 @@ void Unk089BCD40::func_09B4DF10_game_task(s32 a1, s32 a2, u8 a3) {
         case 2:
         case 6:
         case 7:
-            func_09AD10A0_game_task(this, (char *)this + 0x5D0);
+            func_09AD10A0_game_task(this, (char *)&this->unk5D0);
             break;
         case 10:
             this->unk523 = 1;
@@ -52,7 +52,7 @@ void Unk089BCD40::func_09B4DF10_game_task(s32 a1, s32 a2, u8 a3) {
         case 0:
         case 1:
         case 2:
-            func_09AD10A0_game_task(this, (char *)this + 0x5D0);
+            func_09AD10A0_game_task(this, (char *)&this->unk5D0);
             break;
         }
         break;

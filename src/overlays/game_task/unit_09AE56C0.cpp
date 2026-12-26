@@ -26,7 +26,7 @@ void Unk089BC26C::func_09AE56C0_game_task() {
     func_09AE5578_game_task(this);
     if (D_089CC438->unk6AF12 == 0) {
         p->unk200.x = 5000.0f + 1500.0f * (f32)(u32)p->unk1E4;
-        *(s32 *)((char *)p + 0x204) = 0;
+        *(s32 *)&p->unk200.y = 0;
         p->unk200.z = 9000.0f;
         p->unk280 = 0;
         this->vfunc_88(2, 0, 0);

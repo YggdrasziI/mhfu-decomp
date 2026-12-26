@@ -127,7 +127,7 @@ extern "C" void func_09B0B1E8_game_task(Unk089BC65C *obj, Unk089BC65C_790 *arg1)
                     if (d != 0) {
                         Vec b;
                         vec_set(&p->unk200, ((f32 *)d)[0], ((f32 *)d)[1], ((f32 *)d)[2], 1.0f);
-                        vec_copy(&p->unk200, (Vec *)((char *)p + 0x210));
+                        vec_copy(&p->unk200, &p->unk210);
                         vec_set(&b, ((f32 *)d)[3], ((f32 *)d)[4], ((f32 *)d)[5], 1.0f);
                         p->unk1F4 = func_09AC8AF0_game_task(p, &p->unk200, &b);
                     }
@@ -135,7 +135,7 @@ extern "C" void func_09B0B1E8_game_task(Unk089BC65C *obj, Unk089BC65C_790 *arg1)
                     d = e->data + r * 16;
                     if (d != 0) {
                         vec_set(&p->unk200, ((f32 *)d)[0], ((f32 *)d)[1], ((f32 *)d)[2], 1.0f);
-                        vec_copy(&p->unk200, (Vec *)((char *)p + 0x210));
+                        vec_copy(&p->unk200, &p->unk210);
                         p->unk1F4 = *(u16 *)(d + 0xC);
                     }
                 }

@@ -86,7 +86,7 @@ void func_09A77168_lobby_task(Unk09A0FDC4 *arg0) {
             o->unk200.x = 10792.0f;
             o->unk200.y = -8.0f;
             o->unk200.z = 10266.0f;
-            *(Vec *)&o->unk210 = *&o->unk200;
+            *&o->unk210 = *&o->unk200;
             o->unk1F4 = 0x9556;
             o->unk2CC = o->unk200.y;
             func_08865A9C(o, 0x20000);

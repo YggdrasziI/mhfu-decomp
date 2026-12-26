@@ -20,7 +20,7 @@ s32 func_09C55A00_game_sub(Unk088CE05C *arg0, s32 arg1, s32 arg2) {
     r = 0;
     if (arg0->unk46A == 0) {
         if (func_08864348(arg1, &arg0->unk80, 0)) {
-            r = func_09C556E0_game_sub(arg0, arg2, 0, (char *)arg0 + 0x200, arg0->unk408, 0);
+            r = func_09C556E0_game_sub(arg0, arg2, 0, (char *)&arg0->unk200, arg0->unk408, 0);
         }
     }
     return r;

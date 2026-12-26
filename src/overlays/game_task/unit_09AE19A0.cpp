@@ -37,7 +37,7 @@ void func_09AE19A0_game_task(Unk089BC170 *p) {
             func_09AE0AD0_game_task(p);
             break;
         }
-        p->unk464 = func_09AC8AF0_game_task(p, (Vec *)((char *)p + 0x200), (Vec *)q);
+        p->unk464 = func_09AC8AF0_game_task(p, &p->unk200, (Vec *)q);
         p->unk464 = *(u16 *)&p->unk464;
         diff = (u16)(p->unk464 - p->unk1F4);
         step = 0x80;

@@ -45,7 +45,7 @@ s32 func_09A631A8_game_task(Unk09A44C5C *p)
     if (*(u8 *)((char *)e + 0x2E6) != 0) {
         return 0;
     }
-    r = func_088C72B0(D_09A4F060, (char *)e + 0x200);
+    r = func_088C72B0(D_09A4F060, (char *)&e->unk200);
     p->unk4C = r;
     return r != 0;
 }

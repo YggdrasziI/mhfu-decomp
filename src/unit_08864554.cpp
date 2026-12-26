@@ -17,7 +17,7 @@ extern "C" void func_08864554(UnkObj_A *arg0) {
     func_088626E4(arg0);
     memset((void *) ((s32)arg0 + 0x1F0), 0, 0x10);
     memset((void *) ((s32)arg0 + 0x200), 0, 0x10);
-    memset(((char *)arg0 + 0x210), 0, 0x10);
+    memset(&arg0->unk210, 0, 0x10);
     *(s32 *)&arg0->unk220.z = 0x3F800000;
     *(s32 *)&arg0->unk220.y = 0x3F800000;
     *(s32 *)&arg0->unk220.x = 0x3F800000;

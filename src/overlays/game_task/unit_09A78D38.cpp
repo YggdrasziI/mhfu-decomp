@@ -247,10 +247,10 @@ void func_09A78D38_game_task(Unk089BB330 *p) {
             p->unk200.x = w[0];
             p->unk200.y = w[1];
             p->unk200.z = w[2];
-            p->unk210 = p->unk200.x;
-            p->unk214 = p->unk200.y;
-            p->unk218 = p->unk200.z;
-            p->unk21C = p->unk200.w;
+            p->unk210.x = p->unk200.x;
+            p->unk210.y = p->unk200.y;
+            p->unk210.z = p->unk200.z;
+            p->unk210.w = p->unk200.w;
             p->unk240.x = 0.0f;
             p->unk240.z = 0.0f;
             p->unk120C = 4;

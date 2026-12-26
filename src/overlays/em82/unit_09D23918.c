@@ -107,7 +107,7 @@ void func_09D23918_em82(Unk09AC46B0 *p) {
         }
         func_09AB9FC8((UnkObj_A *)p, p->unk542, &v80, 0);
         func_08865C2C((UnkObj_A *)p, &v90, *(u16 *)(t + 0x29A), &v80);
-        p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk260, &v90);
+        p->unk76A = func_09AC8AF0((UnkObj_A *)p, &p->unk260, &v90);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0xD1, D_09D329B8_em82);
         if (p->unk76A <= 0x800 || p->unk76A >= 0xF800) {

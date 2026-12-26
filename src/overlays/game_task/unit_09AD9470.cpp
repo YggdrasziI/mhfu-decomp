@@ -30,7 +30,7 @@ void func_09AD9470_game_task(Unk09AC46B0 *self) {
         if (obj != 0) {
             func_09AB9FC8_game_task(self, self->unk542, &pos, 0);
             func_08865C2C(self, &dir, obj->unk29A, &pos);
-            self->unk76A = func_09AC8AF0_game_task(self, (Vec *)&self->unk260, &dir);
+            self->unk76A = func_09AC8AF0_game_task(self, &self->unk260, &dir);
             self->unk76A = self->unk76A - self->unk1F4;
         }
     }

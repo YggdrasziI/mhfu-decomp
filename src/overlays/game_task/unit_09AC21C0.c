@@ -16,7 +16,7 @@ extern void func_09AB9070_game_task(Unk09AC46B0 *, Vec *);
 u8 *func_09AC21C0_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
-        func_09AB9070_game_task(self, (Vec *)((char *)self + 0x5D0));
+        func_09AB9070_game_task(self, &self->unk5D0);
         if (self->unk5D0.x == 0.0f || self->unk5D0.y == 0.0f ||
             self->unk5D0.z == 0.0f) {
             while (1) {

@@ -188,7 +188,7 @@ void func_09ACE9D8_lobby_task(UnkObj_A *self) {
         self->unk482 = 1;
         self->unk504 = 10;
         waypoint(self, &target);
-        S16(0x320) = heading(&target, (Vec *)((char *)self + 0x200)) - self->unk1F4;
+        S16(0x320) = heading(&target, &self->unk200) - self->unk1F4;
         self->unk502 = S16(0x320) / 10;
         self->unk1D5++;
         break;

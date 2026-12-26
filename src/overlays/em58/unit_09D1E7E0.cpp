@@ -52,7 +52,7 @@ void func_09D1E7E0_em58(Unk089BEF04 *o)
             o->unk280 = 0;
             func_09AC5228(o, 9, 0, 0);
             func_08865E40(o);
-            func_09AD7A08(o, (char *)o + 0x200, 0);
+            func_09AD7A08(o, (char *)&o->unk200, 0);
         }
         break;
     case 3:

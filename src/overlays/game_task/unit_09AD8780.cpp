@@ -22,7 +22,7 @@ void func_09AD8780_game_task(Unk09AC46B0 *self, s32 arg) {
         self->unk506 = 7;
         self->unk508 = self->unk54C;
         self->unk504 = self->unk54D;
-        func_09AB9070_game_task(self, (char *)self + 0x5D0);
+        func_09AB9070_game_task(self, (char *)&self->unk5D0);
     }
     func_09AD6150_game_task(self);
     func_09ACF570_game_task(self, arg);

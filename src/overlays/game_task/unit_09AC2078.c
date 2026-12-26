@@ -32,7 +32,7 @@ u8 *func_09AC2078_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
         if (self->unk29A == D_089CC438->unk6AF0E) {
-            if (func_09C400D0(D_09D1A060, (char *)self + 0x200, &out, rec) != 0) {
+            if (func_09C400D0(D_09D1A060, (char *)&self->unk200, &out, rec) != 0) {
                 break;
             }
         }

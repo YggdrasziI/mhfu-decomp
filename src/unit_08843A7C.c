@@ -83,8 +83,8 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
     obj = arg0->unk530;
     func_088444A4(arg0, (Unk09A652A0 *)obj);
     func_0884469C(arg0);
-    ax = 150.0f * (base + obj->unk260 * arg0->unk564);
-    ay = 150.0f * (base + obj->unk268 * arg0->unk568);
+    ax = 150.0f * (base + obj->unk260.x * arg0->unk564);
+    ay = 150.0f * (base + obj->unk260.z * arg0->unk568);
     func_08832B98(arg0, 0);
     lim = 15.2f * scale;
     if (ax < lim) {
@@ -155,11 +155,11 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
         if (arg0->unk578 != (u8)func_088446CC(arg0, o->unk29A)) {
             continue;
         }
-        fx = 150.0f * (base + o->unk260 * arg0->unk564) - ix;
+        fx = 150.0f * (base + o->unk260.x * arg0->unk564) - ix;
         if (fx < 0.0f || fx > (30.4f * scale)) {
             continue;
         }
-        fy = 150.0f * (base + o->unk268 * arg0->unk568) - iy;
+        fy = 150.0f * (base + o->unk260.z * arg0->unk568) - iy;
         if (fy < 0.0f || fy > (30.4f * scale)) {
             continue;
         }

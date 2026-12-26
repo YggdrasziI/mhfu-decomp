@@ -104,7 +104,7 @@ char *func_09A83870_game_task(Unk09A652A0 *self, u32 best0, u32 lim, s32 flag) {
             continue;
         }
         func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, r, &v);
-        d = xz_dist((Vec *)((char *)self + 0x200), &v) - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220);
+        d = xz_dist(&self->unk200, &v) - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220);
         if (func_09A87428_game_task((char *)self, (UnkObj_A *)e) == 1) {
             if (d < (f32)best) {
                 res = e;

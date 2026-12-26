@@ -24,7 +24,7 @@ s32 func_09AD4BD0_game_task(Unk09AC46B0 *o) {
     o->unk200.x += o->unk240.x;
     o->unk200.y += o->unk240.y;
     o->unk200.z += o->unk240.z;
-    h = func_09C3DA00(D_09D1A060, (Vec *)((char *)o + 0x200));
+    h = func_09C3DA00(D_09D1A060, &o->unk200);
     if (o->unk200.y <= h) {
         o->unk200.y = h;
         return 1;

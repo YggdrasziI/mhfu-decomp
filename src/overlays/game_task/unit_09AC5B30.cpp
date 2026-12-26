@@ -133,7 +133,7 @@ void func_09AC5B30_game_task(Unk09AC46B0 *o) {
         o->unk638 = fl & ~0x800;
     }
     if ((s32)((o->unk638 & 0x80) != 0) == 0) {
-        vec_copy(&o->unk200, (Vec *)&o->unk210);
+        vec_copy(&o->unk200, &o->unk210);
     }
     if (o->unk29A != cur_area()) {
         o->unk576 = 2;

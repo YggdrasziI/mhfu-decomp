@@ -2489,8 +2489,8 @@ void func_09D23980_em54(Unk089BECA0 *p, s32 kind) {
         p->unk410 &= ~2;
         func_09AC5228(p, 0xB, 0, 0);
         p->unk280 = 1;
-        *(s32 *)((char *)p + 0x240) = 0;
-        *(s32 *)((char *)p + 0x244) = 0;
+        *(s32 *)&p->unk240.x = 0;
+        *(s32 *)&p->unk240.y = 0;
         p->unk240.z = 30.0f;
         func_08865E64(p);
         if (kind == 1) {
@@ -2746,7 +2746,7 @@ void func_09D24228_em54(Unk089BECA0 *p, s32 arg1) {
         p->unk1F8 = 0;
         func_09AC5228(p, 0xB, 0, 0);
         func_08865E40(p);
-        *(s32 *)((char *)p + 0x244) = 0xC1200000;
+        *(s32 *)&p->unk240.y = 0xC1200000;
         d = p->unk200.y - (1000.0f + p->unk2CC);
         if (d > 0.0f) {
             do {
@@ -2843,8 +2843,8 @@ void func_09D24570_em54(Unk089BECA0 *p) {
         p->unk280 = 2;
         func_09AC5228(p, 0xC, 0, 0);
         func_08865E64(p);
-        *(s32 *)((char *)p + 0x244) = 0;
-        *(s32 *)((char *)p + 0x240) = 0;
+        *(s32 *)&p->unk240.y = 0;
+        *(s32 *)&p->unk240.x = 0;
         s->unk49 = 1;
         break;
     case 1:
@@ -3375,8 +3375,8 @@ void func_09D257E0_em54(Unk089BECA0 *o) {
         o->unk1D5 += 1;
         o->unk1D7 = 0;
         o->unk410 &= ~2;
-        *(s32 *)((char *)o + 0x240) = 0;
-        *(s32 *)((char *)o + 0x244) = 0;
+        *(s32 *)&o->unk240.x = 0;
+        *(s32 *)&o->unk240.y = 0;
         func_08865E64(o);
         if (o->unk240.z <= 80.0f) {
             o->unk240.z = 80.0f;

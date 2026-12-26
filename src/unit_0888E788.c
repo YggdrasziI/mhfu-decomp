@@ -51,7 +51,7 @@ void func_0888E788(char *arg0, Vec *out, s32 *src) {
         xform(out, (char *)g + 0x10);
         break;
     case 1:
-        func_08897BD8(out, out, (Vec *)((char *)g + 0x200));
+        func_08897BD8(out, out, &g->unk200);
         break;
     case 3:
         m = func_0888E218(arg0);

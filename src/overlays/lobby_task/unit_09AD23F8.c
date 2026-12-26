@@ -21,7 +21,7 @@ extern Unk08A62D8C *D_08A62D8C;
 void func_09AD23F8_lobby_task(UnkObj_A *self) {
     switch (self->unk1D5) {
     case 0:
-        func_08883B54(D_08A62D8C, 3, 0x2E, 0, 10, self->unk1E6, (Vec *)((char *)self + 0x200), 2, 0, 0, 0);
+        func_08883B54(D_08A62D8C, 3, 0x2E, 0, 10, self->unk1E6, &self->unk200, 2, 0, 0, 0);
         self->unk4EE = 2;
         self->unk200.x = 4960.0f;
         self->unk200.y = 62.0f;
@@ -32,7 +32,7 @@ void func_09AD23F8_lobby_task(UnkObj_A *self) {
         self->unk1D5++;
         break;
     case 1:
-        func_08884748(D_08A62D8C, 3, 0, 10, self->unk1E6, (Vec *)((char *)self + 0x200), 2, 0, 0);
+        func_08884748(D_08A62D8C, 3, 0, 10, self->unk1E6, &self->unk200, 2, 0, 0);
         if (!(self->unk80.unk10[0].unk2C & 1)) {
             if (self->unk324 == 0x43F) {
                 func_09ABD108_lobby_task((UnkObj_A *)(char *)self, 0x440, 4, 0, 0);

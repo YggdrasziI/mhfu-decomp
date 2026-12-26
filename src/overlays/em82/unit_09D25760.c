@@ -186,7 +186,7 @@ void func_09D25760_em82(Unk09AC46B0 *p, s32 mode, f32 off) {
     switch (mode) {
     case 0:
         func_09AB9FC8((UnkObj_A *)p, id, &pos, 0);
-        dist = dist_vfpu((Vec *)((char *)p + 0x200), &pos);
+        dist = dist_vfpu(&p->unk200, &pos);
         hsub(&v, dist, p->unk200.y, 0.0f, pos.y + off);
         vec_normalize(&v);
         d = (u16)(0x10000 - (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) - p->unk1F0);

@@ -71,5 +71,5 @@ void func_09D21280_em07(Unk089BE7F0 *p) {
     }
     func_09C58D68((char *)p, 0, 9, 0, &v, 1.0f);
     func_09C58D68((char *)p, 0, 9, 1, &v, 1.0f);
-    func_09C6F590(p, (Vec *)((char *)p + 0x200), 0x22, 10.0f);
+    func_09C6F590(p, &p->unk200, 0x22, 10.0f);
 }

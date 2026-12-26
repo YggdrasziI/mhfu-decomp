@@ -53,7 +53,7 @@ s32 func_09AA6B88_game_task(Unk09A652A0 *self) {
         if (*(u8 *)(e + 0x790) != 1) {
             continue;
         }
-        dist3((Vec *)(e + 0x200), (Vec *)((char *)self + 0x200), &d);
+        dist3((Vec *)(e + 0x200), &self->unk200, &d);
         if (d <= 300.0f) {
             return 1;
         }

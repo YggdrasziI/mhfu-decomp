@@ -27,7 +27,7 @@ void func_09D1E3E0_em82(Unk089BB5A0 *o)
         func_09AC5228(o, 0x21, 0, 0);
         func_09AC73B0(o, 0);
         o->unk4B6 = 2;
-        func_09AD7A08(o, (char *)o + 0x200, 0);
+        func_09AD7A08(o, (char *)&o->unk200, 0);
         break;
     case 1:
         o->unk4B6 = 2;

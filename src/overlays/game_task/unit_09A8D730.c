@@ -174,7 +174,7 @@ void func_09A8D730_game_task(Unk09A652A0 *o)
         } else if (o->unk240.y <= 0.0f && o->unk200.y <= 63.0f + o->unk2CC) {
             o->unk1D5++;
             o->unk200.y = o->unk2CC;
-            func_08865F8C((UnkObj_A *)o, 0x42, 0, func_08866284((UnkObj_A *)o), 0, (char *)o + 0x200, 1, 0, 0);
+            func_08865F8C((UnkObj_A *)o, 0x42, 0, func_08866284((UnkObj_A *)o), 0, (char *)&o->unk200, 1, 0, 0);
             func_09C55FA0(o, 2);
             func_088D5C74((UnkObj_A *)o, 0xCE, 0, 0);
             o->unk280 = 3;

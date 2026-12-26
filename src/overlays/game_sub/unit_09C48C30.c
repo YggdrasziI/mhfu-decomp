@@ -1229,7 +1229,7 @@ void func_09C48C30_game_sub(UnkObj_A *o) {
         break;
     case 0x4C7:
         if (func_08864348(&o->unk80, 0, 10.0f)) {
-            func_08883B54(D_08A62D8C, 3, 0x37, 0, func_08866284((UnkObj_A *)o), 0, (char *)o + 0x200, 1, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 3, 0x37, 0, func_08866284((UnkObj_A *)o), 0, (char *)&o->unk200, 1, 0, 0, 0);
         }
         break;
     case 0x726:

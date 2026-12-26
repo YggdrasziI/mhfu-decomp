@@ -208,10 +208,10 @@ void func_0888A8C0(Cam *arg0, State *arg1) {
     case 0:
         p = arg1->ptr[i];
         if (*(u8 *)(p + 0x1E8) == 4) {
-            vec_blend_mid((Vec *)((char *)base + 0x200), &arg1->v20, (Vec *)(p + 0x200), 0.5f, 0.5f);
+            vec_blend_mid(&base->unk200, &arg1->v20, (Vec *)(p + 0x200), 0.5f, 0.5f);
             arg1->v20.y += 64.0f;
         } else {
-            vec_blend(&arg1->v10, (Vec *)((char *)base + 0x200), &arg1->v20, 0.5f, 0.5f);
+            vec_blend(&arg1->v10, &base->unk200, &arg1->v20, 0.5f, 0.5f);
             arg1->v20.y += 150.0f;
         }
         vec_copy(&arg1->pos[i], &arg0->pos);
@@ -261,7 +261,7 @@ void func_0888A8C0(Cam *arg0, State *arg1) {
             }
         }
     case 3:
-        vec_copy((Vec *)((char *)base + 0x200), &arg1->v20);
+        vec_copy(&base->unk200, &arg1->v20);
         arg1->v20.y += arg1->a[i];
         vec_sub3(&dir, &arg1->pos[i], &arg1->v20);
         vec_normalize4(&dir, &dir);

@@ -68,7 +68,7 @@ void func_09B4F1B0_game_task(Unk09AC46B0 *o) {
         if (t <= 0) {
             (o->unk1D5)++;
             o->unk414 = (o->unk322 & 3) * 4 + 15;
-            vec_copy((Vec4 *)((char *)o + 0x250), &D_09BF5520_game_task[o->unk1D6]);
+            vec_copy((Vec4 *)&o->unk250, &D_09BF5520_game_task[o->unk1D6]);
         }
         break;
     case 2:

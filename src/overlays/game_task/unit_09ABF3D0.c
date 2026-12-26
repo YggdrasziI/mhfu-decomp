@@ -53,7 +53,7 @@ u8 *func_09ABF3D0_game_task(Unk09AC46B0 *self, u8 *p) {
     case 0:
         lim = 100.0f * (f32)(u32)*p;
         p++;
-        if (dist_xz((Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0)) > lim) {
+        if (dist_xz(&self->unk200, &self->unk5D0) > lim) {
             while (1) {
                 if (p[0] == 0x22 && p[1] == 1) {
                     break;

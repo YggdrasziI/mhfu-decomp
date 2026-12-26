@@ -75,7 +75,7 @@ void func_09B52818_game_task(Unk09AC46B0 *self) {
                     e = func_088DCEBC(D_09A4F0C4, i);
                     if (e != 0 && e->unk29A == self->unk29A
                         && (s32)((e->unk4 & 4) != 0) != 1) {
-                        if (vec_dist((Vec *)((char *)self + 0x200), &e->unk200)
+                        if (vec_dist(&self->unk200, &e->unk200)
                             < D_09BF60A8_game_task[self->unk492]) {
                             (self)->vfunc_88(3, 6, 4);
                         }

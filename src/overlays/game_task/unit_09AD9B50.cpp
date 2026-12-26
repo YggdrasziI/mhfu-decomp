@@ -45,7 +45,7 @@ u8 func_09AD9B50_game_task(Unk09AC46B0 *self, u16 step, u8 flags) {
         }
         func_09AB9FC8_game_task(self, self->unk542, &src, 0);
         func_08865C2C(self, &dst, obj->unk29A, &src);
-        ang = func_09AC8AF0_game_task(self, (Vec *)&self->unk260, &dst);
+        ang = func_09AC8AF0_game_task(self, &self->unk260, &dst);
     } else {
         ang = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
     }

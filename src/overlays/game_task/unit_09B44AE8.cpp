@@ -23,7 +23,7 @@ void Unk089BCC44::func_09B44AE8_game_task() {
     if (this->unk790.unk5B == 0) {
         func_09ACB3E0_game_task(this, 0x1B,
                                 D_089AA1C8[this->unk1E8],
-                                func_08866284(this), 0, (char *)this + 0x200, 3);
+                                func_08866284(this), 0, (char *)&this->unk200, 3);
         p->unk5B = 0x1E;
     }
 }

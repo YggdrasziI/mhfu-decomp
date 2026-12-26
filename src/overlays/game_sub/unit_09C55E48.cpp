@@ -30,7 +30,7 @@ s32 func_09C55E48_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2) {
         if (func_08864348((float)arg1, &arg0->unk80, 0)) {
             r = arg2 * 2 + (func_088900C4(D_08A631A0, 1) & 1);
             r = func_08883B54(D_08A62D8C, 6, r, arg0->unk291, func_08866284(arg0), 0,
-                              (char *)arg0 + 0x200, arg0->unk408, arg0->unk40C, 0, 0);
+                              (char *)&arg0->unk200, arg0->unk408, arg0->unk40C, 0, 0);
         }
     }
     return r;

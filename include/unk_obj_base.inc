@@ -26,10 +26,7 @@
     /* 0x1F8 */ int unk1F8;
     /* 0x1FC */ int unk1FC;
     /* 0x200 */ Vec unk200;
-    /* 0x210 */ float unk210;
-    /* 0x214 */ float unk214;
-    /* 0x218 */ float unk218;
-    /* 0x21C */ float unk21C;
+    /* 0x210 */ Vec unk210;
     /* 0x220 */ Vec unk220;
     /* 0x230 */ unsigned char unk230;
     char pad231[0x3];
@@ -37,10 +34,7 @@
     char pad238[0x8];
     /* 0x240 */ Vec unk240;
     /* 0x250 */ Vec unk250;
-    /* 0x260 */ float unk260;
-    /* 0x264 */ float unk264;
-    /* 0x268 */ float unk268;
-    char pad26C[0x4];
+    /* 0x260 */ Vec unk260;
     /* 0x270 */ float unk270;
     /* 0x274 */ unsigned short unk274;
     /* 0x276 */ unsigned char unk276;

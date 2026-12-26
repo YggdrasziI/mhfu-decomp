@@ -86,7 +86,7 @@ void func_09B90380_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, u8 arg2, u8 arg3)
     p->unkA0.z = 0.0f;
     s = (Sub *)((char *)p + 0xE0);
     s->h30 = o->unk1F4;
-    s->f0 = v.y - *(f32 *)(((char *)p->unk10) + 0x204);
+    s->f0 = v.y - p->unk10->unk200.y;
     s->b38 = 0x16;
     s->f10 = 0.0f;
     switch (p->unkD) {
@@ -107,7 +107,7 @@ void func_09B90380_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, u8 arg2, u8 arg3)
     s->b4B = arg3;
     s->b4C = 0;
     s->b4A = 0xF;
-    vec_copy(&s->v20, (Vec *)(((char *)p->unk10) + 0x200));
+    vec_copy(&s->v20, &p->unk10->unk200);
     s->b4D = 1;
     link(p);
 }

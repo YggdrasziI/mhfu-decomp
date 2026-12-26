@@ -123,7 +123,7 @@ void func_09B5D3D8_game_task(Unk09AC46B0 *o) {
     fv.w = 0.0f;
     mtx_identity(&m);
     mtx_euler(&m, fv.x, fv.y, fv.z);
-    vec_xform(&a, &m, (Vec *)((char *)o + 0x240));
-    vec_copy(&b, (Vec *)((char *)o + 0x250));
+    vec_xform(&a, &m, &o->unk240);
+    vec_copy(&b, &o->unk250);
     o->unk280 = 2;
 }

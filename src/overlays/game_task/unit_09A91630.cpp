@@ -45,7 +45,7 @@ void func_09A91630_game_task(Unk09A652A0 *p) {
         func_09A6F4C0_game_task(p, 0, 0, 0);
         func_088D5C74(p, 0xD2, 0, 0);
         func_08865CEC(p, 0);
-        func_09C556E0((char *)p, 0x22, 0, (f32 *)((char *)p + 0x200), 1, 0);
+        func_09C556E0((char *)p, 0x22, 0, &p->unk200.x, 1, 0);
         func_08865A9C(p, 2);
         func_08865A9C(p, 0x8000);
         p->unk410 &= ~8;

@@ -36,7 +36,7 @@ void func_09B53CD0_game_task(Unk09AC46B0 *self) {
     case 0:
         (self->unk1D5)++;
         ((char *)self)[0x280] = 0;
-        self->unk76A = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
+        self->unk76A = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
         break;
     case 1:
         diff = (u16)(self->unk76A - (u16)self->unk1F4);

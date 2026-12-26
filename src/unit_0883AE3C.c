@@ -100,7 +100,7 @@ void func_0883AE3C(Unk089CBBEC *a, char *b) {
     }
     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
     a->unk580 = 0x96;
-    memcpy((char *)g + 0x5DC, key, 0x10);
+    memcpy((char *)&g->unk5D0.w, key, 0x10);
     func_0889D8A8(D_09A0B544, b, 0x11, 0);
     func_09AAEE70((char *)g, 0, 6, 0);
     a->unk57E = 1;

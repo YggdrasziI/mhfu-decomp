@@ -192,10 +192,10 @@ void func_09ACDDC0_lobby_task(UnkObj_A *self) {
         break;
     case 1:
         waypoint(self, &target);
-        S16(0x320) = heading(&target, (Vec *)((char *)self + 0x200)) - self->unk1F4;
+        S16(0x320) = heading(&target, &self->unk200) - self->unk1F4;
         self->unk502 = S16(0x320) / 10;
         self->unk1F4 += self->unk502;
-        dist = vec_dist((Vec *)((char *)self + 0x200), &target);
+        dist = vec_dist(&self->unk200, &target);
         if (dist < 0.0f) {
             dist *= -1.0f;
         }

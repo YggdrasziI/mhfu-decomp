@@ -34,7 +34,7 @@ void func_09A79FC0_game_task(Unk089BB330 *p) {
         break;
     case 1:
         if (func_08864408(294.0f, &p->unk80, 0)) {
-            func_09B668B8_game_task(D_09C18FD0_game_task, p, (char *)p + 0x200, 4, p->unk29A);
+            func_09B668B8_game_task(D_09C18FD0_game_task, p, (char *)&p->unk200, 4, p->unk29A);
             (D_08A62C7C->unk67D)++;
             q = &D_089CBBEC->unk56E;
             if (*q < 0) {

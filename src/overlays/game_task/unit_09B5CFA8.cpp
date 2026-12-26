@@ -51,12 +51,12 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 void func_09B5CFA8_game_task(Unk09AC46B0 *self, s32 a1, u8 a2) {
     switch ((u16)a1) {
     case 1:
-        func_09AD10A0_game_task(self, (char *)self + 0x5D0);
+        func_09AD10A0_game_task(self, (char *)&self->unk5D0);
         break;
     case 2:
-        func_09AD10A0_game_task(self, (char *)self + 0x5D0);
+        func_09AD10A0_game_task(self, (char *)&self->unk5D0);
         self->unk637 = 1;
-        self->unk76C = dist_xz((Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
+        self->unk76C = dist_xz(&self->unk200, &self->unk5D0);
         break;
     }
     func_09AC8690_game_task(self, 2, a1, a2);

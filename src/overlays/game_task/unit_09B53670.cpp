@@ -116,12 +116,12 @@ void func_09B53670_game_task(Unk09AC46B0 *p, s8 kind) {
             pos.z += e->unk200.z;
         }
         lim = 300.0f;
-        if (vec_dist((Vec *)((char *)p + 0x200), &pos) < lim ||
+        if (vec_dist(&p->unk200, &pos) < lim ||
             --p->unk414 <= 0) {
             func_09B52478_game_task(p);
             break;
         }
-        p->unk464 = func_09AC8AF0_game_task(p, (Vec *)((char *)p + 0x200), &pos);
+        p->unk464 = func_09AC8AF0_game_task(p, &p->unk200, &pos);
         p->unk464 = *(u16 *)&p->unk464;
         diff = (u16)(p->unk464 - p->unk1F4);
         step = 0x800;

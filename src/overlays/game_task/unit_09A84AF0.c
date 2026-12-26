@@ -81,7 +81,7 @@ Rec *func_09A84AF0_game_task(Unk09A652A0 *self, Unk09A652A0 *e) {
             func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, rec, &v);
             if (func_09A87428_game_task((char *)self, (UnkObj_A *)e) != 0 ||
                 !(v.y - rec->fC * e->unk220.x > 300.0f + self->unk200.y)) {
-                d = dist_xz((Vec *)((char *)self + 0x200), &v) - rec->fC * e->unk220.x;
+                d = dist_xz(&self->unk200, &v) - rec->fC * e->unk220.x;
                 if (d < best_d) {
                     best = rec;
                     best_d = d;

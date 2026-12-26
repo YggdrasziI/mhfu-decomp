@@ -30,7 +30,7 @@ void func_09B00BC8_game_task(Unk089BC560 *obj)
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5 = obj->unk1D5 + 1;
-        v = func_09AC8AF0_game_task(obj, (Vec *)((char *)obj + 0x200), (Vec *)((char *)obj + 0x5D0));
+        v = func_09AC8AF0_game_task(obj, &obj->unk200, &obj->unk5D0);
         obj->unk464 = v;
         s->unkE = v - obj->unk1F4;
         if (s->unkE < 0x8000) {

@@ -77,7 +77,7 @@ void func_09D23030_em15(Unk089BBC84 *o) {
         P(o, 0x414, s32) = 300;
         break;
     case 1:
-        if (dist_xz((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0)) <= 300.0f ||
+        if (dist_xz(&o->unk200, &o->unk5D0) <= 300.0f ||
             --P(o, 0x414, s32) <= 0) {
             if (--P((char *)q, 0xA, s8) <= 0) {
                 o->unk1D5++;
@@ -85,7 +85,7 @@ void func_09D23030_em15(Unk089BBC84 *o) {
             } else {
                 P(o, 0x50E, u16)++;
                 P(o, 0x50E, u16) &= 3;
-                func_09AD10A0(o, (char *)o + 0x5D0);
+                func_09AD10A0(o, (char *)&o->unk5D0);
                 o->vfunc_88(2, 0x1D, 0);
             }
         }

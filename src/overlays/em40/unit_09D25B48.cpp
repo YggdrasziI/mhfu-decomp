@@ -34,7 +34,7 @@ void func_09D25B48_em40(Unk089BB798 *p) {
         func_09AC5228(p, 0x34, 0, 0x46);
         p->unk5F0 = 0x32;
         func_09D1C988_em40(p, 0xE);
-        func_09AD7A08(p, (char *)p + 0x200, 0);
+        func_09AD7A08(p, (char *)&p->unk200, 0);
         break;
     case 1:
         if (func_08864408(&p->unk80, 0, 76.0f)) {

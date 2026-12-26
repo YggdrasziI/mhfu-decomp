@@ -47,7 +47,7 @@ void func_09D21370_em02(Unk089BE6B0 *p) {
         }
         break;
     case 3:
-        q->unk44 = func_09AC8AF0(p, (char *)p + 0x200, buf);
+        q->unk44 = func_09AC8AF0(p, (char *)&p->unk200, buf);
         func_09AC8CF8(p, (char *)&q->unk40);
         if (p->unk200.y >= 6000.0f) {
             p->unk1D5 += 1;

@@ -26,7 +26,7 @@ void func_09D2C668_em54(Unk09AC46B0 *p, s32 k, u8 type, f32 scale, s32 flag) {
     if (p->unk200.y <= 1000.0f + p->unk2CC) {
         func_09D2C5E8_em54(p, k, type, scale);
         if (flag != 0) {
-            func_09B63C58(D_09C18FD0, p, (char *)p + 0x200, 1);
+            func_09B63C58(D_09C18FD0, p, (char *)&p->unk200, 1);
         }
     }
 }

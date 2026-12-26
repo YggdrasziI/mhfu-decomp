@@ -247,7 +247,7 @@ void Unk089BD7F8::func_09B92348_game_task() {
     func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)((char *)this->unk10), 1, D_09C08738_game_task);
     this->unk1C = 0;
     s->b39 = 1;
-    s->f3C = vec_dist(&this->unk40, (Vec *)(((char *)this->unk10) + 0x200));
+    s->f3C = vec_dist(&this->unk40, &this->unk10->unk200);
     z = F32(((char *)this->unk10), 0x208);
     pz = this->unk40.z;
     x = F32(((char *)this->unk10), 0x200);

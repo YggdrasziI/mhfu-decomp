@@ -23,7 +23,7 @@ void func_09B1F628_game_task(Unk09AC46B0 *self) {
     case 0:
         (self->unk1D5)++;
         self->unk464 =
-            func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
+            func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
         if ((u16)(self->unk464 - self->unk1F4) <= 0x8000) {
             func_09AC5228_game_task(self, 7, 0, 0);
         } else {
