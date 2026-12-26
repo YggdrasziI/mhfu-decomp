@@ -7494,6 +7494,14 @@ constructors showed, all of it the same code as the raw forms it replaced:
   no parameter of the caller is needed.
 - The inline destructor of the second base class is written after the constructor, for the unwinding: `[compiler.extern_functions]`.
 
+Then their functions, about 200 units of the overlays, as members with the fields of the class:
+
+- `this` moved forward by 4 in the original, over an array of the object (`func_09A61600_edit_task`): not a pointer of the source.
+  It is `for (i = 0; i < 2; i++) this->unk60[i]` in a unit optimized for speed (`#pragma optimize_for_size off`).
+- An `s8` index extended once for two arrays (`func_09A6B150_arcade_task`): both are indexed, `&D_089CC438->unk30[arg1]` and
+  `&f()[arg1]`. Written `base + arg1 * 0x8C`, the index is extended twice and one saved register is missing.
+- A tail call (`j`) in a function that is a member needs `#pragma exceptions off` in its unit, as in C++ everywhere.
+
 ### Integer or pointer: the object does not tell (2026-12-25)
 
 An argument declared `s32` and one declared `void *` give the same code, so a wrong declaration builds. Decide from the use: a
