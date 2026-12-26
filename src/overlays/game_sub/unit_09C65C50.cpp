@@ -5,76 +5,26 @@
  * {0, 0x24, 0}, D_09CE9290_game_sub {0, 0x20, 0}, D_09CE92A0_game_sub
  * {0, 0x24, 0}.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 
 /* func_09C65C50_game_sub, overlay game_sub.ovl (ULES01213): state set-up of
  * an object by its mode byte (+0x24): spawns child entries, copies a model
  * node matrix, places children around the owner with a VFPU Y rotation.
  * Needs the speed setting. Owns three pointer-to-member constants in .data:
- * D_09CE9280_game_sub (&C::v7, {0, 0x24, 0}), D_09CE9290_game_sub (&C::v6,
- * {0, 0x20, 0}) and D_09CE92A0_game_sub (&C::v7). Names and structures are
+ * D_09CE9280_game_sub (&Unk09D19760_19030_0::vfunc_24, {0, 0x24, 0}), D_09CE9290_game_sub (&Unk09D19760_19030_0::vfunc_20,
+ * {0, 0x20, 0}) and D_09CE92A0_game_sub (&Unk09D19760_19030_0::vfunc_24). Names and structures are
  * hypotheses read from the code.
  */
 
 #pragma optimize_for_size off
 typedef int s32;
-typedef short s16;
 typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-typedef struct Ent {
-    char pad0[0x10];
-    Vec pos;
-    u8 b20;
-} Ent;
-
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    Vec pos;
-    u32 w20;
-    u8 mode;
-    char pad25[4];
-    u8 b29;
-    u8 b2A;
-    u8 b2B;
-    char pad2C[0xC];
-    s16 h38;
-    s16 h3A;
-    f32 f3C;
-    char pad40;
-    u8 b41;
-    char pad42[2];
-    Unk09D19760_19BC0 *p44;
-    s32 flags;
-    PMF pmf;
-    char pad58[8];
-    s16 h60;
-    char pad62[0xE];
-    struct Sub {
-        Mtx mtx;
-        char pad40[0x10];
-        Unk09D19760_19BC0 *ents[3];
-    } sub;
-} Obj;
-typedef Obj::Sub Sub;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 static inline void mtx_copy(Mtx *src, Mtx *dst) {
     asm {
@@ -141,84 +91,84 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern Vec D_09CE91F0_game_sub[];
 extern Vec D_09CE9250_game_sub[];
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
-s32 func_09C66BD0_game_sub(Obj *o);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
+s32 func_09C66BD0_game_sub(Unk089BDC88 *o);
 Mtx *func_08865F68(UnkObj_A *, s32);
 
-void func_09C65C50_game_sub(Obj *o) {
-    Sub *s;
-    char *owner;
+void Unk089BDC88::func_09C65C50_game_sub() {
+    Unk089BDC88_70 *s;
+    UnkObj_A *owner;
     u8 i;
     Unk09D19760_19BC0 *e;
     Vec v;
 
-    if (!(bool)(o->flags & 2) == false) {
-        PMF pm = &C::v7;
+    if (!(bool)(this->unk48 & 2) == false) {
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pmf = pm;
+            this->unk4C = pm;
         }
         return;
     }
-    owner = o->owner;
-    s = &o->sub;
-    o->b29 = 0;
-    o->h38 = 0;
-    o->h3A = 0;
+    owner = this->unkC;
+    s = &this->unk70;
+    this->unk29 = 0;
+    this->unk38 = 0;
+    this->unk3A = 0;
     {
-        PMF pm = &C::v6;
+        PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            o->pmf = pm;
+            this->unk4C = pm;
         }
     }
-    switch (o->mode) {
+    switch (this->unk24) {
     case 2:
         for (i = 0; i < 3; i++) {
-            s->ents[i] = e = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->w20 & 0xFF000000) >> 24, 0);
+            s->unk50[i] = e = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, 0);
             if (e) {
                 e->unk20 = i;
-                func_09C56DF8_game_sub(s->ents[i], o);
+                func_09C56DF8_game_sub(s->unk50[i], this);
             }
         }
         return;
     case 3:
-        o->b2B = func_09C66BD0_game_sub(o);
-        o->h60 = 0;
-        mtx_copy(func_08865F68((UnkObj_A *)owner, 11), &s->mtx);
-        vec_xform(&D_09CE91F0_game_sub[o->b2B], &s->mtx, &v);
-        vec_add(&s->mtx.r[3], &v, &o->pos);
+        this->unk2B = func_09C66BD0_game_sub(this);
+        this->unk60 = 0;
+        mtx_copy(func_08865F68(owner, 11), (Mtx *)s->unk0);
+        vec_xform(&D_09CE91F0_game_sub[this->unk2B], (Mtx *)s->unk0, &v);
+        vec_add(&s->unk0[3], &v, &this->unk10);
         break;
     case 4:
-        o->b2B = 5;
+        this->unk2B = 5;
         break;
     case 5:
-        o->h38 = 70;
-        o->f3C = 0.7f;
-        o->h60 = 0;
+        this->unk38 = 70;
+        this->unk3C = 0.7f;
+        this->unk60 = 0;
         for (i = 0; i < 3; i++) {
-            s->ents[i] = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->w20 & 0xFF000000) >> 24, 0);
-            if (s->ents[i]) {
-                s->ents[i]->unk20 = i;
-                func_09C56DF8_game_sub(s->ents[i], o);
+            s->unk50[i] = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, 0);
+            if (s->unk50[i]) {
+                s->unk50[i]->unk20 = i;
+                func_09C56DF8_game_sub(s->unk50[i], this);
             }
             vec_copy(&D_09CE9250_game_sub[i], &v);
             {
                 f32 ang;
-                ang = 6.2831855f * (360.0f * (f32)*(s32 *)(owner + 0x1F4) / 65536.0f / 360.0f);
+                ang = 6.2831855f * (360.0f * (f32)owner->unk1F4 / 65536.0f / 360.0f);
                 rot_yp(&v, &ang);
             }
-            vec_add((Vec *)(owner + 0x200), &v, &s->ents[i]->unk10);
+            vec_add(&owner->unk200, &v, &s->unk50[i]->unk10);
         }
         return;
     }
-    o->p44 = e = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->w20 & 0xFF000000) >> 24, 0);
+    this->unk44 = e = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, 0);
     if (e == 0) {
-        PMF pm = &C::v7;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pmf = pm;
+            this->unk4C = pm;
         }
         return;
     }
-    o->b41 = 1;
-    func_09C56DF8_game_sub(o->p44, o);
+    this->unk41 = 1;
+    func_09C56DF8_game_sub(this->unk44, this);
 }
 }

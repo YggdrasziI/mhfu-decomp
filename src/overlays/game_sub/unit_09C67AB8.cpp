@@ -68,9 +68,9 @@ void Unk089BDCB0::func_09C67AB8_game_sub() {
             e->unk42 = -(i & 1) * 4;
             e->unk3E = 0;
             e->unk40 = 0;
-            e->unk20 = (f32)i * (10.0f * this->unk240 * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)));
+            e->unk20 = (f32)i * (10.0f * this->unk240.x * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)));
             e->unk24 = 0.0f;
-            e->unk28 = (f32)i * (10.0f * this->unk248 * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)));
+            e->unk28 = (f32)i * (10.0f * this->unk240.z * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)));
             break;
         case 2:
             e->unk3C = func_088900C4(D_08A631A0, 1) & 7;

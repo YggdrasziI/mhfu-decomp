@@ -5,8 +5,10 @@
  * jtbl_09CFB338_game_sub (6 words) and jtbl_09CFB350_game_sub (18 words).
  */
 #include "unk_camera.h"
-#include "unk_nodes.h"
+#include "unk_objects.h"
+#include "unk_lists.h"
 #include "unk_game.h"
+#pragma exceptions off
 
 /* func_09CB2518_game_sub (game_sub.ovl, ULES01213)
  *
@@ -34,10 +36,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -51,33 +49,7 @@ typedef union Col {
     B4 c;
 } Col;
 
-typedef struct Ent {
-    char pad0[4];
-    u8 sub;             /* 0x04 */
-    u8 b5;              /* 0x05 */
-    char pad6[0x20 - 6];
-    Col col;            /* 0x20 */
-    char pad24[0x30 - 0x24];
-    Vec v;              /* 0x30 */
-    f32 f40;            /* 0x40 */
-    char pad44[2];
-    u16 h46;            /* 0x46 */
-    u16 h48;            /* 0x48 */
-    u16 h4A;            /* 0x4A */
-    char pad4C[0x60 - 0x4C];
-} Ent;
-
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    Ent ent[1];         /* 0x60 */
-} Obj;
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    V3 pos;
-    char pad1C[4];
-    u8 idx;
-} Obj2;
+extern "C" {
 
 extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -85,8 +57,8 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 *D_09CF7FC0_game_sub[];
 
-extern void func_08852740(Unk089CC438 *, Mtx *, V3 *);
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08852740(Unk089CC438 *, Mtx *, Vec *);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 
@@ -178,14 +150,14 @@ static inline void apply_rot_x(Mtx *m, f32 ang) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
+void Unk089BE0E8::func_09CB2518_game_sub(Unk09D19760_19BC0 *arg1) {
     f32 fu;
     f32 fv;
     Col col;
     Mtx m;
     Vec scale;
     Vec rot;
-    Ent *e;
+    Unk089BE0E8_60 *e;
     s16 *tbl;
     s32 *dl;
     f32 ratio;
@@ -196,19 +168,19 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
 
     k = 1;
     order = 0;
-    e = &arg0->ent[arg1->idx];
-    tbl = D_09CF7FC0_game_sub[arg0->base.unk24];
+    e = &this->unk60[arg1->unk20];
+    tbl = D_09CF7FC0_game_sub[this->unk24];
     matsel = k;
-    if (arg0->base.unk24 == 10 && e->sub == 1) {
-        mode = e->b5;
+    if (this->unk24 == 10 && e->unk4 == 1) {
+        mode = e->unk5;
     } else {
-        mode = tbl[e->sub];
+        mode = tbl[e->unk4];
     }
-    switch (arg0->base.unk24) {
+    switch (this->unk24) {
     case 0:
     case 4:
     case 17:
-        switch (e->sub) {
+        switch (e->unk4) {
         case 0:
         case 1:
         case 2:
@@ -231,7 +203,7 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
         }
         break;
     case 1:
-        switch (e->sub) {
+        switch (e->unk4) {
         case 1:
             fu = 0.75f;
             fv = 0.25f;
@@ -244,7 +216,7 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
         }
         order = 3;
         matsel = 1;
-        switch (e->sub) {
+        switch (e->unk4) {
         case 0:
         case 1:
             k = 2;
@@ -259,7 +231,7 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
         break;
     case 2:
         k = 2;
-        switch (e->sub) {
+        switch (e->unk4) {
         case 0:
         case 5:
             order = 5;
@@ -283,7 +255,7 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
         break;
     case 3:
         k = 2;
-        switch (e->sub) {
+        switch (e->unk4) {
         case 0:
             order = 3;
             break;
@@ -302,7 +274,7 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
     case 5:
         k = 2;
         matsel = 0;
-        switch (e->sub) {
+        switch (e->unk4) {
         case 0:
             order = 1;
             break;
@@ -323,7 +295,7 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
         break;
     case 8:
         k = 2;
-        switch (e->sub) {
+        switch (e->unk4) {
         case 0:
         case 1:
             order = 5;
@@ -339,11 +311,11 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
     case 10:
         func_09C34320_game_sub(D_09D19760_game_sub, &col);
         ratio = col.c.b3 / 255.0f;
-        e->col.c.b0 = col.c.b0;
-        e->col.c.b1 = col.c.b1;
-        e->col.c.b2 = col.c.b2;
-        e->col.c.b3 = e->col.c.b3 * ratio;
-        switch (e->sub) {
+        e->unk20_0[0] = col.c.b0;
+        e->unk20_0[1] = col.c.b1;
+        e->unk20_0[2] = col.c.b2;
+        e->unk20_0[3] = e->unk20_0[3] * ratio;
+        switch (e->unk4) {
         case 0:
             matsel = 2;
             order = 3;
@@ -371,12 +343,12 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
         break;
     case 13:
         k = matsel = 2;
-        switch (e->sub) {
+        switch (e->unk4) {
         case 0:
             break;
         case 1:
-            fu = 0.25f * (e->b5 & 1);
-            fv = 0.0625f * ((e->b5 >> 1) & 1);
+            fu = 0.25f * (e->unk5 & 1);
+            fv = 0.0625f * ((e->unk5 >> 1) & 1);
             *D_089CC000 = (*(u32 *)&fu >> 8) | 0x4A000000;
             dl = D_089CC000;
             D_089CC000 = dl + 1;
@@ -386,9 +358,9 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
         }
         break;
     case 14:
-        switch (e->sub) {
+        switch (e->unk4) {
         case 0:
-            if (e->b5 == 0) {
+            if (e->unk5 == 0) {
                 matsel = 1;
             } else {
                 order = 1;
@@ -415,7 +387,7 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
         break;
     case 16:
         matsel = 1;
-        if (arg0->base.unk2A == 0) {
+        if (this->unk2A == 0) {
             k = 2;
         } else {
             k = 3;
@@ -428,10 +400,10 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
     if (matsel == 3) {
         vec_set(&scale, 1.0f, 1.0f, 1.0f, 0.0f);
     } else {
-        vec_scale(&e->v, e->f40, &scale);
+        vec_scale(&e->unk30, e->unk40, &scale);
     }
-    vec_set(&rot, ANG(e->h46), ANG(e->h48), ANG(e->h4A), 0.0f);
-    func_08861E9C(&scale, &rot, &arg1->pos, order, &m);
+    vec_set(&rot, ANG(e->unk46), ANG(e->unk48), ANG(e->unk4A), 0.0f);
+    func_08861E9C(&scale, &rot, &arg1->unk10, order, &m);
     switch (matsel) {
     case 0:
         break;
@@ -442,9 +414,9 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
         mul33(&m, &m, (char *)D_089CBBE4->unkCC0);
         break;
     case 3:
-        func_08852740(D_089CC438, &m, &arg1->pos);
+        func_08852740(D_089CC438, &m, &arg1->unk10);
         apply_rot_x(&m, 1.5707964f);
-        vec_scale(&e->v, e->f40, &scale);
+        vec_scale(&e->unk30, e->unk40, &scale);
         vec_scale((Vec *)&m.m[0], scale.x, (Vec *)&m.m[0]);
         vec_scale((Vec *)&m.m[4], scale.y, (Vec *)&m.m[4]);
         vec_scale((Vec *)&m.m[8], scale.z, (Vec *)&m.m[8]);
@@ -452,7 +424,7 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
     }
     *D_089CC000 = 0xE7000001;
     D_089CC000++;
-    func_08861D7C(arg0->base.unk2C, arg0->base.unk30, &m, mode, k, e->col);
+    func_08861D7C(this->unk2C, this->unk30, &m, mode, k, *(Col *)&e->unk20);
     *D_089CC000 = 0xE7000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;
@@ -461,4 +433,6 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
     D_089CC000 = dl + 1;
     dl[1] = 0x4B000000;
     D_089CC000++;
+}
+
 }

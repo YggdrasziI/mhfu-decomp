@@ -191,7 +191,7 @@ void Unk089BF4C4::func_09D4FB08_em75(Unk09C18FD0_50A0 *arg1) {
     case 1: {
         Unk089BF4C4_F0 *sub = &this->unkF0;
 
-        mtx_scale(&m, sub->unk10[0], sub->unk10[1], sub->unk10[2]);
+        mtx_scale(&m, sub->unk10.x, sub->unk10.y, sub->unk10.z);
         set_rot_x(&r, -0.08726647f);
         mtx_rot_z(&r, 0.08726647f * (f32)this->unkC2);
         mul33(&r, &r, func_08865F68((UnkObj_A *)e, 0x1F));
@@ -215,13 +215,13 @@ void Unk089BF4C4::func_09D4FB08_em75(Unk09C18FD0_50A0 *arg1) {
     }
     case 2:
     case 3: {
-        Unk089BF4C4_F0 *sub = &this->unkF0;
+        Unk089BF4C4_F0_2 *sub = &this->unkF0_2;
 
         switch (arg1->unk10) {
         case 0:
             mtx_scale(&m, sub->unkC, sub->unkC, sub->unkC);
-            mtx_rot_y(&m, sub->unk44);
-            mtx_rot_z(&m, sub->unk48);
+            mtx_rot_y(&m, sub->unk40.y);
+            mtx_rot_z(&m, sub->unk40.z);
             v3_set(&m.m[12], this->unk40.x, this->unk40.y, this->unk40.z);
             func_08862354(&m, mdl + 0x10);
             func_088629DC((UnkObj_A_50 *)mdl, 3, 0xFF, 0xFF, 0xFF);
