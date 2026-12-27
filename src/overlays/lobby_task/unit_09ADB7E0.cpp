@@ -16,28 +16,19 @@ struct Header {
     s32 index[1];
 };
 
-struct Block {
-    char pad0[0x10];
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    char pad1C[0x34];
-    u32 unk50;
-};
-
 extern "C" {
 
 extern char *func_08860758(s32, UnkObj_A_80_110 *);
-extern void func_0886005C(UnkObj_A_80_110 *, Block *);
+extern void func_0886005C(UnkObj_A_80_110 *, Unk0886005C_1 *);
 extern void func_0886053C(UnkObj_A_80_110 *, float *);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
 extern void func_088642FC(UnkObj_A_80 *);
-extern Block *func_09ADBAC0_lobby_task(UnkObj_A_80_110 *, Block *);
+extern Unk0886005C_1 *func_09ADBAC0_lobby_task(UnkObj_A_80_110 *, Unk0886005C_1 *);
 extern void func_09ADBAD0_lobby_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
 extern void func_09ADBAD8_lobby_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
 extern void func_09ADBAE0_lobby_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
-extern Block *func_09ADBAE8_lobby_task(UnkObj_A_80_110 *, Header *);
+extern Unk0886005C_1 *func_09ADBAE8_lobby_task(UnkObj_A_80_110 *, Header *);
 extern Header *func_09ADBAF8_lobby_task(UnkObj_A_80_110 *, char *);
 extern char *func_09ADBB00_lobby_task(char *);
 extern s32 func_09ADBB28_lobby_task(char *);
@@ -47,7 +38,7 @@ s32 func_09ADB7E0_lobby_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg
     float mtx[16];
     s32 i;
     char *p;
-    Block *blk;
+    Unk0886005C_1 *blk;
     Header *hdr;
     s32 k;
     s32 n;

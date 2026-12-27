@@ -22,17 +22,6 @@ struct Header {
     s32 index[1];
 };
 
-struct Block {
-    char pad0[0x8];
-    s32 size;
-    char pad0C[0x4];
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    char pad1C[0x34];
-    u32 unk50;
-};
-
 struct File {
     u32 flags;
     s32 count;
@@ -43,7 +32,7 @@ struct File {
 extern "C" {
 
 extern UnkObj_A_80_110 *func_08860758(s32, UnkObj_A_80_110 *);
-extern void func_0886005C(UnkObj_A_80_110 *, Block *);
+extern void func_0886005C(UnkObj_A_80_110 *, Unk0886005C_1 *);
 extern void func_0886053C(UnkObj_A_80_110 *, float *);
 extern char D_089BAB08;
 
@@ -61,7 +50,7 @@ void func_0886789C(UnkObj_A_80 *arg0, File *arg1, UnkObj_A_80_110 *arg2, float a
     float mtx[16];
     s32 i;
     UnkObj_A_80_110 *p;
-    Block *blk;
+    Unk0886005C_1 *blk;
     Header *hdr;
     s32 k;
     s32 n;
@@ -86,7 +75,7 @@ void func_0886789C(UnkObj_A_80 *arg0, File *arg1, UnkObj_A_80_110 *arg2, float a
         }
     }
     hdr = &arg1->hdr;
-    blk = (Block *)((char *)hdr + hdr->unk8);
+    blk = (Unk0886005C_1 *)((char *)hdr + hdr->unk8);
     arg0->unk122 = 0;
     for (k = 0; k < n; k++) {
         func_0886005C(&arg2[k], blk);
@@ -102,7 +91,7 @@ void func_0886789C(UnkObj_A_80 *arg0, File *arg1, UnkObj_A_80_110 *arg2, float a
         if (arg0->unk122 <= blk->unk50) {
             arg0->unk122 = blk->unk50 + 1;
         }
-        blk = (Block *)((char *)blk + blk->size);
+        blk = (Unk0886005C_1 *)((char *)blk + blk->unk8);
     }
     idx = hdr->index;
     for (j = 0; j < hdr->count; j++) {

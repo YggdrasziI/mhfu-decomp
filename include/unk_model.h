@@ -179,4 +179,20 @@ inline UnkObj_A_80::UnkObj_A_80() {
 }
 #endif
 
+/* One node of the skeleton in the file of a model, second parameter of func_0886005C: the next node is unk8 bytes further. */
+typedef struct Unk0886005C_1 {
+    /* 0x0 */ int unk0;
+    char pad4[0x4];
+    /* 0x8 */ int unk8; /* size of the node */
+    /* 0xC */ int unkC;
+    /* 0x10 */ int unk10; /* the three nodes it is linked with, -1 if none */
+    /* 0x14 */ int unk14;
+    /* 0x18 */ int unk18;
+    /* 0x1C */ float unk1C[4]; /* scale, rotation and position */
+    /* 0x2C */ float unk2C[4];
+    /* 0x3C */ float unk3C[4];
+    /* 0x4C */ int unk4C;
+    /* 0x50 */ unsigned int unk50;
+} Unk0886005C_1;
+
 #endif
