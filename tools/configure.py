@@ -80,6 +80,7 @@ COMPILER_DIRS = project.CONFIG["compiler"].get("dirs", {})
 FILE_FLAGS = project.CONFIG["compiler"].get("file_flags", {})  # one source: extra flags
 MEMBER_NAMES = project.CONFIG["compiler"].get("member_names")  # member functions: their name alone
 MEMBER_SYMBOLS = project.CONFIG["compiler"].get("member_symbols")  # destructors, virtual tables: file of their names
+UNUSED_FUNCTIONS = project.CONFIG["compiler"].get("unused_functions")  # functions the original linker left out (compile.py --unused-function)
 MODULE_SYMBOLS = project.CONFIG["compiler"].get("module_symbols")  # the same, <module>: its own copies of tables and inline functions
 
 AS_FLAGS = "-EL -march=mips32r2 -mabi=32 -G0 -no-pad-sections -Iinclude"
@@ -201,6 +202,8 @@ def cc_variables(source: str, module: project.Module) -> dict | None:
     if MEMBER_NAMES and source.endswith(".cpp") and not any(source.startswith(d + "/") for d in project.CONFIG["compiler"].get("dirs", {})):
         variables["cc_wrap"] = variables.get("cc_wrap", "") + f'--plain-members "{ninja_syntax.escape(MEMBER_NAMES.replace('<module>', module.name))}" '
         variables["cc_wrap"] += "".join(f"--symbol-names {file} " for file in symbol_files(module))
+        if UNUSED_FUNCTIONS:
+            variables["cc_wrap"] += f'--unused-function "{ninja_syntax.escape(UNUSED_FUNCTIONS)}" '
     # a unit with an `.init` entry in the split: the name the split gives to its static initialiser
     init = ROOT / "asm" / version / module.name / "data" / Path(source).relative_to("src").with_suffix(".init.s")
     if source in init_sources(module.splat) and init.is_file():

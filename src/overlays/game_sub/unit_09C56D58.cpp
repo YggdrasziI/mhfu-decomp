@@ -1,22 +1,20 @@
 /* unit_09C56D58: 0x09C56D58-0x09C56DA8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C56D58_game_sub.
  */
+#pragma exceptions off /* also for the base class of the header */
+#include "unk_singleton.h"
 
-/* func_09C56D58_game_sub: destructor shape (clear D_09D1A080_game_sub, then
- * free this when the flags are positive). */
-typedef signed short s16;
+/* No code reads its pointer; no field is known. */
+struct Unk09D1A080;
+extern Unk09D1A080 *D_09D1A080_game_sub;
+struct Unk09D1A080 : public UnkSingleton<Unk09D1A080, &D_09D1A080_game_sub> {
+    Unk09D1A080() {}
+    ~Unk09D1A080();
+};
 
-extern void func_0890BFA4(void *p);
-extern void *D_09D1A080_game_sub;
+/* the object, then its pointer */
+Unk09D1A080 D_09D1A078_game_sub;
+Unk09D1A080 *D_09D1A080_game_sub;
 
-void *func_09C56D58_game_sub(void *self, s16 flags) {
-    if (self != 0) {
-        if (self != 0) {
-            D_09D1A080_game_sub = 0;
-        }
-        if (flags > 0) {
-            func_0890BFA4(self);
-        }
-    }
-    return self;
+Unk09D1A080::~Unk09D1A080() {
 }

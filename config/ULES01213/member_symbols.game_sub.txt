@@ -5,3 +5,9 @@ __vt__11Unk089BAB34 D_089BDB28 extern
 __dt__11Unk089BACBCFv func_09CBABB0_game_sub extern unit_09CBA570
 vfunc_10__11Unk089BACBCFv func_09CBABE0_game_sub extern unit_09CBA570
 vfunc_1C__11Unk089BACBCFv func_09CBAB70_game_sub extern unit_09CBA570
+# the elements of the tables of Unk09D19760 (include/unk_nodes.h)
+__ct__11UnkObj_A_80Fv func_09C2BDC8_game_sub extern
+__dt__11UnkObj_A_80Fv func_09C2BD80_game_sub extern
+__ct__17Unk09D19760_19BC0Fv func_09C2BD38_game_sub extern
+__dt__17Unk09D19760_19BC0Fv func_09C2BD08_game_sub extern
+__vt__17Unk09D19760_19BC0 D_089BDB60 extern

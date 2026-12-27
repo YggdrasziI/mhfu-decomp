@@ -566,8 +566,17 @@ a section `.ctor` (the list the loader of the module goes through), and in `.bss
 
 Proof: in the 267 stages, `Unk089C86B4 D_09D63510_stage197;` in the unit of the constructor gives the
 15 instructions, the entry and the `.bss` of the module, with the same checksum. The original link
-starts `.init` on 0x80 and `.ctor` on 0x40, fills the file to 0x80, and puts each global of `.bss` on 16
-bytes (`section_align` of the module); the zeros between the data and `.init` are that padding, not data.
+starts `.init` on 0x80 and `.ctor` on 0x10, fills the file to 0x80, and puts each global of `.bss` on 8
+bytes, on 16 when its class holds vectors (`section_align` of the module); the zeros between the data and
+`.init` are that padding, not data.
 
-In the split: segment types `.init`, `.ctor` and `.bss` with the name of the C++ unit
+The classes with one object, read everywhere through a pointer, have a common base (`include/unk_singleton.h`):
+its constructor sets the pointer, its destructor clears it. Proof: the second null test in each destructor,
+and the two forms of initialiser, 15 instructions when the constructor is a function of the file and 9, with a
+jump to `func_0890C2D8`, when it is inline (demo_sub, game_sub). In `.bss` each file holds the record, the
+object, then its pointer. There is one `.init` for each source file, so the `.ctor` list gives the
+order of the files that have such an object. The compiler also writes the destructor of the base out of line,
+used by nothing: `compile.py --unused-function` leaves it out, as the original linker did.
+
+In the split: segment types `.init`, `.ctor` and `.bss` (and `fill` for the padding) with the name of the C++ unit
 (`tools/psp/splat_ext`, `extensions_path`), both sections in `section_order`.

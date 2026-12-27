@@ -1,6 +1,8 @@
 #ifndef UNK_GROUND_H
 #define UNK_GROUND_H
 
+#include "unk_singleton.h"
+
 /* Object of D_09D1A060 of game_sub.ovl, the ground and the walls of the area: finds what a
  * segment or a position meets (role read from the code). Destructor func_09C38A58. */
 
@@ -39,7 +41,17 @@ typedef struct Unk09D1A060_290 {
     char pad92[0xE];
 } Unk09D1A060_290;
 
+#ifdef __cplusplus
+struct Unk09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
+struct Unk09D1A060 : public UnkSingleton<Unk09D1A060, &D_09D1A060_game_sub> {
+#else
 typedef struct Unk09D1A060 {
+#endif
+#ifdef __cplusplus
+    Unk09D1A060() {}
+    ~Unk09D1A060();
+#endif
     /* 0x0 */ Unk09D1A060_0 unk0[4][11];
     /* 0x210 */ Unk09D1A060_210 *unk210;
     /* 0x214 */ Unk09D1A060_210 *unk214;
@@ -59,6 +71,11 @@ typedef struct Unk09D1A060 {
     /* 0x8D1 */ unsigned char unk8D1;
     /* 0x8D2 */ unsigned char unk8D2;
     /* 0x8D3 */ unsigned char unk8D3;
+    char pad8D4[0xC]; /* the pointer comes at + 0x8E0 */
+#ifdef __cplusplus
+};
+#else
 } Unk09D1A060;
+#endif
 
 #endif

@@ -2,22 +2,11 @@
  * Bounds (hypothesis): one function, func_09C1ACC8_game_sub.
  */
 #include "unk_village.h"
+#pragma exceptions off
 
-typedef int s32;
-typedef short s16;
+/* the object, then its pointer */
+Unk09CFB898 D_09CFB7B0_game_sub;
+Unk09CFB898 *D_09CFB898_game_sub;
 
-extern Unk09CFB898 *D_09CFB898_game_sub;
-extern void func_0890BFA4(void *);
-
-void *func_09C1ACC8_game_sub(void *p, s16 flag)
-{
-    if (p != 0) {
-        if (p != 0) {
-            D_09CFB898_game_sub = 0;
-        }
-        if (flag > 0) {
-            func_0890BFA4(p);
-        }
-    }
-    return p;
+Unk09CFB898::~Unk09CFB898() {
 }

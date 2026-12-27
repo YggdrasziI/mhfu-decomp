@@ -1,13 +1,29 @@
 #ifndef UNK_DEMO_H
 #define UNK_DEMO_H
 
+#include "unk_singleton.h"
+
 /* Object of D_09C1B720 of demo_sub, func_09C19080 to func_09C1A130: loads and draws the titles (role
  * read from the code, hypothesis). 0xC bytes, at 0x09C1B710 (static constructor at 0x09C1B680). */
+#ifdef __cplusplus
+struct Unk09C1B720;
+extern Unk09C1B720 *D_09C1B720_demo_sub;
+struct Unk09C1B720 : public UnkSingleton<Unk09C1B720, &D_09C1B720_demo_sub> {
+#else
 typedef struct Unk09C1B720 {
+#endif
+#ifdef __cplusplus
+    Unk09C1B720();
+    ~Unk09C1B720();
+#endif
     /* 0x0 */ unsigned char unk0; /* 1: file read, 2 and 4: sounds loaded */
     /* 0x4 */ int unk4; /* step */
     /* 0x8 */ int unk8;
+#ifdef __cplusplus
+};
+#else
 } Unk09C1B720;
+#endif
 
 /* an access unit of sceMpeg */
 typedef struct Unk09C1C0C8_8F8 {
@@ -19,7 +35,17 @@ typedef struct Unk09C1C0C8_8F8 {
 /* Object of D_09C1C0C8 of demo_sub, func_09C1A248 to func_09C1ADC0: the "movie manager" (name of its
  * event flag, 0x09C1B5B0), with "readThread", "videoThread" and "audioThread". 0x990 bytes, at
  * 0x09C1B738 (static constructor at 0x09C1B6BC), just before the pointer. */
+#ifdef __cplusplus
+struct Unk09C1C0C8;
+extern Unk09C1C0C8 *D_09C1C0C8_demo_sub;
+struct Unk09C1C0C8 : public UnkSingleton<Unk09C1C0C8, &D_09C1C0C8_demo_sub> {
+#else
 typedef struct Unk09C1C0C8 {
+#endif
+#ifdef __cplusplus
+    Unk09C1C0C8() {}
+    ~Unk09C1C0C8();
+#endif
     /* 0x0 */ unsigned char unk0; /* step, 0: stopped */
     /* 0x2 */ unsigned short unk2; /* file */
     char pad4[0x8];
@@ -59,6 +85,10 @@ typedef struct Unk09C1C0C8 {
     /* 0x984 */ unsigned int unk984; /* volume */
     /* 0x988 */ unsigned int unk988; /* volume at the start of the fade */
     /* 0x98C */ int unk98C; /* frames of the fade */
+#ifdef __cplusplus
+};
+#else
 } Unk09C1C0C8;
+#endif
 
 #endif

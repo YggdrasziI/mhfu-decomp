@@ -6,6 +6,7 @@
 #include "unk_base.h"
 #include "unk_model.h"
 #include "unk_vec.h"
+#include "unk_singleton.h"
 
 struct Unk09C18FD0_502C;
 typedef struct Unk09C18FD0_50A0 {
@@ -204,8 +205,16 @@ typedef struct Unk09C18FD0 {
 } Unk09C18FD0;
 
 /* An element of the two tables at the end of Unk09D19760; func_09C56DA8 clears it. */
+#ifdef __cplusplus
+/* table D_089BDB60; constructor func_09C2BD38, destructor func_09C2BD08 */
+struct Unk09D19760_19BC0 : public Unk089BAB34 {
+    Unk09D19760_19BC0() { unk24 = 0; }
+    virtual ~Unk09D19760_19BC0() {}
+    /* func_09C56DC0_game_sub */ virtual void vfunc_0C();
+#else
 typedef struct Unk09D19760_19BC0 {
     /* 0x0 */ void *unk0; /* table of virtual functions */
+#endif
     /* 0x4 */ unsigned int unk4; /* flags; unsigned: func_09C62F48 */
     /* 0x8 */ int unk8;
     /* 0xC */ int unkC;
@@ -214,7 +223,11 @@ typedef struct Unk09D19760_19BC0 {
     char pad21[0x3];
     /* 0x24 */ struct Unk09D19760_19030_0 *unk24; /* func_09C56DC0 calls its vfunc_10 with this element */
     char pad28[0x8];
+#ifdef __cplusplus
+};
+#else
 } Unk09D19760_19BC0;
+#endif
 
 /* The base of the elements of the list (constructor func_09C56E00, table D_089BDB38). The classes made from it add fields
  * after it (sizes 0x60 to 0x470). */
@@ -318,7 +331,17 @@ typedef struct Unk09D19760_19030 {
 
 /* The object of D_09D19760, 0x1DB20 bytes (constructor func_09C2BBD8, which gives the bounds of the tables): a heap, the
  * list of the elements made in it, and tables. */
+#ifdef __cplusplus
+struct Unk09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
+struct Unk09D19760 : public UnkSingleton<Unk09D19760, &D_09D19760_game_sub> {
+#else
 typedef struct Unk09D19760 {
+#endif
+#ifdef __cplusplus
+    Unk09D19760();
+    ~Unk09D19760();
+#endif
     /* 0x0 */ unsigned char unk0;
     /* 0x1 */ unsigned char unk1;
     char pad2[0x2];
@@ -343,6 +366,10 @@ typedef struct Unk09D19760 {
     char pad19BB2[0xE];
     /* 0x19BC0 */ Unk09D19760_19BC0 unk19BC0[82];
     /* 0x1AB20 */ Unk09D19760_19BC0 unk1AB20[256];
+#ifdef __cplusplus
+};
+#else
 } Unk09D19760;
+#endif
 
 #endif

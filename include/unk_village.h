@@ -2,14 +2,29 @@
 #define UNK_VILLAGE_H
 
 #include "unk_game.h"
+#include "unk_singleton.h"
 
 /* Five small objects of game_sub.ovl that the lobby reads through a global. The roles are read
  * from the code (hypotheses); the sizes are not known, except when said. */
 
 /* Object of D_09CFB798: how far the player is in the game. Destructor func_09C1AC68. */
+#ifdef __cplusplus
+struct Unk09CFB798;
+extern Unk09CFB798 *D_09CFB798_game_sub;
+struct Unk09CFB798 : public UnkSingleton<Unk09CFB798, &D_09CFB798_game_sub> {
+#else
 typedef struct Unk09CFB798 {
+#endif
+#ifdef __cplusplus
+    Unk09CFB798() {}
+    ~Unk09CFB798();
+#endif
     /* 0x0 */ int unk0; /* 0 to 14, func_09C19340 */
+#ifdef __cplusplus
+};
+#else
 } Unk09CFB798;
+#endif
 
 /* what one of the characters of the kitchen does */
 typedef struct Unk09CFB898_4 {
@@ -21,7 +36,17 @@ typedef struct Unk09CFB898_4 {
 
 /* Object of D_09CFB898: the characters of the kitchen (records unk69254.unk8 of D_089CC438)
  * and its menu. Constructor func_09C1ACB8, destructor func_09C1ACC8. */
+#ifdef __cplusplus
+struct Unk09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
+struct Unk09CFB898 : public UnkSingleton<Unk09CFB898, &D_09CFB898_game_sub> {
+#else
 typedef struct Unk09CFB898 {
+#endif
+#ifdef __cplusplus
+    Unk09CFB898();
+    ~Unk09CFB898();
+#endif
     /* 0x0 */ unsigned char unk0;
     /* 0x1 */ unsigned char unk1; /* one bit for each character */
     /* 0x2 */ signed char unk2;
@@ -42,7 +67,11 @@ typedef struct Unk09CFB898 {
     /* 0xD4 */ int unkD4;
     /* 0xD8 */ unsigned char unkD8[5]; /* one for each character, func_09C1DBA0 */
     /* 0xDD */ signed char unkDD[5]; /* characters, func_09C1DE50 */
+#ifdef __cplusplus
+};
+#else
 } Unk09CFB898;
+#endif
 
 /* a record and 0x12 bytes that go with it */
 typedef struct Unk09CFBBC8_1FC {
@@ -60,8 +89,16 @@ typedef int Unk09CFBBC8_308[3]; /* a C++ pointer to member */
 
 /* Object of D_09CFBBC8: the screens where the records unk6974C of D_089CC438 are changed.
  * Destructor func_09C28B30. */
-typedef struct Unk09CFBBC8 {
 #ifdef __cplusplus
+struct Unk09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
+struct Unk09CFBBC8 : public UnkSingleton<Unk09CFBBC8, &D_09CFBBC8_game_sub> {
+#else
+typedef struct Unk09CFBBC8 {
+#endif
+#ifdef __cplusplus
+    Unk09CFBBC8() {}
+    ~Unk09CFBBC8();
     void func_09C1F628_game_sub();
     void func_09C1F860_game_sub();
     void func_09C1F8A0_game_sub();
@@ -104,20 +141,48 @@ typedef struct Unk09CFBBC8 {
     /* 0x305 */ unsigned char unk305;
     /* 0x306 */ unsigned char unk306;
     /* 0x308 */ Unk09CFBBC8_308 unk308; /* called by func_09C1F860 */
+#ifdef __cplusplus
+};
+#else
 } Unk09CFBBC8;
+#endif
 
 /* Object of D_09CFBBF0: what is found around the lobby (records unkB0 of unk69D98 of D_089CC438).
  * Constructor func_09C28B80, destructor func_09C28B98. */
+#ifdef __cplusplus
+struct Unk09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
+struct Unk09CFBBF0 : public UnkSingleton<Unk09CFBBF0, &D_09CFBBF0_game_sub> {
+#else
 typedef struct Unk09CFBBF0 {
+#endif
+#ifdef __cplusplus
+    Unk09CFBBF0();
+    ~Unk09CFBBF0();
+#endif
     /* 0x0 */ int unk0; /* index in unkB0 */
     /* 0x4 */ unsigned char unk4;
     /* 0x5 */ unsigned char unk5;
     /* 0x8 */ int unk8; /* step shared by the scene */
     /* 0xC */ unsigned short unkC; /* flags, func_09C2A9E8 */
+#ifdef __cplusplus
+};
+#else
 } Unk09CFBBF0;
+#endif
 
 /* Object of D_09CFBC28: a box with a text and a question. Destructor func_09C2BB88. */
+#ifdef __cplusplus
+struct Unk09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
+struct Unk09CFBC28 : public UnkSingleton<Unk09CFBC28, &D_09CFBC28_game_sub> {
+#else
 typedef struct Unk09CFBC28 {
+#endif
+#ifdef __cplusplus
+    Unk09CFBC28() {}
+    ~Unk09CFBC28();
+#endif
     /* 0x0 */ unsigned char unk0; /* shown */
     /* 0x1 */ unsigned char unk1;
     /* 0x2 */ unsigned char unk2; /* closes when unkA is 0 */
@@ -134,6 +199,10 @@ typedef struct Unk09CFBC28 {
     /* 0x12 */ unsigned short unk12; /* height */
     /* 0x14 */ char *unk14; /* text */
     /* 0x18 */ short unk18; /* x of the text */
+#ifdef __cplusplus
+};
+#else
 } Unk09CFBC28;
+#endif
 
 #endif

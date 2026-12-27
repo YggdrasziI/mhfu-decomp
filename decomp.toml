@@ -55,13 +55,13 @@ section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 file = "overlays/demo_sub.ovl"
 splat = "splat.demo_sub.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".bss" = 8 }  # notes/OVERLAYS.md
 
 [modules.game_sub]
 file = "overlays/game_sub.ovl"
 splat = "splat.game_sub.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8, ".bss" = 8 }  # notes/OVERLAYS.md
 
 [modules.game_task]
 file = "overlays/game_task.ovl"
@@ -1826,6 +1826,8 @@ flags = "-O4 -opt nointrinsics -sdatathreshold 0 -inline bottomup -RTTI off"
 member_names = '(func_[0-9A-F]{8})_(?!<module>\b)\w+|func_[0-9A-F]{8}\w*'
 # The symbols of these classes that no source can name (destructor, virtual table, operator delete).
 member_symbols = "config/ULES01213/member_symbols.txt"
+# Written in the objects though each use is inline, and called by nothing: the original linker left them out.
+unused_functions = '__dt__\d+UnkSingleton<.*>Fv'
 # The same for one module, when the file exists: the overlays have their own copies of the tables and of the
 # inline functions of some base classes.
 module_symbols = "config/ULES01213/member_symbols.<module>.txt"

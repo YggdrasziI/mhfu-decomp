@@ -6156,3 +6156,18 @@ __ct__11Unk089BAEC8Fv func_08906744
 vfunc_10__11Unk089BAEC8Fv func_0890682C
 # the compiler calls it in the static initialisers (.init) to record the destructor of a global object
 __register_global_object func_0890C2D8
+# classes with one object (include/unk_singleton.h)
+__dt__11Unk09C1B720Fv func_09C190A0_demo_sub
+__dt__11Unk09C1C0C8Fv func_09C1ADC0_demo_sub
+__dt__11Unk09CFB798Fv func_09C1AC68_game_sub
+__dt__11Unk09CFB898Fv func_09C1ACC8_game_sub
+__dt__11Unk09CFBBC8Fv func_09C28B30_game_sub
+__dt__11Unk09CFBBF0Fv func_09C28B98_game_sub
+__dt__11Unk09CFBC28Fv func_09C2BB88_game_sub
+__dt__11Unk09D19760Fv func_09C2BE28_game_sub
+__dt__11Unk09D1A060Fv func_09C38A58_game_sub
+__dt__11Unk09D1A080Fv func_09C56D58_game_sub
+__ct__11Unk09C1B720Fv func_09C19080_demo_sub
+__ct__11Unk09CFB898Fv func_09C1ACB8_game_sub
+__ct__11Unk09CFBBF0Fv func_09C28B80_game_sub
+__ct__11Unk09D19760Fv func_09C2BBD8_game_sub
