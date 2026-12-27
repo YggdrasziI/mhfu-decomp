@@ -17,7 +17,7 @@ typedef unsigned int u32;
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A62C58 *D_08A62C58;
@@ -34,7 +34,7 @@ extern void func_08860C54(Unk08A62C58 *);
 extern void func_08861184(Unk08A62C58 *, s8);
 
 void Unk089BB330::vfunc_0C() {
-    s32 *p;
+    u32 *p;
 
     if (this->unk13C9 == 0) {
         return;

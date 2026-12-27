@@ -30,7 +30,7 @@ extern Unk08A62C40 *D_08A62C40;
 extern Sprite D_089391A8[];
 extern void func_0883185C(Unk089CBBEC *, Sprite *);
 extern u32 *func_088597FC(Unk08A62C40 *);
-extern int func_088596C8(Unk08A62C40 *, char *, s32, s32);
+extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_0885980C(Unk08A62C40 *, u32 *);
 
 void func_0882AD70(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8 b,
@@ -42,7 +42,7 @@ void func_0882AD70(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8
     p = func_088597FC(D_08A62C40);
     p[0] = 0x10000000;
     p[1] = 0x08000000;
-    func_088596C8(D_08A62C40, (char *)p, 2, arg0->unk534);
+    func_088596C8(D_08A62C40, p, 2, arg0->unk534);
     func_0885980C(D_08A62C40, p + 2);
     p = func_088597FC(D_08A62C40);
     col = (a << 24) | ((b << 16) | (r | (g << 8)));
@@ -62,6 +62,6 @@ void func_0882AD70(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8
     p[13] = 0x04060002;
     p[14] = 0x10000000;
     p[15] = 0x08000000;
-    func_088596C8(D_08A62C40, (char *)(p + 8), 8, arg0->unk534);
+    func_088596C8(D_08A62C40, (p + 8), 8, arg0->unk534);
     func_0885980C(D_08A62C40, p + 16);
 }

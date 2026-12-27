@@ -46,7 +46,7 @@ typedef struct Col {
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760_game_sub;
@@ -212,7 +212,7 @@ void Unk089BDD28::vfunc_10(Unk09D19760_19BC0 *arg1) {
     u8 idx;
     s8 r;
     Unk09D19760 *w;
-    s32 *dl;
+    u32 *dl;
 
     *D_089CC000 = 0xDBFF0006;
     dl = D_089CC000;

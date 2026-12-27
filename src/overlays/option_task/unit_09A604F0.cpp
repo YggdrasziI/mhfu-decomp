@@ -38,7 +38,7 @@ typedef struct {
 extern "C" {
 extern Unk08A62C40 *D_08A62C40;
 
-extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
+extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 }
 
 static inline void submitFill(Unk08A62C40 *list, Fill *pkt) {
@@ -47,7 +47,7 @@ static inline void submitFill(Unk08A62C40 *list, Fill *pkt) {
     s32 skip;
     s32 n;
     s32 *src;
-    s32 *cur;
+    u32 *cur;
     s32 count;
 
     nv = *(s32 *)pkt;
@@ -80,7 +80,7 @@ static inline void submitLine(Unk08A62C40 *list, Line *pkt) {
     s32 skip;
     s32 n;
     s32 *src;
-    s32 *cur;
+    u32 *cur;
     s32 count;
 
     nv = *(s32 *)pkt;

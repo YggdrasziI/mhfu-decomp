@@ -23,9 +23,9 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C40 *D_08A62C40;
 
-extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
-extern s32 *func_088597FC(Unk08A62C40 *);
-extern void func_0885980C(Unk08A62C40 *, s32 *);
+extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
+extern u32 *func_088597FC(Unk08A62C40 *);
+extern void func_0885980C(Unk08A62C40 *, u32 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 
 static inline void submitC(Unk08A62C40 *list, PacketC *pkt, s32 layer) {
@@ -34,7 +34,7 @@ static inline void submitC(Unk08A62C40 *list, PacketC *pkt, s32 layer) {
     s32 skip;
     s32 n;
     s32 *src;
-    s32 *cur;
+    u32 *cur;
     s32 count;
 
     if (layer >= 0 && layer < 0x14) {
@@ -66,7 +66,7 @@ static inline void submitC(Unk08A62C40 *list, PacketC *pkt, s32 layer) {
 void func_08825148(Unk089CBBEC *arg0) {
     PacketC pktc;
     s32 t;
-    s32 *p;
+    u32 *p;
     u32 hi;
 
     if (D_089CC438->unkD != 0) {

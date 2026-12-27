@@ -85,7 +85,7 @@ extern s16 D_089B2B30;
 extern s32 func_08898898(Unk09A0B540 *, s32);
 extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
-extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
+extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832B98(Unk089CBBEC *, s32);
@@ -100,7 +100,7 @@ extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
     s32 skip;                                                                  \
     s32 n;                                                                     \
     s32 *src;                                                                  \
-    s32 *cur;                                                                  \
+    u32 *cur;                                                                  \
     s32 count;                                                                 \
                                                                                \
     nv = *(s32 *) pkt;                                                         \

@@ -32,7 +32,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern "C" {
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
 extern char D_09CD3630[];

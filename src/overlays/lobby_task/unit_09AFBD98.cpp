@@ -27,7 +27,7 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern void func_08862354(Mtx *, char *);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
@@ -36,7 +36,7 @@ extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk09CFB898 *D_09CFB898;
 extern s32 func_09C1C108(Unk09CFB898 *);
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 func_09C1B600(Unk09CFB898 *);
@@ -188,7 +188,7 @@ void Unk089BB1EC::vfunc_10() {
         PMF pm = &Unk089BACBC::vfunc_18;
         bool eq = this->unk1C == pm;
         if (eq == true) {
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)this, (char *)this + 0x40, 0);
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)this, &this->unk40, 0);
         }
     }
 }

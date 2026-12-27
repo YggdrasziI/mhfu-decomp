@@ -8,8 +8,8 @@ typedef struct Unk08A62C40 {
     /* 0x4 */ int unk4; /* the copy that is written, 0 or 1 */
     /* 0x8 */ unsigned int unk8[2][40]; /* a jump for each of the 20 layers */
     /* 0x148 */ unsigned int *unk148[20]; /* last jump of each layer */
-    /* 0x198 */ int unk198[2][0x10000]; /* commands */
-    /* 0x80198 */ int *unk80198; /* next free command */
+    /* 0x198 */ unsigned int unk198[2][0x10000]; /* commands */
+    /* 0x80198 */ unsigned int *unk80198; /* next free command */
     /* 0x8019C */ int unk8019C; /* callback, sceGeSetCallback */
     /* 0x801A0 */ unsigned char unk801A0; /* 1: func_088590B0 does not change the frame buffer */
 } Unk08A62C40;
@@ -49,7 +49,7 @@ typedef struct Unk089CBFFC {
     /* 0x1BC */ void **unk1BC[20]; /* lists of each layer, in unk0; D_0893B7BC gives their number */
     /* 0x20C */ unsigned char unk20C; /* commands are being written */
     /* 0x20D */ unsigned char unk20D; /* their layer */
-    /* 0x210 */ int unk210; /* their start */
+    /* 0x210 */ unsigned int *unk210; /* their start */
     /* 0x214 */ unsigned char unk214; /* the frame must be copied, func_0884C128 */
     /* 0x215 */ unsigned char unk215; /* layer of the copy */
     /* 0x218 */ unsigned int unk218; /* address of the copy */

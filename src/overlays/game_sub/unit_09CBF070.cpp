@@ -194,24 +194,24 @@ void Unk089BE2F0::vfunc_0C() {
     f32 s;
     f32 x, y, z;
 
-    s = *(f32 *)(*(char **)((char *)this + 0x34) + 8);
+    s = *(f32 *)(this->unk34 + 8);
     mtx_identity(&m);
     m.m[0] = s;
     m.m[5] = s;
     m.m[10] = s;
-    rot_y4(&m, 6.2831855f * (360.0f * (f32)*(u16 *)((char *)this + 0x3A) / 65536.0f / 360.0f));
-    if (*(u8 *)((char *)this + 0x38) == 0) {
+    rot_y4(&m, 6.2831855f * (360.0f * (f32)this->unk3A / 65536.0f / 360.0f));
+    if (this->unk38 == 0) {
         rot_y(&m, 1.5707964f);
     } else {
         rot_y(&m, 4.712389f);
     }
-    z = *(f32 *)((char *)this + 0x48);
-    y = *(f32 *)((char *)this + 0x44);
-    x = *(f32 *)((char *)this + 0x40);
+    z = this->unk40.z;
+    y = this->unk40.y;
+    x = this->unk40.x;
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    if (*(u8 *)((char *)this + 0x38) == 0) {
+    if (this->unk38 == 0) {
         Mtx r;
         mtx_identity(&r);
         rot_z4(&r, -0.17453294f);
@@ -223,7 +223,7 @@ void Unk089BE2F0::vfunc_0C() {
         mtx_mul3(&m, &r, &m);
     }
     func_08862354(&m, (char *)this->unk2C->unk10);
-    func_0886171C(this->unk2C, 0, this->unk30, *(u8 *)*(char **)((char *)this + 0x34));
+    func_0886171C(this->unk2C, 0, this->unk30, *(u8 *)this->unk34);
 }
 
 /* func_09CBF3C8_game_sub (game_sub.ovl, ULES01213)

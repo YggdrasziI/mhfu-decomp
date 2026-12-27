@@ -22,7 +22,7 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern void func_08862354(f32 *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;

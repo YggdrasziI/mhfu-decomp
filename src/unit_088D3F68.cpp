@@ -52,7 +52,7 @@ typedef struct Hdr {
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern float D_089AD628[][6];
 extern Vec D_089AFB00[][9];

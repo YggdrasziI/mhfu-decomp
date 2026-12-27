@@ -163,7 +163,7 @@ void Unk089BB13C::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, *(char **)((char *)this + 0x34) + 0x10, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, ((char *)this->unk34) + 0x10, 0);
     }
 }
 

@@ -33,7 +33,7 @@ extern s32 func_08816060(Unk089CBBE4 *, char *, f32);
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -194,13 +194,13 @@ void Unk089BE2D0::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        s32 f = **(u16 **)((char *)this + 0x34) & 1;
+        s32 f = *((u16 *)this->unk34) & 1;
         if (f) {
-            func_0884CBD8(D_089CBFFC, 4, (UnkObj_A *)(char *)this, (char *)this + 0x40, 1);
+            func_0884CBD8(D_089CBFFC, 4, (UnkObj_A *)(char *)this, &this->unk40, 1);
         } else if (f) {
-            func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)(char *)this, (char *)this + 0x40, 1);
+            func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)(char *)this, &this->unk40, 1);
         } else {
-            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, (char *)this + 0x40, 1);
+            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, &this->unk40, 1);
         }
     }
 }
@@ -231,8 +231,8 @@ void Unk089BE2D0::vfunc_18() {
     Unk088CE05C *e;
 
     e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    *(f32 *)((char *)this + 0x40) = e->unk200.x;
-    *(s32 *)((char *)this + 0x44) = 0;
-    *(f32 *)((char *)this + 0x48) = e->unk200.z;
-    *(u16 *)((char *)this + 0x50) += 1;
+    this->unk40.x = e->unk200.x;
+    *(s32 *)&this->unk40.y = 0;
+    this->unk40.z = e->unk200.z;
+    this->unk50 = this->unk50 + 1;
 }

@@ -43,7 +43,7 @@ typedef union Col {
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);

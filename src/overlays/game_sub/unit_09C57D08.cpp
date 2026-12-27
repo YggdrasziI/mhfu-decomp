@@ -28,13 +28,14 @@
  */
 
 typedef int s32;
+typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09D1A060 *D_09D1A060_game_sub;
 extern f32 D_09CE54F0_game_sub[];

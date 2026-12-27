@@ -22,12 +22,12 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern void func_08862354(Mtx *, char *);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
 }
 
@@ -83,7 +83,7 @@ static inline void rot_y(Mtx *m, f32 ang) {
  */
 void Unk089BE570::vfunc_0C() {
     Mtx m;
-    s32 *dl;
+    u32 *dl;
 
     *D_089CC000 = 0xE7000001;
     dl = D_089CC000;
@@ -121,7 +121,7 @@ void Unk089BE570::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(char *)this, (char *)this + 0x40, 0);
+        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(char *)this, &this->unk40, 0);
     }
 }
 
@@ -136,8 +136,8 @@ void Unk089BE570::vfunc_10() {
  */
 void Unk089BE570::vfunc_14() {
     PMF pm;
-    *(s16 *)((char *)this + 0x52) = 0;
-    *(s32 *)((char *)this + 0x58) = 0;
+    this->unk52 = 0;
+    *(s32 *)&this->unk58 = 0;
     pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         this->unk1C = pm;

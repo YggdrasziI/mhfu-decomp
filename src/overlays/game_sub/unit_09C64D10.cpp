@@ -52,7 +52,7 @@ typedef union Col {
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern f32 D_09CE91A0_game_sub[];

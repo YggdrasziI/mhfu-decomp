@@ -47,7 +47,7 @@ extern Unk089CBBEC *D_089CBBEC;
 
 extern u8 func_08859848(Unk08A62C40 *, char *, s32, s32, s32, Tex *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
-extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
+extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 }
 
 #define SUBMIT_BODY(J)                                                         \
@@ -56,7 +56,7 @@ extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
     s32 skip;                                                                  \
     s32 n;                                                                     \
     s32 *src;                                                                  \
-    s32 *cur;                                                                  \
+    u32 *cur;                                                                  \
     s32 count;                                                                 \
                                                                                \
     if (layer >= 0 && layer < 0x14) {                                          \

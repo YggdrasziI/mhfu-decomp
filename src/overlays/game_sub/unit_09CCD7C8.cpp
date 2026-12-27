@@ -31,7 +31,7 @@ extern f32 func_08897D28(f32);
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -136,7 +136,7 @@ void Unk089BE650::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)(char *)this, (char *)this + 0x40, 1);
+        func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)(char *)this, &this->unk40, 1);
     }
 }
 
@@ -153,8 +153,8 @@ void Unk089BE650::vfunc_10() {
  */
 void Unk089BE650::vfunc_14() {
     PMF pm;
-    vec_zero((Vec *)((char *)this + 0x40));
-    *(u16 *)((char *)this + 0x38) = 0;
+    vec_zero(&this->unk40);
+    this->unk38 = 0;
     this->vfunc_18();
     pm = &Unk089BACBC::vfunc_18;
     if (pm) {

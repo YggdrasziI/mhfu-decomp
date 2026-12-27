@@ -14,12 +14,12 @@
 typedef int s32;
 typedef unsigned int u32;
 
-extern int func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
+extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 
 s32 func_08859480(Unk08A62C40 *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     s32 i;
     u32 n;
-    s32 *start;
+    u32 *start;
 
     if (arg3 < 0 || arg3 >= 20) {
         return 0;

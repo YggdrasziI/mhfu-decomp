@@ -26,7 +26,7 @@ extern "C" {
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(Mtx *, char *);
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
@@ -167,21 +167,21 @@ void Unk089BE4F0::vfunc_0C() {
     f32 x, y, z;
     f32 ax;
 
-    k = (*(u16 *)((char *)this + 0x3A) >> 1) & 3;
-    z = *(f32 *)((char *)this + 0x68);
-    y = *(f32 *)((char *)this + 0x64);
-    x = *(f32 *)((char *)this + 0x60);
+    k = (this->unk3A >> 1) & 3;
+    z = this->unk60.z;
+    y = this->unk60.y;
+    x = this->unk60.x;
     mtx_identity(&m);
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)*(u16 *)((char *)this + 0x3E) / 65536.0f / 360.0f));
-    ax = 6.2831855f * (360.0f * (f32)(u32)*(u16 *)((char *)this + 0x3C) / 65536.0f / 360.0f);
+    rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)this->unk3E / 65536.0f / 360.0f));
+    ax = 6.2831855f * (360.0f * (f32)(u32)this->unk3C / 65536.0f / 360.0f);
     mtx_identity(&r);
     rot_x4(&r, ax);
     mtx_mul3(&m, &r, &m);
     func_08862354(&m, (char *)this->unk2C->unk10);
-    func_0886171C(this->unk2C, 0, this->unk30, (u8)(**(s16 **)((char *)this + 0x34) + k));
+    func_0886171C(this->unk2C, 0, this->unk30, (u8)(*((s16 *)this->unk34) + k));
 }
 
 /* func_09CC7E58_game_sub, overlay game_sub.ovl (ULES01213)
@@ -198,7 +198,7 @@ void Unk089BE4F0::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, (char *)this + 0x60, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, &this->unk60, 0);
     }
 }
 

@@ -25,6 +25,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
+typedef unsigned int u32;
 typedef float f32;
 
 typedef struct Part { char pad0[0x10]; } Part;
@@ -50,7 +51,7 @@ typedef struct Model {
 #define DEG_TO_RAD(a) (6.2831855f * ((a) / 360.0f))
 
 extern "C" {
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C58 *D_08A62C58;

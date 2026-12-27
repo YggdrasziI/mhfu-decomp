@@ -14,10 +14,11 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
+typedef unsigned int u32;
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern void func_0884C7C0(Unk089CBFFC *, u8);
 extern void func_088CBD20(Unk09A4F060_0 *);

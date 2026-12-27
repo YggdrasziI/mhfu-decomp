@@ -26,7 +26,7 @@ extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(float *, char *);
 extern const f32 D_09CF8FD0_game_sub;
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
@@ -159,36 +159,36 @@ void Unk089BE510::vfunc_0C() {
     m[0] = s;
     m[5] = s;
     m[10] = s;
-    a = 6.2831855f * (360.0f * (f32)*(u16 *)((char *)this + 0x56) / 65536.0f / 360.0f);
+    a = 6.2831855f * (360.0f * (f32)this->unk56 / 65536.0f / 360.0f);
     rot_z(m, a);
-    a = 6.2831855f * (360.0f * (f32)*(u16 *)((char *)this + 0x54) / 65536.0f / 360.0f);
+    a = 6.2831855f * (360.0f * (f32)this->unk54 / 65536.0f / 360.0f);
     rot_y(m, a);
-    z = *(f32 *)((char *)this + 0x48);
-    y = *(f32 *)((char *)this + 0x44);
-    x = *(f32 *)((char *)this + 0x40);
+    z = this->unk40.z;
+    y = this->unk40.y;
+    x = this->unk40.x;
     m[12] = x;
     m[13] = y;
     m[14] = z;
     func_08862354(m, (char *)this->unk2C->unk10);
-    func_0886171C(this->unk2C, 0, this->unk30, *(u8 *)(*(char **)((char *)this + 0x34) + 0x40));
+    func_0886171C(this->unk2C, 0, this->unk30, *(u8 *)(((char *)this->unk34) + 0x40));
 
     s = D_09CF8FD0_game_sub;
     mtx_identity(m);
     m[0] = s;
     m[5] = s;
     m[10] = s;
-    a = -(6.2831855f * (360.0f * (f32)*(u16 *)((char *)this + 0x56) / 65536.0f / 360.0f));
+    a = -(6.2831855f * (360.0f * (f32)this->unk56 / 65536.0f / 360.0f));
     rot_z(m, a);
-    a = 6.2831855f * (360.0f * (f32)*(u16 *)((char *)this + 0x54) / 65536.0f / 360.0f);
+    a = 6.2831855f * (360.0f * (f32)this->unk54 / 65536.0f / 360.0f);
     rot_y(m, a);
-    z = *(f32 *)((char *)this + 0x48);
-    y = *(f32 *)((char *)this + 0x44);
-    x = *(f32 *)((char *)this + 0x40);
+    z = this->unk40.z;
+    y = this->unk40.y;
+    x = this->unk40.x;
     m[12] = x;
     m[13] = y;
     m[14] = z;
     func_08862354(m, (char *)this->unk2C->unk10);
-    func_0886171C(this->unk2C, 0, this->unk30, (u8)(*(s16 *)(*(char **)((char *)this + 0x34) + 0x40) + 1));
+    func_0886171C(this->unk2C, 0, this->unk30, (u8)(*(s16 *)(((char *)this->unk34) + 0x40) + 1));
 }
 
 /* func_09CC8810_game_sub, overlay game_sub.ovl (ULES01213)
@@ -205,7 +205,7 @@ void Unk089BE510::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, (char *)this + 0x40, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, &this->unk40, 0);
     }
 }
 

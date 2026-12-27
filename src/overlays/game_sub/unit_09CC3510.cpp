@@ -109,7 +109,7 @@ void Unk089BE3D0::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, *(char **)((char *)this + 0x34) + 0x10, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, ((char *)this->unk34) + 0x10, 0);
     }
 }
 
@@ -139,5 +139,5 @@ void Unk089BE3D0::vfunc_14() {
  * halfword count at 0x3A. */
 /* func_09CC37A0_game_sub */
 void Unk089BE3D0::vfunc_18() {
-    *(u16 *)((char *)this + 0x38) = (*(u16 *)((char *)this + 0x38) + 1) % *(u16 *)((char *)this + 0x3A);
+    this->unk38 = (this->unk38 + 1) % this->unk3A;
 }

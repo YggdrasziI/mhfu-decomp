@@ -64,7 +64,7 @@ extern Unk09A0B540 *D_09A0B540;
 extern s32 func_08898898(Unk09A0B540 *, s32);
 extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
-extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
+extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 
 #define SUBMIT_BODY(J)                                                         \
     s32 i;                                                                     \
@@ -72,7 +72,7 @@ extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
     s32 skip;                                                                  \
     s32 n;                                                                     \
     s32 *src;                                                                  \
-    s32 *cur;                                                                  \
+    u32 *cur;                                                                  \
     s32 count;                                                                 \
                                                                                \
     nv = *(s32 *) pkt;                                                         \

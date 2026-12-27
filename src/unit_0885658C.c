@@ -23,7 +23,7 @@ extern Unk08A62C40 *D_08A62C40;
 
 extern u8 func_088567B4(Unk089CC438 *);
 extern u32 *func_088597FC(Unk08A62C40 *);
-extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
+extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_0885980C(Unk08A62C40 *, u32 *);
 
 static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
@@ -32,7 +32,7 @@ static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
     s32 skip;
     s32 n;
     s32 *src;
-    s32 *cur;
+    u32 *cur;
     s32 count;
 
     if (layer >= 0 && layer < 0x14) {
@@ -75,7 +75,7 @@ void func_0885658C(Unk089CC438 *arg0) {
         p[5] = 0xDBFF0003;
         p[6] = 0x10000000;
         p[7] = 0x08000000;
-        func_088596C8(D_08A62C40, (s32 *) p, 8, 9);
+        func_088596C8(D_08A62C40, p, 8, 9);
         func_0885980C(D_08A62C40, p + 8);
         pkt.nVtx = 6;
         pkt.nCmd = 8;

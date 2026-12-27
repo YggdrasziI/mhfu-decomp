@@ -7,14 +7,15 @@
 
 typedef unsigned char u8;
 typedef int s32;
+typedef unsigned int u32;
 
 extern Unk08A62C40 *D_08A62C40;
-extern int func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
-extern s32 *func_088597FC(Unk08A62C40 *);
-extern void func_0885980C(Unk08A62C40 *, s32 *);
+extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
+extern u32 *func_088597FC(Unk08A62C40 *);
+extern void func_0885980C(Unk08A62C40 *, u32 *);
 
 void func_08832B98(Unk089CBBEC *arg0, s32 arg1) {
-    s32 *buf;
+    u32 *buf;
     s32 n;
 
     n = 0;

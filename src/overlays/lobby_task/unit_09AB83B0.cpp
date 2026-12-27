@@ -20,7 +20,7 @@ typedef struct Mat {
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk08A62C58 *D_08A62C58;
 

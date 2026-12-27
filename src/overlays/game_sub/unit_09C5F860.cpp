@@ -48,7 +48,7 @@ typedef struct Wt {
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern Wt D_09CE7000_game_sub[];
 extern Vec3 D_09CE6FB8_game_sub[];
@@ -184,7 +184,7 @@ void Unk089BDC38::vfunc_10(Unk09D19760_19BC0 *arg) {
     u8 b;
     u8 a;
     u8 t;
-    s32 *dl;
+    u32 *dl;
     Mtx *c2;
     Mtx *c1;
     Unk09A652A0 *q;

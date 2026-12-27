@@ -18,7 +18,7 @@ typedef unsigned int u32;
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk08A62C58 *D_08A62C58;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
@@ -37,7 +37,7 @@ extern void func_08861184(Unk08A62C58 *, s8);
  * from a sorted part list of its kind table row (names are hypotheses).
  */
 void func_09AC4D30_game_task(Unk09AC46B0 *o) {
-    s32 *p;
+    u32 *p;
     s8 *list;
     s8 c;
     s32 i;

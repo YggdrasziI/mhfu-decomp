@@ -27,14 +27,14 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern void func_08862354(Mtx *, char *);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern char D_09B0DDA0_lobby_task[];
 extern Unk089CC438 *D_089CC438;
 extern Unk09CFB898 *D_09CFB898;
@@ -118,8 +118,8 @@ void Unk089BB20C::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        if (*(u8 *)((char *)this + 0x39) != 0) {
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)this, (char *)this + 0x40, 0);
+        if (this->unk39 != 0) {
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)this, &this->unk40, 0);
         }
     }
 }
@@ -133,10 +133,10 @@ void Unk089BB20C::vfunc_14() {
     this->unk39 = 0xFF;
     this->unk3E = 0xE;
     w = this->unk34;
-    this->unk40.x = *(f32 *)((char *)w + 0x200);
-    this->unk40.y = *(f32 *)((char *)w + 0x204);
-    this->unk40.z = *(f32 *)((char *)w + 0x208);
-    this->unk40.w = *(f32 *)((char *)w + 0x20C);
+    this->unk40.x = w->unk200.x;
+    this->unk40.y = w->unk200.y;
+    this->unk40.z = w->unk200.z;
+    this->unk40.w = w->unk200.w;
     this->unk3C = 8;
     this->unk60 = D_09B0DDA0_lobby_task;
     this->unk64 = 0;
@@ -153,7 +153,7 @@ void Unk089BB20C::vfunc_18() {
         this->unk4 &= ~1;
         return;
     }
-    this->unk3A++;
+    this->unk3A = this->unk3A + 1;
     if (this->unk60 != 0) {
         func_08852114(D_089CC438, this->unk60, &this->unk50, (f32)(u32)this->unk3A);
     }
@@ -167,25 +167,25 @@ void Unk089BB20C::vfunc_18() {
             this->unk60 = 0;
             this->unk64 = 0;
             this->unk3A = 0;
-            this->unk38++;
+            this->unk38 = this->unk38 + 1;
         }
         break;
     case 1:
-        if (*(u8 *)((char *)this->unk34 + 0x1D7) == 1) {
+        if (this->unk34->unk1D7 == 1) {
             this->unk60 = D_09B0DDD8_lobby_task;
             this->unk64 = D_09B0DE00_lobby_task;
             this->unk3A = 0;
-            this->unk38++;
+            this->unk38 = this->unk38 + 1;
         }
         break;
     case 2:
-        if (*(u8 *)((char *)this->unk34 + 0x1D7) == 2) {
+        if (this->unk34->unk1D7 == 2) {
             this->unk3C = 60;
             this->unk60 = D_09B0DE20_lobby_task;
             this->unk64 = D_09B0DE48_lobby_task;
             this->unk3A = 0;
             this->unk38 = 3;
-        } else if (*(u8 *)((char *)this->unk34 + 0x1D7) == 3) {
+        } else if (this->unk34->unk1D7 == 3) {
             this->unk3C = 30;
             this->unk60 = 0;
             this->unk64 = 0;

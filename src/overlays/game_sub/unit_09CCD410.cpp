@@ -23,7 +23,7 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 func_088160F0(Unk089CBBE4 *, Vec *, f32, f32);
 extern void func_08862354(Mtx *, char *);
@@ -112,7 +112,7 @@ void Unk089BE630::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, (char *)this + 0x40, 1);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, (char *)&this->unk40, 1);
     }
 }
 
@@ -127,10 +127,10 @@ void Unk089BE630::vfunc_10() {
  * D_09CF91E0_game_sub). C and v0..v4 are placeholders.
  */
 void Unk089BE630::vfunc_14() {
-    *(s32 *)((char *)this + 0x40) = 0;
-    *(s32 *)((char *)this + 0x44) = 0;
-    *(s32 *)((char *)this + 0x48) = 0;
-    *(s16 *)((char *)this + 0x38) = 0;
+    this->unk40 = 0;
+    this->unk44 = 0;
+    this->unk48 = 0;
+    this->unk38 = 0;
     ((Unk089BACBC *)(char *)this)->vfunc_18();
     PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
@@ -143,5 +143,5 @@ void Unk089BE630::vfunc_14() {
  * Increments the halfword counter at 0x38 of its argument.
  */
 void Unk089BE630::vfunc_18() {
-    (*(u16 *)((char *)this + 0x38))++;
+    this->unk38 = this->unk38 + 1;
 }

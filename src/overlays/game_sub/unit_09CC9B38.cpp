@@ -26,13 +26,13 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern void func_08862354(Mtx *, char *);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0;
@@ -141,8 +141,8 @@ void Unk089BE550::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        if (**(u16 **)((char *)this + 0x34) == 1 && *(s16 *)((char *)this + 0x3A) >= 0) {
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(char *)this, (char *)this + 0x40, 0);
+        if (*((u16 *)this->unk34) == 1 && this->unk3A >= 0) {
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(char *)this, &this->unk40, 0);
         }
     }
 }
@@ -152,7 +152,7 @@ void Unk089BE550::vfunc_10() {
  * (12 bytes, copied through float registers) when __ptmf_test accepts it.
  */
 void Unk089BE550::vfunc_14() {
-    *(s16 *)((char *)this + 0x38) = 0x12C;
+    this->unk38 = 0x12C;
     PMF pm = &Unk089BACBC::vfunc_18;
 
     if (pm) {

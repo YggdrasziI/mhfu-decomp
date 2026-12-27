@@ -22,7 +22,7 @@ typedef float f32;
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);

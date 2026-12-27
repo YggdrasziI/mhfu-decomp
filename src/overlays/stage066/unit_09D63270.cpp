@@ -8,10 +8,11 @@
 
 typedef unsigned char u8;
 typedef int s32;
+typedef unsigned int u32;
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk09CFB898 *D_09CFB898;
 
 extern u8 func_09C1B868(Unk09CFB898 *);

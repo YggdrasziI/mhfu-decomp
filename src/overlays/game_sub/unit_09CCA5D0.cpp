@@ -209,7 +209,7 @@ void Unk089BE590::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, *(char **)((char *)this + 0x34) + 0x10, 1);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, ((char *)this->unk34) + 0x10, 1);
     }
 }
 
@@ -225,9 +225,9 @@ void Unk089BE590::vfunc_10() {
  */
 void Unk089BE590::vfunc_14() {
     PMF pm;
-    *(s8 *)((char *)this + 0x38) = 0;
-    *(s8 *)((char *)this + 0x39) = 0;
-    *(s16 *)((char *)this + 0x3C) = 0;
+    this->unk38 = 0;
+    this->unk39 = 0;
+    this->unk3C = 0;
     pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         this->unk1C = pm;
@@ -251,10 +251,10 @@ void Unk089BE590::vfunc_18() {
     s32 i;
 
     if (this->unk38 > 0) {
-        this->unk38--;
+        this->unk38 = this->unk38 - 1;
     }
     if (this->unk39 > 0) {
-        this->unk39--;
+        this->unk39 = this->unk39 - 1;
     }
     found = 0;
     i = 0;
@@ -263,7 +263,7 @@ void Unk089BE590::vfunc_18() {
         if (e == 0) {
             continue;
         }
-        if ((u8)func_08865BAC((UnkObj_A *)e) != 1) {
+        if ((u8)func_08865BAC(e) != 1) {
             continue;
         }
         flags = D_089CC438->unk6AF14;
@@ -284,7 +284,7 @@ void Unk089BE590::vfunc_18() {
                     }
                     this->unk38 = 10;
                 }
-                if (this->unk39 == 0 && this->unk3A != *(s16 *)((char *)e + 0x680)) {
+                if (this->unk39 == 0 && this->unk3A != e->unk680) {
                     if (this->unk28 & 1) {
                         func_08883988(D_08A62D8C, 6, this->unk34->unk9, 0, 0x80, this->unk18, 0, 0, 0);
                     } else {
@@ -292,7 +292,7 @@ void Unk089BE590::vfunc_18() {
                     }
                     this->unk39 = 10;
                 }
-                this->unk3A = *(s16 *)((char *)e + 0x680);
+                this->unk3A = e->unk680;
                 this->unk3C = e->unk1F4;
                 found = 1;
             }

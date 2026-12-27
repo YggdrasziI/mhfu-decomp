@@ -25,7 +25,7 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -178,7 +178,7 @@ void Unk089BE1B0::vfunc_0C() {
     f32 fv;
     Mtx m;
     Mtx s;
-    s32 *dl;
+    u32 *dl;
 
     *D_089CC000 = 0xE7000001;
     dl = D_089CC000;

@@ -12,10 +12,11 @@
 #include "unk_pad.h"
 
 typedef int s32;
+typedef unsigned int u32;
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk08A62C58 *D_08A62C58;
 
 extern void func_08860B24(Unk08A62C58 *, Unk089BAE28 *);

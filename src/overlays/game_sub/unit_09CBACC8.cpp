@@ -44,7 +44,7 @@ typedef struct Dst {
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBFFC *D_089CBFFC;
 extern void func_0884C7C0(Unk089CBFFC *, u8);
@@ -173,7 +173,7 @@ static inline void vec_scale(Vec *v, f32 s) {
 void Unk089BE1F0::vfunc_0C() {
     Mtx m;
     f32 f;
-    s32 *dl;
+    u32 *dl;
     u8 a;
     u32 n;
 

@@ -39,7 +39,7 @@ typedef struct Col {
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CC438 *D_089CC438;
 

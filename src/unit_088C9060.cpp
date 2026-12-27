@@ -14,7 +14,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern "C" {
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 extern void func_08862354(f32 *, char *);
 }

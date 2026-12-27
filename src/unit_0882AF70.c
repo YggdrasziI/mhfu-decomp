@@ -49,7 +49,7 @@ static inline s32 push(Unk08A62C40 *l, Cmd *c, s32 id) {
     if (id < 0 || id >= 20) {
         return 0;
     }
-    start = ((u32 *)l->unk80198);
+    start = l->unk80198;
     pre = c->n0;
     if ((u32)((start - (u32 *)((char *)l + (l->unk4 << 18) + 0x198)) + (*(volatile s32 *)&c->n0 + c->n1)) >= 0x10000) {
         return 0;
@@ -62,8 +62,8 @@ static inline s32 push(Unk08A62C40 *l, Cmd *c, s32 id) {
     src++;
     fin = *(volatile s32 *)&c->n0;
     for (i = 0; i < c->n0 + c->n1; i++) {
-        **(u32 **)&l->unk80198 = *src;
-        *(u32 **)&l->unk80198 += 1;
+        *l->unk80198 = *src;
+        l->unk80198 += 1;
         src++;
     }
     func_088596C8(l, start + fin, c->n1, id);

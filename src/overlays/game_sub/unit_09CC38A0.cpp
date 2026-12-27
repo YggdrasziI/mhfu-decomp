@@ -143,7 +143,7 @@ void Unk089BE3F0::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)(char *)this, (char *)this + 0x40, 1);
+        func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)(char *)this, (char *)&this->unk40, 1);
     }
 }
 
@@ -157,9 +157,9 @@ void Unk089BE3F0::vfunc_10() {
  * v0..v4 are placeholder names and are never referenced as symbols.
  */
 void Unk089BE3F0::vfunc_14() {
-    *(s32 *)((char *)this + 0x40) = 0;
-    *(s32 *)((char *)this + 0x44) = 0;
-    *(s32 *)((char *)this + 0x48) = 0;
+    this->unk40 = 0;
+    this->unk44 = 0;
+    this->unk48 = 0;
     this->vfunc_18();
     PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
@@ -177,7 +177,7 @@ void Unk089BE3F0::vfunc_18() {
     Unk088CE05C *e;
 
     e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    *(f32 *)((char *)this + 0x40) = e->unk200.x;
-    *(s32 *)((char *)this + 0x44) = 0;
-    *(f32 *)((char *)this + 0x48) = e->unk200.z;
+    *(f32 *)&this->unk40 = e->unk200.x;
+    this->unk44 = 0;
+    *(f32 *)&this->unk48 = e->unk200.z;
 }

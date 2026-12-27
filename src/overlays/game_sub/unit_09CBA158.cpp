@@ -19,6 +19,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
+typedef unsigned int u32;
 typedef float f32;
 
 typedef struct V3 {
@@ -27,7 +28,7 @@ typedef struct V3 {
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);

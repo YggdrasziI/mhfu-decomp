@@ -12,7 +12,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 
 static inline float sin_vfpu(float x) {
     float r;

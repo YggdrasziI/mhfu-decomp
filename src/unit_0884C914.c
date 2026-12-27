@@ -10,11 +10,11 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk08A62C40 *D_08A62C40;
 
-extern int func_088596C8(Unk08A62C40 *, char *, s32, s32);
-extern void func_0885980C(Unk08A62C40 *, char *);
+extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
+extern void func_0885980C(Unk08A62C40 *, u32 *);
 
 void func_0884C914(Unk089CBFFC *arg0) {
     s32 n;
@@ -22,13 +22,13 @@ void func_0884C914(Unk089CBFFC *arg0) {
     if ((s32)(arg0->unk20C != 0) == 0) {
         return;
     }
-    n = D_089CC000 - *(s32 **)&arg0->unk210;
+    n = D_089CC000 - arg0->unk210;
     if (n != 0) {
         D_089CC000 += 2;
-        func_088596C8(D_08A62C40, *(char **)&arg0->unk210, n + 2, arg0->unk20D);
-        func_0885980C(D_08A62C40, (char *)D_089CC000);
+        func_088596C8(D_08A62C40, arg0->unk210, n + 2, arg0->unk20D);
+        func_0885980C(D_08A62C40, D_089CC000);
     }
     D_089CC000 = 0;
-    *(s32 **)&arg0->unk210 = 0;
+    arg0->unk210 = 0;
     arg0->unk20C = 0;
 }

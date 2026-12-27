@@ -47,7 +47,7 @@ typedef union Col {
 
 extern "C" {
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
@@ -155,7 +155,7 @@ void Unk089BE0E8::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Vec rot;
     Unk089BE0E8_60 *e;
     s16 *tbl;
-    s32 *dl;
+    u32 *dl;
     f32 ratio;
     s16 mode;
     u16 k;

@@ -27,7 +27,7 @@ typedef struct {
 
 extern Unk08A62C40 *D_08A62C40;
 
-extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
+extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 
 static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
     s32 i;
@@ -35,7 +35,7 @@ static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
     s32 skip;
     s32 n;
     s32 *src;
-    s32 *cur;
+    u32 *cur;
     s32 count;
 
     if (layer >= 0 && layer < 0x14) {

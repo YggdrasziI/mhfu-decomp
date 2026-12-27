@@ -6,6 +6,7 @@
  * in v0 and n in t0), as func_09C19440_demo_sub and func_09A609F0_demo_task.
  */
 #include "unk_task.h"
+#include "unk_draw.h"
 
 /* Draws a filled rectangle (x, y, w, h) of colour (r, g, b, five bits each): two
  * state packets of four commands then a two-vertex sprite packet, copied to the
@@ -16,14 +17,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    /* 0x00000 */ s32 unk0;
-    /* 0x00004 */ s32 index;
-    char pad8[0x190];
-    /* 0x00198 */ s32 buf[2][0x10000];
-    /* 0x80198 */ s32 *cur;
-} List;
 
 /* Four commands, jump words at w[4], w[5]. */
 
@@ -42,9 +35,9 @@ typedef struct {
 } PktS;
 
 extern "C" {
-extern List *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 
-extern s32 func_088596C8(List *, s32 *, s32, s32);
+extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 }
 
 #define SUBMIT_BODY(J)                                                         \
@@ -53,13 +46,13 @@ extern s32 func_088596C8(List *, s32 *, s32, s32);
     s32 skip;                                                                  \
     s32 n;                                                                     \
     s32 *src;                                                                  \
-    s32 *cur;                                                                  \
+    u32 *cur;                                                                  \
     s32 count;                                                                 \
                                                                                \
     nv = *(s32 *) pkt;                                                         \
-    if ((u32) ((list->cur - list->buf[list->index]) +                          \
+    if ((u32) ((list->unk80198 - list->unk198[list->unk4]) +                          \
                (pkt->nVtx + pkt->nCmd)) < 0x10000) {                           \
-        cur = list->cur;                                                       \
+        cur = list->unk80198;                                                       \
         if (nv > 0) {                                                          \
             pkt->w[J] = (((u32) cur & 0xFF000000) >> 8) | 0x10000000;          \
             pkt->w[J + 1] = ((u32) cur & 0xFFFFFF) | 0x01000000;               \
@@ -71,8 +64,8 @@ extern s32 func_088596C8(List *, s32 *, s32, s32);
         i = 0;                                                                 \
         if (n > 0) {                                                           \
             do {                                                               \
-                *list->cur = *src;                                             \
-                list->cur++;                                                   \
+                *list->unk80198 = *src;                                             \
+                list->unk80198++;                                                   \
                 i++;                                                           \
                 src++;                                                         \
             } while (i < n);                                                   \
@@ -80,8 +73,8 @@ extern s32 func_088596C8(List *, s32 *, s32, s32);
         func_088596C8(list, cur + skip, count, layer);                         \
     }
 
-static inline void submitA(List *list, PktA *pkt, s32 layer) { SUBMIT_BODY(4) }
-static inline void submitS(List *list, PktS *pkt, s32 layer) { SUBMIT_BODY(7) }
+static inline void submitA(Unk08A62C40 *list, PktA *pkt, s32 layer) { SUBMIT_BODY(4) }
+static inline void submitS(Unk08A62C40 *list, PktS *pkt, s32 layer) { SUBMIT_BODY(7) }
 
 void Unk089BAEB4::func_09A61480_install_task(s32 x, s32 y, s32 w, s32 h, u8 r, u8 g, u8 b) {
     PktS s;

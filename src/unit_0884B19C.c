@@ -7,9 +7,10 @@
 
 typedef signed char s8;
 typedef int s32;
+typedef unsigned int u32;
 
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 D_089CC000;
+extern u32 *D_089CC000;
 
 Unk089CBFFC *func_0884B19C(Unk089CBFFC *arg0) {
     D_089CBFFC = arg0;

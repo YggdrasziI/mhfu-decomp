@@ -20,6 +20,7 @@
  */
 
 typedef int s32;
+typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
@@ -39,7 +40,7 @@ typedef struct Ent {
     u8 idx;
 } Ent;
 
-extern s32 *D_089CC000;
+extern u32 *D_089CC000;
 extern volatile B4 D_09CE6368_game_sub;
 
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u16 arg4, B4 arg5);

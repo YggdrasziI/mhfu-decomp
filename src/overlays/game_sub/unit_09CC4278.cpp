@@ -29,7 +29,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk089CC438 *D_089CC438;
 
 }
@@ -371,9 +371,9 @@ void Unk089BE430::vfunc_10() {
     bool eq = this->unk1C == pm;
     if (eq == true) {
         if (this->unk28 & 0x80) {
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(char *)this, (char *)this + 0x40, 1);
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(char *)this, &this->unk40, 1);
         } else {
-            func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)(char *)this, (char *)this + 0x40, 1);
+            func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)(char *)this, &this->unk40, 1);
         }
     }
 }
@@ -388,8 +388,8 @@ void Unk089BE430::vfunc_10() {
  * names and are never referenced as symbols.
  */
 void Unk089BE430::vfunc_14() {
-    *(s32 *)((char *)this + 0x5C) = 0;
-    *(s32 *)((char *)this + 0x60) = 0;
+    this->unk5C = 0;
+    this->unk60 = 0;
     this->vfunc_18();
     PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
@@ -410,15 +410,15 @@ void Unk089BE430::vfunc_18() {
     if (flags & 0x38) {
         if (flags & 0x40) {
             if ((s32)D_089CC438->unk1C % 2 == 0) {
-                *(u32 *)((char *)this + 0x5C) += 1;
-                *(u32 *)((char *)this + 0x60) += 1;
+                this->unk5C = this->unk5C + 1;
+                this->unk60 = this->unk60 + 1;
             }
         } else {
-            *(u32 *)((char *)this + 0x5C) += 1;
-            *(u32 *)((char *)this + 0x60) += 1;
+            this->unk5C = this->unk5C + 1;
+            this->unk60 = this->unk60 + 1;
         }
     } else {
-        *(u32 *)((char *)this + 0x5C) = (*(u32 *)((char *)this + 0x5C) + 1) % *(u32 *)((char *)this + 0x50);
-        *(u32 *)((char *)this + 0x60) = (*(u32 *)((char *)this + 0x60) + 1) % *(u32 *)((char *)this + 0x54);
+        this->unk5C = (this->unk5C + 1) % this->unk50;
+        this->unk60 = (this->unk60 + 1) % this->unk54;
     }
 }

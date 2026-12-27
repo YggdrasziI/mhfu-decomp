@@ -36,7 +36,7 @@ extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_088144B4(Unk089CBBE4 *arg0, Mtx *arg1, float, float, float, float);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk09A4F060 *D_09A4F060;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -279,7 +279,7 @@ void Unk089BE290::vfunc_10() {
         PMF pm = &Unk089BACBC::vfunc_18;
         bool eq = this->unk1C == pm;
         if (eq == true) {
-            func_0884CBD8(D_089CBFFC, 8, (UnkObj_A *)(char *)this, (char *)this + 0x40, 0);
+            func_0884CBD8(D_089CBFFC, 8, (UnkObj_A *)(char *)this, &this->unk40, 0);
         }
     }
 }
@@ -326,13 +326,13 @@ void Unk089BE290::vfunc_18() {
     this->unk38 = (this->unk38 + 1) % 1024;
     e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (func_09C366C0_game_sub((f32 *)&e->unk200.x, (f32 *)(this->unk34 + 0x10), 4000.0f, -1.0f, -1.0f)) {
-        this->unk50 -= 0.015f;
+        this->unk50 = this->unk50 - 0.015f;
         if (this->unk50 < 0.125f) {
             this->unk50 = 0.125f;
         }
     } else {
-        char *p = (char *)D_09A4F060->unk0;
-        vec_set(&v, *(f32 *)(p + 0x3A4), *(f32 *)(p + 0x3A8), *(f32 *)(p + 0x3AC), 0.0f);
+        Unk09A4F060_0 *p = (Unk09A4F060_0 *)D_09A4F060->unk0;
+        vec_set(&v, p->unk3A4[0], p->unk3A4[1], p->unk3A4[2], 0.0f);
         { Vec *base = (Vec *)D_089CBBE4->unkC80; vec_sub(&d, &v, base + 3); }
         len = vec_len(&d);
         if (len < 0.001f) {
@@ -343,12 +343,12 @@ void Unk089BE290::vfunc_18() {
         u = vfabs((f32)(s16)ang);
         lim = 0.75f - 0.5f * ((f32)u / 32768.0f);
         if (lim < this->unk50) {
-            this->unk50 -= 0.015f;
+            this->unk50 = this->unk50 - 0.015f;
             if (lim > this->unk50) {
                 this->unk50 = lim;
             }
         } else {
-            this->unk50 += 0.015f;
+            this->unk50 = this->unk50 + 0.015f;
             if (lim < this->unk50) {
                 this->unk50 = lim;
             }

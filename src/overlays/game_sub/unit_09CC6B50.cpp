@@ -26,7 +26,7 @@ extern "C" {
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(float *, char *);
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09C366C0_game_sub(f32 *a, f32 *b, f32 r, f32 hi, f32 lo);
@@ -286,7 +286,7 @@ void Unk089BE4B0::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, (char *)this + 0x60, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, &this->unk60, 0);
     }
 }
 
@@ -317,9 +317,9 @@ void Unk089BE4B0::vfunc_14() {
     v.w = 0.0f;
     {
         u8 k = this->unk38;
-        char *t = (char *)this->unk34;
-        char *a = t + k * 16;
-        char *b = t + (u8)!k * 16;
+        Unk089BE4B0_34 *t = (Unk089BE4B0_34 *)this->unk34;
+        char *a = (char *)t + k * 16;
+        char *b = (char *)t + (u8)!k * 16;
         v.x = *(f32 *)(b + 0x10) - *(f32 *)(a + 0x10);
         v.z = *(f32 *)(b + 0x18) - *(f32 *)(a + 0x18);
     }

@@ -41,10 +41,10 @@ extern Unk08A62C40 *D_08A62C40;
 extern u8 func_088125A4(Unk089CBBE0 *, u8, Tex *);
 extern s32 func_08894988(Unk08A631A8 *);
 extern s32 func_088952E4(Unk08A631A8 *, u16);
-extern char *func_088597FC(Unk08A62C40 *);
+extern u32 *func_088597FC(Unk08A62C40 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
-extern int func_088596C8(Unk08A62C40 *, char *, s32, s32);
-extern void func_0885980C(Unk08A62C40 *, char *);
+extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
+extern void func_0885980C(Unk08A62C40 *, u32 *);
 
 void func_08893894(Unk08A631A8 *arg0, u16 arg1, s32 arg2, Item *arg3) {
     Tex tex;
@@ -59,7 +59,7 @@ void func_08893894(Unk08A631A8 *arg0, u16 arg1, s32 arg2, Item *arg3) {
     u8 w;
     s32 list;
     u16 *ch;
-    char *p;
+    u32 *p;
 
     ch = &((u16 *)(arg0->unk2628))[arg1];
     if (*ch == 0xFFFF) {
@@ -100,34 +100,34 @@ void func_08893894(Unk08A631A8 *arg0, u16 arg1, s32 arg2, Item *arg3) {
         off = 0;
     }
     p = func_088597FC(D_08A62C40);
-    *(s32 *)(p + 0x0) = (v << 16) | u;
-    *(s32 *)(p + 0x4) = col;
+    p[0] = (v << 16) | u;
+    p[1] = col;
     y = &arg0->unk128;
-    *(s32 *)(p + 0x8) = (arg0->unk126 & 0xFFFF) | ((*y + off) << 16);
-    *(s32 *)(p + 0xC) = arg0->unk12A;
-    *(s32 *)(p + 0x10) = ((v + arg0->unk119) << 16) | (u + arg0->unk118);
-    *(s32 *)(p + 0x14) = col;
-    *(s32 *)(p + 0x18) = ((arg3->unk5 + (*y + off)) << 16) | ((arg0->unk126 + w) & 0xFFFF);
-    *(s32 *)(p + 0x1C) = arg0->unk12A;
-    *(s32 *)(p + 0x20) = (((u32)p & 0xFF000000) >> 8) | 0x10000000;
-    *(s32 *)(p + 0x24) = ((u32)p & 0xFFFFFF) | 0x01000000;
-    *(s32 *)(p + 0x28) = 0xC2000000;
-    *(s32 *)(p + 0x2C) = tex.unkC | 0xC3000000;
-    *(s32 *)(p + 0x30) = (tex.unk8 & 0xFFFFFF) | 0xA0000000;
-    *(s32 *)(p + 0x34) = ((tex.unk8 & 0xFF000000) >> 8) | 0xA8000000 | tex.unk4;
+    p[2] = (arg0->unk126 & 0xFFFF) | ((*y + off) << 16);
+    p[3] = arg0->unk12A;
+    p[4] = ((v + arg0->unk119) << 16) | (u + arg0->unk118);
+    p[5] = col;
+    p[6] = ((arg3->unk5 + (*y + off)) << 16) | ((arg0->unk126 + w) & 0xFFFF);
+    p[7] = arg0->unk12A;
+    p[8] = (((u32)p & 0xFF000000) >> 8) | 0x10000000;
+    p[9] = ((u32)p & 0xFFFFFF) | 0x01000000;
+    p[10] = 0xC2000000;
+    p[11] = tex.unkC | 0xC3000000;
+    p[12] = (tex.unk8 & 0xFFFFFF) | 0xA0000000;
+    p[13] = ((tex.unk8 & 0xFF000000) >> 8) | 0xA8000000 | tex.unk4;
     hi = (func_0885981C(D_08A62C40, tex.unk6) << 8) | 0xB8000000;
-    *(s32 *)(p + 0x38) = hi | func_0885981C(D_08A62C40, tex.unk4);
-    *(s32 *)(p + 0x3C) = (colA << 16) | 0xC500FF00 | tex.unk14;
-    *(s32 *)(p + 0x40) = (tex.unk10 & 0xFFFFFF) | 0xB0000000;
-    *(s32 *)(p + 0x44) = ((tex.unk10 & 0xFF000000) >> 8) | 0xB1000000;
-    *(s32 *)(p + 0x48) = 0xC4000004;
-    *(s32 *)(p + 0x4C) = 0xCB000000;
-    *(s32 *)(p + 0x50) = 0x1E000001;
-    *(s32 *)(p + 0x54) = 0x50000001;
-    *(s32 *)(p + 0x58) = 0x1280011E;
-    *(s32 *)(p + 0x5C) = 0x04060002;
-    *(s32 *)(p + 0x60) = 0x10000000;
-    *(s32 *)(p + 0x64) = 0x08000000;
-    func_088596C8(D_08A62C40, p + 0x20, 0x12, list);
-    func_0885980C(D_08A62C40, p + 0x68);
+    p[14] = hi | func_0885981C(D_08A62C40, tex.unk4);
+    p[15] = (colA << 16) | 0xC500FF00 | tex.unk14;
+    p[16] = (tex.unk10 & 0xFFFFFF) | 0xB0000000;
+    p[17] = ((tex.unk10 & 0xFF000000) >> 8) | 0xB1000000;
+    p[18] = 0xC4000004;
+    p[19] = 0xCB000000;
+    p[20] = 0x1E000001;
+    p[21] = 0x50000001;
+    p[22] = 0x1280011E;
+    p[23] = 0x04060002;
+    p[24] = 0x10000000;
+    p[25] = 0x08000000;
+    func_088596C8(D_08A62C40, p + 8, 0x12, list);
+    func_0885980C(D_08A62C40, p + 26);
 }
