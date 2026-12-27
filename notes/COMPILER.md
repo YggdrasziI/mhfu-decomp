@@ -377,6 +377,24 @@ per pass; `#pragma opt_unroll_loops off` gives the original loop (hypothesis: th
 original source turned unrolling off there). The build keeps `-O4`; a unit that needs the speed setting says
 `#pragma optimize_for_size off` at its top, with the reason in its header comment.
 
+**Census of 2026-12-27**, every unit compiled with each setting (14,705 units with code):
+2,104 give the original code only with the speed setting, 73 only with the size setting,
+1 with neither, 12,525 with both. So the figure of 23 functions above no longer says
+much: hypothesis, the game was built for speed and the few exceptions are written in
+a form that is not the original one. For it:
+
+- the byte-wise clear was not a function of the game. `T v = { 0 };` on a local gives the
+  same loop from the compiler itself (a test of the address, one byte per pass, never
+  unrolled) and the 12 units that used the helper or a copy of it now match with the speed setting.
+- a pointer or an offset moved by hand (`p += 0x14`, `off += 4`) is what the size setting needs
+  to give the code that `base->array[i]` gives with the speed setting.
+
+Against it, 59 units still need the size setting. 29 of them share one helper, the copy of a
+packet in the display list (`submit`): in speed mode its loop is unrolled by 8. All 29 match
+with `#pragma opt_unroll_loops off` added. Without that pragma, `for (i = 0; i < n; i++,
+list->unk80198++, src++)` is not unrolled and leaves one instruction (`sw`) at another
+place in func_0882DAC0; no exact form found yet.
+
 Third-party sources that are kept unmodified cannot carry the pragma: their
 directory gets `-O4,p` from `[compiler.dir_flags]` of `decomp.toml`, which gives the
 same code as the pragma (checked on `jdapimin.c` of the IJG JPEG library: 6 functions
