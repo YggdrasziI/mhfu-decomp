@@ -7419,6 +7419,12 @@ replaces another one often starts by calling it (`this->func_088CE298();` in fun
   start there (stage017, stage046, stage080, stage097, stage106). Each drawing step (`Unk09A4F060_0_48_4`) holds a kind that selects one of the
   virtual functions 0x54 to 0x98 and a pointer to its record, one type for each (`Unk09A4F060_0_54` to `_94`). 0x3D8 is a pointer to a member
   function: `&Unk09A4F060_0::vfunc_4C` (func_088CA2E0) or `vfunc_50` (func_088CAF54), called by func_088CA908.
+- `include/unk_types_<module>.h`: the structures that several units had copied, one definition for each (2026-12-27).
+  Two copies are the same structure when the same function or the same variable is declared with both; the layout alone
+  is not a proof for a small one. The name says what proves it: `Unk<address>_<N>` the parameter N of the function
+  (counted from 0), `_r` its result, no suffix for a variable. When a copy differs by the sign of a field, the unit
+  that defines the function, then most of the callers, decide; the others keep a cast on the read. The three-float
+  vectors (`Vec3`, `V3`) and the packets on the stack are still private.
 - `include/unk_vec.h`: `Vec`, four floats aligned to 16 bytes, for the fields of the classes: those of the lists (`include/unk_nodes.h`, `include/unk_lists.h`)
   and 0x200, 0x210, 0x220, 0x240, 0x250, 0x260 and 0x5D0 of `UnkObj_A`. Its name
   is not proven: it is the one that the units gave to their own copies. A unit that sees this header has no copy of its own.
