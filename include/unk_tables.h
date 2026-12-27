@@ -11,7 +11,15 @@ typedef struct {
     unsigned char unk5;
     char unk6[2];
     int unk8;
-    char unkC[0x12];
+    unsigned char unkC; /* defence, without the levels (func_0885EAA4) */
+    signed char unkD; /* five values drawn in the panel of an armor (func_0881EE84) */
+    signed char unkE;
+    signed char unkF;
+    signed char unk10;
+    signed char unk11;
+    char unk12;
+    unsigned char unk13;
+    char unk14[0xA];
     struct {
         unsigned char unk0;
         signed char unk1;
@@ -19,19 +27,34 @@ typedef struct {
 } UnkRec40;
 
 typedef struct {
-    char unk0[2];
+    unsigned short unk0;
     unsigned char unk2;
     char unk3;
     int unk4;
-    char unk8[0x10];
+    unsigned char unk8;
+    unsigned char unk9;
+    unsigned short unkA; /* attack: drawn after a factor in hundredths (func_0881EE84) */
+    unsigned char unkC;
+    char unkD;
+    unsigned char unkE;
+    char unkF;
+    unsigned char unk10;
+    char unk11[0x7];
 } UnkRec24;
 
 typedef struct {
-    char unk0[2];
+    unsigned short unk0;
     unsigned char unk2;
     char unk3;
     int unk4;
-    char unk8[0x14];
+    char unk8[0x2];
+    unsigned char unkA;
+    unsigned char unkB;
+    char unkC[0x4];
+    unsigned char unk10; /* line of D_08978E38 (func_08828524) */
+    unsigned char unk11;
+    char unk12[0x6];
+    unsigned int unk18; /* one bit for each kind of ammunition (func_08827BF4) */
 } UnkRec28;
 
 extern UnkRec40 D_08973834[];

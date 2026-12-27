@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_equip.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
@@ -26,9 +27,9 @@ extern u16 D_089AC9BC[];
 
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08821890(Unk089CBBEC *, void *);
-extern void func_08821A10(Unk089CBBEC *, void *, u8 *);
-extern void func_08823174(Unk089CBBEC *, void *, u8 *, s16 *, s16 *, s16 *);
-extern s32 func_0885F7D4(Unk08A62C54 *, u8 *);
+extern void func_08821A10(Unk089CBBEC *, void *, Unk089CC438_4C0 *);
+extern void func_08823174(Unk089CBBEC *, void *, Unk089CC438_4C0 *, s16 *, s16 *, s16 *);
+extern s32 func_0885F7D4(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern char *func_0885F82C(Unk08A62C54 *, s32);
 extern s16 func_088DA740(UnkObj_A *, u16, s32);
 extern void func_08821924(Unk089CBBEC *, void *);
@@ -49,7 +50,7 @@ static inline s16 lowbit(u16 x) {
     return -1;
 }
 
-void func_088232A0(Unk089CBBEC *arg0, u8 *arg1, u16 arg2, u16 arg3, u8 *arg4) {
+void func_088232A0(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, u16 arg2, u16 arg3, Unk089CC438_4C0 *arg4) {
     Unk088CE05C *s3;
     char *e;
     s32 idx;

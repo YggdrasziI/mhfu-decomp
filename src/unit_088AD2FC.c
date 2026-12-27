@@ -12,77 +12,46 @@
  * func_088AD1BC take and release the heap lock.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct Node {
-    s32 size;
-    s32 addr;
-    struct Node *next;
-} Node;
-
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    Node *nodes;
-    s32 count;
-    u16 unk14;
-    Node *head;
-    Node *tail;
-} Heap;
-
-extern void func_088AD188(Heap *);
-extern void func_088AD1BC(Heap *);
+extern void func_088AD188(Unk088AD1EC_0 *);
+extern void func_088AD1BC(Unk088AD1EC_0 *);
 extern int memmove(void *, void *, s32);
 
 /* First free entry (size 0) of the 0xC-byte block table. */
-static Node *func_088AD2FC(Heap *arg0_) {
-    char *arg0 = (char *) arg0_;
-    char *temp_v1;
-    char *var_a0;
-    s32 temp_a1;
-    s32 var_a2;
+static Unk088AD1EC_0_C *func_088AD2FC(Unk088AD1EC_0 *h) {
+    s32 i;
 
-    temp_a1 = *(s32 *)(arg0 + 0x10);
-    var_a2 = 0;
-    if (temp_a1 > 0) {
-        temp_v1 = (char *) (*(s32 **)(arg0 + 0xC));
-        var_a0 = temp_v1;
-loop_2:
-        if (*(s32 *)var_a0 == 0) {
-            return (Node *) (temp_v1 + (var_a2 * 0xC));
+    for (i = 0; i < h->unk10; i++) {
+        if (h->unkC[i].unk0 == 0) {
+            return &h->unkC[i];
         }
-        var_a2 += 1;
-        var_a0 += 0xC;
-        if (var_a2 >= temp_a1) {
-            goto block_7;
-        }
-        goto loop_2;
     }
-block_7:
     return 0;
 }
 
 /* Lookup of the block at an address. */
-static Node *func_088AD348(Heap *h, s32 addr) {
-    Node *n = h->head;
+static Unk088AD1EC_0_C *func_088AD348(Unk088AD1EC_0 *h, char *addr) {
+    Unk088AD1EC_0_C *n = h->unk18;
 
     do {
-        if (n->addr == addr) {
+        if (n->unk4 == addr) {
             return n;
         }
-        n = n->next;
-    } while (n != h->tail);
+        n = n->unk8;
+    } while (n != h->unk1C);
     return 0;
 }
 
 /* Allocation in the first gap large enough, the size rounded up to the
  * granularity in unk0. */
-s32 func_088AD378(Heap *h, s32 size) {
-    Node *n;
-    Node *next;
-    Node *m;
+char *func_088AD378(Unk088AD1EC_0 *h, s32 size) {
+    Unk088AD1EC_0_C *n;
+    Unk088AD1EC_0_C *next;
+    Unk088AD1EC_0_C *m;
     s32 r;
 
     if (size == 0) {
@@ -93,23 +62,23 @@ s32 func_088AD378(Heap *h, s32 size) {
         size += h->unk0 - r;
     }
     func_088AD188(h);
-    n = h->head;
+    n = h->unk18;
     do {
-        next = n->next;
-        if (size <= next->addr - (n->addr + n->size)) {
+        next = n->unk8;
+        if (size <= next->unk4 - (n->unk4 + n->unk0)) {
             m = func_088AD2FC(h);
             if (m == 0) {
                 func_088AD1BC(h);
                 return 0;
             }
-            m->size = size;
-            m->addr = n->addr + n->size;
-            m->next = n->next;
-            n->next = m;
+            m->unk0 = size;
+            m->unk4 = n->unk4 + n->unk0;
+            m->unk8 = n->unk8;
+            n->unk8 = m;
             func_088AD1BC(h);
-            return m->addr;
+            return m->unk4;
         }
-        if (next == h->tail) {
+        if (next == h->unk1C) {
             func_088AD1BC(h);
             return 0;
         }
@@ -118,26 +87,26 @@ s32 func_088AD378(Heap *h, s32 size) {
 }
 
 /* Release of the block at an address. */
-void func_088AD46C(Heap *h, s32 addr) {
-    Node *prev;
-    Node *n;
-    Node *tail;
+void func_088AD46C(Unk088AD1EC_0 *h, char *addr) {
+    Unk088AD1EC_0_C *prev;
+    Unk088AD1EC_0_C *n;
+    Unk088AD1EC_0_C *tail;
 
     func_088AD188(h);
-    prev = h->head;
-    tail = h->tail;
+    prev = h->unk18;
+    tail = h->unk1C;
     n = prev;
     for (;;) {
-        if (n->next == tail) {
+        if (n->unk8 == tail) {
             func_088AD1BC(h);
             return;
         }
-        n = prev->next;
-        if (n->addr == addr) {
-            n->size = 0;
-            n->addr = 0;
-            prev->next = n->next;
-            n->next = 0;
+        n = prev->unk8;
+        if (n->unk4 == addr) {
+            n->unk0 = 0;
+            n->unk4 = 0;
+            prev->unk8 = n->unk8;
+            n->unk8 = 0;
             func_088AD1BC(h);
             return;
         }
@@ -147,9 +116,9 @@ void func_088AD46C(Heap *h, s32 addr) {
 
 /* Reallocation. The lock flag unk14 is cleared around the nested allocation
  * and release so that they do not take the lock again. */
-s32 func_088AD4EC(Heap *h, s32 addr, s32 size) {
-    Node *n;
-    s32 m;
+char *func_088AD4EC(Unk088AD1EC_0 *h, char *addr, s32 size) {
+    Unk088AD1EC_0_C *n;
+    char *m;
     s32 old;
     u16 lock;
     s32 r;
@@ -171,7 +140,7 @@ s32 func_088AD4EC(Heap *h, s32 addr, s32 size) {
         func_088AD1BC(h);
         return 0;
     }
-    old = n->size;
+    old = n->unk0;
     lock = h->unk14;
     h->unk14 = 0;
     m = func_088AD378(h, size);
@@ -185,9 +154,9 @@ s32 func_088AD4EC(Heap *h, s32 addr, s32 size) {
     func_088AD46C(h, addr);
     h->unk14 = lock;
     if (old < size) {
-        memmove((void *) m, (void *) addr, old);
+        memmove(m, addr, old);
     } else {
-        memmove((void *) m, (void *) addr, size);
+        memmove(m, addr, size);
     }
     func_088AD1BC(h);
     return m;

@@ -1,6 +1,7 @@
 /* unit_09AA0FA0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA0FA0_lobby_task.
  */
+#include "unk_equip.h"
 #include "unk_objects.h"
 #include "unk_box.h"
 #include "unk_shop.h"
@@ -22,7 +23,7 @@ extern u16 D_09B04E60_lobby_task;
 extern u16 D_09B04E62_lobby_task;
 
 extern "C" {
-extern u8 func_08826EF4(Unk089CBBEC *, UnkObj_A *, char *);
+extern u8 func_08826EF4(Unk089CBBEC *, UnkObj_A *, Unk089CC438_4C0 *);
 extern u8 func_088303E8(Unk089CBBEC *, char *, s32, char *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern u8 func_09AE8CF0_lobby_task(Unk09B22D70_A888 *, UnkObj_A *, char *, s32);
@@ -77,7 +78,7 @@ extern "C" void func_09AA0FA0_lobby_task(Unk09B23698 *arg0) {
                 arg0->unk4C |= 0x10;
                 arg0->unk36 = 0;
                 arg0->unk38 = (u8)func_09AE8CF0_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), (UnkObj_A *)arg0->unk0, (char *)&arg0->unk5E, 9);
-                if (!func_08826EF4(D_089CBBEC, (UnkObj_A *)arg0->unk0, (char *)&arg0->unk5E)) {
+                if (!func_08826EF4(D_089CBBEC, (UnkObj_A *)arg0->unk0, &arg0->unk5E)) {
                     arg0->unk38 = 0;
                 }
                 arg0->unk8 = 0;

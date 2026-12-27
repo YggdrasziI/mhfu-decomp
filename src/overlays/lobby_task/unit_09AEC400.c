@@ -1,6 +1,7 @@
 /* unit_09AEC400: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEC400_lobby_task.
  */
+#include "unk_equip.h"
 #include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_game.h"
@@ -18,7 +19,7 @@ typedef struct { u16 weapon; u16 armor[5]; u8 color[5][4]; } Set;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
-extern u8 *func_0885CA50(Unk08A62C54 *, u8 *);
+extern u8 *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
 
 static inline u8 type_mask(u8 type) {
     if (type == 5) {
@@ -40,7 +41,7 @@ u8 func_09AEC400_lobby_task(Unk09B22D70_A888 *self, u16 *cur, u16 idx) {
         return *cur != idx;
     }
     mask = type_mask(st->unkA8[*cur].unk1);
-    if (!usable(func_0885CA50(D_08A62C54, (u8 *)it), mask)) {
+    if (!usable(func_0885CA50(D_08A62C54, it), mask)) {
         return 0;
     }
     return 1;

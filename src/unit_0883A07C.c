@@ -34,6 +34,7 @@
  * order, const D_0893B3C4 (values kept in saved registers), pointer reads,
  * inline helpers, decomp-permuter.
  */
+#include "unk_equip.h"
 #include "unk_types_boot.h"
 #include "unk_empty.h"
 #include "unk_text.h"
@@ -118,7 +119,7 @@ extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D897C(UnkObj_A *);
-extern void func_08838894(Unk089CBBEC *, char *, char *, s32, s16);
+extern void func_08838894(Unk089CBBEC *, char *, Unk089CC438_4C0 *, s32, s16);
 
 #define COPY(D_, S_) ((D_).a = (S_).a, (D_).b = (S_).b, (D_).c = (S_).c, (D_).d = (S_).d, (D_).v = (S_).v)
 

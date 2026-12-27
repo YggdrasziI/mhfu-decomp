@@ -1,4 +1,5 @@
 /* unit_08838640: 0x08838640-0x08838894 (ULES01213) */
+#include "unk_equip.h"
 #include "unk_box.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -26,7 +27,7 @@ extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32)
 extern void func_0882FC50(Unk089CBBEC *, Unk0893B0F4 *, char *, s32);
 extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
 extern void func_0881B9A0(Unk089CBBEC *, s16, s16, u8, u8, s32, u8);
-extern void func_08838894(Unk089CBBEC *, char *, char *, s32, s16);
+extern void func_08838894(Unk089CBBEC *, char *, Unk089CC438_4C0 *, s32, s16);
 
 void func_08838640(Unk089CBBEC *arg0, char *arg1, s16 arg2, s16 arg3, s32 arg4) {
     Unk09B22D70_A888 *p = &D_09B22D70->unkA888;
@@ -52,6 +53,6 @@ void func_08838640(Unk089CBBEC *arg0, char *arg1, s16 arg2, s16 arg3, s32 arg4) 
         }
         func_0881B9A0(arg0, box.unkC, box.unkE, sel, p->unk1F, 9, p->unk12.unk1);
         func_0882FC50(arg0, &D_0893B32C, func_0885151C(D_089CC438, D_089AC8C6), 0xFF);
-        func_08838894(arg0, arg1, (char *)&p->unk12, (s16)D_0893B32C.unkC, D_0893B32C.unkE + D_0893B32C.unk10);
+        func_08838894(arg0, arg1, &p->unk12, (s16)D_0893B32C.unkC, D_0893B32C.unkE + D_0893B32C.unk10);
     }
 }

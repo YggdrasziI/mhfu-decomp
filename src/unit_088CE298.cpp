@@ -45,7 +45,7 @@ extern char D_09CE10A0[];
 extern s32 func_0885187C(Unk089CC438 *, s32, u32);
 extern s32 func_08851F20(Unk089CC438 *, s32);
 extern s32 func_0885CCD0(Unk08A62C54 *, u16);
-extern u8 func_0885CDB8(Unk08A62C54 *, char *);
+extern u8 func_0885CDB8(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern u8 func_0885CE00(Unk08A62C54 *, u8);
 extern u8 func_0885CE1C(Unk08A62C54 *, u8);
 extern void func_08860CB0(char *, Unk08A62C58 *, Unk088CE05C *, s32);
@@ -122,7 +122,7 @@ void Unk088CE05C::vfunc_10() {
     func_088D3A84(this);
     this->unk69C = 1.0f;
     this->unk5F3 = func_0885CE00(D_08A62C54, this->unk1E8);
-    this->unk5F5 = func_0885CDB8(D_08A62C54, (char *)&this->unk4E4[4]);
+    this->unk5F5 = func_0885CDB8(D_08A62C54, &this->unk4E8);
     this->unk5F4 = func_0885CE1C(D_08A62C54, this->unk1E8);
     func_088D2C14(this);
     func_088DAD58(this, this->unk534);

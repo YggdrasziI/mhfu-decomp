@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Needs the speed setting (float constant 0.2f built with lui/ori).
  */
+#include "unk_tables.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
@@ -34,7 +35,7 @@ extern s16 D_08939A54[];
 extern s16 D_08939A40;
 extern char D_089385D8[];
 
-extern char *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
+extern void *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern void func_08821890(Unk089CBBEC *, void *);
 extern void func_08821A10(Unk089CBBEC *, Unk088CE05C *, Unk089CC438_4C0 *);
 extern s32 func_088213E4(Unk089CBBEC *, Unk088CE05C *, s32);
@@ -45,7 +46,7 @@ extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, s32);
 
 void func_08821080(Unk089CBBEC *arg0, Unk088CE05C *arg1, Unk089CC438_4C0 *arg2, s16 arg3, s16 arg4) {
-    char *e;
+    UnkRec24 *e;
     s32 n;
     s32 r;
     ColorU col;
@@ -67,7 +68,7 @@ void func_08821080(Unk089CBBEC *arg0, Unk088CE05C *arg1, Unk089CC438_4C0 *arg2, 
 
     if (arg2->unk1 == 5) {
         e = func_0885CA50(D_08A62C54, arg2);
-        n = *(u8 *)(e + 9);
+        n = e->unk9;
         func_08821890((Unk089CBBEC *)arg0, arg1);
         func_08821A10(arg0, arg1, arg2);
         r = func_088213E4(arg0, arg1, n);
@@ -88,7 +89,7 @@ void func_08821080(Unk089CBBEC *arg0, Unk088CE05C *arg1, Unk089CC438_4C0 *arg2, 
         }
         c = D_0893AC9C;
         p = D_0897923C[D_08978488[*(u16 *)e]];
-        p += *(u8 *)(e + 8) * 7;
+        p += e->unk8 * 7;
         x0 = arg3;
         x = x0 + 4;
         i = 7;

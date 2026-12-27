@@ -26,7 +26,7 @@ extern void func_088588BC(Unk089CC438 *, Record *, s16, u16);
 extern void func_08858904(Unk089CC438 *, Record *);
 extern void func_08858E48(Unk089CC438 *, Unk089CC438_4C0 *);
 extern u8 func_08850C9C(Unk089CC438 *, s32);
-extern s32 func_08851F94(Unk089CC438 *, char *);
+extern s32 func_08851F94(Unk089CC438 *, Unk089CC438_4C0 *);
 extern s32 func_08851EC8(Unk089CC438 *, u8, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09AA16F8_lobby_task(Unk09B23698 *, u8);
@@ -66,7 +66,7 @@ s32 func_09AA5FD8_lobby_task(Unk09B23698 *o) {
         func_09AA69C8_lobby_task(o);
         if ((u8)func_08850C9C(D_089CC438, o->unk1C) == 1) {
             if (kind == 5 || kind == 6) {
-                a = func_08851F94(D_089CC438, (char *)o->unk0 + 0x4E8);
+                a = func_08851F94(D_089CC438, &o->unk0->unk4E8);
                 func_09AA5D20_lobby_task(o, kind, id);
                 b = func_08851EC8(D_089CC438, kind, id);
             } else {

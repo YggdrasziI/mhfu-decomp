@@ -17,7 +17,7 @@ extern Unk08A62C54 *D_08A62C54;
 extern u32 D_09B0B0D8_lobby_task[];
 extern u32 D_09B0B0F8_lobby_task[];
 
-extern u8 *func_0885CA50(Unk08A62C54 *, u8 *);
+extern u8 *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
 extern s32 func_0885E718(Unk08A62C54 *, u16 *);
 
@@ -28,15 +28,15 @@ u32 func_09AE8A88_lobby_task(Unk09B22D70_A888 *self, Unk089CC438_4C0 *e) {
 
     if (key == 0) {
         if (e->unk1 == 5) {
-            key += func_0885CA50(D_08A62C54, (u8 *)e)[0x15] << 15;
+            key += func_0885CA50(D_08A62C54, e)[0x15] << 15;
         } else {
-            d = func_0885CA50(D_08A62C54, (u8 *)e);
+            d = func_0885CA50(D_08A62C54, e);
             key += (e->unk4 & 7) << 2;
             key += *(u16 *)(d + 0xE) << 15;
         }
         key += D_09B0B0F8_lobby_task[func_0885CD18(D_08A62C54, e->unk1, e->unk2)];
     } else {
-        d = func_0885CA50(D_08A62C54, (u8 *)e);
+        d = func_0885CA50(D_08A62C54, e);
         key += (e->unk4 & 7) << 2;
         key += *(u16 *)(d + 0x1C) << 15;
     }

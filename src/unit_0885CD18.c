@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_tables.h"
 #include "unk_empty.h"
 
 /* func_0885CD18: returns a byte for (kind arg1, id arg2): ids above 0x5DC read
@@ -15,19 +16,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    u16 unk0;
-    u8 pad[0x16];
-} UnkRec24;
-
-typedef struct {
-    u16 unk0;
-    u8 pad[0x1A];
-} UnkRec28;
-
 extern u8 D_089A5597[];
-extern UnkRec24 D_08959FCC[];
-extern UnkRec28 D_08960B9C[];
 extern u8 D_08978488[];
 
 u8 func_0885CD18(Unk08A62C54 *arg0, u8 arg1, u16 arg2) {

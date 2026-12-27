@@ -553,4 +553,26 @@ typedef struct Unk09A291BC {
     /* 0x15 */ unsigned char unk15;
 } Unk09A291BC; /* 0x16 bytes */
 
+/* func_088AD1EC, func_088AD378 (parameter 1). One block of a memory area. */
+typedef struct Unk088AD1EC_0_C {
+    /* 0x0 */ int unk0; /* size, 0: free entry */
+    /* 0x4 */ char *unk4; /* address */
+    /* 0x8 */ struct Unk088AD1EC_0_C *unk8; /* next block, by address */
+} Unk088AD1EC_0_C; /* 0xC bytes */
+
+/* func_088AD1EC, func_088AD378 (parameter 1). A memory area with its table of blocks. */
+typedef struct Unk088AD1EC_0 {
+    /* 0x0 */ int unk0; /* the sizes are rounded up to a multiple of it */
+    /* 0x4 */ char *unk4; /* the memory */
+    /* 0x8 */ int unk8; /* its size */
+    /* 0xC */ Unk088AD1EC_0_C *unkC; /* the table */
+    /* 0x10 */ int unk10; /* its number of entries */
+    /* 0x14 */ unsigned short unk14; /* the semaphore is taken when it is not zero */
+    /* 0x16 */ short unk16;
+    /* 0x18 */ Unk088AD1EC_0_C *unk18; /* head, before the memory */
+    /* 0x1C */ Unk088AD1EC_0_C *unk1C; /* tail, after it */
+    /* 0x20 */ int unk20;
+    /* 0x24 */ int unk24;
+} Unk088AD1EC_0; /* 0x28 bytes */
+
 #endif

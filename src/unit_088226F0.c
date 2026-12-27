@@ -6,6 +6,7 @@
  * The two colours are s8 locals: as s32 they are sign-extended for
  * func_08890E38's s8 parameter.
  */
+#include "unk_equip.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -23,7 +24,7 @@ extern u16 D_089AC98A;
 extern char D_089385F0;
 
 extern void func_08821890(Unk089CBBEC *, void *);
-extern void func_08821A10(Unk089CBBEC *, Unk088CE05C *, u8 *);
+extern void func_08821A10(Unk089CBBEC *, Unk088CE05C *, Unk089CC438_4C0 *);
 extern void func_08821924(Unk089CBBEC *, Unk088CE05C *);
 extern u8 func_08822990(Unk089CBBEC *, Unk088CE05C *);
 extern s16 func_088DA398(UnkObj_A *, u8);
@@ -35,7 +36,7 @@ extern int sprintf(char *, char *, ...);
 extern int strcpy(char *, char *);
 extern void func_08891700(Unk08A631A8 *, s16, s16, char *, ...);
 
-void func_088226F0(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 *arg2, u16 x, u16 y, u8 *arg5) {
+void func_088226F0(Unk089CBBEC *arg0, Unk088CE05C *arg1, Unk089CC438_4C0 *arg2, u16 x, u16 y, Unk089CC438_4C0 *arg5) {
     s16 own;
     s16 other;
     char name[16];
@@ -43,7 +44,7 @@ void func_088226F0(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 *arg2, u16 x, u16 y,
     char text[8];
     s8 colour;
 
-    if (arg2[1] != 6 && arg2[1] != 5) {
+    if (arg2->unk1 != 6 && arg2->unk1 != 5) {
         return;
     }
     func_08821890((Unk089CBBEC *)arg0, arg1);

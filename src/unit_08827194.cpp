@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_classes.h"
 #include "unk_empty.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -23,11 +24,11 @@ typedef struct Rec {
 
 extern Unk08A62C54 *D_08A62C54;
 extern "C" bool func_0882747C(Unk089CBBEC *, UnkObj_A *, Rec *, void *);
-extern "C" s8 func_0885CF9C(Unk08A62C54 *, char *, u8);
+extern "C" s8 func_0885CF9C(Unk08A62C54 *, Unk089CC438_4C0 *, u8);
 extern "C" s32 func_0885D1D4(Unk08A62C54 *, UnkObj_A *, u8);
 extern "C" u8 func_088D6AC8(UnkObj_A *, s32);
 
-extern "C" bool func_08827194(Unk089CBBEC *arg0, UnkObj_A *arg1, Rec *r, char *arg3) {
+extern "C" bool func_08827194(Unk089CBBEC *arg0, Unk088CE05C *arg1, Rec *r, char *arg3) {
     Rec *e;
     s32 n;
     u32 i;
@@ -35,12 +36,12 @@ extern "C" bool func_08827194(Unk089CBBEC *arg0, UnkObj_A *arg1, Rec *r, char *a
     if (r->unk3 == 1) {
         return func_0882747C(arg0, arg1, r, arg3);
     }
-    r->v[0] = func_0885CF9C(D_08A62C54, (char *)arg1 + 0x4E8, r->unk3);
-    r->v[1] = func_0885CF9C(D_08A62C54, (char *)arg1 + 0x500, r->unk3);
+    r->v[0] = func_0885CF9C(D_08A62C54, &arg1->unk4E8, r->unk3);
+    r->v[1] = func_0885CF9C(D_08A62C54, &arg1->unk4F4[1], r->unk3);
     r->v[2] = func_0885D1D4(D_08A62C54, arg1, r->unk3);
-    r->v[3] = func_0885CF9C(D_08A62C54, (char *)arg1 + 0x518, r->unk3);
-    r->v[4] = func_0885CF9C(D_08A62C54, (char *)arg1 + 0x524, r->unk3);
-    r->v[5] = func_0885CF9C(D_08A62C54, (char *)arg1 + 0x4F4, r->unk3);
+    r->v[3] = func_0885CF9C(D_08A62C54, &arg1->unk4F4[3], r->unk3);
+    r->v[4] = func_0885CF9C(D_08A62C54, &arg1->unk4F4[4], r->unk3);
+    r->v[5] = func_0885CF9C(D_08A62C54, &arg1->unk4F4[0], r->unk3);
     if ((r->v[0] | r->v[1] | r->v[2] | r->v[3] | r->v[4] | r->v[5]) == 0) {
         return 0;
     }

@@ -3,28 +3,30 @@
  * Bounds (hypothesis): one function between code already in units.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned short u16;
 typedef int s32;
 
 extern int memset(void *, s32, unsigned int);
-extern void func_088AD134(void *);
+extern void func_088AD134(Unk088AD1EC_0 *);
 
 /* memset's size parameter is unsigned (size_t): with s32, the last call loads $a0
  * before $a2. */
-void func_088AD1EC(char *arg0) {
-    if ((*(s32 *)(arg0 + 0) > 0) && (*(char **)(arg0 + 4) != 0) && (*(s32 *)(arg0 + 8) > 0) && (*(char **)(arg0 + 0xC) != 0) && (*(s32 *)(arg0 + 0x10) >= 2) && ((s32) *(u16 *)(arg0 + 0x14) < 2)) {
+void func_088AD1EC(Unk088AD1EC_0 *arg0) {
+    if (arg0->unk0 > 0 && arg0->unk4 != 0 && arg0->unk8 > 0 && arg0->unkC != 0 && arg0->unk10 >= 2 && arg0->unk14 < 2) {
         func_088AD134(arg0);
-        memset(*(char **)(arg0 + 0xC), 0, *(s32 *)(arg0 + 0x10) * 0xC);
-        *(char **)(arg0 + 0x18) = (char *) *(char **)(arg0 + 0xC);
-        *(char **)(arg0 + 0x1C) = (char *) (*(char **)(arg0 + 0xC) + 0xC);
-        *(s32 *)((char *)(*(char **)(arg0 + 0x18)) + 0) = (s32) *(s32 *)(arg0 + 0);
-        *(s32 *)((char *)(*(char **)(arg0 + 0x18)) + 4) = (s32) (*(char **)(arg0 + 4) - *(s32 *)(arg0 + 0));
-        *(char **)((char *)(*(char **)(arg0 + 0x18)) + 8) = (char *) *(char **)(arg0 + 0x1C);
-        *(s32 *)((char *)(*(char **)(arg0 + 0x1C)) + 0) = (s32) *(s32 *)(arg0 + 0);
-        *(s32 *)((char *)(*(char **)(arg0 + 0x1C)) + 4) = (s32) (*(char **)(arg0 + 4) + *(s32 *)(arg0 + 8));
-        *(s32 *)((char *)(*(char **)(arg0 + 0x1C)) + 8) = 0;
-        memset(*(char **)(arg0 + 4), 0, *(s32 *)(arg0 + 8));
-        *(s32 *)(arg0 + 0x20) = 0;
-        *(s32 *)(arg0 + 0x24) = 0;
+        memset(arg0->unkC, 0, arg0->unk10 * sizeof(Unk088AD1EC_0_C));
+        arg0->unk18 = &arg0->unkC[0];
+        arg0->unk1C = &arg0->unkC[1];
+        arg0->unk18->unk0 = arg0->unk0;
+        arg0->unk18->unk4 = arg0->unk4 - arg0->unk0;
+        arg0->unk18->unk8 = arg0->unk1C;
+        arg0->unk1C->unk0 = arg0->unk0;
+        arg0->unk1C->unk4 = arg0->unk4 + arg0->unk8;
+        arg0->unk1C->unk8 = 0;
+        memset(arg0->unk4, 0, arg0->unk8);
+        arg0->unk20 = 0;
+        arg0->unk24 = 0;
     }
 }

@@ -4,6 +4,7 @@
  * unit_08828658. Its jump table (0x08930ABC-0x08930AF8) is linked from this
  * unit.
  */
+#include "unk_tables.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 
@@ -14,15 +15,15 @@ typedef unsigned char u8;
 extern s8 D_08978E38[][4];
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
-u8 func_08828524(Unk089CBBEC *arg0, UnkObj_A *arg1, u8 *arg2, u8 arg3) {
+u8 func_08828524(Unk089CBBEC *arg0, UnkObj_A *arg1, UnkRec28 *arg2, u8 arg3) {
     s32 n;
     s32 i;
     s8 *p;
 
     n = 3;
-    if (arg2[0xB] == 4) {
+    if (arg2->unkB == 4) {
         n++;
-    } else if (arg2[0xB] == 2) {
+    } else if (arg2->unkB == 2) {
         if ((u8) func_088D6A1C(arg1, 0xAA) == 0) {
             n--;
         }
@@ -33,7 +34,7 @@ u8 func_08828524(Unk089CBBEC *arg0, UnkObj_A *arg1, u8 *arg2, u8 arg3) {
     }
     i = 0;
     if (n > 0) {
-        p = D_08978E38[arg2[0x10]];
+        p = D_08978E38[arg2->unk10];
         do {
             switch (*p) {
             case 0:

@@ -1,4 +1,5 @@
 /* unit_0882148C: 0x0882148C-0x08821774 (ULES01213) */
+#include "unk_equip.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -21,14 +22,14 @@ extern u16 D_089ACC70[];
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
-extern void func_08821774(Unk089CBBEC *, char *, Unk08821828_1 *);
+extern void func_08821774(Unk089CBBEC *, Unk089CC438_4C0 *, Unk08821828_1 *);
 extern s32 func_08821828(Unk089CBBEC *, Unk08821828_1 *, Unk08821828_1 *);
 extern void func_08890E38(Unk08A631A8 *, s32);
 extern void func_08890DFC(Unk08A631A8 *, s32, s16);
 extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
-void func_0882148C(Unk089CBBEC *arg0, char *arg1, s16 x, s16 y, char *arg4, u8 flags) {
+void func_0882148C(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, s16 x, s16 y, Unk089CC438_4C0 *arg4, u8 flags) {
     Unk08821828_1 cur[10];
     s8 col[9];
     Unk08821828_1 other[10];

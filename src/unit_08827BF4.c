@@ -4,6 +4,8 @@
  * unit_08828524. Its jump table (0x08930A94-0x08930ABC) is linked from this
  * unit.
  */
+#include "unk_tables.h"
+#include "unk_classes.h"
 #include "unk_empty.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -20,30 +22,30 @@ extern u8 D_089386A4[];
 extern u8 D_089386AC[];
 extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
 extern u8 func_0885CE1C(Unk08A62C54 *, u8);
-extern char *func_0885CA50(Unk08A62C54 *, char *);
-extern s32 func_0885F7D4(Unk08A62C54 *, char *);
+extern void *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
+extern s32 func_0885F7D4(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern u16 *func_0885F82C(Unk08A62C54 *, s32);
-extern u32 func_088D7DE8(char *);
+extern u32 func_088D7DE8(Unk088CE05C *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern u8 func_08828524(Unk089CBBEC *, char *, char *, u8);
+extern u8 func_08828524(Unk089CBBEC *, Unk088CE05C *, UnkRec28 *, u8);
 
-s32 func_08827BF4(Unk089CBBEC *arg0, char *arg1, u8 arg2) {
+s32 func_08827BF4(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 arg2) {
     u8 kind;
     u8 a;
     u8 b;
-    char *e;
+    UnkRec28 *e;
     u8 flags;
     s32 f2;
     u8 *p;
-    char *s;
+    UnkRec24 *s;
     s32 v;
     u16 *q;
     u32 m;
 
-    kind = arg1[arg2 + 0x634];
-    a = func_0885CD18(D_08A62C54, arg1[0x4E9], *(u16 *)(arg1 + 0x4EA));
+    kind = arg1->unk634[arg2];
+    a = func_0885CD18(D_08A62C54, arg1->unk4E8.unk1, arg1->unk4E8.unk2);
     b = func_0885CE1C(D_08A62C54, a);
-    e = func_0885CA50(D_08A62C54, arg1 + 0x4E8);
+    e = func_0885CA50(D_08A62C54, &arg1->unk4E8);
     flags = b;
     f2 = flags & 2;
     if (f2 != 0) {
@@ -52,7 +54,7 @@ s32 func_08827BF4(Unk089CBBEC *arg0, char *arg1, u8 arg2) {
                 return 0;
             }
         }
-        m = *(u32 *)(e + 0x18);
+        m = e->unk18;
         if (a != 10) {
             for (p = D_089386A4; *p != 0; p++) {
                 if (*p == kind) {
@@ -100,7 +102,7 @@ s32 func_08827BF4(Unk089CBBEC *arg0, char *arg1, u8 arg2) {
                 }
                 break;
             case 0x1F:
-                if (*(u8 *)(e + 0x11) == 0) {
+                if (e->unk11 == 0) {
                     return 0;
                 }
                 break;
@@ -112,24 +114,24 @@ s32 func_08827BF4(Unk089CBBEC *arg0, char *arg1, u8 arg2) {
                 return 0;
             }
         }
-        s = func_0885CA50(D_08A62C54, arg1 + 0x4E8);
-        v = func_0885F7D4(D_08A62C54, arg1 + 0x4E8);
+        s = func_0885CA50(D_08A62C54, &arg1->unk4E8);
+        v = func_0885F7D4(D_08A62C54, &arg1->unk4E8);
         if (v != -1) {
             q = func_0885F82C(D_08A62C54, v);
             if (q[1] & 7) {
-                s[0x10] = q[2];
+                s->unk10 = q[2];
             } else {
-                s[0xE] = q[2];
+                s->unkE = q[2];
             }
             if (q[3] & 7) {
-                s[0x10] = q[4];
+                s->unk10 = q[4];
             } else {
-                s[0xE] = q[4];
+                s->unkE = q[4];
             }
         }
         switch (kind) {
         case 0x1F:
-            if (*(u8 *)(s + 0xE) == 0) {
+            if (s->unkE == 0) {
                 return 0;
             }
             break;
@@ -141,7 +143,7 @@ s32 func_08827BF4(Unk089CBBEC *arg0, char *arg1, u8 arg2) {
             return 0;
         case 0x11:
         case 0x12:
-            if (a != 1 || (*(u16 *)(arg1 + 0x4EC) & 0x80) == 0) {
+            if (a != 1 || (arg1->unk4E8.unk4 & 0x80) == 0) {
                 return 0;
             }
             break;
@@ -154,7 +156,7 @@ s32 func_08827BF4(Unk089CBBEC *arg0, char *arg1, u8 arg2) {
         case 9:
             break;
         case 10:
-            if (*(u8 *)(e + 0xB) == 4) {
+            if (e->unkB == 4) {
                 return 0;
             }
             break;

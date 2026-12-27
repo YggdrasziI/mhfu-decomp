@@ -1,6 +1,7 @@
 /* unit_09AA29B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA29B8_lobby_task.
  */
+#include "unk_equip.h"
 #include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_lobby.h"
@@ -49,7 +50,7 @@ extern s32 func_0885DFA0(Unk08A62C54 *, u16, s16, s32);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern u8 func_09A800E0_lobby_task(Unk09B23698 *, u32);
 extern s32 func_09AA65A8_lobby_task(Unk09B23698 *, u8, u16);
-extern u8 *func_0885CA50(Unk08A62C54 *, u8 *);
+extern u8 *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
 
 static inline u16 first(u8 t) {
     return D_09B239E0_lobby_task[t][0];
@@ -102,7 +103,7 @@ s32 func_09AA29B8_lobby_task(Unk09B23698 *o) {
         for (; i <= last(type); i++, it++) {
             sl.unk1 = it->unk0;
             sl.unk2 = it->unk2;
-            rec = func_0885CA50(D_08A62C54, (u8 *)&sl);
+            rec = func_0885CA50(D_08A62C54, &sl);
             if (it->unk0 == type && (mask & rec[4])) {
                 avail = func_0885DFA0(D_08A62C54, 0, i, 0);
                 if (avail != 0 && ((u8)func_0885DC30(D_08A62C54, (u8 *)&sl) & (1 << *(u8 *)(((char *)o->unk0) + 0x4E0)))) {

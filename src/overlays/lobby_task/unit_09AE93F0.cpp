@@ -1,6 +1,7 @@
 /* unit_09AE93F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE93F0_lobby_task.
  */
+#include "unk_equip.h"
 #include "unk_box.h"
 #include "unk_text.h"
 #include "unk_ui.h"
@@ -45,7 +46,7 @@ extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0881B9A0(Unk089CBBEC *, s16, s16, u8, u8, s32, u8);
-extern void func_08838894(Unk089CBBEC *, char *, char *, s32, s16);
+extern void func_08838894(Unk089CBBEC *, char *, Unk089CC438_4C0 *, s32, s16);
 
 /* Skill window of an equipment: title, page number, arrows, skills and points. */
 void func_09AE93F0_lobby_task(Unk09B22D70_A888 *self, char *arg1, s32 x, s32 y, u32 flags) {
@@ -111,7 +112,7 @@ void func_09AE93F0_lobby_task(Unk09B22D70_A888 *self, char *arg1, s32 x, s32 y, 
     if (gray) {
         func_08838894(D_089CBBEC, arg1, 0, D_09B0B15C_lobby_task, (s16)(D_09B0B15E_lobby_task + D_09B0B160_lobby_task));
     } else {
-        func_08838894(D_089CBBEC, arg1, (char *)&self->unk12, D_09B0B15C_lobby_task,
+        func_08838894(D_089CBBEC, arg1, &self->unk12, D_09B0B15C_lobby_task,
                       (s16)(D_09B0B15E_lobby_task + D_09B0B160_lobby_task));
     }
 }

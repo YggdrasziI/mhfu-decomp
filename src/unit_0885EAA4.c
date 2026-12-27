@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_tables.h"
 #include "unk_equip.h"
 #include "unk_empty.h"
 
@@ -16,13 +17,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    char pad0[0xC];
-    u8 unkC;
-    char pad[0x28 - 0xD];
-} UnkRec40;
-
-extern UnkRec40 *D_08978474[];
 
 extern u8 func_0885EF20(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1);
 

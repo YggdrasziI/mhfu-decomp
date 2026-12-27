@@ -9,6 +9,7 @@
  * gives the original temporary registers. func_08890E38 takes an s32 here
  * (lb into v0, then a move to a1).
  */
+#include "unk_tables.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -60,7 +61,7 @@ static inline void stepB(char *dst, char *src, u8 prev, u8 cur, u8 *v) {
     }
 }
 
-void func_08821D48(Unk089CBBEC *arg0, s16 x, s16 y, u8 *p, u32 mask, u32 mask2, s32 arg6, u8 flag) {
+void func_08821D48(Unk089CBBEC *arg0, s16 x, s16 y, UnkRec28 *p, u32 mask, u32 mask2, s32 arg6, u8 flag) {
     union { u8 v[4]; s32 w; } u;
     char b[0x20];
     char a[0x20];
@@ -85,16 +86,16 @@ void func_08821D48(Unk089CBBEC *arg0, s16 x, s16 y, u8 *p, u32 mask, u32 mask2, 
         z0 = 0;
     }
     if (mask & e->m[0]) {
-        u.v[0] = (flag & 0xFF) + D_089786F8[p[0x10]][e->b[1]];
+        u.v[0] = (flag & 0xFF) + D_089786F8[p->unk10][e->b[1]];
         c1 = ((flag & 0xFF) || (mask2 & e->m[0])) ? 3 : 0;
     }
     if (mask & e->m[1]) {
-        u.v[1] = (flag & 0xFF) + D_089786F8[p[0x10]][e->b[2]];
+        u.v[1] = (flag & 0xFF) + D_089786F8[p->unk10][e->b[2]];
         c2 = ((flag & 0xFF) || (mask2 & e->m[1])) ? 3 : 0;
         z1 = 0;
     }
     if (mask & e->m[2]) {
-        u.v[2] = (flag & 0xFF) + D_089786F8[p[0x10]][e->b[3]];
+        u.v[2] = (flag & 0xFF) + D_089786F8[p->unk10][e->b[3]];
         c3 = ((flag & 0xFF) || (mask2 & e->m[2])) ? 3 : 0;
         z2 = 0;
     }

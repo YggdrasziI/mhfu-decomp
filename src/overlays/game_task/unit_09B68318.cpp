@@ -32,7 +32,7 @@ extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern s16 func_088DA398(UnkObj_A *, u8);
 extern s16 func_088DA740(UnkObj_A *, u16, s16);
-extern s32 func_0885F7D4(Unk08A62C54 *, u8 *);
+extern s32 func_0885F7D4(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern u16 *func_0885F82C(Unk08A62C54 *, s32);
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
@@ -207,7 +207,7 @@ void Unk089BD290::vfunc_20() {
         this->unk1E = (u32)(1.35f * power);
     }
     if (e->unk1E8 == 6 && ok != 0) {
-        s32 idx = func_0885F7D4(D_08A62C54, (u8 *)((char *)e + 0x4E8));
+        s32 idx = func_0885F7D4(D_08A62C54, &e->unk4E8);
 
         if (idx != -1) {
             u16 *p = func_0885F82C(D_08A62C54, idx);

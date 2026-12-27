@@ -12,6 +12,7 @@
  * C++: bool conversions, an inline test of the object id against the
  * global one.
  */
+#include "unk_classes.h"
 #include "unk_empty.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -28,8 +29,8 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 
-extern s8 func_0885CF9C(Unk08A62C54 *, char *, s32);
-extern s8 func_0885D1D4(Unk08A62C54 *, char *, s32);
+extern s8 func_0885CF9C(Unk08A62C54 *, Unk089CC438_4C0 *, s32);
+extern s8 func_0885D1D4(Unk08A62C54 *, Unk088CE05C *, s32);
 extern s16 func_0885D300(Unk08A62C54 *, Unk09A652A0 *, u8, u8);
 extern s32 func_088568AC(Unk089CC438 *, u16);
 extern u8 func_088D6A1C(Unk088CE05C *, u8);
@@ -40,14 +41,14 @@ static inline bool is_own(Unk088CE05C *obj) {
     return obj->unk1E6 == D_089CC438->unk28;
 }
 
-s8 func_088D8DF4(char *arg0, s32 arg1) {
+s8 func_088D8DF4(Unk088CE05C *arg0, s32 arg1) {
     s8 sum = 0;
 
-    sum += func_0885CF9C(D_08A62C54, arg0 + 0x500, arg1);
-    sum += func_0885CF9C(D_08A62C54, arg0 + 0x518, arg1);
-    sum += func_0885CF9C(D_08A62C54, arg0 + 0x524, arg1);
-    sum += func_0885CF9C(D_08A62C54, arg0 + 0x4F4, arg1);
-    sum += func_0885CF9C(D_08A62C54, arg0 + 0x4E8, arg1);
+    sum += func_0885CF9C(D_08A62C54, &arg0->unk4F4[1], arg1);
+    sum += func_0885CF9C(D_08A62C54, &arg0->unk4F4[3], arg1);
+    sum += func_0885CF9C(D_08A62C54, &arg0->unk4F4[4], arg1);
+    sum += func_0885CF9C(D_08A62C54, &arg0->unk4F4[0], arg1);
+    sum += func_0885CF9C(D_08A62C54, &arg0->unk4E8, arg1);
     sum += func_0885D1D4(D_08A62C54, arg0, arg1);
     return sum;
 }

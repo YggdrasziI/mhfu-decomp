@@ -8,6 +8,7 @@
  * `w = c = 3` makes the colour a sign-extended copy of the compare constant
  * register ($a0).
  */
+#include "unk_tables.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -39,7 +40,7 @@ extern int strcpy(char *, char *);
 extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_08821924(Unk089CBBEC *, Unk088CE05C *);
 
-void func_0882232C(Unk089CBBEC *arg0, u8 *arg1, Unk088CE05C *arg2, Unk089CC438_4C0 *arg3, u16 arg4, u16 y) {
+void func_0882232C(Unk089CBBEC *arg0, UnkRec28 *arg1, Unk088CE05C *arg2, Unk089CC438_4C0 *arg3, u16 arg4, u16 y) {
     char text[8];
     char name[8];
     s32 n;
@@ -54,9 +55,9 @@ void func_0882232C(Unk089CBBEC *arg0, u8 *arg1, Unk088CE05C *arg2, Unk089CC438_4
     n = 3;
     func_08821890((Unk089CBBEC *)arg0, arg2);
     func_08821A10(arg0, arg2, arg3);
-    if (arg1[0xB] == 4) {
+    if (arg1->unkB == 4) {
         n++;
-    } else if (arg1[0xB] == 2) {
+    } else if (arg1->unkB == 2) {
         if (func_088D6A1C((UnkObj_A *)arg2, 0xAA) == 0) {
             n--;
         }
@@ -68,9 +69,9 @@ void func_0882232C(Unk089CBBEC *arg0, u8 *arg1, Unk088CE05C *arg2, Unk089CC438_4
     if (n > 0) {
         x2 = x;
         do {
-            if (i == 3 && arg1[0xB] != 4) {
+            if (i == 3 && arg1->unkB != 4) {
                 w = c = 3;
-            } else if (i == 2 && arg1[0xB] == 2) {
+            } else if (i == 2 && arg1->unkB == 2) {
                 w = c = 3;
             } else {
                 w = 6;
@@ -79,7 +80,7 @@ void func_0882232C(Unk089CBBEC *arg0, u8 *arg1, Unk088CE05C *arg2, Unk089CC438_4
             sprintf(text, &D_089385EC, i + 1);
             strcpy(name, text);
             label = func_0885151C(D_089CC438, D_089AC954[i == 0 ? 0x16 : 0x17]);
-            func_08892148(D_08A631A8, x2, y, w, label, name, (s8) c, func_0885151C(D_089CC438, D_089AC9DC[D_08978E38[*(u8 *)(arg1 + 0x10)][i]]));
+            func_08892148(D_08A631A8, x2, y, w, label, name, (s8) c, func_0885151C(D_089CC438, D_089AC9DC[D_08978E38[arg1->unk10][i]]));
             i++;
             y += 0x10;
         } while (i < n);

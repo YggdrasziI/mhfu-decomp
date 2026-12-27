@@ -1,3 +1,4 @@
+#include "unk_tables.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -19,13 +20,13 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
-void func_08822594(Unk089CBBEC *arg0, char *arg1, u16 x, u16 y, s32 mask) {
+void func_08822594(Unk089CBBEC *arg0, UnkRec28 *arg1, u16 x, u16 y, s32 mask) {
     s32 i;
     s8 c;
 
     func_088915B0(D_08A631A8, (s16)x, (s16)y, 5, &D_08938478, func_0885151C(D_089CC438, D_089AC988));
     for (i = 0; i < 6; i++) {
-        c = (*(s32 *)(arg1 + 0x18) & D_0893ACC4[i]) ? 0 : 10;
+        c = (arg1->unk18 & D_0893ACC4[i]) ? 0 : 10;
         if (c == 10 && (mask & D_0893ACC4[i])) {
             c = 3;
         }

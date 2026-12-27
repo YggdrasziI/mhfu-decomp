@@ -15,7 +15,7 @@ typedef unsigned short u16;
 
 u16 func_08851EC8(Unk089CC438 *arg0, u8 arg1, u16 arg2) {
     if (arg1 == 5) {
-        return *(u16 *)D_08959FCC[arg2].unk0;
+        return D_08959FCC[arg2].unk0;
     }
-    return *(u16 *)D_08960B9C[arg2].unk0;
+    return D_08960B9C[arg2].unk0;
 }
