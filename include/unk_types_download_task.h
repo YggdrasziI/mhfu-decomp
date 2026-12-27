@@ -100,4 +100,32 @@ typedef struct Unk09AA9710 {
     /* 0xC */ float unkC;
 } Unk09AA9710; /* 0x10 bytes */
 
+/* D_09AA8F18, D_09AA9140 (heads of lists), func_09A65E50 (parameter 1). An entry of the queue of requests; the first four
+ * fields are those of Unk09A65810_0. */
+typedef struct Unk09AA8F18 {
+    /* 0x0 */ struct Unk09AA8F18 *unk0; /* next */
+    /* 0x4 */ char unk4[256]; /* name */
+    /* 0x104 */ int unk104; /* state */
+    /* 0x108 */ Unk09A65AC8_2 unk108; /* flags */
+    char pad10A[0x2];
+    /* 0x10C */ union {
+        struct {
+            signed char unk0; /* operation */
+            signed char unk1; /* kind */
+        } unk0_b;
+        int unk0;
+    } unk10C;
+    /* 0x110 */ union {
+        char *unk0; /* the text given to func_09A67820, in a request */
+        int unk0_i; /* the size of the data, in an entry of the cache */
+    } unk110;
+    /* 0x114 */ struct Unk09AA8F18 *unk114; /* cache */
+    /* 0x118 */ char *unk118; /* job */
+    /* 0x11C */ int unk11C; /* buffer */
+    /* 0x120 */ char *unk120; /* url */
+    /* 0x124 */ int unk124; /* size */
+    /* 0x128 */ signed char unk128; /* result */
+    /* 0x12C */ int unk12C; /* code */
+} Unk09AA8F18; /* 0x130 bytes */
+
 #endif

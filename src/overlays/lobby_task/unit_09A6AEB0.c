@@ -1,6 +1,7 @@
 /* unit_09A6AEB0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6AEB0_lobby_task.
  */
+#include "unk_types_game_sub.h"
 #include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -31,19 +32,6 @@ typedef struct Box {
     s16 cx;
 } Box;
 
-typedef struct Style {
-    u16 a;
-    u16 b;
-    u8 c;
-    u8 d;
-    u8 e;
-    u8 f;
-    u16 g;
-    u16 h;
-    s32 i;
-    s32 color;
-} Style;
-
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
@@ -73,25 +61,25 @@ extern void func_09A6BBC8_lobby_task(Unk09B22D70_DA88 *, s32, u8);
 
 void func_09A6AEB0_lobby_task(Unk09B22D70_DA88 *self) {
     Unk09B22D70_DA88 *obj = self;
-    Style st;
+    Unk09CD0610 st;
     Box box;
     char *s;
     s16 y;
     s32 i;
 
-    st.a = D_09B030F8_lobby_task;
-    st.b = D_09B030FA_lobby_task;
-    st.c = D_09B030FC_lobby_task;
-    st.d = D_09B030FD_lobby_task;
-    st.e = D_09B030FE_lobby_task;
-    st.f = D_09B030FF_lobby_task;
-    st.g = D_09B03100_lobby_task;
-    st.i = D_09B03104_lobby_task;
-    st.color = D_09B03108_lobby_task;
-    st.h = D_09B03102_lobby_task;
-    st.h = obj->unk4;
+    st.unk0 = D_09B030F8_lobby_task;
+    st.unk2 = D_09B030FA_lobby_task;
+    st.unk4 = D_09B030FC_lobby_task;
+    st.unk5 = D_09B030FD_lobby_task;
+    st.unk6 = D_09B030FE_lobby_task;
+    st.unk7 = D_09B030FF_lobby_task;
+    st.unk8 = D_09B03100_lobby_task;
+    st.unkC = D_09B03104_lobby_task;
+    st.unk10 = D_09B03108_lobby_task;
+    st.unkA = D_09B03102_lobby_task;
+    st.unkA = obj->unk4;
     if (obj->unk4 < 2) {
-        st.color = 0x80808080;
+        st.unk10 = 0x80808080;
     }
     s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05518_lobby_task);
     func_0882FA24(&box, (char *)&st, s, 0, 0);

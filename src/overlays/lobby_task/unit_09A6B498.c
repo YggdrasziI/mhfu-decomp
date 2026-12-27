@@ -1,6 +1,7 @@
 /* unit_09A6B498: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6B498_lobby_task.
  */
+#include "unk_types_game_sub.h"
 #include "unk_types_boot.h"
 #include "unk_lobby_parts.h"
 #include "unk_village.h"
@@ -15,19 +16,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Style {
-    u16 a;
-    u16 b;
-    u8 c;
-    u8 d;
-    u8 e;
-    u8 f;
-    u16 g;
-    u16 h;
-    s32 i;
-    s32 color;
-} Style;
 
 extern u16 D_089AC588[];
 extern Unk089CBBEC *D_089CBBEC;
@@ -95,7 +83,7 @@ static inline s8 find_free(Unk089CC438 *g) {
 
 void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
     Unk09B22D70_DA88 *obj = self;
-    Style st;
+    Unk09CD0610 st;
     Unk0882F580_1 box;
     char *s;
     u16 *ids;
@@ -132,19 +120,19 @@ void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
         }
         func_088920A8(D_08A631A8, (s16)(D_09B03174_lobby_task + 0xA8), (s16)(D_09B03176_lobby_task + 0x30), D_09B03130_lobby_task, func_0885151C(D_089CC438, D_089AC588[obj->unkA]));
     } else if (obj->unk2 != 10) {
-        st.a = D_09B03150_lobby_task;
-        st.b = D_09B03152_lobby_task;
-        st.c = D_09B03154_lobby_task;
-        st.d = D_09B03155_lobby_task;
-        st.e = D_09B03156_lobby_task;
-        st.f = D_09B03157_lobby_task;
-        st.g = D_09B03158_lobby_task;
-        st.i = D_09B0315C_lobby_task;
-        st.color = D_09B03160_lobby_task;
-        st.h = D_09B0315A_lobby_task;
-        st.h = obj->unk4;
+        st.unk0 = D_09B03150_lobby_task;
+        st.unk2 = D_09B03152_lobby_task;
+        st.unk4 = D_09B03154_lobby_task;
+        st.unk5 = D_09B03155_lobby_task;
+        st.unk6 = D_09B03156_lobby_task;
+        st.unk7 = D_09B03157_lobby_task;
+        st.unk8 = D_09B03158_lobby_task;
+        st.unkC = D_09B0315C_lobby_task;
+        st.unk10 = D_09B03160_lobby_task;
+        st.unkA = D_09B0315A_lobby_task;
+        st.unkA = obj->unk4;
         if (obj->unk2 > 1 || (obj->unkB & 4)) {
-            st.color = 0x80808080;
+            st.unk10 = 0x80808080;
         }
         s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05D90_lobby_task[obj->unk9]);
         func_0882FA24(&box, (char *)&st, s, 0, 0);

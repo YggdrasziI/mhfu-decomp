@@ -1,6 +1,7 @@
 /* unit_09AE6C08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE6C08_lobby_task.
  */
+#include "unk_types_game_sub.h"
 #include "unk_box.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -27,10 +28,6 @@ typedef struct LayoutS {
     s16 unk2[7];
 } LayoutS;
 
-typedef struct Style {
-    u8 unk0[20];
-} Style;
-
 extern "C" {
 
 extern u16 *D_0893AF34[];
@@ -47,7 +44,7 @@ extern LayoutS D_09B0B010_lobby_task[];
 extern LayoutS D_09B0B012_lobby_task[];
 extern LayoutS D_09B0B014_lobby_task[];
 extern LayoutS D_09B0B016_lobby_task[];
-extern Style D_09B0B028_lobby_task[];
+extern Unk09CD0610 D_09B0B028_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern void func_08819450(Unk089CBBEC *, u16, s16, s16, s32);

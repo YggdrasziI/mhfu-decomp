@@ -10,70 +10,47 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Entry {
-    struct Entry *next; /* 0x000 */
-    char name[0x100];   /* 0x004 */
-    s32 state;          /* 0x104 */
-    Unk09A65AC8_2 flags;        /* 0x108 */
-    u8 pad10A[2];
-    union {
-        struct {
-            s8 op;   /* 0x10C */
-            s8 kind; /* 0x10D */
-        } b;
-        s32 data; /* 0x10C */
-    } u;
-    char *w110;            /* 0x110 */
-    struct Entry *cache; /* 0x114 */
-    char *job;           /* 0x118 */
-    s32 buf;             /* 0x11C */
-    char *url;           /* 0x120 */
-    s32 size;            /* 0x124 */
-    s8 result;           /* 0x128 */
-    s32 code;            /* 0x12C */
-} Entry;
-
 extern void func_09A940F8_download_task(char *, char *);
 extern char *func_09A668A8_download_task(void);
 extern char *func_09A94688_download_task(char *, char *);
 extern s32 func_09A69D28_download_task(void);
 extern char *func_09A69C48_download_task(void);
 extern void func_09A67820_download_task(char *, char *, s32, s32, char *, s32, char *, s32);
-extern Entry *func_09A66F80_download_task(char *, s32, Unk09A65AC8_2 *);
+extern Unk09AA8F18 *func_09A66F80_download_task(char *, s32, Unk09A65AC8_2 *);
 extern char D_09ACED40_download_task[];
 
-void func_09A67918_download_task(Entry *e) {
+void func_09A67918_download_task(Unk09AA8F18 *e) {
     char name[0x100];
-    Entry *c;
+    Unk09AA8F18 *c;
 
-    func_09A940F8_download_task(name, e->name);
+    func_09A940F8_download_task(name, e->unk4);
     if (func_09A94688_download_task(func_09A668A8_download_task(), name) == 0) {
-        e->state = 6;
-        e->result = 1;
-        e->code = 0;
-        e->cache = 0;
+        e->unk104 = 6;
+        e->unk128 = 1;
+        e->unk12C = 0;
+        e->unk114 = 0;
         return;
     }
     if (func_09A69D28_download_task() == 0) {
         return;
     }
-    c = func_09A66F80_download_task(name, e->u.b.op, &e->flags);
+    c = func_09A66F80_download_task(name, e->unk10C.unk0_b.unk0, &e->unk108);
     if (c == 0) {
-        e->state = 6;
-        e->result = 7;
-        e->code = 0;
+        e->unk104 = 6;
+        e->unk128 = 7;
+        e->unk12C = 0;
         return;
     }
-    e->cache = c;
-    switch (c->state) {
+    e->unk114 = c;
+    switch (c->unk104) {
     case 5:
-        e->state = 5;
-        e->job = 0;
+        e->unk104 = 5;
+        e->unk118 = 0;
         break;
     case 3:
-        e->state = 3;
-        e->job = func_09A69C48_download_task();
-        func_09A67820_download_task(e->job, c->name, c->u.data, 0x8000, e->w110, e->u.b.op == 3, D_09ACED40_download_task, 1);
+        e->unk104 = 3;
+        e->unk118 = func_09A69C48_download_task();
+        func_09A67820_download_task(e->unk118, c->unk4, c->unk10C.unk0, 0x8000, e->unk110.unk0, e->unk10C.unk0_b.unk0 == 3, D_09ACED40_download_task, 1);
         break;
     case 6:
         break;

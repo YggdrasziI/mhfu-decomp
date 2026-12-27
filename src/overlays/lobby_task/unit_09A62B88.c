@@ -1,6 +1,7 @@
 /* unit_09A62B88: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A62B88_lobby_task.
  */
+#include "unk_types_game_sub.h"
 #include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -13,19 +14,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
-
-typedef struct {
-    /* 0x00 */ u16 x;
-    /* 0x02 */ u16 y;
-    /* 0x04 */ u8 b4;
-    /* 0x05 */ u8 b5;
-    /* 0x06 */ u8 b6;
-    /* 0x07 */ u8 b7;
-    /* 0x08 */ u16 h8;
-    /* 0x0A */ u16 hA;
-    /* 0x0C */ s32 wC;
-    /* 0x10 */ s32 w10;
-} Style;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
@@ -56,24 +44,24 @@ extern u16 D_09B01BE0_lobby_task[];
 
 void func_09A62B88_lobby_task(Unk09B22D70_12B10 *arg0) {
     char *obj = (char *)arg0;
-    Style st;
+    Unk09CD0610 st;
     Unk0882F580_1 box;
     char buf[0x20];
     s16 y;
     s32 i;
 
     if (*(s8 *)(obj + 0x2) != 0) {
-        st.x = D_09B02D20_lobby_task;
-        st.y = D_09B02D22_lobby_task;
-        st.b4 = D_09B02D24_lobby_task;
-        st.b5 = D_09B02D25_lobby_task;
-        st.b6 = D_09B02D26_lobby_task;
-        st.b7 = D_09B02D27_lobby_task;
-        st.h8 = D_09B02D28_lobby_task;
-        st.wC = D_09B02D2C_lobby_task;
-        st.w10 = D_09B02D30_lobby_task;
-        st.hA = D_09B02D2A_lobby_task;
-        st.hA = *(u8 *)(obj + 0xA);
+        st.unk0 = D_09B02D20_lobby_task;
+        st.unk2 = D_09B02D22_lobby_task;
+        st.unk4 = D_09B02D24_lobby_task;
+        st.unk5 = D_09B02D25_lobby_task;
+        st.unk6 = D_09B02D26_lobby_task;
+        st.unk7 = D_09B02D27_lobby_task;
+        st.unk8 = D_09B02D28_lobby_task;
+        st.unkC = D_09B02D2C_lobby_task;
+        st.unk10 = D_09B02D30_lobby_task;
+        st.unkA = D_09B02D2A_lobby_task;
+        st.unkA = *(u8 *)(obj + 0xA);
         sprintf(buf, D_09B02C48_lobby_task,
                       func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, D_09B01B04_lobby_task));
         func_0882FA24(&box, (char *)&st, buf, 0, 0);

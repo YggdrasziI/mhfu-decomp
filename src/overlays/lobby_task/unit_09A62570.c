@@ -1,6 +1,7 @@
 /* unit_09A62570: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A62570_lobby_task.
  */
+#include "unk_types_game_sub.h"
 #include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -14,36 +15,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
-
-typedef struct {
-    /* 0x00 */ u16 x;
-    /* 0x02 */ u16 y;
-    /* 0x04 */ u8 b4;
-    /* 0x05 */ u8 b5;
-    /* 0x06 */ u8 b6;
-    /* 0x07 */ u8 b7;
-    /* 0x08 */ u16 h8;
-    /* 0x0A */ u16 hA;
-    /* 0x0C */ s32 wC;
-    /* 0x10 */ s32 w10;
-} Style;
-
-typedef struct {
-    /* 0x00 */ u16 x;
-    /* 0x02 */ u16 y;
-    /* 0x04 */ u16 w;
-    /* 0x06 */ u16 h;
-    /* 0x08 */ u8 b8[4];
-    /* 0x0C */ s16 hC;
-    /* 0x0E */ s16 hE;
-    /* 0x10 */ s16 h10;
-    /* 0x12 */ s16 h12;
-    /* 0x14 */ s32 w14;
-    /* 0x18 */ s32 w18;
-    /* 0x1C */ u16 h1C[4];
-    /* 0x24 */ s16 h24;
-    /* 0x26 */ u16 h26;
-} Box;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
