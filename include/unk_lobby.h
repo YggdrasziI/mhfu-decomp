@@ -11,6 +11,30 @@
  * destructor func_09A7C4E8_lobby_task, which also set the global written next to each one. The
  * sign of the 8 and 16-bit fields is the most frequent one, not proven. */
 
+/* func_09AAF308_lobby_task (parameter 1), unk554 of the characters of the lobby: a place to stand on */
+typedef struct Unk09AAF308_1 {
+    /* 0x0 */ unsigned short unk0; /* identifier */
+    /* 0x2 */ unsigned short unk2; /* kind */
+    /* 0x4 */ float unk4;
+    /* 0x8 */ float unk8;
+    /* 0xC */ float unkC;
+    /* 0x10 */ float unk10; /* radius */
+    /* 0x14 */ unsigned short unk14; /* angle */
+    /* 0x16 */ unsigned short unk16;
+} Unk09AAF308_1; /* 0x18 bytes */
+
+/* D_09B03F78_lobby_task, func_09A7B7D0_lobby_task (result): the places of the lobby that can be used */
+typedef struct Unk09B03F78 {
+    /* 0x0 */ unsigned short unk0;
+    /* 0x2 */ unsigned char unk2; /* flags: 1, 2, 8 */
+    /* 0x3 */ unsigned char unk3;
+    /* 0x4 */ float unk4;
+    /* 0x8 */ float unk8;
+    /* 0xC */ float unkC;
+    /* 0x10 */ unsigned short unk10; /* angle */
+    char pad12[0x2];
+} Unk09B03F78; /* 0x14 bytes */
+
 /* the current dialogue; cleared as one block by func_09A7FF78_lobby_task */
 typedef struct Unk09B22D70_2C {
     /* 0x0 */ char *unk0;

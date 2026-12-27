@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A654F0_game_task.
  */
+#include "unk_types_boot.h"
 #include "unk_equip.h"
 #include "unk_objects.h"
 #include "unk_ground.h"
@@ -25,12 +26,12 @@ extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62C68;
 extern Unk09A44C5C *D_09A44C5C;
 extern Unk09A4F060 *D_09A4F060;
-extern char D_09CE10A0[];
-extern char D_09CE42B0[];
+extern Unk09CE10A0 D_09CE10A0[];
+extern Unk09CE10A0 D_09CE42B0[];
 extern char D_0899D1A0[];
 extern Unk09D1A060 *D_09D1A060;
 
-extern void func_088DA940(Unk09A652A0 *, char *);
+extern void func_088DA940(Unk09A652A0 *, Unk09CE10A0 *);
 extern void func_09A70160_game_task(Unk09A652A0 *);
 extern void func_09A6A638_game_task(Unk09A652A0 *, s16);
 extern s32 func_08828658(Unk089CBBEC *, Unk09A652A0 *);
@@ -78,7 +79,7 @@ void Unk09A652A0::vfunc_40() {
     switch (this->unk2A4) {
     case 0:
     default:
-        func_088DA940(this, D_09CE10A0 + D_09A4F060->unk288 * 16);
+        func_088DA940(this, D_09CE10A0 + D_09A4F060->unk288);
         func_09A70160_game_task(this);
         this->unk2D0 = this->unk200.x;
         this->unk2D4 = this->unk200.y;
@@ -208,7 +209,7 @@ void Unk09A652A0::vfunc_40() {
         this->unk620 = 0;
         break;
     case 1:
-        func_088DA940(this, (char *)&D_09A44C5C->unk20);
+        func_088DA940(this, (Unk09CE10A0 *)&D_09A44C5C->unk20);
         func_09A70160_game_task(this);
         this->unk2A4 = 0;
         this->unk2E6 = 0;
@@ -249,10 +250,10 @@ void Unk09A652A0::vfunc_40() {
     case 2:
     case 3:
         if (this->unk2A4 == 2) {
-            func_088DA940(this, D_09CE42B0 + D_09A4F060->unk284 * 16);
+            func_088DA940(this, D_09CE42B0 + D_09A4F060->unk284);
             func_088D8740(this, (char *)&this->unk200, this->unk1F4);
         } else {
-            func_088DA940(this, (char *)&D_09A44C5C->unk20);
+            func_088DA940(this, (Unk09CE10A0 *)&D_09A44C5C->unk20);
             func_09A70160_game_task(this);
         }
         this->unk2CC = this->unk200.y;

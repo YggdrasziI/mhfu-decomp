@@ -8,6 +8,7 @@
  * C++: member-wise structure copies, a bool comparison and virtual calls.
  * Optimized for speed: the 32-byte clear is unrolled by 8.
  */
+#include "unk_types_boot.h"
 #include "unk_pad.h"
 #include "unk_empty.h"
 #include "unk_stage.h"
@@ -40,7 +41,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 extern Unk08A62C58 *D_08A62C58;
 extern Unk09A4F060 *D_09A4F060;
-extern char D_09CE10A0[];
+extern Unk09CE10A0 D_09CE10A0[];
 
 extern s32 func_0885187C(Unk089CC438 *, s32, u32);
 extern s32 func_08851F20(Unk089CC438 *, s32);
@@ -59,7 +60,7 @@ extern void func_088D5B54(UnkObj_A *);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_088D897C(UnkObj_A *);
 extern void func_088DA2C4(Unk088CE05C *);
-extern void func_088DA940(UnkObj_A *, char *);
+extern void func_088DA940(UnkObj_A *, Unk09CE10A0 *);
 extern void func_088DA974(Unk088CE05C *, char *, s32);
 extern void func_088DAD58(Unk088CE05C *, u16);
 extern void func_09C57BA0(Unk088CE05C *, s32);
@@ -86,7 +87,7 @@ void Unk088CE05C::vfunc_10() {
     this->unk2E4 = 0x64;
     this->unk62E = 0x12C;
     this->unk29A = D_089CC438->unk6AF0E;
-    func_088DA940(this, D_09CE10A0 + D_09A4F060->unk288 * 0x10);
+    func_088DA940(this, D_09CE10A0 + D_09A4F060->unk288);
     this->unk320 = this->unk1F4;
     for (i = 0; i < 0x20; i++) {
         this->unk2FF[i] = 0;

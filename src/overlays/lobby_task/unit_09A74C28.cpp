@@ -1,6 +1,7 @@
 /* unit_09A74C28: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A74C28_lobby_task.
  */
+#include "unk_types_boot.h"
 #include "unk_task.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
@@ -17,7 +18,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 x, y, z; u16 unkC, unkE; } Rec10;
 
 typedef void (Unk09A0FDC4::*PMF)();
 
@@ -26,10 +26,10 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CC01C *D_089CC01C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Rec10 D_09B03870_lobby_task[];
+extern Unk09CE10A0 D_09B03870_lobby_task[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
-extern void func_088DA940(UnkObj_A *, Rec10 *);
+extern void func_088DA940(UnkObj_A *, Unk09CE10A0 *);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 }
 

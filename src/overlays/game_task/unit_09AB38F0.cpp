@@ -62,7 +62,7 @@ static inline f32 xz_dist(Vec *p, Vec *q) {
     return d;
 }
 
-extern "C" bool func_09AB38F0_game_task(Unk09C121B0 *self, char *arg) {
+extern "C" bool func_09AB38F0_game_task(Unk09C121B0 *self, Unk09AB38F0_1 *arg) {
     s32 i;
     s32 found;
     Unk09AC46B0 *e;
@@ -75,16 +75,16 @@ extern "C" bool func_09AB38F0_game_task(Unk09C121B0 *self, char *arg) {
     do {
         e = get_entry(self, i);
         if (e != 0 && (bool)(e->unk4 & 1) != 0) {
-            o = func_088DCEBC(D_09A4F0C4, *(u8 *)(arg + 0x14));
+            o = func_088DCEBC(D_09A4F0C4, arg->unk14);
             if (o != 0 && e->unk29A == o->unk29A &&
                 o->unk298 != 3) {
-                e->unk503 |= (u8)(1 << *(u8 *)(arg + 0x14));
-                *(s16 *)((char *)e + 0x514 + *(u8 *)(arg + 0x14) * 2) =
+                e->unk503 |= (u8)(1 << arg->unk14);
+                *(s16 *)((char *)e + 0x514 + arg->unk14 * 2) =
                     D_09BB89B0_game_task[e->unk1E8].unk146;
-                r = func_09AD2B18_game_task(e, 7, *(u8 *)(arg + 0x14));
-                func_09AD29F8_game_task(e, r[0], r[1], *(u8 *)(arg + 0x14));
-                func_09AB9FC8_game_task(e, *(u8 *)(arg + 0x14), &v, 0);
-                if (xz_dist((Vec *)arg, &v) <= *(f32 *)(arg + 0x10)) {
+                r = func_09AD2B18_game_task(e, 7, arg->unk14);
+                func_09AD29F8_game_task(e, r[0], r[1], arg->unk14);
+                func_09AB9FC8_game_task(e, arg->unk14, &v, 0);
+                if (xz_dist(&arg->unk0, &v) <= arg->unk10) {
                     found = 1;
                 }
             }

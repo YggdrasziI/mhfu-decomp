@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_types_boot.h"
 #include "unk_result.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -24,7 +25,7 @@ extern void func_0884FFE0(Unk089CC438 *, u16, s32);
 extern void func_08850010(Unk089CC438 *, u16, u16);
 extern u16 func_0885028C(Unk089CC438 *, u8, u8 *);
 extern u16 func_08850338(Unk089CC438 *, u8, u8 *);
-extern char *func_0882FD68(Unk089CBBEC *, u8);
+extern Unk08930BDC *func_0882FD68(Unk089CBBEC *, u8);
 extern float func_08850238(Unk089CC438 *, u8, u16);
 extern void func_088585E8(Unk089CC438 *, char *, s32, s32, s32);
 
@@ -61,7 +62,7 @@ void func_08874454(Unk08A62CB4 *obj) {
     s32 i5;
     s32 d1;
     s32 d2;
-    char *q;
+    Unk08930BDC *q;
     u16 v;
     u16 *x;
     u16 *y;
@@ -132,14 +133,14 @@ void func_08874454(Unk08A62CB4 *obj) {
         q = func_0882FD68(D_089CBBEC, i5);
         if (d1) {
             v = func_0885028C(D_089CC438, i5, 0);
-            if (v >= *(s16 *)(q + 4)) {
+            if (v >= q->unk4) {
                 func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 8, i5,
                               (u32)((func_08850238(D_089CC438, i5, v) + 0.05f) * 10.0f));
             }
         }
         if (d2) {
             v = func_08850338(D_089CC438, i5, 0);
-            if (v <= *(s16 *)(q + 8)) {
+            if (v <= q->unk8) {
                 func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 9, i5,
                               (u32)((func_08850238(D_089CC438, i5, v) + 0.05f) * 10.0f));
             }

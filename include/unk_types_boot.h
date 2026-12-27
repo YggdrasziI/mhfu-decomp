@@ -7,6 +7,15 @@
  * above it (_N: from the parameter N of the function, _r: from its result); the words after a field are the role
  * that the units gave to it. */
 
+/* D_09CE10A0, D_09CE42B0, D_09B03870_lobby_task, func_088DA940 (parameter 1): a place */
+typedef struct Unk09CE10A0 {
+    /* 0x0 */ float unk0;
+    /* 0x4 */ float unk4;
+    /* 0x8 */ float unk8;
+    /* 0xC */ unsigned short unkC; /* angle */
+    /* 0xE */ unsigned short unkE;
+} Unk09CE10A0; /* 0x10 bytes */
+
 /* func_088B21D0 (parameter 1), func_088B6BFC (parameter 1) */
 typedef struct Unk088B21D0_0 {
     /* 0x0 */ signed char unk0[20];
@@ -236,14 +245,14 @@ typedef struct Unk0890D7BC_1 {
 
 /* D_08930BDC, func_0881A7A4 (parameter 2) */
 typedef struct Unk08930BDC {
-    char pad0[0x1];
+    /* 0x0 */ unsigned char unk0; /* given to func_08852EE0 */
     /* 0x1 */ unsigned char unk1;
     /* 0x2 */ unsigned char unk2;
     /* 0x3 */ unsigned char unk3;
     /* 0x4 */ short unk4;
     /* 0x6 */ short unk6; /* need */
     /* 0x8 */ short unk8;
-    char padA[0x2];
+    /* 0xA */ unsigned short unkA;
     /* 0xC */ unsigned char unkC; /* kind */
 } Unk08930BDC; /* 0xE bytes */
 

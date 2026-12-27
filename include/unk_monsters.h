@@ -4,6 +4,13 @@
 #include "unk_objects.h"
 #include "unk_singleton.h"
 
+/* func_09AB38F0_game_task (parameter 1) */
+typedef struct Unk09AB38F0_1 {
+    /* 0x0 */ Vec unk0;
+    /* 0x10 */ float unk10; /* radius */
+    /* 0x14 */ unsigned char unk14; /* character */
+} Unk09AB38F0_1;
+
 /* Element of the first list of Unk09C121B0, held by the part of some kinds (unk_kinds.h). func_09AC76C8_game_task looks for
  * one in the area of a monster, made by another monster of the same family (role read from the code). */
 typedef struct Unk09C121B0_0 {

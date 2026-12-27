@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_types_boot.h"
 #include "unk_objects.h"
 #include "unk_queue.h"
 #include "unk_task.h"
@@ -39,14 +40,6 @@ typedef float f32;
 
 typedef void (Unk089BAB98::*PMF)();
 
-struct Rec10 {
-    f32 x;
-    f32 y;
-    f32 z;
-    u16 w;
-    char pad[2];
-};
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
@@ -66,7 +59,7 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09CE4708 D_09CE4708[];
-extern Rec10 D_09CE10A0[];
+extern Unk09CE10A0 D_09CE10A0[];
 
 extern void memset(void *, s32, s32);
 extern void func_088832B4(Unk08A62D8C *, s32, s32);
@@ -248,14 +241,14 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         break;
     case 12:
         if (func_09A62C10_game_task() != 0) {
-            Rec10 *r;
+            Unk09CE10A0 *r;
             func_08871BC4(D_08A62C7C);
             this->unk1C = D_089CC438->unk6AF0E;
             r = &D_09CE10A0[D_09A4F060->unk288];
-            this->unk20 = r->x;
-            this->unk24 = r->y;
-            this->unk28 = r->z;
-            this->unk2C = r->w;
+            this->unk20 = r->unk0;
+            this->unk24 = r->unk4;
+            this->unk28 = r->unk8;
+            this->unk2C = r->unkC;
             e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             e->vfunc_54(3, 0, &this->unk1C, 0);
             func_088DB068(D_09A4F0C4);

@@ -40,7 +40,7 @@ extern void func_08899954(Unk09A0B544 *, Unk089CC438 *, char *, s32);
 extern void func_08899BB0(Unk09A0B544 *);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 extern void func_088EFFD8(Unk09A5242C *);
-extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
+extern Unk09B03F78 *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7C4E0_lobby_task(Unk09B22D70 *);
 
 }
@@ -57,7 +57,7 @@ static inline s32 net_flag(s32 k) {
 }
 
 void Unk09A0FDC4::func_09A6D540_lobby_task() {
-    char *e;
+    Unk09B03F78 *e;
 
     if (online()) {
         if (D_09A1FDDC->unkD != 0) {
@@ -73,7 +73,7 @@ void Unk09A0FDC4::func_09A6D540_lobby_task() {
             break;
         }
         e = func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, D_09B22D70_lobby_task->unk24);
-        if (!(*(u8 *)(e + 2) & 1)) {
+        if (!(e->unk2 & 1)) {
             STATE(this) = -1;
             break;
         }

@@ -23,14 +23,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Spot {
-    /* 0x00 */ u16 id;
-    /* 0x02 */ u16 kind;
-    /* 0x04 */ f32 x, y, z, r;
-    /* 0x14 */ u16 angle;
-    /* 0x16 */ u16 arg;
-} Spot;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -72,7 +64,7 @@ extern u8 func_09A62E58_lobby_task(Unk09B22D70_12C74 *, u8);
 extern void func_09A683F8_lobby_task(Unk09B22D70_DA88 *);
 extern u8 func_09A7B100_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
+extern Unk09B03F78 *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7B7F0_lobby_task(Unk09B22D70 *, s32, s32);
 extern void func_09A7B810_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7B890_lobby_task(Unk09B22D70 *);
@@ -176,9 +168,9 @@ static inline void stop_ride(Unk089BAF3C *p) {
 void func_09AAD250_lobby_task(Unk089BAF3C *p) {
     Vec v;
     Unk09B22D70 *m;
-    Spot *s;
+    Unk09AAF308_1 *s;
     Unk088CE05C *t;
-    char *it;
+    Unk09B03F78 *it;
     s32 angle;
 
     switch (func_09AA97E0_lobby_task(p)) {
@@ -253,20 +245,20 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
             return;
         }
     }
-    if (((Spot *)p->unk554) != 0 && (p->unk484 & 0xB000) != 0 && (m->unk0 == 0 || m->unk0 == 8)) {
+    if (((Unk09AAF308_1 *)p->unk554) != 0 && (p->unk484 & 0xB000) != 0 && (m->unk0 == 0 || m->unk0 == 8)) {
         if (m->unk1A != 0) {
             return;
         }
-        if (m->unk0 == 8 && (((Spot *)p->unk554))->kind != 2) {
+        if (m->unk0 == 8 && (((Unk09AAF308_1 *)p->unk554))->unk2 != 2) {
             return;
         }
-        v.x = (((Spot *)p->unk554))->x;
-        v.y = (((Spot *)p->unk554))->y;
-        v.z = (((Spot *)p->unk554))->z;
+        v.x = (((Unk09AAF308_1 *)p->unk554))->unk4;
+        v.y = (((Unk09AAF308_1 *)p->unk554))->unk8;
+        v.z = (((Unk09AAF308_1 *)p->unk554))->unkC;
         v.w = 0.0f;
-        angle = (((Spot *)p->unk554))->angle;
-        if ((((Spot *)p->unk554))->kind == 1) {
-            it = func_09A7B7D0_lobby_task(m, (((Spot *)p->unk554))->arg);
+        angle = (((Unk09AAF308_1 *)p->unk554))->unk14;
+        if ((((Unk09AAF308_1 *)p->unk554))->unk2 == 1) {
+            it = func_09A7B7D0_lobby_task(m, (((Unk09AAF308_1 *)p->unk554))->unk16);
             switch (*(u16 *)it) {
             case 0x55:
                 if (func_09C19580(D_09CFB798, 7) == 0) {
@@ -284,33 +276,33 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
                 }
                 break;
             }
-            if (*(u8 *)(it + 2) & 1) {
+            if (it->unk2 & 1) {
                 if (p->unk484 & 0x8000) {
                     if (func_09A7BFA8_lobby_task(m) == 1) {
                         func_09A7B100_lobby_task(m, 0);
                         return;
                     }
-                    func_09A7B7F0_lobby_task(m, (((Spot *)p->unk554))->arg, 0);
+                    func_09A7B7F0_lobby_task(m, (((Unk09AAF308_1 *)p->unk554))->unk16, 0);
                 } else if (p->unk484 & 0x2000) {
                     if (func_09A7BFA8_lobby_task(m) == 1) {
                         func_09A7B100_lobby_task(m, 0);
                         return;
                     }
-                    func_09A7B7F0_lobby_task(m, (((Spot *)p->unk554))->arg, 1);
+                    func_09A7B7F0_lobby_task(m, (((Unk09AAF308_1 *)p->unk554))->unk16, 1);
                 }
             } else if (p->unk484 & 0x8000) {
                 if (func_09A7BFA8_lobby_task(m) == 1) {
                     func_09A7B100_lobby_task(m, 0);
                     return;
                 }
-                func_09A7B7F0_lobby_task(m, (((Spot *)p->unk554))->arg, 0);
+                func_09A7B7F0_lobby_task(m, (((Unk09AAF308_1 *)p->unk554))->unk16, 0);
             } else if (p->unk484 & 0x1000) {
-                if (func_09A62E58_lobby_task(D_09B0FF88_lobby_task, *(u8 *)(it + 3)) == 1) {
+                if (func_09A62E58_lobby_task(D_09B0FF88_lobby_task, it->unk3) == 1) {
                     if (func_09A7BFA8_lobby_task(m) == 1) {
                         func_09A7B100_lobby_task(m, 0);
                         return;
                     }
-                    func_09A62D78_lobby_task(D_09B0FF88_lobby_task, *(u8 *)(it + 3));
+                    func_09A62D78_lobby_task(D_09B0FF88_lobby_task, it->unk3);
                 }
             } else {
                 return;
@@ -318,8 +310,8 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
         } else if ((p->unk484 & 0x8000) == 0) {
             return;
         }
-        s = ((Spot *)p->unk554);
-        switch (s->kind) {
+        s = ((Unk09AAF308_1 *)p->unk554);
+        switch (s->unk2) {
         case 0:
         case 1:
         case 4:
@@ -350,14 +342,14 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
                         func_09C2B9A0(D_09CFBC28, 0);
                         m->unk0 = 0x1C;
                         m->unk8 = 1;
-                        m->unk22 = (((Spot *)p->unk554))->arg;
+                        m->unk22 = (((Unk09AAF308_1 *)p->unk554))->unk16;
                     } else {
                         func_09A7BA50_lobby_task(m, 0);
                         func_09C2B730(D_09CFBC28, 3, func_09A7B790_lobby_task(m, D_09B052E6_lobby_task), 0x12);
                         func_09C2B9A0(D_09CFBC28, 1);
                         m->unk0 = 0x1B;
                         m->unk8 = 1;
-                        m->unk22 = (((Spot *)p->unk554))->arg;
+                        m->unk22 = (((Unk09AAF308_1 *)p->unk554))->unk16;
                     }
                 } else if (m->unk0 == 8) {
                     func_09A7BA50_lobby_task(m, 0);
@@ -370,12 +362,12 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
                     func_09C2B730(D_09CFBC28, 0x41, func_09A7B790_lobby_task(m, D_09B052D0_lobby_task), 0x12);
                     m->unk0 = 0x16;
                     m->unk10[0] = 0;
-                    m->unk22 = (((Spot *)p->unk554))->arg;
+                    m->unk22 = (((Unk09AAF308_1 *)p->unk554))->unk16;
                 }
             } else if (D_089CC438->unk6AF0E == 0x55) {
-                func_09A7B9E8_lobby_task(m, (((Spot *)p->unk554))->arg);
+                func_09A7B9E8_lobby_task(m, (((Unk09AAF308_1 *)p->unk554))->unk16);
             } else {
-                func_09A7B810_lobby_task(m, (((Spot *)p->unk554))->arg);
+                func_09A7B810_lobby_task(m, (((Unk09AAF308_1 *)p->unk554))->unk16);
             }
             return;
         case 5:
@@ -386,8 +378,8 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
             if (func_0889E368(D_09A0B544) != 0) {
                 s32 on = online();
 
-                if (on == 0 || (on != 0 && seat_free(D_09A0B544, *(s8 *)((Spot *)p->unk554)) != 0)) {
-                    func_09AAF870_lobby_task(p, &v, angle, *(s8 *)((Spot *)p->unk554));
+                if (on == 0 || (on != 0 && seat_free(D_09A0B544, *(s8 *)((Unk09AAF308_1 *)p->unk554)) != 0)) {
+                    func_09AAF870_lobby_task(p, &v, angle, *(s8 *)((Unk09AAF308_1 *)p->unk554));
                 } else {
                     return;
                 }
@@ -400,7 +392,7 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
                 *c = 0x5A;
                 D_09B22D70_lobby_task->unk0 = 0x14;
                 D_09B22D70_lobby_task->unk8 = 1;
-                func_09AB0C58_lobby_task(p, *(s8 *)((Spot *)p->unk554));
+                func_09AB0C58_lobby_task(p, *(s8 *)((Unk09AAF308_1 *)p->unk554));
             }
             return;
         case 9:
@@ -448,15 +440,15 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
             m->unk8 = 1;
             break;
         case 14:
-            if (s->id <= func_09C294B8(D_09CFBBF0)) {
-                func_09A7B910_lobby_task(m, s->arg);
+            if (s->unk0 <= func_09C294B8(D_09CFBBF0)) {
+                func_09A7B910_lobby_task(m, s->unk16);
                 m->unk8 = 1;
             }
             return;
         case 15:
-            if (func_09C294F8(D_09CFBBF0, s->arg) != 0) {
+            if (func_09C294F8(D_09CFBBF0, s->unk16) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
-                D_09CFBBF0->unk0 = (((Spot *)p->unk554))->arg;
+                D_09CFBBF0->unk0 = (((Unk09AAF308_1 *)p->unk554))->unk16;
                 v.x -= 80.0f;
                 vec_copy(&v, (Vec *)&p->unk650);
                 p->unk320 = angle;
@@ -465,9 +457,9 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
             }
             break;
         case 16:
-            if (func_09C29548(D_09CFBBF0, s->arg) != 0) {
+            if (func_09C29548(D_09CFBBF0, s->unk16) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
-                D_09CFBBF0->unk0 = (((Spot *)p->unk554))->arg;
+                D_09CFBBF0->unk0 = (((Unk09AAF308_1 *)p->unk554))->unk16;
                 (p)->vfunc_6C(8, 1, 0);
             }
             break;
@@ -498,10 +490,10 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
             }
             break;
         case 20:
-            if (func_09C29630(D_09CFBBF0, s->arg) != 0) {
+            if (func_09C29630(D_09CFBBF0, s->unk16) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
                 D_09B22D70_lobby_task->unk8 = 1;
-                D_09CFBBF0->unk0 = (((Spot *)p->unk554))->arg;
+                D_09CFBBF0->unk0 = (((Unk09AAF308_1 *)p->unk554))->unk16;
                 (p)->vfunc_6C(8, 8, 0);
             }
             break;

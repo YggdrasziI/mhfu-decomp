@@ -32,11 +32,11 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u8 D_09B02D38_lobby_task[];
 
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
+extern Unk09B03F78 *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7B7F0_lobby_task(Unk09B22D70 *, s32, s32);
 
-static inline s32 is_on(char *r) {
-    return (*(u8 *)(r + 2) & 1) != 0;
+static inline s32 is_on(Unk09B03F78 *r) {
+    return (r->unk2 & 1) != 0;
 }
 
 static inline void toggle(Unk09A44C5C *arg0, s32 on) {

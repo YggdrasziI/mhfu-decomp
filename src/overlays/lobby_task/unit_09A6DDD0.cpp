@@ -64,7 +64,7 @@ extern void func_09C2B278(Unk09CFBC28 *);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 extern void func_09C2B9A8(Unk09CFBC28 *, u8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
+extern Unk09B03F78 *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7C9B8_lobby_task(Unk09B23690 *, s32, char *);
 extern void func_09A7CB38_lobby_task(Unk09B23690 *, s32);
 extern void func_09ABE1C8_lobby_task(Unk089BB034 *, s32, Vec *);

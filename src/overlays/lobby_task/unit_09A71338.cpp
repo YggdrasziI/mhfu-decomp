@@ -67,7 +67,7 @@ extern void func_088DDF50(Unk09A4F0D0 *, s32);
 extern void func_09A639C0_lobby_task(Unk09B22D70_12C74 *);
 extern void func_09A79200_lobby_task(Unk08A62D90 *);
 extern void func_09A7B390_lobby_task(Unk09B22D70 *);
-extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
+extern Unk09B03F78 *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7C898_lobby_task(Unk09B23690 *);
 extern void func_09A7D3C0_lobby_task(Unk09B23690 *);
 extern void func_09AAEEA8_lobby_task(UnkObj_A *, s32, s32);
@@ -129,19 +129,19 @@ void Unk09A0FDC4::func_09A71338_lobby_task() {
         s32 id = D_09B22D70_lobby_task->unk24;
 
         if (id != -1) {
-            char *e = func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, id);
+            Unk09B03F78 *e = func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, id);
 
             this->unk3C = *(u16 *)e;
-            this->unk40 = *(f32 *)(e + 0x4);
-            this->unk44 = *(f32 *)(e + 0x8);
-            this->unk48 = *(f32 *)(e + 0xC);
-            this->unk4C = *(u16 *)(e + 0x10);
+            this->unk40 = e->unk4;
+            this->unk44 = e->unk8;
+            this->unk48 = e->unkC;
+            this->unk4C = e->unk10;
             func_09A639C0_lobby_task(D_09B0FF88_lobby_task);
             if (this->unk3C != D_09B0FF88_lobby_task->unk2) {
                 func_088C349C(D_09A4F060);
                 func_088C7064(D_09A4F060);
                 func_088C6A90(D_09A4F060);
-                if (!(*(u8 *)(e + 0x2) & 8)) {
+                if (!(e->unk2 & 8)) {
                     func_09A7B390_lobby_task(D_09B22D70_lobby_task);
                     func_088DDF50(D_09A4F0D0, 0);
                 }

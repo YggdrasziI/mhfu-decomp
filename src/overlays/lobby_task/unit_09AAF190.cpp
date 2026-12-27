@@ -1,6 +1,7 @@
 /* unit_09AAF190: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAF190_lobby_task.
  */
+#include "unk_lobby.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -14,43 +15,35 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Spot {
-    u16 id;
-    u16 kind;
-    f32 x, y, z, r;
-    u16 angle;
-    u16 arg;
-} Spot;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern u8 func_09AAF308_lobby_task(UnkObj_A *, Spot *);
+extern u8 func_09AAF308_lobby_task(UnkObj_A *, Unk09AAF308_1 *);
 
 void func_09AAF190_lobby_task(Unk088CE05C *p) {
-    Spot *e;
+    Unk09AAF308_1 *e;
     s32 i;
 
     if (p->unk1E6 != D_089CC438->unk28) {
         return;
     }
-    *(Spot * *)&p->unk554 = 0;
-    e = (Spot *)D_09A4F060->unk0->vfunc_28()->unk10;
+    *(Unk09AAF308_1 * *)&p->unk554 = 0;
+    e = (Unk09AAF308_1 *)D_09A4F060->unk0->vfunc_28()->unk10;
     if (e != 0) {
         for (i = 0; i < D_09A4F060->unk0->vfunc_28()->unk3E; e++, i++) {
-            if (p->unk200.y >= e->y - 50.0f && p->unk200.y < 300.0f + e->y) {
-                f32 dx = p->unk200.x - e->x;
-                f32 dz = p->unk200.z - e->z;
-                if (dx * dx + dz * dz <= e->r * e->r) {
+            if (p->unk200.y >= e->unk8 - 50.0f && p->unk200.y < 300.0f + e->unk8) {
+                f32 dx = p->unk200.x - e->unk4;
+                f32 dz = p->unk200.z - e->unkC;
+                if (dx * dx + dz * dz <= e->unk10 * e->unk10) {
                     if (func_09AAF308_lobby_task(p, e) == 1) {
-                        *(Spot * *)&p->unk554 = e;
+                        *(Unk09AAF308_1 * *)&p->unk554 = e;
                     }
                     return;
                 }
             }
         }
-        *(Spot * *)&p->unk554 = 0;
+        *(Unk09AAF308_1 * *)&p->unk554 = 0;
     }
 }
 

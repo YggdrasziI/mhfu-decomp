@@ -5,6 +5,28 @@
 #include "unk_objects.h"
 #include "unk_singleton.h"
 
+/* Point of a path of the camera */
+typedef struct Unk089CBBE4_A90_20_r_100 {
+    /* 0x0 */ float unk0[3];
+    /* 0xC */ float unkC;
+} Unk089CBBE4_A90_20_r_100;
+
+/* Unk089CBBE4_A90 from 0x20, func_0888A49C (parameter 2), func_0888B994 (parameter 2) */
+typedef struct Unk089CBBE4_A90_20_r {
+    char pad0[0x100];
+    /* 0x100 */ Unk089CBBE4_A90_20_r_100 unk100[0x16];
+    /* 0x260 */ unsigned char unk260; /* number of unk100 in use */
+    /* 0x261 */ unsigned char unk261;
+} Unk089CBBE4_A90_20_r;
+
+/* Unk089CBBE4 from 0xA98, func_0888A49C (parameter 1), func_0888B994 (parameter 1) */
+typedef struct Unk089CBBE4_A98 {
+    /* 0x0 */ float unk0;
+    /* 0x4 */ float unk4; /* unk0 over the unkC of the point */
+    /* 0x8 */ unsigned char unk8; /* point */
+    char pad9[7];
+} Unk089CBBE4_A98;
+
 /* 0x20 bytes: the settings of the first view (table D_08933AE0) */
 typedef struct Unk089CBBE4_B0_A0_0_6C {
     /* 0x0 */ float unk0;

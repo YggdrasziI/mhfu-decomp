@@ -29,13 +29,13 @@ extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_09A63848_lobby_task(char *, u8);
 extern void func_09A63588_lobby_task(char *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
-extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
+extern Unk09B03F78 *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7B7F0_lobby_task(Unk09B22D70 *, s32, s32);
 extern void func_09A7B890_lobby_task(Unk09B22D70 *);
 extern s32 func_09A7BE60_lobby_task(Unk09B22D70 *, s32, s32);
 
-static inline s32 is_on(char *r) {
-    return (*(u8 *)(r + 2) & 1) != 0;
+static inline s32 is_on(Unk09B03F78 *r) {
+    return (r->unk2 & 1) != 0;
 }
 
 static inline void toggle(char *arg0, s32 on) {

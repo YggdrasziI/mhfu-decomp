@@ -9,18 +9,18 @@ typedef unsigned char u8;
 
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern s32 func_0888A49C(void *, char *, char *, s32);
-extern s32 func_0888A538(void *, char *, char *, s32);
+extern s32 func_0888A49C(void *, Unk089CBBE4_A98 *, Unk089CBBE4_A90_20_r *, s32);
+extern s32 func_0888A538(void *, Unk089CBBE4_A98 *, Unk089CBBE4_A90_20_r *, s32);
 
 s32 func_0888A330(char *arg0, s32 arg1, u8 arg2) {
     Unk089CBBE4 *p = D_089CBBE4;
-    char *v = ((char *)p->unkA90);
+    Unk089CBBE4_A90 *v = p->unkA90;
 
     if (v == 0) {
         return 0;
     }
     if (arg2 == 0) {
-        return func_0888A49C(arg0, (char *)p + 0xA98, v + 0x20, arg1);
+        return func_0888A49C(arg0, (Unk089CBBE4_A98 *)&p->unkA98, (Unk089CBBE4_A90_20_r *)&v->unk20, arg1);
     }
-    return func_0888A538(arg0, (char *)p + 0xA98, v + 0x20, arg1);
+    return func_0888A538(arg0, (Unk089CBBE4_A98 *)&p->unkA98, (Unk089CBBE4_A90_20_r *)&v->unk20, arg1);
 }

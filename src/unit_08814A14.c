@@ -31,7 +31,7 @@ typedef struct Blk {
     Sub sub[1];
 } Blk;
 
-void func_08814A14(Unk089CBBE4 *arg0, char *arg1) {
+void func_08814A14(Unk089CBBE4 *arg0, Unk089CBBE4_AAC *arg1) {
     Blk *p;
     s32 n;
     Ent *e;
@@ -43,10 +43,10 @@ void func_08814A14(Unk089CBBE4 *arg0, char *arg1) {
         arg0->unkAAC = 0;
         return;
     }
-    arg0->unkAAC = (Unk089CBBE4_AAC *)arg1;
-    p = (Blk *)(arg1 + 0x30);
-    *(Blk **)(arg1 + 0x28) = p;
-    for (n = *(u16 *)(arg1 + 2); n > 0; n--) {
+    arg0->unkAAC = arg1;
+    p = (Blk *)arg1->unk30;
+    arg1->unk28 = (Unk089CBBE4_A90 *)p;
+    for (n = arg1->unk2; n > 0; n--) {
         if (p->off1C != 0) {
             p->off18 = (s32)((char *)p + p->off18);
             p->off1C = (s32)((char *)p + p->off1C);
@@ -57,26 +57,26 @@ void func_08814A14(Unk089CBBE4 *arg0, char *arg1) {
         }
     }
     total = 0;
-    if (*(s32 *)(arg1 + 0x1C) != 0) {
-        e = (Ent *)(arg1 + *(s32 *)(arg1 + 0x1C));
-        *(Ent **)(arg1 + 0x1C) = e;
-        for (n = *(u16 *)(arg1 + 4) * *(u16 *)(arg1 + 6); n > 0; n--, e++) {
+    if (arg1->unk1C != 0) {
+        e = (Ent *)((char *)arg1 + (s32)arg1->unk1C);
+        arg1->unk1C = (Unk089CBBE4_AAC_1C *)e;
+        for (n = arg1->unk4 * arg1->unk6; n > 0; n--, e++) {
             if (e->count != 0) {
-                e->off = (s32)(arg1 + e->off);
+                e->off = (s32)((char *)arg1 + e->off);
                 total += e->count;
             }
         }
     } else {
-        *(s32 *)(arg1 + 0x1C) = 0;
+        arg1->unk1C = 0;
     }
-    if (*(s32 *)(arg1 + 0x20) != 0) {
-        q = (s32 *)(arg1 + *(s32 *)(arg1 + 0x20));
-        *(s32 **)(arg1 + 0x20) = q;
+    if (arg1->unk20 != 0) {
+        q = (s32 *)((char *)arg1 + (s32)arg1->unk20);
+        arg1->unk20 = (Unk089CBBE4_A90 **)q;
         for (i = total; i > 0; i--) {
-            *q = (s32)(arg1 + *q);
+            *q = (s32)((char *)arg1 + *q);
             q++;
         }
     } else {
-        *(s32 *)(arg1 + 0x20) = 0;
+        arg1->unk20 = 0;
     }
 }

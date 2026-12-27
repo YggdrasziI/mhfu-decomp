@@ -2,18 +2,19 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_types_boot.h"
 #include "unk_objects.h"
 
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-void func_088DA940(Unk089BB330 *arg0, char *arg1) {
-    arg0->unk200.x = *(f32 *)arg1;
-    arg0->unk200.y = *(f32 *)(arg1 + 4);
-    arg0->unk200.z = *(f32 *)(arg1 + 8);
+void func_088DA940(Unk089BB330 *arg0, Unk09CE10A0 *arg1) {
+    arg0->unk200.x = arg1->unk0;
+    arg0->unk200.y = arg1->unk4;
+    arg0->unk200.z = arg1->unk8;
     arg0->unk1F0 = 0;
-    arg0->unk1F4 = (s32) *(u16 *)(arg1 + 0xC);
+    arg0->unk1F4 = (s32) arg1->unkC;
     arg0->unk1F8 = 0;
-    arg0->unk320 = (u16) *(u16 *)(arg1 + 0xC);
+    arg0->unk320 = (u16) arg1->unkC;
 }

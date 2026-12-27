@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A74148_game_task.
  */
+#include "unk_types_boot.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_stage.h"
@@ -33,14 +34,6 @@ typedef unsigned long long u64;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-struct Rec10 {
-    f32 x;
-    f32 y;
-    f32 z;
-    u16 w;
-    char pad[2];
-};
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -118,7 +111,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
-extern Rec10 D_09CE10A0[];
+extern Unk09CE10A0 D_09CE10A0[];
 extern s16 D_09BB7538_game_task[];
 extern s16 D_09BB753A_game_task[];
 extern s16 D_09BB753C_game_task[];
@@ -130,7 +123,7 @@ extern u16 D_09BB7526_game_task[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Unk089CC438_696FC *func_08857C38(Unk089CC438 *);
 extern void func_09A87F28_game_task(Unk089BB330 *);
-extern void func_088DA940(Unk089BB330 *, Rec10 *);
+extern void func_088DA940(Unk089BB330 *, Unk09CE10A0 *);
 extern void func_09A681B8_game_task(Unk089BB330 *);
 extern void func_09C60CA0(Unk089BB330 *, s32, s32, s32, s32, f32);
 extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
