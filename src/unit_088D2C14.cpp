@@ -12,6 +12,7 @@
  */
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_records.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -21,16 +22,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Pair {
-    s32 key;
-    s16 *val;
-} Pair;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Pair *D_089B70AC[];
-extern Pair *D_089B70B4[];
+extern UnkRec8_D *D_089B70AC[];
+extern UnkRec8_D *D_089B70B4[];
 extern Unk088CE05C_6D4 D_089B73DC[];
 
 extern s32 func_08851C3C(Unk089CC438 *, s32, s32);
@@ -54,7 +50,7 @@ void func_088D2C14(Unk088CE05C *arg0) {
     s16 j;
     s32 id;
     s16 *p;
-    Pair *tbl;
+    UnkRec8_D *tbl;
     s32 v;
 
     arg0->unk410 &= ~0x200;
@@ -78,9 +74,9 @@ void func_088D2C14(Unk088CE05C *arg0) {
     } else {
         tbl = D_089B70AC[arg0->unk4E0];
     }
-    for (; tbl->key != -1; tbl++) {
-        if (tbl->key == (u16) id) {
-            p = tbl->val;
+    for (; tbl->unk0 != -1; tbl++) {
+        if (tbl->unk0 == (u16) id) {
+            p = tbl->unk4;
             break;
         }
     }

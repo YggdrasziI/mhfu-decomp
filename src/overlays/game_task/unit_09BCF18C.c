@@ -94,8 +94,9 @@ typedef struct {
     u32 unk6C[3]; /* trailing, read by no code */
 } UnkRec78;
 
-extern char D_09BC93F0_game_task[];
-extern char D_09BCA960_game_task[];
+extern UnkRec8_A D_09BC93F0_game_task[];
+extern UnkRec8_A D_09BCA960_game_task[];
+extern UnkRec8_A D_09BCC380_game_task[];
 extern u32 D_09BCF198_game_task[2];
 extern UnkRecD8 D_09BCF1A0_game_task;
 extern UnkRec38 D_09BCF278_game_task;
@@ -4305,7 +4306,7 @@ UnkRec8_A D_09BD3E08_game_task[2] = {
 
 void *D_09BD3E18_game_task[8] = {
     &D_09BC93F0_game_task, &D_09BD3D48_game_task, &D_09BCA960_game_task, &D_09BD3DC8_game_task,
-    &D_09BD3DE8_game_task, &D_09BD3E08_game_task, (void *)0x09BCC380, 0,
+    &D_09BD3DE8_game_task, &D_09BD3E08_game_task, D_09BCC380_game_task, 0,
 };
 
 u32 D_09BD3E38_game_task[72] = {
@@ -7017,7 +7018,7 @@ UnkRec8_A D_09BD8ED8_game_task[1] = {
 
 void *D_09BD8EE0_game_task[8] = {
     &D_09BC93F0_game_task, &D_09BD8EB0_game_task, &D_09BCA960_game_task, &D_09BD8EC8_game_task,
-    &D_09BD8ED0_game_task, &D_09BD8ED8_game_task, (void *)0x09BCC380, 0,
+    &D_09BD8ED0_game_task, &D_09BD8ED8_game_task, D_09BCC380_game_task, 0,
 };
 
 UnkRecC_A D_09BD8F00_game_task[30] = {

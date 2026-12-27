@@ -123,3 +123,5 @@ func_09B9F158_game_task = 0x09B9F158; // type:func size:0x10
 func_09B9F168_game_task = 0x09B9F168; // type:func size:0x8
 func_09B9F170_game_task = 0x09B9F170; // type:func size:0x10
 func_09B9F180_game_task = 0x09B9F180; // type:func size:0x8
+// list of {area, count, routes}, after three records of 24 bytes that belong to another list
+D_09BCC380_game_task = 0x09BCC380;

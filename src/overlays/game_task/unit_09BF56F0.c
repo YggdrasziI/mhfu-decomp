@@ -28,8 +28,8 @@ typedef struct {
     u32 unk24[3]; /* trailing, read by no code */
 } UnkRec30_2;
 
-extern char D_09BC93F0_game_task[];
-extern char D_09BCA960_game_task[];
+extern UnkRec8_A D_09BC93F0_game_task[];
+extern UnkRec8_A D_09BCA960_game_task[];
 extern u32 D_09BF56F0_game_task[10];
 extern u32 D_09BF5718_game_task[2];
 extern u32 D_09BF5720_game_task[2];

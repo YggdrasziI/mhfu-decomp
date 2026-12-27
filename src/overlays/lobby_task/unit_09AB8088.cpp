@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AB8088_lobby_task.
  */
 #include "unk_classes.h"
+#include "unk_records.h"
 
 /* Clears the four 0x40-byte slots at +0x6F0 and fills the list of up to four
  * 0x12-byte records of D_089B73DC at +0x6D4 (count at +0x6D0) from the table
@@ -15,15 +16,10 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Pair {
-    s32 key;
-    s16 *val;
-} Pair;
-
 extern "C" {
 
-extern Pair *D_089B70AC[];
-extern Pair *D_089B70B4[];
+extern UnkRec8_D *D_089B70AC[];
+extern UnkRec8_D *D_089B70B4[];
 extern Unk088CE05C_6D4 D_089B73DC[];
 
 static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
@@ -52,7 +48,7 @@ void func_09AB8088_lobby_task(Unk089BAFB8 *arg0) {
     s16 j;
     s32 id;
     s16 *p;
-    Pair *tbl;
+    UnkRec8_D *tbl;
     s32 v;
 
     arg0->unk6D0 = 0;
@@ -75,9 +71,9 @@ void func_09AB8088_lobby_task(Unk089BAFB8 *arg0) {
     } else {
         tbl = D_089B70AC[arg0->unk4E0];
     }
-    for (; tbl->key != -1; tbl++) {
-        if (tbl->key == (u16) id) {
-            p = tbl->val;
+    for (; tbl->unk0 != -1; tbl++) {
+        if (tbl->unk0 == (u16) id) {
+            p = tbl->unk4;
             break;
         }
     }

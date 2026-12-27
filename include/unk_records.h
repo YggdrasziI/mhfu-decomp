@@ -29,6 +29,13 @@ typedef struct {
     void *unk4;
 } UnkRec8_C;
 
+/* {identifier, list closed by -1} entry, identifier -1 ends the entries: func_088D2C14,
+ * func_09AB8088_lobby_task. */
+typedef struct {
+    signed int unk0;
+    signed short *unk4;
+} UnkRec8_D;
+
 /* Point read with a 12-byte stride: func_09AB9070_game_task (Vec3),
  * func_09B32C08_game_task (Vec3), func_09AE8A90_game_task (Pt). */
 typedef struct {
