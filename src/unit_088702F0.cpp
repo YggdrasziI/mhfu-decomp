@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_types_boot.h"
 #include "unk_monsters.h"
 #include "unk_queue.h"
 #include "unk_files.h"
@@ -32,14 +33,14 @@ extern Unk08A62D8C *D_08A62D8C;
 
 extern void func_0886E978(Unk08A62C7C *, s32);
 extern void func_0886E92C(Unk08A62C7C *, s32);
-extern void func_088707D4(Unk08A62C7C *, u8 *);
+extern void func_088707D4(Unk08A62C7C *, Unk088AB514_2 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, u8);
 extern s32 func_0886C59C(Unk08A62C7C *, UnkObj_A *, s32, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_0886E130(Unk08A62C7C *, s32, s32);
-void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2);
+void func_088702F0(Unk08A62C7C *arg0, s32 arg1, Unk088AB514_2 *arg2);
 }
 
 static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
@@ -49,7 +50,7 @@ static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     return base->unk1220[i];
 }
 
-void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
+void func_088702F0(Unk08A62C7C *arg0, s32 arg1, Unk088AB514_2 *arg2) {
     Unk09A4F0D0 *p;
     u8 k;
     char *f;
@@ -59,7 +60,7 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
     s32 v;
     s32 j;
 
-    switch (*arg2) {
+    switch (arg2->unk0) {
     case 2:
         arg0->unk110 |= 1 << ((u8)arg1 + 8);
         func_0886E978(arg0, 0);
@@ -72,14 +73,14 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
         func_0886E92C(arg0, 0);
         break;
     case 5:
-        v = *(s16 *)(arg2 + 4);
-        v = *(u16 *)(arg2 + 6) | ((v << 16) & 0xFFFF0000);
+        v = arg2->unk4;
+        v = (u16)arg2->unk6 | ((v << 16) & 0xFFFF0000);
         if (v < arg0->unk10) {
             arg0->unk10 = v;
         }
         break;
     case 6:
-        v = *(s16 *)(arg2 + 4);
+        v = arg2->unk4;
         if (arg0->unk20 < v) {
             arg0->unk20 = v;
             p = D_09A4F0D0;
@@ -97,7 +98,7 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
     case 9:
         e = func_088DCEBC(D_09A4F0C4, arg1);
         if (e != 0) {
-            func_0886C59C(arg0, e, *(u16 *)(arg2 + 4), *(s16 *)(arg2 + 6));
+            func_0886C59C(arg0, e, (u16)arg2->unk4, arg2->unk6);
         }
         break;
     case 10:
@@ -114,13 +115,13 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
     case 12:
         k = arg1;
         arg0->unk110 |= 1 << k;
-        arg0->unk84[0][k * 2] = *(s16 *)(arg2 + 4);
+        arg0->unk84[0][k * 2] = arg2->unk4;
         break;
     case 13:
         k = arg1;
         arg0->unk110 |= 1 << (k + 4);
-        arg0->unk10C |= *(s16 *)(arg2 + 4) << 16;
-        arg0->unk10C |= *(s16 *)(arg2 + 6);
+        arg0->unk10C |= arg2->unk4 << 16;
+        arg0->unk10C |= arg2->unk6;
         break;
     case 14:
         if (arg0->unk12D != 0) {
@@ -130,30 +131,30 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
         }
         break;
     case 20:
-        w = *(s16 *)(arg2 + 4);
-        w = *(u16 *)(arg2 + 6) | ((w << 16) & 0xFFFF0000);
-        if (*(s16 *)(arg2 + 0xA) != -1) {
+        w = arg2->unk4;
+        w = (u16)arg2->unk6 | ((w << 16) & 0xFFFF0000);
+        if (arg2->unkA != -1) {
             *(char **)&arg0->unk24 = 0;
             for (j = 0; j < 20; j++) {
                 f = (char *)get_entry(D_09C121B0, j);
-                if (f != 0 && *(s16 *)(f + 0x4AC) == *(s16 *)(arg2 + 0xA)) {
+                if (f != 0 && *(s16 *)(f + 0x4AC) == arg2->unkA) {
                     *(char **)&arg0->unk24 = f;
                     break;
                 }
             }
         }
-        func_0886E130(arg0, *(u16 *)(arg2 + 8), w);
+        func_0886E130(arg0, (u16)arg2->unk8, w);
         break;
     case 15:
-        v = *(s16 *)(arg2 + 4);
-        arg0->unk5B0[(u8)arg1] = *(u16 *)(arg2 + 6) | ((v << 16) & 0xFFFF0000);
+        v = arg2->unk4;
+        arg0->unk5B0[(u8)arg1] = (u16)arg2->unk6 | ((v << 16) & 0xFFFF0000);
         break;
     case 16:
-        v = *(u16 *)(arg2 + 4);
-        arg0->unk5B8 |= (u64)(u32)v + (u32)((*(s16 *)(arg2 + 6) << 16) & 0xFFFF0000) + ((u64)*(u16 *)(arg2 + 8) << 32);
+        v = (u16)arg2->unk4;
+        arg0->unk5B8 |= (u64)(u32)v + (u32)((arg2->unk6 << 16) & 0xFFFF0000) + ((u64)(u16)arg2->unk8 << 32);
         break;
     case 18:
-        v = *(s16 *)(arg2 + 4);
+        v = arg2->unk4;
         if (arg0->unk724 < v) {
             arg0->unk724 = v;
             arg0->unk678 = -1;
@@ -165,7 +166,7 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
         break;
     case 21:
         k = arg1;
-        arg0->unk768[*(s16 *)(arg2 + 4)].unk20[*(s16 *)(arg2 + 6)] |= (u8)(1 << k);
+        arg0->unk768[arg2->unk4].unk20[arg2->unk6] |= (u8)(1 << k);
         break;
     }
 }

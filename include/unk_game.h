@@ -443,7 +443,8 @@ typedef struct Unk089CC438 {
     /* 0x2E */ unsigned char unk2E;
     char pad2F[0x1];
     /* 0x30 */ Unk089CC438_30 unk30[6];
-    char pad378[0x8];
+    /* 0x378 */ unsigned char unk378;
+    char pad379[0x7];
     /* 0x380 */ unsigned char unk380;
     /* 0x381 */ unsigned char unk381;
     char pad382[0x6];

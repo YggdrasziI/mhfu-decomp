@@ -5,33 +5,29 @@
  * Dispatches the phase of the record D_09A440BC (as func_088B3130).
  */
 
-typedef unsigned char u8;
+#include "unk_types_boot.h"
 
-typedef struct {
-    char unk0[0x20];
-    u8 unk20;
-    u8 unk21;
-} State;
+typedef unsigned char u8;
 
 extern char D_09A440BC[];
 
-extern void func_088B4274(char *);
-extern void func_088B455C(char *);
-extern void func_088B45B0(char *);
+extern void func_088B4274(Unk088B48A4_0 *);
+extern void func_088B455C(Unk088B48A4_0 *);
+extern void func_088B45B0(Unk088B48A4_0 *);
 
 void func_088B41F8(void) {
-    State *p = (State *) D_09A440BC;
+    Unk088B48A4_0 *p = (Unk088B48A4_0 *) D_09A440BC;
 
     if (p->unk20 != 0) {
         switch (p->unk21) {
         case 0:
-            func_088B4274((char *) p);
+            func_088B4274(p);
             break;
         case 1:
-            func_088B455C((char *) p);
+            func_088B455C(p);
             break;
         case 2:
-            func_088B45B0((char *) p);
+            func_088B45B0(p);
             break;
         }
     }

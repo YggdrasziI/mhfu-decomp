@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_types_boot.h"
 #include "unk_monsters.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
@@ -22,7 +23,7 @@ extern void func_09AC8630(UnkObj_A *, u16, u16);
 extern void func_0886AEEC(Unk08A62C7C *, UnkObj_A *);
 extern s32 func_0886AF2C(Unk08A62C7C *, s32);
 extern void func_0886BD84(Unk08A62C7C *, u16);
-void func_088707D4(Unk08A62C7C *arg0, s16 *arg1);
+void func_088707D4(Unk08A62C7C *arg0, Unk088AB514_2 *arg1);
 }
 
 inline char *get(Unk09C121B0 *b, s32 i) {
@@ -34,7 +35,7 @@ inline char *get(Unk09C121B0 *b, s32 i) {
 
 inline u8 test(char *p) { return (*(u32 *) (p + 4) & 1) != 0; }
 
-void func_088707D4(Unk08A62C7C *arg0, s16 *arg1) {
+void func_088707D4(Unk08A62C7C *arg0, Unk088AB514_2 *arg1) {
     Unk08A62C7C_768_0 *s;
     Unk09AC46B0 *p;
     u16 lvl;
@@ -42,9 +43,9 @@ void func_088707D4(Unk08A62C7C *arg0, s16 *arg1) {
     s32 i;
     s16 v;
 
-    v = arg1[3];
+    v = arg1->unk6;
     lvl = (u8) ((u16) v >> 8);
-    s = func_0886DE78(arg0, arg1[2], v & 0xFF);
+    s = func_0886DE78(arg0, arg1->unk4, v & 0xFF);
     if (s == 0) {
         return;
     }

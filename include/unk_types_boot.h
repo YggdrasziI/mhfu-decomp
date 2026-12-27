@@ -89,13 +89,47 @@ typedef struct Unk088AA370_0 {
 /* func_088AB514 (parameter 3) */
 typedef struct Unk088AB514_2 {
     /* 0x0 */ unsigned char unk0; /* type */
-    char pad1[0x1];
-    /* 0x2 */ short unk2; /* zero */
+    /* 0x2 */ unsigned short unk2; /* zero */
     /* 0x4 */ short unk4; /* item */
     /* 0x6 */ short unk6; /* count */
     /* 0x8 */ short unk8;
     /* 0xA */ short unkA;
 } Unk088AB514_2; /* 0xC bytes */
+
+/* Message 2 of the consoles in a quest, sent by func_088AB514 and read by func_088AB7D8 (roles: hypotheses) */
+typedef struct Unk088AB500_2_4_1 {
+    /* 0x0 */ signed char unk0;
+    /* 0x1 */ signed char unk1;
+    /* 0x2 */ signed char unk2;
+    /* 0x3 */ signed char unk3;
+    /* 0x4 */ signed char unk4;
+    /* 0x5 */ signed char unk5;
+    /* 0x6 */ signed char unk6;
+    /* 0x7 */ signed char unk7;
+} Unk088AB500_2_4_1;
+
+typedef struct Unk088AB500_2_4 {
+    /* 0x0 */ unsigned char unk0; /* unk39 of the element unk0 of D_089CC438 */
+    /* 0x1 */ unsigned char unk1; /* unk61 */
+    /* 0x2 */ unsigned char unk2; /* unk64 */
+    /* 0x4 */ unsigned short unk4; /* unk62 */
+    /* 0x6 */ short unk6;
+    /* 0x8 */ unsigned char unk8; /* unk40 */
+    /* 0x9 */ unsigned char unk9; /* unk3A */
+    char padA[0x8];
+    /* 0x12 */ Unk088AB500_2_4_1 unk12;
+} Unk088AB500_2_4;
+
+/* A message between the consoles in a quest */
+typedef struct Unk088AB500_2 {
+    char pad0[0x2];
+    /* 0x2 */ unsigned char unk2; /* kind */
+    /* 0x3 */ unsigned char unk3; /* group: 10 for func_088AB7D8 */
+    /* 0x4 */ union {
+        Unk088AB500_2_4 unk0_2;
+        Unk088AB514_2 unk0_6;
+    } unk4;
+} Unk088AB500_2;
 
 /* func_088AE718 (parameter 1) */
 typedef struct Unk088AE718_0 {
@@ -169,15 +203,32 @@ typedef struct Unk088B3A3C_0 {
     /* 0x5C */ Unk088B3A3C_0_5C unk5C; /* tail */
 } Unk088B3A3C_0; /* 0x64 bytes */
 
-/* func_088B48A4 (parameter 1), func_088B4858 (parameter 1) */
+/* Result that func_088B7078 gives to the function of a task. */
+typedef struct Unk088B7078_4 {
+    char pad0[0x8];
+    /* 0x8 */ int unk8; /* unk8 of the task */
+    /* 0xC */ signed char unkC; /* 0: done, -1: failed */
+    char padD[0x3];
+    /* 0x10 */ unsigned short unk10; /* error code, 0x8001.. */
+    char pad12[0x2];
+} Unk088B7078_4; /* 0x14 bytes */
+
+/* A task of the network code (roles: hypotheses): 11 of them from D_09A43F7C, func_088B6F64 starts one, func_088B7004 runs
+ * them all at each turn, func_088B7078 ends one. unk21 and unk22 are the state and the step in the state. */
 typedef struct Unk088B48A4_0 {
-    /* 0x0 */ char unk0[32];
-    /* 0x20 */ unsigned char unk20;
-    /* 0x21 */ unsigned char unk21;
-    /* 0x22 */ char unk22;
+    /* 0x0 */ void (*unk0)(void);
+    /* 0x4 */ void (*unk4)(Unk088B7078_4 *); /* called at the end */
+    /* 0x8 */ int unk8; /* its argument */
+    /* 0xC */ int unkC; /* turns left */
+    char pad10[0x4];
+    /* 0x14 */ int unk14; /* attempts left */
+    char pad18[0x8];
+    /* 0x20 */ unsigned char unk20; /* used */
+    /* 0x21 */ unsigned char unk21; /* state */
+    /* 0x22 */ unsigned char unk22; /* step */
     /* 0x23 */ unsigned char unk23;
-    /* 0x24 */ char unk24[2];
-    /* 0x26 */ unsigned short unk26;
+    char pad24[0x2];
+    /* 0x26 */ unsigned short unk26; /* error code */
 } Unk088B48A4_0; /* 0x28 bytes */
 
 /* func_0890D7BC (parameter 2), func_0890DB88 (parameter 2) */

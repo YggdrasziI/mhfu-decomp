@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function.
  */
+#include "unk_ui.h"
 #include "unk_sound.h"
 #include "unk_net.h"
 
@@ -14,49 +15,49 @@ typedef unsigned short u16;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern char *func_0883B3D4(char *, s32);
-extern u8 func_0883AB44(char *, char *);
+extern char *func_0883B3D4(Unk089CBBEC *, s32);
+extern u8 func_0883AB44(Unk089CBBEC *, char *);
 extern void memcpy(void *, void *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_0881C2E4(char *, u8 *, s32, u8);
-extern s32 func_0881C45C(char *, u8 *, s32, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, s32, u8);
+extern s32 func_0881C45C(Unk089CBBEC *, u8 *, s32, u8);
 
-s32 func_0883A8A4(char *arg0, s32 arg1) {
+s32 func_0883A8A4(Unk089CBBEC *arg0, s32 arg1) {
     char *rec;
     Unk09A0B544 *g;
     char *found;
     s32 i;
-    char *e;
+    u8 *e;
     s32 j;
     s32 r;
 
-    switch (*(u8 *)(arg0 + 0x57E)) {
+    switch (arg0->unk57E) {
     case 0:
         if ((u16)arg1 & 0x4000) {
-            rec = func_0883B3D4(arg0, *(u8 *)(arg0 + 0x57F));
+            rec = func_0883B3D4(arg0, arg0->unk57F);
             if (func_0883AB44(arg0, rec) == 0) {
                 func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
             } else {
-                (*(u8 *)(arg0 + 0x57E))++;
-                memcpy(arg0 + 0x1172, rec, 8);
-                *(u8 *)(arg0 + 0x582) = 0;
+                (arg0->unk57E)++;
+                memcpy(arg0->unk1172, rec, 8);
+                arg0->unk582 = 0;
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
-                *(s32 *)(arg0 + 0x5E8) &= ~4;
+                arg0->unk5E8 &= ~4;
             }
         } else {
-            func_0881C2E4(arg0, (u8 *)(arg0 + 0x57F), arg1, 3);
+            func_0881C2E4(arg0, (u8 *)&arg0->unk57F, arg1, 3);
         }
         break;
     case 1:
         g = D_09A0B544;
         for (i = 0; i < g->unkEE3; i++) {
-            e = (char *)&g->unk57C[i];
+            e = (u8 *)g->unk57C[i].unk0;
             for (j = 0; j < 6; j++) {
-                if (*(u8 *)(arg0 + j + 0x1172) < *(u8 *)(e + j)) {
+                if (arg0->unk1172[j] < e[j]) {
                     r = -1;
                     goto cmpd;
                 }
-                if (*(u8 *)(e + j) < *(u8 *)(arg0 + j + 0x1172)) {
+                if (e[j] < arg0->unk1172[j]) {
                     r = 1;
                     goto cmpd;
                 }
@@ -71,17 +72,17 @@ s32 func_0883A8A4(char *arg0, s32 arg1) {
         found = 0;
     done:
         if (func_0883AB44(arg0, found) == 0) {
-            (*(u8 *)(arg0 + 0x57E))--;
+            (arg0->unk57E)--;
             arg1 = (u16)(arg1 & 0xDFFF);
-            *(s32 *)(arg0 + 0x5E8) |= 4;
+            arg0->unk5E8 |= 4;
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         } else if ((u16)arg1 & 0x2000) {
-            (*(u8 *)(arg0 + 0x57E))--;
+            (arg0->unk57E)--;
             arg1 = (u16)(arg1 & 0xDFFF);
-            *(s32 *)(arg0 + 0x5E8) |= 4;
+            arg0->unk5E8 |= 4;
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         } else {
-            func_0881C45C(arg0, (u8 *)(arg0 + 0x582), arg1, 2);
+            func_0881C45C(arg0, (u8 *)&arg0->unk582, arg1, 2);
         }
         break;
     }

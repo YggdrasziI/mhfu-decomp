@@ -22,7 +22,7 @@ extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
 extern s32 func_08862518(UnkObj_A_70 *, UnkObj_A_80_110 *, char *, u8);
 
-void func_08867B34(Unk08A62C5C *a0, char *a1, u8 a2)
+void func_08867B34(Unk08A62C5C *a0, UnkObj_A *a1, u8 a2)
 {
     char **slot;
     char *p;
@@ -34,7 +34,7 @@ void func_08867B34(Unk08A62C5C *a0, char *a1, u8 a2)
     p = func_088B89B0(*slot, 0);
     n = *(u16 *)(p + 0x1C);
     r = func_08859B44(&a0->unk80000, (s32)((char *)(func_088627AC((UnkObj_A_50_0 *)p) * 16) + n * 8), 16);
-    func_088623DC((UnkObj_A_50 *)(a1 + 0x50), r, (UnkObj_A_50_0 *)p, func_08862710((UnkObj_A_50_0 *)p));
+    func_088623DC(&a1->unk50, r, (UnkObj_A_50_0 *)p, func_08862710((UnkObj_A_50_0 *)p));
 
     p = func_088B89B0(*slot, 1);
     n = *(s32 *)(p + 4);
@@ -42,18 +42,18 @@ void func_08867B34(Unk08A62C5C *a0, char *a1, u8 a2)
         n--;
     }
     r = func_08859B44(&a0->unk80000, n * 0x250, 16);
-    z = *(float *)(a1 + 0x68);
-    y = *(float *)(a1 + 0x64);
-    x = *(float *)(a1 + 0x60);
-    if (a1 + 0x80 != 0) {
-        func_088642FC((UnkObj_A_80 *)(a1 + 0x80));
-        func_0886789C((a1 + 0x80), p, r, x, y, z);
-        func_088640F8((UnkObj_A_80 *)(a1 + 0x80), 0, 1.0f, 1.0f, 1.0f);
-        func_088641C0((UnkObj_A_80 *)(a1 + 0x80));
+    z = a1->unk50.unk10[2];
+    y = a1->unk50.unk10[1];
+    x = a1->unk50.unk10[0];
+    if (&a1->unk80 != 0) {
+        func_088642FC(&a1->unk80);
+        func_0886789C((char *)&a1->unk80, p, r, x, y, z);
+        func_088640F8(&a1->unk80, 0, 1.0f, 1.0f, 1.0f);
+        func_088641C0(&a1->unk80);
     }
 
     p = func_088B89B0(*slot, 2);
     r = func_08859B44(&a0->unk80000, 0x40, 16);
-    func_08862518((UnkObj_A_70 *)(a1 + 0x70), r, p, 0);
-    func_08862518((UnkObj_A_70 *)(a1 + 0x70), r, ((char *)a0->unk80258[7]), 1);
+    func_08862518(&a1->unk70, r, p, 0);
+    func_08862518(&a1->unk70, r, ((char *)a0->unk80258[7]), 1);
 }

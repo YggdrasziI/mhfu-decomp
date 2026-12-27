@@ -7,25 +7,21 @@
  * structure symbol has its member addresses folded into the loads.
  */
 
-typedef unsigned char u8;
+#include "unk_types_boot.h"
 
-typedef struct {
-    char unk0[0x20];
-    u8 active;
-    u8 phase;
-} Record;
+typedef unsigned char u8;
 
 extern char D_09A43FF4[];
 
-extern void func_088AE3FC(Record *);
-extern void func_088AE4FC(Record *);
-extern void func_088AE508(Record *);
+extern void func_088AE3FC(Unk088B48A4_0 *);
+extern void func_088AE4FC(Unk088B48A4_0 *);
+extern void func_088AE508(Unk088B48A4_0 *);
 
 void func_088AE380(void) {
-    Record *r = (Record *) D_09A43FF4;
+    Unk088B48A4_0 *r = (Unk088B48A4_0 *) D_09A43FF4;
 
-    if (r->active) {
-        switch (r->phase) {
+    if (r->unk20) {
+        switch (r->unk21) {
         case 0:
             func_088AE3FC(r);
             break;

@@ -3,17 +3,19 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_088AE1D4(void *);
-extern void func_088AE1EC(void *);
-extern void func_088AE25C(void *);
+extern void func_088AE1D4(Unk088B48A4_0 *);
+extern void func_088AE1EC(Unk088B48A4_0 *);
+extern void func_088AE25C(Unk088B48A4_0 *);
 
-void func_088AE16C(char *arg0) {
+void func_088AE16C(Unk088B48A4_0 *arg0) {
     u8 temp_a1;
 
-    temp_a1 = *(u8 *)(arg0 + 0x22);
+    temp_a1 = arg0->unk22;
     switch (temp_a1) {                              /* irregular */
     case 0:
         func_088AE1D4(arg0);

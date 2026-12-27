@@ -7,6 +7,8 @@
  * timer entries at D_09A2851C + 0x1BA60, and the result of a state record.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -30,16 +32,7 @@ typedef struct {
 
 /* The 0x14-byte result given to callbacks: +0x8 an argument, +0xC a
  * status byte, +0x10 a 16-bit code. */
-typedef struct {
-    u8 pad0[8];
-    s32 unk8;
-    s8 unkC;
-    u8 padD[3];
-    u16 unk10;
-    u8 pad12[2];
-} Res;
-
-typedef void (*ResFn)(Res *);
+typedef void (*ResFn)(Unk088B7078_4 *);
 
 typedef float f32;
 
@@ -65,25 +58,6 @@ typedef struct {
 } Slot;
 
 typedef struct {
-    void (*fn)(void);
-    s32 unk4;
-    s32 unk8;
-    u8 padC[0x14];
-    u8 unk20;
-    u8 pad21[7];
-} Ent28;
-
-typedef struct {
-    u8 pad0[4];
-    ResFn cb;
-    s32 arg;
-    u8 pad0C[0x14];
-    u8 unk20;
-    u8 unk21;
-    u8 unk22;
-} State;
-
-typedef struct {
     Addr8 addr;
     s16 timer;
     u8 retries;
@@ -95,7 +69,7 @@ extern void memset(void *, s32, s32);
 extern s32 func_088B012C(void *);
 
 void func_088B6E8C(void) {
-    Res r;
+    Unk088B7078_4 r;
     s32 i;
     char *p;
 
@@ -128,14 +102,14 @@ void func_088B6E8C(void) {
 }
 
 s32 func_088B6F64(u16 idx, void (*fn)(void), s32 arg2, s32 arg3) {
-    Ent28 *e;
+    Unk088B48A4_0 *e;
 
-    e = (Ent28 *) (D_09A2851C + idx * sizeof(Ent28) + 0x1BA60);
+    e = (Unk088B48A4_0 *) (D_09A2851C + idx * sizeof(Unk088B48A4_0) + 0x1BA60);
     if (e->unk20 == 0) {
-        memset(e, 0, sizeof(Ent28));
+        memset(e, 0, sizeof(Unk088B48A4_0));
         e->unk20 = 1;
-        e->unk4 = arg2;
-        e->fn = fn;
+        e->unk4 = (void (*)(Unk088B7078_4 *))arg2;
+        e->unk0 = fn;
         e->unk8 = arg3;
         return 0;
     }
@@ -149,18 +123,18 @@ void func_088B7004(void) {
     i = 0;
     p = D_09A2851C;
     do {
-        if (((Ent28 *) (p + 0x1BA60))->unk20 == 1) {
-            if (((Ent28 *) (p + 0x1BA60))->fn != 0) {
-                ((Ent28 *) (p + 0x1BA60))->fn();
+        if (((Unk088B48A4_0 *) (p + 0x1BA60))->unk20 == 1) {
+            if (((Unk088B48A4_0 *) (p + 0x1BA60))->unk0 != 0) {
+                ((Unk088B48A4_0 *) (p + 0x1BA60))->unk0();
             }
         }
         i++;
-        p += sizeof(Ent28);
+        p += sizeof(Unk088B48A4_0);
     } while (i < 0xB);
 }
 
-void func_088B7078(State *arg0, s32 arg1, u16 arg2) {
-    Res r;
+void func_088B7078(Unk088B48A4_0 *arg0, s32 arg1, u16 arg2) {
+    Unk088B7078_4 r;
 
     memset(&r, 0, sizeof(r));
     arg0->unk20 = 0;
@@ -168,6 +142,6 @@ void func_088B7078(State *arg0, s32 arg1, u16 arg2) {
     arg0->unk22 = 0;
     r.unkC = arg1;
     r.unk10 = arg2;
-    r.unk8 = arg0->arg;
-    arg0->cb(&r);
+    r.unk8 = arg0->unk8;
+    arg0->unk4(&r);
 }

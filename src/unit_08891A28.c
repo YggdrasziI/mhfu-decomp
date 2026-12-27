@@ -10,14 +10,14 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern void func_08892FB0(Unk08A631A8 *);
-extern void func_0889377C(Unk08A631A8 *, s32);
+extern void func_0889377C(Unk08A631A8 *, Unk08A631A8_228 *);
 extern int func_08894988(Unk08A631A8 *);
 extern void func_08892A88(Unk08A631A8 *, Unk08A631A8_22B18 *, s32, s32);
 extern void func_088930A0(Unk08A631A8 *);
 
 void func_08891A28(Unk08A631A8 *arg0, s8 arg1) {
     s32 idx;
-    s32 ptr;
+    Unk08A631A8_228 *ptr;
     s32 i;
     s32 count;
 
@@ -27,10 +27,10 @@ void func_08891A28(Unk08A631A8 *arg0, s8 arg1) {
         if (count != 0) {
             arg0->unk15D = arg1;
             func_08892FB0(arg0);
-            ptr = (s32)arg0->unk140[idx];
+            ptr = arg0->unk140[idx];
             for (i = 0; i < (u8)count; i++) {
                 func_0889377C(arg0, ptr);
-                ptr += 0xC;
+                ptr++;
             }
         }
         count = arg0->unk13A[idx];

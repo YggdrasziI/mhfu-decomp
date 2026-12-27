@@ -35,7 +35,7 @@ extern void memset(void *, s32, s32);
 extern s32 func_088B04B4(Rec *);
 extern void func_088B25B4(Unk088B2300_0 *, Rec *, s32);
 
-void func_088B2ED4(u8 *arg0) {
+void func_088B2ED4(Unk088B48A4_0 *arg0) {
     Rec old[4];
     Unk088B2300_0 a;
     s32 i;
@@ -43,11 +43,11 @@ void func_088B2ED4(u8 *arg0) {
     Rec *dst;
     Rec *src;
 
-    arg0[0x22]++;
-    *(s32 *) (arg0 + 0x14) = 3;
-    *(s32 *) (arg0 + 0xC) = 5;
-    *(s32 *) (arg0 + 0x10) = 0;
-    arg0[0x23] = 0;
+    arg0->unk22++;
+    *(s32 *) &arg0->unk14 = 3;
+    *(s32 *) &arg0->unkC = 5;
+    *(s32 *) ((char *)arg0 + 0x10) = 0;
+    arg0->unk23 = 0;
     memcpy(old, D_09A29688, sizeof(old));
     dst = D_09A29688;
     memset(&D_09A29684, 0, 4);

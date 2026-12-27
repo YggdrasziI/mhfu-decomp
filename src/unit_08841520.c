@@ -16,21 +16,21 @@ void func_08841520(Unk089CBBEC *arg0) {
         if (*(u8 *)(temp_a2 + 0x1103) == 0) {
             arg0->unk11A4 = (u8) *(u8 *)(temp_a2 + 0x1102);
             arg0->unk11A5 = 0U;
-            arg0->unk11A6 = 0U;
-            arg0->unk11A7 = 0U;
-            arg0->unk11A8 = 0U;
-            arg0->unk11A9 = 0U;
-            arg0->unk11AA = 0U;
+            arg0->unk11A6[0] = 0U;
+            arg0->unk11A6[1] = 0U;
+            arg0->unk11A6[2] = 0U;
+            arg0->unk11A6[3] = 0U;
+            arg0->unk11A6[4] = 0U;
         } else {
             temp_a1 = *(u8 *)(temp_a2 + 0x1102);
             if (arg0->unk11A4 != temp_a1) {
                 arg0->unk11A4 = temp_a1;
                 arg0->unk11A5 = 7U;
-                arg0->unk11AA = (u8) arg0->unk11A9;
-                arg0->unk11A9 = (u8) arg0->unk11A8;
-                arg0->unk11A8 = (u8) arg0->unk11A7;
-                arg0->unk11A7 = (u8) arg0->unk11A6;
-                arg0->unk11A6 = (u8) *(u8 *)(temp_a2 + 0x1103);
+                arg0->unk11A6[4] = (u8) arg0->unk11A6[3];
+                arg0->unk11A6[3] = (u8) arg0->unk11A6[2];
+                arg0->unk11A6[2] = (u8) arg0->unk11A6[1];
+                arg0->unk11A6[1] = (u8) arg0->unk11A6[0];
+                arg0->unk11A6[0] = (u8) *(u8 *)(temp_a2 + 0x1103);
             }
             temp_v1 = arg0->unk11A5;
             if ((s32) temp_v1 > 0) {

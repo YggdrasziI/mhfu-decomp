@@ -7,6 +7,8 @@
  * Each key is built in two steps, `x = hi << 8; x |= lo;`.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -72,16 +74,6 @@ typedef struct {
     u8 unk20;
     u8 pad21[7];
 } Ent28;
-
-typedef struct {
-    u8 pad0[4];
-    ResFn cb;
-    s32 arg;
-    u8 pad0C[0x14];
-    u8 unk20;
-    u8 unk21;
-    u8 unk22;
-} State;
 
 typedef struct {
     Addr8 addr;

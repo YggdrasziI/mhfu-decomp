@@ -83,7 +83,7 @@ static inline void copy_key(Unk09A291BC *d, Unk09A291BC *s) {
     *((u8 *) d + 0x15) = *((u8 *) s + 0x15);
 }
 
-void func_088B42C0(u8 *arg0) {
+void func_088B42C0(Unk088B48A4_0 *arg0) {
     Unk088B21D0_0 res;
     Rec64 rec;
     Unk09A291BC key;
@@ -91,7 +91,7 @@ void func_088B42C0(u8 *arg0) {
     char *dst;
 
     src = func_088AFE78();
-    arg0[0x22]++;
+    arg0->unk22++;
     copy_rec(&rec, &D_09A28B98);
     copy_key(&key, &D_09A291BC);
     if (func_088B6BC4() != 0) {
@@ -103,13 +103,13 @@ void func_088B42C0(u8 *arg0) {
             dst[1] = 1;
             *(Blk318 *) (dst + 0x24) = *(Blk318 *) src;
         } else {
-            *(u16 *) (arg0 + 0x26) = 0x8003;
-            arg0[0x21] = 2;
-            arg0[0x22] = 0;
+            *(u16 *) &arg0->unk26 = 0x8003;
+            arg0->unk21 = 2;
+            arg0->unk22 = 0;
         }
     } else {
-        *(u16 *) (arg0 + 0x26) = 0x8002;
-        arg0[0x21] = 2;
-        arg0[0x22] = 0;
+        *(u16 *) &arg0->unk26 = 0x8002;
+        arg0->unk21 = 2;
+        arg0->unk22 = 0;
     }
 }

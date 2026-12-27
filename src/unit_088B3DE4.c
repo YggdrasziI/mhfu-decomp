@@ -27,12 +27,6 @@ typedef struct {
 
 
 
-typedef struct {
-    char unk0[0x20];
-    u8 unk20;
-    u8 unk21;
-} State;
-
 extern char D_09A2851C[];
 extern char D_09A28E54[];
 extern char D_09A29364[];
@@ -53,9 +47,9 @@ extern u8 func_088B68FC(void);
 extern void func_088B6A08(unsigned short, void *, void *);
 extern s32 func_088B6BC4(void);
 extern void *func_088B6BFC(Unk088B21D0_0 *, void *, void *);
-extern void func_088B40B8(char *);
-extern void func_088B41E0(char *);
-extern void func_088B41EC(char *);
+extern void func_088B40B8(Unk088B48A4_0 *);
+extern void func_088B41E0(Unk088B48A4_0 *);
+extern void func_088B41EC(Unk088B48A4_0 *);
 
 s32 func_088B3DE4(char *arg0, void *arg1, char *arg2) {
     Unk088B21D0_0 res;
@@ -117,18 +111,18 @@ s32 func_088B3FFC(Addr8 *arg0, u8 *arg1) {
 }
 
 void func_088B403C(void) {
-    State *p = (State *) D_09A44094;
+    Unk088B48A4_0 *p = (Unk088B48A4_0 *) D_09A44094;
 
     if (p->unk20 != 0) {
         switch (p->unk21) {
         case 0:
-            func_088B40B8((char *) p);
+            func_088B40B8(p);
             break;
         case 1:
-            func_088B41E0((char *) p);
+            func_088B41E0(p);
             break;
         case 2:
-            func_088B41EC((char *) p);
+            func_088B41EC(p);
             break;
         }
     }

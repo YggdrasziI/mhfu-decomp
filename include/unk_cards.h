@@ -7,7 +7,7 @@
 typedef struct Unk09A5242C_2C {
     /* 0x0 */ unsigned short unk0; /* 2: sent, func_088FC724 */
     /* 0x2 */ unsigned short unk2;
-    char pad4[0x12];
+    /* 0x4 */ char unk4[0x12]; /* name of the player */
     /* 0x16 */ char unk16[6]; /* address of the console */
 } Unk09A5242C_2C;
 

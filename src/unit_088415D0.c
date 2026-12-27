@@ -13,6 +13,8 @@
 
 #pragma opt_rebuildconditionals off
 
+#include "unk_ui.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -23,12 +25,12 @@ extern s16 D_0893ACD0[];
 extern s16 D_0893ACD2[];
 extern u8 D_0893ACE0[][4];
 
-extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882C11C(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
-extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 
-void func_088415D0(char *arg0) {
+void func_088415D0(Unk089CBBEC *arg0) {
     u8 id;
     s16 x;
     s32 n;
@@ -46,27 +48,27 @@ void func_088415D0(char *arg0) {
     func_0882AF70(arg0, 0x76, 0x1E, 0x80, 0x10, 0x178);
     func_0882A9DC(arg0, 0x78, 0x1E, 0x179);
     x = 0x96;
-    n = *(u8 *)(arg0 + 0x11A5);
+    n = arg0->unk11A5;
     if (n > 0) {
         off = (s16) ((n * -24) / 7) + 0x96;
         i = 1;
         for (p = D_0893ACD2; i < 5; i++, p++) {
-            id = *(u8 *)(arg0 + 0x11A6 + i);
+            id = arg0->unk11A6[i];
             if (id == 0) {
                 break;
             }
             x += 0x18;
-            y = p[0] + (*(u8 *)(arg0 + 0x11A5) * (p[-1] - p[0])) / 7;
+            y = p[0] + (arg0->unk11A5 * (p[-1] - p[0])) / 7;
             off += 0x18;
             col = D_0893ACE0[id];
             if (i == 4) {
-                alpha = (u8) ((*(u8 *)(arg0 + 0x11A5) * 255) / 7);
+                alpha = (u8) ((arg0->unk11A5 * 255) / 7);
             } else {
                 alpha = 0xFF;
             }
             func_0882C11C(arg0, off, y, 0xC, 0x10, col[0], col[1], col[2], alpha, 0x177);
         }
-        n = *(u8 *)(arg0 + 0x11A5);
+        n = arg0->unk11A5;
         if (n > 3) {
             f = 1.0f + 0.3125f * (n - 3);
         } else {
@@ -76,12 +78,12 @@ void func_088415D0(char *arg0) {
         h = 16.0f * f;
         x = 0x9C - ((u32) w >> 1);
         y = D_0893ACD0[0] + 8 - ((u32) h >> 1);
-        col = D_0893ACE0[*(u8 *)(arg0 + 0x11A6)];
+        col = D_0893ACE0[arg0->unk11A6[0]];
         func_0882BE60(arg0, x, y, w, h, col[0], col[1], col[2], 0x177);
         return;
     }
     for (j = 0; j < 4; j++) {
-        id = *(u8 *)(arg0 + 0x11A6 + j);
+        id = arg0->unk11A6[j];
         if (id == 0) {
             break;
         }

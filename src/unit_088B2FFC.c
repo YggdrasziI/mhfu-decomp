@@ -31,12 +31,12 @@ extern void memcpy(void *, void *, s32);
 extern s32 func_088B04EC(Rec *);
 extern void func_088B2854(Unk088B2854_0 *, Rec *, u8 *, Rec *);
 
-void func_088B2FFC(u8 *arg0) {
+void func_088B2FFC(Unk088B48A4_0 *arg0) {
     Unk088B2854_0 a;
     s32 i;
     Rec *rec;
 
-    arg0[0x22]++;
+    arg0->unk22++;
     rec = D_09A29688;
     i = 0;
     if (D_09A29685 > 0) {

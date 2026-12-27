@@ -54,6 +54,9 @@ typedef struct Unk089CBBE4_A90 {
             /* 0x44 */ float unk44[3];
             /* 0x50 */ float unk50;
             /* 0x54 */ float unk54;
+            char pad58[0x238];
+            /* 0x290 */ float unk290[3];
+            /* 0x29C */ float unk29C[3];
         } kind1;
     } unk20;
 } Unk089CBBE4_A90;

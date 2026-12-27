@@ -17,13 +17,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct {
-    u8 pad0[4];
-    u8 unk4;
-    u8 unk5;
-    s8 color;
-} Item;
-
 extern Unk089CBBE0 *D_089CBBE0;
 extern Unk08A62C40 *D_08A62C40;
 extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
@@ -34,7 +27,7 @@ extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_0885980C(Unk08A62C40 *, u32 *);
 
-void func_08893894(Unk08A631A8 *arg0, u16 arg1, s32 arg2, Item *arg3) {
+void func_08893894(Unk08A631A8 *arg0, u16 arg1, s32 arg2, Unk08A631A8_228 *arg3) {
     Unk088125A4_2 tex;
     u32 c;
     s16 off;
@@ -53,13 +46,13 @@ void func_08893894(Unk08A631A8 *arg0, u16 arg1, s32 arg2, Item *arg3) {
     if (*ch == 0xFFFF) {
         return;
     }
-    if (arg3->color >= 0x30) {
-        arg3->color = 0;
+    if (arg3->unk6 >= 0x30) {
+        arg3->unk6 = 0;
     }
-    if (arg3->color < 0) {
+    if (arg3->unk6 < 0) {
         c = arg0->unk164;
     } else {
-        c = ((u32 *)(arg0->unk168))[arg3->color];
+        c = ((u32 *)(arg0->unk168))[arg3->unk6];
     }
     colA = (c & 0xFF000000) != 0;
     col = (c & 0xFFFFFF) | 0xFF000000;

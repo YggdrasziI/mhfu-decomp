@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
@@ -13,20 +15,20 @@ extern char D_09A1FE08;
 extern int memset(char *, s32, s32);
 extern int func_088B0604(char *, u32 *);
 
-void func_088AE2C0(char *arg0) {
+void func_088AE2C0(Unk088B48A4_0 *arg0) {
     s32 temp_v1;
 
-    temp_v1 = *(s32 *)(arg0 + 0xC) - 1;
-    *(s32 *)(arg0 + 0xC) = temp_v1;
+    temp_v1 = arg0->unkC - 1;
+    arg0->unkC = temp_v1;
     if (temp_v1 < 0) {
-        *(u8 *)(arg0 + 0x22) = (u8) (*(u8 *)(arg0 + 0x22) + 1);
+        arg0->unk22 = (u8) (arg0->unk22 + 1);
         memset(&D_09A1FE08, 0, 0x90);
         D_09A1FE04 = 0;
         func_088B0604(&D_09A1FE08, &D_09A1FE04);
         if ((u32) D_09A1FE04 >= 4U) {
-            *(u8 *)(arg0 + 0x21) = 3;
-            *(u8 *)(arg0 + 0x22) = 0U;
-            *(u16 *)(arg0 + 0x26) = 0x8052;
+            arg0->unk21 = 3;
+            arg0->unk22 = 0U;
+            arg0->unk26 = 0x8052;
         }
     }
 }

@@ -27,28 +27,28 @@ extern void *func_0889C518(void *);
 extern int memcmp(void *, void *, int);
 extern void memcpy(void *, void *, s32);
 
-void func_088FC62C(Unk09A5242C *arg0, char *arg1)
+void func_088FC62C(Unk09A5242C *arg0, Unk09A5242C_2C *arg1)
 {
     s32 i;
     Unk09A0B544_57C *entry;
     Unk09A0B544 *g;
 
-    *(s16 *)(arg1 + 0x0) = 0;
-    *(s16 *)(arg1 + 0x1C) = 0;
-    *(s16 *)(arg1 + 0x38) = 0;
+    arg1->unk0 = 0;
+    arg1[1].unk0 = 0;
+    arg1[2].unk0 = 0;
     for (i = 0; i < D_09A0B544->unkEE3; i++) {
         g = D_09A0B544;
         entry = &g->unk57C[(u8)i];
         if (memcmp(func_0889C518(g), entry, 6) != 0) {
             if (entry->unk8.unkB7 == 5) {
-                *(s16 *)(arg1 + 0x0) = 3;
+                arg1->unk0 = 3;
             } else {
-                *(s16 *)(arg1 + 0x0) = 1;
+                arg1->unk0 = 1;
             }
-            *(s16 *)(arg1 + 0x2) = 0;
-            memcpy(arg1 + 0x4, entry->unk8.unk0, 0x12);
-            memcpy(arg1 + 0x16, entry->unk0, 6);
-            arg1 += 0x1C;
+            arg1->unk2 = 0;
+            memcpy(arg1->unk4, entry->unk8.unk0, 0x12);
+            memcpy(arg1->unk16, entry->unk0, 6);
+            arg1++;
         }
     }
 }

@@ -65,11 +65,11 @@ extern void memset(void *p, int v, int n);
 extern s32 func_088AF848(UnkC8 *);
 extern void func_088B1204(Unk14 *);
 
-void func_088B0FF8(char *arg0) {
+void func_088B0FF8(Unk088B48A4_0 *arg0) {
     Unk14 state;
     UnkC8 copy;
 
-    (*(u8 *)(arg0 + 0x22))++;
+    (arg0->unk22)++;
     D_09A28875 = 0;
     if (D_09A1FDE0 == 1) {
         memset(&D_09A1FE98, 0, 0x320);
@@ -85,16 +85,16 @@ void func_088B0FF8(char *arg0) {
         copy.unkC2 = D_09A2893E;
         copy.unkC3 = D_09A2893F;
         func_088AF848(&copy);
-        *(s32 *)(arg0 + 0xC) = 0x5A;
+        arg0->unkC = 0x5A;
         func_088B1204(&state);
         if (state.unk2 == 0) {
-            *(u16 *)(arg0 + 0x26) = 0x8003;
-            *(u8 *)(arg0 + 0x21) = 2;
-            *(u8 *)(arg0 + 0x22) = 0;
+            arg0->unk26 = 0x8003;
+            arg0->unk21 = 2;
+            arg0->unk22 = 0;
         }
     } else {
-        *(u8 *)(arg0 + 0x21) = 1;
-        *(u8 *)(arg0 + 0x22) = 0;
+        arg0->unk21 = 1;
+        arg0->unk22 = 0;
         D_09A1FDE0 = 1;
     }
 }

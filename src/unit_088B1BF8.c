@@ -6,15 +6,17 @@
  * calls func_088B7078(arg0, 0, 0).
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef int s32;
 
 extern u8 D_09A28878;
 extern s32 D_09A28870;
 
-extern void func_088B7078(char *, s32, unsigned short);
+extern void func_088B7078(Unk088B48A4_0 *, s32, unsigned short);
 
-void func_088B1BF8(char *arg0) {
+void func_088B1BF8(Unk088B48A4_0 *arg0) {
     if (D_09A28878 == 0) {
         D_09A28870 = 0;
     } else {

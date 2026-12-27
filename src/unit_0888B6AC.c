@@ -39,33 +39,33 @@ static inline void vec_tfm_pt(Vec *dst, Vec *src, Mtx *mtx) {
     }
 }
 
-void func_0888B6AC(char *arg0, Vec *arg1, char *arg2, Vec *arg3) {
+void func_0888B6AC(char *arg0, Vec *arg1, Unk089CBBE4_A90 *arg2, Vec *arg3) {
     Unk088CE05C *pl = D_089CBBE4->unkA84;
 
-    switch (*(u8 *)(arg2 + 4)) {
+    switch (arg2->unk4) {
     case 0:
         vec_copy(arg3, arg1);
         break;
     case 1: {
         Vec t = { 0 };
 
-        t.x = *(f32 *)(arg2 + 0x290);
-        t.y = *(f32 *)(arg2 + 0x294);
-        t.z = *(f32 *)(arg2 + 0x298);
+        t.x = arg2->unk20.kind1.unk290[0];
+        t.y = arg2->unk20.kind1.unk290[1];
+        t.z = arg2->unk20.kind1.unk290[2];
         vec_tfm_pt(arg1, &t, (Mtx *)pl->unk10);
         break;
     }
     case 2: {
         Vec v = { 0 };
 
-        v.x = *(f32 *)(arg2 + 0x29C);
-        v.y = *(f32 *)(arg2 + 0x2A0);
-        v.z = *(f32 *)(arg2 + 0x2A4);
+        v.x = arg2->unk20.kind1.unk29C[0];
+        v.y = arg2->unk20.kind1.unk29C[1];
+        v.z = arg2->unk20.kind1.unk29C[2];
         func_08897BD8(arg1, &pl->unk200, &v);
         break;
     }
     }
-    switch (*(u8 *)(arg2 + 3)) {
+    switch (arg2->unk3) {
     case 0:
         arg1->y = arg3->y;
         break;

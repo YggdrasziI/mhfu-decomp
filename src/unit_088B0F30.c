@@ -6,25 +6,21 @@
  * phase (+0x21), as func_088ADF58 does for D_09A43FA4.
  */
 
-typedef unsigned char u8;
+#include "unk_types_boot.h"
 
-typedef struct {
-    char unk0[0x20];
-    u8 active;
-    u8 phase;
-} Record;
+typedef unsigned char u8;
 
 extern char D_09A4401C[];
 
-extern void func_088B0FAC(Record *);
-extern void func_088B11EC(Record *);
-extern void func_088B11F8(Record *);
+extern void func_088B0FAC(Unk088B48A4_0 *);
+extern void func_088B11EC(Unk088B48A4_0 *);
+extern void func_088B11F8(Unk088B48A4_0 *);
 
 void func_088B0F30(void) {
-    Record *r = (Record *) D_09A4401C;
+    Unk088B48A4_0 *r = (Unk088B48A4_0 *) D_09A4401C;
 
-    if (r->active) {
-        switch (r->phase) {
+    if (r->unk20) {
+        switch (r->unk21) {
         case 0:
             func_088B0FAC(r);
             break;

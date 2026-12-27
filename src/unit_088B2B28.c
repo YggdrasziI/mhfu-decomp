@@ -5,17 +5,19 @@
  * unit.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 
-extern void func_088B2BC0(char *arg0);
-extern void func_088B2C20(char *arg0);
-extern void func_088B2D74(char *arg0);
-extern void func_088B2ED4(char *arg0);
-extern void func_088B2FFC(char *arg0);
-extern void func_088B30CC(char *arg0);
+extern void func_088B2BC0(Unk088B48A4_0 *arg0);
+extern void func_088B2C20(Unk088B48A4_0 *arg0);
+extern void func_088B2D74(Unk088B48A4_0 *arg0);
+extern void func_088B2ED4(Unk088B48A4_0 *arg0);
+extern void func_088B2FFC(Unk088B48A4_0 *arg0);
+extern void func_088B30CC(Unk088B48A4_0 *arg0);
 
-void func_088B2B28(char *arg0) {
-    switch (*(u8 *)(arg0 + 0x22)) {
+void func_088B2B28(Unk088B48A4_0 *arg0) {
+    switch (arg0->unk22) {
     case 0:
         func_088B2BC0(arg0);
         break;

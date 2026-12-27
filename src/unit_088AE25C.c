@@ -3,11 +3,13 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef int s32;
 
-void func_088AE25C(char *arg0) {
-    *(s8 *)(arg0 + 0x21) = 1;
-    *(s8 *)(arg0 + 0x22) = 0;
-    *(s32 *)(arg0 + 0xC) = 0x5A;
+void func_088AE25C(Unk088B48A4_0 *arg0) {
+    arg0->unk21 = 1;
+    arg0->unk22 = 0;
+    arg0->unkC = 0x5A;
 }

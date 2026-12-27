@@ -50,7 +50,7 @@ extern void func_088B2300(Unk088B2300_0 *, Rec *, s32);
 extern void func_088B25B4(Unk088B2300_0 *, Rec *, s32);
 extern s32 func_088B3594(Rec *);
 
-void func_088B2C20(u8 *arg0) {
+void func_088B2C20(Unk088B48A4_0 *arg0) {
     Unk088B2300_0 a;
     Unk088B2300_0 b;
     Rec *slot;
@@ -58,10 +58,10 @@ void func_088B2C20(u8 *arg0) {
     u8 n;
     Rec *rec;
 
-    arg0[0x22]++;
-    *(s32 *) (arg0 + 0x10) = 0;
-    arg0[0x23] = 0;
-    *(s32 *) (arg0 + 0xC) = 0x3C;
+    arg0->unk22++;
+    *(s32 *) ((char *)arg0 + 0x10) = 0;
+    arg0->unk23 = 0;
+    *(s32 *) &arg0->unkC = 0x3C;
     n = 0;
     rec = D_09A29364;
     for (i = 0; i < 4; i++) {

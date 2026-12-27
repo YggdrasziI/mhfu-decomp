@@ -254,7 +254,7 @@ typedef struct Unk089CBBEC {
     /* 0x111E */ unsigned short unk111E;
     char pad1120[0xA];
     /* 0x112A */ Unk089CBBEC_112A unk112A[6];
-    char pad1172[0x8];
+    /* 0x1172 */ unsigned char unk1172[8]; /* address of a player, 6 bytes compared */
     /* 0x117A */ unsigned char unk117A;
     /* 0x117B */ unsigned char unk117B;
     /* 0x117C */ unsigned char unk117C;
@@ -272,11 +272,7 @@ typedef struct Unk089CBBEC {
     /* 0x11A2 */ short unk11A2;
     /* 0x11A4 */ unsigned char unk11A4;
     /* 0x11A5 */ unsigned char unk11A5;
-    /* 0x11A6 */ unsigned char unk11A6;
-    /* 0x11A7 */ unsigned char unk11A7;
-    /* 0x11A8 */ unsigned char unk11A8;
-    /* 0x11A9 */ unsigned char unk11A9;
-    /* 0x11AA */ unsigned char unk11AA;
+    /* 0x11A6 */ unsigned char unk11A6[5];
     /* 0x11AB */ unsigned char unk11AB;
     /* 0x11AC */ unsigned char unk11AC;
     /* 0x11AD */ unsigned char unk11AD;

@@ -33,7 +33,7 @@ extern void memset(void *, s32, s32);
 extern s32 func_088B04B4(void *);
 extern void func_088B2300(Unk088B2300_0 *, Unk088AEF64_0 *, s32);
 
-void func_088B2D74(u8 *arg0) {
+void func_088B2D74(Unk088B48A4_0 *arg0) {
     Unk088AEF64_0 *q;
     s32 j;
     Unk088AEF64_0 buf[4];
@@ -61,19 +61,19 @@ void func_088B2D74(u8 *arg0) {
         p += sizeof(Rec);
     } while (i < 4);
     if (n == D_09A299A9) {
-        arg0[0x22]++;
-        arg0[0x23] = 0;
+        arg0->unk22++;
+        arg0->unk23 = 0;
         return;
     }
-    if (--*(s32 *) (arg0 + 0xC) >= 0) {
+    if (--*(s32 *) &arg0->unkC >= 0) {
         return;
     }
-    if (*(s32 *) (arg0 + 0x14) <= 0) {
-        arg0[0x22]++;
-        arg0[0x23] = 0;
+    if (*(s32 *) &arg0->unk14 <= 0) {
+        arg0->unk22++;
+        arg0->unk23 = 0;
     } else {
-        *(s32 *) (arg0 + 0xC) = 0x3C;
-        --*(s32 *) (arg0 + 0x14);
+        *(s32 *) &arg0->unkC = 0x3C;
+        --*(s32 *) &arg0->unk14;
         j = 0;
         q = buf;
         do {

@@ -30,13 +30,13 @@ extern void func_088B1CA8(Unk088B21D0_0 *, char *, s32, u8);
 extern char *func_088B6BFC(Unk088B21D0_0 *, void (*)(s32), s32);
 extern void func_088B1C34(s32);
 
-void func_088B1AE0(u8 *arg0) {
+void func_088B1AE0(Unk088B48A4_0 *arg0) {
     Unk088B21D0_0 res;
     char *src;
     char *dst;
 
     src = func_088AFE78();
-    arg0[0x22]++;
+    arg0->unk22++;
     if (func_088B6BC4() != 0) {
         func_088B1CA8(&res, D_09A28B98, D_09A28BF0, D_09A28878);
         if ((u8)res.unk0[2] != 0) {
@@ -44,13 +44,13 @@ void func_088B1AE0(u8 *arg0) {
             dst[1] = 1;
             *(Blk318 *) (dst + 0x24) = *(Blk318 *) src;
         } else {
-            *(u16 *) (arg0 + 0x26) = 0x8003;
-            arg0[0x21] = 2;
-            arg0[0x22] = 0;
+            *(u16 *) &arg0->unk26 = 0x8003;
+            arg0->unk21 = 2;
+            arg0->unk22 = 0;
         }
     } else {
-        *(u16 *) (arg0 + 0x26) = 0x8002;
-        arg0[0x21] = 2;
-        arg0[0x22] = 0;
+        *(u16 *) &arg0->unk26 = 0x8002;
+        arg0->unk21 = 2;
+        arg0->unk22 = 0;
     }
 }

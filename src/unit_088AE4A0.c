@@ -7,20 +7,17 @@
  * step returns 4.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct {
-    char unk0[0x22];
-    u8 phase;
-} Record;
-
 extern s32 func_088ACC54(void);
 
-void func_088AE4A0(Record *r) {
+void func_088AE4A0(Unk088B48A4_0 *r) {
     switch (func_088ACC54()) {
     case 4:
-        r->phase++;
+        r->unk22++;
         break;
     case 5:
         break;
