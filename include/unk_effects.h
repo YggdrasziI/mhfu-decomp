@@ -21,7 +21,7 @@ typedef struct Unk089BE1B0_34 {
 } Unk089BE1B0_34;
 
 typedef struct Unk089BE1F0_1C {
-    char pad0[0x10];
+    /* 0x0 */ Vec unk0;
     /* 0x10 */ float unk10;
     char pad14[0xC];
 } Unk089BE1F0_1C;
@@ -71,18 +71,6 @@ typedef struct Unk089BE270_34 {
     /* 0x28 */ Vec *unk28;
 } Unk089BE270_34;
 
-typedef struct Unk089BE2B0_44 {
-    /* 0x0 */ float unk0;
-    /* 0x4 */ float unk4;
-    /* 0x8 */ float unk8;
-} Unk089BE2B0_44;
-
-typedef struct Unk089BE2B0_48 {
-    /* 0x0 */ float unk0;
-    /* 0x4 */ float unk4;
-    /* 0x8 */ float unk8;
-} Unk089BE2B0_48;
-
 typedef struct Unk089BE2D0_34 {
     /* 0x0 */ unsigned short unk0;
     /* 0x2 */ short unk2;
@@ -108,7 +96,8 @@ typedef struct Unk089BE330_34 {
     /* 0x0 */ short unk0;
     /* 0x2 */ short unk2;
     /* 0x4 */ unsigned char unk4;
-    char pad5[0x7];
+    char pad5[0x3];
+    /* 0x8 */ float unk8; /* read by no code */
     /* 0xC */ float unkC;
     /* 0x10 */ float unk10;
     char pad14[0xC];
@@ -193,21 +182,12 @@ typedef struct Unk089BE4B0_34 {
     /* 0x10 */ Vec unk10[2];
 } Unk089BE4B0_34;
 
-typedef struct Unk089BE4D0_34_20 {
-    /* 0x0 */ float unk0;
-    /* 0x4 */ float unk4;
-    /* 0x8 */ float unk8;
-} Unk089BE4D0_34_20;
-
 typedef struct Unk089BE4D0_34 {
     /* 0x0 */ unsigned short unk0;
     /* 0x2 */ unsigned short unk2;
     char pad4[0xC];
-    /* 0x10 */ float unk10;
-    /* 0x14 */ float unk14;
-    /* 0x18 */ float unk18;
-    char pad1C[0x4];
-    /* 0x20 */ Unk089BE4D0_34_20 unk20;
+    /* 0x10 */ Vec unk10;
+    /* 0x20 */ Vec unk20;
 } Unk089BE4D0_34;
 
 typedef struct Unk089BE4F0_34 {
@@ -224,7 +204,9 @@ typedef struct Unk089BE510_34 {
     /* 0x30 */ int unk30;
     /* 0x34 */ int unk34;
     /* 0x38 */ int unk38;
-    char pad3C[0x14]; /* 0x50 bytes: func_09D63118_stage046 */
+    /* 0x3C */ int unk3C; /* read by no code */
+    /* 0x40 */ int unk40; /* read by no code */
+    char pad44[0xC]; /* 0x50 bytes: func_09D63118_stage046 */
 } Unk089BE510_34;
 
 typedef struct Unk089BE530_34_8 {
@@ -509,14 +491,14 @@ struct Unk089BE2B0 : public Unk089BACBC {
     /* 0x3C */ short unk3C;
     char pad3E[0x2];
     /* 0x40 */ unsigned char *unk40;
-    /* 0x44 */ Unk089BE2B0_44 *unk44;
-    /* 0x48 */ Unk089BE2B0_48 *unk48;
+    /* 0x44 */ Vec *unk44;
+    /* 0x48 */ Vec *unk48;
     /* 0x4C */ unsigned char unk4C;
     char pad4D[0x1];
     /* 0x4E */ unsigned short unk4E;
     /* 0x50 */ unsigned short unk50;
     /* 0x52 */ unsigned short unk52;
-    void func_09CBDDF8_game_sub(int, Unk089BE2B0_44 *, unsigned char, short, short, short, unsigned short, unsigned char *, Unk089BE2B0_48 *);
+    void func_09CBDDF8_game_sub(int, Vec *, unsigned char, short, short, short, unsigned short, unsigned char *, Vec *);
     /* func_09CBDF08_game_sub */ virtual void vfunc_0C();
     /* func_09CBE558_game_sub */ virtual void vfunc_10();
     /* func_09CBE5D8_game_sub */ virtual void vfunc_14();

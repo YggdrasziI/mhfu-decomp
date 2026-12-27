@@ -11,6 +11,8 @@ typedef signed short s16;
 typedef float f32;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
+#include "unk_vec.h"
 
 extern Unk09A4F060_0_48 D_09D63430_stage209;
 extern u32 D_09D63300_stage209[4];
@@ -22,8 +24,8 @@ extern u32 D_09D63340_stage209[4];
 extern UnkRec18_B D_09D63368_stage209[1];
 extern u32 D_09D63380_stage209[14];
 extern Unk09A4F060_0_48_4 D_09D63400_stage209[6];
-extern u32 D_09D63440_stage209[8];
-extern u32 D_09D63480_stage209[16];
+extern Unk089BE1F0_1C D_09D63440_stage209;
+extern Vec D_09D63480_stage209[4];
 extern Unk09A4F060_0_C D_09D639F0_stage209[];
 
 u32 D_09D63300_stage209[4] = {
@@ -87,25 +89,20 @@ Unk09A4F060_0_48 D_09D63430_stage209 = {
 
 u32 D_09D6343C_stage209[1] = { 0 };
 
-u32 D_09D63440_stage209[8] = {
-    0x464B2000, 0x00000000, 0x45C5D000, 0x00000000,
-    0x457A0000, 0x00000000, 0x00000000, 0x00000000,
+Unk089BE1F0_1C D_09D63440_stage209 = { { 13000.0f, 0.0f, 6330.0f, 0.0f }, 4000.0f, { 0 } };
+
+Unk089BE1F0_34 D_09D63460_stage209 = { 0.0f, 0.0f, 65535.0f, 65535.0f, 1.0f, 1, 0x190, 1, { 0 }, &D_09D63440_stage209 };
+
+Vec D_09D63480_stage209[4] = {
+    { 8000.0f, 0.0f, 10000.0f, 0.0f },
+    { 10000.0f, 0.0f, 8500.0f, 0.0f },
+    { 10000.0f, 0.0f, 10500.0f, 0.0f },
+    { 12000.0f, 0.0f, 10500.0f, 0.0f },
 };
 
-u32 D_09D63460_stage209[8] = {
-    0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,
-    0x3F800000, 0x01900001, 0x00000001, (u32)&D_09D63440_stage209,
-};
-
-u32 D_09D63480_stage209[16] = {
-    0x45FA0000, 0x00000000, 0x461C4000, 0x00000000,
-    0x461C4000, 0x00000000, 0x4604D000, 0x00000000,
-    0x461C4000, 0x00000000, 0x46241000, 0x00000000,
-    0x463B8000, 0x00000000, 0x46241000, 0x00000000,
-};
-
-u32 D_09D634C0_stage209[4] = {
-    0x00040000, (u32)&D_09D63480_stage209, 0x00000000, 0x00000000,
+Unk089BE630_34 D_09D634C0_stage209[2] = {
+    { 0, { 0 }, 4, D_09D63480_stage209 },
+    { 0, { 0 }, 0, 0 },
 };
 
 u32 D_09D634D0_stage209[12] = {

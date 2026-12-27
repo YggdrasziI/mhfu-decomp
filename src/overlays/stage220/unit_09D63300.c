@@ -11,6 +11,7 @@ typedef signed short s16;
 typedef float f32;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_vec.h"
 
 extern Unk09A4F060_0_48 D_09D634F8_stage220;
 extern u32 D_09D63300_stage220[4];
@@ -25,7 +26,7 @@ extern u32 D_09D633A8_stage220[24];
 extern UnkRec18_B D_09D63408_stage220[1];
 extern u32 D_09D63420_stage220[14];
 extern Unk09A4F060_0_48_4 D_09D634A0_stage220[6];
-extern u32 D_09D634D0_stage220[8];
+extern Unk09A4F060_0_70 D_09D634D0_stage220;
 extern Unk09A4F060_0_48_4 D_09D634F0_stage220[1];
 
 u32 D_09D63300_stage220[4] = {
@@ -103,10 +104,7 @@ Unk09A4F060_0_48_4 D_09D634A0_stage220[6] = {
     { 1, 0, 0x80, 0x05, 0 },
 };
 
-u32 D_09D634D0_stage220[8] = {
-    0x00000008, 0x00000040, 0x00000000, 0x00000000,
-    0x46241000, 0x43C08000, 0x462E6000, 0x00000000,
-};
+Unk09A4F060_0_70 D_09D634D0_stage220 = { 8, 0, 64, { 0 }, { 0 }, { 10500.0f, 385.0f, 11160.0f, 0.0f } };
 
 Unk09A4F060_0_48_4 D_09D634F0_stage220[1] = {
     { 9, 0, 0x80, 0x05, &D_09D634D0_stage220 },
@@ -118,9 +116,7 @@ Unk09A4F060_0_48 D_09D634F8_stage220 = {
 
 u32 D_09D63504_stage220[3] = { 0 };
 
-u32 D_09D63510_stage220[4] = {
-    0x46179000, 0x00000000, 0x461E4800, 0x00000000,
-};
+Vec D_09D63510_stage220 = { 9700.0f, 0.0f, 10130.0f, 0.0f };
 
 u32 D_09D63520_stage220[24] = {
     0x4627DC00, 0xC2480000, 0x4629BC00, 0x00000000,

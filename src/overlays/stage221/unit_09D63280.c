@@ -12,6 +12,7 @@ typedef signed int s32;
 typedef float f32;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
 
 extern Unk09A4F060_0_48 D_09D63420_stage221;
 extern u32 D_09D63280_stage221[2];
@@ -81,10 +82,7 @@ Unk09A4F060_0_48 D_09D63420_stage221 = {
 
 u32 D_09D6342C_stage221[1] = { 0 };
 
-u32 D_09D63430_stage221[8] = {
-    0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,
-    0x3F800000, 0x00000000, 0x00000000, 0x00000000,
-};
+Unk089BE1F0_34 D_09D63430_stage221 = { 0.0f, 0.0f, 65535.0f, 65535.0f, 1.0f, 0, 0, 0, { 0 }, 0 };
 
 u32 D_09D63450_stage221[12] = {
     0x02000001, 0x43FA0000, 0x3F800000, 0x00000000,

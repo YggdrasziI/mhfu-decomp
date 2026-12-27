@@ -18,9 +18,14 @@ typedef struct {
     u32 unk48[3];
 } UnkRec54;
 
+typedef struct {
+    Unk09A4F060_0_64 unk0[2];
+    u32 unkC; /* zero, read by no code */
+} UnkRec10;
+
 extern Unk09A4F060_0_48 D_09D633C8_stage138;
-extern u32 D_09D63354_stage138[3];
-extern u32 D_09D63360_stage138[4];
+extern Unk09A4F060_0_64 D_09D63354_stage138[2];
+extern UnkRec10 D_09D63360_stage138;
 extern Unk09A4F060_0_48_4 D_09D63370_stage138[11];
 extern Unk09A4F060_0_C D_09D638F0_stage138[];
 
@@ -33,26 +38,31 @@ UnkRec54 D_09D63300_stage138 = {
     { 0x04000008, 0x00000000, 0x00000400 },
 };
 
-u32 D_09D63354_stage138[3] = {
-    0x40000008, 0x00000000, 0x08000000,
+Unk09A4F060_0_64 D_09D63354_stage138[2] = {
+    { 8, 0x4000, 0 },
+    { 0, 0, 0x800 },
 };
 
-u32 D_09D63360_stage138[4] = {
-    0x02000008, 0x00000000, 0x02000000, 0x00000000,
+UnkRec10 D_09D63360_stage138 = {
+    {
+        { 8, 0x200, 0 },
+        { 0, 0, 0x200 },
+    },
+    0,
 };
 
 Unk09A4F060_0_48_4 D_09D63370_stage138[11] = {
     { 1, 0, 0x80, 0x00, 0 },
     { 6, 0, 0x00, 0x01, (char *)&D_09D63300_stage138 + 0x4e },
     { 1, 0, 0x00, 0x02, 0 },
-    { 6, 0, 0x00, 0x03, &D_09D63354_stage138 },
-    { 6, 0, 0x00, 0x04, (char *)&D_09D63354_stage138 + 6 },
+    { 6, 0, 0x00, 0x03, D_09D63354_stage138 },
+    { 6, 0, 0x00, 0x04, (char *)D_09D63354_stage138 + 6 },
     { 1, 0, 0x00, 0x05, 0 },
-    { 6, 0, 0x00, 0x06, &D_09D63360_stage138 },
+    { 6, 0, 0x00, 0x06, D_09D63360_stage138.unk0 },
     { 1, 0, 0x80, 0x07, 0 },
     { 1, 0, 0x80, 0x08, 0 },
     { 1, 0, 0x80, 0x09, 0 },
-    { 6, 2, 0x00, 0x0A, (char *)&D_09D63360_stage138 + 6 },
+    { 6, 2, 0x00, 0x0A, (char *)D_09D63360_stage138.unk0 + 6 },
 };
 
 Unk09A4F060_0_48 D_09D633C8_stage138 = {

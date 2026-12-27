@@ -127,9 +127,9 @@ void Unk09A4F060_0::vfunc_6C(UnkObj_A_50 *arg1, Unk09A4F060_0_6C *arg2, unsigned
     }
     t = (arg2->unk0 & 8) ? (u16)~this->unk1C0 : this->unk1C0;
     ang = 6.2831855f * ((360.0f * (f32)(s32)((t & (0xFFFF >> arg2->unk6)) << arg2->unk6) / 65536.0f) / 360.0f);
-    z = arg2->unk18;
-    y = arg2->unk14;
-    x = arg2->unk10;
+    z = arg2->unk10.z;
+    y = arg2->unk10.y;
+    x = arg2->unk10.x;
     mtx_identity(m);
     m[12] = x;
     m[13] = y;

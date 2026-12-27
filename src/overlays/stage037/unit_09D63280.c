@@ -10,24 +10,29 @@ typedef unsigned short u16;
 typedef signed short s16;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
+
+typedef struct {
+    Unk09A4F060_0_64 unk0;
+    u16 unk6; /* zero, read by no code */
+} UnkRec8;
 
 extern Unk09A4F060_0_48 D_09D63450_stage037;
 extern u32 D_09D63280_stage037[2];
 extern u32 D_09D632B8_stage037[12];
 extern u32 D_09D632E8_stage037[24];
 extern u32 D_09D63348_stage037[26];
-extern u32 D_09D63400_stage037[8];
-extern u32 D_09D63420_stage037[2];
+extern Unk09A4F060_0_54 D_09D63400_stage037;
+extern UnkRec8 D_09D63420_stage037;
 extern Unk09A4F060_0_48_4 D_09D63428_stage037[5];
 
 u32 D_09D63280_stage037[2] = {
     0x00000000, 0x00000004,
 };
 
-u32 D_09D63288_stage037[12] = {
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x460CA000, 0x00000000,
-    0x460CA000, 0x4639F000, 0x463B8000, 0x00020001,
+Unk09A4F060_0_28_28 D_09D63288_stage037[2] = {
+    { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0 },
+    { 9000.0f, 0.0f, 9000.0f, 11900.0f, 12000.0f, 1, 2 },
 };
 
 u32 D_09D632B8_stage037[12] = {
@@ -65,13 +70,11 @@ UnkRec50_B D_09D633B0_stage037 = {
     { 0x00000000, 0x00000000 },
 };
 
-u32 D_09D63400_stage037[8] = {
-    0x00000002, 0x00004000, 0x00000000, 0x00000000,
-    0x461C4000, 0x00000000, 0x461C4000, 0x00000000,
-};
+Unk09A4F060_0_54 D_09D63400_stage037 = { 2, { 0 }, 0x4000, { 0 }, { 10000.0f, 0.0f, 10000.0f, 0.0f } };
 
-u32 D_09D63420_stage037[2] = {
-    0x00000000, 0x00000400,
+UnkRec8 D_09D63420_stage037 = {
+    { 0, 0, 0x400 },
+    0,
 };
 
 Unk09A4F060_0_48_4 D_09D63428_stage037[5] = {
@@ -79,7 +82,7 @@ Unk09A4F060_0_48_4 D_09D63428_stage037[5] = {
     { 1, 0, 0x80, 0x01, 0 },
     { 2, 0, 0x00, 0x02, &D_09D63400_stage037 },
     { 1, 0, 0x80, 0x03, 0 },
-    { 6, 0, 0x00, 0x04, &D_09D63420_stage037 },
+    { 6, 0, 0x00, 0x04, &D_09D63420_stage037.unk0 },
 };
 
 Unk09A4F060_0_48 D_09D63450_stage037 = {
@@ -88,7 +91,4 @@ Unk09A4F060_0_48 D_09D63450_stage037 = {
 
 u32 D_09D6345C_stage037[1] = { 0 };
 
-u32 D_09D63460_stage037[8] = {
-    0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,
-    0x3F800000, 0x00000003, 0x00000000, 0x00000000,
-};
+Unk089BE1F0_34 D_09D63460_stage037 = { 0.0f, 0.0f, 65535.0f, 65535.0f, 1.0f, 3, 0, 0, { 0 }, 0 };

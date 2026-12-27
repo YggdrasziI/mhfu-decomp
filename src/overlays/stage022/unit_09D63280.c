@@ -13,15 +13,25 @@ typedef float f32;
 #include "unk_records.h"
 #include "unk_stage.h"
 
+typedef struct {
+    Unk09A4F060_0_64 unk0[2];
+    u32 unkC; /* zero, read by no code */
+} UnkRec10;
+
+typedef struct {
+    Unk09A4F060_0_64 unk0;
+    u16 unk6; /* zero, read by no code */
+} UnkRec8;
+
 extern Unk09A4F060_0_48 D_09D634B0_stage022;
 extern u32 D_09D63280_stage022[4];
 extern u32 D_09D63290_stage022[12];
 extern u32 D_09D632C0_stage022[24];
 extern u32 D_09D63320_stage022[28];
 extern UnkRec20_A D_09D63390_stage022[3];
-extern u32 D_09D63438_stage022[4];
+extern UnkRec10 D_09D63438_stage022;
 extern Unk09A4F060_0_48_4 D_09D63448_stage022[10];
-extern u32 D_09D63498_stage022[2];
+extern UnkRec8 D_09D63498_stage022;
 extern Unk09A4F060_0_48_4 D_09D634A0_stage022[2];
 
 u32 D_09D63280_stage022[4] = {
@@ -75,30 +85,35 @@ UnkRec48_A D_09D633F0_stage022 = {
     { 0x00, 0x00, 0x00 }, 0x00000000,
 };
 
-u32 D_09D63438_stage022[4] = {
-    0x00400000, 0x00000000, 0x00000100, 0x00000000,
+UnkRec10 D_09D63438_stage022 = {
+    {
+        { 0, 64, 0 },
+        { 0, 0x100, 0 },
+    },
+    0,
 };
 
 Unk09A4F060_0_48_4 D_09D63448_stage022[10] = {
     { 1, 4, 0x80, 0x00, 0 },
     { 1, 0, 0x80, 0x01, 0 },
     { 1, 0, 0x80, 0x02, 0 },
-    { 6, 0, 0x00, 0x03, &D_09D63438_stage022 },
+    { 6, 0, 0x00, 0x03, D_09D63438_stage022.unk0 },
     { 1, 0, 0x80, 0x04, 0 },
     { 1, 0, 0x80, 0x05, 0 },
     { 1, 0, 0x80, 0x06, 0 },
-    { 6, 0, 0x00, 0x07, (char *)&D_09D63438_stage022 + 6 },
+    { 6, 0, 0x00, 0x07, (char *)D_09D63438_stage022.unk0 + 6 },
     { 1, 0, 0xC0, 0x08, 0 },
     { 1, 0, 0x80, 0x09, 0 },
 };
 
-u32 D_09D63498_stage022[2] = {
-    0x10000000, 0x00000000,
+UnkRec8 D_09D63498_stage022 = {
+    { 0, 0x1000, 0 },
+    0,
 };
 
 Unk09A4F060_0_48_4 D_09D634A0_stage022[2] = {
     { 1, 0, 0x00, 0x03, 0 },
-    { 6, 0, 0x00, 0x04, &D_09D63498_stage022 },
+    { 6, 0, 0x00, 0x04, &D_09D63498_stage022.unk0 },
 };
 
 Unk09A4F060_0_48 D_09D634B0_stage022 = {

@@ -12,6 +12,18 @@ typedef signed int s32;
 typedef float f32;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
+#include "unk_vec.h"
+
+typedef struct {
+    Unk089BE1F0_34 unk0;
+    u32 unk20[2]; /* zero, read by no code */
+} UnkRec28_C;
+
+typedef struct {
+    Unk089BE230_34 unk0[2];
+    u32 unk18[2]; /* zero, read by no code */
+} UnkRec20;
 
 extern Unk09A4F060_0_48 D_09D633F8_stage215;
 extern u32 D_09D63280_stage215[2];
@@ -20,7 +32,7 @@ extern u32 D_09D632B8_stage215[24];
 extern u32 D_09D63318_stage215[14];
 extern UnkRec20_A D_09D63350_stage215[1];
 extern Unk09A4F060_0_48_4 D_09D633B8_stage215[8];
-extern u32 D_09D63430_stage215[12];
+extern Vec D_09D63430_stage215[3];
 
 u32 D_09D63280_stage215[2] = {
     0x00000000, 0x00000001,
@@ -79,19 +91,21 @@ Unk09A4F060_0_48 D_09D633F8_stage215 = {
 
 u32 D_09D63404_stage215[1] = { 0 };
 
-u32 D_09D63408_stage215[10] = {
-    0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,
-    0x3F800000, 0x01900000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000,
+UnkRec28_C D_09D63408_stage215 = {
+    { 0.0f, 0.0f, 65535.0f, 65535.0f, 1.0f, 0, 0x190, 0, { 0 }, 0 },
+    { 0 },
 };
 
-u32 D_09D63430_stage215[12] = {
-    0x461DFC00, 0x42C80000, 0x46230400, 0x00000000,
-    0x4620C000, 0x43480000, 0x4617F800, 0x00000000,
-    0x46168C00, 0x00000000, 0x461B4C00, 0x00000000,
+Vec D_09D63430_stage215[3] = {
+    { 10111.0f, 100.0f, 10433.0f, 0.0f },
+    { 10288.0f, 200.0f, 9726.0f, 0.0f },
+    { 9635.0f, 0.0f, 9939.0f, 0.0f },
 };
 
-u32 D_09D63460_stage215[8] = {
-    0x00640001, 0x00000003, (u32)&D_09D63430_stage215, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+UnkRec20 D_09D63460_stage215 = {
+    {
+        { 1, { 0 }, 100, 3, { 0 }, D_09D63430_stage215 },
+        { 0, { 0 }, 0, 0, { 0 }, 0 },
+    },
+    { 0 },
 };

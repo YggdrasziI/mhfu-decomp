@@ -16,11 +16,11 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk09A4F060 *D_09A4F060;
 extern Vec D_09D63670_stage106[];
 extern Vec D_09D63680_stage106[];
-extern Unk089BE2B0_44 D_09D636F0_stage106[];
+extern Vec D_09D636F0_stage106[];
 
 extern s32 func_08872E2C(Unk08A62C7C *, s32);
 extern void func_088C3948(Unk09A4F060 *, s32, Vec *, short, short, Vec *, short);
-extern void func_088C3C54(Unk09A4F060 *, s32, s32, Unk089BE2B0_44 *, u8, short, short, short, unsigned short, char *, Unk089BE2B0_48 *);
+extern void func_088C3C54(Unk09A4F060 *, s32, s32, Vec *, u8, short, short, short, unsigned short, char *, Vec *);
 
 void Unk089C43E0::vfunc_50() {
     if (this->unk460 == 0) {

@@ -10,6 +10,7 @@ typedef unsigned short u16;
 typedef signed short s16;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
 
 extern Unk09A4F060_0_48 D_09D633D0_stage224;
 extern u32 D_09D63280_stage224[2];
@@ -67,7 +68,4 @@ Unk09A4F060_0_48 D_09D633D0_stage224 = {
 
 u32 D_09D633DC_stage224[1] = { 0 };
 
-u32 D_09D633E0_stage224[8] = {
-    0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,
-    0x3F800000, 0x00000000, 0x00000000, 0x00000000,
-};
+Unk089BE1F0_34 D_09D633E0_stage224 = { 0.0f, 0.0f, 65535.0f, 65535.0f, 1.0f, 0, 0, 0, { 0 }, 0 };

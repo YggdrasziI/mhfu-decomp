@@ -10,6 +10,7 @@ typedef unsigned short u16;
 typedef signed short s16;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
 
 extern Unk09A4F060_0_48 D_09D63410_stage147;
 extern u32 D_09D63280_stage147[2];
@@ -17,7 +18,7 @@ extern u32 D_09D63288_stage147[12];
 extern u32 D_09D632B8_stage147[24];
 extern u32 D_09D63318_stage147[26];
 extern Unk09A4F060_0_48_4 D_09D633C8_stage147[9];
-extern u32 D_09D63420_stage147[8];
+extern Unk089BE1F0_1C D_09D63420_stage147;
 
 u32 D_09D63280_stage147[2] = {
     0x00000000, 0x00000001,
@@ -73,14 +74,9 @@ Unk09A4F060_0_48 D_09D63410_stage147 = {
 
 u32 D_09D6341C_stage147[1] = { 0 };
 
-u32 D_09D63420_stage147[8] = {
-    0x458FC000, 0x44480000, 0x45DDE000, 0x00000000,
-    0x447A0000, 0x00000000, 0x00000000, 0x00000000,
-};
+Unk089BE1F0_1C D_09D63420_stage147 = { { 4600.0f, 800.0f, 7100.0f, 0.0f }, 1000.0f, { 0 } };
 
-u32 D_09D63440_stage147[16] = {
-    0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,
-    0x3F333333, 0x00640000, 0x00000001, (u32)&D_09D63420_stage147,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+Unk089BE1F0_34 D_09D63440_stage147[2] = {
+    { 0.0f, 0.0f, 65535.0f, 65535.0f, 0.7f, 0, 100, 1, { 0 }, &D_09D63420_stage147 },
+    { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, { 0 }, 0 },
 };

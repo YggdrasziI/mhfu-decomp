@@ -101,9 +101,9 @@ void Unk09A4F060_0::vfunc_5C(UnkObj_A_50 *b, Unk09A4F060_0_5C *r, unsigned char 
         float m[12] __attribute__((aligned(16)));
         struct { f32 x, y, z; } t;
     } s;
-    f32 z = r->unk18;
-    f32 y = r->unk14;
-    f32 x = r->unk10;
+    f32 z = r->unk10.z;
+    f32 y = r->unk10.y;
+    f32 x = r->unk10.x;
 
     mtx_identity(s.m);
     s.t.x = x;

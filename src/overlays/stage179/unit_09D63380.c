@@ -12,6 +12,17 @@ typedef signed int s32;
 typedef float f32;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
+
+typedef struct {
+    Unk09A4F060_0_64 unk0;
+    u16 unk6; /* zero, read by no code */
+} UnkRec8;
+
+typedef struct {
+    Unk089BE3D0_34 unk0;
+    u32 unk1C; /* zero, read by no code */
+} UnkRec20;
 
 extern Unk09A4F060_0_48 D_09D635C0_stage179;
 extern u32 D_09D63380_stage179[2];
@@ -23,7 +34,7 @@ extern u32 D_09D633A8_stage179[2];
 extern UnkRec18_B D_09D633C8_stage179[4];
 extern u32 D_09D63428_stage179[26];
 extern UnkRec40_A D_09D63490_stage179[2];
-extern u32 D_09D63558_stage179[2];
+extern UnkRec8 D_09D63558_stage179;
 extern Unk09A4F060_0_48_4 D_09D63560_stage179[12];
 extern Unk09A4F060_0_C D_09D63BF0_stage179[];
 
@@ -93,13 +104,14 @@ UnkRec48_A D_09D63510_stage179 = {
     0x00000000,
 };
 
-u32 D_09D63558_stage179[2] = {
-    0x04000000, 0x00000000,
+UnkRec8 D_09D63558_stage179 = {
+    { 0, 0x400, 0 },
+    0,
 };
 
 Unk09A4F060_0_48_4 D_09D63560_stage179[12] = {
     { 1, 6, 0x80, 0x00, 0 },
-    { 6, 0, 0x00, 0x01, &D_09D63558_stage179 },
+    { 6, 0, 0x00, 0x01, &D_09D63558_stage179.unk0 },
     { 1, 0, 0x80, 0x02, 0 },
     { 1, 0, 0x80, 0x03, 0 },
     { 1, 2, 0x00, 0x04, 0 },
@@ -118,29 +130,29 @@ Unk09A4F060_0_48 D_09D635C0_stage179 = {
 
 u32 D_09D635CC_stage179[1] = { 0 };
 
-u32 D_09D635D0_stage179[8] = {
-    0x00000010, 0x3F800000, 0x00000000, 0x00000000,
-    0x46715400, 0x4660D800, 0xC6012400, 0x00000000,
+UnkRec20 D_09D635D0_stage179 = {
+    { 16, { 0 }, 1.0f, { 0 }, { 15445.0f, 14390.0f, -8265.0f } },
+    0,
 };
 
-u32 D_09D635F0_stage179[8] = {
-    0x00000010, 0x3FB9999A, 0x00000000, 0x00000000,
-    0x45098000, 0x46098000, 0xC4D48000, 0x00000000,
+UnkRec20 D_09D635F0_stage179 = {
+    { 16, { 0 }, 1.45f, { 0 }, { 2200.0f, 8800.0f, -1700.0f } },
+    0,
 };
 
-u32 D_09D63610_stage179[8] = {
-    0x00000011, 0x3F800000, 0x00000000, 0x00000000,
-    0x45C62000, 0x4633D800, 0xC5FDC000, 0x00000000,
+UnkRec20 D_09D63610_stage179 = {
+    { 17, { 0 }, 1.0f, { 0 }, { 6340.0f, 11510.0f, -8120.0f } },
+    0,
 };
 
-u32 D_09D63630_stage179[8] = {
-    0x00000011, 0x3F800000, 0x00000000, 0x00000000,
-    0x46875A00, 0x468BE200, 0xC66D1C00, 0x00000000,
+UnkRec20 D_09D63630_stage179 = {
+    { 17, { 0 }, 1.0f, { 0 }, { 17325.0f, 17905.0f, -15175.0f } },
+    0,
 };
 
-u32 D_09D63650_stage179[8] = {
-    0x00000011, 0x3F800000, 0x00000000, 0x00000000,
-    0x4595B000, 0x46B09000, 0xC6C0F800, 0x00000000,
+UnkRec20 D_09D63650_stage179 = {
+    { 17, { 0 }, 1.0f, { 0 }, { 4790.0f, 22600.0f, -24700.0f } },
+    0,
 };
 
 u32 D_09D63670_stage179[36] = {

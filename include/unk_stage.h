@@ -4,6 +4,7 @@
 #include "unk_base.h"
 #include "unk_nodes.h"
 #include "unk_singleton.h"
+#include "unk_vec.h"
 
 /* Object of D_09A4F060, the current area of the map: its model, its items and its effects (roles
  * read from the code that uses it). It is a static object at 0x09A44C70; the next variable is at
@@ -72,7 +73,8 @@ typedef struct Unk09A4F060_0_30 {
     /* 0x18 */ float unk18;
     /* 0x1C */ float unk1C;
     /* 0x20 */ float unk20;
-    /* 0x24 */ char pad24[0x10];
+    /* 0x24 */ float unk24[3]; /* read by no code, like the word below */
+    /* 0x30 */ int unk30;
 } Unk09A4F060_0_30;
 
 /* returned by the virtual function 0xB0 */
@@ -134,9 +136,7 @@ typedef struct Unk09A4F060_0_54 {
     /* 0x02 */ char pad2[0x2];
     /* 0x04 */ unsigned int unk4;
     /* 0x08 */ char pad8[0x8];
-    /* 0x10 */ float unk10;
-    /* 0x14 */ float unk14;
-    /* 0x18 */ float unk18;
+    /* 0x10 */ Vec unk10; /* w: read by no code */
 } Unk09A4F060_0_54;
 
 typedef struct Unk09A4F060_0_5C {
@@ -144,9 +144,7 @@ typedef struct Unk09A4F060_0_5C {
     /* 0x02 */ char pad2[0x2];
     /* 0x04 */ float unk4;
     /* 0x08 */ char pad8[0x8];
-    /* 0x10 */ float unk10;
-    /* 0x14 */ float unk14;
-    /* 0x18 */ float unk18;
+    /* 0x10 */ Vec unk10; /* w: read by no code */
 } Unk09A4F060_0_5C;
 
 typedef struct Unk09A4F060_0_60 {
@@ -187,9 +185,7 @@ typedef struct Unk09A4F060_0_6C {
     /* 0x04 */ unsigned short unk4;
     /* 0x06 */ short unk6;
     /* 0x08 */ char pad8[0x8];
-    /* 0x10 */ float unk10;
-    /* 0x14 */ float unk14;
-    /* 0x18 */ float unk18;
+    /* 0x10 */ Vec unk10; /* w: read by no code */
 } Unk09A4F060_0_6C;
 
 typedef struct Unk09A4F060_0_70 {
@@ -198,9 +194,7 @@ typedef struct Unk09A4F060_0_70 {
     /* 0x04 */ unsigned short unk4;
     /* 0x06 */ char pad6[0x2];
     /* 0x08 */ char pad8[0x8];
-    /* 0x10 */ float unk10;
-    /* 0x14 */ float unk14;
-    /* 0x18 */ float unk18;
+    /* 0x10 */ Vec unk10; /* w: read by no code */
 } Unk09A4F060_0_70;
 
 typedef struct Unk09A4F060_0_74 {

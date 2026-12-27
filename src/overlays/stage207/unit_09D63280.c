@@ -12,13 +12,24 @@ typedef unsigned short u16;
 typedef signed short s16;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
+
+typedef struct {
+    Unk09A4F060_0_64 unk0;
+    u16 unk6; /* zero, read by no code */
+} UnkRec8;
+
+typedef struct {
+    Unk089BE1F0_34 unk0[3];
+    u32 unk60[2]; /* zero, read by no code */
+} UnkRec68;
 
 extern Unk09A4F060_0_48 D_09D63408_stage207;
 extern u32 D_09D63280_stage207[28];
 extern UnkRec20_A D_09D632F0_stage207[1];
 extern UnkRec40_A D_09D63310_stage207[1];
-extern u32 D_09D633A0_stage207[8];
-extern u32 D_09D633C0_stage207[2];
+extern Unk09A4F060_0_54 D_09D633A0_stage207;
+extern UnkRec8 D_09D633C0_stage207;
 extern Unk09A4F060_0_48_4 D_09D633C8_stage207[8];
 extern Unk09A4F060_0_C D_09D63970_stage207[];
 
@@ -57,13 +68,11 @@ UnkRec50_B D_09D63350_stage207 = {
     { 0x00000000, 0x00000000 },
 };
 
-u32 D_09D633A0_stage207[8] = {
-    0x00000002, 0x00004000, 0x00000000, 0x00000000,
-    0x4617E000, 0x00000000, 0x46115000, 0x00000000,
-};
+Unk09A4F060_0_54 D_09D633A0_stage207 = { 2, { 0 }, 0x4000, { 0 }, { 9720.0f, 0.0f, 9300.0f, 0.0f } };
 
-u32 D_09D633C0_stage207[2] = {
-    0x01000000, 0x00000000,
+UnkRec8 D_09D633C0_stage207 = {
+    { 0, 0x100, 0 },
+    0,
 };
 
 Unk09A4F060_0_48_4 D_09D633C8_stage207[8] = {
@@ -74,7 +83,7 @@ Unk09A4F060_0_48_4 D_09D633C8_stage207[8] = {
     { 1, 0, 0x80, 0x04, 0 },
     { 1, 0, 0x80, 0x05, 0 },
     { 1, 0, 0x80, 0x06, 0 },
-    { 6, 0, 0x00, 0x07, &D_09D633C0_stage207 },
+    { 6, 0, 0x00, 0x07, &D_09D633C0_stage207.unk0 },
 };
 
 Unk09A4F060_0_48 D_09D63408_stage207 = {
@@ -83,12 +92,11 @@ Unk09A4F060_0_48 D_09D63408_stage207 = {
 
 u32 D_09D63414_stage207[1] = { 0 };
 
-u32 D_09D63418_stage207[26] = {
-    0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,
-    0x3F800000, 0x00000003, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000,
+UnkRec68 D_09D63418_stage207 = {
+    {
+        { 0.0f, 0.0f, 65535.0f, 65535.0f, 1.0f, 3, 0, 0, { 0 }, 0 },
+        { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, { 0 }, 0 },
+        { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, { 0 }, 0 },
+    },
+    { 0 },
 };

@@ -31,7 +31,7 @@ static inline void set_pm(Unk089BE2B0 *o) {
     }
 }
 
-void Unk089BE2B0::func_09CBDDF8_game_sub(s32 a1, Unk089BE2B0_44 *a2, u8 a3, s16 a4, s16 a5, s16 a6, u16 a7, unsigned char *a8, Unk089BE2B0_48 *a9) {
+void Unk089BE2B0::func_09CBDDF8_game_sub(s32 a1, Vec *a2, u8 a3, s16 a4, s16 a5, s16 a6, u16 a7, unsigned char *a8, Vec *a9) {
     this->unk4 = 3;
     this->unk8 = 0;
     this->unkC = 0;

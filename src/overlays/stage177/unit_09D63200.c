@@ -13,14 +13,19 @@ typedef signed short s16;
 #include "unk_records.h"
 #include "unk_stage.h"
 
+typedef struct {
+    Unk09A4F060_0_64 unk0;
+    u16 unk6; /* zero, read by no code */
+} UnkRec8;
+
 extern Unk09A4F060_0_48 D_09D63440_stage177;
 extern u32 D_09D63200_stage177[2];
 extern u32 D_09D63208_stage177[12];
 extern u32 D_09D63238_stage177[24];
 extern u32 D_09D63298_stage177[42];
 extern UnkRec40_A D_09D63340_stage177[1];
-extern u32 D_09D633D0_stage177[8];
-extern u32 D_09D633F0_stage177[2];
+extern Unk09A4F060_0_54 D_09D633D0_stage177;
+extern UnkRec8 D_09D633F0_stage177;
 extern Unk09A4F060_0_48_4 D_09D633F8_stage177[9];
 
 u32 D_09D63200_stage177[2] = {
@@ -74,20 +79,18 @@ UnkRec50_B D_09D63380_stage177 = {
     { 0x00000000, 0x00000000 },
 };
 
-u32 D_09D633D0_stage177[8] = {
-    0x00000002, 0x00002000, 0x00000000, 0x00000000,
-    0x461C4000, 0x00000000, 0x461C4000, 0x00000000,
-};
+Unk09A4F060_0_54 D_09D633D0_stage177 = { 2, { 0 }, 0x2000, { 0 }, { 10000.0f, 0.0f, 10000.0f, 0.0f } };
 
-u32 D_09D633F0_stage177[2] = {
-    0x02000000, 0x00000000,
+UnkRec8 D_09D633F0_stage177 = {
+    { 0, 0x200, 0 },
+    0,
 };
 
 Unk09A4F060_0_48_4 D_09D633F8_stage177[9] = {
     { 1, 6, 0x80, 0x00, 0 },
     { 2, 0, 0x00, 0x01, &D_09D633D0_stage177 },
     { 1, 0, 0x80, 0x02, 0 },
-    { 6, 0, 0x00, 0x03, &D_09D633F0_stage177 },
+    { 6, 0, 0x00, 0x03, &D_09D633F0_stage177.unk0 },
     { 1, 0, 0x80, 0x04, 0 },
     { 1, 0, 0xC0, 0x05, 0 },
     { 1, 0, 0x80, 0x06, 0 },

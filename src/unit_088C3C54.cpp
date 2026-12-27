@@ -13,7 +13,7 @@ typedef int s32;
 
 extern "C" {
 
-void func_088C3C54(Unk09A4F060 *arg0, s32 arg1, s32 arg2, Unk089BE2B0_44 *arg3, u8 arg4, s16 arg5, s16 arg6, s16 arg7, u16 arg8, unsigned char *arg9, Unk089BE2B0_48 *arg10) {
+void func_088C3C54(Unk09A4F060 *arg0, s32 arg1, s32 arg2, Vec *arg3, u8 arg4, s16 arg5, s16 arg6, s16 arg7, u16 arg8, unsigned char *arg9, Vec *arg10) {
     Unk089BE2B0 *o = make<Unk089BE2B0>(arg0);
     func_088C7130(arg0, o);
     if (arg1 == 0) {

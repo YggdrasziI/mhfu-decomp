@@ -13,6 +13,11 @@ typedef float f32;
 #include "unk_records.h"
 #include "unk_stage.h"
 
+typedef struct {
+    Unk09A4F060_0_64 unk0[3];
+    u16 unk12; /* zero, read by no code */
+} UnkRec14;
+
 extern Unk09A4F060_0_48 D_09D636B0_stage099;
 extern u32 D_09D63380_stage099[6];
 extern u32 D_09D63398_stage099[6];
@@ -27,9 +32,9 @@ extern UnkRec18_B D_09D634B0_stage099[1];
 extern u32 D_09D634C8_stage099[42];
 extern UnkRec40_A D_09D63570_stage099[1];
 extern Unk09A4F060_0_48_4 D_09D635F8_stage099[9];
-extern u32 D_09D63640_stage099[3];
-extern u32 D_09D6364C_stage099[5];
-extern u32 D_09D63660_stage099[8];
+extern Unk09A4F060_0_64 D_09D63640_stage099[2];
+extern UnkRec14 D_09D6364C_stage099;
+extern Unk09A4F060_0_54 D_09D63660_stage099;
 extern u32 D_09D63680_stage099[2];
 extern Unk09A4F060_0_48_4 D_09D63688_stage099[5];
 
@@ -130,28 +135,30 @@ Unk09A4F060_0_48_4 D_09D635F8_stage099[9] = {
     { 1, 0, 0x00, 0x08, 0 },
 };
 
-u32 D_09D63640_stage099[3] = {
-    0x10000000, 0x00000000, 0x00001000,
+Unk09A4F060_0_64 D_09D63640_stage099[2] = {
+    { 0, 0x1000, 0 },
+    { 0, 0x1000, 0 },
 };
 
-u32 D_09D6364C_stage099[5] = {
-    0x10000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000,
+UnkRec14 D_09D6364C_stage099 = {
+    {
+        { 0, 0x1000, 0 },
+        { 0, 0, 0 },
+        { 0, 0, 0 },
+    },
+    0,
 };
 
-u32 D_09D63660_stage099[8] = {
-    0x00000002, 0x00002000, 0x00000000, 0x00000000,
-    0x46E29000, 0x00000000, 0xC604D000, 0x00000000,
-};
+Unk09A4F060_0_54 D_09D63660_stage099 = { 2, { 0 }, 0x2000, { 0 }, { 29000.0f, 0.0f, -8500.0f, 0.0f } };
 
 u32 D_09D63680_stage099[2] = {
     0x0000000C, 0x00000800,
 };
 
 Unk09A4F060_0_48_4 D_09D63688_stage099[5] = {
-    { 6, 2, 0x00, 0x00, &D_09D63640_stage099 },
-    { 6, 2, 0x00, 0x01, (char *)&D_09D63640_stage099 + 6 },
-    { 6, 2, 0x00, 0x02, &D_09D6364C_stage099 },
+    { 6, 2, 0x00, 0x00, D_09D63640_stage099 },
+    { 6, 2, 0x00, 0x01, (char *)D_09D63640_stage099 + 6 },
+    { 6, 2, 0x00, 0x02, D_09D6364C_stage099.unk0 },
     { 2, 0, 0x80, 0x07, &D_09D63660_stage099 },
     { 19, 0, 0x00, 0x00, &D_09D63680_stage099 },
 };

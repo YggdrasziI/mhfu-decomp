@@ -11,6 +11,12 @@ typedef signed short s16;
 typedef float f32;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
+
+typedef struct {
+    Unk089BE370_34 unk0;
+    u32 unk14; /* zero, read by no code */
+} UnkRec18;
 
 extern Unk09A4F060_0_48 D_09D634E8_stage016;
 extern u32 D_09D63300_stage016[4];
@@ -102,9 +108,9 @@ Unk09A4F060_0_48 D_09D634E8_stage016 = {
 
 u32 D_09D634F4_stage016[1] = { 0 };
 
-u32 D_09D634F8_stage016[6] = {
-    0x00000002, 0x00000000, 0x00000000, 0x477FFF00,
-    0x477FFF00, 0x00000000,
+UnkRec18 D_09D634F8_stage016 = {
+    { 2, 0, 0.0f, 0.0f, 65535.0f, 65535.0f },
+    0,
 };
 
 u32 D_09D63510_stage016[28] = {

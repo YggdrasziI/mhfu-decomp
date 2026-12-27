@@ -11,12 +11,17 @@ typedef signed short s16;
 #include "unk_records.h"
 #include "unk_stage.h"
 
+typedef struct {
+    Unk09A4F060_0_64 unk0;
+    u16 unk6; /* zero, read by no code */
+} UnkRec8;
+
 extern Unk09A4F060_0_48 D_09D63370_stage083;
 extern u32 D_09D63200_stage083[2];
 extern u32 D_09D63208_stage083[12];
 extern u32 D_09D63238_stage083[24];
 extern u32 D_09D63298_stage083[26];
-extern u32 D_09D63348_stage083[2];
+extern UnkRec8 D_09D63348_stage083;
 extern Unk09A4F060_0_48_4 D_09D63350_stage083[4];
 
 u32 D_09D63200_stage083[2] = {
@@ -55,13 +60,14 @@ UnkRec48_A D_09D63300_stage083 = {
     0x00000000,
 };
 
-u32 D_09D63348_stage083[2] = {
-    0x08000000, 0x00000000,
+UnkRec8 D_09D63348_stage083 = {
+    { 0, 0x800, 0 },
+    0,
 };
 
 Unk09A4F060_0_48_4 D_09D63350_stage083[4] = {
     { 1, 6, 0x80, 0x00, 0 },
-    { 6, 0, 0x00, 0x01, &D_09D63348_stage083 },
+    { 6, 0, 0x00, 0x01, &D_09D63348_stage083.unk0 },
     { 1, 0, 0x80, 0x02, 0 },
     { 1, 0, 0x80, 0x03, 0 },
 };

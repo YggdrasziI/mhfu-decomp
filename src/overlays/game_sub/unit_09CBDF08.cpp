@@ -128,23 +128,23 @@ void Unk089BE2B0::vfunc_0C() {
         D_089CC000 += 1;
     }
     if (this->unk48 != 0) {
-        z = this->unk48->unk8;
-        y = this->unk48->unk4;
-        x = this->unk48->unk0;
+        z = this->unk48->z;
+        y = this->unk48->y;
+        x = this->unk48->x;
         mtx_identity(&m);
         m.m[0] = x;
         m.m[5] = y;
         m.m[10] = z;
-        z = this->unk44->unk8;
-        y = this->unk44->unk4;
-        x = this->unk44->unk0;
+        z = this->unk44->z;
+        y = this->unk44->y;
+        x = this->unk44->x;
         m.m[12] = x;
         m.m[13] = y;
         m.m[14] = z;
     } else {
-        z = this->unk44->unk8;
-        y = this->unk44->unk4;
-        x = this->unk44->unk0;
+        z = this->unk44->z;
+        y = this->unk44->y;
+        x = this->unk44->x;
         mtx_identity(&m);
         m.m[12] = x;
         m.m[13] = y;
@@ -216,7 +216,7 @@ void Unk089BE2B0::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
 
     if ((u8)(this->unk1C == pm) == 1) {
-        func_0884CBD8(D_089CBFFC, this->unk34, (UnkObj_A *)this, &this->unk44->unk0, 1);
+        func_0884CBD8(D_089CBFFC, this->unk34, (UnkObj_A *)this, &this->unk44->x, 1);
     }
 }
 

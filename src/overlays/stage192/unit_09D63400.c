@@ -10,12 +10,23 @@ typedef unsigned short u16;
 typedef signed short s16;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
+
+typedef struct {
+    Unk09A4F060_0_64 unk0;
+    u16 unk6; /* zero, read by no code */
+} UnkRec8;
+
+typedef struct {
+    Unk089BE1F0_34 unk0;
+    u32 unk20[2]; /* zero, read by no code */
+} UnkRec28_C;
 
 extern Unk09A4F060_0_48 D_09D635C8_stage192;
 extern u32 D_09D63400_stage192[4];
 extern u32 D_09D63440_stage192[24];
 extern u32 D_09D634A0_stage192[40];
-extern u32 D_09D63588_stage192[2];
+extern UnkRec8 D_09D63588_stage192;
 extern u32 D_09D63590_stage192[2];
 extern Unk09A4F060_0_48_4 D_09D63598_stage192[5];
 extern Unk09A4F060_0_48_4 D_09D635C0_stage192[1];
@@ -24,10 +35,9 @@ u32 D_09D63400_stage192[4] = {
     0x00000000, 0x00000060, 0x00000004, 0x00000000,
 };
 
-u32 D_09D63410_stage192[12] = {
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x460CA000, 0x00000000,
-    0x460CA000, 0x4639F000, 0x463B8000, 0x00020001,
+Unk09A4F060_0_28_28 D_09D63410_stage192[2] = {
+    { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0 },
+    { 9000.0f, 0.0f, 9000.0f, 11900.0f, 12000.0f, 1, 2 },
 };
 
 u32 D_09D63440_stage192[24] = {
@@ -58,8 +68,9 @@ UnkRec48_A D_09D63540_stage192 = {
     0, 0x00, 0x03, 0, 0x00, 0x00, { 0x00, 0x00, 0x00 }, 0x00000000,
 };
 
-u32 D_09D63588_stage192[2] = {
-    0x00000000, 0x00000200,
+UnkRec8 D_09D63588_stage192 = {
+    { 0, 0, 0x200 },
+    0,
 };
 
 u32 D_09D63590_stage192[2] = {
@@ -70,7 +81,7 @@ Unk09A4F060_0_48_4 D_09D63598_stage192[5] = {
     { 1, 6, 0x80, 0x00, 0 },
     { 1, 0, 0x80, 0x01, 0 },
     { 1, 0, 0x00, 0x02, 0 },
-    { 6, 0, 0x00, 0x03, &D_09D63588_stage192 },
+    { 6, 0, 0x00, 0x03, &D_09D63588_stage192.unk0 },
     { 11, 0, 0x00, 0x04, &D_09D63590_stage192 },
 };
 
@@ -84,8 +95,7 @@ Unk09A4F060_0_48 D_09D635C8_stage192 = {
 
 u32 D_09D635D4_stage192[1] = { 0 };
 
-u32 D_09D635D8_stage192[10] = {
-    0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,
-    0x3F333333, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000,
+UnkRec28_C D_09D635D8_stage192 = {
+    { 0.0f, 0.0f, 65535.0f, 65535.0f, 0.7f, 0, 0, 0, { 0 }, 0 },
+    { 0 },
 };

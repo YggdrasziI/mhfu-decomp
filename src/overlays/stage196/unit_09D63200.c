@@ -15,10 +15,10 @@ typedef float f32;
 extern Unk09A4F060_0_48 D_09D63340_stage196;
 extern UnkRec18_B D_09D63200_stage196[1];
 extern u32 D_09D63218_stage196[14];
-extern u32 D_09D63298_stage196[6];
+extern Unk09A4F060_0_68 D_09D63298_stage196;
 extern Unk09A4F060_0_48_4 D_09D632B0_stage196[6];
 extern u32 D_09D632E0_stage196[12];
-extern u32 D_09D63310_stage196[8];
+extern Unk09A4F060_0_5C D_09D63310_stage196;
 extern Unk09A4F060_0_48_4 D_09D63330_stage196[2];
 extern Unk09A4F060_0_C D_09D63870_stage196[];
 
@@ -39,10 +39,7 @@ UnkRec48_A D_09D63250_stage196 = {
     0, 0, 0x00, 0x01, 1, 0x00, 0x00, { 0x00, 0x00, 0x00 }, 0x00000000,
 };
 
-u32 D_09D63298_stage196[6] = {
-    0x00000000, 0x00000000, 0x00000000, 0x008001FF,
-    0x3CA3D70A, 0x3CA3D70A,
-};
+Unk09A4F060_0_68 D_09D63298_stage196 = { { 0, 0, 0.0f, 0.0f }, { 0x1FF, 128, 0.02f, 0.02f } };
 
 Unk09A4F060_0_48_4 D_09D632B0_stage196[6] = {
     { 1, 6, 0x80, 0x00, 0 },
@@ -59,10 +56,7 @@ u32 D_09D632E0_stage196[12] = {
     0x3F19999A, 0x3F19999A, 0x3F19999A, 0x00000000,
 };
 
-u32 D_09D63310_stage196[8] = {
-    0x00000002, 0x00000000, 0x00000000, 0x00000000,
-    0x4617E000, 0x00000000, 0x462F0000, 0x00000000,
-};
+Unk09A4F060_0_5C D_09D63310_stage196 = { 2, { 0 }, 0.0f, { 0 }, { 9720.0f, 0.0f, 11200.0f, 0.0f } };
 
 Unk09A4F060_0_48_4 D_09D63330_stage196[2] = {
     { 5, 0, 0x80, 0x01, &D_09D632E0_stage196 },

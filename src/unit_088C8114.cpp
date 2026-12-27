@@ -116,9 +116,9 @@ void Unk09A4F060_0::vfunc_54(UnkObj_A_50 *a1, Unk09A4F060_0_54 *p, unsigned char
         v = this->unk1C0;
     }
     ang = 6.2831855f * (360.0f * (float)(v % p->unk4) / (float)p->unk4 / 360.0f);
-    z = p->unk18;
-    y = p->unk14;
-    x = p->unk10;
+    z = p->unk10.z;
+    y = p->unk10.y;
+    x = p->unk10.x;
     mtx_identity(&m);
     m.m[12] = x;
     m.m[13] = y;

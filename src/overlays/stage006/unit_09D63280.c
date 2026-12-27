@@ -10,13 +10,19 @@ typedef unsigned short u16;
 typedef signed short s16;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
+
+typedef struct {
+    Unk09A4F060_0_64 unk0;
+    u16 unk6; /* zero, read by no code */
+} UnkRec8;
 
 extern Unk09A4F060_0_48 D_09D63398_stage006;
 extern u32 D_09D63280_stage006[14];
 extern Unk09A4F060_0_48_4 D_09D63300_stage006[10];
-extern u32 D_09D63350_stage006[3];
-extern u32 D_09D6335C_stage006[3];
-extern u32 D_09D63368_stage006[2];
+extern Unk09A4F060_0_64 D_09D63350_stage006[2];
+extern Unk09A4F060_0_64 D_09D6335C_stage006[2];
+extern UnkRec8 D_09D63368_stage006;
 extern Unk09A4F060_0_48_4 D_09D63370_stage006[5];
 extern Unk09A4F060_0_C D_09D638F0_stage006[];
 
@@ -46,24 +52,27 @@ Unk09A4F060_0_48_4 D_09D63300_stage006[10] = {
     { 1, 0, 0x80, 0x09, 0 },
 };
 
-u32 D_09D63350_stage006[3] = {
-    0x08000000, 0x00000000, 0x00000800,
+Unk09A4F060_0_64 D_09D63350_stage006[2] = {
+    { 0, 0x800, 0 },
+    { 0, 0x800, 0 },
 };
 
-u32 D_09D6335C_stage006[3] = {
-    0x02000000, 0x00000000, 0x00000200,
+Unk09A4F060_0_64 D_09D6335C_stage006[2] = {
+    { 0, 0x200, 0 },
+    { 0, 0x200, 0 },
 };
 
-u32 D_09D63368_stage006[2] = {
-    0x00400000, 0x00000000,
+UnkRec8 D_09D63368_stage006 = {
+    { 0, 64, 0 },
+    0,
 };
 
 Unk09A4F060_0_48_4 D_09D63370_stage006[5] = {
-    { 6, 2, 0x00, 0x00, &D_09D63350_stage006 },
-    { 6, 2, 0x00, 0x01, (char *)&D_09D63350_stage006 + 6 },
-    { 6, 0, 0x00, 0x02, &D_09D6335C_stage006 },
-    { 6, 0, 0x00, 0x03, (char *)&D_09D6335C_stage006 + 6 },
-    { 6, 0, 0x00, 0x08, &D_09D63368_stage006 },
+    { 6, 2, 0x00, 0x00, D_09D63350_stage006 },
+    { 6, 2, 0x00, 0x01, (char *)D_09D63350_stage006 + 6 },
+    { 6, 0, 0x00, 0x02, D_09D6335C_stage006 },
+    { 6, 0, 0x00, 0x03, (char *)D_09D6335C_stage006 + 6 },
+    { 6, 0, 0x00, 0x08, &D_09D63368_stage006.unk0 },
 };
 
 Unk09A4F060_0_48 D_09D63398_stage006 = {
@@ -72,10 +81,4 @@ Unk09A4F060_0_48 D_09D63398_stage006 = {
 
 u32 D_09D633A4_stage006[3] = { 0 };
 
-u32 D_09D633B0_stage006[20] = {
-    0x45CB2000, 0xC2C80000, 0x46473800, 0x00000000,
-    0x460CA000, 0x44FA0000, 0x466A6000, 0x00000000,
-    0x45CB2000, 0x43160000, 0x46473800, 0x00000000,
-    0x00000800, 0x00000000, 0x00000800, 0x00000000,
-    0x00000009, 0x00000000, 0x00000000, 0x00000000,
-};
+Unk089BE510_34 D_09D633B0_stage006 = { { 6500.0f, -100.0f, 12750.0f, 0.0f }, { 9000.0f, 2000.0f, 15000.0f, 0.0f }, { 6500.0f, 150.0f, 12750.0f, 0.0f }, 0x800, 0, 0x800, 0, 9, { 0 } };

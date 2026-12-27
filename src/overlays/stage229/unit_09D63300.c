@@ -11,6 +11,7 @@ typedef signed short s16;
 typedef float f32;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_vec.h"
 
 extern Unk09A4F060_0_48 D_09D634A0_stage229;
 extern u32 D_09D63300_stage229[4];
@@ -93,9 +94,7 @@ Unk09A4F060_0_48 D_09D634A0_stage229 = {
 
 u32 D_09D634AC_stage229[1] = { 0 };
 
-u32 D_09D634B0_stage229[4] = {
-    0x4620E000, 0x00000000, 0x46135400, 0x00000000,
-};
+Vec D_09D634B0_stage229 = { 10296.0f, 0.0f, 9429.0f, 0.0f };
 
 u32 D_09D634C0_stage229[16] = {
     0x46368000, 0xC2480000, 0x4607F000, 0x00000000,

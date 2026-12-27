@@ -12,6 +12,18 @@ typedef signed int s32;
 typedef float f32;
 #include "unk_records.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
+#include "unk_vec.h"
+
+typedef struct {
+    Unk089BE1F0_34 unk0;
+    u32 unk20[2]; /* zero, read by no code */
+} UnkRec28_C;
+
+typedef struct {
+    Unk089BE230_34 unk0;
+    u32 unkC; /* zero, read by no code */
+} UnkRec10;
 
 extern Unk09A4F060_0_48 D_09D63578_stage214;
 extern u32 D_09D63380_stage214[4];
@@ -27,7 +39,7 @@ extern UnkRec18_B D_09D63480_stage214[1];
 extern u32 D_09D63498_stage214[14];
 extern UnkRec20_A D_09D634D0_stage214[1];
 extern Unk09A4F060_0_48_4 D_09D63538_stage214[8];
-extern u32 D_09D635B0_stage214[12];
+extern Vec D_09D635B0_stage214[3];
 
 u32 D_09D63380_stage214[4] = {
     0x0410011E, 0x0317050A, 0x00FF0815, 0x00000000,
@@ -119,37 +131,29 @@ Unk09A4F060_0_48 D_09D63578_stage214 = {
 
 u32 D_09D63584_stage214[1] = { 0 };
 
-u32 D_09D63588_stage214[10] = {
-    0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,
-    0x3F800000, 0x01900000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000,
+UnkRec28_C D_09D63588_stage214 = {
+    { 0.0f, 0.0f, 65535.0f, 65535.0f, 1.0f, 0, 0x190, 0, { 0 }, 0 },
+    { 0 },
 };
 
-u32 D_09D635B0_stage214[12] = {
-    0x461DFC00, 0x42C80000, 0x46230400, 0x00000000,
-    0x4620C000, 0x43480000, 0x4617F800, 0x00000000,
-    0x46168C00, 0x00000000, 0x461B4C00, 0x00000000,
+Vec D_09D635B0_stage214[3] = {
+    { 10111.0f, 100.0f, 10433.0f, 0.0f },
+    { 10288.0f, 200.0f, 9726.0f, 0.0f },
+    { 9635.0f, 0.0f, 9939.0f, 0.0f },
 };
 
-u32 D_09D635E0_stage214[4] = {
-    0x00640005, 0x00000003, (u32)&D_09D635B0_stage214, 0x00000000,
+UnkRec10 D_09D635E0_stage214 = {
+    { 5, { 0 }, 100, 3, { 0 }, D_09D635B0_stage214 },
+    0,
 };
 
-u32 D_09D635F0_stage214[4] = {
-    0x46115000, 0x00000000, 0x461C4000, 0x00000000,
-};
+Vec D_09D635F0_stage214 = { 9300.0f, 0.0f, 10000.0f, 0.0f };
 
-u32 D_09D63600_stage214[4] = {
-    0x4605C000, 0x00000000, 0x461E7400, 0x00000000,
-};
+Vec D_09D63600_stage214 = { 8560.0f, 0.0f, 10141.0f, 0.0f };
 
-u32 D_09D63610_stage214[4] = {
-    0x461E7C00, 0x00000000, 0x461FC400, 0x00000000,
-};
+Vec D_09D63610_stage214 = { 10143.0f, 0.0f, 10225.0f, 0.0f };
 
-u32 D_09D63620_stage214[4] = {
-    0x460B9000, 0x00000000, 0x461E5800, 0x00000000,
-};
+Vec D_09D63620_stage214 = { 8932.0f, 0.0f, 10134.0f, 0.0f };
 
 u32 D_09D63630_stage214[20] = {
     0x46115000, 0xC2200000, 0x46160000, 0x00000000,

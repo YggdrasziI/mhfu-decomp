@@ -243,7 +243,7 @@ void Unk089BE4D0::vfunc_0C() {
     f32 fb;
     Mtx m;
     Vec d;
-    Unk089BE4D0_34_20 *pos;
+    Vec *pos;
     f32 x;
     f32 y;
     f32 z;
@@ -268,17 +268,17 @@ void Unk089BE4D0::vfunc_0C() {
         D_089CC000 += 1;
         func_08862BB8(this->unk2C, this->unk34->unk2, this->unk3A);
     }
-    z = this->unk34->unk18;
-    y = this->unk34->unk14;
-    x = this->unk34->unk10;
+    z = this->unk34->unk10.z;
+    y = this->unk34->unk10.y;
+    x = this->unk34->unk10.x;
     mtx_identity(&m);
     m.m[0] = x;
     m.m[5] = y;
     m.m[10] = z;
     pos = &this->unk34->unk20;
-    z = pos->unk8;
-    y = pos->unk4;
-    x = pos->unk0;
+    z = pos->z;
+    y = pos->y;
+    x = pos->x;
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;

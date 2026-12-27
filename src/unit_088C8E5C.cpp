@@ -42,9 +42,9 @@ void Unk09A4F060_0::vfunc_70(UnkObj_A_50 *arg1, Unk09A4F060_0_70 *arg2, unsigned
         *D_089CC000 = (*(u32 *)&sv >> 8) | 0x4B000000;
         D_089CC000++;
     }
-    z = arg2->unk18;
-    y = arg2->unk14;
-    x = arg2->unk10;
+    z = arg2->unk10.z;
+    y = arg2->unk10.y;
+    x = arg2->unk10.x;
     p = m[0];
     asm {
         vmidt.q E000
