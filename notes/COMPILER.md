@@ -360,7 +360,7 @@ In each case the callee has no caller outside that range.
 **The build uses `-O4,p` since 2026-12-27.** The text below until the census explains the
 first choice, `-O4`, which was wrong. A unit that needs another setting says so by a pragma
 at its top: `#pragma opt_unroll_loops off` (43 units, 34 of them since this change) or `#pragma optimize_for_size on`
-(26 units, one of them for some of its functions only).
+(4 units).
 
 `-O4` alone and `-O4,p` (`-opt speed`) give the same code on almost every function,
 but not on all, and both kinds exist in the game:
@@ -398,9 +398,20 @@ Against it, 59 units needed the size setting when the build changed. 34 of them 
 the loops not to be unrolled: 29 share one helper, the copy of a packet in the display list
 (`submit`), whose loop is unrolled by 8 in speed mode. Without a pragma, `for (i = 0; i < n;
 i++, list->unk80198++, src++)` is not unrolled and leaves one instruction (`sw`) at another
-place in func_0882DAC0; no exact form found yet. The other 25 have not been studied one by
-one (hypothesis: they are not written in their original form). Part of the
-functions of unit_09A659A0 (download_task) need size too.
+place in func_0882DAC0; no exact form found yet.
+
+22 of the other 26 match with the speed setting once written in a natural form (2026-12-27).
+What they had in common:
+
+- `do { ... i++; p++; } while (i < 6)` was `for (i = 0; i < 6; i++)` on an array of the structure;
+- a constant offset behind a cast (`((s16 *)p)[0x114 / 2]`, `*(s16 *)((char *)r + 0x14)`) is taken
+  out of the loop as an address of its own; the field `p->unk114` is not. An address computed in
+  the original loop at each pass is the sign of a real field;
+- the same for a list handed to a helper by its address: the helper takes the owner;
+- one counter used for two loops in place of two (func_09C2BF00).
+
+Four are left: func_09C55C68, func_08838894 (two addresses taken out of the loop), func_0885F848
+and func_0885FC9C (the walk of a tree, whose last loop is not rotated in the original).
 
 Third-party sources that are kept unmodified cannot carry the pragma: their
 directory gets `-O4,p` from `[compiler.dir_flags]` of `decomp.toml`, which gives the
