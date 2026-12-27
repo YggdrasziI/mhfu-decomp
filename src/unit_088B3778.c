@@ -23,10 +23,6 @@ typedef struct {
 } BA0;
 
 typedef struct {
-    s16 h[0xB];
-} H0B;
-
-typedef struct {
     s16 h[0x23];
 } H23;
 
@@ -79,7 +75,7 @@ extern u16 D_09A2893C;
 extern u8 D_09A2893E;
 extern u8 D_09A2893F;
 extern Rec64 D_09A28B98;
-extern H0B D_09A291BC;
+extern Unk09A291BC D_09A291BC;
 extern char D_09A29364;
 
 extern void func_088B6A08(u16, void *, void *);
@@ -116,7 +112,7 @@ s32 func_088B3778(char *arg0, char *arg1, char *arg2) {
     memset(&D_09A28B98, 0, 0x64);
     *(B8 *) g = *(B8 *) &D_09A2887C;
     g->unk58 = func_088B650C();
-    D_09A291BC = *(H0B *) arg0;
+    D_09A291BC = *(Unk09A291BC *) arg0;
     if (arg0[0] != 0) {
         g->unk54 = 1;
     }

@@ -2,17 +2,13 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_equip.h"
 #include "unk_objects.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    u16 id;
-    s16 num;
-} Pair;
 
 typedef struct {
     s32 flags;
@@ -23,7 +19,7 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern s32 func_0886F78C(Unk08A62C7C *);
-extern Pair *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern u16 func_088D7904(void *, s32, s16);
 extern void func_0886C8AC(Unk08A62C7C *, s32);
 
@@ -32,7 +28,7 @@ s32 func_0886C914(Unk08A62C7C *arg0, Unk09A652A0 *arg1) {
     s32 ret;
     Ent *e;
     s32 j;
-    Pair *p;
+    Unk089CC438_390 *p;
 
     ret = 0;
     if (func_0886A30C(arg0, 1) != 0) {
@@ -52,9 +48,9 @@ s32 func_0886C914(Unk08A62C7C *arg0, Unk09A652A0 *arg1) {
             }
         }
         for (j = 0; j < 24; j++) {
-            if (e->id == func_08856884(D_089CC438, j)->id) {
+            if (e->id == func_08856884(D_089CC438, j)->unk0) {
                 p = func_08856884(D_089CC438, j);
-                if ((u16)func_088D7904(arg1, p->id, func_08856884(D_089CC438, j)->num) > 0) {
+                if ((u16)func_088D7904(arg1, p->unk0, func_08856884(D_089CC438, j)->unk2) > 0) {
                     ret = 1;
                     func_0886C8AC(arg0, e->id);
                 }

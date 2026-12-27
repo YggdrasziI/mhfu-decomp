@@ -14,44 +14,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    char pad0[8];
-    s16 unk8;
-    char padA[2];
-    u16 unkC;
-    char padE[2];
-} Entry;
-
-typedef struct {
-    s32 unk0;
-    char *unk4;
-    char *unk8;
-    char padC[4];
-    Entry *unk10;
-    char pad14[4];
-    s32 unk18;
-    char pad1C[4];
-    s8 unk20;
-    s8 unk21;
-    s8 unk22;
-    s8 unk23;
-    s8 unk24;
-    s8 unk25;
-    s8 unk26;
-    s8 unk27;
-    s8 unk28;
-    char pad29[9];
-    s16 unk32;
-    s8 unk34;
-    char pad35[7];
-    s16 unk3C;
-    char pad3E[2];
-    s32 unk40;
-    s32 unk44;
-    char pad48[4];
-    s32 unk4C;
-} Menu;
-
 extern u16 D_089ACFF8;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
@@ -66,12 +28,12 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern s32 func_0885C6F0(Unk08A62C50 *, u16);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
-extern void func_09A7F320_lobby_task(Menu *, s32);
-extern s16 func_09A80160_lobby_task(Menu *);
+extern void func_09A7F320_lobby_task(Unk09B23698 *, s32);
+extern s16 func_09A80160_lobby_task(Unk09B23698 *);
 
 s32 func_09A7EB70_lobby_task(Unk09B23698 *arg0) {
-    Menu *obj = (Menu *)arg0;
-    Entry *ent = &obj->unk10[obj->unk40];
+    Unk09B23698 *obj = (Unk09B23698 *)arg0;
+    Unk09B23698_6C *ent = &obj->unk10[obj->unk40];
     u16 pad = func_0884FB6C(D_089CC438);
     s16 n = func_09A80160_lobby_task(obj);
     s32 last;

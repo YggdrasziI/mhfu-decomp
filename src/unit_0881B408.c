@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
+#include "unk_equip.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
@@ -22,20 +24,6 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct Rec {
-    u8 a;
-    u8 b;
-    u16 c;
-    u16 d;
-    s16 v[3];
-} Rec;
-
-typedef struct Big {
-    u8 unk0[0x4E8];
-    Rec main;
-    Rec sub[5];
-} Big;
 
 typedef struct Pos {
     u16 x;
@@ -64,7 +52,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_088920A8(Unk08A631A8 *, s32, s16, char *, ...);
 
-void func_0881B408(Unk089CBBEC *arg0, Big *arg1, s32 arg2) {
+void func_0881B408(Unk089CBBEC *arg0, Unk088CE05C *arg1, s32 arg2) {
     s16 y;
     s16 ty;
     const Pos *pos;
@@ -77,9 +65,9 @@ void func_0881B408(Unk089CBBEC *arg0, Big *arg1, s32 arg2) {
 
     pos = &D_08938598[arg2];
     sz = (Size *)&D_08939700;
-    func_08831338(arg0, arg1->main.b, arg1->main.c, pos->x, 0x44, sz->w, sz->h, 0xFF, 0);
+    func_08831338(arg0, arg1->unk4E8.unk1, arg1->unk4E8.unk2, pos->x, 0x44, sz->w, sz->h, 0xFF, 0);
     func_088920A8(D_08A631A8, D_0893859A[arg2 * 2], 0x4A, func_0885151C(D_089CC438, D_089AC8E0),
-                  func_0885C968(D_08A62C54, arg1->main.b, arg1->main.c));
+                  func_0885C968(D_08A62C54, arg1->unk4E8.unk1, arg1->unk4E8.unk2));
     y = 0x5E;
     ty = 0x64;
     i = 0;

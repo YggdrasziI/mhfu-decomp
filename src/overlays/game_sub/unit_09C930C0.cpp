@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C930C0_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_lists.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -36,20 +37,6 @@ typedef struct Child {
     char pad0[0x10];
     Vec pos;            /* 0x10 */
 } Child;
-
-typedef struct Owner {
-    char pad0[0x80];
-    char x80[0x180];    /* 0x80 */
-    f32 f200;           /* 0x200 */
-    f32 f204;
-    f32 f208;           /* 0x208 */
-    char pad20C[0x324 - 0x20C];
-    s16 h324;           /* 0x324 */
-    char pad326[0x5F0 - 0x326];
-    s8 b5F0;            /* 0x5F0 */
-    char pad5F1[0x692 - 0x5F1];
-    u16 h692;           /* 0x692 */
-} Owner;
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -158,24 +145,24 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 
-extern s32 func_08865C88(Owner *, s32);
+extern s32 func_08865C88(Unk09A652A0 *, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
-extern void func_08865F24(Owner *, Vec *, s16);
-extern u8 func_08865BAC(Owner *);
+extern void func_08865F24(Unk09A652A0 *, Vec *, s16);
+extern u8 func_08865BAC(Unk09A652A0 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C94188_game_sub(Unk089BDEE0 *);
 
 void Unk089BDEE0::vfunc_20() {
-    Owner *ow;
+    Unk09A652A0 *ow;
     s16 id;
     s16 n;
     f32 k;
     f32 t;
     Vec d;
 
-    ow = ((Owner *)this->unkC);
-    id = ow->h324;
+    ow = ((Unk09A652A0 *)this->unkC);
+    id = ow->unk324[0];
     if (((D_089CC438->unk6AF14 & 1) != 0) == 1) {
         id -= 1000;
     }
@@ -210,13 +197,13 @@ void Unk089BDEE0::vfunc_20() {
             fin2(this);
             return;
         }
-        if (ow->b5F0 > this->unk62) {
+        if (ow->unk5F0 > this->unk62) {
             this->func_09C94650_game_sub(&this->unk10, this->unk90, 1.0f, 0);
             this->func_09C945A8_game_sub(&this->unk10, 0);
-            { s32 b = ow->b5F0; f32 y = this->unk70.y; this->unk70.y = y - (20.0f + b); }
+            { s32 b = ow->unk5F0; f32 y = this->unk70.y; this->unk70.y = y - (20.0f + b); }
             this->unk40 |= 0x80;
         }
-        if ((this->unk62 = ow->b5F0) <= 0) {
+        if ((this->unk62 = ow->unk5F0) <= 0) {
             this->unk40 &= 0x7F;
         }
         if (this->unk10.y > this->unk80.y) {
@@ -237,10 +224,10 @@ void Unk089BDEE0::vfunc_20() {
         case 0x327:
             this->unk40 &= 0x7F;
             this->unk29++;
-            this->unk70.x = this->unk10.x - ow->f200;
-            this->unk70.z = this->unk10.z - ow->f208;
+            this->unk70.x = this->unk10.x - ow->unk200.x;
+            this->unk70.z = this->unk10.z - ow->unk200.z;
             vec_normalize(&this->unk70);
-            switch (ow->h692) {
+            switch (ow->unk692) {
             case 0xE9:
             case 0xEA:
             case 0xE7:
@@ -262,7 +249,7 @@ void Unk089BDEE0::vfunc_20() {
             this->func_09C93ED0_game_sub();
             break;
         case 0x329:
-            if (func_08864408((UnkObj_A_80 *)ow->x80, 0, 26.0f)) {
+            if (func_08864408((UnkObj_A_80 *)&ow->unk80, 0, 26.0f)) {
                 this->unk40 &= 0x7F;
                 this->unk60 = 1;
                 this->func_09C93ED0_game_sub();
@@ -305,7 +292,7 @@ void Unk089BDEE0::vfunc_20() {
         case 0x327:
             break;
         case 0x328:
-            if (func_08864348((UnkObj_A_80 *)ow->x80, 0, 16.0f)) {
+            if (func_08864348((UnkObj_A_80 *)&ow->unk80, 0, 16.0f)) {
                 this->unk60 = 0;
                 this->func_09C93ED0_game_sub();
                 this->func_09C94650_game_sub(&this->unk10, this->unk90, k, 2);

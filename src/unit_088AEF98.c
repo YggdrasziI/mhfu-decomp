@@ -5,14 +5,12 @@
  * Copies the 20-byte block at D_09A20602 to arg0.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 
-typedef struct {
-    s8 b[20];
-} Bytes20;
+extern Unk09A20602 D_09A20602;
 
-extern Bytes20 D_09A20602;
-
-void func_088AEF98(Bytes20 *arg0) {
+void func_088AEF98(Unk09A20602 *arg0) {
     *arg0 = D_09A20602;
 }

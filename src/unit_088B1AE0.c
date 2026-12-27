@@ -9,17 +9,12 @@
  * Otherwise stores error 0x8002 / 0x8003 in arg0 and moves it to phase 2.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 pad[0x11];
-} Res14;
 
 typedef struct {
     s16 unk0[0x18C];
@@ -31,12 +26,12 @@ extern u8 D_09A28878;
 
 extern char *func_088AFE78(void);
 extern s32 func_088B6BC4(void);
-extern void func_088B1CA8(Res14 *, char *, s32, u8);
-extern char *func_088B6BFC(Res14 *, void (*)(s32), s32);
+extern void func_088B1CA8(Unk088B21D0_0 *, char *, s32, u8);
+extern char *func_088B6BFC(Unk088B21D0_0 *, void (*)(s32), s32);
 extern void func_088B1C34(s32);
 
 void func_088B1AE0(u8 *arg0) {
-    Res14 res;
+    Unk088B21D0_0 res;
     char *src;
     char *dst;
 
@@ -44,7 +39,7 @@ void func_088B1AE0(u8 *arg0) {
     arg0[0x22]++;
     if (func_088B6BC4() != 0) {
         func_088B1CA8(&res, D_09A28B98, D_09A28BF0, D_09A28878);
-        if (res.unk2 != 0) {
+        if ((u8)res.unk0[2] != 0) {
             dst = func_088B6BFC(&res, func_088B1C34, 0);
             dst[1] = 1;
             *(Blk318 *) (dst + 0x24) = *(Blk318 *) src;

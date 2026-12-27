@@ -7,26 +7,13 @@
  * (callback, argument, 0x14-byte identifier, timer, retries, handle).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[6];
-} B6;
-
-typedef struct {
-    s8 b[8];
-} Addr8;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 pad[0x11];
-} Id;
 
 /* The 0x14-byte result given to callbacks: +0x8 an argument, +0xC a
  * status byte, +0x10 a 16-bit code. */
@@ -59,36 +46,10 @@ typedef struct {
     u8 pad2[2];
     ResFn cb;
     char *arg;
-    Id id;
+    Unk088B21D0_0 id;
     s32 timer;
     u8 handle[0x318];
 } Slot;
-
-typedef struct {
-    void (*fn)(void);
-    s32 unk4;
-    s32 unk8;
-    u8 padC[0x14];
-    u8 unk20;
-    u8 pad21[7];
-} Ent28;
-
-typedef struct {
-    u8 pad0[4];
-    ResFn cb;
-    s32 arg;
-    u8 pad0C[0x14];
-    u8 unk20;
-    u8 unk21;
-    u8 unk22;
-} State;
-
-typedef struct {
-    Addr8 addr;
-    s16 timer;
-    u8 retries;
-    u8 padB;
-} Peer;
 
 extern char D_09A2851C[];
 extern Slot D_09A2A17C[];
@@ -176,15 +137,15 @@ s32 func_088B6BC4(void) {
     return n;
 }
 
-Slot *func_088B6BFC(Id *arg0, ResFn cb, void *arg) {
-    Id id;
+Slot *func_088B6BFC(Unk088B21D0_0 *arg0, ResFn cb, void *arg) {
+    Unk088B21D0_0 id;
     s32 i;
     char *p;
     Slot *s;
     Slot *e;
 
     id = *arg0;
-    if (id.unk2 == 0) {
+    if ((u8)id.unk0[2] == 0) {
         return 0;
     }
     i = 0;

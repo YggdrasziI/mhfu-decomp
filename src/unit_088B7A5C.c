@@ -18,13 +18,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    s8 b[6];
-    u8 unk6;
-    u8 unk7;
-    s8 pad[0xC];
-} Info14;
-
 extern char D_09A1FDE0[];
 extern char D_09A2851C[];
 extern char D_09A44134[];
@@ -101,8 +94,8 @@ void func_088B7BD8(Unk088AEF64_0 *arg0) {
     } while (i < 4);
 }
 
-s32 func_088B7C7C(u16 idx, Unk088AEF64_0 *arg1, Info14 *arg2) {
-    Info14 info;
+s32 func_088B7C7C(u16 idx, Unk088AEF64_0 *arg1, Unk09A20602 *arg2) {
+    Unk09A20602 info;
     u8 k6;
     u8 k7;
     s32 i;
@@ -110,8 +103,8 @@ s32 func_088B7C7C(u16 idx, Unk088AEF64_0 *arg1, Info14 *arg2) {
     char *q;
 
     info = *arg2;
-    k6 = info.unk6;
-    k7 = info.unk7;
+    k6 = info.unk0[6];
+    k7 = info.unk0[7];
     i = 0;
     p = D_09A2851C;
     q = D_09A2851C + idx * 0x14;

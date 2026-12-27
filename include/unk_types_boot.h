@@ -534,4 +534,23 @@ typedef struct Unk09A29174 {
     /* 0x0 */ signed char unk0[6];
 } Unk09A29174; /* 0x6 bytes */
 
+/* func_088AEF98 (parameter 1), func_088B7C7C (parameter 3) */
+typedef struct Unk09A20602 {
+    /* 0x0 */ unsigned char unk0[17];
+    /* 0x11 */ unsigned char unk11;
+    char pad12[0x2];
+} Unk09A20602; /* 0x14 bytes */
+
+typedef struct Unk09A291BC_0 {
+    /* 0x0 */ signed char unk0[18];
+} Unk09A291BC_0; /* 0x12 bytes */
+
+/* D_09A291BC, func_088B4E54 (parameter 3) */
+typedef struct Unk09A291BC {
+    /* 0x0 */ Unk09A291BC_0 unk0;
+    /* 0x12 */ unsigned short unk12;
+    /* 0x14 */ unsigned char unk14;
+    /* 0x15 */ unsigned char unk15;
+} Unk09A291BC; /* 0x16 bytes */
+
 #endif

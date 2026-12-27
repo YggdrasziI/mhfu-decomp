@@ -21,12 +21,6 @@ typedef struct {
 } Addr8;
 
 typedef struct {
-    u8 unk0[0x11];
-    u8 unk11;
-    u8 pad[2];
-} Info14;
-
-typedef struct {
     u8 a;
     u8 b;
 } AB;
@@ -47,8 +41,8 @@ extern char *func_088AFE84(void);
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
 extern char *func_088B03CC(char *, char *);
-extern void func_088AEF98(Info14 *);
-extern s32 func_088B7C7C(u16, Addr8 *, Info14 *);
+extern void func_088AEF98(Unk09A20602 *);
+extern s32 func_088B7C7C(u16, Addr8 *, Unk09A20602 *);
 extern u8 func_088B3424(Addr8 *);
 extern s32 func_088B6768(Addr8 *);
 extern void func_088B5380(Unk088B21D0_0 *, Addr8 *, u16);
@@ -67,7 +61,7 @@ extern void func_088B57A0(Unk088B21D0_0 *, Addr8 *, u16);
 void func_088B5568(void) {
     u16 port;
     Addr8 own;
-    Info14 info;
+    Unk09A20602 info;
     Unk088B21D0_0 b4C;
     Unk088B21D0_0 b38;
     Unk088B21D0_0 b24;

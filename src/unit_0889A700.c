@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function. func_0889A700: takes a 0x14-byte record
  * by value.
  */
+#include "unk_types_boot.h"
 #include "unk_net.h"
 
 typedef unsigned char u8;
@@ -20,22 +21,16 @@ typedef struct {
     u16 unk10;
 } Arg_0889A700;
 
-typedef struct {
-    u8 pad[0x5D];
-    u8 unk5D;
-    u8 pad2[0x64 - 0x5E];
-} Buf_0889A700;
-
 extern void func_0889CF34(Unk09A0B544 *, u8);
 extern void func_0889D244(Unk09A0B544 *, u8);
-extern s32 func_088B3A3C(Buf_0889A700 *);
-extern void func_0889D318(Unk09A0B544 *, Buf_0889A700 *);
+extern s32 func_088B3A3C(Unk088B3A3C_0 *);
+extern void func_0889D318(Unk09A0B544 *, Unk088B3A3C_0 *);
 extern void func_0889D008(Unk09A0B544 *, u8);
 extern void func_0889D6EC(Unk09A0B544 *);
 
 void func_0889A700(Arg_0889A700 arg) {
     Unk09A0B544 *p;
-    Buf_0889A700 buf;
+    Unk088B3A3C_0 buf;
 
     p = (Unk09A0B544 *)arg.unk8;
     p->unk12C0 &= ~0x100;
@@ -52,7 +47,7 @@ void func_0889A700(Arg_0889A700 arg) {
         func_0889D244((Unk09A0B544 *)p, 0);
         func_088B3A3C(&buf);
         func_0889D318((Unk09A0B544 *)p, &buf);
-        func_0889D008((Unk09A0B544 *)p, buf.unk5D);
+        func_0889D008((Unk09A0B544 *)p, buf.unk5C.unk0[1]);
         func_0889D6EC((Unk09A0B544 *)p);
     } else if (p->unk1AF8 == 0x8003) {
         p->unk1AFC = 1;

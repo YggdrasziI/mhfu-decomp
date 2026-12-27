@@ -11,16 +11,11 @@
  * the phase of the record D_09A44094 (as func_088B3130).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 pad[0x11];
-} Res14;
 
 typedef struct {
     s8 b[8];
@@ -53,17 +48,17 @@ extern void memcpy(void *, void *, s32);
 extern s32 func_088AFB48(char *);
 extern s32 func_088B04B4(void *);
 extern s32 func_088B0514(void *, void *);
-extern void func_088B5898(Res14 *, char *);
+extern void func_088B5898(Unk088B21D0_0 *, char *);
 extern u8 func_088B68FC(void);
 extern void func_088B6A08(unsigned short, void *, void *);
 extern s32 func_088B6BC4(void);
-extern void *func_088B6BFC(Res14 *, void *, void *);
+extern void *func_088B6BFC(Unk088B21D0_0 *, void *, void *);
 extern void func_088B40B8(char *);
 extern void func_088B41E0(char *);
 extern void func_088B41EC(char *);
 
 s32 func_088B3DE4(char *arg0, void *arg1, char *arg2) {
-    Res14 res;
+    Unk088B21D0_0 res;
 
     memset(D_09A28E54, 0, 0x320);
     if (D_09A28876 != 0) {
@@ -84,7 +79,7 @@ s32 func_088B3DE4(char *arg0, void *arg1, char *arg2) {
     }
     if (func_088B6BC4() != 0) {
         func_088B5898(&res, arg0);
-        if (res.unk2 != 0) {
+        if ((u8)res.unk0[2] != 0) {
             func_088B6BFC(&res, arg1, arg2);
             return 0;
         }

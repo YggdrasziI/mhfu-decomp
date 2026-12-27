@@ -1,6 +1,7 @@
 /* unit_09C24730: 0x09C24730-0x09C253E4, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C24730_game_sub.
  */
+#include "unk_types_boot.h"
 #include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -39,18 +40,6 @@ typedef struct Pos {
     u16 y;
 } Pos;
 
-typedef struct Box {
-    u16 x0;
-    u16 y0;
-    u8 unk4[8];
-    s16 x;
-    u16 y;
-    u16 h;
-    u8 unk12[0xE];
-    u16 w;
-    u8 unk22[6];
-} Box;
-
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
@@ -76,8 +65,8 @@ extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32)
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s32, s16, char *, ...);
-extern void func_0882FA24(Box *, Unk09CD0610 *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern s32 func_09C25E70_game_sub(Unk09CFBBC8 *, u64);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
@@ -101,7 +90,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
 {
     Pos pos[3] = { { 0xE0, 0x30 }, { 8, 8 }, { 0x20, 0xD } };
     char buf[0x20];
-    Box box;
+    Unk0882F580_1 box;
     u8 full;
     u8 avail;
     u16 x2;
@@ -150,7 +139,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
         buf[0] = 0;
         func_0882FA24(&box, (Unk09CD0610 *)st, buf, 0, 0);
         func_0882F580(D_089CBBEC, &box, buf, a0->unk155, 0xFF, 0);
-        y = box.y;
+        y = (u16)box.unkE;
         full = 0;
         n = func_09C25E70_game_sub(a0, FLAGS(REC(a0)));
         for (rec = REC(a0), i = 0; i < 3; i++, rec++) {
@@ -180,8 +169,8 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (s16)(u16)(x2 + 0x9A), (s16)(u16)(y2 + 0x2A), D_09CD06C0_game_sub,
                       a0->unk165 + 1);
-        func_0882E6F0(D_089CBBEC, box.x0, box.y0 + 8, box.w, 0xF0);
-        for (row = 0, col = 0; col < 6; y += box.h, row++, col++) {
+        func_0882E6F0(D_089CBBEC, box.unk0, box.unk2 + 8, box.unk20, 0xF0);
+        for (row = 0, col = 0; col < 6; y += (u16)box.unk10, row++, col++) {
             e = D_09CD0258_game_sub[a0->unk165][col];
             mask = (u64)1 << e;
             id = e;
@@ -311,7 +300,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
             }
             if (ok) {
                 t = func_0885151C(D_089CC438, D_089AD120[(u8)e]);
-                func_08891474(D_08A631A8, box.x, (s16)y, t);
+                func_08891474(D_08A631A8, (s16)box.unkC, (s16)y, t);
             } else {
                 char tmp[0x40];
                 char *s0;
@@ -322,22 +311,22 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
                 char *s5;
                 char *s6;
                 sprintf(tmp, D_09CD06C8_game_sub, func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0));
-                func_08891474(D_08A631A8, box.x, (s16)y, D_09CD05E0_game_sub, tmp);
+                func_08891474(D_08A631A8, (s16)box.unkC, (s16)y, D_09CD05E0_game_sub, tmp);
             }
             t = func_09A7B790(D_09B22D70, D_09B05CFA);
-            func_08891474(D_08A631A8, (s16)((u16)box.x + 0x8C), (s16)y, D_09CD06B8_game_sub, *cost, t);
+            func_08891474(D_08A631A8, (s16)((u16)(s16)box.unkC + 0x8C), (s16)y, D_09CD06B8_game_sub, *cost, t);
         }
     } else {
         ((Unk09CD0610 *)st)->unkA = func_09C25E70_game_sub(a0, FLAGS(REC(a0)));
         func_0882FA24(&box, (Unk09CD0610 *)st, 0, 0, 0);
         func_0882F580(D_089CBBEC, &box, 0, a0->unk155, 0xFF, 0);
-        y = box.y;
+        y = (u16)box.unkE;
         for (i = 0; i < 36; i++) {
             k = get_entry(i);
             f = (u64)1 << (u32)k;
             if ((FLAGS(REC(a0)) & f) != 0) {
-                func_08891474(D_08A631A8, box.x, (s16)y, func_0885151C(D_089CC438, D_089AD120[k]));
-                y += box.h;
+                func_08891474(D_08A631A8, (s16)box.unkC, (s16)y, func_0885151C(D_089CC438, D_089AD120[k]));
+                y += (u16)box.unk10;
             }
         }
     }

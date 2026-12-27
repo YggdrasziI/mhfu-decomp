@@ -11,6 +11,7 @@
  * The table search is a `do { } while` (entered without a guard). The
  * coordinates read from u16 globals: lh when passed, lhu when summed.
  */
+#include "unk_types_boot.h"
 #include "unk_equip.h"
 #include "unk_empty.h"
 #include "unk_text.h"
@@ -28,13 +29,6 @@ typedef struct Pos {
     s16 x;
     s16 y;
 } Pos;
-
-typedef struct Box {
-    u8 unk0[0xC];
-    s16 x;
-    s16 y;
-    u8 unk10[0x18];
-} Box;
 
 extern "C" {
 
@@ -93,8 +87,8 @@ extern void func_08818028(Unk089CBBEC *, s16, s16, u8, u16, u8);
 extern char *func_0885B5B8(Unk08A62C50 *, s16, s16, s32, s32, s32);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
-extern void func_0882FA24(Box *, void *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, void *, char *, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern s32 func_0885BE08(Unk08A62C50 *, char *, s32);
 extern u8 func_0885C718(s8);
 extern char *func_08825104(Unk089CBBEC *, char *);
@@ -212,7 +206,7 @@ void func_088172D8(Unk089CBBEC *arg0) {
         break;
     case 2:
         {
-            Box box;
+            Unk0882F580_1 box;
             s16 w[7] = { 0, 0, 0x10, 0, 0, 0, 0 };
             s16 h[7] = { 0, 0, 2, 0, 0, 0, 0 };
             s32 k;
@@ -223,7 +217,7 @@ void func_088172D8(Unk089CBBEC *arg0) {
             func_0882FA24(&box, &D_089384B8, 0, 0, 0);
             func_0882F580(arg0, &box, 0, arg0->unk5B9, 0xFF, 0);
             val = arg0->unk5BA == 0 ? 0 : 10;
-            func_088915B0(D_08A631A8, box.x, box.y, val, &D_08938478, func_0885151C(D_089CC438, D_089AC840));
+            func_088915B0(D_08A631A8, (s16)box.unkC, box.unkE, val, &D_08938478, func_0885151C(D_089CC438, D_089AC840));
         }
     case 3:
     case 4:

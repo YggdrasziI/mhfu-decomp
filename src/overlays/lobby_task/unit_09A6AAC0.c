@@ -1,6 +1,7 @@
 /* unit_09A6AAC0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6AAC0_lobby_task.
  */
+#include "unk_types_boot.h"
 #include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -13,23 +14,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Box {
-    u16 tx;
-    u16 ty;
-    u16 tw;
-    u8 unk6[6];
-    s16 x;
-    s16 y;
-    s16 h;
-    u8 unk12[6];
-    s32 color;
-    u16 bx;
-    u16 by;
-    u16 bw;
-    u16 bh;
-    s16 cx;
-} Box;
 
 typedef struct Style {
     u16 a;
@@ -62,9 +46,9 @@ extern u16 D_09B05510_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_0882FA24(Box *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
 extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s32, s16, char *, ...);
 extern void func_09A6BC48_lobby_task(Unk09B22D70_DA88 *, Unk089CC438 *);
@@ -76,7 +60,7 @@ extern void func_09A6ADB0_lobby_task(Unk09B22D70_DA88 *);
 void func_09A6AAC0_lobby_task(Unk09B22D70_DA88 *self) {
     Unk09B22D70_DA88 *obj = self;
     Style st;
-    Box box;
+    Unk0882F580_1 box;
     char *s;
     char *rec;
     s32 i;
@@ -99,17 +83,17 @@ void func_09A6AAC0_lobby_task(Unk09B22D70_DA88 *self) {
     }
     s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05510_lobby_task[0]);
     func_0882FA24(&box, (char *)&st, s, 0, 0);
-    box.cx = func_08853004(D_089CC438, s, (s16)(box.tx + (box.tw >> 1)), 0xE);
-    box.bx += 0x80;
-    box.bw -= 0x80;
+    box.unk24 = func_08853004(D_089CC438, s, (s16)(box.unk0 + (box.unk4 >> 1)), 0xE);
+    box.unk1C += 0x80;
+    box.unk20 -= 0x80;
     func_0882F580(D_089CBBEC, &box, s, obj->unk8, 0xFF, 0);
     func_08890E38(D_08A631A8, 0);
-    y = box.y;
-    for (i = 0; i < obj->unk4; i++, y += box.h) {
+    y = box.unkE;
+    for (i = 0; i < obj->unk4; i++, y += box.unk10) {
         rec = (char *)&D_089CC438->unk4A0.unk69254.unk8[obj->unkC[i]];
-        func_08891474(D_08A631A8, box.x, y, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[*(u8 *)(rec + 1)]));
+        func_08891474(D_08A631A8, (s16)box.unkC, y, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[*(u8 *)(rec + 1)]));
         s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05510_lobby_task[*(s8 *)rec == 3 ? 2 : 1]);
-        func_08891474(D_08A631A8, func_08853004(D_089CC438, s, (s16)(box.bx + (box.bw >> 1)), 0xE), y, s);
+        func_08891474(D_08A631A8, func_08853004(D_089CC438, s, (s16)(box.unk1C + (box.unk20 >> 1)), 0xE), y, s);
     }
     func_09A6BC48_lobby_task(obj, (Unk089CC438 *)(&D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(obj->unk8 + (s32)obj + 0xC)]));
     func_09A6BC60_lobby_task(obj);

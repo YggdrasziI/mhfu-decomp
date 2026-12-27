@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -11,19 +12,6 @@ typedef signed char s8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    u16 id;
-    s8 count;
-    u8 pad;
-} Slot;
-
-typedef struct {
-    char pad0[0x6C];
-    Slot slot[5];
-    s8 next;
-    s8 active;
-} Box;
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
@@ -38,13 +26,13 @@ static inline u8 is_local(UnkObj_A *p) {
     return p->unk1E6 == D_089CC438->unk28;
 }
 
-void func_0886C218(Box *arg0, UnkObj_A *arg1) {
+void func_0886C218(Unk08A62C7C *arg0, UnkObj_A *arg1) {
     s32 i;
     s32 found;
     s32 kind;
 
     found = 0;
-    if (arg0->active != 0) {
+    if (arg0->unk81 != 0) {
         kind = D_089A77BC[func_088900C4(D_08A631A0, 0) & 7];
         if ((u8)func_088D6A54(arg1, 3) == 1) {
             kind = 0;
@@ -52,19 +40,19 @@ void func_0886C218(Box *arg0, UnkObj_A *arg1) {
         switch (kind) {
         default:
             for (i = 0; i < 5; i++) {
-                if (arg0->slot[i].id != 0) {
-                    switch (func_088D72A4(arg1, arg0->slot[i].id, arg0->slot[i].count, 0)) {
+                if ((u16)arg0->unk6C[i].unk0 != 0) {
+                    switch (func_088D72A4(arg1, (u16)arg0->unk6C[i].unk0, arg0->unk6C[i].unk2, 0)) {
                     case 0:
                     case 1:
                     case 2:
                         if (is_local(arg1) == 1) {
-                            func_08830728(D_089CBBEC, 1, 0, arg0->slot[i].id);
+                            func_08830728(D_089CBBEC, 1, 0, (u16)arg0->unk6C[i].unk0);
                         }
                         found = 1;
                         break;
                     case 3:
                         if (is_local(arg1) == 1) {
-                            func_08830728(D_089CBBEC, 1, 3, arg0->slot[i].id);
+                            func_08830728(D_089CBBEC, 1, 3, (u16)arg0->unk6C[i].unk0);
                         }
                         found = 1;
                         break;
@@ -103,13 +91,13 @@ void func_0886C218(Box *arg0, UnkObj_A *arg1) {
             }
             break;
         }
-        arg0->active = 0;
+        arg0->unk81 = 0;
         for (i = 0; i < 5; i++) {
-            arg0->slot[i].id = 0;
-            arg0->slot[i].count = 0;
+            arg0->unk6C[i].unk0 = 0;
+            arg0->unk6C[i].unk2 = 0;
         }
-        arg0->next = 0;
-        arg0->active = 0;
+        arg0->unk80 = 0;
+        arg0->unk81 = 0;
     } else {
         if (is_local(arg1) == 1) {
             func_08830728(D_089CBBEC, 0, 0, 0);

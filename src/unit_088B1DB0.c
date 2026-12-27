@@ -17,12 +17,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    u8 unk0[0x11];
-    u8 unk11;
-    u8 pad[2];
-} Info14;
-
 extern s32 D_09A2886C;
 extern u8 D_09A28876;
 extern u8 D_09A299A8;
@@ -32,8 +26,8 @@ extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
 extern char *func_088B03CC(u16 *, char *);
 extern void * func_088B03BC(u8 *, char *);
-extern void func_088AEF98(Info14 *);
-extern s32 func_088B7C7C(u16, Unk088AEF64_0 *, Info14 *);
+extern void func_088AEF98(Unk09A20602 *);
+extern s32 func_088B7C7C(u16, Unk088AEF64_0 *, Unk09A20602 *);
 extern s32 func_088B6768(Unk088AEF64_0 *);
 extern u16 func_088B33BC(Unk088AEF64_0 *, u8);
 extern s32 func_088B3328(Unk088AEF64_0 *, u8);
@@ -46,7 +40,7 @@ void func_088B1DB0(void) {
     u8 c;
     u16 port;
     Unk088AEF64_0 own;
-    Info14 info;
+    Unk09A20602 info;
     Unk088B21D0_0 a;
     Unk088B21D0_0 b;
     char *src;

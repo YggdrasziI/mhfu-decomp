@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A5FB78_lobby_task.
  */
 
+#include "unk_types_lobby_task.h"
 #include "unk_lobby_parts.h"
 #include "unk_village.h"
 
@@ -12,12 +13,12 @@ typedef unsigned char u8;
 extern Unk09CFB798 *D_09CFB798;
 extern u8 func_09C19080(Unk09CFB798 *, u16);
 
-u8 func_09A5FB78_lobby_task(Unk09B22D70_12B10 *arg0, char *arg1) {
-    switch (*(u8 *)(arg1 + 0xC)) {
+u8 func_09A5FB78_lobby_task(Unk09B22D70_12B10 *arg0, Unk09A5FB78_1 *arg1) {
+    switch (arg1->unkC) {
     case 0:
         return 1;
     case 1:
-        return func_09C19080(D_09CFB798, *(u16 *)(arg1 + 8));
+        return func_09C19080(D_09CFB798, arg1->unk8);
     default:
         return 1;
     }

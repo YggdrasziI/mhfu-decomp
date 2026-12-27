@@ -1,6 +1,7 @@
 /* unit_09AA6410: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA6410_lobby_task.
  */
+#include "unk_types_boot.h"
 #include "unk_shop.h"
 #include "unk_main.h"
 
@@ -19,14 +20,8 @@ typedef struct {
     u16 unk8;
 } Pick;
 
-typedef struct {
-    char pad0[4];
-    u16 unk4;
-    char pad6[0x14];
-} Rec;
-
 extern Unk08A631A0 *D_08A631A0;
-extern Rec D_0894932C[];
+extern Unk0894E628 D_0894932C[];
 extern Pick D_09B07900_lobby_task[];
 
 extern s32 func_08890114(Unk08A631A0 *);
@@ -38,10 +33,10 @@ void func_09AA6410_lobby_task(Unk09B23698 *arg0) {
     u8 kind;
     u16 id = 0;
     u16 r = (u16)func_08890114(D_08A631A0) % 100;
-    Rec *rec = &D_0894932C[e->unkE];
+    Unk0894E628 *rec = &D_0894932C[e->unkE];
 
     while (p->id != 0) {
-        if (p->id == rec->unk4) {
+        if (p->id == rec->unk4[0].unk0) {
             kind = p->unk2;
             if (r < 5) {
                 id = p->unk4;

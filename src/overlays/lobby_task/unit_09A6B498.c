@@ -1,6 +1,7 @@
 /* unit_09A6B498: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6B498_lobby_task.
  */
+#include "unk_types_boot.h"
 #include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_text.h"
@@ -14,23 +15,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Box {
-    u16 tx;
-    u16 ty;
-    u16 tw;
-    u8 unk6[6];
-    s16 x;
-    s16 y;
-    s16 h;
-    u8 unk12[6];
-    s32 color;
-    u16 bx;
-    u16 by;
-    u16 bw;
-    u16 bh;
-    s16 cx;
-} Box;
 
 typedef struct Style {
     u16 a;
@@ -72,8 +56,8 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09CFBBC8 *D_09CFBBC8;
 
 extern void func_09A6BA38_lobby_task(Unk09B22D70_DA88 *, s32);
-extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A6BBC8_lobby_task(Unk09B22D70_DA88 *, s32, u8);
@@ -112,7 +96,7 @@ static inline s8 find_free(Unk089CC438 *g) {
 void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
     Unk09B22D70_DA88 *obj = self;
     Style st;
-    Box box;
+    Unk0882F580_1 box;
     char *s;
     u16 *ids;
     s16 y;
@@ -125,15 +109,15 @@ void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
         func_09A6BA38_lobby_task(obj, 1);
         func_0882FA24(&box, D_09B03138_lobby_task, 0, 0, 0);
         func_0882F580(D_089CBBEC, &box, 0, obj->unk9, 0xFF, 0);
-        y = box.y;
+        y = box.unkE;
         ids = D_09B05D90_lobby_task;
-        for (i = 0; i < 2; i++, y += box.h, ids++) {
+        for (i = 0; i < 2; i++, y += box.unk10, ids++) {
             if (i == 0 && find_free2((char *)&D_089CC438->unk4A0.unk6974C) == -1) {
                 col = 9;
             } else {
                 col = 0;
             }
-            func_088915B0(D_08A631A8, box.x, y, col, func_09A7B790_lobby_task(D_09B22D70_lobby_task, *ids));
+            func_088915B0(D_08A631A8, (s16)box.unkC, y, col, func_09A7B790_lobby_task(D_09B22D70_lobby_task, *ids));
         }
         if (obj->unk9 == 0 && find_free(D_089CC438) == -1) {
             func_09A6BBC8_lobby_task(obj, 0x13, 0);
@@ -164,12 +148,12 @@ void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
         }
         s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05D90_lobby_task[obj->unk9]);
         func_0882FA24(&box, (char *)&st, s, 0, 0);
-        box.cx = func_08853004(D_089CC438, s, (s16)(box.tx + (box.tw >> 1)), 0xE);
+        box.unk24 = func_08853004(D_089CC438, s, (s16)(box.unk0 + (box.unk4 >> 1)), 0xE);
         func_0882F580(D_089CBBEC, &box, s, obj->unk8, 0xFF, 0);
         func_08890E38(D_08A631A8, (obj->unkB & 4) ? 9 : 0);
-        y2 = box.y;
-        for (j = 0; j < obj->unk4; j++, y2 += box.h) {
-            func_08891474(D_08A631A8, box.x, y2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[D_089CC438->unk4A0.unk69254.unk8[obj->unkC[j]].unk1]));
+        y2 = box.unkE;
+        for (j = 0; j < obj->unk4; j++, y2 += box.unk10) {
+            func_08891474(D_08A631A8, (s16)box.unkC, y2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[D_089CC438->unk4A0.unk69254.unk8[obj->unkC[j]].unk1]));
         }
         func_09A6BC48_lobby_task(obj, (Unk089CC438 *)(&D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(obj->unk8 + (s32)obj + 0xC)]));
         func_09A6BC60_lobby_task(obj);

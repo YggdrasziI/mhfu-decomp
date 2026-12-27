@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A84CE0_game_task.
  */
+#include "unk_types_game_sub.h"
 #include "unk_objects.h"
 
 /* func_09A84CE0_game_task: position of the point of the record a2 in world
@@ -38,17 +39,17 @@ static inline void mtx_apply(Vec *dst, float *m, Vec *v) {
     }
 }
 
-void func_09A84CE0_game_task(char *self, UnkObj_A *e, char *rec, Vec *out) {
+void func_09A84CE0_game_task(char *self, UnkObj_A *e, Unk09C38658_1 *rec, Vec *out) {
     Vec tmp;
     float *m;
 
-    if (*(s16 *)(rec + 0) == 0x7F) {
-        vec_set(out, e->unk200.x + *(float *)(rec + 0x10),
-                e->unk200.y + *(float *)(rec + 0x14),
-                e->unk200.z + *(float *)(rec + 0x18), 0.0f);
+    if (rec->unk0 == 0x7F) {
+        vec_set(out, e->unk200.x + rec->unk10[0],
+                e->unk200.y + rec->unk10[1],
+                e->unk200.z + rec->unk10[2], 0.0f);
         return;
     }
-    m = (float *)(char *)(e->unk80.unk110[0][*(s16 *)(rec + 0)].unkD0);
-    vec_set(&tmp, *(float *)(rec + 0x10), *(float *)(rec + 0x14), *(float *)(rec + 0x18), 1.0f);
+    m = (float *)(char *)(e->unk80.unk110[0][rec->unk0].unkD0);
+    vec_set(&tmp, rec->unk10[0], rec->unk10[1], rec->unk10[2], 1.0f);
     mtx_apply(out, m, &tmp);
 }

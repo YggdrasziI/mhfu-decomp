@@ -16,16 +16,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    /* 0x00 */ s8 unk0;
-    /* 0x01 */ u8 unk1[2];
-    /* 0x03 */ u8 unk3;
-    /* 0x04 */ u8 unk4[10];
-    /* 0x0E */ s8 unkE;
-    /* 0x0F */ u8 unkF[0x51];
-    /* 0x60 */ s8 name[16];
-} Ent;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -39,8 +29,8 @@ extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern u8 func_0881C5D8(u8, s32);
 extern s32 memcmp(void *, void *, s32);
 extern void func_088571E8(Unk089CC438 *);
-extern void func_088571F8(Unk089CC438 *, Ent *);
-extern s32 func_09A69730_lobby_task(Unk09B22D70_DA88 *, Ent *, u8);
+extern void func_088571F8(Unk089CC438 *, Unk089CC438_696FC *);
+extern s32 func_09A69730_lobby_task(Unk09B22D70_DA88 *, Unk089CC438_696FC *, u8);
 
 static inline s8 find_free(Unk089CC438 *g) {
     u8 i = 0;
@@ -53,21 +43,21 @@ static inline s8 find_free(Unk089CC438 *g) {
     return -1;
 }
 
-static inline u8 is_current(Unk089CC438 *g, Ent *e) {
+static inline u8 is_current(Unk089CC438 *g, Unk089CC438_696FC *e) {
     if (g->unk4A0.unk69254.unk238 == 1 && e->unk0 != 0) {
         u8 slot = g->unk4A0.unk69254.unk23B;
 
         if ((s8)slot == -1) {
             return 0;
         }
-        if (memcmp(g->unk4A0.unk69254.unk8[slot].unk60.unk0, e->name, 0x10) == 0) {
+        if (memcmp(g->unk4A0.unk69254.unk8[slot].unk60.unk0, &e->unk60, 0x10) == 0) {
             return 1;
         }
     }
     return 0;
 }
 
-static inline u8 guest_flag(Ent *e) {
+static inline u8 guest_flag(Unk089CC438_696FC *e) {
     u8 flag = 0;
 
     if (e->unkE & 1) {
@@ -76,7 +66,7 @@ static inline u8 guest_flag(Ent *e) {
     return flag;
 }
 
-static inline void add_guest(Unk09CFBBC8 *mgr, Ent *e, s8 free) {
+static inline void add_guest(Unk09CFBBC8 *mgr, Unk089CC438_696FC *e, s8 free) {
     u8 flag = guest_flag(e);
     u8 slot = free;
 
@@ -148,7 +138,7 @@ void func_09A690E8_lobby_task(Unk09B22D70_DA88 *p) {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 7);
             } else {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
-                if (is_current(D_089CC438, &*(Ent *)&D_089CC438->unk4A0.unk69254.unk8[((char *)p->unkC)[p->unk8]].unk0) == 1) {
+                if (is_current(D_089CC438, &*(Unk089CC438_696FC *)&D_089CC438->unk4A0.unk69254.unk8[((char *)p->unkC)[p->unk8]].unk0) == 1) {
                     p->unk23 = 1;
                     p->unkA = 1;
                 } else if (p->unk9 == 0) {
@@ -184,15 +174,15 @@ void func_09A690E8_lobby_task(Unk09B22D70_DA88 *p) {
         }
         break;
     case 0x15: {
-        Ent *e;
+        Unk089CC438_696FC *e;
 
         p->unk22 = 1;
-        e = &*(Ent *)&D_089CC438->unk4A0.unk69254.unk8[((char *)p->unkC)[p->unk8]].unk0;
+        e = &*(Unk089CC438_696FC *)&D_089CC438->unk4A0.unk69254.unk8[((char *)p->unkC)[p->unk8]].unk0;
         add_guest(D_09CFBBC8, e, find_free(D_089CC438));
-        if (is_current(D_089CC438, &*(Ent *)&D_089CC438->unk4A0.unk69254.unk8[((char *)p->unkC)[p->unk8]].unk0) == 1) {
+        if (is_current(D_089CC438, &*(Unk089CC438_696FC *)&D_089CC438->unk4A0.unk69254.unk8[((char *)p->unkC)[p->unk8]].unk0) == 1) {
             func_088571E8(D_089CC438);
         }
-        func_088571F8(D_089CC438, &*(Ent *)&D_089CC438->unk4A0.unk69254.unk8[((char *)p->unkC)[p->unk8]].unk0);
+        func_088571F8(D_089CC438, &*(Unk089CC438_696FC *)&D_089CC438->unk4A0.unk69254.unk8[((char *)p->unkC)[p->unk8]].unk0);
         D_09A0FDC4->func_09A78A50_lobby_task(0);
         break;
     }

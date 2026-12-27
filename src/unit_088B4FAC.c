@@ -49,12 +49,6 @@ typedef struct {
     u8 unkC7;
 } RecC8;
 
-typedef struct {
-    u8 unk0[0x11];
-    u8 unk11;
-    u8 pad[2];
-} Info14;
-
 extern s32 D_09A2886C;
 extern u8 D_09A28876;
 extern Unk09A29174 D_09A2887C;
@@ -83,7 +77,7 @@ extern u8 D_09A2917E;
 extern s32 memcmp(void *, void *, s32);
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(RecC8 *);
-extern void func_088AEF98(Info14 *);
+extern void func_088AEF98(Unk09A20602 *);
 extern char *func_088AFE84(void);
 extern char *func_088B0324(B12 *, char *);
 extern s32 func_088B0370(BA0 *, char *);
@@ -96,7 +90,7 @@ extern s32 func_088B67D0(RecC8 *);
 extern u8 func_088B68FC(void);
 extern void func_088B6A80(s32);
 extern void func_088B7860(RecC8 *);
-extern s32 func_088B7C7C(u16, RecC8 *, Info14 *);
+extern s32 func_088B7C7C(u16, RecC8 *, Unk09A20602 *);
 
 void func_088B5380(Unk088B21D0_0 *arg0, RecC8 *arg1, u16 arg2);
 
@@ -108,7 +102,7 @@ void func_088B5380(Unk088B21D0_0 *arg0, RecC8 *arg1, u16 arg2);
 void func_088B4FAC(void) {
     u16 port;
     char key[0x16];
-    Info14 info;
+    Unk09A20602 info;
     RecC8 rec;
     Unk088B21D0_0 b58;
     Unk088B21D0_0 b44;

@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between unit_088B4274 and unit_088B4528.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -16,10 +18,6 @@ typedef struct {
 typedef struct {
     s8 b[0x42];
 } B42;
-
-typedef struct {
-    s8 b[0x12];
-} B12;
 
 typedef struct {
     s8 b[8];
@@ -45,32 +43,18 @@ typedef struct {
 } Rec64;
 
 typedef struct {
-    B12 unk0;
-    u16 unk12;
-    u8 unk14;
-    u8 unk15;
-} Rec16;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 pad[0x11];
-} Res14;
-
-typedef struct {
     s16 unk0[0x18C];
 } Blk318;
 
 extern u8 D_09A28876;
 extern Rec64 D_09A28B98;
-extern Rec16 D_09A291BC;
+extern Unk09A291BC D_09A291BC;
 
 extern char *func_088AFE78(void);
 extern s32 func_088B6BC4(void);
-extern void func_088B4E54(Res14 *, Rec64 *, Rec16 *, s32);
+extern void func_088B4E54(Unk088B21D0_0 *, Rec64 *, Unk09A291BC *, s32);
 extern void func_088B7A50(s32);
-extern char *func_088B6BFC(Res14 *, void (*)(s32), s32);
+extern char *func_088B6BFC(Unk088B21D0_0 *, void (*)(s32), s32);
 extern void func_088B45FC(s32);
 
 static inline void copy_rec(Rec64 *d, Rec64 *s) {
@@ -92,17 +76,17 @@ static inline void copy_rec(Rec64 *d, Rec64 *s) {
     d->unk5C = s->unk5C;
 }
 
-static inline void copy_key(Rec16 *d, Rec16 *s) {
-    *(B12 *) d = *(B12 *) s;
+static inline void copy_key(Unk09A291BC *d, Unk09A291BC *s) {
+    *(Unk09A291BC_0 *) d = *(Unk09A291BC_0 *) s;
     d->unk12 = s->unk12;
     *((u8 *) d + 0x14) = *((u8 *) s + 0x14);
     *((u8 *) d + 0x15) = *((u8 *) s + 0x15);
 }
 
 void func_088B42C0(u8 *arg0) {
-    Res14 res;
+    Unk088B21D0_0 res;
     Rec64 rec;
-    Rec16 key;
+    Unk09A291BC key;
     char *src;
     char *dst;
 
@@ -112,7 +96,7 @@ void func_088B42C0(u8 *arg0) {
     copy_key(&key, &D_09A291BC);
     if (func_088B6BC4() != 0) {
         func_088B4E54(&res, &rec, &key, rec.unk58);
-        if (res.unk2 != 0) {
+        if ((u8)res.unk0[2] != 0) {
             D_09A28876 = 0;
             func_088B7A50(1);
             dst = func_088B6BFC(&res, func_088B45FC, 0);
