@@ -275,8 +275,8 @@ extern u32 D_09BD55A0_game_task[12];
 extern u32 D_09BD55D0_game_task[12];
 extern u32 D_09BD5600_game_task[12];
 extern u32 D_09BD5630_game_task[12];
-extern u32 D_09BD5660_game_task[16];
-extern u32 D_09BD56A0_game_task[16];
+extern UnkRec8_A D_09BD5660_game_task[8];
+extern UnkRec8_A D_09BD56A0_game_task[8];
 extern u32 D_09BD56E0_game_task[4];
 extern u32 D_09BD56F0_game_task[4];
 extern u32 D_09BD5700_game_task[4];
@@ -1652,7 +1652,7 @@ extern u32 D_09BE6418_game_task[4];
 extern u32 D_09BE6428_game_task[4];
 extern u32 D_09BE6438_game_task[4];
 extern u32 D_09BE6448_game_task[4];
-extern u32 D_09BE6458_game_task[32];
+extern UnkRec8_A D_09BE6458_game_task[16];
 extern UnkRec58_A D_09BE64D8_game_task;
 extern UnkRec10 D_09BE6530_game_task;
 extern UnkRec10 D_09BE6540_game_task;
@@ -1671,7 +1671,7 @@ extern u32 D_09BE6760_game_task[12];
 extern u32 D_09BE6790_game_task[12];
 extern u32 D_09BE67C0_game_task[12];
 extern u32 D_09BE67F0_game_task[12];
-extern u32 D_09BE6820_game_task[34];
+extern UnkRec8_A D_09BE6820_game_task[17];
 extern u32 D_09BE68A8_game_task[4];
 extern u32 D_09BE68B8_game_task[4];
 extern u32 D_09BE68C8_game_task[4];
@@ -5216,18 +5216,16 @@ u32 D_09BD5630_game_task[12] = {
     0x463D1000, 0x4627F800, 0xC47A0000, 0x460CA000,
 };
 
-u32 D_09BD5660_game_task[16] = {
-    0x0006008D, (u32)&D_09BD5480_game_task, 0x0004008E, (u32)&D_09BD54F8_game_task,
-    0x00060091, (u32)&D_09BD5528_game_task, 0x00040092, (u32)&D_09BD55A0_game_task,
-    0x000400D4, (u32)&D_09BD55D0_game_task, 0x000400DE, (u32)&D_09BD5600_game_task,
-    0x000400DF, (u32)&D_09BD5630_game_task, 0x0000FFFF, 0x00000000,
+UnkRec8_A D_09BD5660_game_task[8] = {
+    {141, 6, D_09BD5480_game_task}, {142, 4, D_09BD54F8_game_task}, {145, 6, D_09BD5528_game_task},
+    {146, 4, D_09BD55A0_game_task}, {212, 4, D_09BD55D0_game_task}, {222, 4, D_09BD5600_game_task},
+    {223, 4, D_09BD5630_game_task}, {-1, 0, 0},
 };
 
-u32 D_09BD56A0_game_task[16] = {
-    0x0004008D, (u32)&D_09BD54C8_game_task, 0x0004008E, (u32)&D_09BD54F8_game_task,
-    0x00040091, (u32)&D_09BD5570_game_task, 0x00040092, (u32)&D_09BD55A0_game_task,
-    0x000400D4, (u32)&D_09BD55D0_game_task, 0x000400DE, (u32)&D_09BD5600_game_task,
-    0x000400DF, (u32)&D_09BD5630_game_task, 0x0000FFFF, 0x00000000,
+UnkRec8_A D_09BD56A0_game_task[8] = {
+    {141, 4, D_09BD54C8_game_task}, {142, 4, D_09BD54F8_game_task}, {145, 4, D_09BD5570_game_task},
+    {146, 4, D_09BD55A0_game_task}, {212, 4, D_09BD55D0_game_task}, {222, 4, D_09BD5600_game_task},
+    {223, 4, D_09BD5630_game_task}, {-1, 0, 0},
 };
 
 u32 D_09BD56E0_game_task[4] = {
@@ -14584,15 +14582,13 @@ u32 D_09BE6448_game_task[4] = {
     0x461C4000, 0x00000000, 0x447A0000, 0x00000000,
 };
 
-u32 D_09BE6458_game_task[32] = {
-    0x0001000F, (u32)&D_09BE6368_game_task, 0x00010012, (u32)&D_09BE6378_game_task,
-    0x00010013, (u32)&D_09BE6388_game_task, 0x00010014, (u32)&D_09BE6398_game_task,
-    0x00010015, (u32)&D_09BE63A8_game_task, 0x00010016, (u32)&D_09BE63B8_game_task,
-    0x00010017, (u32)&D_09BE63C8_game_task, 0x00010018, (u32)&D_09BE63D8_game_task,
-    0x00010019, (u32)&D_09BE63E8_game_task, 0x0001001A, (u32)&D_09BE63F8_game_task,
-    0x0001001B, (u32)&D_09BE6408_game_task, 0x0001001C, (u32)&D_09BE6418_game_task,
-    0x0001001D, (u32)&D_09BE6428_game_task, 0x0001001E, (u32)&D_09BE6438_game_task,
-    0x0001001F, (u32)&D_09BE6448_game_task, 0x0000FFFF, 0x00000000,
+UnkRec8_A D_09BE6458_game_task[16] = {
+    {15, 1, D_09BE6368_game_task}, {18, 1, D_09BE6378_game_task}, {19, 1, D_09BE6388_game_task},
+    {20, 1, D_09BE6398_game_task}, {21, 1, D_09BE63A8_game_task}, {22, 1, D_09BE63B8_game_task},
+    {23, 1, D_09BE63C8_game_task}, {24, 1, D_09BE63D8_game_task}, {25, 1, D_09BE63E8_game_task},
+    {26, 1, D_09BE63F8_game_task}, {27, 1, D_09BE6408_game_task}, {28, 1, D_09BE6418_game_task},
+    {29, 1, D_09BE6428_game_task}, {30, 1, D_09BE6438_game_task}, {31, 1, D_09BE6448_game_task},
+    {-1, 0, 0},
 };
 
 UnkRec58_A D_09BE64D8_game_task = {
@@ -14735,16 +14731,13 @@ u32 D_09BE67F0_game_task[12] = {
     0x462BE000, 0x462BE000, 0x00000000, 0x457A0000,
 };
 
-u32 D_09BE6820_game_task[34] = {
-    0x0004000D, (u32)&D_09BE6700_game_task, 0x0004000F, (u32)&D_09BE6730_game_task,
-    0x00040012, (u32)&D_09BE6730_game_task, 0x00040013, (u32)&D_09BE6730_game_task,
-    0x00000014, (u32)&D_09BE6760_game_task, 0x00000015, (u32)&D_09BE6760_game_task,
-    0x00000016, (u32)&D_09BE6760_game_task, 0x00000017, (u32)&D_09BE6790_game_task,
-    0x00000018, (u32)&D_09BE6760_game_task, 0x00000019, (u32)&D_09BE6760_game_task,
-    0x0000001A, (u32)&D_09BE6760_game_task, 0x0004001B, (u32)&D_09BE67C0_game_task,
-    0x0000001C, (u32)&D_09BE6760_game_task, 0x0000001D, (u32)&D_09BE6760_game_task,
-    0x0000001E, (u32)&D_09BE67F0_game_task, 0x0000001F, (u32)&D_09BE67F0_game_task,
-    0x0000FFFF, 0x00000000,
+UnkRec8_A D_09BE6820_game_task[17] = {
+    {13, 4, D_09BE6700_game_task}, {15, 4, D_09BE6730_game_task}, {18, 4, D_09BE6730_game_task},
+    {19, 4, D_09BE6730_game_task}, {20, 0, D_09BE6760_game_task}, {21, 0, D_09BE6760_game_task},
+    {22, 0, D_09BE6760_game_task}, {23, 0, D_09BE6790_game_task}, {24, 0, D_09BE6760_game_task},
+    {25, 0, D_09BE6760_game_task}, {26, 0, D_09BE6760_game_task}, {27, 4, D_09BE67C0_game_task},
+    {28, 0, D_09BE6760_game_task}, {29, 0, D_09BE6760_game_task}, {30, 0, D_09BE67F0_game_task},
+    {31, 0, D_09BE67F0_game_task}, {-1, 0, 0},
 };
 
 u32 D_09BE68A8_game_task[4] = {
