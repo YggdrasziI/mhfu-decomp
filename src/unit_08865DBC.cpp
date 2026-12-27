@@ -3,8 +3,9 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
-typedef unsigned char u8;
+#include "unk_objects.h"
 
-u8 func_08865DBC(char *arg0) {
-    return *(u8 *)(arg0 + 0x230);
+/* func_08865DBC */
+unsigned int UnkObj_A::vfunc_30() {
+    return this->unk230;
 }

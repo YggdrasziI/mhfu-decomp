@@ -128,7 +128,6 @@ extern u16 D_09BB7506_game_task[];
 extern u16 D_09BB7516_game_task[];
 extern u16 D_09BB7526_game_task[];
 
-extern void func_08864554(Unk089BB330 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_08857C38(Unk089CC438 *);
 extern void func_09A87F28_game_task(Unk089BB330 *);
@@ -156,7 +155,7 @@ void Unk089BB330::vfunc_10() {
     s32 k;
     s32 l;
 
-    func_08864554(this);
+    UnkObj_A::vfunc_10();
     this->unk1C0 = 2;
     this->unk1E8 = 0xC;
     this->unk68E = 0xFF;

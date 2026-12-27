@@ -12,11 +12,10 @@ typedef unsigned short u16;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern void func_08864554(UnkObj_A *);
 }
 
 void Unk09AC46B0::vfunc_10() {
-    func_08864554(this);
+    UnkObj_A::vfunc_10();
     this->unk1D4 = this->unk1D5 = this->unk1D6 = this->unk1D7 = 0;
     this->unk638 = 0;
     this->unk6DC = 0;

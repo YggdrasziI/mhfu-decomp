@@ -482,3 +482,5 @@ rom:0x1368C8 reloc:MIPS_32 symbol:D_09D2DE10_em02 addend:0x0
 rom:0x1368CC reloc:MIPS_32 symbol:D_09D2F270_em02 addend:0x0
 rom:0x1368D0 reloc:MIPS_32 symbol:D_09D5C108_em75 addend:0x0
 rom:0x1368D4 reloc:MIPS_32 symbol:D_09D28090_em58 addend:0x0
+rom:0x1B9378 reloc:MIPS_32 symbol:func_09C48B78 addend:0x0
+rom:0x1B93F4 reloc:MIPS_32 symbol:func_09C48B78 addend:0x0

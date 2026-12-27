@@ -137,7 +137,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
     fp = 0;
     if (k == 0) {
         fp = obj;
-        if ((u8)((Unk088CE05C *)obj)->vfunc_7C() == 1) {
+        if ((u8)((Unk09A652A0 *)obj)->vfunc_7C() == 1) {
             func_09C58B48_game_sub(obj, 0, h);
             func_09C7B588_game_sub(obj, id, 6, 1, h, 1, 1.0f);
             return;

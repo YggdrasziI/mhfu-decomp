@@ -14,7 +14,6 @@ typedef unsigned int u32;
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern char *func_08865254(Unk088CE05C *, u32);
 }
 
 /* func_088D6108 */
@@ -26,15 +25,15 @@ char *Unk088CE05C::vfunc_20(unsigned int arg1) {
     s32 off;
 
     if (arg1 >= 1000) {
-        return func_08865254(this, arg1);
+        return UnkObj_A::vfunc_20(arg1);
     }
     g = D_09A4F0C4;
     if (g == 0) {
-        return func_08865254(this, arg1);
+        return UnkObj_A::vfunc_20(arg1);
     }
     base = ((char *)g->unk40);
     if (base == 0) {
-        return func_08865254(this, arg1);
+        return UnkObj_A::vfunc_20(arg1);
     }
     id = arg1 % 100;
     entry = (u32 *)(base + (arg1 / 100) * 8);

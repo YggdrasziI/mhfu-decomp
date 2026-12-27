@@ -13,18 +13,18 @@ typedef unsigned int u32;
 extern "C" {
 
 extern void func_08863DF4(UnkObj_A_80 *, char *, u32, s32, float);
+}
 
-void func_08865810(UnkObj_A *arg0, s32 arg1, char *arg2, s32 arg3, float arg4) {
+/* func_08865810 */
+void UnkObj_A::vfunc_28(s32 arg1, char *arg2, s32 arg3, float arg4) {
     u32 i;
 
     if (arg3 == -1) {
-        for (i = 0; i < arg0->unk80.unk122; i++) {
-            arg2 = arg0->vfunc_20(arg1 + (s32) (i * 200));
-            func_08863DF4(&arg0->unk80, arg2, (u32) arg4, i, 0.0f);
+        for (i = 0; i < this->unk80.unk122; i++) {
+            arg2 = this->vfunc_20(arg1 + (s32) (i * 200));
+            func_08863DF4(&this->unk80, arg2, (u32) arg4, i, 0.0f);
         }
     } else {
-        func_08863DF4(&arg0->unk80, arg2, (u32) arg4, arg3, 0.0f);
+        func_08863DF4(&this->unk80, arg2, (u32) arg4, arg3, 0.0f);
     }
-}
-
 }

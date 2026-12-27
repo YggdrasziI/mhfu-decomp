@@ -13,12 +13,11 @@ typedef float f32;
 
 extern "C" {
 
-extern void func_08864554(Unk089BB034 *);
 extern void func_08865ADC(Unk089BB034 *, s32, s32, s32);
 extern void func_09ABE318_lobby_task(Unk089BB034 *);
 
 void Unk089BB034::vfunc_10() {
-    func_08864554(this);
+    UnkObj_A::vfunc_10();
     func_08865ADC(this, 0, 0, 0);
     this->unk482 = 0;
     this->unk483 = 0;

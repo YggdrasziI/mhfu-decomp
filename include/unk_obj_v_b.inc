@@ -15,5 +15,3 @@
     /* func_088DAEB0 */ virtual unsigned char vfunc_70();
     /* func_088D1E40 */ virtual void vfunc_74();
     /* func_088D3F68 */ virtual void vfunc_78();
-    virtual unsigned char vfunc_7C();
-    virtual void vfunc_80(short, int);

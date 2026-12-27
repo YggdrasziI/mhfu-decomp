@@ -320,3 +320,6 @@ D_09D5BDF0_em75 = 0x09D5BDF0;
 D_09D5C108_em75 = 0x09D5C108;
 D_09D5C508_em75 = 0x09D5C508;
 D_09D5C510_em75 = 0x09D5C510;
+
+/* A virtual function of the characters (Unk088CE05C, include/unk_objects.h) that is in game_sub. */
+func_09C48B78 = 0x09C48B78;

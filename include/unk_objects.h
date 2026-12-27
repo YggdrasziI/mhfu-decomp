@@ -171,6 +171,7 @@ struct Unk088CE05C : public UnkObj_A {
 #include "unk_obj_b.inc"
     /* func_088CEC84 */ virtual void vfunc_0C();
     /* func_088CE298 */ virtual void vfunc_10();
+    /* func_09C48B78_game_sub */ virtual void vfunc_18();
     /* func_088D1DD0 */ virtual void vfunc_1C();
     /* func_088D6108 */ virtual char *vfunc_20(unsigned int arg1);
     /* func_088D5F30 */ virtual void vfunc_24(int arg1, char *arg2, int arg3);
@@ -240,6 +241,8 @@ struct Unk09A652A0 : public Unk088CE05C {
     /* func_09BA6888_game_task */ virtual unsigned char vfunc_70();
     /* func_09A932C0_game_task */ virtual void vfunc_78();
     /* func_09C45100_game_sub */ virtual void vfunc_74();
+    /* func_09A6C868_game_task */ virtual unsigned char vfunc_7C();
+    /* func_09AACDA0_game_task */ virtual void vfunc_80(short, int);
 };
 #else
 typedef struct Unk09A652A0 {
@@ -272,6 +275,8 @@ struct Unk089BB330 : public Unk09A652A0 {
     /* func_09A86E78_game_task */ virtual void vfunc_64();
     /* func_09A85A58_game_task */ virtual unsigned char vfunc_68(short d);
     /* func_09A73130_game_task */ virtual void vfunc_74();
+    /* func_09A87930_game_task */ virtual unsigned char vfunc_7C();
+    /* func_09A85B38_game_task */ virtual void vfunc_80(short, int);
 };
 #else
 typedef struct Unk089BB330 {

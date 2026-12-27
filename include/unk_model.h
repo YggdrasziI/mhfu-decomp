@@ -91,8 +91,9 @@ typedef struct UnkObj_A_80_110_150 {
 /* A node of the skeleton; 0x250 bytes (filled by func_0886005C). The four matrices are used by func_0886053C and func_08860648. */
 typedef struct UnkObj_A_80_110 {
 #ifdef __cplusplus
-    virtual void vfunc_08();
-    virtual void vfunc_0C(float *, float *, float, float, float); /* func_08860328: makes unk90 and unkD0, then the same for the child and the next */
+    /* func_08860710 */ virtual ~UnkObj_A_80_110() {}
+    /* func_08860328 */ virtual void vfunc_0C(float *, float *, float, float, float); /* makes unk90 and unkD0, then the same for the child and the next */
+    static void operator delete(void *); /* func_08860760 */
 #else
     /* 0x0 */ void *unk0; /* table of virtual functions, D_089BAB08 */
 #endif

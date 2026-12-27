@@ -13,6 +13,7 @@
 #include "unk_mtx.h"
 #include "unk_model.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -84,26 +85,27 @@ static inline void rot_y(Mtx *m, float ang) {
     }
 }
 
-void func_088EFC14(UnkObj_A_80_110 *self, float *arg1, float *arg2) {
-    Unk09AC46B0 *tbl;
-
-    mtx_scale((Mtx *)self->unk90, self->unk150[0].unk40[0], self->unk150[0].unk40[1], self->unk150[0].unk40[2]);
-    mtx_mul((Mtx *)self->unk90, (Mtx *)self->unk150[0].unk0, (Mtx *)self->unk90);
-    mtx_mul((Mtx *)self->unkD0, (Mtx *)arg1, (Mtx *)self->unk90);
-    mtx_mul((Mtx *)self->unk90, (Mtx *)arg2, (Mtx *)self->unk90);
-    if ((u32) (self->unk116 - 0x21) < 4) {
-        tbl = D_09C121B0->unk1220[0];
-        if (tbl != 0) {
-            rot_y((Mtx *)self->unkD0, TO_RAD((float) tbl->unk5FC[0x24 - self->unk116]));
-            rot_y((Mtx *)self->unk90, TO_RAD((float) tbl->unk5FC[0x24 - self->unk116]));
-        }
-    }
-    if (self->unk14C != 0) {
-        self->unk14C->vfunc_0C(self->unkD0, self->unk90, 1.0f, 1.0f, 1.0f);
-    }
-    if (self->unk148 != 0) {
-        self->unk148->vfunc_0C(arg1, arg2, 1.0f, 1.0f, 1.0f);
-    }
 }
 
+/* func_088EFC14 */
+void Unk089BAEA4::vfunc_0C(float *arg1, float *arg2, float, float, float) {
+    Unk09AC46B0 *tbl;
+
+    mtx_scale((Mtx *)this->unk90, this->unk150[0].unk40[0], this->unk150[0].unk40[1], this->unk150[0].unk40[2]);
+    mtx_mul((Mtx *)this->unk90, (Mtx *)this->unk150[0].unk0, (Mtx *)this->unk90);
+    mtx_mul((Mtx *)this->unkD0, (Mtx *)arg1, (Mtx *)this->unk90);
+    mtx_mul((Mtx *)this->unk90, (Mtx *)arg2, (Mtx *)this->unk90);
+    if ((u32) (this->unk116 - 0x21) < 4) {
+        tbl = D_09C121B0->unk1220[0];
+        if (tbl != 0) {
+            rot_y((Mtx *)this->unkD0, TO_RAD((float) tbl->unk5FC[0x24 - this->unk116]));
+            rot_y((Mtx *)this->unk90, TO_RAD((float) tbl->unk5FC[0x24 - this->unk116]));
+        }
+    }
+    if (this->unk14C != 0) {
+        this->unk14C->vfunc_0C(this->unkD0, this->unk90, 1.0f, 1.0f, 1.0f);
+    }
+    if (this->unk148 != 0) {
+        this->unk148->vfunc_0C(arg1, arg2, 1.0f, 1.0f, 1.0f);
+    }
 }

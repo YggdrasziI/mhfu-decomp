@@ -9,8 +9,6 @@
 typedef int s32;
 typedef float f32;
 
-extern "C" {
-
 static inline void mtx_identity(Mtx *dst) {
     asm {
         vmidt.q E000
@@ -21,7 +19,8 @@ static inline void mtx_identity(Mtx *dst) {
     }
 }
 
-void func_08860328(UnkObj_A_80_110 *arg0, Mtx *arg1, Mtx *arg2, f32 x, f32 y, f32 z) {
+/* func_08860328 */
+void UnkObj_A_80_110::vfunc_0C(float *arg1, float *arg2, f32 x, f32 y, f32 z) {
     Mtx tmp;
     Mtx *m;
     Mtx *r;
@@ -31,10 +30,10 @@ void func_08860328(UnkObj_A_80_110 *arg0, Mtx *arg1, Mtx *arg2, f32 x, f32 y, f3
     f32 sy;
     f32 sz;
 
-    sx = arg0->unk150[0].unk40[0] * x;
-    sy = arg0->unk150[0].unk40[1] * y;
-    sz = arg0->unk150[0].unk40[2] * z;
-    m = (Mtx *)arg0->unk90;
+    sx = this->unk150[0].unk40[0] * x;
+    sy = this->unk150[0].unk40[1] * y;
+    sz = this->unk150[0].unk40[2] * z;
+    m = (Mtx *)this->unk90;
     mtx_identity(m);
     m->m[0] = sx;
     m->m[5] = sy;
@@ -43,10 +42,10 @@ void func_08860328(UnkObj_A_80_110 *arg0, Mtx *arg1, Mtx *arg2, f32 x, f32 y, f3
     tmp.m[0] = 1.0f / x;
     tmp.m[5] = 1.0f / y;
     tmp.m[10] = 1.0f / z;
-    tmp.m[12] = arg0->unk150[0].unk0[12];
-    tmp.m[13] = arg0->unk150[0].unk0[13];
-    tmp.m[14] = arg0->unk150[0].unk0[14];
-    r = (Mtx *)arg0->unk150[0].unk0;
+    tmp.m[12] = this->unk150[0].unk0[12];
+    tmp.m[13] = this->unk150[0].unk0[13];
+    tmp.m[14] = this->unk150[0].unk0[14];
+    r = (Mtx *)this->unk150[0].unk0;
     asm {
         lv.q C100, 0(m)
         lv.q C110, 0x10(m)
@@ -81,7 +80,7 @@ void func_08860328(UnkObj_A_80_110 *arg0, Mtx *arg1, Mtx *arg2, f32 x, f32 y, f3
         sv.q C020, 0x20(m)
         sv.q C030, 0x30(m)
     }
-    o = (Mtx *)arg0->unkD0;
+    o = (Mtx *)this->unkD0;
     asm {
         lv.q C100, 0(arg1)
         lv.q C110, 0x10(arg1)
@@ -112,14 +111,12 @@ void func_08860328(UnkObj_A_80_110 *arg0, Mtx *arg1, Mtx *arg2, f32 x, f32 y, f3
         sv.q C020, 0x20(m)
         sv.q C030, 0x30(m)
     }
-    n = arg0->unk14C;
+    n = this->unk14C;
     if (n != 0) {
         n->vfunc_0C(o->m, m->m, sx, sy, sz);
     }
-    n = arg0->unk148;
+    n = this->unk148;
     if (n != 0) {
-        n->vfunc_0C(arg1->m, arg2->m, x, y, z);
+        n->vfunc_0C(arg1, arg2, x, y, z);
     }
-}
-
 }

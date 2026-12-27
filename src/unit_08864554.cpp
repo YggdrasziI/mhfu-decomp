@@ -11,28 +11,29 @@ extern int memset(void *, s32, s32);
 extern void func_088626E4(void *);
 }
 
-extern "C" void func_08864554(UnkObj_A *arg0) {
+/* func_08864554 */
+void UnkObj_A::vfunc_10() {
     void (UnkObj_A::*f)();
 
-    func_088626E4(arg0);
-    memset((void *) ((s32)arg0 + 0x1F0), 0, 0x10);
-    memset((void *) ((s32)arg0 + 0x200), 0, 0x10);
-    memset(&arg0->unk210, 0, 0x10);
-    *(s32 *)&arg0->unk220.z = 0x3F800000;
-    *(s32 *)&arg0->unk220.y = 0x3F800000;
-    *(s32 *)&arg0->unk220.x = 0x3F800000;
-    arg0->unk324[3] = 0;
-    arg0->unk324[2] = 0;
-    arg0->unk324[1] = 0;
-    arg0->unk324[0] = 0;
-    arg0->unk2AC = -1;
-    arg0->unk2B0 = -1;
-    arg0->unk2B4 = -1;
-    arg0->unk2BA = 0;
-    arg0->unk2BC = 0;
-    arg0->unk230 = 0xFF;
+    func_088626E4(this);
+    memset((void *) ((s32)this + 0x1F0), 0, 0x10);
+    memset((void *) ((s32)this + 0x200), 0, 0x10);
+    memset(&this->unk210, 0, 0x10);
+    *(s32 *)&this->unk220.z = 0x3F800000;
+    *(s32 *)&this->unk220.y = 0x3F800000;
+    *(s32 *)&this->unk220.x = 0x3F800000;
+    this->unk324[3] = 0;
+    this->unk324[2] = 0;
+    this->unk324[1] = 0;
+    this->unk324[0] = 0;
+    this->unk2AC = -1;
+    this->unk2B0 = -1;
+    this->unk2B4 = -1;
+    this->unk2BA = 0;
+    this->unk2BC = 0;
+    this->unk230 = 0xFF;
     f = &UnkObj_A::vfunc_38;
     if (f != 0) {
-        arg0->unk3FC = f;
+        this->unk3FC = f;
     }
 }

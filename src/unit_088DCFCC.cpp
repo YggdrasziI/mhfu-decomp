@@ -67,7 +67,6 @@ extern Unk08A62C54 *D_08A62C54;
 extern s32 func_0885187C(Unk089CC438 *, s32, s32);
 extern s32 func_08851F20(Unk089CC438 *, s32);
 extern s32 func_0885CCD0(Unk08A62C54 *, u16);
-extern void func_08864554(Unk089BAE28 *);
 extern void func_088CF210(Unk088CE05C *, u8);
 extern void func_088D2C14(Unk088CE05C *);
 extern void func_088D5B54(Unk089BAE28 *);
@@ -99,7 +98,7 @@ void Unk089BAE28::vfunc_10() {
     s16 y;
     s16 z;
 
-    func_08864554(this);
+    UnkObj_A::vfunc_10();
     this->unk2AC = 0x80808080;
     this->unk2B0 = 0x80808080;
     this->unk2B4 = 0x80808080;

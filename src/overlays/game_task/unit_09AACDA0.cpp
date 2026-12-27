@@ -16,35 +16,36 @@ typedef unsigned char u8;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 
-void func_09AACDA0_game_task(Unk09A652A0 *p, s32 n, s32 flag) {
+/* func_09AACDA0_game_task */
+void Unk09A652A0::vfunc_80(s16 n, int flag) {
     s16 v;
 
-    if ((s32)(p->unk1E6 == D_089CC438->unk28) == 0) {
+    if ((s32)(this->unk1E6 == D_089CC438->unk28) == 0) {
         return;
     }
-    p->unk41E = p->unk41E + n;
-    if (p->unk41E <= 0) {
-        p->unk41E = 1;
+    this->unk41E += n;
+    if (this->unk41E <= 0) {
+        this->unk41E = 1;
     }
-    if (p->unk41E > 150) {
-        p->unk41E = 150;
+    if (this->unk41E > 150) {
+        this->unk41E = 150;
     }
-    if (p->unk41E < p->unk2E4) {
-        v = p->unk41E;
-        p->unk2E4 = v;
+    if (this->unk41E < this->unk2E4) {
+        v = this->unk41E;
+        this->unk2E4 = v;
         D_089CBBEC->unk560 = v;
     }
-    if (p->unk41E < p->unk41C) {
-        p->unk41C = p->unk41E;
+    if (this->unk41E < this->unk41C) {
+        this->unk41C = this->unk41E;
     }
     if ((u8)flag != 0) {
         return;
     }
-    p->unk1142 = p->unk1142 + n;
-    if (p->unk1142 <= 0) {
-        p->unk1142 = 1;
+    this->unk1142 += n;
+    if (this->unk1142 <= 0) {
+        this->unk1142 = 1;
     }
-    if (p->unk1142 > 150) {
-        p->unk1142 = 150;
+    if (this->unk1142 > 150) {
+        this->unk1142 = 150;
     }
 }

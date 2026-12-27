@@ -12,8 +12,9 @@
 typedef int s32;
 typedef unsigned int u32;
 
-char *func_08865254(UnkObj_A *arg0, u32 arg1) {
-    char *base = *(char **)((char *)arg0 + 0x1AC);
+/* func_08865254 */
+char *UnkObj_A::vfunc_20(u32 arg1) {
+    char *base = *(char **)((char *)this + 0x1AC);
     u32 group;
     u32 id;
     u32 *entry;

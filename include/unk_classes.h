@@ -87,15 +87,10 @@ struct Unk089BB034 : public UnkObj_A {
     /* func_09ABB600_lobby_task */ virtual void vfunc_38();
 };
 
-/* table D_089BAB08 */
-struct Unk089BAB08 {
-    /* func_08860710 */ virtual ~Unk089BAB08() {}
-    static void operator delete(void *); /* func_08860760 */
-};
-
-/* table D_089BAEA4 */
-struct Unk089BAEA4 : public Unk089BAB08 {
+/* table D_089BAEA4; the nodes of the monsters (func_09AB4308_game_task) */
+struct Unk089BAEA4 : public UnkObj_A_80_110 {
     /* func_088EFF1C */ virtual ~Unk089BAEA4();
+    /* func_088EFC14 */ virtual void vfunc_0C(float *arg1, float *arg2, float, float, float);
 };
 
 /* table D_089BDA5C */

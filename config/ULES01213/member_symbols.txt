@@ -9,18 +9,18 @@ __destroy_arr func_0890BE54
 # written in every object that needs their address (inline functions); the last word is the unit that holds them
 __ct__11UnkObj_A_80Fv func_088CE1AC
 __dt__11UnkObj_A_80Fv func_0886159C extern unit_088614DC
-__vt__11UnkObj_A_80 D_089BAB28 extern
+__vt__11UnkObj_A_80 D_089BAB28 extern unit_088614DC
 __dt__11Unk089BAB34Fv func_088615E4 extern unit_088614DC
-__vt__11Unk089BAB34 D_089BAB34 extern
+__vt__11Unk089BAB34 D_089BAB34 extern unit_088614DC
 __ct__11Unk089BAB18Fv func_088614DC
 __dt__11Unk089BAB18Fv func_08861604
-__vt__11Unk089BAB18 D_089BAB18 extern
+__vt__11Unk089BAB18 D_089BAB18 extern unit_088614DC
 __ct__8UnkObj_AFv func_08864440
 __ct__11Unk088CE05CFv func_088CE05C
 __dt__8UnkObj_AFv func_088644E8
-__vt__8UnkObj_A D_089BAB44 extern
+__vt__8UnkObj_A D_089BAB44 extern unit_088644E8
 __dt__11Unk088CE05CFv func_088CE208
-__vt__11Unk088CE05C D_089BADAC extern
+__vt__11Unk088CE05C D_089BADAC extern unit_088CE208
 __ct__11Unk09A652A0Fv func_09A652A0_game_task
 __dt__11Unk09A652A0Fv func_09A652D8_game_task
 __vt__11Unk09A652A0 D_089BB2AC extern
@@ -99,7 +99,7 @@ __dt__11Unk09AC46B0Fv func_09AC4700_game_task
 __vt__11Unk09AC46B0 D_089BBF78 extern
 __ct__13Unk09A4F060_0Fv func_088C7814
 __dt__13Unk09A4F060_0Fv func_088C789C
-__vt__13Unk09A4F060_0 D_089BACDC extern
+__vt__13Unk09A4F060_0 D_089BACDC extern unit_088C7814
 __dl__13Unk09A4F060_0FPv func_088CAF4C
 __ct__16Unk09C18FD0_502CFv func_09B67078_game_task
 __dt__16Unk09C18FD0_502CFv func_09B67110_game_task
@@ -1513,7 +1513,7 @@ __dl__11Unk089CB9B0FPv func_09D631B8_stage266
 # other classes (unk_classes.h)
 __ct__11Unk089BAE28Fv func_088DCF3C
 __dt__11Unk089BAE28Fv func_088DCF70
-__vt__11Unk089BAE28 D_089BAE28 extern
+__vt__11Unk089BAE28 D_089BAE28 extern unit_088DCF70
 __dt__11Unk089BAEFCFv func_09A66B88_edit_task
 __vt__11Unk089BAEFC D_089BAEFC extern
 __ct__11Unk089BB330Fv func_09A72C50_game_task
@@ -1528,7 +1528,7 @@ __ct__11Unk089BB034Fv func_09AB82B0_lobby_task
 __dt__11Unk089BB034Fv func_09AB82F0_lobby_task
 __vt__11Unk089BB034 D_089BB034 extern
 __dt__11Unk089BAB98Fv func_0884B010 extern
-__vt__11Unk089BAB98 D_089BAB98 extern
+__vt__11Unk089BAB98 D_089BAB98 extern unit_088971A0
 __dl__11Unk089BAB98FPv func_08897298
 __dt__11Unk089BAA6CFv func_0884B058
 __vt__11Unk089BAA6C D_089BAA6C extern unit_0884B058
@@ -1539,42 +1539,42 @@ __vt__11Unk089CC01C D_089BAA94 extern unit_0884D804
 __dt__11Unk089BAAF4Fv func_0885AA20
 __vt__11Unk089BAAF4 D_089BAAF4 extern unit_0885A994
 __dt__11Unk089BAB84Fv func_0887F4F0
-__vt__11Unk089BAB84 D_089BAB84 extern
+__vt__11Unk089BAB84 D_089BAB84 extern unit_0887F4F0
 __dt__11Unk09A0FDC4Fv func_088A7090
-__vt__11Unk09A0FDC4 D_089BABF8 extern
+__vt__11Unk09A0FDC4 D_089BABF8 extern unit_088A7090
 __dt__11Unk089BAC0CFv func_088B8404
-__vt__11Unk089BAC0C D_089BAC0C extern
+__vt__11Unk089BAC0C D_089BAC0C extern unit_088B8404
 __dt__11Unk09A44C5CFv func_088B9884
-__vt__11Unk09A44C5C D_089BAC6C extern
+__vt__11Unk09A44C5C D_089BAC6C extern unit_088B9884
 __dt__11Unk089BAC80Fv func_088B9B9C
-__vt__11Unk089BAC80 D_089BAC80 extern
+__vt__11Unk089BAC80 D_089BAC80 extern unit_088B9B9C
 __dt__11Unk089BAC94Fv func_088B9E34
-__vt__11Unk089BAC94 D_089BAC94 extern
+__vt__11Unk089BAC94 D_089BAC94 extern unit_088B9E34
 __dt__11Unk089BACA8Fv func_088BA148
-__vt__11Unk089BACA8 D_089BACA8 extern
+__vt__11Unk089BACA8 D_089BACA8 extern unit_088BA148
 __dt__11Unk089BAD98Fv func_088CC604
-__vt__11Unk089BAD98 D_089BAD98 extern
+__vt__11Unk089BAD98 D_089BAD98 extern unit_088CC604
 __dt__11Unk089BAEB4Fv func_08903950
-__vt__11Unk089BAEB4 D_089BAEB4 extern
+__vt__11Unk089BAEB4 D_089BAEB4 extern unit_08903950
 __dt__11Unk089BAEC8Fv func_089067D0
-__vt__11Unk089BAEC8 D_089BAEC8 extern
-__dt__11Unk089BAB08Fv func_08860710 extern
-__vt__11Unk089BAB08 D_089BAB08 extern
-__dl__11Unk089BAB08FPv func_08860760
+__vt__11Unk089BAEC8 D_089BAEC8 extern unit_08906744
+__dt__15UnkObj_A_80_110Fv func_08860710 extern
+__vt__15UnkObj_A_80_110 D_089BAB08 extern unit_08860328
+__dl__15UnkObj_A_80_110FPv func_08860760
 __dt__11Unk089BAEA4Fv func_088EFF1C
-__vt__11Unk089BAEA4 D_089BAEA4 extern
+__vt__11Unk089BAEA4 D_089BAEA4 extern unit_088EFF1C
 __dt__11Unk089BAC20Fv func_08898460 extern unit_08897ED8
-__vt__11Unk089BAC20 D_089BAC20 extern
+__vt__11Unk089BAC20 D_089BAC20 extern unit_088B8548
 __dt__11Unk089BAAA8Fv func_0884F878 extern
 __vt__11Unk089BAAA8 D_089BAAA8 extern unit_0884D878
 __dt__11Unk089CC434Fv func_08897E5C
-__vt__11Unk089CC434 D_089BABAC extern
+__vt__11Unk089CC434 D_089BABAC extern unit_08897E5C
 __dt__11Unk089BDA5CFv func_09B9E9B8_game_task
 __vt__11Unk089BDA5C D_089BDA5C extern
 __dt__11Unk089BDB1CFv func_09C2BD80_game_sub
 __vt__11Unk089BDB1C D_089BDB1C extern
 # the effects of the areas: tables in BOOT.BIN, the overlays have copies of those of the base classes (member_symbols.<module>.txt)
-__vt__11Unk089BACBC D_089BACBC extern
+__vt__11Unk089BACBC D_089BACBC extern unit_088C349C
 __dt__11Unk089BACBCFv func_088C351C extern unit_088C349C
 vfunc_10__11Unk089BACBCFv func_088C33E0 extern unit_088C3364
 vfunc_1C__11Unk089BACBCFv func_088C3460 extern unit_088C33E8
@@ -1881,6 +1881,21 @@ vfunc_10__11Unk089C90FCFv func_09D639E8_stage210
 vfunc_14__11Unk089C90FCFv func_09D63A70_stage210
 vfunc_18__11Unk089C90FCFv func_09D63B98_stage210
 # the functions of the tables declared virtual, named after their offset in the table
+vfunc_0C__15UnkObj_A_80_110FPfPffff func_08860328
+vfunc_0C__11Unk089BAEA4FPfPffff func_088EFC14
+vfunc_0C__11Unk089BAB18Fv func_0886167C
+vfunc_0C__8UnkObj_AFv func_088646B4
+vfunc_10__8UnkObj_AFv func_08864554
+vfunc_20__8UnkObj_AFUi func_08865254
+vfunc_24__8UnkObj_AFiPci func_0886574C
+vfunc_28__8UnkObj_AFiPcif func_08865810
+vfunc_30__8UnkObj_AFv func_08865DBC
+vfunc_34__8UnkObj_AFPfPf func_08865DC4
+vfunc_18__11Unk088CE05CFv func_09C48B78_game_sub
+vfunc_7C__11Unk09A652A0Fv func_09A6C868_game_task
+vfunc_80__11Unk09A652A0Fsi func_09AACDA0_game_task
+vfunc_7C__11Unk089BB330Fv func_09A87930_game_task
+vfunc_80__11Unk089BB330Fsi func_09A85B38_game_task
 vfunc_14__8UnkObj_AFv func_08864634
 vfunc_18__8UnkObj_AFv func_088646A4
 vfunc_1C__8UnkObj_AFv func_088646AC

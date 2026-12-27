@@ -1,5 +1,5 @@
-/* unit_089BAA6C: module boot (ULES01213), data 0x089BAB08-0x089CBA90
- * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
+/* unit_089BAEDC: module boot (ULES01213), data 0x089BAEDC-0x089CBA90
+ * Bounds (hypothesis): initialised data between the virtual tables that the units of BOOT.BIN write and .bss;
  * one global per label.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
@@ -21,12 +21,6 @@ typedef struct {
     u32 unk4;
     void *unk8[2];
 } UnkRec10;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    void *unk8[3];
-} UnkRec14;
 
 typedef struct {
     u32 unk0;
@@ -581,45 +575,9 @@ extern char D_09D1E638[];
 extern char D_09D1E678[];
 extern char D_09D1E698[];
 extern char func_08804000[];
-extern char func_08826EEC[];
-extern char func_0884B010[];
-extern char func_0884B058[];
-extern char func_0884B0B4[];
-extern char func_0884D0FC[];
-extern char func_0884D158[];
-extern char func_0884D25C[];
-extern char func_0884D804[];
-extern char func_0884D878[];
-extern char func_0884DBA8[];
-extern char func_0884DBB8[];
-extern char func_0884DE34[];
-extern char func_0884ED24[];
-extern char func_0884ED94[];
-extern char func_0884EDC8[];
-extern char func_0884EF0C[];
-extern char func_0884F0D8[];
-extern char func_0884F190[];
-extern char func_0884F244[];
-extern char func_0884F2CC[];
-extern char func_0884F2E0[];
-extern char func_0884F510[];
-extern char func_0884F55C[];
-extern char func_0884F5A8[];
-extern char func_0884F878[];
-extern char func_0885AA20[];
-extern char func_0885AA7C[];
-extern char func_08860328[];
-extern char func_08860710[];
-extern char func_0886159C[];
-extern char func_088615E4[];
-extern char func_08861604[];
-extern char func_0886167C[];
-extern char func_088644E8[];
-extern char func_08864554[];
 extern char func_08864634[];
 extern char func_088646A4[];
 extern char func_088646AC[];
-extern char func_088646B4[];
 extern char func_08865254[];
 extern char func_0886574C[];
 extern char func_08865810[];
@@ -627,33 +585,6 @@ extern char func_08865A24[];
 extern char func_08865DBC[];
 extern char func_08865DC4[];
 extern char func_08865EC0[];
-extern char func_0887F4F0[];
-extern char func_0887F54C[];
-extern char func_088971A0[];
-extern char func_08897E5C[];
-extern char func_08898460[];
-extern char func_088A7090[];
-extern char func_088A713C[];
-extern char func_088B8404[];
-extern char func_088B8460[];
-extern char func_088B8548[];
-extern char func_088B8624[];
-extern char func_088B863C[];
-extern char func_088B8688[];
-extern char func_088B9884[];
-extern char func_088B9910[];
-extern char func_088B996C[];
-extern char func_088B9B9C[];
-extern char func_088B9BF8[];
-extern char func_088B9E34[];
-extern char func_088B9E90[];
-extern char func_088BA148[];
-extern char func_088BA1A4[];
-extern char func_088C33E0[];
-extern char func_088C3460[];
-extern char func_088C351C[];
-extern char func_088C6AF0[];
-extern char func_088C789C[];
 extern char func_088C8114[];
 extern char func_088C8360[];
 extern char func_088C83F0[];
@@ -674,19 +605,14 @@ extern char func_088CA100[];
 extern char func_088CA2D8[];
 extern char func_088CA2E0[];
 extern char func_088CA39C[];
-extern char func_088CA508[];
-extern char func_088CA530[];
 extern char func_088CA558[];
 extern char func_088CA908[];
 extern char func_088CA944[];
 extern char func_088CAA00[];
-extern char func_088CAB2C[];
 extern char func_088CAB34[];
 extern char func_088CAB64[];
-extern char func_088CACCC[];
 extern char func_088CAF54[];
 extern char func_088CB004[];
-extern char func_088CB46C[];
 extern char func_088CB474[];
 extern char func_088CC4D8[];
 extern char func_088CC4E0[];
@@ -694,15 +620,8 @@ extern char func_088CC4E8[];
 extern char func_088CC4F0[];
 extern char func_088CC4F8[];
 extern char func_088CC500[];
-extern char func_088CC508[];
-extern char func_088CC530[];
-extern char func_088CC604[];
-extern char func_088CC678[];
-extern char func_088CE208[];
-extern char func_088CE298[];
 extern char func_088CE5D4[];
 extern char func_088CE6DC[];
-extern char func_088CE754[];
 extern char func_088CE75C[];
 extern char func_088CEC84[];
 extern char func_088CEE68[];
@@ -723,220 +642,10 @@ extern char func_088D92F8[];
 extern char func_088D96BC[];
 extern char func_088DAA98[];
 extern char func_088DAEB0[];
-extern char func_088DCF70[];
-extern char func_088DCFCC[];
-extern char func_088DD264[];
-extern char func_088DD26C[];
-extern char func_088DD3A8[];
-extern char func_088DD3E4[];
-extern char func_088EFC14[];
-extern char func_088EFF1C[];
-extern char func_08903950[];
-extern char func_089039AC[];
-extern char func_089067D0[];
-extern char func_0890682C[];
 extern char func_0890BE00[];
 extern char func_0890BE48[];
 extern char func_0890CB64[];
 extern char func_0890D950[];
-
-UnkRec10 D_089BAB08 = {
-    0x00000000, 0x00000000,
-    {
-        func_08860710, func_08860328,
-    },
-};
-
-UnkRec10 D_089BAB18 = {
-    0x00000000, 0x00000000,
-    {
-        func_08861604, func_0886167C,
-    },
-};
-
-UnkRecC D_089BAB28 = {
-    0x00000000, 0x00000000,
-    {
-        func_0886159C,
-    },
-};
-
-UnkRec10 D_089BAB34 = {
-    0x00000000, 0x00000000,
-    {
-        func_088615E4, 0,
-    },
-};
-
-UnkRec40 D_089BAB44 = {
-    0x00000000, 0x00000000,
-    {
-        func_088644E8, func_088646B4, func_08864554, func_08864634,
-        func_088646A4, func_088646AC, func_08865254, func_0886574C,
-        func_08865810, func_08865EC0, func_08865DBC, func_08865DC4,
-        0, func_08865A24,
-    },
-};
-
-UnkRec14 D_089BAB84 = {
-    0x00000000, 0x00000000,
-    {
-        func_0887F4F0, func_088971A0, func_0887F54C,
-    },
-};
-
-UnkRec14 D_089BAB98 = {
-    0x00000000, 0x00000000,
-    {
-        func_0884B010, func_088971A0, 0,
-    },
-};
-
-UnkRec4C D_089BABAC = {
-    0x00000000, 0x00000000,
-    {
-        func_08897E5C, func_0884D878, func_0884DBA8, func_0884DBB8,
-        func_0884ED24, func_0884ED94, func_0884EDC8, func_0884F0D8,
-        func_0884F190, func_0884F2CC, func_0884F244, func_0884EF0C,
-        func_0884F510, func_0884F55C, func_0884F5A8, func_0884F2E0,
-        func_0884DE34,
-    },
-};
-
-UnkRec14 D_089BABF8 = {
-    0x00000000, 0x00000000,
-    {
-        func_088A7090, func_088971A0, func_088A713C,
-    },
-};
-
-UnkRec14 D_089BAC0C = {
-    0x00000000, 0x00000000,
-    {
-        func_088B8404, func_088971A0, func_088B8460,
-    },
-};
-
-UnkRec4C D_089BAC20 = {
-    0x00000000, 0x00000000,
-    {
-        func_08898460, func_088B8548, 0, 0,
-        0, 0, 0, 0,
-        0, 0, 0, 0,
-        func_088B8624, func_088B863C, func_088B8688, 0,
-        0,
-    },
-};
-
-UnkRec14 D_089BAC6C = {
-    0x00000000, 0x00000000,
-    {
-        func_088B9884, func_088B9910, func_088B996C,
-    },
-};
-
-UnkRec14 D_089BAC80 = {
-    0x00000000, 0x00000000,
-    {
-        func_088B9B9C, func_088971A0, func_088B9BF8,
-    },
-};
-
-UnkRec14 D_089BAC94 = {
-    0x00000000, 0x00000000,
-    {
-        func_088B9E34, func_088971A0, func_088B9E90,
-    },
-};
-
-UnkRec14 D_089BACA8 = {
-    0x00000000, 0x00000000,
-    {
-        func_088BA148, func_088971A0, func_088BA1A4,
-    },
-};
-
-UnkRec20 D_089BACBC = {
-    0x00000000, 0x00000000,
-    {
-        func_088C351C, 0, func_088C33E0, 0,
-        0, func_088C3460,
-    },
-};
-
-UnkRecBC D_089BACDC = {
-    0x00000000, 0x00000000,
-    {
-        func_088C789C, func_088CAA00, func_088CA2E0, func_088CA908,
-        func_088CA944, func_088CA39C, func_088CA558, func_088CACCC,
-        func_088CAB2C, func_088CAB34, func_088CAB64, func_088CC4D8,
-        func_088CC4E0, func_088CC4F0, func_088CC4F8, func_088CC500,
-        func_088CC4E8, func_088CAF54, func_088CB004, func_088C8114,
-        func_088C8360, func_088C83F0, func_088C859C, func_088C8760,
-        func_088C88FC, func_088C8AE0, func_088C8E5C, func_088C9060,
-        func_088C9380, func_088C95B0, func_088C96F8, func_088C9834,
-        func_088C9988, func_088C9B00, func_088C9D9C, func_088CA100,
-        func_088CA2D8, func_088CB474, func_08826EEC, func_088CB46C,
-        func_088C6AF0, func_088CA508, func_088CA530, func_088CC508,
-        func_088CC530,
-    },
-};
-
-UnkRec14 D_089BAD98 = {
-    0x00000000, 0x00000000,
-    {
-        func_088CC604, func_088971A0, func_088CC678,
-    },
-};
-
-UnkRec7C D_089BADAC = {
-    0x00000000, 0x00000000,
-    {
-        func_088CE208, func_088CEC84, func_088CE298, func_08864634,
-        (void *)0x09C48B78, func_088D1DD0, func_088D6108, func_088D5F30,
-        func_088D5FE4, func_08865EC0, func_08865DBC, func_088D27BC,
-        func_088CE754, func_088D6488, func_088CE5D4, func_088CE6DC,
-        func_088CE75C, func_088CEE68, func_088D168C, func_088D88F0,
-        func_088D88F8, func_088D8ED4, func_088D92F8, func_088D96BC,
-        func_088D6594, func_088DAA98, func_088DAEB0, func_088D1E40,
-        func_088D3F68,
-    },
-};
-
-UnkRec7C D_089BAE28 = {
-    0x00000000, 0x00000000,
-    {
-        func_088DCF70, func_088DD26C, func_088DCFCC, func_088DD3A8,
-        (void *)0x09C48B78, func_088D1DD0, func_088D6108, func_088D5F30,
-        func_088D5FE4, func_08865EC0, func_08865DBC, func_088D27BC,
-        func_088DD3E4, func_088D6488, func_088DD264, func_088CE6DC,
-        func_088CE75C, func_088CEE68, func_088D168C, func_088D88F0,
-        func_088D88F8, func_088D8ED4, func_088D92F8, func_088D96BC,
-        func_088D6594, func_088DAA98, func_088DAEB0, func_088D1E40,
-        func_088D3F68,
-    },
-};
-
-UnkRec10 D_089BAEA4 = {
-    0x00000000, 0x00000000,
-    {
-        func_088EFF1C, func_088EFC14,
-    },
-};
-
-UnkRec14 D_089BAEB4 = {
-    0x00000000, 0x00000000,
-    {
-        func_08903950, func_088971A0, func_089039AC,
-    },
-};
-
-UnkRec14 D_089BAEC8 = {
-    0x00000000, 0x00000000,
-    {
-        func_089067D0, func_088971A0, func_0890682C,
-    },
-};
 
 UnkRec10 D_089BAEDC = {
     (u32)D_08933188, 0x00000000,

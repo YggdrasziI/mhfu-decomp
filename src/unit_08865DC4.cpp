@@ -3,9 +3,10 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
-typedef int s32;
+#include "unk_objects.h"
 
-void func_08865DC4(s32 arg0, s32 *arg1, s32 *arg2) {
-    *arg1 = 0x3F800000;
-    *arg2 = 0x3F800000;
+/* func_08865DC4 */
+void UnkObj_A::vfunc_34(float *arg1, float *arg2) {
+    *arg1 = 1.0f;
+    *arg2 = 1.0f;
 }
