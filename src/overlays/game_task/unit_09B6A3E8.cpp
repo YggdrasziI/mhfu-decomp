@@ -1,6 +1,7 @@
 /* unit_09B6A3E8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6A3E8_game_task.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_game.h"
 #include "unk_model.h"
@@ -13,10 +14,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 extern "C" {
 

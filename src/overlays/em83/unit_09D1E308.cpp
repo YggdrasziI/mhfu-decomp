@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1E308_em83.
  * Same code as func_09D1DE90_em21 (src/overlays/em21/unit_09D1DE90.c) with other symbols.
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
 
@@ -14,10 +15,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 #include "unk_records.h"
 

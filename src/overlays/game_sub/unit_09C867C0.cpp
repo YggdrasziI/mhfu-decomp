@@ -1,6 +1,7 @@
 /* unit_09C867C0: 0x09C867C0-0x09C87634, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C867C0_game_sub.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
@@ -35,7 +36,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec3 { f32 x, y, z; } Vec3;
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 static inline void vec_copy(Vec *src, Vec *dst) {

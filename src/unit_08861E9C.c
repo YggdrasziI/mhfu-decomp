@@ -10,10 +10,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z;
-} Vec3;
-
 static inline void mtx_identity(float *dst) {
     asm {
         vmidt.q E000

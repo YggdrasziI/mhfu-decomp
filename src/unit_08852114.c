@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_vec.h"
 #include "unk_game.h"
 
 /* func_08852114: keyframe lookup with linear interpolation (hypothesis). */
@@ -16,13 +17,7 @@ typedef struct {
     f32 z;
 } Key;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec;
-
-void func_08852114(Unk089CC438 *arg0, f32 t, Key *k, Vec *out) {
+void func_08852114(Unk089CC438 *arg0, f32 t, Key *k, Vec3 *out) {
     f32 r;
 
     while (1) {

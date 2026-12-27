@@ -19,6 +19,7 @@
  * the padding of the tables' 8-byte alignment. Only the functions that need it are built without exception
  * tables (`#pragma exceptions off` ... `reset`).
  */
+#include "unk_vec.h"
 #include "unk_player.h"
 #include "unk_main.h"
 #include "unk_camera.h"
@@ -36,10 +37,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 typedef struct IVec {
     s32 x, y, z;

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C58800_game_sub.
  * Owns its pointer-to-member constants (12 bytes each, its .data) at 0x09CE5548.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_ground.h"
 #include "unk_objects.h"
@@ -32,8 +33,6 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct V3 { f32 x, y, z; } V3;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -80,7 +79,7 @@ void Unk089BDB98::vfunc_20() {
             case 2:
                 for (j = 0; j < this->unk41; j++) {
                     r = func_08865F68(this->unkC, D_09CE54E0_game_sub[j]);
-                    *(V3 *)&this->unk44[j].unk10 = *(V3 *)(r + 0x30);
+                    *(Vec3 *)&this->unk44[j].unk10 = *(Vec3 *)(r + 0x30);
                     h = func_09C3DA00_game_sub(D_09D1A060_game_sub, &this->unk44[j].unk10);
                     if (!(this->unk44[j].unk10.y < h + 8.0f)) {
                         this->unk44[j].unk10.y = h + 5.0f;

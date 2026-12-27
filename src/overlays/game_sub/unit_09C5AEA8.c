@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C5AEA8_game_sub.
  */
+#include "unk_vec.h"
 #include "unk_nodes.h"
 #include "unk_mtx.h"
 
@@ -26,10 +27,6 @@ typedef unsigned char u8;
 typedef float f32;
 
 typedef struct { u8 b0, b1, b2, b3; } B4;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct Ent {
     char pad0[0x10];

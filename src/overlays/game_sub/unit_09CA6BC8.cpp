@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA6BC8_game_sub.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
@@ -32,10 +33,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct B4 {
     u8 b0, b1, b2, b3;
@@ -70,7 +67,7 @@ extern char D_09CE2154_game_sub[];
 extern char D_09CF5F58_game_sub[];
 extern char D_09CF5F78_game_sub[];
 
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
@@ -186,7 +183,7 @@ void Unk089BDFF8::vfunc_10(Unk09D19760_19BC0 *t) {
     vec_set(&scale, sc.f, sc.f, sc.f, 0.0f);
     vec_set(&rot, 0.0f, ANG((u32)*(u16 *)&this->unk38), 0.0f, 0.0f);
     rot.z = 0.0f;
-    func_08861E9C(&scale, &rot, (V3 *)&t->unk10, 2, &m);
+    func_08861E9C(&scale, &rot, (Vec3 *)&t->unk10, 2, &m);
     func_08862354(&m, (char *)((Mdl *)this->unk2C) + 0x10);
     n = (u8)func_08862748((UnkObj_A_50_0 *)(((Mdl *)this->unk2C)->data), (s16)k);
     p = func_08862768((UnkObj_A_50_0 *)(((Mdl *)this->unk2C)->data), (s16)k, 0);
@@ -214,7 +211,7 @@ void Unk089BDFF8::vfunc_10(Unk09D19760_19BC0 *t) {
         vec_normalize(&d);
         vec_scale4(&d, &d, 400.0f);
         vec_add(&d, &d, &t->unk10);
-        func_08861E9C(&scale, &rot, (V3 *)&d, 0, &m);
+        func_08861E9C(&scale, &rot, (Vec3 *)&d, 0, &m);
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         func_08861D7C(this->unk2C, this->unk30, &m, 0x5B, k, col);
         *D_089CC000 = 0xDF000032;

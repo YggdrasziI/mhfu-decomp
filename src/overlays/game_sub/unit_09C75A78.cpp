@@ -1,6 +1,7 @@
 /* unit_09C75A78: 0x09C75A78-0x09C766DC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C75A78_game_sub.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
@@ -28,10 +29,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct B4 {
     u8 b0, b1, b2, b3;

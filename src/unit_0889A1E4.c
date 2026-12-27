@@ -1,4 +1,5 @@
 /* unit_0889A1E4: 0x0889A1E4-0x0889A290 (ULES01213) */
+#include "unk_vec.h"
 #include "unk_net.h"
 
 typedef signed char s8;
@@ -7,9 +8,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct { f32 x, y, z; } F3;
 typedef struct { f32 x, y; } F2;
-typedef struct { F3 a; F2 b; } Msg;
+typedef struct { Vec3 a; F2 b; } Msg;
 
 extern void func_0889CF34(Unk09A0B544 *, u8);
 extern void func_0889D6EC(Unk09A0B544 *);

@@ -4,15 +4,12 @@
  * the index at 0x7D4, by 1/85 of the remaining difference per call, unless the
  * byte at 0x7D5 is set.
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
 
 typedef signed char s8;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z;
-} Vec3;
 
 extern "C" {
 extern Vec3 D_09D28E38_em58[];

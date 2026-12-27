@@ -1,6 +1,7 @@
 /* unit_09D1F640: module em07 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1F640_em07.
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -8,10 +9,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);

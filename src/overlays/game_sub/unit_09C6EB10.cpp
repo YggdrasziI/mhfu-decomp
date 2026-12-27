@@ -8,6 +8,7 @@
  * Optimized for speed. Matching notes: the colour choice is a switch with
  * `case 5: default:` before `case 6:` (the dead `addiu v0, 5` compare).
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_model.h"
 #include "unk_camera.h"
@@ -19,10 +20,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct B4 {
     u8 b0, b1, b2, b3;
@@ -41,7 +38,7 @@ extern u8 D_09CE9E48_game_sub[];
 extern u8 D_09CE9E49_game_sub[];
 extern u8 D_09CE9E4A_game_sub[];
 
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u16 arg4, Col arg5);
 
 static inline void mul33(Mtx *dst, Mtx *a, char *b) {
@@ -80,7 +77,7 @@ void Unk089BDD50::func_09C6EB10_game_sub(Unk09D19760_19BC0 *arg1) {
     scale.y = part->unk24 * part->unk0.y;
     scale.z = part->unk24 * part->unk0.z;
     rot.z = ANG(part->unk36);
-    func_08861E9C(&scale, &rot, &*(V3 *)&arg1->unk10, 3, &m);
+    func_08861E9C(&scale, &rot, &*(Vec3 *)&arg1->unk10, 3, &m);
     col.c.b3 = (u32)(255.0f * part->unk28);
     switch (this->unk24) {
     case 5:

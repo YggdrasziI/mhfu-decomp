@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C5F860_game_sub.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_draw.h"
 #include "unk_model.h"
@@ -36,10 +37,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 typedef struct Wt {
     f32 s, t;

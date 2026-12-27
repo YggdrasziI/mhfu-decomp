@@ -3,6 +3,7 @@
  * .data: D_09CE7E10_game_sub (+ D_09CE7E18) and D_09CE7E20_game_sub
  * (+ D_09CE7E28). Names are placeholders.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -41,12 +42,11 @@ static inline void mtx_copy(Mtx *src, Mtx *dst) {
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct V3 { f32 x, y, z; } V3;
 typedef struct Rec {
     char pad0[4];
     u32 flags;
     char pad8[8];
-    V3 pos;
+    Vec3 pos;
     char pad1C[0x14];
 } Rec;
 
@@ -120,7 +120,7 @@ void Unk089BDC38::vfunc_20() {
         if ((s32)((owner->unk4 & 4) != 0) == 1) continue;
         if ((u8)func_08865BAC(owner) == 0) continue;
         if (D_089CC438->unk422 == 1) continue;
-        ((Rec *)this->unk44)[i].pos = *(V3 *)&this->unk70[0][i].r[3];
+        ((Rec *)this->unk44)[i].pos = *(Vec3 *)&this->unk70[0][i].r[3];
         ((Rec *)this->unk44)[i].flags &= ~4;
     } while (++i < n);
 }

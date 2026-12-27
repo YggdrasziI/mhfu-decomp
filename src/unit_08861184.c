@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_vec.h"
 #include "unk_pad.h"
 #include "unk_camera.h"
 
@@ -23,14 +24,10 @@ typedef union Color {
     u8 c[4];
 } Color;
 
-typedef struct Vec3 {
-    u32 w[4];
-} __attribute__((aligned(16))) Vec3;
-
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 
-static inline void xform(Vec3 *out, float *m, float *v) {
+static inline void xform(Vec *out, float *m, float *v) {
     asm {
         lv.q C100, 0x0(v)
         lv.q C200, 0x0(m)
@@ -47,7 +44,7 @@ void func_08861184(Unk08A62C58 *arg0, s8 arg1) {
     s32 i;
     u32 k;
     float *e;
-    Vec3 v;
+    Vec v;
     Color col;
 
     base = (char *)&arg0->unk10[arg1];
@@ -56,9 +53,9 @@ void func_08861184(Unk08A62C58 *arg0, s8 arg1) {
         k = i * 3;
         e = (float *)(base + k * 16 + 0x10);
         xform(&v, D_089CBBE4->unkBC0, e + 8);
-        *D_089CC000++ = (v.w[0] >> 8) | ((k + 0x63) << 24);
-        *D_089CC000++ = (v.w[1] >> 8) | ((k + 0x64) << 24);
-        *D_089CC000++ = (v.w[2] >> 8) | ((k + 0x65) << 24);
+        *D_089CC000++ = (*(u32 *)&v.x >> 8) | ((k + 0x63) << 24);
+        *D_089CC000++ = (*(u32 *)&v.y >> 8) | ((k + 0x64) << 24);
+        *D_089CC000++ = (*(u32 *)&v.z >> 8) | ((k + 0x65) << 24);
         *D_089CC000++ = (i + 0x5F) << 24;
         col.c[0] = 255.0f * e[0];
         col.c[1] = 255.0f * e[1];

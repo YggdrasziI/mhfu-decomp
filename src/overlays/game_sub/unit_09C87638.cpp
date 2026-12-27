@@ -1,6 +1,7 @@
 /* unit_09C87638: 0x09C87638-0x09C886F8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C87638_game_sub.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -28,10 +29,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 typedef struct B4 {
     u8 b0, b1, b2, b3;
 } B4;
@@ -53,7 +50,7 @@ extern char *D_09CEEE00_game_sub[];
 
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08852740(Unk089CC438 *, Mtx *, Vec *);
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u16 arg4, Col arg5);
 
 static inline void vec_scale(Vec *src, f32 s, Vec *dst) {
@@ -140,7 +137,7 @@ void Unk089BDE40::func_09C87638_game_sub(Unk09D19760_19BC0 *a1) {
             rot.x = 0.0f;
             rot.y = 0.0f;
             rot.z = 0.0f;
-            func_08861E9C(&p->unk0, &rot, &*(V3 *)&a1->unk10, 0, &m);
+            func_08861E9C(&p->unk0, &rot, &*(Vec3 *)&a1->unk10, 0, &m);
             mul33(&m, &m, (char *)D_089CBBE4->unkC80);
             break;
         case 1:
@@ -195,7 +192,7 @@ void Unk089BDE40::func_09C87638_game_sub(Unk09D19760_19BC0 *a1) {
         }
         GE_PUT(0xE7000001);
         rot.z = ANG(p->unk3A);
-        func_08861E9C(&p->unk0, &rot, &*(V3 *)&a1->unk10, 3, &m);
+        func_08861E9C(&p->unk0, &rot, &*(Vec3 *)&a1->unk10, 3, &m);
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         col.c.b3 = (u32)(255.0f * p->unk10.x);
         break;
@@ -209,7 +206,7 @@ void Unk089BDE40::func_09C87638_game_sub(Unk09D19760_19BC0 *a1) {
             vec_copy(&p->unk0, &scale);
         }
         rot.z = ANG(p->unk3A);
-        func_08861E9C(&scale, &rot, &*(V3 *)&a1->unk10, 3, &m);
+        func_08861E9C(&scale, &rot, &*(Vec3 *)&a1->unk10, 3, &m);
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         col.c.b0 = (u32)(255.0f * p->unk10.x);
         col.c.b1 = (u32)(255.0f * p->unk10.x);
@@ -256,19 +253,19 @@ void Unk089BDE40::func_09C87638_game_sub(Unk09D19760_19BC0 *a1) {
         case 2:
             mode = 0x42;
             rot.z = ANG(p->unk3A);
-            func_08861E9C(&scale, &rot, &*(V3 *)&a1->unk10, 3, &m);
+            func_08861E9C(&scale, &rot, &*(Vec3 *)&a1->unk10, 3, &m);
             mul33(&m, &m, (char *)D_089CBBE4->unkC80);
             break;
         case 3:
             mode = 0x40;
             rot.z = ANG(p->unk3A);
-            func_08861E9C(&scale, &rot, &*(V3 *)&a1->unk10, 3, &m);
+            func_08861E9C(&scale, &rot, &*(Vec3 *)&a1->unk10, 3, &m);
             mul33(&m, &m, (char *)D_089CBBE4->unkC80);
             break;
         case 4:
             mode = 0x23;
             rot.z = ANG(p->unk3A);
-            func_08861E9C(&scale, &rot, &*(V3 *)&a1->unk10, 3, &m);
+            func_08861E9C(&scale, &rot, &*(Vec3 *)&a1->unk10, 3, &m);
             mul33(&m, &m, (char *)D_089CBBE4->unkC80);
             break;
         }
@@ -291,7 +288,7 @@ void Unk089BDE40::func_09C87638_game_sub(Unk09D19760_19BC0 *a1) {
         scale.z = 3.0f * p->unk0.z;
         mode = 0x48;
         rot.z = ANG(p->unk3A);
-        func_08861E9C(&scale, &rot, &*(V3 *)&a1->unk10, 3, &m);
+        func_08861E9C(&scale, &rot, &*(Vec3 *)&a1->unk10, 3, &m);
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         e = D_09CEEB78_game_sub[this->unk2B];
         func_088522CC(D_089CC438, e, p->unk36, &col);
@@ -328,7 +325,7 @@ void Unk089BDE40::func_09C87638_game_sub(Unk09D19760_19BC0 *a1) {
             scale.z = 2.0f * (1.0f - 0.1f * (f32)(p->unk34 - 1)) * p->unk0.z;
         }
         rot.z = ANG(p->unk3A);
-        func_08861E9C(&scale, &rot, &*(V3 *)&a1->unk10, 3, &m);
+        func_08861E9C(&scale, &rot, &*(Vec3 *)&a1->unk10, 3, &m);
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         break;
     case 8:
@@ -346,7 +343,7 @@ void Unk089BDE40::func_09C87638_game_sub(Unk09D19760_19BC0 *a1) {
         }
         func_088522CC(D_089CC438, D_09CEEE00_game_sub[p->unk34], p->unk36, &col);
         rot.z = ANG(p->unk3A);
-        func_08861E9C(&p->unk0, &rot, &*(V3 *)&a1->unk10, 3, &m);
+        func_08861E9C(&p->unk0, &rot, &*(Vec3 *)&a1->unk10, 3, &m);
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         break;
     }

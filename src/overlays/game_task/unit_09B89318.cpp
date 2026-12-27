@@ -1,6 +1,7 @@
 /* unit_09B89318: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B89318_game_task.
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_lists.h"
@@ -13,17 +14,13 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern V3 D_09C04F80_game_task[];
-extern V3 D_09C04F98_game_task[];
-extern V3 D_09C04FB8_game_task[];
+extern Vec3 D_09C04F80_game_task[];
+extern Vec3 D_09C04F98_game_task[];
+extern Vec3 D_09C04FB8_game_task[];
 extern u16 D_09C04FB0_game_task[];
 extern u16 D_09C04FD0_game_task[];
 extern u16 D_09C18FD8_game_task[];
@@ -99,8 +96,8 @@ static inline void set_step(Unk089BD6A4 *o) {
 
 void Unk089BD6A4::func_09B89318_game_task(Unk09A652A0 *owner, u8 kind, s16 side) {
     Vec v;
-    V3 *p;
-    V3 *e;
+    Vec3 *p;
+    Vec3 *e;
     u16 *a;
     s8 b;
 

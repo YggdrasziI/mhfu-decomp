@@ -1,6 +1,7 @@
 /* unit_09B93BC8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B93BC8_game_task.
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_lists.h"
 #include "unk_ground.h"
@@ -18,9 +19,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 /* Angle in 1/65536 turns to radians. */
@@ -42,9 +40,9 @@ extern Vec D_09C0A2D0_game_task[];
 extern f32 D_09C0AA10_game_task[];
 extern f32 D_09C0AA60_game_task[];
 extern u8 D_09C0AAB0_game_task[];
-extern V3 D_09C0AAC8_game_task[];
-extern V3 D_09C0AACC_game_task[]; /* D_09C0AAC8_game_task + 4: the y column */
-extern V3 D_09C0AAD0_game_task[]; /* D_09C0AAC8_game_task + 8: the z column */
+extern Vec3 D_09C0AAC8_game_task[];
+extern Vec3 D_09C0AACC_game_task[]; /* D_09C0AAC8_game_task + 4: the y column */
+extern Vec3 D_09C0AAD0_game_task[]; /* D_09C0AAC8_game_task + 8: the z column */
 
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);

@@ -14,6 +14,7 @@
  * func_088522CC after setting them; `k = 1` before vec_scale; in the kind 2
  * record case 1 the mode is computed first.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -25,10 +26,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct B4 {
     u8 b0, b1, b2, b3;

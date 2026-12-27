@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBA158_game_sub.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_camera.h"
 #pragma exceptions off
@@ -19,10 +20,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 extern "C" {
 

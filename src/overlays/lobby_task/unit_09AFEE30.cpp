@@ -6,6 +6,7 @@
  */
 #pragma exceptions off
 
+#include "unk_vec.h"
 #include "unk_nodes.h"
 #include "unk_model.h"
 #include "unk_mtx.h"
@@ -26,10 +27,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 typedef void (Unk089BACBC::*PMF)();
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct Col {
     u8 r, g, b;
@@ -70,7 +67,7 @@ extern f32 D_09B0E2E4_lobby_task;
 extern f32 D_09B0E2E8_lobby_task;
 extern f32 D_09B0E2F0_lobby_task[2];
 extern f32 D_09B0E2F8_lobby_task;
-extern void func_09AF6B10_lobby_task(s32, s16, UnkObj_A *, Vec *, V3 *, Col *);
+extern void func_09AF6B10_lobby_task(s32, s16, UnkObj_A *, Vec *, Vec3 *, Col *);
 
 }
 
@@ -662,7 +659,7 @@ void Unk089BB26C::func_09B001F8_lobby_task() {
 
 void Unk089BB26C::func_09B00428_lobby_task() {
     if (this->unk55 == 0) {
-        V3 scl[6] = { { 2.0f, 2.0f, 2.0f }, { 1.8f, 1.8f, 1.8f }, { 2.3f, 2.3f, 2.3f },
+        Vec3 scl[6] = { { 2.0f, 2.0f, 2.0f }, { 1.8f, 1.8f, 1.8f }, { 2.3f, 2.3f, 2.3f },
                       { 1.6f, 1.6f, 1.8f }, { 2.1f, 2.0f, 1.6f }, { 1.7f, 1.7f, 2.1f } };
         Col col[4] = { { 0x76, 0x9D, 0x9F }, { 0xA0, 0x88, 0xAC }, { 0xA2, 0x57, 0x4F }, { 0xA7, 0xAF, 0x7F } };
         s32 ids[4] = { 0x5F, 0x72, 0x1B, 0x19 };

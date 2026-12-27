@@ -1,6 +1,7 @@
 /* unit_09B8A1F8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8A1F8_game_task.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_game.h"
 
@@ -8,10 +9,6 @@ typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
 typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
@@ -21,9 +18,9 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern UnkRec28_B *D_09C04E50_game_task[];
 extern char D_09C04F78_game_task[];
-extern V3 D_09C04FE8_game_task[];
-extern V3 D_09C04FEC_game_task[];
-extern V3 D_09C04FF0_game_task[];
+extern Vec3 D_09C04FE8_game_task[];
+extern Vec3 D_09C04FEC_game_task[];
+extern Vec3 D_09C04FF0_game_task[];
 extern f32 D_09C05058_game_task[];
 extern f32 D_09C05080_game_task[];
 extern f32 D_09C05090_game_task[];

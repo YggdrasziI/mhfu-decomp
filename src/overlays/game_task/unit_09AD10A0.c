@@ -12,6 +12,7 @@
  * 0x50E of an object (mode at 0x50A), with one way per mode; the counterpart of
  * func_09AB9070_game_task. Names and structures are hypotheses read from the code.
  */
+#include "unk_vec.h"
 #include "unk_mtx.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -25,10 +26,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 typedef struct IVec {
     s32 x, y, z;

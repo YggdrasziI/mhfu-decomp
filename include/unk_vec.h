@@ -13,4 +13,12 @@ typedef struct Vec {
  * camera, is not a multiple of 16. */
 typedef Vec VecA4 __attribute__((aligned(4)));
 
+/* Three floats: the points and the directions that are not loaded with lv.q. The name is not proven either: it is
+ * the one of most of the copies that the units had. */
+typedef struct Vec3 {
+    /* 0x0 */ float x;
+    /* 0x4 */ float y;
+    /* 0x8 */ float z;
+} Vec3;
+
 #endif

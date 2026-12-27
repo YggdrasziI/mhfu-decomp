@@ -1,6 +1,7 @@
 /* unit_09C88AD0: 0x09C88AD0-0x09C88C5C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C88AD0_game_sub.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -25,10 +26,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
@@ -38,7 +35,7 @@ extern char *D_09CEE160_game_sub;
 
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec3 *trans, u16 order, Mtx *m);
 extern void func_08861C7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u8 arg4, u32 arg5);
 
 static inline void mul33(Mtx *dst, Mtx *a, char *b) {
@@ -78,7 +75,7 @@ void Unk089BDE40::func_09C88AD0_game_sub(Unk09D19760_19BC0 *a1) {
         func_08852618(D_089CC438, this->unk38, kk, &a);
     }
     rot.z = ANG(this->unk3A);
-    func_08861E9C(&scale, &rot, &*(V3 *)&a1->unk10, 3, &m);
+    func_08861E9C(&scale, &rot, &*(Vec3 *)&a1->unk10, 3, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     func_08861C7C((UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, &m, mode, k, (u32)(255.0f * a));
 }

@@ -11,6 +11,7 @@
  * position at +0x10) and draws the part. Field names are hypotheses.
  */
 
+#include "unk_vec.h"
 #include "unk_lists.h"
 #pragma exceptions off
 
@@ -20,10 +21,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 typedef struct Mdl {
     char *data;
     char pad4[4];
@@ -32,7 +29,7 @@ typedef struct Mdl {
 
 extern "C" {
 
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
@@ -76,7 +73,7 @@ void Unk089BE110::vfunc_10(Unk09D19760_19BC0 *arg1) {
     s = this->unk78;
     vec_set(&scale, s, s, s, 0.0f);
     vec_set(&rot, 0.0f, 6.2831855f * (360.0f * (f32)(u32)this->unk6E / 65536.0f / 360.0f), 0.0f, 0.0f);
-    func_08861E9C(&scale, &rot, (V3 *)(f32 *)&this->unk10, 2, &m);
+    func_08861E9C(&scale, &rot, (Vec3 *)(f32 *)&this->unk10, 2, &m);
     func_08862354(&m, (char *)((Mdl *)((char *)this->unk2C)) + 0x10);
     func_08862800(this->unk2C, this->unk62, this->unk88, this->unk89, this->unk8A);
     func_088629DC(this->unk2C, this->unk62, this->unk88, this->unk89, this->unk8A);

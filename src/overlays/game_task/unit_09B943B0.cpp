@@ -1,6 +1,7 @@
 /* unit_09B943B0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B943B0_game_task.
  */
+#include "unk_vec.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -20,10 +21,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 extern Unk089CC438 *D_089CC438;
 extern s8 D_089AA1C8[];
 extern char *D_09C0A6E8_game_task[];
@@ -31,9 +28,9 @@ extern char *D_09C0A7A8_game_task[];
 extern s16 D_09C0A8A8_game_task[];
 extern s16 D_09C0A8F8_game_task[];
 extern s16 D_09C0A920_game_task[];
-extern V3 D_09C0AAC8_game_task[];
-extern V3 D_09C0AACC_game_task[]; /* D_09C0AAC8_game_task + 4: the y column */
-extern V3 D_09C0AAD0_game_task[]; /* D_09C0AAC8_game_task + 8: the z column */
+extern Vec3 D_09C0AAC8_game_task[];
+extern Vec3 D_09C0AACC_game_task[]; /* D_09C0AAC8_game_task + 4: the y column */
+extern Vec3 D_09C0AAD0_game_task[]; /* D_09C0AAC8_game_task + 8: the z column */
 
 extern void func_08852200(Unk089CC438 *arg0, f32 x, char *k, Vec *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);

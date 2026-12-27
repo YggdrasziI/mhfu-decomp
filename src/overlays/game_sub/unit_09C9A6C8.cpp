@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9A6C8_game_sub.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_model.h"
 #include "unk_camera.h"
@@ -26,10 +27,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct B3 {
     u8 r, g, b;

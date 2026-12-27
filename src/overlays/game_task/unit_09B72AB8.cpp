@@ -3,6 +3,7 @@
  * Draws the two layers of the trail of an object of the current scene.
  * Names are hypotheses read from the code.
  */
+#include "unk_vec.h"
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_lists.h"
@@ -16,10 +17,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct F3 {
-    f32 x, y, z;
-} F3;
 
 typedef struct Ent {
     s16 h0;
@@ -39,9 +36,9 @@ extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
-extern F3 D_09BFEDB0_game_task[2];
-extern F3 D_09BFEDC8_game_task[2];
-extern F3 D_09BFEDE0_game_task[6];
+extern Vec3 D_09BFEDB0_game_task[2];
+extern Vec3 D_09BFEDC8_game_task[2];
+extern Vec3 D_09BFEDE0_game_task[6];
 
 extern void func_08862354(Mtx *, char *);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
@@ -118,9 +115,9 @@ void Unk089BD3A0::func_09B72AB8_game_task(Unk09C18FD0_50A0 *part) {
                 } else {
                     id = 0x42;
                     if (sub->b1 == 1 && sub->h24 < 6) {
-                        *(F3 *)&scl = D_09BFEDE0_game_task[sub->h24];
+                        *(Vec3 *)&scl = D_09BFEDE0_game_task[sub->h24];
                     } else {
-                        *(F3 *)&scl = D_09BFEDC8_game_task[side];
+                        *(Vec3 *)&scl = D_09BFEDC8_game_task[side];
                     }
                 }
                 sz = scl.z;

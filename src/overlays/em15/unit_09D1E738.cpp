@@ -1,6 +1,7 @@
 /* unit_09D1E738: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E738_em15.
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
 
@@ -14,10 +15,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 #include "unk_records.h"
 

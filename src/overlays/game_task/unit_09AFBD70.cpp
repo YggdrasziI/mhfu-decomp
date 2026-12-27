@@ -2,16 +2,13 @@
  *
  * Bounds (hypothesis): one function, func_09AFBD70_game_task.
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 
 /* func_09AFBD70_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 extern "C" {
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);

@@ -15,15 +15,12 @@
  * Names and structures are hypotheses read from the code.
  */
 
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_mtx.h"
 
 typedef int s32;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 typedef struct IVec {
     s32 x, y, z;

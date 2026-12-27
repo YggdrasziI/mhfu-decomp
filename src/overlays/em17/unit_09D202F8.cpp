@@ -1,6 +1,7 @@
 /* unit_09D202F8: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D202F8_em17.
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_stage.h"
 #pragma exceptions off
@@ -9,10 +10,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-struct Vec3 {
-    f32 x, y, z;
-};
 
 struct Ent {
     s32 w0;

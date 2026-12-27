@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09ACD758_game_task.
  * Owns its jump table jtbl_09C0D018 (6 words, 0x09C0D018-0x09C0D030).
  */
+#include "unk_vec.h"
 #include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_objects.h"
@@ -22,10 +23,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 typedef struct Head {
     char pad0[4];

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AB9070_game_task, with its three
  * jump tables (jtbl_09C0CE60/90/A8_game_task in .data).
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_monsters.h"
 #include "unk_player.h"
@@ -22,10 +23,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 typedef struct IVec {
     s32 x, y, z;

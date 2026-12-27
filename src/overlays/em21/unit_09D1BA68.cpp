@@ -1,6 +1,7 @@
 /* func_09D1BA68_em21: per-animation frame events. Copies the animation id at
  * +0x324 into +0x794 when it changed and dispatches on it: each case
  * triggers sound/effect calls at given frames, then func_09D28338_em21 runs. */
+#include "unk_vec.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -13,10 +14,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec3 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec3;
-
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
@@ -25,7 +22,7 @@ extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09B64B68(Unk09C18FD0 *, Unk09AC46B0 *, s32);
-extern void func_09ACD390(UnkObj_A *, s32, Vec3 *, f32);
+extern void func_09ACD390(UnkObj_A *, s32, Vec *, f32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09C6F370(f32, UnkObj_A *, s32, s32);
 extern void func_09D27DF8_em21(Unk09AC46B0 *p, s32 frame, s32 id);
@@ -57,7 +54,7 @@ static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
 }
 
 static inline void effect22(Unk09AC46B0 *p) {
-    Vec3 v;
+    Vec v;
     v.x = 0.0f;
     v.y = 10.0f;
     v.z = 200.0f;

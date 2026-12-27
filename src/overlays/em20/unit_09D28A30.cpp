@@ -3,6 +3,7 @@
  * Same switch as func_09D28C68_em20 (src/overlays/em20/unit_09D28C68.cpp),
  * plus the tail of func_09D1E6B8_em20 (func_09ACD390 / func_09ACB610).
  */
+#include "unk_vec.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
@@ -29,16 +30,12 @@ extern "C" void func_09AD86F8(UnkObj_A *p);
 extern "C" void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 extern "C" void func_09AC73B0(UnkObj_A *p, s32 a1);
 
-typedef struct Vec3 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec3;
-
-extern "C" void func_09ACD390(UnkObj_A *p, s32 a1, Vec3 *v, f32 f);
+extern "C" void func_09ACD390(UnkObj_A *p, s32 a1, Vec *v, f32 f);
 extern "C" void func_09ACB610(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 
 extern "C" void func_09D28A30_em20(Unk089BBA8C *p) {
     u8 st;
-    Vec3 v;
+    Vec v;
 
     func_09AD8708(p, 0);
     st = p->unk1D5;

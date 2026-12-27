@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ADA730_game_task.
  */
+#include "unk_vec.h"
 #include "unk_quest.h"
 #include "unk_monsters.h"
 #include "unk_game.h"
@@ -16,12 +17,8 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 typedef struct Rot {
-    V3 a, b, c;
+    Vec3 a, b, c;
 } __attribute__((aligned(16))) Rot;
 
 typedef struct Work {

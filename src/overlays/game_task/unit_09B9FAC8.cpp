@@ -1,6 +1,7 @@
 /* unit_09B9FAC8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9FAC8_game_task.
  */
+#include "unk_vec.h"
 #include "unk_camera.h"
 #include "unk_lists.h"
 #pragma exceptions off
@@ -10,10 +11,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct B4 {
     u8 b0, b1, b2, b3;

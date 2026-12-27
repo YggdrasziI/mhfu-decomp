@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B4EC08_game_task.
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
 
@@ -9,10 +10,6 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 extern "C" {
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec3 *, Vec3 *);

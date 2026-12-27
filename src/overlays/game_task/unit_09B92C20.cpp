@@ -6,6 +6,7 @@
  * 0x09C104E0 (19) and a pointer to virtual member, 12 bytes, 8-aligned:
  * 0x09C0ABB0 {0, 0x10, 0} (v10). Names are hypotheses read from the code.
  */
+#include "unk_vec.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_objects.h"
@@ -19,10 +20,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-
-typedef struct F3 {
-    f32 x, y, z;
-} F3;
 
 typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
@@ -45,7 +42,7 @@ extern Vec D_09C098D0_game_task[];
 extern Vec D_09C09910_game_task[];
 extern u16 D_09C09E50_game_task[];
 extern s16 D_09C09E68_game_task[];
-extern F3 D_09C0AAC8_game_task[];
+extern Vec3 D_09C0AAC8_game_task[];
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
@@ -325,7 +322,7 @@ void Unk089BD83C::func_09B92C20_game_task() {
             p->unk10.y = e->unk2CC;
             break;
         case 7: {
-            F3 v __attribute__((aligned(16)));
+            Vec3 v __attribute__((aligned(16)));
 
             p->unk0 = 0;
             vec_copy(&this->unk40, &p->unk10);

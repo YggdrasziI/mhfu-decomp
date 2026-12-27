@@ -1,6 +1,7 @@
 /* unit_09D21110: module em14 (ULES01213)
  * Bounds (hypothesis): one function, func_09D21110_em14.
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
 
@@ -12,20 +13,16 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Vec3 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec3;
-
 extern "C" {
 void func_09AD8778(Unk09AC46B0 *o, s32 a);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AC73B0(Unk09AC46B0 *o, s32 i);
-void func_09ACD390(Unk09AC46B0 *o, s32 a1, Vec3 *v, f32 f);
+void func_09ACD390(Unk09AC46B0 *o, s32 a1, Vec *v, f32 f);
 u8 func_09D1F9A8_em14(Unk09AC46B0 *o);
 void func_09D26CA0_em14(Unk089BBD80 *o, s32 a1, s32 a2);
 
 void func_09D21110_em14(Unk089BBD80 *obj) {
-    Vec3 v;
+    Vec v;
 
     func_09AD8778(obj, 2);
     obj->unk4B6 = 2;

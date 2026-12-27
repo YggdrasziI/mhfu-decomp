@@ -6,6 +6,7 @@
  */
 #pragma exceptions off
 
+#include "unk_vec.h"
 #include "unk_camera.h"
 #include "unk_mtx.h"
 #include "unk_effects.h"
@@ -21,10 +22,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 typedef void (Unk089BACBC::*PMF)();
-
-typedef struct Pos3 {
-    f32 x, y, z;
-} Pos3;
 
 struct C { void func_09CBBCA8_game_sub(); };
 

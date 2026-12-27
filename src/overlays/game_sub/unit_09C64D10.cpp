@@ -4,6 +4,7 @@
  * Owns the jump tables jtbl_09CF9BD8_game_sub and jtbl_09CF9BF0_game_sub
  * (6 words each) in its .rodata.
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
@@ -35,10 +36,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 typedef struct B4 {
     u8 b0, b1, b2, b3;
 } B4;
@@ -59,7 +56,7 @@ extern char D_09CE91B0_game_sub[];
 extern char D_09CE91D0_game_sub[];
 
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern void func_08852200(Unk089CC438 *arg0, f32 x, char *k, V3 *out);
+extern void func_08852200(Unk089CC438 *arg0, f32 x, char *k, Vec3 *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern void func_08862354(Mtx *, char *);
@@ -318,7 +315,7 @@ void Unk089BDC88::vfunc_10(Unk09D19760_19BC0 *arg1) {
         case 2:
             a = 1.0f;
             mode = 0x51;
-            func_08852200(D_089CC438, this->unk2A, D_09CE91B0_game_sub, (V3 *)&scale);
+            func_08852200(D_089CC438, this->unk2A, D_09CE91B0_game_sub, (Vec3 *)&scale);
             func_088522CC(D_089CC438, D_09CE91D0_game_sub, this->unk2A, &col);
             ang = 0;
             break;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D214F0_em83.
  * C++ for the virtual call. Speed setting: 0.8f is built in registers.
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
 #pragma exceptions off
@@ -11,10 +12,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-struct Vec3 {
-    f32 x, y, z, w; /* w is never written here */
-};
 
 extern "C" {
 extern u16 D_09CE5008[];
@@ -27,7 +24,7 @@ extern void func_09AC8DE0(Unk09AC46B0 *, s32 *);
 extern void func_09D28A78_em83(Unk09AC46B0 *, s32);
 extern void func_09D28420_em83(Unk089BB4A4 *, s32, s32);
 extern s32 func_09D28EA0_em83(Unk089BB4A4 *p, u8 flag);
-extern void func_09D2B638_em83(Unk089BB4A4 *, Vec3 *);
+extern void func_09D2B638_em83(Unk089BB4A4 *, Vec *);
 extern void func_09D1E8D0_em83(Unk089BB4A4 *, s32);
 }
 
@@ -64,7 +61,7 @@ static inline u16 conv_id(u16 id) {
 
 extern "C" void func_09D214F0_em83(Unk089BB4A4 *p, s32 kind) {
     Unk089BB4A4_790 *q = &p->unk790;
-    Vec3 v;
+    Vec v;
 
     switch (p->unk1D5) {
     case 0:

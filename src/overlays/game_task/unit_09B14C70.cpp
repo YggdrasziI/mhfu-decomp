@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B14C70_game_task.
  */
+#include "unk_vec.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -20,10 +21,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Pt {
-    f32 x, y, z;
-} Pt;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -33,7 +30,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern Pt *func_09AD1D08_game_task(UnkObj_A *, char *);
+extern Vec3 *func_09AD1D08_game_task(UnkObj_A *, char *);
 void func_09B14C70_game_task(Unk09AC46B0 *o);
 }
 
@@ -41,7 +38,7 @@ void func_09B14C70_game_task(Unk09AC46B0 *o) {
     s8 i;
     s8 found;
     Unk088CE05C *e;
-    Pt *p;
+    Vec3 *p;
 
     if (o->unk1E8 != 0x50) {
         return;

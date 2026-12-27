@@ -1,6 +1,7 @@
 /* unit_09D1BC60: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1BC60_em83.
  */
+#include "unk_vec.h"
 #include "unk_files.h"
 #include "unk_main.h"
 #include "unk_camera.h"
@@ -21,10 +22,6 @@ typedef float f32;
 #include "unk_kinds.h"
 #include "unk_records.h"
 
-typedef struct Vec3 {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec3;
-
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
@@ -41,7 +38,7 @@ extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09B66588(Unk09C18FD0 *, Unk09AC46B0 *, s32);
-extern void func_09ACD390(UnkObj_A *, s32, Vec3 *, f32);
+extern void func_09ACD390(UnkObj_A *, s32, Vec *, f32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09C6F370(f32, UnkObj_A *, s32, s32);
 extern void func_09D284A8_em83(Unk09AC46B0 *p, s32 frame, s32 id);
@@ -49,15 +46,15 @@ extern void func_09D28538_em83(Unk09AC46B0 *p, u8 a1);
 extern void func_09D28600_em83(Unk09AC46B0 *p);
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern void func_08865F24(UnkObj_A *, Vec3 *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern signed char func_088DE060(Unk09A4F0D0 *, u8);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
-extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec3 *, s32);
-extern void func_09C8ABE8(UnkObj_A *, s32, s32, s32, f32, Vec3 *);
-extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec3 *, Vec3 *, Vec3 *, char *, char *, char *);
-extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec3 *, Vec3 *, Vec3 *, char *, char *);
+extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
+extern void func_09C8ABE8(UnkObj_A *, s32, s32, s32, f32, Vec *);
+extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 
-static inline void vec_set(Vec3 *dst, f32 x, f32 y, f32 z, f32 w) {
+static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
     f32 *py = &y;
     f32 *pz = &z;
@@ -71,7 +68,7 @@ static inline void vec_set(Vec3 *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void vec_scale(Vec3 *dst, Vec3 *src, f32 s) {
+static inline void vec_scale(Vec *dst, Vec *src, f32 s) {
     f32 *ps = &s;
     asm {
         lv.q C000, 0(src)
@@ -103,7 +100,7 @@ static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
 }
 
 static inline void effect22(Unk09AC46B0 *p) {
-    Vec3 v;
+    Vec v;
     v.x = 0.0f;
     v.y = 10.0f;
     v.z = 200.0f;
@@ -111,16 +108,16 @@ static inline void effect22(Unk09AC46B0 *p) {
 }
 
 static inline void effect_100C(Unk09AC46B0 *p) {
-    Vec3 pos;
-    Vec3 ang;
-    Vec3 scl;
+    Vec pos;
+    Vec ang;
+    Vec scl;
     s32 idx;
 
     idx = func_088DE060(D_09A4F0D0, p->unk1E8);
     if (idx != -1) {
         func_08865F24((UnkObj_A *)p, &pos, 2);
         pos.y = p->unk2CC;
-        vec_scale(&scl, (Vec3 *)&p->unk220, 1.0f / D_09BB89B0[p->unk1E8].unk40[0]);
+        vec_scale(&scl, (Vec *)&p->unk220, 1.0f / D_09BB89B0[p->unk1E8].unk40[0]);
         vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
         func_09CACF28(0x100C, (UnkObj_A_50 *)(&D_09D19760->unk194A0[(u8)idx]), (UnkObj_A_70 *)(&D_09D19760->unk19A20[(u8)idx]), 0x15, 8,
                       &pos, &ang, &scl, D_09D2F3F0_em83, D_09D2F418_em83, D_09D2F460_em83);
@@ -132,7 +129,7 @@ static inline void effect_100C(Unk09AC46B0 *p) {
 
 void func_09D1BC60_em83(Unk09AC46B0 *p) {
     Unk089BB4A4_790 *s = (Unk089BB4A4_790 *)p->unk790;
-    Vec3 v;
+    Vec v;
     f32 f;
     f32 t;
 
@@ -493,7 +490,7 @@ void func_09D1BC60_em83(Unk09AC46B0 *p) {
             func_09B66588(D_09C18FD0, p, 0xe);
         }
         if (func_08864348(124.0f, &p->unk80, 0)) {
-            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec3 *)&p->unk200, 0x14);
+            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)&p->unk200, 0x14);
             func_08812F90(D_089CBBE4, 5, (UnkObj_A *)p);
         }
         if (func_08864348(122.0f, &p->unk80, 0)) {

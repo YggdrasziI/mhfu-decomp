@@ -1,14 +1,11 @@
 /* unit_0889C2F0: 0x0889C2F0-0x0889C48C (ULES01213) */
+#include "unk_vec.h"
 #include "unk_net.h"
 #include "unk_ui.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
-
-typedef struct {
-    float x, y, z;
-} Vec3;
 
 typedef struct {
     float x, y;

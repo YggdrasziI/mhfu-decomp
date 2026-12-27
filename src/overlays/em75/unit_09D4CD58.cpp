@@ -1,6 +1,7 @@
 /* unit_09D4CD58: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4CD58_em75.
  */
+#include "unk_vec.h"
 #include "unk_files.h"
 #include "unk_lists.h"
 #pragma exceptions off
@@ -11,10 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct Col {
     u8 b0, b1, b2, b3;
@@ -45,7 +42,7 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_09C34320(Unk09D19760 *unused, Ucol *out);
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
@@ -92,7 +89,7 @@ void Unk089BF43C::vfunc_10(Unk09C18FD0_50A0 *a1) {
         c4 = mat->c4.w;
         mat->c0.w = mat->c4.w = col.w;
         mat->c0.c.b3 = (u32)(255.0f * this->unkEC);
-        func_08861E9C((Vec *)(f32 *)&this->unkA0, &this->unk120, (V3 *)&a1->unk20, 6, &m);
+        func_08861E9C((Vec *)(f32 *)&this->unkA0, &this->unk120, (Vec3 *)&a1->unk20, 6, &m);
         func_08862354(&m, mdl->mtx);
         func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 0x29);
         mat->c0.w = c0;
@@ -103,7 +100,7 @@ void Unk089BF43C::vfunc_10(Unk09C18FD0_50A0 *a1) {
         mdl = (Mdl *)get_a(D_09D19760, (u8)r);
         tex = (char *)get_b(D_09D19760, (u8)r);
         vec_mul((Vec *)(f32 *)&this->unkA0, &this->unk140, &scale);
-        func_08861E9C(&scale, &this->unk120, (V3 *)&a1->unk20, 6, &m2);
+        func_08861E9C(&scale, &this->unk120, (Vec3 *)&a1->unk20, 6, &m2);
         func_08862354(&m2, mdl->mtx);
         func_08862BB8((UnkObj_A_50 *)mdl, 3, (u8)(255.0f * this->unkEC));
         func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 3);

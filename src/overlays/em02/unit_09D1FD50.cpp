@@ -6,6 +6,7 @@
  * byte at +0x6DB is set. Then, at frame 296 of the motion at +0x80, calls
  * func_09ACD390(obj, 0x33, {0, 100, 200}, 1.6). C++ for the virtual call. */
 
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
 
@@ -14,10 +15,6 @@
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-
-struct Vec3 {
-    f32 x, y, z;
-};
 
 extern "C" {
 void func_09AD8778(Unk09AC46B0 *o, s32 a);

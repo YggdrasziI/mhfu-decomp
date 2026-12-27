@@ -13,10 +13,6 @@ typedef unsigned short u16;
 typedef int s32;
 
 typedef struct {
-    float x, y, z;
-} Vec3;
-
-typedef struct {
     char pad0[0x10];
     Vec3 v;
     char pad1[0x30 - 0x1C];

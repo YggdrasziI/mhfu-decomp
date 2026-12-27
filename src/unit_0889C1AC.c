@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_vec.h"
 #include "unk_net.h"
 
 typedef int s32;
@@ -10,16 +11,10 @@ typedef float f32;
 typedef struct {
     f32 x;
     f32 y;
-    f32 z;
-} F3;
-
-typedef struct {
-    f32 x;
-    f32 y;
 } F2;
 
 typedef struct {
-    F3 a;
+    Vec3 a;
     F2 b;
 } Msg_0889C1AC;
 

@@ -8,6 +8,7 @@
  */
 #pragma exceptions off
 
+#include "unk_vec.h"
 #include "unk_model.h"
 #include "unk_mtx.h"
 #include "unk_effects.h"
@@ -29,10 +30,6 @@ typedef union Col {
         u8 r, g, b, a;
     } c;
 } Col;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 extern "C" {
 
@@ -149,7 +146,7 @@ void Unk089BB13C::vfunc_0C() {
             break;
         }
         mtx_make_rot_y(&m, ang);
-        *(V3 *)&m.m[12] = *(V3 *)&pos;
+        *(Vec3 *)&m.m[12] = *(Vec3 *)&pos;
         func_08862354(&m, (char *)this->unk2C->unk10);
         func_0886171C((UnkObj_A_50 *)this->unk2C, 0, (UnkObj_A_70 *)this->unk30, this->unk34->unk0);
     }

@@ -4,12 +4,10 @@
  */
 
 /* func_09AC2FE8_game_task (game_task.ovl, ULES01213) */
+#include "unk_vec.h"
+
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 #include "unk_objects.h"
 #include "unk_records.h"

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function copying a 0x14-byte record to the stack.
  */
 
+#include "unk_vec.h"
 #include "unk_net.h"
 
 typedef int s32;
@@ -10,15 +11,11 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 typedef struct {
-    float x, y, z;
-} F3;
-
-typedef struct {
     float x, y;
 } F2;
 
 typedef struct {
-    F3 a;
+    Vec3 a;
     F2 b;
 } Rec;
 

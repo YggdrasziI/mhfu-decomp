@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between other units.
  */
+#include "unk_vec.h"
 #include "unk_model.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
@@ -16,10 +17,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 typedef struct Vec3W {
     Vec3 v;

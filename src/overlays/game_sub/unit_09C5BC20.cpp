@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C5BC20_game_sub.
  * Owns its jump tables at 0x09CF9980 (6 words) and 0x09CF9998 (14 words).
  */
+#include "unk_vec.h"
 #include "unk_lists.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -31,10 +32,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct B4 {
     u8 b0, b1, b2, b3;

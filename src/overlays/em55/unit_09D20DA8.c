@@ -1,6 +1,7 @@
 /* func_09D20DA8_em55: point of func_08865F24 (key 14) plus the table offset
  * D_09D2AF60_em55[idx] transformed by the matrix of func_08865F68 (key 14),
  * passed to func_09ACB3E0. Names are hypotheses read from the code. */
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_mtx.h"
 
@@ -9,10 +10,6 @@ typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 extern const Vec3 D_09D2AF60_em55[];
 extern s8 D_089AA1C8[];

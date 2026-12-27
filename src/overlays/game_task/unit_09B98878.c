@@ -4,6 +4,7 @@
  * NonMatching: other instructions, by their order (scheduling): the original seems to follow a function with
  * double arithmetic in its file (hypothesis).
  */
+#include "unk_vec.h"
 #include "unk_mtx.h"
 
 typedef unsigned char u8;
@@ -13,10 +14,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
 
 typedef struct B4 {
     u8 b0, b1, b2, b3;
@@ -68,7 +65,7 @@ typedef struct Obj2 {
     char pad0[0x10];
     s32 idx;        /* 0x10 */
     char pad14[0xC];
-    V3 pos;         /* 0x20 */
+    Vec3 pos;         /* 0x20 */
 } Obj2;
 
 extern u32 *D_089CC000;
@@ -78,12 +75,12 @@ extern char *D_09A4F0D0;
 extern u16 *D_09C0A948_game_task[];
 
 extern s8 func_088DE060(char *, s32);
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern char *D_089CC438;
 extern u16 D_09C09E58_game_task[];
 extern u16 D_09C09E60_game_task[];
-extern void func_08852740(void *, Mtx *, V3 *);
+extern void func_08852740(void *, Mtx *, Vec3 *);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862BB8(char *, u16, u8);
@@ -345,7 +342,7 @@ void func_09B98878_game_task(Obj *o, Obj2 *a1) {
         if (o->b8B == 1) {
             if (o->hC2 > 10 && o->hC2 <= 64) {
                 vec_scale(&e->v, &scale, e->s);
-                func_08861E9C(&scale, &sub->ent[1].v, (V3 *)&sub->ent[1].pos, 7, &m);
+                func_08861E9C(&scale, &sub->ent[1].v, (Vec3 *)&sub->ent[1].pos, 7, &m);
                 GE_PUT(0xE7000001);
                 func_08861D7C(mdl, tex, &m, 10, k, col);
                 GE_PUT(0xE7000000);

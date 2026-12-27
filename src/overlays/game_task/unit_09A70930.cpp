@@ -6,6 +6,7 @@
  * C++: builds a message in bit-field records (allocated from the low bit)
  * and hands it to func_088AB4DC. One-bit flags are if/else stores.
  */
+#include "unk_vec.h"
 #include "unk_objects.h"
 #include "unk_stage.h"
 #include "unk_main.h"
@@ -19,12 +20,6 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
 typedef struct {
     char pad0[4];

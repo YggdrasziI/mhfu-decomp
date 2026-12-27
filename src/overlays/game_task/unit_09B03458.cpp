@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B03458_game_task.
  * Owns the jump table jtbl_09C0DC60_game_task (8 words, cases 0-6 in order).
  */
+#include "unk_vec.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 
@@ -13,10 +14,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;

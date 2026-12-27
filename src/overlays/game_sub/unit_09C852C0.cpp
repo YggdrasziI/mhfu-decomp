@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C852C0_game_sub.
  */
+#include "unk_vec.h"
 #include "unk_camera.h"
 #include "unk_lists.h"
 #pragma exceptions off
@@ -13,17 +14,13 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760_game_sub;
 
-extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
+extern void func_08861E9C(Vec *scale, Vec *rot, Vec3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -74,7 +71,7 @@ void Unk089BDE18::func_09C852C0_game_sub(Unk09D19760_19BC0 *a1) {
     scale.x = sc;
     scale.y = sc;
     scale.z = sc;
-    func_08861E9C(&scale, &rot, &*(V3 *)&a1->unk10, 6, &m);
+    func_08861E9C(&scale, &rot, &*(Vec3 *)&a1->unk10, 6, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     switch (this->unk24) {
     case 8:
