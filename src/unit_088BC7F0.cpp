@@ -37,6 +37,8 @@ typedef struct {
     char *e[0xAA];
 } Names2;
 
+extern "C" {
+
 extern Names1 D_089B3604;
 extern Names2 D_089B4B10;
 
@@ -61,9 +63,7 @@ extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08883A80(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32);
-extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern s32 func_088C0E58(Unk09A44C60 *);
-extern void func_088B97A0(Unk089CC434 *);
 extern void func_088DB068(Unk09A4F0C4 *);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_088DB39C(Unk09A4F0C4 *);
@@ -193,7 +193,7 @@ s32 func_088BC7F0(Unk09A44C60 *p) {
                     p->unkC = 2;
                     p->unk99C = 0;
                     p->unk998 = 0;
-                    func_088B96D8(D_089CC434, 3, 0);
+                    D_089CC434->func_088B96D8(3, 0);
                 }
             }
         }
@@ -207,7 +207,7 @@ s32 func_088BC7F0(Unk09A44C60 *p) {
         p->unk9A0 = 0;
         func_088C12BC(p, 1);
         p->unkC = 3;
-        func_088B97A0(D_089CC434);
+        D_089CC434->func_088B97A0();
         func_08883988(D_08A62D8C, 0, 0x24, 0, 0, 0, 0, 0, 0);
         func_088DB068(D_09A4F0C4);
         func_088DB338(D_09A4F0C4);
@@ -387,4 +387,6 @@ s32 func_088BC7F0(Unk09A44C60 *p) {
         break;
     }
     return r;
+}
+
 }

@@ -2308,7 +2308,7 @@ segments:
       - [0xB8E14, c, unit_088BA860]
       - [0xB8E24, cpp, unit_088BA870]
       - [0xBA40C, cpp, unit_088BBE58]
-      - [0xBADA4, c, unit_088BC7F0]
+      - [0xBADA4, cpp, unit_088BC7F0]
       - [0xBBD10, cpp, unit_088BD75C]
       - [0xBCB04, c, unit_088BE550]
       - [0xBD474, c, unit_088BEEC0]

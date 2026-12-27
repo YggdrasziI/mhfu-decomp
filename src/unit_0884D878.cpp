@@ -34,7 +34,7 @@ extern s32 sceIoRead(s32, void *, u32);
 extern s32 sceIoGetstat(const char *, void *);
 extern void sceKernelDcacheInvalidateRange(const void *, u32);
 extern void sceKernelDcacheWritebackRange(const void *, u32);
-extern s32 sceKernelCreateThread(const char *, void *, s32, s32, s32, void *);
+extern s32 sceKernelCreateThread(const char *, void (*)(s32, void *), s32, s32, s32, void *);
 extern s32 sceKernelStartThread(s32, s32, void *);
 extern s32 sceKernelCreateEventFlag(const char *, s32, s32, void *);
 }
