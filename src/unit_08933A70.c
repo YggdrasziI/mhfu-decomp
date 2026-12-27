@@ -132,20 +132,13 @@ extern char D_09D5C108_em75[];
 extern char D_09D5C508_em75[];
 extern char D_09D5C510_em75[];
 
-f64 D_08933A70[1] = {
-    0.0,
+/* two vectors of four floats, copied whole on the stack by func_08812A08 */
+f32 D_08933A70[4] = {
+    0.0f, 0.0f, -50.0f, 0.0f,
 };
 
-UnkRec8_B D_08933A78 = {
-    -50.0f, 0.0f,
-};
-
-f64 D_08933A80[1] = {
-    0.0078125,
-};
-
-f64 D_08933A88[1] = {
-    0.0,
+f32 D_08933A80[4] = {
+    0.0f, 1.0f, 0.0f, 0.0f,
 };
 
 f32 D_08933A90[1] = {

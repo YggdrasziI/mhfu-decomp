@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#pragma optimize_for_size off
+
 #include "unk_camera.h"
 #include "unk_mtx.h"
 #include "unk_objects.h"
@@ -16,16 +18,6 @@ typedef float f32;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern void *func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
-
-static inline void clear(char *q, u32 n) {
-    if (q != 0) {
-        do {
-            *q = 0;
-            n--;
-            q++;
-        } while (n != 0);
-    }
-}
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -49,8 +41,6 @@ static inline void vec_tfm_pt(Vec *dst, Vec *src, Mtx *mtx) {
 }
 
 void func_0888B6AC(char *arg0, Vec *arg1, char *arg2, Vec *arg3) {
-    Vec t;
-    Vec v;
     Unk088CE05C *pl = D_089CBBE4->unkA84;
 
     switch (*(u8 *)(arg2 + 4)) {
@@ -58,20 +48,23 @@ void func_0888B6AC(char *arg0, Vec *arg1, char *arg2, Vec *arg3) {
         vec_copy(arg3, arg1);
         break;
     case 1: {
-        clear((char *)&t, 16);
+        Vec t = { 0 };
+
         t.x = *(f32 *)(arg2 + 0x290);
         t.y = *(f32 *)(arg2 + 0x294);
         t.z = *(f32 *)(arg2 + 0x298);
         vec_tfm_pt(arg1, &t, (Mtx *)pl->unk10);
         break;
     }
-    case 2:
-        clear((char *)&v, 16);
+    case 2: {
+        Vec v = { 0 };
+
         v.x = *(f32 *)(arg2 + 0x29C);
         v.y = *(f32 *)(arg2 + 0x2A0);
         v.z = *(f32 *)(arg2 + 0x2A4);
         func_08897BD8(arg1, &pl->unk200, &v);
         break;
+    }
     }
     switch (*(u8 *)(arg2 + 3)) {
     case 0:

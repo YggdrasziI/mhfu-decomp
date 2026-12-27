@@ -1,14 +1,11 @@
 /* unit_088A6100: 0x088A6100-0x088A658C (ULES01213)
  *
  * Bounds (hypothesis): 1 function after func_088A6088 (now in C)
- * and before unit_088A658C. Speed setting with loop unrolling off: the
- * byte-wise clear stays one store per pass while the register allocation
- * spills arg0, arg1 and ret as in the original. The record type switch
+ * and before unit_088A658C. The record type switch
  * (cases 0-12) uses a jump table, the original's jtbl_08931F68.
  */
 
 #pragma optimize_for_size off
-#pragma opt_unroll_loops off
 
 #include "unk_msg.h"
 
@@ -76,7 +73,7 @@ extern s32 func_088A678C(Buf *);
 extern s32 func_088A6780(Buf *);
 
 s32 func_088A6100(u16 arg0, u16 arg1, Ovr *arg2) {
-    Buf b;
+    Buf b = { 0 };
     Rec *rec;
     s32 ret;
     s32 t;
@@ -84,7 +81,6 @@ s32 func_088A6100(u16 arg0, u16 arg1, Ovr *arg2) {
     u32 bit;
     s8 mode;
 
-    clear((char *) &b, sizeof(Buf));
     ret = 0;
     for (;;) {
         rec = func_088A6040(arg0, arg1);

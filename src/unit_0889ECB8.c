@@ -3,16 +3,17 @@
  * Bounds (hypothesis): 1 function between unit_0889EC78 and unit_0889EE40.
  */
 
+#pragma optimize_for_size off
+
 #include "unk_msg.h"
 
 extern s32 func_088A6100(s32, s32, s32 *);
 
 s32 func_0889ECB8(s32 arg0, s32 arg1, s32 *src) {
-    s32 out[15];
+    s32 out[15] = { 0 };
     u32 flags;
     u32 bit;
 
-    clear((char *) out, sizeof(out));
     flags = src[0];
     out[12] = 100;
     out[0] = flags;

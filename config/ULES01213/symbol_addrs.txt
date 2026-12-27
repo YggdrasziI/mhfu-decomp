@@ -509,3 +509,6 @@ D_089B1FF0 = 0x089B1FF0; // size:0xB0
 D_08933AE0 = 0x08933AE0; // size:0x100
 // one constant of three words, copied whole on the stack by func_08855F98
 D_0899CBFC = 0x0899CBFC; // size:0xC
+// two constants of four floats, copied whole on the stack by func_08812A08
+D_08933A70 = 0x08933A70; // size:0x10
+D_08933A80 = 0x08933A80; // size:0x10

@@ -5,6 +5,8 @@
  * same family).
  */
 
+#pragma optimize_for_size off
+
 #include "unk_msg.h"
 
 extern s32 func_088A5B50(s32, void *, s32);
@@ -19,9 +21,8 @@ extern char D_089B27E8;
 s32 func_088A6D64(R *r);
 
 void func_088A6C48(s32 *arg0) {
-    M20 m;
+    M20 m = { 0 };
 
-    clear((char *) &m, sizeof(M20));
     m.type = 0x10000007;
     m.v[0] = arg0[0];
     m.v[1] = arg0[1];
@@ -33,10 +34,9 @@ void func_088A6C48(s32 *arg0) {
 }
 
 s32 func_088A6CC4(R *r) {
-    M24 m;
+    M24 m = { 0 };
     s32 ret;
 
-    clear((char *) &m, sizeof(M24));
     m.type = 0x20000002;
     m.r.h = r->h;
     m.r.t = r->t;
@@ -77,10 +77,9 @@ s32 func_088A6D64(R *r) {
 }
 
 s32 func_088A6E44(R *r, s32 type) {
-    M24 m;
+    M24 m = { 0 };
     s32 ret;
 
-    clear((char *) &m, sizeof(M24));
     switch (type) {
     case 0x10000003:
     case 0x10000002:
@@ -103,9 +102,8 @@ s32 func_088A6E44(R *r, s32 type) {
 }
 
 s32 func_088A6F30(R *a, R *b) {
-    M40 m;
+    M40 m = { 0 };
 
-    clear((char *) &m, sizeof(M40));
     m.unk4 = 0;
     m.type = 0x10000000;
     m.b.h = a->h;

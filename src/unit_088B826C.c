@@ -4,6 +4,8 @@
  * unit_088B8320.
  */
 
+#pragma optimize_for_size off
+
 #include "unk_msg.h"
 
 typedef struct {
@@ -15,9 +17,8 @@ extern s32 func_088B81F8(float);
 extern s32 func_0889EADC(s32, s32, T3C *);
 
 s32 func_088B826C(float f, s32 arg0, s32 arg1, T3C *src) {
-    T3C t;
+    T3C t = { 0 };
 
-    clear((char *) &t, sizeof(T3C));
     if (src != 0) {
         t = *src;
     }

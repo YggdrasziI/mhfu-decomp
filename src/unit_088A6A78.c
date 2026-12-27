@@ -7,6 +7,8 @@
  * reloaded.
  */
 
+#pragma optimize_for_size off
+
 #include "unk_msg.h"
 
 /* Copies the optional fields flagged in arg1 into the record arg0. */
@@ -48,9 +50,8 @@ static void func_088A6A78(char *arg0, char *arg1) {
 extern s32 func_088A6E44(R *, s32);
 
 void func_088A6BA0(s32 a, s32 b, s32 c, void *arg3) {
-    R r;
+    R r = { 0 };
 
-    clear((char *) &r, sizeof(R));
     if (a == -1) {
         r.h.f.flags |= 2;
     } else {

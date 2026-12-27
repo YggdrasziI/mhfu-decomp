@@ -4,6 +4,8 @@
  * unit_0889F744.
  */
 
+#pragma optimize_for_size off
+
 #include "unk_msg.h"
 #include "unk_snddrv.h"
 
@@ -12,11 +14,10 @@ extern Unk09A0E3CC *func_088A4248(s32);
 extern Unk09A0C838 D_09A0C838[32];
 
 s32 func_0889F6A0(void) {
-    Unk09A0C838 t;
+    Unk09A0C838 t = { 0 };
     s32 i;
     Unk09A0C838 *p;
 
-    clear((char *) &t, sizeof(Unk09A0C838));
     func_088A4184();
     for (i = 0, p = D_09A0C838; i < 32; i++, p++) {
         *p = t;

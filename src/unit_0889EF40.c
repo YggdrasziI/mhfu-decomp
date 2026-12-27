@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between unit_0889EF20 and flRsVTimer.c.
  */
 
+#pragma optimize_for_size off
+
 #include "unk_msg.h"
 
 extern s32 sceKernelCreateVTimer(const char *, void *);
@@ -17,10 +19,13 @@ extern char D_089B20B0;
 extern char D_089B20B8;
 extern char D_089B20C0;
 
-s32 func_0889EF40(void) {
-    s32 opt;
+typedef struct SceKernelVTimerOptParam {
+    u32 size;
+} SceKernelVTimerOptParam;
 
-    clear((char *) &opt, sizeof(opt));
+s32 func_0889EF40(void) {
+    SceKernelVTimerOptParam opt = { 0 };
+
     D_09A0B5B0 = 0;
     D_09A0B5B4 = 0;
     D_09A0B5B8 = 0;
