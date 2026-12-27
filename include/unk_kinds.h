@@ -549,7 +549,8 @@ struct Unk089BB798 : public Unk09AC46B0 {
 /* overlay em54: kinds 54, 60, 64, 65; table D_089BECA0, object of 0x800 bytes */
 typedef struct Unk089BECA0_790 {
     /* 0x0 */ int unk0;
-    char pad4[0x3];
+    char pad4[0x2];
+    /* 0x6 */ unsigned char unk6;
     /* 0x7 */ unsigned char unk7;
     char pad8[0x8];
     /* 0x10 */ float unk10;
@@ -574,7 +575,8 @@ typedef struct Unk089BECA0_790 {
     /* 0x4A */ unsigned char unk4A;
     char pad4B[0x1];
     /* 0x4C */ int unk4C;
-    char pad50[0x7];
+    char pad50[0x6];
+    /* 0x56 */ unsigned char unk56;
     /* 0x57 */ unsigned char unk57;
     /* 0x58 */ unsigned char unk58;
     char pad59[0x17];
