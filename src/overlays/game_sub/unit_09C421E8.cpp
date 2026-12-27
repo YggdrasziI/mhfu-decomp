@@ -173,9 +173,9 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
                 if (r == 1) {
                     b->unk3C = 1;
                     if (a->unkE == 0xFF) {
-                        *(char **)((char *)b + 0x60) = 0;
+                        b->unk60 = 0;
                     } else {
-                        *(char **)((char *)b + 0x60) = e2;
+                        b->unk60 = e2;
                     }
                     goto next;
                 }

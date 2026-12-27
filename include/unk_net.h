@@ -78,7 +78,8 @@ typedef struct Unk09A0B544_1B28 {
     /* 0xC */ int unkC;
     /* 0x10 */ int unk10;
     /* 0x14 */ int unk14;
-    char pad18[0x8];
+    /* 0x18 */ int unk18;
+    char pad1C[0x4];
 } Unk09A0B544_1B28;
 
 typedef struct Unk09A0B544 {
@@ -136,5 +137,34 @@ typedef struct Unk09A0B544 {
     /* 0x1B00 */ Unk09A0B544_1B00 unk1B00;
     /* 0x1B28 */ Unk09A0B544_1B28 unk1B28[2];
 } Unk09A0B544;
+
+/* Object of D_09B23B10: search of another console in ad hoc mode, then exchange of data with it. The
+ * start is the parameter of sceNetAdhocDiscoverInitStart. */
+typedef struct Unk09B23B10 {
+    /* 0x0 */ int unk0;
+    /* 0x4 */ char unk4[8]; /* name, D_09B0D5C8_lobby_task */
+    /* 0xC */ int unkC;
+    /* 0x10 */ int unk10;
+    /* 0x14 */ int unk14;
+    /* 0x18 */ char *unk18;
+    /* 0x1C */ void *unk1C;
+    /* 0x20 */ int unk20;
+    /* 0x24 */ char *unk24;
+    /* 0x28 */ void *unk28;
+    /* 0x2C */ int unk2C;
+    /* 0x30 */ char *unk30;
+    /* 0x34 */ char *unk34;
+    /* 0x38 */ int unk38;
+    /* 0x3C */ char *unk3C;
+    /* 0x40 */ void *unk40;
+    /* 0x44 */ int unk44;
+    /* 0x48 */ unsigned char unk48;
+    /* 0x49 */ unsigned char unk49[6]; /* address of the console */
+    char pad4F[0x2];
+    /* 0x51 */ unsigned char unk51;
+    /* 0x54 */ int unk54;
+    /* 0x58 */ unsigned char unk58;
+    /* 0x5C */ int unk5C;
+} Unk09B23B10;
 
 #endif

@@ -4,6 +4,7 @@
  */
 #include "unk_player.h"
 #include "unk_quest.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -15,7 +16,7 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 void func_08871B34(Unk08A62C7C *arg0, char *arg1) {
     s32 j;
     s32 i;
-    char *p;
+    Unk088CE05C *p;
     u8 flag;
 
     j = 0;
@@ -23,14 +24,14 @@ void func_08871B34(Unk08A62C7C *arg0, char *arg1) {
         return;
     }
     for (i = 0; i < 4; i++, j++) {
-        p = (char *)func_088DCEBC(D_09A4F0C4, j);
+        p = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, j);
         if (p == 0) {
             continue;
         }
-        flag = (*(u32 *)(p + 4) & 1) != 0;
+        flag = ((u32)p->unk4 & 1) != 0;
         if (flag) {
-            if (*(char **)(p + 0x560) == arg1) {
-                *(char **)(p + 0x560) = 0;
+            if (p->unk560 == arg1) {
+                p->unk560 = 0;
             }
         }
     }

@@ -20,9 +20,9 @@ void func_09A62D78_lobby_task(Unk09B22D70_12C74 *arg0, u8 arg1) {
     PMF pm;
 
     if (arg1 == 3 && ((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
-        *(u8 *)((char *)arg0 + 0x1) = 4;
+        arg0->unk1 = 4;
     } else {
-        *(u8 *)((char *)arg0 + 0x1) = arg1;
+        arg0->unk1 = arg1;
     }
     func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 9);
     *(s32 *)D_09B22D70_lobby_task = 0x37;

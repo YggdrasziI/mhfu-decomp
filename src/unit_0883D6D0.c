@@ -95,7 +95,7 @@ void func_0883D6D0(Unk089CBBEC *arg0, u16 arg1, s32 arg2, Unk089CC438 *e) {
     func_08890E38(D_08A631A8, col);
     func_08891474(D_08A631A8, x, y, D_0893B220, text);
     if (*(s8 *)e != 0) {
-        text = func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)((char *)e + 1)]);
+        text = func_09A7B790(D_09B22D70, D_09B05300[e->unk1]);
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (u16) (x + 0xE), y, D_0893B220, text);
     }
@@ -110,7 +110,7 @@ void func_0883D6D0(Unk089CBBEC *arg0, u16 arg1, s32 arg2, Unk089CC438 *e) {
     text = func_09A7B790(D_09B22D70, D_09B04DE0);
     func_08891474(D_08A631A8, (u16) (x + 0x46), y, D_0893B220, text);
     if (*(s8 *)e != 0) {
-        func_09A7BF18(D_09B22D70, *(s8 *)((char *)e + 3), buf);
+        func_09A7BF18(D_09B22D70, e->unk3, buf);
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (u16) (x + 0x54), y, D_0893B220, buf);
     }
@@ -168,7 +168,7 @@ void func_0883D6D0(Unk089CBBEC *arg0, u16 arg1, s32 arg2, Unk089CC438 *e) {
     text = func_09A7B790(D_09B22D70, D_09B04DE0);
     func_08891474(D_08A631A8, (u16) (x + 0x46), y, D_0893B220, text);
     if (*(s8 *)e != 0) {
-        text = func_09A7B790(D_09B22D70, D_09B05480[*(s8 *)((char *)e + 2)]);
+        text = func_09A7B790(D_09B22D70, D_09B05480[e->unk2]);
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (u16) (x + 0x54), y, D_0893B220, text);
     }
@@ -183,9 +183,9 @@ void func_0883D6D0(Unk089CBBEC *arg0, u16 arg1, s32 arg2, Unk089CC438 *e) {
         func_08890E38(D_08A631A8, 0);
         text = func_0885151C(D_089CC438, D_089ACEEC[*(s8 *)((char *)e + 7)]);
         func_08891474(D_08A631A8, x, (u16) (y + 0x10), D_0893B220, text);
-        text = func_0885151C(D_089CC438, D_089ACEEC[*(s8 *)((char *)e + 8)]);
+        text = func_0885151C(D_089CC438, D_089ACEEC[e->unk8]);
         func_08891474(D_08A631A8, x, (u16) (y + 0x20), D_0893B220, text);
-        text = func_0885151C(D_089CC438, D_089ACEEC[*(s8 *)((char *)e + 9)]);
+        text = func_0885151C(D_089CC438, D_089ACEEC[e->unk9]);
         func_08891474(D_08A631A8, x, (u16) (y + 0x30), D_0893B220, text);
     }
 }

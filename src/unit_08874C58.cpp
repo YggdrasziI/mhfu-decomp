@@ -170,7 +170,7 @@ s32 func_08874C58(Unk08A62CB4 *arg0) {
         break;
     case 3:
         func_0888571C(D_08A62D8C, 1, 1);
-        *(s16 *)((char *)g + 0xA) = 0;
+        g->unkA = 0;
         arg0->unk10.unkF = 0;
         func_08874AB0(arg0);
         if ((s32)((D_089CC438->unk6AF14 & 4) != 0) != 0) {

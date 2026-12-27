@@ -4,6 +4,7 @@
  */
 #include "unk_cards.h"
 #include "unk_lobby.h"
+#include "unk_game.h"
 
 typedef signed char s8;
 typedef unsigned short u16;
@@ -16,7 +17,7 @@ extern Unk09B22D70 *D_09B22D70;
 extern int strcat(s8 *, char *);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
-void func_08901924(Unk09A5242C *arg0, s8 *arg1, char *arg2) {
+void func_08901924(Unk09A5242C *arg0, s8 *arg1, Unk089CC438_4A58_9A *arg2) {
     u16 temp_v1;
 
     if (arg2 != 0) {
@@ -25,21 +26,21 @@ void func_08901924(Unk09A5242C *arg0, s8 *arg1, char *arg2) {
         if (temp_v1 != 0) {
             strcat(arg1, func_09A7B790(D_09B22D70, ((u16 *)&D_09B056D0)[temp_v1]));
         }
-        if (*(u16 *)(arg2 + 2) != 0) {
+        if (arg2->unk2 != 0) {
             if (*(u16 *)arg2 != 0) {
                 strcat(arg1, &D_089B9168);
             }
-            strcat(arg1, func_09A7B790(D_09B22D70, ((u16 *)&D_09B05A18)[*(u16 *)(arg2 + 2)]));
+            strcat(arg1, func_09A7B790(D_09B22D70, ((u16 *)&D_09B05A18)[arg2->unk2]));
         }
-        if (*(u16 *)(arg2 + 4) != 0) {
-            if (*(u16 *)(arg2 + 2) != 0) {
+        if (arg2->unk4 != 0) {
+            if (arg2->unk2 != 0) {
                 strcat(arg1, &D_089B9168);
             } else {
                 if (*(u16 *)arg2 != 0) {
                     strcat(arg1, &D_089B9168);
                 }
             }
-            strcat(arg1, func_09A7B790(D_09B22D70, ((u16 *)&D_09B056D0)[*(u16 *)(arg2 + 4)]));
+            strcat(arg1, func_09A7B790(D_09B22D70, ((u16 *)&D_09B056D0)[arg2->unk4]));
         }
     }
 }

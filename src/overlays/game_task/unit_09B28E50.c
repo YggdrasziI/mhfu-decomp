@@ -7,6 +7,6 @@
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_09B28E50_game_task(UnkObj_A *p) {
+s32 func_09B28E50_game_task(Unk09AC46B0 *p) {
     return *(u8 *)((char *)p + 0x7D9) != 0;
 }

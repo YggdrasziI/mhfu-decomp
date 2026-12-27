@@ -25,7 +25,7 @@ s32 func_09B0C678_game_task(Unk089BC65C *self, Unk089BC65C_790 *arg1) {
     s32 ret;
 
     ret = 0;
-    tbl = D_09BDA9F8_game_task[*(u8 *)((char *)arg1 + 0x6B)];
+    tbl = D_09BDA9F8_game_task[arg1->unk6B];
     if (tbl == 0) {
         return ret;
     }

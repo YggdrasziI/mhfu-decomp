@@ -92,7 +92,8 @@
     /* 0x55C */ unsigned char unk55C;
     /* 0x55D */ unsigned char unk55D;
     /* 0x55E */ unsigned char unk55E;
-    char pad55F[0x5];
+    char pad55F[0x1];
+    /* 0x560 */ char *unk560;
     /* 0x564 */ unsigned char unk564;
     /* 0x565 */ unsigned char unk565;
     /* 0x566 */ unsigned char unk566;

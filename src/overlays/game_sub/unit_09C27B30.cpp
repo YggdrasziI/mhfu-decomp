@@ -32,7 +32,7 @@ extern Unk089CC438 *D_089CC438;
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 extern void memcpy(void *, void *, s32);
 
-void func_09C27B30_game_sub(Unk09CFBBC8 *a0, u8 *a1, void *a2)
+void func_09C27B30_game_sub(Unk09CFBBC8 *a0, Unk09CFBBC8_1FC *a1, void *a2)
 {
     Unk089CC438_4A58_ED0 *h;
     ScePspDateTime t;
@@ -43,8 +43,8 @@ void func_09C27B30_game_sub(Unk09CFBBC8 *a0, u8 *a1, void *a2)
     D_089CC438->unk4A0.unk672B8.unkF5C[2] = D_089CC438->unk4A0.unk672B8.unkF5C[1];
     D_089CC438->unk4A0.unk672B8.unkF5C[1] = D_089CC438->unk4A0.unk672B8.unkF5C[0];
     h = &D_089CC438->unk4A0.unk672B8.unkF5C[0];
-    h->unk0 = a1[1];
-    h->unk1 = a1[0x16];
+    h->unk0 = a1->unk0.unk1;
+    h->unk1 = a1->unk0.unk16;
     sceRtcGetCurrentClockLocalTime(&t);
     *(u16 *)((char *)h + 6) = t.year;
     *((u8 *)h + 5) = t.month;

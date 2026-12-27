@@ -9,6 +9,6 @@ typedef int s32;
 void Unk089CBBE4_B0::func_08889C90() {
     *(s32 *)&this->unk88 = 0x3F490FDB;
     *(s32 *)&this->unk80 = 0;
-    *(s32 *)((char *)this + 0xFC) = 0x3F490FDB;
+    this->unkFC = 0x3F490FDB;
     *(s32 *)&this->unk100 = 0x3F490FDB;
 }

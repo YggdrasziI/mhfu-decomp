@@ -393,17 +393,24 @@ typedef struct Unk089CC438_4A0 {
  * them the exact end of a whole number of elements. The size of the object is not known.
  * Plain C types only: the units define their own u8/s16/f32 typedefs. */
 typedef struct Unk089CC438 {
-    char pad0[0x4];
+    char pad0[0x1];
+    /* 0x1 */ unsigned char unk1;
+    /* 0x2 */ signed char unk2;
+    /* 0x3 */ signed char unk3;
     /* 0x4 */ short unk4;
     /* 0x6 */ short unk6;
-    char pad8[0x4];
+    /* 0x8 */ signed char unk8;
+    /* 0x9 */ signed char unk9;
+    /* 0xA */ short unkA;
     /* 0xC */ unsigned char unkC;
     /* 0xD */ unsigned char unkD;
     char padE[0x2];
     /* 0x10 */ unsigned char unk10;
     char pad11[0xB];
     /* 0x1C */ unsigned short unk1C;
-    char pad1E[0xA];
+    char pad1E[0x2];
+    /* 0x20 */ unsigned short unk20;
+    char pad22[0x6];
     /* 0x28 */ unsigned char unk28;
     char pad29[0x1];
     /* 0x2A */ unsigned char unk2A;

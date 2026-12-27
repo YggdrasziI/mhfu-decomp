@@ -74,7 +74,7 @@ void func_09A91030_game_task(Unk09A652A0 *p) {
             if (c != 0) {
                 *(s32 *)((char *)c + 0x7B4) = p->unk1E6;
                 c->unk4AE = 0xFF;
-                *(char **)((char *)p + 0x560) = (char *)c;
+                p->unk560 = (char *)c;
                 r = c->unk1E8;
             }
         }
@@ -90,7 +90,7 @@ void func_09A91030_game_task(Unk09A652A0 *p) {
         break;
     case 1:
     default:
-        c = (Unk09A652A0 *)((Unk09AC46B0 *)*(char **)((char *)p + 0x560));
+        c = (Unk09A652A0 *)((Unk09AC46B0 *)p->unk560);
         if (c == 0) {
             func_09A677F8_game_task(p, 0, 4, 0);
             break;

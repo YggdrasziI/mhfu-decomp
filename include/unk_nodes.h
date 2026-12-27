@@ -142,7 +142,7 @@ typedef struct Unk09C18FD0_502C {
     char pad3D[0x3];
     /* 0x40 */ Vec unk40; /* position */
     /* 0x50 */ Vec unk50;
-    char pad60[0x4];
+    /* 0x60 */ char *unk60;
     /* 0x64 */ unsigned char unk64;
     char pad65[0x1];
     /* 0x66 */ unsigned short unk66;

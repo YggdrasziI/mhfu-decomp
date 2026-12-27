@@ -1,6 +1,7 @@
 /* unit_09AEEAC8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEEAC8_lobby_task.
  */
+#include "unk_net.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -16,10 +17,10 @@ extern s32 sceNetAdhocTerm(void);
 extern s32 sceNetTerm(void);
 
 /* Stops the ad hoc libraries. */
-void func_09AEEAC8_lobby_task(char *arg0) {
-    if (*(s32 *)(arg0 + 0x14) >= 0) {
-        sceNetAdhocctlDelHandler(*(s32 *)(arg0 + 0x14));
-        *(s32 *)(arg0 + 0x14) = -1;
+void func_09AEEAC8_lobby_task(Unk09B23B10 *arg0) {
+    if (arg0->unk14 >= 0) {
+        sceNetAdhocctlDelHandler(arg0->unk14);
+        arg0->unk14 = -1;
     }
     sceNetAdhocctlTerm();
     sceNetAdhocTerm();

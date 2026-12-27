@@ -6,12 +6,12 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern Unk09A0B544 *D_09A0B544;
-extern void func_0889E440(char *);
+extern void func_0889E440(Unk09A0B544_1B00 *);
 extern u8 *func_0889CE10(Unk09A0B544 *, char *);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 
-void func_0889E508(char *arg0) {
-    switch (*(s32 *)(arg0 + 8)) {
+void func_0889E508(Unk09A0B544_1B00 *arg0) {
+    switch (arg0->unk8) {
     default:
         return;
     case 0:
@@ -19,39 +19,39 @@ void func_0889E508(char *arg0) {
             return;
         }
         if (D_09A0B544->unk1AF4 != 0) {
-            *(s32 *)(arg0 + 0x14) = -1;
-            *(s32 *)(arg0 + 8) += 1;
+            arg0->unk14 = -1;
+            arg0->unk8 += 1;
         } else {
             func_0889E440(arg0);
-            *(s32 *)(arg0 + 0x20) = 3;
+            arg0->unk20 = 3;
         }
     case 1:
         break;
     }
-    if (func_0889CE10(D_09A0B544, arg0 + 0x18) == 0) {
+    if (func_0889CE10(D_09A0B544, (char *)arg0->unk18) == 0) {
         func_0889E440(arg0);
-        *(s32 *)(arg0 + 0x20) = 2;
+        arg0->unk20 = 2;
     }
-    if (*(u8 *)(arg0 + 0xC) == 0) {
-        if (++*(s32 *)(arg0 + 0x14) >= 0x25) {
+    if ((u8)arg0->unkC == 0) {
+        if (++arg0->unk14 >= 0x25) {
             func_0889E440(arg0);
-            *(s32 *)(arg0 + 0x20) = 0;
+            arg0->unk20 = 0;
             return;
         }
-        func_0889D8A8(D_09A0B544, arg0 + 0x18, 4, (s32 *)(arg0 + 0x14));
-        *(s32 *)(arg0 + 0x10) = 0x96;
-        *(u8 *)(arg0 + 0xC) = 1;
-        *(s8 *)(arg0 + 0x24) = 5;
+        func_0889D8A8(D_09A0B544, (char *)arg0->unk18, 4, &arg0->unk14);
+        arg0->unk10 = 0x96;
+        arg0->unkC = 1;
+        arg0->unk24 = 5;
     } else {
-        if (--*(s32 *)(arg0 + 0x10) >= 0) {
+        if (--arg0->unk10 >= 0) {
             return;
         }
-        if (--*(s8 *)(arg0 + 0x24) < 0) {
+        if (--arg0->unk24 < 0) {
             func_0889E440(arg0);
-            *(s32 *)(arg0 + 0x20) = 2;
+            arg0->unk20 = 2;
             return;
         }
-        func_0889D8A8(D_09A0B544, arg0 + 0x18, 4, (s32 *)(arg0 + 0x14));
-        *(s32 *)(arg0 + 0x10) = 0x96;
+        func_0889D8A8(D_09A0B544, (char *)arg0->unk18, 4, &arg0->unk14);
+        arg0->unk10 = 0x96;
     }
 }

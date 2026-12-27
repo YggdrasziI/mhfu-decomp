@@ -12,6 +12,8 @@
  * blocks). Names are hypotheses read from the code.
  */
 #include "unk_mtx.h"
+#include "unk_objects.h"
+#include "unk_model.h"
 
 #pragma optimize_for_size off
 
@@ -85,7 +87,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09C374D8_game_sub(char *arg0, f32 r) {
+void func_09C374D8_game_sub(Unk09A652A0 *arg0, f32 r) {
     Vec a;
     Vec b;
     Vec dir;
@@ -95,20 +97,20 @@ void func_09C374D8_game_sub(char *arg0, f32 r) {
     Vec side;
     Vec fwd;
     Vec v20;
-    char *p;
+    UnkObj_A_80_110 *p;
 
-    p = *(char **)(arg0 + 0x190);
-    a.x = *(f32 *)(p + 0xC90);
-    a.y = *(f32 *)(p + 0xC94);
-    a.z = *(f32 *)(p + 0xC98);
-    b.x = *(f32 *)(p + 0x1380);
-    b.y = *(f32 *)(p + 0x1384);
-    b.z = *(f32 *)(p + 0x1388);
+    p = (UnkObj_A_80_110 *)(((char *)arg0->unk80.unk110[0]));
+    a.x = *(f32 *)((char *)p + 0xC90);
+    a.y = *(f32 *)((char *)p + 0xC94);
+    a.z = *(f32 *)((char *)p + 0xC98);
+    b.x = *(f32 *)((char *)p + 0x1380);
+    b.y = *(f32 *)((char *)p + 0x1384);
+    b.z = *(f32 *)((char *)p + 0x1388);
     vec_add(&a, &b, &a);
     vec_scale(&a, &a, 0.5f);
-    b.x = *(f32 *)(p + 0x2F40);
-    b.y = *(f32 *)(p + 0x2F44);
-    b.z = *(f32 *)(p + 0x2F48);
+    b.x = *(f32 *)((char *)p + 0x2F40);
+    b.y = *(f32 *)((char *)p + 0x2F44);
+    b.z = *(f32 *)((char *)p + 0x2F48);
     vec_sub(&dir, &b, &a);
     func_09C37768_game_sub(&dir, &dir);
     up.x = 0.0f;
@@ -131,8 +133,8 @@ void func_09C374D8_game_sub(char *arg0, f32 r) {
     vec_xform(&m, &dir, &t);
     vec_add(&a, &t, &a);
     vec_sub(&b, &b, &t);
-    vec_copy((Vec *)(arg0 + 0x4A0), &a);
-    *(f32 *)(arg0 + 0x4B0) = r;
-    vec_copy((Vec *)(arg0 + 0x4C0), &b);
-    *(f32 *)(arg0 + 0x4D0) = r;
+    vec_copy((Vec *)&arg0->unk4A0, &a);
+    arg0->unk4B0 = r;
+    vec_copy((Vec *)&arg0->unk4C0, &b);
+    *(f32 *)&arg0->unk4D0 = r;
 }

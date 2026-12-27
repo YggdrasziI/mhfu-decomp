@@ -57,7 +57,7 @@ extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 extern void memcpy(void *, void *, s32);
 }
 
-extern "C" void func_09C267D0_game_sub(char *p, char *r)
+extern "C" void func_09C267D0_game_sub(char *p, Unk089CC438_696FC *r)
 {
     Slot *s;
     unsigned int i;
@@ -68,10 +68,10 @@ extern "C" void func_09C267D0_game_sub(char *p, char *r)
 
     s = ((Tbl *)D_089CC438)->s;
     for (i = 0; i < 5; i++) {
-        if (memcmp(((Tbl *)D_089CC438)->s[i].unk8, r + 0x4E, 0x12) == 0) {
+        if (memcmp(((Tbl *)D_089CC438)->s[i].unk8, &r->unk4E, 0x12) == 0) {
             d = D_089CC438;
-            if (((Tbl *)d)->s[i].unk0 == *(u8 *)(r + 1)) {
-                if ((*(Slot *)((char *)(i * 0x1C) + (s32)d + 0x68740)).unk1 <= func_088581C0(d, *(u16 *)(r + 0x2A))) {
+            if (((Tbl *)d)->s[i].unk0 == r->unk1) {
+                if ((*(Slot *)((char *)(i * 0x1C) + (s32)d + 0x68740)).unk1 <= func_088581C0(d, (u16)r->unk2A)) {
                     ((Slot *)&d->unk4A0.unk672B8.unkFE8[0].unk0)[i].unk4.w = 0;
                     break;
                 }
@@ -90,7 +90,7 @@ extern "C" void func_09C267D0_game_sub(char *p, char *r)
         ((Slot *)(&D_089CC438->unk4A0.unk672B8.unkFE8))[i].unk4.w = 0;
     }
     for (j = 0; j < 5; j++, s++) {
-        if (s->unk1 > func_088581C0(D_089CC438, *(u16 *)(r + 0x2A))) {
+        if (s->unk1 > func_088581C0(D_089CC438, (u16)r->unk2A)) {
             continue;
         }
         for (i = 4; j < i; i--) {
@@ -98,13 +98,13 @@ extern "C" void func_09C267D0_game_sub(char *p, char *r)
                 ((Tbl *)D_089CC438)->s[i] = ((Tbl *)D_089CC438)->s[i - 1];
             }
         }
-        s->unk0 = *(u8 *)(r + 1);
-        s->unk1 = func_088581C0(D_089CC438, *(u16 *)(r + 0x2A));
+        s->unk0 = r->unk1;
+        s->unk1 = func_088581C0(D_089CC438, (u16)r->unk2A);
         sceRtcGetCurrentClockLocalTime(&t);
         s->unk4.d.year = t.year;
         s->unk4.d.month = t.month;
         s->unk4.d.day = t.day;
-        memcpy(s->unk8, r + 0x4E, 0x12);
+        memcpy(s->unk8, &r->unk4E, 0x12);
         return;
     }
 }

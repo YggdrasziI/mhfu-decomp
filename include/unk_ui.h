@@ -214,7 +214,8 @@ typedef struct Unk089CBBEC {
     /* 0x111E */ unsigned short unk111E;
     char pad1120[0xC];
     /* 0x112C */ unsigned char unk112C;
-    char pad112D[0xB];
+    /* 0x112D */ signed char unk112D;
+    char pad112E[0xA];
     /* 0x1138 */ unsigned char unk1138;
     char pad1139[0xB];
     /* 0x1144 */ unsigned char unk1144;

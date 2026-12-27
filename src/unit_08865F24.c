@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 #include "unk_objects.h"
+#include "unk_vec.h"
 
 typedef short s16;
 typedef int s32;
@@ -10,11 +11,11 @@ typedef float f32;
 
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, int);
 
-void func_08865F24(UnkObj_A *arg0, char *arg1, s16 arg2) {
+void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2) {
     UnkObj_A_80_110 *temp_v0;
 
     temp_v0 = func_0886421C(&arg0->unk80, (s32) arg2);
     *(f32 *)arg1 = temp_v0->unkD0[12];
-    *(f32 *)(arg1 + 4) = temp_v0->unkD0[13];
-    *(f32 *)(arg1 + 8) = temp_v0->unkD0[14];
+    arg1->y = temp_v0->unkD0[13];
+    arg1->z = temp_v0->unkD0[14];
 }

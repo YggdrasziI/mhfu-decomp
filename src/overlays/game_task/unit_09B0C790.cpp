@@ -26,7 +26,7 @@ s32 func_09B0C790_game_task(Unk089BC65C *self, Unk089BC65C_790 *arg) {
     s32 r;
 
     r = 0;
-    t = D_09BDAA80_game_task[*(u8 *)((char *)arg + 0x6B)];
+    t = D_09BDAA80_game_task[arg->unk6B];
     if (t == 0) {
         return r;
     }

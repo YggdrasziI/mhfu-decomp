@@ -1,6 +1,7 @@
 /* unit_09AEE6D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEE6D0_lobby_task.
  */
+#include "unk_net.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -22,17 +23,17 @@ extern s32 sceNetAdhocctlAddHandler(void (*)(s32, s32), void *);
 extern s32 sceWlanGetEtherAddr(u8 *);
 extern void memcpy(void *, void *, s32);
 extern void func_09AEF2D0_lobby_task(s32, s32);
-extern void func_09AEEAC8_lobby_task(char *);
+extern void func_09AEEAC8_lobby_task(Unk09B23B10 *);
 
 /* Starts the ad hoc libraries and fills the discover parameters; 0 or the error. */
-s32 func_09AEE6D0_lobby_task(char *arg0) {
+s32 func_09AEE6D0_lobby_task(Unk09B23B10 *arg0) {
     char name[8];
     s32 ret;
 
-    *(u8 *)(arg0 + 0x48) = 0;
-    *(u8 *)(arg0 + 0x51) = 0;
+    arg0->unk48 = 0;
+    arg0->unk51 = 0;
     D_09B23B18_lobby_task = 0;
-    *(s32 *)(arg0 + 0x14) = -1;
+    arg0->unk14 = -1;
     ret = sceNetInit(0x80000, 0x1E, 0, 0x1E, 0);
     if (ret < 0) {
         return ret;
@@ -53,13 +54,13 @@ s32 func_09AEE6D0_lobby_task(char *arg0) {
         func_09AEEAC8_lobby_task(arg0);
         return ret;
     }
-    *(s32 *)(arg0 + 0x14) = ret;
+    arg0->unk14 = ret;
     memcpy(name, D_09B0D5C8_lobby_task, 8);
     *(s32 *)arg0 = 1;
-    memcpy(arg0 + 4, name, 8);
-    *(s32 *)(arg0 + 0xC) = 0x3C;
-    *(s32 *)(arg0 + 0x10) = 0;
-    ret = sceWlanGetEtherAddr((u8 *)(arg0 + 0x49));
+    memcpy((char *)arg0 + 4, name, 8);
+    arg0->unkC = 0x3C;
+    arg0->unk10 = 0;
+    ret = sceWlanGetEtherAddr(arg0->unk49);
     if (ret < 0) {
         func_09AEEAC8_lobby_task(arg0);
         return ret;

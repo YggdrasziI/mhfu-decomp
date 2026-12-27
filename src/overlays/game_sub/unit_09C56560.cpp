@@ -35,10 +35,10 @@ typedef struct {
 
 extern "C" {
 extern s32 func_09C556E0_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2, char *arg3, s32 arg4, s32 arg5);
-void func_09C56560_game_sub(Unk088CE05C *arg0);
+void func_09C56560_game_sub(Unk09A652A0 *arg0);
 }
 
-void func_09C56560_game_sub(Unk088CE05C *arg0) {
+void func_09C56560_game_sub(Unk09A652A0 *arg0) {
     Hdr *h;
     Row *row;
     Ent *e;

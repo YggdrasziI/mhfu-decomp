@@ -11,7 +11,7 @@ typedef int s32;
 void Unk089CBBE4_B0::func_0888A164() {
     *(s32 *)&this->unk88 = 0x3F75BE0B;
     *(s32 *)&this->unk80 = 0;
-    *(s32 *)((char *)this + 0xA4) = 0;
+    this->unkA4 = 0;
     *(s32 *)&this->unkB0 = 0;
     this->unkE4 = 0xF;
     this->unkE0 = 0;

@@ -68,7 +68,7 @@ s32 func_0888AFEC(Unk089CBBE4_B0 *arg0) {
         *(s16 *)(s1 + 0x62) = 0;
         *(f32 *)(s1 + 0x54) = 512.0f;
         *(f32 *)(s1 + 0x58) = 512.0f;
-        arg0->unk94 = *(s16 *)((char *)arg0 + 0x96) = -1;
+        arg0->unk94 = arg0->unk96 = -1;
     case 1:
         ret = func_0888B1C0(arg0);
         if (ret > 0) {

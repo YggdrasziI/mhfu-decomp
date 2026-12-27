@@ -24,10 +24,10 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern Entry D_0893843C[];
 extern u16 D_0893843E[];
 extern char *func_088B89B0(s32, s32);
-extern u8 func_0888CC10(char *);
+extern u8 func_0888CC10(Unk089CBBE4_B0 *);
 
-s32 func_0888C9F8(char *arg0) {
-    char *s = arg0 + 0xA0;
+s32 func_0888C9F8(Unk089CBBE4_B0 *arg0) {
+    char *s = (char *)arg0 + 0xA0;
     Unk089CBBE4 *g = D_089CBBE4;
     s32 ret;
     s32 i;
@@ -35,12 +35,12 @@ s32 func_0888C9F8(char *arg0) {
     s32 p;
     Unk09A4F0D0 *r;
 
-    if (*(u8 *)(arg0 + 0x13A) != 0 && (g->unkA72 & 1) &&
+    if (arg0->unk13A != 0 && (g->unkA72 & 1) &&
         D_089CC438->unk480 == 0) {
         return 1;
     }
     ret = 0;
-    switch (*(u8 *)(arg0 + 0x9C)) {
+    switch (arg0->unk9C) {
     case 0:
         *(s32 *)(s + 0x40) = 0;
         for (i = 0; D_0893843C[i].id != 0xFFFF; i++) {
@@ -66,28 +66,28 @@ s32 func_0888C9F8(char *arg0) {
         if (e->flags & 4) {
             *(u8 *)(s + 0x9A) = 1;
         }
-        *(s16 *)(arg0 + 0x94) = 0;
+        arg0->unk94 = 0;
         if (g->unkA7A == 1) {
-            *(s16 *)(arg0 + 0x96) = 0;
+            arg0->unk96 = 0;
         } else {
-            *(s16 *)(arg0 + 0x96) = 2;
+            arg0->unk96 = 2;
         }
-        *(u8 *)(arg0 + 0x9C) = 1;
+        arg0->unk9C = 1;
     case 1:
         func_0888CC10(arg0);
-        if (*(s16 *)(arg0 + 0x96) != 0) {
-            *(s16 *)(arg0 + 0x96) = *(s16 *)(arg0 + 0x96) - 1;
+        if (arg0->unk96 != 0) {
+            arg0->unk96 = arg0->unk96 - 1;
             break;
         }
-        *(u8 *)(arg0 + 0x9C) = 2;
+        arg0->unk9C = 2;
     case 2:
         if (func_0888CC10(arg0) == 0) {
-            *(s16 *)(arg0 + 0x94) = *(s16 *)(arg0 + 0x94) + 1;
+            arg0->unk94 = arg0->unk94 + 1;
             break;
         }
-        *(u8 *)(arg0 + 0x9C) = 3;
+        arg0->unk9C = 3;
     case 3:
-        *(s16 *)(arg0 + 0x94) = 0;
+        arg0->unk94 = 0;
         ret = 1;
         break;
     default:

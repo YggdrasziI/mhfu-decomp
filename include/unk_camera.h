@@ -37,11 +37,13 @@ typedef struct Unk089CBBE4_B0 {
     /* 0x92 */ unsigned char unk92;
     char pad93[0x1];
     /* 0x94 */ short unk94;
-    char pad96[0x2];
+    /* 0x96 */ short unk96;
     /* 0x98 */ unsigned char unk98; /* step */
     char pad99[0x3];
     /* 0x9C */ unsigned char unk9C; /* step of the passage from the view before */
-    char pad9D[0x13];
+    char pad9D[0x7];
+    /* 0xA4 */ int unkA4;
+    char padA8[0x8];
     /* 0xB0 */ signed char unkB0;
     char padB1[0x2F];
     /* 0xE0 */ unsigned char unkE0;
@@ -51,7 +53,8 @@ typedef struct Unk089CBBE4_B0 {
     /* 0xEE */ unsigned char unkEE;
     /* 0xEF */ signed char unkEF;
     /* 0xF0 */ int unkF0;
-    char padF4[0xC];
+    char padF4[0x8];
+    /* 0xFC */ int unkFC;
     /* 0x100 */ float unk100;
     /* 0x104 */ int unk104;
     char pad108[0x1];

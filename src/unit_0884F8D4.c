@@ -25,7 +25,7 @@ Unk089CC438 *func_0884F8D4(Unk089CC438 *arg0) {
     arg0->unk2E = 0;
     arg0->unk28 = 0;
     arg0->unk422 = 0;
-    *(u16 *)((char *)arg0 + 0x20) = 0xFFFF;
+    arg0->unk20 = 0xFFFF;
     arg0->unk47C = 0;
     arg0->unk424 = 0;
     memset(&arg0->unk4A0, 0, 0x6A938);

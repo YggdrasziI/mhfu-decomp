@@ -34,7 +34,7 @@ extern s32 func_08866284(UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
-s32 func_09C55FA0_game_sub(Unk088CE05C *arg0, s32 arg1) {
+s32 func_09C55FA0_game_sub(Unk09A652A0 *arg0, s32 arg1) {
     s8 a;
     s8 d;
     s8 c;

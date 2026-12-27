@@ -24,7 +24,8 @@ typedef struct Unk09B22D70_2C {
 } Unk09B22D70_2C;
 
 typedef struct Unk09B22D70_12C74 {
-    char pad0[0x2];
+    char pad0[0x1];
+    /* 0x1 */ unsigned char unk1;
     /* 0x2 */ unsigned short unk2;
     char pad4[0x10];
     /* 0x14 */ unsigned short unk14;

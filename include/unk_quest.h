@@ -12,9 +12,11 @@ typedef struct Unk08A62C7C_6C {
 
 /* 0x88 bytes: size from the memset in unit_09A5F768; the first 0x24 bytes are those of func_088585E8 */
 typedef struct Unk08A62C7C_684 {
-    char pad0[0x4];
+    char pad0[0x1];
+    /* 0x1 */ signed char unk1;
+    /* 0x2 */ unsigned short unk2;
     /* 0x4 */ short unk4;
-    char pad6[0x2];
+    /* 0x6 */ short unk6;
     /* 0x8 */ unsigned char unk8[3];
     char padB[0x1];
     /* 0xC */ int unkC[3];
@@ -74,7 +76,11 @@ typedef struct Unk08A62C7C {
     char pad22[0x2];
     /* 0x24 */ char *unk24;
     /* 0x28 */ int unk28;
-    char pad2C[0x20];
+    char pad2C[0x4];
+    /* 0x30 */ unsigned int unk30;
+    char pad34[0x16];
+    /* 0x4A */ unsigned char unk4A;
+    char pad4B[0x1];
     /* 0x4C */ char *unk4C;
     /* 0x50 */ int unk50;
     /* 0x54 */ char *unk54;
@@ -152,7 +158,11 @@ typedef struct Unk08A62C7C {
     /* 0x767 */ unsigned char unk767;
     /* 0x768 */ Unk08A62C7C_768 unk768[2];
     /* 0x7C0 */ signed char unk7C0;
-    char pad7C1[0xDF];
+    char pad7C1[0x67];
+    /* 0x828 */ char *unk828;
+    char pad82C[0x4C];
+    /* 0x878 */ unsigned short unk878;
+    char pad87A[0x26];
     /* 0x8A0 */ int unk8A0;
     /* 0x8A4 */ signed char unk8A4;
     char pad8A5[0x3];

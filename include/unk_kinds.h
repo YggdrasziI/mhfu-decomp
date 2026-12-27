@@ -1174,7 +1174,7 @@ typedef struct Unk089BC65C_790 {
     char pad5C[0xD];
     /* 0x69 */ signed char unk69;
     /* 0x6A */ signed char unk6A;
-    char pad6B[0x1];
+    /* 0x6B */ unsigned char unk6B;
     /* 0x6C */ short unk6C;
     /* 0x6E */ unsigned char unk6E;
     char pad6F[0x5];
