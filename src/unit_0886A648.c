@@ -7,7 +7,6 @@
 #include "unk_quest.h"
 
 /* func_0886A648 */
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;

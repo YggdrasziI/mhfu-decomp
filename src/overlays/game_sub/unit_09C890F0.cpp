@@ -20,7 +20,6 @@
  * (andi 0xFF); one static inline per PMF use.
  * Structure and member names are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

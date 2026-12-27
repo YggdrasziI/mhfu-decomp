@@ -1,7 +1,6 @@
 /* func_09D28630_em82 (em82.ovl, ULES01213) */
 #include "unk_game.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

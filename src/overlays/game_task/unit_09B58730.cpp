@@ -14,8 +14,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-#pragma optimize_for_size off
-
 extern "C" {
 extern f32 D_09BF6860_game_task[];
 extern u8 func_08864348(float, UnkObj_A_80 *, s32);

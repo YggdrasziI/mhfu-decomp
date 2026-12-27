@@ -6,8 +6,6 @@
 
 typedef signed char s8;
 
-#pragma optimize_for_size off
-
 Unk089CBBEC_112A *func_0882A248(Unk089CBBEC *p) {
     int i;
 

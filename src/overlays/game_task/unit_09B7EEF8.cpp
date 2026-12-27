@@ -11,7 +11,6 @@ extern "C" {
 /* Next shot of a burst: places the object around its owner (random ring for
  * kinds 16-19, table offset otherwise) on the ground, with effects for the
  * local player. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

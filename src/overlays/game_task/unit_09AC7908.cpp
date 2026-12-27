@@ -15,8 +15,6 @@
  * `if (broke)` (an `s32` flag lends its 1 to the bit shifts).
  */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;

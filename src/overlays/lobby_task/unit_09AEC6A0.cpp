@@ -15,7 +15,6 @@
 /* Draws one page (10 x 10 slots) of the item or equipment box, the cursor and the name of
  * the selected slot. The flag 0x10 selects the equipment box.
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

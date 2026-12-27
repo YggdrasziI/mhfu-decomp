@@ -1,4 +1,3 @@
-#pragma optimize_for_size off
 /* unit_09AD52C8: overlay game_task.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09AD52C8_game_task.

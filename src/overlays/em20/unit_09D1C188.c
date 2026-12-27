@@ -1,7 +1,6 @@
 /* func_09D1C188_em20 (em20.ovl, ULES01213) */
 #include "unk_player.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;

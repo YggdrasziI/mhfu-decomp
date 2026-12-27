@@ -34,8 +34,6 @@ extern int func_0881CB0C(Unk089CBBEC *o);
 extern s32 func_0881E8F8(Unk089CBBEC *arg0);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 
-#pragma optimize_for_size off
-
 s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
     Unk088CE05C *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 ret = 1;

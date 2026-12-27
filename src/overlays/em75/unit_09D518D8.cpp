@@ -10,7 +10,6 @@ extern "C" {
  * the fall term, turned around y by +0x10 and added to the start point at +0x20.
  * Descriptions are read from the code. */
 typedef unsigned short u16;
-#pragma optimize_for_size off
 
 typedef unsigned int u32;
 typedef int s32;

@@ -10,7 +10,6 @@
  * stream up to the matching end marker when the test fails. VObj is a
  * placeholder class (virtual calls at vtable offsets 0x98, 0xA0, 0xA8, 0xD0,
  * 0xD8). Names are hypotheses read from the code.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
 typedef int s32;
 typedef signed char s8;
@@ -20,7 +19,6 @@ extern "C" u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3)
 extern "C" u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 extern "C" u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
-#pragma optimize_for_size off
 extern "C" u8 *func_09ABF9D0_game_task(Unk09AC46B0 *self, u8 *p) {
     u8 k;
     u8 v;

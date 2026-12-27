@@ -10,7 +10,6 @@
 #include "unk_empty.h"
 #include "unk_player.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

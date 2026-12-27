@@ -340,16 +340,12 @@ static void func_09D22C40_em02(f32 *dst) {
 
 /* func_09D22C58_em02: converts three u16 angles (65536 units per turn) to radians. */
 
-#pragma optimize_for_size off
-
 void func_09D22C58_em02(f32 *arg0, u16 *arg1) {
     arg0[0] = 9.58738e-5f * (s32)arg1[0];
     arg0[1] = 9.58738e-5f * (s32)arg1[2];
     arg0[2] = 9.58738e-5f * (s32)arg1[4];
     ((s32 *)arg0)[3] = 0;
 }
-
-#pragma optimize_for_size reset
 
 extern s8 *D_09D29F78_em02;
 extern u8 func_08864348(UnkObj_A_80 *e, s32 a1, f32 t);
@@ -397,8 +393,6 @@ void func_09D22CA8_em02(Unk09AC46B0 *p, s32 on) {
         break;
     }
 }
-
-#pragma optimize_for_size off
 
 void func_09D22F00_em02(Unk09AC46B0 *p) {
     Vec v;

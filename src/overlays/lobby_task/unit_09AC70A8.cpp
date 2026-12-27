@@ -4,7 +4,6 @@
 #include "unk_village.h"
 #include "unk_objects.h"
 #include "unk_classes.h"
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

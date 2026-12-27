@@ -29,7 +29,6 @@
  * random generator returns u32 here (unsigned float conversion in kinds 2
  * and 12), (u16) casts where the original masks it.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

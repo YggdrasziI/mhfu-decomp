@@ -1,7 +1,6 @@
 /* unit_0886F894: 0x0886F894-0x08870194 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  *
  * Optimized for speed (the space-filling loop is unrolled by 8).
  * The outer walk is a guarded do/while so that `off` (the slot offset) is
@@ -14,7 +13,6 @@
 #include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_quest.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

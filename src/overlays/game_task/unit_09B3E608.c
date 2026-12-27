@@ -8,8 +8,6 @@
 /* func_09B3E608_game_task: sets +0x4B4 and +0x35E to 5, then steps the byte
  * state at +0x1D5 (states 0 to 6). */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;

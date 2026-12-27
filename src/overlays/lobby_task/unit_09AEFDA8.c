@@ -8,8 +8,6 @@
 
 /* Fills the list for the chosen mode, locks the lines and sets the help text. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

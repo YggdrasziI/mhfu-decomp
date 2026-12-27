@@ -13,8 +13,6 @@ typedef int s32;
 typedef short s16;
 typedef signed char s8;
 
-#pragma optimize_for_size off
-
 extern "C" void func_09AD4B58_game_task(Unk09AC46B0 *o) {
     s8 i;
 

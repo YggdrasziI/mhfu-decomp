@@ -11,7 +11,6 @@
  * 0x089BF74C). For each point of the list that passes func_08816060, sets the
  * translation of a local identity matrix (VFPU vmidt.q, notes/COMPILER.md),
  * then picks one of two bytes by the squared distance to func_088140C4. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

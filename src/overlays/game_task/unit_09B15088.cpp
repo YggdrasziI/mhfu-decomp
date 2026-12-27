@@ -9,7 +9,6 @@
 /* func_09B15088_game_task: refreshes the state copy at +0x796 from +0x324;
  * in state 0x3F2, at key 12.0 issues a call whose id depends on the byte
  * at +0x1E8. Offsets are raw. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

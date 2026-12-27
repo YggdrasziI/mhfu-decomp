@@ -9,7 +9,6 @@
 /* func_08868E54: copies a result text after a dialog (hypothesis: the
  * on-screen keyboard, from the neighbouring code). */
 
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

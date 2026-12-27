@@ -5,8 +5,6 @@
 
 #include "unk_snddrv.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 extern Unk09A0C838 *func_0889F4BC(void);

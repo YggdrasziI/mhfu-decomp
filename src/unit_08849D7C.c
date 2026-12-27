@@ -24,7 +24,6 @@
  * it in a2 and keeps the 0x70 argument in the jal delay slot.
  */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef signed char s8;

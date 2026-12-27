@@ -10,8 +10,6 @@ extern "C" {
  * Field meanings are unknown.
  */
 
-#pragma optimize_for_size off
-
 typedef float f32;
 
 static inline void vec_add(Vec *dst, Vec *a, Vec *b) {

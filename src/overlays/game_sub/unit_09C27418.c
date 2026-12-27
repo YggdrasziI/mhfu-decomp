@@ -12,8 +12,6 @@
  * the state kept at D_089CC438 + 0x6A19C / + 0x69BEC (three 0x70-byte
  * entries compared at 0x4E (0x12 bytes) and 0x60 (0x10 bytes)), 0 otherwise. */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;

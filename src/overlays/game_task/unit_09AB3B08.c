@@ -8,8 +8,6 @@
 typedef int s32;
 typedef signed char s8;
 
-#pragma optimize_for_size off
-
 void func_09AB3B08_game_task(Unk09C121B0 *self, s32 value) {
     s32 i;
 

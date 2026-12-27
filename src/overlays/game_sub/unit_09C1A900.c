@@ -3,7 +3,6 @@
  */
 #include "unk_village.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* func_09C1A900_game_sub: walks the six zero-terminated u16 lists of
  * D_089B1EBC and returns 0 as soon as func_0884FE80 rejects an entry
  * (0x290E entries are skipped), 1 otherwise. */

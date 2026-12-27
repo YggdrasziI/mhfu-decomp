@@ -9,8 +9,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-#pragma optimize_for_size off
-
 
 typedef struct Mgr { char pad[0x1220]; char *ent[20]; } Mgr;
 extern "C" {

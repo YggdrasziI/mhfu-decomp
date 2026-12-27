@@ -8,7 +8,6 @@
 
 /* func_09B18C78_game_task: three-step state machine on the byte at +0x1D5.
  * Offsets are raw. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

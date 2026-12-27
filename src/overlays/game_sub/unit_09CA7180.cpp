@@ -19,7 +19,6 @@
  * at +0x44, and runs a 14-frame counter pair; otherwise clears bit 0x10.
  * Field names are hypotheses.
  */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;

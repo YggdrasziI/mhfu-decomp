@@ -9,7 +9,6 @@
  * Returns 1 when the object is within the horizontal radius of one of the 32
  * area records of its map whose flag 2 is set.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;

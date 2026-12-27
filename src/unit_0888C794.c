@@ -3,8 +3,6 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 void func_0888C794(char *arg0, float *u, float *a, float *b, float *c, float *r, s32 n) {

@@ -18,7 +18,6 @@
  * tables: jtbl_09C0C310 (46 words, switch on +0x299, only case 17 has a
  * body) and jtbl_09C0C3C8 (31 words, switch on +0x3CA).
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;

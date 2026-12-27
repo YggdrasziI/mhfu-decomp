@@ -2,7 +2,6 @@
 #include "unk_kinds.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* unit_09D26490: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26490_em83.
  * Scripted sequence: state machine on the byte at +0x1D5 (states 0 to 14,

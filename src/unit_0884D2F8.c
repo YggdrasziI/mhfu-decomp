@@ -12,6 +12,8 @@
  *   list pointer.
  */
 
+#pragma opt_unroll_loops off
+
 #include "unk_task.h"
 #include "unk_draw.h"
 

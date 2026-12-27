@@ -8,8 +8,6 @@
  * (a1 == 0) or D_089B1F14 (a1 != 0); returns 1 when func_0884FE80 accepts
  * every id up to the 0 terminator, 0 otherwise. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

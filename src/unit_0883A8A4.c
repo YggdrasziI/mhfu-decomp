@@ -4,7 +4,6 @@
  */
 #include "unk_sound.h"
 #include "unk_net.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef signed char s8;

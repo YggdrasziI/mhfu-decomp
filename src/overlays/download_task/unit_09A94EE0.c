@@ -6,8 +6,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-#pragma optimize_for_size off
-
 extern char D_09AA7E10_download_task[]; /* "0123456789ABCDEF" */
 
 /* URL-encodes src into dst (size bytes with the terminator), returns the length. */

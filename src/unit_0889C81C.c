@@ -4,7 +4,6 @@
  * 0xBBC the index of the record whose 6-byte key matches func_0889C518().
  */
 #include "unk_net.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

@@ -10,8 +10,6 @@
  * calls atan2 directly: this sets the stack slot order of the inlined
  * locals. s16 rot[3] (not [2]) places the local angles at sp+0x118. */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;

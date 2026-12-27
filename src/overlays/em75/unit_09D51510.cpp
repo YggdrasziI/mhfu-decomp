@@ -12,7 +12,6 @@
  * effects when the ground is reached, state 1 stops it on the ground, state 2
  * fades +0x01 of the motion block out and then sets the handler at +0x78.
  * Descriptions are read from the code. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef signed char s8;

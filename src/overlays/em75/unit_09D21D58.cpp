@@ -1,7 +1,6 @@
 #include "unk_model.h"
 #include "unk_lists.h"
 #include "unk_draw.h"
-#pragma optimize_for_size off
 /* unit_09D21D58: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D21D58_em75.
  * Draws the two 20-point trails at +0x1A0: for each trail whose byte at

@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09A651A0_edit_task.
  */
 #include "unk_task.h"
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;

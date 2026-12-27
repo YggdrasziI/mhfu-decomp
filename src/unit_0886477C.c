@@ -9,7 +9,6 @@
 /* func_0886477C: writes the GE commands of one model group (materials, textures, bone matrices, calls). */
 
 #include "unk_model.h"
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;

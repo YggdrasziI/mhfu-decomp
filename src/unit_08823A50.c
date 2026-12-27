@@ -18,8 +18,6 @@ extern u8 func_088567B4(Unk089CC438 *);
 extern void func_0885A1B8(Unk089CBBEC_E28 *);
 extern void func_08890E08(Unk08A631A8 *, s8);
 
-#pragma optimize_for_size off
-
 void func_08823A50(Unk089CBBEC *arg0) {
     s32 i;
 

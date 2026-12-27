@@ -9,7 +9,6 @@
  * with 1 (the original reuses the $a1 = 1 of the compare), returns
  * 0; otherwise 0. VObj is a placeholder class (C++ for the virtual call).
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 

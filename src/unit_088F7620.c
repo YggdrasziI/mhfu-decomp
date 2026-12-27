@@ -129,7 +129,6 @@ static inline void clear(char *q, u32 n) {
     }
 }
 
-#pragma optimize_for_size off
 #pragma opt_unroll_loops off
 
 #define R (&((Big *) arg1)->recs[i])

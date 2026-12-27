@@ -7,8 +7,6 @@
 
 /* func_0886D024 */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;

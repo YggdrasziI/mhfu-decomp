@@ -19,7 +19,6 @@
  * pointer is the parameter itself, stepped once before the loop and in the
  * `for` step after the counter; r[] declared before used[].
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

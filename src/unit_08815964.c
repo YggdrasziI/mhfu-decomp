@@ -16,7 +16,6 @@
  * matrix operations are VFPU `asm` blocks (notes/COMPILER.md); the arc
  * tangent block is the one of unit_088D2E18.
  */
-#pragma optimize_for_size off
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;

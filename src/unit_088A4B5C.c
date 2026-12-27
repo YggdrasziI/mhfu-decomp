@@ -1,7 +1,5 @@
 /* unit_088A4B5C: 0x088A4B5C-0x088A4BC4 (ULES01213) */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 extern s32 func_088A47C4(s32);

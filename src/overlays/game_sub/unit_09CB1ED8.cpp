@@ -18,8 +18,6 @@
  * Names are hypotheses read from the code.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned int u32;

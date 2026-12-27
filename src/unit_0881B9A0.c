@@ -17,7 +17,6 @@
  * for the first inner loop; declaration order from a scripted search.
  */
 
-#pragma optimize_for_size off
 #pragma opt_strength_reduction off
 typedef int s32;
 typedef unsigned int u32;

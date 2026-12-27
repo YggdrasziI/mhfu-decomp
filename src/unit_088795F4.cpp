@@ -10,7 +10,6 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef short s16;

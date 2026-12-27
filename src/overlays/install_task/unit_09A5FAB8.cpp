@@ -13,8 +13,6 @@
  * utility, then copies the files in two alternating 0x370000 byte buffers, each one
  * written as a savedata file. Returns 0 (running), 1 (given up) or 2 (finished). */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef long long s64;

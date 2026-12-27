@@ -7,8 +7,6 @@
  * +0x19BC0 (0x52 entries) or +0x1AB20 (0x100 entries), then clears arg2
  * flag bytes from its index and calls func_09C56DA8 on each element. */
 
-#pragma optimize_for_size off
-
 typedef short s16;
 typedef int s32;
 typedef unsigned char u8;

@@ -9,7 +9,6 @@
  * (height from +0x2A0 and +0x2A8), moved by an offset turned by the object's
  * angles. Names are hypotheses read from the code. */
 
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned short u16;

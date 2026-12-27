@@ -8,7 +8,6 @@
  * the command byte, each command advances the pointer by the size of its
  * operands (some sizes depend on a following type byte). Returns the
  * pointer past the command. */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 

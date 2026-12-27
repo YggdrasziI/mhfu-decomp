@@ -14,8 +14,6 @@
 
 /* State byte at +0x1D5: aims (angle at +0x320, height at +0x2C4) and draws the prompt. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

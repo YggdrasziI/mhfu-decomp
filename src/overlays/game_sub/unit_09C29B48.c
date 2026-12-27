@@ -15,8 +15,6 @@
  * Speed setting (the clearing loop is unrolled by eight). The first loop has
  * its own counter j; declaration order found by search. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

@@ -23,7 +23,6 @@
  * two-arm switch (`beql` + `b`, both slots `lb`); statement order searched
  * in the blocks that reload the model pointers and emit the GE value.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

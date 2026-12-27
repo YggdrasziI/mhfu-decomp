@@ -14,7 +14,6 @@
  * Owns the pointer-to-member constant {0, 0x24, 0} at 0x09BB7B70 (.data,
  * 12 bytes). Obj and C are placeholder types; field names are offsets.
  */
-#pragma optimize_for_size off
 
 typedef unsigned short u16;
 typedef int s32;

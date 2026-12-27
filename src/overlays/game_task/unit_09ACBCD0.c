@@ -9,7 +9,6 @@
  * func_08865BAC accepts obj, plays an effect through func_08883B54 with the
  * four floats copied to a stack vector; returns its result, else 0.
  */
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

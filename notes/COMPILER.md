@@ -355,7 +355,12 @@ in one unit with all its callers: mlSndDrv.c (0x088A014C-0x088A1500),
 unit_088A6A78 (0x088A6A78-0x088A6C48), unit_088AD2FC (0x088AD2FC-0x088AD63C).
 In each case the callee has no caller outside that range.
 
-## Speed and space (2026-11-16)
+## Speed and space (2026-11-16, build moved to speed on 2026-12-27)
+
+**The build uses `-O4,p` since 2026-12-27.** The text below until the census explains the
+first choice, `-O4`, which was wrong. A unit that needs another setting says so by a pragma
+at its top: `#pragma opt_unroll_loops off` (43 units, 34 of them since this change) or `#pragma optimize_for_size on`
+(26 units, one of them for some of its functions only).
 
 `-O4` alone and `-O4,p` (`-opt speed`) give the same code on almost every function,
 but not on all, and both kinds exist in the game:
@@ -374,8 +379,8 @@ what looks like one object (hypothesis: pragmas in the source or in a header, no
 the command line). func_088FB2B0 (NonMatching) points the same way: in speed
 mode the compiler unrolls its `v /= 12` loop by 8 while the original divides once
 per pass; `#pragma opt_unroll_loops off` gives the original loop (hypothesis: the
-original source turned unrolling off there). The build keeps `-O4`; a unit that needs the speed setting says
-`#pragma optimize_for_size off` at its top, with the reason in its header comment.
+original source turned unrolling off there). The build kept `-O4` then, with
+`#pragma optimize_for_size off` at the top of each unit that needs the speed setting.
 
 **Census of 2026-12-27**, every unit compiled with each setting (14,705 units with code):
 2,104 give the original code only with the speed setting, 73 only with the size setting,
@@ -389,11 +394,13 @@ a form that is not the original one. For it:
 - a pointer or an offset moved by hand (`p += 0x14`, `off += 4`) is what the size setting needs
   to give the code that `base->array[i]` gives with the speed setting.
 
-Against it, 59 units still need the size setting. 29 of them share one helper, the copy of a
-packet in the display list (`submit`): in speed mode its loop is unrolled by 8. All 29 match
-with `#pragma opt_unroll_loops off` added. Without that pragma, `for (i = 0; i < n; i++,
-list->unk80198++, src++)` is not unrolled and leaves one instruction (`sw`) at another
-place in func_0882DAC0; no exact form found yet.
+Against it, 59 units needed the size setting when the build changed. 34 of them only need
+the loops not to be unrolled: 29 share one helper, the copy of a packet in the display list
+(`submit`), whose loop is unrolled by 8 in speed mode. Without a pragma, `for (i = 0; i < n;
+i++, list->unk80198++, src++)` is not unrolled and leaves one instruction (`sw`) at another
+place in func_0882DAC0; no exact form found yet. The other 25 have not been studied one by
+one (hypothesis: they are not written in their original form). Part of the
+functions of unit_09A659A0 (download_task) need size too.
 
 Third-party sources that are kept unmodified cannot carry the pragma: their
 directory gets `-O4,p` from `[compiler.dir_flags]` of `decomp.toml`, which gives the

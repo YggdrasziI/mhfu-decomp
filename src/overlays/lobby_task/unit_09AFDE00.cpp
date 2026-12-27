@@ -6,7 +6,6 @@
 #include "unk_vec.h"
 #include "unk_effects.h"
 
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

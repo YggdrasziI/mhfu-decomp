@@ -8,8 +8,6 @@
 
 /* func_08889CAC: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;

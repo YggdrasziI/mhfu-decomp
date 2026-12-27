@@ -4,7 +4,6 @@
  * Field names are not known.
  */
 #include "unk_sound.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

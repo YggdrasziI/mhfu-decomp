@@ -8,6 +8,9 @@
  *
  * C++: the flag tests are bool conversions.
  */
+
+#pragma optimize_for_size on
+
 #include "unk_monsters.h"
 #include "unk_parts.h"
 #include "unk_camera.h"

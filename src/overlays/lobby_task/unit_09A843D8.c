@@ -12,8 +12,6 @@
  * or the lower window, page 0 (name, price, owned), 1 (description) or 2.
  */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

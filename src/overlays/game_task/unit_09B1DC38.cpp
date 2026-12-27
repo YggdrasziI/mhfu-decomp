@@ -13,7 +13,6 @@
  * the second argument is zero, calls virtual slot 0xF4 and sets the flag bits
  * at 0x2B8 by kind. VObj is a placeholder class.
  */
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 
 typedef signed char s8;

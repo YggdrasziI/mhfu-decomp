@@ -16,8 +16,6 @@
  * before the s16 kind (it sets the order of the argument set-up). The inner
  * tests on kind == 6 are one-case switches (beql to the 0x10 call). */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

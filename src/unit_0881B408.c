@@ -18,7 +18,6 @@
  * the body and the for header to match the original order.
  */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

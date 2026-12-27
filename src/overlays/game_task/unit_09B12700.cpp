@@ -12,7 +12,6 @@
  * an id chosen from +0x1E8 / +0x4AE. Names and structures are hypotheses
  * read from the code.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

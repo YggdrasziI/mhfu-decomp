@@ -22,7 +22,6 @@
  * `switch` (beql to the body); the three flags are `u8` tested with `!= 0`.
  */
 
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 
 typedef signed char s8;

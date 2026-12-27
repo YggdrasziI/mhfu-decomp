@@ -26,7 +26,6 @@
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

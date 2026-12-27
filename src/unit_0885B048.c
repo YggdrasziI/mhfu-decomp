@@ -14,8 +14,6 @@
  * selection is a switch so the else value is masked from the shared 1.
  * func_0885B160 keeps its src/ prototype; its result is read as (u8). */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

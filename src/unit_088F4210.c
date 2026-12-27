@@ -5,6 +5,9 @@
  * of arg3 / 99: two vertices and nine display-list commands, copied to the
  * display list of D_08A62C40.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_cards.h"
 #include "unk_draw.h"
 #include "unk_ui.h"

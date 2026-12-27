@@ -1,6 +1,9 @@
 /* unit_09C19B10: 0x09C19B10-0x09C1A130, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C19B10_demo_sub.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_demo.h"
 #include "unk_heap.h"
 #include "unk_draw.h"

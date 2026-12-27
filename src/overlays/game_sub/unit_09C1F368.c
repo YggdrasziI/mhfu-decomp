@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09C1F368_game_sub.
  */
 #include "unk_village.h"
-#pragma optimize_for_size off
 /* unit_09C1F368: 0x09C1F368-0x09C1F3D8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1F368_game_sub.
  */

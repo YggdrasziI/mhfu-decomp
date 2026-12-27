@@ -1,7 +1,6 @@
 /* func_09D21440_em07 (em07.ovl, ULES01213) */
 #include "unk_objects.h"
 #include "unk_kinds.h"
-#pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;

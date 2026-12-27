@@ -5,7 +5,6 @@
  */
 #include "unk_sound.h"
 #include "unk_lists.h"
-#pragma optimize_for_size off
 
 typedef short s16;
 

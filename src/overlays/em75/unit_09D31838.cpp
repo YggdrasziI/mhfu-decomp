@@ -6,7 +6,6 @@
 
 /* Scripted sequence on the byte at +0x1D5 (0 to 5), left early when
  * func_09AD7EA8 returns 1. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

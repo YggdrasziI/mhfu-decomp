@@ -18,8 +18,6 @@
  * the atan2 sits in the nested inline vec_yaw (slot allocated last).
  */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;

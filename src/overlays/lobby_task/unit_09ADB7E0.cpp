@@ -43,8 +43,6 @@ extern char *func_09ADBB00_lobby_task(char *);
 extern s32 func_09ADBB28_lobby_task(char *);
 extern void func_09ADBAA8_lobby_task(float *m);
 
-#pragma optimize_for_size off
-
 s32 func_09ADB7E0_lobby_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;

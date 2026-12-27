@@ -24,7 +24,6 @@
  * takes (src, dst, s); several if/else arms are written in the original's
  * branch order (test inverted).
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

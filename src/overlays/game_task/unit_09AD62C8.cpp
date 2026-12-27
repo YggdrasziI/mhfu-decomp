@@ -15,8 +15,6 @@
  * on a hit. Names and structures are hypotheses read from the code.
  * C++ for the virtual call at vtable +0x6C. Speed setting. */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef int s32;
 typedef short s16;

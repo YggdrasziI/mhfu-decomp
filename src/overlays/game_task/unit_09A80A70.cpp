@@ -14,7 +14,6 @@
  *
  * Speed setting. Locals are declared in reverse order of their stack slots.
  */
-#pragma optimize_for_size off
 
 extern "C" {
 typedef int s32;

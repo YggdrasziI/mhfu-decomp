@@ -3,8 +3,6 @@
  * Bounds (hypothesis): one function, func_09A87C78_game_task.
  */
 
-#pragma optimize_for_size off
-
 #include "unk_objects.h"
 
 typedef signed char s8;

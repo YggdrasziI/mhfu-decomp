@@ -7,8 +7,6 @@
  * reloaded.
  */
 
-#pragma optimize_for_size off
-
 #include "unk_msg.h"
 
 /* Copies the optional fields flagged in arg1 into the record arg0. */

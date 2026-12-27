@@ -11,7 +11,6 @@
  * the value of its entry, or of the end entry, to 0x54E.
  */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

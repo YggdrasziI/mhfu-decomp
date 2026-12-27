@@ -15,8 +15,6 @@
 typedef unsigned char u8;
 typedef int s32;
 
-#pragma optimize_for_size off
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;

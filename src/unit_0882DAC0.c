@@ -8,6 +8,9 @@
  * - The order of the packet stores was found by search; it sets both the
  *   register allocation (count 4 in a1, colour in t1) and the scheduling.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

@@ -9,7 +9,6 @@
 #include "unk_player.h"
 #include "unk_main.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef signed int s32;
 typedef unsigned short u16;

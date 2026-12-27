@@ -1,7 +1,6 @@
 /* unit_08821CA8: 0x08821CA8-0x08821D48 (ULES01213) */
 #include "unk_objects.h"
 #include "unk_ui.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

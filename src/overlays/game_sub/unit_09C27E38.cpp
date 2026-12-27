@@ -14,8 +14,6 @@
  * Needs the speed setting; the candidate copy is a C++ structure
  * assignment (C gives lh, or member loads out of order). */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

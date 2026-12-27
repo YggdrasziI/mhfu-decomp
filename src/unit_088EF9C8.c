@@ -2,12 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between unit_088EF55C and unit_088EFB18.
  * Starts the system's on-screen keyboard (unit_088EFB18 follows its state).
- *
- * #pragma optimize_for_size off: as in unit_088EF55C, the unit before
- * (hypothesis: same object); the function does not depend on it.
  */
-
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

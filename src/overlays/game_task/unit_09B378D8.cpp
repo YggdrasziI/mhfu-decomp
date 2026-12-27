@@ -11,8 +11,6 @@
  * +0x414 of 1-16 frames (from the halfword at +0x322), state 1 calls
  * func_09B31A40_game_task when it ends. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

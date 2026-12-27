@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09C2BF00_game_sub.
  */
 
+#pragma optimize_for_size on
+
 /* func_09C2BF00_game_sub: walks the object list at +0x19030, unlinks each
  * node (inlined), calls its first virtual method with 1 and frees it with
  * func_08859C40 on +0x19004; then clears the count, the two pools at

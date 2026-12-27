@@ -14,8 +14,6 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 
-#pragma optimize_for_size off
-
 u8 func_09C275C8_game_sub(Unk09CFBBC8 *arg0)
 {
     u8 n;

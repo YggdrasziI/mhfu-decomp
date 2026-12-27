@@ -24,8 +24,6 @@ void func_09ACC180_game_task(Unk09AC46B0 *o, s32 v);
 void func_09ACC230_game_task(Unk09AC46B0 *o, s32 v);
 void func_09ACC2B8_game_task(Unk09AC46B0 *o, s32 v);
 
-#pragma optimize_for_size off
-
 void func_09AC8350_game_task(Unk09AC46B0 *o, s16 *gain, s16 *loss) {
     u32 i;
     s16 max;

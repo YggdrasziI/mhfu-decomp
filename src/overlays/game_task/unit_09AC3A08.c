@@ -3,8 +3,6 @@
  * Bounds (hypothesis): one function, func_09AC3A08_game_task.
  */
 
-#pragma optimize_for_size off
-
 /* func_09AC3A08_game_task (game_task.ovl, ULES01213) */
 #include "unk_objects.h"
 

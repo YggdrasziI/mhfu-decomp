@@ -7,7 +7,6 @@
  * appears with member access). A matching device, not a proven layout.
  */
 #include "unk_objects.h"
-#pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
 typedef short s16;

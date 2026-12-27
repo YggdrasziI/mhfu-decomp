@@ -3,7 +3,6 @@
  * Owns a pointer to virtual member at 0x09D53DB0 ({0, 0x20, 0} = C::v6),
  * 12 bytes, 8-aligned.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

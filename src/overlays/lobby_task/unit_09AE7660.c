@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09AE7660_lobby_task.
  */
 #include "unk_box.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

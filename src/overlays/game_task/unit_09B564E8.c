@@ -9,8 +9,6 @@
  * returned by func_08865F24 (height from +0x2CC) and passes the result to
  * func_09C6F5E8 with a scale of arg4 * +0x220. Offsets are raw. */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;

@@ -6,7 +6,6 @@
 /* func_088A4004: thread entry; runs a callback each tick until D_09A0E380
  * is set, then exits the thread.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 

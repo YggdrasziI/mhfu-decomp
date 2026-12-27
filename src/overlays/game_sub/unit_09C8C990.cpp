@@ -8,7 +8,6 @@
 #include "unk_objects.h"
 #include "unk_main.h"
 #include "unk_lists.h"
-#pragma optimize_for_size off
 /* func_09C8C990_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (virtual call, pointer to member). Initialises an effect object by

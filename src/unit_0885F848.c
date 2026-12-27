@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#pragma optimize_for_size on
+
 /* func_0885F848: walks the node tree under arg1 (child at 0x14C, next
  * sibling at 0x148, parent at 0x144) in pre-order; every node whose u16 at
  * 0x114 equals arg3 (or all when arg3 is -1) gets the current record of

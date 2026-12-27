@@ -4,7 +4,6 @@
  */
 /* func_09D1FA38_em59: converts three u16 angles (65536 units per turn) to radians. */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
 typedef float f32;

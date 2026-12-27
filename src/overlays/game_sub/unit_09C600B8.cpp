@@ -5,7 +5,6 @@
  * 0x09CE7DF0 and 0x09CE7E00.
  */
 #include "unk_lists.h"
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

@@ -10,8 +10,6 @@
  * the two byte arguments, the slot pointer and the index are permuted.
  */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;

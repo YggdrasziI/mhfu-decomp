@@ -6,7 +6,6 @@
 /* func_09C2A068_game_sub: clears the 32 halfword pairs at D_089CC438 + 0x390,
  * then moves up to 12 (value, byte) entries of the record *a0 at
  * D_089CC438 + 0x6A2E8 (stride 40) into them, clearing the source. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

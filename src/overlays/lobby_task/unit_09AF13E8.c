@@ -5,8 +5,6 @@
 
 /* Fills the five lines with the records the player holds. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

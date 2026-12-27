@@ -36,8 +36,6 @@ extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_09B62388_game_task(char *);
 }
 
-#pragma optimize_for_size off
-
 extern "C" s32 func_09B61C20_game_task(char *p) {
     u8 *e;
     Unk088CE05C *g;

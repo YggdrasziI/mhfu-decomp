@@ -7,7 +7,6 @@
 
 typedef unsigned char u8;
 typedef int s32;
-#pragma optimize_for_size off
 typedef float f32;
 
 extern u8 func_088DA324(UnkObj_A *, UnkObj_A *);

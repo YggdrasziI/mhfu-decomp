@@ -12,7 +12,6 @@
  * scales and flags, calls virtual slot 0xF4 and stores the result of
  * func_0888080C at 0x40C. VObj is a placeholder class.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;

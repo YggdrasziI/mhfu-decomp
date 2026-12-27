@@ -18,8 +18,6 @@
  * per slot (highlighted, 5, for the slot found) and a last row.
  * Optimized for speed; u8 counters held in s32 locals. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

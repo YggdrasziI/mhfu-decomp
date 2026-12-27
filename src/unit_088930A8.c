@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function. func_088930A8: clear a 0x360-byte block, then feed every printable
  * character of the current entry list's strings to func_08893198. */
 #include "unk_text.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

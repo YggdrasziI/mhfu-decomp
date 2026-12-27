@@ -9,8 +9,6 @@
  * also calls func_09C7F420_game_sub (0.3f, halfword at + 0x1F4, 10, 0) and
  * func_09C6F5E8_game_sub again with kind 0xE and 0.9f. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

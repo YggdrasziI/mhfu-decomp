@@ -8,8 +8,6 @@
  */
 #include "unk_vec.h"
 
-#pragma optimize_for_size off
-
 typedef float f32;
 
 static inline void vec_copy(Vec *dst, Vec *src) {

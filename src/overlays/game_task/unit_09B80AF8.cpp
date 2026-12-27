@@ -3,7 +3,6 @@
  */
 /* Colour of a key table at t, interpolated per byte between the keys around
  * it (as func_088522CC, but nothing is written past the last key). */
-#pragma optimize_for_size off
 
 #include "unk_lists.h"
 

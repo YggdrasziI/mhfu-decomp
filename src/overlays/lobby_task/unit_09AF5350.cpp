@@ -8,7 +8,6 @@
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;

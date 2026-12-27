@@ -1,6 +1,5 @@
 /* unit_0889C914: 0x0889C914-0x0889CA88 (ULES01213) */
 #include "unk_net.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

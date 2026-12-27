@@ -6,8 +6,6 @@
 
 /* Whether one of the three open records has its 0xB0 halfword clear. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

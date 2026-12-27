@@ -1,7 +1,7 @@
 /* unit_09B3DDF8: 0x09B3DDF8-0x09B3E040, overlay game_task.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09B3DDF8_game_task. Speed
- * setting (`#pragma optimize_for_size off`) for the float constants stored
+ * setting for the float constants stored
  * by `lui`/`ori` + `sw`.
  */
 #include "unk_objects.h"
@@ -17,7 +17,6 @@ typedef float f32;
 
 /* Placeholder class (virtual slots 0x54 and 0x88 are called); field names
  * are their offsets. */
-#pragma optimize_for_size off
 
 extern "C" {
 

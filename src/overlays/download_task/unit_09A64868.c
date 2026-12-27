@@ -76,7 +76,6 @@ typedef struct Gif {
     s32 texWidth;     /* 0x70 */
     s32 texHeight;    /* 0x74 */
 } Gif;
-#pragma optimize_for_size off
 static void func_09A64868_download_task(u8 **stream, s8 *dst, s32 size) {
     s32 i;
 

@@ -7,7 +7,6 @@
 #include "unk_game.h"
 
 /* func_09D1F570_em58: state machine on the byte at +0x1D5 (cases 0-3), then a func_09AD7EA8 check; both exits set the position and call the virtual method at vtable +0x88. C++ for the virtual call. */
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 #pragma exceptions off
 

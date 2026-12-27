@@ -4,7 +4,6 @@
  */
 #include "unk_stage.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 typedef int s32;
 typedef short s16;

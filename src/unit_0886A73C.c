@@ -5,8 +5,6 @@
 
 #include "unk_quest.h"
 
-#pragma optimize_for_size off
-
 int func_0886A73C(Unk08A62C7C *o) {
     int n = 0;
     int i;

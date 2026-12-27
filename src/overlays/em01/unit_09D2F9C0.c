@@ -5,7 +5,6 @@
  * held in the words at +0x608, +0x604, +0x600 and +0x5FC.
  */
 #include "unk_model.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

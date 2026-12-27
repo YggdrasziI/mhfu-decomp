@@ -16,7 +16,6 @@
  * step and the threshold as floats (register order); the copy of the
  * pointer to member sits in an inline so that its local is placed last; the
  * angle constant is written 6.2831855f * (1.0f / 360.0f) (0x3C8EFA36). */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

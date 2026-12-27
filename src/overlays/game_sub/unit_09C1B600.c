@@ -12,8 +12,6 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-#pragma optimize_for_size off
-
 s32 func_09C1B600_game_sub(Unk09CFB898 *a0)
 {
     s32 i;

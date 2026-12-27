@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 #include "unk_text.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef signed char s8;

@@ -9,7 +9,6 @@
 #include "unk_stage.h"
 #include "unk_game.h"
 #include "unk_area_tables.h"
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
 

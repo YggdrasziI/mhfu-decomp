@@ -5,7 +5,6 @@
 #include "unk_areas.h"
 #include "unk_vec.h"
 
-#pragma optimize_for_size off
 typedef int s32;
 
 extern "C" {

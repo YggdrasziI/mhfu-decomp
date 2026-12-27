@@ -8,12 +8,11 @@
  *
  * C++: the record and header copies are structure assignments, which
  * mwccpsp expands member by member (one count-down loop per array member).
- * #pragma optimize_for_size off: the loops step pointers, tested at the
+ * Speed setting: the loops step pointers, tested at the
  * bottom behind a guard.
  */
 #include "unk_cards.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

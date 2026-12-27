@@ -9,8 +9,6 @@
  * to out the vector -n * (n . q + d) / (n . n) of the plane (n at 0x28, d at
  * 0x34); returns 1, or 0 before the threshold. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef float f32;
 

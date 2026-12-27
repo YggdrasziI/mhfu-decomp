@@ -5,7 +5,6 @@
 
 #include "unk_queue.h"
 
-#pragma optimize_for_size off
 /* func_0884ED24: lookup of a 16-bit key in a table of 0x32D pairs,
  * falling back to the difference of two consecutive offsets. */
 

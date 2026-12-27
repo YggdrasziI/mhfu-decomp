@@ -4,12 +4,8 @@
  * Reads the NAME=value options that follow a tag (the names are in the table
  * D_09A9E0D0): ON / OFF flags, strings, and up to three list entries.
  * Data: the jump table jtbl_09AA86F0 (0x09AA86F0, 21 words).
- *
- * `#pragma optimize_for_size off` (speed setting) is needed.
  */
 #include "unk_page.h"
-
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

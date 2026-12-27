@@ -1,12 +1,9 @@
 /* unit_0886E5BC: 0x0886E5BC-0x0886E6A8 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
 
 #include "unk_quest.h"
-
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

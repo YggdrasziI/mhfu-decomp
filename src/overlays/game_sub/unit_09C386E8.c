@@ -4,14 +4,12 @@
 
 /* unit_09C386E8: overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C386E8_game_sub.
- * Speed setting (#pragma optimize_for_size off): bottom-tested guarded loops.
+ * Speed setting: bottom-tested guarded loops.
  * Each relocation block has its own loop counters (shared counters swap
  * registers in the second block).
  */
 
 #include "unk_ground.h"
-
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

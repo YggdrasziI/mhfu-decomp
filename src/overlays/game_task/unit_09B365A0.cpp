@@ -13,7 +13,6 @@
  * the virtual call at vtable +0x54. */
 
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;

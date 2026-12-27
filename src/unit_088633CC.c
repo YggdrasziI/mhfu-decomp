@@ -5,7 +5,6 @@
 
 #include "unk_model.h"
 
-#pragma optimize_for_size off
 #pragma opt_unroll_loops off
 typedef int s32;
 typedef unsigned int u32;

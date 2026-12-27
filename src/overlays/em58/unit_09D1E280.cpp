@@ -6,7 +6,6 @@
 
 /* func_09D1E280_em58 (em58.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 2), countdown at +0x414. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;

@@ -21,7 +21,6 @@
  * Each final if/else of the frame tests is written with the arms swapped
  * relative to the branch sense.
  */
-#pragma optimize_for_size off
 #pragma opt_common_subs off
 #pragma opt_propagation off
 typedef short s16;

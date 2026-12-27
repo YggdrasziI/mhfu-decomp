@@ -9,7 +9,6 @@
  * virtual slot 0xF4, applies the table entry for kind 0x1E when 0x4AE is
  * 1, then stores 5 at 0x408. VObj is a placeholder class.
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

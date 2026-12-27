@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
 #include "unk_net.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

@@ -14,7 +14,6 @@
  * (keeps the shifted value in a saved register across the call).
  */
 
-#pragma optimize_for_size off
 #include "unk_empty.h"
 #include "unk_tables.h"
 

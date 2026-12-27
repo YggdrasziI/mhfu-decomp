@@ -21,7 +21,6 @@
  * dead branch-likely copies and the unfilled `b` slot); one set_pm inline
  * per pointer-to-member store (stack order of the temporaries).
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

@@ -4,8 +4,6 @@
 #include "unk_task.h"
 /* Returns 1 when the string holds only spaces (or is empty). */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

@@ -6,7 +6,6 @@
 #include "unk_objects.h"
 
 /* func_09A7C2E8_game_task (game_task.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 extern "C" {
 

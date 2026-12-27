@@ -11,8 +11,6 @@
  * Optimized for speed: the register allocation only matches with it.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

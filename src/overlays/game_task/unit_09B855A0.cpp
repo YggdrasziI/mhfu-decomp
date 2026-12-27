@@ -6,8 +6,6 @@
 #include "unk_nodes.h"
 #include "unk_lists.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;

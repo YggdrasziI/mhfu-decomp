@@ -7,7 +7,6 @@
 
 /* Places the object on a bone of its owner (offset by kind) and takes its
  * pitch (+0x90) or yaw (+0x94) from the third row of the bone matrix. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

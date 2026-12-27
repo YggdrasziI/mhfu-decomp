@@ -5,7 +5,6 @@
 #include "unk_ground.h"
 #include "unk_stage.h"
 
-#pragma optimize_for_size off
 /* func_09C391C8_game_sub: gathers the entries of the grid cells around a
  * position, keeps those that pass the tests, then sets direction bits.
  * Structure and member names are hypotheses read from the code.

@@ -22,7 +22,6 @@
  * `#pragma opt_rebuildconditionals off`.
  */
 
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 
 typedef signed char s8;

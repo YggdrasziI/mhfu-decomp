@@ -8,7 +8,6 @@
  * by the entity angle at +0x1F4 and scaled by +0x220..+0x228 (height from
  * +0x2CC) and passes the result to func_09C6F5E8 with a scale of
  * arg3 * +0x220. Offsets are raw. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

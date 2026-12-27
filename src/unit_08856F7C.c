@@ -1,10 +1,8 @@
 /* unit_08856F7C: 0x08856F7C-0x08856FF4 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* func_08856F7C */
 
 typedef int s32;

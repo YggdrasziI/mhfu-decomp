@@ -414,8 +414,6 @@ static void func_09D1FD50_em54(float *dst) {
     }
 }
 
-#pragma optimize_for_size off
-
 /* ---- unit_09D1FD68 ---- */
 /*
  * Same code as func_088655F8 (src/unit_088655F8.c) with other symbols.
@@ -427,8 +425,6 @@ void func_09D1FD68_em54(f32 *arg0, u16 *arg1) {
     arg0[2] = 9.58738e-5f * (s32)arg1[4];
     ((s32 *)arg0)[3] = 0;
 }
-
-#pragma optimize_for_size reset
 
 /* ---- unit_09D1FDB8 ---- */
 /* Placeholder class; field names are their offsets. */
@@ -1125,7 +1121,6 @@ void Unk089BECA0::vfunc_74() {
 }
 
 #pragma opt_rebuildconditionals reset
-#pragma optimize_for_size off
 
 /* ---- unit_09D210D8 ---- */
 extern u16 D_09D3A728_em54[];
@@ -1162,7 +1157,6 @@ void func_09D210D8_em54(Unk089BECA0 *p) {
     }
 }
 
-#pragma optimize_for_size reset
 #pragma exceptions reset
 
 /* ---- unit_09D211F8 ---- */
@@ -1188,8 +1182,6 @@ void func_09D21200_em54(Unk089BECA0 *p, u8 a1) {
         break;
     }
 }
-
-#pragma optimize_for_size off
 
 /* ---- unit_09D21260 ---- */
 extern void func_09AD76E8(Unk09AC46B0 *p, u16 n);
@@ -1227,8 +1219,6 @@ void Unk089BECA0::vfunc_E8(signed char i) {
         }
     }
 }
-
-#pragma optimize_for_size reset
 
 /* ---- unit_09D213D0 ---- */
 extern Unk09C18FD0 *D_09C18FD0;
@@ -1547,8 +1537,6 @@ void func_09D21BC8_em54(Unk089BECA0 *o) {
     }
 }
 
-#pragma optimize_for_size off
-
 /* ---- unit_09D21C40 ---- */
 extern s32 func_09ACF618(char *, s32, s32, s32);
 extern void func_09AD4E58(char *);
@@ -1583,8 +1571,6 @@ void func_09D21C40_em54(Unk089BECA0 *p) {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 /* ---- unit_09D21DC8 ---- */
 void func_09D21DC8_em54(Unk089BECA0 *p) {
@@ -1649,8 +1635,6 @@ void func_09D21EB8_em54(Unk089BECA0 *obj) {
     }
 }
 
-#pragma optimize_for_size off
-
 /* ---- unit_09D21FD8 ---- */
 /*
  * Same shape as func_09D1B898_em01 (src/overlays/em01/unit_09D1B898.cpp).
@@ -1698,8 +1682,6 @@ void func_09D21FD8_em54(Unk089BECA0 *obj) {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 /* ---- unit_09D22110 ---- */
 extern void func_09AC7378(UnkObj_A *, s32);
@@ -1880,8 +1862,6 @@ void func_09D22570_em54(Unk089BECA0 *obj) {
     }
 }
 
-#pragma optimize_for_size off
-
 /* ---- unit_09D22690 ---- */
 /*
  * Same code as func_09D21FD8_em54 (src/overlays/em54/unit_09D21FD8.cpp) with other symbols.
@@ -1929,8 +1909,6 @@ void func_09D22690_em54(Unk089BECA0 *obj) {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 /* ---- unit_09D227C8 ---- */
 void func_09D227C8_em54(Unk089BECA0 *p) {
@@ -2055,8 +2033,6 @@ void func_09D22AB0_em54(Unk089BECA0 *p) {
     }
 }
 
-#pragma optimize_for_size off
-
 /* ---- unit_09D22B60 ---- */
 /* 1 when func_08864408 is non-zero for 16.0f and zero for 54.0f. */
 static inline s32 in_window(Unk089BECA0 *p) {
@@ -2106,8 +2082,6 @@ void func_09D22B60_em54(Unk089BECA0 *p) {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 /* ---- unit_09D22D60 ---- */
 void func_09D22D60_em54(Unk089BECA0 *p) {
@@ -2679,8 +2653,6 @@ void func_09D23FC8_em54(Unk089BECA0 *o) {
     }
 }
 
-#pragma optimize_for_size off
-
 /* ---- unit_09D240B0 ---- */
 /* func_09D240B0_em54: state machine on the byte at +0x1D5 (states 0 to 3). */
 void func_09D240B0_em54(Unk089BECA0 *p) {
@@ -2796,8 +2768,6 @@ void func_09D24228_em54(Unk089BECA0 *p, s32 arg1) {
     }
 }
 
-#pragma optimize_for_size reset
-
 /* ---- unit_09D244B0 ---- */
 /*
  * Same code as func_09D1ECA8_em01 (src/overlays/em01/unit_09D1ECA8.c) with other symbols and constants.
@@ -2856,8 +2826,6 @@ void func_09D24570_em54(Unk089BECA0 *p) {
         p->unk200.y = p->unk2CC;
     }
 }
-
-#pragma optimize_for_size off
 
 /* ---- unit_09D24640 ---- */
 /* func_09D24640_em54: turns towards the target until it is near or the timer ends. */
@@ -2994,8 +2962,6 @@ void func_09D24A08_em54(Unk089BECA0 *p) {
         p->unk200.y = p->unk2CC;
     }
 }
-
-#pragma optimize_for_size reset
 
 /* ---- unit_09D24B10 ---- */
 /* Placeholder class; field names are their offsets. */
@@ -3160,8 +3126,6 @@ void func_09D24D88_em54(Unk089BECA0 *o) {
     }
 }
 
-#pragma optimize_for_size off
-
 /* ---- unit_09D25068 ---- */
 /* func_09D25068_em54 (em54.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 4); C++ for the virtual call at vtable +0x88. */
@@ -3313,8 +3277,6 @@ extern "C" void func_09D25430_em54(Unk089BECA0 *p) {
     }
 }
 
-#pragma optimize_for_size reset
-
 /* ---- unit_09D25688 ---- */
 /* func_09D25688_em54 (em54.ovl, ULES01213): byte state machine at +0x1D5 (states 0 and 1). */
 void func_09D25688_em54(Unk089BECA0 *p) {
@@ -3357,8 +3319,6 @@ void func_09D25688_em54(Unk089BECA0 *p) {
         p->unk200.y = p->unk2CC;
     }
 }
-
-#pragma optimize_for_size off
 
 /* ---- unit_09D257E0 ---- */
 /* func_09D257E0_em54 (em54.ovl, ULES01213) */
@@ -3518,8 +3478,6 @@ extern "C" void func_09D25A88_em54(Unk089BECA0 *p, s32 mode) {
     }
 }
 
-#pragma optimize_for_size reset
-
 /* ---- unit_09D25D70 ---- */
 /* func_09D25D70_em54: state machine on the byte at +0x1D5 (states 0 and 1). */
 void func_09D25D70_em54(Unk089BECA0 *o) {
@@ -3599,8 +3557,6 @@ void func_09D25F40_em54(Unk089BECA0 *p) {
         break;
     }
 }
-
-#pragma optimize_for_size off
 
 /* ---- unit_09D26078 ---- */
 #define FLAG_BC(p) ((s32)(((p)->unk80.unk10[0].unk2C & 1) != 0))
@@ -3786,8 +3742,6 @@ void func_09D263D8_em54(Unk089BECA0 *p, s32 kind) {
     }
 }
 
-#pragma optimize_for_size reset
-
 /* ---- unit_09D26770 ---- */
 /*
  * Same code as func_09D1B0C0_em01 (src/overlays/em01/unit_09D1B0C0.c) with other symbols and constants.
@@ -3808,8 +3762,6 @@ void func_09D26770_em54(Unk089BECA0 *p) {
         break;
     }
 }
-
-#pragma optimize_for_size off
 
 /* ---- unit_09D267F8 ---- */
 void func_09D267F8_em54(Unk089BECA0 *p) {
@@ -3900,7 +3852,5 @@ void func_09D269E0_em54(Unk089BECA0 *p) {
     *(f32 *)&p->unk200 += r.x;
     p->unk200.z += r.z;
 }
-
-#pragma optimize_for_size reset
 
 }

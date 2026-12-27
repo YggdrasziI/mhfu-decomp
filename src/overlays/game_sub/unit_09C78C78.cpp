@@ -11,7 +11,6 @@
  * Structure and member names are hypotheses read from the code.
  */
 #include "unk_lists.h"
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;

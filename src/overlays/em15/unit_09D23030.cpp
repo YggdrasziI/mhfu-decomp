@@ -10,7 +10,6 @@
  * XZ distance between +0x200 and +0x5D0 and, when it is within 300.0 or the
  * timer runs out, decrements the counter at +0x790 + 0xA. C++ for the
  * virtual call. */
-#pragma optimize_for_size off
 #pragma exceptions off
 
 typedef int s32;

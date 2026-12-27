@@ -8,8 +8,6 @@
  */
 #include "unk_vec.h"
 
-#pragma optimize_for_size off
-
 static inline void vec_sub(Vec *dst, Vec *a, Vec *b) {
     asm {
         lv.q C000, 0(a)

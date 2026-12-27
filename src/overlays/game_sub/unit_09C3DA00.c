@@ -12,7 +12,6 @@
  * helper with early returns (the original keeps the dead copies of the
  * branch-likely slots that its returns leave). Names are hypotheses.
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

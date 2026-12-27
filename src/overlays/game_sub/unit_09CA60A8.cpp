@@ -7,7 +7,6 @@
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 /* func_09CA60A8_game_sub (game_sub.ovl, ULES01213)
  *
  * Initialises one particle record (second argument) of an effect object by

@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09A6BF60_lobby_task.
  */
 #include "unk_lobby_parts.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

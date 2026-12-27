@@ -70,8 +70,6 @@ extern s32 D_09B02D2C_lobby_task;
 extern s32 D_09B02D30_lobby_task;
 extern u16 D_09B01BE0_lobby_task[];
 
-#pragma optimize_for_size off
-
 void func_09A62B88_lobby_task(Unk09B22D70_12B10 *arg0) {
     char *obj = (char *)arg0;
     Style st;

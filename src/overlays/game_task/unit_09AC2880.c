@@ -3,6 +3,9 @@
  * Bounds (hypothesis): one function, func_09AC2880_game_task, with its jump
  * table (jtbl_09C0CFE0_game_task in .data, 0x20 bytes: 7 words + 1 pad).
  */
+
+#pragma optimize_for_size on
+
 #include "unk_objects.h"
 #include "unk_player.h"
 

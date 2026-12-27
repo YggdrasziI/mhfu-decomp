@@ -13,7 +13,6 @@
  * the virtual method at vtable +0x88. C++ for the virtual call. */
 
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef signed char s8;

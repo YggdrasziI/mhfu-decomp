@@ -11,9 +11,6 @@
  * `((0))` with the file "mlSndDrv.c" (line 0x36D); func_088A0360 is that
  * function without the assertion call (the only difference, immediates and
  * call targets masked), and it lies inside this file.
- *
- * Functions optimized for speed are preceded by `#pragma optimize_for_size
- * off`; `#pragma optimize_for_size reset` restores the default after them.
  */
 
 #include "unk_snddrv.h"
@@ -88,8 +85,6 @@ static s32 func_088A014C(Unk09A0B5D0_8 *arg0) {
     }
     return ret;
 }
-
-#pragma optimize_for_size off
 
 /* Compares the fields of a against b selected by the bits of m. */
 s32 func_088A01D8(Unk09A0C838_14 *a, Unk09A0B5D0_8 *b, s32 m) {
@@ -303,8 +298,6 @@ s32 func_088A0820(Unk09A0B5D0_8 *a0, s32 a1) {
     return count;
 }
 
-#pragma optimize_for_size reset
-
 /* Resets the spare entry and the 16 table entries. */
 void func_088A08E4(void) {
     int i;
@@ -325,8 +318,6 @@ void func_088A0938(Unk09A0D140 *o) {
     o->unk8 = 0;
     o->unkC = 0;
 }
-
-#pragma optimize_for_size off
 
 /* Steps the spare entry and the 16 table entries, scaled by the spare one. */
 void func_088A0958(void) {
@@ -362,8 +353,6 @@ void func_088A09E4(Unk09A0D140 *o) {
     }
     o->unk0 = (o->unk2 * o->unk4.h[1]) / 4095;
 }
-
-#pragma optimize_for_size reset
 
 void func_088A0A80(Unk09A0C838_38 *arg0, s16 arg1, s16 arg2) {
     arg0->unk0 = 0;
@@ -417,8 +406,6 @@ void func_088A0BEC(s32 arg0, s32 arg1, s32 arg2, void *arg3) { func_088A1200(); 
 void func_088A0BF4(void) { func_088A1200(); }
 void func_088A0BFC(Unk09A0B5D0 *m) { D_09A0D13C = m->unk8.b.unk0 & 1; }
 
-#pragma optimize_for_size off
-
 /* Scales a byte (0..127) to 0..4095 into a table entry. */
 void func_088A0C10(Unk09A0B5D0 *m) {
     Unk09A0D140 *s;
@@ -460,8 +447,6 @@ void func_088A0C74(Unk09A0B5D0 *m) {
     }
 }
 
-#pragma optimize_for_size reset
-
 /* Resets one table entry (or the spare entry for index 0xFF). */
 void func_088A0D70(Unk09A0B5D0 *m) {
     Unk09A0D140 *r;
@@ -480,8 +465,6 @@ void func_088A0D70(Unk09A0B5D0 *m) {
 void func_088A0DB0(Unk09A0B5D0 *arg0) {
     func_088A1500(&arg0->unk8.c);
 }
-
-#pragma optimize_for_size off
 
 /* Starts a new list entry from the parameters at a. */
 void func_088A0DB8(Unk09A0B5D0 *a) {
@@ -557,8 +540,6 @@ void func_088A0DB8(Unk09A0B5D0 *a) {
     o->unk0 = 1;
 }
 
-#pragma optimize_for_size reset
-
 void func_088A10E0(Unk09A0B5D0 *arg0) {
     func_088A13AC(&arg0->unk8.a);
 }
@@ -570,8 +551,6 @@ void func_088A10E8(Unk09A0B5D0 *arg0) {
 void func_088A10F0(Unk09A0B5D0 *arg0) {
     func_088A146C(&arg0->unk8.a);
 }
-
-#pragma optimize_for_size off
 
 /* Copies the values at arg0 + 0x24 into every matching list entry. */
 void func_088A10F8(Unk09A0B5D0 *arg0) {
@@ -605,8 +584,6 @@ void func_088A10F8(Unk09A0B5D0 *arg0) {
     }
 }
 
-#pragma optimize_for_size reset
-
 void func_088A11F0(Unk09A0B5D0 *arg0) {
     func_088A14B8(&arg0->unk8.a, &arg0->unk24.b);
 }
@@ -629,8 +606,6 @@ s32 func_088A1200(void) {
     func_088A1500(&m);
     return 0;
 }
-
-#pragma optimize_for_size off
 
 /* Optimized for speed (the loop is guarded and tested at the bottom). The
  * body is an inline helper whose returns become jumps to the final call:
@@ -684,8 +659,6 @@ s32 func_088A1268(Unk09A0B5D0_8 *arg0) {
     func_088A00D0();
     return ret;
 }
-
-#pragma optimize_for_size reset
 
 s32 func_088A13A4(Unk09A0B5D0_8 *arg0) {
     return 0;

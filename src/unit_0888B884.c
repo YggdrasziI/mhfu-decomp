@@ -9,7 +9,6 @@
  * declaration order pt, pd, i sets the loop registers. */
 #include "unk_vec.h"
 
-#pragma optimize_for_size off
 #pragma opt_unroll_loops off
 #pragma opt_loop_invariants off
 

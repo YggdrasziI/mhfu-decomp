@@ -9,7 +9,6 @@
 #include "unk_ui.h"
 
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -19,7 +19,6 @@
  * the byte at +0x280 of the object returned by func_088DCEBC is 1.
  * Field and helper names are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

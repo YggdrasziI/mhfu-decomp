@@ -1,7 +1,6 @@
 #include "unk_main.h"
 #include "unk_lists.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* unit_09D23428: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D23428_em75.
  * Owns two pointers to virtual member, 0x09D53EB8 ({0, 0x24, 0} = C::v7)

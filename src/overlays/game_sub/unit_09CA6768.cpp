@@ -7,7 +7,6 @@
 /* func_09CA6768_game_sub: returns 0 if any 0x60-byte record from the third
  * one (at 0x60 of p), up to the halfword of D_09CF5BA8_game_sub indexed by
  * the byte at 0x24, has a first byte other than 0xFF; 1 otherwise. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

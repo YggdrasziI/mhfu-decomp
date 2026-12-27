@@ -2,7 +2,6 @@
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* unit_09D263D8: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D263D8_em58.
  * Effect object update. State 0 spawns two effects with func_09CAE948 every

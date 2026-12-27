@@ -7,7 +7,6 @@
 #include "unk_game.h"
 
 /* func_0881A9D8: builds a string of star characters (UTF-8 U+2605). */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

@@ -4,7 +4,6 @@
  */
 #include "unk_ui.h"
 #pragma opt_propagation off
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

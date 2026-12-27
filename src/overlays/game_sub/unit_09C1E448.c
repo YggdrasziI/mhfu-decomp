@@ -18,7 +18,6 @@
  * Speed setting; same shape as func_09C1DFD0_game_sub. Declaration order
  * e, rec, p sets the s1/s2 registers.
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

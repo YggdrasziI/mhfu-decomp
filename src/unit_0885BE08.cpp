@@ -6,7 +6,6 @@
 #include "unk_player.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 /* func_0885BE08: computes a percentage (capped at 100) for arg1: -1 when
  * func_0885B160 refuses, 100 on two flag/skill checks, else a base value from

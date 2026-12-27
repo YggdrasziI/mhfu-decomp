@@ -10,8 +10,6 @@
  * at 10 - the s16 at +0x610.
  */
 
-#pragma optimize_for_size off
-
 typedef short s16;
 typedef int s32;
 

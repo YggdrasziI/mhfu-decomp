@@ -6,7 +6,6 @@
 #include "unk_nodes.h"
 #include "unk_mtx.h"
 #include "unk_model.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

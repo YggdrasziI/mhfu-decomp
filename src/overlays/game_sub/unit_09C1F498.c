@@ -3,7 +3,6 @@
  */
 #include "unk_main.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* func_09C1F498_game_sub: when the state byte at D_089CC438 + 0x6992C is 1,
  * draws +0x23A random values in 0..99 and counts in +0x23D..+0x240 which of
  * the three thresholds of the D_09CD0080_game_sub row they fall under, then

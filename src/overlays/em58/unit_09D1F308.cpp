@@ -7,7 +7,6 @@
 #include "unk_kinds.h"
 
 /* em58 overlay: monster state step, switch on the u8 state at +0x1D5. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

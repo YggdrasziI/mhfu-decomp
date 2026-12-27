@@ -7,7 +7,6 @@
 extern "C" {
 /* Releases the object held at +0x44 of each entry (0x60 bytes each, from +0xF0),
  * as many entries as the kind (+0xD) has. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

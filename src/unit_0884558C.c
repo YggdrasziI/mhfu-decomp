@@ -9,6 +9,9 @@
  * - The u coordinates are halved with an explicit (s16) cast: the original
  *   extends them again (seh) before the sra.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

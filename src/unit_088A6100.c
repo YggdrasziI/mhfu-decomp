@@ -5,8 +5,6 @@
  * (cases 0-12) uses a jump table, the original's jtbl_08931F68.
  */
 
-#pragma optimize_for_size off
-
 #include "unk_msg.h"
 
 typedef struct {

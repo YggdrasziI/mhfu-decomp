@@ -9,7 +9,6 @@
  * byte at self + 0x1E8 to a partner kind, then stores in self + 0x5C4 the first
  * active entry (flag bit 0 at +4) of the 20-slot table at base + 0x1220 with
  * that kind. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef signed char s8;

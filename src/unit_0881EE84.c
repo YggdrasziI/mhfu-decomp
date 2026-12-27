@@ -30,7 +30,6 @@
 
 /* func_0881EE84: draws one item description panel by its kind. */
 
-#pragma optimize_for_size off
 #pragma opt_propagation off
 
 typedef signed char s8;

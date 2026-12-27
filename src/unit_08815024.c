@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_camera.h"
-#pragma optimize_for_size off
 
 /* func_08815024: searches the current block's entry list for an element
  * that func_08815108 rejects (hypothesis on the purpose). */

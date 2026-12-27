@@ -6,7 +6,6 @@
 #include "unk_heap.h"
 #include "unk_models.h"
 
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

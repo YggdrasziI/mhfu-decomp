@@ -2,6 +2,9 @@
  * Bounds (hypothesis): one function, func_09C224C0_game_sub, and its jump
  * table at 0x09CF9438 (10 words).
  */
+
+#pragma optimize_for_size on
+
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"

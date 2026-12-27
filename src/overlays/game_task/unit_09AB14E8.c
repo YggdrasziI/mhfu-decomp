@@ -23,8 +23,6 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern int func_0886A73C(char *o);
 
-#pragma optimize_for_size off
-
 s32 func_09AB14E8_game_task(Unk09C121B0 *self, UnkObj_A *e) {
     s32 i;
 

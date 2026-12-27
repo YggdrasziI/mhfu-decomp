@@ -6,7 +6,6 @@
  * Optimized for speed: the division by 100 is a multiplication.
  */
 #include "unk_sound.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

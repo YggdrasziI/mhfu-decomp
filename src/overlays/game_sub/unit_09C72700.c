@@ -4,7 +4,6 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 /* func_09C72700_game_sub (game_sub.ovl, ULES01213)
  *
  * Initialises an object from its owner entity according to its kind (byte at

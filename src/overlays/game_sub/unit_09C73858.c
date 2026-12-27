@@ -5,7 +5,6 @@
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* func_09C73858_game_sub (game_sub.ovl, ULES01213)
  *
  * Sets up an effect object for an owner entity: stores the kind byte at

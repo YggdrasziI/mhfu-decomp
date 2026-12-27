@@ -28,7 +28,6 @@
  * vec_add with swapped parameters (base registers); vec_scale takes the
  * float last.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

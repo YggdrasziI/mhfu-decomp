@@ -12,8 +12,6 @@
  * counters (one counter per loop) and its inner loop has an explicit guard
  * repeating the loop test (the original tests j < 3 twice). */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 

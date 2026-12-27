@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_empty.h"
-#pragma optimize_for_size off
 
 /* func_08816818: find a 16-bit string inside another (wide strstr). */
 

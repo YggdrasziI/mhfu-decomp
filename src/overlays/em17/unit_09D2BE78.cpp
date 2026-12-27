@@ -1,7 +1,6 @@
 #include "unk_lists.h"
 #include "unk_main.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* unit_09D2BE78: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2BE78_em17.
  * Initialisation: counters, random scale at +0x70 (relative to the species

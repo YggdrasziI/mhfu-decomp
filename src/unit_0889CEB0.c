@@ -1,5 +1,4 @@
 /* unit_0889CEB0: 0x0889CEB0-0x0889CF34 (ULES01213) */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

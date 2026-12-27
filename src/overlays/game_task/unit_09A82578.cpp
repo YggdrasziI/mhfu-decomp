@@ -15,7 +15,6 @@
  * func_09A81668_game_task without its +0x35E stores. Stack layout follows the
  * declaration order of the locals.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;

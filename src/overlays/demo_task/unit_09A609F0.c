@@ -17,6 +17,8 @@
  * - The last sprite packet takes its x / y from the s32 at arg0 + 0x2C.
  */
 
+#pragma opt_unroll_loops off
+
 #include "unk_heap.h"
 #include "unk_draw.h"
 

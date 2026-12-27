@@ -37,8 +37,6 @@ static inline f32 vec3_dist(f32 *a, f32 *b) {
     return r;
 }
 
-#pragma optimize_for_size off
-
 s32 func_088849B4(Unk08A62D8C *arg0, f32 *pos, s32 kind) {
     s32 *row;
     s32 *tbl;

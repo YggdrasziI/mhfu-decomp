@@ -20,7 +20,6 @@
  * factor is written out at each use; the colour table entry goes through
  * the function-level local e (kinds 5 and 6).
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

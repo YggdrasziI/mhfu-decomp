@@ -10,7 +10,6 @@
 
 /* func_09AD4640_lobby_task: per-animation frame events. Dispatches on the animation
  * id at +0x324: each case triggers sound/effect calls at given frames. */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

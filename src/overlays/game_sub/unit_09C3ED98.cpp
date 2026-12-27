@@ -5,7 +5,6 @@
 #include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* func_09C3ED98_game_sub: collects up to five planes under a point (heights
  * from the plane equations, ids from the plane records), picks the highest
  * one within 50 (or 100 when flag 0x40 is set) above the point, or the

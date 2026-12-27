@@ -9,7 +9,6 @@
  * 16-bit slots of unk69D98 with weighted random
  * picks (rand % 100 walked down a {val, weight} table per row).
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 typedef short s16;

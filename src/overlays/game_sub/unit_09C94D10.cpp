@@ -8,7 +8,6 @@
  */
 #include "unk_lists.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef float f32;
 

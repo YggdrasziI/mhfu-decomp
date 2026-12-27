@@ -11,7 +11,6 @@
  * returns the sign of the s8 at D_09CCFA31_game_sub[p[0x80] * 0xA8 +
  * p[0xD0] * 6].
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef int s32;

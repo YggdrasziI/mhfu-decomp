@@ -1,13 +1,11 @@
 /* unit_0886C218: 0x0886C218-0x0886C59C (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;

@@ -3,6 +3,9 @@
  * five children, then stores a pointer to member read from data.
  * Field names are hypotheses read from the code.
  */
+
+#pragma optimize_for_size on
+
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_lists.h"

@@ -17,7 +17,6 @@
  * Owns two initialised local arrays (.data): 0x09BB75F0 (9 floats, 0x24
  * bytes, padded to 0x28) and 0x09BB7618 (11 floats, 0x2C bytes).
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef signed char s8;

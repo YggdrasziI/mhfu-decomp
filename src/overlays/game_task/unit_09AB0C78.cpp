@@ -9,7 +9,6 @@
 #include "unk_draw.h"
 #include "unk_game.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

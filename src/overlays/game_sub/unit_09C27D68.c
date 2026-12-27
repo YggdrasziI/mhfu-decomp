@@ -7,8 +7,6 @@
 /* func_09C27D68_game_sub: clears the halfword at +0x10 of each of the
  * thirteen 0x70-byte records at D_089CC438 + 0x69BEC. */
 
-#pragma optimize_for_size off
-
 typedef unsigned int u32;
 typedef short s16;
 

@@ -10,8 +10,6 @@
 
 /* func_09AA2C50_game_task */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef short s16;
 typedef int s32;

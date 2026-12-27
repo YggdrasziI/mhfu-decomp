@@ -20,7 +20,6 @@
  * {0, 0x24, 0} = &Unk09D19760_19030_0::vfunc_24 (.data, 12 bytes each, 16-byte stride from
  * 0x09CF67D8 to 0x09CF6838).
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09B9C948_game_task.
  */
 #include "unk_lists.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

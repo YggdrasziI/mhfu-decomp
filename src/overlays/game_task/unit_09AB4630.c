@@ -8,7 +8,6 @@
  */
 
 /* func_09AB4630_game_task (game_task.ovl, ULES01213) */
-#pragma optimize_for_size off
 typedef int s32;
 
 extern char D_089BAB08;

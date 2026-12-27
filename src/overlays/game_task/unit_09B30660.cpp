@@ -6,7 +6,6 @@
 #include "unk_kinds.h"
 
 /* func_09B30660_game_task: forwards to func_09AD0548_game_task (tail call). */
-#pragma optimize_for_size off
 #pragma exceptions off
 
 

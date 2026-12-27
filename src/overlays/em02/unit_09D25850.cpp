@@ -3,7 +3,6 @@
 #include "unk_kinds.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 #pragma exceptions off
 
 typedef int s32;

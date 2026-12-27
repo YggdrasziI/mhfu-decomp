@@ -14,8 +14,6 @@ extern s32 D_09BC7F60_game_task[];
 void func_09ACCA18_game_task(Unk09AC46B0 *self);
 }
 
-#pragma optimize_for_size off
-
 void func_09ACCA18_game_task(Unk09AC46B0 *self) {
     s32 limit;
     s32 i;

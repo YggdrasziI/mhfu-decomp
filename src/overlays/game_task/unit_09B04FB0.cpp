@@ -9,7 +9,6 @@
 /* func_09B04FB0_game_task: steps the state byte at +0x790 (0 -> 1), then
  * refreshes the state copy at +0x796 from +0x324 and dispatches keyed
  * calls per state. Offsets are raw. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

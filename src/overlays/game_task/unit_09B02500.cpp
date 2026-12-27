@@ -17,7 +17,6 @@
  * +0x88 with (5, 3, 4). C++ for the virtual call and the bool flag test. */
 
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

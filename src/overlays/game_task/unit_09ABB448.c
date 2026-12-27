@@ -8,7 +8,6 @@
  *
  * Handles one command of a byte stream for an object; returns the stream
  * position after it. Names are hypotheses read from the code.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
 
 typedef int s32;
@@ -19,7 +18,6 @@ extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
-#pragma optimize_for_size off
 u8 *func_09ABB448_game_task(Unk09AC46B0 *self, u8 *p) {
     char *o;
     u8 flag;

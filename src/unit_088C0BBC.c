@@ -12,7 +12,6 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_save.h"
-#pragma optimize_for_size off
 
 #define REC (arg0->unk950 + i * 0x15000)
 

@@ -2,6 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09A63380_game_task.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_task.h"
 #include "unk_draw.h"
 

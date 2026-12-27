@@ -10,8 +10,6 @@
 #include "unk_game.h"
 #include "unk_lists.h"
 
-#pragma optimize_for_size off
-
 typedef signed int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;

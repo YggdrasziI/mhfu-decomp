@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_empty.h"
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;

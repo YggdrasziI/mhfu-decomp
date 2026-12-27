@@ -3,6 +3,8 @@
  * NonMatching: kept in assembly in the image, compiled for the report only.
  */
 
+#pragma opt_unroll_loops off
+
 /* func_09C19440_demo_sub: 0x09C19440-0x09C19838, overlay demo_sub.ovl (ULES01213)
  *
  * NonMatching: 97.91 %: only the registers of the two inlined submits differ

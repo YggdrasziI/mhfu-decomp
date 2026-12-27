@@ -2,13 +2,12 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  *
- * #pragma optimize_for_size off: the copy loops are unrolled by 8 behind a
+ * Speed setting: the copy loops are unrolled by 8 behind a
  * guard. #pragma opt_rebuildconditionals off: keeps the `ret == 2` if/else
  * as branches (otherwise folded into xori / sltiu).
  */
 #include "unk_empty.h"
 #include "unk_text.h"
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 
 typedef signed char s8;

@@ -15,7 +15,6 @@
  * a matching device, not evidence of the original source.
  */
 
-#pragma optimize_for_size off
 #pragma exceptions off
 #pragma opt_rebuildconditionals off
 

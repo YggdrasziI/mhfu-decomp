@@ -1,5 +1,4 @@
 /* func_08821890: copies six 12-byte records (one, then five in a loop). */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

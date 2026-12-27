@@ -2,7 +2,6 @@
 #include "unk_lists.h"
 #include "unk_sound.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef int s32;

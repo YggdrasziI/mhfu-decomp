@@ -6,8 +6,6 @@
 /* func_0889C4D0: callback registered with func_088B0C3C (id 0x13). */
 #include "unk_net.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;

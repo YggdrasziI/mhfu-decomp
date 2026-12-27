@@ -13,7 +13,6 @@
  * state becomes 1. Speed setting; the last loop has its own counter.
  */
 
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

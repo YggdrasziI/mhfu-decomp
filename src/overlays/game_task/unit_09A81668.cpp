@@ -14,7 +14,6 @@
  * structures are hypotheses read from the code. Stack layout follows the
  * declaration order of the locals.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;

@@ -13,7 +13,6 @@
  * the result of the virtual call in their third argument.
  */
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 #include "unk_objects.h"
 

@@ -4,7 +4,6 @@
  */
 #pragma exceptions off /* also for the base class of the header */
 #include "unk_shop.h"
-#pragma optimize_for_size off
 
 inline Unk09B23A98::Unk09B23A98() {
     int i;

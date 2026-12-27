@@ -4,7 +4,6 @@
  * func_09B8DB10_game_task keep $f12, $f13 and $a1 across their calls of
  * func_09B8CDC8_game_task (square root) and func_09B8CDF0_game_task (atan2), which the
  * compiler does only for static functions, and func_09B8C9F8_game_task calls both).
- * `#pragma optimize_for_size off` is set around the functions that need it.
  */
 #include "unk_draw.h"
 #include "unk_player.h"
@@ -143,7 +142,6 @@ static inline u8 is_current(Unk089BD72C *o, Unk089CC438 *g) {
     return o->unk18 == g->unk6AF0E;
 }
 
-#pragma optimize_for_size off
 void Unk089BD72C::vfunc_10(Unk09C18FD0_50A0 *part) {
     RowMtx m;
     Unk09D19760 *g;
@@ -180,7 +178,6 @@ void Unk089BD72C::vfunc_10(Unk09C18FD0_50A0 *part) {
         func_0886171C((UnkObj_A_50 *)mdl, 0, list, (u8)tex);
     }
 }
-#pragma optimize_for_size reset
 
 static f32 func_09B8CDC8_game_task(f32 x)
 {
@@ -425,7 +422,6 @@ void Unk089BD72C::vfunc_14(s32 arg1) {
     this->func_09B671B0_game_task(arg1);
 }
 
-#pragma optimize_for_size off
 void Unk089BD72C::vfunc_20() {
     Vec v;
     Row *row;
@@ -524,7 +520,6 @@ void Unk089BD72C::vfunc_20() {
     this->vfunc_24();
     set_step(this, &Unk09C18FD0_502C::vfunc_24);
 }
-#pragma optimize_for_size reset
 
 /* func_09B8D5A8_game_task */
 void Unk089BD72C::vfunc_24() {
@@ -610,7 +605,6 @@ void Unk089BD72C::vfunc_2C() {
     }
 }
 
-#pragma optimize_for_size off
 void Unk089BD72C::vfunc_34() {
     Vec d;
     Vec t;
@@ -673,6 +667,5 @@ void Unk089BD72C::vfunc_34() {
     set_step(this, &Unk09C18FD0_502C::vfunc_24);
     this->vfunc_24();
 }
-#pragma optimize_for_size reset
 
 }

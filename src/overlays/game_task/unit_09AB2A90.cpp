@@ -8,7 +8,6 @@
 #include "unk_quest.h"
 
 /* func_09AB2A90_game_task (game_task.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

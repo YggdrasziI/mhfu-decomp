@@ -17,7 +17,6 @@
 #include "unk_main.h"
 #include "unk_lists.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

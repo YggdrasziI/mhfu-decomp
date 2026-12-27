@@ -3,7 +3,6 @@
  * The class Unk089BB18C, but for its initialisation, which is just before.
  */
 #pragma exceptions off
-#pragma optimize_for_size off
 
 #include "unk_model.h"
 #include "unk_mtx.h"

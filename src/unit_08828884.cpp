@@ -19,8 +19,6 @@ extern Unk089CC438 *D_089CC438;
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_088D8900(UnkObj_A *);
 
-#pragma optimize_for_size off
-
 void func_08828884(Unk089CBBEC *arg0) {
     s32 var_s2;
     u16 temp_a1;

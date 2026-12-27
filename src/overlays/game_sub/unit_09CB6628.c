@@ -12,8 +12,6 @@
  * parameter; the store is forwarded as a fresh `andi` at each use.
  */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef int s32;
 

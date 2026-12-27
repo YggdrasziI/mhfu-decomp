@@ -4,7 +4,6 @@
  */
 #include "unk_lists.h"
 #include "unk_ground.h"
-#pragma optimize_for_size off /* speed: -9.8f built by lui/ori */
 
 /* func_09CB9EE8_game_sub (game_sub.ovl, ULES01213)
  *

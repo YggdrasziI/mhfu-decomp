@@ -15,9 +15,6 @@
  * func_088A91F4 is static: func_088A9660 keeps an argument move before the
  * jal to it and fills the delay slot with a store, which only happens with a
  * static callee defined earlier in the file.
- *
- * Functions optimized for speed are preceded by `#pragma optimize_for_size
- * off`; `#pragma optimize_for_size reset` restores the default after them.
  */
 
 #include "unk_peer.h"
@@ -45,7 +42,6 @@ static s32 func_088A91F4(Session *arg0) {
 }
 
 /* Speed mode: the loop walks arg0 with a strength-reduced pointer. */
-#pragma optimize_for_size off
 
 s32 func_088A920C(Session *arg0) {
     s32 i;
@@ -71,8 +67,6 @@ s32 func_088A920C(Session *arg0) {
     return 0;
 }
 
-#pragma optimize_for_size reset
-
 void func_088A9334(Session *arg0) {
     s32 i;
 
@@ -90,7 +84,6 @@ void func_088A9334(Session *arg0) {
 
 /* Speed mode: each loop of func_088A93A4 is entered through a count check
  * before its body, as is the case 2 loop of func_088A9660. */
-#pragma optimize_for_size off
 
 s32 func_088A93A4(Session *arg0) {
     s32 i;
@@ -244,4 +237,3 @@ void func_088A9660(Session *arg0) {
     }
 }
 
-#pragma optimize_for_size reset

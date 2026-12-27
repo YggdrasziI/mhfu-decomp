@@ -62,8 +62,6 @@ static inline void unlink(UnkObj_A *obj, Unk08A62C5C *g) {
     COUNT(g)--;
 }
 
-#pragma optimize_for_size off
-
 void func_09AB2FF0_game_task(Unk09C121B0 *arg0) {
     s32 i;
     UnkObj_A *obj;

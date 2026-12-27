@@ -1,7 +1,5 @@
 /* unit_088A489C: 0x088A489C-0x088A49D0 (ULES01213) */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 

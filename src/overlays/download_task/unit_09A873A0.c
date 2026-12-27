@@ -3,12 +3,8 @@
  *
  * Looks for the word at *pos in a list of tags and calls the function of the tag
  * found. Returns 0 when the text was used, 1 if nothing was found, -1 on error.
- *
- * `#pragma optimize_for_size off` (speed setting) is needed.
  */
 #include "unk_page.h"
-
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

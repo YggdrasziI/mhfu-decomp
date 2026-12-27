@@ -58,8 +58,6 @@ extern void func_09ADC250_lobby_task(Unk09B23A98 *);
 extern void func_09ADC908_lobby_task(Unk09B23A98 *);
 }
 
-#pragma optimize_for_size off
-
 #define STATE(p) (p->unk1C)
 
 static inline u8 busy(void) {

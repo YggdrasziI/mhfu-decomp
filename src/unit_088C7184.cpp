@@ -54,7 +54,6 @@ void func_088C7184(Unk09A4F060 *arg0, Unk089BACBC *arg1) {
     func_08859C40(&arg0->unkA28C, arg1);
 }
 
-#pragma optimize_for_size off
 u16 func_088C722C(Unk09A4F060 *arg0, s32 arg1, u16 arg2) {
     s32 i;
 
@@ -66,7 +65,6 @@ u16 func_088C722C(Unk09A4F060 *arg0, s32 arg1, u16 arg2) {
     return 0xFFFF;
 }
 
-#pragma optimize_for_size reset
 Unk09A4F060_0_30 *func_088C7280(Unk09A4F060 *arg0) {
     return arg0->unk0->vfunc_2C(arg0->unk284);
 }
@@ -75,7 +73,6 @@ s8 func_088C7298(Unk09A4F060 *arg0) {
     return arg0->unk0->vfunc_30(arg0->unk284);
 }
 
-#pragma optimize_for_size off
 Unk09A4F060_0_30 *func_088C72B0(Unk09A4F060 *arg0, VecI *arg1) {
     Unk09A4F060_0_30 *a;
     s8 i;

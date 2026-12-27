@@ -3,7 +3,6 @@
  * Bounds (hypothesis): one function, func_09A84A10_game_task.
  */
 #include "unk_monsters.h"
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;

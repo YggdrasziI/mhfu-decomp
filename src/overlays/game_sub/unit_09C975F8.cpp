@@ -15,7 +15,6 @@
 #include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_sound.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

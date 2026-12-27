@@ -6,7 +6,6 @@
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 /* func_09CA53C0_game_sub: sets up an effect entry by kind (byte at +0x00).
  * Structure and member names are hypotheses. */
 typedef unsigned char u8;

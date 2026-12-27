@@ -11,7 +11,6 @@
  * marks an entry without the random term of func_09AD0B48_game_task.
  */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

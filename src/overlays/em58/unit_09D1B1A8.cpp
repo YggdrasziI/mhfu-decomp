@@ -8,8 +8,6 @@
  * the point at +0x5D0 to the one at +0x200, and clears the third at +0x7A8.
  * Names are hypotheses read from the code. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned short u16;
 typedef float f32;

@@ -14,7 +14,6 @@
 #include "unk_kinds.h"
 
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

@@ -21,7 +21,6 @@
  * D_09CF69C0_game_sub). C is a placeholder class.
  * Structure and member names are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

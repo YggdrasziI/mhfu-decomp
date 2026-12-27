@@ -6,8 +6,6 @@
 
 /* func_088147C8: angle (0x10000 units) of a direction from fields at +0xB40..+0xB58. */
 
-#pragma optimize_for_size off
-
 typedef unsigned short u16;
 typedef int s32;
 

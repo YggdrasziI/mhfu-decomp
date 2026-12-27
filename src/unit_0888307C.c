@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_sound.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 

@@ -9,6 +9,9 @@
  * - The colour expression is written at each of its two uses.
  * submitC is the helper matched in func_08825148 (unit_08825148.c).
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

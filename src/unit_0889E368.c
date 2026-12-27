@@ -1,7 +1,6 @@
 /* unit_0889E368: 0x0889E368-0x0889E440 (ULES01213) */
 #include "unk_net.h"
 #include "unk_main.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

@@ -23,7 +23,6 @@
  * 0x09BB7310, split by splat as D_09BB7310_game_task + D_09BB7318_game_task).
  * C is a placeholder class; its member resolves to func_09A5F768_game_task.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

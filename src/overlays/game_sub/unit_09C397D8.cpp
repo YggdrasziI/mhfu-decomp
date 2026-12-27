@@ -5,7 +5,6 @@
 #include "unk_ground.h"
 #include "unk_stage.h"
 
-#pragma optimize_for_size off
 /* func_09C397D8_game_sub: walks the -1 terminated list of plane records
  * returned by func_09C3B670_game_sub for a point and keeps the height of the
  * last plane the point lies in (flag bit 5 of the plane's material entry).

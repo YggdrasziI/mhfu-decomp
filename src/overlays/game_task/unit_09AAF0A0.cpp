@@ -49,8 +49,6 @@ static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     }
 }
 
-#pragma optimize_for_size off
-
 void Unk089BB404::func_09AAF0A0_game_task() {
     Vec v;
 

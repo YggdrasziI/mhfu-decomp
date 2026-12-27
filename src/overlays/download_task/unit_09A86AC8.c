@@ -2,12 +2,8 @@
  * Bounds (hypothesis): one function, func_09A86AC8_download_task.
  *
  * Reads a decimal number at s[*pos] and moves *pos after the comma.
- *
- * `#pragma optimize_for_size off` (speed setting) is needed.
  */
 #include "unk_page.h"
-
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

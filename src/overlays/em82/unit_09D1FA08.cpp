@@ -8,7 +8,6 @@
 /* func_09D1FA08_em82 (em01.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 2); C++ for the virtual call at vtable +0x88. */
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

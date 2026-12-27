@@ -14,7 +14,6 @@
  * float variable leaves the `jal` slot. `scale.x = 1.0f; scale.y = 1.0f;`
  * as two statements (a chain keeps 1.0f in a second saved float register).
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

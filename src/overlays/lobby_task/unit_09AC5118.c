@@ -15,7 +15,6 @@
  * frame, with effects and sounds at given animation frames, then fades out
  * (+0x230). Descriptions are read from the code. */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

@@ -5,7 +5,6 @@
  * Optimized for speed: divisions by a constant are multiplications.
  */
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef short s16;
 

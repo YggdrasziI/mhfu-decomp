@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
-#pragma optimize_for_size off
 /* func_088637C4 */
 
 #include "unk_model.h"

@@ -14,7 +14,6 @@
  * instead of sharing the seh of the other return).
  */
 
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 
 typedef int s32;

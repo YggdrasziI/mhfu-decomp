@@ -11,6 +11,9 @@
  * - Store order w[1], w[2], w[4], w[5] sets the registers.
  * submit is the helper matched in func_088F4210 (unit_088F4210.c).
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

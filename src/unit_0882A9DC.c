@@ -5,6 +5,9 @@
  * colour and nine display-list commands copied to the list of D_08A62C40
  * (same packet as func_0884558C).
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

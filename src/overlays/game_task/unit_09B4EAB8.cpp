@@ -1,7 +1,7 @@
 /* unit_09B4EAB8: 0x09B4EAB8-0x09B4EC08, overlay game_task.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09B4EAB8_game_task.
- * Speed setting (`#pragma optimize_for_size off`): needed for the float
+ * Speed setting: needed for the float
  * constants built by lui/ori.
  */
 #include "unk_objects.h"
@@ -25,8 +25,6 @@ extern void func_09B4E768_game_task(Unk09AC46B0 *);
 extern s16 func_09B4E2F0_game_task(Unk09AC46B0 *);
 void func_09B4EAB8_game_task(Unk089BCD40 *p);
 }
-
-#pragma optimize_for_size off
 
 void func_09B4EAB8_game_task(Unk089BCD40 *p) {
     Unk089BCD40_790 *s = &p->unk790;

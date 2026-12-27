@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 large state-machine function (36-case switch on
  * the state word at 0xA0) between code still in assembly.
- * Speed setting (`#pragma optimize_for_size off`): needed to match (the
+ * Speed setting: needed to match (the
  * division by 100 is a multiplication, the remainder stays a `div`).
  * The switch table is emitted in the object's own data (the original is
  * jtbl_08931734, 36 words).
@@ -17,7 +17,6 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

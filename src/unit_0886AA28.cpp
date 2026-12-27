@@ -2,6 +2,9 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+
+#pragma optimize_for_size on
+
 #include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_quest.h"

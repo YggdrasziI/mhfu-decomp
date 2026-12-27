@@ -1,7 +1,6 @@
 #include "unk_main.h"
 #include "unk_lists.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 /* unit_09D1CB98: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1CB98_em75.
  * Update of the effect object started by func_09D1CAA0_em75: follows a key

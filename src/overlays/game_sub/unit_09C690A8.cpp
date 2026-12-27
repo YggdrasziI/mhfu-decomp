@@ -14,7 +14,6 @@
 #include "unk_objects.h"
 
 extern "C" {
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

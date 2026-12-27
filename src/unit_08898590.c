@@ -2,8 +2,6 @@
 
 #include "unk_heap.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 extern void func_08859AE4(void *, void *, s32);

@@ -19,7 +19,6 @@
  * jtbl_09CFB2C0_game_sub (0x28).
  * Structure and member names are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

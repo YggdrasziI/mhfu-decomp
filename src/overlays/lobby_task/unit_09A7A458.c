@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09A7A458_lobby_task.
  */
 #include "unk_lobby.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef float f32;

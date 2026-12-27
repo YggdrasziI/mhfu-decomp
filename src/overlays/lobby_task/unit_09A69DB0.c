@@ -6,7 +6,6 @@
 
 /* Returns 1 when nothing changed since func_09A69D30_lobby_task: flag b21 clear,
  * same byte at +0x69935, same record ids, and order[] still the identity. */
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

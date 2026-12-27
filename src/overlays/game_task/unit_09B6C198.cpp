@@ -43,8 +43,6 @@ static f32 func_09B6C5F0_game_task(f32, f32);
 
 #define TO_ANG(x) ((u16)(s32)(0.5f + 65536.0f * (x) / 6.2831855f))
 
-#pragma optimize_for_size off
-
 static inline void vec_rot_y(Vec *v, f32 a) {
     f32 *pa = &a;
     asm {
@@ -135,8 +133,6 @@ void Unk089BD35C::func_09B6C198_game_task() {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 static f32 func_09B6C5C8_game_task(f32 x)
 {
@@ -341,8 +337,6 @@ void Unk089BD35C::vfunc_2C() {
     }
     this->vfunc_28();
 }
-
-#pragma optimize_for_size off
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

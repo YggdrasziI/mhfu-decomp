@@ -14,8 +14,6 @@
  * read from the code.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;

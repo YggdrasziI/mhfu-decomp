@@ -15,7 +15,6 @@
  * {0, 0x20, 0} (&C::v6, the unit's .data at 0x09CE6EA8, 12 bytes) at
  * +0x4C. C, v0..v6 and the field names are placeholders.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

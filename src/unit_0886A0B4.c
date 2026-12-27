@@ -7,7 +7,6 @@
 #include "unk_quest.h"
 #include "unk_game.h"
 #include "unk_area_tables.h"
-#pragma optimize_for_size off
 /* func_0886A0B4: picks a weighted random entry from a table. */
 
 typedef unsigned char u8;

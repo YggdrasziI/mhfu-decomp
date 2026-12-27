@@ -5,7 +5,6 @@
 #include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_classes.h"
-#pragma optimize_for_size off
 #pragma opt_strength_reduction off
 
 typedef unsigned char u8;

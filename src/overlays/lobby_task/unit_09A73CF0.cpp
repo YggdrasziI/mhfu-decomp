@@ -19,8 +19,6 @@
  * itself while it runs.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef signed char s8;

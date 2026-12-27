@@ -5,7 +5,6 @@
 #include "unk_kinds.h"
 
 /* func_09D20038_em59 (em59.ovl, ULES01213) */
-#pragma optimize_for_size off
 /* C++ for the virtual call (vtable +0x88). */
 
 typedef int s32;

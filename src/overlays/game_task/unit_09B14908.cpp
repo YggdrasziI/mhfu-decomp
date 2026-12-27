@@ -4,7 +4,6 @@
  */
 
 /* func_09B14908_game_task: empty function. */
-#pragma optimize_for_size off
 
 #include "unk_kinds.h"
 

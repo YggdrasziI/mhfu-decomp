@@ -11,7 +11,6 @@
 
 /* Speed mode: 0.05f is built with lui/ori instead of read from the data,
  * and the copy loop steps two pointers. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef int s32;

@@ -3,7 +3,6 @@
  * Bounds (hypothesis): one function, func_09ABE400_game_task.
  */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

@@ -8,8 +8,6 @@
  * destructor(object, -1). Same shape as the Metrowerks runtime's
  * __destroy_global_chain (hypothesis, name not proven). */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 typedef struct DtorChain {

@@ -5,7 +5,6 @@
 #include "unk_classes.h"
 
 /* Villager at work: walks, turns in three steps, and returns to its start point. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

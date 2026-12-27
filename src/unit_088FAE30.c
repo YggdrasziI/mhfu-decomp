@@ -6,7 +6,7 @@
  * words, at +0x250 and +0x43C of arg1, each a 15-bit and a 17-bit field; it
  * shows when the 17-bit field of the first one is not zero.
  *
- * #pragma optimize_for_size off: the loop steps its pointers instead of
+ * Speed setting: the loop steps its pointers instead of
  * indexing (notes/COMPILER.md, "Speed and space").
  */
 #include "unk_cards.h"
@@ -14,7 +14,6 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

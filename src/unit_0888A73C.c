@@ -5,7 +5,6 @@
 #include "unk_camera.h"
 #include "unk_game.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

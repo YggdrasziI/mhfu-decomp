@@ -20,7 +20,6 @@
  * switches (beqz/beql + b); the (0,0,1,1) stores go w, z, y, x; the VFPU
  * transform helper takes (src, dst, m). atan2 helper as in unit_09C57D08.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

@@ -5,7 +5,6 @@
 #include "unk_nodes.h"
 #include "unk_village.h"
 #include "unk_lists.h"
-#pragma optimize_for_size off
 /* func_09CA7BC8_game_sub (game_sub.ovl, ULES01213)
  *
  * Per-frame update of a floating effect object: while the game state test

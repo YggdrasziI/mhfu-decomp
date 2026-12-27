@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function. func_0889A32C: takes a 20-byte record by pointer, copies it, and updates
  * the object it points to. */
 #include "unk_net.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;

@@ -6,7 +6,6 @@
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_mtx.h"
-#pragma optimize_for_size off
 
 /* func_0888EAF8: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
  *

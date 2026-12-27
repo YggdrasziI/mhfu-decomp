@@ -13,8 +13,6 @@
  * The flag bytes are read into a u8 local so that the `and` takes the byte
  * first; the id is an s32 local narrowed with (u8) in the 0x80 branch only. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;

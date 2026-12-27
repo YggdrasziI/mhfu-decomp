@@ -11,7 +11,6 @@
  * angles) from the state at D_089CBBE4, rotates two offsets by the angles,
  * clips the result against func_09C3AAA8 and func_0888E5B8 and copies it to
  * arg0 (hypothesis: a camera). */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

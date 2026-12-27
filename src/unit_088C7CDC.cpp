@@ -16,7 +16,6 @@
  * into a saved register).
  */
 
-#pragma optimize_for_size off
 #pragma opt_loop_invariants off
 typedef unsigned char u8;
 typedef short s16;

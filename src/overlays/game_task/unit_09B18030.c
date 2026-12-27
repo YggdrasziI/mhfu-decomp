@@ -8,7 +8,6 @@
 /* func_09B18030_game_task: two-step state at +0x1D5; step 1 waits for the
  * key frame, plays a sound chosen by the id at +0x1E8, then advances when
  * bit 0 of +0xBC is clear. Offsets are raw. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

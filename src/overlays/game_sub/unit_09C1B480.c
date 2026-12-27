@@ -11,7 +11,6 @@
  * returns $a1 without setting it (a source bug, reproduced as is).
  * Needs the speed setting; one counter local per loop.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;

@@ -4,16 +4,14 @@
  * They decode a JPEG image into a texture in a thread of its own, with the IJG
  * library (src/jpeg-6b).
  *
- * #pragma optimize_for_size off: func_088EF5EC has its three loops tested at
- * the bottom behind a guard; without the speed setting they jump to the test
+ * Speed setting: func_088EF5EC has its three loops tested at
+ * the bottom behind a guard; with the size setting they jump to the test
  * (notes/COMPILER.md, "Speed and space").
  *
  * Offsets into the library's jpeg_decompress_struct (0x1B0 bytes): mem 0x4,
  * output_width 0x5C, output_height 0x60, output_components 0x68,
  * output_scanline 0x78.
  */
-
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

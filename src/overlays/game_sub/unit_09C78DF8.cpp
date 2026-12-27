@@ -1,7 +1,6 @@
 #include "unk_lists.h"
 #include "unk_main.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 /* func_09C78DF8_game_sub: fills a record from func_088900C4 draws and the
  * float pair table D_09CEB7F8_game_sub (five entries of 8 bytes). */
 

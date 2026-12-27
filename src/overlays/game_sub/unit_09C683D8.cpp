@@ -7,7 +7,6 @@
 #include "unk_objects.h"
 #include "unk_lists.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 /* func_09C683D8_game_sub (game_sub.ovl, ULES01213)
  *
  * Allocates an object (func_09C2E100_game_sub), fills it from the owner

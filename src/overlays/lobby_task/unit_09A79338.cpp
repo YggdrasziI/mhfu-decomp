@@ -11,8 +11,6 @@
  * D_09A0B544 + 0xBBC (stride 0xC8), then swaps the four slots into that order.
  */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

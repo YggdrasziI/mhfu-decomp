@@ -7,7 +7,6 @@
 /* func_09B56468_game_task: if func_08865BAC accepts the entity, fills a
  * stack vector with func_08865F24, sets its y from +0x2CC and passes it to
  * func_09C6F5E8 with the scale times +0x220. Offsets are raw. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

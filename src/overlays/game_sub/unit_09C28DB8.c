@@ -16,7 +16,6 @@
  * local per loop, declaration order searched.
  */
 
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef int s32;
 typedef unsigned char u8;

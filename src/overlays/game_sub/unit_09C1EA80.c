@@ -15,8 +15,6 @@
  * Needs the speed setting; the first loop indexes, the second steps the
  * base; the counter must be declared before the base pointer. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;

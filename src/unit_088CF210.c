@@ -6,7 +6,6 @@
  * Optimized for speed: the loop test is duplicated before the loop.
  */
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

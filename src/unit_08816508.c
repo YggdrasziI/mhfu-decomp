@@ -6,7 +6,6 @@
 
 /* func_08816508: encodes a code point as a UTF-8 style byte sequence. */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;

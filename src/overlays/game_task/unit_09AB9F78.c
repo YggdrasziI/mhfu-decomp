@@ -4,7 +4,6 @@
  */
 /* func_09AB9F78_game_task: three u16 fields (stride 4) scaled by 0x38C90FDB
  * (2*pi/65536) into floats, fourth word cleared. */
-#pragma optimize_for_size off
 
 typedef unsigned short u16;
 typedef int s32;

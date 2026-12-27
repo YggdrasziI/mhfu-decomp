@@ -5,7 +5,6 @@
  * Optimized for speed: divisions by a constant are multiplications.
  */
 #include "unk_ui.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

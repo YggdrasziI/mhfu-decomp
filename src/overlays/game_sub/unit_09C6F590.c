@@ -1,6 +1,5 @@
 /* func_09C6F590_game_sub (game_sub.ovl, ULES01213) */
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef int s32;

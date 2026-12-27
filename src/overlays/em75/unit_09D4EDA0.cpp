@@ -4,7 +4,6 @@
 #include "unk_lists.h"
 #pragma exceptions off
 typedef int s32;
-#pragma optimize_for_size off
 
 typedef short s16;
 typedef unsigned char u8;

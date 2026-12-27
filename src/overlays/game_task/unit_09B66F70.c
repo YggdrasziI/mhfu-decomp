@@ -6,8 +6,6 @@
 /* func_09B66F70_game_task: returns 1 when the list at +0x502C (count
  * +0x5034) holds at least n nodes with the given bytes at +0xC and +0xD. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 

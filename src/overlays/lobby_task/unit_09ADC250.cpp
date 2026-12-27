@@ -6,8 +6,6 @@
 #include "unk_shop.h"
 #include "unk_models.h"
 
-#pragma optimize_for_size off
-
 /* Removes every object of the group (as func_09ADC100_lobby_task). */
 
 typedef int s32;

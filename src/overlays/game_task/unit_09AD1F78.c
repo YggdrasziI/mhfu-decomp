@@ -11,7 +11,6 @@
  * to the bone position of the object, within the object's range; copies it
  * to the output and returns whether one was found.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

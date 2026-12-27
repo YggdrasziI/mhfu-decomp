@@ -1,4 +1,7 @@
 /* unit_09C57000: func_09C57000_game_sub, overlay game_sub.ovl (ULES01213) */
+
+#pragma optimize_for_size on
+
 #include "unk_nodes.h"
 
 typedef short s16;

@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_draw.h"
-#pragma optimize_for_size off
 
 /* func_08859480: copies arg2 words from arg1 to the write pointer at
  * arg0+0x80198 (one 0x40000-byte buffer per index at arg0+4), refusing ids

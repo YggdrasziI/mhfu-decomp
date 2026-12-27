@@ -5,10 +5,9 @@
 
 #include "unk_game.h"
 
-#pragma optimize_for_size off
 /* func_08858BD8: 0x08858BD8-0x08858E48 (ULES01213)
  *
- * Needs the speed setting (pragma above). The word at +0 of an entry is
+ * Needs the speed setting. The word at +0 of an entry is
  * compared as an integer but copied as a float (lwc1/swc1): a union, copied
  * as a whole. The 54- and 43-byte blocks are copied by struct assignment
  * (byte-wise count-down loops).

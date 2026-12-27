@@ -13,7 +13,6 @@ typedef unsigned char u8;
 extern "C" u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
 extern "C" u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 
-#pragma optimize_for_size off
 extern "C" u8 *func_09AC3698_game_task(Unk09AC46B0 *self, u8 *p) {
     u8 n;
     u8 idx;

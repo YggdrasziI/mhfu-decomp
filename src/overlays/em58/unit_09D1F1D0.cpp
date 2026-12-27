@@ -25,8 +25,6 @@ extern void func_09D1B748_em58(Unk089BEF04 *o);
 void func_09D1F1D0_em58(Unk089BEF04 *o);
 }
 
-#pragma optimize_for_size off
-
 void func_09D1F1D0_em58(Unk089BEF04 *o) {
     o->unk2BA = 5;
     func_09AC92B0(o, 0, 0);

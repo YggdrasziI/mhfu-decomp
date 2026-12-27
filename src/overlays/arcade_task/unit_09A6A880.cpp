@@ -5,7 +5,6 @@
 #include "unk_text.h"
 #include "unk_net.h"
 #include "unk_ui.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

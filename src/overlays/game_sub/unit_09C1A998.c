@@ -3,7 +3,6 @@
  */
 #include "unk_village.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* func_09C1A998_game_sub: returns 1 when func_0884FE80 accepts every id
  * (other than 0x2BDA) of the zero-ended u16 lists of D_089B1ED4[0..2],
  * 0 at the first rejected one. */

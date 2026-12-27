@@ -9,8 +9,6 @@
  * func_09C33870_game_sub(D_09D19760_game_sub, h, 1), then calls
  * func_09C56F68_game_sub(obj). */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 

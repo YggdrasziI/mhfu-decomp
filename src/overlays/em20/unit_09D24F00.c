@@ -8,8 +8,6 @@
  * (mode 0: point of func_09AB9FC8, mode 1: 0xD000, mode 2: 0), with a
  * per-step limit at +0x7B0. Names are hypotheses read from the code. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;

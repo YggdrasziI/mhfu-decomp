@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_ui.h"
-#pragma optimize_for_size off
 
 typedef int s32; typedef short s16; typedef unsigned char u8; typedef unsigned int u32; typedef float f32;
 

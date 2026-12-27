@@ -5,7 +5,6 @@
 #include "unk_queue.h"
 #include "unk_sound.h"
 #include "unk_net.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

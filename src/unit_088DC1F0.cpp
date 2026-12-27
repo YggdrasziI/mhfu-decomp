@@ -24,7 +24,6 @@
 #include "unk_files.h"
 #include "unk_player.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 #pragma opt_propagation off
 
 typedef unsigned char u8;

@@ -27,7 +27,6 @@
  * slot empty); the flag is an s32 tested as (s16); the else-path PMF store
  * after a `return;`; one static inline helper per PMF store.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

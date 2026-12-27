@@ -1,7 +1,6 @@
 /* func_09D20AF0_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
 #include "unk_kinds.h"
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;

@@ -28,8 +28,6 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-#pragma optimize_for_size off
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;

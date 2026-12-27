@@ -9,7 +9,6 @@
  * (modulo 4) to out and returns the index. The loop steps the point pointer and
  * also indexes it, so it reads every second point and the final read starts
  * four points further, as in the original code. Names are hypotheses. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

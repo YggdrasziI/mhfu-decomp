@@ -10,7 +10,6 @@
  * structures are hypotheses). Speed setting (0.8f built by lui/ori). The
  * nested switch on mode with "case 0: default:" makes case 0 reload the state
  * byte instead of reusing the switch value. */
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

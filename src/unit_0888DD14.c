@@ -2,8 +2,6 @@
  * (hypothesis from the arithmetic); VFPU asm blocks for fabs, sqrt, atan2,
  * sin and cos (notes/COMPILER.md, "VFPU in asm blocks"). */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef float f32;
 

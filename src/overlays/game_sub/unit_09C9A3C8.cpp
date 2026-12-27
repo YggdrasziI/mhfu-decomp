@@ -17,7 +17,6 @@
  * the `bnezl` + `b end` on the call result come from the three guards
  * joined in one `||` test ending in `return;`.
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -6,7 +6,6 @@
 #include "unk_objects.h"
 #include "unk_draw.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 /* func_09C9A9D0_game_sub: for each of the D_09CF3480_game_sub[+0x24] slots
  * (0x50 bytes apart from +0x60), calls func_0884CBD8 with mode 5 for the
  * first slot of kind 0, mode 7 otherwise, on the slot's object at +0x48

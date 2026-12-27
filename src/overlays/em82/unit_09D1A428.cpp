@@ -2,7 +2,6 @@
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* unit_09D1A428: module em82 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A428_em82.
  * Effect spawner: switch on the byte at +0x24 (jump table jtbl_09D37C80_em82,

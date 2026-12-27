@@ -9,7 +9,6 @@
  */
 #include "unk_cards.h"
 #include "unk_lobby.h"
-#pragma optimize_for_size off
 
 typedef unsigned short u16;
 typedef int s32;

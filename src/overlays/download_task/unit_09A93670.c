@@ -11,8 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef long long s64;
 
-#pragma optimize_for_size off
-
 /* One element of the page (table, row or cell). */
 typedef struct Node {
     struct Node *parent;  /* 0x00 */

@@ -19,7 +19,6 @@ void func_09A91380_download_task(Unk09AAE4D0_20A8 *, Unk09AAE4D0_20A8 *);
 void func_09A90758_download_task(Unk09AAE4D0_20A8 *);
 void func_09A8D9C0_download_task(char *);
 
-#pragma optimize_for_size off
 s32 func_09A8C040_download_task(char *tag, char *out) {
     Unk09AAE4D0_20A8 *node;
     Unk09AAE4D0_20A8 *parent;

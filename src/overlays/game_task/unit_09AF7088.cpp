@@ -9,7 +9,6 @@
  * state 1 counts 0x414 down then advances and plays 0x3F; state 2 calls
  * func_09AF4288_game_task unless bit 0 of the halfword at 0xBC is set.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;

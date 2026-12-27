@@ -14,7 +14,6 @@
  * pos (func_09AD6E28_game_task). On a hit, stores the node index, the entry
  * and the hit point back in node space. Names are hypotheses.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

@@ -8,7 +8,6 @@
 #pragma exceptions off
 
 /* func_09B1DFA8_game_task (game_task.ovl, ULES01213): tail call */
-#pragma optimize_for_size off
 typedef int s32;
 
 extern "C" {

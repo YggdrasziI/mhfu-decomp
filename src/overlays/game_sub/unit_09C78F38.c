@@ -1,6 +1,5 @@
 /* func_09C78F38_game_sub (game_sub.ovl, ULES01213) */
 #include "unk_main.h"
-#pragma optimize_for_size off
 
 typedef short s16;
 typedef unsigned short u16;

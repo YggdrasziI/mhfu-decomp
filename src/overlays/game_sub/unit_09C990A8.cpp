@@ -23,7 +23,6 @@
  * a local read before the step of the key index; h40 is read into an s32
  * local before the add to h3E.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

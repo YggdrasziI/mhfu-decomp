@@ -7,7 +7,6 @@
 /* Applies order[]: sorts the five 0x70-byte records at D_089CC438 + 0x696FC by
  * swaps, follows the record selected by the byte at +0x6992F, writes the byte
  * b11 back at +0x69935; returns 1 when nothing changed. */
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

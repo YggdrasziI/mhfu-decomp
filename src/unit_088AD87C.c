@@ -20,8 +20,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-#pragma optimize_for_size off
-
 typedef struct {
     u8 mac[6];
     char unk6[0xA];

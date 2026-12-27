@@ -8,7 +8,6 @@
 #include "unk_lists.h"
 
 extern "C" {
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

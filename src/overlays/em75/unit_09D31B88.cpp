@@ -8,7 +8,6 @@
 /* Four-step sequence on p[0x1D5] with a countdown at +0x414, the last step
  * fading the byte at +0x230; below step 3, an effect call each frame and a
  * sound every 0x87 frames (counter at +0x1D6). */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;

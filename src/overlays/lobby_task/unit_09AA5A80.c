@@ -10,8 +10,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-#pragma optimize_for_size off
-
 typedef struct { u16 id; s16 n; } Mat;
 typedef struct { u8 unk0; u8 group; char pad2[2]; Mat mat[4]; char pad14[6]; } RecA;
 typedef struct { Mat mat[4]; char pad10[12]; } RecB;

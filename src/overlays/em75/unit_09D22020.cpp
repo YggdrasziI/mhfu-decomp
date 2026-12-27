@@ -1,5 +1,4 @@
 #include "unk_lists.h"
-#pragma optimize_for_size off
 /* unit_09D22020: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D22020_em75.
  * Initialisation: with bit 1 of the flags at +0x48 set, only sets the member

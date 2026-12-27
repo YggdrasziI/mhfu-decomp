@@ -12,8 +12,6 @@
  * slots (0x50 bytes apart from obj + 0x60) whose word at h + 4 has bit 2
  * clear. Class and method names are placeholders. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef short s16;

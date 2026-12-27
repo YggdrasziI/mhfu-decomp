@@ -12,8 +12,6 @@ extern int memset(char *, s32, s32);
 extern void func_08859AE4(void *, char *, s32);
 }
 
-#pragma optimize_for_size off
-
 Unk08A62C5C::Unk08A62C5C() {
     s32 i;
 

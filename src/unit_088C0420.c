@@ -5,6 +5,9 @@
  *
  * Checks the sum of the 0x1C3FC words at +0x950 against the word after them.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_save.h"
 
 typedef int s32;

@@ -11,7 +11,6 @@
 #include "unk_camera.h"
 
 /* func_0888A8C0: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

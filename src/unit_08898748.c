@@ -5,7 +5,6 @@ typedef int s32;
 
 extern void func_08859C40(void *, s32);
 
-#pragma optimize_for_size off
 void func_08898748(Unk09A0B540 *arg0, s32 arg1) {
     s32 i;
 

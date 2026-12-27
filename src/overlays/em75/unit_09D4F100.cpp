@@ -3,7 +3,6 @@
 #include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
-#pragma optimize_for_size off
 /* unit_09D4F100: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4F100_em75.
  */

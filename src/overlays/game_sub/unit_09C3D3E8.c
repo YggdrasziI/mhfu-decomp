@@ -10,8 +10,6 @@
  * the point out of it. Names are hypotheses read from the code.
  */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;

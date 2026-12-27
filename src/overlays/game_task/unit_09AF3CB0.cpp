@@ -8,7 +8,6 @@
  * 0x80 of 0x4AE is set, applies the table entry for the kind at 0x1E8 when
  * 0x492 is 1, then calls virtual slot 0xF4. VObj is a placeholder class.
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

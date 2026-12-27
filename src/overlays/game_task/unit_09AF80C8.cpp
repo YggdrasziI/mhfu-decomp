@@ -12,7 +12,6 @@
  * vtable +0x88 with 4, 2, 0. C++ for the virtual call. */
 
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

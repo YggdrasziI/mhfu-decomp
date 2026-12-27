@@ -11,8 +11,6 @@ typedef int s32;
 
 extern void func_08860648(UnkObj_A_80_110 *);
 
-#pragma optimize_for_size off
-
 void func_088641C0(UnkObj_A_80 *arg0) {
     s32 var_s1;
 

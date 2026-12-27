@@ -7,8 +7,6 @@
 typedef signed char s8;
 typedef int s32;
 
-#pragma optimize_for_size off
-
 void func_0886A444(Unk08A62C7C *arg0) {
     s32 i;
     s32 j;

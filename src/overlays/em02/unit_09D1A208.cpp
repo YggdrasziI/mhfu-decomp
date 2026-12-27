@@ -20,8 +20,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#pragma optimize_for_size off
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;

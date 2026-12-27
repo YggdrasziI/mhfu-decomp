@@ -8,8 +8,6 @@
 
 /* Draws one page (8 entries) of the list of entries at +0x160: name, price, icon. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

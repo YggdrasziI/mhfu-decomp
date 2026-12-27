@@ -6,7 +6,7 @@
  * match those returned by func_0889C518: a kind (3 when byte +0xBF is 5,
  * else 1), 0x12 bytes from +0x8 and the six bytes themselves.
  *
- * #pragma optimize_for_size off: the loop is entered behind a guard and
+ * Speed setting: the loop is entered behind a guard and
  * tested at the bottom (notes/COMPILER.md, "Speed and space").
  * D_09A0B544 is declared volatile and read into a local first: the pointer
  * is loaded again at the top of each pass (no form without volatile gave it).
@@ -14,8 +14,6 @@
 
 #include "unk_cards.h"
 #include "unk_net.h"
-
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

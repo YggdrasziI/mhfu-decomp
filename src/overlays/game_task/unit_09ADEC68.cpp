@@ -12,7 +12,6 @@
  * through func_09AC5520_game_task. VObj is a placeholder class for the
  * final virtual call (slot 0x88).
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

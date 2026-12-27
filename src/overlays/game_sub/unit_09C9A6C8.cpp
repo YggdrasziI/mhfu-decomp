@@ -21,8 +21,6 @@
  * switch on the kind; the entry address is (char *)(idx * 0x50) + arg0.
  */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

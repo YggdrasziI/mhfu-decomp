@@ -13,7 +13,6 @@
  * which only the speed setting keeps in registers (notes/MATCHING.md).
  */
 #include "unk_save.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef int s32;

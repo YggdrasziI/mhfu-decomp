@@ -20,7 +20,6 @@
  * Optimized for speed. Matching notes: one-case switch on the flag
  * (`if` inverts the branch); `order` is an s32 passed to a u16 parameter.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

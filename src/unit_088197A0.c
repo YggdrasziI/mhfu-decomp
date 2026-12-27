@@ -4,7 +4,6 @@
  */
 #include "unk_ui.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 /* func_088197A0: builds an entry list (optionally compacted and sorted)
  * and passes it to func_088198E4.

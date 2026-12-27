@@ -20,8 +20,6 @@
  * virtual calls through D_09A4F060 and the pointers to member.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

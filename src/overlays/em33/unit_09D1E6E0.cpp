@@ -12,8 +12,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-#pragma optimize_for_size off
-
 extern "C" {
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09C6F370(f32, UnkObj_A *, s32, s32);

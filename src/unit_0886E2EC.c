@@ -1,14 +1,11 @@
 /* unit_0886E2EC: 0x0886E2EC-0x0886E36C (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
 
 /* func_0886E2EC: claim a free 8-byte slot (flag 0x10) and mirror it two slots on. */
 
 #include "unk_quest.h"
-
-#pragma optimize_for_size off
 
 
 typedef int s32;

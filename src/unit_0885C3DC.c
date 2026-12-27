@@ -4,7 +4,6 @@
  */
 #include "unk_empty.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 /* func_0885C3DC: 0 when arg1 is 0 or its D_0899D19B record byte is 0xFF;
  * otherwise sums, over the func_08850EC4() slots of D_089CC438 + 0x4A0, the

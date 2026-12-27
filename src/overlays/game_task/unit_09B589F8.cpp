@@ -24,7 +24,6 @@ typedef int s32;
 typedef float f32;
 
 /* Placeholder class: only virtual slot 0x88 is called. */
-#pragma optimize_for_size off
 
 extern "C" {
 

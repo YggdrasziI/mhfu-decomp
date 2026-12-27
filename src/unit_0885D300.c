@@ -2,6 +2,9 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_empty.h"
 #include "unk_game.h"
 

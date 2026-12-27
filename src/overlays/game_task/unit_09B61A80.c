@@ -6,7 +6,6 @@
 #include "unk_player.h"
 #include "unk_quest.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 /* func_09B61A80_game_task (game_task.ovl, ULES01213) */
 typedef int s32;

@@ -17,8 +17,6 @@ extern void func_0882A28C(Unk089CBBEC *, Unk089CBBEC_112A *);
 extern void func_0882A43C(Unk089CBBEC *, Unk089CBBEC_112A *);
 extern void func_0882A660(Unk089CBBEC *, Unk089CBBEC_112A *);
 
-#pragma optimize_for_size off
-
 void func_0882A168(Unk089CBBEC *p) {
     s32 i;
 

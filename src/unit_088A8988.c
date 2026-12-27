@@ -5,9 +5,6 @@
  *
  * Splits a received buffer into packets (4-byte header, length first) and
  * hands each one to a handler chosen by the low nibble of the flags.
- *
- * #pragma optimize_for_size off: the loop is entered behind a guard and
- * tested at the bottom.
  */
 
 #include "unk_peer.h"
@@ -16,8 +13,6 @@ extern int memcpy(void *, void *, s32);
 extern s32 func_088A8028(Session *, s32, s32);
 extern s32 func_088A874C(Session *, s32, Packet *);
 extern s32 func_088A88C4(Session *, s32, Packet *);
-
-#pragma optimize_for_size off
 
 s32 func_088A8988(Session *arg0, s32 idx, u8 flags, char *data, u8 size) {
     Packet *pkt;

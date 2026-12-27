@@ -1,6 +1,5 @@
 /* func_09D1DA08_em55 (em55.ovl, ULES01213) */
 #include "unk_objects.h"
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

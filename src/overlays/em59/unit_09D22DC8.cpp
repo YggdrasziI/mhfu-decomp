@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09D22DC8_em59.
  */
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

@@ -5,6 +5,9 @@
  * Both look a byte up in a short list: the six bytes at +0x676 of the
  * object, and five bytes of the global record chosen by the id at +0x1E6.
  */
+
+#pragma optimize_for_size on
+
 #include "unk_objects.h"
 #include "unk_game.h"
 

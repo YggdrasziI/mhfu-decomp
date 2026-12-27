@@ -9,7 +9,6 @@
 #include "unk_game.h"
 #pragma opt_rebuildconditionals off
 #pragma opt_strength_reduction off
-#pragma optimize_for_size off
 #pragma opt_dead_assignments off
 
 typedef unsigned char u8;

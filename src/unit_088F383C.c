@@ -8,7 +8,6 @@
 #include "unk_cards.h"
 #include "unk_game.h"
 #include "unk_sound.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -5,8 +5,6 @@
 
 /* Takes a record out of the offer and moves the next ones up. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

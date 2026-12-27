@@ -7,8 +7,6 @@
 
 /* Draws the five rows of the list: name, price, icon; a dashed line for an empty row. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

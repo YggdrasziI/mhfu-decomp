@@ -11,8 +11,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-#pragma optimize_for_size off
-
 typedef struct {
     u8 b0;
     u8 b1;

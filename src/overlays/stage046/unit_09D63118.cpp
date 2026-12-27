@@ -1,6 +1,9 @@
 /* unit_09D63118: module stage046 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63118_stage046.
  */
+
+#pragma optimize_for_size on
+
 #include "unk_areas.h"
 #include "unk_main.h"
 #include "unk_game.h"

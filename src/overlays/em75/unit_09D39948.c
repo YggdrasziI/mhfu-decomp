@@ -10,7 +10,6 @@
 /* func_09D39948_em75: per-animation frame events. Dispatches on the animation
  * id of the second argument (+0x2): each case triggers sound/effect calls at
  * given frames. */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;

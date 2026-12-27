@@ -19,8 +19,6 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-#pragma optimize_for_size off
-
 extern "C" Unk09C121B0 *D_09C121B0_game_task;
 
 static inline UnkObj_A *get_entry(Unk09C121B0 *m, s32 i) {

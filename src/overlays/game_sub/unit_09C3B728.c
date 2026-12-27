@@ -4,7 +4,6 @@
 #include "unk_ground.h"
 
 /* func_09C3B728_game_sub: search a word list at offset 0x258 for a value. */
-#pragma optimize_for_size off
 
 typedef signed int s32;
 typedef unsigned char u8;

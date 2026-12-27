@@ -6,7 +6,6 @@
  */
 #include "unk_lists.h"
 
-#pragma optimize_for_size off
 #pragma exceptions off
 
 typedef short s16;

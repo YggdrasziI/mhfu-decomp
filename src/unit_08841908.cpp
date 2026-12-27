@@ -6,7 +6,6 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* func_08841908: C++ for the (bool) casts that keep the sltu flag tests. Speed setting. */
 typedef int s32;
 typedef unsigned int u32;

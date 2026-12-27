@@ -8,7 +8,6 @@
 /* Gives the pending count b23A to the record b23B (with the message of
  * func_09C1E368 when its level rises), clears the 32 pairs at +0x390 and fills
  * them with the items of the chosen row whose count is not 0. */
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

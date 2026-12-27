@@ -24,8 +24,6 @@
  * parameters s32 with one shared `mode & 0xFFFF`.
  */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

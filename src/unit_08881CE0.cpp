@@ -8,7 +8,6 @@
 #include "unk_queue.h"
 #include "unk_files.h"
 #include "unk_sound.h"
-#pragma optimize_for_size off
 
 typedef short s16;
 typedef unsigned short u16;

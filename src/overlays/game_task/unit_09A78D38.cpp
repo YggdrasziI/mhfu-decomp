@@ -17,7 +17,6 @@
  * returning its float and the rotation goes through the mtx_rot wrapper
  * inline: both set the stack slots of the inline arguments.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

@@ -4,7 +4,6 @@
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_ui.h"
-#pragma optimize_for_size off
 
 /* unit_09A91330: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A91330_lobby_task.

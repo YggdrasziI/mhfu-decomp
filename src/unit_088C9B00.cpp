@@ -20,8 +20,6 @@
  * unit_08815964.
  */
 
-#pragma optimize_for_size off
-
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;

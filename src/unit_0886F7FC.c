@@ -1,7 +1,6 @@
 /* unit_0886F7FC: 0x0886F7FC-0x0886F894 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  * Owns its table initializer, 0x089A8288-0x089A82CE (s16[35]), as .data.
  *
  * Set the bit of the 64-bit mask at +0x5B8 whose index is
@@ -10,7 +9,6 @@
  * Optimized for speed: the search loop steps a pointer, tested at the bottom.
  */
 #include "unk_quest.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

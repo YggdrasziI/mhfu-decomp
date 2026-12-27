@@ -18,7 +18,6 @@
  * argument (left in a1). The jump table jtbl_089322B8 (0x089322B8, 0x30
  * bytes, 12 entries) is emitted by the switch.
  */
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

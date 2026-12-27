@@ -15,7 +15,6 @@
  * float -> u16 conversion. The four globals of the first func_0882C11C call
  * are `const` so their loads are scheduled above the stack argument stores.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;

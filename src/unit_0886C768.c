@@ -1,12 +1,10 @@
 /* unit_0886C768: 0x0886C768-0x0886C8AC (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
 #include "unk_player.h"
 #include "unk_quest.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

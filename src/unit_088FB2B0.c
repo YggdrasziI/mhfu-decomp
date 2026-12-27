@@ -22,7 +22,6 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 #pragma opt_unroll_loops off
 
 typedef int s32;

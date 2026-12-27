@@ -1,7 +1,6 @@
 #include "unk_main.h"
 #include "unk_lists.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 /* unit_09D1EE50: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1EE50_em75.
  * Start of an effect object: owner's action id, two pairs of list pointers,

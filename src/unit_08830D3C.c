@@ -10,13 +10,11 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  *
- * #pragma optimize_for_size off: puts arg0 in s6 (saved registers otherwise
- * rotated). #pragma opt_rebuildconditionals off: keeps the 0/1 table index
+ * #pragma opt_rebuildconditionals off: keeps the 0/1 table index
  * as a beqzl branch instead of sltu/xori. buf is declared 8 bytes so that it
  * lands at sp+0x28.
  */
 
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 
 typedef signed char s8;

@@ -9,7 +9,6 @@
  * +0x324 into +0x798 when it changed (and clears the byte at +0x79A), then
  * dispatches on it: each case makes sound/effect calls at given frames. Ends
  * with func_09D20C78_em58 for every id. */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

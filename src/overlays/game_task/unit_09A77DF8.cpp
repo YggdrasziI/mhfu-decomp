@@ -19,7 +19,6 @@
  * distance (dist_xz) are inline helpers so that their temporaries sit below
  * the function's own locals; the entity search reads the slot again through
  * slot_get (operand order of the id compare). */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

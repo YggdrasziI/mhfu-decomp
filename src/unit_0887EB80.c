@@ -6,7 +6,6 @@
  */
 #include "unk_result.h"
 #include "unk_quest.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 

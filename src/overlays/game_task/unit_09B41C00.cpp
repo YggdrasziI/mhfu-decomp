@@ -15,7 +15,6 @@
  * it is loaded into $f20 after the frame constant. */
 
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

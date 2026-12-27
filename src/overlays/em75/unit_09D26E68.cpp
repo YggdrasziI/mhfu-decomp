@@ -6,7 +6,6 @@
 #include "unk_kinds.h"
 
 /* func_09D26E68_em75 (em01.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

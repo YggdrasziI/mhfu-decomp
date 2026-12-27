@@ -6,7 +6,6 @@
 /* func_09AC2020_game_task (game_task.ovl, ULES01213) */
 #include "unk_objects.h"
 
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

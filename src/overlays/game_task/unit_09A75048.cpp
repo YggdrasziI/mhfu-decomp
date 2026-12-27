@@ -13,8 +13,6 @@
  * entries of group 0; hides three of the entries 1-4 by the byte at +0x1602
  * and sets entries 5-8 of group 0 by the byte at +0x11EE. */
 
-#pragma optimize_for_size off
-
 extern "C" {
 
 typedef unsigned char u8;

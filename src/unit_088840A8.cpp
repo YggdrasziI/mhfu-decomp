@@ -4,7 +4,6 @@
 #include "unk_stage.h"
 #include "unk_game.h"
 #include "unk_vec.h"
-#pragma optimize_for_size off
 /* unit_088840A8: 0x088840A8-0x088846F4 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.

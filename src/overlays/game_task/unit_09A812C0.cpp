@@ -6,7 +6,6 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
-#pragma optimize_for_size off
 
 extern "C" {
 typedef int s32;

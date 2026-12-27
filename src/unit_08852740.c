@@ -6,7 +6,6 @@
 #include "unk_game.h"
 
 /* func_08852740 */
-#pragma optimize_for_size off
 
 typedef int s32;
 

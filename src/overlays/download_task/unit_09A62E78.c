@@ -147,7 +147,6 @@ static s32 func_09A62E78_download_task(Png *png, s32 n) {
     return n;
 }
 
-#pragma optimize_for_size off
 void func_09A62ED0_download_task(RowInfo *info, u8 *row, u8 *prev, s32 filter) {
     switch (filter) {
     case 0:
@@ -230,7 +229,6 @@ void func_09A62ED0_download_task(RowInfo *info, u8 *row, u8 *prev, s32 filter) {
         break;
     }
 }
-#pragma optimize_for_size reset
 
 void func_09A63588_download_task(void) {
     u32 n;
@@ -253,7 +251,6 @@ void func_09A63668_download_task(void) {
     }
 }
 
-#pragma optimize_for_size off
 static inline u32 be32(u8 *p) {
     return (p[0] << 24) + (p[1] << 16) + (p[2] << 8) + p[3];
 }
@@ -320,13 +317,11 @@ done:
            (D_09AA8CB0_download_task.width * D_09AA8CB0_download_task.row_info.pixel_depth + 7) >> 3);
     func_09A63668_download_task();
 }
-#pragma optimize_for_size reset
 
 u32 func_09A639C8_download_task(u32 n) {
     return (n + 0x1F) & 0x3E0;
 }
 
-#pragma optimize_for_size off
 s32 func_09A639D8_download_task(u8 *data) {
     u32 len;
     s32 color;
@@ -435,4 +430,3 @@ s32 func_09A639D8_download_task(u8 *data) {
     D_09AA8CC8_download_task = func_09A639C8_download_task(D_09AA8CC0_download_task);
     return 0;
 }
-#pragma optimize_for_size reset

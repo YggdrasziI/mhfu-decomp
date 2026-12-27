@@ -6,8 +6,6 @@
 
 /* 1 when the second list can be opened. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

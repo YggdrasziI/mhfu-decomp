@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 #include "unk_draw.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef int s32;

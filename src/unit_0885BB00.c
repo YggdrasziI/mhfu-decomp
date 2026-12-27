@@ -4,7 +4,6 @@
  */
 #include "unk_empty.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 /* func_0885BB00: removes arg2 units of item arg1 from the slot table at
  * D_089CC438 + 0x4A0 + 0x2F88 (4-byte slots: u16 id, s16 count). With a slot

@@ -4,7 +4,6 @@
  */
 
 #include "unk_model.h"
-#pragma optimize_for_size off
 
 typedef signed int s32;
 typedef unsigned char u8;

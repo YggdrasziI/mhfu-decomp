@@ -11,7 +11,6 @@
  * at step 6 calls func_09C6F370 on the owner (+0xC) and stores a pointer to
  * member at +0x4C. Field names are hypotheses read from the code. C++ for
  * the pointer to member (__ptmf_test). */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

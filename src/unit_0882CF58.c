@@ -7,6 +7,9 @@
  * submit is the helper of unit_0882B624.c with a larger packet.
  * - nVtx must be stored before the vertex words (register of the 0x10).
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

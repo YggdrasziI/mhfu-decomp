@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09ADC908_lobby_task.
  */
 /* Sets bit 0 of the byte at +0x485 of every object of the group. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

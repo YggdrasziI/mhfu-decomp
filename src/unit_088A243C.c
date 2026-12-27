@@ -19,7 +19,6 @@
  * func_088A2A78: the state-3 decode step is an inline helper that writes the
  * result through a pointer. Jump table jtbl_08931F50 (6 words) is the switch
  * on unk54.
- *
  */
 #include "unk_atrac3.h"
 
@@ -57,8 +56,6 @@ extern s32 sceKernelDelayThreadCB(u32);
 extern s32 sceKernelExitThread(s32);
 
 s32 func_088A2A78(Unk09A0D260 *arg0);
-
-#pragma optimize_for_size off
 
 static s32 func_088A243C(Unk09A0D260 *arg0, s32 *arg1) {
     if (arg0->unkA4 != 0) {
@@ -358,4 +355,3 @@ s32 func_088A2A78(Unk09A0D260 *arg0) {
     return ret;
 }
 
-#pragma optimize_for_size reset

@@ -11,7 +11,6 @@
  * leaves one unused stack word above it.
  */
 
-#pragma optimize_for_size off
 #pragma opt_propagation off
 
 typedef signed char s8;

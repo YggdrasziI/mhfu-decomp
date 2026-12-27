@@ -18,7 +18,7 @@
 
 /* func_09A60198_game_task, overlay game_task.ovl (ULES01213)
  * Two-state task update (state at +0x34) that switches the task's pointer
- * to member at +0x04. Needs no pragma (default size setting).
+ * to member at +0x04.
  * Owns five 12-byte PMF constants {0, -1, func} at 0x09BB7330-0x09BB737C
  * (members func_09A61818/09A616A8/09A62300/09A61180/09A609D8_game_task).
  */

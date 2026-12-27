@@ -3,8 +3,6 @@
  * with lui/ori + mtc1; the size setting would load it from the data (@N).
  */
 
-#pragma optimize_for_size off
-
 #include "unk_nodes.h"
 
 typedef float f32;

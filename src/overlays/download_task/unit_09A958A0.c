@@ -6,8 +6,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-#pragma optimize_for_size off
-
 extern void *memcpy(void *, const void *, u32);
 extern s32 strlen(char *);
 extern s32 func_09A8CA38_download_task(u16);

@@ -3,12 +3,8 @@
  *
  * Reads the next quoted string of the page. Returns 0 when one was read, 1 at a
  * `<`, -1 at the end of the text.
- *
- * `#pragma optimize_for_size off` (speed setting) is needed.
  */
 #include "unk_page.h"
-
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

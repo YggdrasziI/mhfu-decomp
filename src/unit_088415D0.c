@@ -11,7 +11,6 @@
  * pointer starts from that name so the relocation names the same symbol.
  */
 
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 
 typedef int s32;

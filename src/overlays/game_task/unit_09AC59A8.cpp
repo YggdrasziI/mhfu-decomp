@@ -6,7 +6,6 @@
 #include "unk_monsters.h"
 #include "unk_quest.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 #pragma opt_strength_reduction off
 
 typedef int s32;

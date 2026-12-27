@@ -6,8 +6,6 @@
  */
 #include "unk_mtx.h"
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;

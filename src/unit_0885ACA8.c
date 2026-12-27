@@ -16,7 +16,6 @@
  * the slot index: it keeps the counter in $a1 across the second loop.
  */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

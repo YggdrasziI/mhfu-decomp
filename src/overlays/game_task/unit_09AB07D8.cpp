@@ -12,7 +12,6 @@
  * at +0x3A. Then the step advances and, once three effects are out, a
  * pointer to member is stored at +0x4C. Field names are hypotheses read from
  * the code. C++ for the pointer to member (__ptmf_test). */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

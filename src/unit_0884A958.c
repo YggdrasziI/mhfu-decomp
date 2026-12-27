@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_ui.h"
-#pragma optimize_for_size off
 /* func_0884A958: 0x0884A958-0x0884AAD0 (ULES01213) */
 
 typedef int s32;

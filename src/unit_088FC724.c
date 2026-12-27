@@ -4,10 +4,9 @@
  * Stores arg2 into the value of the first of three 0x1C-byte entries at
  * arg0 + 0x2C whose type is 2 and whose six-byte id equals arg1.
  *
- * #pragma optimize_for_size off: the loop is tested at the bottom.
+ * Speed setting: the loop is tested at the bottom.
  */
 #include "unk_cards.h"
-#pragma optimize_for_size off
 
 typedef short s16;
 typedef unsigned short u16;

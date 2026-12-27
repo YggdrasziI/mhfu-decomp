@@ -8,7 +8,6 @@
  * points (from func_09AD1D08) from the target point of func_09AB9FC8 and
  * stores it at +0x5D0. Names are hypotheses read from the code. */
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

@@ -46,7 +46,6 @@ static inline void set_pmf(Unk09D19760_19030_0 *o) {
     }
 }
 
-#pragma optimize_for_size off
 void Unk089BEB68::vfunc_1C() {
     Unk089BEB68 *o = this;
     UnkObj_A *p;

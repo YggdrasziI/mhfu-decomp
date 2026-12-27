@@ -3,7 +3,6 @@
  */
 #include "unk_sound.h"
 #include "unk_vec.h"
-#pragma optimize_for_size off
 typedef short s16;
 typedef unsigned char u8;
 typedef int s32;

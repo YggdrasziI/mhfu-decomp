@@ -6,7 +6,6 @@
 #pragma exceptions off
 
 /* func_09CAC9A8_game_sub (game_sub.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 typedef signed int s32;
 typedef unsigned char u8;

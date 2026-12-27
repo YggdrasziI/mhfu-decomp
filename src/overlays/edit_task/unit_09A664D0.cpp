@@ -10,8 +10,6 @@
  * +0x482/+0x483 and the coloured group at +0x484. The material colour is as in
  * func_088CEAB8 (src/unit_088CE75C.cpp). */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;

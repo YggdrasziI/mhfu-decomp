@@ -12,8 +12,6 @@
  * rates[kind], a 6-byte entry table from flag tests (func_09C19580_game_sub),
  * then fills `count` slots with entries drawn by weight w[rank]. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

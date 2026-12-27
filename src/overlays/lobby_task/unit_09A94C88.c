@@ -7,8 +7,6 @@
 
 /* Records the choice, adds price / 100 to the counter at +0x1C, draws a random grade and pays. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

@@ -1,6 +1,5 @@
 #include "unk_ground.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 /* unit_09AA89C8: 0x09AA89C8-0x09AA8CAC, overlay game_task.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09AA89C8_game_task.

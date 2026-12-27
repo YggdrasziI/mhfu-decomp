@@ -3,7 +3,6 @@
  * Calls func_09C94B10_game_sub once per entry counted at +0x18 of obj,
  * passing arg, obj and the float at +0x10.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef float f32;
 

@@ -8,7 +8,6 @@
 /* func_09D1E4C0_em58 (em58.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 3), state 2 turns +0x1F4 by 0x44 per call for +0x414 calls,
  * in the direction given by the argument (1 or 2). */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef signed char s8;

@@ -25,8 +25,6 @@
  * at the end of each pass) so that the result is coloured after the record and
  * the counter (s5), with the counter declared before the index. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

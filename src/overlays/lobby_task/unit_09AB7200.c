@@ -7,8 +7,6 @@
 /* Scrolls the view offset at +0x1100/+0x1104 with the analog stick, clamped to
  * the range of the current kind (+0x10F0); +0x10FD is the double zoom. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

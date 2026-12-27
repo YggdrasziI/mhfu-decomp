@@ -5,7 +5,6 @@
 #include "unk_player.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* func_09C37B68_game_sub (game_sub.ovl, ULES01213): clears flag 0x80 of
  * the entries of D_09C121B0, then pairs entries with the same id at 0x29A.
  * Offsets are raw; meanings are hypotheses.

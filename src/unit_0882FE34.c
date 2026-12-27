@@ -8,6 +8,9 @@
  * - Statement order of the packet fills sets the saved registers of the
  *   parameters (found by a hill-climb over statement moves).
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

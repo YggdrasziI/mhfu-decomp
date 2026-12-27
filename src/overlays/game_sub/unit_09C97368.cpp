@@ -5,7 +5,7 @@
  * a virtual member, seventh slot) and func_08865BAC(obj at 0xC) returns 1,
  * calls func_0884CBD8(D_089CBFFC, 5, e, e + 0x10, 0) for each of the five
  * entries at 0x78 that is set and whose flag 0x4 at +4 is clear.
- * Needs the speed setting (#pragma optimize_for_size off). The constant is
+ * Needs the speed setting. The constant is
  * the local initialised PMF (compiled as @N; only its name differs).
  * C is a placeholder class; structure and member names are hypotheses.
  */
@@ -17,8 +17,6 @@ typedef int s32;
 typedef unsigned char u8;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-#pragma optimize_for_size off
 
 extern "C" {
 

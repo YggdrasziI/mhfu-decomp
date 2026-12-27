@@ -11,7 +11,6 @@ extern "C" {
 /* Update of a trail of parts (0xA0 bytes each, from +0xE0): follows a node of
  * the owner (+0x10) while it lives, then fades the parts out. Returns 1 once
  * the fade of kinds 15 and 16 is over. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

@@ -6,7 +6,6 @@
  * Optimized for speed: divisions by a constant are multiplications.
  */
 #include "unk_sound.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 

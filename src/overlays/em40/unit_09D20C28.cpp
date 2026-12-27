@@ -9,7 +9,6 @@
 /* func_09D20C28_em40 (em40.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 2); C++ for the virtual call at vtable +0x88. */
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

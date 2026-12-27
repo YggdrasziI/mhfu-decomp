@@ -16,8 +16,6 @@ extern void *memcpy(void *, const void *, u32);
 extern void *memset(void *, s32, u32);
 extern s32 func_09A95330_download_task(u8 *, char *, s32, s32);
 
-#pragma optimize_for_size off
-
 /* Scrambles the data at D_09A1DBC4 (two checksums, two XOR keys) and writes it in base64. */
 void func_09A953F0_download_task(char *dst, s32 size) {
     u8 a[0x100];

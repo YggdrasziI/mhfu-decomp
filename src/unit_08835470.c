@@ -13,7 +13,6 @@
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 #pragma opt_propagation off
 
 typedef int s32;

@@ -15,8 +15,6 @@
  * the byte as an s32 (gives the `andi a0, s3, 0xFF` before the loop).
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef signed char s8;

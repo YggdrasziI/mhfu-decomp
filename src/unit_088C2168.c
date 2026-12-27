@@ -4,7 +4,6 @@
  */
 #include "unk_sound.h"
 #include "unk_save.h"
-#pragma optimize_for_size off
 
 /* func_088C2168 */
 

@@ -9,7 +9,6 @@
  * Speed setting; common subexpressions off so that the byte is loaded once
  * for the loop test and again for the call argument.
  */
-#pragma optimize_for_size off
 #pragma opt_common_subs off
 
 typedef unsigned char u8;

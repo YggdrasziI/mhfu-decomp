@@ -8,8 +8,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-#pragma optimize_for_size off
-
 extern char *D_09A9FBA8_download_task[9]; /* entity names */
 extern char D_09A9FBD0_download_task[];   /* their characters */
 extern char D_09A9FBE0_download_task[];   /* "&" */

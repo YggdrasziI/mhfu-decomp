@@ -1,10 +1,8 @@
 /* unit_088542EC: 0x088542EC-0x08854BAC (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* func_088542EC: store a 0x1078-byte record in one of the 96 slots at
  * arg0 + 0x4A58 (C++: the record assignment is copied member by member). */
 

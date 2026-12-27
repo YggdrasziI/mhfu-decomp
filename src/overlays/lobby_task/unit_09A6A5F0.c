@@ -6,7 +6,6 @@
  * (D_09CD0042) and a count; 0 when the id has no entry. */
 #include "unk_lobby_parts.h"
 
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

@@ -14,7 +14,6 @@
 #include "unk_objects.h"
 
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

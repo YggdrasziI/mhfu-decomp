@@ -11,7 +11,6 @@
  * The parameter order of vec_copy / vec_sub / vec_add sets the address
  * registers of each asm block (found by search).
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

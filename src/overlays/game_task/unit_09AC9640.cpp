@@ -4,7 +4,6 @@
  * Speed setting: the mask loop is unrolled by 8 with its overflow guards.
  */
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 /* func_09AC9640_game_task (game_task.ovl, ULES01213) */
 typedef int s32;

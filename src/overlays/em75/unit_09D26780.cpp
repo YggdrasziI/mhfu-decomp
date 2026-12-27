@@ -1,6 +1,5 @@
 #include "unk_objects.h"
 #include "unk_kinds.h"
-#pragma optimize_for_size off
 /* unit_09D26780: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26780_em75.
  */

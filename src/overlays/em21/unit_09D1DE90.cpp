@@ -8,7 +8,6 @@
  * points (from func_09AD1D08) to the position at +0x200, writes the next
  * point (index + 1, modulo 4) to out and returns the index. Names are
  * hypotheses read from the code. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

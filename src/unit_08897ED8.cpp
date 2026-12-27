@@ -4,7 +4,6 @@
  */
 #pragma exceptions off /* also for the base classes of the headers */
 #include "unk_main.h"
-#pragma optimize_for_size off
 
 extern "C" void func_08859AE4(void *, void *, int);
 extern "C" void func_08859C40(void *, void *);

@@ -12,7 +12,6 @@
  * in its .data (D_09CE9CD0_game_sub + D_09CE9CD8_game_sub, 16 bytes).
  * Structure and member names are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;

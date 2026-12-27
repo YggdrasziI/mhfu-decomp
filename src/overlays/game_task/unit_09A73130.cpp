@@ -6,7 +6,6 @@
 #include "unk_game.h"
 
 /* func_09A73130_game_task: animation-frame driven effect spawns per state. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

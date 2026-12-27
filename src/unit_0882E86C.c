@@ -17,6 +17,9 @@
  *   hold them: the original recomputes them there.
  * - b.w[0] is stored twice in the original (once more before its submit).
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

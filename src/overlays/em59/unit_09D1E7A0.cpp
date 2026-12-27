@@ -10,8 +10,6 @@
  * `kind` 1, at a point 200 * (+0x228) ahead of the part 0x29), and replays the
  * animation until the count runs out. Descriptions are read from the code. */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

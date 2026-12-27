@@ -14,8 +14,6 @@ extern "C" {
  * spawns an effect with a random angle. Names are hypotheses.
  */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

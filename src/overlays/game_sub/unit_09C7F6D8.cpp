@@ -34,7 +34,6 @@
  * 40.0f static is read once into a local; the random offsets of kind 14 go
  * through an s32 local; -4 - i * 5 for kind 5/16.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

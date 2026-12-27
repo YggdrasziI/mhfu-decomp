@@ -1,7 +1,6 @@
 /* unit_09A64060: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A64060_download_task.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;

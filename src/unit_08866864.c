@@ -5,7 +5,6 @@
 
 #include "unk_models.h"
 
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef int s32;
 

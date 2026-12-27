@@ -66,7 +66,6 @@ extern s32 func_08883A80(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);
 }
 
-#pragma optimize_for_size off
 #define SOUND(id) func_08883988(D_08A62D8C, 0, id, 0, 0, 0, 0, 0, 0)
 
 static inline bool busy(void) {

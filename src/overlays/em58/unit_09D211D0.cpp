@@ -11,8 +11,6 @@
  * returned by func_09C3DA00, else to 0; the flags are cleared when the
  * halfword +0x29A differs from the halfword +0x6AF0E of D_089CC438. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef short s16;
 typedef unsigned char u8;

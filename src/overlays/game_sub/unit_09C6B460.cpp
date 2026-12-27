@@ -14,8 +14,6 @@
  * two owner points, 4 from a record of func_09C343B0_game_sub with a scaled,
  * rotated matrix, 3 at an offset rotated about Y. Names are hypotheses. */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

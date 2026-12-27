@@ -6,7 +6,6 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 /* func_09A5FE00_option_task: draws the option menu lines (hypothesis). */
 

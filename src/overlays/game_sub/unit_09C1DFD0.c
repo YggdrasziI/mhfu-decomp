@@ -5,7 +5,6 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* func_09C1DFD0_game_sub (overlay game_sub, ULES01213)
  *
  * For each of the 5 slots whose byte at D_089CC438 + 0x69942 + i is set,

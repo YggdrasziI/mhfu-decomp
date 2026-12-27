@@ -8,7 +8,6 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_lists.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

@@ -16,8 +16,6 @@
  * music, fade), then sets the next step at +0x2C (pointer to member).
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef signed char s8;

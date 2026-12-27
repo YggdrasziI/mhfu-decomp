@@ -8,7 +8,6 @@
 #include "unk_lists.h"
 
 #pragma exceptions off
-#pragma optimize_for_size off
 /* unit_09D50CD8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D50CD8_em75.
  * Update of an effect object of kind 1 (dispatch in func_09D50C60_em75):

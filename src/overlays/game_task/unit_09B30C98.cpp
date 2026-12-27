@@ -2,8 +2,7 @@
  *
  * Message handler of an object (names are hypotheses): switches on the
  * message kind a1 and its code a2, then passes the message on to
- * func_09AC8690_game_task unless a virtual call handled it. Built for speed
- * (`#pragma optimize_for_size off`). The code a2 is a `u16` parameter: as
+ * func_09AC8690_game_task unless a virtual call handled it. The code a2 is a `u16` parameter: as
  * `s32` with `(u16)` casts, the pointer p takes s0 instead of s4.
  * Owns the jump tables jtbl_09C0EA38_game_task (30 words, kind 4, codes
  * 4-0x21), jtbl_09C0EAB0_game_task (18 words, kind 1, codes 0-0x11) and
@@ -126,8 +125,6 @@ static inline void parts(Unk089BCC44 *o) {
         func_09B31BA8_game_task(o, 2);
     }
 }
-
-#pragma optimize_for_size off
 
 void func_09B30C98_game_task(Unk089BCC44 *o, u16 a1, u16 a2, u8 a3) {
     Unk089BCC44_790 *p;
@@ -478,7 +475,5 @@ void func_09B30C98_game_task(Unk089BCC44 *o, u16 a1, u16 a2, u8 a3) {
     p->unk4C = save;
     func_09AC8690_game_task(o, a1, a2, a3);
 }
-
-#pragma optimize_for_size reset
 
 } /* extern "C" */

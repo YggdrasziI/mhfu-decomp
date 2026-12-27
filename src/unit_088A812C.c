@@ -8,8 +8,6 @@
  * func_088AAD58 call with the `addu a1`.
  */
 
-#pragma optimize_for_size off
-
 #include "unk_peer.h"
 
 extern int memcpy(void *, void *, s32);

@@ -1,7 +1,6 @@
 /* unit_09B72650: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B72650_game_task.
  */
-#pragma optimize_for_size off
 
 #include "unk_lists.h"
 

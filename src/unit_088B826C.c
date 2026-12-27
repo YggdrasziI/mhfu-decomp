@@ -4,8 +4,6 @@
  * unit_088B8320.
  */
 
-#pragma optimize_for_size off
-
 #include "unk_msg.h"
 
 typedef struct {

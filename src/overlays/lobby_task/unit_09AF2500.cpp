@@ -3,7 +3,6 @@
  */
 #include "unk_lists.h"
 
-#pragma optimize_for_size off
 #pragma exceptions off
 
 /* Constructor: base constructor, method table, then the four vertices of the sprite. */

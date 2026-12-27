@@ -26,7 +26,6 @@
  * `kk` (kind 2/12: (s16)(k + 1), (s16)(k + 2), `k += 3` before the last
  * call); func_08865F68 takes an s16 node; two vec_add parameter orders.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

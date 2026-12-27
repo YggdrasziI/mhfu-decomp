@@ -7,6 +7,9 @@
  * - The colour expression is written at each of its two uses and the
  *   parameters are s32 masked at each use; locals change the registers.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

@@ -8,7 +8,6 @@
 
 /* func_09B15F10_game_task: refreshes the state copy at +0x7E4 from +0x324,
  * then dispatches keyed calls per state. Offsets are raw. */
-#pragma optimize_for_size off
 
 typedef short s16;
 typedef unsigned char u8;

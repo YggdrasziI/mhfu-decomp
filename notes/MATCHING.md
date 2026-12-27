@@ -4,6 +4,9 @@ Lessons that made functions of `BOOT.BIN` match, each checked by a build. Read t
 when a function is stuck below 100 %: look the symptom up, try the form. Most of them
 are also tried automatically by `tools/psp/batch_units.py` (variant name in brackets).
 Compiler facts (version, flags, C vs C++) are in `notes/COMPILER.md`.
+The build uses the speed setting (`-O4,p`) since 2026-12-27. In the entries written before, "the speed
+setting" and `#pragma optimize_for_size off` are what every unit has now, and "the default" or "the size
+setting" is `#pragma optimize_for_size on`.
 - A switch without a jump table whose fall-out is `b end` with `v0 = 0`
   in its slot, the cases branching to a shared `addu v0, zero, zero`: no
   `default:` (or `default: break;`), `break` from the cases, one `return 0`

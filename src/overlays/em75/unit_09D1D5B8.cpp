@@ -1,5 +1,4 @@
 #include "unk_lists.h"
-#pragma optimize_for_size off
 /* unit_09D1D5B8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1D5B8_em75.
  * Start of an effect object: angle vector from the owner's heading, three

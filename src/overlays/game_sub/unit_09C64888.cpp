@@ -3,7 +3,6 @@
  * Bounds (hypothesis): one function, func_09C64888_game_sub.
  */
 #include "unk_lists.h"
-#pragma optimize_for_size off
 typedef signed short s16;
 typedef signed int s32;
 

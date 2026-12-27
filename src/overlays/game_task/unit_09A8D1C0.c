@@ -6,7 +6,6 @@
 #include "unk_objects.h"
 #include "unk_mtx.h"
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

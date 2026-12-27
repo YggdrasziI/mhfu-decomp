@@ -7,8 +7,6 @@
 /* func_0888D36C: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks");
  * same atan2 helper as func_08888B98. */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

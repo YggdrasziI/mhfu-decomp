@@ -34,7 +34,6 @@ typedef struct Info {
     char padA[0xE];
 } Info;
 
-#pragma optimize_for_size off
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;

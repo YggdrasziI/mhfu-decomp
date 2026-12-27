@@ -11,8 +11,6 @@
  * once with kind 8 for kinds 0 and 0x10, scales kind 0xB by 0.7 and pushes
  * the node at the head of the list at +0x19030 (count at +0x19034). */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

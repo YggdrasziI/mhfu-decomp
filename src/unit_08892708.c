@@ -2,14 +2,13 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  *
- * #pragma optimize_for_size off: the copy loops are unrolled by 8 behind a
+ * Speed setting: the copy loops are unrolled by 8 behind a
  * guard. #pragma opt_rebuildconditionals off: keeps the `r == 2` if/else as
  * branches. The 1/0 result goes through an s32 local before the s16 `ret`,
  * which places the `seh` at the join of the if/else.
  */
 #include "unk_empty.h"
 #include "unk_text.h"
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 
 typedef int s32;

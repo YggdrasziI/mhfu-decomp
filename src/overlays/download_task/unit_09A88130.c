@@ -10,8 +10,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-#pragma optimize_for_size off
-
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 extern u8 D_09AAE4C8_download_task; /* step */
 extern Unk09AAE4D0 D_09B795C0_download_task;

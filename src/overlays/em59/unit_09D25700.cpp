@@ -8,7 +8,6 @@
 /* func_09D25700_em59: per-animation frame events. Copies the animation id at
  * +0x324 into +0x792 when it changed and dispatches on it: each case
  * triggers effect calls at given frames. Offsets are raw. */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

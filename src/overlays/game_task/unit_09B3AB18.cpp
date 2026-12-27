@@ -13,8 +13,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-#pragma optimize_for_size off
-
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CBBE4 *D_089CBBE4;

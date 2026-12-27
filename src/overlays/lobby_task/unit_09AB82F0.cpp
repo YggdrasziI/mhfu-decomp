@@ -4,7 +4,6 @@
 #include "unk_classes.h"
 #include "unk_nodes.h"
 
-#pragma optimize_for_size off
 #pragma exceptions off
 
 typedef int s32;

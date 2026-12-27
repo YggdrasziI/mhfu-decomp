@@ -10,8 +10,6 @@
  * clamped to 1, passed to func_08897BF4 and turned into a 16-bit angle.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned short u16;
 typedef float f32;

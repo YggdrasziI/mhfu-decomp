@@ -19,7 +19,6 @@
  * before s = 1.0f; declaration order of the locals sets the registers.
  * Owns jtbl_09CFB270_game_sub (10 words).
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

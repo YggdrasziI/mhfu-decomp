@@ -2,6 +2,9 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+
+#pragma optimize_for_size on
+
 #include "unk_save.h"
 
 typedef short s16;

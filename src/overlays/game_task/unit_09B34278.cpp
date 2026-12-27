@@ -9,7 +9,6 @@
  * of two windows, then advances the step and calls func_09B31A10_game_task
  * once the flag bit at 0xBC is clear. Names are hypotheses.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

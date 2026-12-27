@@ -1,7 +1,6 @@
 /* func_09D1D980_em21 (em21.ovl, ULES01213) */
 #include "unk_objects.h"
 #include "unk_kinds.h"
-#pragma optimize_for_size off
 #pragma exceptions off
 
 typedef int s32;

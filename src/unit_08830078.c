@@ -13,8 +13,6 @@
  * then (size setting spills the table pointer instead).
  */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

@@ -22,7 +22,6 @@
  * stack slot); the s8 count is read into an s32 local before the float sum.
  * Structure and member names are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

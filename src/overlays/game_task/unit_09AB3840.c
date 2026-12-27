@@ -6,7 +6,6 @@
  */
 #include "unk_monsters.h"
 
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef short s16;
 typedef int s32;

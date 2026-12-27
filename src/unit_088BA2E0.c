@@ -7,13 +7,12 @@
  * D_089CC438 centred at x + 0xE and x + 0x5B, the selected one with style 5,
  * and a 0x54 x 0x10 frame on it when arg3 is set.
  *
- * Speed setting: with the default size setting the frame x and the text
+ * Speed setting: with the size setting the frame x and the text
  * widths take each other's saved registers.
  */
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef short s16;

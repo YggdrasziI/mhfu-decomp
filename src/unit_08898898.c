@@ -5,8 +5,6 @@
  */
 #include "unk_heap.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 s32 func_08898898(Unk09A0B540 *arg0, s32 arg1) {

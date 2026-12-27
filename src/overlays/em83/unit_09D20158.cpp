@@ -13,7 +13,6 @@
  * (or state 1 when `kind` is 0) goes to state 3 and
  * calls func_09D1E850_em83(p, 1).
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef signed char s8;

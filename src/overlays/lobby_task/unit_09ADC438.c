@@ -5,8 +5,6 @@
 #include "unk_shop.h"
 #include "unk_objects.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 

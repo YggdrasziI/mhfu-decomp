@@ -1,12 +1,9 @@
 /* unit_0886AF2C: 0x0886AF2C-0x0886B064 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
 
 #include "unk_quest.h"
-
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

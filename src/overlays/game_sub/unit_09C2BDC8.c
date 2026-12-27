@@ -5,8 +5,6 @@
 /* func_09C2BDC8_game_sub: initialiser; sets the table pointer at offset 0
  * and clears the fields at 0x110-0x13F. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

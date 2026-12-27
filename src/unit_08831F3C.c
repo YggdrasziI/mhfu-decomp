@@ -4,7 +4,6 @@
  */
 #include "unk_main.h"
 #include "unk_ui.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

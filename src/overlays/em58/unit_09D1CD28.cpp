@@ -9,7 +9,6 @@
  * state 1 sets the vertical speed at +0x244 from a sine of the timer at
  * +0x414 until the height reaches the floor at +0x2CC. Names are hypotheses
  * read from the code. */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;

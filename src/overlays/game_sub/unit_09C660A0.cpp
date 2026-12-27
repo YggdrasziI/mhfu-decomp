@@ -20,7 +20,6 @@
 #include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_main.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

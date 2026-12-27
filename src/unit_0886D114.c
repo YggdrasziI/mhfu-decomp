@@ -6,7 +6,6 @@
 
 /* func_0886D114: finds arg1 in the byte list D_08A62C9C and passes its
  * index to func_0886D0AC. */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef int s32;

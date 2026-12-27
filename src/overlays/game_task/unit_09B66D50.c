@@ -9,8 +9,6 @@
  * the point within a squared distance of 100, sets its flag and its byte at
  * +0x3C. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

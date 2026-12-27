@@ -8,7 +8,6 @@
  * calling dtor(p, -1) on each (shape of the Metrowerks runtime array
  * destructor helper; name not proven). */
 
-#pragma optimize_for_size off
 typedef short s16;
 typedef unsigned int u32;
 

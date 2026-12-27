@@ -3,7 +3,6 @@
  */
 #include "unk_village.h"
 #include "unk_main.h"
-#pragma optimize_for_size off
 /* func_09C1F158_game_sub: for each of three slots, draws a random entry of
  * the byte list selected by row a2 of D_09CCFE00_game_sub until
  * func_09C1F260_game_sub rejects it no more, then stores it at +7+i and the

@@ -9,8 +9,6 @@
  * Bounds (hypothesis): one function, func_09C27610_game_sub.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

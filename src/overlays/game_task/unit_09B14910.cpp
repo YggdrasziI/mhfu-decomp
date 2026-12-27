@@ -9,7 +9,6 @@
  * func_09AB0BC8_game_task when the byte at +0x1E8 is 0x50. Names and
  * structures are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 

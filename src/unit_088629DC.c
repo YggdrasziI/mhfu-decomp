@@ -6,7 +6,6 @@
 /* func_088629DC: sets the colour bytes 4-6 of every material of one group. */
 
 #include "unk_model.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

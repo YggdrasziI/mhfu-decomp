@@ -13,7 +13,6 @@
  * each cur_id() call (a u16 local loses the masked copies); the call results
  * are s32 locals masked with (u8); 3000.0f is stored as its bit pattern.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

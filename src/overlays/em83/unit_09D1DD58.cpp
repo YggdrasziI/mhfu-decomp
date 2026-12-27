@@ -6,7 +6,6 @@
 
 /* func_09D1DD58_em83 (em83.ovl, ULES01213): action request filter; close
  * relative of func_09D1D980_em21 (src/overlays/em21/unit_09D1D980.cpp). */
-#pragma optimize_for_size off
 #pragma exceptions off
 
 typedef int s32;

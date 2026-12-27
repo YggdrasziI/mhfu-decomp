@@ -7,7 +7,6 @@
 #include "unk_objects.h"
 
 /* func_09B35438_game_task, overlay game_task.ovl (ULES01213). */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

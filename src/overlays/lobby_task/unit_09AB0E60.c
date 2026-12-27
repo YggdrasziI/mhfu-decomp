@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09AB0E60_lobby_task.
  */
 #include "unk_net.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

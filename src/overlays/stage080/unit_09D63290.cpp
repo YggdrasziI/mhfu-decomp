@@ -12,7 +12,6 @@
  * alpha from a key track, draws the model through func_0886171C, then
  * resets the value. Names are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

@@ -13,7 +13,6 @@
  */
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 #pragma opt_common_subs off
 
 typedef signed char s8;

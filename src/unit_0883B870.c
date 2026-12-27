@@ -5,6 +5,9 @@
  * The four box globals are `const`: it schedules their loads among the
  * prologue saves. The inner loop keeps its own table index `k` (step 4).
  */
+
+#pragma optimize_for_size on
+
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"

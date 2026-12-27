@@ -9,8 +9,6 @@
 /* Creates a falling particle near a position, with a random spin and speed.
  * Owns one pointer to a virtual member: D_09B0D8F0 {0, 0x24, 0}. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

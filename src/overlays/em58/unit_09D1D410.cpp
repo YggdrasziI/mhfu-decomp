@@ -7,7 +7,6 @@
 
 /* func_09D1D410_em58 (em58.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 4), vertical move towards the height at +0x5D4. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;

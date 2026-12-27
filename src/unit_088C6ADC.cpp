@@ -6,8 +6,8 @@
  * C++: func_088C6ADC is a virtual call. It ends with a jump through the vtable
  * (`jr $t9`) instead of `jalr`: C++ only makes this tail call with
  * `#pragma exceptions off` (notes/MATCHING.md).
- * func_088C6B84 clears 0x100 bytes unrolled by 8: optimized for speed
- * (`#pragma optimize_for_size off`, notes/COMPILER.md, "Speed and space").
+ * func_088C6B84 clears 0x100 bytes unrolled by 8: the speed setting
+ * (notes/COMPILER.md, "Speed and space").
  */
 #include "unk_village.h"
 #include "unk_sound.h"
@@ -58,7 +58,6 @@ u16 func_088C6AF8(Unk09A4F060 *arg0) {
     return (u16) v + 0x17BB;
 }
 
-#pragma optimize_for_size off
 void func_088C6B84(Unk09A4F060 *arg0) {
     s32 i;
 
@@ -67,7 +66,6 @@ void func_088C6B84(Unk09A4F060 *arg0) {
     }
 }
 
-#pragma optimize_for_size reset
 s32 func_088C6BCC(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, char *arg6, s32 arg7) {
     s32 ret;
 

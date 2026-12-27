@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09A96200_download_task.
  */
 #include "unk_browser.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

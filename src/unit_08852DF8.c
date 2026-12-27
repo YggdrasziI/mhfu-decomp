@@ -2,6 +2,9 @@
  *
  * Bounds (hypothesis): one function (is any of 24 slots empty) between unrelated code.
  */
+
+#pragma optimize_for_size on
+
 #include "unk_game.h"
 
 typedef unsigned char u8;

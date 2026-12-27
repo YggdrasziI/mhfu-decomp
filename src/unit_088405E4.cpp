@@ -20,8 +20,6 @@
  * func_0882D6F0 takes its colour bytes as u8.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;

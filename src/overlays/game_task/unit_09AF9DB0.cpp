@@ -7,7 +7,6 @@
 #include "unk_game.h"
 
 /* func_09AF9DB0_game_task (game_task.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;

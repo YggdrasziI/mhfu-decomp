@@ -12,7 +12,6 @@
  * +0x1220 of D_09C121B0. Speed setting; the vtable has an 8-byte header,
  * so slot 0x2C is the tenth method (m9).
  */
-#pragma optimize_for_size off
 typedef int s32;
 
 extern "C" Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);

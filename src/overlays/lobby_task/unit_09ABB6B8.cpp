@@ -6,7 +6,6 @@
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
-#pragma optimize_for_size off
 
 #pragma exceptions off
 

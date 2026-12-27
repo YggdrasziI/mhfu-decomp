@@ -16,7 +16,6 @@
  * copy loops behind a guard).
  */
 
-#pragma optimize_for_size off
 #pragma opt_unroll_loops off
 
 typedef signed char s8;

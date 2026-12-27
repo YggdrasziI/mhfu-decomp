@@ -14,7 +14,6 @@
  * func_0884CBD8 with kind 6 for entries 0-5 and kind 7 for entries 6-9.
  * Structure and member names are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 

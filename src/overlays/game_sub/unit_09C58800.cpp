@@ -17,7 +17,6 @@
  * Speed setting. The quad copy is an inline asm helper (lv.q / sv.q).
  * The test on +0x276 is a one-case switch (beqzl + b to the epilogue).
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

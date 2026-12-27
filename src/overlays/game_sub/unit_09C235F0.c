@@ -12,8 +12,6 @@
  * func_09C27528_game_sub returns 0 (all rows) or not 2 (last row).
  * Optimized for speed: the row loop steps the table and colour pointers. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

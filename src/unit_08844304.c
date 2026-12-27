@@ -5,7 +5,6 @@
 #include "unk_ui.h"
 
 /* func_08844304 */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned int u32;

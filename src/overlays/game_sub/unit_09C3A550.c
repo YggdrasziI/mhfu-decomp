@@ -11,7 +11,6 @@
  * vec_sub takes (a, dst, b): its parameter order sets which of p and d gets
  * which address register in the clipping blocks.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

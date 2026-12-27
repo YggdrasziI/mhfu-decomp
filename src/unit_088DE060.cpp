@@ -15,8 +15,6 @@
 
 #include "unk_files.h"
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

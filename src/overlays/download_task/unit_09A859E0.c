@@ -1,7 +1,6 @@
 #include "unk_download.h"
 #include "unk_browser.h"
 
-#pragma optimize_for_size off
 /* unit_09A859E0: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A859E0_download_task.
  */

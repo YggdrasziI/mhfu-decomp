@@ -6,7 +6,6 @@
 
 /* Scripted sequence: state machine on the byte at +0x1D5 (states 0 to 17,
  * jump table), timer at +0x414. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

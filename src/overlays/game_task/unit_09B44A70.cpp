@@ -11,7 +11,6 @@
  * with 30 and calls func_09ACB610_game_task(o, 0x40, 2, 0). Names and
  * structures are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;

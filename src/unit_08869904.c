@@ -11,8 +11,6 @@
 
 /* func_08869904 (0x08869904-0x0886A054): clears and sets up many fields of arg0 (role unknown). */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed char s8;

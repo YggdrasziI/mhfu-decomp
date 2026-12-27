@@ -10,7 +10,6 @@
 #include "unk_heap.h"
 #include "unk_quest.h"
 #include "unk_save.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

@@ -9,8 +9,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-#pragma optimize_for_size off
-
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);

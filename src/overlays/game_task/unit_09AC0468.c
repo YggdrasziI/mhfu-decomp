@@ -3,7 +3,6 @@
  * Bounds (hypothesis): one function, func_09AC0468_game_task.
  */
 #include "unk_objects.h"
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 typedef int s32;
 typedef unsigned short u16;

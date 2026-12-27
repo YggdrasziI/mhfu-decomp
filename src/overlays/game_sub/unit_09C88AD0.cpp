@@ -17,7 +17,6 @@
  * Matching notes: the second key goes through a local so that it is loaded
  * before D_089CC438; locals declared scale, rot, m for the stack layout.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

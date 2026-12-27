@@ -8,8 +8,6 @@
  * the byte at +5 (minus one) of the table at D_089CC438 + 0x6A238 into them,
  * with a second halfword of 1, clearing each source. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

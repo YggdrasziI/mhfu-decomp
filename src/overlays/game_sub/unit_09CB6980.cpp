@@ -17,7 +17,6 @@
  * {0, 0x20, 0} are 12-byte pointer-to-member values in the unit's .data
  * at 0x09CF8138 and 0x09CF8148. C, Obj and field names are placeholders.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;

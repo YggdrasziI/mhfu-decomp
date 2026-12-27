@@ -3,7 +3,6 @@
  * Bounds (hypothesis): one function, func_09A7E240_game_task.
  */
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 extern "C" {
 typedef int s32;

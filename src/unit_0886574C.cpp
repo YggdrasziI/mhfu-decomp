@@ -7,7 +7,6 @@
  * stored at +0x324; otherwise the id goes to the given slot. */
 
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 typedef unsigned short u16;
 typedef int s32;

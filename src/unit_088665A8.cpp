@@ -14,8 +14,6 @@ extern "C" {
 extern void func_08859AE4(void *, void *, s32);
 extern void func_08859C40(void *, UnkObj_A *);
 
-#pragma optimize_for_size off
-
 void func_088665A8(Unk08A62C5C *arg0) {
     s32 i;
     Unk09A652A0 *o;

@@ -19,7 +19,6 @@
  * Owns five pointers to virtual member {0, 0x28, 0} (C::v8), 12 bytes each,
  * 8-aligned, at 0x09D61D10, 0x09D61D20, 0x09D61D30, 0x09D61D40, 0x09D61D50.
  * Names are hypotheses read from the code. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;

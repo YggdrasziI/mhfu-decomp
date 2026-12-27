@@ -4,7 +4,6 @@
  */
 #include "unk_draw.h"
 #include "unk_camera.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 

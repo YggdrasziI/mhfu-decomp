@@ -20,7 +20,6 @@
  * the first call's arguments); the angle conversion is an inline helper; the
  * angle vector is 16-byte aligned (stack slot below the inline arguments).
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

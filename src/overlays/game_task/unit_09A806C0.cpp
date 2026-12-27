@@ -5,7 +5,6 @@
 #include "unk_objects.h"
 #include "unk_quest.h"
 #include "unk_nodes.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

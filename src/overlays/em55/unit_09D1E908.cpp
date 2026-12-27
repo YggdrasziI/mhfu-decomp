@@ -3,7 +3,6 @@
 #include "unk_kinds.h"
 #pragma exceptions off
 
-#pragma optimize_for_size off
 /* func_09D1E908_em55: per-animation frame events. Copies the animation id at
  * +0x324 into the sub-object at +0x790 when it changed, runs
  * func_09D1E560_em55, then dispatches on the id (s16 at +0x798): each case

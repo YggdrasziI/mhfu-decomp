@@ -8,7 +8,6 @@
 
 /* func_09B5CD40_game_task: every 60 frames (halfword +0x1C of D_089CC438),
  * spawns effect (3, 0xB) at offset (0, 10, 0) with scale 1.0. */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

@@ -5,7 +5,6 @@
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 extern "C" {
 

@@ -6,11 +6,10 @@
 
 /* func_0886C59C: adds or updates a (id, value) entry in a 4-entry table at
  * 0x542 of arg1 after measuring a margin with func_0886E578 / func_0886E6F4.
- * Speed setting (`#pragma optimize_for_size off`) needed. The "found" value of
+ * Speed setting needed. The "found" value of
  * the first search loop reuses the call-result local r (a separate local gets
  * other registers).
  */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;

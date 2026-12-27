@@ -6,7 +6,6 @@
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* unit_09B79378: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B79378_game_task.
  * Update, by kind (+0xD), of the effect object started by func_09B77D18:

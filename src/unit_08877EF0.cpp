@@ -14,7 +14,6 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

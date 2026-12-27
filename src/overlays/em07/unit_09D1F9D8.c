@@ -1,7 +1,6 @@
 /* func_09D1F9D8_em07 (em07.ovl, ULES01213) */
 #include "unk_nodes.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

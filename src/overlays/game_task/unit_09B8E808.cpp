@@ -5,7 +5,6 @@
 #include "unk_monsters.h"
 #include "unk_objects.h"
 #include "unk_lists.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

@@ -29,8 +29,6 @@ extern "C" {
 
 static void func_09D291A0_em75(f32 *dst);
 
-#pragma optimize_for_size off
-
 typedef struct Ang {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) Ang;
@@ -141,8 +139,6 @@ void func_09D28CB8_em75(Unk09AC46B0 *p) {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 /* func_09D28F90_em75: Same code as func_088653D0 (src/unit_088653D0.c) with other symbols. */
 
@@ -351,8 +347,6 @@ static void func_09D291A0_em75(float *dst) {
     }
 }
 
-#pragma optimize_for_size off
-
 /* func_09D291B8_em75: Same code as func_088655F8 (src/unit_088655F8.c) with other symbols. */
 
 /* func_09D291B8_em75: converts three u16 angles (65536 units per turn) to radians. */
@@ -363,8 +357,6 @@ void func_09D291B8_em75(f32 *arg0, u16 *arg1) {
     arg0[2] = 9.58738e-5f * (s32)arg1[4];
     ((s32 *)arg0)[3] = 0;
 }
-
-#pragma optimize_for_size reset
 
 /* func_09D29208_em75: state machine on the byte at +0x1D5 (states 0 to 4),
  * the last two dispatching on the second argument. C++ for the virtual calls. */
@@ -860,8 +852,6 @@ void func_09D2A140_em75(Unk09AC46B0 *o, u8 skip) {
     }
 }
 
-#pragma optimize_for_size off
-
 extern void func_09D3D158_em75(Unk09AC46B0 *, s32);
 
 void func_09D2A2B8_em75(Unk09AC46B0 *p, s32 arg1) {
@@ -1066,8 +1056,6 @@ void func_09D2A740_em75(Unk09AC46B0 *self) {
     }
 }
 
-#pragma optimize_for_size reset
-
 static inline s32 is_set_09D2A8C0(Unk09AC46B0 *p, s32 i) {
     return (p->unk80.unk10[i].unk2C & 1) ? 1 : 0;
 }
@@ -1093,8 +1081,6 @@ void func_09D2A8C0_em75(Unk09AC46B0 *p) {
         break;
     }
 }
-
-#pragma optimize_for_size off
 
 void func_09D2A970_em75(Unk09AC46B0 *p) {
     Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
@@ -1505,8 +1491,6 @@ void func_09D2B550_em75(Unk09AC46B0 *p) {
     }
 }
 
-#pragma optimize_for_size reset
-
 /* func_09D2B908_em75: Same code as func_09D1ECA8_em01 (src/overlays/em01/unit_09D1ECA8.c) with other symbols. */
 
 /* func_09D2B908_em75 (em01.ovl, ULES01213) */
@@ -1563,8 +1547,6 @@ void func_09D2B9C8_em75(Unk09AC46B0 *p) {
         p->unk200.y = p->unk2CC;
     }
 }
-
-#pragma optimize_for_size off
 
 void func_09D2BA98_em75(Unk09AC46B0 *p, s32 arg1) {
     Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
@@ -1842,8 +1824,6 @@ void func_09D2C348_em75(Unk09AC46B0 *p) {
     }
 }
 
-#pragma optimize_for_size reset
-
 void func_09D2C470_em75(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
@@ -1863,8 +1843,6 @@ void func_09D2C470_em75(Unk09AC46B0 *p) {
         break;
     }
 }
-
-#pragma optimize_for_size off
 
 void func_09D2C550_em75(Unk09AC46B0 *p) {
     Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
@@ -1959,8 +1937,6 @@ void func_09D2C688_em75(Unk09AC46B0 *p) {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 extern void func_09D210A8_em75(f32, void *);
 
@@ -2099,8 +2075,6 @@ void func_09D2CD60_em75(Unk09AC46B0 *p) {
     }
 }
 
-#pragma optimize_for_size off
-
 #define RAD(a) (6.2831855f * (360.0f * (f32)(a) / 65536.0f / 360.0f))
 extern s8 D_089AA1C8[];
 extern void func_08865F24(UnkObj_A *, void *, s16);
@@ -2159,8 +2133,6 @@ void func_09D2CDE8_em75(Unk09AC46B0 *o, s32 arg1) {
     }
 }
 
-#pragma optimize_for_size reset
-
 void func_09D2D0F8_em75(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
@@ -2190,8 +2162,6 @@ void func_09D2D0F8_em75(Unk09AC46B0 *o) {
         break;
     }
 }
-
-#pragma optimize_for_size off
 
 typedef struct Off {
     f32 x, z;
@@ -2299,8 +2269,6 @@ void func_09D2D228_em75(Unk09AC46B0 *o, s32 arg1) {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 extern void func_09C6F370(f32, UnkObj_A *, s32, s32);
 extern void func_08813024(Unk089CBBE4 *, s32, UnkObj_A *, s8);

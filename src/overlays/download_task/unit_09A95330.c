@@ -6,8 +6,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-#pragma optimize_for_size off
-
 extern char D_09AA7E28_download_task[]; /* base64 alphabet */
 
 /* Base64: len bytes of src into at most size characters of dst, returns their number. */

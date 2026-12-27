@@ -6,8 +6,6 @@
 
 #include "unk_nodes.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 void func_09B66CF8_game_task(Unk09C18FD0 *t, Unk09C18FD0_50A0 *ent) {

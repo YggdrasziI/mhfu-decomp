@@ -14,8 +14,6 @@ typedef unsigned char u8;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
-#pragma optimize_for_size off
-
 s32 func_09AC92B0_game_task(Unk09AC46B0 *p, u8 mode, s16 t) {
     s8 i;
     Unk089BB330 *e;

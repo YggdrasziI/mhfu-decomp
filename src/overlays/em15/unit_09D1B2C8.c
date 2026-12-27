@@ -10,7 +10,6 @@
 /* func_09D1B2C8_em15: per-animation frame events. Copies the animation id at
  * +0x324 into +0x792 when it changed and dispatches on it: each case
  * triggers sound/effect calls at given frames. */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

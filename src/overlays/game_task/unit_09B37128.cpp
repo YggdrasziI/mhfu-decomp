@@ -10,8 +10,6 @@
  * state 0 starts func_09AC5228_game_task(o, 4, 0, 0) with a 90-frame
  * countdown at +0x414, state 1 calls func_09B31A40_game_task when it ends. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

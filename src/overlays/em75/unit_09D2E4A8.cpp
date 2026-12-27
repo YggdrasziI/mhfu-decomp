@@ -13,7 +13,6 @@
  * one way for each side, until the counter at +0x794 runs out; states 0x1E to
  * 0x24 wait for +0x6DB, then call the virtual method at vtable +0x88. */
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

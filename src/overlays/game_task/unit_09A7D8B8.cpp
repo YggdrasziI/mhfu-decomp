@@ -17,7 +17,6 @@
  * Speed setting. The rotation (mtx_from_ang) and the flat distance (dist_xz)
  * are inline helpers so that their temporaries sit below the function's own
  * locals. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

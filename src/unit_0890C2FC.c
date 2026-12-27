@@ -4,8 +4,6 @@
  * Calls each function pointer of [begin, end), then func_0890DB28(arg2, arg3).
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef void (*Func)(void);
 

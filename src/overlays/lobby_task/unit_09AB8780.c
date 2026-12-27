@@ -13,7 +13,6 @@
 #include "unk_mtx.h"
 #include "unk_effects.h"
 #include "unk_classes.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

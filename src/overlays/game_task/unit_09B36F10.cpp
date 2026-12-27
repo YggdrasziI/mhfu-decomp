@@ -17,8 +17,6 @@
  * built from the object, and calls func_09B31A40_game_task once the float at
  * +0x76C is <= 0. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

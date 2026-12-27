@@ -8,7 +8,6 @@
  * passed whole to the cache functions, and narrowed into `k` once the entry is known,
  * on each of the three ways (three `andi 0xFF` in the original).
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

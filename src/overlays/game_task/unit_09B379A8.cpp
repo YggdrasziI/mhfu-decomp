@@ -16,8 +16,6 @@
  * keys and calls func_09B31A10_game_task once bit 0 of +0xBC is clear. The
  * byte at +0x4C0 is set to 2 afterwards. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

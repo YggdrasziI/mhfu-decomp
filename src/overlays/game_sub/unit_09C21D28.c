@@ -6,7 +6,6 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* func_09C21D28_game_sub: input state machine on the byte at +0x152 (pad
  * word from func_0884FB6C). State 0 moves a cursor, state 1 confirms, and
  * the confirm path picks the sel-th set bit of the 64-bit flag word at +0x34

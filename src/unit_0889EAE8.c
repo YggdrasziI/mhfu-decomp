@@ -3,8 +3,6 @@
  * Bounds (hypothesis): 1 function between unit_0889EA4C and func_0889EB84 (NonMatching).
  */
 
-#pragma optimize_for_size off
-
 #include "unk_msg.h"
 
 extern s32 func_0889EC50(R *);

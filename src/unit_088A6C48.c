@@ -5,8 +5,6 @@
  * same family).
  */
 
-#pragma optimize_for_size off
-
 #include "unk_msg.h"
 
 extern s32 func_088A5B50(s32, void *, s32);

@@ -5,7 +5,6 @@
 #include "unk_result.h"
 #include "unk_quest.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

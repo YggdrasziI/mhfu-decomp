@@ -7,8 +7,6 @@
 /* func_09C1AA30_game_sub: returns 1 when func_0884FE80 accepts every id of
  * list a1 (D_09CCF210_game_sub, count D_09CCF238_game_sub), 0 otherwise. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

@@ -5,8 +5,6 @@
  * unit_088A6A78.
  */
 
-#pragma optimize_for_size off
-
 #include "unk_msg.h"
 
 extern s32 func_088A6E44(R *, s32);

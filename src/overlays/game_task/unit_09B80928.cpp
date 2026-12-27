@@ -3,7 +3,6 @@
  */
 #include "unk_lists.h"
 /* Point of the segment +0x50 .. +0x40 at the height +0x11C. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

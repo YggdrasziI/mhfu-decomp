@@ -6,7 +6,6 @@
 
 /* C++ for the virtual call. */
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

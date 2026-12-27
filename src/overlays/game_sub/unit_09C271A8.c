@@ -13,7 +13,6 @@
  * Cases 10-14 share the `j != 14` test after cases 15-17 (the table sends
  * all five there, the test is a block of its own, so `ok = 0` stays out of
  * the bnel slot). */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;

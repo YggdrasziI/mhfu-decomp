@@ -12,7 +12,6 @@
  *
  * Optimized for speed: loops are rotated behind a guard.
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef short s16;

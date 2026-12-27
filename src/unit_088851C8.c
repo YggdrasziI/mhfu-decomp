@@ -2,7 +2,6 @@
  * +0x5623F0 to a position, relative to the angle at +0x562410. */
 #include "unk_sound.h"
 #include "unk_vec.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 

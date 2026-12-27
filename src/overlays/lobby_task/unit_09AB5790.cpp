@@ -16,8 +16,6 @@
  * those of src/unit_088D3F68.cpp. The scissor words go through a put helper
  * with a signed parameter, the other words through an unsigned one. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

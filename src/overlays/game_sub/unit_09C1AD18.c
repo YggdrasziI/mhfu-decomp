@@ -4,7 +4,6 @@
 #include "unk_village.h"
 #include "unk_main.h"
 #include "unk_ui.h"
-#pragma optimize_for_size off
 /* func_09C1AD18_game_sub: gives each of 16 words at +0x8C a distinct random
  * value 0..15 (next free one after a draw), then clears byte +0x1190 of
  * D_089CBBEC. */

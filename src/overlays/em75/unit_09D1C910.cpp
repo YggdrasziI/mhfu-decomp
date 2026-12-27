@@ -2,7 +2,6 @@
 #include "unk_objects.h"
 #include "unk_lists.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 /* unit_09D1C910: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C910_em75.
  * If the owner passes func_08865BAC, allocates an effect object, sets its

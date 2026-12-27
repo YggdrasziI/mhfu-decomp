@@ -25,7 +25,6 @@
  */
 
 #pragma opt_dead_assignments off
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 
 typedef signed char s8;

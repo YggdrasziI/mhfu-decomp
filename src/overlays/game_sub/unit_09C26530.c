@@ -14,8 +14,6 @@
  * is an s64 (sign-extended for __ashldi3); the word offset is computed after
  * `j = 0;` as (s32)(i * 8) + 0x6A1A8 and added as (char *)off + (s32)D. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;

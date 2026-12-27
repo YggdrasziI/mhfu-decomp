@@ -9,8 +9,6 @@
  * halfword at 0x10 equal to id; returns 0 otherwise.
  * The first parameter is unused. Needs the speed setting. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;

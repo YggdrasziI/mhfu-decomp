@@ -8,7 +8,6 @@
 #include "unk_objects.h"
 
 /* func_09CB1C58_game_sub (game_sub.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

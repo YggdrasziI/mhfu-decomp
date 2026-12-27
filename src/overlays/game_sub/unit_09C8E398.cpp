@@ -22,7 +22,6 @@
  * the step adds of h2A read h2C into an s32 block local; the state test
  * keeps the skip in the else arm.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

@@ -13,7 +13,6 @@
  * func_09D262B0_em83. C++ for the virtual call. Names are hypotheses. */
 
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

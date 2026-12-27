@@ -7,7 +7,6 @@
 #include "unk_kinds.h"
 
 /* func_09AFE9B8_game_task, overlay game_task.ovl (ULES01213). */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

@@ -9,7 +9,6 @@
 
 /* Action request filter; close relative of func_09D1DD58_em83
  * (src/overlays/em83/unit_09D1DD58.cpp). */
-#pragma optimize_for_size off
 #pragma exceptions off
 
 typedef int s32;

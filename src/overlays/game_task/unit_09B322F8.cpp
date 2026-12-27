@@ -9,7 +9,6 @@
 #include "unk_objects.h"
 #include "unk_kinds.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 
 typedef signed char s8;

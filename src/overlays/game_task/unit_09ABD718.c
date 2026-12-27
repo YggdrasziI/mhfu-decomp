@@ -4,7 +4,6 @@
  */
 #include "unk_objects.h"
 #include "unk_stage.h"
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 typedef int s32;
 typedef signed char s8;

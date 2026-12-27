@@ -6,7 +6,6 @@
 
 /* func_09D229A0_em17: four-state machine on the u8 at +0x1D5 (jump and
  * landing); the height at +0x204 is kept above the floor at +0x2CC. */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;

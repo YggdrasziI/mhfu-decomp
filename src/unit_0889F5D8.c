@@ -2,8 +2,6 @@
 
 #include "unk_snddrv.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 extern s32 D_09A0C5DC;

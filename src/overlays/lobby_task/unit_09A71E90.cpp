@@ -56,8 +56,6 @@ extern void func_09AB20D8_lobby_task(char *, unsigned short);
 extern UnkObj_A *func_09ADC408_lobby_task(Unk09B23A98 *, s32);
 }
 
-#pragma optimize_for_size off
-
 
 static inline u8 busy(void) {
     s32 s = D_089CC01C->unk1C;

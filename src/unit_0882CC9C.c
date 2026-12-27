@@ -11,6 +11,9 @@
  * w[2] store is right once spr->w is read into a local just before it.
  * submit is the helper of func_0882B624 with the address words at w[15]/w[16].
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

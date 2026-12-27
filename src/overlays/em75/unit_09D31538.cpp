@@ -6,7 +6,6 @@
 #include "unk_kinds.h"
 
 /* Scripted sequence on the byte at +0x1D5 (0 to 7). */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

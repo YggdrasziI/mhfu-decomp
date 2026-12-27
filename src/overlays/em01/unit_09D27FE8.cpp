@@ -10,7 +10,6 @@
  * func_09D28220_em01); while the step is below 3, an effect call each frame
  * and a sound every 0x87 frames (counter at +0x1D6). Names are hypotheses.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;

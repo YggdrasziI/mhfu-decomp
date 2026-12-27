@@ -9,7 +9,6 @@
  * from the halfword at 0x38: 0.2 below 0, 0.2 + 0.8 * v / 15 below 15,
  * 1.0 from 15 on. */
 
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
 typedef float f32;

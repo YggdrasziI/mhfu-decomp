@@ -6,7 +6,6 @@
 #include "unk_ground.h"
 #include "unk_game.h"
 #include "unk_mtx.h"
-#pragma optimize_for_size off
 /* func_09A7A228_game_task: twelve-step state machine on the byte at
  * +0x120C (jump table). Names and structures are hypotheses read from the
  * code.

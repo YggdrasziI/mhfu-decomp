@@ -12,7 +12,6 @@
  * Shape close to func_09A7C9F8_game_task. Names and structures are hypotheses
  * read from the code. Speed setting.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

@@ -1,5 +1,4 @@
 /* unit_088A356C: 0x088A356C-0x088A3AB0 (ULES01213) */
-#pragma optimize_for_size off
 #pragma opt_unroll_loops off
 
 typedef int s32;

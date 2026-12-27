@@ -13,8 +13,6 @@
  * The four initialised local arrays are the data at 0x09CD3220 (24 bytes),
  * 0x09CD3238 (4), 0x09CD3240 (5) and 0x09CD3248 (14). */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

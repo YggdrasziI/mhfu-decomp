@@ -2,8 +2,6 @@
  * Bounds (hypothesis): one function, func_09AAAB10_lobby_task.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;

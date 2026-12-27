@@ -6,7 +6,6 @@
 #include "unk_kinds.h"
 
 /* Three-step sequence on the byte at +0x1D5. Names are hypotheses. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

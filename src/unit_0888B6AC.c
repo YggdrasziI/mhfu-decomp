@@ -2,7 +2,6 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-#pragma optimize_for_size off
 
 #include "unk_camera.h"
 #include "unk_mtx.h"

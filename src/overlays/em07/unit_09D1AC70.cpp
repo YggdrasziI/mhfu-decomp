@@ -1,7 +1,6 @@
 #include "unk_objects.h"
 #include "unk_kinds.h"
 #include "unk_nodes.h"
-#pragma optimize_for_size off
 /* func_09D1AC70_em07: per-animation frame events. Copies the animation id at
  * +0x324 into the sub-object at +0x790 when it changed, then dispatches on it
  * (s16 at +0x798): each case triggers sound/effect calls at given frames. */

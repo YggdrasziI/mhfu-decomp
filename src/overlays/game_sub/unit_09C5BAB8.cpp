@@ -13,8 +13,6 @@
  * above 200), a halfword, and pushes it at the head of the list at
  * D_09D19760_game_sub + 0x19030 (count at +0x19034). */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

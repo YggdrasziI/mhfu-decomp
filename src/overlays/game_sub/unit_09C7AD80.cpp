@@ -6,7 +6,6 @@
 #pragma exceptions off
 
 /* func_09C7AD80_game_sub (game_sub.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

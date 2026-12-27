@@ -7,7 +7,6 @@
 /* func_09A84AF0_game_task (game_task.ovl, ULES01213): returns the nearest
  * record of the entry's record list (VFPU code in asm blocks). Member names
  * are hypotheses read from the code. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

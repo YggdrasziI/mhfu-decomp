@@ -64,8 +64,6 @@ extern u16 D_09B01BA8_lobby_task[];
 extern char D_09B02C90_lobby_task[];
 extern char D_09B02CA8_lobby_task[];
 
-#pragma optimize_for_size off
-
 void func_09A622B0_lobby_task(Unk09B22D70_12B10 *arg0) {
     Box box;
     char buf[0x20];

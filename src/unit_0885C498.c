@@ -18,8 +18,6 @@
  * p, max, e, n, r sets the a1/a2/a3 registers.
  */
 
-#pragma optimize_for_size off
-
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;

@@ -5,8 +5,6 @@
  * immediates instead of from the data (notes/COMPILER.md).
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned long long u64;

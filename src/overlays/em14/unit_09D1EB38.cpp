@@ -1,7 +1,6 @@
 /* func_09D1EB38_em14 (em14.ovl, ULES01213) */
 #include "unk_objects.h"
 #include "unk_kinds.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

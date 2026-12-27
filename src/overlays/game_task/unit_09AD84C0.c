@@ -4,7 +4,6 @@
  */
 
 /* func_09AD84C0_game_task (game_task.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 #include "unk_objects.h"
 #include "unk_records.h"

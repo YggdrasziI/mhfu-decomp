@@ -7,6 +7,9 @@
  * and nine display-list commands copied to the display list of D_08A62C40.
  * submitC is the helper matched in func_08825148 (unit_08825148.c).
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

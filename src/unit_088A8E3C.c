@@ -10,8 +10,6 @@
  * type.
  */
 
-#pragma optimize_for_size off
-
 #include "unk_peer.h"
 
 extern Store D_09A1D59C[];

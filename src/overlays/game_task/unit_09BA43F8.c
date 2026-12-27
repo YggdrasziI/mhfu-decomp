@@ -1,7 +1,6 @@
 /* unit_09BA43F8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA43F8_game_task.
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

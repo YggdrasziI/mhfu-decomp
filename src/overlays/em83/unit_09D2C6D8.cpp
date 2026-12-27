@@ -2,7 +2,6 @@
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* unit_09D2C6D8: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2C6D8_em83.
  * Effect spawner: on frame 0 of the counter at +0x38 one effect through

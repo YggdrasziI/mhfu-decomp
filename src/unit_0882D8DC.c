@@ -7,6 +7,9 @@
  * - The colour is assigned inside the first vertex store (`w[0] = col =
  *   ...`); as its own statement it is scheduled before the commands.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

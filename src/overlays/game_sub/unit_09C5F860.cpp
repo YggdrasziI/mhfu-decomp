@@ -28,7 +28,6 @@
  * Only difference left: the jump table name (jtbl_09CF9A78_game_sub vs @N).
  */
 
-#pragma optimize_for_size off
 #pragma exceptions off
 
 typedef unsigned char u8;

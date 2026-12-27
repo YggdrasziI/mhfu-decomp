@@ -9,8 +9,6 @@
 
 #include "unk_snddrv.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef signed char s8;
 typedef short s16;

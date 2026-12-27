@@ -3,8 +3,6 @@
  */
 #include "unk_vec.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 static inline void vec_sub3(Vec *dst, Vec *a, Vec *b) {

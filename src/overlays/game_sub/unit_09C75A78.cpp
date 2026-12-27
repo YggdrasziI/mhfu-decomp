@@ -21,7 +21,6 @@
  * before `b`/`cur`, and `prev` is set before the +0x3C store (register
  * choice of the h34 index, b * 4 and h3A).
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

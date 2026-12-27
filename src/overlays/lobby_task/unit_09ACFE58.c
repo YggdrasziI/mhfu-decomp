@@ -1,7 +1,6 @@
 #include "unk_objects.h"
 #include "unk_village.h"
 
-#pragma optimize_for_size off
 /* unit_09ACFE58: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ACFE58_lobby_task.
  */

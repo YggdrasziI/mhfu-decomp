@@ -7,7 +7,6 @@
  * Bounds (hypothesis): one function, func_09C1F260_game_sub.
  */
 
-#pragma optimize_for_size off
 /* func_09C1F260_game_sub: returns 1 when v is among the first n bytes at
  * a1 + 7, else 0. a0 is unused (passed by func_09C1F158_game_sub). */
 

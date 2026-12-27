@@ -11,7 +11,6 @@
  * 0x54A, unless the id at 0x29A is in a list of the module.
  */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

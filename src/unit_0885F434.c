@@ -10,7 +10,6 @@
  * + 0x6A737 (100). Speed setting (loops unrolled by 8); the arrays must be
  * members of one structure (p->b[i]) so the loop body adds the offset once.
  */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef int s32;
 

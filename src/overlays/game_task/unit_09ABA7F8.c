@@ -4,7 +4,6 @@
  */
 #include "unk_objects.h"
 #include "unk_monsters.h"
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;

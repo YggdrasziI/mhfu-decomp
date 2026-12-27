@@ -12,7 +12,6 @@
 #include "unk_model.h"
 #include "unk_camera.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

@@ -10,8 +10,6 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-#pragma optimize_for_size off
-
 s32 func_08823C84(Unk089CBBEC *arg0) {
     s32 n = 0;
     s32 i;

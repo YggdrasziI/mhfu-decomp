@@ -1,6 +1,5 @@
 /* unit_0889DF10: 0x0889DF10-0x0889DFAC (ULES01213) */
 #include "unk_net.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

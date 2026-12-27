@@ -13,7 +13,6 @@
 #include "unk_queue.h"
 #include "unk_files.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

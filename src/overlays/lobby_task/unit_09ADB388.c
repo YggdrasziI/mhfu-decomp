@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09ADB388_lobby_task.
  */
 /* Removes an entry from the list: the next ones move down by one slot. */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef int s32;
 

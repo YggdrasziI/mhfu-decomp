@@ -17,8 +17,6 @@
  * Data: the jump tables of func_09A708A0 (0x09AA8530) and func_09A78850
  * (0x09AA8550), the two initialised tables of func_09A75088 (0x09A9DC68,
  * 0x09A9DC78).
- *
- * `#pragma optimize_for_size off` is set around the functions that need it.
  */
 #include "unk_download.h"
 #include "unk_browser.h"
@@ -174,8 +172,6 @@ static inline s32 flag2(void) {
     return (D_09AAD6E0_download_task->unk20 & 4) >> 2;
 }
 
-#pragma optimize_for_size off
-
 /* Unk09AAD6E8 by page reading (unk642 is 2, 3 or 7). Returns what was done, 0 if the
  * input was not used; func_09A708A0 gives each value its service number. */
 s8 func_09A70298_download_task(void) {
@@ -302,8 +298,6 @@ s8 func_09A70298_download_task(void) {
     }
     return 0;
 }
-
-#pragma optimize_for_size reset
 
 /* Input of the page, one call per frame. */
 void func_09A708A0_download_task(void) {
@@ -482,8 +476,6 @@ void func_09A71020_download_task(void) {
     D_09AAD6E0_download_task->unk73F = 1;
 }
 
-#pragma optimize_for_size off
-
 /* Input of the four-entry menu. */
 void func_09A71038_download_task(void) {
     s8 cur;
@@ -571,8 +563,6 @@ void func_09A71038_download_task(void) {
     func_09A97748_download_task(6, 0);
     D_09AAD6E8_download_task->unk4 = cur;
 }
-
-#pragma optimize_for_size reset
 
 /* Closes the menu. */
 void func_09A712E0_download_task(void) {
@@ -1589,8 +1579,6 @@ void func_09A73C28_download_task(void) {
     func_09A97748_download_task(6, 0);
 }
 
-#pragma optimize_for_size off
-
 /* Finds the nearest element in the direction held and moves the cursor to it. */
 s32 func_09A73E30_download_task(void) {
     f32 cx;
@@ -1822,8 +1810,6 @@ s32 func_09A73E30_download_task(void) {
     return 0;
 }
 
-#pragma optimize_for_size reset
-
 s8 func_09A74760_download_task(void) {
     if (D_09AAD6E8_download_task->unk10 > 1000) {
         D_09AAD6E8_download_task->unk10 = 15;
@@ -1833,8 +1819,6 @@ s8 func_09A74760_download_task(void) {
     }
     return 1;
 }
-
-#pragma optimize_for_size off
 
 /* Keeps the cursor inside the open list and scrolls the list at its ends. */
 s8 func_09A747B8_download_task(void) {
@@ -1971,8 +1955,6 @@ void func_09A74B48_download_task(void) {
     }
 }
 
-#pragma optimize_for_size reset
-
 void func_09A74F20_download_task(void) {
     char *p;
 
@@ -2004,8 +1986,6 @@ void func_09A74F88_download_task(void) {
         func_09A78620_download_task();
     }
 }
-
-#pragma optimize_for_size off
 
 void func_09A74FF0_download_task(void) {
     char *p;
@@ -2193,8 +2173,6 @@ void func_09A753E0_download_task(void) {
     }
 }
 
-#pragma optimize_for_size reset
-
 /* Press on the ends or on the track of a scroll bar. */
 void func_09A75A08_download_task(void) {
     if (D_09AAD6E8_download_task->unk6 != 0) {
@@ -2248,8 +2226,6 @@ void func_09A75A08_download_task(void) {
         }
     }
 }
-
-#pragma optimize_for_size off
 
 /* Finds the element under the cursor. */
 void func_09A75D58_download_task(void) {
@@ -2321,8 +2297,6 @@ void func_09A75D58_download_task(void) {
     D_09AAD6E0_download_task->unk73C = 1;
 }
 
-#pragma optimize_for_size reset
-
 /* Keeps the scroll position inside the page and the cursor inside the view. */
 void func_09A75FD0_download_task(void) {
     if (D_09AAD6E0_download_task->unk8 < 0) {
@@ -2376,8 +2350,6 @@ void func_09A76170_download_task(s32 arg0) {
         D_09AAD6E8_download_task->unk1 = 1;
     }
 }
-
-#pragma optimize_for_size off
 
 /* Activates the element under the cursor. Returns 1 if it used the press. */
 s8 func_09A76218_download_task(void) {
@@ -2547,8 +2519,6 @@ s8 func_09A76218_download_task(void) {
     return 0;
 }
 
-#pragma optimize_for_size reset
-
 /* Bar of the open list, from the first entry shown. */
 void func_09A76950_download_task(void) {
     D_09AAD6E8_download_task->unkA = (D_09AAD6E8_download_task->unk7 - 1) * 54 / D_09AAD6E8_download_task->unk6 + 0x12;
@@ -2556,8 +2526,6 @@ void func_09A76950_download_task(void) {
     D_09AAD6E8_download_task->unkE = D_09AAD6E8_download_task->unkC - D_09AAD6E8_download_task->unkA;
     D_09AAD6E8_download_task->unk20 = D_09AAD6E8_download_task->unk14 - D_09AAD6E8_download_task->unkA;
 }
-
-#pragma optimize_for_size off
 
 /* Opens the list of element arg0, closes it if it is open. */
 void func_09A769E0_download_task(s32 arg0) {
@@ -3124,8 +3092,6 @@ void func_09A78238_download_task(s32 arg0) {
         func_09A77F38_download_task(index);
     }
 }
-
-#pragma optimize_for_size reset
 
 void func_09A785A0_download_task(void) {
 }

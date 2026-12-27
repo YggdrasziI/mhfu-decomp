@@ -4,7 +4,6 @@
  * func_09A94380 are static: func_09A944B0 and func_09A94AD0 keep values in
  * temporary registers across their calls.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

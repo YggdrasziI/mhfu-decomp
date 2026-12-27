@@ -21,8 +21,6 @@ extern "C" {
  * declared (char *, s32, float) for the mov.s / addiu order.
  */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

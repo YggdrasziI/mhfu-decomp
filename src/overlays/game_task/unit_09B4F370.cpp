@@ -11,7 +11,6 @@
  * stores a scaled copy of +0x240 at +0x250; step 2 waits for +0x248 to reach
  * +0x258. Names and structures are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

@@ -12,7 +12,6 @@
  * func_09ACB520_game_task / func_09ACB888_game_task / func_09ACB6A8_game_task
  * calls per state (+0x790+0x44). Offsets are raw. */
 
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

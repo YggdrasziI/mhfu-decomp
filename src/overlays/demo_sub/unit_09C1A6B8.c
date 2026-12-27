@@ -8,10 +8,9 @@
  * decodes the video access units. The three threads (func_09C1A550_demo_sub,
  * func_09C1A6B8_demo_sub, func_09C1A958_demo_sub) share a context passed by
  * pointer in the thread arguments; its fields are raw offsets.
- * Speed setting (`optimize_for_size off`): it rotates the D_08A62C4C wait loop.
+ * The speed setting rotates the D_08A62C4C wait loop.
  */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;

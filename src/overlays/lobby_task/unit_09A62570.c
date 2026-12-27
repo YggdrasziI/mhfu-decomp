@@ -70,8 +70,6 @@ extern char D_09B02CD0_lobby_task[];
 extern char D_09B02CD8_lobby_task[];
 extern char D_09B02CE0_lobby_task[];
 
-#pragma optimize_for_size off
-
 static inline s32 bar(u8 v) {
     s32 n = v;
 

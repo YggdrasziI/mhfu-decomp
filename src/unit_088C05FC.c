@@ -25,7 +25,6 @@
 #include "unk_ui.h"
 #include "unk_save.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

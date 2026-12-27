@@ -8,7 +8,6 @@
  * The `b` to the next `jr ra` comes from the value kept in a local and
  * returned after the `if`, with the null case as an early `return 0` in the
  * `else`. */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
 

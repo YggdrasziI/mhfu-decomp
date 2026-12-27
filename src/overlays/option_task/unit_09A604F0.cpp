@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09A604F0_option_task.
  */
 
+#pragma opt_unroll_loops off
+
 /* func_09A604F0_option_task: draws n filled cells then 7 - n outlined cells
  * (hypothesis), each one a packet copied to the display list of D_08A62C40.
  * The parameters are copied to locals declared i, x, y, mode, n: that order

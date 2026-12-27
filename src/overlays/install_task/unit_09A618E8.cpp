@@ -1,6 +1,9 @@
 /* unit_09A618E8: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A618E8_install_task.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_task.h"
 #include "unk_draw.h"
 #include "unk_ui.h"

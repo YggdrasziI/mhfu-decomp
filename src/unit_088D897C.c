@@ -10,8 +10,6 @@
  * Optimized for speed (loops of six unrolled).
  */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

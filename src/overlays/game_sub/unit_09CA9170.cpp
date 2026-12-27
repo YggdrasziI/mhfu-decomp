@@ -31,7 +31,6 @@
  * used twice around a call in kind 5 is read twice in the source (a local
  * takes the wrong float register).
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

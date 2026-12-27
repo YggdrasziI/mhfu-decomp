@@ -1,6 +1,5 @@
 #include "unk_stage.h"
 #include "unk_camera.h"
-#pragma optimize_for_size off
 
 /* func_088CB474: builds a 4-vertex GE strip whose vertex colours are
  * interpolated from the angle difference of two atan2 results

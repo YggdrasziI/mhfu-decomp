@@ -21,7 +21,6 @@
  * - Store order of the sprite words searched (scheduling depends on it).
  */
 
-#pragma optimize_for_size off
 #pragma opt_unroll_loops off
 typedef signed char s8;
 typedef unsigned char u8;

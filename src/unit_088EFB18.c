@@ -3,12 +3,7 @@
  * Bounds (hypothesis): 1 function between unit_088EF9C8 and unit_088EFC04.
  * Follows the state of the system's on-screen keyboard started by
  * func_088EF9C8 and copies the text back when it is done.
- *
- * #pragma optimize_for_size off: as in unit_088EF9C8 (hypothesis: same
- * object); the function does not depend on it.
  */
-
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

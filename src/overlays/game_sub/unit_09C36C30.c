@@ -9,7 +9,6 @@
  * the collision shapes of the entries of D_09C121B0 (VFPU code in asm
  * blocks). Structure and member names are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -8,7 +8,6 @@
  * turn; +0x76C holds the remaining horizontal distance and +0x1F4 the heading,
  * turned by at most 0x40 per call.
  * Descriptions are hypotheses read from the code. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

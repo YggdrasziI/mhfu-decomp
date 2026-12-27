@@ -10,6 +10,9 @@
  * - Declaration order u0, v0, u1, v1 sets the t1/t2 registers.
  * submit is the helper matched in func_088F4210 (unit_088F4210.c).
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 

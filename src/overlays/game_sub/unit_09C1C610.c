@@ -1,6 +1,9 @@
 /* unit_09C1C610: 0x09C1C610-0x09C1C6D0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1C610_game_sub.
  */
+
+#pragma optimize_for_size on
+
 #include "unk_village.h"
 #include "unk_game.h"
 

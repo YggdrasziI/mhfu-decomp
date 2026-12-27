@@ -1,7 +1,6 @@
 #include "unk_lists.h"
 #include "unk_main.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 /* unit_09D34368: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D34368_em54.
  * Effect spawner: on frames 52, 54, 56, 58, 60 and 62 of the owner's animation

@@ -3,7 +3,6 @@
  * Same code as func_09D2F9C0_em01 (src/overlays/em01/unit_09D2F9C0.c) with other symbols.
  */
 #include "unk_model.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

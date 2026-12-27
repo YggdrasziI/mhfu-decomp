@@ -3,7 +3,6 @@
  */
 #include "unk_village.h"
 #include "unk_heap.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

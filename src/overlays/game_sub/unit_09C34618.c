@@ -8,8 +8,6 @@
  */
 #include "unk_vec.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 static inline void dist3(Vec *a, Vec *b, float *pr) {

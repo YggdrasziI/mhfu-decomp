@@ -7,7 +7,6 @@
 
 /* State machine on the byte at +0x1D5 (states 0 to 4), same shape as
  * func_09D28C60_em01 (src/overlays/em01/unit_09D28C60.c). */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

@@ -8,7 +8,6 @@
  */
 
 /* Speed mode: the loop walks arg0 with two strength-reduced pointers. */
-#pragma optimize_for_size off
 
 #include "unk_peer.h"
 

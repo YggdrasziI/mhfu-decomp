@@ -6,7 +6,6 @@
 #include "unk_camera.h"
 #include "unk_game.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 /* func_09C97F48_game_sub (game_sub.ovl, ULES01213)
  *
  * Draws one part of a model: the record selected by the byte at +0x20 of

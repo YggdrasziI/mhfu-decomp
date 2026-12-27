@@ -18,7 +18,6 @@
  * is a local assigned before the distance block (its lui is hoisted).
  */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
 typedef unsigned short u16;

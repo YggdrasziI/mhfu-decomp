@@ -12,8 +12,6 @@ extern "C" {
 extern void memset(void *, s32, s32);
 }
 
-#pragma optimize_for_size off
-
 Unk089CC438::Unk089CC438() {
     s32 i;
     s32 j;

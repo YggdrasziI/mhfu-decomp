@@ -2,7 +2,6 @@
 /* unit_09A8F678: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8F678_lobby_task.
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

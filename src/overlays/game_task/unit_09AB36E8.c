@@ -1,8 +1,6 @@
 /* func_09AB36E8_game_task: add an entry to a 32-slot table. */
 #include "unk_monsters.h"
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef int s32;
 

@@ -11,7 +11,6 @@
 /* func_09B278E0_game_task: refreshes the state copy at +0x796 from +0x324
  * and dispatches keyed calls per state (effects, sounds, flags at
  * +0x575/+0x276). Offsets are raw. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

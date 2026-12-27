@@ -7,7 +7,6 @@
  * in the order of the original.
  */
 #pragma exceptions off
-#pragma optimize_for_size off
 
 #include "unk_model.h"
 #include "unk_mtx.h"

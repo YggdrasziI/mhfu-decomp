@@ -4,7 +4,6 @@
 #include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 /* func_09C38AA8_game_sub (game_sub.ovl, ULES01213)
  *
  * C++: virtual call 0x28 on D_09A4F060->unk0, record copies member by member.

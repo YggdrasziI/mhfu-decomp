@@ -10,8 +10,6 @@
 /* Progress display of the data install: frame, bar (remainder of the progress over
  * 100) and one icon per full hundred, then a caption while files are being read. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

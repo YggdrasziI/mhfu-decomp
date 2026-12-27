@@ -8,7 +8,6 @@
  * D_089CC438, counts how many of the three thresholds of
  * D_09CD3218_game_sub exceed a random draw & 0x1F, then sets that many
  * pairs to (0x306 or 0x307, 1). */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

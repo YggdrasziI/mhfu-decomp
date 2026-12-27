@@ -16,8 +16,6 @@
  * and calls func_09C267D0_game_sub when the level of 0x2A rises.
  * Needs the speed setting (95.07 % without it). */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

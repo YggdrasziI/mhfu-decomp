@@ -5,7 +5,6 @@
 #include "unk_ground.h"
 #include "unk_player.h"
 #include "unk_main.h"
-#pragma optimize_for_size off
 /* unit_09B77D18: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B77D18_game_task.
  * Start of an effect object made of several parts (0x30 bytes each from

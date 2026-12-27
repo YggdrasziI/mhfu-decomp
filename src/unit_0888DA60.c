@@ -14,8 +14,6 @@
  * `bc1t` + `nop`.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 extern const float D_089AD1DC;

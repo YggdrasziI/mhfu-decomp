@@ -9,7 +9,6 @@
  * from the data.
  */
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

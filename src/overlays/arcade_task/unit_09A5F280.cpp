@@ -12,7 +12,6 @@
 #include "unk_game.h"
 
 /* First step: resets the menu header and takes the saved quest selection. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

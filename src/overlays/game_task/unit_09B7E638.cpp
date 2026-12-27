@@ -8,7 +8,6 @@
 
 /* End of life of the object by kind (+0xD): sets the next handler at +0x78,
  * with the hit effect or an explosion, or calls the virtual method +0x24. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;

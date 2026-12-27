@@ -13,7 +13,6 @@
  * the four player slots and sets or clears their bit in the byte at +0x513.
  * Structure and member names are hypotheses.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

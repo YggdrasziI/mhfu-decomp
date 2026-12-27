@@ -11,8 +11,6 @@
 
 #include "unk_nodes.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 extern "C" {

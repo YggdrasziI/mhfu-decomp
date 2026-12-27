@@ -4,8 +4,6 @@
  */
 #include "unk_vec.h"
 
-#pragma optimize_for_size off
-
 /* func_0888BC40: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
 typedef int s32;

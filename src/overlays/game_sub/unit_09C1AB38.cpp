@@ -8,8 +8,6 @@
  * three bytes of D_09CCF110_game_sub (with 3) and the four bytes of
  * D_09CCF118_game_sub (with 5), 0 at the first refusal. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 

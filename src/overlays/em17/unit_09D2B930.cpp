@@ -1,7 +1,6 @@
 #include "unk_lists.h"
 #include "unk_main.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* unit_09D2B930: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2B930_em17.
  * Initialisation: scale 1.1 to 1.6 at +0x60, random angle at +0x64.

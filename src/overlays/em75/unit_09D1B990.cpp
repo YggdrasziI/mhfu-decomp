@@ -1,6 +1,5 @@
 #include "unk_lists.h"
 
-#pragma optimize_for_size off
 /* unit_09D1B990: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1B990_em75.
  * Start of an effect object: clears the timer (+0x64) and the effect count

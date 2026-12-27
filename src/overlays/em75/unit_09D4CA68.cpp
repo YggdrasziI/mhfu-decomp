@@ -11,7 +11,6 @@
 #include "unk_lists.h"
 
 extern "C" {
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

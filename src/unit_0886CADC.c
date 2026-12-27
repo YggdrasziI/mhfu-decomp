@@ -1,11 +1,9 @@
 /* unit_0886CADC: 0x0886CADC-0x0886CC24 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
 #include "unk_stage.h"
 #include "unk_quest.h"
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;

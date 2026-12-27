@@ -12,7 +12,6 @@
  *
  * Speed setting (the 2*pi constant is built with lui/ori).
  */
-#pragma optimize_for_size off
 
 extern "C" {
 typedef int s32;

@@ -4,7 +4,6 @@
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* unit_09D1AF38: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1AF38_em54.
  * Update of an object made of several parts (0x50 bytes each from +0x100):

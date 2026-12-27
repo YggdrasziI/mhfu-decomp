@@ -2,7 +2,6 @@
 #include "unk_objects.h"
 #include "unk_lists.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* unit_09D1A640: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A640_em54.
  * Start of the object of func_09D1A2E0_em54 / func_09D1A4A0_em54: takes nodes

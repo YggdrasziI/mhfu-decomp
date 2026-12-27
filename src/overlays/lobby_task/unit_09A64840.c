@@ -8,8 +8,6 @@
 
 /* Fills the list of the menu from the progress counters of the save. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

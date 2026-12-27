@@ -21,7 +21,6 @@
  * Owns three jump tables: jtbl_09CFB0E0_game_sub (8 words),
  * jtbl_09CFB100_game_sub (11 words), jtbl_09CFB130_game_sub (7 words).
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;

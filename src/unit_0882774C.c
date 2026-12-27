@@ -5,7 +5,6 @@
  * byte value 1 (arg0 is unused).
  */
 #include "unk_ui.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

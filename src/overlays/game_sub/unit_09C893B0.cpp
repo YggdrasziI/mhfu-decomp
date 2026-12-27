@@ -7,7 +7,6 @@
 #pragma exceptions off
 
 #include "unk_model.h"
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

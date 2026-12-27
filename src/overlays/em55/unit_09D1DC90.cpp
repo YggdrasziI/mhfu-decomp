@@ -5,7 +5,6 @@
 #include "unk_objects.h"
 
 /* func_09D1DC90_em55 (em02.ovl, ULES01213) */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;

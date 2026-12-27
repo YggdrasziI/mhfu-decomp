@@ -5,7 +5,6 @@
 #include "unk_objects.h"
 
 /* func_09B5AA38_game_task (game_task.ovl, ULES01213) */
-#pragma optimize_for_size off
 typedef short s16;
 typedef unsigned char u8;
 

@@ -17,7 +17,6 @@
  * scale factor shares its float local with the fade ratio of kind 0/16
  * (register $f2); fu/fv/mode assignment order per arm as written.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

@@ -7,7 +7,6 @@
  */
 #include "unk_objects.h"
 #include "unk_kinds.h"
-#pragma optimize_for_size off
 
 typedef unsigned short u16;
 typedef int s32;

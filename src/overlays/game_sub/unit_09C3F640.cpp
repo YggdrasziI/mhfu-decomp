@@ -5,7 +5,6 @@
 #include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* func_09C3F640_game_sub: collects the heights of the planes returned by
  * func_09C3B670_game_sub that contain the x/z position (at most five, the
  * first slot preset to the position's height; flag bits of each plane read

@@ -9,8 +9,6 @@
 
 /* Same shape as func_09A6EB50_game_task: marker at a point 1000 units ahead. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef signed char s8;
 typedef short s16;

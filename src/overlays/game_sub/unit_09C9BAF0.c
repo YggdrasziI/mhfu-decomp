@@ -6,8 +6,6 @@
  * arguments (two integers and the float in $f12). Optimized for speed.
  */
 
-#pragma optimize_for_size off
-
 #include "unk_objects.h"
 
 typedef int s32;

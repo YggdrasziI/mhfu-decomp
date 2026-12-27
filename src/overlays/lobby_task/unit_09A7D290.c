@@ -3,8 +3,6 @@
  */
 #include "unk_shop.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 /* One entry of the queue (8 of them, 0x84 bytes each). */

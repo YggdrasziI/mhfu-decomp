@@ -69,8 +69,6 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return r;
 }
 
-#pragma optimize_for_size off
-
 void Unk089BCF38::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3) {
     Unk089BCF38_790 *p;
     f32 step;

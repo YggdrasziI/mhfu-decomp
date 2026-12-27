@@ -3,8 +3,6 @@
  * Bounds (hypothesis): 1 function between unit_088A7788 and unit_088A7A68.
  */
 
-#pragma optimize_for_size off
-
 #include "unk_peer.h"
 
 extern int memcpy(void *, void *, s32);

@@ -3,8 +3,6 @@
  * Bounds (hypothesis): one function, func_09A681B8_game_task.
  */
 
-#pragma optimize_for_size off
-
 typedef struct {
     char pad0[0x5F7];
     unsigned char unk5F7[21];

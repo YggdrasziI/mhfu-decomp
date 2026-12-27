@@ -19,8 +19,6 @@ extern char D_09A9FBF8_download_task[];
 extern int strcmp(char *, char *);
 extern void func_09A8EFE0_download_task(void);
 
-#pragma optimize_for_size off
-
 s32 func_09A89300_download_task(void) {
     s32 i;
 

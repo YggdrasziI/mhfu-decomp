@@ -4,7 +4,6 @@
  */
 #include "unk_lists.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 
 /* func_09C9B9F0_game_sub: releases the handle at +0x48 of every 0x50-byte
  * entry from +0x60 of the object (count from D_09CF3480 by kind +0x24),

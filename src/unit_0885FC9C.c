@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#pragma optimize_for_size on
+
 #include "unk_model.h"
 
 typedef unsigned short u16;

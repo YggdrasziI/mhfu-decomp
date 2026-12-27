@@ -3,7 +3,6 @@
  * Same code as func_09ADB830_game_task (src/overlays/game_task/unit_09ADB830.c) with other symbols.
  */
 #include "unk_objects.h"
-#pragma optimize_for_size off
 /* unit_09D1A728: overlay em33.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09D1A728_em33.

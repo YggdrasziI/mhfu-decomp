@@ -5,7 +5,6 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 /* func_0881B5F8: draws up to 6 entries from the bytes at 0x676 of a record. */
 

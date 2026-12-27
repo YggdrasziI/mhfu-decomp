@@ -12,8 +12,6 @@
  * Owns the offset D_09B0D900 (four floats) and one pointer to a virtual member:
  * D_09B0D910 {0, 0x24, 0}. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

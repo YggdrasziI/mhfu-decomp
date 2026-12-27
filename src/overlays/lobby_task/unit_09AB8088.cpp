@@ -8,8 +8,6 @@
  * 0x12-byte records of D_089B73DC at +0x6D4 (count at +0x6D0) from the table
  * of the kind at +0x4E0, searched by the id at +0x10F4. Twin of func_088D2C14. */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

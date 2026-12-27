@@ -9,7 +9,6 @@
  * the last hit point (VFPU code in asm blocks). Names are hypotheses read
  * from the code.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

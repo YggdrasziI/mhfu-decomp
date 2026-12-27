@@ -1,6 +1,5 @@
 #include "unk_lists.h"
 
-#pragma optimize_for_size off
 /* unit_09D21188: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D21188_em75.
  * Initialisation: angle from the owner (+0x1F4), position copied from the

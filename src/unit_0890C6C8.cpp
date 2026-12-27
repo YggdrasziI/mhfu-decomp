@@ -11,7 +11,6 @@
  * Spec.unk0 is never accessed: it only places the local at 0x30.
  */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;

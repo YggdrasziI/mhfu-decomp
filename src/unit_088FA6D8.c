@@ -5,7 +5,7 @@
  * the 64-bit mask at +0x148 of arg1 show an icon (two pages of 24), then the
  * cursor, the detail of the selected cell and the page number.
  *
- * #pragma optimize_for_size off: the loops step their coordinates and the
+ * Speed setting: the loops step their coordinates and the
  * table offset instead of multiplying (notes/COMPILER.md, "Speed and space").
  */
 #include "unk_game.h"
@@ -13,7 +13,6 @@
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

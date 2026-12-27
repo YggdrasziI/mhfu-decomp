@@ -6,7 +6,6 @@
 #include "unk_player.h"
 #include "unk_main.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

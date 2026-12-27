@@ -11,8 +11,6 @@
  * loops and the entry pointer of the second loop (it sets the s0 / s1 choice
  * of the second loop). */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

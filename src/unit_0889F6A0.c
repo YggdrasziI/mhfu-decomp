@@ -4,8 +4,6 @@
  * unit_0889F744.
  */
 
-#pragma optimize_for_size off
-
 #include "unk_msg.h"
 #include "unk_snddrv.h"
 

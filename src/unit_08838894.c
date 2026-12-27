@@ -2,6 +2,9 @@
  *
  * Bounds (hypothesis): 1 function.
  */
+
+#pragma optimize_for_size on
+
 #include "unk_objects.h"
 #include "unk_box.h"
 #include "unk_text.h"

@@ -12,7 +12,6 @@
  * model pointers at +0x2C/+0x30/+0x34, sets flag 0x10, calls virtual slot
  * 0x20 and stores a third pointer to member. Field names are hypotheses.
  * C++ for the virtual call and the pointer to member (__ptmf_test). */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 

@@ -19,7 +19,6 @@
  * vector is copied from two 8-byte data symbols D_09BB76F0 / D_09BB76F8
  * (one {1, 1, 1, 0} vector split by splat).
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

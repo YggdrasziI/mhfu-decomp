@@ -7,8 +7,6 @@ typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-#pragma optimize_for_size off
-
 extern s32 strlen(char *);
 
 /* Shift JIS character to EUC-JP. */

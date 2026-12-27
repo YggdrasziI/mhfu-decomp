@@ -12,7 +12,6 @@
  * the result of func_09C411A8 at +0x797, then dispatches on the id: each case
  * triggers sound/effect calls at given frames. C++ for the virtual calls. */
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

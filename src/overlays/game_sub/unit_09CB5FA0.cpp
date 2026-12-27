@@ -8,8 +8,6 @@
 /* func_09CB5FA0_game_sub: releases the models of a record list, then calls
  * func_09C56F68_game_sub on the object. */
 
-#pragma optimize_for_size off
-
 typedef signed short s16;
 typedef int s32;
 typedef unsigned char u8;

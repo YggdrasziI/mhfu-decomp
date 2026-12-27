@@ -10,8 +10,6 @@
  * 4.5 + 30 * (+0x248) (then calls func_09AC5228(p, 0x2D, 10, 0)).
  * Names are hypotheses read from the code. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;

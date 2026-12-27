@@ -4,8 +4,6 @@
 #include "unk_objects.h"
 #include "unk_kinds.h"
 
-#pragma optimize_for_size off
-
 #pragma exceptions off
 
 typedef int s32;

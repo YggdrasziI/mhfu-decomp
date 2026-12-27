@@ -8,7 +8,6 @@
  */
 
 /* Speed mode: the buffer loop is unrolled by 8. */
-#pragma optimize_for_size off
 
 #include "unk_peer.h"
 

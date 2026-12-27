@@ -5,7 +5,6 @@
 #include "unk_camera.h"
 
 #include "unk_monsters.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

@@ -8,7 +8,6 @@
 
 /* func_088C7914: virtual method of the class whose vtable is D_089BACDC. */
 
-#pragma optimize_for_size off
 #pragma opt_loop_invariants off
 typedef signed char s8;
 typedef unsigned char u8;

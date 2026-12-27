@@ -10,7 +10,6 @@ typedef int s32;
 
 extern void func_08893444(Unk08A631A8 *, s32, s32, s32, s32);
 
-#pragma optimize_for_size off
 void func_08893390(Unk08A631A8 *arg0) {
     s32 var_s1;
     u16 temp_a1;

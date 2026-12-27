@@ -13,9 +13,7 @@
  * raises the float at +0x204 by 1300), then calls the virtual method at
  * vtable +0x88. C++ for the virtual call; the test of +0x1D5 is a
  * one-case switch (the exit is the fall-through `b end` with `lw ra`).
- * Speed setting (optimize_for_size off) for the lui/ori 1300.0f. */
-
-#pragma optimize_for_size off
+ * Speed setting for the lui/ori 1300.0f. */
 
 typedef unsigned char u8;
 typedef unsigned short u16;

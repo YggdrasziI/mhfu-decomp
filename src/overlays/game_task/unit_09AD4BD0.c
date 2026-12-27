@@ -9,7 +9,6 @@
  * 0x250 to the vector at 0x240, then that vector to the position at 0x200,
  * and clamps the position's y to the ground height (func_09C3DA00).
  * Returns 1 when it was clamped. */
-#pragma optimize_for_size off
 typedef int s32;
 typedef float f32;
 

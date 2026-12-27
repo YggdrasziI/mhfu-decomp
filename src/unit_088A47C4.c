@@ -3,8 +3,6 @@
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 

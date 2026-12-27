@@ -16,7 +16,6 @@
  * Optimized for speed. VFPU `asm` blocks as in unit_08815964. The
  * translation is read into locals before the identity (z, y, x order).
  */
-#pragma optimize_for_size off
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;

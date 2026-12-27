@@ -8,7 +8,6 @@
  * the three vertices of a triangle (VFPU code in asm blocks); writes the
  * earliest contact point. Names are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -6,7 +6,6 @@
 #include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 #pragma exceptions off
 #pragma opt_rebuildconditionals off
 

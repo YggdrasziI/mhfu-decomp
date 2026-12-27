@@ -6,7 +6,6 @@
 /* func_09AB37A8_game_task (game_task.ovl, ULES01213) */
 #include "unk_monsters.h"
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;

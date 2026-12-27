@@ -3,7 +3,6 @@
  */
 #pragma exceptions off /* also for the base class of the header */
 #include "unk_monsters.h"
-#pragma optimize_for_size off
 
 inline Unk09C121B0::Unk09C121B0() {
     void (Unk09C121B0::*pm)() = &Unk09C121B0::func_09AB1328_game_task;

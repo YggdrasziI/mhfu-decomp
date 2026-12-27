@@ -9,8 +9,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef long long s64;
 
-#pragma optimize_for_size off
-
 extern s32 D_09AAE4D8_download_task;
 extern u16 D_09AAE4E0_download_task[2];
 extern s32 D_09AAE4E8_download_task;

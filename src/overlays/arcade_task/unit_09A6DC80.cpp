@@ -4,7 +4,6 @@
 #include "unk_task.h"
 #include "unk_text.h"
 #include "unk_ui.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

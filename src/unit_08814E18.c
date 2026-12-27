@@ -20,8 +20,6 @@ static inline void vcopy(void *src, void *dst) {
     }
 }
 
-#pragma optimize_for_size off
-
 void func_08814E18(Unk089CBBE4 *arg0) {
     s32 i;
     Unk089CBBE4_B0 *p;

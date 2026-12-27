@@ -13,8 +13,6 @@ typedef unsigned char u8;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-#pragma optimize_for_size off
-
 u8 func_09AC9B08_game_task(Unk09AC46B0 *p) {
     s32 i;
 

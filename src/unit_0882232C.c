@@ -13,7 +13,6 @@
 #include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_equip.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef signed char s8;

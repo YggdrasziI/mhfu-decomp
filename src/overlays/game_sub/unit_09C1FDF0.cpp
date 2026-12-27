@@ -13,7 +13,6 @@
  * D_089CC438 + 0x69BEC (the member grouping sets the load/store order).
  * Speed setting. The 64-bit test is lo + ((u64)hi << 32).
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

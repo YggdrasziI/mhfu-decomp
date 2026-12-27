@@ -8,7 +8,6 @@
 #include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
-#pragma optimize_for_size off
 #pragma opt_unroll_loops off
 
 /* func_088B8A58 (ULES01213), piece text_088B8A58, size 0xC80.

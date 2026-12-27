@@ -1,7 +1,6 @@
 /* unit_09A657C0: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A657C0_download_task.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef void (*Func)(void);

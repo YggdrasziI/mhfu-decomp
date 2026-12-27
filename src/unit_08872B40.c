@@ -9,8 +9,6 @@ typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-#pragma optimize_for_size off
-
 s32 func_08872B40(Unk08A62C7C *arg0) {
     s16 sum;
     s32 i;

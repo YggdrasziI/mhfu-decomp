@@ -15,7 +15,6 @@ extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 extern u8 D_09A9F860_download_task[];  /* character classes: 1 lead byte, 4 separator */
 extern u8 D_09A9FA60_download_task[];  /* character conversion */
 
-#pragma optimize_for_size off
 /* Reads the value of an attribute. state 0-2: before the '='; 3-5: after it;
  * 6-8: between quotes; 9-11: without quotes. */
 void func_09A8CB68_download_task(u8 **src, u8 *dst, s32 size, s32 state) {

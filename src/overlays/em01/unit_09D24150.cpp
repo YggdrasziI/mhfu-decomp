@@ -190,7 +190,6 @@ static inline s32 is_busy(Unk089BBE7C *o)
     return (o->unk80.unk10[0].unk2C & 1) ? 1 : 0;
 }
 
-#pragma optimize_for_size off
 /* func_09D24150_em01: moves the object 10 units along its heading, or the
  * opposite heading when back is set. */
 void func_09D24150_em01(Unk089BBE7C *p, s8 back) {
@@ -217,7 +216,6 @@ void func_09D24150_em01(Unk089BBE7C *p, s8 back) {
     p->unk200.x += out.x;
     p->unk200.z += out.z;
 }
-#pragma optimize_for_size reset
 
 static inline void rot_z(Mtx *m, float ang) {
     float *pa = &ang;
@@ -328,7 +326,6 @@ static void func_09D24480_em01(f32 *dst) {
     }
 }
 
-#pragma optimize_for_size off
 /* Same code as func_088655F8 (src/unit_088655F8.c) with other symbols. */
 /* func_09D24498_em01: converts three u16 angles (65536 units per turn) to radians. */
 void func_09D24498_em01(f32 *arg0, u16 *arg1) {
@@ -337,9 +334,7 @@ void func_09D24498_em01(f32 *arg0, u16 *arg1) {
     arg0[2] = 9.58738e-5f * (s32)arg1[4];
     ((s32 *)arg0)[3] = 0;
 }
-#pragma optimize_for_size reset
 
-#pragma optimize_for_size off
 void func_09D244E8_em01(Unk089BBE7C *p, s8 side) {
     u8 s = p->unk1D5;
 
@@ -387,7 +382,6 @@ void func_09D244E8_em01(Unk089BBE7C *p, s8 side) {
         p->unk200.y = p->unk2CC;
     }
 }
-#pragma optimize_for_size reset
 
 void func_09D24710_em01(Unk089BBE7C *p, s8 side) {
     switch (p->unk1D5) {
@@ -642,7 +636,6 @@ void func_09D24D78_em01(Unk089BBE7C *p, s8 kind) {
     }
 }
 
-#pragma optimize_for_size off
 /* func_09D25418_em01: three-step state machine on the byte at +0x1D5, with
  * effects timed on the frame at +0x80. */
 void func_09D25418_em01(Unk089BBE7C *p) {
@@ -676,9 +669,7 @@ void func_09D25418_em01(Unk089BBE7C *p) {
         break;
     }
 }
-#pragma optimize_for_size reset
 
-#pragma optimize_for_size off
 /* func_09D255E8_em01: four-step take-off on the byte at +0x1D5; the height at
  * +0x204 is kept above the floor at +0x2CC. */
 void func_09D255E8_em01(Unk089BBE7C *p) {
@@ -741,7 +732,6 @@ void func_09D255E8_em01(Unk089BBE7C *p) {
         p->unk200.y = p->unk2CC;
     }
 }
-#pragma optimize_for_size reset
 
 void func_09D25860_em01(Unk089BBE7C *o) {
     switch (o->unk1D5) {
@@ -1383,7 +1373,6 @@ void func_09D26D30_em01(Unk089BBE7C *o) {
     }
 }
 
-#pragma optimize_for_size off
 /* func_09D26E28_em01: steps the byte state at +0x1D5 (five states):
  * state 0 clears +0x280 and bit 1 of +0x410, calls func_09ABAEF0 and
  * func_09AC5228(obj, 0x45, 0, 0), then func_09C97120 with the word at +0x414
@@ -1428,9 +1417,7 @@ void func_09D26E28_em01(Unk089BBE7C *obj) {
         break;
     }
 }
-#pragma optimize_for_size reset
 
-#pragma optimize_for_size off
 /* func_09D26FB8_em01: sets the byte at +0x5F0 to 5 then steps the byte state
  * at +0x1D5 (three states): state 0 clears +0x280, calls
  * func_09AC5228(obj, 0x61, 0, 0) and func_09ABAEF0, sets +0x523, then
@@ -1463,7 +1450,6 @@ void func_09D26FB8_em01(Unk089BBE7C *obj) {
         break;
     }
 }
-#pragma optimize_for_size reset
 
 /* func_09D270E0_em01: three-step state routine on the byte at 0x1D5.
  * C++ for the virtual call at vtable +0x88. */
@@ -1530,7 +1516,6 @@ void func_09D271E0_em01(Unk089BBE7C *o) {
     }
 }
 
-#pragma optimize_for_size off
 /* func_09D27368_em01: twelve-step sequence on o[0x1D5] around the object at
  * +0x5C8 (approach, dive, hold in front of the body, release); the height at
  * +0x204 is never left below +0x2CC. Names are hypotheses. */
@@ -1767,6 +1752,5 @@ void func_09D27368_em01(Unk089BBE7C *o) {
         o->unk200.y = o->unk2CC;
     }
 }
-#pragma optimize_for_size reset
 
 }

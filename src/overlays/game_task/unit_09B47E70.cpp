@@ -12,7 +12,6 @@
  * frame events (func_09ACB520 and siblings). Branches that end with the same
  * call sequence are written in full: the compiler merges the shared tails. */
 
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

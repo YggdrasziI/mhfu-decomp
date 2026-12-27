@@ -60,8 +60,6 @@ extern s32 func_09AB4340_game_task(char *);
 
 static void func_09AB42B0_game_task(float *m);
 
-#pragma optimize_for_size off
-
 s32 func_09AB3FE8_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
@@ -122,8 +120,6 @@ s32 func_09AB3FE8_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2
     return 0;
 }
 
-#pragma optimize_for_size reset
-
 static void func_09AB42B0_game_task(float *m) {
     asm {
         vmidt.q E000
@@ -180,8 +176,6 @@ s32 func_09AB4340_game_task(char *arg0) {
     }
     return var_v0;
 }
-
-#pragma optimize_for_size off
 
 s32 func_09AB4368_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
@@ -242,7 +236,5 @@ s32 func_09AB4368_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2
     }
     return 0;
 }
-
-#pragma optimize_for_size reset
 
 }

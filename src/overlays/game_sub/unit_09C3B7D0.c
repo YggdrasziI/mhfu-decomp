@@ -10,8 +10,6 @@
 #include "unk_ground.h"
 #include "unk_vec.h"
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;

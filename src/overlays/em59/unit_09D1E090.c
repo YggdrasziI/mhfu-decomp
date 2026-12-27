@@ -11,8 +11,6 @@
  * that can be taken (slots accepted by func_09A6EE40 first, then the others),
  * removes one item of it and shows the message. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

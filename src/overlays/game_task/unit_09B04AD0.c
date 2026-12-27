@@ -13,7 +13,6 @@
  * transforms a fixed direction and turns it into two angles (atan2) passed
  * with the position to func_09C58EA0 (game_sub). Names are hypotheses.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

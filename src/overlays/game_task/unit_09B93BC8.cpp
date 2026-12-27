@@ -9,7 +9,6 @@
 /* Start of an object by kind (+0xD): velocity and acceleration, first position
  * (node of the owner, table or random offset), sub-objects, then the handler
  * at +0x78. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

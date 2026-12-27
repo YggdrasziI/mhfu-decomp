@@ -7,7 +7,6 @@
  * Speed setting: the last loop is unrolled by 8 in the original.
  */
 #include "unk_camera.h"
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;

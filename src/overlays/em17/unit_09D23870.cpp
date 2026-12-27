@@ -2,7 +2,6 @@
  * Bounds (hypothesis): one function, func_09D23870_em17.
  */
 #include "unk_nodes.h"
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;

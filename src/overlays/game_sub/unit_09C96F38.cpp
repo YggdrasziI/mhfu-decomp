@@ -1,7 +1,6 @@
 #include "unk_lists.h"
 #include "unk_main.h"
 #pragma exceptions off
-#pragma optimize_for_size off
 
 /* func_09C96F38_game_sub: weighted random pick. Draws func_088900C4 % 100
  * and walks the {u8 weight, s8 value} pairs at the pointer at +0x64 (ended

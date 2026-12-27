@@ -25,7 +25,7 @@
  * through the `cam_sub` helper (separate `+ 0x30` add); colour record
  * copied whole through a union with an f32 member (lwc1/swc1); `u16 h`
  * copy of the node id; `(u32)` before `>> 1` of the byte.
- */#pragma optimize_for_size off
+ */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

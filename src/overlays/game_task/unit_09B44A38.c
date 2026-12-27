@@ -8,7 +8,6 @@
  * bit 0x20 of the word at +0x638 is set, else 0. Names and structures are
  * hypotheses read from the code.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 

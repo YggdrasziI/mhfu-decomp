@@ -6,7 +6,6 @@
 #include "unk_kinds.h"
 
 /* func_09D227B8_em21 (em21.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

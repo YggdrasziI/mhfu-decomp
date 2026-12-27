@@ -11,10 +11,9 @@
  * steps the byte state at +0x1D5 (states 0 to 6; state 5 fades the byte at
  * +0x230, state 6 calls the virtual method at vtable +0x88 with (5, 4, 4)).
  * C++ for the virtual call and the bool flag test. Speed setting
- * (`#pragma optimize_for_size off`): needed for 23.35f built by lui/ori. */
+ * needed for 23.35f built by lui/ori. */
 
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

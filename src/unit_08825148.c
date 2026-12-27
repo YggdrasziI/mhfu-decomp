@@ -5,6 +5,9 @@
  * The value read at 0x538 is an s32 local declared before p and cast to
  * u32 at its two uses: as u32 its saved register swaps with p's.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_draw.h"
 #include "unk_ui.h"
 #include "unk_game.h"

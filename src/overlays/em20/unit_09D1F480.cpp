@@ -3,7 +3,6 @@
  */
 #include "unk_objects.h"
 #include "unk_kinds.h"
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef int s32;
 typedef float f32;

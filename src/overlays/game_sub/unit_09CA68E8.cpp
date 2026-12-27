@@ -11,7 +11,6 @@
  * (n - i), then raised past every earlier value it reaches. The first
  * argument is unused. Speed setting.
  */
-#pragma optimize_for_size off
 
 typedef short s16;
 typedef unsigned short u16;

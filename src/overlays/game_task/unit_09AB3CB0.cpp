@@ -13,7 +13,6 @@
 
 /* func_09AB3CB0_game_task (game_task.ovl, ULES01213): C++ for the virtual
  * calls at vtable +0x20 and +0x24. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

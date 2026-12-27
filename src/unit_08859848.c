@@ -14,7 +14,6 @@
  *
  * Speed setting: the first two walks are unrolled by 8. The third walk is
  * not: its counter is s32 against a u32 bound (an u32 counter unrolls). */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;

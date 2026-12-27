@@ -19,7 +19,6 @@
  * returns more than 3, as in the original.
  */
 
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef int s32;
 typedef unsigned int u32;

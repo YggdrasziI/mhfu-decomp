@@ -9,7 +9,6 @@
  * found, marks them `val | 0x80`, resets each record with
  * func_09C56DA8_game_sub and returns the first record, else 0. Speed
  * setting for the guarded scan loop. */
-#pragma optimize_for_size off
 typedef signed short s16;
 typedef unsigned char u8;
 typedef signed int s32;

@@ -7,7 +7,6 @@
 
 /* func_09D1E2C0_em01 (em01.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 4). */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

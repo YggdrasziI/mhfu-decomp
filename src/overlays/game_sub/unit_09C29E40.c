@@ -12,8 +12,6 @@
  * value are stored in pair i.
  * Speed setting (the clearing loop is unrolled by eight). */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

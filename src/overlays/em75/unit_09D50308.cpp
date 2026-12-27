@@ -3,7 +3,6 @@
 #include "unk_lists.h"
 #include "unk_game.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 /* unit_09D50308: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D50308_em75.
  * Start of an effect object: id, life and the sub-object at +0xF0 by kind

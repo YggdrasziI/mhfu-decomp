@@ -7,7 +7,6 @@
  * the stack slots match; Vec is 16-byte aligned (slot at sp+0x20).
  */
 #include "unk_objects.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

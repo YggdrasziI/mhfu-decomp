@@ -6,7 +6,6 @@
 #include "unk_lobby.h"
 #include "unk_objects.h"
 
-#pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

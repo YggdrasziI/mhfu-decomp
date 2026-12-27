@@ -10,7 +10,6 @@
  * plane's 4-byte header to the record; returns 1 when one was found (VFPU
  * code in asm blocks). Names are hypotheses.
  */
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -14,8 +14,6 @@
  * is clear; state 2 calls func_09B31A10_game_task(o, 0, 0) once that bit is
  * clear. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;

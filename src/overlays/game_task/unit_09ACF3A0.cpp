@@ -2,6 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09ACF3A0_game_task.
  */
+
+#pragma optimize_for_size on
+
 #include "unk_stage.h"
 #include "unk_objects.h"
 

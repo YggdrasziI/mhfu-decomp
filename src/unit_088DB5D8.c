@@ -6,7 +6,6 @@
 
 typedef int s32;
 
-#pragma optimize_for_size off
 s32 func_088DB5D8(Unk09A4F0C4 *arg0) {
     s32 i;
 

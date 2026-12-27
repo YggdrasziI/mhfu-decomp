@@ -10,8 +10,6 @@
 /* Converts an imported save (pointers at +0x954 and +0x95C of D_09A44C60)
  * into the save block at D_089CC438 + 0x4A0. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

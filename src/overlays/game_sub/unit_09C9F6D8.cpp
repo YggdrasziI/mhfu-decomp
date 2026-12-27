@@ -39,7 +39,6 @@ static f32 func_09CA2598_game_sub(f32, f32);
  * constants {0, 0x24, 0} = &Unk09D19760_19030_0::vfunc_24 (.data, 12 bytes each, 16-byte stride from
  * 0x09CF5ED8 to 0x09CF5F48).
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1358,7 +1357,6 @@ extern "C" {
 /* func_09CA2770_game_sub: walks the 0x80-byte records at 0x60 of p, as many
  * as the halfword of D_09CF5BA8_game_sub indexed by the byte at 0x24, and
  * passes each non-zero word at 0x14 of a record to func_09C33870_game_sub. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;
@@ -1396,7 +1394,6 @@ extern "C" {
 /* func_09CA27F0_game_sub: walks the 0x60-byte records at 0x60 of p, as many
  * as the halfword of D_09CF5BA8_game_sub indexed by the byte at 0x24, and
  * passes each non-zero word at 0x50 of a record to func_09C33870_game_sub. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;
@@ -1442,7 +1439,6 @@ extern "C" {
  * an f32 copy of h0; `mode` is set before the float24 value; both `% 15`
  * values are computed before the two GE stores.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1853,7 +1849,6 @@ extern "C" {
  * order of the register locals (order, matsel, k first) and statement order
  * of the prologue searched.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -2438,8 +2433,6 @@ extern "C" {
  * func_0884CBD8(D_089CBFFC, 7, o, o + 0x10, 0) on the non-null object o
  * at slot + 0x14 whose flags at + 0x4 lack bit 0x4. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
@@ -2475,8 +2468,6 @@ extern "C" {
  * func_0884CBD8(D_089CBFFC, 7, o, o + 0x10, 0) on the non-null object o
  * (at slot + 0x50) whose flags at + 0x4 lack bit 0x4. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
@@ -2506,7 +2497,6 @@ void Unk089BDFD0::func_09CA4E28_game_sub() {
 extern "C" {
 typedef float f32;
 /* func_09CA4EC0_game_sub (game_sub.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 typedef short s16;
 typedef unsigned short u16;

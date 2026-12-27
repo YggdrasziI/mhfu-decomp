@@ -4,7 +4,6 @@
 #include "unk_models.h"
 
 /* Calls func_09ADC100_lobby_task for each entry whose flag bit 0 is clear. */
-#pragma optimize_for_size off
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;

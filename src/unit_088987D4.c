@@ -3,8 +3,6 @@
  * Bounds (hypothesis): 1 function. func_088987D4: clears the first entry whose unk4 equals arg1 (hypothesis: 0x200 12-byte records at 0x83C030). */
 #include "unk_heap.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 extern void func_08859C40(void *, s32);

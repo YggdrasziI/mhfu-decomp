@@ -11,8 +11,6 @@
 /* Resets the save block (D_089CC438 + 0x4A0) for a new character, then copies
  * the name and looks of the imported or existing save when there is one. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

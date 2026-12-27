@@ -72,8 +72,6 @@ extern UnkObj_A *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 
 }
 
-#pragma optimize_for_size off
-
 #define STATE(p) (p->unk1C)
 
 static inline u8 busy(void) {

@@ -11,8 +11,6 @@
  * animation frames (func_08864348 on the animation at +0x80). Names and
  * structures are hypotheses read from the code. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef short s16;

@@ -6,7 +6,6 @@
  * from the area table; 0 otherwise. Names and structures are hypotheses.
  */
 #include "unk_game.h"
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

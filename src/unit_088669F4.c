@@ -7,7 +7,6 @@
 typedef int s32;
 typedef unsigned char u8;
 
-#pragma optimize_for_size off
 void func_088669F4(Unk08A62C5C *arg0) {
     Unk08A62C5C_800A8 *e;
     s32 i;

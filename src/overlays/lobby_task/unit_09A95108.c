@@ -10,8 +10,6 @@
 
 /* Draws the price list: title first, 5 rows, grey when the player cannot pay. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

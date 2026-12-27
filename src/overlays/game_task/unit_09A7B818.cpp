@@ -15,7 +15,6 @@
  * leaves with `break;`: `return;` in the cases leaves dead copies of the
  * branch-likely slot instructions after each `b`.
  */
-#pragma optimize_for_size off
 
 extern "C" {
 typedef int s32;

@@ -5,6 +5,9 @@
  * differ (the original keeps the list cursor in t0 and n in a3; ours keeps the
  * cursor in v0), as func_09A609F0_demo_task and func_09C19440_demo_sub.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_task.h"
 #include "unk_draw.h"
 

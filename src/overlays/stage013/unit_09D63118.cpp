@@ -1,6 +1,9 @@
 /* unit_09D63118: module stage013 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63118_stage013.
  */
+
+#pragma opt_unroll_loops off
+
 #include "unk_areas.h"
 #include "unk_main.h"
 #include "unk_game.h"

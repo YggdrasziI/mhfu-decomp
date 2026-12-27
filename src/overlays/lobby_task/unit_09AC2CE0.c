@@ -10,7 +10,6 @@
 #include "unk_classes.h"
 
 /* Villager event scene: enters, walks to a point, leaves, comes back. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

@@ -18,7 +18,6 @@
  * constant 2 of the preceding switch compare.
  * Owns jtbl_09C0C148_game_task (0x09C0C148, 0x28 bytes, switch on +0x299).
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

@@ -4,7 +4,6 @@
  * before.
  */
 #pragma exceptions off
-#pragma optimize_for_size off
 
 #include "unk_camera.h"
 #include "unk_mtx.h"

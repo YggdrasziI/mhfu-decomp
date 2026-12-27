@@ -12,7 +12,6 @@
  */
 #include "unk_vec.h"
 
-#pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 typedef int s32;
 typedef unsigned short u16;

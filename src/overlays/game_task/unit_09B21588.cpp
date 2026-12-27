@@ -16,8 +16,7 @@
  * (func_09B26510_game_task, 8 words), jtbl_09C0E800_game_task (13 words),
  * jtbl_09C0E838_game_task (30 words) and jtbl_09C0E8B0_game_task (8 words)
  * (all three func_09B265C8_game_task); the zero words between them are
- * the padding of the tables' 8-byte alignment. Only the functions that need it are optimized for speed
- * (`#pragma optimize_for_size off` ... `reset`) or built without exception
+ * the padding of the tables' 8-byte alignment. Only the functions that need it are built without exception
  * tables (`#pragma exceptions off` ... `reset`).
  */
 #include "unk_player.h"
@@ -336,7 +335,6 @@ static inline void mtx_rot(Mtx *m, IVec *ang) {
  * the rotated vector (0, 0, 80) and counts down the float at 0x76C. Names and
  * structures are hypotheses read from the code.
  */
-#pragma optimize_for_size off
 
 void func_09B21588_game_task(Unk089BCB48 *o, s32 arg1) {
     Vec in;
@@ -407,8 +405,6 @@ void func_09B21588_game_task(Unk089BCB48 *o, s32 arg1) {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 /* func_09B217D8_game_task (game_task.ovl, ULES01213)
  *
@@ -496,7 +492,6 @@ void func_09B21888_game_task(Unk089BCB48 *p) {
 }
 
 /* func_09B21A08_game_task (game_task.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 void func_09B21A08_game_task(Unk089BCB48 *self) {
     self->unk529 = 5;
@@ -517,8 +512,6 @@ void func_09B21A08_game_task(Unk089BCB48 *self) {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 /* func_09B21AA0_game_task (game_task.ovl, ULES01213) */
 void func_09B21AA0_game_task(Unk089BCB48 *p) {
@@ -702,7 +695,6 @@ void func_09B21EF8_game_task(Unk089BCB48 *p)
 }
 
 /* func_09B22020_game_task (game_task.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 void func_09B22020_game_task(Unk089BCB48 *o) {
     u8 s = o->unk1D5;
@@ -720,8 +712,6 @@ void func_09B22020_game_task(Unk089BCB48 *o) {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 /* func_09B22090_game_task (game_task.ovl, ULES01213) */
 void func_09B22090_game_task(Unk089BCB48 *obj, s32 a1, s32 a2) {
@@ -901,7 +891,6 @@ void func_09B225E8_game_task(Unk089BCB48 *o) {
  * at 0x6DB. Every finished step calls virtual slot 0x88. VObj is a
  * placeholder class.
  */
-#pragma optimize_for_size off
 
 void func_09B22680_game_task(Unk089BCB48 *o) {
     Vec in;
@@ -962,8 +951,6 @@ void func_09B22680_game_task(Unk089BCB48 *o) {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 /* func_09B22880_game_task (game_task.ovl, ULES01213): step machine on the
  * byte at 0x1D5. Step 0 starts animation 0x30 and, except for kinds
@@ -1395,7 +1382,6 @@ void func_09B23568_game_task(Unk089BCB48 *o, s32 a1) {
 }
 
 /* func_09B23780_game_task (game_task.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 void func_09B23780_game_task(Unk089BCB48 *p, s32 a1) {
     u8 m = p->unk1E8;
@@ -1465,8 +1451,6 @@ void func_09B23780_game_task(Unk089BCB48 *p, s32 a1) {
         break;
     }
 }
-
-#pragma optimize_for_size reset
 
 /* func_09B23A30_game_task (game_task.ovl, ULES01213)
  *
@@ -2774,7 +2758,6 @@ void func_09B26510_game_task(Unk089BCB48 *p) {
  * at 0x5D0 and the timer at 0x414, then passes the message on to
  * func_09AC8690_game_task unless a virtual call handled it.
  */
-#pragma optimize_for_size off
 
 void func_09B265C8_game_task(Unk089BCB48 *o, u16 a1, u16 a2, u8 a3) {
     Vec in;
@@ -3260,7 +3243,5 @@ void func_09B265C8_game_task(Unk089BCB48 *o, u16 a1, u16 a2, u8 a3) {
 end:
     func_09AC8690_game_task(o, a1, a2, a3);
 }
-
-#pragma optimize_for_size reset
 
 } /* extern "C" */

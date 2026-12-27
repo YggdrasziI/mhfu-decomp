@@ -6,7 +6,6 @@
  */
 #include "unk_main.h"
 #include "unk_lists.h"
-#pragma optimize_for_size off
 /* unit_09C5A640: 0x09C5A640-0x09C5AA50, overlay game_sub.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09C5A640_game_sub.

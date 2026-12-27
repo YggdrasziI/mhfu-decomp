@@ -16,8 +16,6 @@
 #include "unk_stage.h"
 #include "unk_area_tables.h"
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned short u16;
 typedef short s16;

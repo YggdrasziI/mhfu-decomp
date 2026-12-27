@@ -3,7 +3,6 @@
  * constants built with lui/ori).
  */
 #include "unk_main.h"
-#pragma optimize_for_size off
 
 /* func_09C62D18_game_sub: copies two random values (func_088900C4) and the
  * kind byte into b, gives b the next index of a; for kinds 0 and 1 the size

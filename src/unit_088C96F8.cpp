@@ -7,8 +7,6 @@
 #include "unk_stage.h"
 #include "unk_mtx.h"
 
-#pragma optimize_for_size off
-
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;

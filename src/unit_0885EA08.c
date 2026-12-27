@@ -3,7 +3,6 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_empty.h"
-#pragma optimize_for_size off
 /* func_0885EA08: clears out[0..2], then for each of the three non-zero u16
  * ids at arg1 + 6 writes the id func_0885E834(arg0, id)[0] times into out.
  */

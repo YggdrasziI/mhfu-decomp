@@ -8,8 +8,6 @@
  * (halfword from +4, signed byte from +0x14), clearing the sources; stops
  * at the first zero halfword. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;

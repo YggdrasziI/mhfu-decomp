@@ -1,7 +1,6 @@
 #include "unk_files.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
-#pragma optimize_for_size off
 /* unit_09D23D98: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D23D98_em15.
  * State machine on the u8 at +0x1D5; state 2 starts two effects (kind 1) and

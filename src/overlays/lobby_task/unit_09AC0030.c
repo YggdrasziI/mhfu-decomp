@@ -7,7 +7,6 @@
 #include "unk_classes.h"
 
 /* Villager that turns to the player, talks, then turns back. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

@@ -6,7 +6,6 @@
 /* func_09CA5608_game_sub: returns 1 when every 0x60-byte record at 0x60 of p,
  * as many as the halfword of D_09CF5BA8_game_sub indexed by the byte at 0x24,
  * has 0xFF as its first byte; 0 otherwise. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

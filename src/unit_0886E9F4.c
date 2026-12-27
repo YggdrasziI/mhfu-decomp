@@ -1,7 +1,6 @@
 /* unit_0886E9F4: 0x0886E9F4-0x0886F65C (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * Speed setting (`#pragma optimize_for_size off`): needed to match.
  *
  * Command-list interpreter (role is a hypothesis).
  *
@@ -14,7 +13,6 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

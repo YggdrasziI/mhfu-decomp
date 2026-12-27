@@ -27,7 +27,6 @@
  * that the source address is evaluated first, the one in the loop through
  * mtx_copy2(src, dst); the scale is computed in two statements.
  */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

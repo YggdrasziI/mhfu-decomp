@@ -11,7 +11,6 @@
  * at vtable offset 0x88. While the step is below 3, it calls func_09ACD390
  * and every 135 ticks of the counter at +0x1D6 calls func_09ACB610. Names are hypotheses.
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

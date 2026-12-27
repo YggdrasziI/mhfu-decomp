@@ -5,7 +5,6 @@
  * count (kept at least 1).
  */
 #include "unk_net.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef signed char s8;

@@ -7,8 +7,6 @@
 /* func_09D239D8_em59: state machine on the byte at +0x1D5 (states 0 to 2);
  * state 1 speeds +0x244 up to 100; the height +0x204 is kept at or above +0x2CC. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

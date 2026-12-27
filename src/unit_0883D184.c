@@ -5,8 +5,6 @@
 
 #include "unk_ui.h"
 
-#pragma optimize_for_size off
-
 typedef int s32;
 
 extern void memcpy(void *, void *, s32);

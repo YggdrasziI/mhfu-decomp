@@ -7,14 +7,13 @@
  * of the slot is not found among the 0xC8-byte entries at +0x57C of
  * D_09A0B544 (count: s8 at +0xEE3).
  *
- * #pragma optimize_for_size off: the search loops step their pointers.
+ * Speed setting: the search loops step their pointers.
  * The three-level inline chain (compare, search, data pointer) is fully
  * inlined only with the build flag `-inline bottomup` (`-inline level=2`
  * leaves a call; notes/COMPILER.md, "Inlining depth").
  */
 #include "unk_cards.h"
 #include "unk_net.h"
-#pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;

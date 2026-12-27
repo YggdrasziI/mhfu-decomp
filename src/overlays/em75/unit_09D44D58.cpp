@@ -9,7 +9,6 @@
  * id at +0x324 into (+0x790)+0x2 when it changed, refreshes +0x40C when
  * func_08865BAC returns 1, then dispatches on that id: each case schedules
  * timed calls. */
-#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;

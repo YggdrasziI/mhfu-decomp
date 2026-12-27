@@ -7,8 +7,6 @@
 
 /* Draws one page (8 rows) of the goods list: name, price and icon of each row. */
 
-#pragma optimize_for_size off
-
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

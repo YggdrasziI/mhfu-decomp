@@ -2,7 +2,6 @@
 #include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
-#pragma optimize_for_size off
 /* unit_09D4F2C0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4F2C0_em75.
  */

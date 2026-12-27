@@ -15,8 +15,6 @@
  * stored through raw byte offsets of the buffer, which sets the scheduling
  * order of the surface branch. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;

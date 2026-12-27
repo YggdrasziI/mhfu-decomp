@@ -7,7 +7,6 @@
 #pragma exceptions off
 
 /* func_09C5F4B8_game_sub: fills random values in a record (game_sub.ovl). */
-#pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

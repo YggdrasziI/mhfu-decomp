@@ -2,7 +2,6 @@
 #include "unk_main.h"
 #include "unk_lists.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 /* unit_09D1D6F0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1D6F0_em75.
  * Timed effect spawner for the animation 0x443 of the owner (+0xC): three

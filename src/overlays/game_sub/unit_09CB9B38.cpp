@@ -13,7 +13,6 @@
  */
 #include "unk_main.h"
 #include "unk_lists.h"
-#pragma optimize_for_size off
 #pragma opt_propagation off
 
 typedef int s32;

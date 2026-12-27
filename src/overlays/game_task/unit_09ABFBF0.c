@@ -2,6 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09ABFBF0_game_task.
  */
+
+#pragma optimize_for_size on
+
 #include "unk_objects.h"
 
 typedef unsigned char u8;

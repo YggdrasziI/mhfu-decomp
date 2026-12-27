@@ -11,8 +11,6 @@
  * func_0884CBD8(D_089CBFFC, 7, o, o + 0x10, 0) on the non-null object o
  * whose flags at + 0x4 lack bit 0x4. */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef unsigned char u8;
 typedef short s16;

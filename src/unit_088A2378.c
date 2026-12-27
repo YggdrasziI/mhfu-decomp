@@ -3,8 +3,6 @@
  * Bounds (hypothesis): 1 function.
  */
 
-#pragma optimize_for_size off
-
 #include "unk_atrac3.h"
 
 typedef int s32;

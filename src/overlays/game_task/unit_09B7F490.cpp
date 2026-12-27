@@ -12,7 +12,6 @@
 extern "C" {
 /* Impact of a projectile by kind (+0xD) at pos: sounds and effects for the
  * local player, secondary objects for everyone. arg1 is the impact type. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

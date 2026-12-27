@@ -6,7 +6,6 @@
 #include "unk_draw.h"
 
 /* func_08862518: builds texture-setup display-list commands for each entry. */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

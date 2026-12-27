@@ -3,6 +3,9 @@
  * records (pages, requests, buffers, jobs, cookies) and their callers. Five of them
  * are static: their callers match only when they see the definition.
  */
+
+#pragma optimize_for_size on
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -258,7 +261,7 @@ static u8 func_09A65BE0_download_task(Flags *f, u16 mask) {
     return f->bits & mask;
 }
 
-#pragma optimize_for_size off
+#pragma optimize_for_size reset
 Entry *func_09A65BF8_download_task(Entry *list, char *name) {
     Entry *p;
     Entry *prev;
@@ -295,7 +298,7 @@ Entry *func_09A65BF8_download_task(Entry *list, char *name) {
     }
     return 0;
 }
-#pragma optimize_for_size reset
+#pragma optimize_for_size on
 
 Entry *func_09A65CC0_download_task(Entry *list) {
     Entry *last = 0;
@@ -402,7 +405,7 @@ Entry *func_09A65EE8_download_task(char *name) {
     return e;
 }
 
-#pragma optimize_for_size off
+#pragma optimize_for_size reset
 void func_09A65F68_download_task(void) {
     s32 i;
 
@@ -452,7 +455,7 @@ void func_09A65F68_download_task(void) {
     func_09A94168_download_task();
     func_09A66E08_download_task();
 }
-#pragma optimize_for_size reset
+#pragma optimize_for_size on
 
 void func_09A66570_download_task(void) {
     func_09A671A0_download_task(&D_09AA9250_download_task);
@@ -783,7 +786,7 @@ Entry *func_09A670C0_download_task(char *name, s32 arg1, Flags *flags) {
     return e;
 }
 
-#pragma optimize_for_size off
+#pragma optimize_for_size reset
 void func_09A671A0_download_task(Entry *list) {
     Entry *e;
 
@@ -791,7 +794,7 @@ void func_09A671A0_download_task(Entry *list) {
         func_09A65E50_download_task((Job *)e);
     }
 }
-#pragma optimize_for_size reset
+#pragma optimize_for_size on
 
 s32 func_09A671F0_download_task(Job *job) {
     s32 r;
@@ -840,7 +843,7 @@ s32 func_09A671F0_download_task(Job *job) {
     }
 }
 
-#pragma optimize_for_size off
+#pragma optimize_for_size reset
 s32 func_09A67350_download_task(Request *r) {
     s32 utf;
     s32 utfLeft;
@@ -943,7 +946,7 @@ s32 func_09A67350_download_task(Request *r) {
     }
     return 3;
 }
-#pragma optimize_for_size reset
+#pragma optimize_for_size on
 
 void func_09A67618_download_task(Request *r) {
     Transfer *t = r->unk118;

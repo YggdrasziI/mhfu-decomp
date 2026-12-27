@@ -10,7 +10,6 @@
  * about Y by the angle at +0x1F4 (VFPU). Names and structures are
  * hypotheses read from the code.
  */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

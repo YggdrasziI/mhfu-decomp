@@ -18,8 +18,6 @@
  * starts from 0x800 before the |delta| select; vec_copy as in unit_09C8E398.
  */
 
-#pragma optimize_for_size off
-
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;

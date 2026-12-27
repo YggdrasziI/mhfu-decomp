@@ -11,7 +11,6 @@ typedef unsigned char u8;
 
 extern s32 func_08866B5C(Unk08A62C5C *, s32);
 
-#pragma optimize_for_size off
 void func_0886678C(Unk08A62C5C *arg0, Unk08A62C5C_800A8 *e) {
     s32 i;
 

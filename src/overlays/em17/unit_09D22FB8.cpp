@@ -7,7 +7,6 @@
 
 /* func_09D22FB8_em17: three-state machine on the u8 at +0x1D5; arg1 selects
  * the shot and the effect. */
-#pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;

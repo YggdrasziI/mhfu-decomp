@@ -14,7 +14,6 @@
  * on a zero register; opt_loop_invariants off keeps the -1 constants local.
  */
 #include "unk_model.h"
-#pragma optimize_for_size off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
 

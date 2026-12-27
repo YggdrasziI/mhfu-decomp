@@ -5,8 +5,6 @@
 
 /* func_0889BEC0: takes a 0x14-byte record by value and passes its address on. */
 
-#pragma optimize_for_size off
-
 typedef struct {
     float f0;
     float f4;

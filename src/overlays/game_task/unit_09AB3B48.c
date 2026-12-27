@@ -7,8 +7,6 @@
 /* func_09AB3B48_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 
-#pragma optimize_for_size off
-
 void func_09AB3B48_game_task(Unk09C121B0 *obj, s32 value) {
     s32 i;
 

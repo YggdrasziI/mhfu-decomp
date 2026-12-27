@@ -8,7 +8,6 @@
 /* State machine on the byte at +0x1D5 (cases 0-6, jump table), skipped when
  * func_09AD7EA8 resets the position. C++ for the virtual call at vtable +0x88. */
 #pragma exceptions off
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;

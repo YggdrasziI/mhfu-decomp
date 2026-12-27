@@ -4,6 +4,9 @@
  * The table row is computed again in the loop through the inline row(): with
  * propagation off the compiler steps the first address and keeps a copy.
  */
+
+#pragma optimize_for_size on
+
 #include "unk_ground.h"
 #include "unk_sound.h"
 #include "unk_main.h"

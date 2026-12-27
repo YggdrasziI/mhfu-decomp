@@ -16,8 +16,6 @@
  * (0x22 words, 0x88 bytes) and jtbl_09CFA9F8_game_sub (0x2F words + one zero
  * padding word, 0xC0 bytes). Names and structures are hypotheses. */
 
-#pragma optimize_for_size off
-
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

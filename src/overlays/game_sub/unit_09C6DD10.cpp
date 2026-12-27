@@ -25,7 +25,6 @@
  * and unfilled b slots); explicit return in the 0x20 and 0x10 arms; the
  * tick test is written timer > 10 (slti at).
  */
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;

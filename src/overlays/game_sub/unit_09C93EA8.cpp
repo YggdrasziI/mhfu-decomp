@@ -4,7 +4,6 @@
 #include "unk_lists.h"
 
 /* func_09C93EA8_game_sub (game_sub.ovl, ULES01213) */
-#pragma optimize_for_size off
 
 typedef float f32;
 

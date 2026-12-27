@@ -5,7 +5,6 @@
  * nor 5, keeps the one whose first six bytes compare lowest; returns it.
  */
 #include "unk_net.h"
-#pragma optimize_for_size off
 
 typedef int s32;
 typedef signed char s8;

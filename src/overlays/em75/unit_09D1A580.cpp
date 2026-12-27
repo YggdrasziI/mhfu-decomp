@@ -2,7 +2,6 @@
 #include "unk_main.h"
 #include "unk_lists.h"
 #include "unk_objects.h"
-#pragma optimize_for_size off
 /* unit_09D1A580: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A580_em75.
  * Effect spawner driven by the frame counter at +0x38: repeated or single
