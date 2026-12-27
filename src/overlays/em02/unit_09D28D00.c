@@ -17,6 +17,13 @@ typedef struct {
     u32 unk1C[7];
 } UnkRec38;
 
+typedef struct {
+    u32 unk0;
+    void *unk4[4];
+} UnkRec14;
+
+extern UnkRec8_A D_09BC93F0[];
+extern UnkRec8_A D_09BCA960[];
 extern u32 D_09D28D08_em02[16];
 extern u32 D_09D28D48_em02[4];
 extern u32 D_09D28D58_em02[10];
@@ -718,7 +725,7 @@ UnkRec8_A D_09D29838_em02[3] = {
 };
 void *D_09D29850_em02[6] = {
     /* read through word 0x0 of the 0x1D0-byte records at 0x09BB8B08 (game_task), entries 2, 36 and 71 */
-    (void *)0x09BC93F0, &D_09D29780_em02, (void *)0x09BCA960, &D_09D297C8_em02,
+    D_09BC93F0, &D_09D29780_em02, D_09BCA960, &D_09D297C8_em02,
     &D_09D29800_em02, &D_09D29838_em02,
 };
 u32 D_09D29868_em02[2] = {
@@ -1018,9 +1025,11 @@ u32 D_09D29F60_em02[1] = {
     0x05040A09,
 };
 
-u32 D_09D29F64_em02[5] = {
-    0x00000008, (u32)&D_09D29ED8_em02, (u32)&D_09D29EE0_em02, (u32)&D_09D29EE8_em02,
-    (u32)&D_09D29EF0_em02,
+UnkRec14 D_09D29F64_em02 = {
+    0x00000008,
+    {
+        &D_09D29ED8_em02, &D_09D29EE0_em02, &D_09D29EE8_em02, &D_09D29EF0_em02,
+    },
 };
 
 void *D_09D29F78_em02[1] = {

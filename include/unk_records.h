@@ -464,4 +464,31 @@ typedef struct {
     unsigned int unk48[2];
 } UnkRec50_B;
 
+/* one list of positions of D_09BDA768_game_task (func_09B0B1E8_game_task) */
+typedef struct {
+    void *unk0; /* UnkRec18_E or UnkRec10_E, by unk4 */
+    signed short unk4; /* 0: UnkRec18_E, 1: UnkRec10_E */
+    signed char unk6; /* number of positions */
+    signed char unk7; /* argument of the virtual function 0x88 */
+} UnkRec8_E;
+
+/* an entry of D_09BDA768_game_task: a key and its list */
+typedef struct {
+    signed short unk0;
+    UnkRec8_E *unk4;
+} UnkRec8_F;
+
+/* a position, and the point that func_09AC8AF0_game_task takes with it */
+typedef struct {
+    float unk0[3];
+    float unkC[3];
+} UnkRec18_E;
+
+/* a position and the value of the field 0x1F4 */
+typedef struct {
+    float unk0[3];
+    unsigned short unkC;
+    unsigned short unkE;
+} UnkRec10_E;
+
 #endif

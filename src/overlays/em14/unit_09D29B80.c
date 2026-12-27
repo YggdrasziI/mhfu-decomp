@@ -13,6 +13,8 @@ typedef struct {
     u32 unk1C;
 } UnkRec20;
 
+extern UnkRec8_A D_09BC93F0[];
+extern UnkRec8_A D_09BCA960[];
 extern UnkRecC_A D_09D29B80_em14[4];
 extern UnkRecC_A D_09D29BB0_em14[4];
 extern UnkRecC_A D_09D29BE0_em14[2];
@@ -710,7 +712,7 @@ UnkRec8_A D_09D2A758_em14[19] = {
 UnkRec20 D_09D2A7F0_em14 = {
     {
         /* read through a word field of the 0x1D0-byte records at 0x09BB8B08 (game_task), entry 14 */
-        (void *)0x09BC93F0, &D_09D29E40_em14, (void *)0x09BCA960, &D_09D29EB0_em14,
+        D_09BC93F0, &D_09D29E40_em14, D_09BCA960, &D_09D29EB0_em14,
         &D_09D29EB8_em14, &D_09D29EC0_em14, &D_09D2A758_em14,
     },
     0x00000000,
@@ -771,11 +773,11 @@ u32 D_09D2A9A8_em14[18] = {
     0x00000000, 0x00000000,
 };
 
-u32 D_09D2A9F0_em14[14] = {
-    (u32)&D_09D2A858_em14, (u32)&D_09D2A890_em14, 0x00000000, (u32)&D_09D2A928_em14,
-    0x00000000, (u32)&D_09D2A978_em14, (u32)&D_09D2A9A8_em14, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000,
+void *D_09D2A9F0_em14[14] = {
+    &D_09D2A858_em14, &D_09D2A890_em14, 0, &D_09D2A928_em14,
+    0, &D_09D2A978_em14, &D_09D2A9A8_em14, 0,
+    0, 0, 0, 0,
+    0, 0,
 };
 
 u32 D_09D2AA28_em14[40] = {
@@ -908,11 +910,11 @@ u32 D_09D2AF08_em14[24] = {
     0x43620000, 0x44220000, 0x00000000, 0x00000000,
 };
 
-u32 D_09D2AF68_em14[14] = {
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, (u32)&D_09D2AE00_em14, 0x00000000, 0x00000000,
-    (u32)&D_09D2AE68_em14, (u32)&D_09D2AEA0_em14, (u32)&D_09D2AF08_em14, 0x00000000,
-    0x00000000, 0x00000000,
+void *D_09D2AF68_em14[14] = {
+    0, 0, 0, 0,
+    0, &D_09D2AE00_em14, 0, 0,
+    &D_09D2AE68_em14, &D_09D2AEA0_em14, &D_09D2AF08_em14, 0,
+    0, 0,
 };
 
 u32 D_09D2AFA0_em14[7] = {

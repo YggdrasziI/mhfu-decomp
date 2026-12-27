@@ -11,6 +11,8 @@ typedef float f32;
 typedef signed short s16;
 #include "unk_records.h"
 
+extern UnkRec8_A D_09BC93F0[];
+extern UnkRec8_A D_09BCA960[];
 extern UnkRecC_A D_09D32B00_em01[10];
 extern UnkRecC_A D_09D32B78_em01[4];
 extern UnkRec40_B D_09D32BA8_em01;
@@ -199,7 +201,7 @@ extern u32 D_09D347C0_em01[4];
 extern u32 D_09D347D0_em01[4];
 extern u32 D_09D347E0_em01[4];
 extern UnkRec8_A D_09D347F0_em01[6];
-extern u32 D_09D34820_em01[4];
+extern UnkRec8_C D_09D34820_em01[2];
 extern u32 D_09D34830_em01[4];
 extern u32 D_09D34840_em01[4];
 extern u32 D_09D34850_em01[4];
@@ -229,7 +231,7 @@ extern u32 D_09D34A20_em01[4];
 extern u32 D_09D34A30_em01[4];
 extern u32 D_09D34A40_em01[4];
 extern UnkRec8_A D_09D34A50_em01[7];
-extern u32 D_09D34A88_em01[4];
+extern UnkRec8_C D_09D34A88_em01[2];
 extern u32 D_09D34A98_em01[4];
 extern u32 D_09D34AA8_em01[4];
 extern u32 D_09D34AB8_em01[4];
@@ -1960,7 +1962,7 @@ UnkRec8_A D_09D34108_em01[8] = {
 };
 void *D_09D34148_em01[6] = {
     /* list table: word 0x00 of entry 1 of the 0x1D0-byte records at 0x09BB8B08 (game_task) */
-    (void *)0x09BC93F0, &D_09D339B0_em01, (void *)0x09BCA960, &D_09D33DB8_em01,
+    D_09BC93F0, &D_09D339B0_em01, D_09BCA960, &D_09D33DB8_em01,
     &D_09D34008_em01, &D_09D34108_em01,
 };
 UnkRec4_A D_09D34160_em01[2] = {
@@ -2320,8 +2322,9 @@ UnkRec8_A D_09D347F0_em01[6] = {
     {37, 0, D_09D347D0_em01}, {38, 0, D_09D347E0_em01}, {-1, 0, 0},
 };
 
-u32 D_09D34820_em01[4] = {
-    0x00000001, (u32)&D_09D347F0_em01, 0xFFFFFFFF, (u32)&D_09D34760_em01,
+UnkRec8_C D_09D34820_em01[2] = {
+    { 1, &D_09D347F0_em01 },
+    { -1, &D_09D34760_em01 },
 };
 
 u32 D_09D34830_em01[4] = {
@@ -2454,8 +2457,9 @@ UnkRec8_A D_09D34A50_em01[7] = {
     {-1, 0, 0},
 };
 
-u32 D_09D34A88_em01[4] = {
-    0x00000001, (u32)&D_09D349B0_em01, 0xFFFFFFFF, (u32)&D_09D34A50_em01,
+UnkRec8_C D_09D34A88_em01[2] = {
+    { 1, &D_09D349B0_em01 },
+    { -1, &D_09D34A50_em01 },
 };
 
 u32 D_09D34A98_em01[4] = {

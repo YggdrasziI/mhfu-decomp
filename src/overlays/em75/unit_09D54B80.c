@@ -14,6 +14,8 @@ typedef signed int s32;
 
 /* word field at 0x09BB8B74 (game_task): u16 id list, then the table of id lists at +0x10
  * indexed by a byte (func_09ABE788_game_task) */
+extern UnkRec8_A D_09BC93F0[];
+extern UnkRec8_A D_09BCA960[];
 extern u32 D_09D54C00_em75[26];
 extern u32 D_09D54C68_em75[8];
 extern u32 D_09D54C88_em75[12];
@@ -2659,7 +2661,7 @@ UnkRec8_A D_09D57718_em75[37] = {
 };
 void *D_09D57840_em75[6] = {
     /* pointer table: word field at 0x09BB8B08 (game_task) of the monster records 75, 76, 81, 88 */
-    (void *)0x09BC93F0, &D_09D56C10_em75, (void *)0x09BCA960, &D_09D56FF8_em75,
+    D_09BC93F0, &D_09D56C10_em75, D_09BCA960, &D_09D56FF8_em75,
     &D_09D573B0_em75, &D_09D57718_em75,
 };
 

@@ -87,6 +87,11 @@ typedef struct {
     u32 unk9C;
 } UnkRecA0;
 
+typedef struct {
+    u16 unk0[4];
+    void *unk8[34];
+} UnkRec90_B;
+
 extern char D_09A9DFE8_download_task[8];
 extern char D_09A9DFF0_download_task[8];
 extern char D_09A9DFF8_download_task[8];
@@ -1329,16 +1334,21 @@ UnkRec8 D_09A9DF48_download_task = {46, 62, 148, 152};
 
 UnkRec8 D_09A9DF50_download_task = {50, 32, 148, 214};
 
-u32 D_09A9DF58_download_task[36] = {
-    0x0054002E, 0x00980066, (u32)&func_09A7EAB0_download_task, (u32)&func_09A7F6E8_download_task,
-    (u32)&func_09A7EE08_download_task, (u32)&func_09A7F1E8_download_task, (u32)&func_09A7F2F8_download_task, (u32)&func_09A7F270_download_task,
-    (u32)&func_09A7F388_download_task, (u32)&func_09A7F770_download_task, (u32)&func_09A7F7F8_download_task, (u32)&func_09A7F880_download_task,
-    (u32)&func_09A7F940_download_task, (u32)&func_09A7F9C8_download_task, (u32)&func_09A7FFA0_download_task, (u32)&func_09A80028_download_task,
-    (u32)&func_09A800E0_download_task, (u32)&func_09A80198_download_task, (u32)&func_09A80220_download_task, (u32)&func_09A80358_download_task,
-    (u32)&func_09A803F8_download_task, (u32)&func_09A804E8_download_task, (u32)&func_09A805F8_download_task, (u32)&func_09A80570_download_task,
-    (u32)&func_09A80688_download_task, (u32)&func_09A7F408_download_task, (u32)&func_09A7F5B8_download_task, (u32)&func_09A80740_download_task,
-    (u32)&func_09A80708_download_task, (u32)&func_09A80710_download_task, (u32)&func_09A80718_download_task, (u32)&func_09A80720_download_task,
-    (u32)&func_09A80728_download_task, (u32)&func_09A80730_download_task, (u32)&func_09A80738_download_task, (u32)&func_09A807C8_download_task,
+UnkRec90_B D_09A9DF58_download_task = {
+    {
+        46, 84, 102, 152,
+    },
+    {
+        &func_09A7EAB0_download_task, &func_09A7F6E8_download_task, &func_09A7EE08_download_task, &func_09A7F1E8_download_task,
+        &func_09A7F2F8_download_task, &func_09A7F270_download_task, &func_09A7F388_download_task, &func_09A7F770_download_task,
+        &func_09A7F7F8_download_task, &func_09A7F880_download_task, &func_09A7F940_download_task, &func_09A7F9C8_download_task,
+        &func_09A7FFA0_download_task, &func_09A80028_download_task, &func_09A800E0_download_task, &func_09A80198_download_task,
+        &func_09A80220_download_task, &func_09A80358_download_task, &func_09A803F8_download_task, &func_09A804E8_download_task,
+        &func_09A805F8_download_task, &func_09A80570_download_task, &func_09A80688_download_task, &func_09A7F408_download_task,
+        &func_09A7F5B8_download_task, &func_09A80740_download_task, &func_09A80708_download_task, &func_09A80710_download_task,
+        &func_09A80718_download_task, &func_09A80720_download_task, &func_09A80728_download_task, &func_09A80730_download_task,
+        &func_09A80738_download_task, &func_09A807C8_download_task,
+    },
 };
 
 char D_09A9DFE8_download_task[8] = "MOUSE";

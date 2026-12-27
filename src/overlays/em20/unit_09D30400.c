@@ -9,6 +9,9 @@ typedef signed short s16;
 typedef unsigned short u16;
 #include "unk_records.h"
 
+extern UnkRec8_A D_09BC93F0[];
+extern UnkRec8_A D_09BCA960[];
+extern char D_09BCC4C0[];
 extern UnkRec88_B D_09D30420_em20;
 extern u32 D_09D304A8_em20[24];
 extern UnkRecC_A D_09D30508_em20[16];
@@ -1432,7 +1435,7 @@ UnkRec8_A D_09D31958_em20[6] = {
 };
 void *D_09D31988_em20[6] = {
     /* read through the word field at 0x09BB8B08 (game_task) of entry 20 */
-    (void *)0x09BC93F0, &D_09D31150_em20, (void *)0x09BCA960, &D_09D315A8_em20,
+    D_09BC93F0, &D_09D31150_em20, D_09BCA960, &D_09D315A8_em20,
     &D_09D31840_em20, &D_09D31958_em20,
 };
 
@@ -1911,7 +1914,7 @@ UnkRec8_B D_09D32310_em20[24] = {
 };
 
 void *D_09D323D0_em20[16] = {
-    0, 0, (void *)0x09BCC4C0, &D_09D320A8_em20,
+    0, 0, D_09BCC4C0, &D_09D320A8_em20,
     0, &D_09D320F8_em20, 0, 0,
     &D_09D32160_em20, &D_09D321D0_em20, &D_09D32258_em20, &D_09D322C0_em20,
     &D_09D322E0_em20, &D_09D32310_em20, &D_09D32198_em20, 0,

@@ -1,0 +1,5 @@
+// Tables of game_task that the lists of the monsters (em overlays) point to; game_task names them
+// D_09BC93F0_game_task, D_09BCA960_game_task and D_09BCC4C0_game_task.
+D_09BC93F0 = 0x09BC93F0;
+D_09BCA960 = 0x09BCA960;
+D_09BCC4C0 = 0x09BCC4C0;

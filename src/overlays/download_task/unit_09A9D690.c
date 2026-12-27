@@ -74,11 +74,11 @@ void *D_09A9D830_download_task[16] = {
 
 char D_09A9D870_download_task[8] = "BsHttp";
 
-u32 jtbl_09A9D878_download_task[14] = {
-    (u32)&func_09A69DF8_download_task, (u32)&func_09A69EC8_download_task, (u32)&func_09A69F70_download_task, (u32)&func_09A6A0E0_download_task,
-    (u32)&func_09A6A400_download_task, (u32)&func_09A6A8D8_download_task, (u32)&func_09A6AED0_download_task, (u32)&func_09A6AF08_download_task,
-    (u32)&func_09A6AF18_download_task, (u32)&func_09A6AF28_download_task, (u32)&func_09A6AF70_download_task, (u32)&func_09A6AF80_download_task,
-    (u32)&func_09A6AFC0_download_task, 0x00000000,
+void *jtbl_09A9D878_download_task[14] = {
+    &func_09A69DF8_download_task, &func_09A69EC8_download_task, &func_09A69F70_download_task, &func_09A6A0E0_download_task,
+    &func_09A6A400_download_task, &func_09A6A8D8_download_task, &func_09A6AED0_download_task, &func_09A6AF08_download_task,
+    &func_09A6AF18_download_task, &func_09A6AF28_download_task, &func_09A6AF70_download_task, &func_09A6AF80_download_task,
+    &func_09A6AFC0_download_task, 0,
 };
 
 char D_09A9D8B0_download_task[56] = "Capcom Portable Browser v1.3 for MH_Portable_2nd_G";

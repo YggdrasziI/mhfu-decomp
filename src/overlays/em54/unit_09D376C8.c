@@ -10,6 +10,8 @@ typedef unsigned short u16;
 
 /* Param of func_09AD8880_game_task; words 0x1BC and 0x1C0 of entry 54 of the records
  * at 0x09BB89B0 point to unk60 and unk60 + 8 */
+extern UnkRec8_A D_09BC93F0[];
+extern UnkRec8_A D_09BCA960[];
 extern u32 D_09D376C8_em54[22];
 extern u32 D_09D37720_em54[10];
 extern u32 D_09D37748_em54[18];
@@ -562,7 +564,7 @@ extern u32 D_09D40700_em54[4];
 extern u32 D_09D40710_em54[4];
 extern u32 D_09D40720_em54[4];
 extern u32 D_09D40730_em54[4];
-extern u32 D_09D40740_em54[14];
+extern UnkRec8_A D_09D40740_em54[7];
 extern u32 D_09D40790_em54[4];
 extern u32 D_09D407A0_em54[4];
 extern u32 D_09D407B0_em54[4];
@@ -572,7 +574,7 @@ extern u32 D_09D407E0_em54[4];
 extern u32 D_09D407F0_em54[4];
 extern u32 D_09D40800_em54[4];
 extern UnkRec8_A D_09D40810_em54[9];
-extern u32 D_09D40858_em54[2];
+extern UnkRec8_C D_09D40858_em54;
 extern u32 D_09D40860_em54[4];
 extern u32 D_09D40870_em54[4];
 extern u32 D_09D40880_em54[4];
@@ -580,7 +582,7 @@ extern u32 D_09D40890_em54[4];
 extern u32 D_09D408A0_em54[4];
 extern u32 D_09D408B0_em54[4];
 extern UnkRec8_A D_09D408C0_em54[7];
-extern u32 D_09D408F8_em54[2];
+extern UnkRec8_C D_09D408F8_em54;
 extern u32 D_09D40900_em54[4];
 extern u32 D_09D40910_em54[4];
 extern u32 D_09D40920_em54[4];
@@ -589,11 +591,11 @@ extern u32 D_09D40940_em54[4];
 extern u32 D_09D40950_em54[4];
 extern u32 D_09D40960_em54[4];
 extern UnkRec8_A D_09D40970_em54[8];
-extern u32 D_09D409B0_em54[2];
+extern UnkRec8_C D_09D409B0_em54;
 extern u32 D_09D409B8_em54[4];
 extern u32 D_09D409C8_em54[4];
 extern UnkRec8_A D_09D409D8_em54[3];
-extern u32 D_09D409F0_em54[2];
+extern UnkRec8_C D_09D409F0_em54;
 extern u32 D_09D409F8_em54[4];
 extern u32 D_09D40A08_em54[4];
 extern u32 D_09D40A18_em54[4];
@@ -2615,7 +2617,7 @@ UnkRec8_A D_09D3B468_em54[7] = {
     { 0x25, 0x1, &D_09D3B448_em54 }, { 0x26, 0x1, &D_09D3B458_em54 }, { -1, 0x0, 0 },
 };
 void *D_09D3B4A0_em54[6] = {
-    (void *)0x09BC93F0, D_09D3AEB8_em54, (void *)0x09BCA960, D_09D3B130_em54,
+    D_09BC93F0, D_09D3AEB8_em54, D_09BCA960, D_09D3B130_em54,
     D_09D3B380_em54, &D_09D3B468_em54,
 };
 
@@ -4921,15 +4923,18 @@ u32 D_09D40730_em54[4] = {
     0x460E7800, 0xC0E00000, 0x461C6C00, 0x00000000,
 };
 
-u32 D_09D40740_em54[14] = {
-    0x00010098, (u32)&D_09D406E0_em54, 0x00010099, (u32)&D_09D406F0_em54,
-    0x0001009C, (u32)&D_09D40700_em54, 0x0001009D, (u32)&D_09D40710_em54,
-    0x0001009E, (u32)&D_09D40720_em54, 0x000100A0, (u32)&D_09D40730_em54,
-    0x0000FFFF, 0x00000000,
+UnkRec8_A D_09D40740_em54[7] = {
+    { 152, 1, &D_09D406E0_em54 },
+    { 153, 1, &D_09D406F0_em54 },
+    { 156, 1, &D_09D40700_em54 },
+    { 157, 1, &D_09D40710_em54 },
+    { 158, 1, &D_09D40720_em54 },
+    { 160, 1, &D_09D40730_em54 },
+    { -1, 0, 0 },
 };
-u32 D_09D40778_em54[6] = {
-    0x09BC93F0, (u32)&D_09D40378_em54, 0x09BCA960, (u32)&D_09D40590_em54,
-    (u32)&D_09D406A8_em54, (u32)&D_09D40740_em54,
+void *D_09D40778_em54[6] = {
+    D_09BC93F0, &D_09D40378_em54, D_09BCA960, &D_09D40590_em54,
+    &D_09D406A8_em54, &D_09D40740_em54,
 };
 
 u32 D_09D40790_em54[4] = {
@@ -4970,9 +4975,7 @@ UnkRec8_A D_09D40810_em54[9] = {
     {147, 0, D_09D407F0_em54}, {149, 0, D_09D40800_em54}, {-1, 0, 0},
 };
 
-u32 D_09D40858_em54[2] = {
-    0xFFFFFFFF, (u32)&D_09D40810_em54,
-};
+UnkRec8_C D_09D40858_em54 = { -1, &D_09D40810_em54 };
 
 u32 D_09D40860_em54[4] = {
     0x009E0099, 0xFFFF00A0, 0xFFFFFFFF, 0xFFFFFFFF,
@@ -5004,9 +5007,7 @@ UnkRec8_A D_09D408C0_em54[7] = {
     {-1, 0, 0},
 };
 
-u32 D_09D408F8_em54[2] = {
-    0xFFFFFFFF, (u32)&D_09D408C0_em54,
-};
+UnkRec8_C D_09D408F8_em54 = { -1, &D_09D408C0_em54 };
 
 u32 D_09D40900_em54[4] = {
     0x00A600A3, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
@@ -5042,9 +5043,7 @@ UnkRec8_A D_09D40970_em54[8] = {
     {169, 0, D_09D40960_em54}, {-1, 0, 0},
 };
 
-u32 D_09D409B0_em54[2] = {
-    0xFFFFFFFF, (u32)&D_09D40970_em54,
-};
+UnkRec8_C D_09D409B0_em54 = { -1, &D_09D40970_em54 };
 
 u32 D_09D409B8_em54[4] = {
     0xFFFF00B2, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,
@@ -5058,9 +5057,7 @@ UnkRec8_A D_09D409D8_em54[3] = {
     {176, 0, D_09D409B8_em54}, {178, 0, D_09D409C8_em54}, {-1, 0, 0},
 };
 
-u32 D_09D409F0_em54[2] = {
-    0xFFFFFFFF, (u32)&D_09D409D8_em54,
-};
+UnkRec8_C D_09D409F0_em54 = { -1, &D_09D409D8_em54 };
 
 u32 D_09D409F8_em54[4] = {
     0x007F0054, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF,

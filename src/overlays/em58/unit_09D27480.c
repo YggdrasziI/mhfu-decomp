@@ -15,6 +15,8 @@ typedef struct {
     unsigned int unk1C;
 } UnkRec20;
 
+extern UnkRec8_A D_09BC93F0[];
+extern UnkRec8_A D_09BCA960[];
 extern u32 D_09D27490_em58[22];
 extern u32 D_09D274E8_em58[22];
 extern u32 D_09D27548_em58[8];
@@ -798,7 +800,7 @@ UnkRec8_A D_09D287C8_em58[6] = {
 };
 UnkRec20 D_09D287F8_em58 = {
     {
-        (void *)0x09BC93F0, &D_09D28630_em58, (void *)0x09BCA960, &D_09D28688_em58,
+        D_09BC93F0, &D_09D28630_em58, D_09BCA960, &D_09D28688_em58,
         &D_09D286A8_em58, &D_09D286C8_em58, &D_09D287C8_em58,
     },
     0x00000000,

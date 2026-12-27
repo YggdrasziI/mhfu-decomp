@@ -5,6 +5,7 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
+#include "unk_records.h"
 
 /* func_09B0B1E8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -16,28 +17,10 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Ent {
-    char *data;     /* 0x0 */
-    s16 type;       /* 0x4 */
-    s8 count;       /* 0x6 */
-    s8 arg;         /* 0x7 */
-} Ent;
-
-typedef struct Key {
-    s16 id;
-    char pad2[6];
-} Key;
-
-typedef struct KeyEnt {
-    Ent *ent;
-    char pad4[4];
-} KeyEnt;
-
 extern Unk08A62C7C *D_08A62C7C;
 extern "C" u16 D_09CE5008[];
 extern "C" u16 D_09CE5220[];
-extern "C" Key D_09BDA768_game_task[];
-extern "C" KeyEnt D_09BDA76C_game_task[];
+extern "C" UnkRec8_F D_09BDA768_game_task[45];
 
 extern "C" s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern "C" u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
@@ -97,8 +80,8 @@ static inline u16 conv_id(u16 id) {
 static inline s32 find_ent(UnkObj_A *p) {
     s32 i;
 
-    for (i = 0; D_09BDA768_game_task[i].id != -1; i++) {
-        if (D_09BDA768_game_task[i].id == conv_id(p->unk29A)) {
+    for (i = 0; D_09BDA768_game_task[i].unk0 != -1; i++) {
+        if (D_09BDA768_game_task[i].unk0 == conv_id(p->unk29A)) {
             break;
         }
     }
@@ -107,7 +90,7 @@ static inline s32 find_ent(UnkObj_A *p) {
 
 extern "C" void func_09B0B1E8_game_task(Unk089BC65C *obj, Unk089BC65C_790 *arg1) {
     Unk09AC46B0 *p = obj;
-    Ent *e;
+    UnkRec8_E *e;
     s32 i;
     s32 r;
     char *d;
@@ -116,14 +99,14 @@ extern "C" void func_09B0B1E8_game_task(Unk089BC65C *obj, Unk089BC65C_790 *arg1)
     case 0:
         if (func_0886A58C(D_08A62C7C, p) != 0) {
             i = find_ent(p);
-            e = D_09BDA76C_game_task[i].ent;
+            e = D_09BDA768_game_task[i].unk4;
             if (e != 0 && i != -1) {
                 if (p->unk29A == 0x32) {
-                    e->count = 1;
+                    e->unk6 = 1;
                 }
-                r = p->unk322 % e->count;
-                if (e->type == 0) {
-                    d = e->data + r * 24;
+                r = p->unk322 % e->unk6;
+                if (e->unk4 == 0) {
+                    d = (char *)e->unk0 + r * 24;
                     if (d != 0) {
                         Vec b;
                         vec_set(&p->unk200, ((f32 *)d)[0], ((f32 *)d)[1], ((f32 *)d)[2], 1.0f);
@@ -131,15 +114,15 @@ extern "C" void func_09B0B1E8_game_task(Unk089BC65C *obj, Unk089BC65C_790 *arg1)
                         vec_set(&b, ((f32 *)d)[3], ((f32 *)d)[4], ((f32 *)d)[5], 1.0f);
                         p->unk1F4 = func_09AC8AF0_game_task(p, &p->unk200, &b);
                     }
-                } else if (e->type == 1) {
-                    d = e->data + r * 16;
+                } else if (e->unk4 == 1) {
+                    d = (char *)e->unk0 + r * 16;
                     if (d != 0) {
                         vec_set(&p->unk200, ((f32 *)d)[0], ((f32 *)d)[1], ((f32 *)d)[2], 1.0f);
                         vec_copy(&p->unk200, &p->unk210);
                         p->unk1F4 = *(u16 *)(d + 0xC);
                     }
                 }
-                obj->vfunc_88(7, e->arg, 0);
+                obj->vfunc_88(7, e->unk7, 0);
             } else if (((s32)p->unk5C4) == 0) {
                 obj->vfunc_88(0, 12, 0);
             } else {

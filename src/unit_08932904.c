@@ -8,6 +8,6 @@ typedef unsigned char u8;
 
 extern char D_089B7E84[];
 
-u32 D_08932904[2] = {
-    (u32)&D_089B7E84, 0x00000000,
+void *D_08932904[2] = {
+    &D_089B7E84, 0,
 };

@@ -6,6 +6,8 @@
 typedef unsigned int u32;
 #include "unk_records.h"
 
+extern UnkRec8_A D_09BC93F0[];
+extern UnkRec8_A D_09BCA960[];
 extern u32 D_09D27040_em59[22];
 extern u32 D_09D27098_em59[44];
 extern u32 D_09D27148_em59[8];
@@ -1495,7 +1497,7 @@ UnkRec8_A D_09D290C0_em59[26] = {
 };
 void *D_09D29190_em59[6] = {
     /* read through word 0 of entry 59 of the 0x1D0-byte records at 0x09BB8B08 (game_task) */
-    (void *)0x09BC93F0, &D_09D28C28_em59, (void *)0x09BCA960, &D_09D28E30_em59,
+    D_09BC93F0, &D_09D28C28_em59, D_09BCA960, &D_09D28E30_em59,
     &D_09D28F68_em59, &D_09D290C0_em59,
 };
 u32 D_09D291A8_em59[2] = {

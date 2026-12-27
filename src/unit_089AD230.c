@@ -5,6 +5,12 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 
+typedef struct {
+    void *unk0;
+    u32 unk4;
+    void *unk8[9];
+} UnkRec2C;
+
 extern u32 D_089AD278[65];
 extern char D_089AD3AC[88];
 extern char func_08892F18[];
@@ -48,10 +54,14 @@ void *D_089AD37C[1] = {
     D_089AD278,
 };
 
-u32 D_089AD380[11] = {
-    0x00000000, 0x00000002, 0x00000000, (u32)&func_08892F18,
-    (u32)&func_08892F88, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000,
+UnkRec2C D_089AD380 = {
+    0,
+    0x00000002,
+    {
+        0, &func_08892F18, &func_08892F88, 0,
+        0, 0, 0, 0,
+        0,
+    },
 };
 
 char D_089AD3AC[88] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!\042#$%&'()*+,-./:;<=>\077\134";
