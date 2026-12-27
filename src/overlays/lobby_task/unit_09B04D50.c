@@ -2136,28 +2136,28 @@ u32 D_09B06FA0_lobby_task[2] = {
     0x0000FFFF, 0x00000000,
 };
 
-u32 D_09B06FA8_lobby_task[10] = {
-    (u32)&D_09B06410_lobby_task, (u32)&D_09B06480_lobby_task, (u32)&D_09B064F8_lobby_task, (u32)&D_09B06578_lobby_task,
-    (u32)&D_09B06610_lobby_task, (u32)&D_09B066B0_lobby_task, (u32)&D_09B06758_lobby_task, (u32)&D_09B06800_lobby_task,
-    (u32)&D_09B068A8_lobby_task, 0x00000000,
+void *D_09B06FA8_lobby_task[10] = {
+    &D_09B06410_lobby_task, &D_09B06480_lobby_task, &D_09B064F8_lobby_task, &D_09B06578_lobby_task,
+    &D_09B06610_lobby_task, &D_09B066B0_lobby_task, &D_09B06758_lobby_task, &D_09B06800_lobby_task,
+    &D_09B068A8_lobby_task, 0,
 };
 
-u32 D_09B06FD0_lobby_task[10] = {
-    (u32)&D_09B068B0_lobby_task, (u32)&D_09B06920_lobby_task, (u32)&D_09B06960_lobby_task, (u32)&D_09B069A0_lobby_task,
-    (u32)&D_09B069D8_lobby_task, (u32)&D_09B06A10_lobby_task, (u32)&D_09B06A18_lobby_task, (u32)&D_09B06DC8_lobby_task,
-    (u32)&D_09B06E68_lobby_task, 0x00000000,
+void *D_09B06FD0_lobby_task[10] = {
+    &D_09B068B0_lobby_task, &D_09B06920_lobby_task, &D_09B06960_lobby_task, &D_09B069A0_lobby_task,
+    &D_09B069D8_lobby_task, &D_09B06A10_lobby_task, &D_09B06A18_lobby_task, &D_09B06DC8_lobby_task,
+    &D_09B06E68_lobby_task, 0,
 };
 
-u32 D_09B06FF8_lobby_task[10] = {
-    (u32)&D_09B06A20_lobby_task, (u32)&D_09B06A88_lobby_task, (u32)&D_09B06AF8_lobby_task, (u32)&D_09B06B70_lobby_task,
-    (u32)&D_09B06BF8_lobby_task, (u32)&D_09B06C90_lobby_task, (u32)&D_09B06D28_lobby_task, (u32)&D_09B06DC8_lobby_task,
-    (u32)&D_09B06E68_lobby_task, 0x00000000,
+void *D_09B06FF8_lobby_task[10] = {
+    &D_09B06A20_lobby_task, &D_09B06A88_lobby_task, &D_09B06AF8_lobby_task, &D_09B06B70_lobby_task,
+    &D_09B06BF8_lobby_task, &D_09B06C90_lobby_task, &D_09B06D28_lobby_task, &D_09B06DC8_lobby_task,
+    &D_09B06E68_lobby_task, 0,
 };
 
-u32 D_09B07020_lobby_task[10] = {
-    (u32)&D_09B06F08_lobby_task, (u32)&D_09B06F10_lobby_task, (u32)&D_09B06F18_lobby_task, (u32)&D_09B06F28_lobby_task,
-    (u32)&D_09B06F38_lobby_task, (u32)&D_09B06F50_lobby_task, (u32)&D_09B06F68_lobby_task, (u32)&D_09B06F80_lobby_task,
-    (u32)&D_09B06FA0_lobby_task, 0x00000000,
+void *D_09B07020_lobby_task[10] = {
+    &D_09B06F08_lobby_task, &D_09B06F10_lobby_task, &D_09B06F18_lobby_task, &D_09B06F28_lobby_task,
+    &D_09B06F38_lobby_task, &D_09B06F50_lobby_task, &D_09B06F68_lobby_task, &D_09B06F80_lobby_task,
+    &D_09B06FA0_lobby_task, 0,
 };
 
 u32 D_09B07048_lobby_task[16] = {

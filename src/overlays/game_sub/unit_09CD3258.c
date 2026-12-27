@@ -15,7 +15,7 @@ extern u32 D_09CD38A8_game_sub[2];
 extern void *D_09CD38B0_game_sub[2];
 extern u32 D_09CD38B8_game_sub[2];
 extern u32 D_09CD38C0_game_sub[2];
-extern u32 D_09CD38C8_game_sub[4];
+extern void *D_09CD38C8_game_sub[4];
 extern u32 D_09CD38D8_game_sub[6];
 extern void *D_09CD38F0_game_sub[2];
 extern u32 D_09CD38F8_game_sub[6];
@@ -31,10 +31,10 @@ extern u32 D_09CD3970_game_sub[6];
 extern void *D_09CD3988_game_sub[2];
 extern u32 D_09CD3990_game_sub[2];
 extern u32 D_09CD3998_game_sub[2];
-extern u32 D_09CD39A0_game_sub[4];
+extern void *D_09CD39A0_game_sub[4];
 extern u32 D_09CD39B0_game_sub[4];
 extern u32 D_09CD39C0_game_sub[2];
-extern u32 D_09CD39C8_game_sub[4];
+extern void *D_09CD39C8_game_sub[4];
 extern u32 D_09CD39D8_game_sub[4];
 extern void *D_09CD39E8_game_sub[2];
 extern u32 D_09CD39F0_game_sub[4];
@@ -50,7 +50,7 @@ extern u32 D_09CD3A60_game_sub[2];
 extern void *D_09CD3A68_game_sub[2];
 extern u32 D_09CD3A70_game_sub[6];
 extern u32 D_09CD3A88_game_sub[2];
-extern u32 D_09CD3A90_game_sub[4];
+extern void *D_09CD3A90_game_sub[4];
 extern u32 D_09CD3AA0_game_sub[6];
 extern void *D_09CD3AB8_game_sub[2];
 extern u32 D_09CD3AC0_game_sub[6];
@@ -70,7 +70,7 @@ extern void *D_09CD3B78_game_sub[2];
 extern u32 D_09CD3B80_game_sub[2];
 extern void *D_09CD3B88_game_sub[2];
 extern u32 D_09CD3B90_game_sub[2];
-extern u32 D_09CD3B98_game_sub[4];
+extern void *D_09CD3B98_game_sub[4];
 extern u32 D_09CD3BA8_game_sub[4];
 extern void *D_09CD3BB8_game_sub[2];
 extern u32 D_09CD3BC0_game_sub[4];
@@ -2352,8 +2352,8 @@ u32 D_09CD38C0_game_sub[2] = {
     0x000E0064, 0x000000FF,
 };
 
-u32 D_09CD38C8_game_sub[4] = {
-    (u32)&D_09CD38B8_game_sub, (u32)&D_09CD38B8_game_sub, (u32)&D_09CD38C0_game_sub, 0x00000000,
+void *D_09CD38C8_game_sub[4] = {
+    &D_09CD38B8_game_sub, &D_09CD38B8_game_sub, &D_09CD38C0_game_sub, 0,
 };
 
 u32 D_09CD38D8_game_sub[6] = {
@@ -2421,8 +2421,8 @@ u32 D_09CD3998_game_sub[2] = {
     0x00190064, 0x000000FF,
 };
 
-u32 D_09CD39A0_game_sub[4] = {
-    (u32)&D_09CD3990_game_sub, (u32)&D_09CD3990_game_sub, (u32)&D_09CD3998_game_sub, 0x00000000,
+void *D_09CD39A0_game_sub[4] = {
+    &D_09CD3990_game_sub, &D_09CD3990_game_sub, &D_09CD3998_game_sub, 0,
 };
 
 u32 D_09CD39B0_game_sub[4] = {
@@ -2433,8 +2433,8 @@ u32 D_09CD39C0_game_sub[2] = {
     0x00580064, 0x000000FF,
 };
 
-u32 D_09CD39C8_game_sub[4] = {
-    (u32)&D_09CD39B0_game_sub, (u32)&D_09CD39B0_game_sub, (u32)&D_09CD39C0_game_sub, 0x00000000,
+void *D_09CD39C8_game_sub[4] = {
+    &D_09CD39B0_game_sub, &D_09CD39B0_game_sub, &D_09CD39C0_game_sub, 0,
 };
 
 u32 D_09CD39D8_game_sub[4] = {
@@ -2500,8 +2500,8 @@ u32 D_09CD3A88_game_sub[2] = {
     0x007C0064, 0x000000FF,
 };
 
-u32 D_09CD3A90_game_sub[4] = {
-    (u32)&D_09CD3A70_game_sub, (u32)&D_09CD3A70_game_sub, (u32)&D_09CD3A88_game_sub, 0x00000000,
+void *D_09CD3A90_game_sub[4] = {
+    &D_09CD3A70_game_sub, &D_09CD3A70_game_sub, &D_09CD3A88_game_sub, 0,
 };
 
 u32 D_09CD3AA0_game_sub[6] = {
@@ -2586,8 +2586,8 @@ u32 D_09CD3B90_game_sub[2] = {
     0x00500064, 0x000000FF,
 };
 
-u32 D_09CD3B98_game_sub[4] = {
-    (u32)&D_09CD3B90_game_sub, (u32)&D_09CD3B90_game_sub, (u32)&D_09CD3B90_game_sub, 0x00000000,
+void *D_09CD3B98_game_sub[4] = {
+    &D_09CD3B90_game_sub, &D_09CD3B90_game_sub, &D_09CD3B90_game_sub, 0,
 };
 
 u32 D_09CD3BA8_game_sub[4] = {

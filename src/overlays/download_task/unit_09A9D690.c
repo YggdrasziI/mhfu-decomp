@@ -65,11 +65,11 @@ char D_09A9D820_download_task[8] = "es";
 
 char D_09A9D828_download_task[8] = "it";
 
-u32 D_09A9D830_download_task[16] = {
-    (u32)&D_09A9D800_download_task, (u32)&D_09A9D808_download_task, (u32)&D_09A9D810_download_task, (u32)&D_09A9D818_download_task,
-    (u32)&D_09A9D820_download_task, (u32)&D_09A9D828_download_task, (u32)&D_09A9D808_download_task, (u32)&D_09A9D808_download_task,
-    (u32)&D_09A9D808_download_task, (u32)&D_09A9D808_download_task, (u32)&D_09A9D808_download_task, (u32)&D_09A9D808_download_task,
-    (u32)&D_09A9D808_download_task, 0x00000000, 0x00000000, 0x00000000,
+void *D_09A9D830_download_task[16] = {
+    &D_09A9D800_download_task, &D_09A9D808_download_task, &D_09A9D810_download_task, &D_09A9D818_download_task,
+    &D_09A9D820_download_task, &D_09A9D828_download_task, &D_09A9D808_download_task, &D_09A9D808_download_task,
+    &D_09A9D808_download_task, &D_09A9D808_download_task, &D_09A9D808_download_task, &D_09A9D808_download_task,
+    &D_09A9D808_download_task, 0, 0, 0,
 };
 
 char D_09A9D870_download_task[8] = "BsHttp";

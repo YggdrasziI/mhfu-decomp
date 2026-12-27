@@ -7,8 +7,8 @@ typedef unsigned int u32;
 
 extern u32 D_089B924C;
 
-u32 D_08933188[2] = {
-    (u32)&D_089B924C, 0x00000000,
+void *D_08933188[2] = {
+    &D_089B924C, 0,
 };
 
 char D_08933190[12] = "exception";

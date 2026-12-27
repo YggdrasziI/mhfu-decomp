@@ -101,13 +101,13 @@ u32 jtbl_09A9DA50_download_task[4] = {
     (u32)&func_09A6B860_download_task, (u32)&func_09A6B8B8_download_task, (u32)&func_09A6B988_download_task, 0x00000000,
 };
 
-u32 D_09A9DA60_download_task[24] = {
-    (u32)&func_09A6BBF0_download_task, (u32)&func_09A6BC48_download_task, (u32)&func_09A6BD90_download_task, (u32)&func_09A6BE40_download_task,
-    (u32)&func_09A6BFD8_download_task, (u32)&func_09A6C180_download_task, (u32)&func_09A6C2D8_download_task, (u32)&func_09A6C2E0_download_task,
-    (u32)&func_09A6C2E8_download_task, (u32)&func_09A6C2F0_download_task, (u32)&func_09A6C2F8_download_task, (u32)&func_09A6C300_download_task,
-    (u32)&func_09A6C308_download_task, (u32)&func_09A6C310_download_task, (u32)&func_09A6C318_download_task, (u32)&func_09A6C320_download_task,
-    (u32)&func_09A6C328_download_task, (u32)&func_09A6C430_download_task, (u32)&func_09A6C508_download_task, (u32)&func_09A6C510_download_task,
-    (u32)&func_09A6C6A8_download_task, (u32)&func_09A6C718_download_task, (u32)&func_09A6CAB0_download_task, 0x00000000,
+void *D_09A9DA60_download_task[24] = {
+    &func_09A6BBF0_download_task, &func_09A6BC48_download_task, &func_09A6BD90_download_task, &func_09A6BE40_download_task,
+    &func_09A6BFD8_download_task, &func_09A6C180_download_task, &func_09A6C2D8_download_task, &func_09A6C2E0_download_task,
+    &func_09A6C2E8_download_task, &func_09A6C2F0_download_task, &func_09A6C2F8_download_task, &func_09A6C300_download_task,
+    &func_09A6C308_download_task, &func_09A6C310_download_task, &func_09A6C318_download_task, &func_09A6C320_download_task,
+    &func_09A6C328_download_task, &func_09A6C430_download_task, &func_09A6C508_download_task, &func_09A6C510_download_task,
+    &func_09A6C6A8_download_task, &func_09A6C718_download_task, &func_09A6CAB0_download_task, 0,
 };
 
 char D_09A9DAC0_download_task[8] = "koide";
@@ -132,9 +132,9 @@ char D_09A9DB40_download_task[32] = "ERROR bsOW[*] is full!! : %d\012";
 
 char D_09A9DB60_download_task[16] = "MHP2G BONUS";
 
-u32 D_09A9DB70_download_task[6] = {
-    (u32)&func_09A6FF50_download_task, (u32)&func_09A70010_download_task, (u32)&func_09A700D8_download_task, (u32)&func_09A70108_download_task,
-    (u32)&func_09A701A0_download_task, 0x00000000,
+void *D_09A9DB70_download_task[6] = {
+    &func_09A6FF50_download_task, &func_09A70010_download_task, &func_09A700D8_download_task, &func_09A70108_download_task,
+    &func_09A701A0_download_task, 0,
 };
 
 u32 jtbl_09A9DB88_download_task[4] = {
