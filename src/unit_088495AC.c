@@ -38,7 +38,7 @@ u16 func_088495AC(Unk089CBBEC *arg0, u16 arg1) {
         case 0:
         case 6:
         case 7:
-            *(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) ^= 1;
+            (&arg0->unk5DC)[arg0->unk57F] ^= 1;
             func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
             break;
         case 8:
@@ -48,27 +48,27 @@ u16 func_088495AC(Unk089CBBEC *arg0, u16 arg1) {
         case 4:
         case 5:
             if (arg1 & 0x80) {
-                if (*(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) == 0) {
-                    *(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) = 2;
+                if ((&arg0->unk5DC)[arg0->unk57F] == 0) {
+                    (&arg0->unk5DC)[arg0->unk57F] = 2;
                 } else {
-                    *(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) -= 1;
+                    (&arg0->unk5DC)[arg0->unk57F] -= 1;
                 }
             } else {
-                *(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) += 1;
-                if (*(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) > 2) {
-                    *(u8 *)((char *)arg0->unk57F + (s32)arg0 + 0x5DC) = 0;
+                (&arg0->unk5DC)[arg0->unk57F] += 1;
+                if ((&arg0->unk5DC)[arg0->unk57F] > 2) {
+                    (&arg0->unk5DC)[arg0->unk57F] = 0;
                 }
             }
             func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
             break;
         }
     }
-    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x5221) = arg0->unk5DF;
-    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x5220) = arg0->unk5E1;
-    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521F) = arg0->unk5DE;
-    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521E) = arg0->unk5E0;
-    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521C) = arg0->unk5E2;
-    *(u8 *)((char *)D_089CC438 + 0x70000 - 0x521B) = arg0->unk5E3;
+    D_089CC438->unk6ADDF = arg0->unk5DF;
+    D_089CC438->unk6ADE0 = arg0->unk5E1;
+    D_089CC438->unk6ADE1 = arg0->unk5DE;
+    D_089CC438->unk6ADE2 = arg0->unk5E0;
+    D_089CC438->unk6ADE4 = arg0->unk5E2;
+    D_089CC438->unk6ADE5 = arg0->unk5E3;
     if (mode) {
         switch (arg0->unk5E4) {
         case 0:

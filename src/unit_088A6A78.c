@@ -10,38 +10,38 @@
 #include "unk_msg.h"
 
 /* Copies the optional fields flagged in arg1 into the record arg0. */
-static void func_088A6A78(char *arg0, char *arg1) {
-    if (*(s32 *)arg1 & 0x80) {
-        *(u16 *)arg0 = (u16) (*(u16 *)arg0 | 0x100);
-        *(s16 *)(arg0 + 8) = (s16) *(s32 *)(arg1 + 0x20);
+static void func_088A6A78(R *arg0, s32 *arg1) {
+    if (arg1[0] & 0x80) {
+        arg0->h.f.flags = (u16) (arg0->h.f.flags | 0x100);
+        arg0->h.f.unk8 = (s16) arg1[8];
     }
-    if (*(s32 *)arg1 & 0x100) {
-        *(u16 *)arg0 = (u16) (*(u16 *)arg0 | 0x200);
-        *(s16 *)(arg0 + 0xA) = (s16) *(s32 *)(arg1 + 0x24);
+    if (arg1[0] & 0x100) {
+        arg0->h.f.flags = (u16) (arg0->h.f.flags | 0x200);
+        arg0->h.f.unkA = (s16) arg1[9];
     }
-    if (*(s32 *)arg1 & 0x200) {
-        *(u16 *)arg0 = (u16) (*(u16 *)arg0 | 0x400);
-        *(s16 *)(arg0 + 0xC) = (s16) *(s32 *)(arg1 + 0x28);
+    if (arg1[0] & 0x200) {
+        arg0->h.f.flags = (u16) (arg0->h.f.flags | 0x400);
+        arg0->h.f.unkC = (s16) arg1[10];
     }
-    if (*(s32 *)arg1 & 0x1000) {
-        *(u16 *)arg0 = (u16) (*(u16 *)arg0 | 0x200);
-        *(s8 *)(arg0 + 2) = (s8) *(s32 *)(arg1 + 0x34);
+    if (arg1[0] & 0x1000) {
+        arg0->h.f.flags = (u16) (arg0->h.f.flags | 0x200);
+        arg0->h.f.unk2 = (s8) arg1[13];
     }
-    if (*(s32 *)arg1 & 0x400) {
-        *(u16 *)arg0 = (u16) (*(u16 *)arg0 | 0x800);
-        *(s16 *)(arg0 + 0xE) = (s16) *(s32 *)(arg1 + 0x2C);
+    if (arg1[0] & 0x400) {
+        arg0->h.f.flags = (u16) (arg0->h.f.flags | 0x800);
+        arg0->h.f.unkE = (s16) arg1[11];
     }
-    if (*(s32 *)arg1 & 0x40) {
-        *(u16 *)arg0 = (u16) (*(u16 *)arg0 | 0x4000);
-        *(s8 *)(arg0 + 3) = (s8) *(s32 *)(arg1 + 0x1C);
+    if (arg1[0] & 0x40) {
+        arg0->h.f.flags = (u16) (arg0->h.f.flags | 0x4000);
+        arg0->h.f.unk3 = (s8) arg1[7];
     }
-    if (*(s32 *)arg1 & 0x800) {
-        *(u16 *)arg0 = (u16) (*(u16 *)arg0 | 0x1000);
-        *(s8 *)(arg0 + 0x13) = (s8) *(s32 *)(arg1 + 0x30);
+    if (arg1[0] & 0x800) {
+        arg0->h.f.flags = (u16) (arg0->h.f.flags | 0x1000);
+        arg0->t.f.unk13 = (s8) arg1[12];
     }
-    if (*(s32 *)arg1 & 0x2000) {
-        *(u16 *)arg0 = (u16) (*(u16 *)arg0 | 0x2000);
-        *(s8 *)(arg0 + 0x11) = (s8) *(s32 *)(arg1 + 0x38);
+    if (arg1[0] & 0x2000) {
+        arg0->h.f.flags = (u16) (arg0->h.f.flags | 0x2000);
+        arg0->t.f.unk11 = (s8) arg1[14];
     }
 }
 
@@ -64,7 +64,7 @@ void func_088A6BA0(s32 a, s32 b, s32 c, void *arg3) {
         r.h.f.c = c;
         r.h.f.flags |= 0x40;
     }
-    func_088A6A78((char *) &r, (char *) arg3);
+    func_088A6A78(&r, arg3);
     func_088A6E44(&r, 0x10000003);
 }
 

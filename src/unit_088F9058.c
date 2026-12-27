@@ -107,7 +107,7 @@ void func_088F9058(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     s32 y;
     u16 x;
     u8 j;
-    char *e;
+    Unk089CC438_682E8 *e;
     u8 n;
     u16 x2;
     u16 k;
@@ -219,25 +219,25 @@ void func_088F9058(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
         func_0882D6F0(D_089CBBEC, 0x12, 0xC4, 0xBC, 1, 0, 0, 0);
         func_08891474(D_08A631A8, 0x18, 0xCA, func_0885151C(D_089CC438, D_089AD110));
         func_08890E38(D_08A631A8, 0);
-        e = (char *)arg1 + 0xB90 + arg0->unk1E * 0x40;
-        if (*(s8 *)e & 2) {
+        e = &arg1->unkB90[arg0->unk1E];
+        if (e->unk0 & 2) {
             func_0882AF70(D_089CBBEC, 0x7E, 0x3E, 0x4C, 0x4C, 0x1D4);
         }
-        func_08891474(D_08A631A8, 0x32, 0x46, func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)(e + 1)]));
-        func_088912BC(D_08A631A8, c[lang] + 8, 0x5E, e + 0x18);
-        func_08891474(D_08A631A8, c[lang] + 8, 0x6C, D_089B8674, *(u8 *)(e + 3) + 1);
-        func_08891474(D_08A631A8, c[lang] + 8, 0x7A, D_089B8674, *(u16 *)(e + 4));
-        func_08891474(D_08A631A8, c[lang] + 8, 0x88, D_089B8674, *(u16 *)(e + 6));
-        n = func_088581C0(D_089CC438, *(u16 *)(e + 8));
+        func_08891474(D_08A631A8, 0x32, 0x46, func_09A7B790(D_09B22D70, D_09B05300[(u8)e->unk1]));
+        func_088912BC(D_08A631A8, c[lang] + 8, 0x5E, (char *)e->unk18);
+        func_08891474(D_08A631A8, c[lang] + 8, 0x6C, D_089B8674, e->unk3 + 1);
+        func_08891474(D_08A631A8, c[lang] + 8, 0x7A, D_089B8674, (u16)e->unk4);
+        func_08891474(D_08A631A8, c[lang] + 8, 0x88, D_089B8674, (u16)e->unk6);
+        n = func_088581C0(D_089CC438, (u16)e->unk8);
         for (x2 = 0, k = 0; k < n; k++, x2 += 0x10) {
             func_0882A9DC(D_089CBBEC, x2 + (c[lang] + 8), 0x96, 0x1D3);
         }
-        func_08891474(D_08A631A8, c[lang] + 8, 0xA4, func_09A7B790(D_09B22D70, D_09B05480[*(s8 *)(e + 2)]));
-        func_08891474(D_08A631A8, c[lang] + 8, 0xB2, func_0885151C(D_089CC438, D_089AD168[*(u8 *)(e + 0xA)]));
+        func_08891474(D_08A631A8, c[lang] + 8, 0xA4, func_09A7B790(D_09B22D70, D_09B05480[e->unk2]));
+        func_08891474(D_08A631A8, c[lang] + 8, 0xB2, func_0885151C(D_089CC438, D_089AD168[(u8)e->unkA]));
         for (yy = 0, m = 0; m < 0x40; m++) {
             bit = bit_of(m);
             if (bit >= 0) {
-                if (*(u64 *)(e + 0x10) & ((u64) 1 << bit)) {
+                if (e->unk10 & ((u64) 1 << bit)) {
                     func_08891474(D_08A631A8, 0x24, yy + 0xD8, D_089B84A8, func_0885151C(D_089CC438, D_089AD120[bit]));
                     yy += 0xE;
                 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_tables.h"
 #include "unk_equip.h"
 #include "unk_empty.h"
 
@@ -18,7 +19,7 @@ typedef short s16;
 typedef int s32;
 
 extern u8 *func_0885E834(Unk08A62C54 *, u16);
-extern u8 *func_0885CB68(Unk08A62C54 *, u8, s16);
+extern UnkRec40 *func_0885CB68(Unk08A62C54 *, u8, s16);
 
 s32 func_0885E878(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1, u16 arg2) {
     u8 *p = func_0885E834(arg0, arg2);
@@ -41,7 +42,7 @@ s32 func_0885E878(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1, u16 arg2) {
         if (arg1->unk1 > 4) {
             return 0;
         }
-        if (p[1] & (u8)(func_0885CB68(arg0, arg1->unk1, arg1->unk2)[4] & 0xC)) {
+        if (p[1] & (u8)(func_0885CB68(arg0, arg1->unk1, arg1->unk2)->unk4 & 0xC)) {
             return 1;
         }
         break;

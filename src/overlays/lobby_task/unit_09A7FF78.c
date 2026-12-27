@@ -21,20 +21,19 @@ extern void *memset(void *, int, unsigned int);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09A7FF78_lobby_task(Unk09B23698 *o) {
-    char *obj = (char *)o;
     Unk088CE05C *p;
 
     memset(&D_09B22D70_lobby_task->unk2C, 0, 0x14);
-    *(u8 *)(obj + 0x21) = 0;
-    *(s32 *)(obj + 0x4C) = 0;
-    *(u8 *)(obj + 0x24) = 0;
-    *(u8 *)(obj + 0x25) = 0;
-    *(u8 *)(obj + 0x26) = 0;
-    *(u8 *)(obj + 0x22) = 0;
-    *(u8 *)(obj + 0x2A) = 0;
-    *(char **)(obj + 0x10) = obj + 0x6C;
-    *(u8 *)(obj + 0x29) = 0;
+    o->unk21 = 0;
+    o->unk4C = 0;
+    o->unk24 = 0;
+    o->unk25 = 0;
+    o->unk26 = 0;
+    o->unk22 = 0;
+    o->unk2A = 0;
+    o->unk10 = o->unk6C;
+    o->unk29 = 0;
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    *(char **)obj = (char *)p;
-    *(s32 *)(obj + 4) = ((s32)p->unk2F4);
+    o->unk0 = p;
+    o->unk4 = (char *)p->unk2F4;
 }

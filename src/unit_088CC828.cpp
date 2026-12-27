@@ -351,73 +351,73 @@ extern void func_088CDF5C(Unk09A4F06C *, Rec *);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, s32, s32);
 extern s32 func_09A648F0(Unk08A62D90 *);
 
-s32 func_088CCDA4(char *arg0, char *arg1, Rec *arg2);
-s32 func_088CCDFC(char *arg0);
-s32 func_088CD044(char *arg0);
+s32 func_088CCDA4(Unk09A4F06C *arg0, Unk09A4F06C_4 *arg1, Rec *arg2);
+s32 func_088CCDFC(Unk09A4F06C *arg0);
+s32 func_088CD044(Unk09A4F06C *arg0);
 
-#define ADD(off, rec) func_088CCDA4(arg0, arg0 + (off), &(rec))
+#define ADD(n, rec) func_088CCDA4(arg0, &arg0->unk4[n], &(rec))
 
-void func_088CC828(char *arg0) {
+void func_088CC828(Unk09A4F06C *arg0) {
     D_089CC438->unk422 = 0;
-    *(u8 *)arg0 = 0;
-    *(s32 *)(arg0 + 0x88) = 0;
-    *(s32 *)(arg0 + 4) = 0;
-    *(s32 *)(arg0 + 0x24) = 0;
-    *(s32 *)(arg0 + 0x44) = 0;
-    *(s32 *)(arg0 + 0x64) = 0;
-    *(u8 *)(arg0 + 0x98) = 0;
-    *(u8 *)(arg0 + 0x99) = 0;
+    arg0->unk0 = 0;
+    arg0->unk88 = 0;
+    *(s32 *)&arg0->unk4[0] = 0;
+    *(s32 *)&arg0->unk4[1] = 0;
+    *(s32 *)&arg0->unk4[2] = 0;
+    *(s32 *)&arg0->unk4[3] = 0;
+    arg0->unk98 = 0;
+    arg0->unk99 = 0;
     if ((u16) func_088CCDFC(arg0) != 0) {
         return;
     }
     func_088CD044(arg0);
     switch (D_089CC438->unk6AF12) {
-    case 0x4E21: ADD(4, D_089B60A8); break;
+    case 0x4E21: ADD(0, D_089B60A8); break;
     case 0x4E23:
-        ADD(4, D_089B60EC);
-        ADD(0x24, D_089B6130);
-        ADD(0x44, D_089B6174);
-        ADD(0x64, D_089B61B8);
+        ADD(0, D_089B60EC);
+        ADD(1, D_089B6130);
+        ADD(2, D_089B6174);
+        ADD(3, D_089B61B8);
         break;
-    case 0x4E24: ADD(4, D_089B61FC); break;
-    case 0x4E25: ADD(4, D_089B6240); break;
-    case 0x4E26: ADD(4, D_089B6284); break;
-    case 0x2779: ADD(4, D_089B5648); break;
-    case 0x277D: ADD(4, D_089B568C); break;
-    case 0x2778: ADD(4, D_089B56D0); break;
-    case 0x277E: ADD(4, D_089B5714); break;
-    case 0x2784: ADD(4, D_089B5758); break;
-    case 0x27E5: ADD(4, D_089B579C); break;
-    case 0x27E2: ADD(4, D_089B57E0); break;
-    case 0x277F: ADD(4, D_089B5824); break;
-    case 0x284E: ADD(4, D_089B5868); break;
-    case 0x27DB: ADD(4, D_089B58AC); break;
-    case 0x283E: ADD(4, D_089B58F0); break;
-    case 0x27E3: ADD(4, D_089B5934); break;
-    case 0x2849: ADD(4, D_089B5978); break;
-    case 0x28A6: ADD(4, D_089B59BC); break;
-    case 0x284D: ADD(4, D_089B5A00); break;
-    case 0x28AD: ADD(4, D_089B5A44); break;
-    case 0x290A: ADD(4, D_089B5A88); break;
-    case 0x28AB: ADD(4, D_089B5ACC); break;
-    case 0x28AE: ADD(4, D_089B5B10); break;
-    case 0x28A2: ADD(4, D_089B5B54); break;
-    case 0x2843: ADD(4, D_089B5B98); break;
-    case 0x28AF: ADD(4, D_089B5BDC); break;
-    case 0x290E: ADD(4, D_089B5C20); break;
-    case 0x2840: ADD(4, D_089B5C64); break;
-    case 0x2714: ADD(4, D_089B5D74); break;
-    case 0x28A1: ADD(4, D_089B5DB8); break;
-    case 0xC352: ADD(4, D_089B5FDC); break;
-    case 0x2AFD: ADD(4, D_089B6020); break;
-    case 0x2BC1: ADD(4, D_089B6064); break;
+    case 0x4E24: ADD(0, D_089B61FC); break;
+    case 0x4E25: ADD(0, D_089B6240); break;
+    case 0x4E26: ADD(0, D_089B6284); break;
+    case 0x2779: ADD(0, D_089B5648); break;
+    case 0x277D: ADD(0, D_089B568C); break;
+    case 0x2778: ADD(0, D_089B56D0); break;
+    case 0x277E: ADD(0, D_089B5714); break;
+    case 0x2784: ADD(0, D_089B5758); break;
+    case 0x27E5: ADD(0, D_089B579C); break;
+    case 0x27E2: ADD(0, D_089B57E0); break;
+    case 0x277F: ADD(0, D_089B5824); break;
+    case 0x284E: ADD(0, D_089B5868); break;
+    case 0x27DB: ADD(0, D_089B58AC); break;
+    case 0x283E: ADD(0, D_089B58F0); break;
+    case 0x27E3: ADD(0, D_089B5934); break;
+    case 0x2849: ADD(0, D_089B5978); break;
+    case 0x28A6: ADD(0, D_089B59BC); break;
+    case 0x284D: ADD(0, D_089B5A00); break;
+    case 0x28AD: ADD(0, D_089B5A44); break;
+    case 0x290A: ADD(0, D_089B5A88); break;
+    case 0x28AB: ADD(0, D_089B5ACC); break;
+    case 0x28AE: ADD(0, D_089B5B10); break;
+    case 0x28A2: ADD(0, D_089B5B54); break;
+    case 0x2843: ADD(0, D_089B5B98); break;
+    case 0x28AF: ADD(0, D_089B5BDC); break;
+    case 0x290E: ADD(0, D_089B5C20); break;
+    case 0x2840: ADD(0, D_089B5C64); break;
+    case 0x2714: ADD(0, D_089B5D74); break;
+    case 0x28A1: ADD(0, D_089B5DB8); break;
+    case 0xC352: ADD(0, D_089B5FDC); break;
+    case 0x2AFD: ADD(0, D_089B6020); break;
+    case 0x2BC1: ADD(0, D_089B6064); break;
     }
 }
 
-s32 func_088CCDA4(char *arg0, char *arg1, Rec *arg2) {
+s32 func_088CCDA4(Unk09A4F06C *arg0, Unk09A4F06C_4 *arg1, Rec *arg2) {
     if ((u8) func_0884FB38(D_089CC438, arg2->unk0) == 0) {
-        *(u8 *)arg1 = 1;
-        *(Rec **)(arg1 + 0x1C) = arg2;
+        arg1->unk0 = 1;
+        arg1->unk1C = arg2;
         return 0;
     }
     return -1;
@@ -426,19 +426,19 @@ s32 func_088CCDA4(char *arg0, char *arg1, Rec *arg2) {
 #define FOUND(kind, msg, rec) \
     case kind: \
         func_0884FAFC(D_089CC438, msg); \
-        ADD(4, rec); \
+        ADD(0, rec); \
         return kind;
 
-s32 func_088CCDFC(char *arg0) {
+s32 func_088CCDFC(Unk09A4F06C *arg0) {
     u8 buf[4];
     s32 n;
     s32 i;
     u8 *p;
 
-    *(u8 *)(arg0 + 0x9A) = 1;
+    arg0->unk9A = 1;
     n = func_0886BF28(D_08A62C7C, buf);
     if (n == 0) {
-        *(u8 *)(arg0 + 0x9A) = 0;
+        arg0->unk9A = 0;
     }
     i = 0;
     if (n > 0) {
@@ -455,7 +455,7 @@ s32 func_088CCDFC(char *arg0) {
         FOUND(0x3A, 0x162, D_089B5F0C)
         FOUND(0x58, 0x163, D_089B5F50)
         }
-        *(u8 *)(arg0 + 0x9A) = 0;
+        arg0->unk9A = 0;
         i++;
         p++;
         } while (i < n);
@@ -470,7 +470,7 @@ static inline s32 get_unk45(Unk08A62C7C *p) {
     return p->unk4C->unk45;
 }
 
-s32 func_088CD044(char *arg0) {
+s32 func_088CD044(Unk09A4F06C *arg0) {
     s32 flags;
     u8 id;
     s32 v;
@@ -492,15 +492,15 @@ s32 func_088CD044(char *arg0) {
     v = D_09CE4808[id];
     v = (v != 0xFFFF) ? v : id;
     switch ((u16) v) {
-    case 2: ADD(0x64, D_089B62C8); break;
-    case 3: ADD(0x64, D_089B630C); break;
-    case 4: ADD(0x64, D_089B6350); break;
-    case 5: ADD(0x64, D_089B6394); break;
-    case 6: ADD(0x64, D_089B63D8); break;
-    case 0xB: ADD(0x64, D_089B641C); break;
+    case 2: ADD(3, D_089B62C8); break;
+    case 3: ADD(3, D_089B630C); break;
+    case 4: ADD(3, D_089B6350); break;
+    case 5: ADD(3, D_089B6394); break;
+    case 6: ADD(3, D_089B63D8); break;
+    case 0xB: ADD(3, D_089B641C); break;
     case 0xE:
-    case 0xF: ADD(0x64, D_089B6460); break;
-    case 0x1E: ADD(0x64, D_089B64A4); break;
+    case 0xF: ADD(3, D_089B6460); break;
+    case 0x1E: ADD(3, D_089B64A4); break;
     }
     return 0;
 }
@@ -510,7 +510,7 @@ void func_088CD230(Unk09A4F06C *arg0) {
 
     switch (arg0->unk0) {
     case 1:
-        if (arg0->func_088CD3FC((Unk09A4F06C_4 *)((char *)arg0 + arg0->unk1 * 0x20 + 4)) == 0) {
+        if (arg0->func_088CD3FC(&arg0->unk4[arg0->unk1]) == 0) {
             break;
         }
         D_089CC438->unk422 = 0;
@@ -520,7 +520,7 @@ void func_088CD230(Unk09A4F06C *arg0) {
         if (arg0->unk88 != 0) {
             idx = arg0->unk1;
             arg0->unk0 = 1;
-            arg0->func_088CD3FC((Unk09A4F06C_4 *)((char *)arg0 + idx * 0x20 + 4));
+            arg0->func_088CD3FC(&arg0->unk4[idx]);
         } else {
             func_08895F3C(D_089CBBEC);
         }

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09ACFE38_game_task.
  * Owns the jump table jtbl_09C0D048_game_task (8 words).
  */
+#include "unk_types_game_sub.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 
@@ -10,7 +11,7 @@ typedef int s32;
 typedef float f32;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 extern f32 D_09BCC5A8_game_task[];
 
 extern s32 func_088290A4(Unk089CBBEC *arg0, f32 *x, f32 *y, u16 idx);
@@ -19,7 +20,7 @@ extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
 void func_09ACFE38_game_task(Unk09AC46B0 *self) {
     Vec b;
     Vec a;
-    char *e;
+    Unk09CDEF40 *e;
     f32 x;
     f32 z;
     f32 v;
@@ -28,26 +29,26 @@ void func_09ACFE38_game_task(Unk09AC46B0 *self) {
     self->unk29A = self->unk2E0;
     func_088290A4(D_089CBBEC, &a.x, &a.z, self->unk53E);
     func_088290A4(D_089CBBEC, &b.x, &b.z, self->unk29A);
-    e = D_09CDEF40 + self->unk29A * 32;
+    e = D_09CDEF40 + self->unk29A;
     switch ((u16)((u16)(func_09AC8AF0_game_task((UnkObj_A *)self, &a, &b) + 0x1000) >> 13)) {
     case 4:
-        x = *(f32 *)(e + 0x10) / 2.0f;
-        z = *(f32 *)(e + 0x14);
+        x = e->unk10 / 2.0f;
+        z = e->unk14;
         break;
     case 5:
-        x = *(f32 *)(e + 0x10);
-        z = *(f32 *)(e + 0x14);
+        x = e->unk10;
+        z = e->unk14;
         break;
     case 6:
-        x = *(f32 *)(e + 0x10);
-        z = *(f32 *)(e + 0x14) / 2.0f;
+        x = e->unk10;
+        z = e->unk14 / 2.0f;
         break;
     case 7:
-        x = *(f32 *)(e + 0x10);
+        x = e->unk10;
         z = 0.0f;
         break;
     case 0:
-        x = *(f32 *)(e + 0x10) / 2.0f;
+        x = e->unk10 / 2.0f;
         z = 0.0f;
         break;
     case 1:
@@ -55,11 +56,11 @@ void func_09ACFE38_game_task(Unk09AC46B0 *self) {
         z = x;
         break;
     case 2:
-        z = *(f32 *)(e + 0x14) / 2.0f;
+        z = e->unk14 / 2.0f;
         x = 0.0f;
         break;
     case 3:
-        z = *(f32 *)(e + 0x14);
+        z = e->unk14;
         x = 0.0f;
         break;
     }

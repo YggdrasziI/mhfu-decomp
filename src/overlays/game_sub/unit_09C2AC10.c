@@ -38,7 +38,7 @@ static inline s32 clamp(s8 x)
 
 void func_09C2AC10_game_sub(Unk09CFBBF0 *arg0)
 {
-    char *p;
+    Unk089CC438_6A238_128 *p;
     s32 cnt;
     s32 total;
     s32 n;
@@ -51,30 +51,30 @@ void func_09C2AC10_game_sub(Unk09CFBBF0 *arg0)
     s32 acc;
     s32 k;
 
-    p = (char *)&D_089CC438->unk4A0.unk69D98.unk128;
-    if (*(u16 *)(p + 4) != 0) {
+    p = &D_089CC438->unk4A0.unk69D98.unk128;
+    if (p->unk4[0] != 0) {
         return;
     }
     if ((u8)func_0884FB38(D_089CC438, 0x3F) == 0) {
         return;
     }
     func_0884FAFC(D_089CC438, 0x3F);
-    *(u16 *)(p + 0x4) = 0;
-    p[0x14] = 0;
-    *(u16 *)(p + 0x6) = 0;
-    p[0x15] = 0;
-    *(u16 *)(p + 0x8) = 0;
-    p[0x16] = 0;
-    *(u16 *)(p + 0xA) = 0;
-    p[0x17] = 0;
-    *(u16 *)(p + 0xC) = 0;
-    p[0x18] = 0;
-    *(u16 *)(p + 0xE) = 0;
-    p[0x19] = 0;
-    *(u16 *)(p + 0x10) = 0;
-    p[0x1A] = 0;
-    *(u16 *)(p + 0x12) = 0;
-    p[0x1B] = 0;
+    p->unk4[0] = 0;
+    p->unk14[0] = 0;
+    p->unk4[1] = 0;
+    p->unk14[1] = 0;
+    p->unk4[2] = 0;
+    p->unk14[2] = 0;
+    p->unk4[3] = 0;
+    p->unk14[3] = 0;
+    p->unk4[4] = 0;
+    p->unk14[4] = 0;
+    p->unk4[5] = 0;
+    p->unk14[5] = 0;
+    p->unk4[6] = 0;
+    p->unk14[6] = 0;
+    p->unk4[7] = 0;
+    p->unk14[7] = 0;
     cnt = 0;
     total = 0;
     n = 0;
@@ -86,8 +86,8 @@ void func_09C2AC10_game_sub(Unk09CFBBF0 *arg0)
         s8 adj[4] = { -1, 0, 1, 2 };
         s8 base[5] = { 1, 5, 9, 13, 17 };
 
-        lvl = base[(u8)p[1]];
-        if ((u8)p[1] == 4) {
+        lvl = base[(u8)p->unk1];
+        if ((u8)p->unk1 == 4) {
             u8 *c = &D_089CC438->unk4A0.unk6A909;
             if (*c < 100) {
                 (*c)++;
@@ -95,7 +95,7 @@ void func_09C2AC10_game_sub(Unk09CFBBF0 *arg0)
         }
         r = (u16)func_09C2ABC8_game_sub(arg0) % 100;
         for (i = 0; i < 4; i++) {
-            r -= tbl[(u8)p[2] % 6][i];
+            r -= tbl[(u8)p->unk2 % 6][i];
             if (r < 0) {
                 lvl = (s8)(lvl + adj[i]);
                 break;
@@ -108,14 +108,14 @@ void func_09C2AC10_game_sub(Unk09CFBBF0 *arg0)
             { 32, 32, 32, 32, 20, 20, 20 },
             { 32, 16, 16, 16, 16, 16, 16 },
         };
-        k = (u8)((u8)p[2] % 6 >= 3);
+        k = (u8)((u8)p->unk2 % 6 >= 3);
         for (i = 0; i < 7; i++) {
             if (thr[k][i] > ((u16)func_09C2ABC8_game_sub(arg0) & 0x1F)) {
                 cnt++;
             }
         }
     }
-    list = D_09CD2F90_game_sub[(u8)p[0]][sel];
+    list = D_09CD2F90_game_sub[(u8)p->unk0][sel];
     for (e = list; e->id != 0; e++) {
         total += e->w;
     }
@@ -129,18 +129,18 @@ void func_09C2AC10_game_sub(Unk09CFBBF0 *arg0)
             }
         }
         if (e->id != 0) {
-            *(u16 *)(p + 4 + n * 2) = e->id;
-            p[0x14 + n] = e->val;
+            p->unk4[n] = e->id;
+            p->unk14[n] = e->val;
             n++;
         }
     }
     if (n >= 7) {
-        p[0x22] = 3;
+        p->unk22 = 3;
     } else if (n >= 6) {
-        p[0x22] = 2;
+        p->unk22 = 2;
     } else if (n >= 4) {
-        p[0x22] = 1;
+        p->unk22 = 1;
     } else {
-        p[0x22] = 0;
+        p->unk22 = 0;
     }
 }

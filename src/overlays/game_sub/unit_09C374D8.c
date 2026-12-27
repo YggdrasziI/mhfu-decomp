@@ -97,18 +97,18 @@ void func_09C374D8_game_sub(Unk09A652A0 *arg0, f32 r) {
     Vec v20;
     UnkObj_A_80_110 *p;
 
-    p = (UnkObj_A_80_110 *)(((char *)arg0->unk80.unk110[0]));
-    a.x = *(f32 *)((char *)p + 0xC90);
-    a.y = *(f32 *)((char *)p + 0xC94);
-    a.z = *(f32 *)((char *)p + 0xC98);
-    b.x = *(f32 *)((char *)p + 0x1380);
-    b.y = *(f32 *)((char *)p + 0x1384);
-    b.z = *(f32 *)((char *)p + 0x1388);
+    p = arg0->unk80.unk110[0];
+    a.x = p[5].unkD0[12];
+    a.y = p[5].unkD0[13];
+    a.z = p[5].unkD0[14];
+    b.x = p[8].unkD0[12];
+    b.y = p[8].unkD0[13];
+    b.z = p[8].unkD0[14];
     vec_add(&a, &b, &a);
     vec_scale(&a, &a, 0.5f);
-    b.x = *(f32 *)((char *)p + 0x2F40);
-    b.y = *(f32 *)((char *)p + 0x2F44);
-    b.z = *(f32 *)((char *)p + 0x2F48);
+    b.x = p[20].unkD0[12];
+    b.y = p[20].unkD0[13];
+    b.z = p[20].unkD0[14];
     vec_sub(&dir, &b, &a);
     func_09C37768_game_sub(&dir, &dir);
     up.x = 0.0f;

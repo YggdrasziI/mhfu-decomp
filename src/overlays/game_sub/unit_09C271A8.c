@@ -25,8 +25,7 @@ extern Unk089CC438 *D_089CC438;
 void func_09C271A8_game_sub(Unk09CFBBC8 *arg0)
 {
     s8 i;
-    s32 off;
-    char *r;
+    Unk089CC438_696FC *r;
     u64 mask;
     u8 j;
     u8 ok;
@@ -34,9 +33,8 @@ void func_09C271A8_game_sub(Unk09CFBBC8 *arg0)
     u64 v;
 
     i = 0;
-    off = 0;
     do {
-        r = (char *)D_089CC438 + off + 0x69BEC;
+        r = &D_089CC438->unk4A0.unk6974C[i];
         mask = 1;
         for (j = 0; j < 36; j++, mask <<= 1) {
             ok = 1;
@@ -50,18 +48,18 @@ void func_09C271A8_game_sub(Unk09CFBBC8 *arg0)
                 ok = 0;
             case 10: case 11: case 12: case 13: case 14:
                 if (j != 14) break;
-                if (*(u8 *)(r + 0x16) + 1 < 7) ok = 0;
+                if (r->unk16 + 1 < 7) ok = 0;
                 if (D_089CC438->unk6ADF8 & 0x4000000) ok = 1;
                 break;
             case 20:
-                if (*(s16 *)(r + 0x2A) < 6000) ok = 0;
+                if (r->unk2A < 6000) ok = 0;
                 break;
             case 5: lim = 18; break;
             case 24: lim = 5; break;
             case 7: lim = 10; break;
             case 8: lim = 17; break;
             case 25:
-                if (*(s16 *)(r + 0x2A) < 4500) ok = 0;
+                if (r->unk2A < 4500) ok = 0;
                 break;
             case 28: lim = 6; break;
             case 4: lim = 13; break;
@@ -74,15 +72,14 @@ void func_09C271A8_game_sub(Unk09CFBBC8 *arg0)
             case 0: case 1: case 2: case 3: case 26:
                 break;
             }
-            if (*(u8 *)(r + 0x16) + 1 < lim) ok = 0;
+            if (r->unk16 + 1 < lim) ok = 0;
             if (ok) {
-                v = *(u32 *)(r + 0x3C) + ((u64)*(u32 *)(r + 0x40) << 32);
+                v = r->unk3C.unk0[0] + ((u64)r->unk3C.unk0[1] << 32);
                 v |= mask;
-                *(u32 *)(r + 0x3C) = v;
-                *(u32 *)(r + 0x40) = v >> 32;
+                r->unk3C.unk0[0] = v;
+                r->unk3C.unk0[1] = v >> 32;
             }
         }
-        off += 0x70;
         i++;
     } while (i < 13);
 }

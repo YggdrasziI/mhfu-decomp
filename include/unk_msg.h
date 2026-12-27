@@ -31,7 +31,13 @@ typedef union {
     s32 w[4];
 } RA;
 
-typedef struct {
+typedef union {
+    struct {
+        s8 unk10;
+        s8 unk11;
+        s8 unk12;
+        s8 unk13;
+    } f;
     s32 w[3];
 } RB;
 

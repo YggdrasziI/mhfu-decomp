@@ -5,16 +5,16 @@
 
 typedef unsigned char u8;
 
-char *func_088B03CC(char *arg0, char *arg1) {
-    *(u8 *)(arg0 + 1) = (u8) *(u8 *)arg1;
-    *(u8 *)arg0 = (u8) *(u8 *)(arg1 + 1);
-    return arg1 + 2;
+char *func_088B03CC(u8 *arg0, u8 *arg1) {
+    arg0[1] = arg1[0];
+    arg0[0] = arg1[1];
+    return (char *)(arg1 + 2);
 }
 
-char *func_088B03E4(char *arg0, char *arg1) {
-    *(u8 *)(arg0 + 3) = (u8) *(u8 *)arg1;
-    *(u8 *)(arg0 + 2) = (u8) *(u8 *)(arg1 + 1);
-    *(u8 *)(arg0 + 1) = (u8) *(u8 *)(arg1 + 2);
-    *(u8 *)arg0 = (u8) *(u8 *)(arg1 + 3);
-    return arg1 + 4;
+char *func_088B03E4(u8 *arg0, u8 *arg1) {
+    arg0[3] = arg1[0];
+    arg0[2] = arg1[1];
+    arg0[1] = arg1[2];
+    arg0[0] = arg1[3];
+    return (char *)(arg1 + 4);
 }

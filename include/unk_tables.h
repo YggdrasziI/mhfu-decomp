@@ -19,7 +19,8 @@ typedef struct {
     signed char unk11;
     char unk12;
     unsigned char unk13;
-    char unk14[0xA];
+    unsigned char unk14[7]; /* highest level for each rank (func_0885F068) */
+    char pad1B[3];
     struct {
         unsigned char unk0;
         signed char unk1;
@@ -56,6 +57,15 @@ typedef struct {
     char unk12[0x6];
     unsigned int unk18; /* one bit for each kind of ammunition (func_08827BF4) */
 } UnkRec28;
+
+/* D_08979758: 10 bytes (func_0885F82C) */
+typedef struct {
+    unsigned short unk0;
+    struct {
+        unsigned short unk0;
+        short unk2;
+    } unk2[2]; /* given to func_088DA740 */
+} UnkRec10;
 
 extern UnkRec40 D_08973834[];
 extern UnkRec40 D_08963254[];

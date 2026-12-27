@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_tables.h"
 #include "unk_equip.h"
 #include "unk_empty.h"
 #include "unk_text.h"
@@ -30,7 +31,7 @@ extern void func_08821890(Unk089CBBEC *, void *);
 extern void func_08821A10(Unk089CBBEC *, void *, Unk089CC438_4C0 *);
 extern void func_08823174(Unk089CBBEC *, void *, Unk089CC438_4C0 *, s16 *, s16 *, s16 *);
 extern s32 func_0885F7D4(Unk08A62C54 *, Unk089CC438_4C0 *);
-extern char *func_0885F82C(Unk08A62C54 *, s32);
+extern UnkRec10 *func_0885F82C(Unk08A62C54 *, s32);
 extern s16 func_088DA740(UnkObj_A *, u16, s32);
 extern void func_08821924(Unk089CBBEC *, void *);
 extern u8 func_08823960(Unk089CBBEC *, void *, s16);
@@ -52,7 +53,7 @@ static inline s16 lowbit(u16 x) {
 
 void func_088232A0(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, u16 arg2, u16 arg3, Unk089CC438_4C0 *arg4) {
     Unk088CE05C *s3;
-    char *e;
+    UnkRec10 *e;
     s32 idx;
     s16 a9E;
     s16 a9C;
@@ -82,10 +83,10 @@ void func_088232A0(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, u16 arg2, u16 arg3,
     idx = func_0885F7D4(D_08A62C54, arg1);
     if (idx != -1) {
         e = func_0885F82C(D_08A62C54, idx);
-        a9E = D_08938608[lowbit(*(u16 *)(e + 2))];
-        k2 = D_08938608[lowbit(*(u16 *)(e + 6))];
-        a9C = func_088DA740((UnkObj_A *)s3, *(u16 *)(e + 2), *(s16 *)(e + 4));
-        a3C = func_088DA740((UnkObj_A *)s3, *(u16 *)(e + 6), *(s16 *)(e + 8));
+        a9E = D_08938608[lowbit(e->unk2[0].unk0)];
+        k2 = D_08938608[lowbit(e->unk2[1].unk0)];
+        a9C = func_088DA740((UnkObj_A *)s3, e->unk2[0].unk0, e->unk2[0].unk2);
+        a3C = func_088DA740((UnkObj_A *)s3, e->unk2[1].unk0, e->unk2[1].unk2);
     } else {
         k2 = -1;
     }
@@ -105,10 +106,10 @@ void func_088232A0(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, u16 arg2, u16 arg3,
         idx = func_0885F7D4(D_08A62C54, arg4);
         if (idx != -1) {
             e = func_0885F82C(D_08A62C54, idx);
-            b98 = D_08938608[lowbit(*(u16 *)(e + 2))];
-            b38 = D_08938608[lowbit(*(u16 *)(e + 6))];
-            b96 = func_088DA740((UnkObj_A *)s3, *(u16 *)(e + 2), *(s16 *)(e + 4));
-            b34 = func_088DA740((UnkObj_A *)s3, *(u16 *)(e + 6), *(s16 *)(e + 8));
+            b98 = D_08938608[lowbit(e->unk2[0].unk0)];
+            b38 = D_08938608[lowbit(e->unk2[1].unk0)];
+            b96 = func_088DA740((UnkObj_A *)s3, e->unk2[0].unk0, e->unk2[0].unk2);
+            b34 = func_088DA740((UnkObj_A *)s3, e->unk2[1].unk0, e->unk2[1].unk2);
         } else {
             b38 = -1;
         }

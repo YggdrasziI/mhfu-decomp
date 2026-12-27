@@ -79,7 +79,7 @@ static inline bool busy(void) {
 
 void Unk089BAA80::func_09A60190_edit_task() {
     Unk089CC438_4A0 *src = &D_089CC438->unk4A0;
-    char *dst = (char *)D_089CC438->unk30;
+    Unk089CC438_30 *dst = D_089CC438->unk30;
     s32 i;
 
     func_08815964(D_089CBBE4);
@@ -118,25 +118,25 @@ void Unk089BAA80::func_09A60190_edit_task() {
             SOUND(0x14);
             break;
         case 2:
-            *(u8 *)dst = 1;
-            *(u8 *)(dst + 0x10) = src->unk13;
-            *(u8 *)(dst + 0x11) = src->unk14;
-            *(u8 *)(dst + 0x12) = src->unk15;
-            *(u8 *)(dst + 0x13) = src->unk16;
-            *(u8 *)(dst + 0x14) = src->unk17;
-            *(s32 *)(dst + 0x2C) = src->unk1C;
-            *(u8 *)(dst + 0x30) = src->unk20[0].unk0;
-            *(u8 *)(dst + 0x31) = src->unk20[0].unk1;
-            *(u16 *)(dst + 0x32) = src->unk20[0].unk2;
-            *(u16 *)(dst + 0x34) = src->unk20[0].unk4;
-            *(S3 *)(dst + 0x36) = *(S3 *)&src->unk20[0].unk6;
+            dst->unk0 = 1;
+            dst->unk10[0] = src->unk13;
+            dst->unk10[1] = src->unk14;
+            dst->unk10[2] = src->unk15;
+            dst->unk10[3] = src->unk16;
+            dst->unk10[4] = src->unk17;
+            dst->unk2C = src->unk1C;
+            dst->unk30[0].unk0 = src->unk20[0].unk0;
+            dst->unk30[0].unk1 = src->unk20[0].unk1;
+            dst->unk30[0].unk2 = src->unk20[0].unk2;
+            dst->unk30[0].unk4 = src->unk20[0].unk4;
+            dst->unk30[0].unk6 = src->unk20[0].unk6;
             for (i = 0; i < 5; i++) {
-                ((Ent *)(dst + i * 0xC + 0x3C))->b0 = ((Ent *)((char *)src + i * 0xC + 0x2C))->b0;
-                ((Ent *)(dst + i * 0xC + 0x3C))->b1 = ((Ent *)((char *)src + i * 0xC + 0x2C))->b1;
-                ((Ent *)(dst + i * 0xC + 0x3C))->h2 = ((Ent *)((char *)src + i * 0xC + 0x2C))->h2;
-                ((Ent *)(dst + i * 0xC + 0x3C))->h4 = ((Ent *)((char *)src + i * 0xC + 0x2C))->h4;
-                ((Ent *)(dst + i * 0xC + 0x3C))->s6 = ((Ent *)((char *)src + i * 0xC + 0x2C))->s6;
-                *(Name *)(dst + 0x15) = *(Name *)&src->unk6A79E[0];
+                dst->unk30[i + 1].unk0 = src->unk20[i + 1].unk0;
+                dst->unk30[i + 1].unk1 = src->unk20[i + 1].unk1;
+                dst->unk30[i + 1].unk2 = src->unk20[i + 1].unk2;
+                dst->unk30[i + 1].unk4 = src->unk20[i + 1].unk4;
+                dst->unk30[i + 1].unk6 = src->unk20[i + 1].unk6;
+                *(Name *)dst->unk15 = *(Name *)&src->unk6A79E[0];
             }
             memcpy(src, this->unk7E, 0x12);
             this->unk1C = 4;

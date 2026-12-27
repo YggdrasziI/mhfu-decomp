@@ -24,7 +24,7 @@ extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
 extern u8 func_0885CE1C(Unk08A62C54 *, u8);
 extern void *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern s32 func_0885F7D4(Unk08A62C54 *, Unk089CC438_4C0 *);
-extern u16 *func_0885F82C(Unk08A62C54 *, s32);
+extern UnkRec10 *func_0885F82C(Unk08A62C54 *, s32);
 extern u32 func_088D7DE8(Unk088CE05C *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_08828524(Unk089CBBEC *, Unk088CE05C *, UnkRec28 *, u8);
@@ -39,7 +39,7 @@ s32 func_08827BF4(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 arg2) {
     u8 *p;
     UnkRec24 *s;
     s32 v;
-    u16 *q;
+    UnkRec10 *q;
     u32 m;
 
     kind = arg1->unk634[arg2];
@@ -118,15 +118,15 @@ s32 func_08827BF4(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 arg2) {
         v = func_0885F7D4(D_08A62C54, &arg1->unk4E8);
         if (v != -1) {
             q = func_0885F82C(D_08A62C54, v);
-            if (q[1] & 7) {
-                s->unk10 = q[2];
+            if (q->unk2[0].unk0 & 7) {
+                s->unk10 = (u16)q->unk2[0].unk2;
             } else {
-                s->unkE = q[2];
+                s->unkE = (u16)q->unk2[0].unk2;
             }
-            if (q[3] & 7) {
-                s->unk10 = q[4];
+            if (q->unk2[1].unk0 & 7) {
+                s->unk10 = (u16)q->unk2[1].unk2;
             } else {
-                s->unkE = q[4];
+                s->unkE = (u16)q->unk2[1].unk2;
             }
         }
         switch (kind) {

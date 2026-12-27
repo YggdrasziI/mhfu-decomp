@@ -25,26 +25,25 @@ extern Unk09CD01E0 D_09CD01E0_game_sub[];
 void func_09C26390_game_sub(Unk09CFBBC8 *arg0)
 {
     u32 i;
-    s32 off;
-    char *e;
+    Unk089CC438_696FC *e;
     u16 h;
     Unk09CD01E0 *t;
 
-    for (i = 0, off = 0; i < 13; i++, off += 0x70) {
-        e = (char *)D_089CC438 + off + 0x69BEC;
-        if (*(s8 *)e != 0) {
+    for (i = 0; i < 13; i++) {
+        e = &D_089CC438->unk4A0.unk6974C[i];
+        if (e->unk0 != 0) {
             while (1) {
-                h = D_09CD01E0_game_sub[*(u8 *)(e + 0x16)].unk0;
+                h = D_09CD01E0_game_sub[e->unk16].unk0;
                 if (((h != 0) ^ 1) != 0)
                     break;
-                if ((h & 0xFFFF) > *(u16 *)(e + 0x26))
+                if ((h & 0xFFFF) > e->unk26)
                     break;
-                *(u8 *)(e + 0x16) = *(u8 *)(e + 0x16) + 1;
-                t = &D_09CD01E0_game_sub[*(u8 *)(e + 0x16)];
-                *(f32 *)(e + 0x18) = t->unk2 + 10;
-                *(f32 *)(e + 0x1C) = t->unk3 + 10;
-                *(u8 *)(e + 0x28) = t->unk4 + 100;
-                *(u8 *)(e + 0x29) = t->unk5 + 11;
+                e->unk16 = e->unk16 + 1;
+                t = &D_09CD01E0_game_sub[e->unk16];
+                e->unk18 = t->unk2 + 10;
+                e->unk1C = t->unk3 + 10;
+                e->unk28 = t->unk4 + 100;
+                e->unk29 = t->unk5 + 11;
                 D_089CC438->unk4A0.unk69D00 |= (u16)(1 << i);
             }
         }

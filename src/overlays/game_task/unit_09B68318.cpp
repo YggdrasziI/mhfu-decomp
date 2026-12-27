@@ -6,6 +6,7 @@
  * member ({0, 0x24, 0} = &Obj::vfunc_24), 12 bytes of .data at 0x09BFC950 (split
  * as D_09BFC950 + D_09BFC958). Names are hypotheses read from the code.
  */
+#include "unk_tables.h"
 #include "unk_lists.h"
 #include "unk_empty.h"
 #include "unk_player.h"
@@ -33,7 +34,7 @@ extern u8 func_088D6A54(UnkObj_A *, u8);
 extern s16 func_088DA398(UnkObj_A *, u8);
 extern s16 func_088DA740(UnkObj_A *, u16, s16);
 extern s32 func_0885F7D4(Unk08A62C54 *, Unk089CC438_4C0 *);
-extern u16 *func_0885F82C(Unk08A62C54 *, s32);
+extern UnkRec10 *func_0885F82C(Unk08A62C54 *, s32);
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     asm {
@@ -210,16 +211,16 @@ void Unk089BD290::vfunc_20() {
         s32 idx = func_0885F7D4(D_08A62C54, &e->unk4E8);
 
         if (idx != -1) {
-            u16 *p = func_0885F82C(D_08A62C54, idx);
+            UnkRec10 *p = func_0885F82C(D_08A62C54, idx);
             u16 fl;
             u16 val;
 
             if (**(s16 **)&this->unk34 == 0x12) {
-                fl = p[1];
-                val = p[2];
+                fl = p->unk2[0].unk0;
+                val = p->unk2[0].unk2;
             } else {
-                fl = p[3];
-                val = p[4];
+                fl = p->unk2[1].unk0;
+                val = p->unk2[1].unk2;
             }
             val = func_088DA740(e, fl, val);
             if (fl & 0x1F0) {

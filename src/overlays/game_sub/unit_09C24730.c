@@ -81,10 +81,10 @@ static inline s32 get_entry(u32 i)
     return D_09CD0258_game_sub[(u8)(i / 6)][(u8)(i % 6)];
 }
 
-#define REC(a) ((char *)(a)->unk1F4)
-#define FLAGS(r) (*(u32 *)((r) + 0x34) + ((u64)*(u32 *)((r) + 0x38) << 32))
-#define VFLAGS(r) (*(volatile u32 *)((r) + 0x34) + ((u64)*(volatile u32 *)((r) + 0x38) << 32))
-#define FLAGS2(r) (*(u32 *)((r) + 0x3C) + ((u64)*(u32 *)((r) + 0x40) << 32))
+#define REC(a) ((a)->unk1F4)
+#define FLAGS(r) ((r)->unk34.unk0[0] + ((u64)(r)->unk34.unk0[1] << 32))
+#define VFLAGS(r) (*(volatile u32 *)&(r)->unk34.unk0[0] + ((u64)*(volatile u32 *)&(r)->unk34.unk0[1] << 32))
+#define FLAGS2(r) ((r)->unk3C.unk0[0] + ((u64)(r)->unk3C.unk0[1] << 32))
 
 void func_09C24730_game_sub(Unk09CFBBC8 *a0)
 {
@@ -109,14 +109,14 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
     u8 ok;
     u8 lim;
     s32 k;
-    char *rec;
+    Unk089CC438_696FC *rec;
     u8 id;
     u64 mask;
     u64 f;
     u32 sel;
     u32 sel2;
     s32 k2;
-    char *r2;
+    Unk089CC438_696FC *r2;
     u64 b;
 
     func_0882DCA0(D_089CBBEC, 0x10, 2, pos[0].x, pos[0].y, 0xFF);
@@ -128,7 +128,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
     s = func_09A7B790(D_09B22D70, D_09B04DE0);
     func_08890E38(D_08A631A8, 0);
     func_08891474(D_08A631A8, (s16)x2, (s16)y2, D_09CD05E0_game_sub, s);
-    s = func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)(REC(a0) + 1)]);
+    s = func_09A7B790(D_09B22D70, D_09B05300[REC(a0)->unk1]);
     func_08891474(D_08A631A8, (s16)(u16)(x2 + 0xE), (s16)y2, D_09CD05E0_game_sub, s);
     {
     s32 st[5] = { 0x00320010, 0x03000E0E, 0x0006001D, 0, 0x8000C040 };
@@ -142,8 +142,8 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
         y = (u16)box.unkE;
         full = 0;
         n = func_09C25E70_game_sub(a0, FLAGS(REC(a0)));
-        for (rec = REC(a0), i = 0; i < 3; i++, rec++) {
-            if (*(s8 *)(rec + 0x44) >= 0) {
+        for (i = 0; i < 3; i++) {
+            if ((s8)REC(a0)->unk44.unk0[i] >= 0) {
                 n++;
             }
         }
@@ -163,7 +163,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
         {
         s16 xo2[7] = { 0, 0, 8, 0, 8, 0, 0 };
         func_08891474(D_08A631A8, (s16)(x3 - xo2[k]), (s16)(u16)(y2 + 0xE), D_09CD06B8_game_sub,
-                      *(s32 *)(REC(a0) + 0x30), s);
+                      REC(a0)->unk30, s);
         }
         func_09A7B790(D_09B22D70, D_09B05CFA);
         func_08890E38(D_08A631A8, 0);
@@ -199,7 +199,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
             case 13:
             case 14:
                 if (id == 14) {
-                    if (*(u8 *)(REC(a0) + 0x16) + 1 < 7) {
+                    if (REC(a0)->unk16 + 1 < 7) {
                         ok = 0;
                     }
                     if (D_089CC438->unk6ADF8 & 0x4000000) {
@@ -208,15 +208,15 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
                 }
                 rec = REC(a0);
                 f = FLAGS(rec);
-                if (*(s8 *)(rec + 0x44) >= 0) { b = 1; b <<= *(s8 *)(rec + 0x44); f |= b; }
-                if (*(s8 *)(rec + 0x45) >= 0) { b = 1; b <<= *(s8 *)(rec + 0x45); f |= b; }
-                if (*(s8 *)(rec + 0x46) >= 0) { b = 1; b <<= *(s8 *)(rec + 0x46); f |= b; }
+                if ((s8)rec->unk44.unk0[0] >= 0) { b = 1; b <<= (s8)rec->unk44.unk0[0]; f |= b; }
+                if ((s8)rec->unk44.unk0[1] >= 0) { b = 1; b <<= (s8)rec->unk44.unk0[1]; f |= b; }
+                if ((s8)rec->unk44.unk0[2] >= 0) { b = 1; b <<= (s8)rec->unk44.unk0[2]; f |= b; }
                 if ((f & 0x3FC00) != 0) {
                     avail = 0;
                 }
                 break;
             case 20:
-                if (*(s16 *)(REC(a0) + 0x2A) < 6000) {
+                if (REC(a0)->unk2A < 6000) {
                     ok = 0;
                 }
                 break;
@@ -233,7 +233,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
                 lim = 17;
                 break;
             case 25:
-                if (*(s16 *)(REC(a0) + 0x2A) < 4500) {
+                if (REC(a0)->unk2A < 4500) {
                     ok = 0;
                 }
                 break;
@@ -269,7 +269,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
                 break;
             }
             rec = REC(a0);
-            if (*(u8 *)(rec + 0x16) + 1 < lim) {
+            if (rec->unk16 + 1 < lim) {
                 ok = 0;
             }
             cost = &D_09CD0110_game_sub[(s32)id];
@@ -277,8 +277,8 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
             if (ok) {
                 f = FLAGS2(rec);
                 f |= mask;
-                *(u32 *)(rec + 0x3C) = f;
-                *(u32 *)(rec + 0x40) = f >> 32;
+                rec->unk3C.unk0[0] = f;
+                rec->unk3C.unk0[1] = f >> 32;
             } else if ((FLAGS2(rec) & mask) != 0) {
                 ok = 1;
             }
@@ -289,8 +289,8 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
             } else if (!ok) {
                 func_08890E38(D_08A631A8, 9);
                 a0->unk168[row] = 2;
-            } else if (*(s8 *)(rec + 0x44) == id || *(s8 *)(rec + 0x45) == id ||
-                       *(s8 *)(rec + 0x46) == id || full || cv > *(u32 *)(rec + 0x30) ||
+            } else if ((s8)rec->unk44.unk0[0] == id || (s8)rec->unk44.unk0[1] == id ||
+                       (s8)rec->unk44.unk0[2] == id || full || cv > rec->unk30 ||
                        avail == 0) {
                 func_08890E38(D_08A631A8, 9);
                 a0->unk168[row] = 1;
