@@ -2,8 +2,6 @@
  * Bounds (hypothesis): one function, func_09D63118_stage013.
  */
 
-#pragma opt_unroll_loops off
-
 #include "unk_areas.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -40,8 +38,8 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 static inline void clear(char *q, u32 n) {
     if (q != 0) {
         do {
-            *q = 0;
             n--;
+            *q = 0;
             q++;
         } while (n != 0);
     }

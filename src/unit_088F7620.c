@@ -122,14 +122,12 @@ extern char *func_09A7B790(Unk09B22D70 *, u16);
 static inline void clear(char *q, u32 n) {
     if (q != 0) {
         do {
-            *q = 0;
             n--;
+            *q = 0;
             q++;
         } while (n != 0);
     }
 }
-
-#pragma opt_unroll_loops off
 
 #define R (&((Big *) arg1)->recs[i])
 #define TOP (arg0->unk23)

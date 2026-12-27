@@ -6,8 +6,6 @@
  * (same packet as func_0884558C).
  */
 
-#pragma opt_unroll_loops off
-
 #include "unk_draw.h"
 #include "unk_ui.h"
 
@@ -62,13 +60,13 @@ static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
             skip = src[-2];
             n = pkt->nVtx + count;
             i = 0;
-            if (n > 0) {
-                do {
-                    *list->unk80198 = *src;
-                    list->unk80198++;
-                    i++;
-                    src++;
-                } while (i < n);
+            while (i < n) {
+                u32 w = *src;
+
+                i++;
+                src++;
+                *list->unk80198 = w;
+                list->unk80198++;
             }
             func_088596C8(list, cur + skip, count, layer);
         }

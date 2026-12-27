@@ -9,7 +9,6 @@
  * declaration order pt, pd, i sets the loop registers. */
 #include "unk_vec.h"
 
-#pragma opt_unroll_loops off
 #pragma opt_loop_invariants off
 
 typedef unsigned char u8;
@@ -20,8 +19,8 @@ typedef float f32;
 static inline void clear(char *q, u32 n) {
     if (q != 0) {
         do {
-            *q = 0;
             n--;
+            *q = 0;
             q++;
         } while (n != 0);
     }

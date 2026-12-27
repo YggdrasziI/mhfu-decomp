@@ -22,8 +22,6 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
-#pragma opt_unroll_loops off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;
@@ -87,7 +85,8 @@ static inline void draw_digits(u32 *p, s32 x0, s32 y) {
     u32 v;
     for (n = 0; n < 4; n++) {
         v = *(u16 *)p & 0x7FFF;
-        for (m = 0; m < n; m++) {
+        for (m = 0; m < n;) {
+            m++;
             v /= 12;
         }
         if (v % 12 != 11) {

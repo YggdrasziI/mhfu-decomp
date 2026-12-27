@@ -3,8 +3,6 @@
  * NonMatching: kept in assembly in the image, compiled for the report only.
  */
 
-#pragma opt_unroll_loops off
-
 /* func_09C19440_demo_sub: 0x09C19440-0x09C19838, overlay demo_sub.ovl (ULES01213)
  *
  * NonMatching: 97.91 %: only the registers of the two inlined submits differ
@@ -92,13 +90,12 @@ extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
         skip = src[-2];                                                        \
         n = pkt->nVtx + count;                                                 \
         i = 0;                                                                 \
-        if (n > 0) {                                                           \
-            do {                                                               \
-                *list->unk80198 = *src;                                             \
-                list->unk80198++;                                                   \
-                i++;                                                           \
-                src++;                                                         \
-            } while (i < n);                                                   \
+        while (i < n) {                                                        \
+            u32 w = *src;                                                      \
+            i++;                                                               \
+            src++;                                                             \
+            *list->unk80198 = w;                                               \
+            list->unk80198++;                                                  \
         }                                                                      \
         func_088596C8((Unk08A62C40 *)list, cur + skip, count, layer);                         \
     }

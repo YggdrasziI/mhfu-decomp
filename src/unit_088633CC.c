@@ -5,7 +5,6 @@
 
 #include "unk_model.h"
 
-#pragma opt_unroll_loops off
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -117,7 +116,8 @@ void func_088633CC(UnkObj_A_80_110_150 *arg0, f32 arg4, f32 *arg1, f32 *arg2, fl
     j = 0;
     d = arg2;
     s = arg1;
-    for (; j < 9; j += 3) {
+    while (j < 9) {
+        j += 3;
         d[0] = s[0];
         d[1] = s[1];
         d[2] = s[2];

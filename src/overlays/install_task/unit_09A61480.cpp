@@ -6,8 +6,6 @@
  * in v0 and n in t0), as func_09C19440_demo_sub and func_09A609F0_demo_task.
  */
 
-#pragma opt_unroll_loops off
-
 #include "unk_task.h"
 #include "unk_draw.h"
 
@@ -65,13 +63,12 @@ extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
         skip = src[-2];                                                        \
         n = pkt->nVtx + count;                                                 \
         i = 0;                                                                 \
-        if (n > 0) {                                                           \
-            do {                                                               \
-                *list->unk80198 = *src;                                             \
-                list->unk80198++;                                                   \
-                i++;                                                           \
-                src++;                                                         \
-            } while (i < n);                                                   \
+        while (i < n) {                                                        \
+            u32 w = *src;                                                      \
+            i++;                                                               \
+            src++;                                                             \
+            *list->unk80198 = w;                                               \
+            list->unk80198++;                                                  \
         }                                                                      \
         func_088596C8(list, cur + skip, count, layer);                         \
     }

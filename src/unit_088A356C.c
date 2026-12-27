@@ -1,6 +1,4 @@
 /* unit_088A356C: 0x088A356C-0x088A3AB0 (ULES01213) */
-#pragma opt_unroll_loops off
-
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -37,8 +35,8 @@ extern s32 sceKernelExitThread(s32);
 static inline void clear(char *q, u32 n) {
     if (q != 0) {
         do {
-            *q = 0;
             n--;
+            *q = 0;
             q++;
         } while (n != 0);
     }

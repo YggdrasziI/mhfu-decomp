@@ -18,8 +18,6 @@
  * - b.w[0] is stored twice in the original (once more before its submit).
  */
 
-#pragma opt_unroll_loops off
-
 #include "unk_draw.h"
 #include "unk_ui.h"
 
@@ -78,13 +76,13 @@ static inline void submit4(Unk08A62C40 *list, Packet4 *pkt, s32 t, s32 layer) {
             skip = src[-2];
             n = pkt->nVtx + count;
             i = 0;
-            if (n > 0) {
-                do {
-                    *list->unk80198 = *src;
-                    list->unk80198++;
-                    i++;
-                    src++;
-                } while (i < n);
+            while (i < n) {
+                u32 w = *src;
+
+                i++;
+                src++;
+                *list->unk80198 = w;
+                list->unk80198++;
             }
             func_088596C8(list, cur + skip, count, layer);
         }
@@ -113,13 +111,13 @@ static inline void submitL(Unk08A62C40 *list, LinePacket *pkt, s32 t, s32 layer)
             skip = src[-2];
             n = pkt->nVtx + count;
             i = 0;
-            if (n > 0) {
-                do {
-                    *list->unk80198 = *src;
-                    list->unk80198++;
-                    i++;
-                    src++;
-                } while (i < n);
+            while (i < n) {
+                u32 w = *src;
+
+                i++;
+                src++;
+                *list->unk80198 = w;
+                list->unk80198++;
             }
             func_088596C8(list, cur + skip, count, layer);
         }

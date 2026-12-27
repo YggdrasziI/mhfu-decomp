@@ -6,8 +6,6 @@
  * Checks the sum of the 0x1C3FC words at +0x950 against the word after them.
  */
 
-#pragma opt_unroll_loops off
-
 #include "unk_save.h"
 
 typedef int s32;
@@ -23,10 +21,10 @@ s32 func_088C0420(Unk09A44C60 *arg0) {
     sum = 0;
     i = 0;
     q = p;
-    do {
-        sum += *q;
+    while (i < 0x1C3FC) {
         i++;
+        sum += *q;
         q++;
-    } while (i < 0x1C3FC);
+    }
     return sum == p[0x1C3FD];
 }
