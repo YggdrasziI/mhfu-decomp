@@ -8,35 +8,35 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 </style>
 <rect class="bg" x="0.5" y="0.5" width="787" height="563" rx="6"/>
 <text class="t b" x="16" y="34">Monster Hunter Freedom Unite (ULES01213)</text>
-<text class="m" x="772" y="34" text-anchor="end">commit 552737c</text>
+<text class="m" x="772" y="34" text-anchor="end">commit 03b3e3d</text>
 <text class="t" x="16" y="60">Code</text>
 <rect class="track" x="214" y="49" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="49" width="298.5" height="12" rx="2"/>
-<rect class="perfect" x="214" y="49" width="293.0" height="12" rx="2"/>
+<rect class="perfect" x="214" y="49" width="293.1" height="12" rx="2"/>
 <rect class="linked" x="214" y="49" width="292.7" height="12" rx="2"/>
-<text class="t" x="702" y="60" text-anchor="end">1,078,392 / 1,104,032 bytes</text>
-<text class="m" x="772" y="60" text-anchor="end">97.68 %</text>
+<text class="t" x="702" y="60" text-anchor="end">1,084,432 / 1,110,072 bytes</text>
+<text class="m" x="772" y="60" text-anchor="end">97.69 %</text>
 <text class="t" x="16" y="86">Data</text>
 <rect class="track" x="214" y="75" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="214" y="75" width="295.1" height="12" rx="2"/>
-<rect class="perfect" x="214" y="75" width="295.1" height="12" rx="2"/>
-<rect class="linked" x="214" y="75" width="295.1" height="12" rx="2"/>
-<text class="t" x="702" y="86" text-anchor="end">769,084 / 781,932 bytes</text>
-<text class="m" x="772" y="86" text-anchor="end">98.36 %</text>
+<rect class="fuzzy" x="214" y="75" width="295.0" height="12" rx="2"/>
+<rect class="perfect" x="214" y="75" width="295.0" height="12" rx="2"/>
+<rect class="linked" x="214" y="75" width="295.0" height="12" rx="2"/>
+<text class="t" x="702" y="86" text-anchor="end">762,988 / 775,836 bytes</text>
+<text class="m" x="772" y="86" text-anchor="end">98.34 %</text>
 <text class="t" x="16" y="112">Functions</text>
 <rect class="track" x="214" y="101" width="300" height="12" rx="3"/>
-<rect class="fuzzy" x="214" y="101" width="297.7" height="12" rx="2"/>
-<rect class="perfect" x="214" y="101" width="297.7" height="12" rx="2"/>
+<rect class="fuzzy" x="214" y="101" width="297.8" height="12" rx="2"/>
+<rect class="perfect" x="214" y="101" width="297.8" height="12" rx="2"/>
 <rect class="linked" x="214" y="101" width="297.6" height="12" rx="2"/>
-<text class="t" x="702" y="112" text-anchor="end">3,568 / 3,595</text>
+<text class="t" x="702" y="112" text-anchor="end">3,575 / 3,602</text>
 <text class="m" x="772" y="112" text-anchor="end">99.25 %</text>
 <text class="t b" x="16" y="154">Code by region</text>
 <rect class="track" x="214" y="143" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="143" width="298.5" height="12" rx="2"/>
-<rect class="perfect" x="214" y="143" width="293.0" height="12" rx="2"/>
+<rect class="perfect" x="214" y="143" width="293.1" height="12" rx="2"/>
 <rect class="linked" x="214" y="143" width="292.7" height="12" rx="2"/>
-<text class="t b" x="702" y="154" text-anchor="end">1,078,392 / 1,104,032 bytes</text>
-<text class="m b" x="772" y="154" text-anchor="end">97.68 %</text>
+<text class="t b" x="702" y="154" text-anchor="end">1,084,432 / 1,110,072 bytes</text>
+<text class="m b" x="772" y="154" text-anchor="end">97.69 %</text>
 <text class="t" x="30" y="184">Libraries</text>
 <rect class="track" x="214" y="173" width="300" height="12" rx="3"/>
 <rect class="fuzzy" x="214" y="173" width="292.0" height="12" rx="2"/>
@@ -91,7 +91,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <rect class="fuzzy" x="214" y="355" width="300.0" height="12" rx="2"/>
 <rect class="perfect" x="214" y="355" width="300.0" height="12" rx="2"/>
 <rect class="linked" x="214" y="355" width="300.0" height="12" rx="2"/>
-<text class="t" x="702" y="366" text-anchor="end">14,960 / 14,960 bytes</text>
+<text class="t" x="702" y="366" text-anchor="end">21,000 / 21,000 bytes</text>
 <text class="m" x="772" y="366" text-anchor="end">100.00 %</text>
 <text class="t b" x="16" y="408">Overlays</text>
 <rect class="track" x="214" y="397" width="300" height="12" rx="3"/>
