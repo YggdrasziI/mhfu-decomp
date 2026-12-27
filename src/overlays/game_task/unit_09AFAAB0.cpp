@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AFAAB0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AFAAB0_game_task (game_task.ovl, ULES01213): unless the flag is
  * set (one-case switch on the flag), clears the byte at 0x7A0+0x26 and, by the state at 0x46C (0, 1, 2),
@@ -17,16 +18,16 @@ typedef unsigned char u8;
 extern "C" {
 extern void func_09AC8630_game_task(UnkObj_A *, u16, u16);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-void func_09AFAAB0_game_task(Unk09AC46B0 *self, u8 flag, u16 a2, u16 a3);
+void func_09AFAAB0_game_task(Unk089BC464 *self, u8 flag, u16 a2, u16 a3);
 }
 
-void func_09AFAAB0_game_task(Unk09AC46B0 *self, u8 flag, u16 a2, u16 a3) {
-    char *sub;
+void func_09AFAAB0_game_task(Unk089BC464 *self, u8 flag, u16 a2, u16 a3) {
+    Unk089BC464_790_10 *sub;
 
-    sub = (char *)self + 0x7A0;
+    sub = &self->unk790.unk10;
     switch (flag) {
     case 0:
-        sub[0x26] = 0;
+        sub->unk26 = 0;
         switch (self->unk46C) {
         case 0:
             func_09AC8630_game_task(self, 0, 0);

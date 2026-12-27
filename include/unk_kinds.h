@@ -1138,7 +1138,9 @@ struct Unk089BC368 : public Unk09AC46B0 {
 
 /* game_task: kind 10; table D_089BC464, object of 0x7E0 bytes */
 typedef struct Unk089BC464_790_10 {
-    char pad0[0x10];
+    char pad0[0x6];
+    /* 0x6 */ short unk6; /* number of the animation */
+    char pad8[0x8];
     /* 0x10 */ float unk10;
     /* 0x14 */ float unk14;
     /* 0x18 */ float unk18;
@@ -1148,14 +1150,15 @@ typedef struct Unk089BC464_790_10 {
     /* 0x24 */ unsigned char unk24;
     char pad25[0x1];
     /* 0x26 */ unsigned char unk26;
-    char pad27[0x1];
+    /* 0x27 */ unsigned char unk27; /* first line of the text */
+    /* 0x28 */ short unk28; /* frames before the next text */
+    char pad2A[0x6];
 } Unk089BC464_790_10;
 
 typedef struct Unk089BC464_790 {
     /* 0x0 */ signed char unk0;
     char pad1[0xF];
     /* 0x10 */ Unk089BC464_790_10 unk10;
-    char pad38[0x8];
     /* 0x40 */ unsigned short unk40;
     /* 0x42 */ short unk42;
     char pad44[0xC];

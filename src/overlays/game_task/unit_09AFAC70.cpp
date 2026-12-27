@@ -28,7 +28,7 @@ void func_09AFAC70_game_task(Unk089BC464 *self);
 }
 
 void func_09AFAC70_game_task(Unk089BC464 *self) {
-    char *p = (char *)self + 0x7A0;
+    Unk089BC464_790_10 *p = &self->unk790.unk10;
     Unk09A652A0 *ent = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 t;
 
@@ -44,7 +44,7 @@ void func_09AFAC70_game_task(Unk089BC464 *self) {
         if (self->unk324[0] != 0x3E9) {
             func_09AC5228_game_task(self, 1, 2, 0);
         }
-        *(u8 *)(p + 0x26) = 0;
+        p->unk26 = 0;
         break;
     case 1:
         t = self->unk414 - 1;

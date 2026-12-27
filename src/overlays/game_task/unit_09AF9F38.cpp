@@ -34,13 +34,13 @@ void func_09AF9F38_game_task(Unk089BC464 *self);
 }
 
 void func_09AF9F38_game_task(Unk089BC464 *self) {
-    char *sub;
+    Unk089BC464_790_10 *sub;
     Unk088CE05C *obj;
     Pick *p;
     s16 r;
     s16 sum;
 
-    sub = (char *)self + 0x7A0;
+    sub = &self->unk790.unk10;
     obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_088900C4(D_08A631A0, 1);
     r = func_088900C4(D_08A631A0, 1) % 101;
@@ -63,15 +63,15 @@ void func_09AF9F38_game_task(Unk089BC464 *self) {
     ((char *)obj)[0x552] = 10;
     self->unk46E = 0;
     self->unk472 = 0;
-    sub[0x27] = 1;
+    sub->unk27 = 1;
     switch (D_089B5440[self->unk470 * 6]) {
     case 1:
     case 4:
     case 5:
-        *(s16 *)(sub + 0x28) = 30;
+        sub->unk28 = 30;
         break;
     default:
-        *(s16 *)(sub + 0x28) = 0;
+        sub->unk28 = 0;
         break;
     }
 }

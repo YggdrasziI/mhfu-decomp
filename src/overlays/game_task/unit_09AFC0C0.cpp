@@ -27,15 +27,15 @@ extern void func_09AFBE50_game_task(Unk09AC46B0 *p, s32 a, s32 b);
 }
 
 void Unk089BC464::vfunc_18() {
-    char *s = (char *)this + 0x7A0;
+    Unk089BC464_790_10 *s = &this->unk790.unk10;
 
     if ((u8)func_08865BAC(this) == 1) {
         this->unk40C = func_0888080C(D_08A62D8C, this->unk29A, 1);
     }
-    if (this->unk324[0] != *(s16 *)(s + 6)) {
-        *(s16 *)(s + 6) = this->unk324[0];
+    if (this->unk324[0] != s->unk6) {
+        s->unk6 = this->unk324[0];
     }
-    switch (*(s16 *)(s + 6)) {
+    switch (s->unk6) {
     case 0x3EA:
         func_09ACB520_game_task(this, 0x2A, 0x1A, 0);
         break;

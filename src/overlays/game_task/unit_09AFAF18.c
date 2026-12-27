@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_mtx.h"
 /* unit_09AFAF18: overlay game_task.ovl (ULES01213)
  *
@@ -31,46 +32,44 @@ extern void func_08865E94(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8630_game_task(UnkObj_A *, u16, u16);
 
-#define F(o, T) (*(T *)(p + (o)))
-
-void func_09AFAF18_game_task(char *p) {
-    char *q = p + 0x7A0;
+void func_09AFAF18_game_task(Unk09AC46B0 *p) {
+    Unk089BC464_790_10 *q = &((Unk089BC464_790 *)p->unk790)->unk10;
     Vec a;
     Vec out;
 
-    switch (F(0x1D5, u8)) {
+    switch (p->unk1D5) {
     case 0:
-        F(0x1D5, u8)++;
+        p->unk1D5++;
         func_09AC5228_game_task((UnkObj_A *)p, 3, 0, 0);
-        F(0x280, u8) = 2;
-        q[0x26] = 0;
+        p->unk280 = 2;
+        q->unk26 = 0;
         break;
     case 1:
-        if (func_08864348(14.0f, (UnkObj_A_80 *)(p + 0x80), 0)) {
-            F(0x1D5, u8)++;
+        if (func_08864348(14.0f, &p->unk80, 0)) {
+            p->unk1D5++;
             a.x = 0.0f;
             a.y = 0.0f;
             a.z = 4.0f;
             a.w = 0.0f;
-            vec_xform((Mtx *)(p + 0x10), &a, &out);
-            F(0x240, f32) = out.x;
-            F(0x244, f32) = 6.0f;
-            F(0x248, f32) = out.z;
+            vec_xform((Mtx *)&p->unk10, &a, &out);
+            p->unk240.x = out.x;
+            p->unk240.y = 6.0f;
+            p->unk240.z = out.z;
             func_08865E64((UnkObj_A *)p);
             func_08865DD4((Unk09A652A0 *)p, 0xC);
         }
         break;
     case 2:
         func_08865E94((UnkObj_A *)p);
-        if (F(0x244, f32) <= 0.0f && F(0x204, f32) <= F(0x2CC, f32)) {
-            F(0x1D5, u8)++;
-            F(0x280, u8) = 0;
-            F(0x204, f32) = F(0x2CC, f32);
+        if (p->unk240.y <= 0.0f && p->unk200.y <= p->unk2CC) {
+            p->unk1D5++;
+            p->unk280 = 0;
+            p->unk200.y = p->unk2CC;
             func_09AC5228_game_task((UnkObj_A *)p, 4, 0, 0);
         }
         break;
     case 3:
-        if ((s32)((F(0xBC, u16) & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09AC5228_game_task((UnkObj_A *)p, 1, 6, 0);
             func_09AC8630_game_task((UnkObj_A *)p, 0, 0);
         }

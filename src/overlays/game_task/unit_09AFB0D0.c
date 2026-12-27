@@ -1,6 +1,7 @@
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 /* unit_09AFB0D0: 0x09AFB0D0-0x09AFB4F8, overlay game_task.ovl (ULES01213)
  *
@@ -163,19 +164,19 @@ static inline f32 vec_yaw(Vec *v) {
 }
 
 void func_09AFB0D0_game_task(Unk09AC46B0 *p) {
-    char *s;
+    Unk089BC464_790_10 *s;
     Unk088CE05C *o;
     Vec d;
 
-    s = (char *)p + 0x7A0;
+    s = &((Unk089BC464_790 *)p->unk790)->unk10;
     o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (((u8 *)p)[0x1D5]) {
     case 0:
         *(signed char *)&p->unk1D5 = ((u8 *)p)[0x1D5] + 1;
         *(signed char *)&p->unk280 = 0;
         func_09AC5228_game_task((UnkObj_A *)p, 7, 8, 0);
-        s[0x24] = 1;
-        s[0x26] = 0;
+        s->unk24 = 1;
+        s->unk26 = 0;
         d.x = *(f32 *)&p->unk200 - o->unk200.x;
         d.y = 0.0f;
         d.z = p->unk200.z - o->unk200.z;
@@ -212,7 +213,7 @@ void func_09AFB0D0_game_task(Unk09AC46B0 *p) {
         }
         break;
     case 1:
-        s[0x26] = 0;
+        s->unk26 = 0;
         func_09AFA0B8_game_task((UnkObj_A *)p);
         if ((u8)(s8)o->unk552 == 0) {
             func_09AFAAB0_game_task((UnkObj_A *)p, 0, 4, 0);

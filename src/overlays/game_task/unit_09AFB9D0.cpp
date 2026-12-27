@@ -5,6 +5,7 @@
 #include "unk_player.h"
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -23,17 +24,17 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8630_game_task(UnkObj_A *, u16, u16);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern u8 func_09AF9DB0_game_task(Unk09AC46B0 *);
-void func_09AFB9D0_game_task(Unk09AC46B0 *p);
+void func_09AFB9D0_game_task(Unk089BC464 *p);
 }
 
-void func_09AFB9D0_game_task(Unk09AC46B0 *p) {
-    char *t;
+void func_09AFB9D0_game_task(Unk089BC464 *p) {
+    Unk089BC464_790_10 *t;
     Unk09A652A0 *g;
     s32 diff;
     s32 abs;
     s32 step;
 
-    t = (char *)p + 0x7A0;
+    t = &p->unk790.unk10;
     g = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (p->unk1D5) {
     case 0:
@@ -50,7 +51,7 @@ void func_09AFB9D0_game_task(Unk09AC46B0 *p) {
         if (p->unk414 <= 0) {
             func_09AC8630_game_task(p, 0, 0xB);
         } else {
-            p->unk464 = func_09AC8AF0_game_task(p, &p->unk200, (Vec *)(t + 0x10));
+            p->unk464 = func_09AC8AF0_game_task(p, &p->unk200, (Vec *)&t->unk10);
             p->unk464 = *(u16 *)&p->unk464;
             diff = (u16)(p->unk464 - p->unk1F4);
             step = 0x80;

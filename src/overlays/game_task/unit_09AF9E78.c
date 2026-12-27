@@ -4,6 +4,7 @@
  */
 #include "unk_player.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 /* func_09AF9E78_game_task (game_task.ovl, ULES01213) */
@@ -18,24 +19,24 @@ extern u8 D_089B5440[][6];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09AF9E78_game_task(Unk09AC46B0 *arg0, s32 arg1) {
-    char *s;
+    Unk089BC464_790_10 *s;
     Unk088CE05C *p;
-    s = (char *)arg0 + 0x7A0;
+    s = &((Unk089BC464_790 *)arg0->unk790)->unk10;
 
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     ((char *)p)[0x552] = 10;
     arg0->unk46E = 0;
     arg0->unk470 = arg1;
     arg0->unk472 = 0;
-    s[0x27] = 1;
+    s->unk27 = 1;
     switch (D_089B5440[arg0->unk470][0]) {
     case 1:
     case 4:
     case 5:
-        *(s16 *)(s + 0x28) = 30;
+        s->unk28 = 30;
         break;
     default:
-        *(s16 *)(s + 0x28) = 0;
+        s->unk28 = 0;
         break;
     }
 }

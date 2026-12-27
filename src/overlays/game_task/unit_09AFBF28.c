@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AFBF28_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
