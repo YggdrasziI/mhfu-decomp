@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
+
 #include "unk_ground.h"
 #include "unk_vec.h"
 
@@ -20,15 +22,15 @@ static inline void vec_copy(Vec *d, Vec *s) {
     }
 }
 
-u8 func_0888D2B4(char *arg0) {
+u8 func_0888D2B4(Unk089CBBE4_B0 *arg0) {
     f32 d;
     Vec hit;
     Vec a;
     Vec b;
-    char *p = arg0 + 0xA0;
-    if ((u8)func_09C3E2D0(D_09D1A060, (Vec *)(p + 0x50), (Vec *)(p + 0x40), &hit, 0x8009) != 0) {
+    Unk089CBBE4_B0_A0_0 *p = &arg0->unkA0.view0;
+    if ((u8)func_09C3E2D0(D_09D1A060, &p->unk50, &p->unk40, &hit, 0x8009) != 0) {
         vec_copy(&a, &hit);
-        vec_copy(&b, (Vec *)(p + 0x40));
+        vec_copy(&b, &p->unk40);
         a.y = 0.0f;
         b.y = 0.0f;
         {

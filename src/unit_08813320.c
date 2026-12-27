@@ -10,15 +10,15 @@ typedef int s32;
 typedef float f32;
 
 void func_08813320(Unk089CBBE4 *arg0, f32 fparg0, f32 fparg1) {
-    char *temp_a3;
+    Unk089CBBE4_B0_A0_4_10 *temp_a3;
 
-    arg0->unkB0[4].unkB0 = 0;
-    arg0->unkB0[4].unkE0 = 1;
-    temp_a3 = (char *)arg0 + 0x7E0;
-    ((s32 *)((char *)temp_a3 + 4))[arg0->unkB0[4].unk104] = 0;
-    *(s32 *)&arg0->unkB0[4].unk100 = 0x3F060A92;
-    ((s8 *)((char *)temp_a3 + 0x31))[arg0->unkB0[4].unk104] = 3;
-    ((f32 *)((char *)temp_a3 + 0x38))[arg0->unkB0[4].unk104] = fparg0;
-    ((f32 *)((char *)temp_a3 + 0x44))[arg0->unkB0[4].unk104] = fparg1;
-    arg0->unkB0[4].unkE4 = 0xF;
+    arg0->unkB0[4].unkA0.view4.unk10.unk0 = 0;
+    arg0->unkB0[4].unkA0.view4.unk10.unk30 = 1;
+    temp_a3 = &arg0->unkB0[4].unkA0.view4.unk10;
+    temp_a3->unk4[arg0->unkB0[4].unkA0.view4.unk10.unk54] = 0;
+    *(s32 *)&arg0->unkB0[4].unkA0.view4.unk10.unk50 = 0x3F060A92;
+    temp_a3->unk31[arg0->unkB0[4].unkA0.view4.unk10.unk54] = 3;
+    temp_a3->unk38[arg0->unkB0[4].unkA0.view4.unk10.unk54] = fparg0;
+    temp_a3->unk44[arg0->unkB0[4].unkA0.view4.unk10.unk54] = fparg1;
+    arg0->unkB0[4].unkA0.view4.unk10.unk34 = 0xF;
 }

@@ -234,12 +234,12 @@ void func_08815964(Unk089CBBE4 *arg0) {
     s32 dir;
     float rad;
 
-    arg0->unkB50[0] += (arg0->unk30[0] - arg0->unkB50[0]) / 9.0f;
-    arg0->unkB50[1] += (arg0->unk30[1] - arg0->unkB50[1]) / 9.0f;
-    arg0->unkB50[2] += (arg0->unk30[2] - arg0->unkB50[2]) / 9.0f;
-    arg0->unkB40[0] += (arg0->unk20[0] - arg0->unkB40[0]) / 9.0f;
-    arg0->unkB40[1] += (arg0->unk20[1] - arg0->unkB40[1]) / 9.0f;
-    arg0->unkB40[2] += (arg0->unk20[2] - arg0->unkB40[2]) / 9.0f;
+    arg0->unkB50[0] += (arg0->unk30.x - arg0->unkB50[0]) / 9.0f;
+    arg0->unkB50[1] += (arg0->unk30.y - arg0->unkB50[1]) / 9.0f;
+    arg0->unkB50[2] += (arg0->unk30.z - arg0->unkB50[2]) / 9.0f;
+    arg0->unkB40[0] += (arg0->unk20.x - arg0->unkB40[0]) / 9.0f;
+    arg0->unkB40[1] += (arg0->unk20.y - arg0->unkB40[1]) / 9.0f;
+    arg0->unkB40[2] += (arg0->unk20.z - arg0->unkB40[2]) / 9.0f;
     arg0->unkC += (arg0->unkA8 - arg0->unkC) / 9.0f;
     func_08815348((Unk089CBBE4 *)arg0);
     func_08814268((Unk089CBBE4 *)arg0, (Vec *)arg0->unkB40, (char *)(Vec *)arg0->unkB50, (Vec *)arg0->unkB60);

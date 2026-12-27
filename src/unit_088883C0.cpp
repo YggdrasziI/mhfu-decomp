@@ -7,7 +7,7 @@
 #include "unk_objects.h"
 
 /* func_088883C0: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
- * Updates the structure at arg0 + 0xA0 (two vectors and three halfword
+ * Updates the structure at &arg0->unkA0.view1 (two vectors and three halfword
  * angles) from the state at D_089CBBE4, rotates two offsets by the angles,
  * clips the result against func_09C3AAA8 and func_0888E5B8 and copies it to
  * arg0 (hypothesis: a camera). */
@@ -31,9 +31,9 @@ extern Unk09D1A060 *D_09D1A060;
 extern Vec D_08933AC0;
 extern Vec D_08933AD0;
 
-extern f32 func_0888E3DC(char *arg0);
-extern f32 func_0888E5B8(char *arg0, char *arg1, Unk088CE05C *arg2);
-extern s32 func_09C3AAA8(Unk09D1A060 *arg0, f32 *arg1, char *arg2, Vec *arg3, u16 arg4, f32 arg5);
+extern f32 func_0888E3DC(Unk089CBBE4_B0 *arg0);
+extern f32 func_0888E5B8(Unk089CBBE4_B0 *arg0, Vec *arg1, Unk088CE05C *arg2);
+extern s32 func_09C3AAA8(Unk09D1A060 *arg0, Vec *arg1, Vec *arg2, Vec *arg3, u16 arg4, f32 arg5);
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -160,9 +160,9 @@ void Unk089CBBE4_B0::func_088883C0() {
     Unk089CBBE4 *g;
     Unk088CE05C *s3;
     Unk089CBBE4_B0 *s1;
-    char *s0;
-    char *cam;
-    char *q;
+    Unk089CBBE4_B0_A0_0 *s0;
+    Unk089CBBE4_B0_A0_1 *cam;
+    Unk089CBBE4_B0_A0_0_6C *q;
     f32 h;
     f32 t;
     f32 u;
@@ -173,10 +173,10 @@ void Unk089CBBE4_B0::func_088883C0() {
     s16 a;
 
     g = D_089CBBE4;
-    cam = (char *)this + 0xA0;
+    cam = &this->unkA0.view1;
     s1 = (Unk089CBBE4_B0 *)&g->unkB0;
     s3 = g->unkA84;
-    s0 = (char *)s1 + 0xA0;
+    s0 = &s1->unkA0.view0;
     if (((u8 *)g)[0x141] == 0) {
         this->unk91 = 0;
         *(s32 *)&this->unk98 = 0;
@@ -184,23 +184,23 @@ void Unk089CBBE4_B0::func_088883C0() {
     }
     switch (this->unk98) {
     case 0:
-        if ((u8)s0[0x8F] == 0) {
+        if (s0->unk8F == 0) {
             this->unk91 = 0;
             *(s32 *)&this->unk98 = 0;
             return;
         }
-        vec_copy((Vec *)s1, (Vec *)(cam + 0x20));
-        *(s16 *)(cam + 0x30) = ((s8)s3->unk67E + 100) * 34 - 0xB00;
-        *(s16 *)(cam + 0x34) = 0x800;
-        *(s16 *)(cam + 0x32) = 0;
+        vec_copy((Vec *)s1, &cam->unk20);
+        cam->unk30 = ((s8)s3->unk67E + 100) * 34 - 0xB00;
+        cam->unk34 = 0x800;
+        cam->unk32 = 0;
         this->unk98++;
         this->unk9C = 1;
         this->unk94 = 9;
         this->unk190 = 1.0f / this->unk94;
         break;
     case 1:
-        *(s16 *)(cam + 0x30) += (s16)((s16)(((s8)s3->unk67E + 100) * 34 - 0xB00 - *(s16 *)(cam + 0x30)) >> 2);
-        if ((u8)s0[0x8F] == 0) {
+        cam->unk30 += (s16)((s16)(((s8)s3->unk67E + 100) * 34 - 0xB00 - cam->unk30) >> 2);
+        if (s0->unk8F == 0) {
             this->unk91 = 0;
             *(s32 *)&this->unk98 = 0;
             return;
@@ -211,21 +211,21 @@ void Unk089CBBE4_B0::func_088883C0() {
     ((u8 *)g)[0xA8D] = 1;
     ((u8 *)g)[0xA88] = 0;
 
-    diff = (u16)((s3->unk1F4 ^ 0x8000) - (*(s16 *)(s0 + 0x82) + *(s16 *)(cam + 0x32)));
+    diff = (u16)((s3->unk1F4 ^ 0x8000) - (s0->unk82 + cam->unk32));
     if (diff > 0x100 && diff < 0x7800) {
-        *(s16 *)(cam + 0x34) = -0x800;
+        cam->unk34 = -0x800;
     } else if (diff > 0x8800 && diff < 0xFF00) {
-        *(s16 *)(cam + 0x34) = 0x800;
+        cam->unk34 = 0x800;
     }
-    if (*(s16 *)(cam + 0x34) < 0) {
-        a = *(s16 *)(cam + 0x32);
+    if (cam->unk34 < 0) {
+        a = cam->unk32;
         if (a > -0x800) {
-            *(s16 *)(cam + 0x32) = a + (s16)(((s16)(-0x800 - a) * 6) >> 6);
+            cam->unk32 = a + (s16)(((s16)(-0x800 - a) * 6) >> 6);
         }
     } else {
-        a = *(s16 *)(cam + 0x32);
+        a = cam->unk32;
         if (a < 0x800) {
-            *(s16 *)(cam + 0x32) = a + (s16)(((s16)(0x800 - a) * 6) >> 6);
+            cam->unk32 = a + (s16)(((s16)(0x800 - a) * 6) >> 6);
         }
     }
 
@@ -238,27 +238,27 @@ void Unk089CBBE4_B0::func_088883C0() {
     case 1:
         this->unk9C++;
     case 2:
-        t = func_0888E3DC((char *)this);
-        q = *(char **)(s0 + 0x70);
+        t = func_0888E3DC(this);
+        q = s0->unk70;
         u = 1.0f - t;
         ofs0.x = 0.0f;
         ofs0.y = 0.0f;
-        ofs0.z = *(f32 *)(q + 8);
+        ofs0.z = q->unk8;
         vec_blend(&D_08933AC0, &ofs0, t, u);
         ofs1.z = 0.0f;
         ofs1.y = 0.0f;
         ofs1.x = 0.0f;
         vec_blend(&D_08933AD0, &ofs1, t, u);
-        h = 170.0f * u + *(f32 *)(q + 0x10) * t;
+        h = 170.0f * u + q->unk10 * t;
         break;
     }
 
-    *(f32 *)(cam + 0x10) = pos.x = s3->unk200.x;
-    *(f32 *)(cam + 0x14) = pos.y = s3->unk200.y + h;
-    *(f32 *)(cam + 0x18) = pos.z = s3->unk200.z;
+    cam->unk10.x = pos.x = s3->unk200.x;
+    cam->unk10.y = pos.y = s3->unk200.y + h;
+    cam->unk10.z = pos.z = s3->unk200.z;
 
-    ang.x = *(s16 *)(cam + 0x30);
-    ang.y = *(s16 *)(s0 + 0x82) + *(s16 *)(cam + 0x32);
+    ang.x = cam->unk30;
+    ang.y = s0->unk82 + cam->unk32;
     ang.z = 0;
     r0.x = 9.58738e-05f * (f32)(ang.x & 0xFFFF);
     r0.y = 9.58738e-05f * (f32)(ang.y & 0xFFFF);
@@ -267,14 +267,14 @@ void Unk089CBBE4_B0::func_088883C0() {
     mtx_identity(mtx);
     mtx_rot_xyz(mtx, r0.x, r0.y, r0.z);
     xform3(mtx, &ofs0, &v);
-    vec_add3((Vec *)(cam + 0x10), &v, (Vec *)cam);
-    if (func_09C3AAA8(D_09D1A060, &pos.x, cam, &hit, 0x8009, 28.0f) != 0) {
-        vec_copy(&hit, (Vec *)cam);
+    vec_add3(&cam->unk10, &v, &cam->unk0);
+    if (func_09C3AAA8(D_09D1A060, &pos, &cam->unk0, &hit, 0x8009, 28.0f) != 0) {
+        vec_copy(&hit, &cam->unk0);
     }
-    y = func_0888E5B8((char *)this, cam, s3);
-    y += *(f32 *)(*(char **)(s0 + 0x70) + 0x18);
-    if (y > *(f32 *)(cam + 4)) {
-        *(f32 *)(cam + 4) = y;
+    y = func_0888E5B8(this, &cam->unk0, s3);
+    y += s0->unk70->unk18;
+    if (y > cam->unk0.y) {
+        cam->unk0.y = y;
     }
 
     /* Same rotation with the angle offset removed. The temporaries set the
@@ -282,7 +282,7 @@ void Unk089CBBE4_B0::func_088883C0() {
     {
         f32 fx;
         f32 kk;
-        ang.y = *(s16 *)(s0 + 0x82);
+        ang.y = s0->unk82;
         fx = (f32)(ang.x & 0xFFFF);
         kk = 9.58738e-05f;
         r1.w = 0.0f;
@@ -294,14 +294,14 @@ void Unk089CBBE4_B0::func_088883C0() {
     mtx_rot_xyz(mtx, r1.x, r1.y, r1.z);
     xform3(mtx, &ofs1, &v);
 
-    p.x = *(f32 *)(cam + 0x10);
+    p.x = cam->unk10.x;
     p.y = 0.0f;
-    p.z = *(f32 *)(cam + 0x18);
+    p.z = cam->unk10.z;
     n.x = v.x;
     n.y = 0.0f;
     n.z = v.z;
-    vec_copy((Vec *)cam, &q0);
-    vec_add3((Vec *)(cam + 0x10), &v, &q1);
+    vec_copy(&cam->unk0, &q0);
+    vec_add3(&cam->unk10, &v, &q1);
     num = n.x * (p.x - q1.x) + n.y * (p.y - q1.y) + n.z * (p.z - q1.z);
     d.x = q1.x - q0.x;
     d.y = q1.y - q0.y;
@@ -313,9 +313,9 @@ void Unk089CBBE4_B0::func_088883C0() {
         q1.y = q1.y + d.y * t;
         q1.z = q1.z + d.z * t;
     }
-    vec_copy2((Vec *)(cam + 0x10), &q1);
+    vec_copy2(&cam->unk10, &q1);
     this->unk80 = s1->unk80;
     this->unk88 = s1->unk88;
-    vec_copy((Vec *)cam, (Vec *)this->unk0);
-    vec_copy((Vec *)(cam + 0x10), (Vec *)this->unk10);
+    vec_copy(&cam->unk0, &this->unk0);
+    vec_copy(&cam->unk10, &this->unk10);
 }

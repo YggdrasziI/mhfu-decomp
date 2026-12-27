@@ -3,32 +3,20 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_camera.h"
+
 typedef short s16;
 
-typedef struct {
-    char pad[0x5C];
-    s16 cur[2];  /* 0x5C */
-    s16 base[2]; /* 0x60 */
-} Sub;
+void func_0888E28C(Unk089CBBE4_B0 *arg0, s16 *out) {
+    Unk089CBBE4_B0_A0_5 *s = &arg0->unkA0.view5;
 
-typedef struct {
-    char pad[0x94];
-    s16 num;     /* 0x94 */
-    s16 den;     /* 0x96 */
-    char pad2[0xA0 - 0x98];
-    Sub sub;     /* 0xA0 */
-} Obj;
-
-void func_0888E28C(Obj *arg0, s16 *out) {
-    Sub *s = &arg0->sub;
-
-    if (arg0->den > 0) {
-        out[0] = s->cur[0] - s->base[0];
-        out[0] = s->base[0] + out[0] * arg0->num / arg0->den;
-        out[1] = s->cur[1] - s->base[1];
-        out[1] = s->base[1] + out[1] * arg0->num / arg0->den;
+    if (arg0->unk96 > 0) {
+        out[0] = s->unk5C[0] - s->unk60[0];
+        out[0] = s->unk60[0] + out[0] * arg0->unk94 / arg0->unk96;
+        out[1] = s->unk5C[1] - s->unk60[1];
+        out[1] = s->unk60[1] + out[1] * arg0->unk94 / arg0->unk96;
     } else {
-        out[0] = s->cur[0];
-        out[1] = s->cur[1];
+        out[0] = s->unk5C[0];
+        out[1] = s->unk5C[1];
     }
 }

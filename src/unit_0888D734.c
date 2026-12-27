@@ -10,23 +10,17 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-typedef struct {
-    u8 pad0[0x35];
-    u8 unk35;
-    s16 unk36;
-} Sub0xA0;
-
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D1A060 *D_09D1A060;
 extern float func_09C3DA00(Unk09D1A060 *, Vec *);
 
-s32 func_0888D734(char *arg0) {
+s32 func_0888D734(Unk089CBBE4_B0 *arg0) {
     Unk088CE05C *p;
-    Sub0xA0 *b;
+    Unk089CBBE4_B0_A0_0 *b;
     u8 flags;
     float r;
 
-    b = (Sub0xA0 *)(arg0 + 0xA0);
+    b = &arg0->unkA0.view0;
     p = D_089CBBE4->unkA84;
     if (p->unk298 == 2) {
         b->unk35 = 0;

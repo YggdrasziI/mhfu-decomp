@@ -15,20 +15,20 @@ extern u8 func_0888D600(Unk089CBBE4_B0 *);
 
 void func_0888D004(Unk089CBBE4_B0 *arg0) {
     Unk089CBBE4 *g = D_089CBBE4;
-    char *p = (char *)arg0 + 0xA0;
+    Unk089CBBE4_B0_A0_0 *p = &arg0->unkA0.view0;
 
     if (g->unkA8D == 0 && g->unkB0[5].unk91 == 0) {
         if (func_0888D600(arg0) == 1) {
-            *(u16 *)(p + 0x84) = g->unkA70;
-            *(u16 *)(p + 0x86) = g->unkA72;
+            p->unk84 = g->unkA70;
+            p->unk86 = g->unkA72;
             return;
         }
         if (D_08A62C60->unk74 == 0) {
-            *(u16 *)(p + 0x84) = g->unkA70 & 0x100;
-            *(u16 *)(p + 0x86) = g->unkA72 & 0x100;
+            p->unk84 = g->unkA70 & 0x100;
+            p->unk86 = g->unkA72 & 0x100;
             return;
         }
     }
-    *(u16 *)(p + 0x86) = 0;
-    *(u16 *)(p + 0x84) = 0;
+    p->unk86 = 0;
+    p->unk84 = 0;
 }

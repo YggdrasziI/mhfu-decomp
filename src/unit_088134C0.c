@@ -13,7 +13,7 @@ typedef int s32;
 
 s32 func_088134C0(Unk089CBBE4 *arg0) {
     s32 r = 1;
-    s32 m = arg0->unkB0[4].unkE0;
+    s32 m = arg0->unkB0[4].unkA0.view4.unk10.unk30;
 
     if (m != 1 && m != 3) {
         r = 0;

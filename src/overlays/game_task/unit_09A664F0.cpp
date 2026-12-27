@@ -335,7 +335,7 @@ void func_09A664F0_game_task(Unk09A652A0 *o) {
                 func_09A6EB50_game_task(o);
             } else if ((o->unk1E8 == 1 || o->unk1E8 == 5) && o->unk564 == 0 && (s32)((o->unk410 & 8) != 0) == 1 &&
                        o->unk298 != 2 && o->unk298 != 6 &&
-                       (D_089CBBE4->unkB0[0].unk12F != 0 || D_089CBBE4->unkA8D != 0 ||
+                       (D_089CBBE4->unkB0[0].unkA0.view0.unk8F != 0 || D_089CBBE4->unkA8D != 0 ||
                         D_089CC438->unk6ADE0 == 1)) {
                 func_09A6EA30_game_task(o);
             }

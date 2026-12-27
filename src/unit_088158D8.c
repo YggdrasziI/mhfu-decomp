@@ -31,8 +31,8 @@ static inline void vec_copy(float *dst, float *src) {
 
 void func_088158D8(Unk089CBBE4 *arg0, float *arg1, float *arg2, float arg3) {
     vec_set(arg0->unkB60, 0.0f, 1.0f, 0.0f, 0.0f);
-    vec_copy(arg0->unk20, arg1);
-    vec_copy(arg0->unk30, arg2);
+    vec_copy(&arg0->unk20.x, arg1);
+    vec_copy(&arg0->unk30.x, arg2);
     vec_copy(arg0->unkB40, arg1);
     vec_copy(arg0->unkB50, arg2);
     arg0->unkA8 = arg3;

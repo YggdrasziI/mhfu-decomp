@@ -6,23 +6,19 @@
 /* func_0888B1C0: command list interpreter; one VFPU asm block
  * (notes/COMPILER.md, "VFPU in asm blocks"). */
 
+#include "unk_camera.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 typedef float f32;
 
-#define B(p, o) (*(s8 *)((char *)(p) + (o)))
-#define UB(p, o) (*(u8 *)((char *)(p) + (o)))
-#define H(p, o) (*(s16 *)((char *)(p) + (o)))
-#define W(p, o) (*(s32 *)((char *)(p) + (o)))
-#define F(p, o) (*(f32 *)((char *)(p) + (o)))
-#define P(p, o) (*(char **)((char *)(p) + (o)))
 
-extern void func_0888E788(char *, char *, char *);
-extern void func_0888E8E8(char *, char *, char *);
-extern void func_0888EA44(char *, s32);
-extern void func_0888EAF8(char *, char *);
+extern void func_0888E788(Unk089CBBE4_B0 *, Vec *, s32 *);
+extern void func_0888E8E8(Unk089CBBE4_B0 *, Vec *, s32 *);
+extern void func_0888EA44(Unk089CBBE4_B0 *, s32);
+extern void func_0888EAF8(Unk089CBBE4_B0 *, char *);
 
 typedef struct {
     char pad0[0x94];
@@ -37,185 +33,185 @@ static inline void copy_q(char *src, char *dst) {
     }
 }
 
-s32 func_0888B1C0(char *arg0) {
+s32 func_0888B1C0(Unk089CBBE4_B0 *arg0) {
     char *cmd;
     char *wcmd;
-    char *st;
+    Unk089CBBE4_B0_A0_5 *st;
     s32 result;
     char *cur;
     s32 running;
 
-    cur = P(arg0, 0xE0);
-    st = arg0 + 0xA0;
+    cur = arg0->unkA0.view5.unk40;
+    st = &arg0->unkA0.view5;
     running = 1;
-    UB(arg0, 0x139) = 0;
+    arg0->unkA0.view5.unk99 = 0;
     do {
         wcmd = cur;
         cmd = cur;
-        cur += B(cmd, 1) * 4;
-        switch (B(cmd, 0)) {
+        cur += *(s8 *)(cmd + 1) * 4;
+        switch (*(s8 *)(cmd + 0)) {
         case 0:
-            B(st, 0x48) = B(cmd, 2);
+            st->unk48 = *(s8 *)(cmd + 2);
             break;
         case 1:
-            B(st, 0x49) = B(cmd, 2);
-            B(st, 0x4B) = B(cmd, 3);
+            st->unk49 = *(s8 *)(cmd + 2);
+            st->unk4B = *(s8 *)(cmd + 3);
             break;
         case 2:
-            func_0888E788(arg0, st, wcmd);
+            func_0888E788(arg0, &st->unk0, (s32 *)wcmd);
             break;
         case 3:
-            func_0888E788(arg0, st + 0x10, wcmd);
+            func_0888E788(arg0, &st->unk10, (s32 *)wcmd);
             break;
         case 4:
-            B(st, 0x4A) = B(cmd, 2);
-            B(st, 0x4C) = B(cmd, 3);
+            st->unk4A = *(s8 *)(cmd + 2);
+            st->unk4C = *(s8 *)(cmd + 3);
             break;
         case 5:
-            func_0888E8E8(arg0, st + 0x20, wcmd);
+            func_0888E8E8(arg0, &st->unk20, (s32 *)wcmd);
             break;
         case 6:
-            func_0888E8E8(arg0, st + 0x30, wcmd);
+            func_0888E8E8(arg0, &st->unk30, (s32 *)wcmd);
             break;
         case 7:
-            B(st, 0x4D) = B(cmd, 2);
+            st->unk4D = *(s8 *)(cmd + 2);
             break;
         case 8:
-            H(st, 0x5C) = H(cmd, 2);
+            st->unk5C[0] = *(s16 *)(cmd + 2);
             break;
         case 9:
-            H(st, 0x60) = H(cmd, 2);
+            st->unk60[0] = *(s16 *)(cmd + 2);
             break;
         case 10:
-            H(st, 0x5E) = H(cmd, 2);
+            st->unk5C[1] = *(s16 *)(cmd + 2);
             break;
         case 11:
-            H(st, 0x62) = H(cmd, 2);
+            st->unk60[1] = *(s16 *)(cmd + 2);
             break;
         case 12:
-            F(st, 0x54) = 0.0625f * (f32)W(wcmd, 4);
+            st->unk54 = 0.0625f * (f32)*(s32 *)(wcmd + 4);
             break;
         case 13:
-            F(st, 0x58) = 0.0625f * (f32)W(wcmd, 4);
+            st->unk58 = 0.0625f * (f32)*(s32 *)(wcmd + 4);
             break;
         case 14:
-            H(st, 0x64) = H(cmd, 2);
+            st->unk64 = *(s16 *)(cmd + 2);
             break;
         case 15:
-            H(st, 0x66) = H(cmd, 2);
+            st->unk66 = *(s16 *)(cmd + 2);
             break;
         case 16:
-            H(st, 0x68) = H(cmd, 2);
+            st->unk68 = *(s16 *)(cmd + 2);
             break;
         case 17:
-            H(st, 0x6A) = H(cmd, 2);
+            st->unk6A = *(s16 *)(cmd + 2);
             break;
         case 18:
-            H(arg0, 0x94) = H(arg0, 0x96) = H(cmd, 2);
+            arg0->unk94 = arg0->unk96 = *(s16 *)(cmd + 2);
             break;
         case 19:
-            H(st, 0x6C) = H(cmd, 2);
+            st->unk6C[0].unk0 = *(s16 *)(cmd + 2);
             break;
         case 20:
-            H(st, 0x6E) = H(cmd, 2);
+            st->unk6C[0].unk2 = *(s16 *)(cmd + 2);
             break;
         case 21:
-            H(st, 0x70) = H(cmd, 2);
+            st->unk6C[0].unk4 = *(s16 *)(cmd + 2);
             break;
         case 22:
-            H(st, 0x72) = H(cmd, 2);
+            st->unk6C[0].unk6 = *(s16 *)(cmd + 2);
             break;
         case 23:
-            H(st, 0x74) = H(cmd, 2);
+            st->unk6C[1].unk0 = *(s16 *)(cmd + 2);
             break;
         case 24:
-            H(st, 0x76) = H(cmd, 2);
+            st->unk6C[1].unk2 = *(s16 *)(cmd + 2);
             break;
         case 25:
-            H(st, 0x78) = H(cmd, 2);
+            st->unk6C[1].unk4 = *(s16 *)(cmd + 2);
             break;
         case 26:
-            H(st, 0x7A) = H(cmd, 2);
+            st->unk6C[1].unk6 = *(s16 *)(cmd + 2);
             break;
         case 27:
-            H(st, 0x7C) = H(cmd, 2);
+            st->unk6C[2].unk0 = *(s16 *)(cmd + 2);
             break;
         case 28:
-            H(st, 0x7E) = H(cmd, 2);
+            st->unk6C[2].unk2 = *(s16 *)(cmd + 2);
             break;
         case 29:
-            H(st, 0x80) = H(cmd, 2);
+            st->unk6C[2].unk4 = *(s16 *)(cmd + 2);
             break;
         case 30:
-            H(st, 0x82) = H(cmd, 2);
+            st->unk6C[2].unk6 = *(s16 *)(cmd + 2);
             break;
         case 31:
-            H(st, 0x84) = H(cmd, 2);
+            st->unk6C[3].unk0 = *(s16 *)(cmd + 2);
             break;
         case 32:
-            H(st, 0x86) = H(cmd, 2);
+            st->unk6C[3].unk2 = *(s16 *)(cmd + 2);
             break;
         case 33:
-            H(st, 0x88) = H(cmd, 2);
+            st->unk6C[3].unk4 = *(s16 *)(cmd + 2);
             break;
         case 34:
-            H(st, 0x8A) = H(cmd, 2);
+            st->unk6C[3].unk6 = *(s16 *)(cmd + 2);
             break;
         case 35:
-            B(st + B(cmd, 2), 0x8C) = B(cmd, 3);
+            st->unk8C[*(s8 *)(cmd + 2)] = *(s8 *)(cmd + 3);
             break;
         case 36:
-            func_0888EA44(arg0, B(cmd, 2));
+            func_0888EA44(arg0, *(s8 *)(cmd + 2));
             break;
         case 37:
-            UB(st, 0x98) = (H(cmd, 2) >> 14) & 3;
-            F(st, 0x94) = 0.0009765625f * (f32)(H(cmd, 2) & 0x3FFF);
+            st->unk98 = (*(s16 *)(cmd + 2) >> 14) & 3;
+            st->unk94 = 0.0009765625f * (f32)(*(s16 *)(cmd + 2) & 0x3FFF);
             break;
         case 38:
-            H(arg0, 0x94) = H(arg0, 0x96) = H(cmd, 2);
-            P(st, 0x44) = cur;
+            arg0->unk94 = arg0->unk96 = *(s16 *)(cmd + 2);
+            st->unk44 = cur;
             break;
         case 39:
-            if (B(cmd, 2) != 0) {
+            if (*(s8 *)(cmd + 2) != 0) {
                 func_0888EAF8(arg0, wcmd);
             }
-            H(arg0, 0x94) = H(arg0, 0x94) - 1;
-            if (((Obj *)arg0)->count <= 0 || ((Obj *)arg0)->rem >= 0) {
-                cur = P(st, 0x44);
+            arg0->unk94 = arg0->unk94 - 1;
+            if (arg0->unk96 <= 0 || arg0->unk94 >= 0) {
+                cur = st->unk44;
                 running = 0;
                 result = 0;
             } else {
-                copy_q(arg0, st);
-                copy_q(arg0 + 0x10, st + 0x20);
-                H(st, 0x5C) = H(st, 0x60);
-                H(st, 0x5E) = H(st, 0x62);
-                H(st, 0x64) = H(st, 0x66);
-                H(st, 0x68) = H(st, 0x6A);
-                H(st, 0x6E) = 0;
-                H(st, 0x76) = 0;
-                H(st, 0x7E) = 0;
-                H(st, 0x86) = 0;
-                H(st, 0x70) = H(st, 0x72);
-                H(st, 0x78) = H(st, 0x7A);
-                H(st, 0x80) = H(st, 0x82);
-                H(st, 0x88) = H(st, 0x8A);
-                UB(st, 0x98) = 0;
-                F(st, 0x94) = 1.0f;
-                H(arg0, 0x96) = H(arg0, 0x94) = -1;
+                copy_q((char *)&arg0->unk0, (char *)&st->unk0);
+                copy_q((char *)&arg0->unk10, (char *)&st->unk20);
+                st->unk5C[0] = st->unk60[0];
+                st->unk5C[1] = st->unk60[1];
+                st->unk64 = st->unk66;
+                st->unk68 = st->unk6A;
+                st->unk6C[0].unk2 = 0;
+                st->unk6C[1].unk2 = 0;
+                st->unk6C[2].unk2 = 0;
+                st->unk6C[3].unk2 = 0;
+                st->unk6C[0].unk4 = st->unk6C[0].unk6;
+                st->unk6C[1].unk4 = st->unk6C[1].unk6;
+                st->unk6C[2].unk4 = st->unk6C[2].unk6;
+                st->unk6C[3].unk4 = st->unk6C[3].unk6;
+                st->unk98 = 0;
+                st->unk94 = 1.0f;
+                arg0->unk96 = arg0->unk94 = -1;
             }
             break;
         case 40:
             func_0888EAF8(arg0, wcmd);
             break;
         case 43:
-            UB(st, 0x9B) = 1;
+            st->unk9B = 1;
             break;
         case 45:
-            P(st, 0x90) = cur;
+            st->unk90 = cur;
             break;
         case 44:
-            if (P(st, 0x90) != 0) {
-                cur = P(st, 0x90);
+            if (st->unk90 != 0) {
+                cur = st->unk90;
             }
             break;
         default:
@@ -226,10 +222,10 @@ s32 func_0888B1C0(char *arg0) {
             result = -1;
             break;
         }
-        if (UB(st, 0x99) != 0) {
+        if (st->unk99 != 0) {
             return 1;
         }
-        P(st, 0x40) = cur;
+        st->unk40 = cur;
     } while (running);
     return result;
 }

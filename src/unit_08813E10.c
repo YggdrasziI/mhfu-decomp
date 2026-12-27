@@ -7,9 +7,9 @@
 typedef unsigned char u8;
 
 u8 func_08813E10(Unk089CBBE4 *arg0) {
-    return arg0->unkB0[5].unkEE;
+    return arg0->unkB0[5].unkA0.view5.unk4E;
 }
 
 u8 func_08813E18(Unk089CBBE4 *arg0) {
-    return arg0->unkB0[5].unk13A;
+    return arg0->unkB0[5].unkA0.view5.unk9A;
 }

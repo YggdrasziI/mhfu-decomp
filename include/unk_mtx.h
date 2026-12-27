@@ -10,4 +10,6 @@ typedef union Mtx {
     /* 0x0 */ Vec r[4];
 } __attribute__((aligned(16))) Mtx;
 
+typedef Mtx MtxA4 __attribute__((aligned(4))); /* as VecA4 */
+
 #endif

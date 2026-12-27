@@ -10,7 +10,7 @@ typedef int s32;
 
 s32 func_08813DD8(Unk089CBBE4 *arg0) {
     char *p = (char *)arg0 + 0x970;
-    s8 v = arg0->unkB0[5].unkEF;
+    s8 v = arg0->unkB0[5].unkA0.view5.unk4F;
 
     if (v) {
         return v;

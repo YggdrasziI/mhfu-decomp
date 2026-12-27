@@ -18,36 +18,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    Vec pos;
-    Vec tgt;
-    char pad20[0x60];
-    f32 f80;
-    char pad84[4];
-    f32 f88;
-    char pad8C[5];
-    u8 f91;
-} Cam;
-
-typedef struct {
-    u8 state;
-    char pad01[3];
-    char *ptr[3];
-    Vec v10;
-    Vec v20;
-    u8 mode;
-    u8 kind[3];
-    s16 duration;
-    s16 timer;
-    f32 a[3];
-    f32 b[3];
-    f32 f50;
-    s32 count;
-    f32 c[6];
-    Vec pos[3];
-    Vec tgt[3];
-} State;
-
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62C68;
 
@@ -128,10 +98,10 @@ static inline void vec_scale3(Vec *dst, Vec *src, float s) {
     }
 }
 
-void func_0888A8C0(Cam *arg0, State *arg1) {
+void func_0888A8C0(Unk089CBBE4_B0 *arg0, Unk089CBBE4_B0_A0_4_10 *arg1) {
     Unk089CBBE4 *g;
     Unk088CE05C *base;
-    Cam *cam;
+    Unk089CBBE4_B0 *cam;
     s32 i;
     u8 state;
     char *p;
@@ -142,85 +112,84 @@ void func_0888A8C0(Cam *arg0, State *arg1) {
     g = D_089CBBE4;
     base = g->unkA84;
     {
-        char *e = (char *)g + g->unkA8D * 0x1A0;
-        cam = (Cam *)(e + 0xB0);
-        arg0->f91 = 0;
-        vec_copy(&cam->pos, &arg1->pos[0]);
-        vec_copy(&cam->tgt, &arg1->tgt[0]);
-        arg1->c[0] = cam->f88;
+        cam = &g->unkB0[g->unkA8D];
+        arg0->unk91 = 0;
+        vec_copy(&cam->unk0, &arg1->unk70[0]);
+        vec_copy(&cam->unk10, &arg1->unkA0[0]);
+        arg1->unk58[0] = cam->unk88;
     }
 
-    state = arg1->state;
+    state = arg1->unk0;
     switch (state) {
     case 0:
-        if (arg1->mode != 0) {
-            if (arg1->mode == 1) {
-                arg1->timer = 0;
+        if (arg1->unk30 != 0) {
+            if (arg1->unk30 == 1) {
+                arg1->unk36 = 0;
             }
-            arg1->state++;
-            if (arg1->count != 0) {
-                vec_copy(&arg0->pos, &arg1->pos[arg1->count]);
-                vec_copy(&arg0->tgt, &arg1->tgt[arg1->count]);
-                arg1->c[arg1->count] = arg0->f88;
+            arg1->unk0++;
+            if (arg1->unk54 != 0) {
+                vec_copy(&arg0->unk0, &arg1->unk70[arg1->unk54]);
+                vec_copy(&arg0->unk10, &arg1->unkA0[arg1->unk54]);
+                arg1->unk58[arg1->unk54] = arg0->unk88;
             }
-            arg1->count++;
+            arg1->unk54++;
             break;
         }
         return;
     case 1:
-        if (arg1->mode == 3) {
-            arg1->state = state + 1;
+        if (arg1->unk30 == 3) {
+            arg1->unk0 = state + 1;
             break;
         }
-        if (arg1->timer < arg1->duration) {
-            if (++arg1->timer >= arg1->duration) {
-                arg1->mode = 2;
+        if (arg1->unk36 < arg1->unk34) {
+            if (++arg1->unk36 >= arg1->unk34) {
+                arg1->unk30 = 2;
             }
         }
         break;
     case 2:
-        if (arg1->timer > 0) {
-            arg1->timer--;
+        if (arg1->unk36 > 0) {
+            arg1->unk36--;
         }
-        if (arg1->mode == 1) {
-            arg1->state = 1;
+        if (arg1->unk30 == 1) {
+            arg1->unk0 = 1;
             break;
         }
-        if (arg1->timer == 0) {
-            if (--arg1->count != 0) {
-                arg1->state = 1;
-                arg1->mode = 2;
-                arg1->timer = 15;
-                arg1->duration = 15;
+        if (arg1->unk36 == 0) {
+            if (--arg1->unk54 != 0) {
+                arg1->unk0 = 1;
+                arg1->unk30 = 2;
+                arg1->unk36 = 15;
+                arg1->unk34 = 15;
             } else {
-                arg1->state = 0;
-                arg1->mode = 0;
-                arg1->timer = 0;
+                arg1->unk0 = 0;
+                arg1->unk30 = 0;
+                arg1->unk36 = 0;
                 return;
             }
         }
         break;
     }
 
-    i = arg1->count - 1;
-    t = func_0888AF68((s32)arg0, arg1->timer, arg1->duration, arg1->state);
-    switch (arg1->kind[i]) {
+    i = arg1->unk54 - 1;
+    t = func_0888AF68((s32)arg0, arg1->unk36, arg1->unk34, arg1->unk0);
+    switch (arg1->unk31[i]) {
     case 0:
-        p = arg1->ptr[i];
+        p = arg1->unk4[i];
         if (*(u8 *)(p + 0x1E8) == 4) {
-            vec_blend_mid(&base->unk200, &arg1->v20, (Vec *)(p + 0x200), 0.5f, 0.5f);
-            arg1->v20.y += 64.0f;
+            vec_blend_mid(&base->unk200, &arg1->unk20, (Vec *)(p + 0x200), 0.5f, 0.5f);
+            arg1->unk20.y += 64.0f;
         } else {
-            vec_blend(&arg1->v10, &base->unk200, &arg1->v20, 0.5f, 0.5f);
-            arg1->v20.y += 150.0f;
+            vec_blend(&arg1->unk10, &base->unk200, &arg1->unk20, 0.5f, 0.5f);
+            arg1->unk20.y += 150.0f;
         }
-        vec_copy(&arg1->pos[i], &arg0->pos);
+        vec_copy(&arg1->unk70[i], &arg0->unk0);
         break;
     case 1:
     case 4:
     case 5:
         if (D_089CBBE4->unkAA9 == 1) {
-            switch (arg1->kind[i]) {
+            switch (arg1->unk31[i]) {
             case 1:
             case 5:
                 hiA = 160.0f;
@@ -236,46 +205,46 @@ void func_0888A8C0(Cam *arg0, State *arg1) {
                 break;
             }
             if (D_08A62C68 & 0x10) {
-                arg1->a[i] += 2.0f;
-                if (arg1->a[i] > hiA) {
-                    arg1->a[i] = hiA;
+                arg1->unk38[i] += 2.0f;
+                if (arg1->unk38[i] > hiA) {
+                    arg1->unk38[i] = hiA;
                 }
             }
             if (D_08A62C68 & 0x40) {
-                arg1->a[i] -= 2.0f;
-                if (arg1->a[i] < loA) {
-                    arg1->a[i] = loA;
+                arg1->unk38[i] -= 2.0f;
+                if (arg1->unk38[i] < loA) {
+                    arg1->unk38[i] = loA;
                 }
             }
             if (D_08A62C68 & 0x80) {
-                arg1->b[i] -= 8.0f;
-                if (arg1->b[i] < loB) {
-                    arg1->b[i] = loB;
+                arg1->unk44[i] -= 8.0f;
+                if (arg1->unk44[i] < loB) {
+                    arg1->unk44[i] = loB;
                 }
             }
             if (D_08A62C68 & 0x20) {
-                arg1->b[i] += 8.0f;
-                if (arg1->b[i] > hiB) {
-                    arg1->b[i] = hiB;
+                arg1->unk44[i] += 8.0f;
+                if (arg1->unk44[i] > hiB) {
+                    arg1->unk44[i] = hiB;
                 }
             }
         }
     case 3:
-        vec_copy(&base->unk200, &arg1->v20);
-        arg1->v20.y += arg1->a[i];
-        vec_sub3(&dir, &arg1->pos[i], &arg1->v20);
+        vec_copy(&base->unk200, &arg1->unk20);
+        arg1->unk20.y += arg1->unk38[i];
+        vec_sub3(&dir, &arg1->unk70[i], &arg1->unk20);
         vec_normalize4(&dir, &dir);
-        vec_scale3(&dir, &dir, arg1->b[i]);
-        func_08897BD8(&dir, &arg1->v20, &dir);
-        vec_blend(&arg1->pos[i], &dir, &arg0->pos, t, 1.0f - t);
+        vec_scale3(&dir, &dir, arg1->unk44[i]);
+        func_08897BD8(&dir, &arg1->unk20, &dir);
+        vec_blend(&arg1->unk70[i], &dir, &arg0->unk0, t, 1.0f - t);
         break;
     case 2:
-        vec_blend(&arg1->pos[i], &arg1->v10, &arg0->pos, t, 1.0f - t);
+        vec_blend(&arg1->unk70[i], &arg1->unk10, &arg0->unk0, t, 1.0f - t);
         break;
     }
 
-    vec_blend(&arg1->tgt[i], &arg1->v20, &arg0->tgt, t, 1.0f - t);
-    arg0->f88 = arg1->f50 * t + arg1->c[i] * (1.0f - t);
-    arg0->f80 = cam->f80;
-    arg0->f91 = 1;
+    vec_blend(&arg1->unkA0[i], &arg1->unk20, &arg0->unk10, t, 1.0f - t);
+    arg0->unk88 = arg1->unk50 * t + arg1->unk58[i] * (1.0f - t);
+    arg0->unk80 = cam->unk80;
+    arg0->unk91 = 1;
 }

@@ -27,56 +27,6 @@ typedef float f32;
 
 /* Oscillator of the camera: phase, phase step, two amplitudes. */
 typedef struct {
-    s16 phase;
-    s16 step;
-    s16 a;
-    s16 b;
-} Osc;
-
-typedef struct {
-    Vec unk0;
-    Vec unk10;
-    Vec unk20;
-    Vec unk30;
-    u8 pad40[8];
-    u8 unk48;
-    u8 unk49;
-    u8 unk4A;
-    u8 unk4B;
-    u8 unk4C;
-    u8 unk4D;
-    u8 pad4E[6];
-    f32 unk54;
-    f32 unk58;
-    u8 pad5C[8];
-    s16 unk64;
-    s16 unk66;
-    s16 unk68;
-    s16 unk6A;
-    Osc osc[4];
-    u8 rnd[4];
-    u8 pad90[4];
-    f32 unk94;
-    u8 unk98;
-    u8 pad99[2];
-    u8 unk9B;
-} Cam;
-
-typedef struct {
-    Vec unk0;
-    Vec unk10;
-    u8 pad20[0x60];
-    f32 unk80;
-    f32 unk84;
-    f32 unk88;
-    u8 pad8C[8];
-    s16 unk94;
-    s16 unk96;
-    u8 pad98[8];
-    Cam unkA0;
-} Obj;
-
-typedef struct {
     u8 pad0[0xD0];
     Mtx m;
     u8 pad110[0x140];
@@ -94,8 +44,8 @@ extern Unk09D1A060 *D_09D1A060;
 extern Unk08A631A0 *D_08A631A0;
 
 extern float func_08897D4C(float, float);
-extern void func_0888E28C(Obj *, s16 *);
-extern Mtx *func_0888E218(Obj *);
+extern void func_0888E28C(Unk089CBBE4_B0 *, s16 *);
+extern Mtx *func_0888E218(Unk089CBBE4_B0 *);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
 extern s32 func_09C3AAA8(Unk09D1A060 *, Vec *, Vec *, f32, Vec *, u16);
 extern float func_09C3DA00(Unk09D1A060 *, Vec *);
@@ -260,10 +210,10 @@ static inline float cos_vfpu(float x) {
     return r;
 }
 
-void func_0888EAF8(Obj *arg0, char *arg1) {
+void func_0888EAF8(Unk089CBBE4_B0 *arg0, char *arg1) {
     s16 ang[2];
     Pl *pl;
-    Cam *c;
+    Unk089CBBE4_B0_A0_5 *c;
     f32 t;
     f32 u;
     f32 a;
@@ -273,7 +223,7 @@ void func_0888EAF8(Obj *arg0, char *arg1) {
     f32 cs;
 
     pl = ((Pl *)D_089CBBE4->unkA84);
-    c = &arg0->unkA0;
+    c = &arg0->unkA0.view5;
     if (arg0->unk96 > 0) {
         t = (f32)arg0->unk94 / (f32)arg0->unk96;
         switch (c->unk98) {
@@ -383,47 +333,47 @@ void func_0888EAF8(Obj *arg0, char *arg1) {
         arg0->unk80 = 9.58738019e-05f * (f32)c->unk64 * t + 9.58738019e-05f * (f32)c->unk66 * u;
         arg0->unk88 = 9.58738019e-05f * (f32)c->unk68 * t + 9.58738019e-05f * (f32)c->unk6A * u;
 
-        if (c->osc[2].step != 0) {
-            amp = (f32)c->osc[2].a * t + (f32)c->osc[2].b * u;
-            cs = cos_vfpu(3.14159274f * (f32)c->osc[2].phase / 32768.0f);
-            c->osc[2].phase += c->osc[2].step;
+        if (c->unk6C[2].unk2 != 0) {
+            amp = (f32)c->unk6C[2].unk4 * t + (f32)c->unk6C[2].unk6 * u;
+            cs = cos_vfpu(3.14159274f * (f32)c->unk6C[2].unk0 / 32768.0f);
+            c->unk6C[2].unk0 += c->unk6C[2].unk2;
             a = amp * cs;
-            if (c->rnd[2] != 0) {
-                a = a + 3.06372567e-05f * (a * (f32)c->rnd[2] * (f32)(s32)((u8)func_088900C4(D_08A631A0, 1) - 0x80));
+            if (c->unk8C[2] != 0) {
+                a = a + 3.06372567e-05f * (a * (f32)c->unk8C[2] * (f32)(s32)((u8)func_088900C4(D_08A631A0, 1) - 0x80));
             }
             arg0->unk80 += 9.58738019e-05f * a;
         }
-        if (c->osc[3].step != 0) {
-            amp = (f32)c->osc[3].a * t + (f32)c->osc[3].b * u;
-            cs = cos_vfpu(3.14159274f * (f32)c->osc[3].phase / 32768.0f);
-            c->osc[3].phase += c->osc[3].step;
+        if (c->unk6C[3].unk2 != 0) {
+            amp = (f32)c->unk6C[3].unk4 * t + (f32)c->unk6C[3].unk6 * u;
+            cs = cos_vfpu(3.14159274f * (f32)c->unk6C[3].unk0 / 32768.0f);
+            c->unk6C[3].unk0 += c->unk6C[3].unk2;
             a = amp * cs;
-            if (c->rnd[3] != 0) {
-                a = a + 3.06372567e-05f * (a * (f32)c->rnd[3] * (f32)(s32)((u8)func_088900C4(D_08A631A0, 1) - 0x80));
+            if (c->unk8C[3] != 0) {
+                a = a + 3.06372567e-05f * (a * (f32)c->unk8C[3] * (f32)(s32)((u8)func_088900C4(D_08A631A0, 1) - 0x80));
             }
             arg0->unk88 += 9.58738019e-05f * a;
         }
 
         w.x = w.y = 0.0f;
         flag = 0;
-        if (c->osc[0].step != 0) {
-            amp = (f32)c->osc[0].a * t + (f32)c->osc[0].b * u;
-            cs = cos_vfpu(3.14159274f * (f32)c->osc[0].phase / 32768.0f);
-            c->osc[0].phase += c->osc[0].step;
+        if (c->unk6C[0].unk2 != 0) {
+            amp = (f32)c->unk6C[0].unk4 * t + (f32)c->unk6C[0].unk6 * u;
+            cs = cos_vfpu(3.14159274f * (f32)c->unk6C[0].unk0 / 32768.0f);
+            c->unk6C[0].unk0 += c->unk6C[0].unk2;
             w.x = amp * cs;
             flag |= 1;
-            if (c->rnd[0] != 0) {
-                a = w.x + 3.06372567e-05f * (w.x * (f32)c->rnd[0] * (f32)(s32)((u8)func_088900C4(D_08A631A0, 1) - 0x80));
+            if (c->unk8C[0] != 0) {
+                a = w.x + 3.06372567e-05f * (w.x * (f32)c->unk8C[0] * (f32)(s32)((u8)func_088900C4(D_08A631A0, 1) - 0x80));
             }
         }
-        if (c->osc[1].step != 0) {
-            amp = (f32)c->osc[1].a * t + (f32)c->osc[1].b * u;
-            cs = cos_vfpu(3.14159274f * (f32)c->osc[1].phase / 32768.0f);
-            c->osc[1].phase += c->osc[1].step;
+        if (c->unk6C[1].unk2 != 0) {
+            amp = (f32)c->unk6C[1].unk4 * t + (f32)c->unk6C[1].unk6 * u;
+            cs = cos_vfpu(3.14159274f * (f32)c->unk6C[1].unk0 / 32768.0f);
+            c->unk6C[1].unk0 += c->unk6C[1].unk2;
             w.y = amp * cs;
             flag |= 1;
-            if (c->rnd[1] != 0) {
-                a = w.y + 3.06372567e-05f * (w.y * (f32)c->rnd[1] * (f32)(s32)((u8)func_088900C4(D_08A631A0, 1) - 0x80));
+            if (c->unk8C[1] != 0) {
+                a = w.y + 3.06372567e-05f * (w.y * (f32)c->unk8C[1] * (f32)(s32)((u8)func_088900C4(D_08A631A0, 1) - 0x80));
             }
         }
 

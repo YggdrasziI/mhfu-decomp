@@ -15,25 +15,9 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    char pad0[0x80];
-    s16 h80;
-    char pad82[4];
-    u16 h86;
-    char pad88[3];
-    u8 b8B;
-    char pad8C;
-    u8 b8D;
-} Sub;
-
-typedef struct {
-    char pad0[0xA0];
-    Sub sub;
-} Obj;
-
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern u8 func_0888D2B4(Obj *);
+extern u8 func_0888D2B4(Unk089CBBE4_B0 *);
 
 #define VPFXS_ABS .word 0xDC000FE4
 #define VPFXS_TWO .word 0xDC00F0AA
@@ -152,30 +136,30 @@ static inline void vec_sub(Vec *b, Vec *a, Vec *dst) {
     }
 }
 
-void func_0888D36C(Obj *p) {
+void func_0888D36C(Unk089CBBE4_B0 *p) {
     Unk089CBBE4 *g = D_089CBBE4;
-    Sub *s = &p->sub;
+    Unk089CBBE4_B0_A0_0 *s = &p->unkA0.view0;
     Unk088CE05C *w;
     Vec v;
 
-    if (s->b8B == 0x3C) {
+    if (s->unk8B == 0x3C) {
         if ((s32)(((u8 *)p)[0x133] != 0) == 1) {
             return;
         }
-        if (s->h86 & 0x50) {
-            s->b8B = 0;
+        if (s->unk86 & 0x50) {
+            s->unk8B = 0;
             return;
         }
         if (func_0888D2B4(p) != 0) {
             return;
         }
-        s->b8B--;
+        s->unk8B--;
         return;
     }
-    if (s->b8B != 0) {
-        s->b8B--;
-        if (s->h86 & 0x50) {
-            s->b8B = 0;
+    if (s->unk8B != 0) {
+        s->unk8B--;
+        if (s->unk86 & 0x50) {
+            s->unk8B = 0;
         }
     }
     if ((s32)(((u8 *)p)[0x133] != 0) != 1) {
@@ -185,10 +169,10 @@ void func_0888D36C(Obj *p) {
         return;
     }
     w = g->unkA84;
-    s->b8B = 0x3C;
+    s->unk8B = 0x3C;
     vec_sub(&w->unk200, &w->unk210, &v);
-    if (s->b8D != 0) {
+    if (s->unk8D != 0) {
         return;
     }
-    s->h80 = (s16)(10430.378f * atan2_vfpu(v.x, v.z));
+    s->unk80 = (s16)(10430.378f * atan2_vfpu(v.x, v.z));
 }

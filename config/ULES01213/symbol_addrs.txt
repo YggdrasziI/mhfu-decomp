@@ -505,3 +505,5 @@ __thenan_df = 0x08932B70; // size:0x18
 func_0880C690 = 0x0880C690; // type:func size:0x150
 // one table of 11 records of 0x10 bytes (func_0889EEA0); func_0889EF04 and func_0889EF20 read their last word
 D_089B1FF0 = 0x089B1FF0; // size:0xB0
+// one table of 8 records of 0x20 bytes, the settings of the camera (func_08886B68); func_08814BE0 reads records 1 to 5 field by field
+D_08933AE0 = 0x08933AE0; // size:0x100

@@ -9,27 +9,27 @@ typedef short s16;
 typedef unsigned char u8;
 
 void func_088134E8(Unk089CBBE4 *arg0, float *arg1, float *arg2, float *arg3, s32 arg4) {
-    char *b = (char *)arg0 + 0x7E0;
+    Unk089CBBE4_B0_A0_4_10 *b = &arg0->unkB0[4].unkA0.view4.unk10;
     float *p;
 
-    p = (float *)(b + 0x10);
+    p = &b->unk10.x;
     asm {
         lv.q C000, 0(arg1)
         sv.q C000, 0(p)
     }
-    p = (float *)(b + 0x20);
+    p = &b->unk20.x;
     asm {
         lv.q C000, 0(arg2)
         sv.q C000, 0(p)
     }
-    arg0->unkB0[4].unk100 = *arg3;
+    arg0->unkB0[4].unkA0.view4.unk10.unk50 = *arg3;
     if ((u8)arg4 == 1) {
-        b[0] = 0;
-        b[0x30] = 2;
-        *(s16 *)(b + 0x36) = 15;
+        b->unk0 = 0;
+        b->unk30 = 2;
+        b->unk36 = 15;
     } else {
-        b[0x30] = 1;
+        b->unk30 = 1;
     }
-    ((s32 *)(b + 4))[*(s32 *)(b + 0x54)] = 0;
-    (*(s32 *)(b + 0x54) + b)[0x31] = 2;
+    b->unk4[b->unk54] = 0;
+    b->unk31[b->unk54] = 2;
 }

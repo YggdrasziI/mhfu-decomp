@@ -17,57 +17,21 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    Vec pos;
-    Vec tgt;
-    Vec pos2;
-    Vec tgt2;
-    f32 f40;
-    f32 f44;
-    f32 f48;
-    f32 f4C;
-    s16 s50;
-    s16 s52;
-    s16 pad54[2];
-    s16 rot[2];
-} Cam;
-
-typedef struct {
-    Vec pos;
-    Vec tgt;
-    Vec pad20;
-    Vec dir;
-    char pad40[0x40];
-    f32 f80;
-    f32 pad84;
-    f32 f88;
-    char pad8C[5];
-    u8 b91;
-    char pad92[6];
-    union {
-        s32 w;
-        u8 b;
-    } u98;
-    u8 b9C;
-    char pad9D[3];
-    Cam cam;
-} Obj;
-
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern char D_08A62DA0[];
 
-extern void func_0888D0A8(Obj *, Vec *, char *);
-extern s32 func_0888A330(Obj *, Vec *, u8);
-extern void func_0888B600(Obj *, Vec *, char *, float);
-extern void func_0888B6AC(Obj *, Vec *, char *, Vec *);
-extern void func_0888B7FC(Obj *, Cam *, char *);
-extern float func_0888C318(Obj *, char *, s32, float);
-extern float func_0888C344(float, Obj *, char *, s32);
+extern void func_0888D0A8(Unk089CBBE4_B0 *, Vec *, char *);
+extern s32 func_0888A330(Unk089CBBE4_B0 *, Vec *, u8);
+extern void func_0888B600(Unk089CBBE4_B0 *, Vec *, char *, float);
+extern void func_0888B6AC(Unk089CBBE4_B0 *, Vec *, char *, Vec *);
+extern void func_0888B7FC(Unk089CBBE4_B0 *, Unk089CBBE4_B0_A0_2 *, char *);
+extern float func_0888C318(Unk089CBBE4_B0 *, char *, s32, float);
+extern float func_0888C344(float, Unk089CBBE4_B0 *, char *, s32);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
-extern float func_0888C294(Obj *, float, char *);
-extern void func_0888E350(Obj *, char *);
-extern float func_0888E3DC(Obj *);
+extern float func_0888C294(Unk089CBBE4_B0 *, float, char *);
+extern void func_0888E350(Unk089CBBE4_B0 *, char *);
+extern float func_0888E3DC(Unk089CBBE4_B0 *);
 }
 
 #define VPFXS_ABS .word 0xDC000FE4
@@ -288,97 +252,97 @@ static inline s16 vec_yaw(Vec *d) {
 }
 
 void Unk089CBBE4_B0::func_08888B98() {
-    Obj *arg0 = (Obj *)this;
+    Unk089CBBE4_B0 *arg0 = this;
     Unk089CBBE4 *g = D_089CBBE4;
     Unk088CE05C *w = g->unkA84;
-    Cam *c;
-    char *s2;
+    Unk089CBBE4_B0_A0_2 *c;
+    Unk089CBBE4_A90 *s2;
     char *s1;
     f32 scale;
     Vec v;
     float t;
     float u;
 
-    arg0->b91 = 0;
-    c = &arg0->cam;
+    arg0->unk91 = 0;
+    c = &arg0->unkA0.view2;
     if (g->unkA8D != 2) {
-        arg0->u98.w = 0;
+        *(s32 *)&arg0->unk98 = 0;
         return;
     }
-    s2 = ((char *)g->unkA90);
-    if (*(u8 *)(s2 + 2) == 0) {
-        arg0->u98.w = 0;
+    s2 = g->unkA90;
+    if (s2->unk2 == 0) {
+        *(s32 *)&arg0->unk98 = 0;
         g->unkA8D = 0;
         return;
     }
-    switch (arg0->u98.b) {
+    switch (arg0->unk98) {
     case 0:
-        arg0->u98.b++;
-        arg0->b91 = 1;
-        arg0->b9C = 0;
-        switch (*(u8 *)(s2 + 2)) {
+        arg0->unk98++;
+        arg0->unk91 = 1;
+        arg0->unk9C = 0;
+        switch (s2->unk2) {
         case 1:
-            c->pos.x = *(f32 *)(s2 + 0x20);
-            c->pos.y = *(f32 *)(s2 + 0x24);
-            c->pos.z = *(f32 *)(s2 + 0x28);
-            c->pos.w = 1.0f;
-            func_0888D0A8(arg0, &c->tgt, s2);
-            c->f40 = g->unkC;
+            c->unk0.x = s2->unk20.kind1.unk20[0];
+            c->unk0.y = s2->unk20.kind1.unk20[1];
+            c->unk0.z = s2->unk20.kind1.unk20[2];
+            c->unk0.w = 1.0f;
+            func_0888D0A8(arg0, &c->unk10, (char *)(char *)(char *)(char *)s2);
+            c->unk40 = g->unkC;
             break;
         case 3:
-            c->pos.x = w->unk200.x + *(f32 *)(s2 + 0x20);
-            c->pos.y = w->unk200.y + *(f32 *)(s2 + 0x24);
-            c->pos.z = w->unk200.z + *(f32 *)(s2 + 0x28);
-            c->pos.w = 1.0f;
-            func_0888D0A8(arg0, &c->tgt, s2);
-            c->f40 = g->unkC;
+            c->unk0.x = w->unk200.x + s2->unk20.kind1.unk20[0];
+            c->unk0.y = w->unk200.y + s2->unk20.kind1.unk20[1];
+            c->unk0.z = w->unk200.z + s2->unk20.kind1.unk20[2];
+            c->unk0.w = 1.0f;
+            func_0888D0A8(arg0, &c->unk10, (char *)(char *)(char *)(char *)s2);
+            c->unk40 = g->unkC;
             break;
         case 2:
             func_0888A330(arg0, &w->unk200, 0);
             func_0888B600(arg0, &v, D_08A62DA0 + g->unkAA0 * 0x40, g->unkA98);
-            func_0888B6AC(arg0, &c->tgt, s2, &v);
-            func_0888B7FC(arg0, c, s2);
-            c->f40 = g->unkC;
+            func_0888B6AC(arg0, &c->unk10, (char *)(char *)(char *)(char *)s2, &v);
+            func_0888B7FC(arg0, c, (char *)(char *)(char *)(char *)s2);
+            c->unk40 = g->unkC;
             break;
         }
-        vec_sub(&c->tgt, &c->pos, &arg0->dir);
+        vec_sub(&c->unk10, &c->unk0, &arg0->unk30);
         {
             Vec a;
             Vec b;
             float d;
 
-            c->rot[1] = vec_yaw(&arg0->dir);
-            vec_copy(&c->tgt, &a);
-            vec_copy(&c->pos, &b);
+            c->unk58[1] = vec_yaw(&arg0->unk30);
+            vec_copy(&c->unk10, &a);
+            vec_copy(&c->unk0, &b);
             a.y = 0.0f;
             b.y = 0.0f;
             d = vec_dist(&a, &b);
-            c->rot[0] = (s16)(10430.378f * atan2_vfpu(-arg0->dir.y, d));
+            c->unk58[0] = (s16)(10430.378f * atan2_vfpu(-arg0->unk30.y, d));
         }
-        c->s52 = 0;
-        c->s50 = 0;
+        c->unk52 = 0;
+        c->unk50 = 0;
         break;
     case 1:
-        arg0->b91 = 1;
-        switch (*(u8 *)(s2 + 2)) {
+        arg0->unk91 = 1;
+        switch (s2->unk2) {
         case 1:
-            c->pos.x = *(f32 *)(s2 + 0x20);
-            c->pos.y = *(f32 *)(s2 + 0x24);
-            c->pos.z = *(f32 *)(s2 + 0x28);
-            func_0888D0A8(arg0, &c->tgt, s2);
-            scale = *(f32 *)(s2 + 0x50);
-            c->f44 = *(f32 *)(s2 + 0x54);
+            c->unk0.x = s2->unk20.kind1.unk20[0];
+            c->unk0.y = s2->unk20.kind1.unk20[1];
+            c->unk0.z = s2->unk20.kind1.unk20[2];
+            func_0888D0A8(arg0, &c->unk10, (char *)(char *)(char *)(char *)s2);
+            scale = s2->unk20.kind1.unk50;
+            c->unk44 = s2->unk20.kind1.unk54;
             break;
         case 3:
-            c->pos.x = w->unk200.x + *(f32 *)(s2 + 0x20);
-            c->pos.y = w->unk200.y + *(f32 *)(s2 + 0x24);
-            c->pos.z = w->unk200.z + *(f32 *)(s2 + 0x28);
-            func_0888D0A8(arg0, &c->tgt, s2);
-            scale = *(f32 *)(s2 + 0x50);
-            c->f44 = *(f32 *)(s2 + 0x54);
+            c->unk0.x = w->unk200.x + s2->unk20.kind1.unk20[0];
+            c->unk0.y = w->unk200.y + s2->unk20.kind1.unk20[1];
+            c->unk0.z = w->unk200.z + s2->unk20.kind1.unk20[2];
+            func_0888D0A8(arg0, &c->unk10, (char *)(char *)(char *)(char *)s2);
+            scale = s2->unk20.kind1.unk50;
+            c->unk44 = s2->unk20.kind1.unk54;
             break;
         case 2:
-            s1 = s2 + 0x20;
+            s1 = (char *)&s2->unk20;
             if (g->unkA8B == 0) {
                 func_0888A330(arg0, &w->unk200, 1);
             } else {
@@ -386,26 +350,26 @@ void Unk089CBBE4_B0::func_08888B98() {
             }
             func_0888B600(arg0, &v, D_08A62DA0 + g->unkAA0 * 0x40, g->unkA98);
             scale = func_0888C318(arg0, s1, g->unkAA0, g->unkA9C);
-            c->f44 = func_0888C344(g->unkA9C, arg0, s1, g->unkAA0);
-            func_0888B6AC(arg0, &c->tgt, s2, &v);
-            func_0888B7FC(arg0, c, s2);
+            c->unk44 = func_0888C344(g->unkA9C, arg0, s1, g->unkAA0);
+            func_0888B6AC(arg0, &c->unk10, (char *)(char *)(char *)(char *)s2, &v);
+            func_0888B7FC(arg0, c, (char *)(char *)(char *)(char *)s2);
             break;
         }
-        vec_sub(&c->tgt, &c->pos, &arg0->dir);
+        vec_sub(&c->unk10, &c->unk0, &arg0->unk30);
         if (g->unkA8B != 0) {
             Vec a;
             Vec b;
             float d;
 
-            c->rot[1] = vec_yaw(&arg0->dir);
-            vec_copy(&c->tgt, &a);
-            vec_copy(&c->pos, &b);
+            c->unk58[1] = vec_yaw(&arg0->unk30);
+            vec_copy(&c->unk10, &a);
+            vec_copy(&c->unk0, &b);
             a.y = 0.0f;
             b.y = 0.0f;
             d = vec_dist(&a, &b);
-            c->rot[0] = (s16)(10430.378f * atan2_vfpu(-arg0->dir.y, d));
-            c->s52 = 0;
-            c->s50 = 0;
+            c->unk58[0] = (s16)(10430.378f * atan2_vfpu(-arg0->unk30.y, d));
+            c->unk52 = 0;
+            c->unk50 = 0;
         } else {
             s16 rot[3];
             s16 diff;
@@ -418,72 +382,72 @@ void Unk089CBBE4_B0::func_08888B98() {
                 Vec b;
                 float d;
 
-                rot[1] = vec_yaw(&arg0->dir);
-                vec_copy(&c->tgt, &a);
-                vec_copy(&c->pos, &b);
+                rot[1] = vec_yaw(&arg0->unk30);
+                vec_copy(&c->unk10, &a);
+                vec_copy(&c->unk0, &b);
                 a.y = 0.0f;
                 b.y = 0.0f;
                 d = vec_dist(&a, &b);
-                pitch = (s16)(10430.378f * atan2_vfpu(-arg0->dir.y, d));
+                pitch = (s16)(10430.378f * atan2_vfpu(-arg0->unk30.y, d));
             }
             rot[0] = pitch;
-            lim = (s16)(521.51892f * c->f40);
-            roll = (s16)(52.15189f * c->f40);
-            diff = pitch - c->rot[0];
+            lim = (s16)(521.51892f * c->unk40);
+            roll = (s16)(52.15189f * c->unk40);
+            diff = pitch - c->unk58[0];
             if (lim < diff) {
-                c->rot[0] = pitch - lim;
-                c->s50 = roll;
+                c->unk58[0] = pitch - lim;
+                c->unk50 = roll;
             } else if (diff < -lim) {
-                c->rot[0] = pitch + lim;
-                c->s50 = -roll / 2;
+                c->unk58[0] = pitch + lim;
+                c->unk50 = -roll / 2;
             }
             {
-                f32 f = 651.89862f * c->f40;
+                f32 f = 651.89862f * c->unk40;
 
                 lim = (s16)(1.7647059f * f);
             }
-            diff = rot[1] - c->rot[1];
+            diff = rot[1] - c->unk58[1];
             if (lim < diff) {
-                c->s52 = c->rot[1];
-                c->rot[1] = rot[1] - lim;
-                c->s52 = c->rot[1] - c->s52;
-                c->s52 = c->s52 - (s16)(c->s52 >> 2);
+                c->unk52 = c->unk58[1];
+                c->unk58[1] = rot[1] - lim;
+                c->unk52 = c->unk58[1] - c->unk52;
+                c->unk52 = c->unk52 - (s16)(c->unk52 >> 2);
             } else if (diff < -lim) {
-                c->s52 = c->rot[1];
-                c->rot[1] = rot[1] + lim;
-                c->s52 = c->rot[1] - c->s52;
-                c->s52 = c->s52 - (s16)(c->s52 >> 2);
+                c->unk52 = c->unk58[1];
+                c->unk58[1] = rot[1] + lim;
+                c->unk52 = c->unk58[1] - c->unk52;
+                c->unk52 = c->unk52 - (s16)(c->unk52 >> 2);
             }
         }
         v.x = v.y = 0.0f;
-        v.z = vec_len(&arg0->dir);
-        rot_x(&v, 9.58738019e-05f * (float)c->rot[0]);
-        rot_y(&v, 9.58738019e-05f * (float)c->rot[1]);
-        func_08897BD8(&c->tgt, &c->pos, &v);
-        c->f40 = scale * func_0888C294(arg0, vec_dist(&c->tgt, &c->pos), s2);
+        v.z = vec_len(&arg0->unk30);
+        rot_x(&v, 9.58738019e-05f * (float)c->unk58[0]);
+        rot_y(&v, 9.58738019e-05f * (float)c->unk58[1]);
+        func_08897BD8(&c->unk10, &c->unk0, &v);
+        c->unk40 = scale * func_0888C294(arg0, vec_dist(&c->unk10, &c->unk0), (char *)(char *)(char *)(char *)s2);
         break;
     }
-    func_0888E350(arg0, s2);
-    switch (arg0->b9C) {
+    func_0888E350(arg0, (char *)(char *)(char *)(char *)s2);
+    switch (arg0->unk9C) {
     case 0:
-        vec_copy(&c->pos, &arg0->pos);
-        vec_copy(&c->tgt, &arg0->tgt);
-        arg0->f80 = c->f44;
-        arg0->f88 = c->f40;
+        vec_copy(&c->unk0, &arg0->unk0);
+        vec_copy(&c->unk10, &arg0->unk10);
+        arg0->unk80 = c->unk44;
+        arg0->unk88 = c->unk40;
         return;
     case 1:
-        vec_copy((Vec *)g->unk20, &c->pos2);
-        vec_copy((Vec *)g->unk30, &c->tgt2);
-        c->f4C = g->unkA0;
-        c->f48 = g->unkA8;
-        arg0->b9C++;
+        vec_copy(&g->unk20, &c->unk20);
+        vec_copy(&g->unk30, &c->unk30);
+        c->unk4C = g->unkA0;
+        c->unk48 = g->unkA8;
+        arg0->unk9C++;
     case 2:
         t = func_0888E3DC(arg0);
         u = 1.0f - t;
-        vec_lerp(&c->pos, &c->pos2, &arg0->pos, t, u);
-        vec_lerp(&c->tgt, &c->tgt2, &arg0->tgt, t, u);
-        arg0->f80 = c->f4C * t + c->f44 * u;
-        arg0->f88 = c->f48 * t + c->f40 * u;
+        vec_lerp(&c->unk0, &c->unk20, &arg0->unk0, t, u);
+        vec_lerp(&c->unk10, &c->unk30, &arg0->unk10, t, u);
+        arg0->unk80 = c->unk4C * t + c->unk44 * u;
+        arg0->unk88 = c->unk48 * t + c->unk40 * u;
         break;
     }
 }

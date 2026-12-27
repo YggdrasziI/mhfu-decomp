@@ -13,7 +13,7 @@ typedef float f32;
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern void *func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
-extern char *func_0888E218(char *arg0);
+extern char *func_0888E218(Unk089CBBE4_B0 *arg0);
 
 static inline void xform(Vec *v, char *m) {
     asm {
@@ -29,21 +29,21 @@ static inline void xform(Vec *v, char *m) {
     }
 }
 
-void func_0888E788(char *arg0, Vec *out, s32 *src) {
+void func_0888E788(Unk089CBBE4_B0 *arg0, Vec *out, s32 *src) {
     Unk088CE05C *g;
-    char *sub;
+    Unk089CBBE4_B0_A0_5 *sub;
     char *m;
 
-    sub = arg0 + 0xA0;
+    sub = &arg0->unkA0.view5;
     g = D_089CBBE4->unkA84;
     out->x = 0.000244140625f * (f32)src[1];
     out->y = 0.000244140625f * (f32)src[2];
     out->z = 0.000244140625f * (f32)src[3];
-    switch (*(u8 *)(arg0 + 0xE9)) {
+    switch ((u8)arg0->unkA0.view5.unk49) {
     case 2:
     {
         char *b = *(char * *)&g->unk80.unk110[0];
-        s32 i = *(u8 *)(sub + 0x4B);
+        s32 i = (u8)sub->unk4B;
 
         xform(out, b + i * 0x250 + 0xD0);
         break;
@@ -61,7 +61,7 @@ void func_0888E788(char *arg0, Vec *out, s32 *src) {
         }
         break;
     case 4:
-        func_08897BD8(out, out, (Vec *)(sub + 0x20));
+        func_08897BD8(out, out, &sub->unk20);
         break;
     case 5:
         break;

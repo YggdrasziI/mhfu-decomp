@@ -30,34 +30,32 @@ static inline float dist_vfpu(float *a, float *b) {
 
 void func_08813388(Unk089CBBE4 *arg0, s32 arg1) {
     Unk089CBBE4_B0 *base = &arg0->unkB0[4];
-    char *p = (char *)base + 0xB0;
+    Unk089CBBE4_B0_A0_4_10 *p = &base->unkA0.view4.unk10;
     s32 n;
-    char *q;
 
-    ((char *)arg0)[0x810] = 3;
-    arg0->unkB0[4].unkE4 = 15;
+    arg0->unkB0[4].unkA0.view4.unk10.unk30 = 3;
+    arg0->unkB0[4].unkA0.view4.unk10.unk34 = 15;
     if (arg1 != 0) {
-        if ((*(s32 *)(p + 0x54) -= 1) != 0) {
-            p[0] = 1;
-            p[0x30] = 2;
-            *(s16 *)(p + 0x36) = 15;
-            *(s16 *)(p + 0x34) = 15;
+        if ((p->unk54 -= 1) != 0) {
+            p->unk0 = 1;
+            p->unk30 = 2;
+            p->unk36 = 15;
+            p->unk34 = 15;
         } else {
-            p[0] = 0;
-            p[0x30] = 0;
-            *(s16 *)(p + 0x36) = 0;
+            p->unk0 = 0;
+            p->unk30 = 0;
+            p->unk36 = 0;
         }
     } else {
-        n = *(s32 *)(p + 0x54) - 1;
-        if (*(u8 *)((char *)n + (s32)p + 0x31) == 5 && *(s16 *)(p + 0x36) != 0) {
+        n = p->unk54 - 1;
+        if (p->unk31[n] == 5 && p->unk36 != 0) {
             float d1, d2;
             s16 t;
-            q = p + n * 16;
-            d1 = dist_vfpu((float *)base, (float *)(q + 0x70));
-            d2 = dist_vfpu(base->unk10, (float *)(q + 0xA0));
+            d1 = dist_vfpu(&base->unk0.x, &p->unk70[n].x);
+            d2 = dist_vfpu(&base->unk10.x, &p->unkA0[n].x);
             t = (s16)(s32)(D_08933A90 * (d1 + d2)) + 1;
-            *(s16 *)(p + 0x36) = t;
-            *(s16 *)(p + 0x34) = t;
+            p->unk36 = t;
+            p->unk34 = t;
         }
     }
 }

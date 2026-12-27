@@ -203,6 +203,6 @@ extern "C" void func_08813594(Unk089CBBE4 *arg0, s32 arg1) {
         func_08813DAC(arg0);
     }
     func_08813560(arg0, r, p, 0);
-    arg0->unkB0[5].unk13A = 1;
+    arg0->unkB0[5].unkA0.view5.unk9A = 1;
     D_089CBBEC->unk528 |= 0x20;
 }

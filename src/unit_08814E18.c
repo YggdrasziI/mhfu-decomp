@@ -23,7 +23,7 @@ static inline void vcopy(void *src, void *dst) {
 void func_08814E18(Unk089CBBE4 *arg0) {
     s32 i;
     char *e;
-    char *p;
+    Unk089CBBE4_B0 *p;
 
     for (i = 0, e = (char *)arg0; i < 3; i++, e += 0x20) {
         if (*(u8 *)(e + 0xAC0) != 0) {
@@ -32,11 +32,11 @@ void func_08814E18(Unk089CBBE4 *arg0) {
             }
         }
     }
-    p = (char *)arg0 + arg0->unkA8D * 0x1A0 + 0xB0;
-    vcopy(p, (char *)arg0->unk20);
-    vcopy(p + 0x10, (char *)arg0->unk30);
-    arg0->unkA0 = *(f32 *)(p + 0x80);
-    arg0->unkA8 = *(f32 *)(p + 0x88);
+    p = &arg0->unkB0[arg0->unkA8D];
+    vcopy(&p->unk0, (char *)&arg0->unk20);
+    vcopy(&p->unk10, (char *)&arg0->unk30);
+    arg0->unkA0 = p->unk80;
+    arg0->unkA8 = p->unk88;
     arg0->unkDC4 = -1;
     if (arg0->unkB0[5].unk91 != 0) {
         arg0->unkDC4 = 5;
@@ -46,9 +46,9 @@ void func_08814E18(Unk089CBBE4 *arg0) {
         arg0->unkDC4 = 4;
     }
     if (arg0->unkDC4 > 0) {
-        p = (char *)arg0 + arg0->unkDC4 * 0x1A0 + 0xB0;
-        vcopy(p, (char *)arg0->unkB40);
-        vcopy(p + 0x10, (char *)arg0->unkB50);
+        p = &arg0->unkB0[arg0->unkDC4];
+        vcopy(&p->unk0, (char *)arg0->unkB40);
+        vcopy(&p->unk10, (char *)arg0->unkB50);
         if (arg0->unkDC4 == 5) {
             func_08812DB8(arg0, (char *)arg0->unkAB0[2].unk0);
         } else if (arg0->unkDC4 == 3) {
@@ -56,12 +56,12 @@ void func_08814E18(Unk089CBBE4 *arg0) {
         } else if (arg0->unkDC4 == 4) {
             func_08812DB8(arg0, (char *)arg0->unkAB0[0].unk0);
         }
-        arg0->unkB34 = *(f32 *)(p + 0x80);
-        arg0->unkC = *(f32 *)(p + 0x88);
+        arg0->unkB34 = p->unk80;
+        arg0->unkC = p->unk88;
         arg0->unkA88 = 0;
     } else {
-        vcopy((char *)arg0->unk20, (char *)arg0->unkB40);
-        vcopy((char *)arg0->unk30, (char *)arg0->unkB50);
+        vcopy((char *)&arg0->unk20, (char *)arg0->unkB40);
+        vcopy((char *)&arg0->unk30, (char *)arg0->unkB50);
         func_08812DB8(arg0, (char *)arg0->unkAB0[0].unk0);
         arg0->unkB34 = arg0->unkA0;
         arg0->unkC = arg0->unkA8;

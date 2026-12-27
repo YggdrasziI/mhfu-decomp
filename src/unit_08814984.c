@@ -10,15 +10,15 @@ typedef int s32;
 extern void func_08814BE0(Unk089CBBE4 *);
 
 void func_08814984(Unk089CBBE4 *arg0) {
-    if (((char *)arg0->unkAAC) == 0) {
+    if (arg0->unkAAC == 0) {
         func_08814BE0(arg0);
     }
-    arg0->unkB1C = (u16) *(u16 *)((((char *)arg0->unkAAC)) + 4);
-    arg0->unkB1E = (u16) *(u16 *)((((char *)arg0->unkAAC)) + 6);
-    arg0->unkB20 = (u16) *(u16 *)((((char *)arg0->unkAAC)) + 8);
-    arg0->unkB22 = (u16) *(u16 *)((((char *)arg0->unkAAC)) + 0xA);
-    arg0->unkB24 = (s32) *(s32 *)((((char *)arg0->unkAAC)) + 0xC);
-    arg0->unkB28 = (s32) *(s32 *)((((char *)arg0->unkAAC)) + 0x10);
-    arg0->unkB2C = (s32) *(s32 *)((((char *)arg0->unkAAC)) + 0x14);
-    arg0->unkB30 = (s32) *(s32 *)((((char *)arg0->unkAAC)) + 0x18);
+    arg0->unkB1C = arg0->unkAAC->unk4;
+    arg0->unkB1E = arg0->unkAAC->unk6;
+    arg0->unkB20 = arg0->unkAAC->unk8;
+    arg0->unkB22 = arg0->unkAAC->unkA;
+    arg0->unkB24 = arg0->unkAAC->unkC;
+    arg0->unkB28 = arg0->unkAAC->unk10;
+    arg0->unkB2C = arg0->unkAAC->unk14;
+    arg0->unkB30 = arg0->unkAAC->unk18;
 }

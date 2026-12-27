@@ -41,7 +41,7 @@ u8 func_0888D600(Unk089CBBE4_B0 *arg0) {
             return 0;
         }
     }
-    return *(signed char *)((char *)arg0 + 0x131) < 0;
+    return arg0->unkA0.view0.unk91 < 0;
 }
 
 }

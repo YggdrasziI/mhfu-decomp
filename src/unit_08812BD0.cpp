@@ -12,7 +12,7 @@ typedef int s32;
 extern "C" {
 extern s8 func_08815024(Unk089CBBE4 *);
 extern void func_08814D84(Unk089CBBE4 *);
-extern s32 func_08815108(Unk089CBBE4 *, u8 *, s32);
+extern s32 func_08815108(Unk089CBBE4 *, Unk089CBBE4_A90 *, s32);
 extern void func_08814E18(Unk089CBBE4 *);
 extern void func_08815384(Unk089CBBE4 *);
 
@@ -34,9 +34,9 @@ void func_08812BD0(Unk089CBBE4 *p) {
         p->unkA94 = 0xFF;
         p->unkAAB = 0xFF;
         func_08815024(p);
-        p->unkAAB = p->unkA90[1];
+        p->unkAAB = p->unkA90->unk1;
         p->unkA8D = 0;
-        if (p->unkA90[2] == 0) {
+        if (p->unkA90->unk2 == 0) {
             p->unkA8D = 0;
         } else {
             p->unkA8D = 2;
@@ -56,18 +56,18 @@ void func_08812BD0(Unk089CBBE4 *p) {
     if (p->unkAAB == 0) {
         if (func_08815024(p) > 0) {
             p->unkA94 = p->unkAAB;
-            p->unkAAB = p->unkA90[1];
+            p->unkAAB = p->unkA90->unk1;
             p->unkA8B = 1;
         }
     } else if ((u8)func_08815108(p, p->unkA90, 2)) {
         p->unkA94 = p->unkAAB;
         p->unkA8B = 1;
         if (func_08815024(p) >= 0) {
-            p->unkAAB = p->unkA90[1];
+            p->unkAAB = p->unkA90->unk1;
         }
     }
     p->unkA8C = p->unkA8D;
-    switch (p->unkA90[2]) {
+    switch (p->unkA90->unk2) {
     case 0:
         p->unkA8D = 0;
         break;

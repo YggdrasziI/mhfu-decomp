@@ -9,4 +9,8 @@ typedef struct Vec {
     /* 0xC */ float w;
 } __attribute__((aligned(16))) Vec;
 
+/* The same as a member of an object that is not aligned on 16 itself: the size of D_08A8C500, which holds the
+ * camera, is not a multiple of 16. */
+typedef Vec VecA4 __attribute__((aligned(4)));
+
 #endif

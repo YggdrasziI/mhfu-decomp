@@ -15,5 +15,5 @@ s32 func_08813158(Unk089CBBE4 *arg0) {
     if (arg0->unkA8D != 0) {
         return 0;
     }
-    return arg0->unkB0[0].unk12E != 0;
+    return arg0->unkB0[0].unkA0.view0.unk8E != 0;
 }

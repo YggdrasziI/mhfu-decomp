@@ -18,8 +18,8 @@ extern Unk089CC438 *D_089CC438;
 
 void func_088131B8(Unk089CBBE4 *a, UnkObj_A *b) {
     if ((b->unk1E6 == D_089CC438->unk28) == true) {
-        a->unkB0[0].unk129 = 0;
-        a->unkB0[0].unk120 = b->unk1F4 + 0x2000;
+        a->unkB0[0].unkA0.view0.unk89 = 0;
+        a->unkB0[0].unkA0.view0.unk80 = b->unk1F4 + 0x2000;
         a->unk14 = 2;
     }
 }

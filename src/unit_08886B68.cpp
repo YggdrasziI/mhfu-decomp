@@ -34,9 +34,8 @@ typedef struct IVec {
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D1A060 *D_09D1A060;
-extern char D_08933AE0[];
 
-extern float func_09C3DA00(Unk09D1A060 *, char *);
+extern float func_09C3DA00(Unk09D1A060 *, Vec *);
 }
 
 static inline void mtx_identity(Mtx *dst) {
@@ -114,55 +113,6 @@ static inline void vec_copy(void *dst, void *src) {
     }
 }
 
-typedef struct Elem {
-    f32 unk0;
-    f32 unk4;
-    f32 unk8;
-    char padC[4];
-    f32 unk10;
-    char pad14[0xC];
-} Elem;
-
-typedef struct Obj {
-    Vec unk0;
-    Vec unk10;
-    Vec unk20;
-    f32 unk30;
-    s8 unk34;
-    u8 unk35;
-    s16 unk36;
-    s32 unk38;
-    char pad3C[4];
-    Vec unk40;
-    Vec unk50;
-    f32 unk60;
-    f32 unk64;
-    f32 unk68;
-    Elem *unk6C;
-    Elem *unk70;
-    s32 unk74;
-    s32 unk78;
-    char pad7C[4];
-    s16 unk80;
-    s16 unk82;
-    char pad84[4];
-    u8 unk88;
-    u8 unk89;
-    u8 unk8A;
-    u8 unk8B;
-    u8 unk8C;
-    u8 unk8D;
-    u8 unk8E;
-    u8 unk8F;
-    u8 unk90;
-    char pad91[3];
-    s32 unk94;
-} Obj;
-
-#define F32(p, o) (*(f32 *)((char *)(p) + (o)))
-#define S32(p, o) (*(s32 *)((char *)(p) + (o)))
-#define U8(p, o) (*(u8 *)((char *)(p) + (o)))
-#define PTR(p, o) (*(char **)((char *)(p) + (o)))
 
 void Unk089CBBE4_B0::func_08886B68() {
     Mtx m;
@@ -170,30 +120,30 @@ void Unk089CBBE4_B0::func_08886B68() {
     Vec out;
     IVec iang;
     Vec rot;
-    Obj *q = (Obj *)((char *)this + 0xA0);
+    Unk089CBBE4_B0_A0_0 *q = &this->unkA0.view0;
     Unk089CBBE4 *ctx = D_089CBBE4;
-    char *g = PTR((char *)ctx, 0xA84);
-    char *t;
+    Unk088CE05C *g = ctx->unkA84;
+    Unk089CBBE4_A90 *t;
     u8 n;
     s32 ix;
 
     this->unk92 = 0xFF;
-    t = PTR((char *)ctx, 0xA90);
-    if (U8(t, 2) != 0) {
-        q->unk6C = (Elem *)D_08933AE0;
+    t = ctx->unkA90;
+    if (t->unk2 != 0) {
+        q->unk6C = D_08933AE0;
     } else {
-        q->unk6C = (Elem *)(t + 0x20);
+        q->unk6C = t->unk20.kind0;
     }
     n = ctx->unk14;
     if (n == 0) {
         q->unk70 = q->unk6C + 5;
     } else {
-        q->unk70 = (Elem *)((char *)q->unk6C + (n - 1) * 0x20 + 0x20);
+        q->unk70 = q->unk6C + (n - 1) + 1;
     }
     q->unk60 = q->unk64 = q->unk6C->unk0;
     q->unk68 = q->unk6C->unk4;
     iang.x = 0;
-    iang.y = q->unk82 = S32(g, 0x1F4) + 0x8000;
+    iang.y = q->unk82 = g->unk1F4 + 0x8000;
     iang.z = 0;
     iang.w = 0;
     ix = (u16)iang.x;
@@ -208,23 +158,23 @@ void Unk089CBBE4_B0::func_08886B68() {
     v.y = q->unk70->unk4;
     v.z = q->unk70->unk8;
     vec_tfm3(&m, &v, &out);
-    q->unk10.x = F32(g, 0x200);
-    q->unk10.y = F32(g, 0x204) + q->unk70->unk10;
-    q->unk10.z = F32(g, 0x208);
+    q->unk10.x = g->unk200.x;
+    q->unk10.y = g->unk200.y + q->unk70->unk10;
+    q->unk10.z = g->unk200.z;
     q->unk0.x = q->unk10.x + out.x;
-    q->unk0.y = F32(g, 0x204) + out.y;
+    q->unk0.y = g->unk200.y + out.y;
     q->unk0.z = q->unk10.z + out.z;
     q->unk80 = q->unk82;
     vec_copy(&q->unk40, &q->unk0);
     vec_copy(&q->unk50, &q->unk10);
-    q->unk30 = func_09C3DA00(D_09D1A060, (char *)&q->unk10);
+    q->unk30 = func_09C3DA00(D_09D1A060, &q->unk10);
     q->unk34 = -1;
     q->unk90 = 0;
     vec_copy(&q->unk20, &q->unk0);
     q->unk88 = 0;
-    q->unk74 = 0;
+    q->unk74[0] = 0;
     q->unk38 = 0;
-    q->unk78 = 0;
+    q->unk74[1] = 0;
     q->unk8A = 0;
     q->unk35 = 0;
     q->unk36 = 0;

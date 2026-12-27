@@ -13,6 +13,7 @@ typedef float f32;
 typedef double f64;
 typedef signed char s8;
 #include "unk_records.h"
+#include "unk_camera.h"
 
 /* Camera table entry of 0x20 bytes: func_08886E50 (Ent, read at 0, 4, 8, 0x10,
  * 0x18 through +0x6C/+0x70 of the camera, stride 0x20), func_08886B68 (Elem). */
@@ -27,8 +28,7 @@ typedef struct {
     f32 unk1C;
 } UnkRec20;
 
-/* One entry, then one raw word (in D_08933AE0 the first word of the next entry:
- * that table goes on across the labels that follow). */
+/* One entry, then one raw word. */
 typedef struct {
     UnkRec20 unk0;
     u32 unk20;
@@ -173,96 +173,17 @@ UnkRec10_B D_08933AD0 = {
     0.0f, 0.0f, -1000.0f, 0.0f,
 };
 
-UnkRec24 D_08933AE0 = {
-    {
-        0.87266463f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f,
-    },
-    0x00000000,
-};
-
-f32 D_08933B04[1] = {
-    3e+02f,
-};
-
-f32 D_08933B08[2] = {
-    1.6e+02f, 0.0f,
-};
-
-f32 D_08933B10[2] = {
-    184.0f, 0.0f,
-};
-
-f32 D_08933B18[3] = {
-    8e+01f, 0.0f, 0.0f,
-};
-
-f32 D_08933B24[1] = {
-    2.7e+02f,
-};
-
-f32 D_08933B28[2] = {
-    4.9e+02f, 0.0f,
-};
-
-f32 D_08933B30[2] = {
-    1.7e+02f, 0.0f,
-};
-
-f32 D_08933B38[3] = {
-    8e+01f, 0.0f, 0.0f,
-};
-
-f32 D_08933B44[1] = {
-    1.4e+02f,
-};
-
-f32 D_08933B48[2] = {
-    4.9e+02f, 0.0f,
-};
-
-f32 D_08933B50[2] = {
-    1.7e+02f, 0.0f,
-};
-
-f32 D_08933B58[3] = {
-    8e+01f, 0.0f, 0.0f,
-};
-
-f32 D_08933B64[1] = {
-    6e+01f,
-};
-
-f32 D_08933B68[2] = {
-    4.5e+02f, 0.0f,
-};
-
-f32 D_08933B70[2] = {
-    2.1e+02f, 0.0f,
-};
-
-f32 D_08933B78[3] = {
-    6e+01f, 0.0f, 0.0f,
-};
-
-f32 D_08933B84[1] = {
-    4e+02f,
-};
-
-f32 D_08933B88[2] = {
-    2.2e+02f, 0.0f,
-};
-
-f32 D_08933B90[2] = {
-    195.0f, 0.0f,
-};
-
-f32 D_08933B98[18] = {
-    8e+01f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f,
+/* The first settings, for the blocks of another kind (func_08886B68, func_08886E50); func_08814BE0
+ * copies the entries 1 to 5. */
+Unk089CBBE4_B0_A0_0_6C D_08933AE0[8] = {
+    {0.87266463f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+    {0.0f, 3e+02f, 1.6e+02f, 0.0f, 184.0f, 0.0f, 8e+01f, 0.0f},
+    {0.0f, 2.7e+02f, 4.9e+02f, 0.0f, 1.7e+02f, 0.0f, 8e+01f, 0.0f},
+    {0.0f, 1.4e+02f, 4.9e+02f, 0.0f, 1.7e+02f, 0.0f, 8e+01f, 0.0f},
+    {0.0f, 6e+01f, 4.5e+02f, 0.0f, 2.1e+02f, 0.0f, 6e+01f, 0.0f},
+    {0.0f, 4e+02f, 2.2e+02f, 0.0f, 195.0f, 0.0f, 8e+01f, 0.0f},
+    {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+    {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 
 u32 D_08933BE0[7] = {

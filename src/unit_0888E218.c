@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_camera.h"
+
 #include "unk_monsters.h"
 #pragma optimize_for_size off
 
@@ -18,9 +20,9 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-char *func_0888E218(char *arg0) {
-    char *sub = arg0 + 0xA0;
-    char *target = *(char **)(arg0 + 0xF0);
+char *func_0888E218(Unk089CBBE4_B0 *arg0) {
+    Unk089CBBE4_B0_A0_5 *sub = &arg0->unkA0.view5;
+    char *target = ((char *)arg0->unkA0.view5.unk50);
     s32 i;
 
     if (target != 0) {
@@ -30,6 +32,6 @@ char *func_0888E218(char *arg0) {
             }
         }
     }
-    *(u8 *)(sub + 0x99) = 1;
+    sub->unk99 = 1;
     return 0;
 }

@@ -13,36 +13,36 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 func_08815108(Unk089CBBE4 *, u8 *, s32);
+extern s32 func_08815108(Unk089CBBE4 *, Unk089CBBE4_A90 *, s32);
 
 s8 func_08815024(Unk089CBBE4 *p) {
-    char *b;
-    char *e;
-    u8 **q;
+    Unk089CBBE4_AAC *b;
+    Unk089CBBE4_AAC_1C *e;
+    Unk089CBBE4_A90 **q;
     s32 n;
 
-    b = ((char *)p->unkAAC);
+    b = p->unkAAC;
     if (b == 0) {
-        *(s32 *)&p->unkA90 = 0;
+        p->unkA90 = 0;
         return -1;
     }
-    *(s32 *)&p->unkA90 = *(s32 *)(b + 0x28);
+    p->unkA90 = b->unk28;
     if (p->unkB14 != 0) {
         return 0;
     }
-    e = *(char **)(((char *)p->unkAAC) + 0x1C);
+    e = p->unkAAC->unk1C;
     if (e == 0) {
         return 0;
     }
-    e += (p->unkB16 + p->unkB1C * p->unkB18) * 8;
-    n = *(s32 *)e;
+    e += (p->unkB16 + p->unkB1C * p->unkB18);
+    n = e->unk0;
     if (n == 0) {
         return 0;
     }
-    q = *(u8 ***)(e + 4);
+    q = e->unk4;
     for (; n > 0; n--, q++) {
         if ((u8)func_08815108(p, *q, 1) == 0) {
-            *(u8 **)&p->unkA90 = *q;
+            p->unkA90 = *q;
             return 1;
         }
     }

@@ -31,32 +31,6 @@ typedef struct {
     Vec unk20;
 } Key;
 
-typedef struct {
-    u8 pad0[0x1F4];
-    s32 unk1F4;
-    u8 pad1F8[8];
-    Vec unk200;
-} Pl;
-
-typedef struct {
-    Vec unk0;
-    Vec unk10;
-    u8 pad20[0x60];
-    f32 unk80;
-    f32 unk84;
-    f32 unk88;
-    u8 pad8C[8];
-    s16 unk94;
-    u8 pad96[0xA];
-    Vec unkA0;
-    u8 padB0[0x30];
-    Key *unkE0;
-    u8 padE4[0xC];
-    Pl *unkF0;
-    u8 padF4[0x48];
-    u8 unk13C;
-} Obj;
-
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D1A060 *D_09D1A060;
 extern Entry D_0893843C[];
@@ -120,8 +94,8 @@ static inline void rot_y(Vec *v, f32 ang) {
     }
 }
 
-u8 func_0888CC10(Obj *arg0) {
-    Vec *cam;
+u8 func_0888CC10(Unk089CBBE4_B0 *arg0) {
+    Unk089CBBE4_B0_A0_5 *cam;
     Key *k;
     s32 frame;
     Entry *e;
@@ -132,19 +106,19 @@ u8 func_0888CC10(Obj *arg0) {
     Key *prev;
     f32 t;
     f32 a;
-    Pl *pl;
+    Unk088CE05C *pl;
     f32 rad28;
     u16 mask;
     f32 h;
 
     g = D_089CBBE4;
-    cam = &arg0->unkA0;
+    cam = &arg0->unkA0.view5;
     frame = arg0->unk94 * 2;
-    k = arg0->unkE0;
-    e = &D_0893843C[arg0->unk13C];
+    k = ((Key *)arg0->unkA0.view5.unk40);
+    e = &D_0893843C[arg0->unkA0.view5.unk9C];
     if (e->flags & 2) {
         func_088140C4((Unk089CBBE4 *)g, &tmp50);
-        vec_copy(&tmp50, cam);
+        vec_copy(&tmp50, &cam->unk0);
     }
     while (k->frame >= 0) {
         if (frame == k->frame) {
@@ -174,8 +148,8 @@ u8 func_0888CC10(Obj *arg0) {
         k++;
     }
     if (e->flags & 1) {
-        /* read through cam (+0x50), not arg0->unkF0: the original uses 0x50(s3) */
-        pl = *(Pl **)((char *)cam + 0x50);
+        /* read through &cam->unk0 (+0x50), not arg0->unkF0: the original uses 0x50(s3) */
+        pl = (Unk088CE05C *)cam->unk50;
         if (pl != 0) {
             rot_y(&arg0->unk0, 6.2831855f * ((360.0f * (f32)pl->unk1F4 / 65536.0f) / 360.0f));
             rot_y(&arg0->unk10, 6.2831855f * ((360.0f * (f32)pl->unk1F4 / 65536.0f) / 360.0f));
@@ -186,7 +160,7 @@ u8 func_0888CC10(Obj *arg0) {
     if (e->flags & 2) {
         rad28 = 28.0f;
         mask = 0x8009;
-        if (func_09C3AAA8(D_09D1A060, cam, &arg0->unk0, rad28, &tmp30, mask) != 0) {
+        if (func_09C3AAA8(D_09D1A060, &cam->unk0, &arg0->unk0, rad28, &tmp30, mask) != 0) {
             vec_copy(&tmp30, &arg0->unk0);
         }
         if (func_09C3AAA8(D_09D1A060, &arg0->unk10, &arg0->unk0, rad28, &tmp30, mask) != 0) {

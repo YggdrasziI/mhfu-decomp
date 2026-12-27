@@ -41,10 +41,10 @@ void func_08814A14(Unk089CBBE4 *arg0, char *arg1) {
     s32 i;
 
     if (arg1 == 0) {
-        *(char **)&arg0->unkAAC = 0;
+        arg0->unkAAC = 0;
         return;
     }
-    *(char **)&arg0->unkAAC = arg1;
+    arg0->unkAAC = (Unk089CBBE4_AAC *)arg1;
     p = (Blk *)(arg1 + 0x30);
     *(Blk **)(arg1 + 0x28) = p;
     for (n = *(u16 *)(arg1 + 2); n > 0; n--) {

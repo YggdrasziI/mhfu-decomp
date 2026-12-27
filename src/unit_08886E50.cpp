@@ -25,108 +25,6 @@ typedef float f32;
 
 /* Entry of the 0x20-byte tables at +0x6C / +0x70 of the camera. */
 typedef struct {
-    f32 unk0;
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
-    f32 unk1C;
-} Ent;
-
-typedef struct {
-    Vec unk0;
-    Vec unk10;
-    Vec unk20;
-    f32 unk30;
-    s8 unk34;
-    u8 pad35[0xB];
-    Vec unk40;
-    Vec unk50;
-    f32 unk60;
-    f32 unk64;
-    f32 unk68;
-    Ent *unk6C;
-    Ent *unk70;
-    u8 unk74[0xC];
-    s16 unk80;
-    s16 unk82;
-    u16 unk84;
-    u16 unk86;
-    u8 unk88;
-    u8 unk89;
-    u8 unk8A;
-    u8 unk8B;
-    u8 unk8C;
-    u8 unk8D;
-    u8 unk8E;
-    u8 unk8F;
-    u8 unk90;
-    s8 unk91;
-    u8 unk92;
-    u8 unk93;
-} Cam;
-
-typedef struct {
-    Vec unk0;
-    Vec unk10;
-    u8 pad20[0x20];
-    Vec unk40;
-    Vec unk50;
-    u8 pad60[0x20];
-    f32 unk80;
-    f32 unk84;
-    f32 unk88;
-    f32 unk8C;
-    u8 unk90;
-    u8 unk91;
-    u8 unk92;
-    u8 pad93[5];
-    u8 unk98;
-    u8 pad99[3];
-    u8 unk9C;
-    u8 pad9D[3];
-    Cam unkA0;
-} Obj;
-
-typedef struct {
-    u8 pad0[0x1F4];
-    s32 unk1F4;
-    u8 pad1F8[8];
-    Vec unk200;
-    u8 pad210[0x8C];
-    u8 unk29C;
-    u8 pad29D[0x23];
-    s32 unk2C0;
-} Pl;
-
-typedef struct {
-    u8 pad0[0x14];
-    u8 unk14;
-    u8 pad15[0xB];
-    Vec unk20;
-    Vec unk30;
-    u8 pad40[0x60];
-    f32 unkA0;
-    f32 unkA4;
-    f32 unkA8;
-    u8 padAC[0x1A4];
-    Vec unk250;
-    u8 pad260[0x821];
-    u8 unkA81;
-    u8 padA82[2];
-    Pl *unkA84;
-    u8 unkA88;
-    u8 unkA89;
-    u8 padA8A[2];
-    u8 unkA8C;
-    u8 unkA8D;
-    u8 padA8E[2];
-    char *unkA90;
-} G;
-
-typedef struct {
     s32 x, y, z;
 } __attribute__((aligned(16))) Ang;
 
@@ -134,28 +32,27 @@ extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D1A060 *D_09D1A060;
-extern Ent D_08933AE0[];
-extern Ent D_08933BE0[];
-extern Ent D_08933BFC[];
+extern Unk089CBBE4_B0_A0_0_6C D_08933BE0[];
+extern Unk089CBBE4_B0_A0_0_6C D_08933BFC[];
 
-extern void func_0888FBD4(Obj *);
-extern void func_0888D004(Obj *);
-extern s32 func_0888D734(Obj *);
-extern s32 func_0888E494(Obj *);
-extern s32 func_0888E634(Obj *, u32, f32, f32, f32);
-extern void func_0888E324(Obj *, s32);
-extern u8 func_08865CB8(Pl *, s32, s32);
+extern void func_0888FBD4(Unk089CBBE4_B0 *);
+extern void func_0888D004(Unk089CBBE4_B0 *);
+extern s32 func_0888D734(Unk089CBBE4_B0 *);
+extern s32 func_0888E494(Unk089CBBE4_B0 *);
+extern s32 func_0888E634(Unk089CBBE4_B0 *, u32, f32, f32, f32);
+extern void func_0888E324(Unk089CBBE4_B0 *, s32);
+extern u8 func_08865CB8(Unk088CE05C *, s32, s32);
 extern s32 func_09C3AAA8(Unk09D1A060 *, Vec *, Vec *, f32, Vec *, u16);
 extern float func_09C3DA00(Unk09D1A060 *, Vec *);
-extern float func_0888E5B8(Obj *, Vec *, Pl *);
-extern s32 func_0888FCE4(Obj *);
+extern float func_0888E5B8(Unk089CBBE4_B0 *, Vec *, Unk088CE05C *);
+extern s32 func_0888FCE4(Unk089CBBE4_B0 *);
 extern void func_09C36C30(Unk09D1A060 *, Vec *);
-extern void func_09C36AA8(Unk09D1A060 *, void *, Vec *, Vec *);
-extern void func_0888E350(Obj *, u8 *);
-extern void func_0888D36C(Obj *);
-extern float func_0888D1BC(Obj *);
-extern float func_0888E3DC(Obj *);
-extern void func_0888F6A0(Obj *);
+extern void func_09C36AA8(Unk09D1A060 *, float *, Vec *, Vec *);
+extern void func_0888E350(Unk089CBBE4_B0 *, Unk089CBBE4_A90 *);
+extern void func_0888D36C(Unk089CBBE4_B0 *);
+extern float func_0888D1BC(Unk089CBBE4_B0 *);
+extern float func_0888E3DC(Unk089CBBE4_B0 *);
+extern void func_0888F6A0(Unk089CBBE4_B0 *);
 }
 
 #define VPFXS_ABS .word 0xDC000FE4
@@ -394,7 +291,7 @@ static inline void mtx_rot_ang(Mtx *m, Ang *a) {
 }
 
 void Unk089CBBE4_B0::func_08886E50() {
-    Obj *arg0 = (Obj *)this;
+    Unk089CBBE4_B0 *arg0 = this;
     Ang ang;
     Vec tmp;
     Vec res;
@@ -410,10 +307,10 @@ void Unk089CBBE4_B0::func_08886E50() {
     Vec tb;
     Vec t60;
     Vec sq;
-    G *g;
-    Cam *c;
-    Pl *pl;
-    u8 *s2;
+    Unk089CBBE4 *g;
+    Unk089CBBE4_B0_A0_0 *c;
+    Unk088CE05C *pl;
+    Unk089CBBE4_A90 *s2;
     s32 mode;
     s32 t;
     u8 hold;
@@ -423,14 +320,14 @@ void Unk089CBBE4_B0::func_08886E50() {
     f32 lim;
     f32 h;
 
-    g = (G *)D_089CBBE4;
+    g = D_089CBBE4;
     if (g->unkA8D != 0) {
         arg0->unk91 = 0;
         arg0->unk98 = 0;
         arg0->unk9C = 0;
         return;
     }
-    c = &arg0->unkA0;
+    c = &arg0->unkA0.view0;
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
         vec_copy(&c->unk0, &arg0->unk0);
         vec_copy(&c->unk10, &arg0->unk10);
@@ -439,7 +336,7 @@ void Unk089CBBE4_B0::func_08886E50() {
         return;
     }
     pl = g->unkA84;
-    s2 = (u8 *)g->unkA90;
+    s2 = g->unkA90;
     arg0->unk91 = 1;
     g->unkA88 = 1;
     g->unkA89 = 0xFF;
@@ -447,10 +344,10 @@ void Unk089CBBE4_B0::func_08886E50() {
     func_0888D004(arg0);
     vec_copy(&c->unk0, &c->unk20);
     c->unk64 = c->unk6C->unk0;
-    if (s2[2] != 0) {
+    if (s2->unk2 != 0) {
         c->unk6C = D_08933AE0;
     } else {
-        c->unk6C = (Ent *)(s2 + 0x20);
+        c->unk6C = s2->unk20.kind0;
     }
     if ((u8)func_0888D734(arg0) == 1) {
         c->unk70 = D_08933BFC;
@@ -493,7 +390,7 @@ void Unk089CBBE4_B0::func_08886E50() {
             c->unk70 = c->unk6C + 5;
             c->unk64 = 0.959931076f;
         } else {
-            c->unk70 = (Ent *)((char *)c->unk6C + ((u8)t - 1) * 0x20 + 0x20);
+            c->unk70 = (Unk089CBBE4_B0_A0_0_6C *)((char *)c->unk6C + ((u8)t - 1) * 0x20 + 0x20);
             c->unk64 = 0.87266463f;
         }
     }
@@ -558,12 +455,12 @@ void Unk089CBBE4_B0::func_08886E50() {
     if (g->unkA8C == 1 && c->unk8F == 0) {
         func_0888E324(arg0, 20);
         if (D_089CC438->unk6ADE0 != 0) {
-            Ent *t;
+            Unk089CBBE4_B0_A0_0_6C *t;
             f32 best;
             f32 d;
             s32 i;
             s32 bi;
-            vec_sub3(&pl->unk200, &g->unk250, &tmp);
+            vec_sub3(&pl->unk200, &g->unkB0[1].unk0, &tmp);
             t = c->unk6C + 2;
             best = 100000000.0f;
             bi = 0;
@@ -577,7 +474,7 @@ void Unk089CBBE4_B0::func_08886E50() {
             }
             g->unk14 = bi;
             mode = (u8)bi;
-            c->unk70 = (Ent *)((char *)c->unk6C + bi * 0x20 + 0x20);
+            c->unk70 = (Unk089CBBE4_B0_A0_0_6C *)((char *)c->unk6C + bi * 0x20 + 0x20);
         }
     }
 

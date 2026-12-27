@@ -11,19 +11,12 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    u8 unk0;
-    u8 pad1[3];
-    s32 unk4;
-    s32 unk8;
-} State;
-
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern s32 func_0888D708(Unk089CBBE4_B0 *);
-extern u8 func_0888A73C(Unk089CBBE4_B0 *, State *);
+extern u8 func_0888A73C(Unk089CBBE4_B0 *, Unk089CBBE4_B0_A0_4_4 *);
 
-void func_0888A668(Unk089CBBE4_B0 *arg0, State *arg1) {
+void func_0888A668(Unk089CBBE4_B0 *arg0, Unk089CBBE4_B0_A0_4_4 *arg1) {
     Unk088CE05C *p = D_089CBBE4->unkA84;
     u8 r;
 

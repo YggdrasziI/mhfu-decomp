@@ -66,6 +66,6 @@ u8 func_0888A73C(Unk089CBBE4_B0 *arg0, void *arg1) {
     v.y = t->b[1];
     v.z = t->b[2];
     vec_rot_y(&v, ang);
-    func_08897BD8((char *)arg0->unk10, (char *)&e->unk200, &v);
+    func_08897BD8((char *)&arg0->unk10, (char *)&e->unk200, &v);
     return 1;
 }

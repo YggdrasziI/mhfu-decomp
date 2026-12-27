@@ -13,7 +13,7 @@ typedef float f32;
 
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern char *func_0888E218(char *);
+extern char *func_0888E218(Unk089CBBE4_B0 *);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
 
 static inline void to_world(char *mtx, Vec *v) {
@@ -30,20 +30,20 @@ static inline void to_world(char *mtx, Vec *v) {
     }
 }
 
-void func_0888E8E8(char *arg0, Vec *arg1, s32 *arg2) {
+void func_0888E8E8(Unk089CBBE4_B0 *arg0, Vec *arg1, s32 *arg2) {
     Unk088CE05C *pl;
-    char *c;
+    Unk089CBBE4_B0_A0_5 *c;
     char *m;
 
-    c = arg0 + 0xA0;
+    c = &arg0->unkA0.view5;
     pl = D_089CBBE4->unkA84;
     arg1->x = 0.000244140625f * (f32)arg2[1];
     arg1->y = 0.000244140625f * (f32)arg2[2];
     arg1->z = 0.000244140625f * (f32)arg2[3];
-    switch (*(u8 *)(arg0 + 0xEA)) {
+    switch ((u8)arg0->unkA0.view5.unk4A) {
     case 2:
         m = *(char * *)&pl->unk80.unk110[0];
-        m += *(u8 *)(c + 0x4C) * 0x250;
+        m += (u8)c->unk4C * 0x250;
         to_world(m + 0xD0, arg1);
         break;
     case 0:

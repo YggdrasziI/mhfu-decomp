@@ -12,7 +12,7 @@ typedef int s32;
 extern "C" {
 
 bool func_08813498(Unk089CBBE4 *arg0) {
-    u8 k = arg0->unkB0[4].unkE0;
+    u8 k = arg0->unkB0[4].unkA0.view4.unk10.unk30;
     return k == 1 || k == 2;
 }
 

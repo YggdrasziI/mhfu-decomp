@@ -233,7 +233,7 @@ void func_08815384(Unk089CBBE4 *arg0) {
     if (arg0->unk10 != arg0->unkC) {
         func_08815348(arg0);
     }
-    func_08815D84((char *)arg0->unkB60, (char *)arg0->unk20, (char *)arg0->unk30, arg0->unkB34);
+    func_08815D84((char *)arg0->unkB60, (char *)&arg0->unk20, (char *)&arg0->unk30, arg0->unkB34);
     func_08814268(arg0, (char *)arg0->unkB40, (char *)arg0->unkB50, (char *)arg0->unkB60);
     v.w = 1.0f;
     v.z = 1.0f;

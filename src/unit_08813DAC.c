@@ -11,11 +11,11 @@ typedef int s32;
 void func_08813DAC(Unk089CBBE4 *arg0) {
     arg0->unkB0[5].unk98 = 0;
     arg0->unkB0[5].unk94 = 0;
-    arg0->unkB0[5].unkEE = 0;
-    arg0->unkB0[5].unkEF = 0;
-    arg0->unkB0[5].unkF0 = 0;
-    arg0->unkB0[5].unk13B = 0;
+    arg0->unkB0[5].unkA0.view5.unk4E = 0;
+    arg0->unkB0[5].unkA0.view5.unk4F = 0;
+    arg0->unkB0[5].unkA0.view5.unk50 = 0;
+    arg0->unkB0[5].unkA0.view5.unk9B = 0;
     arg0->unkAAA = 1;
     arg0->unkA80 = 0;
-    arg0->unkB0[5].unk13A = 0;
+    arg0->unkB0[5].unkA0.view5.unk9A = 0;
 }
