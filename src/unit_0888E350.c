@@ -11,7 +11,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_0888E324(char *, s32);
 
-void func_0888E350(char *arg0, char *arg1) {
+void func_0888E350(char *arg0, Unk089CBBE4_A90 *arg1) {
     Unk089CBBE4 *g = D_089CBBE4;
     s32 v;
     u8 *p;
@@ -23,7 +23,7 @@ void func_0888E350(char *arg0, char *arg1) {
     }
     v = 0xF;
     if (arg1 != 0) {
-        p = *(u8 **)(arg1 + 0x1C);
+        p = ((u8 *)arg1->unk1C);
         if (p != 0) {
             key = g->unkA94;
             i = 0x10;

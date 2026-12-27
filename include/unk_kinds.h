@@ -1360,7 +1360,9 @@ typedef struct Unk089BD130_790 {
     /* 0x68 */ short unk68;
     /* 0x6A */ unsigned char unk6A;
     /* 0x6B */ unsigned char unk6B;
-    char pad6C[0x4];
+    /* 0x6C */ unsigned char unk6C;
+    /* 0x6D */ unsigned char unk6D; /* frames before the other key */
+    char pad6E[0x2];
     /* 0x70 */ int unk70;
     char pad74[0xC];
 } Unk089BD130_790;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 
@@ -15,15 +16,15 @@ extern Unk08A62C7C *D_08A62C7C;
 
 extern void func_0884FAC4(Unk089CC438 *, s32);
 
-void func_0886F65C(Unk08A62C7C *arg0, char *arg1) {
+void func_0886F65C(Unk08A62C7C *arg0, UnkObj_A *arg1) {
     s8 mode;
 
-    if (*(s16 *)(arg1 + 0x2E4) != 0) {
+    if (arg1->unk2E4 != 0) {
         return;
     }
     mode = D_08A62C7C->unk4C->unk44;
     if (mode == 5) {
-        switch (*(u8 *)(arg1 + 0x1E8)) {
+        switch (arg1->unk1E8) {
         case 0x36:
             func_0884FAC4(D_089CC438, 0xD5);
             break;
@@ -41,7 +42,7 @@ void func_0886F65C(Unk08A62C7C *arg0, char *arg1) {
             break;
         }
     } else if (mode == 2) {
-        switch (*(u8 *)(arg1 + 0x1E8)) {
+        switch (arg1->unk1E8) {
         case 2:
             func_0884FAC4(D_089CC438, 0xD3);
             break;

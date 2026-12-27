@@ -12,7 +12,7 @@ typedef unsigned int u32;
 
 /* func_08865254 */
 char *UnkObj_A::vfunc_20(u32 arg1) {
-    char *base = *(char **)((char *)this + 0x1AC);
+    char *base = this->unk80.unk12C;
     u32 group;
     u32 id;
     u32 *entry;

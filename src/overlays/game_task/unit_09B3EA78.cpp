@@ -14,10 +14,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
-#define U16(p, o) (*(u16 *)((p) + (o)))
-#define S32(p, o) (*(s32 *)((p) + (o)))
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -63,91 +59,91 @@ static inline f32 xz_dist(Vec *p, Vec *q) {
     return d;
 }
 
-static inline u8 busy(char *o) {
-    return (U16(o, 0xBC) & 1) != 0;
+static inline u8 busy(Unk09AC46B0 *o) {
+    return (o->unk80.unk10[0].unk2C & 1) != 0;
 }
 
-extern "C" void func_09B3EA78_game_task(char *p) {
+extern "C" void func_09B3EA78_game_task(Unk09AC46B0 *p) {
     f32 d;
 
-    U8(p, 0x4B4) = 5;
-    U16(p, 0x35E) = 5;
-    switch (U8(p, 0x1D5)) {
+    p->unk4B4 = 5;
+    p->unk35E = 5;
+    switch (p->unk1D5) {
     case 0:
-        func_09AD8638_game_task((UnkObj_A *)p);
-        U8(p, 0x1D5) += 1;
-        U8(p, 0x280) = 0;
-        S32(p, 0x200) = 0x4627EC00;
-        S32(p, 0x204) = 0x451A4000;
-        S32(p, 0x208) = 0x45FFA800;
-        vec_copy((Vec *)(p + 0x200), (Vec *)(p + 0x210));
-        S32(p, 0x1F0) = 0;
-        S32(p, 0x1F4) = 0xFC00;
-        S32(p, 0x1F8) = 0;
-        func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
-        S32(p, 0x414) = 300;
+        func_09AD8638_game_task(p);
+        p->unk1D5 += 1;
+        p->unk280 = 0;
+        *(s32 *)&p->unk200.x = 0x4627EC00;
+        *(s32 *)&p->unk200.y = 0x451A4000;
+        *(s32 *)&p->unk200.z = 0x45FFA800;
+        vec_copy(&p->unk200, &p->unk210);
+        p->unk1F0 = 0;
+        p->unk1F4 = 0xFC00;
+        p->unk1F8 = 0;
+        func_09AC5228_game_task(p, 1, 0, 0);
+        p->unk414 = 300;
         break;
     case 1:
-        if (--S32(p, 0x414) <= 0) {
-            U8(p, 0x1D5) += 1;
-            func_09AC5228_game_task((UnkObj_A *)p, 0x3B, 0, 0);
+        if (--p->unk414 <= 0) {
+            p->unk1D5 += 1;
+            func_09AC5228_game_task(p, 0x3B, 0, 0);
         }
         break;
     case 2:
         if (!busy(p)) {
-            U8(p, 0x1D5) += 1;
-            S32(p, 0x414) = 190;
-            func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
+            p->unk1D5 += 1;
+            p->unk414 = 190;
+            func_09AC5228_game_task(p, 1, 0, 0);
         }
         break;
     case 3:
-        if (--S32(p, 0x414) <= 0) {
-            U8(p, 0x1D5) += 1;
-            U8(p, 0x280) = 2;
-            func_09AC5228_game_task((UnkObj_A *)p, 0xA, 0, 0);
+        if (--p->unk414 <= 0) {
+            p->unk1D5 += 1;
+            p->unk280 = 2;
+            func_09AC5228_game_task(p, 0xA, 0, 0);
         }
         break;
     case 4:
-        if (func_08864348(26.0f, (UnkObj_A_80 *)(p + 0x80), 0) != 0) {
-            U8(p, 0x1D5) += 1;
-            func_08865E40((UnkObj_A *)p);
-            func_09AC5228_game_task((UnkObj_A *)p, 0x12, 0, 0x32);
+        if (func_08864348(26.0f, &p->unk80, 0) != 0) {
+            p->unk1D5 += 1;
+            func_08865E40(p);
+            func_09AC5228_game_task(p, 0x12, 0, 0x32);
         }
         break;
     case 5:
-        if (func_08864348(70.0f, (UnkObj_A_80 *)(p + 0x80), 0) != 0) {
-            U8(p, 0x1D5) += 1;
-            U8(p, 0x280) = 0;
-            S32(p, 0x200) = 0x4626E800;
-            S32(p, 0x204) = 0x43900000;
-            S32(p, 0x208) = 0x46165000;
-            S32(p, 0x5D0) = 0x4626E800;
-            S32(p, 0x5D4) = 0x43900000;
-            S32(p, 0x5D8) = 0x4641C000;
-            S32(p, 0x1F0) = 0;
-            S32(p, 0x1F4) = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-            S32(p, 0x1F8) = 0;
-            func_09AC5228_game_task((UnkObj_A *)p, 0x14, 0, 0);
+        if (func_08864348(70.0f, &p->unk80, 0) != 0) {
+            p->unk1D5 += 1;
+            p->unk280 = 0;
+            *(s32 *)&p->unk200.x = 0x4626E800;
+            *(s32 *)&p->unk200.y = 0x43900000;
+            *(s32 *)&p->unk200.z = 0x46165000;
+            *(s32 *)&p->unk5D0.x = 0x4626E800;
+            *(s32 *)&p->unk5D0.y = 0x43900000;
+            *(s32 *)&p->unk5D0.z = 0x4641C000;
+            p->unk1F0 = 0;
+            p->unk1F4 = func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0);
+            p->unk1F8 = 0;
+            func_09AC5228_game_task(p, 0x14, 0, 0);
         }
         break;
     case 6:
         if (!busy(p)) {
-            U8(p, 0x1D5) += 1;
-            S32(p, 0x414) = 1200;
-            func_09AC5228_game_task((UnkObj_A *)p, 3, 0, 0);
+            p->unk1D5 += 1;
+            p->unk414 = 1200;
+            func_09AC5228_game_task(p, 3, 0, 0);
         }
         break;
     case 7:
-        d = xz_dist((Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-        if (--S32(p, 0x414) <= 0 || d <= 100.0f) {
-            U8(p, 0x1D5) += 1;
-            func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
+        d = xz_dist(&p->unk200, &p->unk5D0);
+        if (--p->unk414 <= 0 || d <= 100.0f) {
+            p->unk1D5 += 1;
+            func_09AC5228_game_task(p, 1, 0, 0);
         }
         break;
     case 8:
         if (func_0884FB38(D_089CC438, 0x14A) == 1) {
-            U8(p, 0x1D5) += 1;
-            func_09B31A10_game_task((Unk09AC46B0 *)p, 0, 0);
+            p->unk1D5 += 1;
+            func_09B31A10_game_task(p, 0, 0);
         }
         break;
     }

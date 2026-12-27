@@ -98,7 +98,7 @@ void func_0887EBFC(Unk08A62CB4 *arg0) {
             func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 0x16, sum / 100, 0);
         }
         r = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-        if ((*(u16 *)((char *)r + 0x4F6) | (*(u16 *)((char *)r + 0x526) | (*(u16 *)((char *)r + 0x51A) |
+        if ((*(u16 *)((char *)r + 0x4F6) | (*(u16 *)&r->unk526 | ((u16)r->unk514[3] |
              (*(u16 *)&r->unk502 | r->unk50E)))) == 0) {
             func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 4, 0, 0);
         }

@@ -10,6 +10,7 @@
  *
  * C++: bool conversions.
  */
+#include "unk_objects.h"
 #include "unk_ui.h"
 
 typedef unsigned char u8;
@@ -27,47 +28,45 @@ extern Unk089CBBEC *D_089CBBEC;
 
 extern s32 func_08830F74(Unk089CBBEC *);
 
-#define W(o) (*(s32 *)(arg0 + (o)))
-
-void func_088D61CC(char *arg0) {
+void func_088D61CC(Unk088CE05C *arg0) {
     s32 flags;
 
-    W(0x480) = D_08A62C68;
-    W(0x484) = D_08A62C6C;
-    W(0x488) = D_08A62C70;
-    *(u16 *)(arg0 + 0x49C) = D_08A62C78;
-    *(u16 *)(arg0 + 0x49E) = D_08A62C7A;
-    W(0x48C) = D_08A62C68;
-    W(0x490) = D_08A62C6C;
-    W(0x494) = D_08A62C70;
-    if ((u8) func_08830F74(D_089CBBEC) == 0 && (bool) ((flags = W(0x614)) & 2) == 0 && (bool) (flags & 0x200) == 0) {
+    *(s32 *)&arg0->unk480 = D_08A62C68;
+    arg0->unk484 = D_08A62C6C;
+    *(s32 *)&arg0->unk488 = D_08A62C70;
+    arg0->unk49C = D_08A62C78;
+    arg0->unk49E = D_08A62C7A;
+    arg0->unk48C = D_08A62C68;
+    *(s32 *)&arg0->unk490 = D_08A62C6C;
+    arg0->unk494 = D_08A62C70;
+    if ((u8) func_08830F74(D_089CBBEC) == 0 && (bool) ((flags = arg0->unk614) & 2) == 0 && (bool) (flags & 0x200) == 0) {
         if ((bool) (flags & 1) == 1) {
-            W(0x480) &= 0xF00200;
-            W(0x484) &= 0xF00000;
-            W(0x488) &= 0xF00000;
+            *(s32 *)&arg0->unk480 &= 0xF00200;
+            arg0->unk484 &= 0xF00000;
+            *(s32 *)&arg0->unk488 &= 0xF00000;
         }
     } else {
         if ((u8) func_08830F74(D_089CBBEC) == 1) {
-            W(0x480) &= 0xF00100;
-            W(0x484) &= 0xF00100;
-            W(0x488) &= 0xF00100;
+            *(s32 *)&arg0->unk480 &= 0xF00100;
+            arg0->unk484 &= 0xF00100;
+            *(s32 *)&arg0->unk488 &= 0xF00100;
         } else {
-            W(0x480) = 0;
-            W(0x484) = 0;
-            W(0x488) = 0;
+            *(s32 *)&arg0->unk480 = 0;
+            arg0->unk484 = 0;
+            *(s32 *)&arg0->unk488 = 0;
         }
-        W(0x48C) = 0;
-        W(0x490) = 0;
-        W(0x494) = 0;
-        W(0x498) = 0;
+        arg0->unk48C = 0;
+        *(s32 *)&arg0->unk490 = 0;
+        arg0->unk494 = 0;
+        arg0->unk498 = 0;
     }
-    if (W(0x484) & 0x100) {
-        W(0x61C) = 0;
-    } else if (W(0x480) & 0x100) {
-        W(0x61C)++;
+    if (arg0->unk484 & 0x100) {
+        arg0->unk61C = 0;
+    } else if (*(s32 *)&arg0->unk480 & 0x100) {
+        arg0->unk61C++;
     }
     if (D_089CBBEC->unk528 & 0x20) {
-        W(0x484) &= ~1;
+        arg0->unk484 &= ~1;
     }
 }
 

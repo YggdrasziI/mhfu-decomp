@@ -11,47 +11,42 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
-#define U16(p, o) (*(u16 *)((p) + (o)))
-#define S16(p, o) (*(s16 *)((p) + (o)))
-#define F32(p, o) (*(f32 *)((p) + (o)))
-
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern void func_09A67910_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09A8B328_game_task(char *, u16, u16);
-extern s32 func_09BA4158_game_task(char *, s32);
+extern void func_09A8B328_game_task(Unk09A652A0 *, u16, u16);
+extern s32 func_09BA4158_game_task(Unk09A652A0 *, s32);
 
-void func_09BA3970_game_task(char *p) {
-    if (U8(p, 0x564) != 0) {
-        U8(p, 0x564) = 5;
+void func_09BA3970_game_task(Unk09A652A0 *p) {
+    if (p->unk564 != 0) {
+        p->unk564 = 5;
     }
-    switch (U8(p, 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        U8(p, 0x1D5) += 1;
+        p->unk1D5 += 1;
         func_09A8B328_game_task(p, 0x586, 0x587);
         func_088D5C74((UnkObj_A *)p, 0x57C, 0, 0);
-        U8(p, 0x67C) = U8(p, 0x67D);
-        if (U8(p, 0x67C) > S16(p, 0x646)) {
-            U8(p, 0x67C) = S16(p, 0x646);
+        p->unk67C = p->unk67D;
+        if (p->unk67C > p->unk646) {
+            p->unk67C = p->unk646;
         }
         func_09A6F4C0_game_task((UnkObj_A *)p, 0, 0, 0);
-        switch (func_09BA4158_game_task(p, U8(p, 0x55C))) {
+        switch (func_09BA4158_game_task(p, p->unk55C)) {
         case 0:
-            F32(p, 0x69C) = 1.25f;
+            p->unk69C = 1.25f;
             break;
         case 1:
         default:
-            F32(p, 0x69C) = 1.0f;
+            p->unk69C = 1.0f;
             break;
         case 2:
-            F32(p, 0x69C) = 0.75f;
+            p->unk69C = 0.75f;
             break;
         }
         break;
     case 1:
     default:
-        if (!(U16(p, 0xBC) & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_09A67910_game_task((UnkObj_A *)p, 0, 0, 0);
         }
         break;

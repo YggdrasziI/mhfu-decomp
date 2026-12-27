@@ -74,16 +74,16 @@ void Unk089BE450::vfunc_0C() {
     Mtx m;
     f32 x, y, z;
 
-    z = *(f32 *)((char *)this + 0x48);
-    y = *(f32 *)((char *)this + 0x44);
-    x = *(f32 *)((char *)this + 0x40);
+    z = this->unk40.z;
+    y = this->unk40.y;
+    x = this->unk40.x;
     mtx_identity(&m);
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
     func_08862354(&m, (char *)this->unk2C->unk10);
     func_0886171C(this->unk2C, 0, this->unk30,
-                  D_09CF8E50_game_sub[*(u8 *)((char *)this + 0x3C)][0]);
+                  D_09CF8E50_game_sub[this->unk3C][0]);
 }
 
 /* func_09CC4F30_game_sub, overlay game_sub.ovl (ULES01213)
