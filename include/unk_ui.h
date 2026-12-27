@@ -13,6 +13,10 @@ typedef struct Unk089CBBEC_60C {
 
 /* 0x24 bytes: a message of the queue, added by func_08830728, func_088307BC and func_08830850 */
 typedef struct Unk089CBBEC_E28 {
+#ifdef __cplusplus
+    Unk089CBBEC_E28() {}  /* func_08816B64 */
+    ~Unk089CBBEC_E28() {} /* func_08816B24 */
+#endif
     /* 0x0 */ unsigned char unk0; /* used */
     /* 0x1 */ unsigned char unk1; /* kind; 4 and 6: unk20 is a text, 6 on the heap */
     /* 0x2 */ unsigned char unk2;

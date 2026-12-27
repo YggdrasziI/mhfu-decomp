@@ -8,7 +8,7 @@
  * 3, 4 and 5 (2026-12-24); from 0x94 on they may have another role in each element. */
 typedef struct Unk089CBBE4_B0 {
 #ifdef __cplusplus
-    Unk089CBBE4_B0();     /* func_088129F8 */
+    Unk089CBBE4_B0() { unk90 = 0; unk92 = 0; } /* func_088129F8 */
     ~Unk089CBBE4_B0() {} /* func_088129B8 */
     void func_088868AC(unsigned char);
     void func_08886B2C();

@@ -76,11 +76,23 @@ typedef struct Unk08A62D94_30 {
 } Unk08A62D94_30;
 
 /* Object of D_08A62D94, the music (hypothesis). Constructor func_0888637C, destructor func_088863BC. */
+#ifdef __cplusplus
+struct Unk08A62D94;
+extern "C" Unk08A62D94 *D_08A62D94;
+struct Unk08A62D94 : public UnkSingleton<Unk08A62D94, &D_08A62D94> {
+    Unk08A62D94(); /* func_0888637C */
+    ~Unk08A62D94(); /* func_088863BC */
+#else
 typedef struct Unk08A62D94 {
+#endif
     /* 0x0 */ Unk08A62D94_0 unk0[2];
     /* 0x30 */ Unk08A62D94_30 unk30[21];
     /* 0x180 */ char unk180[2][0x4400]; /* memory of the voices */
+#ifdef __cplusplus
+};
+#else
 } Unk08A62D94;
+#endif
 
 /* a bank of sounds; 0x14 bytes */
 typedef struct Unk08A62D84_18 {
@@ -95,7 +107,15 @@ typedef struct Unk08A62D84_18 {
 
 /* Object of D_08A62D84, the sound effects (hypothesis). Constructor func_0887F794, destructor
  * func_0887F7F8. */
+#ifdef __cplusplus
+struct Unk08A62D84;
+extern "C" Unk08A62D84 *D_08A62D84;
+struct Unk08A62D84 : public UnkSingleton<Unk08A62D84, &D_08A62D84> {
+    Unk08A62D84(); /* func_0887F794 */
+    ~Unk08A62D84(); /* func_0887F7F8 */
+#else
 typedef struct Unk08A62D84 {
+#endif
     /* 0x0 */ int unk0; /* memory: address */
     /* 0x4 */ int unk4; /* size */
     /* 0x8 */ int unk8; /* line of D_089AC454, -1 for none */
@@ -112,11 +132,23 @@ typedef struct Unk08A62D84 {
     /* 0x178 */ short unk178; /* duration */
     /* 0x17A */ short unk17A; /* time left */
     char pad17C[0x4];
+#ifdef __cplusplus
+};
+#else
 } Unk08A62D84;
+#endif
 
 /* Object of D_08A62D90, the choice of the music (hypothesis). Constructor func_08885D80, destructor
  * func_08885DB0. */
+#ifdef __cplusplus
+struct Unk08A62D90;
+extern "C" Unk08A62D90 *D_08A62D90;
+struct Unk08A62D90 : public UnkSingleton<Unk08A62D90, &D_08A62D90> {
+    Unk08A62D90(); /* func_08885D80 */
+    ~Unk08A62D90(); /* func_08885DB0 */
+#else
 typedef struct Unk08A62D90 {
+#endif
     /* 0x0 */ int unk0; /* time left */
     /* 0x4 */ int unk4; /* state */
     /* 0x8 */ unsigned short unk8;
@@ -132,7 +164,11 @@ typedef struct Unk08A62D90 {
     /* 0x24 */ int unk24; /* flags */
     /* 0x28 */ unsigned short unk28;
     /* 0x2A */ short unk2A; /* time left */
+#ifdef __cplusplus
+};
+#else
 } Unk08A62D90;
+#endif
 
 #ifdef __cplusplus
 struct Unk08A62D8C;

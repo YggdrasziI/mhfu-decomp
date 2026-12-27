@@ -476,9 +476,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_088125A4` | 0x088125A4-0x08812610 | 1 small function (copies a 24-byte record) | 100 % |
 | `unit_08812610` | 0x08812610-0x0881263C | 1 small function | 100 % |
 | `unit_0881263C` | 0x0881263C-0x08812938 | 1 function (texture command list on the stack) | 100 % |
-| `unit_08812938` | 0x08812938-0x088129B8 | 1 small function | 100 % |
-| `unit_088129B8` | 0x088129B8-0x088129F8 | 1 function (calls func_0890BFA4 on the object when the flag is positive, returns it) | 100 % |
-| `unit_088129F8` | 0x088129F8-0x08812A08 | 1 small function | 100 % |
+| `unit_08812938` | 0x08812938-0x08812A08 | constructor of the object of D_089CBBE4, then the inline destructor and constructor of its elements (C++) | 100 % |
 | `unit_08812A08` | 0x08812A08-0x08812B1C | 1 function (two vectors from globals, constants, three calls) | 100 % |
 | `unit_08812B1C` | 0x08812B1C-0x08812B9C | 1 small function | 100 % |
 | `unit_08812B9C` | 0x08812B9C-0x08812BD0 | 1 small function | 100 % |
@@ -558,10 +556,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_08816900` | 0x08816900-0x08816930 | 1 small function | 100 % |
 | `unit_08816930` | 0x08816930-0x088169FC | 1 small function | 100 % |
 | `unit_088169FC` | 0x088169FC-0x08816A60 | 1 small function, speed + `opt_common_subs off` (string length by character) | 100 % |
-| `unit_08816A60` | 0x08816A60-0x08816AE4 | 1 small function | 100 % |
-| `unit_08816AE4` | 0x08816AE4-0x08816B64 | 2 functions with the shape of func_088129B8 | 100 % |
-| `unit_08816B64` | 0x08816B64-0x08816B6C | 1 small function | 100 % |
-| `unit_08816B6C` | 0x08816B6C-0x08816BE4 | 1 small function | 100 % |
+| `unit_08816A60` | 0x08816A60-0x08816BE4 | constructor and destructor of the object of D_089CBBEC, with the inline functions of its members between them (C++) | 100 % |
 | `unit_08816BE4` | 0x08816BE4-0x08816F24 | 1 function (state reset: flag words, halfword fields) | 100 % |
 | `unit_08816F24` | 0x08816F24-0x088172D8 | 1 function (C++, speed: nested `switch` on the state bytes at +0x585, +0x588 and +0x589, draws boxes through func_0882F580 and func_088197A0) | 100 % |
 | `unit_088172D8` | 0x088172D8-0x08818028 | 1 function (C++, draws a 7-entry panel; owns jtbl_08930968 and the initialised locals 0x089384F4-0x08938540) | 100 % |

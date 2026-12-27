@@ -592,5 +592,9 @@ the compiler keeps each one as a constant of 12 bytes just before the record and
 instructions). The main object (0x08A8C500, unit_08897ED8) has the same order as in lobby_task:
 0x08897ED8-0x08898530 is one file.
 
+The compiler writes the inline constructors and destructors of the members right after the first function that uses them: the three
+functions at 0x08816AE4-0x08816B6C, between a constructor and its destructor, come out by themselves (the destructor of the heap member,
+then the destructor and the constructor of the elements of an array). So these small functions show the bounds of a file.
+
 In the split: segment types `.init`, `.ctor` and `.bss` (and `fill` for the padding) with the name of the C++ unit
 (`tools/psp/splat_ext`, `extensions_path`), both sections in `section_order`.

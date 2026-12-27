@@ -2,16 +2,13 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
-
+#pragma exceptions off /* also for the base class of the header */
 #include "unk_sound.h"
 
-typedef int s32;
-
-extern Unk08A62D90 *D_08A62D90;
+extern "C" {
 extern void func_08885E00(Unk08A62D90 *);
+}
 
-s32 func_08885D80(Unk08A62D90 *arg0) {
-    D_08A62D90 = arg0;
-    func_08885E00(arg0);
-    return (s32)arg0;
+Unk08A62D90::Unk08A62D90() {
+    func_08885E00(this);
 }
