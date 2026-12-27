@@ -6,6 +6,7 @@
 #include "unk_lobby.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -169,29 +170,25 @@ static inline s32 heading(Vec *p, Vec *q) {
     return ((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) & 0xFFFF;
 }
 
-#define S16(p, o) (*(s16 *)((p) + (o)))
-#define F32(p, o) (*(f32 *)((p) + (o)))
-#define VEC(p, o) ((Vec *)((p) + (o)))
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09CFBBF0 *D_09CFBBF0;
 
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
-extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
+extern void func_08865ADC(Unk089BB034 *, s32, s32, s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09A95C08_lobby_task(Unk09B22D70 *, UnkObj_A *);
+extern void func_09A95C08_lobby_task(Unk09B22D70 *, Unk089BB034 *);
 extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
-extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
-extern void func_09ABD158_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09ABD158_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 
-static inline void set_pos(UnkObj_A *p, s32 off, f32 x, f32 y, f32 z, f32 w) {
-    F32((char *)p, off) = x;
-    F32((char *)p, off + 4) = y;
-    F32((char *)p, off + 8) = z;
-    F32((char *)p, off + 12) = w;
+static inline void set_pos(Vec *v, f32 x, f32 y, f32 z, f32 w) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+    v->w = w;
 }
 
 static inline f32 f_abs(f32 x) {
@@ -201,14 +198,14 @@ static inline f32 f_abs(f32 x) {
     return x;
 }
 
-void func_09AC3638_lobby_task(UnkObj_A *p) {
+void func_09AC3638_lobby_task(Unk089BB034 *p) {
     Unk088CE05C *t;
     Unk09CFBBF0 *g;
 
     if (p->unk1D5 >= 2 && D_09CFBBF0->unk8 == 2) {
-        set_pos(p, 0x200, 11914.7002f, 1.0f, 11107.5f, 0.0f);
+        set_pos(&p->unk200, 11914.7002f, 1.0f, 11107.5f, 0.0f);
         p->unk1F4 = 0xA6C6;
-        func_09ABD158_lobby_task((UnkObj_A *)p, 0x444, 0, 0xDE, 0);
+        func_09ABD158_lobby_task(p, 0x444, 0, 0xDE, 0);
         g = D_09CFBBF0;
         g->unk8 = 3;
         p->unk1D5 = 0x1F;
@@ -217,7 +214,7 @@ void func_09AC3638_lobby_task(UnkObj_A *p) {
     case 0:
         D_09CFBBF0->unk4 = 1;
         p->unk4EE = 0;
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3E9, 4, 0, 0);
+        func_09ABD108_lobby_task(p, 0x3E9, 4, 0, 0);
         p->unk200.x = 11941.0f;
         p->unk200.y = 1.0f;
         p->unk200.z = 11079.0f;
@@ -231,7 +228,7 @@ void func_09AC3638_lobby_task(UnkObj_A *p) {
         }
         break;
     case 2:
-        func_08865ADC((UnkObj_A *)p, 2, 0, 0);
+        func_08865ADC(p, 2, 0, 0);
         p->unk240.y = 10.0f;
         p->unk250.y = -1.5f;
         p->unk1D5++;
@@ -240,7 +237,7 @@ void func_09AC3638_lobby_task(UnkObj_A *p) {
         p->unk200.y += p->unk240.y;
         p->unk240.y += p->unk250.y;
         if (p->unk200.y <= p->unk2CC) {
-            func_08865ADC((UnkObj_A *)p, 0, 0, 0);
+            func_08865ADC(p, 0, 0, 0);
             p->unk200.y = p->unk2CC;
             p->unk240.y = 3.0f;
             p->unk250.y = -0.8f;
@@ -275,19 +272,19 @@ void func_09AC3638_lobby_task(UnkObj_A *p) {
         }
         break;
     case 8:
-        set_pos(p, 0x4B0, 12161.0f, 1.0f, 11169.0f, 0.0f);
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3F4, 4, 0, 0);
+        set_pos(&p->unk4B0, 12161.0f, 1.0f, 11169.0f, 0.0f);
+        func_09ABD108_lobby_task(p, 0x3F4, 4, 0, 0);
         p->unk1D5++;
     case 9:
-        S16((char *)p, 0x320) = heading(VEC((char *)p, 0x4B0), VEC((char *)p, 0x200)) - p->unk1F4;
-        p->unk502 = S16((char *)p, 0x320) / 10;
+        p->unk320 = heading(&p->unk4B0, &p->unk200) - p->unk1F4;
+        p->unk502 = (s16)p->unk320 / 10;
         p->unk1F4 += p->unk502;
-        if (f_abs(vec_dist(VEC((char *)p, 0x200), VEC((char *)p, 0x4B0))) <= 50.0f) {
+        if (f_abs(vec_dist(&p->unk200, &p->unk4B0)) <= 50.0f) {
             p->unk1D5++;
         }
         break;
     case 10:
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x417, 4, 0, 0);
+        func_09ABD108_lobby_task(p, 0x417, 4, 0, 0);
         p->unk1D5++;
         break;
     case 11:
@@ -296,19 +293,19 @@ void func_09AC3638_lobby_task(UnkObj_A *p) {
         }
         break;
     case 12:
-        set_pos(p, 0x4B0, 12021.0f, 1.0f, 11219.0f, 0.0f);
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3F4, 6, 0, 0);
+        set_pos(&p->unk4B0, 12021.0f, 1.0f, 11219.0f, 0.0f);
+        func_09ABD108_lobby_task(p, 0x3F4, 6, 0, 0);
         p->unk1D5++;
     case 13:
-        S16((char *)p, 0x320) = heading(VEC((char *)p, 0x4B0), VEC((char *)p, 0x200)) - p->unk1F4;
-        p->unk502 = S16((char *)p, 0x320) / 10 * 2;
+        p->unk320 = heading(&p->unk4B0, &p->unk200) - p->unk1F4;
+        p->unk502 = (s16)p->unk320 / 10 * 2;
         p->unk1F4 += p->unk502;
-        if (f_abs(vec_dist(VEC((char *)p, 0x200), VEC((char *)p, 0x4B0))) <= 50.0f) {
+        if (f_abs(vec_dist(&p->unk200, &p->unk4B0)) <= 50.0f) {
             p->unk1D5++;
         }
         break;
     case 14:
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x417, 4, 0, 0);
+        func_09ABD108_lobby_task(p, 0x417, 4, 0, 0);
         p->unk1D5++;
         break;
     case 15:
@@ -317,19 +314,19 @@ void func_09AC3638_lobby_task(UnkObj_A *p) {
         }
         break;
     case 16:
-        set_pos(p, 0x4B0, 12121.0f, 1.0f, 11019.0f, 0.0f);
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3F4, 6, 0, 0);
+        set_pos(&p->unk4B0, 12121.0f, 1.0f, 11019.0f, 0.0f);
+        func_09ABD108_lobby_task(p, 0x3F4, 6, 0, 0);
         p->unk1D5++;
     case 17:
-        S16((char *)p, 0x320) = heading(VEC((char *)p, 0x4B0), VEC((char *)p, 0x200)) - p->unk1F4;
-        p->unk502 = S16((char *)p, 0x320) / 10;
+        p->unk320 = heading(&p->unk4B0, &p->unk200) - p->unk1F4;
+        p->unk502 = (s16)p->unk320 / 10;
         p->unk1F4 += p->unk502;
-        if (f_abs(vec_dist(VEC((char *)p, 0x200), VEC((char *)p, 0x4B0))) <= 50.0f) {
+        if (f_abs(vec_dist(&p->unk200, &p->unk4B0)) <= 50.0f) {
             p->unk1D5++;
         }
         break;
     case 18:
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x417, 4, 0, 0);
+        func_09ABD108_lobby_task(p, 0x417, 4, 0, 0);
         p->unk1D5++;
         break;
     case 19:
@@ -338,33 +335,33 @@ void func_09AC3638_lobby_task(UnkObj_A *p) {
         }
         break;
     case 24:
-        set_pos(p, 0x4B0, 11941.0f, 1.0f, 11079.0f, 0.0f);
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3F4, 6, 0, 0);
+        set_pos(&p->unk4B0, 11941.0f, 1.0f, 11079.0f, 0.0f);
+        func_09ABD108_lobby_task(p, 0x3F4, 6, 0, 0);
         p->unk1D5++;
     case 25:
-        S16((char *)p, 0x320) = heading(VEC((char *)p, 0x4B0), VEC((char *)p, 0x200)) - p->unk1F4;
-        p->unk502 = S16((char *)p, 0x320) / 10;
+        p->unk320 = heading(&p->unk4B0, &p->unk200) - p->unk1F4;
+        p->unk502 = (s16)p->unk320 / 10;
         p->unk1F4 += p->unk502;
-        if (f_abs(vec_dist(VEC((char *)p, 0x200), VEC((char *)p, 0x4B0))) <= 50.0f) {
+        if (f_abs(vec_dist(&p->unk200, &p->unk4B0)) <= 50.0f) {
             p->unk1D5++;
         }
         break;
     case 26:
         t = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-        S16((char *)p, 0x320) = heading(VEC((char *)t, 0x200), VEC((char *)p, 0x200)) - p->unk1F4;
-        p->unk502 = S16((char *)p, 0x320) / 10;
-        S16((char *)p, 0x504) = 10;
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x3E9, 4, 0, 0);
+        p->unk320 = heading((Vec *)((char *)t + 0x200), &p->unk200) - p->unk1F4;
+        p->unk502 = (s16)p->unk320 / 10;
+        p->unk504 = 10;
+        func_09ABD108_lobby_task(p, 0x3E9, 4, 0, 0);
         p->unk1D5++;
         break;
     case 27:
         p->unk1F4 += p->unk502;
-        if (--S16((char *)p, 0x504) <= 0) {
+        if (--p->unk504 <= 0) {
             p->unk1D5++;
         }
         break;
     case 28:
-        func_09ABD108_lobby_task((UnkObj_A *)p, 0x444, 4, 0, 0);
+        func_09ABD108_lobby_task(p, 0x444, 4, 0, 0);
         p->unk1D5++;
         break;
     case 29:

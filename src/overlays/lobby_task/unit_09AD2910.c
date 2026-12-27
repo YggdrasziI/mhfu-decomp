@@ -5,6 +5,7 @@
 #include "unk_main.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -20,11 +21,11 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09CFB898 *D_09CFB898;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C1B7B0(Unk09CFB898 *, s32, s32);
-extern void func_09AD2B00_lobby_task(UnkObj_A *);
-extern void func_09AD2B90_lobby_task(UnkObj_A *);
-extern void func_09AD2BE8_lobby_task(UnkObj_A *);
-extern void func_09AD2C78_lobby_task(UnkObj_A *);
-extern void func_09AD2CF8_lobby_task(UnkObj_A *);
+extern void func_09AD2B00_lobby_task(Unk089BB034 *);
+extern void func_09AD2B90_lobby_task(Unk089BB034 *);
+extern void func_09AD2BE8_lobby_task(Unk089BB034 *);
+extern void func_09AD2C78_lobby_task(Unk089BB034 *);
+extern void func_09AD2CF8_lobby_task(Unk089BB034 *);
 
 typedef struct Ent {
     s8 state;
@@ -36,7 +37,7 @@ typedef struct Game {
     Ent ent[18];
 } Game;
 
-void func_09AD2910_lobby_task(UnkObj_A *p) {
+void func_09AD2910_lobby_task(Unk089BB034 *p) {
     if (p->unk1D5 == 0) {
         s32 base;
         s32 i;

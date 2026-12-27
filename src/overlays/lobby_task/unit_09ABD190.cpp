@@ -3,6 +3,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_classes.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -15,43 +16,12 @@ typedef struct Anim {
     char pad0[0x58];
 } Anim;
 
-typedef struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual char *vfunc_20(s32);
-
-    char pad4[0x7C];
-    Anim unk80;
-    char padD8[0xCA];
-    u16 unk1A2;
-    u32 unk1A4;
-    char pad1A8[0x40];
-    u8 unk1E8;
-    char pad1E9[0x13B];
-    u16 unk324[2];
-    char pad328[4];
-    u16 unk32C[2];
-    char pad330[4];
-    s16 unk334[2];
-    char pad338[4];
-    u8 unk33C;
-    char pad33D[0x14F];
-    u8 unk48C[2];
-    char pad48E[0x5B];
-    u8 unk4E9;
-} Obj;
-
-
 extern "C" {
 
 extern void func_08863E70(UnkObj_A_80 *, char *, s32, s32, s32);
-extern void func_08865648(Obj *);
+extern void func_08865648(UnkObj_A *);
 
-void func_09ABD190_lobby_task(Obj *self) {
+void func_09ABD190_lobby_task(Unk089BB034 *self) {
     char *r;
 
     if (self->unk33C == 0 && (self->unk4E9 & 2) == 0) {
@@ -62,7 +32,7 @@ void func_09ABD190_lobby_task(Obj *self) {
                 func_08863E70((UnkObj_A_80 *)&self->unk80, r, self->unk32C[0], self->unk334[0], 0);
             }
         }
-        if (self->unk48C[1] == 0 && self->unk1A4 > 1) {
+        if (self->unk48C[1] == 0 && (u32)self->unk80.unk124 > 1) {
             self->unk48C[1]++;
             r = self->vfunc_20(self->unk324[1]);
             if (r != 0) {

@@ -28,8 +28,8 @@ void func_09AB2AC0_lobby_task(Unk088CE05C *o) {
         func_08865ADC(o, 0, 0, 0);
         func_08865A64(o, 0x80000);
         o->unk410 &= ~8;
-        *(u8 *)((char *)o + 0x5F0) = 0;
-        *(u16 *)((char *)o + 0x692) = 0;
+        o->unk5F0 = 0;
+        o->unk692 = 0;
         o->unk690 = 1;
         func_088D5C74(o, 0x70D, -2, 0);
         break;

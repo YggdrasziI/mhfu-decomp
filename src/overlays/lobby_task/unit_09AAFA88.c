@@ -11,8 +11,8 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-extern void func_088D64E0(UnkObj_A *, s32);
-extern void func_09AB20D8_lobby_task(char *, unsigned short);
+extern void func_088D64E0(Unk088CE05C *, s32);
+extern void func_09AB20D8_lobby_task(Unk088CE05C *, unsigned short);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -21,10 +21,10 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09AAFA88_lobby_task(UnkObj_A *p, Vec *v, s32 a2) {
-    vec_copy(v, (Vec *)((char *)p + 0x650));
-    *(u16 *)((char *)p + 0x320) = a2;
+void func_09AAFA88_lobby_task(Unk088CE05C *p, Vec *v, s32 a2) {
+    vec_copy(v, (Vec *)&p->unk650);
+    p->unk320 = a2;
     func_088D64E0(p, 0x14);
-    func_09AB20D8_lobby_task((char *)p, 0);
+    func_09AB20D8_lobby_task(p, 0);
     p->unk410 |= 4;
 }

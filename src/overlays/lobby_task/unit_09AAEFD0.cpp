@@ -17,7 +17,7 @@ void func_09AAEFD0_lobby_task(Unk088CE05C *p);
 
 void func_09AAEFD0_lobby_task(Unk088CE05C *p) {
     *(s32 *)&p->unk1D4 = 0;
-    *(u16 *)((char *)p + 0x1D8) = 0;
+    p->unk1D8 = 0;
     p->unk614 &= ~0x80;
     p->unk614 &= ~0x100;
     p->unk45C = 0;
@@ -32,7 +32,7 @@ void func_09AAEFD0_lobby_task(Unk088CE05C *p) {
     p->unk282 = 0;
     p->unk410 &= ~2;
     p->unk614 &= ~0x800;
-    *(u16 *)(((char *)p + 0x672)) = 0;
+    *(u16 *)(((char *)&p->unk672)) = 0;
     p->unk80.unk10[0].unk4 = 2.0f;
     p->unk80.unk10[1].unk4 = 2.0f;
     p->unk80.unk128[0] = 0;

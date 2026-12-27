@@ -3,6 +3,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -12,9 +13,9 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-void func_09ABD158_lobby_task(UnkObj_A *self, s32 id, s32 frames, s32 loop, s32 slot) {
+void func_09ABD158_lobby_task(Unk089BB034 *self, s32 id, s32 frames, s32 loop, s32 slot) {
     self->unk324[slot] = id;
     self->unk334[slot] = frames / 2;
     self->unk32C[slot] = loop;
-    ((u8 *)((char *)self + 0x48C))[slot] = 0;
+    (self->unk48C)[slot] = 0;
 }

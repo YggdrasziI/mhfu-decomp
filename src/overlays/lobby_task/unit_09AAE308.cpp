@@ -174,10 +174,10 @@ void func_09AAE308_lobby_task(Unk088CE05C *p) {
     default:
         if (dist > 150.0f) {
             func_09AAEEA8_lobby_task(p, 0, 2);
-            *(u16 *)((char *)p + 0x320) = vec_heading(&v);
+            p->unk320 = vec_heading(&v);
         } else if (dist > 20.0f) {
             func_09AAEEA8_lobby_task(p, 0, 1);
-            *(u16 *)((char *)p + 0x320) = vec_heading(&v);
+            p->unk320 = vec_heading(&v);
         }
         break;
     case 2:
@@ -187,7 +187,7 @@ void func_09AAE308_lobby_task(Unk088CE05C *p) {
             p->unk670 = 0;
             func_09AAEEA8_lobby_task(p, 0, 4);
         } else {
-            *(u16 *)((char *)p + 0x320) = vec_heading(&v);
+            p->unk320 = vec_heading(&v);
         }
         break;
     case 1:
@@ -195,10 +195,10 @@ void func_09AAE308_lobby_task(Unk088CE05C *p) {
             p->unk670 = 0;
             func_09AAEEA8_lobby_task(p, 0, 0);
         } else if (dist > 150.0f) {
-            *(u16 *)((char *)p + 0x320) = vec_heading(&v);
+            p->unk320 = vec_heading(&v);
             func_09AAEEA8_lobby_task(p, 0, 2);
         } else {
-            *(u16 *)((char *)p + 0x320) = vec_heading(&v);
+            p->unk320 = vec_heading(&v);
         }
         break;
     }

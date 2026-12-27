@@ -4,6 +4,7 @@
 #include "unk_village.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 #pragma opt_strength_reduction off
 
@@ -63,7 +64,7 @@ static inline s16 get_group(char *rec) {
 #define MODEL ((char *)a0->unk50.unk0)
 #define MATS ((char *)a0->unk50.unk8)
 
-void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
+void func_09ABA240_lobby_task(Unk089BB034 *a0, Hdr *a1) {
     Ent *ent;
     s32 cnt;
     s32 i;
@@ -83,17 +84,17 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
     s32 f1;
 
     if (a1 != 0) {
-        *(Hdr **)((char *)a0 + 0x4E4) = a1;
+        *(Hdr * *)&a0->unk4E4 = a1;
         for (i = 0; i < 0x20; i++) {
             ((Obj *)a0)->vis[i] = 0;
         }
     }
-    hdr = *(Hdr **)((char *)a0 + 0x4E4);
+    hdr = ((Hdr *)a0->unk4E4);
     cnt = 0;
     ent = hdr->ent;
     for (i = 0; i < *(u16 *)(MODEL + 0x1C); i++) {
         if (ent->group == i) {
-            *(u8 *)((char *)a0 + i + 0x2FF) = 1;
+            a0->unk2FF[i] = 1;
             if (ent->n != 0) {
                 n = (u8)func_08862748((UnkObj_A_50_0 *)MODEL, i);
                 p = func_08862768((UnkObj_A_50_0 *)MODEL, i, 0);
@@ -126,12 +127,12 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
     }
     if (a0->unk480 == 0x20) {
         rec = (char *)&D_089CC438->unk4A0.unk6974C[a0->unk1E6];
-        if ((u32)(*(s32 *)(*(char **)((char *)a0 + 0x4E0) + 0xC) - 0xAB) < 2) {
+        if ((u32)(a0->unk4E0->unkC - 0xAB) < 2) {
             n = (u8)func_08862748((UnkObj_A_50_0 *)MODEL, 1);
             p = func_08862768((UnkObj_A_50_0 *)MODEL, 1, 0);
             for (i = 0; i < n; i++) {
                 e = (u8 *)(MATS + p[i] * 16);
-                col = &D_0899C9B8[a0->unk4FA * 4];
+                col = &D_0899C9B8[(unsigned char)a0->unk4FA * 4];
                 e[8] = col[0];
                 e[0] = col[1];
                 e[1] = col[2];
@@ -186,7 +187,7 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
             break;
         default:
             id = get_group(rec);
-            ((u8 *)((char *)a0 + 0x2FF))[id] = 1;
+            (a0->unk2FF)[id] = 1;
             p = func_08862768((UnkObj_A_50_0 *)MODEL, id, 0);
             e = (u8 *)(MATS + p[1] * 16);
             sel = func_08857D88(D_089CC438, rec);
@@ -203,7 +204,7 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
             q = D_09B08650_lobby_task;
             do {
             e = (u8 *)(MATS + p[*q++] * 16);
-            col = &D_0899C9B8[a0->unk4FA * 4];
+            col = &D_0899C9B8[(unsigned char)a0->unk4FA * 4];
             e[8] = col[0] + 5;
             e[0] = col[1];
             e[1] = col[2];

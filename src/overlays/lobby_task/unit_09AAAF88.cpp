@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_mtx.h"
+#include "unk_classes.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -38,7 +39,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09AAAF88_lobby_task(Unk088CE05C *p) {
+void func_09AAAF88_lobby_task(Unk089BAF3C *p) {
     Vec v;
     Vec d;
     u8 r;
@@ -49,8 +50,8 @@ void func_09AAAF88_lobby_task(Unk088CE05C *p) {
         func_08865ADC(p, 0, 0, 0);
         func_08865A64(p, 0x600);
         p->unk3F4 = 0;
-        *(s16 *)((char *)p + 0x630) = 0x1E;
-        if ((s32)((*(s32 *)((char *)p + 0x10F8) & 1) != 0) == 1) {
+        p->unk630 = 0x1E;
+        if ((s32)((p->unk10F8 & 1) != 0) == 1) {
             if (p->unk324[0] != 0x27) {
                 func_088D5C74(p, 0x27, 4, 0);
             }
@@ -63,21 +64,21 @@ void func_09AAAF88_lobby_task(Unk088CE05C *p) {
             p->unk80.unk10[0].unk4 = 2.5f;
             p->unk80.unk10[1].unk4 = 2.5f;
         }
-        *(u16 *)((char *)p + 0x320) = p->unk1F4;
+        p->unk320 = p->unk1F4;
         break;
     case 1:
     default:
         if (D_089CC438->unk28 == p->unk1E6 && p->unk49E >= 0x28) {
-            *(u16 *)((char *)p + 0x320) = func_088D71F0(p);
+            p->unk320 = func_088D71F0(p);
         }
         v.x = 0.0f;
         v.y = 0.0f;
-        if ((s32)((*(s32 *)((char *)p + 0x10F8) & 1) != 0) != 0) {
+        if ((s32)((p->unk10F8 & 1) != 0) != 0) {
             v.z = 1.0f;
         } else {
             v.z = 5.0f;
         }
-        vec_xform((Mtx *)((char *)p + 0x10), &v, &d);
+        vec_xform((Mtx *)p->unk10, &v, &d);
         if (D_089CC438->unk28 == p->unk1E6) {
             p->unk200.x += d.x;
             p->unk200.z += d.z;
@@ -87,7 +88,7 @@ void func_09AAAF88_lobby_task(Unk088CE05C *p) {
             if (r != 5 && (D_089CC438->unk28 == p->unk1E6 ||
                            (s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0)) {
                 if (r != 0) {
-                    if (*(s16 *)((char *)p + 0x630) == 0) {
+                    if (p->unk630 == 0) {
                         p->vfunc_6C(0, 1, 0);
                     } else {
                         func_09AAE270_lobby_task(p);

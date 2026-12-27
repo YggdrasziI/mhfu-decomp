@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -21,7 +22,7 @@ extern void func_09AAE270_lobby_task(UnkObj_A *);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AAFB20_lobby_task(UnkObj_A *);
 
-void func_09AAAD60_lobby_task(UnkObj_A *p) {
+void func_09AAAD60_lobby_task(Unk089BAF3C *p) {
     u8 r;
 
     if (p->unk1D5 == 0) {
@@ -31,11 +32,11 @@ void func_09AAAD60_lobby_task(UnkObj_A *p) {
         p->unk414 = 0xA;
         func_08865ADC(p, 0, 0, 0);
         func_08865A64(p, 0x1000);
-        if ((s32)((*(s32 *)((char *)p + 0x10F8) & 1) != 0) != 0) {
+        if ((s32)((p->unk10F8 & 1) != 0) != 0) {
             if (p->unk324[0] != 0x258) {
                 func_088D5C74(p, 0x258, 4, 0);
             }
-        } else if (*(u8 *)((char *)p + 0x4E0) == 1) {
+        } else if (p->unk4E0 == 1) {
             func_088D5C74(p, 0x40, 4, 0);
         } else {
             func_088D5C74(p, 2, 4, 0);
@@ -67,7 +68,7 @@ void func_09AAAD60_lobby_task(UnkObj_A *p) {
         return;
     }
     if (D_089CC438->unk28 == p->unk1E6 && r != 0) {
-        *(u16 *)((char *)p + 0x320) = func_088D71F0(p);
+        p->unk320 = func_088D71F0(p);
     }
     if ((s32)(p->unk1E6 == D_089CC438->unk28) != 0) {
         func_09AAE270_lobby_task(p);

@@ -6,6 +6,7 @@
 
 #include "unk_objects.h"
 #include "unk_mtx.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -78,11 +79,11 @@ static inline void vec3_set(f32 *dst, f32 x, f32 y, f32 z) {
     dst[2] = z;
 }
 
-static inline char *model(char *o) {
-    if (*(u8 *)(o + 0x10F1) < 5) {
-        return o + 0x80;
+static inline UnkObj_A_80 *model(Unk089BAFB8 *o) {
+    if (o->unk10F1 < 5) {
+        return &o->unk80;
     } else {
-        return o + 0xF80;
+        return &o->unkF80;
     }
 }
 
@@ -96,14 +97,14 @@ extern Vec D_09B08420_lobby_task[];
 extern Vec D_09B08480_lobby_task[];
 extern Vec D_09B08520_lobby_task[];
 
-extern void func_088D2E18(char *, char *, Mtx *, Mtx *);
+extern void func_088D2E18(Unk088CE05C *, UnkObj_A_80 *, Mtx *, Mtx *);
 extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);
 extern void func_088641C0(UnkObj_A_80 *);
 
-void func_09AB7428_lobby_task(char *o) {
+void func_09AB7428_lobby_task(Unk089BAFB8 *o) {
     Vec pos;
     Mtx m;
-    char *mdl;
+    UnkObj_A_80 *mdl;
     UnkObj_A_80_110 *n;
     s32 j;
     s32 i;
@@ -111,9 +112,9 @@ void func_09AB7428_lobby_task(char *o) {
     f32 x, y, z;
 
     mdl = model(o);
-    n = *(UnkObj_A_80_110 **)(mdl + 0x110);
+    n = mdl->unk110[0];
     mtx_identity(&m);
-    switch (*(u8 *)(o + 0x10F1)) {
+    switch (o->unk10F1) {
     case 0:
         n[0].unk150[0].unk0[13] += 15.0f;
         n[1].unk150[0].unk0[13] += 15.0f;
@@ -196,7 +197,7 @@ void func_09AB7428_lobby_task(char *o) {
         break;
     case 5:
     case 6:
-        switch (*(u8 *)(o + 0x10F2)) {
+        switch (o->unk10F2) {
         case 0:
             pos.x = n[3].unk150[0].unk0[12];
             pos.y = n[3].unk150[0].unk0[13];
@@ -208,20 +209,20 @@ void func_09AB7428_lobby_task(char *o) {
             vec3_set(n[3].unk150[0].unk0 + 12, pos.x, pos.y, pos.z);
             break;
         case 1:
-            e = *(u8 **)(o + 0x7F4);
+            e = ((u8 *)o->unk7F4);
             mtx_euler((Mtx *)n[2].unk150[0].unk0, D_089AF9E0[e[5]][0], D_089AF9E4[e[5]][0], D_089AF9E8[e[5]][0]);
             break;
         case 5:
             break;
         case 10:
-            e = *(u8 **)(o + 0x7F4);
+            e = ((u8 *)o->unk7F4);
             mtx_euler((Mtx *)n[2].unk150[0].unk0, 6.2831855f * (D_089AFC50[e[5]][0] / 360.0f), 0.0f, 0.0f);
             break;
         }
         break;
     }
-    func_088640F8((UnkObj_A_80 *)mdl, 0, 1.0f, 1.0f, 1.0f);
-    func_088641C0((UnkObj_A_80 *)mdl);
+    func_088640F8(mdl, 0, 1.0f, 1.0f, 1.0f);
+    func_088641C0(mdl);
 }
 
 }

@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -179,7 +180,7 @@ extern u8 D_09B08658_lobby_task;
 extern void func_088140C4(Unk089CBBE4 *, Vec *);
 extern u16 func_088147C8(Unk089CBBE4 *);
 
-void func_09ABD4E8_lobby_task(UnkObj_A *self) {
+void func_09ABD4E8_lobby_task(Unk089BB034 *self) {
     Vec pos;
     IVec rot;
     Vec pos2;

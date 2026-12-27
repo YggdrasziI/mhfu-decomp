@@ -50,7 +50,7 @@ static inline u8 cls(Unk088CE05C *o) {
     } else {
         r = 5;
     }
-    if (o->unk280 == 0 && pressed(o) == 1 && (u8)r != 0 && *(s16 *)((char *)o + 0x630) == 0) {
+    if (o->unk280 == 0 && pressed(o) == 1 && (u8)r != 0 && o->unk630 == 0) {
         return 5;
     }
     return r;

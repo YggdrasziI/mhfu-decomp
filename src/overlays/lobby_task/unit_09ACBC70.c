@@ -4,6 +4,7 @@
 #include "unk_village.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -14,27 +15,27 @@ typedef float f32;
 extern u32 func_09C1B640(Unk09CFB898 *, s32);
 extern s32 func_09C1B698(Unk09CFB898 *, s32);
 extern void func_09C1B7B0(Unk09CFB898 *, s32, s32);
-extern void func_09CA7538(UnkObj_A *, f32);
-extern void func_09ABC588_lobby_task(UnkObj_A *);
-extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
-extern void func_09ACBF68_lobby_task(UnkObj_A *);
-extern void func_09ACC1E0_lobby_task(UnkObj_A *);
-extern void func_09ACC240_lobby_task(UnkObj_A *);
-extern void func_09ACC358_lobby_task(UnkObj_A *);
-extern void func_09ACC3B8_lobby_task(UnkObj_A *);
-extern void func_09ACC710_lobby_task(UnkObj_A *);
-extern void func_09ACCBC0_lobby_task(UnkObj_A *);
-extern void func_09ACCCB8_lobby_task(UnkObj_A *);
-extern void func_09ACCDD0_lobby_task(UnkObj_A *);
-extern void func_09ACCE90_lobby_task(UnkObj_A *);
-extern void func_09ACCF68_lobby_task(UnkObj_A *);
-extern void func_09ACD028_lobby_task(UnkObj_A *);
-extern void func_09ACD0D8_lobby_task(UnkObj_A *);
-extern void func_09ACD1F0_lobby_task(UnkObj_A *);
-extern void func_09ACD3F0_lobby_task(UnkObj_A *);
-extern void func_09ACD5A0_lobby_task(UnkObj_A *);
-extern void func_09ACD620_lobby_task(UnkObj_A *);
-extern void func_09ACD670_lobby_task(UnkObj_A *);
+extern void func_09CA7538(Unk089BB034 *, f32);
+extern void func_09ABC588_lobby_task(Unk089BB034 *);
+extern void func_09ABD3B8_lobby_task(Unk089BB034 *, s32, u16);
+extern void func_09ACBF68_lobby_task(Unk089BB034 *);
+extern void func_09ACC1E0_lobby_task(Unk089BB034 *);
+extern void func_09ACC240_lobby_task(Unk089BB034 *);
+extern void func_09ACC358_lobby_task(Unk089BB034 *);
+extern void func_09ACC3B8_lobby_task(Unk089BB034 *);
+extern void func_09ACC710_lobby_task(Unk089BB034 *);
+extern void func_09ACCBC0_lobby_task(Unk089BB034 *);
+extern void func_09ACCCB8_lobby_task(Unk089BB034 *);
+extern void func_09ACCDD0_lobby_task(Unk089BB034 *);
+extern void func_09ACCE90_lobby_task(Unk089BB034 *);
+extern void func_09ACCF68_lobby_task(Unk089BB034 *);
+extern void func_09ACD028_lobby_task(Unk089BB034 *);
+extern void func_09ACD0D8_lobby_task(Unk089BB034 *);
+extern void func_09ACD1F0_lobby_task(Unk089BB034 *);
+extern void func_09ACD3F0_lobby_task(Unk089BB034 *);
+extern void func_09ACD5A0_lobby_task(Unk089BB034 *);
+extern void func_09ACD620_lobby_task(Unk089BB034 *);
+extern void func_09ACD670_lobby_task(Unk089BB034 *);
 extern Unk089CC438 *D_089CC438;
 extern Unk09CFB898 *D_09CFB898;
 
@@ -46,7 +47,7 @@ extern const FRow D_09B0891C_lobby_task[];
 extern const FRow D_09B08920_lobby_task[];
 extern const HRow D_09B08924_lobby_task[];
 
-void func_09ACBC70_lobby_task(UnkObj_A *self) {
+void func_09ACBC70_lobby_task(Unk089BB034 *self) {
     if (self->unk1D5 == 0) {
         s32 mode = D_089CC438->unk4A0.unk69254.unk0;
 

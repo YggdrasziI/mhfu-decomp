@@ -165,8 +165,8 @@ void func_09AD3758_lobby_task(Unk089BB034 *p) {
         if (p->unk1D6 == 0) {
             p->unk4B0.x = p->unk200.x;
             p->unk4B0.y = p->unk200.y;
-            *(f32 *)((char *)p + 0x4B8) = p->unk200.z;
-            *(f32 *)((char *)p + 0x4BC) = p->unk200.w;
+            p->unk4B0.z = p->unk200.z;
+            p->unk4B0.w = p->unk200.w;
             *(void **)&D_09B22D70_lobby_task->unk2C.unk0 = func_09A9F320_lobby_task(D_09B22D70_lobby_task, p->unk480);
             D_09B22D70_lobby_task->unk2C.unkF = p->unk480;
             D_09B22D70_lobby_task->unk2C.unk12 = func_09A9F850_lobby_task(D_09B22D70_lobby_task);
@@ -178,8 +178,8 @@ void func_09AD3758_lobby_task(Unk089BB034 *p) {
     case 13:
         p->unk200.x = p->unk4B0.x;
         p->unk200.y = p->unk4B0.y;
-        p->unk200.z = *(f32 *)((char *)p + 0x4B8);
-        p->unk200.w = *(f32 *)((char *)p + 0x4BC);
+        p->unk200.z = p->unk4B0.z;
+        p->unk200.w = p->unk4B0.w;
         switch (func_09A9F0C0_lobby_task(D_09B22D70_lobby_task, 0)) {
         case 0:
             func_09ABD108_lobby_task(p, 0x417, 0x18, 0x34, 0);

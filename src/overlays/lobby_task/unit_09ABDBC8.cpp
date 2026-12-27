@@ -3,6 +3,7 @@
  */
 #include "unk_lobby.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -16,17 +17,17 @@ extern "C" {
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern void func_09A95938_lobby_task(Unk09B22D70 *, UnkObj_A *);
-extern void func_09AF2600_lobby_task(char *);
-void func_09ABDBC8_lobby_task(Unk088CE05C *self);
+extern void func_09AF2600_lobby_task(UnkObj_A *);
+void func_09ABDBC8_lobby_task(Unk089BB034 *self);
 }
 
-void func_09ABDBC8_lobby_task(Unk088CE05C *self) {
-    s32 old = *(s8 *)&self->unk484;
+void func_09ABDBC8_lobby_task(Unk089BB034 *self) {
+    s32 old = *(s8 *)&*(int *)&self->unk484;
 
     if (*(s32 *)D_09B22D70_lobby_task == 0 && *(s8 *)&self->unk482 == 0 && old == 0) {
         func_09A95938_lobby_task(D_09B22D70_lobby_task, self);
-        if (*(s8 *)&self->unk484 != 0) {
-            func_09AF2600_lobby_task((char *)self);
+        if (*(s8 *)&*(int *)&self->unk484 != 0) {
+            func_09AF2600_lobby_task(self);
         }
     }
 }

@@ -3,6 +3,7 @@
  */
 /* Villager walking to the next point of its route. */
 #include "unk_vec.h"
+#include "unk_classes.h"
 
 #pragma optimize_for_size off
 
@@ -12,34 +13,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Route {
-    f32 x, y, z;
-    s32 action; /* 0x0C */
-    s32 h10;
-} Route;
-
-typedef struct Npc {
-    char pad0[0x1D5];
-    u8 step; /* 0x1D5 */
-    char pad1D6[0x1E];
-    s32 angle; /* 0x1F4 */
-    char pad1F8[0x8];
-    Vec pos; /* 0x200 */
-    char pad210[0x89];
-    u8 action; /* 0x299 */
-    char pad29A[0x86];
-    s16 turn; /* 0x320 */
-    char pad322[0x1B4];
-    s16 routeIdx; /* 0x4D6 */
-    char pad4D8[0x8];
-    Route *route; /* 0x4E0 */
-    char pad4E4[0xA];
-    u8 h4EE; /* 0x4EE */
-    u8 h4EF; /* 0x4EF */
-    char pad4F0[0x12];
-    s16 turnStep; /* 0x502 */
-} Npc;
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -200,30 +173,30 @@ static inline s32 heading(Vec *p, Vec *q) {
     return ((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) & 0xFFFF;
 }
 
-extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
-extern void func_09ABEBF0_lobby_task(Npc *, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09ABEBF0_lobby_task(Unk089BB034 *, s32);
 
-void func_09AC1130_lobby_task(Npc *p) {
+void func_09AC1130_lobby_task(Unk089BB034 *p) {
     Vec to;
-    Route *r;
+    Unk089BB034_4E0 *r;
 
-    switch (p->step) {
+    switch (p->unk1D5) {
     case 0:
-        p->h4EF = p->action;
-        p->h4EE = 0;
+        p->unk4EF = p->unk299;
+        p->unk4EE = 0;
         func_09ABD108_lobby_task(p, 0x3F3, 4, 0, 0);
-        p->step++;
+        p->unk1D5++;
         break;
     case 1:
-        r = &p->route[p->routeIdx];
+        r = &p->unk4E0[p->unk4D6];
         to.x = r->x;
         to.y = r->y;
         to.z = r->z;
         to.w = 0.0f;
-        p->turn = heading(&to, &p->pos) - p->angle;
-        p->turnStep = p->turn / 10;
-        p->angle += p->turnStep;
-        if (vec_dist(&p->pos, &to) <= 50.0f) {
+        p->unk320 = heading(&to, &p->unk200) - p->unk1F4;
+        p->unk502 = (s16)p->unk320 / 10;
+        p->unk1F4 += p->unk502;
+        if (vec_dist(&p->unk200, &to) <= 50.0f) {
             func_09ABEBF0_lobby_task(p, 1);
         }
         break;

@@ -61,6 +61,30 @@ typedef struct Unk09AC46B0_57C {
     char pad7[0x1];
 } Unk09AC46B0_57C;
 
+/* A chain of nodes of the model of a character that hangs and swings (func_088D2E18), 0x12 bytes: the table D_089B73DC */
+typedef struct Unk088CE05C_6D4 {
+    /* 0x0 */ unsigned short unk0;
+    /* 0x2 */ unsigned short unk2;
+    /* 0x4 */ short unk4;
+    /* 0x6 */ short unk6;
+    /* 0x8 */ short unk8;
+    /* 0xA */ short unkA;
+    /* 0xC */ short unkC;
+    /* 0xE */ short unkE;
+    /* 0x10 */ short unk10;
+} Unk088CE05C_6D4;
+
+/* The state of a chain, 0x40 bytes */
+typedef struct Unk088CE05C_6F0 {
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ unsigned char unk1;
+    /* 0x2 */ unsigned char unk2;
+    /* 0x3 */ unsigned char unk3;
+    char pad4[0xC];
+    /* 0x10 */ Vec unk10[2];
+    char pad30[0x10];
+} Unk088CE05C_6F0;
+
 /* One animation of a monster, 8 bytes: its tables are at 0x640 of the object (func_09AC5228_game_task) */
 typedef struct Unk09AC46B0_640 {
     /* 0x0 */ unsigned char unk0; /* number, added to 1000 and to 200 for each track */

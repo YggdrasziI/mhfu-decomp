@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09ACE9D8_lobby_task.
  */
 #include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -167,8 +168,8 @@ static inline s32 heading(Vec *p, Vec *q) {
 }
 
 /* Waypoint selected by the index at +0x4D6. */
-static inline void waypoint(UnkObj_A *self, Vec *out) {
-    f32 *p = (f32 *)(*(char **)((char *)self + 0x4E0) + self->unk4D6 * 20);
+static inline void waypoint(Unk089BB034 *self, Vec *out) {
+    f32 *p = (f32 *)((char *)self->unk4E0 + self->unk4D6 * 20);
 
     out->x = p[0];
     out->y = p[1];
@@ -176,11 +177,9 @@ static inline void waypoint(UnkObj_A *self, Vec *out) {
     out->w = 0.0f;
 }
 
-#define S16(o) (*(s16 *)((char *)self + (o)))
+extern void func_09ABEBF0_lobby_task(Unk089BB034 *, s32);
 
-extern void func_09ABEBF0_lobby_task(UnkObj_A *, s32);
-
-void func_09ACE9D8_lobby_task(UnkObj_A *self) {
+void func_09ACE9D8_lobby_task(Unk089BB034 *self) {
     Vec target;
 
     switch (self->unk1D5) {
@@ -188,15 +187,15 @@ void func_09ACE9D8_lobby_task(UnkObj_A *self) {
         self->unk482 = 1;
         self->unk504 = 10;
         waypoint(self, &target);
-        S16(0x320) = heading(&target, &self->unk200) - self->unk1F4;
-        self->unk502 = S16(0x320) / 10;
+        self->unk320 = heading(&target, &self->unk200) - self->unk1F4;
+        self->unk502 = (s16)self->unk320 / 10;
         self->unk1D5++;
         break;
     case 1:
         self->unk482 = 1;
         self->unk1F4 += self->unk502;
-        if (--*(s16 *)&self->unk504 <= 0) {
-            func_09ABEBF0_lobby_task((UnkObj_A *)(char *)self, 1);
+        if (--*(s16 *)&*(unsigned short *)&self->unk504 <= 0) {
+            func_09ABEBF0_lobby_task(self, 1);
         }
         break;
     }

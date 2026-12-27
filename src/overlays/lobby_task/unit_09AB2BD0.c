@@ -8,13 +8,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
-extern void func_08865A64(UnkObj_A *, s32);
-extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern void func_09AB4F70_lobby_task(UnkObj_A *);
+extern void func_08865ADC(Unk088CE05C *, s32, s32, s32);
+extern void func_08865A64(Unk088CE05C *, s32);
+extern void func_088D5C74(Unk088CE05C *, s32, s32, s32);
+extern void func_09AB4F70_lobby_task(Unk088CE05C *);
 
 /* Plays the animation 0x70E and runs func_09AB4F70_lobby_task each frame. */
-void func_09AB2BD0_lobby_task(UnkObj_A *o) {
+void func_09AB2BD0_lobby_task(Unk088CE05C *o) {
     o->unk2BA = 2;
     switch (o->unk1D5) {
     case 0:
@@ -29,7 +29,7 @@ void func_09AB2BD0_lobby_task(UnkObj_A *o) {
         break;
     case 1:
     default:
-        if (*(s8 *)((char *)o + 0x5F0) != 0) {
+        if (o->unk5F0 != 0) {
             if (o->unk1D7 == 0) {
                 o->unk1D7 = 1;
             }

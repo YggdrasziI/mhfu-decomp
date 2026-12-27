@@ -20,7 +20,7 @@ void func_09AB4F70_lobby_task(Unk088CE05C *p) {
     switch (p->unk299) {
     case 5:
         if (p->unk484 & 0x4000) {
-            if (*(s8 *)((char *)p + 0x5F0) > 0) {
+            if (p->unk5F0 > 0) {
                 func_09AAEE70_lobby_task(p, 8, 6, 0);
             } else {
                 func_09AAEE70_lobby_task(p, 8, 7, 0);

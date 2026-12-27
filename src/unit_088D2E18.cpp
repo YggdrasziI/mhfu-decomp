@@ -20,6 +20,7 @@
 
 #include "unk_model.h"
 #include "unk_mtx.h"
+#include "unk_objects.h"
 
 #pragma optimize_for_size off
 
@@ -29,40 +30,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Mdl {
-    char pad0[0x110];
-    UnkObj_A_80_110 *unk110;
-    char pad114[0x10];
-    u32 unk124;
-} Mdl;
-
-typedef struct Rec {
-    u16 unk0;
-    u16 unk2;
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-} Rec;
-
-typedef struct Slot {
-    u8 unk0;
-    char pad1[0xF];
-    Vec unk10[2];
-    char pad30[0x10];
-} Slot;
-
-typedef struct Obj {
-    char pad0[0x6D0];
-    s32 unk6D0;
-    Rec *unk6D4[4];
-    char pad6E4[0xC];
-    Slot unk6F0[4];
-} Obj;
 
 extern "C" {
 
@@ -460,7 +427,7 @@ static inline void rot_x(Mtx *m, float ang) {
     }
 }
 
-void func_088D2E18(Obj *arg0, Mdl *arg1, Mtx *arg2, Mtx *arg3) {
+void func_088D2E18(Unk088CE05C *arg0, UnkObj_A_80 *arg1, Mtx *arg2, Mtx *arg3) {
     Vec dir;
     Vec pos;
     Vec tip;
@@ -482,14 +449,14 @@ void func_088D2E18(Obj *arg0, Mdl *arg1, Mtx *arg2, Mtx *arg3) {
     u16 end;
     u16 start;
     u8 flag;
-    Rec *rec;
+    Unk088CE05C_6D4 *rec;
     UnkObj_A_80_110 *bone;
     float ang1;
     float ang2;
     s32 c;
     float *dst;
 
-    bones = arg1->unk110;
+    bones = arg1->unk110[0];
     for (i = 0; i < arg0->unk6D0; i++) {
         rec = arg0->unk6D4[i];
         vec_copy(&ofs, &D_089B70F0[rec->unk6]);
@@ -507,7 +474,7 @@ void func_088D2E18(Obj *arg0, Mdl *arg1, Mtx *arg2, Mtx *arg3) {
         vec_add(&pull, pull, ofs);
         start = D_089B70BC[arg0->unk6D4[i]->unk0][0];
         end = D_089B70BE[arg0->unk6D4[i]->unk0][0];
-        if (end >= arg1->unk124) {
+        if (end >= (u32)arg1->unk124) {
             continue;
         }
         for (j = start, k = 0; j < end; j++, k++) {

@@ -4,6 +4,7 @@
 #include "unk_objects.h"
 #include "unk_village.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -46,10 +47,10 @@ extern void func_09AD2910_lobby_task(UnkObj_A *);
 extern void func_09AD2D50_lobby_task(UnkObj_A *);
 extern void func_09AD3758_lobby_task(UnkObj_A *);
 extern void func_09AD3F28_lobby_task(UnkObj_A *);
-void func_09ACB910_lobby_task(UnkObj_A *self);
+void func_09ACB910_lobby_task(Unk089BB034 *self);
 }
 
-void func_09ACB910_lobby_task(UnkObj_A *self) {
+void func_09ACB910_lobby_task(Unk089BB034 *self) {
     switch (self->unk299) {
     case 0x93:
     case 0x70:

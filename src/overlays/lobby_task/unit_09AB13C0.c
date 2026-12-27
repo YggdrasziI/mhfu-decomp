@@ -6,6 +6,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_save.h"
+#include "unk_classes.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -33,22 +34,22 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 
 /* Save dialog: steps +0x1114 (open, wait, confirm, retry); returns 1 (no), 2 (yes) or 0. */
-s32 func_09AB13C0_lobby_task(char *o) {
+s32 func_09AB13C0_lobby_task(Unk089BAF3C *o) {
     Unk089CBBEC *g;
     s32 r;
 
-    if (*(s32 *)(o + 0x1118) == D_08A631A0->unkF7A554) {
+    if (o->unk1118 == D_08A631A0->unkF7A554) {
         return 0;
     }
-    *(s32 *)(o + 0x1118) = D_08A631A0->unkF7A554;
-    switch (*(s32 *)(o + 0x1114)) {
+    o->unk1118 = D_08A631A0->unkF7A554;
+    switch (o->unk1114) {
     case 0:
         D_09B23A10_lobby_task = 0;
         func_088BA760(D_09A44C60, 0x19, 0);
         if (D_09A44C60->unk97C == -1) {
-            *(s32 *)(o + 0x1114) = 1;
+            o->unk1114 = 1;
         } else {
-            *(s32 *)(o + 0x1114) = 2;
+            o->unk1114 = 2;
         }
         break;
     case 1:
@@ -59,7 +60,7 @@ s32 func_09AB13C0_lobby_task(char *o) {
         r = func_088BA870(D_09A44C60);
         if (r == 1 || r == 2) {
             func_088BA860(D_09A44C60);
-            *(s32 *)(o + 0x1114) = 3;
+            o->unk1114 = 3;
             D_09B23A18_lobby_task = 0;
             if (r == 1) {
                 D_09B23A10_lobby_task = 1;
@@ -74,7 +75,7 @@ s32 func_09AB13C0_lobby_task(char *o) {
         r = func_088BBE58(D_09A44C60);
         if (r == 1 || r == 2) {
             func_088BA860(D_09A44C60);
-            *(s32 *)(o + 0x1114) = 3;
+            o->unk1114 = 3;
             D_09B23A18_lobby_task = 0;
             if (r == 1) {
                 D_09B23A10_lobby_task = 1;
@@ -82,7 +83,7 @@ s32 func_09AB13C0_lobby_task(char *o) {
         }
         break;
     case 3:
-        if (*(u8 *)(o + 0x111C) != 0) {
+        if (o->unk111C != 0) {
             break;
         }
         func_088BA5BC(0x10, 0x54, 0x1C0, 0x68);
@@ -104,7 +105,7 @@ s32 func_09AB13C0_lobby_task(char *o) {
                 return 2;
             }
             D_09B23A18_lobby_task = 1;
-            *(s32 *)(o + 0x1114) += 1;
+            o->unk1114 += 1;
         } else if (((D_08A62C6C & 0x4000) && D_09B23A18_lobby_task == 0) || (D_08A62C6C & 0x2000)) {
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
             return 1;
@@ -132,9 +133,9 @@ s32 func_09AB13C0_lobby_task(char *o) {
         } else if ((D_08A62C6C & 0x4000) && D_09B23A18_lobby_task != 0) {
             func_088BA760(D_09A44C60, 0x19, 0);
             if (D_09A44C60->unk97C == -1) {
-                *(s32 *)(o + 0x1114) = 1;
+                o->unk1114 = 1;
             } else {
-                *(s32 *)(o + 0x1114) = 2;
+                o->unk1114 = 2;
             }
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
         } else if ((D_08A62C6C & 0x4000) && D_09B23A18_lobby_task == 0) {
@@ -142,7 +143,7 @@ s32 func_09AB13C0_lobby_task(char *o) {
             return 2;
         } else if (D_08A62C6C & 0x2000) {
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
-            *(s32 *)(o + 0x1114) = 3;
+            o->unk1114 = 3;
         }
         break;
     }

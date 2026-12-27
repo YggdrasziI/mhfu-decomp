@@ -4,6 +4,7 @@
 #include "unk_village.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,34 +16,34 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern u8 func_09C1C110(Unk09CFB898 *, s32);
-extern void func_09C899B8(UnkObj_A *, s16, u8);
-extern void func_09C6F068(f32, char *, s32, s32, s32, s32);
-extern void func_09C75620(f32, char *, s32, Vec *);
-extern void func_09AD2280_lobby_task(UnkObj_A *);
-extern void func_09AD2308_lobby_task(UnkObj_A *);
-extern void func_09AD23F8_lobby_task(UnkObj_A *);
-extern void func_09AD2538_lobby_task(UnkObj_A *);
-extern void func_09AD2640_lobby_task(UnkObj_A *);
-extern void func_09AD27A0_lobby_task(UnkObj_A *);
+extern void func_09C899B8(Unk089BB034 *, s16, u8);
+extern void func_09C6F068(f32, Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09C75620(f32, Unk089BB034 *, s32, Vec *);
+extern void func_09AD2280_lobby_task(Unk089BB034 *);
+extern void func_09AD2308_lobby_task(Unk089BB034 *);
+extern void func_09AD23F8_lobby_task(Unk089BB034 *);
+extern void func_09AD2538_lobby_task(Unk089BB034 *);
+extern void func_09AD2640_lobby_task(Unk089BB034 *);
+extern void func_09AD27A0_lobby_task(Unk089BB034 *);
 
 extern Unk09CFB898 *D_09CFB898;
 extern Unk089CC438 *D_089CC438;
 extern const s32 D_09B089A0_lobby_task;
 
-void func_09AD20A8_lobby_task(UnkObj_A *self) {
+void func_09AD20A8_lobby_task(Unk089BB034 *self) {
     if (D_089CC438->unk4A0.unk69254.unk8[self->unk1E6].unk0 == 3) {
         if (self->unk488 == 1.0f && func_09C1C110(D_09CFB898, self->unk1E6) == 1) {
             self->unk488 = 2.0f;
             if (self->unk1D7 == 0) {
                 func_09C899B8(self, 10, 2);
-                func_09C6F068(0.4f, (char *)self, 2, 0x23, 0, 0);
+                func_09C6F068(0.4f, self, 2, 0x23, 0, 0);
                 self->unk1D7 = 1;
                 self->unk414 = 0;
             }
         }
         if (self->unk1D7 != 0) {
             if (self->unk414 > D_09B089A0_lobby_task && self->unk414 % 20 == 0) {
-                func_09C75620(3.0f, (char *)self, 15, &self->unk200);
+                func_09C75620(3.0f, self, 15, &self->unk200);
             }
             self->unk414++;
         }
@@ -57,13 +58,13 @@ void func_09AD20A8_lobby_task(UnkObj_A *self) {
             func_09AD2308_lobby_task(self);
             break;
         case 3:
-            func_09AD2538_lobby_task((UnkObj_A *)(char *)self);
+            func_09AD2538_lobby_task(self);
             break;
         case 4:
-            func_09AD2640_lobby_task((UnkObj_A *)(char *)self);
+            func_09AD2640_lobby_task(self);
             break;
         }
     } else {
-        func_09AD27A0_lobby_task((UnkObj_A *)(char *)self);
+        func_09AD27A0_lobby_task(self);
     }
 }

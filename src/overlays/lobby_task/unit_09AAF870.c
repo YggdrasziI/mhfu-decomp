@@ -18,10 +18,10 @@ typedef float f32;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern void func_088D64E0(UnkObj_A *, s32);
+extern void func_088D64E0(Unk088CE05C *, s32);
 extern u8 *func_0889C518(Unk09A0B544 *);
 extern void func_0889D6EC(Unk09A0B544 *);
-extern void func_09AAEE70_lobby_task(UnkObj_A *, unsigned short, unsigned short, s32);
+extern void func_09AAEE70_lobby_task(Unk088CE05C *, unsigned short, unsigned short, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -76,20 +76,20 @@ static inline s32 seat_free(Unk09A0B544 *o, s8 n) {
     return 1;
 }
 
-static inline void move_to(char *p, Vec *v, s32 a2) {
-    vec_copy(v, (Vec *)(p + 0x650));
-    *(u16 *)(p + 0x320) = a2;
-    func_088D64E0((UnkObj_A *)p, 0x14);
-    func_09AAEE70_lobby_task((UnkObj_A *)p, 0, 0xF, 0);
+static inline void move_to(Unk088CE05C *p, Vec *v, s32 a2) {
+    vec_copy(v, (Vec *)&p->unk650);
+    p->unk320 = a2;
+    func_088D64E0(p, 0x14);
+    func_09AAEE70_lobby_task(p, 0, 0xF, 0);
 }
 
-void func_09AAF870_lobby_task(char *p, Vec *v, s32 a2, s32 n) {
-    if (*(u8 *)(p + 0x299) != 0 && *(u8 *)(p + 0x299) != 12 && *(u8 *)(p + 0x299) != 4) {
+void func_09AAF870_lobby_task(Unk088CE05C *p, Vec *v, s32 a2, s32 n) {
+    if (p->unk299 != 0 && p->unk299 != 12 && p->unk299 != 4) {
         return;
     }
     if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
         u16 id;
-        if (seat_free(D_09A0B544, id = **(u16 **)(p + 0x554)) != 0) {
+        if (seat_free(D_09A0B544, id = *((u16 *)p->unk554)) != 0) {
             D_09B22D70_lobby_task->unk20 = id;
             move_to(p, v, a2);
             member_set(D_09A0B544, n);

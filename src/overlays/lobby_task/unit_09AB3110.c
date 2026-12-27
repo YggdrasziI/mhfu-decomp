@@ -8,10 +8,10 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_088D5C74(Unk088CE05C *, s32, s32, s32);
 
 /* Sets the position and heading, then starts the animation 0x730. */
-void func_09AB3110_lobby_task(UnkObj_A *o) {
+void func_09AB3110_lobby_task(Unk088CE05C *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk200.x = 11814.0f;
@@ -19,7 +19,7 @@ void func_09AB3110_lobby_task(UnkObj_A *o) {
         o->unk200.z = 11034.0f;
         o->unk200.w = 0.0f;
         o->unk1F4 = 0xAAB;
-        *(u16 *)((char *)o + 0x320) = 0xAAB;
+        o->unk320 = 0xAAB;
         o->unk210.x = o->unk200.x;
         o->unk210.y = o->unk200.y;
         o->unk210.z = o->unk200.z;

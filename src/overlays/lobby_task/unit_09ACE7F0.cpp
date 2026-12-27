@@ -3,6 +3,7 @@
  */
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef short s16;
@@ -12,20 +13,18 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-#define S16(o) (*(s16 *)((char *)self + (o)))
-
 extern "C" {
 extern void func_09ABD158_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABEBF0_lobby_task(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk08A631A0 *D_08A631A0;
-void func_09ACE7F0_lobby_task(UnkObj_A *self);
+void func_09ACE7F0_lobby_task(Unk089BB034 *self);
 }
 
-void func_09ACE7F0_lobby_task(UnkObj_A *self) {
+void func_09ACE7F0_lobby_task(Unk089BB034 *self) {
     switch (self->unk1D5) {
     case 0:
-        S16(0x4F6) = (func_088900C4(D_08A631A0, 1) & 1) + 3;
+        self->unk4F6 = (func_088900C4(D_08A631A0, 1) & 1) + 3;
         self->unk1D5++;
         /* fallthrough */
     case 1:
@@ -44,7 +43,7 @@ void func_09ACE7F0_lobby_task(UnkObj_A *self) {
         break;
     case 2:
         if (!(self->unk80.unk10[0].unk2C & 1)) {
-            if (--S16(0x4F6) <= 0) {
+            if (--self->unk4F6 <= 0) {
                 func_09ABEBF0_lobby_task(self, 1);
             } else {
                 self->unk1D5--;

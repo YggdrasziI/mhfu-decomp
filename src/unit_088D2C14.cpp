@@ -26,22 +26,16 @@ typedef struct Pair {
     s16 *val;
 } Pair;
 
-typedef struct Obj {
-    char pad0[0x6D0];
-    s32 unk6D0;
-    char *unk6D4[4];
-} Obj;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Pair *D_089B70AC[];
 extern Pair *D_089B70B4[];
-extern char D_089B73DC[];
+extern Unk088CE05C_6D4 D_089B73DC[];
 
 extern s32 func_08851C3C(Unk089CC438 *, s32, s32);
 
-static inline void vec_set(float *dst, float x, float y, float z, float w) {
+static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     float *px = &x;
     float *py = &y;
     float *pz = &z;
@@ -67,14 +61,14 @@ void func_088D2C14(Unk088CE05C *arg0) {
     arg0->unk6D0 = 0;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 2; j++) {
-            vec_set((float *)((char *)arg0 + i * 0x40 + j * 0x10 + 0x700), 0.0f, 0.0f, 0.0f, 0.0f);
+            vec_set(&arg0->unk6F0[i].unk10[j], 0.0f, 0.0f, 0.0f, 0.0f);
         }
-        *(u8 *)((char *)arg0 + i * 0x40 + 0x6F0) = 0;
-        *(u8 *)((char *)arg0 + i * 0x40 + 0x6F1) = 0;
-        *(u8 *)((char *)arg0 + i * 0x40 + 0x6F2) = 0;
-        *(u8 *)((char *)arg0 + i * 0x40 + 0x6F3) = 0;
+        arg0->unk6F0[i].unk0 = 0;
+        arg0->unk6F0[i].unk1 = 0;
+        arg0->unk6F0[i].unk2 = 0;
+        arg0->unk6F0[i].unk3 = 0;
     }
-    if (*(u32 *)((char *)arg0 + 0xB34) <= 4) {
+    if ((u32)arg0->unk8D0[1].unk124 <= 4) {
         return;
     }
     id = arg0->unk53A;
@@ -96,7 +90,7 @@ void func_088D2C14(Unk088CE05C *arg0) {
             if (v == -1) {
                 break;
             }
-            ((Obj *) arg0)->unk6D4[i] = D_089B73DC + (s16) v * 0x12;
+            arg0->unk6D4[i] = &D_089B73DC[(s16) v];
             arg0->unk6D0++;
             p++;
         }

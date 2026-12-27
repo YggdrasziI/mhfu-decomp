@@ -3,6 +3,7 @@
  */
 #include "unk_village.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -14,9 +15,9 @@ typedef float f32;
 
 extern Unk09CFB898 *D_09CFB898;
 extern void func_09C1C020(Unk09CFB898 *);
-extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 
-void func_09AD3158_lobby_task(UnkObj_A *p) {
+void func_09AD3158_lobby_task(Unk089BB034 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk4EE = 0;

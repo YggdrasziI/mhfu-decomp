@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09ABE1C8_lobby_task.
  */
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -11,11 +12,11 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern void func_09ABDD20_lobby_task(UnkObj_A *, s32, char *);
-extern void func_09ABDDB8_lobby_task(UnkObj_A *, s32, char *);
+extern void func_09ABDD20_lobby_task(Unk089BB034 *, s32, char *);
+extern void func_09ABDDB8_lobby_task(Unk089BB034 *, s32, char *);
 
-void func_09ABE1C8_lobby_task(UnkObj_A *self, s32 id, char *pos) {
-    switch (*(u8 *)((char *)self + 0x480)) {
+void func_09ABE1C8_lobby_task(Unk089BB034 *self, s32 id, char *pos) {
+    switch (self->unk480) {
     case 1:
     case 3:
     case 6:

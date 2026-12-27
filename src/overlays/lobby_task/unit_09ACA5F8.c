@@ -4,6 +4,7 @@
 #include "unk_shop.h"
 #include "unk_main.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -14,71 +15,14 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Step {
-    char pad0[0xC];
-    u16 hC;
-    char padE[0x14 - 0xE];
-} Step;
-
-typedef struct Npc {
-    char pad0[0xBC];
-    u16 hBC;
-    char padBE[0x1D5 - 0xBE];
-    u8 b1D5;
-    u8 b1D6;
-    u8 b1D7;
-    char pad1D8[0x1E6 - 0x1D8];
-    u16 h1E6;
-    char pad1E8[0x1F4 - 0x1E8];
-    s32 w1F4;
-    char pad1F8[0x200 - 0x1F8];
-    Vec v200;
-    Vec v210;
-    char pad220[0x278 - 0x220];
-    s32 w278;
-    char pad27C[0x299 - 0x27C];
-    u8 b299;
-    u16 h29A;
-    char pad29C[0x2CC - 0x29C];
-    f32 f2CC;
-    char pad2D0[0x320 - 0x2D0];
-    s16 h320;
-    char pad322[2];
-    u16 h324;
-    char pad326[0x410 - 0x326];
-    s32 w410;
-    s32 w414;
-    char pad418[0x482 - 0x418];
-    u8 b482;
-    char pad483[0x488 - 0x483];
-    f32 f488;
-    char pad48C[0x4A0 - 0x48C];
-    Vec v4A0;
-    Vec v4B0;
-    char pad4C0[0x4D6 - 0x4C0];
-    s16 h4D6;
-    char pad4D8[0x4DC - 0x4D8];
-    s32 w4DC;
-    Step *p4E0;
-    char pad4E4[0x4EA - 0x4E4];
-    s8 b4EA;
-    char pad4EB[0x4F0 - 0x4EB];
-    s16 h4F0;
-    s16 h4F2;
-    s16 h4F4;
-    char pad4F6[0x502 - 0x4F6];
-    s16 h502;
-    s16 h504;
-} Npc;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern Npc *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
-extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(Npc *, s32, u16);
+extern Unk089BB034 *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09ABD3B8_lobby_task(Unk089BB034 *, s32, u16);
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -227,8 +171,8 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09ACA5F8_lobby_task(Npc *self) {
-    Npc *o;
+void func_09ACA5F8_lobby_task(Unk089BB034 *self) {
+    Unk089BB034 *o;
     Vec d;
     u32 r;
     f32 dist;
@@ -238,8 +182,8 @@ void func_09ACA5F8_lobby_task(Npc *self) {
         func_09ABD3B8_lobby_task(self, 0, 0x83);
         return;
     }
-    if (o->h324 == 0x406) {
-        self->f488 = 1.0f;
+    if (o->unk324[0] == 0x406) {
+        self->unk488 = 1.0f;
         func_09ABD3B8_lobby_task(self, 0, 0x8F);
         return;
     }
@@ -247,61 +191,61 @@ void func_09ACA5F8_lobby_task(Npc *self) {
         func_09ABD3B8_lobby_task(self, 0, 0x8D);
         return;
     }
-    switch (self->b1D5) {
+    switch (self->unk1D5) {
     case 0:
-        self->f488 = 2.5f;
-        self->w410 &= ~1;
-        self->b1D5++;
+        self->unk488 = 2.5f;
+        self->unk410 &= ~1;
+        self->unk1D5++;
         func_09ABD108_lobby_task(self, 0x3EB, 4, 0, 0);
-        self->v4A0.x = o->v200.x;
-        self->v4A0.y = o->v200.y;
-        self->v4A0.z = o->v200.z;
-        self->v4A0.w = o->v200.w;
+        self->unk4A0.x = o->unk200.x;
+        self->unk4A0.y = o->unk200.y;
+        self->unk4A0.z = o->unk200.z;
+        self->unk4A0.w = o->unk200.w;
         r = (u16)(func_088900C4(D_08A631A0, 1) % 100);
         if (r & 1) {
-            self->v4A0.x += r;
+            self->unk4A0.x += r;
         } else {
-            self->v4A0.x -= r;
+            self->unk4A0.x -= r;
         }
         r = (u16)(func_088900C4(D_08A631A0, 1) % 100);
         if (r & 1) {
-            self->v4A0.z += r;
+            self->unk4A0.z += r;
         } else {
-            self->v4A0.z -= r;
+            self->unk4A0.z -= r;
         }
-        self->v4B0.x = self->v4A0.x;
-        self->v4B0.y = self->v4A0.y;
-        self->v4B0.z = self->v4A0.z;
-        self->v4B0.w = self->v4A0.w;
+        self->unk4B0.x = self->unk4A0.x;
+        self->unk4B0.y = self->unk4A0.y;
+        self->unk4B0.z = self->unk4A0.z;
+        self->unk4B0.w = self->unk4A0.w;
         break;
     case 1:
-        d.x = self->v4B0.x - self->v200.x;
+        d.x = self->unk4B0.x - self->unk200.x;
         d.y = 0.0f;
-        d.z = self->v4B0.z - self->v200.z;
+        d.z = self->unk4B0.z - self->unk200.z;
         d.w = 0.0f;
-        self->h320 = (u16)((u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) + 0x4000) - self->w1F4;
-        self->h502 = self->h320 / 10;
-        self->w1F4 += self->h502;
-        dist = vec_dist(&self->v200, &self->v4B0);
+        self->unk320 = (u16)((u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) + 0x4000) - self->unk1F4;
+        self->unk502 = (s16)self->unk320 / 10;
+        self->unk1F4 += self->unk502;
+        dist = vec_dist(&self->unk200, &self->unk4B0);
         if (dist > 300.0f) {
-            self->f488 += 0.05f;
-            if (self->f488 > 5.0f) {
-                self->f488 = 5.0f;
+            self->unk488 += 0.05f;
+            if (self->unk488 > 5.0f) {
+                self->unk488 = 5.0f;
             }
         } else {
-            self->f488 -= 0.05f;
-            if (self->f488 < 2.5f) {
-                self->f488 = 2.5f;
+            self->unk488 -= 0.05f;
+            if (self->unk488 < 2.5f) {
+                self->unk488 = 2.5f;
             }
         }
         if (dist > 5000.0f) {
-            self->v200.x = 200.0f + o->v200.x;
-            self->v200.y = o->v200.y;
-            self->v200.z = o->v200.z;
-            self->w1F4 = (u16)self->h320;
+            self->unk200.x = 200.0f + o->unk200.x;
+            self->unk200.y = o->unk200.y;
+            self->unk200.z = o->unk200.z;
+            self->unk1F4 = (u16)(s16)self->unk320;
         } else if (dist < 130.0f) {
-            if (vec_dist(&self->v4B0, &o->v200) > 130.0f) {
-                self->b1D5--;
+            if (vec_dist(&self->unk4B0, &o->unk200) > 130.0f) {
+                self->unk1D5--;
             }
         }
         break;

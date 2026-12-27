@@ -16,13 +16,13 @@ typedef float f32;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_08865CEC(UnkObj_A *, s16);
-extern u8 func_08865CB8(UnkObj_A *, s32, s32);
-extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
-extern s32 func_09AB07D8_lobby_task(UnkObj_A *);
-extern void func_09AB07E8_lobby_task(UnkObj_A *, char *, s32);
+extern void func_08865CEC(Unk088CE05C *, s16);
+extern u8 func_08865CB8(Unk088CE05C *, s32, s32);
+extern void func_09AAF0B0_lobby_task(Unk088CE05C *, s32, s32, s32);
+extern s32 func_09AB07D8_lobby_task(Unk088CE05C *);
+extern void func_09AB07E8_lobby_task(Unk088CE05C *, char *, s32);
 
-void func_09AAEEA8_lobby_task(UnkObj_A *p, s32 a1, s32 a2) {
+void func_09AAEEA8_lobby_task(Unk088CE05C *p, s32 a1, s32 a2) {
     p->unk460 = p->unk298;
     p->unk461 = p->unk299;
     p->unk298 = a1;

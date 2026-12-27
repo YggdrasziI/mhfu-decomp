@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_sound.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef short s16;
@@ -12,13 +13,13 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern Unk08A62D8C *D_08A62D8C;
 
-void func_09ACD670_lobby_task(UnkObj_A *self) {
+void func_09ACD670_lobby_task(Unk089BB034 *self) {
     switch (self->unk1D6) {
     case 0:
         func_08885494(D_08A62D8C, 3, 10, 0, 0);

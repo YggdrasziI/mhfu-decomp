@@ -4,6 +4,7 @@
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -14,70 +15,13 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Step {
-    char pad0[0xC];
-    u16 hC;
-    char padE[0x14 - 0xE];
-} Step;
-
-typedef struct Npc {
-    char pad0[0xBC];
-    u16 hBC;
-    char padBE[0x1D5 - 0xBE];
-    u8 b1D5;
-    u8 b1D6;
-    u8 b1D7;
-    char pad1D8[0x1E6 - 0x1D8];
-    u16 h1E6;
-    char pad1E8[0x1F4 - 0x1E8];
-    s32 w1F4;
-    char pad1F8[0x200 - 0x1F8];
-    Vec v200;
-    Vec v210;
-    char pad220[0x278 - 0x220];
-    s32 w278;
-    char pad27C[0x299 - 0x27C];
-    u8 b299;
-    u16 h29A;
-    char pad29C[0x2CC - 0x29C];
-    f32 f2CC;
-    char pad2D0[0x320 - 0x2D0];
-    s16 h320;
-    char pad322[2];
-    u16 h324;
-    char pad326[0x410 - 0x326];
-    s32 w410;
-    s32 w414;
-    char pad418[0x482 - 0x418];
-    u8 b482;
-    char pad483[0x488 - 0x483];
-    f32 f488;
-    char pad48C[0x4A0 - 0x48C];
-    Vec v4A0;
-    Vec v4B0;
-    char pad4C0[0x4D6 - 0x4C0];
-    s16 h4D6;
-    char pad4D8[0x4DC - 0x4D8];
-    s32 w4DC;
-    Step *p4E0;
-    char pad4E4[0x4EA - 0x4E4];
-    s8 b4EA;
-    char pad4EB[0x4F0 - 0x4EB];
-    s16 h4F0;
-    s16 h4F2;
-    s16 h4F4;
-    char pad4F6[0x502 - 0x4F6];
-    s16 h502;
-    s16 h504;
-} Npc;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, Npc *);
-extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(Npc *, s32, u16);
+extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, Unk089BB034 *);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09ABD3B8_lobby_task(Unk089BB034 *, s32, u16);
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -203,76 +147,80 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void func_09ACB498_lobby_task(Npc *self) {
+static inline Unk089BB034_4E0 *point(Unk089BB034 *o) {
+    return &o->unk4E0[o->unk4D6];
+}
+
+void func_09ACB498_lobby_task(Unk089BB034 *self) {
     Unk09B22D70 *g = D_09B22D70_lobby_task;
 
-    switch (self->b1D5) {
+    switch (self->unk1D5) {
     case 0:
-        self->b482 = 1;
-        if (self->b4EA == 1) {
-            self->h504 = 0;
-            self->h320 = 0;
-            self->h502 = 0;
+        self->unk482 = 1;
+        if (self->unk4EA == 1) {
+            self->unk504 = 0;
+            self->unk320 = 0;
+            self->unk502 = 0;
         } else {
             Vec t;
             Vec d;
-            Npc *o;
-            self->h504 = 10;
-            o = (Npc *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-            t.x = o->v200.x;
-            t.y = o->v200.y;
-            t.z = o->v200.z;
+            Unk089BB034 *o;
+            self->unk504 = 10;
+            o = (Unk089BB034 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            t.x = o->unk200.x;
+            t.y = o->unk200.y;
+            t.z = o->unk200.z;
             t.w = 0.0f;
-            d.x = t.x - self->v200.x;
+            d.x = t.x - self->unk200.x;
             d.y = 0.0f;
-            d.z = t.z - self->v200.z;
+            d.z = t.z - self->unk200.z;
             d.w = 0.0f;
             vec_normalize(&d);
-            self->h320 = (u16)((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-d.z, d.x) / 6.2831855f) + 0x4000) - self->w1F4;
-            self->h502 = self->h320 / 10;
+            self->unk320 = (u16)((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-d.z, d.x) / 6.2831855f) + 0x4000) - self->unk1F4;
+            self->unk502 = (s16)self->unk320 / 10;
         }
         func_09ABD108_lobby_task(self, 0x413, 4, 0, 0);
-        self->b1D5++;
+        self->unk1D5++;
         break;
     case 1:
-        self->b482 = 1;
-        self->w1F4 += self->h502;
-        if (--self->h504 <= 0) {
-            self->b1D5++;
+        self->unk482 = 1;
+        self->unk1F4 += self->unk502;
+        if (--self->unk504 <= 0) {
+            self->unk1D5++;
         }
         break;
     case 2:
-        self->b482 = 1;
-        if (!(self->hBC & 1)) {
+        self->unk482 = 1;
+        if (!(self->unk80.unk10[0].unk2C & 1)) {
             func_09ABD108_lobby_task(self, 0x41B, 0, 0, 0);
-            self->b1D5++;
+            self->unk1D5++;
         }
         break;
     case 3:
-        self->b482 = 1;
+        self->unk482 = 1;
         if (func_09A9F6B0_lobby_task((Unk09B22D70 *)g, self) == 1) {
-            self->w414 = 16;
-            self->b1D5++;
+            self->unk414 = 16;
+            self->unk1D5++;
         }
         break;
     case 4:
-        self->b482 = 1;
-        if (--self->w414 <= 0) {
-            if (self->b4EA == 1) {
-                self->h504 = 0;
+        self->unk482 = 1;
+        if (--self->unk414 <= 0) {
+            if (self->unk4EA == 1) {
+                self->unk504 = 0;
             } else {
-                self->h504 = 10;
+                self->unk504 = 10;
             }
             func_09ABD108_lobby_task(self, 0x410, 10, 0, 0);
-            self->b1D5++;
+            self->unk1D5++;
         }
         break;
     case 5:
-        self->b482 = 1;
-        self->w1F4 -= self->h502;
-        if (--self->h504 <= 0) {
-            if (self->p4E0 != 0) {
-                func_09ABD3B8_lobby_task(self, 0, *(u16 *)((char *)self->p4E0 + self->h4D6 * 0x14 + 0xC));
+        self->unk482 = 1;
+        self->unk1F4 -= self->unk502;
+        if (--self->unk504 <= 0) {
+            if (self->unk4E0 != 0) {
+                func_09ABD3B8_lobby_task(self, 0, (u16)point(self)->unkC);
             } else {
                 func_09ABD3B8_lobby_task(self, 0, 0x92);
             }

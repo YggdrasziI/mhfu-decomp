@@ -5,6 +5,15 @@
 #include "unk_objects.h"
 #include "unk_task.h"
 
+/* One point of the way of a person of the lobby, 0x14 bytes */
+typedef struct Unk089BB034_4E0 {
+    /* 0x0 */ float x;
+    /* 0x4 */ float y;
+    /* 0x8 */ float z;
+    /* 0xC */ int unkC; /* what to do there */
+    /* 0x10 */ int unk10; /* frames to stay (func_09ABEA68_lobby_task) */
+} Unk089BB034_4E0;
+
 /* Other classes, named after their tables (in BOOT.BIN): the ones made from the characters, and small families with a first class of
  * their own. A second base class that clears a global (the pointer to the only object of the class) is seen in five of them. Only what their destructors show is declared here. */
 #ifdef __cplusplus
@@ -41,18 +50,7 @@ struct Unk089BAEFC : public UnkObj_A {
 /* table D_089BAFB8 */
 struct Unk089BAFB8 : public Unk088CE05C {
     /* func_09A60998_lobby_task */ virtual ~Unk089BAFB8();
-    /* 0x10F0 */ unsigned char unk10F0; /* kind */
-    /* 0x10F1 */ unsigned char unk10F1; /* mode: below 5, the first model */
-    /* 0x10F2 */ unsigned char unk10F2; /* pose */
-    char pad10F3[0x1];
-    /* 0x10F4 */ unsigned short unk10F4;
-    /* 0x10F6 */ unsigned short unk10F6;
-    /* 0x10F8 */ int unk10F8; /* a color, used when unk10FC is 1 */
-    /* 0x10FC */ unsigned char unk10FC;
-    /* 0x10FD */ unsigned char unk10FD; /* 1: twice the size */
-    /* 0x10FE */ unsigned char unk10FE;
-    /* 0x10FF */ unsigned char unk10FF;
-    /* 0x1100 */ float unk1100[4]; /* added to the position */
+#include "unk_obj_h.inc"
     /* func_09AB5790_lobby_task */ virtual void vfunc_0C();
     /* func_09AB52B0_lobby_task */ virtual void vfunc_10();
     /* func_09AB5750_lobby_task */ virtual void vfunc_14();
@@ -63,9 +61,7 @@ struct Unk089BAFB8 : public Unk088CE05C {
 struct Unk089BAF3C : public Unk088CE05C {
     Unk089BAF3C(); /* func_09AA9218_lobby_task */
     /* func_09AA9250_lobby_task */ virtual ~Unk089BAF3C();
-    /* 0x10F0 */ char pad10F0[0x8];
-    /* 0x10F8 */ int unk10F8;
-    /* 0x10FC */ char pad10FC[0x24];
+#include "unk_obj_g.inc"
     /* func_09AA9310_lobby_task */ virtual void vfunc_10();
     /* func_09AA93C8_lobby_task */ virtual void vfunc_38();
     /* func_09AA97D8_lobby_task */ virtual void vfunc_3C();
@@ -79,51 +75,7 @@ struct Unk089BAF3C : public Unk088CE05C {
 struct Unk089BB034 : public UnkObj_A {
     Unk089BB034(); /* func_09AB82B0_lobby_task */
     /* func_09AB82F0_lobby_task */ virtual ~Unk089BB034();
-    /* 0x460 */ unsigned char unk460;
-    /* 0x461 */ unsigned char unk461;
-    char pad462[0x1E];
-    /* 0x480 */ unsigned char unk480;
-    /* 0x481 */ unsigned char unk481;
-    /* 0x482 */ unsigned char unk482;
-    /* 0x483 */ unsigned char unk483;
-    /* 0x484 */ signed char unk484;
-    /* 0x485 */ unsigned char unk485;
-    char pad486[0x2];
-    /* 0x488 */ float unk488;
-    /* 0x48C */ unsigned char unk48C[4];
-    char pad490[0x10];
-    /* 0x4A0 */ Vec unk4A0; /* where it goes (func_09ABD368_lobby_task) */
-    /* 0x4B0 */ Vec unk4B0;
-    /* 0x4C0 */ Vec unk4C0; /* added to unk200 at each frame, unk4D0 times (func_09ABD318_lobby_task) */
-    /* 0x4D0 */ short unk4D0;
-    /* 0x4D2 */ short unk4D2;
-    /* 0x4D4 */ short unk4D4;
-    /* 0x4D6 */ short unk4D6;
-    /* 0x4D8 */ float unk4D8;
-    /* 0x4DC */ int unk4DC;
-    /* 0x4E0 */ char *unk4E0;
-    /* 0x4E4 */ char *unk4E4;
-    /* 0x4E8 */ unsigned char unk4E8;
-    /* 0x4E9 */ unsigned char unk4E9;
-    /* 0x4EA */ unsigned char unk4EA;
-    /* 0x4EB */ unsigned char unk4EB;
-    /* 0x4EC */ short unk4EC;
-    /* 0x4EE */ unsigned char unk4EE;
-    /* 0x4EF */ unsigned char unk4EF;
-    /* 0x4F0 */ short unk4F0;
-    /* 0x4F2 */ short unk4F2;
-    /* 0x4F4 */ short unk4F4;
-    /* 0x4F6 */ short unk4F6;
-    /* 0x4F8 */ unsigned char unk4F8;
-    /* 0x4F9 */ unsigned char unk4F9;
-    /* 0x4FA */ signed char unk4FA;
-    /* 0x4FB */ unsigned char unk4FB;
-    /* 0x4FC */ unsigned short unk4FC;
-    /* 0x4FE */ unsigned short unk4FE;
-    /* 0x500 */ short unk500;
-    char pad502[0x4];
-    /* 0x506 */ short unk506;
-    char pad508[0x8];
+#include "unk_obj_f.inc"
     /* func_09AB83B0_lobby_task */ virtual void vfunc_0C();
     /* func_09ABB558_lobby_task */ virtual void vfunc_10();
     /* func_09AD4FA8_lobby_task */ virtual void vfunc_18();
@@ -176,6 +128,29 @@ struct Unk089BDA5C : public Unk089BD4B0 {
 struct Unk089BDB1C {
     /* func_09C2BD80_game_sub */ virtual ~Unk089BDB1C();
 };
+#endif
+
+#ifndef __cplusplus
+typedef struct Unk089BB034 {
+#include "unk_obj_v.inc"
+#include "unk_obj_base0.inc"
+#include "unk_obj_base.inc"
+#include "unk_obj_f.inc"
+} Unk089BB034;
+typedef struct Unk089BAF3C {
+#include "unk_obj_v.inc"
+#include "unk_obj_base0.inc"
+#include "unk_obj_base.inc"
+#include "unk_obj_b.inc"
+#include "unk_obj_g.inc"
+} Unk089BAF3C;
+typedef struct Unk089BAFB8 {
+#include "unk_obj_v.inc"
+#include "unk_obj_base0.inc"
+#include "unk_obj_base.inc"
+#include "unk_obj_b.inc"
+#include "unk_obj_h.inc"
+} Unk089BAFB8;
 #endif
 
 #endif

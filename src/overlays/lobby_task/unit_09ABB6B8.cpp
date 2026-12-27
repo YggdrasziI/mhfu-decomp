@@ -269,15 +269,15 @@ void func_09ABB6B8_lobby_task(Unk089BB034 *self) {
     self->unk410 |= 1;
     self->unk4EC = func_088900C4(D_08A631A0, 1) % 100;
     if (self->unk481 == 8 && self->unk1E8 == 3) {
-        if (self->unk4E0 != 0 && *(s32 *)(self->unk4E0 + 0xC) == 0xAA) {
+        if (self->unk4E0 != 0 && self->unk4E0->unkC == 0xAA) {
             self->unk4F9 = D_089CC438->rec2[self->unk1E6].unk16;
             self->unk4FA = D_089CC438->rec2[self->unk1E6].unk2;
             self->unk4FB = 0;
-        } else if (self->unk4E0 != 0 && *(s32 *)(self->unk4E0 + 0xC) == 0xAB) {
+        } else if (self->unk4E0 != 0 && self->unk4E0->unkC == 0xAB) {
             self->unk4F9 = D_089CC438->rec[self->unk1E6].unk3;
             self->unk4FA = D_089CC438->rec[self->unk1E6].unk2;
             self->unk4FB = 1;
-        } else if (self->unk4E0 != 0 && *(s32 *)(self->unk4E0 + 0xC) == 0xAC) {
+        } else if (self->unk4E0 != 0 && self->unk4E0->unkC == 0xAC) {
             self->unk4F9 = D_089CC438->rec2[self->unk1E6].unk3;
             self->unk4FA = D_089CC438->rec2[self->unk1E6].unk2;
             self->unk4FB = 1;
@@ -299,8 +299,8 @@ void func_09ABB6B8_lobby_task(Unk089BB034 *self) {
             func_09ABD3B8_lobby_task(self, 0, 0x66);
             id = 1;
         } else {
-            func_09ABD3B8_lobby_task(self, 0, *(s32 *)(self->unk4E0 + 0xC));
-            switch (*(s32 *)(self->unk4E0 + 0xC)) {
+            func_09ABD3B8_lobby_task(self, 0, self->unk4E0->unkC);
+            switch (self->unk4E0->unkC) {
             case 0x66:
             case 0x6A:
             case 0x6B:
@@ -345,8 +345,8 @@ void func_09ABB6B8_lobby_task(Unk089BB034 *self) {
             func_09ABD3B8_lobby_task(self, 0, 0x6A);
             id = 0x3E9;
         } else {
-            func_09ABD3B8_lobby_task(self, 0, *(s32 *)(self->unk4E0 + 0xC));
-            switch (*(s32 *)(self->unk4E0 + 0xC)) {
+            func_09ABD3B8_lobby_task(self, 0, self->unk4E0->unkC);
+            switch (self->unk4E0->unkC) {
             case 0x6A:
             default:
                 id = 0x3E9;
@@ -365,8 +365,8 @@ void func_09ABB6B8_lobby_task(Unk089BB034 *self) {
             func_09ABD3B8_lobby_task(self, 0, 0x75);
             id = 0x3E9;
         } else {
-            func_09ABD3B8_lobby_task(self, 0, *(s32 *)(self->unk4E0 + 0xC));
-            switch (*(s32 *)(self->unk4E0 + 0xC)) {
+            func_09ABD3B8_lobby_task(self, 0, self->unk4E0->unkC);
+            switch (self->unk4E0->unkC) {
             case 0x75:
             default:
                 id = 0x3E9;
@@ -408,7 +408,7 @@ void func_09ABB6B8_lobby_task(Unk089BB034 *self) {
             id = self->unk324[0];
             frame = self->unk32C[0];
         } else {
-            func_09ABD3B8_lobby_task(self, 0, *(s32 *)(self->unk4E0 + 0xC));
+            func_09ABD3B8_lobby_task(self, 0, self->unk4E0->unkC);
             id = 0x3E9;
         }
         func_09ABD108_lobby_task(self, id, 0, frame, 0);
@@ -421,8 +421,8 @@ void func_09ABB6B8_lobby_task(Unk089BB034 *self) {
             func_09ABD3B8_lobby_task(self, 0, 0x83);
             id = 0x3E9;
         } else {
-            func_09ABD3B8_lobby_task(self, 0, *(s32 *)(self->unk4E0 + 0xC));
-            switch (*(s32 *)(self->unk4E0 + 0xC)) {
+            func_09ABD3B8_lobby_task(self, 0, self->unk4E0->unkC);
+            switch (self->unk4E0->unkC) {
             case 0x83:
             default:
                 id = 0x3E9;

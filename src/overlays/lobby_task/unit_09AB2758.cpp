@@ -169,7 +169,7 @@ void func_09AB2758_lobby_task(Unk089BAF3C *o) {
     v.z = o->unk658 - o->unk200.z;
     v.w = 0.0f;
     vec_normalize(&v);
-    *(u16 *)((char *)o + 0x320) = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
+    o->unk320 = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
 
     switch (o->unk1D5) {
     case 0:

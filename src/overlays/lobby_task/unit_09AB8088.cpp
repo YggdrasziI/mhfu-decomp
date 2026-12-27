@@ -1,6 +1,7 @@
 /* unit_09AB8088: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB8088_lobby_task.
  */
+#include "unk_classes.h"
 
 /* Clears the four 0x40-byte slots at +0x6F0 and fills the list of up to four
  * 0x12-byte records of D_089B73DC at +0x6D4 (count at +0x6D0) from the table
@@ -19,19 +20,13 @@ typedef struct Pair {
     s16 *val;
 } Pair;
 
-typedef struct Obj {
-    char pad0[0x6D0];
-    s32 unk6D0;
-    char *unk6D4[4];
-} Obj;
-
 extern "C" {
 
 extern Pair *D_089B70AC[];
 extern Pair *D_089B70B4[];
-extern char D_089B73DC[];
+extern Unk088CE05C_6D4 D_089B73DC[];
 
-static inline void vec_set(float *dst, float x, float y, float z, float w) {
+static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     float *px = &x;
     float *py = &y;
     float *pz = &z;
@@ -45,14 +40,14 @@ static inline void vec_set(float *dst, float x, float y, float z, float w) {
     }
 }
 
-static inline char *get_anim(char *o) {
-    if (*(u8 *)(o + 0x10F1) < 5) {
-        return o + 0x80;
+static inline UnkObj_A_80 *get_anim(Unk089BAFB8 *o) {
+    if (o->unk10F1 < 5) {
+        return &o->unk80;
     }
-    return o + 0xF80;
+    return &o->unkF80;
 }
 
-void func_09AB8088_lobby_task(char *arg0) {
+void func_09AB8088_lobby_task(Unk089BAFB8 *arg0) {
     s16 i;
     s16 j;
     s32 id;
@@ -60,25 +55,25 @@ void func_09AB8088_lobby_task(char *arg0) {
     Pair *tbl;
     s32 v;
 
-    *(s32 *)(arg0 + 0x6D0) = 0;
+    arg0->unk6D0 = 0;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 2; j++) {
-            vec_set((float *)(arg0 + i * 0x40 + j * 0x10 + 0x700), 0.0f, 0.0f, 0.0f, 0.0f);
+            vec_set(&arg0->unk6F0[i].unk10[j], 0.0f, 0.0f, 0.0f, 0.0f);
         }
-        *(u8 *)(arg0 + i * 0x40 + 0x6F0) = 0;
-        *(u8 *)(arg0 + i * 0x40 + 0x6F1) = 0;
-        *(u8 *)(arg0 + i * 0x40 + 0x6F2) = 0;
-        *(u8 *)(arg0 + i * 0x40 + 0x6F3) = 0;
+        arg0->unk6F0[i].unk0 = 0;
+        arg0->unk6F0[i].unk1 = 0;
+        arg0->unk6F0[i].unk2 = 0;
+        arg0->unk6F0[i].unk3 = 0;
     }
-    if (*(u32 *)(get_anim(arg0) + 0x124) <= 4) {
+    if ((u32)get_anim(arg0)->unk124 <= 4) {
         return;
     }
-    id = *(u16 *)(arg0 + 0x10F4);
+    id = arg0->unk10F4;
     p = 0;
-    if (*(u8 *)(arg0 + 0x10FF) == 1) {
-        tbl = D_089B70B4[*(u8 *)(arg0 + 0x4E0)];
+    if (arg0->unk10FF == 1) {
+        tbl = D_089B70B4[arg0->unk4E0];
     } else {
-        tbl = D_089B70AC[*(u8 *)(arg0 + 0x4E0)];
+        tbl = D_089B70AC[arg0->unk4E0];
     }
     for (; tbl->key != -1; tbl++) {
         if (tbl->key == (u16) id) {
@@ -92,11 +87,11 @@ void func_09AB8088_lobby_task(char *arg0) {
             if (v == -1) {
                 break;
             }
-            ((Obj *) arg0)->unk6D4[i] = D_089B73DC + (s16) v * 0x12;
-            (*(s32 *)(arg0 + 0x6D0))++;
+            arg0->unk6D4[i] = &D_089B73DC[(s16) v];
+            (arg0->unk6D0)++;
             p++;
         }
-        if (*(volatile s32 *)(arg0 + 0x6D0) != 0) {
+        if (*(volatile s32 *)&arg0->unk6D0 != 0) {
         }
     }
 }

@@ -6,6 +6,7 @@
 #include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_effects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -20,18 +21,18 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09CFB898 *D_09CFB898;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
-extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern void func_08865F24(Unk089BB034 *, Vec *, s16);
 extern void func_088C5E9C(Unk09A4F060 *, u8, s32, s16, s16, char *, s32 *);
 extern void func_09C1C048(Unk09CFB898 *);
 extern void func_09C6F4B8(char *, s32, f32);
 extern void func_09C752D0(Vec *, s32, f32);
-extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
-extern void func_09ABD158_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09ABD158_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 extern char *func_09ADC408_lobby_task(Unk09B23A98 *, s32);
 
-void func_09AD3F28_lobby_task(UnkObj_A *p) {
+void func_09AD3F28_lobby_task(Unk089BB034 *p) {
     Vec v;
-    UnkObj_A *q;
+    Unk089BB034 *q;
     if (p->unk1E4 == 0) {
         switch (p->unk1D5) {
         case 0:
@@ -48,7 +49,7 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
             break;
         case 2:
             if (func_08864348(94.0f, &p->unk80, 0)) {
-                q = (UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 2);
+                q = (Unk089BB034 *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 2);
                 q->unk1D5 += 1;
             }
             if (func_08864348(109.0f, &p->unk80, 0)) {
@@ -88,7 +89,7 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
         case 6:
             if (func_08864348(30.0f, &p->unk80, 0)) {
                 p->unk1D5 += 1;
-                q = (UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 2);
+                q = (Unk089BB034 *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 2);
                 q->unk1D5 += 1;
                 p->unk4 |= 4;
             }
@@ -159,7 +160,7 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
             if (func_08864348(180.0f, &p->unk80, 0)) {
                 p->unk1D5 += 1;
                 func_09ABD158_lobby_task(p, 0x41A, 0, 0xC4, 0);
-                func_09ABD158_lobby_task((UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 1), 0x40B, 0, 0xA, 0);
+                func_09ABD158_lobby_task((Unk089BB034 *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 1), 0x40B, 0, 0xA, 0);
             }
             break;
         case 7:
@@ -167,7 +168,7 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
         case 13:
             if (func_08864348(198.0f, &p->unk80, 0)) {
                 p->unk1D5 += 1;
-                q = (UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 1);
+                q = (Unk089BB034 *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 1);
                 q->unk1D5 += 1;
                 *(s32 *)((char *)q + 4) &= ~4;
                 p->unk4 |= 4;
@@ -178,7 +179,7 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
             p->unk1D5 += 1;
             p->unk4 &= ~4;
             func_09ABD158_lobby_task(p, 0x41A, 0, 0xC4, 0);
-            func_09ABD158_lobby_task((UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 1), 0x40B, 0, 0xA, 0);
+            func_09ABD158_lobby_task((Unk089BB034 *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 1), 0x40B, 0, 0xA, 0);
             break;
         case 14:
             p->unk1D5 += 1;

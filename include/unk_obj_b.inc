@@ -142,7 +142,7 @@
     /* 0x5C9 */ unsigned char unk5C9;
     /* 0x5CA */ unsigned short unk5CA;
     /* 0x5CC */ short unk5CC;
-    char pad5CE[0x2];
+    /* 0x5CE */ char unk5CE[2]; /* cleared with the six bytes after it (func_09AAB3B8_lobby_task) */
     /* 0x5D0 */ Vec unk5D0;
     char pad5E0[0xE];
     /* 0x5EE */ unsigned char unk5EE;
@@ -229,38 +229,10 @@
     /* 0x6A0 */ short unk6A0[21];
     char pad6CA[0x2];
     /* 0x6CC */ int unk6CC;
-    /* 0x6D0 */ int unk6D0;
-    /* 0x6D4 */ int unk6D4;
-    /* 0x6D8 */ unsigned char unk6D8;
-    /* 0x6D9 */ unsigned char unk6D9;
-    /* 0x6DA */ unsigned char unk6DA;
-    /* 0x6DB */ unsigned char unk6DB;
-    /* 0x6DC */ unsigned char unk6DC;
-    /* 0x6DD */ unsigned char unk6DD;
-    /* 0x6DE */ unsigned char unk6DE;
-    /* 0x6DF */ unsigned char unk6DF;
-    /* 0x6E0 */ unsigned char unk6E0;
-    /* 0x6E1 */ unsigned char unk6E1;
-    /* 0x6E2 */ unsigned short unk6E2;
-    /* 0x6E4 */ unsigned short unk6E4;
-    /* 0x6E6 */ unsigned short unk6E6;
-    char pad6E8[0x80];
-    /* 0x768 */ unsigned char unk768;
-    /* 0x769 */ unsigned char unk769;
-    /* 0x76A */ unsigned short unk76A;
-    /* 0x76C */ float unk76C;
-    /* 0x770 */ int unk770;
-    /* 0x774 */ unsigned short unk774;
-    /* 0x776 */ unsigned short unk776;
-    /* 0x778 */ short unk778;
-    /* 0x77A */ short unk77A;
-    /* 0x77C */ short unk77C;
-    /* 0x77E */ short unk77E;
-    /* 0x780 */ short unk780;
-    /* 0x782 */ short unk782;
-    char pad784[0xC];
-    /* 0x790 */ char unk790[0x10];
-    char pad7A0[0x50];
+    /* 0x6D0 */ int unk6D0; /* number of chains */
+    /* 0x6D4 */ Unk088CE05C_6D4 *unk6D4[4];
+    char pad6E4[0xC];
+    /* 0x6F0 */ Unk088CE05C_6F0 unk6F0[4]; /* one for each chain */
     /* 0x7F0 */ unsigned char unk7F0;
     char pad7F1[0x1];
     /* 0x7F2 */ short unk7F2;

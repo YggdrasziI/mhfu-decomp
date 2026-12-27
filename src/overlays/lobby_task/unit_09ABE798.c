@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_village.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -14,8 +15,8 @@ extern s32 func_09C1B600(Unk09CFB898 *);
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern u8 func_09C275C8(Unk09CFBBC8 *);
 
-s32 func_09ABE798_lobby_task(UnkObj_A *o, s32 id) {
-    if ((u8)func_09C275C8(D_09CFBBC8) > 1 && o->unk1E8 == 3 && (*(u8 *)((char *)o + 0x485) & 2)) {
+s32 func_09ABE798_lobby_task(Unk089BB034 *o, s32 id) {
+    if ((u8)func_09C275C8(D_09CFBBC8) > 1 && o->unk1E8 == 3 && (o->unk485 & 2)) {
         switch (o->unk324[0]) {
         case 0x44C:
         case 0x44D:

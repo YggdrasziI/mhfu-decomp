@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_village.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -10,8 +11,8 @@ typedef unsigned char u8;
 extern Unk09CFB898 *D_09CFB898;
 extern s32 func_09C1C108(Unk09CFB898 *);
 
-u8 func_09ABEA20_lobby_task(UnkObj_A *o) {
-    if (*(u8 *)((char *)o + 0x4F8) == 0 && func_09C1C108(D_09CFB898) != 7) {
+u8 func_09ABEA20_lobby_task(Unk089BB034 *o) {
+    if (o->unk4F8 == 0 && func_09C1C108(D_09CFB898) != 7) {
         return 1;
     }
     return 0;

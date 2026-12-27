@@ -7,6 +7,7 @@
 #include "unk_game.h"
 #include "unk_objects.h"
 #include "unk_mtx.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -146,7 +147,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09B22D70_12B94 *D_09B23940_lobby_task;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 
 static inline void mtx_rot_y(Mtx *m, f32 a) {
     f32 *pa = &a;
@@ -211,15 +212,15 @@ static inline s32 heading(Vec *p, Vec *q) {
     return (s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) & 0xFFFF;
 }
 
-static inline u8 flag1000(UnkObj_A *p) {
-    return (p->unk614 & 0x1000) != 0;
+static inline u8 flag1000(UnkObj_A *q) {
+    return (q->unk614 & 0x1000) != 0;
 }
 
-static inline u8 playing(UnkObj_A *p) {
+static inline u8 playing(Unk089BB034 *p) {
     return (p->unk80.unk10[0].unk2C & 1) != 0;
 }
 
-void func_09AC4938_lobby_task(UnkObj_A *obj) {
+void func_09AC4938_lobby_task(Unk089BB034 *obj) {
     UnkObj_A *pl;
 
     pl = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
@@ -266,7 +267,7 @@ void func_09AC4938_lobby_task(UnkObj_A *obj) {
         break;
     case 2:
         if (flag1000(pl) == 1) {
-            vec_sub(&pl->unk200, &obj->unk200, (Vec *)&obj->unk4B0);
+            vec_sub(&pl->unk200, &obj->unk200, (Vec *)&obj->unk4B0.x);
             obj->unk4D4 = pl->unk1F4;
             (obj->unk1D5)++;
         }
@@ -287,7 +288,7 @@ void func_09AC4938_lobby_task(UnkObj_A *obj) {
             d = pl->unk1F4 - obj->unk4D4;
             ang = 9.58738019107841e-05f * (f32)(d & 0xFFFF);
             mtx_rot_y(&m, ang);
-            vec_xform(&off, &m, (Vec *)&obj->unk4B0);
+            vec_xform(&off, &m, (Vec *)&obj->unk4B0.x);
             vec_add(&off, &pl->unk200, &obj->unk200);
             obj->unk1F4 = heading(&obj->unk200, &pl->unk200);
         }

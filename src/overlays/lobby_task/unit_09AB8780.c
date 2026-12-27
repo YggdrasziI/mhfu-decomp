@@ -12,6 +12,7 @@
 #include "unk_game.h"
 #include "unk_mtx.h"
 #include "unk_effects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -31,29 +32,6 @@ typedef struct Pair {
     F2 hi;
 } __attribute__((aligned(16))) Pair;
 
-typedef struct Obj {
-    char pad0[0x80];
-    char anim[0x156];
-    u8 b1D6;
-    u8 b1D7;
-    char pad1D8[0x10];
-    u8 kind;        /* 0x1E8 */
-    char pad1E9[0xB];
-    s32 rot;        /* 0x1F4 */
-    char pad1F8[8];
-    f32 x, y, z;    /* 0x200 */
-    char pad20C[0x118];
-    u16 id;         /* 0x324 */
-    char pad326[0x15A];
-    u8 b480;
-    char pad481[0x75];
-    s16 h4F6;
-    char pad4F8[3];
-    u8 b4FB;
-    char pad4FC[4];
-    s16 h500;
-} Obj;
-
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
@@ -64,20 +42,20 @@ extern F2 D_09B08638_lobby_task;
 extern u32 D_09B08640_lobby_task[][2];
 
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
-extern void func_08865044(char *, Mtx *, s32, Vec *, Vec *, Vec *);
+extern void func_08865044(Unk089BB034 *, Mtx *, s32, Vec *, Vec *, Vec *);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
-extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern Mtx *func_08865F68(UnkObj_A *, s32);
+extern void func_08865F24(Unk089BB034 *, Vec *, s16);
+extern Mtx *func_08865F68(Unk089BB034 *, s32);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
-extern void func_088C5B74(Unk09A4F060 *, u8, Obj *, s16, Vec *, Mtx *);
+extern void func_088C5B74(Unk09A4F060 *, u8, Unk089BB034 *, s16, Vec *, Mtx *);
 extern s32 func_09C1F5D8(void);
 extern void func_09C58C50(u16, u16, u8, Vec *, f32);
 extern void func_09C610C8(Pair *, s32, f32);
-extern void func_09AF46B0_lobby_task(u8, Vec *, Mtx *, Obj *, s16);
+extern void func_09AF46B0_lobby_task(u8, Vec *, Mtx *, Unk089BB034 *, s16);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -383,8 +361,8 @@ static inline void rot_xyz(Mtx *m, f32 x, f32 y, f32 z) {
     rot_z(m, z);
 }
 
-static inline s32 frame_in(Obj *o, f32 from, f32 to) {
-    if (func_08864408(from, (UnkObj_A_80 *)o->anim, 0) != 0 && func_08864408(to, (UnkObj_A_80 *)o->anim, 0) == 0) {
+static inline s32 frame_in(Unk089BB034 *o, f32 from, f32 to) {
+    if (func_08864408(from, &o->unk80, 0) != 0 && func_08864408(to, &o->unk80, 0) == 0) {
         return 1;
     }
     return 0;
@@ -393,14 +371,14 @@ static inline s32 frame_in(Obj *o, f32 from, f32 to) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define MODE (D_09B23948_lobby_task->unk8)
 
-void func_09AB8780_lobby_task(Obj *o) {
+void func_09AB8780_lobby_task(Unk089BB034 *o) {
     s32 part0;
     s32 bone;
 
-    switch (o->kind) {
+    switch (o->unk1E8) {
     case 2:
         if (D_089CC438->unk6AF0E == 0x2E) {
-            if (o->b480 == 0x1B) {
+            if (o->unk480 == 0x1B) {
                 Mtx m;
                 Vec rot;
                 Vec pos;
@@ -414,14 +392,14 @@ void func_09AB8780_lobby_task(Obj *o) {
                 mdl = &D_09A4F060->unk0->unk1D0;
                 tex = &D_09A4F060->unk0->unk70;
                 *D_089CC000++ = 0x17000000;
-                switch (o->id) {
+                switch (o->unk324[0]) {
                 case 0x403:
                 case 0x404:
                     bone = 0xB;
                     vec_set(&scale, 0.8333333f, 0.8333333f, 0.8333333f, 0.0f);
                     vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
                     vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);
-                    func_08865044((char *)o, &m, bone, &pos, &rot, &scale);
+                    func_08865044(o, &m, bone, &pos, &rot, &scale);
                     func_08862354(&m, (char *)mdl->unk10);
                     func_0886171C(mdl, 0, tex, (u8)part0);
                     break;
@@ -449,13 +427,13 @@ void func_09AB8780_lobby_task(Obj *o) {
                 }
                 *D_089CC000++ = 0x17000001;
             } else {
-                switch (o->id) {
+                switch (o->unk324[0]) {
                 case 0x40C:
-                    if (!func_08864408(62.0f, (UnkObj_A_80 *)o->anim, 0)) {
+                    if (!func_08864408(62.0f, &o->unk80, 0)) {
                         break;
                     }
                 case 0x3F8:
-                    if (o->b1D7 < 2) {
+                    if (o->unk1D7 < 2) {
                         u16 ry;
                         u16 rx;
                         Vec a;
@@ -478,8 +456,8 @@ void func_09AB8780_lobby_task(Obj *o) {
                         rz = 0.0f;
                         k = 1.0f;
                         rx = 0;
-                        func_08865F24((UnkObj_A *)o, &a, 6);
-                        func_08865F24((UnkObj_A *)o, &b, 9);
+                        func_08865F24(o, &a, 6);
+                        func_08865F24(o, &b, 9);
                         vec_add3(&a, &b, &b);
                         vec_scale(&a, &b, 0.5f);
                         b = a;
@@ -520,7 +498,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                             k = 0.5f;
                             break;
                         }
-                        if (o->id == 0x40C && frame_in(o, 62.0f, 120.0f)) {
+                        if (o->unk324[0] == 0x40C && frame_in(o, 62.0f, 120.0f)) {
                             a.y -= 10.0f;
                         }
                         mdl = &D_09D19760->unk19040[0];
@@ -545,17 +523,17 @@ void func_09AB8780_lobby_task(Obj *o) {
                         v3_set(&m.m[12], a.x, a.y, a.z);
                         func_08862354(&m, (char *)mdl->unk10);
                         func_0886171C(mdl, 0, tex, (u8)part);
-                        if (o->b1D7 == 1) {
+                        if (o->unk1D7 == 1) {
                             switch (MODE) {
                             case 0x58:
                             case 0x59:
-                                func_09AF46B0_lobby_task(0, &a, &m, o, o->h500);
+                                func_09AF46B0_lobby_task(0, &a, &m, o, o->unk500);
                                 break;
                             case 0x5C:
-                                func_09AF46B0_lobby_task(1, &a, &m, o, o->h500);
+                                func_09AF46B0_lobby_task(1, &a, &m, o, o->unk500);
                                 break;
                             }
-                            o->b1D7 = 2;
+                            o->unk1D7 = 2;
                         }
                         func_09C58C50(ry, rx, 2, &b, k);
                     }
@@ -563,7 +541,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                 }
             }
         } else if (D_089CC438->unk6AF0E == 0x11) {
-            if (o->id == 0x444 && func_08864408(48.0f, (UnkObj_A_80 *)o->anim, 0)) {
+            if (o->unk324[0] == 0x444 && func_08864408(48.0f, &o->unk80, 0)) {
                 Vec rot;
                 Vec pos;
                 Vec scale;
@@ -578,7 +556,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                 *D_089CC000++ = 0x17000000;
                 mdl = &D_09A4F060->unk0->unk1D0;
                 tex = &D_09A4F060->unk0->unk70;
-                func_08865044((char *)o, &m, 6, &pos, &rot, &scale);
+                func_08865044(o, &m, 6, &pos, &rot, &scale);
                 func_08862354(&m, (char *)mdl->unk10);
                 func_0886171C(mdl, 0, tex, (u8)part0);
                 *D_089CC000++ = 0x17000001;
@@ -594,7 +572,7 @@ void func_09AB8780_lobby_task(Obj *o) {
         UnkObj_A_50 *mdl;
 
         part = -1;
-        switch (o->id) {
+        switch (o->unk324[0]) {
         case 0x441: {
             UnkObj_A_50 *mdl;
             u8 k;
@@ -613,14 +591,14 @@ void func_09AB8780_lobby_task(Obj *o) {
             pos.x = -22.5f;
             pos.y = 0.0f;
             pos.z = 100.0f;
-            vec_rot_y(&pos, ANG(o->rot));
-            a.x = o->x + pos.x;
-            a.y = 75.0f + o->y;
-            a.z = o->z + pos.z;
+            vec_rot_y(&pos, ANG(o->unk1F4));
+            a.x = o->unk200.x + pos.x;
+            a.y = 75.0f + o->unk200.y;
+            a.z = o->unk200.z + pos.z;
             pos.x = -55.0f;
             pos.y = 0.0f;
             pos.z = 0.0f;
-            rot.y = ANG(o->rot + 0xC000);
+            rot.y = ANG(o->unk1F4 + 0xC000);
             vec_rot_y(&pos, rot.y);
             b.x = a.x + pos.x;
             b.y = a.y + pos.y;
@@ -628,7 +606,7 @@ void func_09AB8780_lobby_task(Obj *o) {
             pos.x = 0.0f;
             pos.y = 0.0f;
             pos.z = 10.0f;
-            mtx_copy(&m2, (char *)func_08865F68((UnkObj_A *)o, 6));
+            mtx_copy(&m2, (char *)func_08865F68(o, 6));
             vec_xform(&m2, &pos, &pos);
             pos.x = pos.x + m2.m[12];
             pos.y = pos.y + m2.m[13];
@@ -646,7 +624,7 @@ void func_09AB8780_lobby_task(Obj *o) {
             func_088629DC(mdl, 0x3C, 0x72, 0x71, 0x62);
             func_08862354(&m2, (char *)mdl->unk10);
             func_0886171C(mdl, 0, tex, 0x3C);
-            if (o->b4FB == 2) {
+            if (o->unk4FB == 2) {
                 id0 = 0x13;
                 k = 1;
             } else if ((s8)func_09C1F5D8() != 1) {
@@ -673,7 +651,7 @@ void func_09AB8780_lobby_task(Obj *o) {
             vec_set(&scale, 1.0f, 1.0f, 1.0f, 0.0f);
             vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
             vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);
-            func_08865044((char *)o, &m, bone, &pos, &rot, &scale);
+            func_08865044(o, &m, bone, &pos, &rot, &scale);
             break;
         case 0x3FA:
         case 0x3FB:
@@ -682,82 +660,82 @@ void func_09AB8780_lobby_task(Obj *o) {
             Mtx *j;
 
             bone = 9;
-            part = o->b1D6 + 0x1A;
-            switch (o->id) {
+            part = o->unk1D6 + 0x1A;
+            switch (o->unk324[0]) {
             case 0x3FA:
-                if (func_08864408(71.0f, (UnkObj_A_80 *)o->anim, 0)) {
-                    if (o->h4F6 == 0) {
+                if (func_08864408(71.0f, &o->unk80, 0)) {
+                    if (o->unk4F6 == 0) {
                         vec_set(&pos, -8.0f, 21.0f, -16.0f, 0.0f);
-                        j = func_08865F68((UnkObj_A *)o, (u8)bone);
+                        j = func_08865F68(o, (u8)bone);
                         at.x = j->m[12];
                         at.y = j->m[13];
                         at.z = j->m[14];
                         func_08897BD8(&at, &at, &pos);
                         func_088C5B74(D_09A4F060, 1, o, part, &at, j);
-                        o->h4F6 = 1;
+                        o->unk4F6 = 1;
                     } else {
                         part = -1;
                     }
-                } else if (func_08864408(24.0f, (UnkObj_A_80 *)o->anim, 0)) {
+                } else if (func_08864408(24.0f, &o->unk80, 0)) {
                     vec_set(&pos, -8.0f, 21.0f, -16.0f, 0.0f);
-                } else if (func_08864408(17.0f, (UnkObj_A_80 *)o->anim, 0)) {
+                } else if (func_08864408(17.0f, &o->unk80, 0)) {
                     vec_set(&pos, 17.0f, 43.0f, -15.0f, 0.0f);
-                } else if (func_08864408(13.0f, (UnkObj_A_80 *)o->anim, 0)) {
+                } else if (func_08864408(13.0f, &o->unk80, 0)) {
                     vec_set(&pos, 28.0f, 6.0f, -15.0f, 0.0f);
                 } else {
-                    o->h4F6 = 0;
+                    o->unk4F6 = 0;
                     part = -1;
                 }
                 break;
             case 0x3FB:
-                if (func_08864408(75.0f, (UnkObj_A_80 *)o->anim, 0)) {
-                    if (o->h4F6 == 0) {
+                if (func_08864408(75.0f, &o->unk80, 0)) {
+                    if (o->unk4F6 == 0) {
                         vec_set(&pos, -7.0f, 13.0f, -12.0f, 0.0f);
-                        j = func_08865F68((UnkObj_A *)o, (u8)bone);
+                        j = func_08865F68(o, (u8)bone);
                         at.x = j->m[12];
                         at.y = j->m[13];
                         at.z = j->m[14];
                         func_08897BD8(&at, &at, &pos);
                         func_088C5B74(D_09A4F060, 2, o, part, &at, j);
-                        o->h4F6 = 1;
+                        o->unk4F6 = 1;
                     } else {
                         part = -1;
                     }
-                } else if (func_08864408(28.0f, (UnkObj_A_80 *)o->anim, 0)) {
+                } else if (func_08864408(28.0f, &o->unk80, 0)) {
                     vec_set(&pos, -7.0f, 13.0f, -12.0f, 0.0f);
-                } else if (func_08864408(17.0f, (UnkObj_A_80 *)o->anim, 0)) {
+                } else if (func_08864408(17.0f, &o->unk80, 0)) {
                     vec_set(&pos, 13.0f, 33.0f, -16.0f, 0.0f);
-                } else if (func_08864408(10.0f, (UnkObj_A_80 *)o->anim, 0)) {
+                } else if (func_08864408(10.0f, &o->unk80, 0)) {
                     vec_set(&pos, 20.0f, 0.0f, -14.0f, 0.0f);
                 } else {
-                    o->h4F6 = 0;
+                    o->unk4F6 = 0;
                     part = -1;
                 }
                 break;
             case 0x3FC:
-                if (func_08864408(76.0f, (UnkObj_A_80 *)o->anim, 0)) {
-                    if (o->h4F6 == 0) {
+                if (func_08864408(76.0f, &o->unk80, 0)) {
+                    if (o->unk4F6 == 0) {
                         vec_set(&pos, -17.0f, 21.0f, 2.0f, 0.0f);
-                        j = func_08865F68((UnkObj_A *)o, (u8)bone);
+                        j = func_08865F68(o, (u8)bone);
                         at.x = j->m[12];
                         at.y = j->m[13];
                         at.z = j->m[14];
                         func_08897BD8(&at, &at, &pos);
                         func_088C5B74(D_09A4F060, 3, o, part, &at, j);
-                        o->h4F6 = 1;
+                        o->unk4F6 = 1;
                     } else {
                         part = -1;
                     }
-                } else if (func_08864408(48.0f, (UnkObj_A_80 *)o->anim, 0)) {
+                } else if (func_08864408(48.0f, &o->unk80, 0)) {
                     vec_set(&pos, -17.0f, 21.0f, 2.0f, 0.0f);
-                } else if (func_08864408(24.0f, (UnkObj_A_80 *)o->anim, 0)) {
+                } else if (func_08864408(24.0f, &o->unk80, 0)) {
                     vec_set(&pos, -16.0f, 22.0f, -4.0f, 0.0f);
-                } else if (func_08864408(17.0f, (UnkObj_A_80 *)o->anim, 0)) {
+                } else if (func_08864408(17.0f, &o->unk80, 0)) {
                     vec_set(&pos, 18.0f, 35.0f, -6.0f, 0.0f);
-                } else if (func_08864408(13.0f, (UnkObj_A_80 *)o->anim, 0)) {
+                } else if (func_08864408(13.0f, &o->unk80, 0)) {
                     vec_set(&pos, 29.0f, 5.0f, 0.0f, 0.0f);
                 } else {
-                    o->h4F6 = 0;
+                    o->unk4F6 = 0;
                     part = -1;
                 }
                 break;
@@ -765,7 +743,7 @@ void func_09AB8780_lobby_task(Obj *o) {
             if (part > 0) {
                 vec_set(&scale, 1.0f, 1.0f, 1.0f, 0.0f);
                 vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
-                func_08865044((char *)o, &m, bone, &rot, &rot, &scale);
+                func_08865044(o, &m, bone, &rot, &rot, &scale);
                 m.m[12] += pos.x;
                 m.m[13] += pos.y;
                 m.m[14] += pos.z;
@@ -774,7 +752,7 @@ void func_09AB8780_lobby_task(Obj *o) {
         }
         case 0x43E:
             if (frame_in(o, 40.0f, 204.0f)) {
-                part = o->b1D6 + 0x25;
+                part = o->unk1D6 + 0x25;
                 mtx_identity(&m);
             }
             break;

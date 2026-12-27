@@ -4,6 +4,7 @@
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -19,9 +20,9 @@ extern Unk09CFB898 *D_09CFB898;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, char *, s32, s32, s32);
 extern void func_09C1B7B0(Unk09CFB898 *, s32, s32);
-extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 
-void func_09AD2538_lobby_task(UnkObj_A *p) {
+void func_09AD2538_lobby_task(Unk089BB034 *p) {
     switch (p->unk1D5) {
     case 0:
         func_08883B54(D_08A62D8C, 3, 0x24, 0, 0xA, p->unk1E6, (char *)&p->unk200, 2, 0, 0, 0);

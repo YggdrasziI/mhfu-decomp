@@ -95,14 +95,14 @@ extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832940(Unk089CBBEC *, s16, s16, u32);
 
-void func_09AB5098_lobby_task(UnkObj_A *o) {
+void func_09AB5098_lobby_task(Unk088CE05C *o) {
     Mtx m;
     Vec in = {0.0f, 0.0f, 1000.0f, 0.0f};
     Vec out;
     Unk089CBBEC *g;
 
     mtx_identity(&m);
-    mtx_euler(&m, 9.58738e-5f * (f32)-*(s16 *)((char *)o + 0x680), 9.58738e-5f * (f32)o->unk1F4, 0.0f);
+    mtx_euler(&m, 9.58738e-5f * (f32)-o->unk680, 9.58738e-5f * (f32)o->unk1F4, 0.0f);
     vec_xform(&in, &m, &in);
     in.x += o->unk200.x;
     in.y += 100.0f + o->unk200.y;

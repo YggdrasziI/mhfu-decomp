@@ -9,11 +9,11 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk09CFB898 *D_09CFB898;
-extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_088D5C74(Unk088CE05C *, s32, s32, s32);
 extern void func_09C1BF90(Unk09CFB898 *);
 
 /* Two animations, the second after a quarter turn. */
-void func_09AB1E48_lobby_task(UnkObj_A *o) {
+void func_09AB1E48_lobby_task(Unk088CE05C *o) {
     switch (o->unk1D5) {
     case 0:
         func_088D5C74(o, 0x664, 4, 0);
@@ -24,7 +24,7 @@ void func_09AB1E48_lobby_task(UnkObj_A *o) {
             func_09C1BF90(D_09CFB898);
             func_088D5C74(o, 0x4BA, 0, 0x92);
             o->unk1F4 += 0x4000;
-            *(u16 *)((char *)o + 0x320) = o->unk1F4;
+            o->unk320 = o->unk1F4;
             o->unk1D5 += 1;
         }
         break;

@@ -4,6 +4,7 @@
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef short s16;
@@ -11,20 +12,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-#define U8(p, o) (*(u8 *)((char *)(p) + (o)))
-#define VEC(p, o) ((Vec *)((char *)(p) + (o)))
-
-typedef struct Actor {
-    char pad0[0xBC];
-    /* 0x0BC */ u16 unkBC;
-    char padBE[0x117];
-    /* 0x1D5 */ u8 unk1D5;
-    char pad1D6[0x2DA];
-    /* 0x4B0 */ Vec unk4B0;
-    char pad4C0[0x34];
-    /* 0x4F4 */ s16 unk4F4;
-} Actor;
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -50,12 +37,12 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_08865A64(Actor *, s32);
-extern void func_08865A9C(Actor *, s32);
-extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(Actor *, s32, u16);
+extern void func_08865A64(Unk089BB034 *, s32);
+extern void func_08865A9C(Unk089BB034 *, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09ABD3B8_lobby_task(Unk089BB034 *, s32, u16);
 
-void func_09AC7EB8_lobby_task(Actor *self, s8 kind) {
+void func_09AC7EB8_lobby_task(Unk089BB034 *self, s8 kind) {
     s32 *t = &D_09B22D70_lobby_task->unk0;
     char *p = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
@@ -74,7 +61,7 @@ void func_09AC7EB8_lobby_task(Actor *self, s8 kind) {
         break;
     case 1:
         if (*t == 0xF) {
-            if (U8(p, 0x299) != 9 && U8(p, 0x299) != 10) {
+            if (*(u8 *)((char *)p + 0x299) != 9 && *(u8 *)((char *)p + 0x299) != 10) {
                 func_08865A9C(self, 0x20000);
                 func_09ABD108_lobby_task(self, 0x431, 4, 0, 0);
                 self->unk1D5++;
@@ -83,14 +70,14 @@ void func_09AC7EB8_lobby_task(Actor *self, s8 kind) {
             func_08865A9C(self, 0x20000);
             func_09ABD108_lobby_task(self, 0x431, 4, 0, 0);
             self->unk1D5++;
-        } else if (vec_dist(VEC(p, 0x200), &self->unk4B0) > 130.0f) {
+        } else if (vec_dist((Vec *)((char *)p + 0x200), &self->unk4B0) > 130.0f) {
             func_08865A9C(self, 0x20000);
             func_09ABD108_lobby_task(self, 0x431, 4, 0, 0);
             self->unk1D5++;
         }
         break;
     case 2:
-        if ((self->unkBC & 1) == 0) {
+        if ((self->unk80.unk10[0].unk2C & 1) == 0) {
             func_09ABD108_lobby_task(self, 0x3E9, 0xA, 0, 0);
             self->unk4F4 = 0x1E;
             self->unk1D5++;

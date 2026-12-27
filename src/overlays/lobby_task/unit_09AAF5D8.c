@@ -11,12 +11,12 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-void func_09AAF5D8_lobby_task(UnkObj_A *p) {
+void func_09AAF5D8_lobby_task(Unk088CE05C *p) {
     if (*(s32 *)&p->unk480 & 0x800000) {
         p->unk1F4 -= 0x400;
-        *(u16 *)((char *)p + 0x320) = p->unk1F4;
+        p->unk320 = p->unk1F4;
     } else if (*(s32 *)&p->unk480 & 0x200000) {
         p->unk1F4 += 0x400;
-        *(u16 *)((char *)p + 0x320) = p->unk1F4;
+        p->unk320 = p->unk1F4;
     }
 }

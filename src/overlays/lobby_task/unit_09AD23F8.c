@@ -3,6 +3,7 @@
  */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -13,12 +14,12 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern Unk08A62D8C *D_08A62D8C;
 
-void func_09AD23F8_lobby_task(UnkObj_A *self) {
+void func_09AD23F8_lobby_task(Unk089BB034 *self) {
     switch (self->unk1D5) {
     case 0:
         func_08883B54(D_08A62D8C, 3, 0x2E, 0, 10, self->unk1E6, &self->unk200, 2, 0, 0, 0);
@@ -28,16 +29,16 @@ void func_09AD23F8_lobby_task(UnkObj_A *self) {
         self->unk200.z = 4863.0f;
         self->unk1F4 = 0;
         self->unk4FB = 2;
-        func_09ABD108_lobby_task((UnkObj_A *)(char *)self, 0x43F, 1, 0, 0);
+        func_09ABD108_lobby_task(self, 0x43F, 1, 0, 0);
         self->unk1D5++;
         break;
     case 1:
         func_08884748(D_08A62D8C, 3, 0, 10, self->unk1E6, &self->unk200, 2, 0, 0);
         if (!(self->unk80.unk10[0].unk2C & 1)) {
             if (self->unk324[0] == 0x43F) {
-                func_09ABD108_lobby_task((UnkObj_A *)(char *)self, 0x440, 4, 0, 0);
+                func_09ABD108_lobby_task(self, 0x440, 4, 0, 0);
             } else {
-                func_09ABD108_lobby_task((UnkObj_A *)(char *)self, 0x43F, 4, 0, 0);
+                func_09ABD108_lobby_task(self, 0x43F, 4, 0, 0);
             }
         }
         break;

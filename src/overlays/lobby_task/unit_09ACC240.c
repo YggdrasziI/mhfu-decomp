@@ -3,16 +3,17 @@
  */
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 extern Unk08A631A0 *D_08A631A0;
 
-void func_09ACC240_lobby_task(UnkObj_A *self) {
+void func_09ACC240_lobby_task(Unk089BB034 *self) {
     switch (self->unk1D6) {
     case 0:
         self->unk4EE = 2;

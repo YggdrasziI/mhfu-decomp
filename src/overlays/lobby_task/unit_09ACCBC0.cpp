@@ -27,14 +27,14 @@ void func_09ACCBC0_lobby_task(Unk089BB034 *self) {
         self->unk4EE = 0;
         self->unk4B0.x = self->unk200.x;
         self->unk4B0.y = self->unk200.y;
-        *(f32 *)((char *)self + 0x4B8) = self->unk200.z;
-        *(f32 *)((char *)self + 0x4BC) = self->unk200.w;
+        self->unk4B0.z = self->unk200.z;
+        self->unk4B0.w = self->unk200.w;
         self->unk1D6 += 1;
     case 1:
         self->unk200.x = self->unk4B0.x;
         self->unk200.y = self->unk4B0.y;
-        self->unk200.z = *(f32 *)((char *)self + 0x4B8);
-        self->unk200.w = *(f32 *)((char *)self + 0x4BC);
+        self->unk200.z = self->unk4B0.z;
+        self->unk200.w = self->unk4B0.w;
         func_09ABD108_lobby_task(self, 0x40E, 4, 0, 0);
         self->unk1D6 += 1;
         break;

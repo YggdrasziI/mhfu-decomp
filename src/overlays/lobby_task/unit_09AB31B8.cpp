@@ -60,7 +60,7 @@ extern "C" void func_09AB31B8_lobby_task(Unk088CE05C *o) {
         o->unk80.unk10[0].unk4 = 2.0f;
         o->unk80.unk10[1].unk4 = 2.0f;
         func_088D5C74(o, 0x731, 6, 0);
-        *(u16 *)(((char *)o + 0x672)) = 0;
+        *(u16 *)(((char *)&o->unk672)) = 0;
         o->unk1D5 += 1;
         break;
     case 1:
@@ -77,15 +77,15 @@ extern "C" void func_09AB31B8_lobby_task(Unk088CE05C *o) {
         o->unk1D6 += 1;
         if (o->unk324[0] == 0x731) {
             if (o->unk1D6 >= D_09B07C90_lobby_task[D_09B23938_lobby_task->unk3]) {
-                *(u16 *)(((char *)o + 0x672)) = 60;
+                *(u16 *)(((char *)&o->unk672)) = 60;
             } else {
-                *(s16 *)(((char *)o + 0x672)) = 60.0f * o->unk1D6 / D_09B07C90_lobby_task[D_09B23938_lobby_task->unk3];
+                *(s16 *)(((char *)&o->unk672)) = 60.0f * o->unk1D6 / D_09B07C90_lobby_task[D_09B23938_lobby_task->unk3];
             }
         } else if (o->unk1D7 < 6) {
-            *(u16 *)(((char *)o + 0x672)) = 60;
+            *(u16 *)(((char *)&o->unk672)) = 60;
             o->unk1D7 += 1;
         } else {
-            *(u16 *)(((char *)o + 0x672)) = 0;
+            *(u16 *)(((char *)&o->unk672)) = 0;
         }
         if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D6 = 0;

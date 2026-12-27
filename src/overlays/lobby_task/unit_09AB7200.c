@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AB7200_lobby_task.
  */
 #include "unk_pad.h"
+#include "unk_classes.h"
 
 /* Scrolls the view offset at +0x1100/+0x1104 with the analog stick, clamped to
  * the range of the current kind (+0x10F0); +0x10FD is the double zoom. */
@@ -32,19 +33,19 @@ static inline s32 dead_zone(s8 v) {
     return in_dead_zone(v) ? 0 : v;
 }
 
-void func_09AB7200_lobby_task(char *o) {
+void func_09AB7200_lobby_task(Unk089BAFB8 *o) {
     f32 step;
     f32 zoom;
     f32 lim;
     s8 x;
     s8 y;
 
-    if (*(u8 *)(o + 0x10F0) != 0x11) {
+    if (o->unk10F0 != 0x11) {
         if (D_08A62C6C & 0x100) {
-            *(u8 *)(o + 0x10FD) = (*(u8 *)(o + 0x10FD) != 0) ^ 1;
+            o->unk10FD = (o->unk10FD != 0) ^ 1;
         }
-        step = 3.6f / D_09B07D00_lobby_task[*(u8 *)(o + 0x10F0)][0];
-        if (*(u8 *)(o + 0x10FD) == 1) {
+        step = 3.6f / D_09B07D00_lobby_task[o->unk10F0][0];
+        if (o->unk10FD == 1) {
             zoom = 2.0f;
         } else {
             zoom = 1.0f;
@@ -54,32 +55,32 @@ void func_09AB7200_lobby_task(char *o) {
         x = dead_zone(x);
         y = dead_zone(y);
         if (x < 0) {
-            *(f32 *)(o + 0x1100) -= step;
+            o->unk1100[0] -= step;
         } else if (x > 0) {
-            *(f32 *)(o + 0x1100) += step;
+            o->unk1100[0] += step;
         }
         if (y < 0) {
-            *(f32 *)(o + 0x1104) += step;
+            o->unk1100[1] += step;
         } else if (y > 0) {
-            *(f32 *)(o + 0x1104) -= step;
+            o->unk1100[1] -= step;
         }
-        lim = zoom * D_09B07CD0_lobby_task[*(u8 *)(o + 0x10F0)][0];
-        if (*(f32 *)(o + 0x1100) < lim) {
-            *(f32 *)(o + 0x1100) = lim;
+        lim = zoom * D_09B07CD0_lobby_task[o->unk10F0][0];
+        if (o->unk1100[0] < lim) {
+            o->unk1100[0] = lim;
         }
-        lim = zoom * D_09B07CD4_lobby_task[*(u8 *)(o + 0x10F0)][0];
-        if (*(f32 *)(o + 0x1100) > lim) {
-            *(f32 *)(o + 0x1100) = lim;
+        lim = zoom * D_09B07CD4_lobby_task[o->unk10F0][0];
+        if (o->unk1100[0] > lim) {
+            o->unk1100[0] = lim;
         }
-        lim = zoom * D_09B07CD8_lobby_task[*(u8 *)(o + 0x10F0)][0];
-        if (*(f32 *)(o + 0x1104) < lim) {
-            *(f32 *)(o + 0x1104) = lim;
+        lim = zoom * D_09B07CD8_lobby_task[o->unk10F0][0];
+        if (o->unk1100[1] < lim) {
+            o->unk1100[1] = lim;
         }
-        lim = zoom * D_09B07CDC_lobby_task[*(u8 *)(o + 0x10F0)][0];
-        if (*(f32 *)(o + 0x1104) > lim) {
-            *(f32 *)(o + 0x1104) = lim;
+        lim = zoom * D_09B07CDC_lobby_task[o->unk10F0][0];
+        if (o->unk1100[1] > lim) {
+            o->unk1100[1] = lim;
         }
     } else {
-        *(s32 *)(o + 0x1F4) += 0xB6;
+        o->unk1F4 += 0xB6;
     }
 }

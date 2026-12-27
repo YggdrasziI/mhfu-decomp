@@ -3,6 +3,7 @@
  */
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 /* Villager: looping animation, sometimes replaced by a second one. */
 typedef int s32;
@@ -14,9 +15,9 @@ typedef float f32;
 
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 
-void func_09AC1A90_lobby_task(UnkObj_A *p) {
+void func_09AC1A90_lobby_task(Unk089BB034 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk4EF = p->unk299;

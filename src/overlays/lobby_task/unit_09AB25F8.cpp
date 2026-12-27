@@ -34,7 +34,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 
 /* Checks a stock entry at the key frame: message when it is empty, else opens its menu. */
-void func_09AB25F8_lobby_task(UnkObj_A *o) {
+void func_09AB25F8_lobby_task(Unk088CE05C *o) {
     Unk089CC438_6A238 *s = &D_089CC438->unk4A0.unk69D98;
     s32 i = s->unk4 - 1;
 

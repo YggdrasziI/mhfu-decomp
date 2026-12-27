@@ -6,6 +6,7 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -15,8 +16,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-#define F32(p, o) (*(f32 *)((char *)(p) + (o)))
-
 typedef struct Actor {
     char pad0[0x1D5];
     /* 0x1D5 */ u8 unk1D5;
@@ -25,7 +24,7 @@ typedef struct Actor {
     char pad1F8[0x8];
     /* 0x200 */ Vec unk200;
     char pad210[0xD8];
-    /* 0x2E8 */ struct Actor *unk2E8;
+    /* 0x2E8 */ Unk089BB034 *unk2E8;
     char pad2EC[0x34];
     /* 0x320 */ s16 unk320;
     char pad322[0x160];
@@ -207,8 +206,8 @@ extern char *func_09A9F420_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09A9F480_lobby_task(Unk09B22D70 *, u16);
-extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
-extern void func_09ABD368_lobby_task(Actor *, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09ABD368_lobby_task(Unk089BB034 *, s32);
 
 static inline void draw_help(Unk09B22D70 *t) {
     t->unk2C.unk8 = -1;
@@ -216,7 +215,7 @@ static inline void draw_help(Unk09B22D70 *t) {
     t->unk2C.unkE = func_0883095C(D_089CBBEC, ((char *)t->unk2C.unk4), t->unk2C.unk8, func_09A9F480_lobby_task((Unk09B22D70 *)t, t->unk2C.unk10), t->unk2C.unkC);
 }
 
-void func_09AC8130_lobby_task(Actor *self) {
+void func_09AC8130_lobby_task(Unk089BB034 *self) {
     Unk09B22D70 *t = D_09B22D70_lobby_task;
     Unk088CE05C *p;
     Vec to;
@@ -234,7 +233,7 @@ void func_09AC8130_lobby_task(Actor *self) {
         to.z = self->unk2E8->unk200.z;
         to.w = 0.0f;
         self->unk320 = heading(&to, &self->unk200) - self->unk1F4;
-        self->unk502 = self->unk320 / 10;
+        self->unk502 = (s16)self->unk320 / 10;
         func_09ABD108_lobby_task(self, 0x3EA, 2, 0, 0);
         break;
     case 1:
@@ -245,9 +244,9 @@ void func_09AC8130_lobby_task(Actor *self) {
         }
         break;
     case 2:
-        to.x = F32(p, 0x200);
-        to.y = F32(p, 0x204);
-        to.z = F32(p, 0x208);
+        to.x = *(f32 *)((char *)p + 0x200);
+        to.y = *(f32 *)((char *)p + 0x204);
+        to.z = *(f32 *)((char *)p + 0x208);
         to.w = 0.0f;
         if (vec_dist(&self->unk200, &to) < 78.0f) {
             Vec v;
@@ -260,19 +259,19 @@ void func_09AC8130_lobby_task(Actor *self) {
             v.x *= 78.0f;
             v.y *= 78.0f;
             v.z *= 78.0f;
-            self->unk4A0 = F32(p, 0x200) + v.x;
-            self->unk4A4 = self->unk200.y;
-            self->unk4A8 = F32(p, 0x208) + v.z;
-            self->unk4AC = 0.0f;
+            self->unk4A0.x = *(f32 *)((char *)p + 0x200) + v.x;
+            self->unk4A0.y = self->unk200.y;
+            self->unk4A0.z = *(f32 *)((char *)p + 0x208) + v.z;
+            self->unk4A0.w = 0.0f;
             func_09ABD368_lobby_task(self, 0x14);
             func_09ABD108_lobby_task(self, 0x3F2, 4, 0, 0);
             self->unk1D5++;
         }
         break;
     case 3:
-        to.x = F32(p, 0x200);
-        to.y = F32(p, 0x204);
-        to.z = F32(p, 0x208);
+        to.x = *(f32 *)((char *)p + 0x200);
+        to.y = *(f32 *)((char *)p + 0x204);
+        to.z = *(f32 *)((char *)p + 0x208);
         to.w = 0.0f;
         self->unk1F4 += (s16)(u16)(heading(&to, &self->unk200) - self->unk1F4) / 5;
         break;

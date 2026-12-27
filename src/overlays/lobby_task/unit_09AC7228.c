@@ -6,6 +6,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -28,14 +29,14 @@ extern const struct { f32 v; char pad[12]; } D_09B08890_lobby_task[];
 extern const struct { u16 v; char pad[14]; } D_09B08894_lobby_task[];
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
-extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern void func_08865F24(Unk089BB034 *, Vec *, s16);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09C1B6F0(Unk09CFB898 *, s32);
 extern s32 func_09C1B720(Unk09CFB898 *, s32);
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
-extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -87,7 +88,7 @@ static inline void rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
+static inline s32 window(Unk089BB034 *p, f32 a, f32 b) {
     s32 r;
     if (func_08864408(&p->unk80, 0, a) != 0 && func_08864408(&p->unk80, 0, b) == 0) {
         r = 1;
@@ -105,7 +106,7 @@ static inline UnkObj_A_70 *fx_b(Unk09D19760 *g) {
     return &g->unk19460[0];
 }
 
-void func_09AC7228_lobby_task(UnkObj_A *obj) {
+void func_09AC7228_lobby_task(Unk089BB034 *obj) {
     Vec pos;
     Vec off;
     Vec ang;

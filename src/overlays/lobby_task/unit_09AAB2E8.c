@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AAB2E8_lobby_task.
  */
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -11,13 +12,13 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
-extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern void func_09AAEEA8_lobby_task(UnkObj_A *, s32, s32);
-extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
+extern void func_08865ADC(Unk089BAF3C *, s32, s32, s32);
+extern void func_088D5C74(Unk089BAF3C *, s32, s32, s32);
+extern void func_09AAEEA8_lobby_task(Unk089BAF3C *, s32, s32);
+extern void func_09AAF0B0_lobby_task(Unk089BAF3C *, s32, s32, s32);
 
-void func_09AAB2E8_lobby_task(UnkObj_A *p) {
-    if ((s32)((*(s32 *)((char *)p + 0x10F8) & 1) != 0) != 0) {
+void func_09AAB2E8_lobby_task(Unk089BAF3C *p) {
+    if ((s32)((p->unk10F8 & 1) != 0) != 0) {
         func_09AAEEA8_lobby_task(p, 0, 0xC);
         func_08865ADC(p, 0, 0, 0);
         return;

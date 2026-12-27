@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AC1470_lobby_task.
  */
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 /* Villager: play one animation, then the next point of the route. */
 typedef int s32;
@@ -11,10 +12,10 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
-extern void func_09ABEBF0_lobby_task(UnkObj_A *, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09ABEBF0_lobby_task(Unk089BB034 *, s32);
 
-void func_09AC1470_lobby_task(UnkObj_A *p) {
+void func_09AC1470_lobby_task(Unk089BB034 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk4EF = p->unk299;

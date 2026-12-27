@@ -4,6 +4,7 @@
 #include "unk_lobby.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -15,15 +16,15 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
-extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_08865ADC(Unk089BAF3C *, s32, s32, s32);
+extern void func_088D5C74(Unk089BAF3C *, s32, s32, s32);
 extern void func_09A7B870_lobby_task(Unk09B22D70 *);
-extern void func_09AAEEA8_lobby_task(UnkObj_A *, s32, s32);
-extern void func_09AAF628_lobby_task(UnkObj_A *, s32);
-extern void func_09AAF7A0_lobby_task(UnkObj_A *);
-extern s32 func_09AB13C0_lobby_task(UnkObj_A *);
+extern void func_09AAEEA8_lobby_task(Unk089BAF3C *, s32, s32);
+extern void func_09AAF628_lobby_task(Unk089BAF3C *, s32);
+extern void func_09AAF7A0_lobby_task(Unk089BAF3C *);
+extern s32 func_09AB13C0_lobby_task(Unk089BAF3C *);
 
-void func_09AABAC0_lobby_task(UnkObj_A *p) {
+void func_09AABAC0_lobby_task(Unk089BAF3C *p) {
     s32 r;
 
     if (D_089CC438->unk28 != p->unk1E6) {
@@ -43,7 +44,7 @@ void func_09AABAC0_lobby_task(UnkObj_A *p) {
     }
     func_09AAF628_lobby_task(p, 3);
     if (*(s32 *)D_09B22D70_lobby_task != 0x1F) {
-        *(u8 *)((char *)p + 0x111C) = 0;
+        p->unk111C = 0;
         r = func_09AB13C0_lobby_task(p);
         if (r == 1) {
             func_09AAF7A0_lobby_task(p);

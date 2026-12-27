@@ -27,12 +27,9 @@ extern u16 D_09B07CB2_lobby_task[][2];
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
-extern void func_088C60FC(Unk09A4F060 *, u8, char *, u8, Vec *, Vec *);
+extern void func_088C60FC(Unk09A4F060 *, u8, Unk088CE05C *, u8, Vec *, Vec *);
 
-#define UH(o, k) (*(u16 *)((o) + (k)))
-#define B(o, k) (*(u8 *)((o) + (k)))
-
-void func_09AB4540_lobby_task(UnkObj_A *p) {
+void func_09AB4540_lobby_task(Unk088CE05C *p) {
     s32 i;
 
     if (p->unk1D5 > 0 && D_09CFBBF0->unk8 == 4) {
@@ -62,9 +59,9 @@ void func_09AB4540_lobby_task(UnkObj_A *p) {
         p->unk210.y = p->unk200.y;
         p->unk210.z = p->unk200.z;
         p->unk210.w = p->unk200.w;
-        UH((char *)p, 0x320) = p->unk1F4 = 0x8000;
+        p->unk320 = p->unk1F4 = 0x8000;
         func_088D5C74(p, 0x729, 0, 0);
-        func_088C60FC(D_09A4F060, 2, (char *)p, B((char *)D_09B23940_lobby_task, 6), 0, 0);
+        func_088C60FC(D_09A4F060, 2, p, *(u8 *)((char *)D_09B23940_lobby_task + 6), 0, 0);
         p->unk410 &= ~1;
         p->unk1D5++;
         break;

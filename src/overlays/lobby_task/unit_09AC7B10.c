@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AC7B10_lobby_task.
  */
 #include "unk_vec.h"
+#include "unk_classes.h"
 
 #pragma optimize_for_size off
 
@@ -11,33 +12,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-/* One point of the walk path. */
-typedef struct Node {
-    f32 x, y, z;
-    s32 next;
-    s32 unk10;
-} Node;
-
-typedef struct Actor {
-    char pad0[0x1D5];
-    /* 0x1D5 */ u8 unk1D5;
-    char pad1D6[0x1E];
-    /* 0x1F4 */ s32 unk1F4;
-    char pad1F8[0x8];
-    /* 0x200 */ Vec unk200;
-    char pad210[0x110];
-    /* 0x320 */ s16 unk320;
-    char pad322[0x160];
-    /* 0x482 */ u8 unk482;
-    char pad483[0x53];
-    /* 0x4D6 */ s16 unk4D6;
-    char pad4D8[0x4];
-    /* 0x4DC */ s32 unk4DC;
-    /* 0x4E0 */ Node *unk4E0;
-    char pad4E4[0x1E];
-    /* 0x502 */ s16 unk502;
-} Actor;
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -193,11 +167,11 @@ static inline s32 heading(Vec *p, Vec *q) {
     return ((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) & 0xFFFF;
 }
 
-extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(Actor *, s32, u16);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09ABD3B8_lobby_task(Unk089BB034 *, s32, u16);
 
-void func_09AC7B10_lobby_task(Actor *self) {
-    Node *e;
+void func_09AC7B10_lobby_task(Unk089BB034 *self) {
+    Unk089BB034_4E0 *e;
     Vec to;
     f32 d;
 
@@ -211,7 +185,7 @@ void func_09AC7B10_lobby_task(Actor *self) {
         self->unk482 = 1;
         self->unk4D6++;
         e = &self->unk4E0[self->unk4D6];
-        if (e->next == -1) {
+        if (e->unkC == -1) {
             self->unk4D6 = 0;
         }
         self->unk4DC = 0;
@@ -226,14 +200,14 @@ void func_09AC7B10_lobby_task(Actor *self) {
         to.z = e->z;
         to.w = 0.0f;
         self->unk320 = heading(&to, &self->unk200) - self->unk1F4;
-        self->unk502 = self->unk320 / 10;
+        self->unk502 = (s16)self->unk320 / 10;
         self->unk1F4 += self->unk502;
         d = vec_dist(&self->unk200, &to);
         if (d < 0.0f) {
             d *= -1.0f;
         }
         if (d <= 50.0f) {
-            func_09ABD3B8_lobby_task(self, 0, e->next);
+            func_09ABD3B8_lobby_task(self, 0, e->unkC);
         }
         break;
     }

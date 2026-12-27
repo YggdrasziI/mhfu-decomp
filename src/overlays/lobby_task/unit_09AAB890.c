@@ -4,6 +4,7 @@
 #include "unk_lobby.h"
 #include "unk_save.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -16,18 +17,18 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A44C60 *D_09A44C60;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
-extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern void func_088D64E0(UnkObj_A *, s32);
+extern void func_08865ADC(Unk089BAF3C *, s32, s32, s32);
+extern void func_088D5C74(Unk089BAF3C *, s32, s32, s32);
+extern void func_088D64E0(Unk089BAF3C *, s32);
 extern void func_088BA760(Unk09A44C60 *, s32, char *);
 extern void func_088BA860(Unk09A44C60 *);
 extern s32 func_088BF26C(Unk09A44C60 *);
 extern void func_09A7B870_lobby_task(Unk09B22D70 *);
-extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
-extern void func_09AAEE70_lobby_task(UnkObj_A *, unsigned short, unsigned short, s32);
-extern void func_09AAEEA8_lobby_task(UnkObj_A *, s32, s32);
-extern void func_09AB13A8_lobby_task(UnkObj_A *);
-extern s32 func_09AB13C0_lobby_task(UnkObj_A *);
+extern void func_09AAF0B0_lobby_task(Unk089BAF3C *, s32, s32, s32);
+extern void func_09AAEE70_lobby_task(Unk089BAF3C *, unsigned short, unsigned short, s32);
+extern void func_09AAEEA8_lobby_task(Unk089BAF3C *, s32, s32);
+extern void func_09AB13A8_lobby_task(Unk089BAF3C *);
+extern s32 func_09AB13C0_lobby_task(Unk089BAF3C *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -36,7 +37,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09AAB890_lobby_task(UnkObj_A *p) {
+void func_09AAB890_lobby_task(Unk089BAF3C *p) {
     s32 r;
 
     if (D_089CC438->unk28 != p->unk1E6) {
@@ -51,8 +52,8 @@ void func_09AAB890_lobby_task(UnkObj_A *p) {
     case 1:
         r = func_088BF26C(D_09A44C60);
         if (r == 1) {
-            vec_copy((Vec *)((char *)p + 0x1100), (Vec *)((char *)p + 0x650));
-            *(u16 *)((char *)p + 0x320) = *(u16 *)((char *)p + 0x1110);
+            vec_copy(&p->unk1100, (Vec *)&p->unk650);
+            p->unk320 = p->unk1110;
             func_088D64E0(p, 0x14);
             *(s32 *)D_09B22D70_lobby_task = 0xF;
             func_08865ADC(p, 0, 0, 0);
@@ -70,8 +71,8 @@ void func_09AAB890_lobby_task(UnkObj_A *p) {
             func_088BA860(D_09A44C60);
             func_09A7B870_lobby_task(D_09B22D70_lobby_task);
             p->unk1D5 = 3;
-            vec_copy((Vec *)((char *)p + 0x1100), (Vec *)((char *)p + 0x650));
-            *(u16 *)((char *)p + 0x320) = *(u16 *)((char *)p + 0x1110);
+            vec_copy(&p->unk1100, (Vec *)&p->unk650);
+            p->unk320 = p->unk1110;
             func_088D64E0(p, 0x14);
             func_08865ADC(p, 0, 0, 0);
             p->unk3F4 = 0;

@@ -12,6 +12,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 
@@ -63,9 +64,9 @@ extern u8 func_0885057C(Unk089CC438 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_0889D7E8(Unk09A0B544 *, char *);
 extern s32 func_0889E368(Unk09A0B544 *);
-extern void func_088D64E0(char *, s32);
-extern s32 func_088D71F0(char *);
-extern void func_088DAA54(char *);
+extern void func_088D64E0(Unk088CE05C *, s32);
+extern s32 func_088D71F0(UnkObj_A *);
+extern void func_088DAA54(Unk088CE05C *);
 extern void func_09A5F280_lobby_task(Unk09B22D70_12B10 *);
 extern void func_09A62D78_lobby_task(char *, u8);
 extern u8 func_09A62E58_lobby_task(char *, u8);
@@ -84,15 +85,15 @@ extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern u8 func_09A7BFA8_lobby_task(Unk09B22D70 *);
 extern s32 func_09A7C408_lobby_task(Unk09B22D70 *);
 extern void func_09A95790_lobby_task(Unk09B22D70 *, char *);
-extern u8 func_09AA97E0_lobby_task(char *);
-extern void func_09AAEE70_lobby_task(char *, unsigned short, unsigned short, s32);
-extern void func_09AAF0B0_lobby_task(char *, s32, s32, s32);
-extern void func_09AAF7E0_lobby_task(char *, Vec *, s32);
-extern void func_09AAF870_lobby_task(char *, Vec *, s32, s32);
-extern void func_09AAFA88_lobby_task(char *, Vec *, s32);
-extern void func_09AAFB20_lobby_task(char *);
-extern void func_09AB07E8_lobby_task(char *, char *, s32);
-extern void func_09AB0C58_lobby_task(char *, s32);
+extern u8 func_09AA97E0_lobby_task(Unk088CE05C *);
+extern void func_09AAEE70_lobby_task(UnkObj_A *, unsigned short, unsigned short, s32);
+extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AAF7E0_lobby_task(Unk089BAF3C *, Vec *, s32);
+extern void func_09AAF870_lobby_task(Unk088CE05C *, Vec *, s32, s32);
+extern void func_09AAFA88_lobby_task(Unk088CE05C *, Vec *, s32);
+extern void func_09AAFB20_lobby_task(Unk088CE05C *);
+extern void func_09AB07E8_lobby_task(Unk089BAF3C *, char *, s32);
+extern void func_09AB0C58_lobby_task(UnkObj_A *, s32);
 extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern u8 func_09C1B868(Unk09CFB898 *);
 extern u8 func_09C1B888(Unk09CFB898 *);
@@ -106,9 +107,6 @@ extern s32 func_09C29630(Unk09CFBBF0 *, u16);
 extern s32 func_09C29688(Unk09CFBBF0 *);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 extern void func_09C2B9A0(Unk09CFBC28 *, u8);
-
-#define SPOT(p) (*(Spot **)((p) + 0x554))
-#define PAD(p) (*(s32 *)((p) + 0x484))
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -167,16 +165,16 @@ static inline s32 seat_free(Unk09A0B544 *o, s8 n) {
     return 1;
 }
 
-static inline void stop_ride(char *p) {
-    if ((s32)((*(s32 *)(p + 0x10F8) & 1) != 0) != 0) {
-        *(s32 *)(p + 0x10F8) &= ~1;
-        *(u8 *)(p + 0x553) = 0;
+static inline void stop_ride(Unk089BAF3C *p) {
+    if ((s32)((p->unk10F8 & 1) != 0) != 0) {
+        p->unk10F8 &= ~1;
+        p->unk553 = 0;
         func_09AAF0B0_lobby_task(p, 0, -4, 0);
         func_09AB07E8_lobby_task(p, 0, 1);
     }
 }
 
-void func_09AAD250_lobby_task(char *p) {
+void func_09AAD250_lobby_task(Unk089BAF3C *p) {
     Vec v;
     Unk09B22D70 *m;
     Spot *s;
@@ -190,21 +188,21 @@ void func_09AAD250_lobby_task(char *p) {
     case 1:
     case 2:
     case 3:
-        if (*(u8 *)(p + 0x299) != 1 && *(u8 *)(p + 0x299) != 2) {
-            if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
-                *(u16 *)(p + 0x320) = func_088D71F0(p);
+        if (p->unk299 != 1 && p->unk299 != 2) {
+            if (p->unk1E6 == D_089CC438->unk28) {
+                p->unk320 = func_088D71F0(p);
             }
             ((Unk088CE05C *)p)->vfunc_6C(0, 1, 0);
         }
         break;
     case 5:
-        if (*(u8 *)(p + 0x299) != 2 && *(u8 *)(p + 0x299) != 3) {
+        if (p->unk299 != 2 && p->unk299 != 3) {
             u32 d;
 
-            if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
-                *(u16 *)(p + 0x320) = func_088D71F0(p);
+            if (p->unk1E6 == D_089CC438->unk28) {
+                p->unk320 = func_088D71F0(p);
             }
-            d = (u16)(*(u16 *)(p + 0x320) + 0x10000 - *(s32 *)(p + 0x1F4));
+            d = (u16)(p->unk320 + 0x10000 - p->unk1F4);
             if (d >= 0x6000 && d <= 0xA000) {
                 func_09AAEE70_lobby_task(p, 0, 3, 0);
             } else {
@@ -215,21 +213,21 @@ void func_09AAD250_lobby_task(char *p) {
     default:
         break;
     }
-    if (*(u16 *)(p + 0x1E6) != D_089CC438->unk28) {
+    if (p->unk1E6 != D_089CC438->unk28) {
         return;
     }
-    if (*(u8 *)(p + 0x565) != 0) {
+    if (p->unk565 != 0) {
         func_088DAA54(p);
         return;
     }
     m = D_09B22D70_lobby_task;
-    if (*(char **)(p + 0x2F4) != 0 && (PAD(p) & 0x4000) != 0) {
+    if (p->unk2F4 != 0 && (p->unk484 & 0x4000) != 0) {
         func_0883095C(D_089CBBEC, 0, 0, 3, 0);
-        t = *(char **)(p + 0x2F4);
+        t = p->unk2F4;
         if (*(u8 *)(t + 0x1E9) == 0 && m->unk0 == 0) {
             t = member_find(D_09A0B544, user_id(D_09A0FDC4, *(u16 *)(t + 0x1E6)));
             if (func_0883AB8C(D_089CBBEC, t) != 0) {
-                if (*(u8 *)(p + 0x62C) == 0) {
+                if (p->unk62C == 0) {
                     if (func_0889D7E8(D_09A0B544, t) != 0) {
                         func_0883ABE0(D_089CBBEC, t);
                     } else {
@@ -245,7 +243,7 @@ void func_09AAD250_lobby_task(char *p) {
             if (*(s8 *)(t + 0x482) == 1 || m->unk1A != 0) {
                 return;
             }
-            *(char **)(t + 0x2E8) = p;
+            *(Unk089BAF3C **)(t + 0x2E8) = p;
             if (*(u8 *)(t + 0x1E8) == 0 && D_09B0AD88_lobby_task[*(u8 *)(t + 0x480)] != -1) {
                 m->unkC = t;
                 m->unk1D = 0x14;
@@ -256,20 +254,20 @@ void func_09AAD250_lobby_task(char *p) {
             return;
         }
     }
-    if (SPOT(p) != 0 && (PAD(p) & 0xB000) != 0 && (m->unk0 == 0 || m->unk0 == 8)) {
+    if (((Spot *)p->unk554) != 0 && (p->unk484 & 0xB000) != 0 && (m->unk0 == 0 || m->unk0 == 8)) {
         if (m->unk1A != 0) {
             return;
         }
-        if (m->unk0 == 8 && SPOT(p)->kind != 2) {
+        if (m->unk0 == 8 && (((Spot *)p->unk554))->kind != 2) {
             return;
         }
-        v.x = SPOT(p)->x;
-        v.y = SPOT(p)->y;
-        v.z = SPOT(p)->z;
+        v.x = (((Spot *)p->unk554))->x;
+        v.y = (((Spot *)p->unk554))->y;
+        v.z = (((Spot *)p->unk554))->z;
         v.w = 0.0f;
-        angle = SPOT(p)->angle;
-        if (SPOT(p)->kind == 1) {
-            it = func_09A7B7D0_lobby_task((Unk09B22D70 *)m, SPOT(p)->arg);
+        angle = (((Spot *)p->unk554))->angle;
+        if ((((Spot *)p->unk554))->kind == 1) {
+            it = func_09A7B7D0_lobby_task((Unk09B22D70 *)m, (((Spot *)p->unk554))->arg);
             switch (*(u16 *)it) {
             case 0x55:
                 if (func_09C19580(D_09CFB798, 7) == 0) {
@@ -288,26 +286,26 @@ void func_09AAD250_lobby_task(char *p) {
                 break;
             }
             if (*(u8 *)(it + 2) & 1) {
-                if (PAD(p) & 0x8000) {
+                if (p->unk484 & 0x8000) {
                     if (func_09A7BFA8_lobby_task((Unk09B22D70 *)m) == 1) {
                         func_09A7B100_lobby_task((Unk09B22D70 *)m, 0);
                         return;
                     }
-                    func_09A7B7F0_lobby_task((Unk09B22D70 *)m, SPOT(p)->arg, 0);
-                } else if (PAD(p) & 0x2000) {
+                    func_09A7B7F0_lobby_task((Unk09B22D70 *)m, (((Spot *)p->unk554))->arg, 0);
+                } else if (p->unk484 & 0x2000) {
                     if (func_09A7BFA8_lobby_task((Unk09B22D70 *)m) == 1) {
                         func_09A7B100_lobby_task((Unk09B22D70 *)m, 0);
                         return;
                     }
-                    func_09A7B7F0_lobby_task((Unk09B22D70 *)m, SPOT(p)->arg, 1);
+                    func_09A7B7F0_lobby_task((Unk09B22D70 *)m, (((Spot *)p->unk554))->arg, 1);
                 }
-            } else if (PAD(p) & 0x8000) {
+            } else if (p->unk484 & 0x8000) {
                 if (func_09A7BFA8_lobby_task((Unk09B22D70 *)m) == 1) {
                     func_09A7B100_lobby_task((Unk09B22D70 *)m, 0);
                     return;
                 }
-                func_09A7B7F0_lobby_task((Unk09B22D70 *)m, SPOT(p)->arg, 0);
-            } else if (PAD(p) & 0x1000) {
+                func_09A7B7F0_lobby_task((Unk09B22D70 *)m, (((Spot *)p->unk554))->arg, 0);
+            } else if (p->unk484 & 0x1000) {
                 if (func_09A62E58_lobby_task(D_09B0FF88_lobby_task, *(u8 *)(it + 3)) == 1) {
                     if (func_09A7BFA8_lobby_task((Unk09B22D70 *)m) == 1) {
                         func_09A7B100_lobby_task((Unk09B22D70 *)m, 0);
@@ -318,10 +316,10 @@ void func_09AAD250_lobby_task(char *p) {
             } else {
                 return;
             }
-        } else if ((PAD(p) & 0x8000) == 0) {
+        } else if ((p->unk484 & 0x8000) == 0) {
             return;
         }
-        s = SPOT(p);
+        s = ((Spot *)p->unk554);
         switch (s->kind) {
         case 0:
         case 1:
@@ -353,14 +351,14 @@ void func_09AAD250_lobby_task(char *p) {
                         func_09C2B9A0(D_09CFBC28, 0);
                         m->unk0 = 0x1C;
                         m->unk8 = 1;
-                        m->unk22 = SPOT(p)->arg;
+                        m->unk22 = (((Spot *)p->unk554))->arg;
                     } else {
                         func_09A7BA50_lobby_task((Unk09B22D70 *)m, 0);
                         func_09C2B730(D_09CFBC28, 3, func_09A7B790_lobby_task((Unk09B22D70 *)m, D_09B052E6_lobby_task), 0x12);
                         func_09C2B9A0(D_09CFBC28, 1);
                         m->unk0 = 0x1B;
                         m->unk8 = 1;
-                        m->unk22 = SPOT(p)->arg;
+                        m->unk22 = (((Spot *)p->unk554))->arg;
                     }
                 } else if (m->unk0 == 8) {
                     func_09A7BA50_lobby_task((Unk09B22D70 *)m, 0);
@@ -373,12 +371,12 @@ void func_09AAD250_lobby_task(char *p) {
                     func_09C2B730(D_09CFBC28, 0x41, func_09A7B790_lobby_task((Unk09B22D70 *)m, D_09B052D0_lobby_task), 0x12);
                     m->unk0 = 0x16;
                     m->unk10[0] = 0;
-                    m->unk22 = SPOT(p)->arg;
+                    m->unk22 = (((Spot *)p->unk554))->arg;
                 }
             } else if (D_089CC438->unk6AF0E == 0x55) {
-                func_09A7B9E8_lobby_task((Unk09B22D70 *)m, SPOT(p)->arg);
+                func_09A7B9E8_lobby_task((Unk09B22D70 *)m, (((Spot *)p->unk554))->arg);
             } else {
-                func_09A7B810_lobby_task((Unk09B22D70 *)m, SPOT(p)->arg);
+                func_09A7B810_lobby_task((Unk09B22D70 *)m, (((Spot *)p->unk554))->arg);
             }
             return;
         case 5:
@@ -389,8 +387,8 @@ void func_09AAD250_lobby_task(char *p) {
             if (func_0889E368(D_09A0B544) != 0) {
                 s32 on = online();
 
-                if (on == 0 || (on != 0 && seat_free(D_09A0B544, *(s8 *)SPOT(p)) != 0)) {
-                    func_09AAF870_lobby_task(p, &v, angle, *(s8 *)SPOT(p));
+                if (on == 0 || (on != 0 && seat_free(D_09A0B544, *(s8 *)((Spot *)p->unk554)) != 0)) {
+                    func_09AAF870_lobby_task(p, &v, angle, *(s8 *)((Spot *)p->unk554));
                 } else {
                     return;
                 }
@@ -403,7 +401,7 @@ void func_09AAD250_lobby_task(char *p) {
                 *c = 0x5A;
                 D_09B22D70_lobby_task->unk0 = 0x14;
                 D_09B22D70_lobby_task->unk8 = 1;
-                func_09AB0C58_lobby_task(p, *(s8 *)SPOT(p));
+                func_09AB0C58_lobby_task(p, *(s8 *)((Spot *)p->unk554));
             }
             return;
         case 9:
@@ -459,10 +457,10 @@ void func_09AAD250_lobby_task(char *p) {
         case 15:
             if (func_09C294F8(D_09CFBBF0, s->arg) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
-                D_09CFBBF0->unk0 = SPOT(p)->arg;
+                D_09CFBBF0->unk0 = (((Spot *)p->unk554))->arg;
                 v.x -= 80.0f;
-                vec_copy(&v, (Vec *)(p + 0x650));
-                *(u16 *)(p + 0x320) = angle;
+                vec_copy(&v, (Vec *)&p->unk650);
+                p->unk320 = angle;
                 func_088D64E0(p, 5);
                 func_09AAEE70_lobby_task(p, 8, 0, 0);
             }
@@ -470,15 +468,15 @@ void func_09AAD250_lobby_task(char *p) {
         case 16:
             if (func_09C29548(D_09CFBBF0, s->arg) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
-                D_09CFBBF0->unk0 = SPOT(p)->arg;
+                D_09CFBBF0->unk0 = (((Spot *)p->unk554))->arg;
                 ((Unk088CE05C *)p)->vfunc_6C(8, 1, 0);
             }
             break;
         case 17:
             if (func_09C29598(D_09CFBBF0) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
-                vec_copy(&v, (Vec *)(p + 0x650));
-                *(u16 *)(p + 0x320) = angle;
+                vec_copy(&v, (Vec *)&p->unk650);
+                p->unk320 = angle;
                 func_088D64E0(p, 5);
                 func_09AAEE70_lobby_task(p, 8, 2, 0);
             }
@@ -486,7 +484,7 @@ void func_09AAD250_lobby_task(char *p) {
         case 18:
             if (func_09C295E0(D_09CFBBF0) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
-                vec_copy(&v, (Vec *)(p + 0x650));
+                vec_copy(&v, (Vec *)&p->unk650);
                 func_088D64E0(p, 5);
                 func_09AAEE70_lobby_task(p, 8, 3, 0);
             }
@@ -494,8 +492,8 @@ void func_09AAD250_lobby_task(char *p) {
         case 19:
             if (func_09C29688(D_09CFBBF0) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
-                vec_copy(&v, (Vec *)(p + 0x650));
-                *(u16 *)(p + 0x320) = angle;
+                vec_copy(&v, (Vec *)&p->unk650);
+                p->unk320 = angle;
                 func_088D64E0(p, 5);
                 func_09AAEE70_lobby_task(p, 8, 4, 0);
             }
@@ -504,7 +502,7 @@ void func_09AAD250_lobby_task(char *p) {
             if (func_09C29630(D_09CFBBF0, s->arg) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
                 D_09B22D70_lobby_task->unk8 = 1;
-                D_09CFBBF0->unk0 = SPOT(p)->arg;
+                D_09CFBBF0->unk0 = (((Spot *)p->unk554))->arg;
                 ((Unk088CE05C *)p)->vfunc_6C(8, 8, 0);
             }
             break;

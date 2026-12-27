@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AC8E48_lobby_task.
  */
 #include "unk_stage.h"
+#include "unk_classes.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -14,22 +15,6 @@ typedef unsigned char u8;
 typedef float f32;
 
 #define PTR(p, o) (*(char **)((char *)(p) + (o)))
-
-typedef struct Actor {
-    char pad0[0x1D5];
-    /* 0x1D5 */ u8 unk1D5;
-    char pad1D6[0x1E];
-    /* 0x1F4 */ s32 unk1F4;
-    char pad1F8[0x8];
-    /* 0x200 */ Vec unk200;
-    char pad210[0x110];
-    /* 0x320 */ s16 unk320;
-    char pad322[0xF2];
-    /* 0x414 */ s32 unk414;
-    char pad418[0xEA];
-    /* 0x502 */ s16 unk502;
-    /* 0x504 */ s16 unk504;
-} Actor;
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -169,9 +154,9 @@ static inline s32 heading(Vec *p, Vec *q) {
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
-extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 
-void func_09AC8E48_lobby_task(Actor *self) {
+void func_09AC8E48_lobby_task(Unk089BB034 *self) {
     f32 *e = (f32 *)PTR(D_09A4F060->unk0->vfunc_28(), 0x10);
     Vec to;
 
@@ -184,7 +169,7 @@ void func_09AC8E48_lobby_task(Actor *self) {
         to.z = e[3];
         to.w = 0.0f;
         self->unk320 = heading(&to, &self->unk200) - self->unk1F4;
-        self->unk502 = self->unk320 / 10;
+        self->unk502 = (s16)self->unk320 / 10;
         func_09ABD108_lobby_task(self, 0x3F7, 2, 0, 0);
         break;
     case 1:

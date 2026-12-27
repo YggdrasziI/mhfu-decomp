@@ -25,15 +25,15 @@ void func_09ABD3B8_lobby_task(Unk089BB034 *self, s32 a, u16 b);
 void func_09ABD3B8_lobby_task(Unk089BB034 *self, s32 a, u16 b) {
     s32 i;
 
-    if (*(u8 *)((char *)self + 0x4E8) == 0) {
+    if (self->unk4E8 == 0) {
         self->unk460 = self->unk298;
         self->unk461 = self->unk299;
         self->unk322 = func_088900C4(D_08A631A0, 1);
     } else {
         for (i = 0; i < 4; i++) {
-            *(u8 *)((char *)self + i + 0x1A8) = 0;
-            *(u16 *)((char *)self + i * 2 + 0x1B8) = 0;
-            *(u16 *)((char *)self + i * 2 + 0x1B0) = 0;
+            self->unk80.unk128[i] = 0;
+            self->unk80.unk138[i] = 0;
+            self->unk80.unk130[i] = 0;
         }
     }
     self->unk298 = a;

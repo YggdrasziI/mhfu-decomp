@@ -5,6 +5,7 @@
 #include "unk_player.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
@@ -15,9 +16,9 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 
-void func_09AC4FC8_lobby_task(UnkObj_A *obj) {
+void func_09AC4FC8_lobby_task(Unk089BB034 *obj) {
     (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (D_09CFBBF0->unk8 == 2) {
         obj->unk230 = 0;

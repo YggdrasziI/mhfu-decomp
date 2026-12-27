@@ -7,6 +7,7 @@
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 /* Villager event scene: enters, walks to a point, leaves, comes back. */
 #pragma optimize_for_size off
@@ -17,39 +18,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Npc {
-    char pad0[0x4];
-    s32 flags; /* 0x4 */
-    char pad8[0x78];
-    char anim[0x3C]; /* 0x80 */
-    u16 animBusy; /* 0xBC */
-    char padBE[0x117];
-    u8 step; /* 0x1D5 */
-    char pad1D6[0x1];
-    u8 h1D7; /* 0x1D7 */
-    char pad1D8[0x1C];
-    s32 angle; /* 0x1F4 */
-    char pad1F8[0x8];
-    Vec pos; /* 0x200 */
-    char pad210[0x20];
-    u8 alpha; /* 0x230 */
-    char pad231[0x9B];
-    f32 h2CC; /* 0x2CC */
-    char pad2D0[0x50];
-    s16 turn; /* 0x320 */
-    char pad322[0xF2];
-    s32 timer; /* 0x414 */
-    char pad418[0x70];
-    f32 h488; /* 0x488 */
-    char pad48C[0x24];
-    Vec target; /* 0x4B0 */
-    char pad4C0[0x2E];
-    u8 h4EE; /* 0x4EE */
-    char pad4EF[0x13];
-    s16 turnStep; /* 0x502 */
-    s16 turnTime; /* 0x504 */
-} Npc;
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -223,110 +191,110 @@ extern Unk09B22D70_12B58 *D_09B23948_lobby_task;
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C752D0(Vec *, s32, f32);
-extern void func_09C7B588(Npc *, s32, s32, s32, Vec *, s32, f32);
-extern s32 func_08866284(Npc *);
+extern void func_09C7B588(Unk089BB034 *, s32, s32, s32, Vec *, s32, f32);
+extern s32 func_08866284(Unk089BB034 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_09AB5038_lobby_task(Npc *);
-extern void func_09AB5058_lobby_task(Npc *);
-extern void func_09AF4958_lobby_task(Npc *, s16, u8);
-extern void func_09A95C08_lobby_task(Unk09B22D70 *, Npc *);
+extern void func_09AB5038_lobby_task(Unk089BB034 *);
+extern void func_09AB5058_lobby_task(Unk089BB034 *);
+extern void func_09AF4958_lobby_task(Unk089BB034 *, s16, u8);
+extern void func_09A95C08_lobby_task(Unk09B22D70 *, Unk089BB034 *);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
 extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
-extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
-extern void func_09ABD158_lobby_task(Npc *, s32, s32, s32, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09ABD158_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 
-void func_09AC2CE0_lobby_task(Npc *p) {
-    Npc *pl = (Npc *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+void func_09AC2CE0_lobby_task(Unk089BB034 *p) {
+    Unk089BB034 *pl = (Unk089BB034 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     if (D_09CFBBF0->unk8 == 2) {
-        p->pos.x = 12338.8f;
-        p->pos.y = 1.0f;
-        p->pos.z = 7964.37f;
-        p->angle = 0xA71D;
-        p->h4EE = 2;
+        p->unk200.x = 12338.8f;
+        p->unk200.y = 1.0f;
+        p->unk200.z = 7964.37f;
+        p->unk1F4 = 0xA71D;
+        p->unk4EE = 2;
         func_09ABD158_lobby_task(p, 0x419, 0, 0x56, 0);
-        p->alpha = 0xFF;
-        p->flags &= ~4;
+        p->unk230 = 0xFF;
+        p->unk4 &= ~4;
         set_state(D_09CFBBF0, 3);
-        p->timer = 0;
-        p->step = 15;
+        p->unk414 = 0;
+        p->unk1D5 = 15;
     }
-    switch (p->step) {
+    switch (p->unk1D5) {
     case 0:
         D_09CFBBF0->unk4 = 1;
-        p->h4EE = 0;
+        p->unk4EE = 0;
         func_09ABD108_lobby_task(p, 0x433, 4, 0, 0);
-        p->pos.x = 12338.8f;
-        p->pos.y = 1.0f;
-        p->pos.z = 7964.37f;
-        p->angle = 0xA71D;
-        p->h2CC = p->pos.y;
-        p->timer = 60;
-        p->h1D7 = 0;
-        p->step++;
+        p->unk200.x = 12338.8f;
+        p->unk200.y = 1.0f;
+        p->unk200.z = 7964.37f;
+        p->unk1F4 = 0xA71D;
+        p->unk2CC = p->unk200.y;
+        p->unk414 = 60;
+        p->unk1D7 = 0;
+        p->unk1D5++;
         break;
     case 1:
-        p->timer--;
-        if (p->timer <= 0) {
-            p->step++;
+        p->unk414--;
+        if (p->unk414 <= 0) {
+            p->unk1D5++;
         }
         break;
     case 2:
         func_09AB5038_lobby_task(pl);
-        p->step++;
+        p->unk1D5++;
         break;
     case 3:
         if (D_09CFBBF0->unk8 == 1) {
             func_09ABD108_lobby_task(p, 0x40C, 6, 0, 0);
-            p->step++;
+            p->unk1D5++;
         }
         break;
     case 4:
-        if ((p->animBusy & 1) == 0) {
-            p->target.x = 13041.0f;
-            p->target.y = 1.0f;
-            p->target.z = 8456.0f;
-            p->target.w = 0.0f;
-            p->turn = heading(&p->target, &p->pos) - p->angle;
-            p->turnStep = p->turn / 10;
-            p->turnTime = 10;
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
+            p->unk4B0.x = 13041.0f;
+            p->unk4B0.y = 1.0f;
+            p->unk4B0.z = 8456.0f;
+            p->unk4B0.w = 0.0f;
+            p->unk320 = heading(&p->unk4B0, &p->unk200) - p->unk1F4;
+            p->unk502 = (s16)p->unk320 / 10;
+            p->unk504 = 10;
             switch (D_09B23948_lobby_task->unk8) {
             case 0x58:
             case 0x59:
             case 0x5C:
-                p->timer = 15;
-                p->h1D7 = 1;
-                p->step = 25;
+                p->unk414 = 15;
+                p->unk1D7 = 1;
+                p->unk1D5 = 25;
                 break;
             default:
-                p->step++;
+                p->unk1D5++;
                 break;
             }
         }
         break;
     case 5:
-        p->angle += p->turnStep;
-        p->turnTime--;
-        if (p->turnTime <= 0) {
+        p->unk1F4 += p->unk502;
+        p->unk504--;
+        if (p->unk504 <= 0) {
             func_09ABD108_lobby_task(p, 0x3F8, 4, 0, 0);
-            p->step++;
+            p->unk1D5++;
         }
         break;
     case 6:
     case 27:
-        if (vec_dist(&p->pos, &p->target) <= 50.0f) {
-            p->timer = 15;
-            p->step++;
+        if (vec_dist(&p->unk200, &p->unk4B0) <= 50.0f) {
+            p->unk414 = 15;
+            p->unk1D5++;
         }
         break;
     case 7:
     case 28:
-        p->alpha -= 0x10;
-        p->timer--;
-        if (p->timer <= 0) {
-            p->alpha = 0;
-            p->flags |= 4;
-            p->step++;
+        p->unk230 -= 0x10;
+        p->unk414--;
+        if (p->unk414 <= 0) {
+            p->unk230 = 0;
+            p->unk4 |= 4;
+            p->unk1D5++;
         }
         break;
     case 8:
@@ -335,98 +303,98 @@ void func_09AC2CE0_lobby_task(Npc *p) {
         case 0x58:
         case 0x59:
         case 0x5C:
-            p->timer = 0x75;
+            p->unk414 = 0x75;
             break;
         default:
-            p->timer = 0x5A;
+            p->unk414 = 0x5A;
             break;
         }
-        p->h488 = 1.0f;
-        p->step++;
+        p->unk488 = 1.0f;
+        p->unk1D5++;
         break;
     case 9:
     case 30:
-        p->timer--;
-        if (p->timer <= 0) {
-            p->pos.x = 13041.0f;
-            p->pos.y = 1.0f;
-            p->pos.z = 8456.0f;
-            p->pos.w = 0.0f;
-            p->angle = 0xA71D;
-            func_09C752D0(&p->pos, 0, 1.0f);
-            func_09C7B588(p, 0xFF, 8, 0, &p->pos, 0, 1.0f);
-            func_09C7B588(p, 0xFF, 9, 0, &p->pos, 0, 1.0f);
-            p->h4EE = 2;
+        p->unk414--;
+        if (p->unk414 <= 0) {
+            p->unk200.x = 13041.0f;
+            p->unk200.y = 1.0f;
+            p->unk200.z = 8456.0f;
+            p->unk200.w = 0.0f;
+            p->unk1F4 = 0xA71D;
+            func_09C752D0(&p->unk200, 0, 1.0f);
+            func_09C7B588(p, 0xFF, 8, 0, &p->unk200, 0, 1.0f);
+            func_09C7B588(p, 0xFF, 9, 0, &p->unk200, 0, 1.0f);
+            p->unk4EE = 2;
             func_09ABD108_lobby_task(p, 0x418, 4, 0, 0);
-            p->alpha = 0xFF;
-            p->flags &= ~4;
-            p->step = 10;
+            p->unk230 = 0xFF;
+            p->unk4 &= ~4;
+            p->unk1D5 = 10;
         }
         break;
     case 10:
-        if (func_08864348((UnkObj_A_80 *)p->anim, 0, 390.0f)) {
-            p->target.x = p->pos.x;
-            p->target.y = p->pos.y;
-            p->target.z = p->pos.z;
-            p->target.w = p->pos.w;
+        if (func_08864348(&p->unk80, 0, 390.0f)) {
+            p->unk4B0.x = p->unk200.x;
+            p->unk4B0.y = p->unk200.y;
+            p->unk4B0.z = p->unk200.z;
+            p->unk4B0.w = p->unk200.w;
             func_09A95C08_lobby_task(D_09B22D70_lobby_task, p);
             func_09A9F840_lobby_task(D_09B22D70_lobby_task, 12, 0);
-            p->step++;
+            p->unk1D5++;
         }
         break;
     case 11:
-        p->pos.x = p->target.x;
-        p->pos.y = p->target.y;
-        p->pos.z = p->target.z;
-        p->pos.w = p->target.w;
+        p->unk200.x = p->unk4B0.x;
+        p->unk200.y = p->unk4B0.y;
+        p->unk200.z = p->unk4B0.z;
+        p->unk200.w = p->unk4B0.w;
         if (func_09A9F0C0_lobby_task(D_09B22D70_lobby_task, 0) == 0) {
-            p->step++;
+            p->unk1D5++;
         }
         break;
     case 12:
-        if ((p->animBusy & 1) == 0) {
-            p->h4EE = 2;
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
+            p->unk4EE = 2;
             func_09ABD108_lobby_task(p, 0x419, 4, 0, 0);
-            p->step++;
+            p->unk1D5++;
         }
         break;
     case 13:
-        if (func_08864348((UnkObj_A_80 *)p->anim, 0, 110.0f)) {
+        if (func_08864348(&p->unk80, 0, 110.0f)) {
             func_09AB5058_lobby_task(pl);
-            p->step++;
+            p->unk1D5++;
         }
         break;
     case 14:
-        if ((p->animBusy & 1) == 0) {
-            p->timer = 30;
-            p->step++;
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
+            p->unk414 = 30;
+            p->unk1D5++;
         }
         break;
     case 15:
-        p->timer--;
-        if (p->timer <= 0) {
+        p->unk414--;
+        if (p->unk414 <= 0) {
             D_09CFBBF0->unk4 = 0;
         }
         break;
     case 25:
-        p->timer--;
-        if (p->timer <= 0) {
-            p->turnStep *= 2;
-            p->turnTime /= 2;
-            p->step++;
+        p->unk414--;
+        if (p->unk414 <= 0) {
+            p->unk502 *= 2;
+            p->unk504 /= 2;
+            p->unk1D5++;
         }
-        if (p->timer == 7) {
+        if (p->unk414 == 7) {
             func_09AF4958_lobby_task(p, 10, 2);
             func_08883988(D_08A62D8C, 7, 0x74, 0, func_08866284(p), 1, 0, 0, 0);
         }
         break;
     case 26:
-        p->angle += p->turnStep;
-        p->turnTime--;
-        if (p->turnTime <= 0) {
-            p->h488 = 1.5f;
+        p->unk1F4 += p->unk502;
+        p->unk504--;
+        if (p->unk504 <= 0) {
+            p->unk488 = 1.5f;
             func_09ABD108_lobby_task(p, 0x3F4, 4, 0, 0);
-            p->step++;
+            p->unk1D5++;
         }
         break;
     }

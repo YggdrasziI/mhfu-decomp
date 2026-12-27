@@ -4,6 +4,7 @@
 #include "unk_player.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -196,10 +197,10 @@ static inline void rot_y(char *m, f32 ang) {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_088652DC(UnkObj_A *);
+extern void func_088652DC(Unk089BB034 *);
 extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);
 
-void func_09ABC588_lobby_task(UnkObj_A *self) {
+void func_09ABC588_lobby_task(Unk089BB034 *self) {
     char *bone;
     f32 limit;
     f32 ang;
@@ -208,7 +209,7 @@ void func_09ABC588_lobby_task(UnkObj_A *self) {
     if (self->unk33C != 0) {
         return;
     }
-    func_088652DC((UnkObj_A *)self);
+    func_088652DC(self);
     if (self->unk1E8 < 2u) {
         if (self->unk1E8 == 1) {
             UnkObj_A_80_110 *model = self->unk80.unk110[0];

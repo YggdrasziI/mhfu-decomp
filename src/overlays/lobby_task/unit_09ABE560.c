@@ -4,6 +4,7 @@
 #include "unk_sound.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -18,18 +19,18 @@ extern s32 D_09B08678_lobby_task;
 extern s32 D_09B0867C_lobby_task;
 extern s32 func_08858184(Unk089CC438 *, char *);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
-extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_08866284(UnkObj_A *);
+extern u8 func_08865BAC(Unk089BB034 *);
+extern s32 func_08866284(Unk089BB034 *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern s32 func_09ABE8F0_lobby_task(UnkObj_A *, s32);
-extern void func_09ABE400_lobby_task(UnkObj_A *);
+extern s32 func_09ABE8F0_lobby_task(Unk089BB034 *, s32);
+extern void func_09ABE400_lobby_task(Unk089BB034 *);
 
-void func_09ABE560_lobby_task(UnkObj_A *o, s32 a1, f32 frame) {
+void func_09ABE560_lobby_task(Unk089BB034 *o, s32 a1, f32 frame) {
     char *rec = (char *)&D_089CC438->unk4A0.unk6974C[o->unk1E6];
     s32 id;
     s32 kind;
 
-    if (func_08864348((UnkObj_A_80 *)((char *)o + 0x80), 0, frame) && func_08865BAC(o) == 1) {
+    if (func_08864348(&o->unk80, 0, frame) && func_08865BAC(o) == 1) {
         if (D_089CC438->unk4A0.unk69CFC == 2) {
             if (*(u8 *)(rec + 0x2C) == 1) {
                 kind = D_09B08678_lobby_task;

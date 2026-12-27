@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AB7178_lobby_task.
  */
 #include "unk_vec.h"
+#include "unk_classes.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -25,9 +26,9 @@ static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     }
 }
 
-void func_09AB7178_lobby_task(char *o) {
-    *(u8 *)(o + 0x10FD) = 0;
-    *(u8 *)(o + 0x10FC) = 0;
-    vec_set((Vec *)(o + 0x1100), 0.0f, 0.0f, 0.0f, 0.0f);
-    vec_set((Vec *)(o + 0x220), 1.0f, 1.0f, 1.0f, 0.0f);
+void func_09AB7178_lobby_task(Unk089BAFB8 *o) {
+    o->unk10FD = 0;
+    o->unk10FC = 0;
+    vec_set((Vec *)o->unk1100, 0.0f, 0.0f, 0.0f, 0.0f);
+    vec_set(&o->unk220, 1.0f, 1.0f, 1.0f, 0.0f);
 }

@@ -5,6 +5,7 @@
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef short s16;
@@ -27,7 +28,7 @@ extern Unk09A0B544 *D_09A0B544;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 
-void func_09AB07E8_lobby_task(UnkObj_A *o, char *id, s32 force) {
+void func_09AB07E8_lobby_task(Unk089BAF3C *o, char *id, s32 force) {
     Rec r;
     u8 group;
     u8 state;
@@ -39,8 +40,8 @@ void func_09AB07E8_lobby_task(UnkObj_A *o, char *id, s32 force) {
     r.bB = group;
     state = o->unk299;
     r.bC = state;
-    r.angle = *(u16 *)((char *)o + 0x320);
-    r.bD = (*(s32 *)((char *)o + 0x10F8) & 1) != 0;
+    r.angle = o->unk320;
+    r.bD = (o->unk10F8 & 1) != 0;
     if (group == 0) {
         switch (state) {
         case 0:
@@ -79,7 +80,7 @@ void func_09AB07E8_lobby_task(UnkObj_A *o, char *id, s32 force) {
         case 17:
             r.x = o->unk200.x;
             r.y = o->unk200.z;
-            r.bA = **(u16 **)((char *)o + 0x554);
+            r.bA = *((u16 *)o->unk554);
             break;
         }
     } else {

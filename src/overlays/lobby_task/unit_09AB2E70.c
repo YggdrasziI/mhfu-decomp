@@ -18,16 +18,16 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D90 *D_08A62D90;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
-extern void func_08865A64(UnkObj_A *, s32);
-extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
+extern void func_08865ADC(Unk088CE05C *, s32, s32, s32);
+extern void func_08865A64(Unk088CE05C *, s32);
+extern void func_088D5C74(Unk088CE05C *, s32, s32, s32);
+extern void func_09AAF0B0_lobby_task(Unk088CE05C *, s32, s32, s32);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08885E3C(Unk08A62D90 *, s32);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 
 /* Plays the animation 0x711; message at frame 120, then goes back to idle. */
-void func_09AB2E70_lobby_task(UnkObj_A *o) {
+void func_09AB2E70_lobby_task(Unk088CE05C *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;

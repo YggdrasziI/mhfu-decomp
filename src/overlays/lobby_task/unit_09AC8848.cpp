@@ -6,6 +6,7 @@
 #include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -14,50 +15,21 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-#define U8(p, o) (*(u8 *)((char *)(p) + (o)))
-
-/* One point of the walk path. */
-typedef struct Node {
-    f32 x, y, z;
-    s32 next;
-    s32 unk10;
-} Node;
-
-typedef struct Actor {
-    char pad0[0xBC];
-    /* 0x0BC */ u16 unkBC;
-    char padBE[0x117];
-    /* 0x1D5 */ u8 unk1D5;
-    char pad1D6[0xC4];
-    /* 0x29A */ u16 unk29A;
-    char pad29C[0x178];
-    /* 0x414 */ s32 unk414;
-    char pad418[0x70];
-    /* 0x488 */ f32 unk488;
-    char pad48C[0x4A];
-    /* 0x4D6 */ s16 unk4D6;
-    char pad4D8[0x4];
-    /* 0x4DC */ s32 unk4DC;
-    /* 0x4E0 */ Node *unk4E0;
-    char pad4E4[0x10];
-    /* 0x4F4 */ s16 unk4F4;
-} Actor;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Node *D_09B09C34_lobby_task;
+extern Unk089BB034_4E0 *D_09B09C34_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
-extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
-extern void func_09ABD3B8_lobby_task(Actor *, s32, u16);
-extern void func_09C97E60(Actor *, s32);
+extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09ABD3B8_lobby_task(Unk089BB034 *, s32, u16);
+extern void func_09C97E60(Unk089BB034 *, s32);
 
-void func_09AC8848_lobby_task(Actor *self) {
+void func_09AC8848_lobby_task(Unk089BB034 *self) {
     Unk09B22D70 *t = D_09B22D70_lobby_task;
     Unk088CE05C *p;
 
@@ -86,13 +58,13 @@ void func_09AC8848_lobby_task(Actor *self) {
         }
         break;
     case 2:
-        if ((self->unkBC & 1) == 0) {
+        if ((self->unk80.unk10[0].unk2C & 1) == 0) {
             func_09ABD108_lobby_task(self, 0x3E9, 4, 0, 0);
             self->unk1D5++;
         }
         break;
     case 3:
-        if (U8(p, 0x299) == 0) {
+        if (*(u8 *)((char *)p + 0x299) == 0) {
             if (self->unk29A == 0x8B) {
                 self->unk4E0 = D_09B09C34_lobby_task;
                 func_09ABD3B8_lobby_task(self, 0, 0x8B);

@@ -20,17 +20,15 @@ typedef float f32;
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
+extern void func_088D5C74(Unk088CE05C *, s32, s32, s32);
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
-extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AAF0B0_lobby_task(Unk088CE05C *, s32, s32, s32);
 
-#define UH(o, k) (*(u16 *)((o) + (k)))
-
-void func_09AB4CE0_lobby_task(UnkObj_A *p) {
+void func_09AB4CE0_lobby_task(Unk088CE05C *p) {
     s32 *step = (s32 *)((char *)D_09CFBBF0 + 8);
 
     if (*step == 2) {
-        p->unk1F4 = UH((char *)p, 0x320) = 0x8000;
+        p->unk1F4 = p->unk320 = 0x8000;
         func_09AAF0B0_lobby_task(p, 0, 0, 0);
         return;
     }
@@ -45,7 +43,7 @@ void func_09AB4CE0_lobby_task(UnkObj_A *p) {
             p->unk210.y = p->unk200.y;
             p->unk210.z = p->unk200.z;
             p->unk210.w = p->unk200.w;
-            p->unk1F4 = UH((char *)p, 0x320) = 0;
+            p->unk1F4 = p->unk320 = 0;
             func_08813560(D_089CBBE4, 0x5E, 0, 0);
             func_088D5C74(p, 0xFA, 0, 0);
             p->unk1D5++;
@@ -55,7 +53,7 @@ void func_09AB4CE0_lobby_task(UnkObj_A *p) {
         if (!(p->unk80.unk10[0].unk2C & 1)) {
             *step = 3;
             func_09AAF0B0_lobby_task(p, 0, 0, 0);
-            p->unk1F4 = UH((char *)p, 0x320) = 0x8000;
+            p->unk1F4 = p->unk320 = 0x8000;
             p->unk1D5++;
         }
         break;
