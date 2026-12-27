@@ -4,8 +4,6 @@
  * table (jtbl_09C0CFE0_game_task in .data, 0x20 bytes: 7 words + 1 pad).
  */
 
-#pragma optimize_for_size on
-
 #include "unk_objects.h"
 #include "unk_player.h"
 
@@ -96,10 +94,14 @@ u8 *func_09AC2880_game_task(Unk09AC46B0 *self, u8 *p) {
     case 1:
     case 2:
     case 3:
-        while ((p = func_09AB7628_game_task(self, p, 0x62, 0xFF))[1] != 0xFF) {
+        while (1) {
+            p = func_09AB7628_game_task(self, p, 0x62, 0xFF);
+            if (p[1] == 0xFF) {
+                p += 2;
+                break;
+            }
             p += 2;
         }
-        p += 2;
         break;
     case 0xFF:
         break;

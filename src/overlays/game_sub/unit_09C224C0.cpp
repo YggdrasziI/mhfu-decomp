@@ -3,8 +3,6 @@
  * table at 0x09CF9438 (10 words).
  */
 
-#pragma optimize_for_size on
-
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -128,7 +126,6 @@ extern "C" s32 func_09C224C0_game_sub(Unk09CFBBC8 *p)
     s32 st;
     u8 r;
     char *q;
-    s32 off;
 
     b = func_0884FB6C(D_089CC438);
     switch (p->unk152) {
@@ -236,30 +233,26 @@ extern "C" s32 func_09C224C0_game_sub(Unk09CFBBC8 *p)
                 p->unk280.unk0.unk24 = 0;
                 p->unk280.unk0.unk25 = 0;
                 p->unk280.unk0.unk4A = 0;
-                i = 3;
-                off = 0x150;
-                do {
-                    if (*(s8 *)((char *)D_089CC438 + off + 0x69BEC) == 0) {
+                for (i = 3; i < 13; i++) {
+                    if (D_089CC438->unk4A0.unk6974C[i].unk0 == 0) {
                         idx = (u8)i;
                         if (idx < 13) {
                             func_09C23428_game_sub((Ent *)&D_089CC438->unk4A0.unk6974C[idx], (Ent *)(&p->unk280));
                             if (idx < 3) {
-                                *(s8 *)((char *)(idx * 0x70) + (s32)(char *)D_089CC438 + 0x69BEC) = 8;
+                                D_089CC438->unk4A0.unk6974C[idx].unk0 = 8;
                             } else {
-                                *(s8 *)((char *)(idx * 0x70) + (s32)(char *)D_089CC438 + 0x69BEC) = 4;
+                                D_089CC438->unk4A0.unk6974C[idx].unk0 = 4;
                             }
-                            *(u16 *)((char *)(idx * 0x70) + (s32)(char *)D_089CC438 + 0x69BFC) = 0;
+                            D_089CC438->unk4A0.unk6974C[idx].unk10 = 0;
                             *(u8 *)((char *)idx + (s32)(char *)D_089CC438 + 0x6A19D) = 0;
                             func_09C267D0_game_sub((char *)p, (char *)&p->unk280);
                             func_09C26678_game_sub(p);
                         }
                         func_08858840(D_089CC438, 3, p->unk280.unk0.unk1);
-                        ((Obj *)(char *)p)->r280.e = *(Ent *)((char *)D_089CC438 + i * 0x70 + 0x69BEC);
+                        ((Obj *)(char *)p)->r280.e = *(Ent *)&D_089CC438->unk4A0.unk6974C[i];
                         break;
                     }
-                    i++;
-                    off += 0x70;
-                } while (i < 13);
+                }
                 func_09C27B30_game_sub(D_09CFBBC8_game_sub, (char *)&p->unk280, (char *)p->unk280.unk70);
                 p->unk152 = 4;
                 p->unk1F9 = 3;

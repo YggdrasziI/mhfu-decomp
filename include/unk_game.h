@@ -58,7 +58,11 @@ typedef struct Unk089CC438_682E8 {
     /* 0x0 */ signed char unk0;
     char pad1[0x2];
     /* 0x3 */ unsigned char unk3;
-    char pad4[0x3C];
+    char pad4[0x7];
+    /* 0xB */ unsigned char unkB;
+    char padC[0x1E];
+    /* 0x2A */ signed char unk2A[0x10]; /* compared with unk60 of a Unk089CC438_696FC (func_0885128C) */
+    char pad3A[0x6];
 } Unk089CC438_682E8;
 
 typedef struct Unk089CC438_4A58_9A {

@@ -6,8 +6,6 @@
  * prologue saves. The inner loop keeps its own table index `k` (step 4).
  */
 
-#pragma optimize_for_size on
-
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -64,12 +62,9 @@ void func_0883B870(Unk089CBBEC *p) {
     func_0882F4A4(p, D_0893B3F8 + D_0893B3F4 * col, D_0893B3FA + D_0893B3F6 * row,
                   D_0893B3FC, D_0893B3FE, color);
     for (i = 0; i < 4; i++) {
-        j = 0;
-        k = 0;
-        tbl = D_089AD030 + i;
-        for (; j < 3; j++, k += 4) {
+        for (j = 0; j < 3; j++) {
             func_08891474(D_08A631A8, D_0893B3F0 + D_0893B3F4 * i, D_0893B3F2 + D_0893B3F6 * j,
-                          func_0885151C(D_089CC438, tbl[k]));
+                          func_0885151C(D_089CC438, D_089AD030[i + j * 4]));
         }
     }
 }

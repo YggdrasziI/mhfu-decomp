@@ -252,7 +252,7 @@ typedef struct Unk08A62C7C {
     /* 0x828 */ char *unk828[20];
     /* 0x878 */ unsigned short unk878[20]; /* how many of each unk828 */
     /* 0x8A0 */ unsigned int unk8A0;
-    /* 0x8A4 */ signed char unk8A4;
+    /* 0x8A4 */ unsigned char unk8A4;
     char pad8A5[0x3];
 #ifdef __cplusplus
 };

@@ -4,8 +4,6 @@
  * Field names are hypotheses read from the code.
  */
 
-#pragma optimize_for_size on
-
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_lists.h"
@@ -37,8 +35,6 @@ extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v)
 
 void Unk089BDF30::vfunc_1C() {
     s16 i;
-    s32 off;
-    Unk09D19760_19BC0 **slot;
 
     this->unk29 = 0;
     this->unk2A = 0;
@@ -67,12 +63,11 @@ void Unk089BDF30::vfunc_1C() {
     this->unk60.z = this->unk60.z * this->unk3C;
     this->unk38 = 0;
     this->unk3A = func_088900C4(D_08A631A0, 1);
-    for (i = 0, off = 0; i < 5; i++, off += 4) {
-        Unk09D19760_19BC0 *c;
-        slot = (Unk09D19760_19BC0 **)((char *)this + off + 0x78);
-        if ((*slot = c = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x18, 1)) != 0) {
-            c->unk20 = i;
-            func_09C56DF8_game_sub(*slot, this);
+    for (i = 0; i < 5; i++) {
+        this->unk78[i] = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x18, 1);
+        if (this->unk78[i] != 0) {
+            this->unk78[i]->unk20 = i;
+            func_09C56DF8_game_sub(this->unk78[i], this);
         }
     }
     {

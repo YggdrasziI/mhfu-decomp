@@ -2,8 +2,6 @@
  * Bounds (hypothesis): one function, func_09C1C610_game_sub.
  */
 
-#pragma optimize_for_size on
-
 #include "unk_village.h"
 #include "unk_game.h"
 
@@ -36,16 +34,12 @@ u16 func_09C1C610_game_sub(Unk09CFB898 *p, s32 idx)
         return 12;
     }
     r = &D_089CC438->unk4A0.unk69254.unk8[idx];
-    i = 0;
-    e = D_09CCF858_game_sub;
-    do {
-        if (*(u16 *)&r->unk12 == e->a && *(s16 *)((char *)r + 0x14) == e->b) {
+    for (i = 0; i < 8; i++) {
+        if (*(u16 *)&r->unk12.unk0[0] == D_09CCF858_game_sub[i].a && r->unk12.unk0[1] == D_09CCF858_game_sub[i].b) {
             return i + 12;
         }
-        i++;
-        e++;
-    } while (i < 8);
-    *(u16 *)&r->unk12 = D_09CCF858_game_sub[0].a;
-    *(s16 *)((char *)r + 0x14) = D_09CCF85A_game_sub;
+    }
+    *(u16 *)&r->unk12.unk0[0] = D_09CCF858_game_sub[0].a;
+    r->unk12.unk0[1] = D_09CCF85A_game_sub;
     return 12;
 }

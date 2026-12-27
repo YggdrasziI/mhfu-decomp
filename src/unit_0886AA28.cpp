@@ -3,8 +3,6 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
-#pragma optimize_for_size on
-
 #include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_quest.h"
@@ -36,8 +34,8 @@ typedef struct Pt { s32 a; f32 x; f32 y; f32 z; } Pt;
  * of the flag. The third value only makes it 32 bits wide (names and values unknown). */
 typedef enum { FLAG_0, FLAG_1, FLAG_FORCE_32 = 0x7FFFFFFF } Flag;
 
-static inline Flag cur_flag(void) {
-    if (D_09CE4808[D_09A4F060->unk284] == 0xFFFF) {
+static inline Flag cur_flag(Unk09A4F060 *g) {
+    if (D_09CE4808[g->unk284] == 0xFFFF) {
         return FLAG_0;
     }
     return FLAG_1;
@@ -53,8 +51,8 @@ static inline u16 map_id(u16 id) {
     return (v != 0xFFFF) ? v : id;
 }
 
-static inline u16 base_id(u16 id) {
-    s32 f = cur_flag();
+static inline u16 base_id(Unk09A4F060 *g, u16 id) {
+    s32 f = cur_flag(g);
     if (f == D_09CE5008[id]) {
         return id;
     }
@@ -62,10 +60,12 @@ static inline u16 base_id(u16 id) {
 }
 
 static inline u16 conv_id(u16 id) {
+    Unk09A4F060 *g = D_09A4F060;
+
     if (id == 0xFFFF) {
         return id;
     }
-    return base_id(id);
+    return base_id(g, id);
 }
 
 extern "C" u8 func_0886AA28(Unk08A62C7C *arg0, Unk09AC46B0 *arg1) {

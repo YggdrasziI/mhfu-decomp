@@ -3,8 +3,6 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
-#pragma optimize_for_size on
-
 #include "unk_save.h"
 
 typedef short s16;
@@ -14,22 +12,12 @@ typedef unsigned int u32;
 
 extern u16 func_088C2B94(Unk09A44C60 *, s32);
 
-void func_088C2CE0(Unk09A44C60 *arg0, char *arg1, char *arg2, s32 arg3, s32 arg4, u32 arg5) {
-    char *var_s2;
-    s32 temp_a1;
-    char *var_s1;
-    u32 var_s0;
+void func_088C2CE0(Unk09A44C60 *arg0, char *arg1, char *arg2, s32 arg3, u32 arg4, u32 arg5) {
+    u16 *dst = (u16 *)(arg1 + arg3);
+    u16 *src = (u16 *)(arg2 + arg4);
+    u32 i;
 
-    var_s2 = (char *) (arg1 + arg3);
-    var_s1 = (char *) (arg2 + arg4);
-    var_s0 = 0;
-    if (arg5 != 0) {
-        do {
-            temp_a1 = func_088C2B94(arg0, ((u32) (arg4 + var_s0) >> 1) & 3) & 0xFFFF;
-            var_s0 += 2;
-            *(s16 *)var_s2 = *(u16 *)var_s1 ^ temp_a1;
-            var_s2 += 2;
-            var_s1 += 2;
-        } while (var_s0 < arg5);
+    for (i = 0; i < arg5; i += 2, dst++, src++) {
+        *dst = *src ^ func_088C2B94(arg0, ((u32)(arg4 + i) >> 1) & 3);
     }
 }

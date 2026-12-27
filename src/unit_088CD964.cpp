@@ -9,8 +9,6 @@
  * C++: the flag tests are bool conversions.
  */
 
-#pragma optimize_for_size on
-
 #include "unk_monsters.h"
 #include "unk_parts.h"
 #include "unk_camera.h"
@@ -42,7 +40,7 @@ static inline UnkObj_A *get_obj(s32 i) {
 }
 
 void func_088CD964(Unk09A4F06C *arg0, Unk09A4F06C_Rec *arg1) {
-    s32 i;
+    u32 i;
     UnkObj_A *p;
 
     if (arg1->unk5 == 0) {
@@ -50,16 +48,14 @@ void func_088CD964(Unk09A4F06C *arg0, Unk09A4F06C_Rec *arg1) {
         func_08813560(D_089CBBE4, arg1->unk4, 0, 0);
         return;
     }
-    i = 0;
-    do {
+    for (i = 0; i < 20; i++) {
         p = get_obj(i);
         if (p != 0 && (bool) (p->unk4 & 1) != 0 && arg1->unk5 == func_0884FC74(D_089CC438, p->unk1E8)) {
             func_08813DAC(D_089CBBE4);
             func_08813560(D_089CBBE4, arg1->unk4, p, 0);
             return;
         }
-        i++;
-    } while ((u32) i < 20);
+    }
 }
 
 }
