@@ -11,13 +11,13 @@ typedef unsigned short u16;
 typedef int s32;
 extern "C" {
 
-extern char D_089B4F3C;
+extern Unk09A4F060_0 *D_089B4F3C[];
 extern void func_088C6B84(Unk09A4F060 *);
 
 void func_088C6A3C(Unk09A4F060 *arg0) {
     Unk09A4F060_0 *temp_v0;
 
-    temp_v0 = (Unk09A4F060_0 *) (((s32 *)&D_089B4F3C)[arg0->unk288]);
+    temp_v0 = D_089B4F3C[arg0->unk288];
     arg0->unk0 = temp_v0;
     temp_v0->vfunc_10();
     func_088C6B84(arg0);
