@@ -359,7 +359,7 @@ In each case the callee has no caller outside that range.
 
 **The build uses `-O4,p` since 2026-12-27.** The text below until the census explains the
 first choice, `-O4`, which was wrong. A unit that needs another setting says so by a pragma
-at its top: `#pragma opt_unroll_loops off` (43 units, 34 of them since this change) or `#pragma optimize_for_size on`
+at its top: `#pragma opt_unroll_loops off` (8 units) or `#pragma optimize_for_size on`
 (4 units).
 
 `-O4` alone and `-O4,p` (`-opt speed`) give the same code on almost every function,
@@ -394,11 +394,25 @@ a form that is not the original one. For it:
 - a pointer or an offset moved by hand (`p += 0x14`, `off += 4`) is what the size setting needs
   to give the code that `base->array[i]` gives with the speed setting.
 
-Against it, 59 units needed the size setting when the build changed. 34 of them only need
-the loops not to be unrolled: 29 share one helper, the copy of a packet in the display list
-(`submit`), whose loop is unrolled by 8 in speed mode. Without a pragma, `for (i = 0; i < n;
-i++, list->unk80198++, src++)` is not unrolled and leaves one instruction (`sw`) at another
-place in func_0882DAC0; no exact form found yet.
+Against it, 59 units needed an exception when the build changed: 34 the loops not unrolled, 26
+the size setting. Most were a form of ours that was not the original one (2026-12-27).
+
+A loop is not unrolled when its counter is the first thing that moves in the body. The copy of a
+packet in the display list (`submit`, 29 units) reads the word, moves the counter, then writes:
+
+    while (i < n) {
+        u32 w = *src;
+
+        i++;
+        src++;
+        *list->unk80198 = w;
+        list->unk80198++;
+    }
+
+The sign in the original: `addiu i, i, 1` between the load and the store. The same order gives the
+clear of a few units (`n--; *q = 0; q++;`), the sum of func_088C0420 and the copy of func_088633CC
+without a pragma. 8 units keep `#pragma opt_unroll_loops off`: 09C19B10, 09A604F0, 08821924,
+0885D300, 088A243C, 088B85CC, 088B8A58, 0890DC24.
 
 22 of the other 26 match with the speed setting once written in a natural form (2026-12-27).
 What they had in common:
