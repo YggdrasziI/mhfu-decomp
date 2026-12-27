@@ -26,7 +26,7 @@ extern Size_08939E14 D_08939E14;
 extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
 
 void func_08832940(Unk089CBBEC *arg0, s16 x, s16 y, u32 c) {
-    Size_08939E14 *sz = (Size_08939E14 *)(s32)&D_08939E14;
+    Size_08939E14 *sz = (Size_08939E14 *)&D_08939E14;
 
     func_0882C7B4(arg0, x, y, sz->unk4, sz->unk6, ((u8 *)&c)[2], ((u8 *)&c)[1], ((u8 *)&c)[0], ((u8 *)&c)[3], 0x109, 1);
     func_0882C7B4(arg0, x - sz->unk4 + 1, y, sz->unk4, sz->unk6, ((u8 *)&c)[2], ((u8 *)&c)[1], ((u8 *)&c)[0], ((u8 *)&c)[3], 0x109, 0);

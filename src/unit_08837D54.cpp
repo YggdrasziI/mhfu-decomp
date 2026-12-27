@@ -90,7 +90,7 @@ void func_08837D54(Unk089CBBEC *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     u16 r[4] = {0x10, 0, 0x18, 0xE};
 
-    p = (Rec12 *) (s32) &D_08939850[0];
+    p = (Rec12 *)&D_08939850[0];
     y = arg2 - r[1];
     draw_rect(arg0, arg1 - r[0], y, p, (u8 *)&color, 1);
     draw_rect(arg0, arg1 + r[2] + r[3] * n, y, p, (u8 *)&color, 0);

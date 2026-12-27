@@ -4,7 +4,7 @@
  * Draws a sprite between (x, y) and (x + w, y + h) with texture coordinates
  * (u0, v0)-(u1, v1): two vertices and nine display-list commands copied to
  * the display list of D_08A62C40, with a vertex colour when alpha != 0xFF.
- * - The sprite pointer goes through (Sprite *)(s32)&D_08939874 so that its
+ * - The sprite pointer goes through (Sprite *)&D_08939874 so that its
  *   address is built once (%lo without offset) and read at 0x8 / 0xA.
  * - The u coordinates are halved with an explicit (s16) cast: the original
  *   extends them again (seh) before the sra.
@@ -126,7 +126,7 @@ void func_0884558C(Unk089CBBEC *arg0, s16 x, s16 y, s16 w, s16 h, s16 u0, s16 v0
     u8 mode;
     Sprite *spr;
 
-    spr = (Sprite *)(s32)&D_08939874;
+    spr = (Sprite *)&D_08939874;
     func_088314A0(arg0, spr->u, spr->v);
     x2 = x + w;
     mode = arg0->unk578;

@@ -133,7 +133,7 @@ void func_08845EA8(Unk089CBBEC *arg0) {
             a = func_088D81FC(p, c, 1);
             break;
         }
-        box = (Box *)(s32)&D_089398EC;
+        box = (Box *)&D_089398EC;
         func_0882C3D0(arg0, t[0], D_0893B698, box->unk4 / 2, box->unk6, 0xFF, 0xFF, 0xFF, 0, 0x9B);
         if (a != 0xFF) {
             func_0882E0D0(arg0, func_08856884(D_089CC438, a)->unk0, t[0],

@@ -77,7 +77,7 @@ void func_0881B408(Unk089CBBEC *arg0, Big *arg1, s32 arg2) {
     const s16 *py;
 
     pos = &D_08938598[arg2];
-    sz = (Size *)(s32)&D_08939700;
+    sz = (Size *)&D_08939700;
     func_08831338(arg0, arg1->main.b, arg1->main.c, pos->x, 0x44, sz->w, sz->h, 0xFF, 0);
     func_088920A8(D_08A631A8, D_0893859A[arg2 * 2], 0x4A, func_0885151C(D_089CC438, D_089AC8E0),
                   func_0885C968(D_08A62C54, arg1->main.b, arg1->main.c));

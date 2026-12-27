@@ -23,7 +23,7 @@ extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
 
 void func_08847418(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h) {
-    Unk3AC *s = (Unk3AC *)(s32)&D_089393AC;
+    Unk3AC *s = (Unk3AC *)&D_089393AC;
 
     func_0882A9DC(arg0, x, y, 0x29);
     func_0882AF70(arg0, x + D_08939398, y, w - D_08939398 - s->unk4, h, 0x2A);

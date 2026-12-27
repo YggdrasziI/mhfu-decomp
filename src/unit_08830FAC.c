@@ -23,7 +23,7 @@ extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
 
 void func_08830FAC(Unk089CBBEC *a0, u16 x, u16 y, u16 w, u16 t0)
 {
-    Metrics *m = (Metrics *)(s32)&D_08939A30;
+    Metrics *m = (Metrics *)&D_08939A30;
 
     func_0882A9DC(a0, x + w - m->h, y, 0xB6);
     func_0882AF70(a0, x, y, w - m->h, t0, 0xB5);

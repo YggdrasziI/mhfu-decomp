@@ -20,8 +20,8 @@ extern Size_08939DE4 D_08939DF0;
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 
 void func_08832684(Unk089CBBEC *arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4, s32 arg5) {
-    Size_08939DE4 *a = (Size_08939DE4 *)(s32)&D_08939DE4;
-    Size_08939DE4 *b = (Size_08939DE4 *)(s32)&D_08939DF0;
+    Size_08939DE4 *a = (Size_08939DE4 *)&D_08939DE4;
+    Size_08939DE4 *b = (Size_08939DE4 *)&D_08939DF0;
 
     func_0882BE60(arg0, arg1, arg2, arg3, (u16) a->unk6, arg5, arg5, arg5, 0x105);
     func_0882BE60(arg0, arg1, arg2 + arg4 - a->unk6, arg3, a->unk6, arg5, arg5, arg5, 0x105);

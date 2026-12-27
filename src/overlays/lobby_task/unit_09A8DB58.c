@@ -25,7 +25,7 @@ extern u16 D_09B04980_lobby_task[];
 extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
 
 void func_09A8DB58_lobby_task(Unk09B23820 *self, s8 kind) {
-    Pos *p = (Pos *)(s32)&D_09B047D0_lobby_task;
+    Pos *p = (Pos *)&D_09B047D0_lobby_task;
 
     func_0882C11C(D_089CBBEC, (u16)p->x, (u16)p->y, p->w, p->h, 0xFF, 0xFF, 0xFF, 0x80, D_09B04980_lobby_task[kind]);
 }

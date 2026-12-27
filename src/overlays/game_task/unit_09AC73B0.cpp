@@ -23,7 +23,7 @@ extern const Q D_09BCF190_game_task;
 
 extern "C" void func_09AC73B0_game_task(Unk089BBE7C *e, int i) {
     Pair *p = (Pair *)((int)D_09BB89B0_game_task[e->unk1E8].unkA0 + i * 0x20);
-    const Q *q = (const Q *)(int)&D_09BCF190_game_task;
+    const Q *q = (const Q *)&D_09BCF190_game_task;
     *(Vec4 *)((char *)e + 0x648) = p->a;
     e->unk678[0] = p->b.x;
     e->unk6A0 = q->a;

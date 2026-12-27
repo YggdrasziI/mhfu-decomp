@@ -38,8 +38,8 @@ void func_09A8DA10_lobby_task(Unk09B23820 *self, s8 kind) {
     if (kind == 5) {
         kind = 2;
     }
-    p = (Pos *)(s32)&D_09B047DC_lobby_task;
-    q = (Pos *)(s32)&D_09B047E8_lobby_task;
+    p = &D_09B047DC_lobby_task;
+    q = &D_09B047E8_lobby_task;
     for (i = 0; i < 8; i++) {
         if (kind == 2) {
             if ((i & 1) != 0) {

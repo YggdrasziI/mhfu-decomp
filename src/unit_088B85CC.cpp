@@ -16,7 +16,7 @@ void Unk089BAC20::func_088B85CC() {
     do {
         var_a2->unk0 = 0;
         var_a2++;
-    } while ((u32) var_a2 < (u32) &unk1004);
+    } while (var_a2 < (Unk089CC434_4 *)&unk1004);
     unk1004 = 0;
     unk1008 = 0;
     unk100C = 0;

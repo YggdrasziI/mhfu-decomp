@@ -14,16 +14,16 @@ extern char D_089B25E4;
 extern char D_089B25EC;
 extern s32 D_09A0EA80;
 extern s32 D_09A0EA84[2][16];
-extern s32 D_09A0EB04;
+extern char *D_09A0EB04;
 
-extern s32 strncmp(s32, s32, s32);
+extern s32 strncmp(char *, char *, s32);
 extern int printf(char *, ...);
 extern s32 func_088A489C(s32);
 
-s32 func_088A47C4(s32 arg0) {
+s32 func_088A47C4(char *arg0) {
     u32 i;
 
-    if (strncmp(arg0, (s32)&D_089B25D0, 8) != 0) {
+    if (strncmp(arg0, &D_089B25D0, 8) != 0) {
         printf(&D_089B25DC);
         printf(&D_089B25E4);
         printf(&D_089B25EC);
