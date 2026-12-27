@@ -11,7 +11,7 @@
 #pragma exceptions off
 
 extern "C" void func_09B0FF38_game_task(Unk09AC46B0 *obj) {
-    ((unsigned char *)obj)[0x4B5] = 1;
-    ((unsigned char *)obj)[0x280] = 2;
+    obj->unk4B5 = 1;
+    obj->unk280 = 2;
     obj->vfunc_88(2, 3, 0);
 }

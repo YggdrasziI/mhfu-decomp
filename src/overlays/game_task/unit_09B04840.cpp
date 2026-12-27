@@ -71,7 +71,7 @@ void Unk089BC560::vfunc_88(unsigned short a, unsigned short b, unsigned char arg
         switch (b) {
         case 0:
             vec_copy(&this->unk5D0, (Vec *)&s->unk10);
-            ((char *)this)[0x637] = 1;
+            this->unk637 = 1;
             this->unk76C = dist_xz(&this->unk200, &this->unk5D0);
             break;
         case 4:

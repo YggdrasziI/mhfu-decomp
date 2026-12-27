@@ -1,6 +1,7 @@
 /* unit_09ADBB50: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADBB50_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_stage.h"
@@ -20,8 +21,6 @@ typedef int s32;
  * D_08A62C5C and to the group. */
 
 #define NEXT(o) (*(UnkObj_A **)((char *)(o) + 0x1C4))
-#define PREV(o) (*(UnkObj_A **)((char *)(o) + 0x1C8))
-#define LIST(o) (*(s32 *)((char *)(o) + 0x1C0))
 #define HEAD(g, k) ((g)->head[k])
 #define TAIL(g, k) ((g)->tail[k])
 
@@ -85,9 +84,9 @@ static inline void append(Heap *g, UnkObj_A *obj, s32 k) {
         HEAD(g, k) = obj;
     } else {
         NEXT(TAIL(g, k)) = obj;
-        PREV(obj) = TAIL(g, k);
+        *(UnkObj_A * *)&obj->unk1C8 = TAIL(g, k);
     }
-    LIST(obj) = k;
+    obj->unk1C0 = k;
     TAIL(g, k) = obj;
     g->count++;
 }

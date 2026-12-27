@@ -99,12 +99,12 @@ void func_09A678B8_lobby_task(Unk09B22D70_DAE0 *p) {
     id = e->id;
     func_08890DE8(D_08A631A8, 14, 14);
     if ((u8)func_0885C6F0(D_08A62C50, id) == 0) {
-        mode = ((s8 *)p)[4];
+        mode = p->unk4;
         if (mode >= 2) {
             mode = 1;
         }
     } else {
-        mode = ((s8 *)p)[4];
+        mode = p->unk4;
     }
     item = &D_0899D198[id];
     switch ((s8)mode) {
@@ -186,7 +186,7 @@ void func_09A678B8_lobby_task(Unk09B22D70_DAE0 *p) {
                 }
             }
         }
-        if (((s8 *)p)[1] == 7) {
+        if (p->unk1 == 7) {
             s16 hy, hx;
 
             func_08890E38(D_08A631A8, 0);
@@ -200,7 +200,7 @@ void func_09A678B8_lobby_task(Unk09B22D70_DAE0 *p) {
     case 1:
         func_08890E38(D_08A631A8, 0);
         func_088920A8(D_08A631A8, pos[7].x, pos[7].y, D_09B02EC8_lobby_task, func_08851534(D_089CC438, id));
-        if (((s8 *)p)[1] == 7) {
+        if (p->unk1 == 7) {
             s16 hy, hx;
 
             func_08890E38(D_08A631A8, 0);
@@ -220,7 +220,7 @@ void func_09A678B8_lobby_task(Unk09B22D70_DAE0 *p) {
         break;
     case 2:
         func_09A82170_lobby_task(D_09B23698_lobby_task, id, pos[2].x, pos[2].y, 0);
-        if (((s8 *)p)[1] == 7) {
+        if (p->unk1 == 7) {
             s16 hy, hx;
 
             func_08890E38(D_08A631A8, 0);

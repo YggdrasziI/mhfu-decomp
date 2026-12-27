@@ -11,5 +11,5 @@ void func_09A908D8_game_task(Unk09A652A0 *p)
 {
     p->unk442 = 0;
     p->unk440 = 0;
-    ((u8 *)p)[0x641] = 30;
+    p->unk641 = 30;
 }

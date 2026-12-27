@@ -91,52 +91,52 @@ u8 func_09A887C8_lobby_task(Unk09B23820 *o, u8 kind, s32 flag) {
         }
         break;
     case 9:
-        if (((u8 *)p)[0x1E8] == 0) {
+        if (p->unk1E8 == 0) {
             return 1;
         }
         break;
     case 10:
-        if (((u8 *)p)[0x1E8] == 3) {
+        if (p->unk1E8 == 3) {
             return 1;
         }
         break;
     case 11:
-        if (((u8 *)p)[0x1E8] == 2) {
+        if (p->unk1E8 == 2) {
             return 1;
         }
         break;
     case 12:
-        if (((u8 *)p)[0x1E8] == 4) {
+        if (p->unk1E8 == 4) {
             return 1;
         }
         break;
     case 13:
-        if (((u8 *)p)[0x1E8] == 1 || ((u8 *)p)[0x1E8] == 5) {
+        if (p->unk1E8 == 1 || p->unk1E8 == 5) {
             return 1;
         }
         break;
     case 14:
-        if (((u8 *)p)[0x1E8] == 6) {
+        if (p->unk1E8 == 6) {
             return 1;
         }
         break;
     case 15:
-        if (((u8 *)p)[0x1E8] == 7) {
+        if (p->unk1E8 == 7) {
             return 1;
         }
         break;
     case 16:
-        if (((u8 *)p)[0x1E8] == 9) {
+        if (p->unk1E8 == 9) {
             return 1;
         }
         break;
     case 17:
-        if (((u8 *)p)[0x1E8] == 8) {
+        if (p->unk1E8 == 8) {
             return 1;
         }
         break;
     case 18:
-        if (((u8 *)p)[0x1E8] == 10) {
+        if (p->unk1E8 == 10) {
             return 1;
         }
         break;

@@ -18,7 +18,7 @@ void Unk09AC46B0::vfunc_7C() {
     switch (func_09AC7908_game_task(this, &tmp)) {
     case 1:
     case 2:
-        ((u8 *)this)[0x1D4]++;
+        this->unk1D4++;
         break;
     }
 }

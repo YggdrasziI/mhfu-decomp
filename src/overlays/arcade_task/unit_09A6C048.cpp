@@ -66,7 +66,7 @@ void Unk089BAD98::func_09A6C048_arcade_task(u16 arg1, s8 idx) {
         st->unk3F28[k].unk0 = p->unk0;
         st->unk3F28[k].unk2 = p->unk2;
     }
-    ((char *)D_089CC438)[0x30] = 1;
+    D_089CC438->unk30[0].unk0 = 1;
     q->b0 = st->unk13;
     q->w1C = st->unk1C;
     q->b2 = st->unk15;

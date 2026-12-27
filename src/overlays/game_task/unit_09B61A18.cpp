@@ -22,7 +22,7 @@ void func_09B61A18_game_task(Unk089BD130 *p, s32 a);
 
 void func_09B61A18_game_task(Unk089BD130 *p, s32 a) {
     Unk088CE05C *e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    ((char *)e)[0x552] = 10;
+    e->unk552 = 10;
     p->unk46E = 0;
     p->unk470 = a;
     p->unk472 = 0;

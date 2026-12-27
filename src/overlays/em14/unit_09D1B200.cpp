@@ -14,7 +14,7 @@ extern void func_09D1B3F0_em14(Unk089BBD80 *, short);
 }
 
 void Unk089BBD80::vfunc_6C(short arg1) {
-    switch (((u8 *)this)[0x1E8]) {
+    switch (this->unk1E8) {
     case 0xE:
     case 0x2B:
         func_09D1B268_em14(this, arg1);

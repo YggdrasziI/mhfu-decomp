@@ -170,9 +170,9 @@ void func_09AFB0D0_game_task(Unk09AC46B0 *p) {
 
     s = &((Unk089BC464_790 *)p->unk790)->unk10;
     o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    switch (((u8 *)p)[0x1D5]) {
+    switch (p->unk1D5) {
     case 0:
-        *(signed char *)&p->unk1D5 = ((u8 *)p)[0x1D5] + 1;
+        *(signed char *)&p->unk1D5 = p->unk1D5 + 1;
         *(signed char *)&p->unk280 = 0;
         func_09AC5228_game_task((UnkObj_A *)p, 7, 8, 0);
         s->unk24 = 1;

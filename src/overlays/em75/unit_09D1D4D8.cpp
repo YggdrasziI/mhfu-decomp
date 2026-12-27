@@ -29,7 +29,7 @@ void func_09D1D4D8_em75(Unk089BB69C *ent, u8 arg1) {
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC(ent) != 0) {
-        o = func_09C30208(D_09D19760, ((u8 *)ent)[0x1E8]);
+        o = func_09C30208(D_09D19760, ent->unk1E8);
         if (o != 0) {
             o->func_09C56ED8_game_sub();
             o->unkC = ent;

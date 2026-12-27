@@ -20,7 +20,7 @@ extern s32 D_09AAE4F0_download_task;
 /* Waiting message: one row of wavy letters, a list of letters per language. */
 void func_09A96200_download_task(s32 time) {
 
-    if (((char *)D_09AAD6E0_download_task)[0x38] != 0) {
+    if ((char)D_09AAD6E0_download_task->unk38 != 0) {
         func_09A79008_download_task(-1, func_09A96750_download_task(3), 0, 0, 480, 272, 0, 0, 480, 272);
     }
     {

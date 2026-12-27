@@ -29,7 +29,7 @@ void Unk089BC368::vfunc_88(unsigned short arg1, unsigned short arg2, unsigned ch
     p = &this->unk790;
     switch (arg1) {
     case 0:
-        ((char *)this)[0x280] = 0;
+        this->unk280 = 0;
         switch (arg2) {
         case 0xB:
             break;
@@ -41,7 +41,7 @@ void Unk089BC368::vfunc_88(unsigned short arg1, unsigned short arg2, unsigned ch
         }
         break;
     case 1:
-        ((char *)this)[0x280] = 0;
+        this->unk280 = 0;
         switch (arg2) {
         case 4:
         default:
@@ -59,18 +59,18 @@ void Unk089BC368::vfunc_88(unsigned short arg1, unsigned short arg2, unsigned ch
     case 6:
         break;
     case 3:
-        ((char *)this)[0x280] = 0;
+        this->unk280 = 0;
         break;
     case 4:
         switch (arg2) {
         case 1:
             break;
         case 4:
-            ((char *)this)[0x280] = 0;
+            this->unk280 = 0;
             func_09ACC8A0_game_task(this);
             break;
         default:
-            ((char *)this)[0x280] = 0;
+            this->unk280 = 0;
             break;
         }
         break;

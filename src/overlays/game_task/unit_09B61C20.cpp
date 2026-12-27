@@ -50,7 +50,7 @@ extern "C" s32 func_09B61C20_game_task(char *p) {
         *(u16 *)(p + 0x472) = 1000;
     }
     if (func_0884FA5C(D_089CC438, 1)) {
-        ((char *)D_089CBBEC)[0x5F0] = 0;
+        D_089CBBEC->unk5F0 = 0;
         g->unk552 = 0;
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         p[0x7F6] = 0;

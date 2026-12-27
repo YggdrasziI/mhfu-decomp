@@ -20,7 +20,7 @@ void func_09B17540_game_task(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
-        ((char *)p)[0x280] = 0;
+        p->unk280 = 0;
         if (p->unk324[0] != 0x412) {
             func_09AC5228_game_task(p, 0x2A, 0, 0);
         }

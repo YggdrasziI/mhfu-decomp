@@ -30,10 +30,10 @@ void Unk089BE0E8::func_09CB62B8_game_sub(Unk089BE0E8_60 *rec, Mtx *src, s16 flag
     rec->unk10.x = *(f32 *)((char *)src + 0x30);
     rec->unk10.y = *(f32 *)((char *)src + 0x34);
     rec->unk10.z = *(f32 *)((char *)src + 0x38);
-    ((char *)rec)[6] = 1;
+    rec->unk6 = 1;
     rec->unk40 = this->unk3C;
-    ((char *)rec)[7] = 1;
-    switch ((u8)((char *)rec)[4]) {
+    rec->unk7 = 1;
+    switch ((u8)(char)rec->unk4) {
     case 0:
         rec->unk4A = func_088900C4(D_08A631A0, 1);
         rec->unk50 = 0x16C;
@@ -49,12 +49,12 @@ void Unk089BE0E8::func_09CB62B8_game_sub(Unk089BE0E8_60 *rec, Mtx *src, s16 flag
         }
         break;
     case 2:
-        rec->unk40 *= D_09CF74D0_game_sub[(u8)((char *)this)[0x2B]];
+        rec->unk40 *= D_09CF74D0_game_sub[(u8)(char)this->unk2B];
         rec->unk4A = func_088900C4(D_08A631A0, 1);
         rec->unk50 = 0;
         break;
     case 3:
-        rec->unk40 *= D_09CF74D0_game_sub[(u8)((char *)this)[0x2B]];
+        rec->unk40 *= D_09CF74D0_game_sub[(u8)(char)this->unk2B];
         *(s16 *)&rec->unk4A = 0;
         rec->unk50 = 0;
         break;

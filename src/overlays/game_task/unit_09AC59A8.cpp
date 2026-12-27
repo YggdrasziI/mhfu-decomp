@@ -14,8 +14,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-#define H(o, off) (*(s16 *)((char *)(o) + (off)))
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
@@ -40,10 +38,10 @@ void func_09AC59A8_game_task(Unk09AC46B0 *p) {
     p->unk1D4++;
     func_08872FB8(D_08A62C7C, p);
     func_09AC6A60_game_task(p);
-    H(p, 0x324) = 0;
-    H(p, 0x326) = 0;
-    H(p, 0x328) = 0;
-    H(p, 0x32A) = 0;
+    p->unk324[0] = 0;
+    p->unk324[1] = 0;
+    p->unk324[2] = 0;
+    p->unk324[3] = 0;
     func_08865D54(p);
     func_09AC7378_game_task(p, 0);
     func_09AC73B0_game_task(p, 0);
@@ -57,13 +55,13 @@ void func_09AC59A8_game_task(Unk09AC46B0 *p) {
     func_09AC89E0_game_task(p);
     if (((p->unk638 & 2) != 0) == 1) {
         g = D_09C121B0_game_task;
-        if (((u8 *)g)[0x1278] != 0 && p->unk1E6 == g->unk127C) {
+        if (g->unk1278 != 0 && p->unk1E6 == g->unk127C) {
             if (D_089CC438->unk28 == g->unk1280) {
                 p->unk6DB = 1;
             } else {
                 p->unk6DB = 0;
             }
-            ((u8 *)D_09C121B0_game_task)[0x1278] = 0;
+            D_09C121B0_game_task->unk1278 = 0;
         } else {
             p->unk6DC = 0;
             if (D_089CC438->unk28 == p->unk6DC) {

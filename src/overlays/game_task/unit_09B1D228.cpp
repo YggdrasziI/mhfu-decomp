@@ -29,7 +29,7 @@ void Unk089BCB48::vfunc_F0() {
     case 0x56:
     case 0x43:
     case 0x57:
-        *(s32 *)&v.x = 0;
+        v.x = 0.0f;
         v.y = 50.0f;
         v.z = 100.0f;
         n = 0x1F;
@@ -37,7 +37,7 @@ void Unk089BCB48::vfunc_F0() {
         break;
     case 0x42:
     case 0x49:
-        *(s32 *)&v.x = 0;
+        v.x = 0.0f;
         v.y = 40.0f;
         v.z = 90.0f;
         n = 0x1F;

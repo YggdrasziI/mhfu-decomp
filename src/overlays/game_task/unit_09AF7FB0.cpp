@@ -14,13 +14,13 @@ typedef unsigned int u32;
 void Unk089BC368::vfunc_80() {
     Unk089BC368_790 *s = &this->unk790;
 
-    switch (((u8 *)this)[0x7D0]) {
+    switch (this->unk790.unk40) {
     case 0:
-        s->unk40 = ((u8 *)this)[0x7D0] + 1;
+        s->unk40 = this->unk790.unk40 + 1;
         s->unk54 = this->unk322 & 0xF;
         break;
     case 1:
-        if ((u32)(((u8 *)this)[0x298] - 4) < 2) {
+        if ((u32)(this->unk298 - 4) < 2) {
             s->unk5A = 3;
             s->unk54 = 2;
         } else if (this->unk324[0] != 0x42B) {

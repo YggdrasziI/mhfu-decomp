@@ -65,8 +65,8 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         arg0->unk5E8 |= 4;
         ret = 0;
         arg0->unk5FC = 0xE;
-        ((char *)arg0)[0x57E] = 0;
-        ((char *)arg0)[0x57F] = 0;
+        arg0->unk57E = 0;
+        arg0->unk57F = 0;
         break;
     case 6:
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
@@ -74,8 +74,8 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
             u32 i;
 
             arg0->unk5E8 |= 4;
-            ((char *)arg0)[0x57E] = 0;
-            ((char *)arg0)[0x57F] = 0;
+            arg0->unk57E = 0;
+            arg0->unk57F = 0;
             *(char **)&arg0->unk118C = (char *)&D_089CC438->unk4A0.unk6974C;
             count = 0;
             for (i = 0; i < 13; i++) {
@@ -94,31 +94,31 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
     case 10: {
         s8 v;
 
-        ((char *)arg0)[0x609] = D_089CC438->unk6ADDE;
+        arg0->unk609 = D_089CC438->unk6ADDE;
         v = D_089CC438->unk6ADD9;
         switch (v) {
         case 1:
-            ((char *)arg0)[0x60A] = 0;
+            arg0->unk60A = 0;
             break;
         case 2:
-            ((char *)arg0)[0x60A] = 1;
+            arg0->unk60A = 1;
             break;
         case 3:
-            ((char *)arg0)[0x60A] = 2;
+            arg0->unk60A = 2;
             break;
         }
         arg0->unk5E8 |= 4;
-        ((char *)arg0)[0x5FE] = 3;
+        arg0->unk5FE = 3;
         arg0->unk5FC = 9;
-        ((char *)arg0)[0x57F] = 0;
+        arg0->unk57F = 0;
         ret = 0;
         break;
     }
     case 4:
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
-            ((char *)arg0)[0x57E] = 0;
-            ((char *)arg0)[0x57F] = 0;
-            ((char *)arg0)[0x580] = 0;
+            arg0->unk57E = 0;
+            arg0->unk57F = 0;
+            arg0->unk580 = 0;
             ret = 0;
         }
         break;
@@ -126,9 +126,9 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
             if ((u8) func_08838AB4(arg0, obj->unk298, obj->unk299) == 0) {
                 if ((bool) (arg0->unk530->unk614 & 8) == 0) {
-                    ((char *)arg0)[0x57E] = 0;
-                    ((char *)arg0)[0x57F] = 0;
-                    ((char *)arg0)[0x580] = 0;
+                    arg0->unk57E = 0;
+                    arg0->unk57F = 0;
+                    arg0->unk580 = 0;
                     ret = 0;
                 }
             }
@@ -136,10 +136,10 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         break;
     case 3:
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
-            ((char *)arg0)[0x57E] = 0;
-            ((char *)arg0)[0x57F] = 0;
-            ((char *)arg0)[0x580] = 0;
-            ((char *)arg0)[0x5FE] = 0;
+            arg0->unk57E = 0;
+            arg0->unk57F = 0;
+            arg0->unk580 = 0;
+            arg0->unk5FE = 0;
             ret = 0;
             arg0->unk5FC = 0xC;
         }

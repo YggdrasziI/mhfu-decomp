@@ -118,7 +118,7 @@ void func_09A6EB50_game_task(Unk09A652A0 *o) {
     func_08814674(D_089CBBE4, &out.x, &in.x);
     if (out.w > 0.0f) {
         g = D_089CBBEC;
-        ((char *)g)[0x534] = 9;
+        g->unk534 = 9;
         func_08890E08(D_08A631A8, 0);
         func_08825DA8(g);
         func_08832940(D_089CBBEC, out.x, out.y, 0xF0FF0000);

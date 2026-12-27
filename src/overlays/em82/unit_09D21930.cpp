@@ -65,8 +65,8 @@ void func_09D21930_em82(Unk089BB5A0 *p) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        *(s32 *)&p->unk240.x = 0;
-        *(s32 *)&p->unk240.y = 0;
+        p->unk240.x = 0.0f;
+        p->unk240.y = 0.0f;
         func_08865E64(p);
         if (p->unk240.z < 50.0f) {
             p->unk1D7 = 0;

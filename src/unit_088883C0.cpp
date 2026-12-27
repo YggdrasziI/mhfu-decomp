@@ -176,7 +176,7 @@ void Unk089CBBE4_B0::func_088883C0() {
     s1 = (Unk089CBBE4_B0 *)&g->unkB0;
     s3 = g->unkA84;
     s0 = &s1->unkA0.view0;
-    if (((u8 *)g)[0x141] == 0) {
+    if (g->unkB0[0].unk91 == 0) {
         this->unk91 = 0;
         *(s32 *)&this->unk98 = 0;
         return;
@@ -207,8 +207,8 @@ void Unk089CBBE4_B0::func_088883C0() {
         break;
     }
     this->unk91 = 1;
-    ((u8 *)g)[0xA8D] = 1;
-    ((u8 *)g)[0xA88] = 0;
+    g->unkA8D = 1;
+    g->unkA88 = 0;
 
     diff = (u16)((s3->unk1F4 ^ 0x8000) - (s0->unk82 + cam->unk32));
     if (diff > 0x100 && diff < 0x7800) {

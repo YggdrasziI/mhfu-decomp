@@ -58,7 +58,7 @@ void func_088FCF84(Unk09A5242C *arg0, s32 arg1) {
         break;
     }
     gfx = D_089CBBEC;
-    ((char *)gfx)[0x534] = 0xE;
+    gfx->unk534 = 0xE;
     func_08890E08(D_08A631A8, 5);
     func_08825DA8((Unk089CBBEC *)gfx);
     h = (extra + (func_088FCF40(arg0, arg1) + 4)) << 4;

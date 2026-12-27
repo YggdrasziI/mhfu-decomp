@@ -14,9 +14,9 @@ u8 func_09A6E5A8_game_task(Unk09A652A0 *p)
     if (p->unk1144 != 0 || p->unk1146 != 0) {
         return 1;
     }
-    kind = ((u8 *)p)[0x298];
+    kind = p->unk298;
     if (kind == 2) {
-        switch (((u8 *)p)[0x299]) {
+        switch (p->unk299) {
         case 0x1B:
         case 0x1E:
         case 0x1F:
@@ -29,7 +29,7 @@ u8 func_09A6E5A8_game_task(Unk09A652A0 *p)
         }
     }
     if (kind == 0) {
-        switch (((u8 *)p)[0x299]) {
+        switch (p->unk299) {
         case 0x7E:
             return 1;
         }

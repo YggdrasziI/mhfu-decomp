@@ -106,7 +106,7 @@ void func_088775F0(Unk08A62CB4 *arg0) {
     u16 *p;
     s16 x;
 
-    ((char *)g)[0x534] = 9;
+    g->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8((Unk089CBBEC *)g);
     func_08879488(arg0);

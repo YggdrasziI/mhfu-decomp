@@ -28,7 +28,7 @@ void func_09AEEEB8_game_task(Unk09AC46B0 *self) {
         self->unk1D5 += 1;
         self->unk410 &= ~2;
         func_09AC5228_game_task(self, 0x7C, 0, 0);
-        ((char *)self)[0x280] = 1;
+        self->unk280 = 1;
         func_09ABAEF0_game_task(self);
         break;
     case 1:

@@ -48,11 +48,11 @@ void func_09B52818_game_task(Unk09AC46B0 *self) {
     s32 i;
     Unk088CE05C *e;
 
-    ((char *)self)[0x575] = 2;
-    ((char *)self)[0x276] = 2;
-    ((char *)self)[0x613] = 1;
+    self->unk575 = 2;
+    self->unk276 = 2;
+    self->unk613 = 1;
     self->unk2BA = 10;
-    ((char *)self)[0x4B4] = 5;
+    self->unk4B4 = 5;
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;

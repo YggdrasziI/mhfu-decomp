@@ -190,7 +190,7 @@ void func_08883384(Unk08A62D8C *arg0) {
         d.x = a.x - b.x;
         d.y = a.y - b.y;
         d.z = a.z - b.z;
-        *(s32 *)&d.w = 0;
+        d.w = 0.0f;
         vec_normalize(&d, (Vec *)arg0->unk562400);
         arg0->unk562410 = atan2_vfpu(arg0->unk562400[0], arg0->unk562400[2]);
         if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {

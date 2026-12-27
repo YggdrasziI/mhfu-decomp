@@ -63,27 +63,27 @@ void func_09D1EC28_em15(Unk089BBC84 *);
 void func_09D231B8_em15(Unk089BBC84 *o) {
     Unk089BBC84_790 *q;
 
-    P(o, 0x529, u8) = 5;
-    P(o, 0x204, f32) = P(o, 0x2A0, f32);
+    o->unk529 = 5;
+    o->unk200.y = o->unk2A0;
     q = &o->unk790;
     switch (o->unk1D5) {
     case 0:
-        P(o, 0x280, u8) = 2;
+        o->unk280 = 2;
         func_09AC5228(o, 0x77, 0, 0);
         o->unk1D5++;
-        P(o, 0x1D7, u8) = 0;
-        P(o, 0x410, s32) &= ~2;
-        P(o, 0x414, s32) = 300;
+        o->unk1D7 = 0;
+        o->unk410 &= ~2;
+        o->unk414 = 300;
         break;
     case 1:
         if (dist_xz(&o->unk200, &o->unk5D0) <= 300.0f ||
-            --P(o, 0x414, s32) <= 0) {
+            --o->unk414 <= 0) {
             if (--P((char *)q, 0xA, s8) <= 0) {
                 o->unk1D5++;
                 func_09D1EC28_em15(o);
             } else {
-                P(o, 0x50E, u16)--;
-                P(o, 0x50E, u16) &= 3;
+                o->unk50E--;
+                o->unk50E &= 3;
                 func_09AD10A0(o, (char *)&o->unk5D0);
                 o->vfunc_88(2, 0x1E, 0);
             }

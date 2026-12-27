@@ -26,8 +26,6 @@ static inline void vec_xform(char *m, Vec *src, Vec *dst) {
 }
 
 /* VObj: placeholder class; the method at vtable offset 0x6C is called. */
-#define F(o, k) (*(f32 *)((char *)(o) + (k)))
-#define H(o, k) (*(s16 *)((char *)(o) + (k)))
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -71,8 +69,8 @@ void func_09A9E188_game_task(Unk09A652A0 *o, s32 arg1)
             func_088D5C74(o, 3, 4, 0x1E);
         }
         o->unk80.unk10[0].unk4 = 2.5f;
-        F(o, 0xD4) = 2.5f;
-        H(o, 0x320) = o->unk1F4;
+        o->unk80.unk10[1].unk4 = 2.5f;
+        o->unk320 = o->unk1F4;
         func_09AA5170_game_task(o, 0, 0);
         return;
     default:
@@ -80,14 +78,14 @@ void func_09A9E188_game_task(Unk09A652A0 *o, s32 arg1)
         break;
     }
     o->unk80.unk10[0].unk4 = 2.5f;
-    F(o, 0xD4) = 2.5f;
+    o->unk80.unk10[1].unk4 = 2.5f;
     func_09A6A380_game_task(o, -1);
     if (o->unk55A < 0x4C) {
         func_09A67778_game_task(o, 0, 0x22, 0);
         return;
     }
     if ((o->unk484 & 0x4000) && o->unk55A >= 0x4B && func_0884FA5C(D_089CC438, 1) == 0) {
-        H(o, 0x320) = o->unk1F4;
+        o->unk320 = o->unk1F4;
         o->vfunc_6C(0, 0x1C, 4);
         return;
     }
@@ -95,7 +93,7 @@ void func_09A9E188_game_task(Unk09A652A0 *o, s32 arg1)
         func_09A8B478_game_task(o);
     }
     if (func_088D852C(o, 0, 85.0f, -60.0f) != 0) {
-        H(o, 0x320) = o->unk1F4;
+        o->unk320 = o->unk1F4;
         func_09A67778_game_task(o, 0, 6, 0);
         return;
     }

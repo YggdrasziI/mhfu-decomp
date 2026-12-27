@@ -83,7 +83,6 @@ extern s32 func_08901664(Unk09A5242C *, s8, s8);
 #define TEST(n) (flags[(n) >> 5] & (1u << ((n) & 0x1F)))
 #define U8(o) (*(u8 *)((char *)D_089CC438 + (o)))
 #define U32(o) (*(u32 *)((char *)D_089CC438 + (o)))
-#define S32(o) (*(s32 *)((char *)D_089CC438 + (o)))
 #define COUNT (arg0->unkC2B0)
 #define AWARD(n)                                        \
     if (!func_08855278(D_089CC438, (n))) {              \
@@ -396,7 +395,7 @@ void func_088FD170(Unk09A5242C *arg0) {
     if (U8(0X6A545) >= 0x14) SET(0x176);
     if (U8(0X6A546) >= 0x14) SET(0x177);
     if (U8(0X6A547) >= 0x14) SET(0x178);
-    if (U8(0x6A548) >= 0x14 && U8(0x6A549) >= 0x14) SET(0x17A);
+    if (D_089CC438->unk4A0.unk6A09C[12] >= 0x14 && D_089CC438->unk4A0.unk6A09C[13] >= 0x14) SET(0x17A);
     s6 = &D_089CC438->unk4A0.unk672B8;
     sum = 0;
     for (i = 0; i < 7; i++) {
@@ -416,7 +415,7 @@ void func_088FD170(Unk09A5242C *arg0) {
     if (func_08855278(D_089CC438, 0xD)) SET(0xAF);
     if (func_08855278(D_089CC438, 0x26)) SET(0x17B);
     for (i = 0; i < 30; i++) {
-        if (U32(0x696EC) < D_089B86F8[i]) break;
+        if (D_089CC438->unk4A0.unk6924C < D_089B86F8[i]) break;
         SET(0xB0 + i);
     }
     if (TEST(0xCD)) {
@@ -493,14 +492,14 @@ void func_088FD170(Unk09A5242C *arg0) {
     if (((BF *)&s6->unk148)->lo == 0xFFFFFFULL) SET(0xEC);
     if (*(u64 *)&s6->unk148 == 0xFFFFFFFFFFFFULL) SET(0x188);
     if (D_089CC438->unk4A0.unk3FC8 >= 360000) SET(0xED);
-    if (S32(0x696F0) >= 200000) SET(0xEE);
-    if (S32(0x696F0) >= 999999) SET(0x189);
+    if (D_089CC438->unk4A0.unk69250 >= 200000) SET(0xEE);
+    if (D_089CC438->unk4A0.unk69250 >= 999999) SET(0x189);
     if (func_0885B048(D_08A62C50, 2) == 0xAC) {
         SET(0xEF);
         AWARD(0x15);
     }
-    if (U8(0x6AC3D) & 1) SET(0xF0);
-    if (U8(0x6AC3D) & 4) SET(0x18A);
+    if (D_089CC438->unk4A0.unk6A79D & 1) SET(0xF0);
+    if (D_089CC438->unk4A0.unk6A79D & 4) SET(0x18A);
     if (func_08855278(D_089CC438, 0x2D)) SET(0x18B);
     if (U32(0X6ADF8) & 0x8) SET(0xF1);
     if (U32(0X6ADF8) & 0x10) SET(0xF2);

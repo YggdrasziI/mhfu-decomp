@@ -23,7 +23,7 @@ extern void func_09D1CC58_em58(Unk09AC46B0 *obj);
 extern void func_09D1CD28_em58(Unk09AC46B0 *obj);
 
 void func_09D1CED0_em58(Unk09AC46B0 *obj) {
-    switch (((u8 *)obj)[0x299]) {
+    switch (obj->unk299) {
         case 0:
             func_09D1C050_em58(obj);
             break;

@@ -13,7 +13,6 @@ typedef unsigned int u32;
 typedef float f32;
 
 typedef void (Unk089BACBC::*PMF)();
-#define F(T, p, o) (*(T *)((char *)(p) + (o)))
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -43,20 +42,20 @@ extern "C" {
 void Unk089BB1CC::func_09AFA768_lobby_task(u8 arg1, char *arg2, s16 arg3, Vec *pos, Mtx *m) {
     PMF pm;
 
-    F(s32, this, 4) = 3;
-    F(s32, this, 8) = 0;
-    F(s32, this, 0xC) = 0;
+    this->unk4 = 3;
+    this->unk8 = 0;
+    this->unkC = 0;
     pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        F(PMF, this, 0x1C) = pm;
+        *(PMF *)&this->unk1C = pm;
     }
     this->unk34 = arg2;
-    F(u8, this, 0x39) = arg1;
-    F(u16, this, 0x3C) = arg3;
-    F(f32, this, 0x50) = pos->x;
-    F(f32, this, 0x54) = pos->y;
-    F(f32, this, 0x58) = pos->z;
-    F(f32, this, 0x5C) = pos->w;
+    this->unk39 = arg1;
+    this->unk3C = arg3;
+    this->unk50.x = pos->x;
+    this->unk50.y = pos->y;
+    this->unk50.z = pos->z;
+    this->unk50.w = pos->w;
     if (m != 0) {
         mtx_copy((Mtx *)((char *)this + 0xA0), m);
     } else {

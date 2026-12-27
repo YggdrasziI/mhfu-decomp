@@ -17,14 +17,14 @@ extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern u8 func_09C19080(s32, u16);
 
 void func_09A95508_lobby_task(Unk09B22D70_12C5C *a0) {
-    ((s8 *)a0)[2] = 0;
+    a0->unk2 = 0;
     if (func_09C19580(D_09CFB798, 0x65) == 1 || func_09C19580(D_09CFB798, 0x78) == 1) {
-        ((s8 *)a0)[5] = 7;
+        a0->unk5 = 7;
     } else if (func_09C19080((s32)D_09CFB798, 5) == 1) {
-        ((s8 *)a0)[5] = 6;
+        a0->unk5 = 6;
     } else if (func_09C19080((s32)D_09CFB798, 4) == 1) {
-        ((s8 *)a0)[5] = 5;
+        a0->unk5 = 5;
     } else {
-        ((s8 *)a0)[5] = 3;
+        a0->unk5 = 3;
     }
 }

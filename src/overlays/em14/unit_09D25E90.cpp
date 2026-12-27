@@ -16,8 +16,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-#define W(o, off) (*(s32 *)((char *)(o) + (off)))
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
@@ -84,27 +82,27 @@ void func_09D25E90_em14(Unk089BBD80 *p) {
                 p->unk29A = base_id(D_09A4F060);
                 switch ((s16)(p->unk322 % 4)) {
                 case 0:
-                    W(p, 0x200) = 0x460B2ACD;
-                    W(p, 0x204) = 0xC47A0000;
-                    W(p, 0x208) = 0x4627DA66;
+                    *(s32 *)&p->unk200.x = 0x460B2ACD;
+                    *(s32 *)&p->unk200.y = 0xC47A0000;
+                    *(s32 *)&p->unk200.z = 0x4627DA66;
                     p->unk1F4 = 0x5BB5;
                     break;
                 case 1:
-                    W(p, 0x200) = 0x46151F33;
-                    W(p, 0x204) = 0xC47A0000;
-                    W(p, 0x208) = 0x45FA7CCD;
+                    *(s32 *)&p->unk200.x = 0x46151F33;
+                    *(s32 *)&p->unk200.y = 0xC47A0000;
+                    *(s32 *)&p->unk200.z = 0x45FA7CCD;
                     p->unk1F4 = 0x24FB;
                     break;
                 case 2:
-                    W(p, 0x200) = 0x46428D33;
-                    W(p, 0x204) = 0xC47A0000;
-                    W(p, 0x208) = 0x45FDDB33;
+                    *(s32 *)&p->unk200.x = 0x46428D33;
+                    *(s32 *)&p->unk200.y = 0xC47A0000;
+                    *(s32 *)&p->unk200.z = 0x45FDDB33;
                     p->unk1F4 = 0xCB61;
                     break;
                 case 3:
-                    W(p, 0x200) = 0x4646BE66;
-                    W(p, 0x204) = 0xC47A0000;
-                    W(p, 0x208) = 0x46177533;
+                    *(s32 *)&p->unk200.x = 0x4646BE66;
+                    *(s32 *)&p->unk200.y = 0xC47A0000;
+                    *(s32 *)&p->unk200.z = 0x46177533;
                     p->unk1F4 = 0xCFA3;
                     break;
                 }
@@ -115,27 +113,27 @@ void func_09D25E90_em14(Unk089BBD80 *p) {
                 p->unk29A = base_id2(D_09A4F060);
                 switch ((s16)(p->unk322 % 4)) {
                 case 0:
-                    W(p, 0x200) = 0x462A1C66;
-                    W(p, 0x204) = 0xC47A0000;
-                    W(p, 0x208) = 0x4632DACD;
+                    *(s32 *)&p->unk200.x = 0x462A1C66;
+                    *(s32 *)&p->unk200.y = 0xC47A0000;
+                    *(s32 *)&p->unk200.z = 0x4632DACD;
                     p->unk1F4 = 0x91D3;
                     break;
                 case 1:
-                    W(p, 0x200) = 0x4619959A;
-                    W(p, 0x204) = 0xC47A0000;
-                    W(p, 0x208) = 0x46084666;
+                    *(s32 *)&p->unk200.x = 0x4619959A;
+                    *(s32 *)&p->unk200.y = 0xC47A0000;
+                    *(s32 *)&p->unk200.z = 0x46084666;
                     p->unk1F4 = 0x1B78;
                     break;
                 case 2:
-                    W(p, 0x200) = 0x46057266;
-                    W(p, 0x204) = 0xC47A0000;
-                    W(p, 0x208) = 0x461F8D9A;
+                    *(s32 *)&p->unk200.x = 0x46057266;
+                    *(s32 *)&p->unk200.y = 0xC47A0000;
+                    *(s32 *)&p->unk200.z = 0x461F8D9A;
                     p->unk1F4 = 0x73BF;
                     break;
                 case 3:
-                    W(p, 0x200) = 0x4612F666;
-                    W(p, 0x204) = 0xC47A0000;
-                    W(p, 0x208) = 0x461D6CCD;
+                    *(s32 *)&p->unk200.x = 0x4612F666;
+                    *(s32 *)&p->unk200.y = 0xC47A0000;
+                    *(s32 *)&p->unk200.z = 0x461D6CCD;
                     p->unk1F4 = 0x7556;
                     break;
                 }

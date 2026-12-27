@@ -43,7 +43,7 @@ void func_09C29E40_game_sub(void)
         *(s16 *)&D_089CC438->unk390[j].unk0 = 0;
         D_089CC438->unk390[j].unk2 = 0;
     }
-    n = D_09CD3208_game_sub[((char *)D_09B23940)[6]];
+    n = D_09CD3208_game_sub[(char)D_09B23940->unk6];
     n += func_088900C4(D_08A631A0, 1) & 1;
     for (i = 0; i < n; i++) {
         e = D_09CD12A8_game_sub;

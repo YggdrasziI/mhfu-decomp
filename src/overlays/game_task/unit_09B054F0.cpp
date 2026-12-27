@@ -20,9 +20,9 @@ extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 void Unk089BC560::vfunc_F0() {
     if (D_089CC438->unk1C % 60 == 0) {
         Vec v;
-        *(s32 *)&v.x = 0;
+        v.x = 0.0f;
         v.y = 50.0f;
-        *(s32 *)&v.z = 0;
+        v.z = 0.0f;
         func_09C60E48(this, 3, 15, &v, 1.2f);
     }
 }

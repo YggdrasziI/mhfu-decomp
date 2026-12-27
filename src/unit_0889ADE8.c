@@ -31,7 +31,7 @@ s32 func_0889ADE8(Unk09A0B544 *arg0) {
     s32 j;
     u8 *table;
 
-    count = ((u8 *)arg0)[0xBBD];
+    count = arg0->unkBBC.unk1;
     entry = (u8 *)arg0 + 0xBC0;
     found = 0;
     for (i = 0; i < count; i++, entry += 0xC8) {

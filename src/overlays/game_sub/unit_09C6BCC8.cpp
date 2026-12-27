@@ -113,8 +113,8 @@ void func_09C6BCC8_game_sub(UnkObj_A *ent, u8 a, s32 b) {
             if (a == 3) {
                 o->unk40 = o->unkC->unk1E6;
                 h = D_089CC438;
-                if ((s32)(ent->unk1E6 == ((u8 *)h)[0x28]) == 1) {
-                    ((u8 *)h)[0x38D]++;
+                if ((s32)(ent->unk1E6 == h->unk28) == 1) {
+                    h->unk38D++;
                 }
                 o->unk1F0 = 0x459C4000;
                 vec_set(&o->unk1E0, o->unk10.x, o->unk10.y, o->unk10.z, 0.0f);

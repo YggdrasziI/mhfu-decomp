@@ -19,11 +19,11 @@ void func_09BB2AF8_game_task(UnkObj_A *p);
 void func_09BB4E18_game_task(UnkObj_A *p);
 
 void func_09A8ADB8_game_task(UnkObj_A *p) {
-    if (((u8 *)p)[0x299] == 0x63) {
+    if (p->unk299 == 0x63) {
         func_09A8AEB0_game_task((UnkObj_A *)(u8 *)p);
         return;
     }
-    switch (((u8 *)p)[0x1E8]) {
+    switch (p->unk1E8) {
     case 0:
         func_09BA09E0_game_task(p);
         break;

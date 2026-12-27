@@ -35,7 +35,7 @@ void func_09D20678_em02(Unk089BE6B0 *p) {
     case 0:
         (p->unk1D5)++;
         p->unk410 &= ~2;
-        ((char *)p)[0x280] = 2;
+        p->unk280 = 2;
         q->unk54 = 0x100;
         if (p->unk324[0] != 0x3F2) {
             func_09AC5520(p, 0x3F2, 0, 0, 0);

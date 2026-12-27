@@ -21,13 +21,13 @@ void func_09D22500_em02(Unk089BE6B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        ((char *)p)[0x280] = 0;
+        p->unk280 = 0;
         func_09AC5228(p, 0x23, 0, 0);
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            ((char *)p)[0x280] = 2;
+            p->unk280 = 2;
             func_09AC5228(p, 0x28, 0, 0);
             func_09D1F108_em02(p, 4);
         }
@@ -37,7 +37,7 @@ void func_09D22500_em02(Unk089BE6B0 *p) {
         q->unk10 -= p->unk240.z;
         if (q->unk10 <= 0.0f) {
             p->unk1D5 += 1;
-            ((char *)p)[0x280] = 0;
+            p->unk280 = 0;
             p->unk200.y = p->unk2CC;
             func_09AC5228(p, 0x24, 0, 0);
         }

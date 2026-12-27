@@ -36,7 +36,7 @@ void func_09AEBA10_game_task(Unk089BC26C *o) {
     case 0:
         o->unk1D5 += 1;
         o->unk410 &= ~2;
-        ((char *)o)[0x280] = 4;
+        o->unk280 = 4;
         func_09AC5228_game_task(o, 0x72, 0, 0);
         o->unk414 = 0x84;
         func_08865E40(o);

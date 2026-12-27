@@ -21,9 +21,9 @@ void Unk089BCD40::vfunc_F0() {
     Vec v;
 
     if (D_089CC438->unk1C % 60 == 0) {
-        *(s32 *)&v.x = 0;
+        v.x = 0.0f;
         v.y = 50.0f;
-        *(s32 *)&v.z = 0;
+        v.z = 0.0f;
         func_09C60E48(this, 3, 0, &v, 1.0f);
     }
 }

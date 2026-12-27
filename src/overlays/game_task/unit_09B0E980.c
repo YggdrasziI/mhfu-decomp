@@ -11,9 +11,9 @@ void func_09B0EA00_game_task(Unk09AC46B0 *arg0);
 void func_09B0EA80_game_task(Unk09AC46B0 *arg0);
 
 void func_09B0E980_game_task(Unk09AC46B0 *arg0) {
-    ((u8 *)arg0)[0x460] = ((u8 *)arg0)[0x298];
-    ((u8 *)arg0)[0x461] = ((u8 *)arg0)[0x299];
-    switch (((u8 *)arg0)[0x299]) {
+    arg0->unk460 = arg0->unk298;
+    arg0->unk461 = arg0->unk299;
+    switch (arg0->unk299) {
     case 0:
         func_09B0E9F8_game_task(arg0);
         break;

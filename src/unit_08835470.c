@@ -96,22 +96,22 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
 
     switch (arg1) {
     case 0:
-        ((char *)arg0)[0x534] = 9;
+        arg0->unk534 = 9;
         break;
     case 1:
-        ((char *)arg0)[0x534] = 10;
+        arg0->unk534 = 10;
         break;
     case 2:
-        ((char *)arg0)[0x534] = 11;
+        arg0->unk534 = 11;
         break;
     case 3:
-        ((char *)arg0)[0x534] = 12;
+        arg0->unk534 = 12;
         break;
     case 4:
-        ((char *)arg0)[0x534] = 13;
+        arg0->unk534 = 13;
         break;
     case 5:
-        ((char *)arg0)[0x534] = 14;
+        arg0->unk534 = 14;
         break;
     }
     func_08890E08(D_08A631A8, (s8)arg1);

@@ -22,7 +22,7 @@ void func_09AF6260_game_task(Unk09AC46B0 *o) {
     case 0:
         o->unk1D5 = s + 1;
         func_09AC5228_game_task(o, 0xD, 0, 0);
-        *(s32 *)&o->unk240.y = 0;
+        o->unk240.y = 0.0f;
         o->unk250.y = -0.5f;
         break;
     case 1:

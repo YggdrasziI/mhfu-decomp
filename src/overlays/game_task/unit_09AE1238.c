@@ -23,9 +23,9 @@ extern void func_09AE11A0_game_task(Unk09AC46B0 *self);
 
 void func_09AE1238_game_task(Unk09AC46B0 *self)
 {
-    ((u8 *)self)[0x460] = ((u8 *)self)[0x298];
-    ((u8 *)self)[0x461] = ((u8 *)self)[0x299];
-    switch (((u8 *)self)[0x299]) {
+    self->unk460 = self->unk298;
+    self->unk461 = self->unk299;
+    switch (self->unk299) {
     case 0:
         func_09AE0AF8_game_task(self);
         break;

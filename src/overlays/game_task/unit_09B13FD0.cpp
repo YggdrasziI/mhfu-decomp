@@ -72,7 +72,7 @@ void func_09B13FD0_game_task(Unk09AC46B0 *p) {
             *(s32 *)&p->unk200.z = 0x462AC400;
             p->unk1F4 = 0xA88A;
             func_08865E40(p);
-            *(s32 *)&p->unk240.x = 0;
+            p->unk240.x = 0.0f;
             *(s32 *)&p->unk240.y = 0xC0400000;
             *(s32 *)&p->unk240.z = 0x41200000;
             p->unk414 = 0xB6;
@@ -90,7 +90,7 @@ void func_09B13FD0_game_task(Unk09AC46B0 *p) {
             *(s32 *)&p->unk200.z = 0x463D1400;
             p->unk1F4 = 0x1222;
             func_08865E40(p);
-            *(s32 *)&p->unk240.x = 0;
+            p->unk240.x = 0.0f;
             *(s32 *)&p->unk240.y = 0x3F800000;
             *(s32 *)&p->unk240.z = 0x41400000;
             p->unk414 = 0x79;
@@ -140,7 +140,7 @@ void func_09B13FD0_game_task(Unk09AC46B0 *p) {
             *(s32 *)&p->unk200.z = 0x46113ECD;
             p->unk1F4 = 0x2CCD;
             func_08865E40(p);
-            *(s32 *)&p->unk240.x = 0;
+            p->unk240.x = 0.0f;
             *(s32 *)&p->unk240.y = 0xC0400000;
             *(s32 *)&p->unk240.z = 0x40400000;
             p->unk414 = 0x29;

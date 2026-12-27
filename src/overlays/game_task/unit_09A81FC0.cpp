@@ -117,7 +117,7 @@ void func_09A81FC0_game_task(Unk089BB330 *o) {
         in.z = -10.0f;
         vec_xform(&in, &m, &out);
         o->unk240.x = out.x;
-        *(s32 *)&o->unk240.y = 0;
+        o->unk240.y = 0.0f;
         o->unk240.z = out.z;
         ang.x = 0;
         ang.y = o->unk360 + 0x8000;

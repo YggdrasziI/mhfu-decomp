@@ -13,7 +13,7 @@ void func_09B0E188_game_task(Unk09AC46B0 *arg0, u16 arg1, u8 arg2);
 }
 
 void func_09B0E188_game_task(Unk09AC46B0 *arg0, u16 arg1, u8 arg2) {
-    ((char *)arg0)[0x280] = 0;
+    arg0->unk280 = 0;
     switch ((u16)arg1) {
     case 0:
         if (arg0->unk4B9 == 1) {

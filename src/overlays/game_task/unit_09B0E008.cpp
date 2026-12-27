@@ -38,6 +38,6 @@ void func_09B0E008_game_task(Unk09AC46B0 *p, u16 id, u8 arg2) {
         func_09ACC930_game_task(p);
         break;
     }
-    ((char *)p)[0x280] = 0;
+    p->unk280 = 0;
     func_09AC8690_game_task(p, 0, id, arg2);
 }

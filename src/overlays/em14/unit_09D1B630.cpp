@@ -14,7 +14,7 @@ extern u8 func_09D1F9B8_em14(Unk089BBD80 *);
 
 unsigned char Unk089BBD80::vfunc_E0() {
     if (func_09D1F9B8_em14(this) == 0) {
-        if (((u8 *)this)[0x280] != 2 && this->unk579 == 0) {
+        if (this->unk280 != 2 && this->unk579 == 0) {
             return 1;
         }
     }

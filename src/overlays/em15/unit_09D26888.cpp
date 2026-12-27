@@ -13,8 +13,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-#define W(o, off) (*(s32 *)((char *)(o) + (off)))
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
@@ -36,9 +34,9 @@ void func_09D26888_em15(Unk089BBC84 *p) {
             k = D_09CE4808[idx];
             k = (k != 0xFFFF) ? k : idx;
             if (k == 0x16) {
-                W(p, 0x200) = 0x45B2D000;
-                W(p, 0x204) = 0x450FC000;
-                W(p, 0x208) = 0x45977000;
+                *(s32 *)&p->unk200.x = 0x45B2D000;
+                *(s32 *)&p->unk200.y = 0x450FC000;
+                *(s32 *)&p->unk200.z = 0x45977000;
                 p->unk1F4 = 0x2000;
                 p->unk280 = 2;
                 func_09AC8EE0(p, 0xF, 0, 0);

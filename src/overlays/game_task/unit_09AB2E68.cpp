@@ -19,10 +19,6 @@
 typedef unsigned char u8;
 typedef int s32;
 
-#define NEXT(o) (*(UnkObj_A **)((char *) (o) + 0x1C4))
-#define PREV(o) (*(UnkObj_A **)((char *) (o) + 0x1C8))
-#define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
-
 extern "C" {
 
 extern Unk09A4F0D0 *D_09A4F0D0;
@@ -35,29 +31,29 @@ extern void func_088688C8(Unk08A62C5C *, UnkObj_A *);
 extern void func_08859C40(void *, UnkObj_A *);
 
 static inline void unlink(UnkObj_A *obj, Unk08A62C5C *g) {
-    UnkObj_A *next = NEXT(obj);
-    UnkObj_A *prev = PREV(obj);
+    UnkObj_A *next = ((UnkObj_A *)obj->unk1C4);
+    UnkObj_A *prev = ((UnkObj_A *)obj->unk1C8);
 
     if (next == 0 && prev == 0) {
-        if (((void **)&g->unk80028)[LIST(obj)] != obj) {
+        if (((void **)&g->unk80028)[obj->unk1C0] != obj) {
             return;
         }
-        ((void **)&g->unk80028)[LIST(obj)] = 0;
+        ((void **)&g->unk80028)[obj->unk1C0] = 0;
     }
     if (next != 0) {
         if (prev != 0) {
-            PREV(next) = prev;
+            *(UnkObj_A * *)&next->unk1C8 = prev;
         } else {
-            ((void **)&g->unk80028)[LIST(obj)] = next;
-            PREV(next) = 0;
+            ((void **)&g->unk80028)[obj->unk1C0] = next;
+            next->unk1C8 = 0;
         }
     }
     if (prev != 0) {
         if (next != 0) {
-            NEXT(prev) = next;
+            *(UnkObj_A * *)&prev->unk1C4 = next;
         } else {
-            NEXT(prev) = 0;
-            ((void **)&g->unk80064)[LIST(obj)] = prev;
+            prev->unk1C4 = 0;
+            ((void **)&g->unk80064)[obj->unk1C0] = prev;
         }
     }
     g->unk800A0--;

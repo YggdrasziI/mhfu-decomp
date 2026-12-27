@@ -39,7 +39,7 @@ void func_09B4E4C8_game_task(Unk09AC46B0 *o, u8 k) {
     } else if (y > 60.0f + base) {
         o->unk250.y = -t->a;
     } else {
-        *(s32 *)&o->unk250.y = 0;
+        o->unk250.y = 0.0f;
         o->unk240.y *= 0.8f;
     }
     if (o->unk240.y > t->b) {

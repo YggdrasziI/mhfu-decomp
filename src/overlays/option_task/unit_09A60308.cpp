@@ -73,7 +73,7 @@ void Unk089BAC0C::func_09A60308_option_task() {
     box.wE = D_09A60CAE_option_task;
     box.l10 = D_09A60CB0_option_task;
     st = D_089CBBEC;
-    ((char *)st)[0x534] = 10;
+    st->unk534 = 10;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8((Unk089CBBEC *)st);
     box.wE = 0x6A;

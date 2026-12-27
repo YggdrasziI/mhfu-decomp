@@ -25,9 +25,9 @@ void func_09B00FB0_game_task(Unk089BC560 *p) {
     s32 ok;
 
     q = &p->unk790;
-    switch (((u8 *)p)[0x1D5]) {
+    switch (p->unk1D5) {
     case 0:
-        p->unk1D5 = ((u8 *)p)[0x1D5] + 1;
+        p->unk1D5 = p->unk1D5 + 1;
         p->unk76A = (u16)func_09AC8AF0_game_task(p, &p->unk200, &p->unk5D0) - p->unk1F4 + 0x8000;
         if (q->unkE < 0x8000) {
             func_09AC5228_game_task(p, 0x21, 0, 0);

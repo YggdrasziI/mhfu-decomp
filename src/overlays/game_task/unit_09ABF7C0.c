@@ -8,6 +8,6 @@
 typedef unsigned char u8;
 
 u8 *func_09ABF7C0_game_task(Unk09AC46B0 *self, u8 *p) {
-    ((char *)self)[0x52D] = *p;
+    self->unk52D = *p;
     return p + 1;
 }

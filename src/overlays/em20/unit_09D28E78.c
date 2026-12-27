@@ -27,7 +27,7 @@ void func_09D28E78_em20(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        ((char *)p)[0x280] = 2;
+        p->unk280 = 2;
         p->unk410 &= ~2;
         p->unk1F0 = 0;
         p->unk1F8 = 0;
@@ -77,7 +77,7 @@ void func_09D28E78_em20(Unk09AC46B0 *p) {
             p->unk200.y = p->unk2CC;
             p->unk1F0 = 0;
             p->unk1F8 = 0;
-            ((char *)p)[0x280] = 0;
+            p->unk280 = 0;
             func_08812F90(D_089CBBE4, 1, (UnkObj_A *)p);
         }
         break;

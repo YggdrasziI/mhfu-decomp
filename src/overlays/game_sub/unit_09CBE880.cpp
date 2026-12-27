@@ -231,7 +231,7 @@ void Unk089BE2D0::vfunc_18() {
 
     e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     this->unk40.x = e->unk200.x;
-    *(s32 *)&this->unk40.y = 0;
+    this->unk40.y = 0.0f;
     this->unk40.z = e->unk200.z;
     this->unk50 = this->unk50 + 1;
 }

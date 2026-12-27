@@ -23,7 +23,7 @@ void Unk089BCC44::vfunc_F0() {
     Vec v;
 
     if (D_089CC438->unk1C % 60 == 0) {
-        *(s32 *)&v.x = 0;
+        v.x = 0.0f;
         v.y = 40.0f;
         v.z = 45.0f;
         func_09C60E48(this, 3, 17, &v, 1.0f);

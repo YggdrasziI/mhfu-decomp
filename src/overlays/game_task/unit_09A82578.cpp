@@ -146,8 +146,8 @@ void func_09A82578_game_task(Unk089BB330 *o) {
                 o->unk120C = 2;
                 o->unk240.x = 0;
                 o->unk240.z = 0;
-                *(s32 *)&o->unk250.x = 0;
-                *(s32 *)&o->unk250.z = 0;
+                o->unk250.x = 0.0f;
+                o->unk250.z = 0.0f;
                 o->unk15FC = 90;
             }
         }

@@ -48,8 +48,8 @@ void func_09AB7200_lobby_task(Unk089BAFB8 *o) {
         } else {
             zoom = 1.0f;
         }
-        x = ((s8 *)D_08A62C64)[2];
-        y = ((s8 *)D_08A62C64)[4];
+        x = *(s8 *)&D_08A62C64->unk2;
+        y = *(s8 *)&D_08A62C64->unk4;
         x = dead_zone(x);
         y = dead_zone(y);
         if (x < 0) {

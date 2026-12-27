@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09BA4240_game_task.
  */
 
+#include "unk_objects.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -10,35 +12,28 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
-#define S8(p, o) (*(s8 *)((p) + (o)))
-#define U16(p, o) (*(u16 *)((p) + (o)))
-#define S16(p, o) (*(s16 *)((p) + (o)))
-
-
-
-void func_09BA4240_game_task(char *p) {
-    if (S8(p, 0x67E) == 0) {
-        U8(p, 0x1A8) = 0;
-        U8(p, 0x1A9) = 0;
+void func_09BA4240_game_task(Unk09A652A0 *p) {
+    if (p->unk67E == 0) {
+        p->unk80.unk128[0] = 0;
+        p->unk80.unk128[1] = 0;
         return;
     }
-    U8(p, 0x1A8) = 0;
-    U8(p, 0x1A9) = 1;
-    S16(p, 0x1B8) = 0x580;
-    if (S8(p, 0x67E) > 0) {
-        S16(p, 0x1BA) = 0x5E5;
-        S16(p, 0x1B0) = S8(p, 0x67E);
-        S16(p, 0x1B2) = S8(p, 0x67E);
+    p->unk80.unk128[0] = 0;
+    p->unk80.unk128[1] = 1;
+    p->unk80.unk138[0] = 0x580;
+    if (p->unk67E > 0) {
+        p->unk80.unk138[1] = 0x5E5;
+        p->unk80.unk130[0] = p->unk67E;
+        p->unk80.unk130[1] = p->unk67E;
     } else {
-        S16(p, 0x1BA) = 0x5E6;
-        S16(p, 0x1B0) = -S8(p, 0x67E);
-        S16(p, 0x1B2) = -S8(p, 0x67E);
+        p->unk80.unk138[1] = 0x5E6;
+        p->unk80.unk130[0] = -p->unk67E;
+        p->unk80.unk130[1] = -p->unk67E;
     }
-    if (U16(p, 0x1B0) > 0x64) {
-        U16(p, 0x1B0) = 0x64;
+    if (p->unk80.unk130[0] > 0x64) {
+        p->unk80.unk130[0] = 0x64;
     }
-    if (U16(p, 0x1B2) > 0x64) {
-        U16(p, 0x1B2) = 0x64;
+    if (p->unk80.unk130[1] > 0x64) {
+        p->unk80.unk130[1] = 0x64;
     }
 }

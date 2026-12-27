@@ -17,9 +17,9 @@ u8 *func_09AB7520_game_task(Unk09AC46B0 *self, u8 *p) {
     case 0:
         {
             u8 v = *p;
-            ((u8 *)self)[0x543] = ((u8 *)self)[0x4B9];
+            self->unk543 = self->unk4B9;
             p++;
-            if (((u8 *)self)[0x4B9] != v) {
+            if (self->unk4B9 != v) {
                 for (;;) {
                     if (p[0] == 0xB && p[1] == 1) {
                         break;

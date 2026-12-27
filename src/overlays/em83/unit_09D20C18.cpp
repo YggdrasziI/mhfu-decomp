@@ -46,7 +46,7 @@ void func_09D20C18_em83(Unk089BB4A4 *o) {
         func_09AC8DE0(o, (char *)&p->unk20);
         if (o->unk240.y < -50.0f) {
             o->unk240.y = -50.0f;
-            *(s32 *)&o->unk250.y = 0;
+            o->unk250.y = 0.0f;
         }
         if (o->unk200.y < o->unk2CC) {
             o->unk200.y = o->unk2CC;

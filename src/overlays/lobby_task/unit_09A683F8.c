@@ -11,10 +11,10 @@ typedef int s32;
 typedef unsigned int u32;
 
 void func_09A683F8_lobby_task(Unk09B22D70_DA88 *p) {
-    ((s8 *)p)[3] = 0;
-    ((s8 *)p)[2] = 0;
-    ((s8 *)p)[1] = 0;
-    ((s8 *)p)[0] = 0;
-    ((s8 *)p)[0x21] = 0;
-    ((s8 *)p)[0x22] = 0;
+    p->unk3 = 0;
+    p->unk2 = 0;
+    p->unk1 = 0;
+    p->unk0 = 0;
+    p->unk21 = 0;
+    p->unk22 = 0;
 }

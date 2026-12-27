@@ -34,7 +34,7 @@ s32 func_09A78D58_download_task(void) {
             return 0;
         }
         D_09AAD6E8_download_task->unk1 = 0x24;
-        ((char *)D_09AAD6E0_download_task)[0x740] = 0x1D;
+        D_09AAD6E0_download_task->unk740 = 0x1D;
         return 1;
     }
     return 0;

@@ -17,7 +17,7 @@ void func_09D1BFE8_em58(Unk089BEF04 *obj);
 }
 
 void func_09D1BFE8_em58(Unk089BEF04 *obj) {
-    switch (((u8 *)obj)[0x299]) {
+    switch (obj->unk299) {
     case 0:
         func_09D1BB10_em58(obj);
         break;

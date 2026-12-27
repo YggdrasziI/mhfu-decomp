@@ -13,7 +13,7 @@ typedef unsigned short u16;
 s32 func_08851F20(Unk089CC438 *arg0, s32 arg1) {
     Unk089CC438_30 *p = &arg0->unk30[arg1];
 
-    if (((u8 *)p)[0x31] == 5) {
+    if (p->unk30[0].unk1 == 5) {
         return *(u16 *)&D_08959FCC[p->unk30[0].unk2];
     }
     return *(u16 *)&D_08960B9C[p->unk30[0].unk2];

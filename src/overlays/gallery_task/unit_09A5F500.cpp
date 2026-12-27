@@ -103,7 +103,7 @@ static inline u8 busy(void) {
 static inline void set_mode(s8 m, s32 a) {
     Unk089CBBEC *s = D_089CBBEC;
 
-    ((char *)s)[0x534] = m;
+    s->unk534 = m;
     func_08890E08(D_08A631A8, a);
     func_08825DA8((Unk089CBBEC *)s);
 }
@@ -269,8 +269,8 @@ void Unk089BAC94::func_09A5F500_gallery_task() {
                 strcpy((char *)D_089CC438 + 0x428, func_0885151C(D_089CC438, D_089ACAF8[ent->b3 & 0xFFF]));
                 D_089CC438->unk482 = (this->unk20 << 8) + this->unk21;
                 g = D_089CC438;
-                ((char *)g)[0x30] = 1;
-                ((char *)g)[0x40] = ((char *)g)[0x41] = ((char *)g)[0x42] = ((char *)g)[0x43] = ((char *)g)[0x44] = 0;
+                g->unk30[0].unk0 = 1;
+                g->unk30[0].unk10[0] = g->unk30[0].unk10[1] = g->unk30[0].unk10[2] = g->unk30[0].unk10[3] = g->unk30[0].unk10[4] = 0;
                 q = (char *)g->unk30;
                 memset(q + 0x2C, 0, 4);
                 memset(q + 0x30, 0, 0xC);

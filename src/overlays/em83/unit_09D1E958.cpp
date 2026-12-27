@@ -22,7 +22,7 @@ void func_09D1E958_em83(Unk089BB4A4 *o, u8 mode, u8 flag)
 {
     s32 n;
 
-    ((u8 *)o)[0x280] = mode;
+    o->unk280 = mode;
     if (flag == 0) {
         /* Separate n = 0 in default and case 1 joined by a goto: keeps the
          * case 1 compare and makes default fall into the case 1 call. */

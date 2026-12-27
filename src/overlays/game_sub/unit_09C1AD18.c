@@ -34,5 +34,5 @@ void func_09C1AD18_game_sub(Unk09CFB898 *a0)
         a0->unk8C[i] = k;
         used |= 1 << k;
     }
-    ((char *)D_089CBBEC)[0x1190] = 0;
+    D_089CBBEC->unk1190 = 0;
 }

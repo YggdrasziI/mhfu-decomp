@@ -68,8 +68,8 @@ extern "C" void func_09D20038_em59(Unk089BF0D8 *p) {
         p->unk1D5 += 1;
         p->unk1D7 = 0;
         p->unk410 &= ~2;
-        *(s32 *)&p->unk240.x = 0;
-        *(s32 *)&p->unk240.y = 0;
+        p->unk240.x = 0.0f;
+        p->unk240.y = 0.0f;
         func_08865E64(p);
         if (p->unk240.z <= 50.0f) {
             p->unk240.z = 50.0f;

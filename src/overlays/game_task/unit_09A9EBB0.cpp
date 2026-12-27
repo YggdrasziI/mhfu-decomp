@@ -23,7 +23,7 @@ void func_09A9EBB0_game_task(UnkObj_A *obj) {
     if (obj->unk1D5 == 0) {
         (obj->unk1D5)++;
         func_08865A64(obj, 0x20000);
-        ((char *)obj)[0x1D6] = 0;
+        obj->unk1D6 = 0;
         if (obj->unk324[0] == 0x22) {
             if ((u8)func_08864348(46.0f, &obj->unk80, 0) != 0) {
                 func_088D5C74(obj, 0x22, 0, 0x2E);
@@ -38,7 +38,7 @@ void func_09A9EBB0_game_task(UnkObj_A *obj) {
             }
         }
     } else {
-        ((char *)obj)[0x1D6] = 1;
+        obj->unk1D6 = 1;
     }
     obj->unk2BA = 2;
     func_09A6F4C0_game_task(obj, 0x8002, 0, 0);

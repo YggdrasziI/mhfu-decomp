@@ -6,7 +6,7 @@
 #pragma exceptions off
 
 Unk089C43E0::Unk089C43E0() {
-    ((char *)this)[0x460] = 0;
+    this->unk460 = 0;
 }
 
 Unk089C43E0 D_09D63810_stage106;

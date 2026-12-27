@@ -52,11 +52,11 @@ void func_09B1C5B0_game_task(Unk089BC950 *o)
         }
         if (o->unk240.y < -50.0f) {
             o->unk240.y = -50.0f;
-            *(s32 *)&o->unk250.y = 0;
+            o->unk250.y = 0.0f;
         }
         if (o->unk240.z < 20.0f) {
             o->unk240.z = 20.0f;
-            *(s32 *)&o->unk250.z = 0;
+            o->unk250.z = 0.0f;
         }
         if (o->unk240.y < 0.0f && o->unk200.y <= o->unk2CC) {
             o->unk1D5 += 1;

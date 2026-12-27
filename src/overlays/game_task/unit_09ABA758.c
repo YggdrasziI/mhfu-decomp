@@ -13,7 +13,7 @@ char *func_09ABA758_game_task(Unk09AC46B0 *p, char *arg1) {
 
     p->unk506 = 1;
     p->unk508 = 0;
-    v = ((u8 *)p)[0x511];
+    v = p->unk511;
     if (v == 0xFF) {
         p->unk504 = 0xFF;
     } else {

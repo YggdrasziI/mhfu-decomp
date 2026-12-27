@@ -29,8 +29,8 @@ void func_09D20778_em40(Unk089BB798 *p) {
         p->unk280 = 2;
         func_09AC5228(p, 0xC, 0, 0);
         func_08865E64(p);
-        *(s32 *)&p->unk240.y = 0;
-        *(s32 *)&p->unk240.x = 0;
+        p->unk240.y = 0.0f;
+        p->unk240.x = 0.0f;
         s->unk18 = 1;
         break;
     case 1:

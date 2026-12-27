@@ -39,5 +39,5 @@ void func_08821ADC(Unk089CBBEC *arg0, Owner *arg1, Ent *arg2) {
     e->h4 = arg2->h4;
     e->t = arg2->t;
     func_088D897C(arg1);
-    ((char *)arg0)[0x1206] = 1;
+    arg0->unk1206 = 1;
 }

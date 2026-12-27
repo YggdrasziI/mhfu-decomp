@@ -19,9 +19,6 @@
 typedef unsigned char u8;
 typedef int s32;
 
-#define NEXT(o) (*(Unk09A652A0 **)((char *) (o) + 0x1C4))
-#define PREV(o) (*(Unk09A652A0 **)((char *) (o) + 0x1C8))
-#define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
 #define HEAD(g, k) (((Unk09A652A0 **) (g)->unk80028)[k])
 #define TAIL(g, k) (((Unk09A652A0 **) (g)->unk80064)[k])
 #define COUNT(g) ((g)->unk800A0)
@@ -48,29 +45,29 @@ void func_088DB990(Unk09A4F0C4 *arg0) {
 }
 
 static inline void unlink(Unk08A62C5C *g, Unk09A652A0 *obj) {
-    Unk09A652A0 *next = NEXT(obj);
-    Unk09A652A0 *prev = PREV(obj);
+    Unk09A652A0 *next = ((Unk09A652A0 *)obj->unk1C4);
+    Unk09A652A0 *prev = ((Unk09A652A0 *)obj->unk1C8);
 
     if (next == 0 && prev == 0) {
-        if (HEAD(g, LIST(obj)) != obj) {
+        if (HEAD(g, obj->unk1C0) != obj) {
             return;
         }
-        HEAD(g, LIST(obj)) = 0;
+        HEAD(g, obj->unk1C0) = 0;
     }
     if (next != 0) {
         if (prev != 0) {
-            PREV(next) = prev;
+            *(Unk09A652A0 * *)&next->unk1C8 = prev;
         } else {
-            HEAD(g, LIST(obj)) = next;
-            PREV(next) = 0;
+            HEAD(g, obj->unk1C0) = next;
+            next->unk1C8 = 0;
         }
     }
     if (prev != 0) {
         if (next != 0) {
-            NEXT(prev) = next;
+            *(Unk09A652A0 * *)&prev->unk1C4 = next;
         } else {
-            NEXT(prev) = 0;
-            TAIL(g, LIST(obj)) = prev;
+            prev->unk1C4 = 0;
+            TAIL(g, obj->unk1C0) = prev;
         }
     }
     COUNT(g)--;

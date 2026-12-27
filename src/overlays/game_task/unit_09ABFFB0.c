@@ -18,7 +18,7 @@ u8 *func_09ABFFB0_game_task(Unk09AC46B0 *self, u8 *p) {
         {
         u8 v = *p;
         p++;
-        if (((u8 *)self)[0x3CF] != v) {
+        if (self->unk3CF != v) {
             for (;;) {
                 if (p[0] == 0x32 && p[1] == 1) {
                     break;

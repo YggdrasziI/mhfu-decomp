@@ -20,7 +20,7 @@ void func_09AEE9A0_game_task(Unk09AC46B0 *self);
 void func_09AEE9A0_game_task(Unk09AC46B0 *self) {
     u8 st;
 
-    ((char *)self)[0x4B6] = 2;
+    self->unk4B6 = 2;
     st = self->unk1D5;
     switch (st) {
     case 0:

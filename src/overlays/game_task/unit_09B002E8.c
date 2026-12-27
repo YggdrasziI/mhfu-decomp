@@ -154,9 +154,9 @@ void func_09B002E8_game_task(Unk09AC46B0 *p) {
     f32 sz;
     f32 sx;
 
-    switch (((u8 *)p)[0x1D5]) {
+    switch (p->unk1D5) {
     case 0:
-        *(signed char *)&p->unk1D5 = ((u8 *)p)[0x1D5] + 1;
+        *(signed char *)&p->unk1D5 = p->unk1D5 + 1;
         p->unk414 = (p->unk322 & 3) * 30 + 210;
         if (p->unk324[0] != 0x3F3) {
             func_09AC5228_game_task((UnkObj_A *)p, 0xB, 0, 0);
@@ -179,7 +179,7 @@ void func_09B002E8_game_task(Unk09AC46B0 *p) {
             if (--p->unk414 <= 0) {
                 func_09B049F0_game_task(p);
             } else {
-                p->unk1F4 += ((u8 *)p)[0x1D7] ? 0x40 : -0x40;
+                p->unk1F4 += p->unk1D7 ? 0x40 : -0x40;
                 p->unk1F4 = *(u16 *)&p->unk1F4;
             }
         }

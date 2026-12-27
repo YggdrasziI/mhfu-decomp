@@ -10,7 +10,7 @@ typedef short s16;
 
 s16 func_09A88308_game_task(Unk089BB330 *p) {
     s16 v;
-    if (((u8 *)p)[0x11E8] == 1) {
+    if (p->unk11E8 == 1) {
         v = 5;
     } else {
         v = 8;

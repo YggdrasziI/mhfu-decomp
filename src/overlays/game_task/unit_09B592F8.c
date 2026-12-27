@@ -203,8 +203,8 @@ void func_09B596A0_game_task(Unk09AC46B0 *o) {
         o->unk414 = (o->unk322 & 3) * 15 + 30;
         func_09AC5228_game_task((UnkObj_A *)o, 1, 0, 0);
         func_08865E40((UnkObj_A *)o);
-        *(s32 *)&o->unk240.x = 0;
-        *(s32 *)&o->unk240.y = 0;
+        o->unk240.x = 0.0f;
+        o->unk240.y = 0.0f;
         *(s32 *)&o->unk240.z = 0x41A00000;
         break;
     case 1:

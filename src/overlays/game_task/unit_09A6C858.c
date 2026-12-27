@@ -7,6 +7,6 @@
 typedef signed char s8;
 
 void func_09A6C858_game_task(Unk09A652A0 *a0) {
-    ((s8 *)a0)[0x558] = 0;
-    ((s8 *)a0)[0x33C] = 0;
+    a0->unk558 = 0;
+    a0->unk33C = 0;
 }

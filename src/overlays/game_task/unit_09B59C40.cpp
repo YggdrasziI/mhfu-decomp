@@ -25,8 +25,8 @@ extern "C" void func_09B59C40_game_task(Unk09AC46B0 *o, s8 kind) {
     switch (o->unk1D5) {
     case 0:
         (o->unk1D5)++;
-        ((char *)o)[0x1D6] = 0;
-        ((char *)o)[0x280] = 2;
+        o->unk1D6 = 0;
+        o->unk280 = 2;
         switch (kind) {
         case 0:
             o->unk414 = 0x28;

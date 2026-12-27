@@ -45,9 +45,9 @@ void func_09B01928_game_task(Unk089BC560 *p) {
     Vec v;
     Unk089BC560_790 *q = &p->unk790;
 
-    switch (((u8 *)p)[0x1D5]) {
+    switch (p->unk1D5) {
     case 0:
-        p->unk1D5 = ((u8 *)p)[0x1D5] + 1;
+        p->unk1D5 = p->unk1D5 + 1;
         func_09AC5228_game_task(p, 0x3D, 0, 0);
         q->unkA = 0;
         func_09ABAEF0_game_task(p);

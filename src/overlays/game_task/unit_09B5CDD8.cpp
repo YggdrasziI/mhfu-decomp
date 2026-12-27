@@ -36,15 +36,15 @@ void func_09B5CDD8_game_task(Unk09AC46B0 *p, u16 id, u8 arg2) {
         func_09ACC640_game_task(p);
         break;
     case 13:
-        ((char *)p)[0x5F2] = 0;
+        p->unk5F2 = 0;
         break;
     case 16:
         func_09ACC7B8_game_task(p);
-        ((char *)p)[0x523] = 1;
+        p->unk523 = 1;
         break;
     case 17:
         func_09ACC930_game_task(p);
-        ((char *)p)[0x523] = 1;
+        p->unk523 = 1;
         break;
     case 18:
         func_09ACF5C8_game_task(p);
@@ -56,6 +56,6 @@ void func_09B5CDD8_game_task(Unk09AC46B0 *p, u16 id, u8 arg2) {
     case 21:
         break;
     }
-    ((char *)p)[0x280] = 0;
+    p->unk280 = 0;
     func_09AC8690_game_task(p, 0, id, arg2);
 }

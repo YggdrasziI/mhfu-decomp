@@ -65,7 +65,7 @@ void func_09B30938_game_task(Unk089BCC44 *p) {
             }
             p->unk29A = r;
             *(s32 *)&p->unk200.x = 0x46397800;
-            *(s32 *)&p->unk200.y = 0;
+            p->unk200.y = 0.0f;
             *(s32 *)&p->unk200.z = 0x461DD000;
             p->unk1F4 = 0x9000;
         }

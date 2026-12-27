@@ -43,8 +43,6 @@ extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 }
 
-#define F(T, p, o) (*(T *)((char *)(p) + (o)))
-
 static inline void mtx_make_rot_y(Mtx *m, f32 ang) {
     f32 *pa = &ang;
     asm {
@@ -170,10 +168,10 @@ void Unk089BB13C::vfunc_10() {
 void Unk089BB13C::vfunc_14() {
     PMF pm;
 
-    F(s16, this, 0x38) = 0;
+    this->unk38 = 0;
     pm = &Unk089BACBC::vfunc_18;
     if (pm) {
-        F(PMF, this, 0x1C) = pm;
+        *(PMF *)&this->unk1C = pm;
     }
 }
 

@@ -72,8 +72,8 @@ void func_09D200E8_em82(Unk089BB5A0 *o) {
         o->unk1D5 += 1;
         o->unk1D7 = 0;
         o->unk410 &= ~2;
-        *(s32 *)&o->unk240.x = 0;
-        *(s32 *)&o->unk240.y = 0;
+        o->unk240.x = 0.0f;
+        o->unk240.y = 0.0f;
         func_08865E64(o);
         if (o->unk240.z <= 50.0f) {
             o->unk240.z = 50.0f;

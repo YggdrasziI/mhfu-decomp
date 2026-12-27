@@ -849,7 +849,7 @@ void func_09D25C68_em01(Unk089BBE7C *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 += 1;
-        ((char *)self)[0x280] = 0;
+        self->unk280 = 0;
         self->unk410 &= ~2;
         func_09ABAEF0(self);
         func_09AC5228(self, 0x45, 0, 0);
@@ -1253,7 +1253,7 @@ void func_09D269E0_em01(Unk089BBE7C *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 += 1;
-        ((char *)self)[0x280] = 0;
+        self->unk280 = 0;
         self->unk410 &= ~2;
         func_09ABAEF0(self);
         func_09AC5228(self, 0x4A, 0, 0);
@@ -1731,7 +1731,7 @@ void func_09D27368_em01(Unk089BBE7C *o) {
             o->unk1D5 = st + 1;
             func_09AC5228(o, 1, 0, 0);
             if (e != 0) {
-                *(s32 *)&e->unk4B0.x = 0;
+                e->unk4B0.x = 0.0f;
             }
         }
         break;

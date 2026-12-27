@@ -2053,9 +2053,9 @@ void func_09B24E88_game_task(Unk089BCB48 *o) {
         if (o->unk240.y > -50.0f) {
             o->unk240.y = -50.0f;
         }
-        *(s32 *)&o->unk250.x = 0;
+        o->unk250.x = 0.0f;
         o->unk250.y = -10.0f;
-        *(s32 *)&o->unk250.z = 0;
+        o->unk250.z = 0.0f;
         break;
     case 1:
         func_09AC8DE0_game_task(o, &o->unk1F0);
@@ -2413,7 +2413,7 @@ void func_09B259F0_game_task(Unk089BCB48 *p)
         func_09AD8638_game_task(p);
         func_09AC92B0_game_task(p, 1, 0);
         *(s32 *)&p->unk200.x = 0x46217C00;
-        *(s32 *)&p->unk200.y = 0;
+        p->unk200.y = 0.0f;
         *(s32 *)&p->unk200.z = 0x4618F000;
         p->unk1F4 = 0;
         p->unk575 = 2;

@@ -31,14 +31,14 @@ s32 func_09B0C5B0_game_task(Unk089BC65C *p)
     if (((u8 *)p)[0x7F8]) {
         r = (u8)(r | inl(p));
     }
-    if (((u8 *)s)[0x69]) {
+    if (*(u8 *)&s->unk69) {
         r = (u8)(r | func_09B0C678_game_task(p, s));
     }
-    if (((u8 *)s)[0x6A]) {
+    if (*(u8 *)&s->unk6A) {
         r = (u8)(r | func_09B0C790_game_task(p, s));
     }
     s->unk6C += (s16)p->unk80.unk10[0].unk4;
-    if (((u8 *)p)[0x280] == 2) {
+    if (p->unk280 == 2) {
         s->unk30 = 0;
         s->unk34 = p->unk1F4;
         s->unk38 = 0;

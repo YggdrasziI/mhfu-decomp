@@ -111,7 +111,7 @@ extern s32 func_088BBE58(Unk09A44C60 *);
 static inline void enter(void) {
     Unk089CBBEC *g = D_089CBBEC;
 
-    ((char *)g)[0x534] = 9;
+    g->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8((Unk089CBBEC *)g);
 }
@@ -251,14 +251,14 @@ void Unk09A44C5C::func_09A61B78_game_task() {
         D_089CC434->unk2FBDC = 1;
         if ((s32)((D_089CC438->unk6AF14 & 4) != 0) == 0) {
             if (this->unk38 == 1) {
-                ((char *)this)[0x11] = 1;
+                this->unk11 = 1;
                 this->unk18 = 0xE;
             } else {
-                ((char *)this)[0x11] = 1;
+                this->unk11 = 1;
                 this->unk18 = 0xA;
             }
         } else {
-            ((char *)this)[0x11] = 1;
+            this->unk11 = 1;
             this->unk18 = 0xD;
         }
         break;

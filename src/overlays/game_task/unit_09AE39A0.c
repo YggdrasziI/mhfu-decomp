@@ -15,7 +15,7 @@ void func_09AE3530_game_task(Unk09AC46B0 *self);
 
 void func_09AE39A0_game_task(Unk09AC46B0 *self)
 {
-    switch (((u8 *)self)[0x298]) {
+    switch (self->unk298) {
     case 0:
         func_09AE1238_game_task(self);
         break;

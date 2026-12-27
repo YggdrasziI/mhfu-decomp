@@ -2461,8 +2461,8 @@ void func_09D23980_em54(Unk089BECA0 *p, s32 kind) {
         p->unk410 &= ~2;
         func_09AC5228(p, 0xB, 0, 0);
         p->unk280 = 1;
-        *(s32 *)&p->unk240.x = 0;
-        *(s32 *)&p->unk240.y = 0;
+        p->unk240.x = 0.0f;
+        p->unk240.y = 0.0f;
         p->unk240.z = 30.0f;
         func_08865E64(p);
         if (kind == 1) {
@@ -2811,8 +2811,8 @@ void func_09D24570_em54(Unk089BECA0 *p) {
         p->unk280 = 2;
         func_09AC5228(p, 0xC, 0, 0);
         func_08865E64(p);
-        *(s32 *)&p->unk240.y = 0;
-        *(s32 *)&p->unk240.x = 0;
+        p->unk240.y = 0.0f;
+        p->unk240.x = 0.0f;
         s->unk49 = 1;
         break;
     case 1:
@@ -3245,8 +3245,8 @@ extern "C" void func_09D25430_em54(Unk089BECA0 *p) {
         func_09D20B80_em54(p);
         if ((bool)(p->unk80.unk10[0].unk2C & 1) == 0) {
             p->unk1D5 += 1;
-            *(s32 *)&p->unk240.x = 0;
-            *(s32 *)&p->unk240.y = 0;
+            p->unk240.x = 0.0f;
+            p->unk240.y = 0.0f;
             func_08865E64(p);
             p->unk240.z = 80.0f;
             func_09AC5228(p, 0xC, 0, 0);
@@ -3333,8 +3333,8 @@ void func_09D257E0_em54(Unk089BECA0 *o) {
         o->unk1D5 += 1;
         o->unk1D7 = 0;
         o->unk410 &= ~2;
-        *(s32 *)&o->unk240.x = 0;
-        *(s32 *)&o->unk240.y = 0;
+        o->unk240.x = 0.0f;
+        o->unk240.y = 0.0f;
         func_08865E64(o);
         if (o->unk240.z <= 80.0f) {
             o->unk240.z = 80.0f;

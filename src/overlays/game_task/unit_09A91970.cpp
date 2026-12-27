@@ -19,11 +19,11 @@ void func_09A91970_game_task(Unk09A652A0 *p)
 
     b->unk614 &= ~2;
     b->unk614 &= ~0x200;
-    ((u8 *)b)[0x552] = 0;
-    if (((u8 *)b)[0x1E8] != 9) {
+    b->unk552 = 0;
+    if (b->unk1E8 != 9) {
         b->unk672 = 0;
     }
-    switch (((u8 *)b)[0x299]) {
+    switch (b->unk299) {
     case 0:
         func_09A91A10_game_task(p, 0);
         break;

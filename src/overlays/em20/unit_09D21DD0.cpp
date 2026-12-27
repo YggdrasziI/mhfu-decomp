@@ -30,13 +30,13 @@ void func_09D21DD0_em20(Unk089BBA8C *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        ((char *)p)[0x3CF] = 0;
+        p->unk3CF = 0;
         func_09AC5228(p, 0x12, 0xA, 0x1E);
         func_09D22140_em20(p, 2);
-        ((char *)p)[0x280] = 2;
-        ((char *)p)[0x5F0] = 0;
-        ((char *)p)[0x5F1] = 0;
-        ((char *)p)[0x523] = 1;
+        p->unk280 = 2;
+        p->unk5F0 = 0;
+        p->unk5F1 = 0;
+        p->unk523 = 1;
         break;
     case 1:
         func_09D22340_em20(p);
@@ -69,7 +69,7 @@ void func_09D21DD0_em20(Unk089BBA8C *p) {
         if (p->unk200.y <= p->unk2CC) {
             p->unk1D5 += 1;
             func_09AC5228(p, 0x13, 0, 0);
-            ((char *)p)[0x280] = 0;
+            p->unk280 = 0;
             p->unk200.y = p->unk2CC;
             func_08812F90(D_089CBBE4, 2, p);
         }

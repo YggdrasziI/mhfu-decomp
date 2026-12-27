@@ -17,7 +17,7 @@ void func_09D2E770_em54(Unk089BECA0 *e, s32 v);
 }
 
 void Unk089BECA0::vfunc_6C(short v) {
-    switch (((u8 *)this)[0x1E8]) {
+    switch (this->unk1E8) {
     case 54:
     case 0x3C:
         func_09D2E560_em54(this, (s16)v);

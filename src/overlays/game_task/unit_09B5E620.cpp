@@ -24,19 +24,19 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 void func_09B5E620_game_task(Unk09AC46B0 *self) {
     u32 diff;
 
-    ((char *)self)[0x613] = 1;
+    self->unk613 = 1;
     self->unk2BA = 2;
-    ((char *)self)[0x4C0] = 2;
-    ((char *)self)[0x523] = 1;
-    ((char *)self)[0x575] = 2;
-    ((char *)self)[0x276] = 2;
+    self->unk4C0 = 2;
+    self->unk523 = 1;
+    self->unk575 = 2;
+    self->unk276 = 2;
     self->unk410 &= ~1;
     self->unk35E = 5;
-    ((char *)self)[0x4B4] = 5;
+    self->unk4B4 = 5;
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;
-        ((char *)self)[0x280] = 0;
+        self->unk280 = 0;
         self->unk410 &= ~2;
         self->unk76A = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
         func_09AC5228_game_task(self, 0x18, 0, 0);

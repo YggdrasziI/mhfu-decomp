@@ -42,7 +42,7 @@ void func_09B4F018_game_task(Unk089BCD40 *p, s32 dir) {
         }
         if (--p->unk414 <= 0) {
             p->unk250.z = 0.0625f * -p->unk240.z;
-            *(s32 *)&p->unk250.y = 0;
+            p->unk250.y = 0.0f;
             p->unk1D5 += 1;
         }
         break;

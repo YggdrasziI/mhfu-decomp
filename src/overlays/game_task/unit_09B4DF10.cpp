@@ -41,9 +41,9 @@ void Unk089BCD40::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a
             break;
         case 10:
             this->unk523 = 1;
-            *(s32 *)&this->unk220.z = 0;
-            *(s32 *)&this->unk220.y = 0;
-            *(s32 *)&this->unk220.x = 0;
+            this->unk220.z = 0.0f;
+            this->unk220.y = 0.0f;
+            this->unk220.x = 0.0f;
             break;
         }
         break;

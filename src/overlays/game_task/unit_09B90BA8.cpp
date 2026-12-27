@@ -11,8 +11,6 @@ typedef unsigned char u8;
 typedef void (Unk089BD7F8::*PMF)();
 typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
-#define U8(p, k) (*(u8 *)((char *)(p) + (k)))
-
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
@@ -52,14 +50,14 @@ void Unk089BD7F8::vfunc_20() {
     this->unk8A = 0;
     this->unkC2 = 0;
     s = &this->unkE0;
-    if (U8(s, 0x4B) <= 0) {
+    if (s->unk4B <= 0) {
         if (this->unkD == 1) {
-            U8(s, 0x49) = 0xA;
+            s->unk49 = 0xA;
         } else {
-            U8(s, 0x49) = 0xD;
+            s->unk49 = 0xD;
         }
     } else {
-        U8(s, 0x49) = 0;
+        s->unk49 = 0;
     }
     this->unk14 = 0;
     this->func_09B674C0_game_task((UnkObj_A *)this->unk10, 1, D_09C08738_game_task);

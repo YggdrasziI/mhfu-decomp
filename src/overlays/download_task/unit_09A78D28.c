@@ -16,7 +16,7 @@ extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 extern Unk09AAD6E8 *D_09AAD6E8_download_task;
 
 void func_09A78D28_download_task(void) {
-    ((char *)D_09AAD6E0_download_task)[0x73D] = 0;
-    ((char *)D_09AAD6E0_download_task)[0x73E] = 1;
+    D_09AAD6E0_download_task->unk73D = 0;
+    D_09AAD6E0_download_task->unk73E = 1;
     D_09AAD6E8_download_task->unk1 = 0;
 }

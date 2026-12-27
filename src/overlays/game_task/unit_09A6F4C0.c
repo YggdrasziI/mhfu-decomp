@@ -16,13 +16,13 @@ void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b) {
     s32 flags = (u16)arg1;
     switch ((u8)arg1) {
     case 1:
-        ((char *)obj)[0x280] = 1;
+        obj->unk280 = 1;
         break;
     case 2:
-        ((char *)obj)[0x280] = 2;
+        obj->unk280 = 2;
         break;
     default:
-        ((char *)obj)[0x280] = 0;
+        obj->unk280 = 0;
         break;
     }
     if (flags & 0x8000) {

@@ -28,7 +28,7 @@ void func_09D1FDB8_em07(Unk089BE7F0 *p) {
     case 0:
         p->unk1D5 += 1;
         p->unk410 &= ~2;
-        ((char *)p)[0x280] = 1;
+        p->unk280 = 1;
         func_09AC5228(p, 0xA, 0, 0);
         break;
     case 1:

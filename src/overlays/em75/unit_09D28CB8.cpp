@@ -1532,8 +1532,8 @@ void func_09D2B9C8_em75(Unk09AC46B0 *p) {
         p->unk280 = 2;
         func_09AC5228(p, 0xC, 0, 0);
         func_08865E64(p);
-        *(s32 *)&p->unk240.y = 0;
-        *(s32 *)&p->unk240.x = 0;
+        p->unk240.y = 0.0f;
+        p->unk240.x = 0.0f;
         s->unk18 = 1;
         break;
     case 1:
@@ -1593,7 +1593,7 @@ void func_09D2BC08_em75(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        ((char *)p)[0x280] = 2;
+        p->unk280 = 2;
         p->unk410 &= ~2;
         func_09AC5228(p, 0x5A, 0, 0);
         func_09D3D260_em75(p, 4);
@@ -1647,8 +1647,8 @@ void func_09D2BDB8_em75(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        *(s32 *)&p->unk240.x = 0;
-        *(s32 *)&p->unk240.y = 0;
+        p->unk240.x = 0.0f;
+        p->unk240.y = 0.0f;
         func_08865E64(p);
         if (p->unk240.z < 50.0f) {
             p->unk1D7 = 0;
@@ -1698,7 +1698,7 @@ void func_09D2C000_em75(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        ((char *)p)[0x280] = 2;
+        p->unk280 = 2;
         p->unk410 &= ~2;
         func_09AC5228(p, 0x5A, 0, 0);
         func_09D3D260_em75(p, 4);

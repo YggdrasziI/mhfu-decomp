@@ -18,9 +18,9 @@ void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 
 void func_09A9EB08_game_task(UnkObj_A *p) {
-    switch (((u8 *)p)[0x1D5]) {
+    switch (p->unk1D5) {
     case 0:
-        *(signed char *)&p->unk1D5 = ((u8 *)p)[0x1D5] + 1;
+        *(signed char *)&p->unk1D5 = p->unk1D5 + 1;
         func_09A6F4C0_game_task(p, 0x8000, 0, 0);
         *(signed char *)&p->unk29C = 0;
         func_088D5C74(p, 0x13, 2, 0);

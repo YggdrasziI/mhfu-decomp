@@ -19,12 +19,12 @@ void Unk089BC758::vfunc_7C() {
     if (this->unk790.unkC != 0) {
         this->unk790.unkC -= 1;
     }
-    ((char *)this)[0x4B4] = 5;
+    this->unk4B4 = 5;
     func_09AD8278_game_task(this);
     func_09AD8248_game_task(this);
     func_09B0E930_game_task(this);
     if (this->unk4B7 != 0) {
         func_09B0E930_game_task(this);
-        ((char *)this)[0x4B7] = 0;
+        this->unk4B7 = 0;
     }
 }

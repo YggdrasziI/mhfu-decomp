@@ -17,7 +17,7 @@ u8 *func_09ABBB90_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
         v = *p++;
-        if ((u8)((char *)self)[0x292] == v) {
+        if ((u8)*(char *)&self->unk292 == v) {
             break;
         }
         for (;;) {

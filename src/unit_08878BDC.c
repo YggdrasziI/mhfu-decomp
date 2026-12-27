@@ -63,7 +63,7 @@ void func_08878BDC(Unk08A62CB4 *arg0) {
     s32 y;
     s32 i;
 
-    ((char *)g)[0x534] = 9;
+    g->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8((Unk089CBBEC *)g);
     func_08832548(D_089CBBEC, 0);

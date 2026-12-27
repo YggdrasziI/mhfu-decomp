@@ -73,7 +73,7 @@ void func_09B09158_game_task(Unk089BC65C *o, Unk089BC65C_790 *q) {
             done = 1;
             if (o->unk278 & 0xF000000F) {
                 *(f32 *)(s32 *)&q->unk8 = o->unk240.z;
-                *(s32 *)&o->unk240.z = 0;
+                o->unk240.z = 0.0f;
             }
             func_09AC8DE0_game_task(o, (s32 *)&q->unk30);
             if (*(f32 *)(s32 *)&q->unk8 != 0.0f) {
@@ -82,7 +82,7 @@ void func_09B09158_game_task(Unk089BC65C *o, Unk089BC65C_790 *q) {
             }
             if (o->unk240.z < 10.0f) {
                 o->unk240.z = 10.0f;
-                *(s32 *)&o->unk250.z = 0;
+                o->unk250.z = 0.0f;
             }
         }
         if (o->unk637 != 0 && o->unk280 == 2) {

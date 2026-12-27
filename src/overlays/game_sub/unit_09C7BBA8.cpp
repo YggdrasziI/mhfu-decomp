@@ -82,8 +82,8 @@ void func_09C7BBA8_game_sub(UnkObj_A *ent, f32 *pos, u8 a, u8 kind, f32 f, s16 i
                 break;
             default:
                 o->unk2A = 0;
-                if (((u8 *)ent)[0x1E9] == 1) {
-                    o->unk40 = ((u8 *)ent)[0x1E8];
+                if (ent->unk1E9 == 1) {
+                    o->unk40 = ent->unk1E8;
                 }
                 break;
             }

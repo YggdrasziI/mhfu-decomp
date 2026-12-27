@@ -10,11 +10,11 @@ typedef unsigned char u8;
 typedef int s32;
 
 unsigned char Unk089BCB48::vfunc_E0() {
-    if (((u8 *)this)[0x1E8] != 0x30 && ((u8 *)this)[0x1E8] != 0x56) {
+    if (this->unk1E8 != 0x30 && this->unk1E8 != 0x56) {
         return 0;
     }
-    if (((u8 *)this)[0x280] != 2) {
-        if (((u8 *)this)[0x613] == 0 && this->unk579 < 2) {
+    if (this->unk280 != 2) {
+        if (this->unk613 == 0 && this->unk579 < 2) {
             return 1;
         }
     }

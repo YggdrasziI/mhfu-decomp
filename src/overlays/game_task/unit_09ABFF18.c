@@ -27,7 +27,7 @@ char *func_09ABFF18_game_task(Unk09AC46B0 *self, char *arg1) {
         }
     }
     if (found) {
-        ((char *)self)[0x547] = 1;
+        self->unk547 = 1;
     }
     return arg1;
 }

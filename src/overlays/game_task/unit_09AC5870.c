@@ -7,7 +7,7 @@
 typedef unsigned char u8;
 
 int func_09AC5870_game_task(UnkObj_A *a0) {
-    switch (((u8 *)a0)[0x1E8]) {
+    switch (a0->unk1E8) {
     case 0x36:
     case 0x3C:
     case 0x40:

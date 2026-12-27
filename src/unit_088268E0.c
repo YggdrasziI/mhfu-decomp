@@ -12,7 +12,7 @@ typedef int s32;
 s32 func_088268E0(Unk089CBBEC *arg0, u16 *arg1) {
     u16 n;
 
-    if (((u8 *)arg0)[0x52F] != 0) {
+    if (arg0->unk52F != 0) {
         return 0;
     }
     if (arg0->unk119E <= 0) {

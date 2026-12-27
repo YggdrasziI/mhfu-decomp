@@ -55,7 +55,7 @@ void func_09ADDF58_game_task(Unk089BC074 *p) {
     case 0:
         p->unk1D5++;
         *(s32 *)&p->unk200.x = 0x463BAE00;
-        *(s32 *)&p->unk200.y = 0;
+        p->unk200.y = 0.0f;
         *(s32 *)&p->unk200.z = 0x46237A00;
         p->unk1F4 = 0x2111;
         p->unk410 &= ~2;
@@ -85,7 +85,7 @@ void func_09ADDF58_game_task(Unk089BC074 *p) {
         if (--p->unk414 <= 0) {
             p->unk1D5++;
             *(s32 *)&p->unk200.x = 0x46653F33;
-            *(s32 *)&p->unk200.y = 0;
+            p->unk200.y = 0.0f;
             *(s32 *)&p->unk200.z = 0x463178CD;
             p->unk1F4 = 0x8778;
             func_09AC5520_game_task(p, 0x3ED, 0, 0x68, 0);
@@ -105,7 +105,7 @@ void func_09ADDF58_game_task(Unk089BC074 *p) {
         if (p->unk414 <= 0) {
             p->unk1D5++;
             *(s32 *)&p->unk200.x = 0x463DFD33;
-            *(s32 *)&p->unk200.y = 0;
+            p->unk200.y = 0.0f;
             *(s32 *)&p->unk200.z = 0x46261F33;
             p->unk1F4 = 0x8778;
             func_09AC5520_game_task(p, 0x3ED, 0, 0x68, 0);
@@ -126,7 +126,7 @@ void func_09ADDF58_game_task(Unk089BC074 *p) {
         if (--p->unk414 <= 0) {
             p->unk1D5++;
             *(s32 *)&p->unk200.x = 0x463B4600;
-            *(s32 *)&p->unk200.y = 0;
+            p->unk200.y = 0.0f;
             *(s32 *)&p->unk200.z = 0x4624F59A;
             p->unk1F4 = 0x9A2C;
             func_09AC5520_game_task(p, 0x3ED, 0, 0, 0);
@@ -150,7 +150,7 @@ void func_09ADDF58_game_task(Unk089BC074 *p) {
         if (--p->unk414 <= 0) {
             p->unk1D5++;
             *(s32 *)&p->unk200.x = 0x463B4B33;
-            *(s32 *)&p->unk200.y = 0;
+            p->unk200.y = 0.0f;
             *(s32 *)&p->unk200.z = 0x46245EF4;
             p->unk1F4 = 0xEDDF;
             func_09AC5520_game_task(p, 0x3F7, 0, 0xA, 0);
@@ -177,7 +177,7 @@ void func_09ADDF58_game_task(Unk089BC074 *p) {
         if (--p->unk414 <= 0) {
             p->unk1D5++;
             *(s32 *)&p->unk200.x = 0x464E9341;
-            *(s32 *)&p->unk200.y = 0;
+            p->unk200.y = 0.0f;
             *(s32 *)&p->unk200.z = 0x4634CDAD;
             p->unk1F4 = 0x111;
             sub->unk14 = 0x111;
@@ -196,7 +196,7 @@ void func_09ADDF58_game_task(Unk089BC074 *p) {
         if (p->unk414 <= 0) {
             p->unk1D5++;
             *(s32 *)&p->unk200.x = 0x464A0D98;
-            *(s32 *)&p->unk200.y = 0;
+            p->unk200.y = 0.0f;
             *(s32 *)&p->unk200.z = 0x463DE7A8;
             p->unk1F4 = 0x99A;
             func_09AC5520_game_task(p, 0x3F3, 0, 0xA, 0);
@@ -210,7 +210,7 @@ void func_09ADDF58_game_task(Unk089BC074 *p) {
         if (--p->unk414 <= 0) {
             p->unk1D5++;
             *(s32 *)&p->unk200.x = 0x4651C0E0;
-            *(s32 *)&p->unk200.y = 0;
+            p->unk200.y = 0.0f;
             *(s32 *)&p->unk200.z = 0x4662637E;
             p->unk1F4 = 0xFF78;
             func_09AC5520_game_task(p, 0x3F3, 0, 0xA, 0);
@@ -279,7 +279,7 @@ void func_09ADDF58_game_task(Unk089BC074 *p) {
         if (p->unk414 <= 0) {
             p->unk1D5++;
             *(s32 *)&p->unk200.x = 0x4657190C;
-            *(s32 *)&p->unk200.y = 0;
+            p->unk200.y = 0.0f;
             *(s32 *)&p->unk200.z = 0x466C8890;
             p->unk1F0 = 0x1C2;
             p->unk1F4 = 0x1333;
@@ -306,7 +306,7 @@ void func_09ADDF58_game_task(Unk089BC074 *p) {
             func_09AC5520_game_task(p, 0x5B6, 0, 0, 2);
             p->unk1F4 = 0x14C0;
             func_08865E40(p);
-            *(s32 *)&p->unk240.x = 0;
+            p->unk240.x = 0.0f;
             *(s32 *)&p->unk240.y = 0x42700000;
             *(s32 *)&p->unk240.z = 0xC2900000;
             *(s32 *)&p->unk250.y = 0xC0A66666;
@@ -343,7 +343,7 @@ void func_09ADDF58_game_task(Unk089BC074 *p) {
         if (--p->unk414 <= 0) {
             p->unk1D5++;
             *(s32 *)&p->unk200.x = 0x464DB5BF;
-            *(s32 *)&p->unk200.y = 0;
+            p->unk200.y = 0.0f;
             *(s32 *)&p->unk200.z = 0x466251EE;
             p->unk1F4 = 0x2444;
             *(s32 *)&p->unk4B0 = 0;

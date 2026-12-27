@@ -12,8 +12,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 /* VObj: placeholder class; the method at vtable offset 0x6C is called. */
-#define W(o, k) (*(s32 *)((char *)(o) + (k)))
-#define H(o, k) (*(s16 *)((char *)(o) + (k)))
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -33,11 +31,11 @@ void func_09AA0800_game_task(Unk09A652A0 *o)
     switch (st) {
     case 0:
         o->unk1D5 = st + 1;
-        W(o, 0x3F4) = 0;
+        o->unk3F4 = 0;
         func_088D5C74(o, 0x25, 6, 0);
         func_09A6F4C0_game_task(o, 1, 0, 0);
         func_08865A64(o, 0x2000000);
-        W(o, 0x614) |= 4;
+        o->unk614 |= 4;
         o->unk414 = 0xF;
         return;
     case 1:
@@ -49,7 +47,7 @@ void func_09AA0800_game_task(Unk09A652A0 *o)
         o->unk414--;
     }
     if ((s32)(o->unk1E6 == D_089CC438->unk28) == 1) {
-        if ((W(o, 0x484) & 0x4000) && H(o, 0x55A) >= 0x4B) {
+        if ((o->unk484 & 0x4000) && o->unk55A >= 0x4B) {
             o->vfunc_6C(0, 0x2D, 4);
             return;
         }

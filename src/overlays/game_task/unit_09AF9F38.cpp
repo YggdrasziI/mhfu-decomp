@@ -60,7 +60,7 @@ void func_09AF9F38_game_task(Unk089BC464 *self) {
         }
         p++;
     }
-    ((char *)obj)[0x552] = 10;
+    obj->unk552 = 10;
     self->unk46E = 0;
     self->unk472 = 0;
     sub->unk27 = 1;

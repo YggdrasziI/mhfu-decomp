@@ -25,7 +25,7 @@ void func_09AE9550_game_task(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 += 1;
-        ((char *)self)[0x280] = 0;
+        self->unk280 = 0;
         self->unk410 &= ~2;
         if (self->unk324[0] != 0x3E9) {
             func_09AC5520_game_task(self, 0x3E9, 0, 0, 0);

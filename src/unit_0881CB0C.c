@@ -5,8 +5,8 @@
 #include "unk_ui.h"
 
 int func_0881CB0C(Unk089CBBEC *o) {
-    ((char *)o)[0x57F] = 0;
-    ((char *)o)[0x582] = 0;
+    o->unk57F = 0;
+    o->unk582 = 0;
     o->unk5E8 &= ~4;
     return 0;
 }

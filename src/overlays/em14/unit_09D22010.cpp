@@ -22,7 +22,7 @@ void func_09D22010_em14(Unk089BBD80 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        ((char *)p)[0x280] = 0;
+        p->unk280 = 0;
         p->unk410 &= ~2;
         func_09AC5228(p, 0x12, 0, 0);
         func_09D1F4A8_em14(p, 2);
@@ -31,7 +31,7 @@ void func_09D22010_em14(Unk089BBD80 *p) {
     case 1:
         if (func_08864348(&p->unk80, 0, 70.0f)) {
             p->unk1D5 += 1;
-            ((char *)p)[0x280] = 2;
+            p->unk280 = 2;
             func_09D1F7F0_em14(p);
         }
         break;

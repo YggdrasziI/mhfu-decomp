@@ -30,9 +30,9 @@ extern "C" void func_09B555B0_game_task(Unk089BCE3C *self) {
         if (self->unk240.y > -5.0f) {
             self->unk240.y = -5.0f;
         }
-        *(s32 *)&self->unk250.x = 0;
+        self->unk250.x = 0.0f;
         self->unk250.y = -1.0f;
-        *(s32 *)&self->unk250.z = 0;
+        self->unk250.z = 0.0f;
         w->unk20 = 0;
         w->unk28 = 0;
         break;

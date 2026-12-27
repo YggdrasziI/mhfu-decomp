@@ -10,7 +10,7 @@ typedef int s32;
 typedef signed char s8;
 
 s32 func_08894988(Unk08A631A8 *arg0) {
-    switch (((s8 *)arg0)[0x15D]) {
+    switch (arg0->unk15D) {
     case 0:
     default:
         return 9;

@@ -26,7 +26,7 @@ s32 func_09D1E208_em21(Unk089BB990 *p) {
     f32 v;
 
     q = &p->unk790;
-    tbl = D_09D2B720_em21[((u8 *)p)[0x7DB]];
+    tbl = D_09D2B720_em21[p->unk790.unk4B];
     ret = 0;
     if (tbl == 0) {
         return ret;

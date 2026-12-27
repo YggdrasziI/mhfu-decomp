@@ -63,8 +63,8 @@ void func_09C29B48_game_sub(void)
         *(s16 *)&D_089CC438->unk390[j].unk0 = 0;
         D_089CC438->unk390[j].unk2 = 0;
     }
-    k = ((char *)D_09B23938)[3];
-    n = t[((char *)D_09B23938)[4]];
+    k = (char)D_09B23938->unk3;
+    n = t[(char)D_09B23938->unk4];
     n += func_088900C4(D_08A631A0, 1) & 1;
     switch (func_09A936D0((char *)D_09B23938)) {
     default:
@@ -83,7 +83,7 @@ void func_09C29B48_game_sub(void)
         tbl = D_09CD10F0_game_sub;
         break;
     }
-    flag = ((char *)D_09B23938)[4] == 3;
+    flag = (char)D_09B23938->unk4 == 3;
     for (i = 0; i < n; i++) {
         e = tbl;
         r = func_088900C4(D_08A631A0, 1) % 100;

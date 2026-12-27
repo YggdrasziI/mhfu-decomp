@@ -80,7 +80,7 @@ void func_09B08EC0_game_task(Unk089BC65C *o, Unk089BC65C_790 *w) {
             }
             if (o->unk240.z < 10.0f) {
                 o->unk240.z = 10.0f;
-                *(s32 *)&o->unk250.z = 0;
+                o->unk250.z = 0.0f;
             }
         }
         if (o->unk637 != 0 && o->unk280 == 2) {

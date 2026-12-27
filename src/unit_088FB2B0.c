@@ -119,7 +119,7 @@ void func_088FB2B0(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     s32 sel;
 
     g = D_089CBBEC;
-    ((char *)g)[0x534] = 0xD;
+    g->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
     func_08825DA8(g);
     col = &D_089B81F8[arg2];

@@ -65,10 +65,10 @@ void func_09B1BED8_game_task(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         p->unk280 = 0;
         *(s32 *)&p->unk200.x = 0x464B3C00;
-        *(s32 *)&p->unk200.y = 0;
+        p->unk200.y = 0.0f;
         *(s32 *)&p->unk200.z = 0x4545F000;
         *(s32 *)&p->unk5D0.x = 0x4650C000;
-        *(s32 *)&p->unk5D0.y = 0;
+        p->unk5D0.y = 0.0f;
         *(s32 *)&p->unk5D0.z = 0x45B2E000;
         p->unk1F4 = 0xC00;
         func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);

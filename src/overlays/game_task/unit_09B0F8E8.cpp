@@ -215,8 +215,8 @@ void Unk089BC854::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a
             vec_copy(&this->unk5D0, (Vec *)&p->unk20);
             this->unk5D0.y += 20.0f;
             this->unk76C = dist3(&this->unk200, &this->unk5D0);
-            *(s32 *)&this->unk240.x = 0;
-            *(s32 *)&this->unk240.y = 0;
+            this->unk240.x = 0.0f;
+            this->unk240.y = 0.0f;
             this->unk240.z = 10.0f;
             break;
         case 14:

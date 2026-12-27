@@ -28,7 +28,7 @@ extern void func_09A6B498_lobby_task(Unk09B22D70_DA88 *);
 void func_09A6A988_lobby_task(Unk09B22D70_DA88 *self) {
     Unk089CBBEC *dl = D_089CBBEC;
 
-    ((char *)dl)[0x534] = 10;
+    dl->unk534 = 10;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8((Unk089CBBEC *)dl);
     switch (self->unk1) {

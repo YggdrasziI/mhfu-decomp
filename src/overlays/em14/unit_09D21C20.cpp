@@ -25,30 +25,30 @@ void func_09D21C20_em14(Unk089BBD80 *p) {
         p->unk410 &= ~2;
         if (p->unk324[0] != 0x450) {
             func_09AC5228(p, 0x68, 0, 0);
-            ((char *)p)[0x280] = 4;
+            p->unk280 = 4;
         } else if (p->unk80.unk10[0].unk2E != 0) {
-            ((char *)p)[0x280] = 4;
+            p->unk280 = 4;
         } else {
-            ((char *)p)[0x280] = 0;
+            p->unk280 = 0;
         }
-        ((char *)p)[0x523] = 1;
+        p->unk523 = 1;
         break;
     case 1:
         if (p->unk80.unk10[0].unk2E != 0) {
-            ((char *)p)[0x280] = 4;
+            p->unk280 = 4;
         } else {
-            ((char *)p)[0x280] = 0;
+            p->unk280 = 0;
             if (!func_08864408(&p->unk80, 0, 100.0f)) {
-                ((char *)p)[0x575] = 2;
-                ((char *)p)[0x276] = 2;
+                p->unk575 = 2;
+                p->unk276 = 2;
             }
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            ((char *)p)[0x523] = 0;
+            p->unk523 = 0;
             func_09D1FAB0_em14(p);
         }
         break;
     }
-    ((char *)p)[0x4C0] = 2;
+    p->unk4C0 = 2;
 }

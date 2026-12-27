@@ -26,7 +26,7 @@ s32 func_09D1E680_em83(Unk089BB4A4 *p) {
     f32 v;
 
     q = &p->unk790;
-    tbl = D_09D2EA48_em83[((u8 *)p)[0x7DB]];
+    tbl = D_09D2EA48_em83[p->unk790.unk4B];
     ret = 0;
     if (tbl == 0) {
         return ret;

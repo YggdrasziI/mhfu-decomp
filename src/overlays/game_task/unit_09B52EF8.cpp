@@ -63,7 +63,7 @@ void func_09B52EF8_game_task(Unk09AC46B0 *o, u8 mode) {
             break;
         case 3:
             func_09AC5228_game_task(o, 0xD, 0, 0);
-            ((char *)o)[0x769] = 50;
+            o->unk769 = 50;
             break;
         }
         break;

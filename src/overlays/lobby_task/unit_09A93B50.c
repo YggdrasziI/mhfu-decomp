@@ -7,6 +7,6 @@
 typedef signed char s8;
 
 void func_09A93B50_lobby_task(Unk09B22D70_12B58 *a0) {
-    ((s8 *)a0)[0x0] = 0;
-    ((s8 *)a0)[0x1] = 0;
+    a0->unk0 = 0;
+    a0->unk1 = 0;
 }

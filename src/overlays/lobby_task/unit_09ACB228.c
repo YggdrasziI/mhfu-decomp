@@ -18,7 +18,7 @@ extern Unk089BB034_4E0 *D_09B09C38_lobby_task;
 extern void func_09ABD3B8_lobby_task(Unk089BB034 *, s32, u16);
 
 void func_09ACB228_lobby_task(Unk089BB034 *self) {
-    if (((u8 *)D_09B22D70_lobby_task)[0x1C] == 2) {
+    if (D_09B22D70_lobby_task->unk1C == 2) {
         self->unk4E0 = D_09B09C38_lobby_task;
         func_09ABD3B8_lobby_task(self, 0, 0x8D);
         self->unk4DC = 0;

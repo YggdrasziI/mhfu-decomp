@@ -46,8 +46,8 @@ void func_09AF0480_game_task(Unk089BC26C *o) {
         func_09AC5228_game_task(o, 0x7E, 0, 0);
         o->unk280 = 2;
         o->unk250.y = -3.0f;
-        *(s32 *)&o->unk250.x = 0;
-        *(s32 *)&o->unk250.z = 0;
+        o->unk250.x = 0.0f;
+        o->unk250.z = 0.0f;
         s->unk20 = 0;
         s->unk28 = 0;
         break;

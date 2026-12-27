@@ -18,7 +18,7 @@ void func_09D1A600_em58(Unk09AC46B0 *p, u16 a1, u8 a2) {
     p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 2:
-        ((char *)p)[0x2B8] = 0;
+        p->unk2B8 = 0;
         break;
     case 4:
         q->unk44 = 2;

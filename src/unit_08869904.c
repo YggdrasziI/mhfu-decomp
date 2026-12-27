@@ -208,5 +208,5 @@ void func_08869904(Unk08A62C7C *arg0) {
     arg0->unk681 = 0;
     arg0->unk682 = 0;
     arg0->unk8A4 = 0;
-    ((char *)D_09C121B0)[0x1278] = 0;
+    D_09C121B0->unk1278 = 0;
 }

@@ -69,11 +69,11 @@ void Unk089BCE3C::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a
     p = &this->unk790;
     switch (a1) {
     case 0:
-        ((char *)this)[0x280] = 0;
+        this->unk280 = 0;
         switch (a2) {
         case 8:
-            ((char *)this)[0x4B5] = 0;
-            ((char *)this)[0x4B4] = 5;
+            this->unk4B5 = 0;
+            this->unk4B4 = 5;
             break;
         case 0xB:
             func_09ACC930_game_task(this);
@@ -90,7 +90,7 @@ void Unk089BCE3C::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a
         }
         break;
     case 1:
-        ((char *)this)[0x280] = 0;
+        this->unk280 = 0;
         func_09AD10A0_game_task(this, (char *)&this->unk5D0);
     case 2:
         switch (this->unk299) {
@@ -99,13 +99,13 @@ void Unk089BCE3C::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a
             break;
         case 2:
             func_09AD10A0_game_task(this, (char *)&this->unk5D0);
-            ((char *)this)[0x637] = 1;
+            this->unk637 = 1;
             this->unk76C = xz_dist(&this->unk200, &this->unk5D0);
             break;
         }
         break;
     case 3:
-        ((char *)this)[0x280] = 0;
+        this->unk280 = 0;
         if ((u32)(a2 - 0xC) < 3) {
             if ((s8)p->unk52 == 0) {
                 func_09B52478_game_task(this);
@@ -114,7 +114,7 @@ void Unk089BCE3C::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a
         }
         break;
     case 4:
-        ((char *)this)[0x280] = 0;
+        this->unk280 = 0;
         switch (a2) {
         case 5:
             func_09ACC8A0_game_task(this);

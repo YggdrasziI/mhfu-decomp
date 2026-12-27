@@ -25,7 +25,7 @@ void func_09B03110_game_task(Unk09AC46B0 *self) {
         self->unk4B0 = 1.0f;
         func_09AC5228_game_task(self, 1, 0, 0);
         *(s32 *)&self->unk200.x = 0x468AF900; /* 17788.5f */
-        *(s32 *)&self->unk200.y = 0;
+        self->unk200.y = 0.0f;
         *(s32 *)&self->unk200.z = 0x4688789A; /* 17468.3f */
         self->unk1F4 = 0x63FF;
         break;

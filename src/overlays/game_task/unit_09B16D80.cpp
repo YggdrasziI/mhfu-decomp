@@ -54,7 +54,7 @@ s32 func_09B16D80_game_task(Unk089BC950 *self) {
         } while (i != 0);
     }
     if (self->unk278 & 0xF000000F) {
-        *(s32 *)&self->unk240.z = 0;
+        self->unk240.z = 0.0f;
     }
     return r;
 }

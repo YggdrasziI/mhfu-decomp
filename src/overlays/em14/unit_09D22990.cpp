@@ -33,8 +33,8 @@ void func_09D22990_em14(Unk089BBD80 *p) {
         p->unk1D5 += 1;
         func_09AC5228(p, 0x12, 0xA, 0x60);
         func_09D1F4A8_em14(p, 2);
-        ((char *)p)[0x280] = 2;
-        ((char *)p)[0x523] = 1;
+        p->unk280 = 2;
+        p->unk523 = 1;
         break;
     case 1:
         func_09D1F7F0_em14(p);
@@ -67,7 +67,7 @@ void func_09D22990_em14(Unk089BBD80 *p) {
         if (p->unk200.y <= p->unk2CC) {
             p->unk1D5 += 1;
             func_09AC5228(p, 0x13, 0, 0);
-            ((char *)p)[0x280] = 0;
+            p->unk280 = 0;
             p->unk200.y = p->unk2CC;
             func_08812F90(D_089CBBE4, 2, p);
         }

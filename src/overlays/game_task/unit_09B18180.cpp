@@ -33,7 +33,7 @@ void func_09B18180_game_task(Unk089BC950 *p) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
-        ((char *)p)[0x280] = 0;
+        p->unk280 = 0;
         func_09AC5228_game_task(p, 0x14, 0, 0);
         func_08865E40(p);
         p->unk240.y = 75.0f;
@@ -67,7 +67,7 @@ void func_09B18180_game_task(Unk089BC950 *p) {
             }
         }
         if (func_08864408(&p->unk80, 0, 22.0f)) {
-            ((char *)p)[0x280] = 2;
+            p->unk280 = 2;
             s->unk24 = p->unk1F4;
             flag = 1;
             if (p->unk278 & 0xF000000F) {
@@ -86,7 +86,7 @@ void func_09B18180_game_task(Unk089BC950 *p) {
         }
         if (flag && p->unk200.y <= p->unk2CC) {
             (p->unk1D5)++;
-            ((char *)p)[0x280] = 0;
+            p->unk280 = 0;
             p->unk200.y = p->unk2CC;
             func_09AC5228_game_task(p, 0x15, 0, 0);
         }

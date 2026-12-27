@@ -37,7 +37,7 @@ s32 func_09C222D0_game_sub(Unk09CFBBC8 *p)
     switch (p->unk152) {
     case 0:
         if (p->unk160 == 1) {
-            ((char *)D_089CBBEC)[0x1190] = 0;
+            D_089CBBEC->unk1190 = 0;
             **(s8 **)&p->unk1F4 |= 0x10;
             p->unk151 = 5;
             func_09A78A40(D_09A0FDC4);
@@ -51,7 +51,7 @@ s32 func_09C222D0_game_sub(Unk09CFBBC8 *p)
         p->unk157 |= 0x10;
         if (b & 0x4000) {
             if (p->unk166 == 0) {
-                ((char *)D_089CBBEC)[0x1190] = 0;
+                D_089CBBEC->unk1190 = 0;
                 **(s8 **)&p->unk1F4 |= 0x20;
                 func_09A78A50(D_09A0FDC4);
                 func_09C1B8C0_game_sub(D_09CFB898_game_sub, ((s8 *)p->unk1F4), 0);

@@ -52,10 +52,10 @@ void func_09B4F1B0_game_task(Unk09AC46B0 *o) {
     ((char *)o)[0x7CA] = 1;
     switch (o->unk1D5) {
     case 0:
-        ((char *)o)[0x280] = 2;
+        o->unk280 = 2;
         (o->unk1D5)++;
         func_08865E40(o);
-        ((char *)o)[0x1D6] = o->unk322 & 3;
+        o->unk1D6 = o->unk322 & 3;
         o->unk414 = 5;
         break;
     case 1:
@@ -76,8 +76,8 @@ void func_09B4F1B0_game_task(Unk09AC46B0 *o) {
             break;
         }
         (o->unk1D5)++;
-        *(s32 *)&o->unk250.z = 0;
-        *(s32 *)&o->unk250.x = 0;
+        o->unk250.z = 0.0f;
+        o->unk250.x = 0.0f;
     case 3:
         o->unk240.x *= 0.876f;
         o->unk240.z *= 0.876f;

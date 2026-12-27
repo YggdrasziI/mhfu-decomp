@@ -49,12 +49,12 @@ void func_09B4F918_game_task(Unk089BCD40 *self) {
     f32 sc;
     Vec v;
 
-    ((char *)self)[0x7CC] = 1;
-    ((char *)self)[0x7CA] = 2;
+    self->unk790.unk3C = 1;
+    self->unk790.unk3A = 2;
     s = &self->unk790;
     switch (self->unk1D5) {
     case 0:
-        ((char *)self)[0x280] = 2;
+        self->unk280 = 2;
         (self->unk1D5)++;
         func_08865E40(self);
         self->unk414 = 20;

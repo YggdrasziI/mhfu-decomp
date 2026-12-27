@@ -102,7 +102,7 @@ void func_09A98288_lobby_task(Unk09B22D70 *p, UnkObj_A *a1) {
     box.ty = D_09B063E6_lobby_task;
     box.n = D_09B063E8_lobby_task;
     g = D_089CBBEC;
-    ((char *)g)[0x534] = 10;
+    g->unk534 = 10;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8((Unk089CBBEC *)g);
     n = 0;

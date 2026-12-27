@@ -44,8 +44,8 @@ void func_09A81CF0_game_task(Unk089BB330 *arg0)
     case 2: {
         Vec v;
         u16 k;
-        *(s32 *)&v.x = 0;
-        *(s32 *)&v.y = 0;
+        v.x = 0.0f;
+        v.y = 0.0f;
         v.z = 10.0f * arg0->unk220.x;
         k = D_089CC438->unk1C % 90;
         if (k == 0 || k == 10 || k == 20) {

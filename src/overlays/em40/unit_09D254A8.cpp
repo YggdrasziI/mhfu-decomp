@@ -38,9 +38,9 @@ void func_09D254A8_em40(Unk089BB798 *p)
         if (p->unk240.y > -50.0f) {
             p->unk240.y = -50.0f;
         }
-        *(s32 *)&p->unk250.x = 0;
+        p->unk250.x = 0.0f;
         p->unk250.y = -10.0f;
-        *(s32 *)&p->unk250.z = 0;
+        p->unk250.z = 0.0f;
         s->unk30 = 0;
         s->unk38 = 0;
         break;

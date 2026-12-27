@@ -82,8 +82,8 @@ void func_09AEB798_game_task(Unk089BC26C *o)
         o->unk1D5++;
         o->unk1D7 = 0;
         o->unk410 &= ~2;
-        *(s32 *)&o->unk240.x = 0;
-        *(s32 *)&o->unk240.y = 0;
+        o->unk240.x = 0.0f;
+        o->unk240.y = 0.0f;
         func_08865E64(o);
         lim = 50.0f;
         if (o->unk1E8 == 0x22 && (o->unk322 & 0x1F) < 0x10) {

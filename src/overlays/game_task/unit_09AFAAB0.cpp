@@ -51,5 +51,5 @@ void func_09AFAAB0_game_task(Unk089BC464 *self, u8 flag, u16 a2, u16 a3) {
         break;
     }
     self->unk410 |= 1;
-    ((char *)self)[0x790] = 1;
+    self->unk790.unk0 = 1;
 }

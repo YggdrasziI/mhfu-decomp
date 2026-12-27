@@ -24,7 +24,7 @@ void func_09D1D050_em20(Unk089BBA8C *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        ((char *)p)[0x280] = 0;
+        p->unk280 = 0;
         p->unk410 &= ~2;
         func_09AC5228(p, 0x65, 0, 0);
         p->unk76A = func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0);

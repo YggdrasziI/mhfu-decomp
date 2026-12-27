@@ -57,7 +57,7 @@ void func_09ACBC70_lobby_task(Unk089BB034 *self) {
             self->unk200.x = D_09B08918_lobby_task[i].v;
             self->unk200.y = D_09B0891C_lobby_task[i].v;
             self->unk200.z = D_09B08920_lobby_task[i].v;
-            *(s32 *)&self->unk200.w = 0;
+            self->unk200.w = 0.0f;
             self->unk1F0 = 0;
             self->unk1F4 = D_09B08924_lobby_task[i].v;
             self->unk1F8 = 0;

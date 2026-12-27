@@ -85,7 +85,7 @@ extern "C" s32 func_09AFA0B8_game_task(Unk089BC464 *self) {
         self->unk472 = 1000;
     }
     if (func_0884FA5C(D_089CC438, 1)) {
-        ((char *)D_089CBBEC)[0x5F0] = 0;
+        D_089CBBEC->unk5F0 = 0;
         obj->unk552 = 0;
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         sub->unk26 = 0;

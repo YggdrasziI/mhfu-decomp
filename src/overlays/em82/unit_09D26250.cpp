@@ -28,7 +28,7 @@ void func_09D26250_em82(Unk089BB5A0 *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 += 1;
-        ((char *)self)[0x280] = 0;
+        self->unk280 = 0;
         self->unk410 &= ~2;
         func_09ABAEF0(self);
         func_09AC5228(self, 0x45, 0, 0);

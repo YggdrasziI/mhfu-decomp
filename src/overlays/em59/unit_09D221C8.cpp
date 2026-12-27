@@ -20,7 +20,7 @@ void func_09D221C8_em59(Unk089BF0D8 *p) {
     case 0:
         p->unk1D5 += 1;
         p->unk414 = 100;
-        ((char *)p)[0x280] = 0;
+        p->unk280 = 0;
         func_09AC5228(p, 0x2E, 0, 0);
         break;
     case 1:

@@ -43,7 +43,7 @@ void func_0887C81C(Unk08A62CB4 *arg0) {
     char text[0x100];
     Unk089CBBEC *g = D_089CBBEC;
 
-    ((char *)g)[0x534] = 9;
+    g->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8((Unk089CBBEC *)g);
     func_08832548(D_089CBBEC, 0);

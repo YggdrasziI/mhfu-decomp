@@ -49,6 +49,6 @@ void func_08868E54(Unk08A62C60 *arg0) {
     case 2:
         break;
     }
-    ((char *)D_08A62C64)[0x17] = 0;
+    D_08A62C64->unk17 = 0;
     arg0->unk74 = 0;
 }

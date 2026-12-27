@@ -16,8 +16,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-#define W(o, off) (*(s32 *)((char *)(o) + (off)))
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
@@ -67,14 +65,14 @@ void func_09D27E08_em82(Unk089BB5A0 *p) {
                 p->unk29A = base_id(D_09A4F060);
                 if (p->unk4AE == 0) {
                     p->unk1F4 = 0x8A76;
-                    W(p, 0x200) = 0x463AB39A;
-                    W(p, 0x204) = 0x447C8000;
-                    W(p, 0x208) = 0x4678CF33;
+                    *(s32 *)&p->unk200.x = 0x463AB39A;
+                    *(s32 *)&p->unk200.y = 0x447C8000;
+                    *(s32 *)&p->unk200.z = 0x4678CF33;
                 } else {
                     p->unk1F4 = 0x4861;
-                    W(p, 0x200) = 0x4569F333;
-                    W(p, 0x204) = 0x447C8000;
-                    W(p, 0x208) = 0x46325C00;
+                    *(s32 *)&p->unk200.x = 0x4569F333;
+                    *(s32 *)&p->unk200.y = 0x447C8000;
+                    *(s32 *)&p->unk200.z = 0x46325C00;
                 }
                 p->vfunc_88(0, 1, 0);
                 break;

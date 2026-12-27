@@ -17,7 +17,7 @@ void func_09A85BD8_game_task(Unk089BB330 *p)
     if (p->unk388 > 0) {
         flags |= 1;
     }
-    kind = ((u8 *)p)[0x299];
+    kind = p->unk299;
     if (kind == 0x23) {
         flags |= 2;
     }

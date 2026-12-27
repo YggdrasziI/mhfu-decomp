@@ -35,7 +35,7 @@ void func_09B1B730_game_task(Unk09AC46B0 *o) {
         if (func_08864408(10.0f, &o->unk80, 0)) {
             o->unk1D5 += 1;
             o->unk280 = 2;
-            *(s32 *)&o->unk240.x = 0;
+            o->unk240.x = 0.0f;
             *(s32 *)&o->unk240.y = 0x43480000;
             *(s32 *)&o->unk240.z = 0x42A00000;
         }

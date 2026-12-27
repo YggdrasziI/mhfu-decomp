@@ -11,9 +11,9 @@ void func_09B585E8_game_task(Unk09AC46B0 *p);
 void func_09B585F0_game_task(Unk09AC46B0 *p);
 
 void func_09B58688_game_task(Unk09AC46B0 *p) {
-    ((u8 *)p)[0x460] = ((u8 *)p)[0x298];
-    ((u8 *)p)[0x461] = ((u8 *)p)[0x299];
-    switch (((u8 *)p)[0x299]) {
+    p->unk460 = p->unk298;
+    p->unk461 = p->unk299;
+    switch (p->unk299) {
     case 0:
         func_09B585E8_game_task(p);
         break;

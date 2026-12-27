@@ -35,7 +35,7 @@ void func_09AEEB38_game_task(Unk09AC46B0 *self) {
     case 0:
         self->unk1D5 += 1;
         self->unk410 &= ~2;
-        ((char *)self)[0x280] = 0;
+        self->unk280 = 0;
         func_09AC5228_game_task(self, 0x79, 0xC, 0);
         func_09ABAEF0_game_task(self);
         break;

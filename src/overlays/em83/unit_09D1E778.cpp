@@ -27,14 +27,14 @@ s32 func_09D1E778_em83(Unk089BB4A4 *p)
     if (((u8 *)p)[0x7D8]) {
         r = (u8)func_09D1E558_em83(p);
     }
-    if (((u8 *)s)[0x49]) {
+    if (*(u8 *)&s->unk49) {
         r = (u8)(r | func_09D1E560_em83(p));
     }
-    if (((u8 *)s)[0x4A]) {
+    if (*(u8 *)&s->unk4A) {
         r = (u8)(r | func_09D1E680_em83(p));
     }
     s->unk4C += (s16)p->unk80.unk10[0].unk4;
-    if (((u8 *)p)[0x280] == 2 || ((u8 *)p)[0x280] == 4) {
+    if (p->unk280 == 2 || p->unk280 == 4) {
         s->unk20 = 0;
         s->unk24 = p->unk1F4;
         s->unk28 = 0;

@@ -22,7 +22,7 @@ u8 *func_09ABA118_game_task(Unk09AC46B0 *self, u8 *p) {
         i = 0;
         n = 0;
         for (; i < 4; i++) {
-            if (((u8 *)self)[0x6D8] & (1 << i)) {
+            if (self->unk6D8 & (1 << i)) {
                 n++;
             }
         }

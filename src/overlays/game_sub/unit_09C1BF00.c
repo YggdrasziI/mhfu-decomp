@@ -19,7 +19,7 @@ extern s32 func_09C1B600_game_sub(Unk09CFB898 *);
 void func_09C1BF00_game_sub(Unk09CFB898 *a0, s32 a1)
 {
     if (a1 < func_09C1B600_game_sub(a0)) {
-        ((s8 *)a0)[2] = *(s8 *)((char *)(a1 * 0x70) + (s32)D_089CC438 + 0x696FC);
+        a0->unk2 = *(s8 *)((char *)(a1 * 0x70) + (s32)D_089CC438 + 0x696FC);
         *(s8 *)((char *)(a1 * 0x70) + (s32)D_089CC438 + 0x696FC) = 5;
     }
 }

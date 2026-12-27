@@ -19,7 +19,7 @@ void func_09D1FF08_em14(Unk089BBD80 *o) {
     switch (o->unk1D5) {
     case 0:
         (o->unk1D5)++;
-        ((char *)o)[0x280] = 0;
+        o->unk280 = 0;
         o->unk410 &= ~2;
         func_09AC5228(o, 0x33, 0, 0);
         o->unk414 = 10;

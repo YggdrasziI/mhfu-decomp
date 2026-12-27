@@ -30,15 +30,15 @@ void func_09D1CF58_em33(Unk089BB894 *p, s16 arg1) {
         func_09AC5228(p, 0x3E, 0, 0);
         switch (arg1) {
         case 1:
-            ((char *)p)[0x4B6] = 0;
+            p->unk4B6 = 0;
         }
         func_08865E40(p);
-        *(s32 *)&p->unk240.x = 0;
+        p->unk240.x = 0.0f;
         *(s32 *)&p->unk240.y = 0x41880000;
         *(s32 *)&p->unk240.z = 0xC1A00000;
         *(s32 *)&p->unk250.y = 0xC01851EC;
         *(s32 *)&p->unk250.z = 0x3DE147AE;
-        ((char *)p)[0x280] = 2;
+        p->unk280 = 2;
         func_09ABAEF0(p);
         q->unk0 = 0;
         q->unk8 = 0;
@@ -51,7 +51,7 @@ void func_09D1CF58_em33(Unk089BB894 *p, s16 arg1) {
         }
         if (p->unk200.y <= p->unk2CC) {
             p->unk1D5 += 1;
-            ((char *)p)[0x280] = 0;
+            p->unk280 = 0;
             func_09AC5228(p, 0x3F, 0, 0);
             p->unk414 = 0x5A;
         }

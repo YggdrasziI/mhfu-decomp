@@ -70,10 +70,10 @@ extern "C" void func_09B5FED0_game_task(Unk09AC46B0 *self) {
         self->unk280 = 0;
         self->unk410 &= ~1;
         *(s32 *)&self->unk200.x = 0x4623AC00;
-        *(s32 *)&self->unk200.y = 0;
+        self->unk200.y = 0.0f;
         *(s32 *)&self->unk200.z = 0x460D0800;
         *(s32 *)&self->unk5D0.x = 0x46381000;
-        *(s32 *)&self->unk5D0.y = 0;
+        self->unk5D0.y = 0.0f;
         *(s32 *)&self->unk5D0.z = 0x45DC6800;
         self->unk1F4 = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
         func_09AD8638_game_task(self);
@@ -101,7 +101,7 @@ extern "C" void func_09B5FED0_game_task(Unk09AC46B0 *self) {
             self->unk1D5 += 1;
             func_09AC5228_game_task(self, 0xE, 6, 0);
             *(s32 *)&self->unk5D0.x = 0x461AC400;
-            *(s32 *)&self->unk5D0.y = 0;
+            self->unk5D0.y = 0.0f;
             *(s32 *)&self->unk5D0.z = 0x462CA000;
         }
         break;

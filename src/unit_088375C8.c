@@ -46,28 +46,28 @@ void func_088375C8(Unk089CBBEC *arg0, u32 arg1) {
     char *q;
 
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    if (((u8 *)p)[0x299] != 0x10 && (u8)func_08838AB4(arg0, ((u8 *)p)[0x298], ((u8 *)p)[0x299]) == 1) {
-        ((char *)arg0)[0x535] = 0x28;
+    if (p->unk299 != 0x10 && (u8)func_08838AB4(arg0, p->unk298, p->unk299) == 1) {
+        arg0->unk535 = 0x28;
         return;
     }
     switch (arg1) {
     case 0:
-        ((char *)arg0)[0x534] = 9;
+        arg0->unk534 = 9;
         break;
     case 1:
-        ((char *)arg0)[0x534] = 10;
+        arg0->unk534 = 10;
         break;
     case 2:
-        ((char *)arg0)[0x534] = 11;
+        arg0->unk534 = 11;
         break;
     case 3:
-        ((char *)arg0)[0x534] = 12;
+        arg0->unk534 = 12;
         break;
     case 4:
-        ((char *)arg0)[0x534] = 13;
+        arg0->unk534 = 13;
         break;
     case 5:
-        ((char *)arg0)[0x534] = 14;
+        arg0->unk534 = 14;
         break;
     }
     func_08890E08(D_08A631A8, (s8)arg1);
@@ -77,7 +77,7 @@ void func_088375C8(Unk089CBBEC *arg0, u32 arg1) {
     q = ((char *)p->unk554);
     if (q != 0 && *(u16 *)(q + 2) == 2) {
         if (--arg0->unk535 <= 0) {
-            ((char *)arg0)[0x535] = 0x28;
+            arg0->unk535 = 0x28;
         }
         func_08890DFC(D_08A631A8, 0x24, 0x12);
         func_08891474(D_08A631A8, 0x24, 0x12, D_0893B224,
@@ -88,7 +88,7 @@ void func_088375C8(Unk089CBBEC *arg0, u32 arg1) {
                       0x10, 0x801D3905, 0);
         func_08838E0C(arg0, 0x10, 0x10, 0x35, arg0->unk535, 0x14);
     } else {
-        ((char *)arg0)[0x535] = 0x28;
+        arg0->unk535 = 0x28;
         func_08891474(D_08A631A8, 0x24, 0x12, D_0893B220,
                       func_09A7B790(D_09B22D70, D_09B04DF6));
         func_08838B08(arg0, 0, 0x10,

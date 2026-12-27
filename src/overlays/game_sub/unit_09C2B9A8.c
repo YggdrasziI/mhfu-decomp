@@ -7,5 +7,5 @@ typedef unsigned char u8;
 
 /* func_09C2B9A8_game_sub: stores byte v at offset 5 of the record at p. */
 void func_09C2B9A8_game_sub(Unk09CFBC28 *p, u8 v) {
-    ((u8 *)p)[5] = v;
+    p->unk5 = v;
 }

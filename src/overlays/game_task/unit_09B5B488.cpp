@@ -24,7 +24,7 @@ void Unk089BCF38::vfunc_F0() {
     if (D_089CC438->unk1C % 60 == 0) {
         v.y = 25.0f;
         v.z = 45.0f;
-        *(s32 *)&v.x = 0;
+        v.x = 0.0f;
         func_09C60E48(this, 3, 0x13, &v, 0.7f);
     }
 }

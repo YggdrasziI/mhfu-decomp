@@ -128,7 +128,7 @@ void func_09C42650_game_sub(char *a, Unk09A652A0 *b, Unk09AC46B0 *e) {
                     mid.x = e->unk200.x + 0.5f * (*(f32 *)&e->unk4A0 - *(f32 *)&e->unk4C0);
                     mid.y = e->unk200.y + 0.5f * (*(f32 *)&e->unk4A4 - *(f32 *)&e->unk4C4);
                     mid.z = e->unk200.z + 0.5f * (*(f32 *)&e->unk4A8 - e->unk4C8);
-                    *(s32 *)&mid.w = 0;
+                    mid.w = 0.0f;
                     if (hit1.type == 0) {
                         func_09C42CA0_game_sub(a, e, &mid, &seg1.center);
                     } else {

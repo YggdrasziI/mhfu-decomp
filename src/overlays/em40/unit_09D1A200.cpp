@@ -12,8 +12,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-#define W(o, off) (*(s32 *)((char *)(o) + (off)))
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -53,9 +51,9 @@ void Unk089BB798::vfunc_74() {
     if (D_089CC438->unk6AF12 == 0x2840) {
         if ((u8)func_0884FB38(D_089CC438, 0x157) == 0) {
             this->unk29A = base_id(D_09A4F060);
-            W(this, 0x200) = 0x461D0C00;
-            W(this, 0x204) = 0x44820000;
-            W(this, 0x208) = 0x46032C00;
+            *(s32 *)&this->unk200.x = 0x461D0C00;
+            *(s32 *)&this->unk200.y = 0x44820000;
+            *(s32 *)&this->unk200.z = 0x46032C00;
             this->unk1F0 = 0;
             this->unk1F4 = 0;
             this->unk1F8 = 0;

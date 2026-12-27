@@ -167,7 +167,7 @@ void Unk089BE550::vfunc_18() {
 
     a = func_0886A35C(D_08A62C7C, 0);
     d = a - func_0886A35C(D_08A62C7C, 1);
-    t = (u16)(d / 300) + (u8)((char *)D_08A62C7C)[0x11D];
+    t = (u16)(d / 300) + (u8)(char)D_08A62C7C->unk11D[0];
     if (this->unk34->unk0 == 1) {
         if (this->unk3A >= 0) {
             this->unk3A++;

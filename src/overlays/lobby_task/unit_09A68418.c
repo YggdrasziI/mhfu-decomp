@@ -19,13 +19,13 @@ extern void func_09A68538_lobby_task(Unk09B22D70_DA88 *);
 extern void func_09A6A988_lobby_task(Unk09B22D70_DA88 *);
 
 void func_09A68418_lobby_task(Unk09B22D70_DA88 *p) {
-    switch (((s8 *)p)[0]) {
+    switch (p->unk0) {
     case 0:
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 9);
-        ((s8 *)p)[0]++;
-        ((s8 *)p)[1] = 0;
-        ((s8 *)p)[2] = 0;
-        ((s8 *)p)[5] = 0;
+        p->unk0++;
+        p->unk1 = 0;
+        p->unk2 = 0;
+        p->unk5 = 0;
         func_09A69D30_lobby_task(p);
     case 1:
         func_09A684E8_lobby_task(p);
@@ -34,7 +34,7 @@ void func_09A68418_lobby_task(Unk09B22D70_DA88 *p) {
         func_09A68538_lobby_task(p);
         break;
     }
-    switch (((s8 *)p)[0]) {
+    switch (p->unk0) {
     case 1:
         func_09A6A988_lobby_task(p);
         break;

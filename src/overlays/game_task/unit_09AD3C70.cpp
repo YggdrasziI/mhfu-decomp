@@ -29,9 +29,9 @@ void func_09AD3C70_game_task(Unk09AC46B0 *self) {
         return;
     }
     self->unk638 |= 0x4000;
-    ((char *)self)[0x280] = 0;
+    self->unk280 = 0;
     self->unk2B8 |= 1;
-    ((char *)self)[0x300] = 0;
+    self->unk2FF[1] = 0;
     k = self->unk4AE;
     if (k != 0x36 && k != 0x3C && k != 0x40 && k != 0x41 && k != 0x3B &&
         self->unk1E8 != 0x51 && self->unk324[0] != 0x43B) {

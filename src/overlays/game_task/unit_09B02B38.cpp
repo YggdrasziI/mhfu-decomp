@@ -47,7 +47,7 @@ void func_09B02B38_game_task(Unk089BC560 *o) {
         o->unk414--;
         o->unk230 = (u32)(255.0f * ((f32)o->unk414 / 100.0f));
         if (o->unk414 <= 0) {
-            if (((u8 *)p)[0x50] == 1) {
+            if (p->unk50 == 1) {
                 func_09AB3460_game_task(D_09C121B0_game_task, &p->unk30);
                 p->unk50 = 0;
             }

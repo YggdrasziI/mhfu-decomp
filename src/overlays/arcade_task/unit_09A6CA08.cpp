@@ -24,7 +24,7 @@ void Unk089BAD98::func_09A6CA08_arcade_task() {
     Unk089CBBEC *g;
 
     g = D_089CBBEC;
-    ((char *)g)[0x534] = 0xB;
+    g->unk534 = 0xB;
     func_08890E08(D_08A631A8, 2);
     func_08825DA8((Unk089CBBEC *)g);
     func_0882DCA0(D_089CBBEC, 0x28, 0xC8, 0x190, 0x40, 0xFF);

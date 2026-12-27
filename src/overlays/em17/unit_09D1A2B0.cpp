@@ -25,8 +25,6 @@ struct Ent {
     char pad3[5];
 };
 
-#define SB(p, o) (*(s8 *)((char *)(p) + (o)))
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
@@ -106,7 +104,7 @@ void Unk089BBB88::vfunc_7C() {
     case 2:
         if (this->unk280 == 2) {
             this->vfunc_88(5, 2, 2);
-        } else if (SB(this, 0x5F0) != 0) {
+        } else if (this->unk5F0 != 0) {
             this->vfunc_88(5, 1, 2);
         } else if ((u8)func_09D1E6E0_em17(this) == 1 || (this->unk298 == 0 && this->unk299 == 8) ||
                    (this->unk298 == 0 && this->unk299 == 0xC)) {
@@ -117,7 +115,7 @@ void Unk089BBB88::vfunc_7C() {
         break;
     case 3:
     case 4:
-        if (SB(this, 0x5F0) != 0) {
+        if (this->unk5F0 != 0) {
             break;
         }
         func_09AD85A8(this, &out);
@@ -131,7 +129,7 @@ void Unk089BBB88::vfunc_7C() {
         this->vfunc_88(4, 8, 2);
         break;
     case 6:
-        if (SB(this, 0x5F0) != 0) {
+        if (this->unk5F0 != 0) {
             func_09AC9A20(this);
             this->vfunc_88(4, 0xE, 2);
             break;
@@ -146,11 +144,11 @@ void Unk089BBB88::vfunc_7C() {
         this->vfunc_88(4, 0xB, 2);
         break;
     case 7:
-        if (SB(this, 0x5F0) != 0) {
+        if (this->unk5F0 != 0) {
             this->vfunc_88(6, 4, 2);
             break;
         }
-        if (SB(this, 0x5F2) != 0) {
+        if (this->unk5F2 != 0) {
             this->vfunc_88(6, 5, 2);
             break;
         }
@@ -164,7 +162,7 @@ void Unk089BBB88::vfunc_7C() {
         this->vfunc_88(0, 0x1B, 2);
         break;
     case 8:
-        if (SB(this, 0x5F0) != 0) {
+        if (this->unk5F0 != 0) {
             func_09AC9A58(this);
             this->vfunc_88(0, 0x1D, 2);
             break;
@@ -242,7 +240,7 @@ void Unk089BBB88::vfunc_7C() {
         }
         break;
     case 17:
-        if (SB(this, 0x5F0) != 0) {
+        if (this->unk5F0 != 0) {
             func_09AD8550(this);
             this->vfunc_88(4, 0x16, 2);
             break;

@@ -72,7 +72,7 @@ void func_09B18548_game_task(Unk089BC950 *p) {
             flag = 1;
             if (p->unk278 & 0xF000000F) {
                 s->unk8 = p->unk240.z;
-                *(s32 *)&p->unk240.z = 0;
+                p->unk240.z = 0.0f;
             }
             func_09AC8DE0_game_task(p, (char *)&s->unk20);
             if (s->unk8 != 0.0f) {
@@ -81,7 +81,7 @@ void func_09B18548_game_task(Unk089BC950 *p) {
             }
             if (p->unk240.z < 10.0f) {
                 p->unk240.z = 10.0f;
-                *(s32 *)&p->unk250.z = 0;
+                p->unk250.z = 0.0f;
             }
         }
         if (p->unk637 != 0 && p->unk280 == 2) {

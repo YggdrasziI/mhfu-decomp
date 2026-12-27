@@ -126,12 +126,12 @@ void func_09A77750_game_task(Unk089BB330 *s, u8 mode) {
         *(s32 *)&s->unk1364[i] = 0;
     }
     s->unk15FC = 0;
-    *(s32 *)&s->unk240.x = 0;
-    *(s32 *)&s->unk240.y = 0;
-    *(s32 *)&s->unk240.z = 0;
-    *(s32 *)&s->unk250.x = 0;
+    s->unk240.x = 0.0f;
+    s->unk240.y = 0.0f;
+    s->unk240.z = 0.0f;
+    s->unk250.x = 0.0f;
     s->unk250.y = -5.0f;
-    *(s32 *)&s->unk250.z = 0;
+    s->unk250.z = 0.0f;
     if (mode == 0x1D) {
         s->unk1210 = 0;
     } else if (mode == 0x19) {

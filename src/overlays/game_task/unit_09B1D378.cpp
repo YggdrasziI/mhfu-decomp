@@ -14,7 +14,7 @@ extern void func_09B1D578_game_task(Unk09AC46B0 *, short);
 }
 
 void Unk089BCB48::vfunc_6C(short arg1) {
-    switch (((u8 *)this)[0x1E8]) {
+    switch (this->unk1E8) {
     case 0x30:
     case 0x56:
         func_09B1D3E0_game_task(this, arg1);

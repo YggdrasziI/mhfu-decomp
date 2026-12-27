@@ -86,7 +86,7 @@ void func_09C257C8_game_sub(Unk09CFBBC8 *arg0) {
     w = *(s16 *)(D_09CD0724_game_sub + off);
     h = *(s16 *)(D_09CD0726_game_sub + off);
     g = D_089CBBEC;
-    ((char *)g)[0x534] = 10;
+    g->unk534 = 10;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(g);
     func_0882DCA0(D_089CBBEC, x, y, w, h, 0xFF);

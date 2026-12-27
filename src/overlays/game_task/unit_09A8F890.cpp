@@ -68,9 +68,9 @@ void func_09A8F890_game_task(Unk09A652A0 *arg0)
         } else {
             Vec v;
             s32 k;
-            *(s32 *)&v.x = 0;
+            v.x = 0.0f;
             v.y = 20.0f;
-            *(s32 *)&v.z = 0;
+            v.z = 0.0f;
             k = D_089CC438->unk1C % 60;
             switch (k) {
             case 0:

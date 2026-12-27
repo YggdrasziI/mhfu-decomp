@@ -106,7 +106,7 @@ void func_09B3F160_game_task(Unk089BCC44 *o) {
         o->unk1D5++;
         o->unk280 = 0;
         *(s32 *)&o->unk200.x = 0x46160000;
-        *(s32 *)&o->unk200.y = 0;
+        o->unk200.y = 0.0f;
         *(s32 *)&o->unk200.z = 0x4604D000;
         o->unk1F0 = 0;
         o->unk1F4 = 0x4000;

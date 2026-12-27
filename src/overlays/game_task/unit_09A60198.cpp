@@ -191,14 +191,14 @@ void Unk09A44C5C::func_09A60198_game_task() {
             }
             e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             if (e != 0) {
-                ((char *)e)[0x564] = 0;
+                e->unk564 = 0;
                 e->unk614 &= ~0x1040;
-                ((char *)e)[0x285] = 0;
+                e->unk285 = 0;
                 e->unk3B8[0] = 0;
-                ((char *)e)[0x33C] = 0;
-                ((char *)e)[0x396] = 0;
-                ((char *)e)[0x10FE] = 0;
-                ((char *)e)[0x565] = 0;
+                e->unk33C = 0;
+                e->unk396 = 0;
+                e->unk10FE = 0;
+                e->unk565 = 0;
             }
             return;
         }

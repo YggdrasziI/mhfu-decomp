@@ -112,7 +112,7 @@ u16 Unk09B22D70_A888::func_09ADFB30_lobby_task(u16 pad) {
                     ok = 0;
                     this->unk5A = this->unk40[1];
                     this->unk61 = 0;
-                } else if ((U8(cls, 4) & (u8)(g->unkA8[U16(g, 0x4020)].unk1 == 5 ? 4 : 8)) == 0) {
+                } else if ((U8(cls, 4) & (u8)(g->unkA8[g->unk4020[0]].unk1 == 5 ? 4 : 8)) == 0) {
                     HELP(13);
                     ok = 0;
                     this->unk5A = this->unk40[1];

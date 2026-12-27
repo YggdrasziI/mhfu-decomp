@@ -15,7 +15,7 @@ s32 func_09D296A8_em83(Unk089BB4A4 *p);
 }
 
 s32 func_09D296A8_em83(Unk089BB4A4 *p) {
-    if (((u8 *)p)[0x298] == 2 && (u32)(((u8 *)p)[0x299] - 0x1F) < 4) {
+    if (p->unk298 == 2 && (u32)(p->unk299 - 0x1F) < 4) {
         return 1;
     }
     return 0;

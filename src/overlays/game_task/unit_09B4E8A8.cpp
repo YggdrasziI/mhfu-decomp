@@ -59,7 +59,7 @@ void func_09B4E8A8_game_task(Unk089BCD40 *o, s16 arg1) {
         }
         if (func_09AD9A10_game_task(o, 0x20, 2) == 1) {
             o->unk250.z = 0.0625f * -o->unk240.z;
-            *(s32 *)&o->unk250.y = 0;
+            o->unk250.y = 0.0f;
             o->unk1D5 += 1;
         }
         break;

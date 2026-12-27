@@ -21,11 +21,11 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 
 void func_09B53BB0_game_task(Unk09AC46B0 *self) {
-    ((char *)self)[0x575] = 2;
-    ((char *)self)[0x276] = 2;
-    ((char *)self)[0x613] = 1;
+    self->unk575 = 2;
+    self->unk276 = 2;
+    self->unk613 = 1;
     self->unk2BA = 10;
-    ((char *)self)[0x4B4] = 5;
+    self->unk4B4 = 5;
     self->unk410 &= ~1;
     self->unk35E = 10;
     self->unk2BA = 10;
@@ -37,7 +37,7 @@ void func_09B53BB0_game_task(Unk09AC46B0 *self) {
     case 1:
         if (func_08864348(&self->unk80, 0, 220.0f)) {
             ((char *)self)[0x7E3] = 1;
-            ((char *)self)[0x230] = 0;
+            self->unk230 = 0;
         }
         if ((bool)(self->unk80.unk10[0].unk2C & 1) == 0) {
             (self->unk1D5)++;

@@ -50,9 +50,9 @@ void func_09B55B60_game_task(Unk089BCE3C *o) {
         if (o->unk240.y > -5.0f) {
             o->unk240.y = -5.0f;
         }
-        *(s32 *)&o->unk250.x = 0;
+        o->unk250.x = 0.0f;
         o->unk250.y = -1.0f;
-        *(s32 *)&o->unk250.z = 0;
+        o->unk250.z = 0.0f;
         s->unk20 = 0;
         s->unk28 = 0;
         func_0886AB7C(D_08A62C7C, o);

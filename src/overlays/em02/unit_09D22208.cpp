@@ -19,24 +19,24 @@ void func_09D22208_em02(Unk089BE6B0 *p) {
     s32 k = 5;
     u8 s;
 
-    ((char *)p)[0x4C0] = k;
+    p->unk4C0 = k;
     s = p->unk1D5;
     switch (s) {
     case 0:
-        ((char *)p)[0x1D5] = s + 1;
-        ((char *)p)[0x280] = 0;
+        p->unk1D5 = s + 1;
+        p->unk280 = 0;
         p->unk410 &= ~2;
         func_09AC5228(p, k, 0, 0);
         break;
     case 1:
         if (!flag_bc(p)) {
-            ((char *)p)[0x1D5] = s + 1;
+            p->unk1D5 = s + 1;
             func_09AC5228(p, 8, 0, 0);
         }
         break;
     case 2:
         if (!flag_bc(p)) {
-            ((char *)p)[0x1D5] = s + 1;
+            p->unk1D5 = s + 1;
             func_09D1FA78_em02(p);
         }
         break;

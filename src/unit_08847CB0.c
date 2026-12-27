@@ -78,7 +78,7 @@ void func_08847CB0(Unk089CBBEC *arg0) {
     char buf[0x30];
 
     if ((s32)((*(u32 *)(p + 0x614) & 2) != 0) != 0) {
-        if (((char *)D_08A62C7C)[0x12D] == 0) {
+        if ((char)D_08A62C7C->unk12D == 0) {
             mask = g->unk410[0];
         } else {
             mask = -1;

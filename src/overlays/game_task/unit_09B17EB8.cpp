@@ -25,19 +25,19 @@ void func_09B17EB8_game_task(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
-        ((char *)p)[0x280] = 0;
+        p->unk280 = 0;
         p->unk410 &= ~2;
         func_09AC5228_game_task(p, 4, 0, 0);
         func_09B16BD0_game_task(p, 3);
         break;
     case 1:
         if (func_08864408(22.0f, &p->unk80, 0)) {
-            ((char *)p)[0x280] = 2;
+            p->unk280 = 2;
             done = (u8)func_09B16E90_game_task(p);
         }
         if (done != 0 && p->unk200.y <= p->unk2CC) {
             (p->unk1D5)++;
-            ((char *)p)[0x280] = 0;
+            p->unk280 = 0;
             func_09AC5228_game_task(p, 5, 0, 0);
         }
         break;

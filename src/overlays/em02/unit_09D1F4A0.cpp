@@ -12,7 +12,7 @@ void func_09D1F4A0_em02(Unk089BE6B0 *p);
 
 void func_09D1F4A0_em02(Unk089BE6B0 *p)
 {
-    u8 t = ((u8 *)p)[0x1E8];
+    u8 t = p->unk1E8;
     Unk089BE6B0_790 *q = &p->unk790;
     s16 x;
     s16 y;

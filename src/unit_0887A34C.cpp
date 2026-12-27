@@ -81,7 +81,7 @@ void func_0887A34C(Unk08A62CB4 *arg0) {
     s32 sel;
     s16 x;
 
-    ((char *)g)[0x534] = 9;
+    g->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8(g);
     obj = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
