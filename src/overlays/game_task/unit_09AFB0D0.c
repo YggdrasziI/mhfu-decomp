@@ -165,11 +165,11 @@ static inline f32 vec_yaw(Vec *v) {
 
 void func_09AFB0D0_game_task(Unk09AC46B0 *p) {
     char *s;
-    char *o;
+    Unk088CE05C *o;
     Vec d;
 
     s = (char *)p + 0x7A0;
-    o = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (((u8 *)p)[0x1D5]) {
     case 0:
         *(signed char *)&p->unk1D5 = ((u8 *)p)[0x1D5] + 1;
@@ -177,13 +177,13 @@ void func_09AFB0D0_game_task(Unk09AC46B0 *p) {
         func_09AC5228_game_task((UnkObj_A *)p, 7, 8, 0);
         s[0x24] = 1;
         s[0x26] = 0;
-        d.x = *(f32 *)&p->unk200 - *(f32 *)(o + 0x200);
+        d.x = *(f32 *)&p->unk200 - o->unk200.x;
         d.y = 0.0f;
-        d.z = p->unk200.z - *(f32 *)(o + 0x208);
+        d.z = p->unk200.z - o->unk200.z;
         d.w = 0.0f;
         p->unk320 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) - 0x4000;
         func_08883988(D_08A62D8C, (u8)*(signed char *)&p->unk5F6, 0x1E, D_089AA1D2, func_08866284((UnkObj_A *)p), 0, 0, 0, 0);
-        if ((u8)o[0x5EF] >= 7) {
+        if ((u8)(s8)o->unk5EF >= 7) {
             switch (p->unk322 % 3) {
             case 0:
                 func_09AF9E78_game_task(p, 3);
@@ -215,7 +215,7 @@ void func_09AFB0D0_game_task(Unk09AC46B0 *p) {
     case 1:
         s[0x26] = 0;
         func_09AFA0B8_game_task((UnkObj_A *)p);
-        if ((u8)o[0x552] == 0) {
+        if ((u8)(s8)o->unk552 == 0) {
             func_09AFAAB0_game_task((UnkObj_A *)p, 0, 4, 0);
         } else if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09AC8630_game_task((UnkObj_A *)p, 0, 4);

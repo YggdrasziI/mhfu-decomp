@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_ground.h"
+#include "unk_objects.h"
 
 typedef int s32;
 
@@ -16,11 +17,11 @@ static inline void copy_vec4(char *src, char *dst) {
     }
 }
 
-float func_0888E5B8(char *arg0, char *arg1, char *arg2) {
+float func_0888E5B8(char *arg0, char *arg1, Unk088CE05C *arg2) {
     float buf[4] __attribute__((aligned(16)));
 
     float r = func_09C3DA00(D_09D1A060, arg1);
-    if (*(float *)(arg2 + 0x204) <= r) {
+    if (arg2->unk200.y <= r) {
         return r;
     }
     copy_vec4(arg1, (char *)buf);

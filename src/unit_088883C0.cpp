@@ -4,6 +4,7 @@
  */
 #include "unk_ground.h"
 #include "unk_camera.h"
+#include "unk_objects.h"
 
 /* func_088883C0: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
  * Updates the structure at arg0 + 0xA0 (two vectors and three halfword
@@ -31,7 +32,7 @@ extern Vec D_08933AC0;
 extern Vec D_08933AD0;
 
 extern f32 func_0888E3DC(char *arg0);
-extern f32 func_0888E5B8(char *arg0, char *arg1, char *arg2);
+extern f32 func_0888E5B8(char *arg0, char *arg1, Unk088CE05C *arg2);
 extern s32 func_09C3AAA8(Unk09D1A060 *arg0, f32 *arg1, char *arg2, Vec *arg3, u16 arg4, f32 arg5);
 }
 
@@ -157,7 +158,7 @@ void Unk089CBBE4_B0::func_088883C0() {
     Vec r0;
     Vec r1;
     Unk089CBBE4 *g;
-    char *s3;
+    Unk088CE05C *s3;
     Unk089CBBE4_B0 *s1;
     char *s0;
     char *cam;
@@ -174,7 +175,7 @@ void Unk089CBBE4_B0::func_088883C0() {
     g = D_089CBBE4;
     cam = (char *)this + 0xA0;
     s1 = (Unk089CBBE4_B0 *)&g->unkB0;
-    s3 = ((char *)g->unkA84);
+    s3 = g->unkA84;
     s0 = (char *)s1 + 0xA0;
     if (((u8 *)g)[0x141] == 0) {
         this->unk91 = 0;
@@ -189,7 +190,7 @@ void Unk089CBBE4_B0::func_088883C0() {
             return;
         }
         vec_copy((Vec *)s1, (Vec *)(cam + 0x20));
-        *(s16 *)(cam + 0x30) = ((s8)s3[0x67E] + 100) * 34 - 0xB00;
+        *(s16 *)(cam + 0x30) = ((s8)s3->unk67E + 100) * 34 - 0xB00;
         *(s16 *)(cam + 0x34) = 0x800;
         *(s16 *)(cam + 0x32) = 0;
         this->unk98++;
@@ -198,7 +199,7 @@ void Unk089CBBE4_B0::func_088883C0() {
         this->unk190 = 1.0f / this->unk94;
         break;
     case 1:
-        *(s16 *)(cam + 0x30) += (s16)((s16)(((s8)s3[0x67E] + 100) * 34 - 0xB00 - *(s16 *)(cam + 0x30)) >> 2);
+        *(s16 *)(cam + 0x30) += (s16)((s16)(((s8)s3->unk67E + 100) * 34 - 0xB00 - *(s16 *)(cam + 0x30)) >> 2);
         if ((u8)s0[0x8F] == 0) {
             this->unk91 = 0;
             *(s32 *)&this->unk98 = 0;
@@ -210,7 +211,7 @@ void Unk089CBBE4_B0::func_088883C0() {
     ((u8 *)g)[0xA8D] = 1;
     ((u8 *)g)[0xA88] = 0;
 
-    diff = (u16)((*(s32 *)(s3 + 0x1F4) ^ 0x8000) - (*(s16 *)(s0 + 0x82) + *(s16 *)(cam + 0x32)));
+    diff = (u16)((s3->unk1F4 ^ 0x8000) - (*(s16 *)(s0 + 0x82) + *(s16 *)(cam + 0x32)));
     if (diff > 0x100 && diff < 0x7800) {
         *(s16 *)(cam + 0x34) = -0x800;
     } else if (diff > 0x8800 && diff < 0xFF00) {
@@ -252,9 +253,9 @@ void Unk089CBBE4_B0::func_088883C0() {
         break;
     }
 
-    *(f32 *)(cam + 0x10) = pos.x = *(f32 *)(s3 + 0x200);
-    *(f32 *)(cam + 0x14) = pos.y = *(f32 *)(s3 + 0x204) + h;
-    *(f32 *)(cam + 0x18) = pos.z = *(f32 *)(s3 + 0x208);
+    *(f32 *)(cam + 0x10) = pos.x = s3->unk200.x;
+    *(f32 *)(cam + 0x14) = pos.y = s3->unk200.y + h;
+    *(f32 *)(cam + 0x18) = pos.z = s3->unk200.z;
 
     ang.x = *(s16 *)(cam + 0x30);
     ang.y = *(s16 *)(s0 + 0x82) + *(s16 *)(cam + 0x32);

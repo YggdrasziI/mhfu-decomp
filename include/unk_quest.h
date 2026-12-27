@@ -54,7 +54,10 @@ typedef struct Unk08A62C7C_768 {
 typedef struct Unk08A62C7C {
     /* 0x0 */ signed char unk0;
     /* 0x1 */ signed char unk1;
-    char pad2[0x4];
+    char pad2[0x1];
+    /* 0x3 */ signed char unk3;
+    /* 0x4 */ signed char unk4;
+    char pad5[0x1];
     /* 0x6 */ signed char unk6;
     char pad7[0x1];
     /* 0x8 */ signed char unk8;
@@ -81,7 +84,7 @@ typedef struct Unk08A62C7C {
     char pad64[0x4];
     /* 0x68 */ char *unk68;
     /* 0x6C */ Unk08A62C7C_6C unk6C[5];
-    char pad80[0x1];
+    /* 0x80 */ signed char unk80;
     /* 0x81 */ signed char unk81;
     /* 0x82 */ signed char unk82;
     /* 0x83 */ signed char unk83;

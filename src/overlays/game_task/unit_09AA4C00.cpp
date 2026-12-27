@@ -27,12 +27,12 @@ void func_09AA4C00_game_task(Unk09A652A0 *p) {
         if (p->unk324[0] != 1) {
             func_088D5C74(p, 1, 6, 0);
         }
-        *(s16 *)((char *)p + 0x5EC) = 0x708;
+        p->unk5EC = 0x708;
         break;
     case 1:
     default:
-        (*(u16 *)((char *)p + 0x5EC))--;
-        if (*(s16 *)((char *)p + 0x5EC) > 0 && (s32)(D_089CC438->unk30[p->unk5EE].unk0 != 0) != 0) {
+        (*(u16 *)&p->unk5EC)--;
+        if (p->unk5EC > 0 && (s32)(D_089CC438->unk30[p->unk5EE].unk0 != 0) != 0) {
             break;
         }
         func_09A677F8_game_task(p, 0, 2, 0);
