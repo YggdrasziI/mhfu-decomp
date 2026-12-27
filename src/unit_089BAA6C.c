@@ -1,4 +1,4 @@
-/* unit_089BAA6C: module boot (ULES01213), data 0x089BAA6C-0x089CBA90
+/* unit_089BAA6C: module boot (ULES01213), data 0x089BAB08-0x089CBA90
  * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
  * one global per label.
  */
@@ -739,45 +739,6 @@ extern char func_0890BE00[];
 extern char func_0890BE48[];
 extern char func_0890CB64[];
 extern char func_0890D950[];
-
-UnkRec14 D_089BAA6C = {
-    0x00000000, 0x00000000,
-    {
-        func_0884B058, func_088971A0, func_0884B0B4,
-    },
-};
-
-UnkRec14 D_089BAA80 = {
-    0x00000000, 0x00000000,
-    {
-        func_0884D0FC, func_088971A0, func_0884D158,
-    },
-};
-
-UnkRec14 D_089BAA94 = {
-    0x00000000, 0x00000000,
-    {
-        func_0884D804, func_088971A0, func_0884D25C,
-    },
-};
-
-UnkRec4C D_089BAAA8 = {
-    0x00000000, 0x00000000,
-    {
-        func_0884F878, func_0884D878, func_0884DBA8, func_0884DBB8,
-        func_0884ED24, func_0884ED94, func_0884EDC8, func_0884F0D8,
-        func_0884F190, func_0884F2CC, func_0884F244, func_0884EF0C,
-        func_0884F510, func_0884F55C, func_0884F5A8, func_0884F2E0,
-        func_0884DE34,
-    },
-};
-
-UnkRec14 D_089BAAF4 = {
-    0x00000000, 0x00000000,
-    {
-        func_0885AA20, func_088971A0, func_0885AA7C,
-    },
-};
 
 UnkRec10 D_089BAB08 = {
     0x00000000, 0x00000000,

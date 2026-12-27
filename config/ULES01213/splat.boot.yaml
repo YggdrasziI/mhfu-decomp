@@ -30,8 +30,8 @@ options:
   # .rodata.sceModuleInfo: gp
   gp_value: 0x089D3A80
   add_set_gp_64: false
-  section_order: [.text, .rodata, .data, .init, .ctor, .bss]
-  extensions_path: tools/psp/splat_ext # segment types init and ctor
+  section_order: [.text, .rodata, .data, .init, .ctor, .vtables, .bss]
+  extensions_path: tools/psp/splat_ext # segment types init, ctor and vtables
   find_file_boundaries: false
   migrate_rodata_to_functions: true
   disassemble_all: true
@@ -3162,7 +3162,12 @@ segments:
       - [0x1B9014, .ctor, unit_088CC828]
       - [0x1B9018, .ctor, unit_088DCEEC]
       - [0x1B901C, .ctor, unit_088EFF88]
-      - { start: 0x1B9020, type: .data, name: unit_089BAA6C, linker_section_order: .ctor }  # the virtual tables come after the list
+      - [0x1B9020, .vtables, unit_0884B058]
+      - [0x1B9034, .vtables, unit_0884D0FC]
+      - [0x1B9048, .vtables, unit_0884D804]
+      - [0x1B905C, .vtables, unit_0884D878]
+      - [0x1B90A8, .vtables, unit_0885A994]
+      - { start: 0x1B90BC, type: .data, name: unit_089BAA6C, linker_section_order: .vtables }  # the virtual tables not yet given to their units
       - { start: 0x1CA044, type: bss, vram: 0x089CBA90, name: bss }
       - { start: 0x1CA044, type: .bss, vram: 0x089CBAA0, name: newlib-1.12.0/libc/stdlib/malloc_r }
       - { start: 0x1CA044, type: bss, vram: 0x089CBAD4, name: bss_089CBAD4 }
