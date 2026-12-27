@@ -11,16 +11,18 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D634B8_stage122;
 extern u32 D_09D63300_stage122[2];
 extern u32 D_09D63308_stage122[12];
 extern u32 D_09D63338_stage122[24];
 extern u32 D_09D63398_stage122[26];
 extern UnkRec20_A D_09D63400_stage122[1];
 extern u32 D_09D63468_stage122[2];
-extern u32 D_09D63470_stage122[14];
+extern Unk09A4F060_0_48_4 D_09D63470_stage122[7];
 extern u32 D_09D634A8_stage122[2];
-extern u32 D_09D634B0_stage122[2];
+extern Unk09A4F060_0_48_4 D_09D634B0_stage122[1];
 extern u32 D_09D63500_stage122[32];
 
 u32 D_09D63300_stage122[2] = {
@@ -70,28 +72,29 @@ u32 D_09D63468_stage122[2] = {
     0x00000000, 0x00000400,
 };
 
-u32 D_09D63470_stage122[14] = {
-    0x00800601, 0x00000000, 0x01000206, (u32)&D_09D63468_stage122,
-    0x02000001, 0x00000000, 0x03000001, 0x00000000,
-    0x04800001, 0x00000000, 0x05000001, 0x00000000,
-    0x06800001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D63470_stage122[7] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 6, 2, 0x00, 0x01, &D_09D63468_stage122 },
+    { 1, 0, 0x00, 0x02, 0 },
+    { 1, 0, 0x00, 0x03, 0 },
+    { 1, 0, 0x80, 0x04, 0 },
+    { 1, 0, 0x00, 0x05, 0 },
+    { 1, 0, 0x80, 0x06, 0 },
 };
 
 u32 D_09D634A8_stage122[2] = {
     0x01000000, 0x00000000,
 };
 
-u32 D_09D634B0_stage122[2] = {
-    0x07000206, (u32)&D_09D634A8_stage122,
+Unk09A4F060_0_48_4 D_09D634B0_stage122[1] = {
+    { 6, 2, 0x00, 0x07, &D_09D634A8_stage122 },
 };
 
-u32 D_09D634B8_stage122[18] = {
-    0x00010007, (u32)&D_09D63470_stage122, (u32)&D_09D634B0_stage122, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000,
+Unk09A4F060_0_48 D_09D634B8_stage122 = {
+    7, 1, D_09D63470_stage122, D_09D634B0_stage122,
 };
+
+u32 D_09D634C4_stage122[15] = { 0 };
 
 u32 D_09D63500_stage122[32] = {
     0x27BDFFF0, 0x3C0409D6, 0xAFBF000C, 0x0E758C20,

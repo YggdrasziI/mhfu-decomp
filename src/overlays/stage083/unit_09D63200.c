@@ -9,13 +9,15 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D63370_stage083;
 extern u32 D_09D63200_stage083[2];
 extern u32 D_09D63208_stage083[12];
 extern u32 D_09D63238_stage083[24];
 extern u32 D_09D63298_stage083[26];
 extern u32 D_09D63348_stage083[2];
-extern u32 D_09D63350_stage083[8];
+extern Unk09A4F060_0_48_4 D_09D63350_stage083[4];
 extern u32 D_09D63380_stage083[32];
 
 u32 D_09D63200_stage083[2] = {
@@ -58,14 +60,18 @@ u32 D_09D63348_stage083[2] = {
     0x08000000, 0x00000000,
 };
 
-u32 D_09D63350_stage083[8] = {
-    0x00800601, 0x00000000, 0x01000006, (u32)&D_09D63348_stage083,
-    0x02800001, 0x00000000, 0x03800001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D63350_stage083[4] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 6, 0, 0x00, 0x01, &D_09D63348_stage083 },
+    { 1, 0, 0x80, 0x02, 0 },
+    { 1, 0, 0x80, 0x03, 0 },
 };
 
-u32 D_09D63370_stage083[4] = {
-    0x00000004, (u32)&D_09D63350_stage083, 0x00000000, 0x00000000,
+Unk09A4F060_0_48 D_09D63370_stage083 = {
+    4, 0, D_09D63350_stage083, 0,
 };
+
+u32 D_09D6337C_stage083[1] = { 0 };
 
 u32 D_09D63380_stage083[32] = {
     0x27BDFFF0, 0x3C0409D6, 0xAFBF000C, 0x0E758C20,

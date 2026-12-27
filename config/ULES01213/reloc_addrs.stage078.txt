@@ -1,0 +1,7 @@
+// stage078.ovl only: records of the drawing steps (Unk09A4F060_0_48_4) that lie inside a global.
+// The disassembler writes a number when the address is not aligned.
+rom:0x4E4 reloc:MIPS_32 symbol:D_09D63498_stage078 addend:0x6
+rom:0x52C reloc:MIPS_32 symbol:D_09D634B0_stage078 addend:0x6
+rom:0x574 reloc:MIPS_32 symbol:D_09D63538_stage078 addend:0x6
+rom:0x584 reloc:MIPS_32 symbol:D_09D63544_stage078 addend:0x6
+rom:0x594 reloc:MIPS_32 symbol:D_09D63550_stage078 addend:0x6

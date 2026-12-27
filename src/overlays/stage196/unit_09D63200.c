@@ -10,14 +10,16 @@ typedef unsigned short u16;
 typedef signed short s16;
 typedef float f32;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D63340_stage196;
 extern UnkRec18_B D_09D63200_stage196[1];
 extern u32 D_09D63218_stage196[14];
 extern u32 D_09D63298_stage196[6];
-extern u32 D_09D632B0_stage196[12];
+extern Unk09A4F060_0_48_4 D_09D632B0_stage196[6];
 extern u32 D_09D632E0_stage196[12];
 extern u32 D_09D63310_stage196[8];
-extern u32 D_09D63330_stage196[4];
+extern Unk09A4F060_0_48_4 D_09D63330_stage196[2];
 extern u32 D_09D63380_stage196[32];
 extern char D_09D63870_stage196[];
 
@@ -43,10 +45,13 @@ u32 D_09D63298_stage196[6] = {
     0x3CA3D70A, 0x3CA3D70A,
 };
 
-u32 D_09D632B0_stage196[12] = {
-    0x00800601, 0x00000000, 0x01800007, (u32)&D_09D63298_stage196,
-    0x02800001, 0x00000000, 0x03800001, 0x00000000,
-    0x04800001, 0x00000000, 0x05800001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D632B0_stage196[6] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 7, 0, 0x80, 0x01, &D_09D63298_stage196 },
+    { 1, 0, 0x80, 0x02, 0 },
+    { 1, 0, 0x80, 0x03, 0 },
+    { 1, 0, 0x80, 0x04, 0 },
+    { 1, 0, 0x80, 0x05, 0 },
 };
 
 u32 D_09D632E0_stage196[12] = {
@@ -60,16 +65,16 @@ u32 D_09D63310_stage196[8] = {
     0x4617E000, 0x00000000, 0x462F0000, 0x00000000,
 };
 
-u32 D_09D63330_stage196[4] = {
-    0x01800005, (u32)&D_09D632E0_stage196, 0x01800004, (u32)&D_09D63310_stage196,
+Unk09A4F060_0_48_4 D_09D63330_stage196[2] = {
+    { 5, 0, 0x80, 0x01, &D_09D632E0_stage196 },
+    { 4, 0, 0x80, 0x01, &D_09D63310_stage196 },
 };
 
-u32 D_09D63340_stage196[16] = {
-    0x00020006, (u32)&D_09D632B0_stage196, (u32)&D_09D63330_stage196, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+Unk09A4F060_0_48 D_09D63340_stage196 = {
+    6, 2, D_09D632B0_stage196, D_09D63330_stage196,
 };
+
+u32 D_09D6334C_stage196[13] = { 0 };
 
 u32 D_09D63380_stage196[32] = {
     0x27BDFFF0, 0x3C0409D6, 0xAFBF000C, 0x0E758C20,

@@ -9,9 +9,11 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D63340_stage225;
 extern u32 D_09D63280_stage225[26];
-extern u32 D_09D63330_stage225[4];
+extern Unk09A4F060_0_48_4 D_09D63330_stage225[2];
 extern u32 D_09D63400_stage225[32];
 extern char D_09D638F0_stage225[];
 
@@ -31,13 +33,16 @@ UnkRec48_A D_09D632E8_stage225 = {
     0x00, 0x00, { 0x00, 0x00, 0x00 }, 0x00000000,
 };
 
-u32 D_09D63330_stage225[4] = {
-    0x00800601, 0x00000000, 0x01800001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D63330_stage225[2] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 1, 0, 0x80, 0x01, 0 },
 };
 
-u32 D_09D63340_stage225[4] = {
-    0x00000002, (u32)&D_09D63330_stage225, 0x00000000, 0x00000000,
+Unk09A4F060_0_48 D_09D63340_stage225 = {
+    2, 0, D_09D63330_stage225, 0,
 };
+
+u32 D_09D6334C_stage225[1] = { 0 };
 
 u32 D_09D63350_stage225[8] = {
     0x00000000, 0x00030002, 0x00000003, 0x447A0000,

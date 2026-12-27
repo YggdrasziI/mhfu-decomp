@@ -9,6 +9,7 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
 #include "unk_records.h"
+#include "unk_stage.h"
 
 /* Stage descriptor (UnkRec48_A) followed by 0xC bytes
  * under the same label that no code proves: kept raw. */
@@ -17,9 +18,10 @@ typedef struct {
     u32 unk48[3];
 } UnkRec54;
 
+extern Unk09A4F060_0_48 D_09D633C8_stage138;
 extern u32 D_09D63354_stage138[3];
 extern u32 D_09D63360_stage138[4];
-extern u32 D_09D63370_stage138[22];
+extern Unk09A4F060_0_48_4 D_09D63370_stage138[11];
 extern u32 D_09D63400_stage138[32];
 extern char D_09D638F0_stage138[];
 
@@ -40,21 +42,25 @@ u32 D_09D63360_stage138[4] = {
     0x02000008, 0x00000000, 0x02000000, 0x00000000,
 };
 
-u32 D_09D63370_stage138[22] = {
-    0x00800001, 0x00000000, 0x01000006, 0x09D6334E,
-    0x02000001, 0x00000000, 0x03000006, (u32)&D_09D63354_stage138,
-    0x04000006, 0x09D6335A, 0x05000001, 0x00000000,
-    0x06000006, (u32)&D_09D63360_stage138, 0x07800001, 0x00000000,
-    0x08800001, 0x00000000, 0x09800001, 0x00000000,
-    0x0A000206, 0x09D63366,
+Unk09A4F060_0_48_4 D_09D63370_stage138[11] = {
+    { 1, 0, 0x80, 0x00, 0 },
+    { 6, 0, 0x00, 0x01, (char *)&D_09D63300_stage138 + 0x4e },
+    { 1, 0, 0x00, 0x02, 0 },
+    { 6, 0, 0x00, 0x03, &D_09D63354_stage138 },
+    { 6, 0, 0x00, 0x04, (char *)&D_09D63354_stage138 + 6 },
+    { 1, 0, 0x00, 0x05, 0 },
+    { 6, 0, 0x00, 0x06, &D_09D63360_stage138 },
+    { 1, 0, 0x80, 0x07, 0 },
+    { 1, 0, 0x80, 0x08, 0 },
+    { 1, 0, 0x80, 0x09, 0 },
+    { 6, 2, 0x00, 0x0A, (char *)&D_09D63360_stage138 + 6 },
 };
 
-u32 D_09D633C8_stage138[14] = {
-    0x0000000B, (u32)&D_09D63370_stage138, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000,
+Unk09A4F060_0_48 D_09D633C8_stage138 = {
+    11, 0, D_09D63370_stage138, 0,
 };
+
+u32 D_09D633D4_stage138[11] = { 0 };
 
 u32 D_09D63400_stage138[32] = {
     0x27BDFFF0, 0x3C0409D6, 0xAFBF000C, 0x0E758C20,

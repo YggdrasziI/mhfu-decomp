@@ -1,0 +1,4 @@
+// stage099.ovl only (the stage overlays share addresses).
+// Drawing steps of the stage (Unk09A4F060_0_48): 0xC bytes, then alignment.
+D_09D636B0_stage099 = 0x09D636B0; // size:0xC
+D_09D636BC_stage099 = 0x09D636BC; // size:0x4

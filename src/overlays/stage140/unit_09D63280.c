@@ -10,18 +10,20 @@ typedef unsigned short u16;
 typedef signed short s16;
 typedef float f32;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D634D8_stage140;
 extern u32 D_09D63280_stage140[2];
 extern u32 D_09D63288_stage140[12];
 extern u32 D_09D632B8_stage140[24];
 extern UnkRec18_B D_09D63318_stage140[3];
 extern u32 D_09D63360_stage140[26];
-extern u32 D_09D63410_stage140[8];
+extern Unk09A4F060_0_48_4 D_09D63410_stage140[4];
 extern u32 D_09D63430_stage140[8];
 extern u32 D_09D63450_stage140[8];
 extern u32 D_09D63470_stage140[8];
 extern u32 D_09D63490_stage140[8];
-extern u32 D_09D634B0_stage140[10];
+extern Unk09A4F060_0_48_4 D_09D634B0_stage140[5];
 extern u32 D_09D63580_stage140[32];
 
 u32 D_09D63280_stage140[2] = {
@@ -66,9 +68,11 @@ UnkRec48_A D_09D633C8_stage140 = {
     { 0x00, 0x00, 0x00 }, 0x00000000,
 };
 
-u32 D_09D63410_stage140[8] = {
-    0x00800601, 0x00000000, 0x01800001, 0x00000000,
-    0x02000201, 0x00000000, 0x03800001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D63410_stage140[4] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 1, 0, 0x80, 0x01, 0 },
+    { 1, 2, 0x00, 0x02, 0 },
+    { 1, 0, 0x80, 0x03, 0 },
 };
 
 u32 D_09D63430_stage140[8] = {
@@ -91,15 +95,19 @@ u32 D_09D63490_stage140[8] = {
     0x461C4000, 0x00000000, 0x461C4000, 0x00000000,
 };
 
-u32 D_09D634B0_stage140[10] = {
-    0x04000002, (u32)&D_09D63430_stage140, 0x05800002, (u32)&D_09D63450_stage140,
-    0x00000010, (u32)&D_09D63470_stage140, 0x01000001, 0x00000000,
-    0x02000010, (u32)&D_09D63490_stage140,
+Unk09A4F060_0_48_4 D_09D634B0_stage140[5] = {
+    { 2, 0, 0x00, 0x04, &D_09D63430_stage140 },
+    { 2, 0, 0x80, 0x05, &D_09D63450_stage140 },
+    { 16, 0, 0x00, 0x00, &D_09D63470_stage140 },
+    { 1, 0, 0x00, 0x01, 0 },
+    { 16, 0, 0x00, 0x02, &D_09D63490_stage140 },
 };
 
-u32 D_09D634D8_stage140[4] = {
-    0x00050004, (u32)&D_09D63410_stage140, (u32)&D_09D634B0_stage140, 0x00000000,
+Unk09A4F060_0_48 D_09D634D8_stage140 = {
+    4, 5, D_09D63410_stage140, D_09D634B0_stage140,
 };
+
+u32 D_09D634E4_stage140[1] = { 0 };
 
 u32 D_09D634E8_stage140[38] = {
     0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,

@@ -10,7 +10,9 @@ typedef unsigned short u16;
 typedef signed short s16;
 typedef float f32;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D63550_stage237;
 extern u32 D_09D63300_stage237[2];
 extern u32 D_09D63308_stage237[2];
 extern u32 D_09D63310_stage237[6];
@@ -22,9 +24,9 @@ extern u32 D_09D63370_stage237[12];
 extern u32 D_09D633A0_stage237[24];
 extern UnkRec18_B D_09D63400_stage237[1];
 extern u32 D_09D63418_stage237[26];
-extern u32 D_09D634C8_stage237[14];
+extern Unk09A4F060_0_48_4 D_09D634C8_stage237[6];
 extern u32 D_09D63500_stage237[16];
-extern u32 D_09D63540_stage237[4];
+extern Unk09A4F060_0_48_4 D_09D63540_stage237[2];
 extern u32 D_09D63600_stage237[32];
 
 u32 D_09D63300_stage237[2] = {
@@ -98,10 +100,16 @@ UnkRec48_A D_09D63480_stage237 = {
     { 0x00, 0x00, 0x00 }, 0x00000000,
 };
 
-u32 D_09D634C8_stage237[14] = {
-    0x00800601, 0x00000000, 0x01800001, 0x00000000,
-    0x02800001, 0x00000000, 0x04800001, 0x00000000,
-    0x05800001, 0x00000000, 0x06000001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D634C8_stage237[6] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 1, 0, 0x80, 0x01, 0 },
+    { 1, 0, 0x80, 0x02, 0 },
+    { 1, 0, 0x80, 0x04, 0 },
+    { 1, 0, 0x80, 0x05, 0 },
+    { 1, 0, 0x00, 0x06, 0 },
+};
+
+u32 D_09D634F8_stage237[2] = {
     0x00000000, 0x00000000,
 };
 
@@ -112,13 +120,16 @@ u32 D_09D63500_stage237[16] = {
     0x45ADC000, 0x00000000, 0x45D98000, 0x00000000,
 };
 
-u32 D_09D63540_stage237[4] = {
-    0x0080000A, (u32)&D_09D63500_stage237, 0x0080000A, (u32)&D_09D63500_stage237,
+Unk09A4F060_0_48_4 D_09D63540_stage237[2] = {
+    { 10, 0, 0x80, 0x00, &D_09D63500_stage237 },
+    { 10, 0, 0x80, 0x00, &D_09D63500_stage237 },
 };
 
-u32 D_09D63550_stage237[4] = {
-    0x00020006, (u32)&D_09D634C8_stage237, (u32)&D_09D63540_stage237, 0x00000000,
+Unk09A4F060_0_48 D_09D63550_stage237 = {
+    6, 2, D_09D634C8_stage237, D_09D63540_stage237,
 };
+
+u32 D_09D6355C_stage237[1] = { 0 };
 
 u32 D_09D63560_stage237[8] = {
     0x00050001, 0x00000000, 0x00000000, 0x477FFF00,

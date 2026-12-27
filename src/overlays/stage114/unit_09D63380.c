@@ -11,17 +11,19 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D635E8_stage114;
 extern u32 D_09D63380_stage114[4];
 extern u32 D_09D63390_stage114[12];
 extern u32 D_09D633C0_stage114[24];
 extern UnkRec18_B D_09D63420_stage114[1];
 extern u32 D_09D63438_stage114[42];
 extern UnkRec40_A D_09D634E0_stage114[1];
-extern u32 D_09D63568_stage114[18];
+extern Unk09A4F060_0_48_4 D_09D63568_stage114[8];
 extern u32 D_09D635B0_stage114[8];
 extern u32 D_09D635D0_stage114[2];
-extern u32 D_09D635D8_stage114[4];
+extern Unk09A4F060_0_48_4 D_09D635D8_stage114[2];
 extern u32 D_09D63600_stage114[24];
 extern u32 D_09D63700_stage114[32];
 
@@ -77,11 +79,18 @@ UnkRec48_A D_09D63520_stage114 = {
     0x00, 0x01, { 0x00, 0x00, 0x00 }, 0x00000000,
 };
 
-u32 D_09D63568_stage114[18] = {
-    0x00800401, 0x00000000, 0x01800001, 0x00000000,
-    0x02800001, 0x00000000, 0x03800001, 0x00000000,
-    0x04800001, 0x00000000, 0x05800001, 0x00000000,
-    0x06800001, 0x00000000, 0x07800001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D63568_stage114[8] = {
+    { 1, 4, 0x80, 0x00, 0 },
+    { 1, 0, 0x80, 0x01, 0 },
+    { 1, 0, 0x80, 0x02, 0 },
+    { 1, 0, 0x80, 0x03, 0 },
+    { 1, 0, 0x80, 0x04, 0 },
+    { 1, 0, 0x80, 0x05, 0 },
+    { 1, 0, 0x80, 0x06, 0 },
+    { 1, 0, 0x80, 0x07, 0 },
+};
+
+u32 D_09D635A8_stage114[2] = {
     0x00000000, 0x00000000,
 };
 
@@ -94,14 +103,16 @@ u32 D_09D635D0_stage114[2] = {
     0x02000000, 0x00000000,
 };
 
-u32 D_09D635D8_stage114[4] = {
-    0x00000002, (u32)&D_09D635B0_stage114, 0x05000006, (u32)&D_09D635D0_stage114,
+Unk09A4F060_0_48_4 D_09D635D8_stage114[2] = {
+    { 2, 0, 0x00, 0x00, &D_09D635B0_stage114 },
+    { 6, 0, 0x00, 0x05, &D_09D635D0_stage114 },
 };
 
-u32 D_09D635E8_stage114[6] = {
-    0x00020008, (u32)&D_09D63568_stage114, (u32)&D_09D635D8_stage114, 0x00000000,
-    0x00000000, 0x00000000,
+Unk09A4F060_0_48 D_09D635E8_stage114 = {
+    8, 2, D_09D63568_stage114, D_09D635D8_stage114,
 };
+
+u32 D_09D635F4_stage114[3] = { 0 };
 
 u32 D_09D63600_stage114[24] = {
     0x4619E800, 0x43FA0000, 0x4628C000, 0x00000000,

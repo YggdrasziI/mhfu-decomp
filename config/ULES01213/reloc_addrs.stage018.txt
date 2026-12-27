@@ -1,0 +1,3 @@
+// stage018.ovl only: records of the drawing steps (Unk09A4F060_0_48_4) that lie inside a global.
+// The disassembler writes a number when the address is not aligned.
+rom:0x5AC reloc:MIPS_32 symbol:D_09D634E8_stage018 addend:0x6

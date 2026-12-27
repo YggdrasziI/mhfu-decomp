@@ -11,10 +11,12 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D63340_stage232;
 extern u32 D_09D63280_stage232[16];
 extern UnkRec20_A D_09D632C0_stage232[1];
-extern u32 D_09D63328_stage232[6];
+extern Unk09A4F060_0_48_4 D_09D63328_stage232[3];
 extern u32 D_09D63370_stage232[16];
 extern u32 D_09D63400_stage232[32];
 extern char D_09D638F0_stage232[];
@@ -40,14 +42,17 @@ UnkRec48_A D_09D632E0_stage232 = {
     0x00000000,
 };
 
-u32 D_09D63328_stage232[6] = {
-    0x00800601, 0x00000000, 0x01800001, 0x00000000,
-    0x02000001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D63328_stage232[3] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 1, 0, 0x80, 0x01, 0 },
+    { 1, 0, 0x00, 0x02, 0 },
 };
 
-u32 D_09D63340_stage232[4] = {
-    0x00000003, (u32)&D_09D63328_stage232, 0x00000000, 0x00000000,
+Unk09A4F060_0_48 D_09D63340_stage232 = {
+    3, 0, D_09D63328_stage232, 0,
 };
+
+u32 D_09D6334C_stage232[1] = { 0 };
 
 u32 D_09D63350_stage232[8] = {
     0x00050001, 0x00000000, 0x00000000, 0x477FFF00,

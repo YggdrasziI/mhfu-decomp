@@ -9,7 +9,9 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D63650_stage039;
 extern u32 D_09D63400_stage039[4];
 extern u32 D_09D63440_stage039[12];
 extern u32 D_09D63470_stage039[24];
@@ -17,9 +19,9 @@ extern u32 D_09D634D0_stage039[40];
 extern u32 D_09D635C0_stage039[8];
 extern u32 D_09D635E0_stage039[2];
 extern u32 D_09D635E8_stage039[2];
-extern u32 D_09D635F0_stage039[12];
+extern Unk09A4F060_0_48_4 D_09D635F0_stage039[5];
 extern u32 D_09D63620_stage039[8];
-extern u32 D_09D63640_stage039[4];
+extern Unk09A4F060_0_48_4 D_09D63640_stage039[2];
 extern u32 D_09D63680_stage039[32];
 
 u32 D_09D63400_stage039[4] = {
@@ -83,10 +85,16 @@ u32 D_09D635E8_stage039[2] = {
     0x00000100, 0x00000000,
 };
 
-u32 D_09D635F0_stage039[12] = {
-    0x00800601, 0x00000000, 0x01800001, 0x00000000,
-    0x02000002, (u32)&D_09D635C0_stage039, 0x03000006, (u32)&D_09D635E0_stage039,
-    0x0400000B, (u32)&D_09D635E8_stage039, 0x00000000, 0x00000000,
+Unk09A4F060_0_48_4 D_09D635F0_stage039[5] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 1, 0, 0x80, 0x01, 0 },
+    { 2, 0, 0x00, 0x02, &D_09D635C0_stage039 },
+    { 6, 0, 0x00, 0x03, &D_09D635E0_stage039 },
+    { 11, 0, 0x00, 0x04, &D_09D635E8_stage039 },
+};
+
+u32 D_09D63618_stage039[2] = {
+    0x00000000, 0x00000000,
 };
 
 u32 D_09D63620_stage039[8] = {
@@ -94,13 +102,16 @@ u32 D_09D63620_stage039[8] = {
     0x45ABE000, 0x4604D000, 0xC5B86000, 0x00000000,
 };
 
-u32 D_09D63640_stage039[4] = {
-    0x01800002, (u32)&D_09D63620_stage039, 0x02800013, 0x00000000,
+Unk09A4F060_0_48_4 D_09D63640_stage039[2] = {
+    { 2, 0, 0x80, 0x01, &D_09D63620_stage039 },
+    { 19, 0, 0x80, 0x02, 0 },
 };
 
-u32 D_09D63650_stage039[4] = {
-    0x00020005, (u32)&D_09D635F0_stage039, (u32)&D_09D63640_stage039, 0x00000000,
+Unk09A4F060_0_48 D_09D63650_stage039 = {
+    5, 2, D_09D635F0_stage039, D_09D63640_stage039,
 };
+
+u32 D_09D6365C_stage039[1] = { 0 };
 
 u32 D_09D63660_stage039[8] = {
     0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,

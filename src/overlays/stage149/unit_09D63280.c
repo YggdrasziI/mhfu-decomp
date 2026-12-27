@@ -11,16 +11,18 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D63498_stage149;
 extern u32 D_09D63280_stage149[4];
 extern u32 D_09D63290_stage149[12];
 extern u32 D_09D632C0_stage149[24];
 extern u32 D_09D63320_stage149[28];
 extern UnkRec40_A D_09D63390_stage149[1];
-extern u32 D_09D63418_stage149[18];
+extern Unk09A4F060_0_48_4 D_09D63418_stage149[8];
 extern u32 D_09D63460_stage149[8];
 extern u32 D_09D63480_stage149[2];
-extern u32 D_09D63488_stage149[4];
+extern Unk09A4F060_0_48_4 D_09D63488_stage149[2];
 extern u32 D_09D634D0_stage149[16];
 extern u32 D_09D63580_stage149[32];
 
@@ -68,11 +70,18 @@ UnkRec48_A D_09D633D0_stage149 = {
     { 0x00, 0x00, 0x00 }, 0x00000000,
 };
 
-u32 D_09D63418_stage149[18] = {
-    0x00800601, 0x00000000, 0x01800001, 0x00000000,
-    0x02800001, 0x00000000, 0x03800001, 0x00000000,
-    0x04800001, 0x00000000, 0x05000001, 0x00000000,
-    0x06800001, 0x00000000, 0x07800001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D63418_stage149[8] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 1, 0, 0x80, 0x01, 0 },
+    { 1, 0, 0x80, 0x02, 0 },
+    { 1, 0, 0x80, 0x03, 0 },
+    { 1, 0, 0x80, 0x04, 0 },
+    { 1, 0, 0x00, 0x05, 0 },
+    { 1, 0, 0x80, 0x06, 0 },
+    { 1, 0, 0x80, 0x07, 0 },
+};
+
+u32 D_09D63458_stage149[2] = {
     0x00000000, 0x00000000,
 };
 
@@ -85,13 +94,16 @@ u32 D_09D63480_stage149[2] = {
     0x00000000, 0x00000040,
 };
 
-u32 D_09D63488_stage149[4] = {
-    0x04000202, (u32)&D_09D63460_stage149, 0x06000206, (u32)&D_09D63480_stage149,
+Unk09A4F060_0_48_4 D_09D63488_stage149[2] = {
+    { 2, 2, 0x00, 0x04, &D_09D63460_stage149 },
+    { 6, 2, 0x00, 0x06, &D_09D63480_stage149 },
 };
 
-u32 D_09D63498_stage149[4] = {
-    0x00020008, (u32)&D_09D63418_stage149, (u32)&D_09D63488_stage149, 0x00000000,
+Unk09A4F060_0_48 D_09D63498_stage149 = {
+    8, 2, D_09D63418_stage149, D_09D63488_stage149,
 };
+
+u32 D_09D634A4_stage149[1] = { 0 };
 
 u32 D_09D634A8_stage149[10] = {
     0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,

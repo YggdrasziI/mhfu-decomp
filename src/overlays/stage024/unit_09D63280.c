@@ -9,15 +9,17 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D63400_stage024;
 extern u32 D_09D63280_stage024[2];
 extern u32 D_09D63288_stage024[12];
 extern u32 D_09D632B8_stage024[24];
 extern u32 D_09D63318_stage024[14];
-extern u32 D_09D63398_stage024[14];
+extern Unk09A4F060_0_48_4 D_09D63398_stage024[7];
 extern u32 D_09D633D0_stage024[3];
 extern u32 D_09D633DC_stage024[3];
-extern u32 D_09D633E8_stage024[6];
+extern Unk09A4F060_0_48_4 D_09D633E8_stage024[3];
 extern u32 D_09D63480_stage024[32];
 
 u32 D_09D63280_stage024[2] = {
@@ -53,11 +55,14 @@ UnkRec48_A D_09D63350_stage024 = {
     0x00000000,
 };
 
-u32 D_09D63398_stage024[14] = {
-    0x00800601, 0x00000000, 0x01000201, 0x00000000,
-    0x02800001, 0x00000000, 0x03800001, 0x00000000,
-    0x04000001, 0x00000000, 0x05800001, 0x00000000,
-    0x06000001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D63398_stage024[7] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 1, 2, 0x00, 0x01, 0 },
+    { 1, 0, 0x80, 0x02, 0 },
+    { 1, 0, 0x80, 0x03, 0 },
+    { 1, 0, 0x00, 0x04, 0 },
+    { 1, 0, 0x80, 0x05, 0 },
+    { 1, 0, 0x00, 0x06, 0 },
 };
 
 u32 D_09D633D0_stage024[3] = {
@@ -68,14 +73,17 @@ u32 D_09D633DC_stage024[3] = {
     0x00000000, 0x00000200, 0x00000000,
 };
 
-u32 D_09D633E8_stage024[6] = {
-    0x00000006, (u32)&D_09D633D0_stage024, 0x01000006, 0x09D633D6,
-    0x02000006, (u32)&D_09D633DC_stage024,
+Unk09A4F060_0_48_4 D_09D633E8_stage024[3] = {
+    { 6, 0, 0x00, 0x00, &D_09D633D0_stage024 },
+    { 6, 0, 0x00, 0x01, (char *)&D_09D633D0_stage024 + 6 },
+    { 6, 0, 0x00, 0x02, &D_09D633DC_stage024 },
 };
 
-u32 D_09D63400_stage024[4] = {
-    0x00030007, (u32)&D_09D63398_stage024, (u32)&D_09D633E8_stage024, 0x00000000,
+Unk09A4F060_0_48 D_09D63400_stage024 = {
+    7, 3, D_09D63398_stage024, D_09D633E8_stage024,
 };
+
+u32 D_09D6340C_stage024[1] = { 0 };
 
 u32 D_09D63410_stage024[28] = {
     0x00000000, 0x00000000, 0x477FFF00, 0x477FFF00,

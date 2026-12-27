@@ -28,6 +28,7 @@ options:
   symbol_addrs_path:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
+  reloc_addrs_path: config/ULES01213/reloc_addrs.stage139.txt
   undefined_funcs_auto_path: build/ULES01213/stage139.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/stage139.undefined_syms_auto.txt
   # symbols outside this overlay: func_08890144, D_089CC438, as in BOOT.BIN; the

@@ -11,7 +11,9 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D634A0_stage100;
 extern u32 D_09D63280_stage100[4];
 extern u32 D_09D63290_stage100[12];
 extern u32 D_09D632C0_stage100[24];
@@ -20,7 +22,7 @@ extern UnkRec20_A D_09D633C0_stage100[1];
 extern u32 D_09D63428_stage100[3];
 extern u32 D_09D63434_stage100[3];
 extern u32 D_09D63440_stage100[2];
-extern u32 D_09D63448_stage100[22];
+extern Unk09A4F060_0_48_4 D_09D63448_stage100[11];
 extern u32 D_09D63500_stage100[32];
 
 u32 D_09D63280_stage100[4] = {
@@ -81,18 +83,25 @@ u32 D_09D63440_stage100[2] = {
     0x04000000, 0x00000000,
 };
 
-u32 D_09D63448_stage100[22] = {
-    0x00000606, (u32)&D_09D63428_stage100, 0x01000206, 0x09D6342E,
-    0x02800001, 0x00000000, 0x03000006, (u32)&D_09D63434_stage100,
-    0x04000006, 0x09D6343A, 0x05000006, (u32)&D_09D63440_stage100,
-    0x06800001, 0x00000000, 0x07800001, 0x00000000,
-    0x08000201, 0x00000000, 0x09800001, 0x00000000,
-    0x0A000001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D63448_stage100[11] = {
+    { 6, 6, 0x00, 0x00, &D_09D63428_stage100 },
+    { 6, 2, 0x00, 0x01, (char *)&D_09D63428_stage100 + 6 },
+    { 1, 0, 0x80, 0x02, 0 },
+    { 6, 0, 0x00, 0x03, &D_09D63434_stage100 },
+    { 6, 0, 0x00, 0x04, (char *)&D_09D63434_stage100 + 6 },
+    { 6, 0, 0x00, 0x05, &D_09D63440_stage100 },
+    { 1, 0, 0x80, 0x06, 0 },
+    { 1, 0, 0x80, 0x07, 0 },
+    { 1, 2, 0x00, 0x08, 0 },
+    { 1, 0, 0x80, 0x09, 0 },
+    { 1, 0, 0x00, 0x0A, 0 },
 };
 
-u32 D_09D634A0_stage100[4] = {
-    0x0000000B, (u32)&D_09D63448_stage100, 0x00000000, 0x00000000,
+Unk09A4F060_0_48 D_09D634A0_stage100 = {
+    11, 0, D_09D63448_stage100, 0,
 };
+
+u32 D_09D634AC_stage100[1] = { 0 };
 
 u32 D_09D634B0_stage100[20] = {
     0x00010003, 0x00000000, 0x00000000, 0x477FFF00,

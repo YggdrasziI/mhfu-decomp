@@ -11,17 +11,19 @@ typedef signed short s16;
 typedef signed int s32;
 typedef float f32;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D63460_stage189;
 extern u32 D_09D63200_stage189[2];
 extern u32 D_09D63208_stage189[12];
 extern u32 D_09D63238_stage189[24];
 extern u32 D_09D63298_stage189[26];
 extern UnkRec40_A D_09D63300_stage189[2];
 extern u32 D_09D633C8_stage189[6];
-extern u32 D_09D633E0_stage189[12];
+extern Unk09A4F060_0_48_4 D_09D633E0_stage189[6];
 extern u32 D_09D63410_stage189[8];
 extern u32 D_09D63430_stage189[8];
-extern u32 D_09D63450_stage189[4];
+extern Unk09A4F060_0_48_4 D_09D63450_stage189[2];
 extern u32 D_09D63480_stage189[32];
 
 u32 D_09D63200_stage189[2] = {
@@ -78,10 +80,13 @@ u32 D_09D633C8_stage189[6] = {
     0x3CA3D70A, 0x3CA3D70A,
 };
 
-u32 D_09D633E0_stage189[12] = {
-    0x00800601, 0x00000000, 0x01800007, (u32)&D_09D633C8_stage189,
-    0x02800001, 0x00000000, 0x03800001, 0x00000000,
-    0x04800001, 0x00000000, 0x05800001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D633E0_stage189[6] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 7, 0, 0x80, 0x01, &D_09D633C8_stage189 },
+    { 1, 0, 0x80, 0x02, 0 },
+    { 1, 0, 0x80, 0x03, 0 },
+    { 1, 0, 0x80, 0x04, 0 },
+    { 1, 0, 0x80, 0x05, 0 },
 };
 
 u32 D_09D63410_stage189[8] = {
@@ -94,14 +99,16 @@ u32 D_09D63430_stage189[8] = {
     0x46354000, 0x00000000, 0x464CB000, 0x00000000,
 };
 
-u32 D_09D63450_stage189[4] = {
-    0x09800004, (u32)&D_09D63410_stage189, 0x09800004, (u32)&D_09D63430_stage189,
+Unk09A4F060_0_48_4 D_09D63450_stage189[2] = {
+    { 4, 0, 0x80, 0x09, &D_09D63410_stage189 },
+    { 4, 0, 0x80, 0x09, &D_09D63430_stage189 },
 };
 
-u32 D_09D63460_stage189[8] = {
-    0x00020006, (u32)&D_09D633E0_stage189, (u32)&D_09D63450_stage189, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+Unk09A4F060_0_48 D_09D63460_stage189 = {
+    6, 2, D_09D633E0_stage189, D_09D63450_stage189,
 };
+
+u32 D_09D6346C_stage189[5] = { 0 };
 
 u32 D_09D63480_stage189[32] = {
     0x27BDFFF0, 0x3C0409D6, 0xAFBF000C, 0x0E758C20,

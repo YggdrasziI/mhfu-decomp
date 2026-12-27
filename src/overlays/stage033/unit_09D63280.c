@@ -9,13 +9,15 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D635E8_stage033;
 extern u32 D_09D63280_stage033[2];
 extern u32 D_09D63288_stage033[12];
 extern u32 D_09D632B8_stage033[24];
 extern u32 D_09D63318_stage033[52];
 extern u32 D_09D63430_stage033[8];
-extern u32 D_09D63450_stage033[12];
+extern Unk09A4F060_0_48_4 D_09D63450_stage033[5];
 extern u32 D_09D63480_stage033[8];
 extern u32 D_09D634A0_stage033[8];
 extern u32 D_09D634C0_stage033[8];
@@ -25,7 +27,7 @@ extern u32 D_09D63520_stage033[8];
 extern u32 D_09D63540_stage033[8];
 extern u32 D_09D63560_stage033[8];
 extern u32 D_09D63580_stage033[8];
-extern u32 D_09D635A0_stage033[18];
+extern Unk09A4F060_0_48_4 D_09D635A0_stage033[9];
 extern u32 D_09D63600_stage033[64];
 extern u32 D_09D63780_stage033[32];
 
@@ -76,10 +78,16 @@ u32 D_09D63430_stage033[8] = {
     0x464B2000, 0x00000000, 0x4633B000, 0x00000000,
 };
 
-u32 D_09D63450_stage033[12] = {
-    0x00800601, 0x00000000, 0x01800001, 0x00000000,
-    0x02000002, (u32)&D_09D63430_stage033, 0x03800001, 0x00000000,
-    0x04800001, 0x00000000, 0x00000000, 0x00000000,
+Unk09A4F060_0_48_4 D_09D63450_stage033[5] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 1, 0, 0x80, 0x01, 0 },
+    { 2, 0, 0x00, 0x02, &D_09D63430_stage033 },
+    { 1, 0, 0x80, 0x03, 0 },
+    { 1, 0, 0x80, 0x04, 0 },
+};
+
+u32 D_09D63478_stage033[2] = {
+    0x00000000, 0x00000000,
 };
 
 u32 D_09D63480_stage033[8] = {
@@ -127,18 +135,23 @@ u32 D_09D63580_stage033[8] = {
     0x4686EC00, 0x00000000, 0x469C9000, 0x00000000,
 };
 
-u32 D_09D635A0_stage033[18] = {
-    0x04800004, (u32)&D_09D63480_stage033, 0x04800004, (u32)&D_09D634A0_stage033,
-    0x04800004, (u32)&D_09D634C0_stage033, 0x05800004, (u32)&D_09D634E0_stage033,
-    0x05800004, (u32)&D_09D63500_stage033, 0x05800004, (u32)&D_09D63520_stage033,
-    0x05800004, (u32)&D_09D63540_stage033, 0x07800004, (u32)&D_09D63560_stage033,
-    0x07800004, (u32)&D_09D63580_stage033,
+Unk09A4F060_0_48_4 D_09D635A0_stage033[9] = {
+    { 4, 0, 0x80, 0x04, &D_09D63480_stage033 },
+    { 4, 0, 0x80, 0x04, &D_09D634A0_stage033 },
+    { 4, 0, 0x80, 0x04, &D_09D634C0_stage033 },
+    { 4, 0, 0x80, 0x05, &D_09D634E0_stage033 },
+    { 4, 0, 0x80, 0x05, &D_09D63500_stage033 },
+    { 4, 0, 0x80, 0x05, &D_09D63520_stage033 },
+    { 4, 0, 0x80, 0x05, &D_09D63540_stage033 },
+    { 4, 0, 0x80, 0x07, &D_09D63560_stage033 },
+    { 4, 0, 0x80, 0x07, &D_09D63580_stage033 },
 };
 
-u32 D_09D635E8_stage033[6] = {
-    0x00090005, (u32)&D_09D63450_stage033, (u32)&D_09D635A0_stage033, 0x00000000,
-    0x00000000, 0x00000000,
+Unk09A4F060_0_48 D_09D635E8_stage033 = {
+    5, 9, D_09D63450_stage033, D_09D635A0_stage033,
 };
+
+u32 D_09D635F4_stage033[3] = { 0 };
 
 u32 D_09D63600_stage033[64] = {
     0x464B2000, 0xC3480000, 0x4688B800, 0x00000000,

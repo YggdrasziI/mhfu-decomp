@@ -1,0 +1,4 @@
+// stage104.ovl only: records of the drawing steps (Unk09A4F060_0_48_4) that lie inside a global.
+// The disassembler writes a number when the address is not aligned.
+rom:0x9FC reloc:MIPS_32 symbol:D_09D639B0_stage104 addend:0x6
+rom:0xA0C reloc:MIPS_32 symbol:D_09D639BC_stage104 addend:0x6

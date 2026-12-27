@@ -10,16 +10,18 @@ typedef unsigned short u16;
 typedef signed short s16;
 typedef float f32;
 #include "unk_records.h"
+#include "unk_stage.h"
 
+extern Unk09A4F060_0_48 D_09D63480_stage045;
 extern u32 D_09D63280_stage045[2];
 extern u32 D_09D63288_stage045[12];
 extern u32 D_09D632B8_stage045[24];
 extern UnkRec18_B D_09D63318_stage045[3];
 extern u32 D_09D63360_stage045[26];
-extern u32 D_09D63410_stage045[14];
+extern Unk09A4F060_0_48_4 D_09D63410_stage045[7];
 extern u32 D_09D63448_stage045[3];
 extern u32 D_09D63454_stage045[3];
-extern u32 D_09D63460_stage045[8];
+extern Unk09A4F060_0_48_4 D_09D63460_stage045[4];
 extern u32 D_09D63490_stage045[40];
 extern u32 D_09D63580_stage045[32];
 
@@ -65,11 +67,14 @@ UnkRec48_A D_09D633C8_stage045 = {
     { 0x00, 0x00, 0x00 }, 0x00000000,
 };
 
-u32 D_09D63410_stage045[14] = {
-    0x00800601, 0x00000000, 0x01000201, 0x00000000,
-    0x02000001, 0x00000000, 0x03000001, 0x00000000,
-    0x04800001, 0x00000000, 0x05000201, 0x00000000,
-    0x06800001, 0x00000000,
+Unk09A4F060_0_48_4 D_09D63410_stage045[7] = {
+    { 1, 6, 0x80, 0x00, 0 },
+    { 1, 2, 0x00, 0x01, 0 },
+    { 1, 0, 0x00, 0x02, 0 },
+    { 1, 0, 0x00, 0x03, 0 },
+    { 1, 0, 0x80, 0x04, 0 },
+    { 1, 2, 0x00, 0x05, 0 },
+    { 1, 0, 0x80, 0x06, 0 },
 };
 
 u32 D_09D63448_stage045[3] = {
@@ -80,14 +85,18 @@ u32 D_09D63454_stage045[3] = {
     0x00000000, 0x00000200, 0x02000000,
 };
 
-u32 D_09D63460_stage045[8] = {
-    0x01000006, (u32)&D_09D63448_stage045, 0x02000006, 0x09D6344E,
-    0x03000006, (u32)&D_09D63454_stage045, 0x04000006, 0x09D6345A,
+Unk09A4F060_0_48_4 D_09D63460_stage045[4] = {
+    { 6, 0, 0x00, 0x01, &D_09D63448_stage045 },
+    { 6, 0, 0x00, 0x02, (char *)&D_09D63448_stage045 + 6 },
+    { 6, 0, 0x00, 0x03, &D_09D63454_stage045 },
+    { 6, 0, 0x00, 0x04, (char *)&D_09D63454_stage045 + 6 },
 };
 
-u32 D_09D63480_stage045[4] = {
-    0x00040007, (u32)&D_09D63410_stage045, (u32)&D_09D63460_stage045, 0x00000000,
+Unk09A4F060_0_48 D_09D63480_stage045 = {
+    7, 4, D_09D63410_stage045, D_09D63460_stage045,
 };
+
+u32 D_09D6348C_stage045[1] = { 0 };
 
 u32 D_09D63490_stage045[40] = {
     0x45B04000, 0x459F6000, 0x4633B000, 0x00000000,
