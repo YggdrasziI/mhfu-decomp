@@ -14,22 +14,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    u16 angle;
-    u8 bA;
-    u8 bB;
-    u8 bC;
-    u8 bD;
-} Rec;
-
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 
 void func_09AB1278_lobby_task(Unk089BAF3C *o, char *id, s32 force) {
-    Rec r;
+    Unk09AB0C50_1 r;
     u8 group;
     u8 state;
 
@@ -37,11 +27,11 @@ void func_09AB1278_lobby_task(Unk089BAF3C *o, char *id, s32 force) {
         return;
     }
     group = o->unk298;
-    r.bB = group;
+    r.unkB = group;
     state = o->unk299;
-    r.bC = state;
-    r.angle = o->unk320;
-    r.bD = (o->unk10F8 & 1) != 0;
+    r.unkC = state;
+    r.unk8 = o->unk320;
+    r.unkD = (o->unk10F8 & 1) != 0;
     if (group == 0) {
         switch (state) {
         case 0:
@@ -54,13 +44,13 @@ void func_09AB1278_lobby_task(Unk089BAF3C *o, char *id, s32 force) {
                 return;
             }
         default:
-            r.x = o->unk200.x;
-            r.y = o->unk200.z;
+            r.unk0 = o->unk200.x;
+            r.unk4 = o->unk200.z;
             break;
         case 15:
-            r.x = o->unk650;
-            r.y = o->unk658;
-            r.bA = D_09B22D70_lobby_task->unk20;
+            r.unk0 = o->unk650;
+            r.unk4 = o->unk658;
+            r.unkA = D_09B22D70_lobby_task->unk20;
             break;
         case 16:
         case 18:
@@ -73,19 +63,19 @@ void func_09AB1278_lobby_task(Unk089BAF3C *o, char *id, s32 force) {
         case 25:
         case 26:
         case 27:
-            r.x = o->unk200.x;
-            r.y = o->unk200.z;
-            r.bA = D_09B22D70_lobby_task->unk20;
+            r.unk0 = o->unk200.x;
+            r.unk4 = o->unk200.z;
+            r.unkA = D_09B22D70_lobby_task->unk20;
             break;
         case 17:
-            r.x = o->unk200.x;
-            r.y = o->unk200.z;
-            r.bA = *((u16 *)o->unk554);
+            r.unk0 = o->unk200.x;
+            r.unk4 = o->unk200.z;
+            r.unkA = *((u16 *)o->unk554);
             break;
         }
     } else {
-        r.x = o->unk200.x;
-        r.y = o->unk200.z;
+        r.unk0 = o->unk200.x;
+        r.unk4 = o->unk200.z;
     }
     D_09B22D70_lobby_task->unk2A = 20;
     func_0889D8A8(D_09A0B544, id, 15, (s32 *)&r);

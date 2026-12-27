@@ -1,6 +1,7 @@
 /* unit_09C25EE8: 0x09C25EE8-0x09C26390, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C25EE8_game_sub.
  */
+#include "unk_game.h"
 #include "unk_village.h"
 #include "unk_main.h"
 
@@ -33,27 +34,14 @@ typedef struct {
     s8 w30;
 } Roll;
 
-typedef struct {
-    s8 unk0;
-    char pad1[0x25];
-    u16 unk26;
-    char pad28[2];
-    s16 unk2A;
-    char pad2C[4];
-    u32 unk30;
-    char pad34[0x18];
-    u8 unk4C;
-    u8 unk4D;
-} Rec;
-
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Roll D_09CD01A0_game_sub[];
 extern Roll *D_09CD01C8_game_sub[];
 
 extern u8 func_09C264A8_game_sub(Unk09CFBBC8 *a0);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09C267D0_game_sub(char *, char *);
+extern void func_09C267D0_game_sub(char *, Unk089CC438_696FC *);
 
 static inline u8 level(s16 v)
 {
@@ -65,7 +53,7 @@ static inline u8 level(s16 v)
     return 5;
 }
 
-static inline void addStat(u8 *a, u8 *b, s8 d, Rec *rec)
+static inline void addStat(u8 *a, u8 *b, s8 d, Unk089CC438_696FC *rec)
 {
     s32 v;
 
@@ -88,7 +76,7 @@ void func_09C25EE8_game_sub(Unk09CFBBC8 *a0)
 {
     f32 scale;
     u32 i;
-    Rec *rec;
+    Unk089CC438_696FC *rec;
     Roll *t;
     u16 r;
     s32 v;
@@ -112,11 +100,11 @@ void func_09C25EE8_game_sub(Unk09CFBBC8 *a0)
         break;
     }
     for (i = 0; i < 3; i++) {
-        rec = (Rec *)(D_089CC438 + i * 0x70 + 0x69BEC);
+        rec = &D_089CC438->unk4A0.unk6974C[i];
         if (rec->unk0 == 0) {
             continue;
         }
-        k = D_089CC438[i + 0x6A19D];
+        k = D_089CC438->unk4A0.unk69CFD[i];
         t = D_09CD01C8_game_sub[k];
         if (k == 4 && rec->unk4C + rec->unk4D >= 200) {
             t = D_09CD01A0_game_sub;
@@ -146,8 +134,8 @@ void func_09C25EE8_game_sub(Unk09CFBBC8 *a0)
             rec->unk2A += (s16)g;
             if (rec->unk2A >= 7000) {
                 rec->unk2A = 7000;
-                if (((Unk089CC438 *)D_089CC438)->unk4A0.unk672B8.unk1077 < 250) {
-                    ((Unk089CC438 *)D_089CC438)->unk4A0.unk672B8.unk1077++;
+                if (D_089CC438->unk4A0.unk672B8.unk1077 < 250) {
+                    D_089CC438->unk4A0.unk672B8.unk1077++;
                 }
             }
         }
@@ -158,7 +146,7 @@ void func_09C25EE8_game_sub(Unk09CFBBC8 *a0)
             flag = 0;
         }
         if (flag == 1) {
-            func_09C267D0_game_sub((char *)a0, (char *)rec);
+            func_09C267D0_game_sub((char *)a0, rec);
         }
     }
 }

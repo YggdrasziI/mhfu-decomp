@@ -40,11 +40,11 @@ extern Unk0899D198 D_0899D198[];
 
 extern u16 *func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_08898748(Unk09A0B540 *, s32);
-extern char *func_08857C38(Unk089CC438 *);
-extern s32 func_0886D26C(char *, u16);
+extern Unk089CC438_696FC *func_08857C38(Unk089CC438 *);
+extern s32 func_0886D26C(Unk08A62C7C *, u16);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_08873CC0(char *arg0) {
+void func_08873CC0(Unk08A62C7C *arg0) {
     u16 *buf;
     s32 v;
     s32 count;
@@ -69,7 +69,7 @@ void func_08873CC0(char *arg0) {
     } else if (mode == 5) {
         mode = 2;
     }
-    v = *(s16 *)(func_08857C38(D_089CC438) + 0x2A);
+    v = func_08857C38(D_089CC438)->unk2A;
     if (v < 1000) {
         rank = 0;
     } else if (v < 2500) {
@@ -85,7 +85,7 @@ void func_08873CC0(char *arg0) {
     }
     count = 0;
     for (i = 0; i < 0x5A; i++) {
-        if (i > 0 && *(u8 *)(arg0 + i + 0x7CC) != 0) {
+        if (i > 0 && (u8)arg0->unk7CC[i] != 0) {
             Unk09CD8FB0 *row = &D_09CD8FB0[i - 1];
             if (i == 2) {
                 switch (mode) {
@@ -159,5 +159,5 @@ void func_08873CC0(char *arg0) {
         dst++;
     }
     func_08898748(D_09A0B540, 0x19);
-    *(s8 *)(arg0 + 0x680) += (s8)count;
+    arg0->unk680 += (s8)count;
 }

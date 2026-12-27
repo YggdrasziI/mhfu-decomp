@@ -76,7 +76,7 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
             arg0->unk5E8 |= 4;
             arg0->unk57E = 0;
             arg0->unk57F = 0;
-            *(char **)&arg0->unk118C = (char *)&D_089CC438->unk4A0.unk6974C;
+            arg0->unk118C = D_089CC438->unk4A0.unk6974C;
             count = 0;
             for (i = 0; i < 13; i++) {
                 if (D_089CC438->unk4A0.unk6974C[i].unk0 != 0) {

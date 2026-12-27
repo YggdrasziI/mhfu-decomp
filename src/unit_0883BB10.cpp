@@ -158,7 +158,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
                     arg0->unk117C = 0;
                     arg0->unk5E8 &= ~4;
                     arg0->unk117E = 0;
-                    *(char **)&arg0->unk118C = (char *)&D_089CC438->unk4A0.unk6974C[arg0->unk117E];
+                    arg0->unk118C = &D_089CC438->unk4A0.unk6974C[arg0->unk117E];
                     break;
                 }
             }
@@ -286,7 +286,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
         }
         func_0881C2E4(arg0, &arg0->unk117A, arg1, n);
         arg0->unk117E = arg0->unk117A + base;
-        *(char **)&arg0->unk118C = (char *)&D_089CC438->unk4A0.unk6974C[arg0->unk117E];
+        arg0->unk118C = &D_089CC438->unk4A0.unk6974C[arg0->unk117E];
         break;
     }
     case 3:

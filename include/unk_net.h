@@ -1,6 +1,7 @@
 #ifndef UNK_NET_H
 #define UNK_NET_H
 
+#include "unk_game.h"
 #include "unk_singleton.h"
 
 /* Object of D_09A0B544, 0x1B68 bytes, at 0xF0AB48 of Unk08A631A0. It looks tied to the ad hoc
@@ -58,6 +59,58 @@ typedef struct Unk09A0B544_12DC {
     /* 0x5C */ unsigned char unk5C[8];
 } Unk09A0B544_12DC;
 
+/* Position of a character of the lobby: the data of the messages 9, 10 and 15 (roles: hypotheses) */
+typedef struct Unk09AB0C50_1 {
+    /* 0x0 */ float unk0; /* x */
+    /* 0x4 */ float unk4; /* z */
+    /* 0x8 */ unsigned short unk8; /* angle */
+    /* 0xA */ unsigned char unkA;
+    /* 0xB */ unsigned char unkB; /* unk298 of the character */
+    /* 0xC */ unsigned char unkC; /* unk299 of the character */
+    /* 0xD */ unsigned char unkD; /* bit 0 of its unk10F8 */
+} Unk09AB0C50_1;
+
+/* Message between the consoles of a lobby: func_0889D8A8 builds it, func_088B099C sends it to all, func_088B09D0 to one, and
+ * func_0889B1A4 reads it. unkC depends on unk0. */
+typedef struct Unk088B099C_0 {
+    /* 0x0 */ int unk0; /* kind */
+    /* 0x4 */ unsigned char unk4[6]; /* receiver; six 0xFF: all */
+    /* 0xC */ union {
+        int unk0[0xBD]; /* 1, 3, 4, 5: three numbers; 5: the data are at unk0[4] */
+        unsigned short unk0_h[0x17A];
+        unsigned char unk0_b[0x2F4];
+        struct {
+            char unk0[8];
+            char unk8[0x2E0]; /* a piece of the card */
+            int unk2E8;
+            int unk2EC; /* its number */
+        } unk0_0; /* 0, 2, 16 */
+        struct {
+            unsigned short unk0;
+            short unk2;
+            int unk4; /* 8: 0 when accepted */
+        } unk0_6; /* 6, 7, 8: an item and its count */
+        Unk09AB0C50_1 unk0_9; /* 9, 10, 15 */
+        struct {
+            signed char unk0;
+            unsigned char unk1;
+        } unk0_11; /* 11, 12, 13 */
+        struct {
+            Unk089CC438_696FC unk0; /* copy of a record unk6974C of D_089CC438 */
+            char unk70[0x12];
+            int unk84; /* 0 when accepted */
+        } unk0_18; /* 18 */
+    } unkC;
+    /* 0x300 */ unsigned short unk300; /* size */
+} Unk088B099C_0;
+
+/* func_088B09A4 (parameter 0): a message received */
+typedef struct Unk088B09A4_0 {
+    /* 0x0 */ unsigned char unk0[6]; /* sender */
+    char pad6[0x1A];
+    /* 0x20 */ Unk088B099C_0 unk20;
+} Unk088B09A4_0;
+
 /* cleared by func_0889E440 */
 typedef struct Unk09A0B544_1B00 {
     /* 0x0 */ signed char unk0;
@@ -73,15 +126,15 @@ typedef struct Unk09A0B544_1B00 {
 
 /* cleared by func_0889E670 */
 typedef struct Unk09A0B544_1B28 {
-    /* 0x0 */ signed char unk0;
-    /* 0x1 */ signed char unk1;
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ unsigned char unk1;
     /* 0x2 */ signed char unk2;
     /* 0x3 */ unsigned char unk3[6];
     /* 0xC */ int unkC;
     /* 0x10 */ int unk10;
     /* 0x14 */ int unk14;
-    /* 0x18 */ int unk18;
-    char pad1C[0x4];
+    /* 0x18 */ int unk18; /* kind of the message, func_0889D8A8 */
+    /* 0x1C */ int *unk1C; /* its data */
 } Unk09A0B544_1B28;
 
 #ifdef __cplusplus

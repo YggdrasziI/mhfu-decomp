@@ -5,6 +5,6 @@
 
 typedef int s32;
 
-char *func_09ADBAC0_lobby_task(UnkObj_A_80_110 *arg0, char *arg1) {
-    return arg1 + *(s32 *)(arg1 + 8);
+char *func_09ADBAC0_lobby_task(UnkObj_A_80_110 *arg0, Unk0886005C_1 *arg1) {
+    return (char *)arg1 + arg1->unk8;
 }

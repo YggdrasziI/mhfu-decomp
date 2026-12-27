@@ -128,7 +128,7 @@ extern u16 D_09BB7516_game_task[];
 extern u16 D_09BB7526_game_task[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern char *func_08857C38(Unk089CC438 *);
+extern Unk089CC438_696FC *func_08857C38(Unk089CC438 *);
 extern void func_09A87F28_game_task(Unk089BB330 *);
 extern void func_088DA940(Unk089BB330 *, Rec10 *);
 extern void func_09A681B8_game_task(Unk089BB330 *);
@@ -144,7 +144,7 @@ void Unk089BB330::vfunc_10() {
     Vec out;
     Vec fv;
     Unk09A4F0C4 *mgr;
-    char *g;
+    Unk089CC438_696FC *g;
     Unk089BB330 *p;
     s32 v;
     u8 r;
@@ -167,13 +167,13 @@ void Unk089BB330::vfunc_10() {
     mgr = D_09A4F0C4;
     this->unk1214 = (Unk089BB330 *)func_088DCEBC((Unk09A4F0C4 *)mgr, D_089CC438->unk28);
     g = func_08857C38(D_089CC438);
-    this->unk11C0 = *(u8 *)(g + 0x16);
-    this->unk11C4 = *(u16 *)(g + 0x26);
-    this->unk11C8 = *(f32 *)(g + 0x18) + (f32)(u32)*(u8 *)(g + 0x4C);
-    this->unk11CC = *(f32 *)(g + 0x1C) + (f32)(u32)*(u8 *)(g + 0x4D);
+    this->unk11C0 = g->unk16;
+    this->unk11C4 = g->unk26;
+    this->unk11C8 = g->unk18 + (f32)(u32)g->unk4C;
+    this->unk11CC = g->unk1C + (f32)(u32)g->unk4D;
     this->unk11D0 = 1.0f;
-    this->unk11D4 = *(s8 *)(g + 0x29);
-    v = *(s16 *)(g + 0x2A);
+    this->unk11D4 = g->unk29;
+    v = g->unk2A;
     if (v < 1000) {
         r = 0;
     } else if (v < 2500) {
@@ -188,26 +188,26 @@ void Unk089BB330::vfunc_10() {
         r = 5;
     }
     this->unk11D8 = r;
-    this->unk11E8 = *(u8 *)(g + 0x2C);
-    t = D_09BB7538_game_task[*(u8 *)(g + 0x4B) * 4];
+    this->unk11E8 = g->unk2C;
+    t = D_09BB7538_game_task[g->unk4B * 4];
     if (t == -1) {
         this->unk11E9 = -1;
     } else {
         this->unk11E9 = D_09BB7506_game_task[t];
     }
-    (*(u8 *)&this->unk11EA) = D_09BB7516_game_task[D_09BB753A_game_task[*(u8 *)(g + 0x4B) * 4]];
-    (*(u8 *)&this->unk11EB) = D_09BB7526_game_task[D_09BB753C_game_task[*(u8 *)(g + 0x4B) * 4]];
-    (*(u8 *)&this->unk11EC) = D_09BB753E_game_task[*(u8 *)(g + 0x4B) * 4];
+    (*(u8 *)&this->unk11EA) = D_09BB7516_game_task[D_09BB753A_game_task[g->unk4B * 4]];
+    (*(u8 *)&this->unk11EB) = D_09BB7526_game_task[D_09BB753C_game_task[g->unk4B * 4]];
+    (*(u8 *)&this->unk11EC) = D_09BB753E_game_task[g->unk4B * 4];
     (*(u8 *)&this->unk11EE) = D_089CC438->unk4A0.unk69CFC;
     this->unk11E0 = 0;
-    { u64 x = *(u32 *)(g + 0x34) + ((u64)*(u32 *)(g + 0x38) << 32); this->unk11E0 |= x; }
+    { u64 x = g->unk34.unk0[0] + ((u64)g->unk34.unk0[1] << 32); this->unk11E0 |= x; }
     if ((s32)((this->unk11E0 & 0x40) != 0) == 1) {
         this->unk11D4 += 20;
     }
     if ((s32)((this->unk11E0 & 0x200) != 0) == 1) {
         this->unk11D0 *= 1.25f;
     }
-    this->unk41E = *(u8 *)(g + 0x28);
+    this->unk41E = g->unk28;
     if ((s32)((this->unk11E0 & 0x200000) != 0) == 1) {
         this->unk41E *= 1.2f;
     }

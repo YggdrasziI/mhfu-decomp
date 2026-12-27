@@ -23,8 +23,8 @@ static inline s32 is_free(Unk09A0B544 *s, s8 slot) {
     return 1;
 }
 
-void func_09AB0E60_lobby_task(char *o, char *id, char *m) {
-    s8 slot = *(s8 *)(m + 0xC);
+void func_09AB0E60_lobby_task(char *o, char *id, Unk088B099C_0 *m) {
+    s8 slot = m->unkC.unk0_11.unk0;
 
     if (is_free(D_09A0B544, slot) == 0) {
         func_09AB0E30_lobby_task(o, id, slot, 0);

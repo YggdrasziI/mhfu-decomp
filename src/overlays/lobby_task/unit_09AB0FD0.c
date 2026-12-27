@@ -27,22 +27,22 @@ static inline s32 cmp6(u8 *a, u8 *b) {
     return 0;
 }
 
-void func_09AB0FD0_lobby_task(Unk088CE05C *o, u8 *id, char *m) {
+void func_09AB0FD0_lobby_task(Unk088CE05C *o, u8 *id, Unk088B099C_0 *m) {
     Vec pos;
     char *p;
     u16 angle;
 
-    if (*(u8 *)(m + 0xD) == 0) {
+    if (m->unkC.unk0_11.unk1 == 0) {
         if (cmp6(id, func_0889C518(D_09A0B544)) != 0) {
-            if (*(s32 *)D_09B22D70_lobby_task == 20) {
-                *(s32 *)D_09B22D70_lobby_task = 0;
+            if (D_09B22D70_lobby_task->unk0 == 20) {
+                D_09B22D70_lobby_task->unk0 = 0;
                 D_09B22D70_lobby_task->unk8 = 0;
                 D_09B22D70_lobby_task->unk28 = 0;
             }
         }
     } else {
         if (cmp6(id, func_0889C518(D_09A0B544)) != 0) {
-            if (*(s32 *)D_09B22D70_lobby_task == 20) {
+            if (D_09B22D70_lobby_task->unk0 == 20) {
                 p = ((char *)o->unk554);
                 if (p != 0) {
                     pos.x = *(f32 *)(p + 4);
@@ -50,13 +50,13 @@ void func_09AB0FD0_lobby_task(Unk088CE05C *o, u8 *id, char *m) {
                     pos.z = *(f32 *)(p + 0xC);
                     pos.w = 0.0f;
                     angle = *(u16 *)(p + 0x14);
-                    *(s32 *)D_09B22D70_lobby_task = 0;
+                    D_09B22D70_lobby_task->unk0 = 0;
                     D_09B22D70_lobby_task->unk8 = 0;
                     D_09B22D70_lobby_task->unk28 = 0;
                     func_09AAF870_lobby_task(o, &pos, angle, *((s8 *)o->unk554));
                 }
             } else {
-                func_09AB0CC8_lobby_task(o, *(s8 *)(m + 0xC));
+                func_09AB0CC8_lobby_task(o, m->unkC.unk0_11.unk0);
                 D_09B22D70_lobby_task->unk28 = 0;
             }
         }

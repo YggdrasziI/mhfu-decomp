@@ -25,14 +25,14 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *func_08857C38(Unk089CC438 *);
+extern Unk089CC438_696FC *func_08857C38(Unk089CC438 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088DADD8(UnkObj_A *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-s32 func_08857E74(Unk089CC438 *arg0, char *arg1, u8 arg2);
+s32 func_08857E74(Unk089CC438 *arg0, Unk089CC438_696FC *arg1, u8 arg2);
 }
 
-s32 func_08857E74(Unk089CC438 *arg0, char *arg1, u8 arg2) {
+s32 func_08857E74(Unk089CC438 *arg0, Unk089CC438_696FC *arg1, u8 arg2) {
     u32 r;
     u64 v;
     Unk088CE05C *p;
@@ -42,11 +42,11 @@ s32 func_08857E74(Unk089CC438 *arg0, char *arg1, u8 arg2) {
         func_088DCEBC(D_09A4F0C4, 1) != 0) {
         r = (u16)func_088DADD8((UnkObj_A *)func_088DCEBC(D_09A4F0C4, 1));
     } else {
-        r = (u32)*(float *)(arg1 + 0x18) + *(u8 *)(arg1 + 0x4C);
-        if (*(s16 *)(arg1 + 0x2A) == 0x1B58) {
+        r = (u32)arg1->unk18 + arg1->unk4C;
+        if (arg1->unk2A == 0x1B58) {
             r += 0x14;
         }
-        v = *(u32 *)(arg1 + 0x34) + ((u64)*(u32 *)(arg1 + 0x38) << 32);
+        v = arg1->unk34.unk0[0] + ((u64)arg1->unk34.unk0[1] << 32);
         if (v & 0x400000) r += 0x14;
         if (v & 0x20000000) r += 0x1E;
         if (v & 0x100000000ULL) r += 0x32;

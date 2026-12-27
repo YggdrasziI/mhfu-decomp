@@ -13,7 +13,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *func_08857C38(Unk089CC438 *arg0);
+extern Unk089CC438_696FC *func_08857C38(Unk089CC438 *arg0);
 
 s32 func_08873488(Unk08A62C7C *arg0) {
     s32 flags;

@@ -6,8 +6,8 @@
 
 typedef int s32;
 
-extern s32 func_08857E74(Unk089CC438 *, char *, unsigned char);
+extern s32 func_08857E74(Unk089CC438 *, Unk089CC438_696FC *, unsigned char);
 
-s32 func_08857E6C(Unk089CC438 *arg0, char *arg1) {
+s32 func_08857E6C(Unk089CC438 *arg0, Unk089CC438_696FC *arg1) {
     return func_08857E74(arg0, arg1, 0);
 }

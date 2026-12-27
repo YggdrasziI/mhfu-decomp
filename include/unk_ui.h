@@ -1,9 +1,29 @@
 #ifndef UNK_UI_H
 #define UNK_UI_H
 
+#include "unk_equip.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_singleton.h"
+
+/* A skill of an equipment, 0x12 bytes (roles: hypotheses): func_08827194 fills it, func_088275B0 keeps the list sorted by
+ * unk0. The six values are those of the weapon, unk4F4[1] to [4] and unk4F4[0] of the character. */
+typedef struct Unk089CBBEC_684_4 {
+    signed char unk0[6];
+} Unk089CBBEC_684_4;
+
+typedef struct Unk089CBBEC_684_B {
+    signed char unk0[7];
+} Unk089CBBEC_684_B;
+
+typedef struct Unk089CBBEC_684 {
+    /* 0x0 */ unsigned short unk0; /* key of the sort */
+    /* 0x2 */ unsigned char unk2; /* used, flags */
+    /* 0x3 */ unsigned char unk3; /* the skill */
+    /* 0x4 */ Unk089CBBEC_684_4 unk4; /* points of each equipment */
+    /* 0xA */ signed char unkA; /* their sum */
+    /* 0xB */ Unk089CBBEC_684_B unkB; /* comparison with the other character */
+} Unk089CBBEC_684;
 
 /* 0x18 bytes: func_0883D290 draws the five of them */
 typedef struct Unk089CBBEC_60C {
@@ -193,12 +213,9 @@ typedef struct Unk089CBBEC {
     /* 0x60A */ signed char unk60A;
     char pad60B[0x1];
     /* 0x60C */ Unk089CBBEC_60C unk60C[5];
-    char pad684[0x798];
-    /* 0xE1C */ unsigned char unkE1C;
-    /* 0xE1D */ unsigned char unkE1D;
-    /* 0xE1E */ unsigned short unkE1E;
-    /* 0xE20 */ unsigned short unkE20;
-    char padE22[0x6];
+    /* 0x684 */ Unk089CBBEC_684 unk684[54];
+    /* 0xA50 */ Unk089CBBEC_684 unkA50[54]; /* of the other character */
+    /* 0xE1C */ Unk089CC438_4C0 unkE1C;
     /* 0xE28 */ Unk089CBBEC_E28 unkE28[20]; /* circular queue: first unk10F9, count unk10F8 */
     /* 0x10F8 */ signed char unk10F8;
     /* 0x10F9 */ signed char unk10F9;
@@ -244,7 +261,7 @@ typedef struct Unk089CBBEC {
     /* 0x117D */ unsigned char unk117D;
     /* 0x117E */ unsigned char unk117E;
     char pad117F[0xD];
-    /* 0x118C */ char *unk118C;
+    /* 0x118C */ struct Unk089CC438_696FC *unk118C;
     /* 0x1190 */ unsigned char unk1190;
     char pad1191[0x3];
     /* 0x1194 */ int unk1194;

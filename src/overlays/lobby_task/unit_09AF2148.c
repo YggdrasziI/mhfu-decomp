@@ -15,7 +15,7 @@ typedef int s32;
 typedef struct Ent {
     s32 price;
     s32 state;
-    char rec[0x70];
+    Unk089CC438_696FC rec;
 } Ent;
 
 typedef struct Menu {
@@ -31,7 +31,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_08833290(Unk089CBBEC *, u16, u16, char *, s32);
+extern void func_08833290(Unk089CBBEC *, u16, u16, Unk089CC438_696FC *, s32);
 extern void func_0883D6D0(Unk089CBBEC *, u16, u16, Unk089CC438 *);
 
 void func_09AF2148_lobby_task(Menu *arg0) {
@@ -40,8 +40,8 @@ void func_09AF2148_lobby_task(Menu *arg0) {
 
     e = &arg0->ent[arg0->sel];
     if (arg0->unk3 == 0 && func_0884FB38(D_089CC438, 0x5D) == 1) {
-        func_08833290(D_089CBBEC, p[0], p[1], e->rec, 1);
+        func_08833290(D_089CBBEC, p[0], p[1], &e->rec, 1);
     } else {
-        func_0883D6D0(D_089CBBEC, p[0], p[1], (Unk089CC438 *)e->rec);
+        func_0883D6D0(D_089CBBEC, p[0], p[1], (Unk089CC438 *)&e->rec);
     }
 }

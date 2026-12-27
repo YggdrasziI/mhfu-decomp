@@ -60,7 +60,7 @@ extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_0881EC2C(Unk089CBBEC *, u16);
 extern void func_08825DA8(Unk089CBBEC *);
 extern u8 func_08826F80(Unk089CBBEC *, s32);
-extern void func_08826FCC(Unk089CBBEC *, char *, char *);
+extern void func_08826FCC(Unk089CBBEC *, Unk088CE05C *, Unk088CE05C *);
 extern void func_088277DC(Unk089CBBEC *, UnkObj_A *);
 extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
@@ -129,7 +129,7 @@ void Unk089BAD98::func_09A66C38_arcade_task() {
                     UI_CUR = 0;
                     break;
                 case 1:
-                    func_08826FCC(D_089CBBEC, (char *)func_088DCEBC(D_09A4F0C4, this->unk9A), 0);
+                    func_08826FCC(D_089CBBEC, func_088DCEBC(D_09A4F0C4, this->unk9A), 0);
                     break;
                 case 2:
                     UI_582 = 0;

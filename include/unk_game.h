@@ -16,7 +16,7 @@ typedef struct Unk089CC438_696FC_12 {
 } Unk089CC438_696FC_12;
 
 typedef struct Unk089CC438_696FC_34 {
-    float unk0[2];
+    unsigned int unk0[2]; /* 64 bits of flags, low word first */
 } Unk089CC438_696FC_34;
 
 typedef struct Unk089CC438_696FC_4E {
@@ -54,13 +54,20 @@ typedef struct Unk089CC438_679A8 {
     unsigned int unk1 : 17;
 } Unk089CC438_679A8;
 
+/* Copy of a Unk089CC438_696FC for the card of the player: func_09C26678 */
 typedef struct Unk089CC438_682E8 {
     /* 0x0 */ signed char unk0;
-    char pad1[0x2];
+    /* 0x1 */ signed char unk1;
+    /* 0x2 */ signed char unk2;
     /* 0x3 */ unsigned char unk3;
-    char pad4[0x7];
+    /* 0x4 */ short unk4; /* func_08857E74 */
+    /* 0x6 */ short unk6; /* func_08858010 */
+    /* 0x8 */ short unk8;
+    /* 0xA */ signed char unkA;
     /* 0xB */ unsigned char unkB;
-    char padC[0x1E];
+    char padC[0x4];
+    /* 0x10 */ unsigned long long unk10; /* its unk34 */
+    /* 0x18 */ char unk18[0x12];
     /* 0x2A */ signed char unk2A[0x10]; /* compared with unk60 of a Unk089CC438_696FC (func_0885128C) */
     char pad3A[0x6];
 } Unk089CC438_682E8;
@@ -202,8 +209,7 @@ typedef struct Unk089CC438_696FC {
     /* 0x2A */ short unk2A;
     /* 0x2C */ unsigned char unk2C;
     char pad2D[0x3];
-    /* 0x30 */ int unk30;
-    /* 0x34 */ Unk089CC438_696FC_34 unk34;
+    /* 0x30 */ unsigned int unk30;    /* 0x34 */ Unk089CC438_696FC_34 unk34;
     /* 0x3C */ Unk089CC438_696FC_34 unk3C;
     /* 0x44 */ Unk089CC438_696FC_7 unk44;
     /* 0x47 */ Unk089CC438_696FC_7 unk47;

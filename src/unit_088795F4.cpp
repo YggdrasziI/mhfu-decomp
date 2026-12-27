@@ -31,9 +31,9 @@ extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 memcmp(void *, void *, s32);
 extern s32 func_08873488(Unk08A62C7C *);
-extern char *func_08857C38(Unk089CC438 *);
+extern Unk089CC438_696FC *func_08857C38(Unk089CC438 *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern void func_09C267D0(s32, char *);
+extern void func_09C267D0(s32, Unk089CC438_696FC *);
 }
 
 static inline bool id_in_list(u16 id) {
@@ -176,7 +176,7 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
     if (func_08873488(D_08A62C7C) == 0) {
         return;
     }
-    rec = (Unk089CC438_696FC *)func_08857C38(D_089CC438);
+    rec = func_08857C38(D_089CC438);
     p = (Unk089BB330 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     k = *(u32 *)&D_08A62CB4->unk10.unk8;
     if (!id_in_list(D_089CC438->unk6AF12)) {
@@ -225,7 +225,7 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
             flag = 0;
         }
         if (flag == 1) {
-            func_09C267D0((s32)D_09CFBBC8, (char *)rec);
+            func_09C267D0((s32)D_09CFBBC8, rec);
         }
     }
     if (rec->unk4A < 0xFF) {

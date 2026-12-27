@@ -31,18 +31,18 @@ extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern u8 func_09A7BFA8_lobby_task(Unk09B22D70 *);
-extern s8 func_09A884C8_lobby_task(Unk09B23820 *, char *);
+extern s8 func_09A884C8_lobby_task(Unk09B23820 *, Unk09A87D08_r *);
 extern void func_09A8DA10_lobby_task(Unk09B23820 *, s8);
 extern void func_09A8DB58_lobby_task(Unk09B23820 *, s8);
 
-void func_09A8D878_lobby_task(Unk09B23820 *self, char *ent) {
+void func_09A8D878_lobby_task(Unk09B23820 *self, Unk09A87D08_r *ent) {
     Unk09B04728 *p = D_09B04728_lobby_task;
     s32 x, y, w, h;
 
     func_0882AF70(D_089CBBEC, D_09B04740_lobby_task, D_09B04742_lobby_task, D_09B04744_lobby_task,
                   D_09B04746_lobby_task, 0xB0);
     func_09A8DA10_lobby_task(self, func_09A884C8_lobby_task(self, ent));
-    func_09A8DB58_lobby_task(self, *(s8 *)(ent + 0x1C));
+    func_09A8DB58_lobby_task(self, ent->unk1C);
     x = D_09B047AC_lobby_task;
     y = D_09B047AE_lobby_task;
     w = D_09B047B0_lobby_task;

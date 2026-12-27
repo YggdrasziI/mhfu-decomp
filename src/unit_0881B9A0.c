@@ -67,7 +67,7 @@ static inline float sin_vfpu(float x) {
 
 void func_0881B9A0(Unk089CBBEC *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, s32 arg5, u8 arg6) {
     s32 m2;
-    u8 *e;
+    Unk089CBBEC_684 *e;
     s16 x;
     s32 i;
     s16 hidden;
@@ -101,41 +101,41 @@ void func_0881B9A0(Unk089CBBEC *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, s32 
         func_0882BE60(arg0, (s16)(x - 3 + D_089385A0[arg6] * 24), y + 1, 0x17, 0x11, a, a,
                       (s8)(32.0f * s) + 0x20, 0x1A6);
     }
-    func_0882A9DC(arg0, x, y, func_0883029C(arg0, &arg0->unkE1C, 1));
+    func_0882A9DC(arg0, x, y, func_0883029C(arg0, &arg0->unkE1C.unk0, 1));
     for (i = 0, t = D_0893AEB8; i < 5; i++, t++) {
         x += 0x18;
         func_0882A9DC(arg0, x, y, D_0893AEAC[*t + 5]);
     }
     shown = hidden = 0;
-    e = (u8 *)((char *)arg0 + arg3 * arg5 * 18 + 0x684);
+    e = &arg0->unk684[arg3 * arg5];
     y0 = arg2 + 0x10;
     x = (s16)y0;
-    for (j = 0; j < arg5; j++, e += 0x12) {
-        if (e[2] == 0) {
+    for (j = 0; j < arg5; j++, e++) {
+        if (e->unk2 == 0) {
             break;
         }
-        if (!(e[2] & 2)) {
+        if (!(e->unk2 & 2)) {
             shown++;
             func_08890DE8(D_08A631A8, 0xC, 0xE);
-            if (e[2] & 1) c = 3; else c = 0;
-            func_088915B0(D_08A631A8, arg1, x, c, D_08938478, func_0885151C(D_089CC438, D_089ACC70[e[3]]));
+            if (e->unk2 & 1) c = 3; else c = 0;
+            func_088915B0(D_08A631A8, arg1, x, c, D_08938478, func_0885151C(D_089CC438, D_089ACC70[e->unk3]));
             func_08890DE8(D_08A631A8, 0xE, 0xE);
             cx1 = arg1 + 0x42;
             for (i = 0; i < 6; i++, cx1 += 0x18) {
-                if (((s8 *)e)[4 + i] != 0) {
-                    func_0889183C(D_08A631A8, cx1, x, ((s8 *)e)[0xB + i], D_089385A8, ((s8 *)e)[4 + i]);
+                if (e->unk4.unk0[i] != 0) {
+                    func_0889183C(D_08A631A8, cx1, x, e->unkB.unk0[i], D_089385A8, e->unk4.unk0[i]);
                 }
             }
-            func_0889183C(D_08A631A8, cx1, x, ((s8 *)e)[0x11], D_089385B0, ((s8 *)e)[0xA]);
+            func_0889183C(D_08A631A8, cx1, x, e->unkB.unk0[6], D_089385B0, e->unkA);
         } else {
             hidden++;
             func_08890E38(D_08A631A8, -1);
             func_08890DE8(D_08A631A8, 0xC, 0xE);
-            func_088920A8(D_08A631A8, arg1, x, D_08938478, func_0885151C(D_089CC438, D_089ACC70[e[3]]));
+            func_088920A8(D_08A631A8, arg1, x, D_08938478, func_0885151C(D_089CC438, D_089ACC70[e->unk3]));
             func_08890DE8(D_08A631A8, 0xE, 0xE);
             cx2 = arg1 + 0x42;
             for (m2 = 0; m2 < 6; m2++, cx2 += 0x18) {
-                if (((s8 *)e)[4 + m2] != 0) {
+                if (e->unk4.unk0[m2] != 0) {
                     func_08891474(D_08A631A8, cx2, x, D_08938478, func_0885151C(D_089CC438, D_089AC8DC));
                 }
             }

@@ -50,7 +50,7 @@ extern s32 D_09B0B240_lobby_task;
 
 extern void *memset(void *, int, unsigned int);
 extern int sprintf(char *, char *, ...);
-extern void func_08826FCC(Unk089CBBEC *, Unk088CE05C *, char *);
+extern void func_08826FCC(Unk089CBBEC *, Unk088CE05C *, Unk088CE05C *);
 extern void func_088277DC(Unk089CBBEC *, Unk088CE05C *);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);

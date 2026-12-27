@@ -46,7 +46,7 @@ extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern int sprintf(char *, char *, ...);
 extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
-extern void func_08833290(Unk089CBBEC *, u16, u16, char *, s32);
+extern void func_08833290(Unk089CBBEC *, u16, u16, Unk089CC438_696FC *, s32);
 extern void func_088BA704(s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 
@@ -122,7 +122,7 @@ void func_09C257C8_game_sub(Unk09CFBBC8 *arg0) {
         func_088920A8(D_08A631A8, x + 6, y + 10, out);
     }
     if (i == 4) {
-        func_08833290(D_089CBBEC, 16, 2, (char *)&arg0->unk280, 0);
+        func_08833290(D_089CBBEC, 16, 2, &arg0->unk280.unk0, 0);
     }
     if (arg0->unk1FA & 1) {
         s16 t2[7] = { 0, 24, 24, 4, 24, 24, 0 };

@@ -11,12 +11,12 @@ typedef short s16;
 
 extern Unk089CBBE4 *D_089CBBE4;
 
-s32 func_0888FCE4(char *arg0) {
-    char *s = arg0 + 0xA0;
+s32 func_0888FCE4(Unk089CBBE4_B0 *arg0) {
+    char *s = (char *)arg0 + 0xA0;
     Unk088CE05C *p = D_089CBBE4->unkA84;
     unsigned int d;
 
-    if (*(u8 *)(arg0 + 0x12D) != 0) {
+    if (*(u8 *)((char *)arg0 + 0x12D) != 0) {
         return 1;
     }
     d = (u16)(p->unk1F4 - *(s16 *)(s + 0x80));

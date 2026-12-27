@@ -7,15 +7,15 @@
 typedef unsigned char u8;
 
 u8 func_08826F80(Unk089CBBEC *p, int n) {
-    char *e = (char *)p + 0x684;
+    Unk089CBBEC_684 *e = p->unk684;
     int i = 0;
 
     do {
-        if (*(u8 *)(e + 2) == 0) {
+        if (e->unk2 == 0) {
             break;
         }
         i++;
-        e += 0x12;
+        e++;
     } while (i < 0x36);
     if (i == 0) {
         return 1;

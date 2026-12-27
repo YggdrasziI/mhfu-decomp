@@ -20,40 +20,40 @@ extern Unk089CC438 *D_089CC438;
 
 extern void memset(void *, s32, s32);
 extern int memcpy(char *, char *, s32);
-extern s32 func_08857E74(Unk089CC438 *, char *, u8);
-extern s32 func_08858010(Unk089CC438 *, char *, s32);
+extern s32 func_08857E74(Unk089CC438 *, Unk089CC438_696FC *, u8);
+extern s32 func_08858010(Unk089CC438 *, Unk089CC438_696FC *, s32);
 
 void func_09C26678_game_sub(Unk09CFBBC8 *arg0)
 {
-    char *src;
-    char *dst;
+    Unk089CC438_696FC *src;
+    Unk089CC438_682E8 *dst;
     u32 i;
 
-    src = (char *)&D_089CC438->unk4A0.unk6974C;
-    dst = (char *)D_089CC438->unk4A0.unk672B8.unkB90;
+    src = D_089CC438->unk4A0.unk6974C;
+    dst = D_089CC438->unk4A0.unk672B8.unkB90;
     memset(dst, 0, 0x340);
-    for (i = 0; i < 13; i++, src += 0x70) {
-        if (*(s8 *)src == 0) {
+    for (i = 0; i < 13; i++, src++) {
+        if (src->unk0 == 0) {
             continue;
         }
-        *(s8 *)src &= ~0xC;
+        src->unk0 &= ~0xC;
         if (i < 3) {
-            *(s8 *)src |= 8;
+            src->unk0 |= 8;
         } else {
-            *(s8 *)src |= 4;
+            src->unk0 |= 4;
         }
-        dst[0] = *(s8 *)src;
-        dst[1] = ((u8 *)src)[1];
-        dst[2] = *(s8 *)(src + 2);
-        dst[3] = ((u8 *)src)[0x16];
-        *(s16 *)(dst + 4) = func_08857E74(D_089CC438, src, 1);
-        *(s16 *)(dst + 6) = func_08858010(D_089CC438, src, 1);
-        *(s16 *)(dst + 8) = *(s16 *)(src + 0x2A);
-        dst[0xA] = ((u8 *)src)[0x4B];
-        dst[0xB] = ((u8 *)src)[0x4A];
-        *(u64 *)(dst + 0x10) = *(u32 *)(src + 0x34) + ((u64)*(u32 *)(src + 0x38) << 32);
-        memcpy(dst + 0x18, src + 0x4E, 0x12);
-        memcpy(dst + 0x2A, src + 0x60, 0x10);
-        dst += 0x40;
+        dst->unk0 = src->unk0;
+        dst->unk1 = src->unk1;
+        dst->unk2 = src->unk2;
+        dst->unk3 = src->unk16;
+        dst->unk4 = func_08857E74(D_089CC438, src, 1);
+        dst->unk6 = func_08858010(D_089CC438, src, 1);
+        dst->unk8 = src->unk2A;
+        dst->unkA = src->unk4B;
+        dst->unkB = src->unk4A;
+        dst->unk10 = src->unk34.unk0[0] + ((u64)src->unk34.unk0[1] << 32);
+        memcpy(dst->unk18, src->unk4E.unk0, 0x12);
+        memcpy((char *)dst->unk2A, src->unk60.unk0, 0x10);
+        dst++;
     }
 }

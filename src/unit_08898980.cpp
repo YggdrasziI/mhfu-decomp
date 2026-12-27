@@ -61,7 +61,7 @@ extern void func_0889CF34(Unk09A0B544 *, u8);
 extern void func_0889D6EC(Unk09A0B544 *);
 extern s32 func_088AE894(void);
 extern void func_0889E508(char *);
-extern void func_0889E6A4(char *);
+extern void func_0889E6A4(Unk09A0B544_1B28 *);
 extern s32 sceWlanGetSwitchState(void);
 
 typedef struct Session {
@@ -238,11 +238,11 @@ void func_08898980(Unk09A0B544 *s) {
     if (*(u8 *)&s->unk1B00.unk0 != 0) {
         func_0889E508((char *)&s->unk1B00);
     }
-    if (*(u8 *)&s->unk1B28[0].unk0 != 0) {
-        func_0889E6A4((char *)&s->unk1B28);
+    if (s->unk1B28[0].unk0 != 0) {
+        func_0889E6A4(&s->unk1B28[0]);
     }
-    if (*(u8 *)&s->unk1B28[1].unk0 != 0) {
-        func_0889E6A4((char *)&s->unk1B28[1]);
+    if (s->unk1B28[1].unk0 != 0) {
+        func_0889E6A4(&s->unk1B28[1]);
     }
     if ((bool)(D_08A631A0->unkF7A57C & 1) != 0) {
         if (D_089CC434->unk2930C != 0) {

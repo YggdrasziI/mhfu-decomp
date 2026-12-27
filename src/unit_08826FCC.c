@@ -3,41 +3,29 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_ui.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
-typedef struct Vec {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec;
+extern u8 func_08827194(Unk089CBBEC *p, Unk088CE05C *q, Unk089CBBEC_684 *e, Unk088CE05C *d);
+extern void func_088275B0(Unk089CBBEC *p, Unk088CE05C *q, u8 i, Unk088CE05C *r);
 
-typedef struct Ent {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 pad4[0xE];
-} Ent;
-
-extern u8 func_08827194(char *p, char *q, Ent *e, char *d);
-extern void func_088275B0(char *p, char *q, u8 i, char *r);
-
-void func_08826FCC(char *p, char *q, char *r) {
-    Ent *e;
+void func_08826FCC(Unk089CBBEC *p, Unk088CE05C *q, Unk088CE05C *r) {
+    Unk089CBBEC_684 *e;
     s32 n;
     s8 i;
 
-    *(u8 *)(p + 0xE1C) = *(u8 *)(q + 0x4E8);
-    *(u8 *)(p + 0xE1D) = *(u8 *)(q + 0x4E9);
-    *(u16 *)(p + 0xE1E) = *(u16 *)(q + 0x4EA);
-    *(u16 *)(p + 0xE20) = *(u16 *)(q + 0x4EC);
-    *(Vec *)(p + 0xE22) = *(Vec *)(q + 0x4EE);
+    p->unkE1C.unk0 = q->unk4E8.unk0;
+    p->unkE1C.unk1 = q->unk4E8.unk1;
+    p->unkE1C.unk2 = q->unk4E8.unk2;
+    p->unkE1C.unk4 = q->unk4E8.unk4;
+    p->unkE1C.unk6 = q->unk4E8.unk6;
     if (r != 0) {
-        e = (Ent *)(p + 0xA50);
+        e = p->unkA50;
         n = 0x36;
         for (i = 1; i < 100; i++) {
             if (i != 1) {
@@ -56,16 +44,16 @@ void func_08826FCC(char *p, char *q, char *r) {
             n--;
             e++;
         }
-        if (*(u16 *)(p + 0xE1E) == 0) {
-            *(u8 *)(p + 0xE1C) = *(u8 *)(r + 0x4E8);
-            *(u8 *)(p + 0xE1D) = *(u8 *)(r + 0x4E9);
-            *(u16 *)(p + 0xE1E) = *(u16 *)(r + 0x4EA);
-            *(u16 *)(p + 0xE20) = *(u16 *)(r + 0x4EC);
-            *(Vec *)(p + 0xE22) = *(Vec *)(r + 0x4EE);
+        if (p->unkE1C.unk2 == 0) {
+            p->unkE1C.unk0 = r->unk4E8.unk0;
+            p->unkE1C.unk1 = r->unk4E8.unk1;
+            p->unkE1C.unk2 = r->unk4E8.unk2;
+            p->unkE1C.unk4 = r->unk4E8.unk4;
+            p->unkE1C.unk6 = r->unk4E8.unk6;
         }
     }
     {
-        Ent *f = (Ent *)(p + 0x684);
+        Unk089CBBEC_684 *f = p->unk684;
         s32 k;
         for (k = 0x36; k > 0; k--) {
             f->unk2 = 0;

@@ -1,6 +1,7 @@
 /* unit_09AB0B10: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB0B10_lobby_task.
  */
+#include "unk_net.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 
@@ -17,28 +18,28 @@ extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 extern void func_09AAEEA8_lobby_task(Unk088CE05C *, s32, s32);
 extern s32 func_09AB19A8_lobby_task(Unk088CE05C *, u8);
 
-void func_09AB0B10_lobby_task(Unk088CE05C *o, char *m) {
-    if (*(u8 *)(m + 0x17) == 0) {
+void func_09AB0B10_lobby_task(Unk088CE05C *o, Unk088B099C_0 *m) {
+    if (m->unkC.unk0_9.unkB == 0) {
         if (o->unk298 == 6) {
             func_09AAEEA8_lobby_task(o, 0, 0);
         } else if (o->unk298 == 0) {
-            if (o->unk299 != *(u8 *)(m + 0x18)) {
-                if (func_09AB19A8_lobby_task(o, o->unk299) != 0 && func_09AB19A8_lobby_task(o, *(u8 *)(m + 0x18)) == 0) {
+            if (o->unk299 != m->unkC.unk0_9.unkC) {
+                if (func_09AB19A8_lobby_task(o, o->unk299) != 0 && func_09AB19A8_lobby_task(o, m->unkC.unk0_9.unkC) == 0) {
                     func_09AAEEA8_lobby_task(o, 0, 0);
-                } else if (func_09AB19A8_lobby_task(o, *(u8 *)(m + 0x18)) != 0) {
-                    func_09AAEEA8_lobby_task(o, 0, *(u8 *)(m + 0x18));
+                } else if (func_09AB19A8_lobby_task(o, m->unkC.unk0_9.unkC) != 0) {
+                    func_09AAEEA8_lobby_task(o, 0, m->unkC.unk0_9.unkC);
                 }
             }
         }
-    } else if (*(u8 *)(m + 0x17) == 6) {
-        if (o->unk299 != *(u8 *)(m + 0x18)) {
-            func_09AAEEA8_lobby_task(o, 6, *(u8 *)(m + 0x18));
+    } else if (m->unkC.unk0_9.unkB == 6) {
+        if (o->unk299 != m->unkC.unk0_9.unkC) {
+            func_09AAEEA8_lobby_task(o, 6, m->unkC.unk0_9.unkC);
         }
     }
-    if (func_08838AB4(D_089CBBEC, *(u8 *)(m + 0x17), *(u8 *)(m + 0x18)) != 0) {
-        o->unk320 = *(u16 *)(m + 0x14);
+    if (func_08838AB4(D_089CBBEC, m->unkC.unk0_9.unkB, m->unkC.unk0_9.unkC) != 0) {
+        o->unk320 = m->unkC.unk0_9.unk8;
     }
-    o->unk650 = *(f32 *)(m + 0xC);
-    o->unk658 = *(f32 *)(m + 0x10);
+    o->unk650 = m->unkC.unk0_9.unk0;
+    o->unk658 = m->unkC.unk0_9.unk4;
     func_088D64E0(o, 20);
 }

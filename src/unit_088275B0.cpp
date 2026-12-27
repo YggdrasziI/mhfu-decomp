@@ -7,6 +7,7 @@
  * func_08826FCC passes it in $a3 (same code).
  */
 
+#include "unk_ui.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -14,25 +15,14 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct B6 { s8 b[3][2]; } B6;
-typedef struct B7 { s8 b[7]; } B7;
 
-typedef struct Rec {
-    u16 key;
-    u8 used;
-    u8 unk3;
-    B6 unk4;
-    s8 unkA;
-    B7 unkB;
-} Rec;
+extern "C" u8 func_08827194(Unk089CBBEC *, Unk088CE05C *, Unk089CBBEC_684 *, Unk088CE05C *);
 
-extern "C" u8 func_08827194(char *, UnkObj_A *, Rec *, char *);
-
-extern "C" void func_088275B0(char *arg0, UnkObj_A *arg1, u8 arg2, char *arg3) {
-    Rec rec;
-    Rec *q;
-    Rec *e;
-    Rec *s;
+extern "C" void func_088275B0(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 arg2, Unk088CE05C *arg3) {
+    Unk089CBBEC_684 rec;
+    Unk089CBBEC_684 *q;
+    Unk089CBBEC_684 *e;
+    Unk089CBBEC_684 *s;
     s32 i;
     s32 j;
 
@@ -40,16 +30,16 @@ extern "C" void func_088275B0(char *arg0, UnkObj_A *arg1, u8 arg2, char *arg3) {
     if (func_08827194(arg0, arg1, &rec, arg3) != 1) {
         return;
     }
-    e = (Rec *)(arg0 + 0x684);
+    e = arg0->unk684;
     i = 54;
     do {
-        if (e->used == 0) {
-            q = (Rec *)(arg0 + 0x684);
+        if (e->unk2 == 0) {
+            q = arg0->unk684;
             e++;
             j = 54;
             do {
-                if (q->used != 0) {
-                    if (q->key > rec.key) {
+                if (q->unk2 != 0) {
+                    if (q->unk0 > rec.unk0) {
                         goto next;
                     }
                     s = e - 1;

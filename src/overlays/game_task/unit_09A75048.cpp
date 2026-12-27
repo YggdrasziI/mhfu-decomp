@@ -28,7 +28,7 @@ extern u8 D_0899C9B8[];
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_0885821C(float *, Unk089CC438 *, int);
-extern char *func_08857C38(Unk089CC438 *);
+extern Unk089CC438_696FC *func_08857C38(Unk089CC438 *);
 extern s16 func_09A730E0_game_task(Unk089BB330 *);
 extern s32 func_09A757E8_game_task(Unk089BB330 *);
 extern void func_09A758C8_game_task(Unk09A652A0 *, s16, s16, u8);
@@ -74,7 +74,7 @@ void func_09A75048_game_task(Unk089BB330 *a0) {
     *(s32 *)(e + 0) = f0;
     func_0885821C((float *)&f1, D_089CC438, sel);
     *(s32 *)(e + 4) = f1;
-    k = func_08857C38(D_089CC438)[2];
+    k = func_08857C38(D_089CC438)->unk2;
 
     n = (u8)func_08862748(a0->unk50.unk0, 0);
     p = func_08862768(a0->unk50.unk0, 0, 0);

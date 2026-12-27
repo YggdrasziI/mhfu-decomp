@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_game.h"
 #include "unk_net.h"
 
 typedef signed char s8;
 typedef int s32;
 
 extern void func_0889E440(char *);
-extern void func_0889E670(char *);
+extern void func_0889E670(Unk09A0B544_1B28 *);
 
 void func_088988EC(Unk09A0B544 *arg0) {
     arg0->unk12C0 = 0;
@@ -20,6 +21,6 @@ void func_088988EC(Unk09A0B544 *arg0) {
     arg0->unk146D = -1;
     arg0->unk146E = 0;
     func_0889E440((char *)&arg0->unk1B00);
-    func_0889E670((char *)&arg0->unk1B28);
-    func_0889E670((char *)&arg0->unk1B28[1]);
+    func_0889E670(&arg0->unk1B28[0]);
+    func_0889E670(&arg0->unk1B28[1]);
 }
