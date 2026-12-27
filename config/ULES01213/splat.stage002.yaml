@@ -37,7 +37,8 @@ options:
   add_set_gp_64: false
   global_vram_start: 0x08800000
   global_vram_end: 0x0A000000
-  section_order: [.text, .rodata, .data, .bss]
+  section_order: [.text, .rodata, .data, .init, .ctor, .bss]
+  extensions_path: tools/psp/splat_ext # segment types init and ctor
   find_file_boundaries: false
   migrate_rodata_to_functions: true
   disassemble_all: true
@@ -83,6 +84,10 @@ segments:
       - [0x228, cpp, overlays/stage002/unit_09D63228]
       - [0x250, pad, pad_09D63250]
       - [0x280, .data, overlays/stage002/unit_09D63280]
-      - { start: 0x600, type: bss, vram: 0x09D63600, name: bss_09D63600 }
+      - [0x580, .init, overlays/stage002/unit_09D63080]
+      - [0x5BC, pad, pad_09D635BC]
+      - [0x5C0, .ctor, overlays/stage002/unit_09D63080]
+      - [0x5C4, pad, pad_09D635C4]
+      - { start: 0x600, type: .bss, vram: 0x09D63600, name: overlays/stage002/unit_09D63080 }
 
   - [0x600]

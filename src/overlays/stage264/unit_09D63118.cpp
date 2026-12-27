@@ -18,7 +18,7 @@ extern Unk089BE410_34 D_09D63A10_stage264[];
 extern Vec D_09D63A30_stage264[];
 extern Unk089BE690_34 D_09D63A80_stage264[];
 extern Unk089BE690_34 D_09D63AB0_stage264[];
-extern Vec D_09D63FF0_stage264[];
+extern Vec D_09D63FF0_stage264;
 
 extern void func_088C4844(Unk09A4F060 *, Unk089BE410_34 *);
 extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, unsigned char, short, s32);
@@ -47,8 +47,8 @@ void Unk089CB838::vfunc_24() {
     func_088C4844(D_09A4F060, D_09D639D0_stage264);
     func_088C4844(D_09A4F060, D_09D639F0_stage264);
     func_088C4844(D_09A4F060, D_09D63A10_stage264);
-    func_088C493C(D_09A4F060, 0, D_09D63FF0_stage264, 0, 0, 0, 0x16, 0);
-    func_088C493C(D_09A4F060, 0, D_09D63FF0_stage264, 0x100, 0, 0, 4, 1);
+    func_088C493C(D_09A4F060, 0, &D_09D63FF0_stage264, 0, 0, 0, 0x16, 0);
+    func_088C493C(D_09A4F060, 0, &D_09D63FF0_stage264, 0x100, 0, 0, 4, 1);
     func_088C3640(D_09A4F060, 3, D_09D639B0_stage264);
     i = 0;
     do {

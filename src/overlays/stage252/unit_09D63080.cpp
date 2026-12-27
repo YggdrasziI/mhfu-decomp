@@ -7,3 +7,5 @@
 
 Unk089CAF68::Unk089CAF68() {
 }
+
+Unk089CAF68 D_09D63810_stage252;

@@ -556,3 +556,18 @@ and the Windows C library order them differently. func_0880D744 with `int ka, kb
 matched with the Windows compiler and not with the Linux one. A source whose
 address-taken locals share a size must not depend on that order: one array or
 one struct instead of separate variables.
+
+## Static initialisers of the global objects
+
+A C++ file with a global object whose class has a constructor or a destructor gives, with
+Metrowerks, three more pieces: the function `__sinit_<file>` in a section `.init`, its address in
+a section `.ctor` (the list the loader of the module goes through), and in `.bss` a record of 12 bytes for
+`__register_global_object` (`func_0890C2D8`), followed by the object.
+
+Proof: in the 267 stages, `Unk089C86B4 D_09D63510_stage197;` in the unit of the constructor gives the
+15 instructions, the entry and the `.bss` of the module, with the same checksum. The original link
+starts `.init` on 0x80 and `.ctor` on 0x40, fills the file to 0x80, and puts each global of `.bss` on 16
+bytes (`section_align` of the module); the zeros between the data and `.init` are that padding, not data.
+
+In the split: segment types `.init`, `.ctor` and `.bss` with the name of the C++ unit
+(`tools/psp/splat_ext`, `extensions_path`), both sections in `section_order`.

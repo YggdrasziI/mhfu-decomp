@@ -7,3 +7,5 @@
 
 Unk089BFD60::Unk089BFD60() {
 }
+
+Unk089BFD60 D_09D63610_stage010;

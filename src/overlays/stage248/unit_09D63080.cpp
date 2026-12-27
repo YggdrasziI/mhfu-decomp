@@ -7,3 +7,5 @@
 
 Unk089CAC78::Unk089CAC78() {
 }
+
+Unk089CAC78 D_09D63C10_stage248;

@@ -7,3 +7,5 @@
 
 Unk089CADF0::Unk089CADF0() {
 }
+
+Unk089CADF0 D_09D63B90_stage250;

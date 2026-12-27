@@ -14,10 +14,10 @@ extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089BE1F0_34 D_09D63660_stage114[];
 extern Vec D_09D63680_stage114[];
-extern Vec D_09D63BF0_stage114[];
-extern Vec D_09D63C00_stage114[];
-extern Vec D_09D63C10_stage114[];
-extern Vec D_09D63C20_stage114[];
+extern Vec D_09D63BF0_stage114;
+extern Vec D_09D63C00_stage114;
+extern Vec D_09D63C10_stage114;
+extern Vec D_09D63C20_stage114;
 
 extern void func_088C3640(Unk09A4F060 *, s32, Unk089BE1F0_34 *);
 extern void func_088C473C(Unk09A4F060 *, s32, char *);
@@ -44,10 +44,10 @@ void Unk089C49C0::vfunc_24() {
     func_088C3640(D_09A4F060, 0, D_09D63660_stage114);
     vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
     func_088C4200(D_09A4F060, 3, 6, 0x48, 0xB, &v, 0xB4, 0x80, 0, D_09D63680_stage114, 0);
-    func_088C493C(D_09A4F060, 0, D_09D63BF0_stage114, 0, 0, 0, 1, 1);
-    func_088C493C(D_09A4F060, 0, D_09D63C00_stage114, 0x200, 0, 0, 2, 1);
-    func_088C493C(D_09A4F060, 8, D_09D63C10_stage114, 0, 0, 0, 3, 1);
-    func_088C493C(D_09A4F060, 0, D_09D63C20_stage114, 0, 0x100, 0, 4, 1);
+    func_088C493C(D_09A4F060, 0, &D_09D63BF0_stage114, 0, 0, 0, 1, 1);
+    func_088C493C(D_09A4F060, 0, &D_09D63C00_stage114, 0x200, 0, 0, 2, 1);
+    func_088C493C(D_09A4F060, 8, &D_09D63C10_stage114, 0, 0, 0, 3, 1);
+    func_088C493C(D_09A4F060, 0, &D_09D63C20_stage114, 0, 0x100, 0, 4, 1);
     this->Unk09A4F060_0::vfunc_24();
 }
 

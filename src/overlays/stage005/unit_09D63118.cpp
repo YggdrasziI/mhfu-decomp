@@ -33,10 +33,10 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 
 extern Vec D_09D63620_stage005;
 extern Unk089BE370_34 D_09D63650_stage005[];
-extern Vec D_09D63B70_stage005[];
-extern Vec D_09D63B80_stage005[];
-extern Vec D_09D63B90_stage005[];
-extern Vec D_09D63BA0_stage005[];
+extern Vec D_09D63B70_stage005;
+extern Vec D_09D63B80_stage005;
+extern Vec D_09D63B90_stage005;
+extern Vec D_09D63BA0_stage005;
 
 void Unk089BF9B4::vfunc_24() {
     Vec v;
@@ -44,10 +44,10 @@ void Unk089BF9B4::vfunc_24() {
     vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
     func_088C4200(D_09A4F060, 3, 6, 0x48, 0xB, &v, 0xB4, 0x80, 0, &D_09D63620_stage005, 0);
     func_088C435C(D_09A4F060, D_09D63650_stage005);
-    func_088C493C(D_09A4F060, 0, D_09D63B70_stage005, 0, 0, 0, 1, 1);
-    func_088C493C(D_09A4F060, 0, D_09D63B80_stage005, 0x200, 0, 0, 2, 1);
-    func_088C493C(D_09A4F060, 8, D_09D63B90_stage005, 0, 0, 0, 3, 1);
-    func_088C493C(D_09A4F060, 0, D_09D63BA0_stage005, 0, 0x100, 0, 4, 1);
+    func_088C493C(D_09A4F060, 0, &D_09D63B70_stage005, 0, 0, 0, 1, 1);
+    func_088C493C(D_09A4F060, 0, &D_09D63B80_stage005, 0x200, 0, 0, 2, 1);
+    func_088C493C(D_09A4F060, 8, &D_09D63B90_stage005, 0, 0, 0, 3, 1);
+    func_088C493C(D_09A4F060, 0, &D_09D63BA0_stage005, 0, 0x100, 0, 4, 1);
     this->Unk09A4F060_0::vfunc_24();
 }
 

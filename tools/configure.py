@@ -201,6 +201,11 @@ def cc_variables(source: str, module: project.Module) -> dict | None:
     if MEMBER_NAMES and source.endswith(".cpp") and not any(source.startswith(d + "/") for d in project.CONFIG["compiler"].get("dirs", {})):
         variables["cc_wrap"] = variables.get("cc_wrap", "") + f'--plain-members "{ninja_syntax.escape(MEMBER_NAMES.replace('<module>', module.name))}" '
         variables["cc_wrap"] += "".join(f"--symbol-names {file} " for file in symbol_files(module))
+    # a unit with an `.init` entry in the split: the name the split gives to its static initialiser
+    init = ROOT / "asm" / version / module.name / "data" / Path(source).relative_to("src").with_suffix(".init.s")
+    if source in init_sources(module.splat) and init.is_file():
+        name = re.search(r"^glabel (\w+)", init.read_text(), re.M).group(1)
+        variables["cc_wrap"] = variables.get("cc_wrap", "") + f"--static-init {name} "
     for section, align in module.section_align.items():
         if section == ".data" and source in data_only_sources(module):
             continue  # a data unit's globals keep the compiler's 4-byte alignment, as linked
@@ -221,6 +226,13 @@ def data_only_sources(module: project.Module) -> set:
         code = set(re.findall(r"\[0x[0-9A-Fa-f]+, (?:c|cpp), ([\w/]+)\]", text))
         _data_only[module.name] = {f"src/{u}.c" for u in data - code}
     return _data_only[module.name]
+
+
+@functools.cache
+def init_sources(module_splat: str) -> set:
+    """Sources of the units whose static initialiser (`.init`) the split names."""
+    text = (ROOT / config_dir / module_splat).read_text(encoding="utf-8")
+    return {f"src/{u}.cpp" for u in re.findall(r"\[0x[0-9A-Fa-f]+, \.init, ([\w/]+)\]", text)}
 
 
 def write_if_changed(path: Path, text: str) -> None:

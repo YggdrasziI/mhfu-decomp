@@ -7,3 +7,5 @@
 
 Unk089CAA44::Unk089CAA44() {
 }
+
+Unk089CAA44 D_09D63510_stage245;

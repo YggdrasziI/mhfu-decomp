@@ -7,3 +7,6 @@
 
 Unk089C9D0C::Unk089C9D0C() {
 }
+
+Unk089C9D0C D_09D63590_stage227;
+Unk09A4F060_0_C D_09D639F0_stage227[4]; /* length not proven: all that the section can hold */

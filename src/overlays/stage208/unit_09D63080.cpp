@@ -7,3 +7,6 @@
 
 Unk089C8EC8::Unk089C8EC8() {
 }
+
+Unk089C8EC8 D_09D63690_stage208;
+Vec D_09D63AF0_stage208;

@@ -7,3 +7,5 @@
 
 Unk089C188C::Unk089C188C() {
 }
+
+Unk089C188C D_09D63A90_stage047;

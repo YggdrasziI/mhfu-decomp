@@ -8,3 +8,5 @@
 Unk089C3D44::Unk089C3D44() {
     *((char *)this + 0x460) = 0;
 }
+
+Unk089C3D44 D_09D63810_stage097;

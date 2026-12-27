@@ -12,7 +12,7 @@ extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089BE270_34 D_09D639E0_stage176[];
 extern Unk089BE270_34 D_09D63A10_stage176[];
-extern Vec D_09D63F80_stage176[];
+extern Vec D_09D63F80_stage176;
 extern Unk089BE590_34 D_09D63A40_stage176[];
 extern Unk089BE590_34 D_09D63A60_stage176[];
 
@@ -23,7 +23,7 @@ extern void func_088C547C(Unk09A4F060 *, Unk089BE590_34 *);
 void Unk089C7748::vfunc_24() {
     func_088C3A64(D_09A4F060, D_09D639E0_stage176);
     func_088C3A64(D_09A4F060, D_09D63A10_stage176);
-    func_088C493C(D_09A4F060, 0, D_09D63F80_stage176, 0, 0, 0, 6, 1);
+    func_088C493C(D_09A4F060, 0, &D_09D63F80_stage176, 0, 0, 0, 6, 1);
     func_088C547C(D_09A4F060, D_09D63A40_stage176);
     func_088C547C(D_09A4F060, D_09D63A60_stage176);
     this->Unk09A4F060_0::vfunc_24();

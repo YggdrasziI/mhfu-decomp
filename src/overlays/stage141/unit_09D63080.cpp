@@ -7,3 +7,5 @@
 
 Unk089C5D94::Unk089C5D94() {
 }
+
+Unk089C5D94 D_09D63A10_stage141;

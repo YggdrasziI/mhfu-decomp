@@ -7,3 +7,5 @@
 
 Unk089CAB00::Unk089CAB00() {
 }
+
+Unk089CAB00 D_09D63590_stage246;

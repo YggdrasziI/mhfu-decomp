@@ -7,3 +7,5 @@
 
 Unk089C03FC::Unk089C03FC() {
 }
+
+Unk089C03FC D_09D63890_stage019;

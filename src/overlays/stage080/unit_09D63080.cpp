@@ -11,3 +11,6 @@ Unk089C30C8::Unk089C30C8() {
     this->unk460[1] = 0;
     this->unk464[1] = 0;
 }
+
+Unk089C30C8 D_09D63810_stage080;
+Vec D_09D63C80_stage080;

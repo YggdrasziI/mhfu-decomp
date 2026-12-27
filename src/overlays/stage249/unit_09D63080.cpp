@@ -7,3 +7,8 @@
 
 Unk089CAD34::Unk089CAD34() {
 }
+
+Unk089CAD34 D_09D63A10_stage249;
+Vec D_09D63E70_stage249;
+Vec D_09D63E80_stage249;
+Vec D_09D63E90_stage249;

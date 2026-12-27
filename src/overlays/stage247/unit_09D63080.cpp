@@ -7,3 +7,5 @@
 
 Unk089CABBC::Unk089CABBC() {
 }
+
+Unk089CABBC D_09D63990_stage247;

@@ -6154,3 +6154,5 @@ __ct__11Unk089BAD98Fv func_088CC568
 vfunc_10__11Unk089BAD98Fv func_088CC678
 __ct__11Unk089BAEC8Fv func_08906744
 vfunc_10__11Unk089BAEC8Fv func_0890682C
+# the compiler calls it in the static initialisers (.init) to record the destructor of a global object
+__register_global_object func_0890C2D8

@@ -457,27 +457,4 @@ typedef struct {
     unsigned int unk48[2];
 } UnkRec50_B;
 
-/* Stage descriptor (UnkRec48_A) followed by 0x78 bytes under the same label that
- * no code proves: kept raw. Defined alike in: unit_09D63200, unit_09D63200,
- * unit_09D63200, ... 17 data units in all. */
-typedef struct {
-    UnkRec48_A unk0;
-    unsigned int unk48[30];
-} UnkRecC0_A;
-
-/* Stage descriptor (UnkRec48_A) followed by 0x70 bytes under the same label that
- * no code proves: kept raw. Defined alike in: unit_09D63200, unit_09D63200,
- * unit_09D63200. */
-typedef struct {
-    UnkRec48_A unk0;
-    unsigned int unk48[28];
-} UnkRecB8_C;
-
-/* Stage descriptor (UnkRec48_A) followed by 0x38 bytes under the same label that
- * no code proves: kept raw. Defined alike in: unit_09D63200, unit_09D63200. */
-typedef struct {
-    UnkRec48_A unk0;
-    unsigned int unk48[14];
-} UnkRec80_A;
-
 #endif

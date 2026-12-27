@@ -21,7 +21,7 @@ extern u32 D_09D64C10_stage210[4];
 extern Unk09A4F060_0_48_4 D_09D64C20_stage210[6];
 extern u32 D_09D64C60_stage210[50];
 extern u32 D_09D64D28_stage210[50];
-extern char D_09D653F0_stage210[];
+extern Unk09A4F060_0_C D_09D653F0_stage210[];
 
 u32 D_09D64A80_stage210[28] = {
     0x000000CB, 0x45866000, 0x00000000, 0x4612E000,

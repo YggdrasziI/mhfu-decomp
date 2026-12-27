@@ -7,3 +7,9 @@
 
 Unk089C5B60::Unk089C5B60() {
 }
+
+Unk089C5B60 D_09D63490_stage138;
+Unk09A4F060_0_C D_09D638F0_stage138[4]; /* length not proven: all that the section can hold */
+Vec D_09D63900_stage138;
+Vec D_09D63910_stage138;
+Vec D_09D63920_stage138;

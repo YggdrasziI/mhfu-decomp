@@ -7,3 +7,6 @@
 
 Unk089CB77C::Unk089CB77C() {
 }
+
+Unk089CB77C D_09D63790_stage263;
+float D_09D63BF0_stage263[4];

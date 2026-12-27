@@ -7,3 +7,9 @@
 
 Unk089C4FA0::Unk089C4FA0() {
 }
+
+Unk089C4FA0 D_09D63590_stage122;
+Vec D_09D639F0_stage122;
+Vec D_09D63A00_stage122;
+Vec D_09D63A10_stage122;
+Vec D_09D63A20_stage122;

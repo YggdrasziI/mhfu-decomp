@@ -17,9 +17,9 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern Unk089BE1F0_34 D_09D64A60_stage046[];
-extern Vec D_09D65280_stage046[];
-extern Vec D_09D65290_stage046[];
-extern Vec D_09D652A0_stage046[];
+extern Vec D_09D65280_stage046;
+extern Vec D_09D65290_stage046;
+extern Vec D_09D652A0_stage046;
 extern Unk089BE510_34 D_09D64A90_stage046[];
 extern Vec D_09D64A80_stage046[];
 extern Unk089BE590_34 D_09D64C20_stage046[];
@@ -51,12 +51,12 @@ void Unk089C17D0::vfunc_24() {
     Unk089CC438_6A238 *p;
 
     func_088C3640(D_09A4F060, 0, D_09D64A60_stage046);
-    func_088C493C(D_09A4F060, 1, D_09D65280_stage046, 0x200, 0, 0, 0x23, 1);
-    func_088C493C(D_09A4F060, 0x11, D_09D65290_stage046, 0, 0, 0, 0x21, 1);
+    func_088C493C(D_09A4F060, 1, &D_09D65280_stage046, 0x200, 0, 0, 0x23, 1);
+    func_088C493C(D_09A4F060, 0x11, &D_09D65290_stage046, 0, 0, 0, 0x21, 1);
     if ((s32)func_088900C4(D_08A631A0, 1) % 4 == 0) {
-        func_088C493C(D_09A4F060, 0, D_09D652A0_stage046, 0, 0, 0, 0x3F, 1);
+        func_088C493C(D_09A4F060, 0, &D_09D652A0_stage046, 0, 0, 0, 0x3F, 1);
     }
-    func_088C493C(D_09A4F060, 0, D_09D65290_stage046, 0, 0, 0, 0x39, 1);
+    func_088C493C(D_09A4F060, 0, &D_09D65290_stage046, 0, 0, 0, 0x39, 1);
     for (i = 0, t = D_09D64A90_stage046; i < 5; i++) {
         for (j = 0; j < 3; j++) {
             func_088C507C(D_09A4F060, t);
