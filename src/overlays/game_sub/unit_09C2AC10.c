@@ -53,7 +53,7 @@ void func_09C2AC10_game_sub(Unk09CFBBF0 *arg0)
     s32 acc;
     s32 k;
 
-    p = (char *)&D_089CC438->unk4A0.unk69EC0;
+    p = (char *)&D_089CC438->unk4A0.unk69D98.unk128;
     if (*(u16 *)(p + 4) != 0) {
         return;
     }

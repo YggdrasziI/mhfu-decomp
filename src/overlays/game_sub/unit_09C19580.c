@@ -301,7 +301,7 @@ s32 func_09C19580_game_sub(Unk09CFB798 *p, u16 id)
     case 0x5B:
         return func_08850044(D_089CC438, 0x40, 1);
     case 0x5C:
-        if (D_089CC438->unk4A0.unk69EC0.unk1C >= 50) {
+        if (D_089CC438->unk4A0.unk69D98.unk128.unk1C >= 50) {
             return 1;
         }
         break;

@@ -21,6 +21,6 @@ extern u8 func_09A9F888_lobby_task(Unk09B22D70 *, u16, s32);
 
 void func_09A94E20_lobby_task(Unk09B22D70_12C5C *arg0) {
     if (func_09A9F888_lobby_task(D_09B22D70_lobby_task, 0x330, 1) == 1) {
-        D_089CC438->unk4A0.unk69EC0.unk3 = 1;
+        D_089CC438->unk4A0.unk69D98.unk128.unk3 = 1;
     }
 }

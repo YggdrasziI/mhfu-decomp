@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09A64A40_edit_task.
  */
 #include "unk_task.h"
-#include "unk_game.h"
+#include "unk_import.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -17,22 +17,22 @@ extern void memcpy(void *, void *, s32);
 extern s32 func_088530C4(Unk089CC438 *, char *, s32);
 }
 
-void Unk089BAA80::func_09A64A40_edit_task(char *arg1, char *arg2) {
-    memcpy(arg1 + 0x20, arg2 + 0x20, 0xA);
-    *(s32 *) (arg1 + 0x30) = *(s32 *) (arg2 + 0x2C);
-    memcpy(arg1 + 0x34, arg2 + 0x30, 0x62);
-    func_088530C4(D_089CC438, arg1 + 0x34, 1);
-    *(u8 *) (arg1 + 0x96) = *(u8 *) (arg2 + 0x92);
-    *(u8 *) (arg1 + 0x97) = *(u8 *) (arg2 + 0x93);
-    *(u8 *) (arg1 + 0x98) = *(u8 *) (arg2 + 0x94);
-    *(u16 *) (arg1 + 0x9A) = *(u8 *) (arg2 + 0x95);
-    *(u16 *) (arg1 + 0x9C) = *(u8 *) (arg2 + 0x96);
-    *(u16 *) (arg1 + 0x9E) = *(u8 *) (arg2 + 0x97);
-    *(s32 *) (arg1 + 0xA0) = *(s32 *) (arg2 + 0x98);
-    *(s32 *) (arg1 + 0xA4) = 0;
-    memcpy(arg1 + 0xA8, arg2 + 0x9C, 0x18);
-    *(s32 *) (arg1 + 0x148) = *(s32 *) (arg2 + 0xB4);
-    *(s32 *) (arg1 + 0x14C) = 0;
-    func_09A64B30_edit_task(arg1 + 0x150, arg2 + 0xB8);
-    memcpy(arg1 + 0x248, arg2 + 0x198, 8);
+void Unk089BAA80::func_09A64A40_edit_task(Unk089CC438_4A58 *arg1, Unk09A44C60_954_3784 *arg2) {
+    memcpy(arg1->unk20, arg2->unk20, 0xA);
+    arg1->unk30 = arg2->unk2C;
+    memcpy(arg1->unk34, arg2->unk30, 0x62);
+    func_088530C4(D_089CC438, (char *)arg1->unk34, 1);
+    arg1->unk96 = arg2->unk92;
+    arg1->unk97 = arg2->unk93;
+    arg1->unk98 = arg2->unk94;
+    arg1->unk9A.unk0 = arg2->unk95;
+    arg1->unk9A.unk2 = arg2->unk96;
+    arg1->unk9A.unk4 = arg2->unk97;
+    ((s32 *)&arg1->unkA0)[0] = arg2->unk98;
+    ((s32 *)&arg1->unkA0)[1] = 0;
+    memcpy(arg1->unkA8, arg2->unk9C, 0x18);
+    ((s32 *)&arg1->unk148)[0] = arg2->unkB4;
+    ((s32 *)&arg1->unk148)[1] = 0;
+    func_09A64B30_edit_task(arg1->unk150, arg2->unkB8);
+    memcpy(arg1->unk248, arg2->unk198, 8);
 }

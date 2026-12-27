@@ -14,5 +14,5 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 
 u8 func_09A94A08_lobby_task(Unk09B22D70_12C5C *arg0) {
-    return D_089CC438->unk4A0.unk69EC0.unk4[0] != 0;
+    return D_089CC438->unk4A0.unk69D98.unk128.unk4[0] != 0;
 }

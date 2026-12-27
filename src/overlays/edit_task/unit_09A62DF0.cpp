@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A62DF0_edit_task.
  */
 #include "unk_task.h"
+#include "unk_import.h"
 #include "unk_game.h"
 #include "unk_empty.h"
 #include "unk_main.h"
@@ -50,7 +51,7 @@ static inline void dye_set(Unk089CC438_6AC3E *d, u8 lo, u8 hi) {
 void Unk089BAA80::func_09A62DF0_edit_task() {
     Unk089CC438_4A0 *s = &D_089CC438->unk4A0;
     Unk089CC438_696F4 *t;
-    char *q;
+    Unk09A44C60_954 *q;
     Unk089CC438_4A0 *c;
     s32 i;
     s32 j;
@@ -111,7 +112,7 @@ void Unk089BAA80::func_09A62DF0_edit_task() {
     }
     func_08855ED0(D_089CC438);
     func_08855F98(D_089CC438);
-    s->unk69EC0.unk20 = func_088900C4(D_08A631A0, 1);
+    s->unk69D98.unk128.unk20 = func_088900C4(D_08A631A0, 1);
     s->unk69232 = -1;
     if (this->unk90 == 0 || this->unk39 == 0) {
         func_08850724(D_089CC438, 5, 0x1C, 0);
@@ -132,14 +133,14 @@ void Unk089BAA80::func_09A62DF0_edit_task() {
     if (this->unk90 != 0) {
         if (this->unk39 != 0) {
             q = D_09A44C60->unk954;
-            memcpy(this->unk6C, q + 0x54, 0x12);
-            memcpy(this->unk7E, q + 0x54, 0x12);
-            s->unk13 = *(u8 *)(q + 1);
-            s->unk15 = *(u8 *)(q + 3);
-            s->unk16 = *(u8 *)(q + 4);
-            s->unk17 = *(u8 *)(q + 5);
-            s->unk1C = *(s32 *)(q + 8);
-            s->unk14 = *(u8 *)(q + 2);
+            memcpy(this->unk6C, q->unk54, 0x12);
+            memcpy(this->unk7E, q->unk54, 0x12);
+            s->unk13 = q->unk1;
+            s->unk15 = q->unk3;
+            s->unk16 = q->unk4;
+            s->unk17 = q->unk5;
+            s->unk1C = q->unk8;
+            s->unk14 = q->unk2;
         } else {
             c = D_09A44C60->unk958;
             memcpy(this->unk6C, c, 0x12);

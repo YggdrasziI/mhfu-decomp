@@ -16,7 +16,7 @@ extern Unk089CC438 *D_089CC438;
 
 u16 func_09C2ABC8_game_sub(Unk09CFBBF0 *a0)
 {
-    Unk089CC438_6A360 *p = &D_089CC438->unk4A0.unk69EC0;
+    Unk089CC438_6A238_128 *p = &D_089CC438->unk4A0.unk69D98.unk128;
     p->unk20 = (u32)(p->unk20 * 176) % 0xFF53;
     return p->unk20;
 }

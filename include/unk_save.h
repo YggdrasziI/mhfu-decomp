@@ -33,7 +33,7 @@ typedef struct Unk09A44C60 {
     /* 0x688 */ pspUtilityMsgDialogParams unk688;
     /* 0x94C */ Unk09A44C60_94C *unk94C;
     /* 0x950 */ char *unk950; /* a second buffer, in the same format or another one */
-    /* 0x954 */ char *unk954;
+    /* 0x954 */ struct Unk09A44C60_954 *unk954;
     /* 0x958 */ Unk089CC438_4A0 *unk958;
     /* 0x95C */ unsigned int *unk95C;
     /* 0x960 */ int *unk960;

@@ -74,7 +74,7 @@ void func_09ABCB48_lobby_task(Unk089BB034 *self) {
         }
         break;
     case 0x1B:
-        if (D_089CC438->unk4A0.unk69EC0.unk2 >= 3) {
+        if (D_089CC438->unk4A0.unk69D98.unk128.unk2 >= 3) {
             *(s32 *)&self->unk4E0 = D_09B09C54_lobby_task;
             self->unk1F4 = 0x638E;
         }

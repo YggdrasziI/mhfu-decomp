@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09A64D90_edit_task.
  */
 #include "unk_task.h"
-#include "unk_game.h"
+#include "unk_import.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -14,29 +14,29 @@ typedef unsigned int u32;
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *func_08857D6C(Unk089CC438 *, s32);
-extern void func_08858238(Unk089CC438 *, char *, s32);
+extern void func_08858238(Unk089CC438 *, Unk089CC438_696FC *, s32);
 }
 
-void Unk089BAA80::func_09A64D90_edit_task(char *arg1, char *arg2) {
+void Unk089BAA80::func_09A64D90_edit_task(Unk089CC438_696FC *arg1, Unk09A44C60_954_368C_8 *arg2) {
     s32 i;
     s32 id;
 
-    *(s8 *) (arg1 + 0x0) = *(s8 *) (arg2 + 0x0);
-    *(s8 *) (arg1 + 0x1) = *(s8 *) (arg2 + 0x1);
-    *(s8 *) (arg1 + 0x2) = *(s8 *) (arg2 + 0x2);
-    *(s8 *) (arg1 + 0x3) = *(s8 *) (arg2 + 0x3);
-    *(s16 *) (arg1 + 0x4) = *(s16 *) (arg2 + 0x4);
-    *(s8 *) (arg1 + 0x6) = *(s8 *) (arg2 + 0x6);
+    arg1->unk0 = arg2->unk0;
+    arg1->unk1 = arg2->unk1;
+    arg1->unk2 = arg2->unk2;
+    arg1->unk3 = arg2->unk3;
+    arg1->unk4 = arg2->unk4;
+    arg1->unk6 = arg2->unk6;
     for (i = 0; i < 3; i++) {
-        id = *(s8 *) (arg2 + 7);
-        *(u8 *) (arg1 + i + 7) = ((u8 *) func_08857D6C(D_089CC438, id))[i];
-        *(s8 *) (arg1 + i + 0xA) = ((s8 *) func_08857D6C(D_089CC438, id) + 3)[i];
+        id = arg2->unk7;
+        arg1->unk7.unk0[i] = ((u8 *) func_08857D6C(D_089CC438, id))[i];
+        arg1->unkA.unk0[i] = ((s8 *) func_08857D6C(D_089CC438, id) + 3)[i];
     }
-    *(s8 *) (arg1 + 0xD) = *(s8 *) (arg2 + 0x8);
-    *(s8 *) (arg1 + 0xE) = *(s8 *) (arg2 + 0x9);
-    *(u8 *) (arg1 + 0xF) = *(u8 *) (arg2 + 0xA);
-    *(u16 *) (arg1 + 0x10) = *(u16 *) (arg2 + 0xC);
-    *(u16 *) (arg1 + 0x12) = func_09A66368_edit_task(*(u16 *) (arg2 + 0xE));
-    *(s16 *) (arg1 + 0x14) = *(s16 *) (arg2 + 0x10);
+    arg1->unkD = arg2->unk8;
+    arg1->unkE = arg2->unk9;
+    arg1->unkF = arg2->unkA;
+    arg1->unk10 = arg2->unkC;
+    arg1->unk12.unk0[0] = func_09A66368_edit_task(arg2->unkE);
+    arg1->unk12.unk0[1] = arg2->unk10;
     func_08858238(D_089CC438, arg1, 1);
 }

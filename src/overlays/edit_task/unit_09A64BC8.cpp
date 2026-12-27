@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A64BC8_edit_task.
  */
 #include "unk_task.h"
+#include "unk_import.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -14,56 +15,56 @@ extern "C" {
 extern void memcpy(void *, void *, s32);
 }
 
-void Unk089BAA80::func_09A64BC8_edit_task(char *arg1, char *arg2) {
+void Unk089BAA80::func_09A64BC8_edit_task(Unk089CC438_696F4 *arg1, Unk09A44C60_954_368C *arg2) {
     s32 i;
     s32 j;
     s32 k;
 
-    *(s32 *) (arg1 + 0x0) = *(s32 *) (arg2 + 0x0);
-    *(s8 *) (arg1 + 0x4) = *(s8 *) (arg2 + 0x4);
-    *(s8 *) (arg1 + 0x5) = *(s8 *) (arg2 + 0x5);
-    *(s8 *) (arg1 + 0x6) = *(s8 *) (arg2 + 0x6);
-    *(s8 *) (arg1 + 0x7) = *(s8 *) (arg2 + 0x7);
+    arg1->unk0 = arg2->unk0;
+    arg1->unk4 = arg2->unk4;
+    arg1->unk5 = arg2->unk5;
+    arg1->unk6 = arg2->unk6;
+    arg1->unk7 = arg2->unk7;
     for (i = 0; i < 5; i++) {
-        func_09A64D90_edit_task(arg1 + i * 0x70 + 8, arg2 + i * 0x12 + 8);
+        func_09A64D90_edit_task(&arg1->unk8[i], &arg2->unk8[i]);
     }
-    *(u8 *) (arg1 + 0x238) = *(u8 *) (arg2 + 0x62);
-    *(u8 *) (arg1 + 0x239) = *(u8 *) (arg2 + 0x63);
-    *(u8 *) (arg1 + 0x23A) = *(u8 *) (arg2 + 0x64);
-    if (*(s8 *) (arg2 + 0x65) == -1) {
-        *(s8 *) (arg1 + 0x23B) = *(s8 *) (arg2 + 0x65);
+    arg1->unk238 = arg2->unk62;
+    arg1->unk239 = arg2->unk63;
+    arg1->unk23A = arg2->unk64;
+    if (arg2->unk65 == -1) {
+        arg1->unk23B = arg2->unk65;
     } else {
         for (j = 0; j < 5; j++) {
-            if (*(s8 *) (arg2 + 0x65) == *(s8 *) (arg2 + j * 0x12 + 9)) {
-                *(s8 *) (arg1 + 0x23B) = j;
+            if (arg2->unk65 == arg2->unk8[j].unk1) {
+                arg1->unk23B = j;
                 break;
             }
         }
         if (j >= 5) {
-            if (*(u8 *) (arg1 + 0x238) != 0) {
-                *(u8 *) (arg1 + 0x238) = 0;
+            if (arg1->unk238 != 0) {
+                arg1->unk238 = 0;
             }
-            *(u8 *) (arg1 + 0x23B) = 0xFF;
+            arg1->unk23B = 0xFF;
         }
     }
-    *(u8 *) (arg1 + 0x23C) = *(u8 *) (arg2 + 0x66);
-    memcpy(arg1 + 0x23D, arg2 + 0x67, 4);
-    *(u8 *) (arg1 + 0x241) = *(u8 *) (arg2 + 0x6B);
-    *(u8 *) (arg1 + 0x242) = *(u8 *) (arg2 + 0x6C);
-    *(s16 *) (arg1 + 0x244) = *(s16 *) (arg2 + 0x6E);
-    *(s8 *) (arg1 + 0x246) = *(s8 *) (arg2 + 0x70);
-    *(s8 *) (arg1 + 0x247) = *(s8 *) (arg2 + 0x71);
-    *(s8 *) (arg1 + 0x248) = *(s8 *) (arg2 + 0x72);
-    *(s8 *) (arg1 + 0x249) = *(s8 *) (arg2 + 0x73);
-    *(s8 *) (arg1 + 0x24A) = *(s8 *) (arg2 + 0x74);
-    *(s8 *) (arg1 + 0x24B) = *(s8 *) (arg2 + 0x75);
-    *(s8 *) (arg1 + 0x24C) = *(s8 *) (arg2 + 0x76);
-    *(s8 *) (arg1 + 0x24D) = *(s8 *) (arg2 + 0x77);
+    arg1->unk23C = arg2->unk66;
+    memcpy(arg1->unk23D, arg2->unk67, 4);
+    arg1->unk241 = arg2->unk6B;
+    arg1->unk242 = arg2->unk6C;
+    arg1->unk244 = arg2->unk6E;
+    arg1->unk246 = arg2->unk70;
+    arg1->unk247 = arg2->unk71;
+    arg1->unk248 = arg2->unk72;
+    arg1->unk249 = arg2->unk73;
+    arg1->unk24A = arg2->unk74;
+    arg1->unk24B = arg2->unk75;
+    arg1->unk24C = arg2->unk76;
+    arg1->unk24D = arg2->unk77;
     for (k = 0; k < 5; k++) {
-        if (*(u8 *) (arg2 + k + 0x78) != 0) {
-            *(u8 *) (arg1 + k + 0x24E) = *(u8 *) (arg2 + k + 0x78) - 0xBB;
+        if (arg2->unk78[k] != 0) {
+            arg1->unk24E[k] = arg2->unk78[k] - 0xBB;
         } else {
-            *(u8 *) (arg1 + k + 0x24E) = 0;
+            arg1->unk24E[k] = 0;
         }
     }
 }

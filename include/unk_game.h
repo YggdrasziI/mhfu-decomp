@@ -270,7 +270,20 @@ typedef struct Unk089CC438_696F4 {
     char pad253[0x1];
 } Unk089CC438_696F4;
 
-/* The end is the start of the next part. */
+typedef struct Unk089CC438_6A238_128 {
+    /* 0x0 */ signed char unk0;
+    /* 0x1 */ signed char unk1;
+    /* 0x2 */ unsigned char unk2;
+    /* 0x3 */ unsigned char unk3;
+    /* 0x4 */ unsigned short unk4[8];
+    /* 0x14 */ signed char unk14[8];
+    /* 0x1C */ unsigned int unk1C;
+    /* 0x20 */ unsigned short unk20;
+    /* 0x22 */ unsigned char unk22;
+    char pad23[0x1];
+} Unk089CC438_6A238_128;
+
+/* One part up to its end: func_09A64EB0_edit_task fills all of it from the same pointer. */
 typedef struct Unk089CC438_6A238 {
     /* 0x0 */ unsigned char unk0;
     /* 0x1 */ unsigned char unk1;
@@ -287,21 +300,8 @@ typedef struct Unk089CC438_6A238 {
     /* 0xAC */ short unkAC;
     /* 0xAE */ unsigned short unkAE;
     /* 0xB0 */ Unk089CC438_6A2E8 unkB0[3];
+    /* 0x128 */ Unk089CC438_6A238_128 unk128;
 } Unk089CC438_6A238;
-
-/* The end is the start of the next part. */
-typedef struct Unk089CC438_6A360 {
-    /* 0x0 */ signed char unk0;
-    /* 0x1 */ signed char unk1;
-    /* 0x2 */ unsigned char unk2;
-    /* 0x3 */ unsigned char unk3;
-    /* 0x4 */ unsigned short unk4[8];
-    /* 0x14 */ signed char unk14[8];
-    /* 0x1C */ unsigned int unk1C;
-    /* 0x20 */ unsigned short unk20;
-    /* 0x22 */ unsigned char unk22;
-    char pad23[0x1];
-} Unk089CC438_6A360;
 
 /* Cleared, saved and loaded whole (0x6A938 bytes, unit_0884F8D4, unit_088BA870, unit_088BC7F0). */
 typedef struct Unk089CC438_4A0 {
@@ -362,14 +362,15 @@ typedef struct Unk089CC438_4A0 {
     /* 0x69D70 */ unsigned char unk69D70;
     char pad69D71[0x27];
     /* 0x69D98 */ Unk089CC438_6A238 unk69D98;
-    /* 0x69EC0 */ Unk089CC438_6A360 unk69EC0;
     /* 0x69EE4 */ int unk69EE4[96];
     /* 0x6A064 */ unsigned int unk6A064[14];
     /* 0x6A09C */ unsigned char unk6A09C[14];
     /* 0x6A0AA */ Unk089CC438_6A54A unk6A0AA[5][8];
     /* 0x6A14A */ unsigned char unk6A14A;
     /* 0x6A14B */ unsigned char unk6A14B;
-    char pad6A14C[0x64F];
+    /* 0x6A14C */ unsigned char unk6A14C[0x44C]; /* two entries in a byte, as the next two */
+    /* 0x6A598 */ unsigned char unk6A598[0x19F];
+    /* 0x6A737 */ unsigned char unk6A737[0x64];
     /* 0x6A79B */ unsigned char unk6A79B;
     /* 0x6A79C */ unsigned char unk6A79C;
     /* 0x6A79D */ unsigned char unk6A79D;
@@ -379,7 +380,8 @@ typedef struct Unk089CC438_4A0 {
     };
     char pad6A7B2[0x2];
     /* 0x6A7B4 */ unsigned int unk6A7B4[40];
-    char pad6A854[0x82];
+    char pad6A854[0x20];
+    /* 0x6A874 */ char unk6A874[0x62];
     /* 0x6A8D6 */ unsigned short unk6A8D6;
     /* 0x6A8D8 */ unsigned int unk6A8D8;
     char pad6A8DC[0x2D];

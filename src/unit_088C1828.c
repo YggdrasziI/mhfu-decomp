@@ -150,7 +150,7 @@ s32 func_088C1828(Unk09A44C60 *arg0) {
             arg0->unk4 = 0;
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         } else if (pad & 0x4000) {
-            arg0->unk954 = arg0->unk950 + old * 0x15000 + 0x1000;
+            *(char **)&arg0->unk954 = arg0->unk950 + old * 0x15000 + 0x1000;
             *(char **)&arg0->unk95C = arg0->unk950 + 0xC;
             arg0->unk4 = 1;
             arg0->unkC = 4;

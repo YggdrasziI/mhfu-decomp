@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A64EB0_edit_task.
  */
 #include "unk_task.h"
+#include "unk_import.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -10,56 +11,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u16 id;
-    u16 unk2;
-    u16 ids[12];
-    u8 counts[12];
-} Set;
-
-typedef struct {
-    u8 unk0[8];
-    u16 unk8[4][4];
-    u16 unk28[4][4];
-    u16 unk48[3][8];
-    u16 unk78[3][6];
-    u16 unk9C;
-    u16 unk9E;
-    Set sets[3];
-    u8 unk118[4];
-    u16 unk11C[8];
-    u8 unk12C[8];
-    s32 unk134;
-    u16 unk138;
-    u8 unk13A;
-} Src;
-
-typedef struct {
-    u8 unk0[8];
-    u16 unk8[4][4];
-    u8 unk28[8];
-    u16 unk30[4][4];
-    u8 unk50[8];
-    u16 unk58[3][8];
-    u16 unk88[3][6];
-    u16 unkAC;
-    u16 unkAE;
-    Set sets[3];
-    u8 unk128[4];
-    u16 unk12C[8];
-    u8 unk13C[8];
-    s32 unk144;
-    u16 unk148;
-    u8 unk14A;
-} Dst;
-
 extern "C" {
 extern void memcpy(void *, void *, s32);
 }
 
-void Unk089BAA80::func_09A64EB0_edit_task(char *dst, char *src) {
-    Dst *arg1 = (Dst *)dst;
-    Src *arg2 = (Src *)src;
+void Unk089BAA80::func_09A64EB0_edit_task(Unk089CC438_6A238 *arg1, Unk09A44C60_954_13748 *arg2) {
     s32 i;
     s32 j;
     s32 i2;
@@ -72,14 +28,14 @@ void Unk089BAA80::func_09A64EB0_edit_task(char *dst, char *src) {
     s32 j5;
     s32 i6;
 
-    arg1->unk0[0] = arg2->unk0[0];
-    arg1->unk0[1] = arg2->unk0[1];
-    arg1->unk0[2] = arg2->unk0[2];
-    arg1->unk0[3] = arg2->unk0[3];
-    arg1->unk0[4] = arg2->unk0[4];
-    arg1->unk0[5] = arg2->unk0[5];
-    arg1->unk0[6] = arg2->unk0[6];
-    arg1->unk0[7] = arg2->unk0[7];
+    arg1->unk0 = arg2->unk0[0];
+    arg1->unk1 = arg2->unk0[1];
+    arg1->unk2 = arg2->unk0[2];
+    arg1->unk3 = arg2->unk0[3];
+    arg1->unk4 = arg2->unk0[4];
+    arg1->unk5 = arg2->unk0[5];
+    arg1->unk6 = arg2->unk0[6];
+    arg1->unk7 = arg2->unk0[7];
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 4; j++) {
             arg1->unk8[i][j] = func_09A66368_edit_task(arg2->unk8[i][j]);
@@ -103,22 +59,22 @@ void Unk089BAA80::func_09A64EB0_edit_task(char *dst, char *src) {
     arg1->unkAC = func_09A66368_edit_task(arg2->unk9C);
     arg1->unkAE = arg2->unk9E;
     for (i5 = 0; i5 < 3; i5++) {
-        arg1->sets[i5].id = func_09A66368_edit_task(arg2->sets[i5].id);
-        arg1->sets[i5].unk2 = arg2->sets[i5].unk2;
+        arg1->unkB0[i5].unk0 = func_09A66368_edit_task(arg2->unkA0[i5].unk0);
+        arg1->unkB0[i5].unk2 = arg2->unkA0[i5].unk2;
         for (j5 = 0; j5 < 12; j5++) {
-            arg1->sets[i5].ids[j5] = func_09A66368_edit_task(arg2->sets[i5].ids[j5]);
-            arg1->sets[i5].counts[j5] = arg2->sets[i5].counts[j5];
+            arg1->unkB0[i5].unk4[j5] = func_09A66368_edit_task(arg2->unkA0[i5].unk4[j5]);
+            arg1->unkB0[i5].unk1C[j5] = arg2->unkA0[i5].unk1C[j5];
         }
     }
-    arg1->unk128[0] = arg2->unk118[0];
-    arg1->unk128[1] = arg2->unk118[1];
-    arg1->unk128[2] = arg2->unk118[2];
-    arg1->unk128[3] = arg2->unk118[3];
+    arg1->unk128.unk0 = arg2->unk118[0];
+    arg1->unk128.unk1 = arg2->unk118[1];
+    arg1->unk128.unk2 = arg2->unk118[2];
+    arg1->unk128.unk3 = arg2->unk118[3];
     for (i6 = 0; i6 < 8; i6++) {
-        arg1->unk12C[i6] = func_09A66368_edit_task(arg2->unk11C[i6]);
+        arg1->unk128.unk4[i6] = func_09A66368_edit_task(arg2->unk11C[i6]);
     }
-    memcpy(arg1->unk13C, arg2->unk12C, 8);
-    arg1->unk144 = arg2->unk134;
-    arg1->unk148 = arg2->unk138;
-    arg1->unk14A = arg2->unk13A;
+    memcpy(arg1->unk128.unk14, arg2->unk12C, 8);
+    arg1->unk128.unk1C = arg2->unk134;
+    arg1->unk128.unk20 = arg2->unk138;
+    arg1->unk128.unk22 = arg2->unk13A;
 }
