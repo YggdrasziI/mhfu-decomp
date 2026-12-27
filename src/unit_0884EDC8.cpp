@@ -13,39 +13,36 @@ typedef unsigned int u32;
 typedef long long s64;
 
 extern "C" {
-
 extern int sceKernelWaitSema(s32, s32, s32);
 extern int sceKernelSignalSema(s32, s32);
 extern s32 sceIoLseek(s32, s64, s32);
 extern s32 sceIoRead(s32, void *, u32);
 extern s32 sceKernelDelayThreadCB(u32);
-extern void func_0884EC3C(Unk089CC434 *, u32);
-extern void func_0884EA1C(Unk089CC434 *, char *, s32, u32);
 
-s32 func_0884EDC8(Unk089CC434 *arg0, u16 arg1, char *arg2, s32 arg3) {
+s32 Unk089BAAA8::vfunc_20(u16 arg1, void *arg2, s32 arg3) {
     s32 pos;
     s32 r;
     s32 size;
 
-    sceKernelWaitSema(arg0->unk2931C, 1, 0);
-    pos = arg0->unk2AC0[arg1] << 11;
+    sceKernelWaitSema(unk2931C, 1, 0);
+    pos = unk2AC0[arg1] << 11;
     while (1) {
-        r = sceIoLseek(arg0->unk1010, pos, 0);
+        r = sceIoLseek(unk1010, pos, 0);
         if (r == pos) break;
         sceKernelDelayThreadCB(10000);
     }
-    size = arg0->vfunc_18(arg1);
+    size = vfunc_18(arg1);
     if (arg3 != -1) {
         size = arg3;
     }
     while (1) {
-        r = sceIoRead(arg0->unk1010, arg2, size);
+        r = sceIoRead(unk1010, arg2, size);
         if (r == size) break;
         sceKernelDelayThreadCB(10000);
     }
-    func_0884EC3C(arg0, pos / 2048);
-    func_0884EA1C(arg0, arg2, size, 0);
-    sceKernelSignalSema(arg0->unk2931C, 1);
+    func_0884EC3C(pos / 2048);
+    func_0884EA1C((char *)arg2, size, 0);
+    sceKernelSignalSema(unk2931C, 1);
     return size;
 }
 

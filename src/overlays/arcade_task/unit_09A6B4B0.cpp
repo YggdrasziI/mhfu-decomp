@@ -21,7 +21,6 @@ extern Unk09A0B540 *D_09A0B540;
 extern Unk089CC438 *D_089CC438;
 
 extern void func_08882F58(Unk08A62D8C *, s32);
-extern void func_088B97A0(Unk089CC434 *);
 extern void func_08898748(Unk09A0B540 *, s32);
 extern void memcpy(void *, void *, s32);
 }
@@ -43,7 +42,7 @@ void Unk089BAD98::func_09A6B4B0_arcade_task() {
         if (p->unk1C == 0) {
             p->unk1C = p->unk30;
         }
-        func_088B97A0(D_089CC434);
+        D_089CC434->func_088B97A0();
         memcpy(D_089CC438->unk4A0.unk69254.unk24E, this->unkB4, 5);
         D_089CC438->unk4A0.unk69254.unk244 = this->unkBA;
         D_089CC438->unk4A0.unk69254.unk246 = this->unkBC;

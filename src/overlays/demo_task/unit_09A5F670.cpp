@@ -30,7 +30,6 @@ extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832548(Unk089CBBEC *, s32);
 extern void func_0884D790(Unk089CC01C *, short, s32);
-extern void func_088B97A0(Unk089CC434 *);
 extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_088BA760(Unk09A44C60 *, s32, char *);
 extern s32 func_088BE550(Unk09A44C60 *);
@@ -54,7 +53,7 @@ void Unk089BAC80::func_09A5F670_demo_task() {
             q->unk1C = q->unk30;
         }
         func_0884D790(D_089CC01C, 1, 0);
-        func_088B97A0(D_089CC434);
+        D_089CC434->func_088B97A0();
         func_088BA760(D_09A44C60, 0, func_08898694(D_09A0B540, 0x18, 0x16A100));
         this->unk1C = this->unk1C + 1;
     }

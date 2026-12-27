@@ -65,7 +65,6 @@ extern void func_088277DC(Unk089CBBEC *, UnkObj_A *);
 extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E08(Unk08A631A8 *, s8);
-extern void func_088B871C(Unk089CC434 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void memset(void *, s32, s32);
 }
@@ -199,7 +198,7 @@ void Unk089BAD98::func_09A66C38_arcade_task() {
         this->unkCC = 0;
         func_09A6B390_arcade_task();
         this->unk8E = 0;
-        func_088B871C(D_089CC434);
+        D_089CC434->func_088B871C();
         func_0889A008(D_09A0B544);
         func_09C2B998(D_09CFBC28);
         func_09C2B730(D_09CFBC28, 2, func_09A6E348_arcade_task(D_089B7EE8), 0x12);

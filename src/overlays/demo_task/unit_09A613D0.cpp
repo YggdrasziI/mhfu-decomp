@@ -13,8 +13,6 @@ extern "C" {
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC434 *D_089CC434;
 extern Unk09C1B720 *D_09C1B720;
-extern void func_088B96D8(Unk089CC434 *, s32, char *);
-extern void func_088B97A0(Unk089CC434 *);
 extern u8 func_09C190F0(Unk09C1B720 *);
 extern u8 func_09C19270(Unk09C1B720 *);
 extern u8 func_09C19348(Unk09C1B720 *);
@@ -26,7 +24,7 @@ void Unk089BAB84::func_09A613D0_demo_task() {
         Unk089CC01C *p = D_089CC01C;
         p->unk30 = p->unk1C;
         p->unk1C = 0;
-        func_088B96D8(D_089CC434, 0, 0);
+        D_089CC434->func_088B96D8(0, 0);
         this->unk1C = this->unk1C + 1;
     }
     case 1:
@@ -49,7 +47,7 @@ void Unk089BAB84::func_09A613D0_demo_task() {
                 q->unk1C = q->unk30;
             }
         }
-        func_088B97A0(D_089CC434);
+        D_089CC434->func_088B97A0();
         this->unk1C = 0;
         {
             PMF pm = (PMF)&Unk089BAB84::func_09A61530_demo_task;

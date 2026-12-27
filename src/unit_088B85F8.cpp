@@ -13,16 +13,15 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern "C" {
-
-void func_088B85F8(Unk089CC434 *q) {
-    q->unk4[q->unk1004].unk0 = 0;
-    q->unk1004 = q->unk1004 + 1;
-    q->unk1004 = q->unk1004 & 0x7F;
-    q->unk100C = 0;
+void Unk089BAC20::func_088B85F8() {
+    unk4[unk1004].unk0 = 0;
+    unk1004 = unk1004 + 1;
+    unk1004 = unk1004 & 0x7F;
+    unk100C = 0;
 }
 
-s32 func_088B8624(Unk089CC434 *q) {
-    return q->unk4[q->unk1004].unk0 != 0;
+s32 Unk089BAC20::vfunc_38() {
+    return unk4[unk1004].unk0 != 0;
 }
 
 }

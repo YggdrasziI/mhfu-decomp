@@ -57,7 +57,6 @@ extern void func_08868678(Unk08A62C5C *, UnkObj_A *);
 extern void func_088807CC(Unk08A62D8C *, u16);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_088854D0(Unk08A62D8C *, s32, s32, s32);
-extern void func_088B871C(Unk089CC434 *);
 extern void func_088C349C(Unk09A4F060 *);
 extern void func_088C6A90(Unk09A4F060 *);
 extern void func_088C7064(Unk09A4F060 *);
@@ -107,7 +106,7 @@ void Unk09A0FDC4::func_09A71338_lobby_task() {
         break;
     case 1:
         func_09A7D3C0_lobby_task(D_09B23690_lobby_task);
-        func_088B871C(D_089CC434);
+        D_089CC434->func_088B871C();
         STATE(this) = STATE(this) + 1;
         break;
     case 2:

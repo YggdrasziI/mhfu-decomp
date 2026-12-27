@@ -70,7 +70,6 @@ extern Rec10 D_09CE10A0[];
 extern void memset(void *, s32, s32);
 extern void func_088832B4(Unk08A62D8C *, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern void func_088A73A8(s32);
 extern u8 func_08870AEC(Unk08A62C7C *, u16, char *);
 extern void func_08869904(Unk08A62C7C *);
@@ -103,7 +102,6 @@ extern void func_088DB068(Unk09A4F0C4 *);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern u16 func_09A648F0_game_task(Unk08A62D90 *);
 extern void func_088A73B0(void);
-extern void func_088B97A0(Unk089CC434 *);
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_088DB15C(Unk09A4F0C4 *);
 extern void func_08851078(Unk089CC438 *);
@@ -126,10 +124,10 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         memset(&D_08A62C7C->unk684, 0, 0x88);
         func_088832B4(D_08A62D8C, 1, 0);
         if (D_089CC438->unk480 == 0) {
-            func_088B96D8(D_089CC434, 2, func_0885151C(D_089CC438, D_089ACBFA));
+            D_089CC434->func_088B96D8(2, func_0885151C(D_089CC438, D_089ACBFA));
             this->unk60 = 0;
         } else {
-            func_088B96D8(D_089CC434, 2, (char *)D_089CC438 + 0x428);
+            D_089CC434->func_088B96D8(2, (char *)D_089CC438 + 0x428);
             this->unk60 = 0;
         }
         this->unk64 = 0;
@@ -192,7 +190,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
     case 6:
         p = D_089CC438;
         if (p->unk480 == 0) {
-            func_088B96D8(D_089CC434, 2, (char *)p + 0x428);
+            D_089CC434->func_088B96D8(2, (char *)p + 0x428);
         }
         func_088CC828(D_09A4F06C);
         this->unk34++;
@@ -210,7 +208,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         break;
     case 9:
         if (D_089CC438->unk480 == 0) {
-            func_088B96D8(D_089CC434, 2, func_0885151C(D_089CC438, D_089ACBF8));
+            D_089CC434->func_088B96D8(2, func_0885151C(D_089CC438, D_089ACBF8));
         }
         func_08885E00(D_08A62D90);
         n = D_089CC438->unk6AF0E;
@@ -327,7 +325,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         }
         break;
     case 17: {
-        func_088B97A0(D_089CC434);
+        D_089CC434->func_088B97A0();
         func_0884D754(D_089CC01C, 1, 0, 1);
         func_088DB15C(D_09A4F0C4);
         func_08851078(D_089CC438);

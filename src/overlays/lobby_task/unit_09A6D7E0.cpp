@@ -59,7 +59,6 @@ extern s32 func_08886064(Unk08A62D90 *);
 extern s32 func_0888606C(Unk08A62D90 *);
 extern void func_08886074(Unk08A62D90 *, s32);
 extern s32 func_0888607C(Unk08A62D90 *, s32);
-extern void func_088B97A0(Unk089CC434 *);
 extern void func_088DB0B0(Unk09A4F0C4 *, s32);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_088DB990(Unk09A4F0C4 *);
@@ -128,7 +127,7 @@ void Unk09A0FDC4::func_09A6D7E0_lobby_task() {
                 p->unk1C = p->unk30;
             }
         }
-        func_088B97A0(D_089CC434);
+        D_089CC434->func_088B97A0();
         this->unk20 = 0;
         if (MAP_ID((char *)D_089CC438) == 0xD) {
             if (D_089CC438->unk4A0.unk69254.unk0 == 3) {

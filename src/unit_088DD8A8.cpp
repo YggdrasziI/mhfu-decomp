@@ -34,7 +34,6 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk09A0B540 *D_09A0B540;
 
 extern s32 func_08898694(Unk09A0B540 *, s32, s32);
-extern void func_088B87B0(Unk089CC434 *, u8);
 extern void func_088DD7C4(Unk09A4F0D0_0 *);
 extern s32 func_088DE4BC(Unk09A4F0D0 *);
 extern void func_088DE520(Unk09A4F0D0 *);
@@ -64,7 +63,7 @@ static inline void table_rewind(Unk09A4F0D0 *t) {
     for (i = 0x15; i <= 42; i++) {
         t->unk0[i].unk0 &= ~2;
     }
-    func_088B87B0(D_089CC434, 1);
+    D_089CC434->func_088B87B0(1);
 }
 
 void func_088DD8A8(Unk09A4F0D0 *arg0) {

@@ -47,7 +47,6 @@ extern void func_08899BE8(Unk09A0B544 *, char *, char *, s32, u8, char *, s32);
 extern char *func_08899E80(Unk09A0B544 *, u8);
 extern Unk089BAD98_A5 *func_0889C518(Unk09A0B544 *);
 extern s8 func_0889CEB0(Unk09A0B544 *, char *);
-extern void func_088B871C(Unk089CC434 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C2B278(Unk09CFBC28 *);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
@@ -143,7 +142,7 @@ void Unk089BAD98::func_09A64558_arcade_task() {
             this->unkCC = 0;
             func_09A6B390_arcade_task();
             this->unk8E = 0;
-            func_088B871C(D_089CC434);
+            D_089CC434->func_088B871C();
         } else {
             switch (this->unkEC) {
             case 0:
@@ -293,7 +292,7 @@ void Unk089BAD98::func_09A64558_arcade_task() {
             this->unkCC = 0;
             func_09A6B390_arcade_task();
             this->unk8E = 0;
-            func_088B871C(D_089CC434);
+            D_089CC434->func_088B871C();
         }
         break;
     }

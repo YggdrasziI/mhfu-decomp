@@ -20,8 +20,7 @@ typedef struct {
 } Msg;
 
 extern "C" {
-
-void func_0884E478(Unk089CC434 *p, Unk089CC434_4 *arg1) {
+void Unk089BAAA8::func_0884E478(Unk089CC434_4 *arg1) {
     Msg *m = (Msg *)arg1;
     Msg c;
     s32 n;
@@ -30,19 +29,19 @@ void func_0884E478(Unk089CC434 *p, Unk089CC434_4 *arg1) {
     n = (*(s32 *)&m->f[4] + 0x1FFFF) / 0x20000 - 1;
     c = *m;
     *(u16 *)m = 0;
-    p->unk1004 -= n;
-    p->unk1004 &= 0x7F;
-    p->unk1008 = p->unk1004;
-    p->vfunc_34(*(u16 *)((char *)&c + 2), *(void **)&c.f[1],
+    unk1004 -= n;
+    unk1004 &= 0x7F;
+    unk1008 = unk1004;
+    vfunc_34(*(u16 *)((char *)&c + 2), *(void **)&c.f[1],
                          *(s32 *)&c.f[4], *(u8 *)&c.f[6], *(s32 **)&c.f[5], 0);
     i = 0;
-    while (p->unk4[p->unk1008].unk0 != 0) {
+    while (unk4[unk1008].unk0 != 0) {
         i++;
-        p->unk1008++;
-        p->unk1008 &= 0x7F;
+        unk1008++;
+        unk1008 &= 0x7F;
         if (i >= 0x7F) {
-            p->unk1008 = p->unk1004 - 1;
-            p->unk1008 &= 0x7F;
+            unk1008 = unk1004 - 1;
+            unk1008 &= 0x7F;
             break;
         }
     }

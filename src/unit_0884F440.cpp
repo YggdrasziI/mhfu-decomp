@@ -11,9 +11,7 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern int func_0884F3FC(Unk089CC434 *, u16);
-
-void func_0884F440(Unk089CC434 *arg0) {
+void Unk089BAAA8::func_0884F440() {
     u16 n;
     u32 sum;
     Unk089CC434_29348 *e;
@@ -22,10 +20,10 @@ void func_0884F440(Unk089CC434 *arg0) {
 
     n = 0;
     sum = 0;
-    e = arg0->unk29348;
+    e = unk29348;
     for (i = 0; i < 0x1A01; i++, e++) {
-        if (func_0884F3FC(arg0, i)) {
-            sz = arg0->vfunc_1C(i);
+        if (func_0884F3FC(i)) {
+            sz = vfunc_1C(i);
             if (sum + sz > 0x370000) {
                 sum = 0;
                 n++;

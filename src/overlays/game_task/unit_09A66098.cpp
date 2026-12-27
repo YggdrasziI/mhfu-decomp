@@ -46,7 +46,6 @@ extern void func_09A635D8_game_task(Unk09A44C5C *);
 extern s32 func_088DE7C8(Unk09A4F0D0 *);
 extern u16 func_088C7424(Unk09A4F060 *, u16, char *);
 extern s32 func_088564F8(Unk089CC438 *);
-extern void func_088B87B0(Unk089CC434 *, u8);
 extern void func_088DDA44(Unk09A4F0D0 *);
 extern void func_088DE6EC(Unk09A4F0D0 *, s32);
 extern void func_09A68A70_game_task(Unk09A652A0 *);
@@ -73,7 +72,7 @@ static inline void table_rewind(Unk09A4F0D0 *t) {
     for (i = 0x15; i <= 42; i++) {
         t->unk0[i].unk0 &= ~2;
     }
-    func_088B87B0(D_089CC434, 1);
+    D_089CC434->func_088B87B0(1);
 }
 
 static inline u16 slot_id2(Unk09A4F0D0 *t, s32 i) {

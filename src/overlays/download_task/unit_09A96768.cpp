@@ -61,8 +61,6 @@ extern void func_088ADDBC(Unk09A1FDDC *);
 extern s32 func_088ADE38(Unk09A1FDDC *);
 extern void func_088ADE7C(Unk09A1FDDC *);
 extern s32 func_088ADEAC(Unk09A1FDDC *);
-extern void func_088B96D8(Unk089CC434 *, s32, char *);
-extern void func_088B97A0(Unk089CC434 *);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA5BC(s32, s32, s32, s32);
@@ -109,7 +107,7 @@ void Unk089BACA8::func_09A96768_download_task() {
     switch (this->unk1C) {
     case 0:
         func_088812B4(D_08A62D8C, 7, 0x19FB, 0, 0);
-        func_088B96D8(D_089CC434, 3, 0);
+        D_089CC434->func_088B96D8(3, 0);
         this->unk1C++;
         func_09A98288_download_task();
         break;
@@ -128,7 +126,7 @@ void Unk089BACA8::func_09A96768_download_task() {
         func_09A98288_download_task();
         break;
     case 3:
-        func_088B97A0(D_089CC434);
+        D_089CC434->func_088B97A0();
         this->unk20 = 0;
         this->unk24 = 1;
         play_se(0x11);
@@ -281,7 +279,7 @@ void Unk089BACA8::func_09A96768_download_task() {
         if (this->unk30) {
             this->unk11 = 1;
             this->unk18 = 3;
-            func_088B97A0(D_089CC434);
+            D_089CC434->func_088B97A0();
         }
         break;
     }

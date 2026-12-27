@@ -21,7 +21,6 @@ extern "C" {
 
 extern Unk089CC434 *D_089CC434;
 
-extern int func_0884F3FC(Unk089CC434 *, u16);
 
 s32 func_088BFCF0(Unk09A44C60 *arg0) {
     u32 n;
@@ -41,7 +40,7 @@ s32 func_088BFCF0(Unk09A44C60 *arg0) {
         if (arg0->unkAEC.resultNumNormalEntries < n) {
             return 0;
         }
-        if (func_0884F3FC(D_089CC434, i)) {
+        if (D_089CC434->func_0884F3FC(i)) {
             sz = D_089CC434->vfunc_1C(i);
             if (sum + sz > 0x370000) {
                 if (((SceUtilitySavedataFileListEntry *) ((char *) arg0->unkAEC.normalEntries + off))->st_size != sum) {

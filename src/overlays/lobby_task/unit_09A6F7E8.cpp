@@ -60,7 +60,6 @@ extern s32 func_08898898(Unk09A0B540 *, s32);
 extern void func_08898948(Unk09A0B544 *);
 extern void func_088ADE7C(Unk09A1FDDC *);
 extern s32 func_088ADEAC(Unk09A1FDDC *);
-extern void func_088B871C(Unk089CC434 *);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DBA0C(Unk09A4F0C4 *, s32);
 extern void func_088DBE70(Unk09A4F0C4 *, s32);
@@ -102,7 +101,7 @@ void Unk09A0FDC4::func_09A6F7E8_lobby_task() {
     case 2:
         if (func_088ADEAC(D_09A1FDDC) != 0) {
             func_09A7D3C0_lobby_task(D_09B23690_lobby_task);
-            func_088B871C(D_089CC434);
+            D_089CC434->func_088B871C();
             STATE(this) = STATE(this) + 1;
         }
         break;

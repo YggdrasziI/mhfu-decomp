@@ -45,8 +45,6 @@ extern u8 func_08881970(Unk08A62D8C *);
 extern void func_08882D20(Unk08A62D8C *, s32, s32);
 extern void func_088865B0(Unk08A62D94 *, s32);
 extern s32 func_08898694(Unk09A0B540 *, s32, s32);
-extern void func_088B96D8(Unk089CC434 *, s32, char *);
-extern void func_088B97A0(Unk089CC434 *);
 extern Unk088CE05C *func_088DB608(Unk09A4F0C4 *, s32);
 extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
@@ -68,7 +66,7 @@ void Unk089BAD98::func_09A5F6C0_arcade_task() {
 
             f->unk30 = f->unk1C;
             f->unk1C = 0;
-            func_088B96D8(D_089CC434, 0, 0);
+            D_089CC434->func_088B96D8(0, 0);
             func_088DDBD8(D_09A4F0D0, 7, 0x1518, 0);
             this->unk8C++;
             break;
@@ -157,7 +155,7 @@ void Unk089BAD98::func_09A5F6C0_arcade_task() {
             if (f->unk1C == 0) {
                 f->unk1C = f->unk30;
             }
-            func_088B97A0(D_089CC434);
+            D_089CC434->func_088B97A0();
             func_09A6BDF8_arcade_task();
             flags = (s32 *)((char *)D_089CC438 + 0x6AF14);
             if ((s32)((*flags & 4) != 0) == 0 || D_089CC438->unk6AEA4 != 0) {

@@ -50,8 +50,6 @@ extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_08882B68(Unk08A62D8C *, s32);
 extern s32 strcpy(char *, char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_088B871C(Unk089CC434 *);
-extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0889A008(Unk09A0B544 *);
 extern void func_0889A024(Unk09A0B544 *);
@@ -96,7 +94,7 @@ static inline void reset_models(Unk089BAD98 *o) {
     o->unkCC = 0;
     o->func_09A6B390_arcade_task();
     o->unk8E = 0;
-    func_088B871C(D_089CC434);
+    D_089CC434->func_088B871C();
 }
 
 void Unk089BAD98::func_09A65150_arcade_task() {
@@ -279,8 +277,8 @@ void Unk089BAD98::func_09A65150_arcade_task() {
             D_089CC438->unk6AF12 = this->unk9E;
             D_089CC438->unk47C = 0;
             strcpy((char *)D_089CC438 + 0x428, func_09A6DFE0_arcade_task(this->unk9E, 0));
-            func_088B96D8(D_089CC434, 0, 0);
-            func_088B96D8(D_089CC434, 2, func_0885151C(D_089CC438, D_089ACBFA));
+            D_089CC434->func_088B96D8(0, 0);
+            D_089CC434->func_088B96D8(2, func_0885151C(D_089CC438, D_089ACBFA));
             func_0884D754(D_089CC01C, 1, 0, 0);
             this->unk8D = 5;
         }

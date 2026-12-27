@@ -8,7 +8,6 @@ typedef int s32;
 
 extern "C" {
 extern Unk089CC434 *D_089CC434;
-extern void func_088B86D4(Unk089CC434 *, s32);
 extern s32 sceUtilityLoadModule(s32);
 extern s32 sceUtilityUnloadModule(s32);
 extern s32 sceKernelExitDeleteThread(s32);
@@ -27,7 +26,7 @@ extern "C" s32 func_09A981C0_download_task(s32 size, Unk089BACA8 **arg) {
         sceUtilityLoadModule(0x106);
         self->unk28 = D_089CC434->vfunc_44(0x2B, 2);
     } else {
-        func_088B86D4(D_089CC434, self->unk28);
+        D_089CC434->func_088B86D4(self->unk28);
         sceUtilityUnloadModule(0x106);
         sceUtilityUnloadModule(0x105);
         sceUtilityUnloadModule(0x104);

@@ -25,7 +25,6 @@ extern u8 D_09A62328_install_task[];
 extern u64 sceKernelGetSystemTimeWide(void);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
-extern void func_088B97A0(Unk089CC434 *);
 }
 
 #define SOUND(n) func_08883988(D_08A62D8C, 7, (n), 0, 0, 0, 0, 0, 0)
@@ -82,7 +81,7 @@ extern "C" void func_09A61D98_install_task(s32 arg0, Unk089BAEB4 *o) {
             case 4:
                 SOUND(9);
                 func_08882B58(D_08A62D8C, 0, 0xA);
-                func_088B97A0(D_089CC434);
+                D_089CC434->func_088B97A0();
                 o->unk67A = 1;
                 break;
             }

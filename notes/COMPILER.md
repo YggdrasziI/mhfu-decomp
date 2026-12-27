@@ -596,5 +596,9 @@ The compiler writes the inline constructors and destructors of the members right
 functions at 0x08816AE4-0x08816B6C, between a constructor and its destructor, come out by themselves (the destructor of the heap member,
 then the destructor and the constructor of the elements of an array). So these small functions show the bounds of a file.
 
+The classes of the file loader give two more signs. The fields of a base stop where its functions stop reading: those of
+Unk089BAC20 end at 0x29320, rounded up to 64 bytes, and those of Unk089BAAA8 start at 0x29340. And a function that returns `bool`
+(func_0884E7FC, func_0884E858) matches with `return a && b;` and `if (f())`, where C needed `!(f() != 0) == 0`.
+
 In the split: segment types `.init`, `.ctor` and `.bss` (and `fill` for the padding) with the name of the C++ unit
 (`tools/psp/splat_ext`, `extensions_path`), both sections in `section_order`.

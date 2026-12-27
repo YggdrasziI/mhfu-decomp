@@ -22,7 +22,6 @@ extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09C1B720 *D_09C1B720;
-extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern u8 func_09C190F0(Unk09C1B720 *);
 extern s32 func_0885115C(Unk089CC438 *);
 extern void func_0888051C(Unk08A62D8C *);
@@ -44,7 +43,7 @@ void Unk089BAC80::func_09A5F420_demo_task() {
             p->unk30 = p->unk1C;
             p->unk1C = 0;
         }
-        func_088B96D8(D_089CC434, 0, 0);
+        D_089CC434->func_088B96D8(0, 0);
         this->unk1C = this->unk1C + 1;
     case 1:
         if ((u8)func_09C190F0(D_09C1B720) == 0) {

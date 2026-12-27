@@ -27,8 +27,6 @@ extern Unk09A44C60 *D_09A44C60;
 
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
-extern void func_088B96D8(Unk089CC434 *, s32, char *);
-extern void func_088B97A0(Unk089CC434 *);
 extern u8 func_08881970(Unk08A62D8C *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08882F58(Unk08A62D8C *, s32);
@@ -60,14 +58,14 @@ void Unk089BAEB4::func_09A5F280_install_task() {
     case 0:
         func_0884D790(D_089CC01C, 0x10, 0);
         func_088812B4(D_08A62D8C, 7, 0x19FB, 0, 0);
-        func_088B96D8(D_089CC434, 0, 0);
+        D_089CC434->func_088B96D8(0, 0);
         D_089CC434->vfunc_34(0x25, this->unk1990, -1, 0, 0, 1);
         this->unk1C++;
         this->unk12994 = 0x1A01;
         break;
     case 1:
         if (!busy() && !func_08881970(D_08A62D8C) && D_089CC434->vfunc_3C(0x25) == 0) {
-            func_088B97A0(D_089CC434);
+            D_089CC434->func_088B97A0();
             sound(0x24);
             this->unk64C = 0;
             this->unk1C++;

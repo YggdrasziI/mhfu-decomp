@@ -58,40 +58,16 @@ struct Unk089BAC20 {
     virtual int vfunc_40(unsigned char);
     virtual int vfunc_44(unsigned short, int) = 0;
     virtual void vfunc_48() = 0;
-};
+    void func_088B85CC();
+    void func_088B85F8();
+    void func_088B86D4(int);
+    void func_088B871C();
+    void func_088B87B0(unsigned char);
+    void func_088B88F8(int);
+    void func_088B8A58();
+    void func_088B96D8(int, char *);
+    void func_088B97A0();
 
-/* table D_089BAAA8 */
-struct Unk089BAAA8 : public Unk089BAC20 {
-    /* func_0884F878 */ virtual ~Unk089BAAA8() {}
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual int vfunc_18(unsigned short);
-    virtual int vfunc_1C(unsigned short);
-    virtual int vfunc_20(unsigned short, void *, int);
-    virtual void vfunc_24(unsigned short);
-    virtual void vfunc_28(void *, int);
-    virtual void vfunc_2C();
-    virtual void vfunc_30(int);
-    virtual int vfunc_34(unsigned short, void *, int, unsigned char, int *, unsigned char);
-    virtual int vfunc_38();
-    virtual int vfunc_3C(unsigned short);
-    virtual int vfunc_40(unsigned char);
-    virtual int vfunc_44(unsigned short, int);
-    virtual void vfunc_48();
-};
-
-struct Unk089CC434;
-extern "C" Unk089CC434 *D_089CC434;
-/* table D_089BABAC */
-struct Unk089CC434 : public UnkSingleton<Unk089CC434, &D_089CC434>, public Unk089BAAA8 {
-    Unk089CC434() {} /* func_0889842C */
-    /* func_08897E5C */ virtual ~Unk089CC434();
-#else
-/* C units see the virtual table as a pointer. */
-typedef struct Unk089CC434 {
-    /* 0x0 */ char *vt;
-#endif
     /* 0x4 */ Unk089CC434_4 unk4[128];
     /* 0x1004 */ int unk1004; /* request being served */
     /* 0x1008 */ int unk1008; /* next free request */
@@ -120,6 +96,44 @@ typedef struct Unk089CC434 {
     char pad29318[0x4];
     /* 0x2931C */ int unk2931C; /* semaphore */
     char pad29320[0x20];
+};
+
+/* table D_089BAAA8 */
+struct Unk089BAAA8 : public Unk089BAC20 {
+    /* func_0884F878 */ virtual ~Unk089BAAA8() {}
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual int vfunc_18(unsigned short);
+    virtual int vfunc_1C(unsigned short);
+    virtual int vfunc_20(unsigned short, void *, int);
+    virtual void vfunc_24(unsigned short);
+    virtual void vfunc_28(void *, int);
+    virtual void vfunc_2C();
+    virtual void vfunc_30(int);
+    virtual int vfunc_34(unsigned short, void *, int, unsigned char, int *, unsigned char);
+    virtual int vfunc_38();
+    virtual int vfunc_3C(unsigned short);
+    virtual int vfunc_40(unsigned char);
+    virtual int vfunc_44(unsigned short, int);
+    virtual void vfunc_48();
+    void func_0884E478(Unk089CC434_4 *);
+    int func_0884E72C(int, Unk089CC434_4 *);
+    void func_0884E788(Unk089CC434_4 *);
+    bool func_0884E7FC(Unk089CC434_4 *);
+    bool func_0884E858(unsigned int, int);
+    void func_0884E884(Unk089CC434_4 *);
+    void func_0884E998(Unk089CC434_4 *);
+    void func_0884EA1C(char *, int, unsigned int);
+    void func_0884EB00();
+    void func_0884EC3C(unsigned int);
+    int func_0884ECAC();
+    int func_0884F3FC(unsigned short);
+    void func_0884F440();
+    void func_0884F5F4(int);
+    void func_0884F670(int);
+    char *func_0884F86C();
+
     /* 0x29340 */ int unk29340; /* position in the file of the disc */
     /* 0x29344 */ int unk29344; /* thread func_0884DE3C */
     /* 0x29348 */ Unk089CC434_29348 unk29348[0x1A01];
@@ -140,9 +154,20 @@ typedef struct Unk089CC434 {
     /* 0x2FBE8 */ int unk2FBE8; /* event flag of unk2FBEC */
     /* 0x2FBEC */ int unk2FBEC; /* thread func_0884E678 */
     char pad2FBF0[0x10];
-#ifdef __cplusplus
+};
+
+struct Unk089CC434;
+extern "C" Unk089CC434 *D_089CC434;
+/* table D_089BABAC */
+struct Unk089CC434 : public UnkSingleton<Unk089CC434, &D_089CC434>, public Unk089BAAA8 {
+    Unk089CC434() {} /* func_0889842C */
+    /* func_08897E5C */ virtual ~Unk089CC434();
 };
 #else
+/* C units only need its size. */
+typedef struct Unk089CC434 {
+    /* 0x0 */ char *vt;
+    char pad4[0x2FBFC];
 } Unk089CC434;
 #endif
 

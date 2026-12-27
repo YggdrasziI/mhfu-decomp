@@ -15,15 +15,15 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-
 extern Unk08A631A0 *D_08A631A0;
 extern s32 sceKernelSuspendDispatchThread(void);
 extern s32 sceKernelResumeDispatchThread(s32);
 extern int sceKernelWakeupThread(s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-s32 func_0884EF0C(Unk089CC434 *arg0, u16 arg1, s32 arg2, s32 arg3, u8 arg4, s32 *arg5, u8 arg6) {
+s32 Unk089BAAA8::vfunc_34(u16 arg1, void *arg2, s32 arg3, u8 arg4, s32 *arg5, u8 arg6) {
     s32 state;
+    s32 d = (s32)arg2;
     s32 total;
     s32 offset;
     u8 first;
@@ -32,33 +32,33 @@ s32 func_0884EF0C(Unk089CC434 *arg0, u16 arg1, s32 arg2, s32 arg3, u8 arg4, s32 
 
     state = sceKernelSuspendDispatchThread();
     if (arg3 == -1) {
-        arg3 = arg0->vfunc_18(arg1);
+        arg3 = vfunc_18(arg1);
     }
     total = arg3;
     offset = 0;
     first = 1;
     rnd = 0;
-    if (arg0->unk2FBCC != 0) {
+    if (unk2FBCC != 0) {
         if (func_088900C4(D_08A631A0, 1) % 100 < 5) {
             rnd = first;
         }
     }
     while (1) {
-        e = &arg0->unk4[arg0->unk1008];
+        e = &unk4[unk1008];
         e->unk0 = 1;
         e->unkC = offset;
         e->unk2 = arg1;
-        e->unk4 = arg2;
+        e->unk4 = d;
         e->unk18 = arg4;
         e->unk14 = arg5;
         e->unk19 = first;
-        e->unk1B = arg0->unk2FBCC;
+        e->unk1B = unk2FBCC;
         e->unk1C = rnd;
         e->unk10 = total;
         if (arg3 < 0x20001) {
             e->unk8 = arg3;
-            arg0->unk1008 = arg0->unk1008 + 1;
-            arg0->unk1008 = arg0->unk1008 & 0x7F;
+            unk1008 = unk1008 + 1;
+            unk1008 = unk1008 & 0x7F;
             e->unk1A = 1;
             break;
         }
@@ -67,12 +67,12 @@ s32 func_0884EF0C(Unk089CC434 *arg0, u16 arg1, s32 arg2, s32 arg3, u8 arg4, s32 
         e->unk1A = 0;
         arg3 -= 0x20000;
         first = 0;
-        arg0->unk1008 = arg0->unk1008 + 1;
-        arg0->unk1008 = arg0->unk1008 & 0x7F;
+        unk1008 = unk1008 + 1;
+        unk1008 = unk1008 & 0x7F;
     }
     sceKernelResumeDispatchThread(state);
     if (arg6) {
-        sceKernelWakeupThread(arg0->unk29344);
+        sceKernelWakeupThread(unk29344);
     }
     return 1;
 }

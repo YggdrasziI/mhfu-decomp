@@ -44,7 +44,6 @@ extern void *memset(void *, s32, u32);
 extern int strcpy(char *, char *);
 extern int sprintf(char *, char *, ...);
 extern s32 func_08816638(Unk089CBBE8 *, char *, s32, char *);
-extern int func_0884F3FC(Unk089CC434 *, u16);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08804678(s32, void (*)(s32, Unk089BAEB4 *), Unk089BAEB4 *);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
@@ -52,8 +51,6 @@ extern void func_08882D20(Unk08A62D8C *, s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_08898748(Unk09A0B540 *, s32);
-extern void func_088B96D8(Unk089CC434 *, s32, char *);
-extern void func_088B97A0(Unk089CC434 *);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA5BC(s32, s32, s32, s32);
@@ -70,7 +67,7 @@ static inline void sound(s32 id) {
 }
 
 static inline bool exists(u16 i) {
-    return func_0884F3FC(D_089CC434, i) != 0;
+    return D_089CC434->func_0884F3FC(i) != 0;
 }
 
 static inline void start(SceUtilitySavedataParam *p) {
@@ -129,7 +126,7 @@ s32 Unk089BAEB4::func_09A5FAB8_install_task() {
         this->unk684.unk8 = 0;
         this->unk684.unkC = this->unk6C0;
         for (i = 0; i < this->unk12994; i++) {
-            if (func_0884F3FC(D_089CC434, i) != 0) {
+            if (D_089CC434->func_0884F3FC(i) != 0) {
                 s64 size = D_089CC434->vfunc_1C(i);
 
                 if (this->unk6C0[this->unk684.unk4].unk0 + size > 0x370000) {
@@ -257,7 +254,7 @@ s32 Unk089BAEB4::func_09A5FAB8_install_task() {
         break;
     case 8:
         func_088BFE54(D_09A44C60, D_09A44C60->unk18.base.result);
-        func_088B97A0(D_089CC434);
+        D_089CC434->func_088B97A0();
         func_08898748(D_09A0B540, 0x19);
         D_089CC434->unk2FBCC = 1;
         func_08804678(1, 0, 0);
@@ -288,12 +285,12 @@ s32 Unk089BAEB4::func_09A5FAB8_install_task() {
         D_089CC434->vfunc_34(0xD, this->unk62C, -1, 0, 0, 1);
         this->unk654 = 0;
         for (i = 0; i < this->unk12994; i++) {
-            if (func_0884F3FC(D_089CC434, i) != 0) {
+            if (D_089CC434->func_0884F3FC(i) != 0) {
                 this->unk654 += D_089CC434->vfunc_1C(i);
             }
         }
         this->unk658 = 0;
-        func_088B96D8(D_089CC434, 0, 0);
+        D_089CC434->func_088B96D8(0, 0);
         this->unk20 = 13;
     }
     case 13:
@@ -490,7 +487,7 @@ s32 Unk089BAEB4::func_09A5FAB8_install_task() {
         break;
     case 20:
         if (this->unk679 != 0) {
-            func_088B97A0(D_089CC434);
+            D_089CC434->func_088B97A0();
             func_08898748(D_09A0B540, 0x19);
             D_089CC434->unk2FBCC = 1;
             func_08882B58(D_08A62D8C, 0, 10);
@@ -518,7 +515,7 @@ s32 Unk089BAEB4::func_09A5FAB8_install_task() {
                 this->unk670 = sceKernelGetSystemTimeWide();
                 this->unk12998 = 600000;
                 func_08804678(1, func_09A61D98_install_task, this);
-                func_088B96D8(D_089CC434, 0, 0);
+                D_089CC434->func_088B96D8(0, 0);
             }
         }
         if (this->unk20 == 10) {
@@ -539,7 +536,7 @@ s32 Unk089BAEB4::func_09A5FAB8_install_task() {
     if ((u32)(this->unk20 - 14) < 6 && (D_08A62C6C & 0x2000)) {
         func_08882B58(D_08A62D8C, 0, 10);
         func_08804678(1, 0, 0);
-        func_088B97A0(D_089CC434);
+        D_089CC434->func_088B97A0();
         sound(0x14);
         this->unk650 = 0;
         this->unk1980 = this->unk20;

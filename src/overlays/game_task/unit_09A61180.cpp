@@ -59,7 +59,6 @@ extern char *D_09CE470C[][2];
 extern Pos D_09CE10A0[];
 
 extern s32 func_088564F8(Unk089CC438 *);
-extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern void func_08885530(Unk08A62D8C *, s32);
@@ -77,7 +76,6 @@ extern void func_088C6A3C(Unk09A4F060 *);
 extern s32 func_088C6AD4(Unk09A4F060 *);
 extern void func_09A647C0_game_task(Unk08A62D90 *);
 extern u8 func_08881970(Unk08A62D8C *);
-extern void func_088B97A0(Unk089CC434 *);
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_088DB0B0(Unk09A4F0C4 *, s32);
 extern void func_088DB338(Unk09A4F0C4 *);
@@ -93,7 +91,7 @@ void Unk09A44C5C::func_09A61180_game_task() {
         if (id == func_088564F8(D_089CC438)) {
             this->unk54 |= 8;
         } else {
-            func_088B96D8(D_089CC434, 1, 0);
+            D_089CC434->func_088B96D8(1, 0);
         }
         func_09A62EF0_game_task();
         this->unk60 = 8;
@@ -193,7 +191,7 @@ void Unk09A44C5C::func_09A61180_game_task() {
         if ((u8)func_08881970(D_08A62D8C) != 0) {
             return;
         }
-        func_088B97A0(D_089CC434);
+        D_089CC434->func_088B97A0();
         func_0884D754(D_089CC01C, 1, 0, 1);
         func_088DB0B0(D_09A4F0C4, 1);
         func_088DB338(D_09A4F0C4);
