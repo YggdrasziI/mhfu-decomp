@@ -20,7 +20,6 @@ extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, signed char);
-extern s32 func_088CD2D4(Unk09A4F06C *, Unk09A4F06C_4 *);
 
 void func_088CDBF4(Unk09A4F06C *arg0, s32 arg1) {
     Unk09A4F06C_4 *p;
@@ -29,7 +28,7 @@ void func_088CDBF4(Unk09A4F06C *arg0, s32 arg1) {
     p = arg0->unk4;
     i = 0;
     do {
-        if (p->unk0 != 0 && func_088CD2D4(arg0, p) > 0) {
+        if (p->unk0 != 0 && arg0->func_088CD2D4(p) > 0) {
             arg0->unk88 = 1;
             arg0->unk1 = i;
             func_08813560(D_089CBBE4, 0x6A, 0, 0);
@@ -42,9 +41,9 @@ void func_088CDBF4(Unk09A4F06C *arg0, s32 arg1) {
 }
 
 s32 func_088CDC8C(Unk09A4F06C *arg0) {
-    u16 v;
+    Unk09A4F06C_4 *p = &arg0->unk4[arg0->unk1];
+    u16 v = p->unk1C->unk8;
 
-    v = *(u16 *)(*(char **)((char *)arg0 + arg0->unk1 * 0x20 + 0x20) + 8);
     return v != 0 ? v : 0xFFFF;
 }
 

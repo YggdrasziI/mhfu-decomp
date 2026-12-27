@@ -21,24 +21,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Act {
-    s32 time;
-    s32 kind;
-    u32 arg;
-} Act;
-
-typedef struct Rec {
-    u16 unk0;
-    u16 unk2;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
-    u16 unk8;
-    u8 unkA;
-    char pad[0x1D];
-    Act *unk28;
-} Rec;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -57,26 +39,25 @@ extern void func_0888291C(Unk08A62D8C *, s32);
 extern void func_08886638(Unk08A62D94 *, s32, u16, s32);
 extern void func_0888664C(Unk08A62D94 *, s32);
 extern s32 func_08886664(Unk08A62D94 *, s32);
-extern s32 func_088CD2D4(Unk09A4F06C *, char *);
 extern s32 func_088DDD9C(Unk09A4F0D0 *, s32, s32, s32);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);
 
-void func_088CDFF8(Unk09A4F06C *arg0, Act *arg1);
+void func_088CDFF8(Unk09A4F06C *arg0, Unk09A4F06C_Act *arg1);
 
 s32 func_088CDD24(Unk09A4F06C *arg0) {
-    char *e;
+    Unk09A4F06C_4 *e;
     s32 i;
 
-    e = (char *)&arg0->unk4;
+    e = arg0->unk4;
     i = 0;
     do {
-        if (*(u8 *)e != 0) {
-            if (((*(Rec **)(e + 0x1C))->unkA & 1) && func_088CD2D4(arg0, e) > 0) {
+        if (e->unk0 != 0) {
+            if ((e->unk1C->unkA & 1) && arg0->func_088CD2D4(e) > 0) {
                 return 1;
             }
         }
         i++;
-        e += 0x20;
+        e++;
     } while (i < 4);
     return 0;
 }
@@ -118,9 +99,9 @@ s32 func_088CDEDC(Unk09A4F06C *arg0, u32 arg1, s32 arg2) {
     return 0;
 }
 
-void func_088CDF5C(Unk09A4F06C *arg0, Rec *arg1) {
+void func_088CDF5C(Unk09A4F06C *arg0, Unk09A4F06C_Rec *arg1) {
     s32 t;
-    Act *p;
+    Unk09A4F06C_Act *p;
 
     t = func_08813E70(D_089CBBE4);
     if (t < 0) {
@@ -128,29 +109,29 @@ void func_088CDF5C(Unk09A4F06C *arg0, Rec *arg1) {
     }
     p = arg1->unk28;
     if (p != 0) {
-        if (p->time != -1) {
+        if (p->unk0 != -1) {
             do {
-                if (p->time > t) {
+                if (p->unk0 > t) {
                     break;
                 }
-                if (p->time == t) {
+                if (p->unk0 == t) {
                     func_088CDFF8(arg0, p);
                 }
                 p++;
-            } while (p->time != -1);
+            } while (p->unk0 != -1);
         }
     }
 }
 
-void func_088CDFF8(Unk09A4F06C *arg0, Act *arg1) {
-    switch (arg1->kind) {
+void func_088CDFF8(Unk09A4F06C *arg0, Unk09A4F06C_Act *arg1) {
+    switch (arg1->unk4) {
     case 0:
         break;
     case 1:
-        func_0884D790(D_089CC01C, arg1->arg, 1);
+        func_0884D790(D_089CC01C, arg1->unk8, 1);
         break;
     case 2:
-        func_0884D790(D_089CC01C, arg1->arg, 0);
+        func_0884D790(D_089CC01C, arg1->unk8, 0);
         break;
     }
 }

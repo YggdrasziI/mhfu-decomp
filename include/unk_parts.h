@@ -114,7 +114,7 @@ typedef struct Unk09A1DAEC {
 typedef struct Unk09A4F06C_Act {
     /* 0x0 */ int unk0; /* frame, -1 at the end */
     /* 0x4 */ int unk4;
-    /* 0x8 */ int unk8;
+    /* 0x8 */ unsigned int unk8;
 } Unk09A4F06C_Act;
 
 /* a scene, D_089B5648 and the next ones; 0x2C bytes */
