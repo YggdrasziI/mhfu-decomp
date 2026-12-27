@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09A6A8D8_download_task.
  */
 
+#include "unk_download.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -40,18 +42,14 @@ extern s32 sceKernelDelayThread(u32);
 extern s32 sceKernelGetThreadExitStatus(s32);
 extern s32 sceKernelDeleteThread(s32);
 
-#define U8(o) (*(u8 *)(arg0 + (o)))
-#define S8(o) (*(s8 *)(arg0 + (o)))
-#define S16(o) (*(s16 *)(arg0 + (o)))
-#define S32(o) (*(s32 *)(arg0 + (o)))
 
 /* Ends the request: result, reason and last step. */
 #define FINISH(result, reason) \
-    S8(0x2C) = (result);       \
-    S32(0x28) = (reason);      \
-    U8(0x134) = 11
+    arg0->unk2C = (result);       \
+    arg0->unk28 = (reason);      \
+    arg0->unk134 = 11
 
-void func_09A6A8D8_download_task(char *arg0) {
+void func_09A6A8D8_download_task(Unk09AACBE0 *arg0) {
     s32 r = 0;
     s32 detail = 0;
     char *header;
@@ -60,38 +58,38 @@ void func_09A6A8D8_download_task(char *arg0) {
     Charset sets[4] = {{"Shift_JIS", 9, 1}, {"EUC-JP", 6, 2}, {"UTF-8", 5, 3}, {"", 0, 0}};
     u64 length;
 
-    switch (U8(0x135)) {
+    switch (arg0->unk135) {
     case 0:
-        if (S8(0x1D) != 0) {
+        if (arg0->unk1D != 0) {
             FINISH(9, 6);
             break;
         }
-        r = sceHttpGetStatusCode(S32(0x144), &S32(0x24));
+        r = sceHttpGetStatusCode(arg0->unk144, &arg0->unk24);
         if (r < 0) {
             FINISH(2, 1);
             break;
         }
         {
-            s32 *status = &S32(0x24);
+            s32 *status = &arg0->unk24;
             if (*status == 200) {
                 *status = 0;
             }
         }
-        r = sceHttpGetContentLength(S32(0x144), &length);
+        r = sceHttpGetContentLength(arg0->unk144, &length);
         if (r < 0) {
-            S32(0x14C) = 0;
+            arg0->unk14C = 0;
         } else {
-            S32(0x14C) = length;
+            arg0->unk14C = length;
         }
-        if (S8(0x1C) != 0) {
-            S8(0x2D) = 0;
-            r = sceHttpGetAllHeader(S32(0x144), &header, &size);
+        if (arg0->unk1C != 0) {
+            arg0->unk2D = 0;
+            r = sceHttpGetAllHeader(arg0->unk144, &header, &size);
             if (r == 0 && header != 0) {
                 while (key.len < size) {
                     if (strncasecmp(header, key.name, key.len) == 0) {
                         for (r = 0; sets[r].len != 0; r++) {
                             if (strncasecmp(header + key.len, (char *)sets + r * 24, sets[r].len) == 0) {
-                                S8(0x2D) = sets[r].val;
+                                arg0->unk2D = sets[r].val;
                                 size = 1;
                                 break;
                             }
@@ -102,42 +100,42 @@ void func_09A6A8D8_download_task(char *arg0) {
                 }
             }
         }
-        S32(0x148) = sceKernelCreateThread("HttPRecV", func_09A6A7E0_download_task, 0x20, 0x2C00, 0, 0);
-        if (S32(0x148) <= 0) {
+        arg0->unk148 = sceKernelCreateThread("HttPRecV", func_09A6A7E0_download_task, 0x20, 0x2C00, 0, 0);
+        if (arg0->unk148 <= 0) {
             FINISH(2, 1);
             break;
         }
-        r = sceKernelStartThread(S32(0x148), 4, &arg0);
+        r = sceKernelStartThread(arg0->unk148, 4, &arg0);
         if (r != 0) {
             FINISH(2, 1);
             break;
         }
-        U8(0x135)++;
-        S16(0x136) = 0x1C20;
+        arg0->unk135++;
+        arg0->unk136 = 0x1C20;
         break;
     case 1:
-        if (S8(0x1D) != 0) {
-            sceHttpAbortRequest(S32(0x144));
-            U8(0x135) = 10;
-            S16(0x136) = 0;
+        if (arg0->unk1D != 0) {
+            sceHttpAbortRequest(arg0->unk144);
+            arg0->unk135 = 10;
+            arg0->unk136 = 0;
             break;
         }
         sceKernelWaitSema(D_09A9D7F8_download_task, 1, 0);
-        if (S32(0x154) != S32(0x150)) {
-            S16(0x136) = 0xE10;
+        if (arg0->unk154 != arg0->unk150) {
+            arg0->unk136 = 0xE10;
         }
-        S32(0x154) = S32(0x150);
+        arg0->unk154 = arg0->unk150;
         sceKernelSignalSema(D_09A9D7F8_download_task, 1);
-        if (S16(0x136)-- < 0) {
-            sceHttpAbortRequest(S32(0x144));
-            U8(0x135) = 11;
-            S16(0x136) = 0;
+        if (arg0->unk136-- < 0) {
+            sceHttpAbortRequest(arg0->unk144);
+            arg0->unk135 = 11;
+            arg0->unk136 = 0;
             break;
         }
     case 10:
     case 11:
         sceKernelDelayThread(2000);
-        r = sceKernelGetThreadExitStatus(S32(0x148));
+        r = sceKernelGetThreadExitStatus(arg0->unk148);
         if (r == 0x800201A2 || r == 0x800201A4) {
             break;
         }
@@ -145,21 +143,21 @@ void func_09A6A8D8_download_task(char *arg0) {
             FINISH(8, 1);
             break;
         }
-        sceKernelDeleteThread(S32(0x148));
+        sceKernelDeleteThread(arg0->unk148);
         if (r == 0) {
-            U8(0x135) = 2;
-            S16(0x136) = 0;
+            arg0->unk135 = 2;
+            arg0->unk136 = 0;
             break;
         }
-        U8(0x135) = 0;
-        S16(0x136) = 0;
+        arg0->unk135 = 0;
+        arg0->unk136 = 0;
         r = -r;
-        if (S8(0x1D) != 0) {
+        if (arg0->unk1D != 0) {
             FINISH(9, 6);
             break;
         }
         if (r == 0x80431063) {
-            sceHttpGetNetworkPspError(S32(0x144), &r);
+            sceHttpGetNetworkPspError(arg0->unk144, &r);
             switch (r) {
             case 0x80010004:
                 FINISH(6, 3);
@@ -171,17 +169,17 @@ void func_09A6A8D8_download_task(char *arg0) {
         } else if (r == 0x80431068) {
             FINISH(6, 3);
         } else if (r == 0x80431075) {
-            sceHttpsGetSslError(S32(0x144), &r, &detail);
+            sceHttpsGetSslError(arg0->unk144, &r, &detail);
             FINISH(7, 5);
         } else {
             FINISH(6, 3);
         }
         break;
     case 2:
-        U8(0x134)++;
-        U8(0x135) = 0;
-        S16(0x136) = 0;
-        S16(0x138) = 0;
+        arg0->unk134++;
+        arg0->unk135 = 0;
+        arg0->unk136 = 0;
+        arg0->unk138 = 0;
         break;
     }
 }

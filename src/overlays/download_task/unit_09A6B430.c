@@ -14,7 +14,6 @@ typedef unsigned int u32;
 /* The module's main state block, reached by raw offsets. */
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G (char *)D_09AAD6E0_download_task
-#define U8(o) (*(u8 *)(G + (o)))
 
 extern Unk09AAD6E8 *D_09AAD6E8_download_task;
 extern u8 D_09AB6920_download_task;
@@ -33,17 +32,17 @@ void func_09A6B430_download_task(void) {
     case 0x27:
         return;
     }
-    if (U8(0) == 1 && U8(0x85B) == 0 && U8(0x73F) != 1) {
+    if (D_09AAD6E0_download_task->unk0 == 1 && D_09AAD6E0_download_task->unk85B == 0 && D_09AAD6E0_download_task->unk73F != 1) {
         r = func_088ACD60();
         if (r != 0) {
             if (r == 0x80410A06) {
-                U8(0x85B) = 2;
+                D_09AAD6E0_download_task->unk85B = 2;
             } else {
-                U8(0x85B) = 1;
+                D_09AAD6E0_download_task->unk85B = 1;
             }
-            U8(0x3A) = 0x1E;
-            U8(0x85C) = 1;
-            U8(0x73F) = 2;
+            D_09AAD6E0_download_task->unk3A = 0x1E;
+            D_09AAD6E0_download_task->unk85C = 1;
+            D_09AAD6E0_download_task->unk73F = 2;
             switch (D_09AB6920_download_task) {
             case 0:
                 func_09A68570_download_task();

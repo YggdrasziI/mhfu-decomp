@@ -14,10 +14,6 @@ typedef unsigned int u32;
 /* The module's main state block, reached by raw offsets. */
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G (char *)D_09AAD6E0_download_task
-#define U8(o) (*(u8 *)(G + (o)))
-#define S16(o) (*(s16 *)(G + (o)))
-#define S32(o) (*(s32 *)(G + (o)))
-#define PTR(o) (*(char **)(G + (o)))
 
 extern char D_09AA8D68_download_task[];
 extern s32 D_09AAE4F0_download_task;
@@ -67,15 +63,15 @@ void func_09A6AFF8_download_task(char *arg0, u8 arg1) {
     }
     func_09A6B320_download_task();
     if (arg1 == 1) {
-        U8(0x38) = 1;
-        S32(0x14) = 0xFF000001;
+        D_09AAD6E0_download_task->unk38 = 1;
+        D_09AAD6E0_download_task->unk14 = 0xFF000001;
     } else {
-        U8(0x38) = 0;
-        S32(0x14) = 0xFF000001;
+        D_09AAD6E0_download_task->unk38 = 0;
+        D_09AAD6E0_download_task->unk14 = 0xFF000001;
     }
-    U8(0x85D) = 1;
-    S16(0x20) = 0x2EF;
-    PTR(0x8864) = G + 0x860;
+    D_09AAD6E0_download_task->unk85D = 1;
+    D_09AAD6E0_download_task->unk20 = 0x2EF;
+    D_09AAD6E0_download_task->unk8864 = G + 0x860;
     func_09A82698_download_task();
     func_09A73820_download_task();
     memset(D_09AA8E68_download_task, 0, 0x50);

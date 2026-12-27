@@ -12,7 +12,6 @@ typedef unsigned int u32;
 
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G (char *)D_09AAD6E0_download_task
-#define U8(o) (*(u8 *)(G + (o)))
 
 extern char D_09A9DE20_download_task[];
 extern s32 func_09A6D568_download_task(u8 a, u8 b, u16 c, u16 d, u16 e, u16 f, s32 g, u8 h, u8 i, u8 j, char *k, void *l, char *m);
@@ -21,7 +20,7 @@ extern void func_09A83DE8_download_task(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f
 void func_09A81BC8_download_task(u8 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 g, s16 h) {
     s32 r;
     if (*p != 0) {
-        U8(0x738) = 1;
+        D_09AAD6E0_download_task->unk738 = 1;
         switch ((u8)a) {
         case 0:
         case 3:

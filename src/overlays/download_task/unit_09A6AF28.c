@@ -1,6 +1,8 @@
 /* unit_09A6AF28: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6AF28_download_task.
  */
+#include "unk_download.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -12,9 +14,9 @@ extern s32 sceHttpDeleteRequest(s32);
 extern s32 sceHttpDeleteConnection(s32);
 extern s32 sceHttpDeleteTemplate(s32);
 
-void func_09A6AF28_download_task(char *arg0) {
-    sceHttpDeleteRequest(*(s32 *)(arg0 + 0x144));
-    sceHttpDeleteConnection(*(s32 *)(arg0 + 0x140));
-    sceHttpDeleteTemplate(*(s32 *)(arg0 + 0x13C));
-    (*(u8 *)(arg0 + 0x134))++;
+void func_09A6AF28_download_task(Unk09AACBE0 *arg0) {
+    sceHttpDeleteRequest(arg0->unk144);
+    sceHttpDeleteConnection(arg0->unk140);
+    sceHttpDeleteTemplate(arg0->unk13C);
+    arg0->unk134++;
 }

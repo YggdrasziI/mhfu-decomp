@@ -69,4 +69,39 @@ typedef struct Unk09B950F0 {
     char pad4F[0x5];
 } Unk09B950F0;
 
+/* Request of the browser of download_task: the eight of D_09AACBE0. The steps are the functions of
+ * jtbl_09A9D878, called by its table. 0x160 bytes: memset of func_09A69C48. */
+typedef struct Unk09AACBE0 {
+    /* 0x0 */ signed char unk0; /* secure connection */
+    /* 0x4 */ char *unk4;
+    /* 0x8 */ unsigned char *unk8;
+    /* 0xC */ int unkC;
+    /* 0x10 */ char *unk10;
+    /* 0x14 */ signed char unk14; /* method */
+    /* 0x18 */ char *unk18;
+    /* 0x1C */ signed char unk1C;
+    /* 0x1D */ signed char unk1D; /* asked to stop */
+    /* 0x20 */ int unk20; /* bytes received */
+    /* 0x24 */ int unk24; /* status code */
+    /* 0x28 */ int unk28; /* error and its kind */
+    /* 0x2C */ signed char unk2C;
+    /* 0x2D */ signed char unk2D;
+    /* 0x2E */ char unk2E[0x102]; /* address sent by the server */
+    /* 0x130 */ struct Unk09AACBE0 *unk130;
+    /* 0x134 */ unsigned char unk134; /* step, index in jtbl_09A9D878_download_task */
+    /* 0x135 */ unsigned char unk135; /* step inside it */
+    /* 0x136 */ short unk136; /* frames before giving up */
+    /* 0x138 */ short unk138;
+    /* 0x13A */ signed char unk13A;
+    /* 0x13C */ int unk13C; /* template, connection and request of sceHttp */
+    /* 0x140 */ int unk140;
+    /* 0x144 */ int unk144;
+    /* 0x148 */ int unk148; /* thread that receives */
+    /* 0x14C */ unsigned int unk14C;
+    /* 0x150 */ unsigned int unk150;
+    /* 0x154 */ int unk154;
+    /* 0x158 */ void (*unk158)(struct Unk09AACBE0 *);
+    /* 0x15C */ signed char unk15C; /* 1: in use */
+} Unk09AACBE0;
+
 #endif

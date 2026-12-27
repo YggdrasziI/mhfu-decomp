@@ -2,8 +2,10 @@
  * Bounds (hypothesis): one function, func_09A6AF70_download_task.
  * Same code as func_08856C94 (src/unit_08856C94.c) with other symbols and constants.
  */
+#include "unk_download.h"
+
 typedef signed char s8;
 
-void func_09A6AF70_download_task(char *arg0) {
-    *(s8 *)(arg0 + 0x15C) = 2;
+void func_09A6AF70_download_task(Unk09AACBE0 *arg0) {
+    arg0->unk15C = 2;
 }

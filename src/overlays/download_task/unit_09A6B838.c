@@ -13,10 +13,9 @@ typedef unsigned int u32;
 /* The module's main state block, reached by raw offsets. */
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G (char *)D_09AAD6E0_download_task
-#define U8(o) (*(u8 *)(G + (o)))
 
 extern void (*jtbl_09A9DA50_download_task[])(void);
 
 void func_09A6B838_download_task(void) {
-    jtbl_09A9DA50_download_task[U8(1)]();
+    jtbl_09A9DA50_download_task[D_09AAD6E0_download_task->unk1]();
 }
