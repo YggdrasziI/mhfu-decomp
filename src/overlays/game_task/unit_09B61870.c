@@ -22,7 +22,6 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 u8 func_09B61870_game_task(Unk09AC46B0 *arg0) {
     s32 i;
     u8 r;
-    char *p;
     u16 id;
     u8 *rec;
     Unk088CE05C *o;
@@ -30,13 +29,12 @@ u8 func_09B61870_game_task(Unk09AC46B0 *arg0) {
     o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     r = 0;
     if (o != 0) {
-        p = (char *)D_089CC438;
-        for (i = 0; i < 24; i++, p += 4) {
-            id = *(u16 *)(p + 0x6AEA6);
+        for (i = 0; i < 24; i++) {
+            id = D_089CC438->unk6AEA6[i].unk0;
             if (id == 0) {
                 continue;
             }
-            if (*(s16 *)(p + 0x6AEA8) > 0) {
+            if (D_089CC438->unk6AEA6[i].unk2 > 0) {
                 rec = D_0899D198[id];
                 if (rec[4] & 0x10) {
                     if (rec[2] >= 6) {

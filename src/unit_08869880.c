@@ -12,10 +12,10 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 
 char *func_08869880(Unk08A62C7C *arg0) {
-    char *p = ((char *)arg0->unk4C);
+    Unk08A62C7C_4C *p = arg0->unk4C;
 
     if (D_089CC438->unk6AF12 == 0) {
         return 0;
     }
-    return *(char **)(p + 8) + arg0->unk50;
+    return *(char **)((char *)p + 8) + arg0->unk50;
 }

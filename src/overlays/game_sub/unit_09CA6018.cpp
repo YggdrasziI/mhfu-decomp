@@ -16,9 +16,9 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-extern char *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
-static inline void vec_xform(char *m, Vec *src, Vec *dst) {
+static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     asm {
         lv.q C100, 0(src)
         lv.q C200, 0(m)
@@ -41,14 +41,14 @@ static inline void vec_add(Vec *a, Vec *b, Vec *dst) {
 
 void Unk089BDFD0::func_09CA6018_game_sub() {
     Vec v;
-    char *m;
+    Mtx *m;
 
     m = func_08865F68(this->unkC, 0xE);
     v.x = 0.0f;
     v.y = -50.0f;
     v.z = -200.0f;
     vec_xform(m, &v, &v);
-    vec_add((Vec *)(m + 0x30), &v, &this->unk10);
+    vec_add((Vec *)&m->m[12], &v, &this->unk10);
     this->unk3A = this->unkC->unk1F4 + 0x8000;
 }
 

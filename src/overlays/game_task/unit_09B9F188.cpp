@@ -1,6 +1,7 @@
 /* unit_09B9F188: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9F188_game_task.
  */
+#include "unk_model.h"
 #include "unk_camera.h"
 #include "unk_lists.h"
 #include "unk_game.h"
@@ -143,7 +144,7 @@ static inline u8 is_here(Unk09C18FD0_502C *o) {
 void Unk089BDAB0::vfunc_10(Unk09C18FD0_50A0 *pos) {
     Mtx m;
     char *a;
-    char *b;
+    UnkObj_A_70 *b;
     Unk09D19760 *g;
     f32 sx, sy, sz;
     f32 px, py, pz;
@@ -151,7 +152,7 @@ void Unk089BDAB0::vfunc_10(Unk09C18FD0_50A0 *pos) {
 
     g = D_09D19760;
     a = (char *)&g->unk19040[0];
-    b = (char *)&g->unk19460[0];
+    b = &g->unk19460[0];
     if (is_here(this)) {
         GE_PUT(0xDBFF0006);
         GE_PUT(0xE7000001);
@@ -178,7 +179,7 @@ void Unk089BDAB0::vfunc_10(Unk09C18FD0_50A0 *pos) {
         func_08862800((UnkObj_A_50 *)a, 0x60, 0xFF, 0x95, 0);
         func_088629DC((UnkObj_A_50 *)a, 0x60, 0xFF, 0x95, 0);
         func_08862BB8((UnkObj_A_50 *)a, 0x60, 0xC0);
-        func_0886171C((UnkObj_A_50 *)a, 0, (UnkObj_A_70 *)b, 0x60);
+        func_0886171C((UnkObj_A_50 *)a, 0, b, 0x60);
         GE_PUT(0xE7000000);
         GE_PUT(0xDBFF8007);
     }

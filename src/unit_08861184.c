@@ -40,18 +40,18 @@ static inline void xform(Vec *out, float *m, float *v) {
 }
 
 void func_08861184(Unk08A62C58 *arg0, s8 arg1) {
-    char *base;
+    Unk08A62C58_10 *base;
     s32 i;
     u32 k;
     float *e;
     Vec v;
     Color col;
 
-    base = (char *)&arg0->unk10[arg1];
+    base = &arg0->unk10[arg1];
     i = 0;
     do {
         k = i * 3;
-        e = (float *)(base + k * 16 + 0x10);
+        e = (float *)((char *)base + k * 16 + 0x10);
         xform(&v, D_089CBBE4->unkBC0, e + 8);
         *D_089CC000++ = (*(u32 *)&v.x >> 8) | ((k + 0x63) << 24);
         *D_089CC000++ = (*(u32 *)&v.y >> 8) | ((k + 0x64) << 24);

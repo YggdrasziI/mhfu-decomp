@@ -15,9 +15,9 @@ typedef float f32;
 
 extern Vec D_09CE5620_game_sub[];
 
-extern char *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
-static inline void mtx_copy(Mtx *dst, char *src) {
+static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
         lv.q C000, 0(src)
         lv.q C010, 0x10(src)

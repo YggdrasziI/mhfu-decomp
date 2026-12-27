@@ -200,11 +200,11 @@ s32 func_08874C58(Unk08A62CB4 *arg0) {
         }
         func_08879198(arg0);
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
-            char *rec;
+            Unk08A62C7C_68 *rec;
 
             func_08869424(D_08A62C7C);
-            rec = ((char *)D_08A62C7C->unk68);
-            id = *(u16 *)(rec + 0x18);
+            rec = D_08A62C7C->unk68;
+            id = rec->unk18;
             kind = 0xFF;
             if (id >= 10000 && id < 11000) {
                 kind = 0;
@@ -221,9 +221,9 @@ s32 func_08874C58(Unk08A62CB4 *arg0) {
             } else if (id >= 61000 && id < 62000) {
                 kind = 4;
             } else if (id >= 60000 && id < 61000) {
-                if (*(s8 *)(rec + 0x1A) < 6) {
+                if (rec->unk1A < 6) {
                     kind = 1;
-                } else if (*(s8 *)(rec + 0x1A) < 9) {
+                } else if (rec->unk1A < 9) {
                     kind = 2;
                 } else {
                     kind = 6;

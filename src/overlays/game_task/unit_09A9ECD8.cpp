@@ -27,8 +27,6 @@ extern void func_09AA9810_game_task(UnkObj_A *, s32);
 void func_09A9ECD8_game_task(Unk09A652A0 *o, s32 kind);
 }
 
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define UH(o, k) (*(u16 *)((o) + (k)))
 
 void func_09A9ECD8_game_task(Unk09A652A0 *o, s32 kind)
 {
@@ -36,11 +34,11 @@ void func_09A9ECD8_game_task(Unk09A652A0 *o, s32 kind)
 
     o->unk2BA = 2;
     if (kind == 0) {
-        W((char *)o, 0x94) = 0x3FCCCCCD;
-        W((char *)o, 0xD4) = 0x3FCCCCCD;
+        *(s32 *)&o->unk80.unk10[0].unk4 = 0x3FCCCCCD;
+        *(s32 *)&o->unk80.unk10[1].unk4 = 0x3FCCCCCD;
     } else {
-        W((char *)o, 0x94) = 0x40200000;
-        W((char *)o, 0xD4) = 0x40200000;
+        *(s32 *)&o->unk80.unk10[0].unk4 = 0x40200000;
+        *(s32 *)&o->unk80.unk10[1].unk4 = 0x40200000;
     }
     if (o->unk1D5 == 0) {
         o->unk1D5++;
@@ -71,7 +69,7 @@ void func_09A9ECD8_game_task(Unk09A652A0 *o, s32 kind)
         return;
     }
     if (func_09AA8CB0_game_task(o, &tmp, 55.0f, 180.0f, 30.0f) != 0) {
-        UH((char *)o, 0x320) = o->unk1F4;
+        o->unk320 = o->unk1F4;
         func_09A67778_game_task(o, 0, 0x1B, 0xC);
     }
     func_09AA9810_game_task(o, 1);

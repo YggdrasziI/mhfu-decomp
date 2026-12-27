@@ -42,8 +42,6 @@ extern void func_09A9A208_game_task(Unk09A652A0 *, s32);
 void func_09A99128_game_task(Unk09A652A0 *o);
 }
 
-#define H(o, k) (*(s16 *)((o) + (k)))
-#define B(o, k) (*(u8 *)((o) + (k)))
 
 void func_09A99128_game_task(Unk09A652A0 *o) {
     Vec in;
@@ -53,13 +51,13 @@ void func_09A99128_game_task(Unk09A652A0 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
-        if (B((char *)o, 0x4E0) == 0) {
+        if (o->unk4E0 == 0) {
             func_088D5C74(o, 0x35, 4, 0);
         } else {
             func_088D5C74(o, 0x3B, 4, 0);
         }
         o->unk414 = 0x14;
-        H((char *)o, 0x630) = 0x1E;
+        o->unk630 = 0x1E;
         func_08865CEC(o, 0);
         func_09A6F4C0_game_task(o, 0, 0, 0);
         func_08865A64(o, 0x2000200);
@@ -68,7 +66,7 @@ void func_09A99128_game_task(Unk09A652A0 *o) {
     default:
     case 1:
         if (func_088D852C(o, 0, 85.0f, -60.0f) != 0) {
-            H((char *)o, 0x320) = o->unk1F4;
+            o->unk320 = o->unk1F4;
             func_09A67778_game_task(o, 5, 5, 0);
             return;
         }

@@ -388,7 +388,7 @@ static inline void set_step_v7(Unk09C18FD0_502C *o) {
 void Unk089BD35C::vfunc_34() {
     Vec v;
     Vec p;
-    char *old;
+    UnkObj_A *old;
     u32 yaw;
     u32 pitch;
 
@@ -413,7 +413,7 @@ void Unk089BD35C::vfunc_34() {
         vec_rot_y(&this->unkA0, RAD(yaw));
     } else {
         this->unk8B = 0xFF;
-        old = ((char *)this->unk10);
+        old = this->unk10;
         this->unk15 = this->unk68->unk1E6;
         this->unkF = this->unk68->unk1E9;
         this->unk10 = this->unk68;
@@ -421,7 +421,7 @@ void Unk089BD35C::vfunc_34() {
         this->func_09B674C0_game_task(this->unk68, 0xC, D_09BFDEE8_game_task);
         this->unk34 = D_09BFDD88_game_task[this->unk26];
         this->unk38 = 0;
-        vec_copy((Vec *)(old + 0x200), &p);
+        vec_copy(&old->unk200, &p);
         p.y += 150.0f;
         vec_sub(&this->unk40, &p, &v);
         yaw = TO_ANG(func_09B6C5F0_game_task(v.x, v.z));

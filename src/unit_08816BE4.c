@@ -80,8 +80,8 @@ void func_08816BE4(Unk089CBBEC *p) {
         p->unk579 = 4;
         p->unk57A = 0;
         p->unk528 &= ~1;
-        p->unk596 = *(u16 *)(((char *)p->unk530) + 0x648);
-        p->unk59C = *(u8 *)(((char *)p->unk530) + 0x686);
+        p->unk596 = p->unk530->unk648;
+        p->unk59C = *(u8 *)&p->unk530->unk686;
         p->unk5DC = 0;
         p->unk5DD = 0;
         p->unk5DF = D_089CC438->unk6ADDF;

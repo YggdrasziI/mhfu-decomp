@@ -12,6 +12,7 @@
  * moves): the real type is not settled. Its fourth parameter is s32 here and
  * s8 in unit_08818C94, for the same reason.
  */
+#include "unk_objects.h"
 #include "unk_types_boot.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -91,8 +92,8 @@ void func_0883488C(Unk089CBBEC *arg0, s32 arg1) {
             marks[4] = 10;
             marks[5] = 10;
         } else {
-            char *p = ((char *)arg0->unk530);
-            if ((u8) func_08838AB4(arg0, p[0x298], p[0x299]) == 1) {
+            Unk088CE05C *p = arg0->unk530;
+            if ((u8) func_08838AB4(arg0, p->unk298, p->unk299) == 1) {
                 marks[5] = 10;
             }
             if ((bool) (arg0->unk530->unk614 & 8) == 1) {

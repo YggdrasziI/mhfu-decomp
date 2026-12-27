@@ -37,8 +37,6 @@ extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define H(o, k) (*(s16 *)((o) + (k)))
 
 extern void func_09A99ED8_game_task(Unk09A652A0 *);
 extern u8 func_09A9A870_game_task(Unk09A652A0 *);
@@ -80,7 +78,7 @@ void func_09A99828_game_task(Unk09A652A0 *o, s32 kind)
             o->unk240.y = -10.0f;
             o->unk250.x = 0.0f;
             o->unk250.z = 0.0f;
-            W((char *)o, 0x254) = 0xBF3A2E8C;
+            *(s32 *)&o->unk250.y = 0xBF3A2E8C;
             break;
         }
         func_08865CEC(o, 0);
@@ -121,7 +119,7 @@ void func_09A99828_game_task(Unk09A652A0 *o, s32 kind)
                     lim2 = 30;
                 }
                 if (o->unk414 >= lim1 && func_088D6A54(o, 0x2A) == 0) {
-                    H((char *)o, 0x1138) = 0;
+                    o->unk1138 = 0;
                     func_09C6B460(o, 4);
                     func_09A67778_game_task(o, 0, 0x26, 0);
                 } else if (o->unk414 >= lim2) {

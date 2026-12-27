@@ -105,7 +105,6 @@ extern void func_09A90C20_game_task(Unk09A652A0 *);
 extern u8 func_09A90D98_game_task(Unk09A652A0 *, u8, f32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 
-#define H(o, k) (*(s16 *)((o) + (k)))
 
 void func_09A8DFE0_game_task(Unk09A652A0 *o)
 {
@@ -128,7 +127,7 @@ void func_09A8DFE0_game_task(Unk09A652A0 *o)
         if (o->unk200.y < in.y) {
             o->unk200.y = in.y;
         }
-        H((char *)o, 0x320) = o->unk1F4;
+        o->unk320 = o->unk1F4;
         func_09A6F4C0_game_task((UnkObj_A *)o, 2, 0, 1);
         o->unk29C = 0;
         func_08865E64((UnkObj_A *)o);

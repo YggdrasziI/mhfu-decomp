@@ -33,7 +33,7 @@ extern void func_088BA664(s32, s32);
 
 void func_088FCF84(Unk09A5242C *arg0, s32 arg1) {
     u16 title;
-    char *p;
+    Unk09A5242C_2C *p;
     s32 y;
     u8 extra;
     s32 h;
@@ -68,14 +68,14 @@ void func_088FCF84(Unk09A5242C *arg0, s32 arg1) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08827918(D_089CBBEC, 0xF0, y, func_09A7B790(D_09B22D70, (&D_09B05568)[title]), 0xE, 0x10);
     y += extra << 4;
-    p = (char *)&arg0->unk2C;
+    p = arg0->unk2C;
     func_08890DE8(D_08A631A8, 0x10, 0xE);
     for (i = 0; i < 3; i++) {
-        if (*(u16 *)p == 2 && *(u16 *)(p + 2) == arg1) {
-            func_088912BC(D_08A631A8, 0xD4, y, p + 4);
+        if (p->unk0 == 2 && p->unk2 == arg1) {
+            func_088912BC(D_08A631A8, 0xD4, y, p->unk4);
             y += 0x10;
         }
-        p += 0x1C;
+        p++;
     }
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_088BA664(0x9C, y);

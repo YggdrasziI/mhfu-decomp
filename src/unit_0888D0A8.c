@@ -21,7 +21,6 @@ extern Unk089CBBE4 *D_089CBBE4;
 
 #define F32(p, o) (*(f32 *)((char *)(p) + (o)))
 #define U8(p, o) (*(u8 *)((char *)(p) + (o)))
-#define PTR(p, o) (*(char **)((char *)(p) + (o)))
 
 static inline void vec_tfm(Vec *src, char *mtx, Vec *dst) {
     asm {
@@ -39,7 +38,7 @@ static inline void vec_tfm(Vec *src, char *mtx, Vec *dst) {
 
 void func_0888D0A8(char *arg0, Vec *out, char *rec) {
     Vec v;
-    char *g = PTR((char *)D_089CBBE4, 0xA84);
+    char *g = ((char *)D_089CBBE4->unkA84);
 
     switch (U8(rec, 4)) {
     case 0:

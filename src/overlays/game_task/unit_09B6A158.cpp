@@ -24,7 +24,7 @@ extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" u8 func_08865BAC(UnkObj_A *);
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
-extern "C" char *func_08865F68(UnkObj_A *, s32);
+extern "C" Mtx *func_08865F68(UnkObj_A *, s32);
 extern "C" s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 static inline Unk089BD35C *make(char *mem) {
@@ -58,7 +58,7 @@ static inline void link(Unk09C18FD0 *g, Unk089BD35C *p) {
 extern "C" void func_09B6A158_game_task(Unk09C18FD0_502C *self, UnkObj_A *owner, s32 kind, s32 n) {
     char *mem;
     Unk089BD35C *p;
-    char *m;
+    Mtx *m;
 
     if (D_09BFDF30_game_task[kind] != 1 && D_09BFDF30_game_task[kind] != 2 && (u8)func_08865BAC(owner) == 0) {
         return;
@@ -90,9 +90,9 @@ extern "C" void func_09B6A158_game_task(Unk09C18FD0_502C *self, UnkObj_A *owner,
             break;
         default:
             m = func_08865F68(owner, 0x12);
-            *(f32 *)&p->unk40 = *(f32 *)(m + 0x30);
-            p->unk40.y = *(f32 *)(m + 0x34);
-            p->unk40.z = *(f32 *)(m + 0x38);
+            *(f32 *)&p->unk40 = m->m[12];
+            p->unk40.y = m->m[13];
+            p->unk40.z = m->m[14];
             p->unk40.w = 0.0f;
             p->unk75 = 0;
             break;

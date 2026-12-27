@@ -12,7 +12,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-#define U16(p, o) (*(u16 *)((p) + (o)))
 #define U32(p, o) (*(u32 *)((p) + (o)))
 
 extern "C" {
@@ -76,7 +75,7 @@ void func_09BB5F40_game_task(Unk09A652A0 *p, s32 kind) {
         func_09A8B618_game_task(p, 6);
         p->unk414 = 0;
         func_09AA9128_game_task(p);
-        U16((char *)p, 0x468) = 0;
+        p->unk468 = 0;
         switch (kind) {
         case 0:
         default:

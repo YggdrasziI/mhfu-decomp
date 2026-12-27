@@ -137,7 +137,7 @@ static inline u16 to_ang(f32 a) {
 
 void Unk089BEB90::vfunc_20() {
     Vec off;
-    char *o;
+    UnkObj_A *o;
     Sub *sub;
     Part *e;
     s16 i;
@@ -146,7 +146,7 @@ void Unk089BEB90::vfunc_20() {
     u16 h1A;
     Node *nd;
 
-    o = ((char *)this->unk10);
+    o = this->unk10;
     sub = (Sub *)((char *)this + 0xE0);
     acc = 0;
     switch (this->unkD) {
@@ -237,7 +237,7 @@ void Unk089BEB90::vfunc_20() {
             vec_rot_y(&e->vel, ANG(this->unk90[1]));
         }
     }
-    this->func_09B674C0_game_task((UnkObj_A *)o, D_09D34E88_em54[this->unkD] + acc, D_09D34E80_em54);
+    this->func_09B674C0_game_task(o, D_09D34E88_em54[this->unkD] + acc, D_09D34E80_em54);
     this->unk34 = D_09D34D60_em54[this->unk26];
     this->unk38 = 0;
     switch (this->unkD) {

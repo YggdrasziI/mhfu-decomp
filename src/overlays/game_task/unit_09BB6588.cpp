@@ -10,7 +10,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-#define U32(p, o) (*(u32 *)((p) + (o)))
 
 extern "C" {
 
@@ -19,7 +18,7 @@ extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 extern void func_09BB6C40_game_task(Unk09A652A0 *);
 
 static inline u8 guard(Unk09A652A0 *p) {
-    u32 w = U32((char *)p, 0x480);
+    u32 w = *(u32 *)&p->unk480;
     if ((bool)(p->unk410 & 8) == 1 && (w & 0x200)) {
         return 1;
     }
@@ -46,7 +45,7 @@ void func_09BB6588_game_task(Unk09A652A0 *p, s32 arg1) {
     s32 mode;
 
     if (p->unk55A >= 0x4B && (p->unk484 & 0x4000)) {
-        if (U32((char *)p, 0x480) & 0xF00000) {
+        if (*(u32 *)&p->unk480 & 0xF00000) {
             func_09A67778_game_task(p, 0, 0x1C, 4);
         } else {
             func_09A67778_game_task(p, 1, 8, 4);

@@ -71,12 +71,12 @@ extern f32 D_09CF6768_game_sub[];
 
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
-extern char *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BE048 *v);
 
-static inline void mtx_copy(char *src, Mtx *dst) {
+static inline void mtx_copy(Mtx *src, Mtx *dst) {
     asm {
         lv.q C000, 0(src)
         lv.q C010, 0x10(src)

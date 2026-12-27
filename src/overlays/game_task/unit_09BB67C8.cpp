@@ -10,7 +10,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-#define U32(p, o) (*(u32 *)((p) + (o)))
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -46,8 +45,8 @@ void func_09BB67C8_game_task(Unk09A652A0 *p, s32 kind) {
         }
     }
     if (p->unk55A >= 0x4B &&
-        ((p->unk484 & 0x4000) || ((p->unk484 & 0x8000) && (U32((char *)p, 0x480) & 0x1000)))) {
-        if (U32((char *)p, 0x480) & 0xF00000) {
+        ((p->unk484 & 0x4000) || ((p->unk484 & 0x8000) && (*(u32 *)&p->unk480 & 0x1000)))) {
+        if (*(u32 *)&p->unk480 & 0xF00000) {
             func_09A67778_game_task(p, 0, 0x1C, 4);
         } else {
             func_09A67778_game_task(p, 1, 8, 4);

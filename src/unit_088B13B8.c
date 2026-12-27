@@ -20,7 +20,7 @@ extern u8 D_09A4403C;
 extern u8 D_09A28875;
 
 extern char *func_088AFE84(void);
-extern char *func_088AFE78(void);
+extern Unk088AFE78_r *func_088AFE78(void);
 extern void memset(void *, s32, s32);
 extern int func_088AEFE4(s8);
 extern void func_088AEF64(char *);
@@ -28,13 +28,13 @@ extern char *func_088B0324(char *, char *);
 extern s32 func_088B0370(char *, char *);
 extern s32 func_088AF7E0(char *);
 extern s32 func_088AF848(char *);
-extern void func_088B14C0(Unk088B14C0_0 *);
+extern void func_088B14C0(Unk088B21D0_0 *);
 extern void func_088B6A80(s32);
 
 void func_088B13B8(void) {
     char rec[0xC8];
-    Unk088B14C0_0 a;
-    Unk088B14C0_0 b;
+    Unk088B21D0_0 a;
+    Unk088B21D0_0 b;
     char *n;
 
     n = func_088AFE84();

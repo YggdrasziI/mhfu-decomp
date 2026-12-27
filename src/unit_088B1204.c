@@ -7,28 +7,26 @@
  * otherwise (as func_088AF364).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef int s32;
-
-typedef struct {
-    s8 b[0x14];
-} Id;
 
 extern char D_09A28884[];
 extern char D_09A2889C[];
 
-extern char *func_088AFE78(void);
+extern Unk088AFE78_r *func_088AFE78(void);
 extern void memset(void *, s32, s32);
-extern void func_088AFE90(char *, unsigned short);
-extern void func_088AFFD0(char *);
-extern s32 func_088B012C(char *);
+extern void func_088AFE90(Unk088AFE78_r *, unsigned short);
+extern void func_088AFFD0(Unk088AFE78_r *);
+extern s32 func_088B012C(Unk088AFE78_r *);
 extern void func_088B01BC(unsigned char, char *);
-extern void func_088B0284(char *, char *);
-extern void func_088B02C8(char *, char *);
+extern void func_088B0284(Unk088AFE78_r *, char *);
+extern void func_088B02C8(Unk088AFE78_r *, char *);
 
-void func_088B1204(Id *arg0) {
-    char *h;
-    Id id;
+void func_088B1204(Unk088B21D0_0 *arg0) {
+    Unk088AFE78_r *h;
+    Unk088B21D0_0 id;
 
     h = func_088AFE78();
     memset(&id, 0, sizeof(id));
@@ -38,7 +36,7 @@ void func_088B1204(Id *arg0) {
     func_088B02C8(h, D_09A2889C);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Id *) (h + 4);
+        id = h->unk4.unk0;
     }
     *arg0 = id;
 }

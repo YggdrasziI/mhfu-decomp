@@ -24,10 +24,10 @@ typedef float f32;
 extern Unk08A631A0 *D_08A631A0;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_09C58EA0(u16, u16, u8, Vec *, f32);
 
-static inline void mtx_copy(Mtx *dst, char *src) {
+static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
         lv.q C000, 0(src)
         lv.q C010, 0x10(src)

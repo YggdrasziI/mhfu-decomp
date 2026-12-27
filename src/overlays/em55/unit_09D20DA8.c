@@ -15,11 +15,11 @@ extern const Vec3 D_09D2AF60_em55[];
 extern s8 D_089AA1C8[];
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern char *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
-static inline void mtx_copy(Mtx *dst, char *src) {
+static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
         lv.q C000, 0(src)
         lv.q C010, 0x10(src)

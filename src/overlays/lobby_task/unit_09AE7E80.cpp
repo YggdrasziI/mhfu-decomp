@@ -22,11 +22,11 @@ extern "C" u8 func_09AE7F08_lobby_task(Unk09B22D70_A888 *, Unk089CC438_390 *);
 /* 1 when the pouch has room for two more of the item. */
 extern "C" bool func_09AE7E80_lobby_task(Unk09B22D70_A888 *self) {
     char *g = (char *)&D_089CC438->unk4A0;
-    char *e;
+    Unk089CC438_390 *e;
 
     if (func_09AE7F08_lobby_task(self, 0) == 0) {
         return 0;
     }
-    e = (char *)((Unk089CC438_390 *)(g + 0x3F28) + self->unk46);
-    return D_0899D19B[((Unk089CC438_390 *)e)->unk0].unk0 - ((Unk089CC438_390 *)e)->unk2 >= 2;
+    e = (Unk089CC438_390 *)(g + 0x3F28) + self->unk46;
+    return D_0899D19B[(e)->unk0].unk0 - (e)->unk2 >= 2;
 }

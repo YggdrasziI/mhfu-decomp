@@ -10,13 +10,13 @@ typedef float f32;
 extern "C" {
 extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern char *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_09C58D68(UnkObj_A *, s32, s32, s32, Vec *, f32);
 extern void func_09D27448_em20(Unk089BBA8C *);
 void func_09D26BA8_em20(Unk089BBA8C *p);
 }
 
-static inline void mtx_copy(Mtx *dst, char *src) {
+static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
         lv.q C000, 0(src)
         lv.q C010, 0x10(src)

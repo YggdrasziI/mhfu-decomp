@@ -81,8 +81,6 @@ extern s32 func_08901664(Unk09A5242C *, s8, s8);
 
 #define SET(n) (flags[(u32)(n) >> 5] |= 1u << ((n) & 0x1F))
 #define TEST(n) (flags[(n) >> 5] & (1u << ((n) & 0x1F)))
-#define U8(o) (*(u8 *)((char *)D_089CC438 + (o)))
-#define U32(o) (*(u32 *)((char *)D_089CC438 + (o)))
 #define COUNT (arg0->unkC2B0)
 #define AWARD(n)                                        \
     if (!func_08855278(D_089CC438, (n))) {              \
@@ -383,18 +381,18 @@ void func_088FD170(Unk09A5242C *arg0) {
     if (func_08855278(D_089CC438, 0xF)) SET(0xA3);
     if (func_08855278(D_089CC438, 0x25)) SET(0x173);
     if (func_0884FB38(D_089CC438, 0xC8)) SET(0xA4);
-    if (U8(0X6A53D) >= 0x14) SET(0xA5);
-    if (U8(0X6A53E) >= 0x14) SET(0xA6);
-    if (U8(0X6A53F) >= 0x14) SET(0xA7);
-    if (U8(0X6A541) >= 0x14) SET(0xA8);
-    if (U8(0X6A540) >= 0x14) SET(0xA9);
-    if (U8(0X6A53C) >= 0x14) SET(0xAA);
-    if (U8(0X6A542) >= 0x14) SET(0xAB);
-    if (U8(0X6A543) >= 0x14) SET(0x174);
-    if (U8(0X6A544) >= 0x14) SET(0x175);
-    if (U8(0X6A545) >= 0x14) SET(0x176);
-    if (U8(0X6A546) >= 0x14) SET(0x177);
-    if (U8(0X6A547) >= 0x14) SET(0x178);
+    if (D_089CC438->unk4A0.unk6A09C[1] >= 0x14) SET(0xA5);
+    if (D_089CC438->unk4A0.unk6A09C[2] >= 0x14) SET(0xA6);
+    if (D_089CC438->unk4A0.unk6A09C[3] >= 0x14) SET(0xA7);
+    if (D_089CC438->unk4A0.unk6A09C[5] >= 0x14) SET(0xA8);
+    if (D_089CC438->unk4A0.unk6A09C[4] >= 0x14) SET(0xA9);
+    if (D_089CC438->unk4A0.unk6A09C[0] >= 0x14) SET(0xAA);
+    if (D_089CC438->unk4A0.unk6A09C[6] >= 0x14) SET(0xAB);
+    if (D_089CC438->unk4A0.unk6A09C[7] >= 0x14) SET(0x174);
+    if (D_089CC438->unk4A0.unk6A09C[8] >= 0x14) SET(0x175);
+    if (D_089CC438->unk4A0.unk6A09C[9] >= 0x14) SET(0x176);
+    if (D_089CC438->unk4A0.unk6A09C[10] >= 0x14) SET(0x177);
+    if (D_089CC438->unk4A0.unk6A09C[11] >= 0x14) SET(0x178);
     if (D_089CC438->unk4A0.unk6A09C[12] >= 0x14 && D_089CC438->unk4A0.unk6A09C[13] >= 0x14) SET(0x17A);
     s6 = &D_089CC438->unk4A0.unk672B8;
     sum = 0;
@@ -421,8 +419,8 @@ void func_088FD170(Unk09A5242C *arg0) {
     if (TEST(0xCD)) {
         AWARD(0x28);
     }
-    if (U8(0X6A5EA) >= 0x32) SET(0xCE);
-    if (U8(0X6A5EA) >= 0x64) SET(0x17C);
+    if (D_089CC438->unk4A0.unk6A14A >= 0x32) SET(0xCE);
+    if (D_089CC438->unk4A0.unk6A14A >= 0x64) SET(0x17C);
     if (func_0884FB38(D_089CC438, 0x8)) SET(0xCF);
     if (func_08901664(arg0, 0, 0x4)) SET(0xD0);
     if (func_08901664(arg0, 0x1, 0x4)) SET(0xD1);
@@ -453,9 +451,9 @@ void func_088FD170(Unk09A5242C *arg0) {
     if (s0->unk4 >= 3) SET(0xE3);
     if (s0->unk5 >= 3) SET(0xE4);
     if (s0->unk6 & 8) SET(0xE5);
-    if (U8(0X6ADA9) >= 0xA) SET(0x17F);
-    if (U8(0X6ADA9) >= 0x32) SET(0x180);
-    if (U8(0X6ADA9) >= 0x64) SET(0x181);
+    if (D_089CC438->unk4A0.unk6A909 >= 0xA) SET(0x17F);
+    if (D_089CC438->unk4A0.unk6A909 >= 0x32) SET(0x180);
+    if (D_089CC438->unk4A0.unk6A909 >= 0x64) SET(0x181);
     p = (char *)D_089CC438 + 0x696FF;
     sum = 0;
     for (i = 0; i < 5; i++) {

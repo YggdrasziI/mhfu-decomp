@@ -20,12 +20,9 @@ void func_09ACE750_game_task(Unk09AC46B0 *p, u8 b);
 
 void func_09ACE750_game_task(Unk09AC46B0 *p, u8 b) {
     s32 i;
-    char *q;
-
-    q = (char *)p;
     i = 0;
     do {
-        if (*(s16 *)(q + 0x6E8) == 0) {
+        if (p->unk6E8[i].unk0 == 0) {
             p->unk6E8[i].unk0 = 1;
             p->unk6E8[i].unk2 = b;
             p->unk6E8[i].unkC[0] = p->unk200.x;
@@ -55,6 +52,5 @@ void func_09ACE750_game_task(Unk09AC46B0 *p, u8 b) {
             return;
         }
         i++;
-        q += 0x40;
     } while (i < 2);
 }

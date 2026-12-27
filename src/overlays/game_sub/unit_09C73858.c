@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C73858_game_sub.
  */
+#include "unk_mtx.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -26,12 +27,12 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0;
-extern char *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_09C57070_game_sub(u8);
 extern void func_09B62FD0(Unk09C18FD0 *, Unk09D19760_19030_0 *, s32);
 extern void func_09B63660(Unk09C18FD0 *, Unk09D19760_19030_0 *, s32);
 
-static inline void to_world(char *mtx, Vec *src, Vec *dst) {
+static inline void to_world(Mtx *mtx, Vec *src, Vec *dst) {
     asm {
         lv.q C100, 0(src)
         lv.q C200, 0(mtx)
@@ -166,7 +167,7 @@ static inline u8 flag(void) {
 }
 
 void func_09C73858_game_sub(Unk09D19760_19030_0 *o, UnkObj_A *ent, s32 a, s32 kind) {
-    char *m;
+    Mtx *m;
     Vec v2;
     Vec out2;
     Vec v;
@@ -372,14 +373,14 @@ void func_09C73858_game_sub(Unk09D19760_19030_0 *o, UnkObj_A *ent, s32 a, s32 ki
             m = func_08865F68(ent, a);
             vec_set(&v2, 0.0f, 0.0f, 1.0f, 1.0f);
             to_world(m, &v2, &out2);
-            o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out2.z - *(f32 *)(m + 0x38)), out2.x - *(f32 *)(m + 0x30)) / 6.2831855f) + 0x4000;
+            o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out2.z - m->m[14]), out2.x - m->m[12]) / 6.2831855f) + 0x4000;
         }
         break;
     case 0x1E:
         m = func_08865F68(ent, a);
         vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);
         to_world(m, &v, &out);
-        o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - *(f32 *)(m + 0x38)), out.x - *(f32 *)(m + 0x30)) / 6.2831855f) - 0x4000;
+        o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - m->m[14]), out.x - m->m[12]) / 6.2831855f) - 0x4000;
         break;
     }
 }

@@ -21,11 +21,11 @@ extern void func_088AEF64(char *);
 extern s32 func_088AEDA0(char *, char *);
 extern s32 func_088AF7E0(char *);
 extern void func_088AFAD0(char *);
-extern void func_088AF25C(Unk088AF25C_0 *, char *);
+extern void func_088AF25C(Unk088B21D0_0 *, char *);
 
 void func_088AF1D4(void) {
     char key[8];
-    Unk088AF25C_0 id;
+    Unk088B21D0_0 id;
     s32 lost;
 
     memset(key, 0, sizeof(key));

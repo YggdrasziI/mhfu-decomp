@@ -43,7 +43,7 @@ extern void func_08862354(Mtx *, float *);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
-extern char *func_08865F68(UnkObj_A *arg0, s32 arg1);
+extern Mtx *func_08865F68(UnkObj_A *arg0, s32 arg1);
 extern u8 func_088DAC58(UnkObj_A *);
 extern f32 func_09C3DA00_game_sub(Unk09D1A060 *a, Vec *p);
 
@@ -256,7 +256,7 @@ void Unk089BDB98::vfunc_10(Unk09D19760_19BC0 *arg1) {
     u8 c;
     s32 mode;
     s32 i;
-    char *p;
+    Mtx *p;
     f32 y;
     f32 a;
     f32 b;
@@ -297,14 +297,14 @@ void Unk089BDB98::vfunc_10(Unk09D19760_19BC0 *arg1) {
         for (i = 0; i < 2; i++) {
             if (i == 0) {
                 p = func_08865F68(this->unkC, 5);
-                pos.x = *(f32 *)(p + 0x30);
-                pos.y = *(f32 *)(p + 0x34);
-                pos.z = *(f32 *)(p + 0x38);
+                pos.x = p->m[12];
+                pos.y = p->m[13];
+                pos.z = p->m[14];
             } else {
                 p = func_08865F68(this->unkC, 8);
-                pos.x = *(f32 *)(p + 0x30);
-                pos.y = *(f32 *)(p + 0x34);
-                pos.z = *(f32 *)(p + 0x38);
+                pos.x = p->m[12];
+                pos.y = p->m[13];
+                pos.z = p->m[14];
             }
             if (*((u8 *)(this->unkC) + 0x1E9) == 0) {
                 if ((u8)func_088DAC58(this->unkC) == 1) {

@@ -34,7 +34,7 @@ u8 func_09D1A530_em58(Unk089BEF04 *p) {
         r |= func_09D1A448_em58(p);
     }
     h = &s->unk3C;
-    *h = *h + (s32)*(f32 *)((char *)p + 0x94);
+    *h = *h + (s32)(f32)p->unk80.unk10[0].unk4;
     if (p->unk280 == 2) {
         s->unk10 = 0;
         s->unk14 = p->unk1F4;

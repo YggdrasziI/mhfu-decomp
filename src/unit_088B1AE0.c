@@ -24,7 +24,7 @@ extern char D_09A28B98[];
 extern u16 D_09A28BF0;
 extern u8 D_09A28878;
 
-extern char *func_088AFE78(void);
+extern Unk088AFE78_r *func_088AFE78(void);
 extern s32 func_088B6BC4(void);
 extern void func_088B1CA8(Unk088B21D0_0 *, char *, s32, u8);
 extern char *func_088B6BFC(Unk088B21D0_0 *, void (*)(s32), s32);
@@ -32,7 +32,7 @@ extern void func_088B1C34(s32);
 
 void func_088B1AE0(Unk088B48A4_0 *arg0) {
     Unk088B21D0_0 res;
-    char *src;
+    Unk088AFE78_r *src;
     char *dst;
 
     src = func_088AFE78();

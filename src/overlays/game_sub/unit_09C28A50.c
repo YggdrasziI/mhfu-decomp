@@ -19,27 +19,27 @@ extern s32 memcmp(void *, void *, s32);
 s32 func_09C28A50_game_sub(Unk09CFBBC8 *a0, char *e)
 {
     s32 i;
-    char *p;
+    Unk089CC438_696FC *p;
     s32 j;
-    char *q;
+    Unk089CC438_696FC *q;
 
-    p = (char *)&D_089CC438->unk4A0.unk6974C;
+    p = D_089CC438->unk4A0.unk6974C;
     i = 0;
     do {
-        if (*(s8 *)p != 0 && memcmp(p + 0x60, e + 0x60, 0x10) == 0) {
+        if (p->unk0 != 0 && memcmp(&p->unk60, e + 0x60, 0x10) == 0) {
             return 1;
         }
         i++;
-        p += 0x70;
+        p++;
     } while (i < 13);
-    q = (char *)&D_089CC438->unk4A0.unk69254.unk8;
+    q = D_089CC438->unk4A0.unk69254.unk8;
     j = 0;
     do {
-        if (*(s8 *)q != 0 && memcmp(q + 0x60, e + 0x60, 0x10) == 0) {
+        if (q->unk0 != 0 && memcmp(&q->unk60, e + 0x60, 0x10) == 0) {
             return 1;
         }
         j++;
-        q += 0x70;
+        q++;
     } while (j < 5);
     return 0;
 }

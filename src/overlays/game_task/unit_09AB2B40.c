@@ -26,7 +26,7 @@ char *func_09AB2B40_game_task(Unk09C121B0 *a0, u8 a1)
     if (((char *)base->unk80028[3]) == 0) {
         *(char **)&base->unk80028[3] = obj;
     } else {
-        *(char **)(((char *)base->unk80064[3]) + 0x1C4) = obj;
+        base->unk80064[3]->unk1C4 = obj;
         *(char **)(obj + 0x1C8) = ((char *)base->unk80064[3]);
     }
     *(s32 *)(obj + 0x1C0) = 3;

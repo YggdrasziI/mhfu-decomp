@@ -26,19 +26,16 @@ s32 func_09C1EB20_game_sub(Unk09CFB898 *a, u8 b)
 {
     Unk089CC438_4A0 *base;
     s32 i;
-    char *p;
     Slot *e;
 
     base = &D_089CC438->unk4A0;
     i = 0;
-    p = (char *)base;
     do {
-        e = (Slot *)(p + 0x69518);
+        e = (Slot *)&base->unk69518[i];
         if (e->used != 0 && e->id == b) {
             return 1;
         }
         i++;
-        p += 0x70;
     } while (i < 5);
     e = (Slot *)&base->unk694A8;
     if (e->used != 0 && e->id == b) {

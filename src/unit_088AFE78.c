@@ -3,10 +3,12 @@
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
 
-extern char D_09A202EA;
+#include "unk_types_boot.h"
+
+extern Unk088AFE78_r D_09A202EA;
 extern char D_09A2062C;
 
-char *func_088AFE78(void) {
+Unk088AFE78_r *func_088AFE78(void) {
     return &D_09A202EA;
 }
 

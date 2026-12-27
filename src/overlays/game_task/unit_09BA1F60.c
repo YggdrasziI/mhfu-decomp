@@ -12,8 +12,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
-#define S16(p, o) (*(s16 *)((p) + (o)))
 
 extern Unk089CC438 *D_089CC438;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
@@ -44,14 +42,14 @@ void func_09BA1F60_game_task(Unk09A652A0 *p, s32 idx) {
         p->unk410 |= 8;
         p->unk614 |= 0x800;
         p->unk672 = 0;
-        U8((char *)p, 0x60E) = 0;
+        p->unk60E = 0;
         p->unk414 = 0x5A;
         if ((u8)func_088D6A1C((UnkObj_A *)p, 0xD7) == 1) {
             p->unk414 = (s16)(0.8f * p->unk414);
         } else if ((u8)func_088D6A1C((UnkObj_A *)p, 0xD8) == 1) {
             p->unk414 = (s16)(1.2f * p->unk414);
         }
-        U8((char *)p, 0x1149) = 0;
+        p->unk1149 = 0;
         switch (idx) {
         case 0:
         case 4:
@@ -74,13 +72,13 @@ void func_09BA1F60_game_task(Unk09A652A0 *p, s32 idx) {
             p->unk1D5 += 1;
             v = p->unk1F4 + 0x2000;
             p->unk1F4 = v & 0xFFFF;
-            S16((char *)p, 0x320) = v;
+            p->unk320 = v;
             func_088D5C74((UnkObj_A *)p, 0x590, 0, 0);
             break;
         case 6:
             v = p->unk1F4 - 0x2000;
             p->unk1F4 = v & 0xFFFF;
-            S16((char *)p, 0x320) = v;
+            p->unk320 = v;
             func_088D5C74((UnkObj_A *)p, 0x592, 0, 0);
             break;
         }
@@ -97,7 +95,7 @@ void func_09BA1F60_game_task(Unk09A652A0 *p, s32 idx) {
                     p->unk1D6 = 2;
                 }
                 if (p->unk1D6 == 2 && (u8)func_08864408(10.0f, &p->unk80, 0) != 0) {
-                    U8((char *)p, 0x60E) = 0;
+                    p->unk60E = 0;
                     p->unk69C = 1.0f;
                     func_09A67778_game_task((UnkObj_A *)p, 1, 0x1D, 4);
                 }
@@ -142,7 +140,7 @@ void func_09BA1F60_game_task(Unk09A652A0 *p, s32 idx) {
                 if (p->unk1D7 == 0 && p->unk1D6 == 0) {
                     p->unk1D7 += 1;
                     func_09CB1C58((char *)p, 8, 1.0f);
-                    U8((char *)p, 0x1149) = 1;
+                    p->unk1149 = 1;
                 }
                 if (p->unk1D6 == 0) {
                     p->unk69C = 0.5f;
@@ -155,7 +153,7 @@ void func_09BA1F60_game_task(Unk09A652A0 *p, s32 idx) {
                 }
             }
             if ((u8)func_08864408(hi, &p->unk80, 0) != 0 && p->unk1D6 == 1) {
-                U8((char *)p, 0x60E) = func_088D1BA8((UnkObj_A *)p);
+                p->unk60E = func_088D1BA8((UnkObj_A *)p);
                 p->unk69C = 1.0f;
                 switch (idx) {
                 case 3:

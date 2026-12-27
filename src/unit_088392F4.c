@@ -64,7 +64,7 @@ void func_088392F4(Unk089CBBEC *arg0, Unk089CC438 *arg1) {
     float in[4] __attribute__((aligned(16)));
     float out[4] __attribute__((aligned(16)));
     Unk09AC46B0 *obj;
-    char *rec;
+    Unk089CC438_696FC *rec;
     char *str;
     s32 col;
     s32 i;
@@ -84,12 +84,12 @@ void func_088392F4(Unk089CBBEC *arg0, Unk089CC438 *arg1) {
             goto next;
         }
         if (obj->unk480 == 0x1C) {
-            rec = (char *)&D_089CC438->unk4A0.unk69254.unk8[obj->unk1E6];
+            rec = &D_089CC438->unk4A0.unk69254.unk8[obj->unk1E6];
         } else if (obj->unk480 == 0x20) {
             if (arg0->unk1190 != 0) {
-                rec = (char *)&D_09CFBBC8->unk0[obj->unk1E6];
+                rec = &D_09CFBBC8->unk0[obj->unk1E6];
             } else {
-                rec = (char *)&D_089CC438->unk4A0.unk6974C[obj->unk1E6];
+                rec = &D_089CC438->unk4A0.unk6974C[obj->unk1E6];
             }
         } else {
             goto next;
@@ -104,19 +104,19 @@ void func_088392F4(Unk089CBBEC *arg0, Unk089CC438 *arg1) {
             goto next;
         }
         if (obj->unk480 == 0x1C) {
-            s8 v = *(s8 *)(rec + 3);
+            s8 v = rec->unk3;
             if (v >= 9) col = 2;
             else if (v >= 7) col = 7;
             else if (v >= 4) col = 6;
             else col = 5;
         } else {
-            u8 v = *(u8 *)(rec + 0x16);
+            u8 v = rec->unk16;
             if (v >= 15) col = 2;
             else if (v >= 10) col = 7;
             else if (v >= 5) col = 6;
             else col = 5;
         }
-        str = func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)(rec + 1)]);
+        str = func_09A7B790(D_09B22D70, D_09B05300[rec->unk1]);
         w = func_08890E48(D_08A631A8, str) * 3;
         func_0889198C(D_08A631A8, (s16)((u16)(u32)out[0] - w), (s16)(u32)out[1], 1, (s8)col, str, 1, 1);
     next:

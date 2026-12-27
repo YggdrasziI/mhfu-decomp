@@ -104,7 +104,7 @@ void Unk089BD5D8::func_09B87720_game_task() {
     IVec ang;
     Vec fa;
     f32 y;
-    char *e = ((char *)this->unk10);
+    UnkObj_A *e = this->unk10;
 
     switch (this->unk89) {
     case 0:
@@ -117,7 +117,7 @@ void Unk089BD5D8::func_09B87720_game_task() {
             set_pm(this, &Unk09C18FD0_502C::vfunc_28);
             return;
         }
-        this->func_09B87180_game_task((UnkObj_A *)e);
+        this->func_09B87180_game_task(e);
         break;
     case 1:
         switch (func_09AF42F8_game_task((Unk09AC46B0 *)e)) {
@@ -139,7 +139,7 @@ void Unk089BD5D8::func_09B87720_game_task() {
         case 1:
             break;
         }
-        this->func_09B87180_game_task((UnkObj_A *)e);
+        this->func_09B87180_game_task(e);
         break;
     case 2:
         ang.x = 0;

@@ -64,8 +64,8 @@ extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_088646F0(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, float *);
 s32 func_088CF094(Unk088CE05C *arg0, u8 *arg1, u8 arg2);
-extern void func_088D3B94(Unk088CE05C *, char *, char *, s16);
-extern void func_088D3DBC(Unk088CE05C *, char *, char *, s16, float *);
+extern void func_088D3B94(Unk088CE05C *, UnkObj_A_80_110 *, char *, s16);
+extern void func_088D3DBC(Unk088CE05C *, UnkObj_A_80_110 *, char *, s16, float *);
 extern s32 func_088DCB00(void);
 
 /* func_088CE75C */
@@ -193,7 +193,7 @@ void Unk088CE05C::vfunc_4C() {
     s32 i;
     UnkObj_A_80 *anim;
     UnkObj_A_50 *part;
-    char *obj;
+    UnkObj_A_80_110 *obj;
     u8 *ids;
     Mat *m;
     char *p0;
@@ -207,7 +207,7 @@ void Unk088CE05C::vfunc_4C() {
     for (; i < 6; i++) {
         anim = get_anim(this, i);
         part = get_part(this, i);
-        obj = (char *)anim->unk110[0];
+        obj = anim->unk110[0];
         switch (i) {
         case 0:
         case 1:
@@ -220,7 +220,7 @@ void Unk088CE05C::vfunc_4C() {
             break;
         case 2:
             if ((u32)anim->unk124 > 4) {
-                ((UnkObj_A_80_110 *)(obj + 0x940))->vfunc_0C((float *)p1, (float *)p0, 1.0f, 1.0f, 1.0f);
+                ((UnkObj_A_80_110 *)((char *)obj + 0x940))->vfunc_0C((float *)p1, (float *)p0, 1.0f, 1.0f, 1.0f);
             }
             func_088D3DBC(this, obj, mdl, i, mtx);
             break;

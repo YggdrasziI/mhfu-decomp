@@ -81,9 +81,7 @@ extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 extern void func_09C2B998(Unk09CFBC28 *);
 }
 
-#define S8(p, k) (*(s8 *)((p) + (k)))
 #define U8(p, k) (*(u8 *)((p) + (k)))
-#define U16(p, k) (*(u16 *)((p) + (k)))
 #define S32(p, k) (*(s32 *)((p) + (k)))
 
 #define SOUND(a, b) func_08883988(D_08A62D8C, a, b, 0, 0, 0, 0, 0, 0)
@@ -527,7 +525,7 @@ void Unk089BAD98::func_09A61820_arcade_task() {
         s32 i;
         s32 x;
 
-        S8((char *)w, 0x534) = 0xE;
+        w->unk534 = 0xE;
         func_08890E08(D_08A631A8, 5);
         func_08825DA8((Unk089CBBEC *)w);
         func_08890DE8(D_08A631A8, 0x10, 0x10);

@@ -42,8 +42,6 @@ extern s32 func_09AA5EB0_game_task(UnkObj_A *);
 void func_09A9C430_game_task(Unk09A652A0 *o, s32 kind);
 }
 
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define SB(o, k) (*(s8 *)((o) + (k)))
 
 void func_09A9C430_game_task(Unk09A652A0 *o, s32 kind)
 {
@@ -84,7 +82,7 @@ void func_09A9C430_game_task(Unk09A652A0 *o, s32 kind)
             o->unk240.y = -10.0f;
             o->unk250.x = 0.0f;
             o->unk250.z = 0.0f;
-            W((char *)o, 0x254) = 0xBF3A2E8C;
+            *(s32 *)&o->unk250.y = 0xBF3A2E8C;
             break;
         }
         func_08865CEC(o, 0);
@@ -112,7 +110,7 @@ void func_09A9C430_game_task(Unk09A652A0 *o, s32 kind)
         o->unk200.z += out.z;
         if (o->unk240.y < 0.0f) {
             if (func_09AA8CB0_game_task(o, &tmp, 55.0f, 180.0f, 30.0f) != 0
-                && o->unk2E4 > 0 && SB((char *)o, 0x675) < 0x15) {
+                && o->unk2E4 > 0 && (s8)o->unk675 < 0x15) {
                 o->unk320 = o->unk1F4;
                 func_09A67778_game_task(o, 0, 0x1B, 4);
             } else if (o->unk2CC >= o->unk200.y) {
@@ -126,7 +124,7 @@ void func_09A9C430_game_task(Unk09A652A0 *o, s32 kind)
                     func_09A67778_game_task(o, 0, 0x26, 0);
                 } else {
                     o->unk1D5++;
-                    m = W((char *)o, 0x480); if ((s32)((o->unk410 & 8) != 0) == 0 && (m & 0x200)) flag = 1; else flag = 0;
+                    m = *(s32 *)&o->unk480; if ((s32)((o->unk410 & 8) != 0) == 0 && (m & 0x200)) flag = 1; else flag = 0;
                     if (flag == 1 && func_09AA5EB0_game_task(o) != 0) {
                         o->unk1D7 = 1;
                         func_088D5C74(o, 0x10, 0, 0);

@@ -57,14 +57,14 @@ s32 func_088DBEE0(Unk09A4F0C4 *arg0) {
 
 s32 func_088DBF3C(Unk09A4F0C4 *arg0, s32 arg1) {
     Unk089CC438 *g = D_089CC438;
-    u8 *rec = (u8 *)&g->unk30[arg1];
+    Unk089CC438_30 *rec = &g->unk30[arg1];
     u16 a[2];
     u16 b[2];
     s32 id;
 
     switch (arg0->unk24[arg1]) {
     case 0:
-        if (rec[0] == 0) {
+        if (rec->unk0 == 0) {
             return 1;
         }
         if ((bool) (g->unk6AF14 & 1) != 0) {
@@ -75,7 +75,7 @@ s32 func_088DBF3C(Unk09A4F0C4 *arg0, s32 arg1) {
         a[0] = D_089A989C[id * 2];
         b[0] = D_089A989E[id * 2];
         if (id == 0x6F || id == 0xAA) {
-            if (rec[0x10] == 0) {
+            if (rec->unk10[0] == 0) {
                 a[1] = 0x129E;
                 b[1] = 0x129F;
             } else {
@@ -95,8 +95,8 @@ s32 func_088DBF3C(Unk09A4F0C4 *arg0, s32 arg1) {
             a[1] = 0x12A7;
             b[1] = 0x12A6;
         } else {
-            a[1] = D_089AA140[rec[0x10]][rec[0x11]].a;
-            b[1] = D_089AA142[rec[0x10]][rec[0x11]].a;
+            a[1] = D_089AA140[rec->unk10[0]][rec->unk10[1]].a;
+            b[1] = D_089AA142[rec->unk10[0]][rec->unk10[1]].a;
         }
         func_08880A70(D_08A62D8C, arg1 + 2, a, b, 0x1257, 2);
         arg0->unk24[arg1]++;

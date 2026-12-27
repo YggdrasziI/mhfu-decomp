@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB8F28_game_sub.
  */
+#include "unk_model.h"
 #include "unk_main.h"
 #include "unk_lists.h"
 
@@ -56,8 +57,8 @@ extern char D_09CF8468_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
 extern s32 func_09CAE3D0_game_sub(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
-extern s32 func_09CADE18_game_sub(s32, UnkObj_A_50 *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
-extern s32 func_09CAD4A8_game_sub(s32, UnkObj_A_50 *, char *, s32, s32, Vec *, Vec *, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CADE18_game_sub(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CAD4A8_game_sub(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, Vec *, Vec *, char *, char *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -95,7 +96,7 @@ void Unk089BE160::vfunc_20() {
     Vec one;
     Vec scale;
     Unk09D19760 *base;
-    char *far;
+    UnkObj_A_70 *far;
 
     vec_set(&zero, 0.0f, 0.0f, 0.0f, 0.0f);
     vec_set(&one, 1.0f, 1.0f, 1.0f, 0.0f);
@@ -109,35 +110,35 @@ void Unk089BE160::vfunc_20() {
         func_08897BD8(&pos, &this->unk10, &D_09D1A100_game_sub);
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
         base = D_09D19760_game_sub;
-        far = (char *)&base->unk19460[0];
-        func_09CAE3D0_game_sub(0x210D, &base->unk19040[0], (UnkObj_A_70 *)far, 0x58, 0xA,
+        far = &base->unk19460[0];
+        func_09CAE3D0_game_sub(0x210D, &base->unk19040[0], far, 0x58, 0xA,
                                &pos, &rot, &one, D_09CF8178_game_sub, D_09CF81A0_game_sub);
         func_08897BD8(&pos, &this->unk10, &D_09D1A110_game_sub);
         this->unk60 = func_088900C4(D_08A631A0, 1);
         vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)this->unk60 / 65536.0f / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
-        far = (char *)&base->unk19460[0];
-        func_09CAE3D0_game_sub(0x210D, &base->unk19040[0], (UnkObj_A_70 *)far, 0x1C, 2,
+        far = &base->unk19460[0];
+        func_09CAE3D0_game_sub(0x210D, &base->unk19040[0], far, 0x1C, 2,
                                &pos, &rot, &scale, D_09CF81C0_game_sub, D_09CF81E8_game_sub);
 
         vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)(func_088900C4(D_08A631A0, 1) % 20) / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
-        far = (char *)&base->unk19460[0];
+        far = &base->unk19460[0];
         func_09CADE18_game_sub(0x210D, &base->unk19040[0], far, 0x3F, 6,
                                &this->unk10, &rot, &one, D_09CF8308_game_sub, &rot2, D_09CF8330_game_sub, D_09CF8358_game_sub);
 
         vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)(func_088900C4(D_08A631A0, 1) % 20) / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
-        far = (char *)&base->unk19460[0];
+        far = &base->unk19460[0];
         func_09CADE18_game_sub(0x210D, &base->unk19040[0], far, 0x3F, 4,
                                &this->unk10, &rot, &one, D_09CF8370_game_sub, &rot2, D_09CF8398_game_sub, D_09CF83C0_game_sub);
 
         vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)(func_088900C4(D_08A631A0, 1) % 20) / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
-        far = (char *)&base->unk19460[0];
+        far = &base->unk19460[0];
         func_09CADE18_game_sub(0x210D, &base->unk19040[0], far, 0x3F, 4,
                                &this->unk10, &rot, &one, D_09CF83D8_game_sub, &rot2, D_09CF8400_game_sub, D_09CF8428_game_sub);
 
@@ -145,7 +146,7 @@ void Unk089BE160::vfunc_20() {
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)(func_088900C4(D_08A631A0, 1) % 20) / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
-        far = (char *)&base->unk19460[0];
+        far = &base->unk19460[0];
         func_09CAD4A8_game_sub(0x210D, &base->unk19040[0], far, 0x26, 0xA,
                                &pos, &rot, &one, &zero, &rot2, D_09CF8440_game_sub, D_09CF8468_game_sub);
     }
@@ -153,16 +154,16 @@ void Unk089BE160::vfunc_20() {
         func_08897BD8(&pos, &this->unk10, &D_09D1A120_game_sub);
         vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)this->unk60 / 65536.0f / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
-        far = (char *)&base->unk19460[0];
-        func_09CAE3D0_game_sub(0x210D, &base->unk19040[0], (UnkObj_A_70 *)far, 0x1D, 2,
+        far = &base->unk19460[0];
+        func_09CAE3D0_game_sub(0x210D, &base->unk19040[0], far, 0x1D, 2,
                                &pos, &rot, &scale, D_09CF8200_game_sub, D_09CF8238_game_sub);
     }
     if (this->unk38 == 4) {
         func_08897BD8(&pos, &this->unk10, &D_09D1A130_game_sub);
         vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)this->unk60 / 65536.0f / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
-        far = (char *)&base->unk19460[0];
-        func_09CAE3D0_game_sub(0x210D, &base->unk19040[0], (UnkObj_A_70 *)far, 0x1E, 2,
+        far = &base->unk19460[0];
+        func_09CAE3D0_game_sub(0x210D, &base->unk19040[0], far, 0x1E, 2,
                                &pos, &rot, &scale, D_09CF8258_game_sub, D_09CF8290_game_sub);
     }
     if (this->unk38 == 6) {

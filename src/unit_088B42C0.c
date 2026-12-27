@@ -50,7 +50,7 @@ extern u8 D_09A28876;
 extern Rec64 D_09A28B98;
 extern Unk09A291BC D_09A291BC;
 
-extern char *func_088AFE78(void);
+extern Unk088AFE78_r *func_088AFE78(void);
 extern s32 func_088B6BC4(void);
 extern void func_088B4E54(Unk088B21D0_0 *, Rec64 *, Unk09A291BC *, s32);
 extern void func_088B7A50(s32);
@@ -87,7 +87,7 @@ void func_088B42C0(Unk088B48A4_0 *arg0) {
     Unk088B21D0_0 res;
     Rec64 rec;
     Unk09A291BC key;
-    char *src;
+    Unk088AFE78_r *src;
     char *dst;
 
     src = func_088AFE78();

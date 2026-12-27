@@ -101,7 +101,6 @@ extern void func_09A75930_game_task(Unk089BB330 *p, s32 a, s32 b, s32 c);
 extern void func_09A77750_game_task(Unk089BB330 *p, u8 a);
 extern u8 func_09A85200_game_task(Unk09A652A0 *p, Vec *pos, s32 r, u8 f);
 
-#define P(o) (*(char **)((o) + 0x1214))
 #define HP(o) ((*(s16 *)((o) + 0x41E) * (100 - *(s8 *)((o) + 0x11EA))) / 100)
 
 void func_09A7B818_game_task(Unk089BB330 *o)
@@ -120,7 +119,7 @@ void func_09A7B818_game_task(Unk089BB330 *o)
             func_09A77750_game_task(o, 0x11);
             break;
         }
-        if (*(u8 *)(P((char *)o) + 0x298) != 0 || (*(u8 *)(P((char *)o) + 0x299) != 0x4F && *(u8 *)(P((char *)o) + 0x299) != 0x50)) {
+        if (o->unk1214->unk298 != 0 || (o->unk1214->unk299 != 0x4F && o->unk1214->unk299 != 0x50)) {
             func_09A77750_game_task(o, 0x11);
             break;
         }

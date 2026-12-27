@@ -42,41 +42,41 @@ static inline u8 busy(void) {
 }
 
 extern "C" void func_09A68538_lobby_task(Unk09B22D70_DA88 *p) {
-    s8 *obj = (s8 *)p;
-    switch (obj[1]) {
+    Unk09B22D70_DA88 *obj = p;
+    switch (obj->unk1) {
     case 0:
-        if (func_09A69DB0_lobby_task((Unk09B22D70_DA88 *)obj) == 1) {
-            func_09A684C8_lobby_task((Unk09B22D70_DA88 *)obj);
+        if (func_09A69DB0_lobby_task(obj) == 1) {
+            func_09A684C8_lobby_task(obj);
         } else {
             func_0884D790(D_089CC01C, 8, 1);
-            obj[1]++;
+            obj->unk1++;
         }
         break;
     case 1:
         if (busy() == 0) {
             func_09ADC3C8_lobby_task(D_09B23A98_lobby_task);
-            obj[1]++;
+            obj->unk1++;
         }
         break;
     case 2:
         func_088C349C(D_09A4F060);
         func_09ADC250_lobby_task(D_09B23A98_lobby_task);
-        func_09A69E80_lobby_task((Unk09B22D70_DA88 *)obj);
-        obj[1]++;
+        func_09A69E80_lobby_task(obj);
+        obj->unk1++;
         break;
     case 3:
         D_09A4F060->unk0->vfunc_24();
         func_09C1AEC0(D_09CFB898);
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
-        obj[1]++;
+        obj->unk1++;
         break;
     case 4:
         func_0884D790(D_089CC01C, 8, 0);
-        obj[1]++;
+        obj->unk1++;
         break;
     case 5:
         if (busy() == 0) {
-            func_09A684C8_lobby_task((Unk09B22D70_DA88 *)obj);
+            func_09A684C8_lobby_task(obj);
         }
         break;
     }

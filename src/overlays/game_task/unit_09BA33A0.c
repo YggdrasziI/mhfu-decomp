@@ -16,7 +16,6 @@ typedef float f32;
 
 #define U8(p, o) (*(u8 *)((p) + (o)))
 #define U16(p, o) (*(u16 *)((p) + (o)))
-#define S16(p, o) (*(s16 *)((p) + (o)))
 
 typedef struct { f32 v; char pad[8]; } RowF;
 typedef struct { u8 v; char pad[11]; } RowB;
@@ -104,7 +103,7 @@ void func_09BA33A0_game_task(UnkObj_A *p, s32 a, s32 b) {
                     func_09B63710_game_task(D_09C18FD0_game_task, p, U8((char *)p, 0x55C), 0xE, 1, r);
                 }
             }
-            S16((char *)p, 0x320) = p->unk1F4;
+            p->unk320 = p->unk1F4;
             if (p->unk1D6 <= 0) {
                 p->unk1D6 += 1;
                 if (func_088D6A1C((UnkObj_A *)(char *)p, 0xD9) == 0 || b == 1) {

@@ -15,11 +15,11 @@ typedef int s32;
 
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
-extern void func_088AF364(Unk088AF364_0 *, char *);
+extern void func_088AF364(Unk088B21D0_0 *, char *);
 
 void func_088AF32C(void) {
     char key[8];
-    Unk088AF364_0 id;
+    Unk088B21D0_0 id;
 
     memset(key, 0, sizeof(key));
     func_088AEF64(key);

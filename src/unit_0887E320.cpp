@@ -33,7 +33,7 @@ s32 func_0887E320(Unk08A62CB4 *arg0) {
     Unk089CC438_679A8 rec2;
     s32 d[6];
     bool hard;
-    u8 *p;
+    Unk089CC438_30 *p;
     Unk089CC438_679A8 *e;
     Unk089CC438_679A8 *b;
     Unk089CC438_679A8 *a;
@@ -48,12 +48,12 @@ s32 func_0887E320(Unk08A62CB4 *arg0) {
     s32 j;
     s32 j2;
 
-    p = (u8 *)D_089CC438->unk30;
+    p = D_089CC438->unk30;
     for (i = 0; i < 4; i++) {
         s32 k;
 
-        if (p[0] != 0) {
-            k = func_0885CD18(D_08A62C54, p[0x31], *(u16 *) (p + 0x32));
+        if (p->unk0 != 0) {
+            k = func_0885CD18(D_08A62C54, p->unk30[0].unk1, *(u16 *) &p->unk30[0].unk2);
         } else {
             k = 0xB;
         }
@@ -63,7 +63,7 @@ s32 func_0887E320(Unk08A62CB4 *arg0) {
         d[3] = (u32) rec.unk0 / 1728 % 12;
         d[(u32) i] = k;
         rec.unk0 = d[0] + d[1] * 12 + d[2] * 12 * 12 + d[3] * 12 * 12 * 12;
-        p += 0x8C;
+        p++;
     }
     rec.unk1 = func_0887EB80(arg0);
     rec2 = rec;

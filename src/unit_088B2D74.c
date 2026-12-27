@@ -31,13 +31,13 @@ extern u8 D_09A299A9;
 
 extern void memset(void *, s32, s32);
 extern s32 func_088B04B4(void *);
-extern void func_088B2300(Unk088B2300_0 *, Unk088AEF64_0 *, s32);
+extern void func_088B2300(Unk088B21D0_0 *, Unk088AEF64_0 *, s32);
 
 void func_088B2D74(Unk088B48A4_0 *arg0) {
     Unk088AEF64_0 *q;
     s32 j;
     Unk088AEF64_0 buf[4];
-    Unk088B2300_0 a;
+    Unk088B21D0_0 a;
     s32 i;
     s32 n;
     char *p;

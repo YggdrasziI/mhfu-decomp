@@ -23,7 +23,7 @@ char *func_09A83318_game_task(Unk089BB330 *self, s32 a, s32 b, s32 c) {
 
     result = 0;
     self->unk1218 = -1;
-    if (self->unk29A != *(u16 *)(((char *)self->unk1214) + 0x29A)) {
+    if (self->unk29A != self->unk1214->unk29A) {
         return 0;
     }
     if (func_088900C4(D_08A631A0, 1) % 100 < self->unk11EB) {

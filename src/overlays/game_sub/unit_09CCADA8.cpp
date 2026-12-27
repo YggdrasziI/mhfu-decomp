@@ -266,8 +266,8 @@ void Unk089BE5B0::vfunc_14() {
     f32 f;
     this->unk38 = 0;
     this->unk3A = 0;
-    this->unk3C = *(f32 *)(((char *)this->unk34) + 0x4);
-    f = *(f32 *)(((char *)this->unk34) + 0xC);
+    this->unk3C = this->unk34->unk4;
+    f = this->unk34->unkC;
     this->unk40 = f * f;
     pm = &Unk089BACBC::vfunc_18;
     if (pm) {

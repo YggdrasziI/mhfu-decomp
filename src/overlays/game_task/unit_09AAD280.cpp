@@ -10,7 +10,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-#define F(p, o) (*(f32 *)((char *)(p) + (o)))
 
 extern "C" {
 extern u8 func_088D6A1C(UnkObj_A *, u8);
@@ -28,7 +27,7 @@ u8 func_09AAD280_game_task(Unk09A652A0 *p) {
         default:
             p->unk69C = 2.0f;
             p->unk80.unk10[0].unk4 = 2.0f * p->unk69C;
-            F((char *)p, 0xD4) = 2.0f * p->unk69C;
+            p->unk80.unk10[1].unk4 = 2.0f * p->unk69C;
             return 1;
         }
     }

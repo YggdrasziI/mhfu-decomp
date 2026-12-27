@@ -19,7 +19,7 @@ extern char *func_08859B44(void *, s32, s32);
 extern char *func_08862710(UnkObj_A_50_0 *);
 extern s32 func_088623DC(UnkObj_A_50 *, char *, UnkObj_A_50_0 *, char *);
 extern void func_088642FC(UnkObj_A_80 *);
-extern void func_09C33C48_game_sub(char *, char *, char *, f32, f32, f32);
+extern void func_09C33C48_game_sub(UnkObj_A_80 *, char *, char *, f32, f32, f32);
 extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);
 extern void func_088641C0(UnkObj_A_80 *);
 extern s32 func_08862518(UnkObj_A_70 *, char *, char *, u8);
@@ -30,7 +30,7 @@ void func_09C34018_game_sub(Unk09D19760 *arg0, char *arg1, s32 arg2) {
     s32 cnt;
     s32 n;
     f32 x, y, z;
-    char *obj;
+    UnkObj_A_80 *obj;
     s32 *hdr;
 
     res = func_088B89B0(arg1, 1);
@@ -50,12 +50,12 @@ void func_09C34018_game_sub(Unk09D19760 *arg0, char *arg1, s32 arg2) {
         z = *(f32 *)((char *)((u8)arg2 * 32) + (s32)arg0 + 0x19058);
         y = *(f32 *)((char *)((u8)arg2 * 32) + (s32)arg0 + 0x19054);
         x = *(f32 *)((char *)((u8)arg2 * 32) + (s32)arg0 + 0x19050);
-        obj = (char *)&arg0->unk190A0[(u8)arg2];
+        obj = &arg0->unk190A0[(u8)arg2];
         if (obj != 0) {
-            func_088642FC((UnkObj_A_80 *)obj);
+            func_088642FC(obj);
             func_09C33C48_game_sub(obj, (char *)hdr, buf, x, y, z);
-            func_088640F8((UnkObj_A_80 *)obj, 0, 1.0f, 1.0f, 1.0f);
-            func_088641C0((UnkObj_A_80 *)obj);
+            func_088640F8(obj, 0, 1.0f, 1.0f, 1.0f);
+            func_088641C0(obj);
         }
     }
 

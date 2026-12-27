@@ -7,21 +7,18 @@
  * parameter extends it into another register.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    u16 unk0;
-    u16 pos;
-} Buf;
-
-void func_088B0010(Buf *b, s32 v) {
-    u8 *p = (u8 *)b + b->pos;
+void func_088B0010(Unk088AFE78_r *b, s32 v) {
+    u8 *p = &b->unk18[b->unk2];
 
     v = (u16) v;
-    p[0x18] = v >> 8;
-    p[0x19] = v;
+    p[0] = v >> 8;
+    p[1] = v;
     b->unk0 += 2;
-    b->pos += 2;
+    b->unk2 += 2;
 }

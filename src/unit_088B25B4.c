@@ -14,17 +14,17 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *func_088AFE78(void);
+extern Unk088AFE78_r *func_088AFE78(void);
 extern void memset(void *, s32, s32);
-extern void func_088AFE90(char *, u16);
-extern void func_088AFFD0(char *);
-extern s32 func_088B012C(char *);
+extern void func_088AFE90(Unk088AFE78_r *, u16);
+extern void func_088AFFD0(Unk088AFE78_r *);
+extern s32 func_088B012C(Unk088AFE78_r *);
 extern void func_088B01BC(u8, char *);
-extern void func_088B0010(char *, s32);
+extern void func_088B0010(Unk088AFE78_r *, s32);
 
-void func_088B25B4(Unk088B2300_0 *arg0, char *arg1, s32 arg2) {
-    char *h;
-    Unk088B2300_0 id;
+void func_088B25B4(Unk088B21D0_0 *arg0, char *arg1, s32 arg2) {
+    Unk088AFE78_r *h;
+    Unk088B21D0_0 id;
 
     h = func_088AFE78();
     memset(&id, 0, sizeof(id));
@@ -33,7 +33,7 @@ void func_088B25B4(Unk088B2300_0 *arg0, char *arg1, s32 arg2) {
     func_088B0010(h, arg2);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Unk088B2300_0 *) (h + 4);
+        id = h->unk4.unk0;
     }
     *arg0 = id;
 }

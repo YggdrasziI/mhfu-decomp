@@ -11,7 +11,6 @@ typedef float f32;
 
 typedef void (Unk089BD7F8::*PMF)();
 
-#define F32(p, k) (*(f32 *)((char *)(p) + (k)))
 
 extern "C" {
 
@@ -204,9 +203,9 @@ void Unk089BD7F8::vfunc_2C() {
     this->unk1C = 0;
     s->unk39 = 1;
     s->unk3C = vec_dist(&this->unk40, &this->unk10->unk200);
-    z = F32(((char *)this->unk10), 0x208);
+    z = this->unk10->unk200.z;
     pz = this->unk40.z;
-    x = F32(((char *)this->unk10), 0x200);
+    x = this->unk10->unk200.x;
     px = this->unk40.x;
     d.x = px - x;
     d.y = 0.0f;
@@ -214,7 +213,7 @@ void Unk089BD7F8::vfunc_2C() {
     d.w = 0.0f;
     s->unk32 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) + 0x4000;
     s->unk42 = (s32)(s->unk3C / 30.0f);
-    s->unk44 = abs_vfpu(this->unk40.y - (F32(((char *)this->unk10), 0x204) + s->unk0 - 30.0f)) / (f32)s->unk42;
+    s->unk44 = abs_vfpu(this->unk40.y - (this->unk10->unk200.y + s->unk0 - 30.0f)) / (f32)s->unk42;
     this->vfunc_24();
     set_pm(this, &Unk089BD7F8::vfunc_24);
 }

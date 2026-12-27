@@ -44,7 +44,6 @@ static inline s32 get_entry(u32 i)
     return D_09CD0258_game_sub[(u8)(i / 6)][(u8)(i % 6)];
 }
 
-#define REC(a) (*(char **)((a) + 0x1F4))
 #define VFLAGS(r) (*(volatile u32 *)((r) + 0x34) + ((u64)*(volatile u32 *)((r) + 0x38) << 32))
 #define FLAGS(r) (*(u32 *)((r) + 0x34) + ((u64)*(u32 *)((r) + 0x38) << 32))
 
@@ -67,7 +66,7 @@ s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
         *(s8 *)&obj->unk156 = -1;
         cnt = 6;
         if (a0->unk160 != 0) {
-            cnt = func_09C25E70_game_sub(obj, FLAGS(REC((char *)obj)));
+            cnt = func_09C25E70_game_sub(obj, FLAGS(((char *)obj->unk1F4)));
         }
         if (func_0881C2E4(D_089CBBEC, &a0->unk155, btn, cnt) != 0) {
             break;
@@ -111,9 +110,9 @@ s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
                 if (a0->unk160 == 0) {
                     func_08883988(D_08A62D8C, 3, 0x3C, 0, 0, 0, 0, 0, 0);
                     for (i = 0; i < 3; i++) {
-                        if (*(s8 *)(REC((char *)obj) + i + 0x44) < 0) {
-                            *(u8 *)(REC((char *)obj) + i + 0x44) = obj->unk167;
-                            *(u32 *)((char *)a0->unk1F4 + 0x30) -= D_09CD0110_game_sub[a0->unk167];
+                        if (*(s8 *)(((char *)obj->unk1F4) + i + 0x44) < 0) {
+                            *(u8 *)(((char *)obj->unk1F4) + i + 0x44) = obj->unk167;
+                            a0->unk1F4->unk30 -= D_09CD0110_game_sub[a0->unk167];
                             k = D_09CD0110_game_sub[a0->unk167];
                             if ((s32)k < 50) {
                                 *(u8 *)((char *)(u32)i + (s32)((char *)a0->unk1F4) + 0x47) = 1;
@@ -151,11 +150,11 @@ s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
                 }
                 {
                     u64 m = (u64)1 << e;
-                    char *q = ((char *)a0->unk1F4);
-                    f = FLAGS(q);
+                    Unk089CC438_696FC *q = a0->unk1F4;
+                    f = FLAGS((char *)q);
                     f &= ~m;
-                    *(u32 *)(q + 0x34) = f;
-                    *(u32 *)(q + 0x38) = f >> 32;
+                    *(u32 *)&q->unk34 = f;
+                    *(u32 *)((char *)q + 0x38) = f >> 32;
                     if ((m & 0x3FC00) != 0) {
                         a0->unk306 = 1;
                     }

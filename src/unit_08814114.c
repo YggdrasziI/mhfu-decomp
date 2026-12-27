@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_model.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 
@@ -12,7 +13,7 @@ typedef unsigned char u8;
 extern u8 D_08933A94[];
 
 s32 func_08814114(Unk089CBBE4 *arg0, u8 *arg1, Unk089BB330 *arg2) {
-    char *base = ((char *)arg2->unk80.unk110[0]);
+    UnkObj_A_80_110 *base = arg2->unk80.unk110[0];
     u8 best = 0xFF;
     float min = 65000.0f;
     float d;
@@ -20,7 +21,7 @@ s32 func_08814114(Unk089CBBE4 *arg0, u8 *arg1, Unk089BB330 *arg2) {
 
     for (i = 0; i < 3; i++) {
         float *pd = &d;
-        float *e = (float *)(base + D_08933A94[i] * 0x250 + 0x100);
+        float *e = (float *)((char *)base + D_08933A94[i] * 0x250 + 0x100);
         float *p = arg0->unkB40;
         asm {
             lv.q C000, 0(e)

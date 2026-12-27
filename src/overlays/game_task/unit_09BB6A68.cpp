@@ -10,7 +10,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
 
 extern "C" {
 
@@ -59,10 +58,10 @@ u8 func_09BB6A68_game_task(Unk09A652A0 *p) {
         p->unk111C &= ~8;
     }
     if (is_self(p) == 1) {
-        U8((char *)p, 0x60E) = n;
+        p->unk60E = n;
         return n;
     }
-    return U8((char *)p, 0x60E);
+    return (u8)p->unk60E;
 }
 
 }

@@ -9,19 +9,17 @@
  * not 2.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    s8 b[0x14];
-} Id;
-
 extern u8 D_09A1FDE0;
 
 extern char *func_088AFE84(void);
-extern char *func_088AFE78(void);
+extern Unk088AFE78_r *func_088AFE78(void);
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
 extern char *func_088B0324(char *, char *);

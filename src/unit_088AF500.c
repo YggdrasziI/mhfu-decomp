@@ -19,7 +19,7 @@ typedef int s32;
 extern u8 D_09A1FDE0;
 
 extern char *func_088AFE84(void);
-extern char *func_088AFE78(void);
+extern Unk088AFE78_r *func_088AFE78(void);
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
 extern char *func_088B0324(char *, char *);
@@ -29,11 +29,11 @@ extern s32 func_088AF848(char *);
 extern void func_088AFAD0(char *);
 extern u8 func_088AFBC0(void);
 extern void func_088B12E8(char *);
-extern void func_088AF5E4(Unk088AF5E4_0 *, char *, u16);
+extern void func_088AF5E4(Unk088B21D0_0 *, char *, u16);
 
 void func_088AF500(void) {
     char rec[0xC8];
-    Unk088AF5E4_0 id;
+    Unk088B21D0_0 id;
     u16 status;
     char *n;
 

@@ -25,12 +25,12 @@ extern u8 D_09A20026;
 extern u8 D_09A200EE;
 extern u8 D_09A201B6;
 
-extern void func_088AF110(Unk088AF110_0 *);
+extern void func_088AF110(Unk088B21D0_0 *);
 extern void func_088AFAD0(char *);
 extern s32 func_088B04B4(char *);
 
 void func_088AF020(void) {
-    Unk088AF110_0 id;
+    Unk088B21D0_0 id;
     s32 i;
     char *r;
 

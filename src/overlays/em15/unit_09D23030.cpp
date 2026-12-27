@@ -19,7 +19,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-#define P(o, off, t) (*(t *)((char *)(o) + (off)))
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -78,7 +77,7 @@ void func_09D23030_em15(Unk089BBC84 *o) {
     case 1:
         if (dist_xz(&o->unk200, &o->unk5D0) <= 300.0f ||
             --o->unk414 <= 0) {
-            if (--P((char *)q, 0xA, s8) <= 0) {
+            if (--*(s8 *)&q->unkA <= 0) {
                 o->unk1D5++;
                 func_09D1EC28_em15(o);
             } else {

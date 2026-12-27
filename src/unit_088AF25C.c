@@ -12,16 +12,16 @@
 typedef signed char s8;
 typedef int s32;
 
-extern char *func_088AFE78(void);
+extern Unk088AFE78_r *func_088AFE78(void);
 extern void memset(void *, s32, s32);
-extern void func_088AFE90(char *, unsigned short);
-extern void func_088AFFD0(char *);
-extern s32 func_088B012C(char *);
+extern void func_088AFE90(Unk088AFE78_r *, unsigned short);
+extern void func_088AFFD0(Unk088AFE78_r *);
+extern s32 func_088B012C(Unk088AFE78_r *);
 extern void func_088B01BC(unsigned char, char *);
 
-void func_088AF25C(Unk088AF25C_0 *arg0, char *arg1) {
-    char *h;
-    Unk088AF25C_0 id;
+void func_088AF25C(Unk088B21D0_0 *arg0, char *arg1) {
+    Unk088AFE78_r *h;
+    Unk088B21D0_0 id;
 
     h = func_088AFE78();
     memset(&id, 0, sizeof(id));
@@ -29,7 +29,7 @@ void func_088AF25C(Unk088AF25C_0 *arg0, char *arg1) {
     func_088AFE90(h, 3);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Unk088AF25C_0 *) (h + 4);
+        id = h->unk4.unk0;
     }
     *arg0 = id;
 }

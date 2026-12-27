@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC5618_game_task.
  */
+#include "unk_model.h"
 #include "unk_objects.h"
 
 /* func_09AC5618_game_task (game_task.ovl, ULES01213)
@@ -34,7 +35,7 @@ static inline void node_copy(UnkObj_A_80_110 *dst, UnkObj_A_80_110 *src) {
 }
 
 void func_09AC5618_game_task(Unk09AC46B0 *arg0) {
-    char *s0 = (char *)&arg0->unk80;
+    UnkObj_A_80 *s0 = &arg0->unk80;
     UnkObj_A_80_110 *r;
     UnkObj_A_80_110 *o;
 
@@ -47,19 +48,19 @@ void func_09AC5618_game_task(Unk09AC46B0 *arg0) {
     case 0x3C:
     case 0x41:
     case 0x40:
-        r = func_0886421C((UnkObj_A_80 *)s0, 0x11);
+        r = func_0886421C(s0, 0x11);
         break;
     case 0x4C:
     case 0x58:
-        r = func_0886421C((UnkObj_A_80 *)s0, 0x30);
+        r = func_0886421C(s0, 0x30);
         break;
     case 0x4B:
     case 0x51:
     default:
-        r = func_0886421C((UnkObj_A_80 *)s0, 0x2B);
+        r = func_0886421C(s0, 0x2B);
         break;
     }
-    o = ((UnkObj_A_80 *)s0)->unk110[1];
+    o = (s0)->unk110[1];
     node_copy(o, r);
     o++;
     node_copy(o, r);

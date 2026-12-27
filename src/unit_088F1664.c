@@ -20,7 +20,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 #define SND(n) func_08883988(D_08A62D8C, 0, (n), 0, 0, 0, 0, 0, 0)
-#define DIRTY(a) (*(u8 *)((a) + 0xA72D))
 
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62C60 *D_08A62C60;
@@ -81,7 +80,7 @@ s32 func_088F1664(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
                 arg0->unk18 = arg0->unkC2B0;
                 arg0->unk1C = (arg0->unk18 - 1) / 7 + 1;
                 SND(0x13);
-                DIRTY((char *)arg0) = 1;
+                arg0->unkA72D = 1;
                 break;
             case 1:
                 arg0->unkD = 0xF;
@@ -90,7 +89,7 @@ s32 func_088F1664(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
                 arg0->unk18 = func_0890383C(arg0);
                 arg0->unk1C = (arg0->unk18 - 1) / 7 + 1;
                 SND(0x13);
-                DIRTY((char *)arg0) = 1;
+                arg0->unkA72D = 1;
                 break;
             case 3:
                 arg0->unkD = 0x14;
@@ -101,7 +100,7 @@ s32 func_088F1664(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
             }
         } else if (arg1 & 0x2000) {
             ret = 0x2000;
-            if (DIRTY((char *)arg0)) {
+            if (*(u8 *)&arg0->unkA72D) {
                 memcpy(D_089CC438->unk4A0.unk6A064, D_089CC438->unk4A0.unk42FC, 0x38);
             }
             SND(0x14);
@@ -214,7 +213,7 @@ s32 func_088F1664(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
     }
     pad = arg1 & 8;
     if (pad) {
-        if (DIRTY((char *)arg0)) {
+        if (*(u8 *)&arg0->unkA72D) {
             memcpy(D_089CC438->unk4A0.unk6A064, D_089CC438->unk4A0.unk42FC, 0x38);
         }
     }

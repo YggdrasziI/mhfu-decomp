@@ -7,19 +7,19 @@
 typedef int s32;
 
 s32 func_0886E6A8(Unk08A62C7C *arg0) {
-    char *var_a2;
+    Unk08A62C7C_728 *var_a2;
     s32 temp_a0;
     s32 var_a1;
 
-    var_a2 = (char *)&arg0->unk728;
+    var_a2 = arg0->unk728;
     var_a1 = 0;
 loop_1:
-    temp_a0 = *(s32 *)var_a2;
+    temp_a0 = var_a2->unk0;
     if ((temp_a0 & 0x100) && ((temp_a0 & 0x31) == 0x31)) {
         return 1;
     }
     var_a1 += 1;
-    var_a2 += 8;
+    var_a2++;
     if (var_a1 >= 2) {
         return 0;
     }

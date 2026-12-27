@@ -18,7 +18,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-#define W(p, o) (*(s32 *)((char *)(p) + (o)))
 
 extern "C" {
 extern void func_08865E64(UnkObj_A *);
@@ -103,8 +102,8 @@ extern "C" void func_09AEB520_game_task(Unk089BC26C *s) {
         }
         func_09AD9B50_game_task(s, 0x200, 0);
         func_09ACF980_game_task(s, (unsigned int *)&q->unk20, 0.0f, 0.0f);
-        W((u8 *)q, 0x24) = s->unk1F4;
-        W((u8 *)q, 0x28) = 0;
+        q->unk24 = s->unk1F4;
+        q->unk28 = 0;
         func_09AC8CF8_game_task(s, (char *)(u8 *)&q->unk20);
         func_09AF1808_game_task(s, 8.0f);
         break;

@@ -31,7 +31,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 #define IS_LOCAL(o) ((o)->unk18 == D_089CC438->unk6AF0E)
 
 void Unk089BD35C::func_09B6B428_game_task() {
-    char *owner = ((char *)this->unk10);
+    UnkObj_A *owner = this->unk10;
     Vec v;
 
     this->func_09B67638_game_task(0);
@@ -39,7 +39,7 @@ void Unk089BD35C::func_09B6B428_game_task() {
     this->unk34 = 0;
     this->unk38 = 0;
     this->unk14 = 0;
-    if (func_088D6A1C((UnkObj_A *)owner, 0x45) == 1) {
+    if (func_088D6A1C(owner, 0x45) == 1) {
         this->unk8A = 1;
     } else {
         this->unk8A = 0;

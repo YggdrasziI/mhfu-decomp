@@ -49,7 +49,6 @@ extern u16 func_088147C8(Unk089CBBE4 *);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 }
 
-#define W(o, k) (*(s32 *)((o) + (k)))
 
 extern "C" void func_09AA4170_game_task(Unk09A652A0 *p, s32 kind)
 {
@@ -178,7 +177,7 @@ extern "C" void func_09AA4170_game_task(Unk09A652A0 *p, s32 kind)
                     }
                     p->unk672 = 0;
                 }
-                if (W((char *)p, 0x480) & 0xF00000) {
+                if (*(s32 *)&p->unk480 & 0xF00000) {
                     a = p->unk49C - 0x1555;
                     if (D_089CC438->unk6ADE4 == 1) {
                         a = a - (p->unk1F4 - 0x4000 - func_088147C8(D_089CBBE4));

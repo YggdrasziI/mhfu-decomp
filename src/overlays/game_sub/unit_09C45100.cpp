@@ -64,7 +64,7 @@ extern f32 func_088526F8(Unk089CC438 *);
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern u8 func_08865BAC(Unk09A652A0 *);
-extern char *func_08865F68(Unk09A652A0 *, s32);
+extern Mtx *func_08865F68(Unk09A652A0 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088D2674(Unk09A652A0 *, float, s32, s32);
 extern u8 func_088D6A1C(Unk09A652A0 *, u8);
@@ -124,7 +124,7 @@ static inline void vec_add_to(Vec *dst, Vec *b) {
     }
 }
 
-static inline void to_world(char *mtx, Vec *src, Vec *dst) {
+static inline void to_world(Mtx *mtx, Vec *src, Vec *dst) {
     asm {
         lv.q C100, 0(src)
         lv.q C200, 0(mtx)
@@ -172,7 +172,7 @@ void Unk09A652A0::vfunc_74() {
     Vec rot1;
     Vec scale;
     F4 col;
-    char *m;
+    Mtx *m;
     Unk09D19760 *base;
     char *far;
     s16 i;

@@ -9,13 +9,13 @@ typedef int s32;
 
 u8 func_09A872D8_game_task(Unk089BB330 *a0)
 {
-    u8 *p = ((u8 *)a0->unk1214);
+    Unk089BB330 *p = a0->unk1214;
     u8 ret = 0;
-    if (p[0x280] == 2) {
+    if (p->unk280 == 2) {
         ret = 1;
     }
-    if (p[0x298] == 0) {
-        if (p[0x299] == 0x1B || p[0x299] == 0x3A) {
+    if (p->unk298 == 0) {
+        if (p->unk299 == 0x1B || p->unk299 == 0x3A) {
             ret = 1;
         }
     }

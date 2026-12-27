@@ -33,7 +33,7 @@ extern void func_09C79370(UnkObj_A *, u8, u8, f32);
 extern void func_09CB9A60(Vec *, u16, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern char *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_09D26E10_em14(Unk09AC46B0 *p, s32 frame, s32 id);
 extern void func_09D26EA0_em14(Unk09AC46B0 *p);
 
@@ -51,7 +51,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void mtx_copy(Mtx *dst, char *src) {
+static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
         lv.q C000, 0(src)
         lv.q C010, 0x10(src)

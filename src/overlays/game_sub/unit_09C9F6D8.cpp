@@ -6,6 +6,7 @@
  * same file. Each function's types live in a namespace of its own and its
  * pragmas are scoped with push/pop.
  */
+#include "unk_model.h"
 #include "unk_draw.h"
 #include "unk_objects.h"
 #include "unk_files.h"
@@ -1714,14 +1715,14 @@ void Unk089BDFD0::func_09CA2870_game_sub(Unk09D19760_19BC0 *a1) {
     Unk09D19760 *g;
     f32 s;
     s8 idx;
-    char *tex;
+    UnkObj_A_50 *tex;
     UnkObj_A_70 *pal;
 
     p = &this->unk60_2[a1->unk20];
     k = 1;
     idx = func_088DE060(D_09A4F0D0, this->unk460);
     g = D_09D19760_game_sub;
-    tex = (char *)&g->unk194A0[(u8)idx];
+    tex = &g->unk194A0[(u8)idx];
     pal = &g->unk19A20[(u8)idx];
     s = this->func_09CA5D20_game_sub();
     scale.x = s * (p->unk30.x * p->unk10);
@@ -1793,7 +1794,7 @@ void Unk089BDFD0::func_09CA2870_game_sub(Unk09D19760_19BC0 *a1) {
         break;
     }
     GE_PUT(0xE7000001);
-    func_08861D7C((UnkObj_A_50 *)tex, pal, &m, mode, k, col);
+    func_08861D7C(tex, pal, &m, mode, k, col);
     GE_PUT(0xE7000000);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);
@@ -1903,7 +1904,7 @@ void Unk089BDFD0::func_09CA3938_game_sub(Unk09D19760_19BC0 *arg1) {
     Vec rot;
     Unk089BDFD0_60 *e;
     UnkObj_A_50 *mdl;
-    char *tex;
+    UnkObj_A_70 *tex;
     s16 mode;
     u16 flags;
     s8 r;
@@ -1922,10 +1923,10 @@ void Unk089BDFD0::func_09CA3938_game_sub(Unk09D19760_19BC0 *arg1) {
             return;
         }
         mdl = &D_09D19760_game_sub->unk194A0[(u8)r];
-        tex = (char *)&D_09D19760_game_sub->unk19A20[(u8)r];
+        tex = &D_09D19760_game_sub->unk19A20[(u8)r];
     } else {
         mdl = &D_09D19760_game_sub->unk19040[0];
-        tex = (char *)&D_09D19760_game_sub->unk19460[0];
+        tex = &D_09D19760_game_sub->unk19460[0];
     }
     col.w = e->unk20;
     switch (this->unk24) {
@@ -2410,7 +2411,7 @@ void Unk089BDFD0::func_09CA3938_game_sub(Unk09D19760_19BC0 *arg1) {
     }
     *D_089CC000 = 0xE7000001;
     D_089CC000 += 1;
-    func_08861D7C(mdl, (UnkObj_A_70 *)tex, &m, mode, k, col);
+    func_08861D7C(mdl, tex, &m, mode, k, col);
     *D_089CC000 = 0xE7000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4A000000;

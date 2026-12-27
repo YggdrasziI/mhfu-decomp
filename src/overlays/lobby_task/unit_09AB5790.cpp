@@ -369,7 +369,7 @@ void Unk089BAFB8::vfunc_0C() {
     u8 n2;
     u8 *ids2;
     UnkObj_A_80_110 *bone2;
-    char *b;
+    UnkObj_A_70 *b;
 
     ge_put(0x23000001);
     ge_put(0xC6000107);
@@ -521,14 +521,14 @@ void Unk089BAFB8::vfunc_0C() {
     }
     if (KIND == 0x11) {
         a = &D_09D19760->unk19040[0];
-        b = (char *)&D_09D19760->unk19460[0];
+        b = &D_09D19760->unk19460[0];
         mtx_copy(MTX, &world);
         vec_set(&ofs, 0.0f, D_09B08620_lobby_task, D_09B08628_lobby_task, 0.0f);
         vec_rot_y(&ofs, 6.2831855f * (360.0f * (float)this->unk1F4 / 65536.0f / 360.0f) +
                             D_09B07CE4_lobby_task[KIND][0]);
         vec_add((Vec *)&world.m[12], *(Vec *)&world.m[12], ofs);
         func_08862354(&world, a->unk10);
-        func_0886171C(a, 0, (UnkObj_A_70 *)b, (u8)(this->unk4E0 + 0x11));
+        func_0886171C(a, 0, b, (u8)(this->unk4E0 + 0x11));
     }
     bone2 = mdl->unk110[0];
     if (MODE == 5 && POSE == 7) {

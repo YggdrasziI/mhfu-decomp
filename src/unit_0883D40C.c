@@ -23,7 +23,7 @@ extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 u8 func_0883D40C(Unk089CBBEC *arg0) {
     char *p;
 
-    p = *(char **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk2F4;
     if (p == 0 || func_0883B498(arg0, *(u16 *)(p + 0x1E6)) == -1) {
         return 0;
     }

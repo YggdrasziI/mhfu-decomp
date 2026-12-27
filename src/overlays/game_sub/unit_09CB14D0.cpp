@@ -78,7 +78,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 void func_09CB14D0_game_sub(s32 a, Unk09AC46B0 *owner, Vec *pos, f32 x, f32 y, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, u8 i) {
     Unk089BE0C0 *o;
     Unk09D19760 *gl;
-    char *own;
+    UnkObj_A *own;
     Vec v;
 
     o = func_09C307D8_game_sub(D_09D19760_game_sub);
@@ -108,11 +108,11 @@ void func_09CB14D0_game_sub(s32 a, Unk09AC46B0 *owner, Vec *pos, f32 x, f32 y, s
         gl->unk19030.unk4++;
         switch (o->unk60 & 0xF) {
         case 4:
-            own = ((char *)o->unkC);
+            own = o->unkC;
             vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
             vec_rot_y(&v, o->unk68);
             vec_add(&o->unk70, &v, &o->unk10);
-            func_09ACB3E0((UnkObj_A *)own, o->unk88, o->unk8C, func_08866284((UnkObj_A *)own), 1, &o->unk10, o->unk90);
+            func_09ACB3E0(own, o->unk88, o->unk8C, func_08866284(own), 1, &o->unk10, o->unk90);
             break;
         }
     }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_text.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -70,14 +71,14 @@ static inline float sqrt_vfpu(float x) {
 }
 
 void func_08847CB0(Unk089CBBEC *arg0) {
-    char *p = ((char *)arg0->unk530);
+    Unk088CE05C *p = arg0->unk530;
     s32 mask;
     s16 i;
     s32 off;
     Unk089CC438 *g = D_089CC438;
     char buf[0x30];
 
-    if ((s32)((*(u32 *)(p + 0x614) & 2) != 0) != 0) {
+    if ((s32)(((u32)p->unk614 & 2) != 0) != 0) {
         if ((char)D_08A62C7C->unk12D == 0) {
             mask = g->unk410[0];
         } else {
@@ -128,7 +129,7 @@ void func_08847CB0(Unk089CBBEC *arg0) {
             }
         }
         {
-            u8 n = p[0x55D];
+            u8 n = p->unk55D;
             func_0882AF70(arg0, (n & 7) * 28 + 0xE6, (n >> 3) * 24 + 0x36, 0x1A, 0x1A, 0x49);
         }
         func_0882A9DC(arg0, 0xEB, 0x99, 0x1C);
@@ -136,14 +137,14 @@ void func_08847CB0(Unk089CBBEC *arg0) {
             f32 h = (f32)(arg0->unk59E & 0x1F);
             s32 c = (u8)(u32)(45.0f * sqrt_vfpu(h));
             f32 s = 32.0f * (1.0f + 0.17960416f * sqrt_vfpu(31.0f - h));
-            u8 n = p[0x55D];
+            u8 n = p->unk55D;
             f32 o = 2.0f + (0.5f * s - 16.0f);
             s32 w; /* arguments are evaluated right to left: w = s in arg 5 keeps the trunc after the conversions */
             func_0882C11C(arg0, ((f32)((n & 7) * 28 + 0xE6) - o),
                           ((f32)((n >> 3) * 24 + 0x36) - o), w, w = s, 0xFF, 0xFF, 0xFF, c, 0x49);
         }
         {
-            u8 idx = p[0x55D];
+            u8 idx = p->unk55D;
             u16 id = (mask & (1 << (idx & 0x1F))) ? 0 : D_089CC438->unk390[idx].unk0;
             char *text;
             if (id == 0) {

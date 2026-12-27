@@ -32,13 +32,11 @@ extern void func_09A8B478_game_task(Unk09A652A0 *);
 void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1);
 }
 
-#define W(p, o) (*(s32 *)((p) + (o)))
 #define UW(p, o) (*(u32 *)((p) + (o)))
-#define H(p, o) (*(s16 *)((p) + (o)))
 #define TST(p, o, m) ((s32)((UW(p, o) & (m)) != 0))
 
 void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1) {
-    u32 flags = UW((char *)p, 0x480);
+    u32 flags = *(u32 *)&p->unk480;
     s32 done;
 
     if (!(flags & 0x200)) {
@@ -65,11 +63,11 @@ void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1) {
     }
     if (arg1 == 0) {
         vec_copy(&p->unk200, (Vec *)((char *)p + 0x650));
-        H((char *)p, 0x320) = p->unk1F4;
+        p->unk320 = p->unk1F4;
         p->unk670 = 0;
-        W((char *)p, 0x660) = 0;
-        W((char *)p, 0x664) = 0;
-        W((char *)p, 0x668) = 0;
+        *(s32 *)&p->unk660 = 0;
+        *(s32 *)&p->unk664 = 0;
+        *(s32 *)&p->unk668 = 0;
     }
     done = 0;
     if (arg1 == 0) {
@@ -97,13 +95,13 @@ void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1) {
             func_09BADF78_game_task(p);
             break;
         case 10:
-            if (p->unk1120 == 3 || (UW((char *)p, 0x480) & 0x3000) == 0x3000) {
+            if (p->unk1120 == 3 || (*(u32 *)&p->unk480 & 0x3000) == 0x3000) {
                 func_09BB6A20_game_task(p);
             }
             break;
         case 1:
         case 5:
-            if (p->unk1120 == 3 || (UW((char *)p, 0x480) & 0x3000) == 0x3000) {
+            if (p->unk1120 == 3 || (*(u32 *)&p->unk480 & 0x3000) == 0x3000) {
                 func_09BA4050_game_task(p);
             }
             break;

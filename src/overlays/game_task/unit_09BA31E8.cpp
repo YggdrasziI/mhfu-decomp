@@ -11,7 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define F32(p, o) (*(f32 *)((p) + (o)))
 
 extern "C" {
 
@@ -33,7 +32,7 @@ s32 func_09BA31E8_game_task(Unk09A652A0 *p, s32 a) {
         return 0;
     case 2:
     case 3:
-        func_088D5C74(p, p->unk324[0], 0, (s16)(F32((char *)p, 0x90) - 2.0f));
+        func_088D5C74(p, p->unk324[0], 0, (s16)(p->unk80.unk10[0].unk0 - 2.0f));
         p->unk46A = 2;
         return 1;
     default:

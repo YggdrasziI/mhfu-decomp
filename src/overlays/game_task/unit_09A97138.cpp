@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A97138_game_task.
  */
+#include "unk_model.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 
@@ -72,14 +73,14 @@ void Unk09A652A0::vfunc_50() {
     VecC pos;
     VecC scale;
     float mtx[16] __attribute__((aligned(16)));
-    char *a;
+    UnkObj_A_50 *a;
     s16 s;
     s32 n;
     float t;
     u16 id;
 
     scale.set(1.0f, 1.0f, 1.0f, 0.0f);
-    a = (char *)&D_09D19760->unk19040[0];
+    a = &D_09D19760->unk19040[0];
     if (this->unk1138 != 0) {
         func_09A98A10_game_task(this, this->unk113A);
         return;
@@ -245,7 +246,7 @@ void Unk09A652A0::vfunc_50() {
         rot.set(1.5707964f, 0.0f, -1.5707964f, 0.0f);
         pos.set(-10.0f, 0.0f, 0.0f, 0.0f);
         func_08865044((char *)this, mtx, 0x12, (Vec *) &pos, (Vec *) &rot, (Vec *) &scale);
-        func_08862BB8((UnkObj_A_50 *)a, 0x95, 0xFF);
+        func_08862BB8(a, 0x95, 0xFF);
         func_088D18F0((char *)this, mtx, 0x95);
         return;
     case 0x3F6:

@@ -35,12 +35,12 @@ static inline s32 online(u8 t) {
 }
 
 static inline s32 check_a(void) {
-    char *e = (char *)&D_09A5242C->unk188;
+    Unk09A5242C_188 *e = D_09A5242C->unk188;
     s32 n = 0;
     s32 i;
 
-    for (i = 0; i < 10; i++, e += 0x1090) {
-        if ((*(u16 *)(e + 0x10) & 0x3F) == 0x3F) {
+    for (i = 0; i < 10; i++, e++) {
+        if ((e->unk10 & 0x3F) == 0x3F) {
             n++;
         }
     }

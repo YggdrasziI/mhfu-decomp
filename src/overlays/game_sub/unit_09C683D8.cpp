@@ -29,9 +29,9 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk089BDCD8 *func_09C2E100_game_sub(Unk09D19760 *);
 extern Unk08A62C7C_768_0 *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
 extern u8 func_09AC5770(UnkObj_A *);
-extern char *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
-static inline void to_world(char *mtx, Vec *src, Vec *dst) {
+static inline void to_world(Mtx *mtx, Vec *src, Vec *dst) {
     asm {
         lv.q C100, 0(src)
         lv.q C200, 0(mtx)
@@ -164,7 +164,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 void func_09C683D8_game_sub(UnkObj_A *ent, u8 a, s16 b, u8 c) {
     Unk089BDCD8 *o;
     Unk08A62C7C_768_0 *s;
-    char *m;
+    Mtx *m;
     Vec v;
     Vec out;
     Unk09D19760 *g;
@@ -185,13 +185,13 @@ void func_09C683D8_game_sub(UnkObj_A *ent, u8 a, s16 b, u8 c) {
             o->unk62 = func_09AC5770(ent);
             *(u8 *)&o->unk69 = c;
             m = func_08865F68(ent, o->unk62);
-            o->unk10.x = *(f32 *)(m + 0x30);
-            o->unk10.y = *(f32 *)(m + 0x34);
-            o->unk10.z = *(f32 *)(m + 0x38);
+            o->unk10.x = m->m[12];
+            o->unk10.y = m->m[13];
+            o->unk10.z = m->m[14];
             m = func_08865F68(ent, o->unk62);
             vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);
             to_world(m, &v, &out);
-            o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - *(f32 *)(m + 0x38)), out.x - *(f32 *)(m + 0x30)) / 6.2831855f) + 0x4000;
+            o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - m->m[14]), out.x - m->m[12]) / 6.2831855f) + 0x4000;
             g = D_09D19760_game_sub;
             o->unk8 = 0;
             o->unk4 = 0;

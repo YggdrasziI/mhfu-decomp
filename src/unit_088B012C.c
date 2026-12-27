@@ -6,6 +6,8 @@
  * last parameter loads the global first argument before the others.
  */
 
+#include "unk_types_boot.h"
+
 typedef int s32;
 typedef signed char s8;
 typedef short s16;
@@ -19,13 +21,13 @@ extern void memcpy(void *dst, const void *src, int size);
  * the last three arguments before the load of D_09A202D0. */
 extern s32 func_088ADA44(s32 id, u8 *mac, u16 port, void *data, s16 len, u16 count);
 
-s32 func_088B012C(char *arg0) {
+s32 func_088B012C(Unk088AFE78_r *arg0) {
     s8 any[6] = {-1, -1, -1, -1, -1, -1};
     u8 addr[16];
     s32 ret;
 
     memcpy(addr, any, 6);
-    ret = func_088ADA44(D_09A202D0, addr, 0x2710, arg0 + 4, *(u16 *)arg0 + 0x14, *(u8 *)(arg0 + 0x14));
+    ret = func_088ADA44(D_09A202D0, addr, 0x2710, &arg0->unk4, arg0->unk0 + 0x14, arg0->unk4.unk1.unk10);
     if (ret < 0) {
         return ret;
     }

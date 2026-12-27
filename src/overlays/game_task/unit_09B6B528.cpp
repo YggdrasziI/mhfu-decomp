@@ -22,14 +22,14 @@ extern char D_09BFDEE8_game_task[];
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
 void Unk089BD35C::func_09B6B528_game_task() {
-    char *owner = ((char *)this->unk10);
+    UnkObj_A *owner = this->unk10;
 
     this->func_09B67638_game_task(0);
     this->func_09B674C0_game_task((UnkObj_A *)((char *)this->unk10), D_09BFDEF0_game_task[this->unkD], D_09BFDEE8_game_task);
     this->unk34 = D_09BFDD88_game_task[this->unk26];
     this->unk38 = 0;
     this->unk14 = 0;
-    if (func_088D6A1C((UnkObj_A *)owner, 0x45) == 1) {
+    if (func_088D6A1C(owner, 0x45) == 1) {
         this->unk8A = 1;
     } else {
         this->unk8A = 0;

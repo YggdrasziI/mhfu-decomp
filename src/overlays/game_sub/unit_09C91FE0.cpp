@@ -45,7 +45,7 @@ void Unk089BDEB8::vfunc_20() {
     Unk089BDEB8_60 *r;
     s16 i;
     s16 none;
-    char *p0C = ((char *)this->unkC);
+    UnkObj_A *p0C = this->unkC;
 
     this->unk48 |= 0x10;
     r = this->unk60;
@@ -88,7 +88,7 @@ void Unk089BDEB8::vfunc_20() {
             r++;
         }
     }
-    if (none != 0 || (u8)func_08865BAC((UnkObj_A *)p0C) == 0) {
+    if (none != 0 || (u8)func_08865BAC(p0C) == 0) {
         this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {

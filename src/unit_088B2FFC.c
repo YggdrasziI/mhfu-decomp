@@ -29,10 +29,10 @@ extern Rec D_09A299B0[];
 
 extern void memcpy(void *, void *, s32);
 extern s32 func_088B04EC(Rec *);
-extern void func_088B2854(Unk088B2854_0 *, Rec *, u8 *, Rec *);
+extern void func_088B2854(Unk088B21D0_0 *, Rec *, u8 *, Rec *);
 
 void func_088B2FFC(Unk088B48A4_0 *arg0) {
-    Unk088B2854_0 a;
+    Unk088B21D0_0 a;
     s32 i;
     Rec *rec;
 

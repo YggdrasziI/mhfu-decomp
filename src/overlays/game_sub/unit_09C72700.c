@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C72700_game_sub.
  */
+#include "unk_mtx.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 /* func_09C72700_game_sub (game_sub.ovl, ULES01213)
@@ -18,9 +19,9 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 
-static inline void to_world(char *mtx, Vec *src, Vec *dst) {
+static inline void to_world(Mtx *mtx, Vec *src, Vec *dst) {
     asm {
         lv.q C100, 0(src)
         lv.q C200, 0(mtx)
@@ -151,7 +152,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 }
 
 void func_09C72700_game_sub(Unk09D19760_19030_0 *o, char *ent, s32 c, s32 kind) {
-    char *m;
+    Mtx *m;
     Vec v;
     Vec out;
 
@@ -180,7 +181,7 @@ void func_09C72700_game_sub(Unk09D19760_19030_0 *o, char *ent, s32 c, s32 kind) 
         m = func_08865F68((UnkObj_A *)ent, c);
         vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);
         to_world(m, &v, &out);
-        o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - *(f32 *)(m + 0x38)), out.x - *(f32 *)(m + 0x30)) / 6.2831855f) + 0x4000;
+        o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - m->m[14]), out.x - m->m[12]) / 6.2831855f) + 0x4000;
         break;
     case 0x1A:
         o->unk40 = *(u8 *)(ent + 0x5C9);

@@ -11,7 +11,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-#define U32(p, o) (*(u32 *)((p) + (o)))
 
 extern "C" {
 
@@ -28,7 +27,7 @@ static inline bool is_self(Unk09A652A0 *p) {
 }
 
 static inline u8 guard(Unk09A652A0 *p) {
-    u32 w = U32((char *)p, 0x480);
+    u32 w = *(u32 *)&p->unk480;
     if ((bool)(p->unk410 & 8) == 1 && (w & 0x200)) {
         return 1;
     }

@@ -1,6 +1,7 @@
 /* unit_09AE4D98: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE4D98_lobby_task.
  */
+#include "unk_equip.h"
 #include "unk_box.h"
 #include "unk_text.h"
 #include "unk_objects.h"
@@ -41,7 +42,7 @@ extern s16 D_09B0AF0E_lobby_task;
 extern void func_08819CF8(Unk089CBBEC *, u8);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
-extern void func_08825EE8(Unk089CBBEC *, char *, char *, s16, s16, s32, s32);
+extern void func_08825EE8(Unk089CBBEC *, char *, Unk089CC438_4C0 *, s16, s16, s32, s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09AEC6A0_lobby_task(Unk09B22D70_A888 *, s16, s32, s32);
@@ -54,7 +55,7 @@ extern void func_09AE93F0_lobby_task(Unk09B22D70_A888 *, char *, s16, s16, s32);
 void func_09AE4D98_lobby_task(Unk09B22D70_A888 *o) {
     u32 flags;
     s32 attr;
-    char *name;
+    Unk089CC438_4C0 *name;
 
     func_08890DE8(D_08A631A8, 14, 14);
     switch (o->unk3A) {
@@ -92,9 +93,9 @@ void func_09AE4D98_lobby_task(Unk09B22D70_A888 *o) {
                 attr |= 8;
             }
         }
-        name = ((char *)o->unk50);
+        name = o->unk50;
         if (name != 0) {
-            if (*(u8 *)name != 0) {
+            if (name->unk0 != 0) {
                 func_08825EE8(D_089CBBEC, ((char *)o->unk4C), name, D_09B0AEF8_lobby_task, D_09B0AEFA_lobby_task, attr, 1);
             } else {
                 o->func_09AE9140_lobby_task(D_09B0AEF8_lobby_task, D_09B0AEFA_lobby_task, 0xFF);

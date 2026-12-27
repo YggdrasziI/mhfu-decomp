@@ -41,11 +41,11 @@ Unk08A62C7C_768_0 *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
 void func_0886CE10(Unk08A62C7C *, s32);
 void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
 s32 func_0886CDF8(Unk08A62C7C *, s32);
-char *func_08865F68(UnkObj_A *, s16);
+Mtx *func_08865F68(UnkObj_A *, s16);
 
 void Unk089BDCD8::vfunc_20() {
     Unk08A62C7C_768_0 *e;
-    char *m;
+    Mtx *m;
     s32 r;
 
     UnkObj_A *o = this->unkC;
@@ -77,9 +77,9 @@ void Unk089BDCD8::vfunc_20() {
         if (this->unk38 > this->unk60) {
             if (this->unk68 == 0) {
                 m = func_08865F68(this->unkC, this->unk62);
-                this->unk10.x = *(f32 *)(m + 0x30);
-                this->unk10.y = *(f32 *)(m + 0x34);
-                this->unk10.z = *(f32 *)(m + 0x38);
+                this->unk10.x = m->m[12];
+                this->unk10.y = m->m[13];
+                this->unk10.z = m->m[14];
             }
             this->func_09C69708_game_sub();
             r = this->func_09C68FE8_game_sub();

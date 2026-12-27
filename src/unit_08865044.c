@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_mtx.h"
 #include "unk_objects.h"
 
 /* func_08865044: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
@@ -10,7 +11,7 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-extern void *func_08865F68(UnkObj_A *arg0, s32 arg1);
+extern Mtx *func_08865F68(UnkObj_A *arg0, s32 arg1);
 
 static inline void xform3(float *mtx, float *src, Vec *dst) {
     asm {

@@ -3,22 +3,19 @@
  * Bounds (hypothesis): one function (appends a big-endian 32-bit value to a buffer) between unrelated code.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    u16 unk0;
-    u16 pos;
-} Buf;
+void func_088B0044(Unk088AFE78_r *b, u32 v) {
+    u8 *p = &b->unk18[b->unk2];
 
-void func_088B0044(Buf *b, u32 v) {
-    u8 *p = (u8 *)b + b->pos;
-
-    p[0x18] = v >> 24;
-    p[0x19] = v >> 16;
-    p[0x1A] = v >> 8;
-    p[0x1B] = v;
+    p[0] = v >> 24;
+    p[1] = v >> 16;
+    p[2] = v >> 8;
+    p[3] = v;
     b->unk0 += 4;
-    b->pos += 4;
+    b->unk2 += 4;
 }

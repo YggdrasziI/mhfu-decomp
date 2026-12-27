@@ -7,6 +7,34 @@
  * above it (_N: from the parameter N of the function, _r: from its result); the words after a field are the role
  * that the units gave to it. */
 
+/* func_088B21D0 (parameter 1), func_088B6BFC (parameter 1) */
+typedef struct Unk088B21D0_0 {
+    /* 0x0 */ signed char unk0[20];
+} Unk088B21D0_0; /* 0x14 bytes */
+
+/* func_088AFE78 (result), D_09A202EA: the message that is built. The writers advance unk0 and unk2 (func_088AFFE8, func_088B0010) */
+typedef struct Unk088AFE78_r {
+    /* 0x0 */ unsigned short unk0; /* length */
+    /* 0x2 */ unsigned short unk2; /* position in unk18 */
+    /* 0x4 */ union {
+        Unk088B21D0_0 unk0;
+        struct {
+            /* 0x4 */ unsigned char unk0;
+            /* 0x5 */ unsigned char unk1;
+            /* 0x6 */ unsigned char unk2[2]; /* request */
+            /* 0x8 */ unsigned char unk4[2]; /* unk2 of the message, high byte first (func_088AFFD0) */
+            /* 0xA */ unsigned char unk6[2]; /* sequence number, high byte first */
+            /* 0xC */ unsigned char unk8[2]; /* status (func_088AFFBC) */
+            /* 0xE */ unsigned char unkA[6]; /* D_09A202B8 */
+            /* 0x14 */ unsigned char unk10;
+            /* 0x15 */ unsigned char unk11;
+            /* 0x16 */ unsigned char unk12;
+            /* 0x17 */ unsigned char unk13;
+        } unk1;
+    } unk4;
+    /* 0x18 */ unsigned char unk18[0x300];
+} Unk088AFE78_r; /* 0x318 bytes */
+
 /* func_08821828 (parameter 2), func_08821828 (parameter 3) */
 typedef struct Unk08821828_1 {
     /* 0x0 */ unsigned char unk0;
@@ -131,45 +159,10 @@ typedef struct Unk088AB500_2 {
     } unk4;
 } Unk088AB500_2;
 
-/* func_088AE718 (parameter 1) */
-typedef struct Unk088AE718_0 {
-    /* 0x0 */ signed char unk0[20];
-} Unk088AE718_0; /* 0x14 bytes */
-
 /* func_088AEF64 (parameter 1), func_088B7A10 (parameter 1) */
 typedef struct Unk088AEF64_0 {
     /* 0x0 */ signed char unk0[8];
 } Unk088AEF64_0; /* 0x8 bytes */
-
-/* func_088AF110 (parameter 1) */
-typedef struct Unk088AF110_0 {
-    /* 0x0 */ signed char unk0[20];
-} Unk088AF110_0; /* 0x14 bytes */
-
-/* func_088AF25C (parameter 1) */
-typedef struct Unk088AF25C_0 {
-    /* 0x0 */ signed char unk0[20];
-} Unk088AF25C_0; /* 0x14 bytes */
-
-/* func_088AF364 (parameter 1) */
-typedef struct Unk088AF364_0 {
-    /* 0x0 */ signed char unk0[20];
-} Unk088AF364_0; /* 0x14 bytes */
-
-/* func_088AF5E4 (parameter 1) */
-typedef struct Unk088AF5E4_0 {
-    /* 0x0 */ signed char unk0[20];
-} Unk088AF5E4_0; /* 0x14 bytes */
-
-/* func_088B14C0 (parameter 1) */
-typedef struct Unk088B14C0_0 {
-    /* 0x0 */ signed char unk0[20];
-} Unk088B14C0_0; /* 0x14 bytes */
-
-/* func_088B2854 (parameter 1) */
-typedef struct Unk088B2854_0 {
-    /* 0x0 */ signed char unk0[20];
-} Unk088B2854_0; /* 0x14 bytes */
 
 typedef struct Unk088B3A3C_0_0 {
     /* 0x0 */ signed char unk0[8];
@@ -526,16 +519,6 @@ typedef struct Unk088AAED0_0 {
     /* 0x12 */ unsigned short unk12; /* local port */
 } Unk088AAED0_0; /* 0x14 bytes */
 
-/* func_088B21D0 (parameter 1), func_088B6BFC (parameter 1) */
-typedef struct Unk088B21D0_0 {
-    /* 0x0 */ signed char unk0[20];
-} Unk088B21D0_0; /* 0x14 bytes */
-
-/* func_088B2300 (parameter 1), func_088B25B4 (parameter 1) */
-typedef struct Unk088B2300_0 {
-    /* 0x0 */ signed char unk0[20];
-} Unk088B2300_0; /* 0x14 bytes */
-
 /* D_08960B9C */
 typedef struct Unk08960B9C {
     /* 0x0 */ unsigned short unk0;
@@ -564,21 +547,6 @@ typedef struct Unk09CD8FB0 {
     /* 0x32 */ unsigned char unk32;
     /* 0x33 */ unsigned char unk33;
 } Unk09CD8FB0; /* 0x34 bytes */
-
-/* func_088B158C (parameter 1) */
-typedef struct Unk088B158C_0 {
-    /* 0x0 */ signed char unk0[20];
-} Unk088B158C_0; /* 0x14 bytes */
-
-/* func_088B20C4 (parameter 1) */
-typedef struct Unk088B20C4_0 {
-    /* 0x0 */ signed char unk0[20];
-} Unk088B20C4_0; /* 0x14 bytes */
-
-/* func_088B24E4 (parameter 1) */
-typedef struct Unk088B24E4_0 {
-    /* 0x0 */ signed char unk0[20];
-} Unk088B24E4_0; /* 0x14 bytes */
 
 /* D_09A29174, D_09A28B98 */
 typedef struct Unk09A29174 {

@@ -163,7 +163,7 @@ void Unk089BD72C::func_09B8E808_game_task() {
                 set_1A0((char *)this);
                 return;
             }
-            if (this->unk68 == 0 || *(u8 *)((char *)this->unk68 + 0x1D4) == 3) {
+            if (this->unk68 == 0 || this->unk68->unk1D4 == 3) {
                 set_1B0((char *)this);
                 return;
             }

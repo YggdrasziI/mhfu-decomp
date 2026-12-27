@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -14,23 +16,23 @@ extern u8 D_09A20609;
 extern int memcpy(void *, void *, s32);
 extern int memset(void *, s32, s32);
 
-void func_088AEEB8(char *arg0, u16 arg1) {
+void func_088AEEB8(Unk088AFE78_r *arg0, u16 arg1) {
     s32 temp_a0;
 
-    memset(arg0 + 0x18, 0, 0x300);
-    memcpy(arg0 + 0xE, &D_09A202B8, 6);
+    memset(arg0->unk18, 0, 0x300);
+    memcpy(arg0->unk4.unk1.unkA, &D_09A202B8, 6);
     temp_a0 = arg1 & 0xFFFF;
-    *(u8 *)(arg0 + 6) = (s8) ((s32) (temp_a0 & 0xFF00) >> 8);
-    *(u8 *)(arg0 + 7) = temp_a0;
-    *(u8 *)(arg0 + 5) = 2;
-    *(u16 *)arg0 = 0;
-    *(u16 *)(arg0 + 2) = 0;
-    *(u8 *)(arg0 + 4) = 1;
-    *(u8 *)(arg0 + 0x14) = 0;
-    *(u8 *)(arg0 + 0xA) = (u8) D_09A20608;
-    *(u8 *)(arg0 + 0xB) = (u8) D_09A20609;
-    *(u8 *)(arg0 + 0xC) = 0;
-    *(u8 *)(arg0 + 0xD) = 0;
-    *(u8 *)(arg0 + 0x16) = 0xFF;
-    *(u8 *)(arg0 + 0x17) = 0xFF;
+    arg0->unk4.unk1.unk2[0] = (s8) ((s32) (temp_a0 & 0xFF00) >> 8);
+    arg0->unk4.unk1.unk2[1] = temp_a0;
+    arg0->unk4.unk1.unk1 = 2;
+    arg0->unk0 = 0;
+    arg0->unk2 = 0;
+    arg0->unk4.unk1.unk0 = 1;
+    arg0->unk4.unk1.unk10 = 0;
+    arg0->unk4.unk1.unk6[0] = (u8) D_09A20608;
+    arg0->unk4.unk1.unk6[1] = (u8) D_09A20609;
+    arg0->unk4.unk1.unk8[0] = 0;
+    arg0->unk4.unk1.unk8[1] = 0;
+    arg0->unk4.unk1.unk12 = 0xFF;
+    arg0->unk4.unk1.unk13 = 0xFF;
 }

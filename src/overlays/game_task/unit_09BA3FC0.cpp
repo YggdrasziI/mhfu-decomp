@@ -11,7 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define S32(p, o) (*(s32 *)((p) + (o)))
 
 extern "C" {
 
@@ -21,7 +20,7 @@ void func_09BA3FC0_game_task(Unk09A652A0 *p, s32 b) {
     } else {
         p->vfunc_6C(0, 0x17, 0);
     }
-    if (S32((char *)p, 0x480) & 0x200) {
+    if (*(s32 *)&p->unk480 & 0x200) {
         p->unk111C |= 0x2000;
     }
 }

@@ -38,7 +38,7 @@ static inline u16 cur_id(Unk089CC438 *g) {
 }
 
 void Unk089BD5D8::func_09B87318_game_task() {
-    char *e = ((char *)this->unk10);
+    UnkObj_A *e = this->unk10;
     s32 d;
 
     switch (this->unk89) {
@@ -103,7 +103,7 @@ void Unk089BD5D8::func_09B87318_game_task() {
         }
         break;
     }
-    this->func_09B87180_game_task((UnkObj_A *)e);
+    this->func_09B87180_game_task(e);
 }
 
 }

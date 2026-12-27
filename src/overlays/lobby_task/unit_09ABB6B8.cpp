@@ -1,6 +1,7 @@
 /* unit_09ABB6B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABB6B8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_classes.h"
 #include "unk_shop.h"
 #include "unk_player.h"
@@ -210,7 +211,7 @@ void func_09ABB6B8_lobby_task(Unk089BB034 *self) {
     s32 i;
     f32 dist;
     f32 range;
-    char *player;
+    Unk088CE05C *player;
 
     func_09ABC9E0_lobby_task(self);
     func_09ADB550_lobby_task(D_09B23A98_lobby_task, self, self->unk1E8);
@@ -230,9 +231,9 @@ void func_09ABB6B8_lobby_task(Unk089BB034 *self) {
     if ((self->unk4E9 & 0x10) != 0 || (self->unk4E9 & 0x20) != 0) {
         Unk09A4F0C4 *mgr = D_09A4F0C4;
 
-        player = (char *)func_088DCEBC((Unk09A4F0C4 *)mgr, D_089CC438->unk28);
+        player = func_088DCEBC((Unk09A4F0C4 *)mgr, D_089CC438->unk28);
         if (player != 0) {
-            dist = vec_dist(&self->unk200, (Vec *)(player + 0x200));
+            dist = vec_dist(&self->unk200, &player->unk200);
             if ((self->unk4E9 & 0x10) != 0) {
                 range = 2000.0f;
             } else if ((self->unk4E9 & 0x20) != 0) {

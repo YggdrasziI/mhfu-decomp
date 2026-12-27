@@ -40,14 +40,14 @@ static inline Unk089BE020 *alloc_obj(void) {
 extern "C" Unk089BE020 *func_09C2FA50_game_sub(Unk09D19760 *p) {
     Unk089BE020 *o = alloc_obj();
     u32 n;
-    char *r;
+    Unk09A4F060_0 *r;
 
     if (o != 0) {
         n = p->unk1902C;
         p->unk1902C = n + 1;
         o->unk20 = (n << 8 >> 8) | 0x1E000000;
-        r = (char *)D_09A4F060->unk0;
-        o->func_09C56EB8_game_sub((UnkObj_A_50 *)(r + 0x1D0), 0, (UnkObj_A_70 *)(r + 0x70));
+        r = D_09A4F060->unk0;
+        o->func_09C56EB8_game_sub(&r->unk1D0, 0, &r->unk70);
         return o;
     }
     return 0;

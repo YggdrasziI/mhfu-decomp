@@ -43,7 +43,7 @@ void func_09C27610_game_sub(void)
 {
     char buf[0x80];
     char *a;
-    char *rec;
+    Unk089CC438_696FC *rec;
     u64 mask;
     char *b;
     u8 i;
@@ -52,7 +52,7 @@ void func_09C27610_game_sub(void)
     s32 k;
     u64 v;
 
-    rec = (char *)&D_089CC438->unk4A0.unk6974C;
+    rec = D_089CC438->unk4A0.unk6974C;
     i = 0;
     do {
         if (D_089CC438->unk4A0.unk69D08[i] != 0) {
@@ -63,7 +63,7 @@ void func_09C27610_game_sub(void)
                 g = D_089CC438;
                 v = *(u64 *)(k + (s32)g);
                 if ((v & mask) != 0) {
-                    sprintf(buf, func_09A7B790(D_09B22D70, D_09B05D02), func_09A7B790(D_09B22D70, D_09B05300[(u8)rec[1]]), func_0885151C((Unk089CC438 *)g, D_089AD120[j]));
+                    sprintf(buf, func_09A7B790(D_09B22D70, D_09B05D02), func_09A7B790(D_09B22D70, D_09B05300[(u8)rec->unk1]), func_0885151C((Unk089CC438 *)g, D_089AD120[j]));
                     func_08830850(D_089CBBEC, buf);
                 }
                 j++;
@@ -73,18 +73,18 @@ void func_09C27610_game_sub(void)
         D_089CC438->unk4A0.unk69D08[i] = 0;
         if (D_089CC438->unk4A0.unk69D00 & (1 << i)) {
             a = func_09A7B790(D_09B22D70, D_09B05D00);
-            b = func_09A7B790(D_09B22D70, D_09B05300[(u8)rec[1]]);
-            sprintf(buf, a, b, (u8)rec[0x16] + 1);
+            b = func_09A7B790(D_09B22D70, D_09B05300[(u8)rec->unk1]);
+            sprintf(buf, a, b, (u8)rec->unk16 + 1);
             func_08830850(D_089CBBEC, buf);
         }
-        if (rec[0] & 0x80) {
+        if (rec->unk0 & 0x80) {
             a = func_09A7B790(D_09B22D70, D_09B05D0E);
-            sprintf(buf, a, func_09A7B790(D_09B22D70, D_09B05300[(u8)rec[1]]));
+            sprintf(buf, a, func_09A7B790(D_09B22D70, D_09B05300[(u8)rec->unk1]));
             func_08830850(D_089CBBEC, buf);
-            rec[0] &= 0x7F;
+            rec->unk0 &= 0x7F;
         }
         i++;
-        rec += 0x70;
+        rec++;
     } while (i < 13);
     D_089CC438->unk4A0.unk69D00 = 0;
 }

@@ -104,19 +104,18 @@ extern void func_09AEF4D0_lobby_task(Unk09B22D70_D80C *);
 }
 
 #define STATE(p) (*(s32 *)(p))
-#define B8(p) (*(u8 *)((p) + 8))
 
 static inline s32 flag(s32 *f, s32 k) {
     return (*f & k) != 0;
 }
 
 static inline s32 count_out(Unk09A5242C *p) {
-    char *e = (char *)&p->unk188;
+    Unk09A5242C_188 *e = p->unk188;
     s32 n = 0;
     s32 i;
 
-    for (i = 0; i < 10; i++, e += 0x1090) {
-        if ((*(u16 *)(e + 0x10) & 0x3F) == 0x3F) {
+    for (i = 0; i < 10; i++, e++) {
+        if ((e->unk10 & 0x3F) == 0x3F) {
             n++;
         }
     }
@@ -164,7 +163,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
         func_09C2B730(D_09CFBC28, 2, func_09A7B790_lobby_task(p, D_09B052EC_lobby_task), 0x12);
         func_09C2B9A8(D_09CFBC28, 0);
         STATE((char *)p) = 0x12;
-        B8((char *)p) = 1;
+        p->unk8 = 1;
         func_0889A008(D_09A0B544);
         func_08834548(D_089CBBEC);
         func_08883988(D_08A62D8C, 3, 0x1D, 0, 0, 0, 0, 0, 0);
@@ -186,7 +185,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
             }
             pl->unk484 &= 0xF00000;
             STATE((char *)p) = 0;
-            B8((char *)p) = 0;
+            p->unk8 = 0;
             func_09A7BA50_lobby_task(p, 6);
             *(u8 *)D_09A5242C = 0;
             func_08828884(D_089CBBEC);
@@ -245,19 +244,19 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
         if (*(s8 *)D_09B23820_lobby_task + 1 > 1 && a >= b) {
             func_09C2B998(D_09CFBC28);
             STATE((char *)p) = 0;
-            B8((char *)p) = 0;
+            p->unk8 = 0;
         } else {
             switch (func_09C2B9B0(D_09CFBC28)) {
             case 1:
                 func_09C2B998(D_09CFBC28);
                 STATE((char *)p) = 7;
-                B8((char *)p) = 0;
+                p->unk8 = 0;
                 p->unk10[0] = 0;
                 break;
             case 2:
                 func_09C2B998(D_09CFBC28);
                 STATE((char *)p) = 0;
-                B8((char *)p) = 0;
+                p->unk8 = 0;
                 break;
             }
         }
@@ -268,19 +267,19 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
         if (*(s8 *)D_09B23820_lobby_task + 1 > 1 && a < b) {
             func_09C2B998(D_09CFBC28);
             STATE((char *)p) = 0;
-            B8((char *)p) = 0;
+            p->unk8 = 0;
         } else {
             switch (func_09C2B9B0(D_09CFBC28)) {
             case 1:
                 func_09C2B998(D_09CFBC28);
                 STATE((char *)p) = 7;
-                B8((char *)p) = 0;
+                p->unk8 = 0;
                 p->unk10[0] = 0;
                 break;
             case 2:
                 func_09C2B998(D_09CFBC28);
                 STATE((char *)p) = 0;
-                B8((char *)p) = 0;
+                p->unk8 = 0;
                 break;
             }
         }
@@ -328,7 +327,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
         case 2:
             func_09C2B998(D_09CFBC28);
             STATE((char *)p) = 8;
-            B8((char *)p) = 0;
+            p->unk8 = 0;
             break;
         }
         {
@@ -346,18 +345,18 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
         case 0:
             func_09C2B998(D_09CFBC28);
             STATE((char *)p) = 0;
-            B8((char *)p) = 0;
+            p->unk8 = 0;
             break;
         case 1:
             func_09C2B998(D_09CFBC28);
             STATE((char *)p) = 8;
-            B8((char *)p) = 0;
+            p->unk8 = 0;
             break;
         }
         break;
     case 4:
         if (func_0883D4F0(D_089CBBEC, pad) == 1) {
-            B8((char *)p) = 0;
+            p->unk8 = 0;
             STATE((char *)p) = 0;
         }
         break;
@@ -386,7 +385,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
     case 0x1A:
         if (((Unk09B22D70_A888 *)(&p->unkA888))->func_09ADCA40_lobby_task() == 0) {
             STATE((char *)p) = 0;
-            B8((char *)p) = 1;
+            p->unk8 = 1;
         }
         break;
     case 0x20:

@@ -178,7 +178,7 @@ static inline float atan2_vfpu(float y, float x) {
 }
 
 void func_08883384(Unk08A62D8C *arg0) {
-    char *e;
+    Unk088CE05C *e;
     Vec d;
     Vec b;
     Vec a;
@@ -200,18 +200,18 @@ void func_08883384(Unk08A62D8C *arg0) {
                 return;
             }
             if ((u8)func_08813E90(D_089CBBE4) == 0 && func_0887FBBC(D_08A62D84) == 2 &&
-                (e = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)) != 0) {
+                (e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)) != 0) {
                 vec_scale(&d, (Vec *)arg0->unk562400, -150.0f);
-                vec_add((Vec *)(e + 0x200), &d, (Vec *)arg0->unk5623F0);
+                vec_add(&e->unk200, &d, (Vec *)arg0->unk5623F0);
                 return;
             }
         }
         if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
             if (func_0887FBBC(D_08A62D84) == 2) {
-                e = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+                e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
                 if (e != 0 && func_08865C88((UnkObj_A *)e, 0x80000) != 0) {
                     vec_scale(&d, (Vec *)arg0->unk562400, -150.0f);
-                    vec_add((Vec *)(e + 0x200), &d, (Vec *)arg0->unk5623F0);
+                    vec_add(&e->unk200, &d, (Vec *)arg0->unk5623F0);
                     return;
                 }
             }

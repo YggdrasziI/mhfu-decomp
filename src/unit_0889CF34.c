@@ -15,7 +15,7 @@ extern u8 *func_0889C518(Unk09A0B544 *);
 
 void func_0889CF34(Unk09A0B544 *arg0, u8 arg1) {
     u8 *key;
-    u8 *rec;
+    Unk09A0B544_57C *rec;
     u8 *p;
     s32 i;
     s32 j;
@@ -42,13 +42,13 @@ void func_0889CF34(Unk09A0B544 *arg0, u8 arg1) {
         r = 0;
     done:
         if (r == 0) {
-            rec = (u8 *)&arg0->unk57C[i];
+            rec = &arg0->unk57C[i];
             goto found;
         }
     }
     rec = 0;
 found:
     if (rec != 0) {
-        rec[0xBF] = arg0->unk12D5;
+        rec->unk8.unkB7 = arg0->unk12D5;
     }
 }

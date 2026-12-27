@@ -20,15 +20,15 @@ extern Unk089CC438 *D_089CC438;
 extern void memset(void *, s32, s32);
 extern s16 func_08850EC4(Unk089CC438 *);
 extern void func_0885C5DC(Unk089CC438_390 *, u32);
-extern u16 func_09AE7660_lobby_task(char *, Unk089CC438_390 *, u16, u16, u32);
-extern void func_09AE8858_lobby_task(char *, Unk089CC438_4C0 *, s32);
+extern u16 func_09AE7660_lobby_task(Unk09B22D70_A888 *, Unk089CC438_390 *, u16, u16, u32);
+extern void func_09AE8858_lobby_task(Unk09B22D70_A888 *, Unk089CC438_4C0 *, s32);
 
 static inline s32 is_used(Unk089CC438_4C0 *e) {
     return e->unk0 != 0;
 }
 
 char *Unk09B22D70_A888::func_09AE74B0_lobby_task(u8 kind) {
-    char *obj = (char *)this;
+    Unk09B22D70_A888 *obj = this;
     s32 i;
     Unk089CC438_4A0 *save = &D_089CC438->unk4A0;
     s32 n = func_08850EC4(D_089CC438);
@@ -37,9 +37,9 @@ char *Unk09B22D70_A888::func_09AE74B0_lobby_task(u8 kind) {
         Unk089CC438_390 *s;
         Unk089CC438_390 *d;
 
-        memset(obj + 0xA2, 0, n * 4);
+        memset(obj->unkA2, 0, n * 4);
         s = (Unk089CC438_390 *)save->unk2F88;
-        d = (Unk089CC438_390 *)(obj + 0xA2);
+        d = (Unk089CC438_390 *)obj->unkA2;
         for (i = n; i != 0; i--, s++) {
             if (s->unk0 != 0 && func_09AE7660_lobby_task(obj, d, s->unk0, s->unk2, n) != 0) {
                 return (char *)save->unk2F88;
@@ -50,11 +50,11 @@ char *Unk09B22D70_A888::func_09AE74B0_lobby_task(u8 kind) {
                 break;
             }
         }
-        func_0885C5DC((Unk089CC438_390 *)(obj + 0xA2), i);
-        return obj + 0xA2;
+        func_0885C5DC((Unk089CC438_390 *)obj->unkA2, i);
+        return (char *)obj + 0xA2;
     } else {
         Unk089CC438_4C0 *s = (Unk089CC438_4C0 *)save->unkA8;
-        Unk089CC438_4C0 *d = (Unk089CC438_4C0 *)(obj + 0xA2);
+        Unk089CC438_4C0 *d = obj->unkA2;
         s32 num;
 
         for (i = n, num = 0; i != 0; i--, s++) {
@@ -68,9 +68,9 @@ char *Unk09B22D70_A888::func_09AE74B0_lobby_task(u8 kind) {
                 d++;
             }
         }
-        memset(obj + num * 12 + 0xA2, 0, (n - num) * 12);
-        func_09AE8858_lobby_task(obj, (Unk089CC438_4C0 *)(obj + 0xA2), num);
-        return obj + 0xA2;
+        memset((char *)obj + num * 12 + 0xA2, 0, (n - num) * 12);
+        func_09AE8858_lobby_task(obj, obj->unkA2, num);
+        return (char *)obj + 0xA2;
     }
 }
 

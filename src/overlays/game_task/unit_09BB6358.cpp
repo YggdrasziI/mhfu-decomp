@@ -10,8 +10,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
-#define U16(p, o) (*(u16 *)((p) + (o)))
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -49,14 +47,14 @@ void func_09BB6358_game_task(Unk09A652A0 *p) {
         } else if (func_088D6A1C(p, 0x34) == 1) {
             p->unk69C = 0.7692308f;
         }
-        if (item(U16((char *)p, 0x686)) == 0x80 || item(U16((char *)p, 0x686)) == 0) {
+        if (item(p->unk686) == 0x80 || item(p->unk686) == 0) {
             func_088D81F0(p);
         } else if (p->unk5F6 != 0xFF) {
             func_088D81F0(p);
-            U8((char *)p, 0x55C) = 0;
+            p->unk55C = 0;
         } else {
             func_088D81E4(p);
-            U8((char *)p, 0x55C) = D_0899D1A0[item(p->unk5F6)][0];
+            p->unk55C = D_0899D1A0[item(p->unk5F6)][0];
         }
         break;
     case 1:

@@ -9,6 +9,7 @@
  * are placeholders. Flag tests keep their `sltu` (bool). Speed setting:
  * the 3-byte copy loops are unrolled.
  */
+#include "unk_objects.h"
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_net.h"
@@ -102,11 +103,11 @@ extern int memset(void *, s32, s32);
 extern int memcpy(void *, void *, s32);
 
 s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
-    char *q = ((char *)arg0->unk530);
+    Unk088CE05C *q = arg0->unk530;
     u8 st = arg0->unk57E;
 
     if (st != 0 && st != 11) {
-        if ((bool) (*(s32 *)(q + 0x614) & 4) == 0) {
+        if ((bool) (q->unk614 & 4) == 0) {
             arg0->unk57E = 0;
         }
     }
@@ -114,7 +115,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
     switch (arg0->unk57E) {
     case 0:
         if ((u16) arg1 & 0x4000) {
-            if ((bool) (*(s32 *)(q + 0x614) & 4) == 1) {
+            if ((bool) (q->unk614 & 4) == 1) {
                 s32 count;
                 u32 i;
                 char *rec;
@@ -225,9 +226,9 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
                     a = arg0->unk117E;
                     b = arg0->unk117B;
                     if (b != a) {
-                        char *r = (char *)&D_089CC438->unk4A0.unk6974C;
+                        Unk089CC438_696FC *r = D_089CC438->unk4A0.unk6974C;
 
-                        if (((*(s8 *)(r + a * 0x70) & 2) || (*(s8 *)(r + b * 0x70) & 2)) && (a >= 3 || b >= 3)) {
+                        if (((*(s8 *)((char *)r + a * 0x70) & 2) || (*(s8 *)((char *)r + b * 0x70) & 2)) && (a >= 3 || b >= 3)) {
                             arg0->unk57E = 3;
                             arg0->unk537 = 1;
                             arg0->unk5FC = 0xF;
@@ -392,18 +393,18 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
                 }
             }
             if (ok == 1) {
-                char *o = ((char *)arg0->unk530);
+                Unk088CE05C *o = arg0->unk530;
                 s32 e;
 
-                o[0x5C9] = arg0->unk587;
+                o->unk5C9 = arg0->unk587;
                 e = arg0->unk117E;
-                *(s32 *)(o + 0x5D8) = e;
-                memcpy(o + 0x5DC, (char *)&D_089CC438->unk4A0.unk6974C[e].unk60, 0x10);
-                *(s32 *)(o + 0x614) |= 0x40;
+                *(s32 *)&o->unk5D0.z = e;
+                memcpy(&o->unk5D0.w, (char *)&D_089CC438->unk4A0.unk6974C[e].unk60, 0x10);
+                o->unk614 |= 0x40;
                 if ((bool) (D_089CC438->unk6AF14 & 1) != 0) {
                     char *p = func_0883B3D4(arg0, arg0->unk587);
 
-                    *(Id8 *)(o + 0x5CE) = *(Id8 *)p;
+                    *(Id8 *)&o->unk5CE[0] = *(Id8 *)p;
                     func_0889D504(D_09A0B544, p, (Unk089CC438 *)(&D_089CC438->unk4A0.unk6974C[arg0->unk117E].unk60));
                     func_0889D6EC(D_09A0B544);
                 }

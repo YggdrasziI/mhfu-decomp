@@ -106,7 +106,6 @@ extern void func_09ADB4B0_lobby_task(Unk09B23A98 *, u16);
 }
 
 #define STATE(p) (p->unk1C)
-#define MAP_ID(g) (*(u16 *)((char *)(g) + 0x6AF0E))
 #define SET_NEXT(p, f) { PMF pm = &Unk09A0FDC4::f; if (pm) { p->unk2C = pm; } }
 #define COUNT(p) (p->unk28)
 #define SLOT(i) ((D_09A4F0D0->unk0[(i)].unk0 & 2) ? (char *)D_09A4F0D0->unk0[(i)].unk4 : 0)
@@ -193,7 +192,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
             }
         }
         D_089CC438->unk6AF10 = 0;
-        MAP_ID((char *)D_089CC438) = this->unk3C;
+        D_089CC438->unk6AF0E = this->unk3C;
         {
             s32 area = D_089CC438->unk6AF10;
             Unk09A4F060 *w = D_09A4F060;
@@ -201,7 +200,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
             w->unk284 = area;
             w->unk288 = *D_09CE4708[area].areas;
         }
-        D_09A4F060->unk288 = MAP_ID((char *)D_089CC438);
+        D_09A4F060->unk288 = D_089CC438->unk6AF0E;
         {
             Unk089CC01C *p = D_089CC01C;
 
@@ -252,7 +251,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
         if ((u8)func_088DC16C(D_09A4F0C4) == 0) {
             break;
         }
-        func_09ADB4B0_lobby_task(D_09B23A98_lobby_task, MAP_ID((char *)D_089CC438));
+        func_09ADB4B0_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         STATE(this)++;
     case 17:
         func_088DDBD8(D_09A4F0D0, 0xD, 0x17CB, 0);

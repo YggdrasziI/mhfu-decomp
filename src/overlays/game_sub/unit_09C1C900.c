@@ -30,13 +30,13 @@ u16 func_09C1C900_game_sub(Unk09CFB898 *a0, s32 idx)
     s32 i;
     u16 *row;
     s8 lv;
-    char *rec;
+    Unk089CC438_696FC *rec;
 
     if (idx >= func_09C1B600_game_sub(a0)) {
         return D_09CCF890_game_sub[0][0];
     }
-    rec = (char *)&D_089CC438->unk4A0.unk69254.unk8[idx];
-    lv = D_09CCF41F_game_sub[rec[6] * 8]; lv += rec[0xD];
+    rec = &D_089CC438->unk4A0.unk69254.unk8[idx];
+    lv = D_09CCF41F_game_sub[rec->unk6 * 8]; lv += rec->unkD;
     if (lv > 4) {
         lv = 4;
     }

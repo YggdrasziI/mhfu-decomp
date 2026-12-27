@@ -17,7 +17,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 #define U8(p, o) (*(u8 *)((char *)(p) + (o)))
-#define U16(p, o) (*(u16 *)((char *)(p) + (o)))
 #define SOUND(a, n) func_08883988(D_08A62D8C, a, n, 0, 0, 0, 0, 0, 0)
 #define HELP(n) (D_089CBBEC->unk5FC = (n))
 
@@ -68,23 +67,23 @@ u16 Unk09B22D70_A888::func_09ADFB30_lobby_task(u16 pad) {
             ok = 1;
             switch (this->unk50->unk1) {
             case 0:
-                id = U16((char *)g, 0x4022);
+                id = g->unk4020[1];
                 break;
             case 1:
-                id = U16((char *)g, 0x4024);
+                id = g->unk4020[2];
                 break;
             case 2:
-                id = U16((char *)g, 0x4026);
+                id = g->unk4020[3];
                 break;
             case 3:
-                id = U16((char *)g, 0x4028);
+                id = g->unk4020[4];
                 break;
             case 4:
-                id = U16((char *)g, 0x402A);
+                id = g->unk4020[5];
                 break;
             case 5:
             case 6:
-                id = U16((char *)g, 0x4020);
+                id = g->unk4020[0];
                 this->unk35 = 1;
                 break;
             }
@@ -102,7 +101,7 @@ u16 Unk09B22D70_A888::func_09ADFB30_lobby_task(u16 pad) {
                 this->unk50 = 0;
             } else if (this->unk35 == 0) {
                 cls = func_0885CA50(D_08A62C54, this->unk50);
-                if (U8((char *)g, 0x13) == 0) {
+                if (g->unk13 == 0) {
                     mask = 1;
                 } else {
                     mask = 2;

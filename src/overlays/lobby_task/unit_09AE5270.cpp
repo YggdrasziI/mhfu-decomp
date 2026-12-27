@@ -15,14 +15,14 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 
 extern void func_09AE6AC0_lobby_task(Unk09B22D70_A888 *);
-extern void func_09AEA9F8_lobby_task(Unk09B22D70_A888 *, s32, char *, s32, s32, s32, s32);
+extern void func_09AEA9F8_lobby_task(Unk09B22D70_A888 *, s32, Unk089CC438_47D4 *, s32, s32, s32, s32);
 
 void func_09AE5270_lobby_task(Unk09B22D70_A888 *o) {
     u8 slot = o->unk7F;
     s32 flags;
-    char *p;
+    Unk089CC438_47D4 *p;
 
-    p = (char *)&D_089CC438->unk4A0.unk4334[o->unk7F];
+    p = &D_089CC438->unk4A0.unk4334[o->unk7F];
     flags = 0;
 
     switch (o->unk3A) {
@@ -32,13 +32,13 @@ void func_09AE5270_lobby_task(Unk09B22D70_A888 *o) {
                 flags |= 1;
             }
         }
-        if (*(u16 *)p == 0xFFFF) {
+        if (p->unk0 == 0xFFFF) {
             flags |= 4;
         }
         o->func_09AE7828_lobby_task(1);
         break;
     case 1:
-        if (*(u16 *)p == 0xFFFF) {
+        if (p->unk0 == 0xFFFF) {
             flags |= 4;
         }
         func_09AE6AC0_lobby_task(o);

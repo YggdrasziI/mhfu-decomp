@@ -46,13 +46,13 @@ extern u8 D_09A299A9;
 extern s32 func_088B04B4(Rec *);
 extern s32 func_088B04EC(Rec *);
 extern Rec *func_088B34AC(Rec *);
-extern void func_088B2300(Unk088B2300_0 *, Rec *, s32);
-extern void func_088B25B4(Unk088B2300_0 *, Rec *, s32);
+extern void func_088B2300(Unk088B21D0_0 *, Rec *, s32);
+extern void func_088B25B4(Unk088B21D0_0 *, Rec *, s32);
 extern s32 func_088B3594(Rec *);
 
 void func_088B2C20(Unk088B48A4_0 *arg0) {
-    Unk088B2300_0 a;
-    Unk088B2300_0 b;
+    Unk088B21D0_0 a;
+    Unk088B21D0_0 b;
     Rec *slot;
     s32 i;
     u8 n;

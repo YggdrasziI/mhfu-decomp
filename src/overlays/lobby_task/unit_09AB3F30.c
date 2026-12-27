@@ -38,7 +38,7 @@ extern char D_09B07CA8_lobby_task[];
 extern void func_088C60FC(Unk09A4F060 *, u8, Unk088CE05C *, u8, Vec *, Vec *);
 extern void func_08813388(Unk089CBBE4 *, s32);
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
-extern char *func_09C33980(Unk09D19760 *, s32);
+extern Unk09D19760_19030_0 *func_09C33980(Unk09D19760 *, s32);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890E38(Unk08A631A8 *, s8);
@@ -62,7 +62,7 @@ static inline f32 flip(f32 d) {
 void func_09AB3F30_lobby_task(Unk088CE05C *p) {
     Unk089CBBEC *g;
     char *s;
-    char *e;
+    Unk09D19760_19030_0 *e;
     s32 i;
     s32 n;
     u8 k;
@@ -166,8 +166,8 @@ void func_09AB3F30_lobby_task(Unk088CE05C *p) {
             n = D_09D19760->unk19030.unk4;
             for (i = 0; i < n; i++) {
                 e = func_09C33980(D_09D19760, i);
-                if ((u8)((*(s32 *)((char *)e + 0x20) & 0xFF000000) >> 24) == 8) {
-                    *(s32 *)((char *)e + 0x48) |= 8;
+                if ((u8)((e->unk20 & 0xFF000000) >> 24) == 8) {
+                    e->unk48 |= 8;
                 }
             }
             D_09B23940_lobby_task->unk6 = func_09A93AF8_lobby_task(D_09B23940_lobby_task);

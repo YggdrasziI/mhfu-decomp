@@ -52,15 +52,15 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 void Unk089BE138::vfunc_20() {
-    char *owner;
+    UnkObj_A *owner;
     Vec v;
     Mtx *m;
     u16 yaw;
 
-    owner = ((char *)(((void *)this->unkC)));
+    owner = this->unkC;
     this->unk48 &= ~0x10;
     if ((u8)(((this->unk48 & 2) != 0) ^ 1)) {
-        if ((u8)func_08865BAC((UnkObj_A *)((char *)(((void *)this->unkC)))) != 0 && func_09BB6ED8((UnkObj_A *)owner, 0) != 0) {
+        if ((u8)func_08865BAC((UnkObj_A *)((char *)(((void *)this->unkC)))) != 0 && func_09BB6ED8(owner, 0) != 0) {
             if (++this->unk64 >= 24) {
                 this->unk66++;
                 this->unk64 = 0;
@@ -71,7 +71,7 @@ void Unk089BE138::vfunc_20() {
             v.x = 1.0f;
             v.y = 0.0f;
             v.z = 0.0f;
-            m = func_08865F68((UnkObj_A *)owner, 14);
+            m = func_08865F68(owner, 14);
             vec_xform(&v, m);
             this->unk10.x = m->r[3].x;
             this->unk10.y = m->r[3].y;

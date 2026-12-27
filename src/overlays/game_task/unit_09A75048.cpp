@@ -47,7 +47,7 @@ void func_09A75048_game_task(Unk089BB330 *a0) {
     s8 k;
     u16 st;
 
-    for (j = 0; j < *(u16 *)(((char *)a0->unk50.unk0) + 0x1C); j++) {
+    for (j = 0; j < a0->unk50.unk0->unk1C; j++) {
         n = (u8)func_08862748(a0->unk50.unk0, j);
         p = func_08862768(a0->unk50.unk0, j, 0);
         for (i = 0; i < n; i++) {

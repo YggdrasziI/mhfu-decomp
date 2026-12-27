@@ -32,7 +32,7 @@ extern UnkRec28_B *D_09BFE370_game_task[];
 extern char D_09BFE6D8_game_task[];
 extern Unk09BFE6E0 D_09BFE6E0_game_task[];
 extern s32 D_09BFEB88_game_task[];
-extern void *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088DA398(UnkObj_A *, u8);
 extern void func_09B6D350_game_task(Vec *, char *, s32 *, s16);
@@ -209,7 +209,7 @@ static inline f32 sqrt_vfpu(f32 x) {
 #define TO_ANG(r) ((u16)(s32)(0.5f + 65536.0f * (r) / 6.2831855f))
 
 void Unk089BD3A0::func_09B6F780_game_task() {
-    char *owner;
+    UnkObj_A *owner;
     Unk089BD3A0_F0 *sub;
     Unk09BFE6E0 *e;
     char *k;
@@ -220,7 +220,7 @@ void Unk089BD3A0::func_09B6F780_game_task() {
 
     sub = &this->unkF0;
     e = &D_09BFE6E0_game_task[this->unkD];
-    owner = ((char *)this->unk10);
+    owner = this->unk10;
     this->unkC2 = 0;
     this->func_09B67638_game_task(D_09BFEB88_game_task[this->unkD]);
     this->func_09B674C0_game_task((UnkObj_A *)((char *)this->unk10), this->unkD + 1, D_09BFE6D8_game_task);
@@ -228,7 +228,7 @@ void Unk089BD3A0::func_09B6F780_game_task() {
     if (this->unkD != 0x20) {
         this->func_09B70070_game_task();
         this->func_09B70118_game_task();
-        s = func_088DA398((UnkObj_A *)owner, 8);
+        s = func_088DA398(owner, 8);
         if (s < 0) {
             if (this->unkD0 % 100 < -s) {
                 sub->unk38 = 2;
@@ -303,7 +303,7 @@ void Unk089BD3A0::func_09B6F780_game_task() {
         this->unkB0.y = -(e->unk10 + amp2 * this->func_09B72608_game_task(this->unkD0 >> 1, 0xF));
         break;
     case 2:
-        func_08865F68((UnkObj_A *)owner, this->unkC4);
+        func_08865F68(owner, this->unkC4);
         this->unkA0.x = base + amp * this->func_09B72608_game_task(this->unkD0 >> 2, 0xE);
         if ((this->unkD0 >> 3) & 1) {
             this->unkA0.x = -this->unkA0.x;

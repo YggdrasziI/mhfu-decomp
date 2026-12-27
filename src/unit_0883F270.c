@@ -45,7 +45,7 @@ extern s32 func_08895FFC(Unk089CBBEC *, u16);
 extern s32 func_08828938(Unk089CBBEC *, u16);
 extern void func_08848D30(Unk089CBBEC *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_088476F4(Unk089CBBEC *, u8 *);
+extern void func_088476F4(Unk089CBBEC *, Unk088CE05C *);
 extern void func_08848630(Unk089CBBEC *);
 extern void func_08848E04(Unk089CBBEC *, u16);
 extern void func_0882A168(Unk089CBBEC *);
@@ -59,7 +59,7 @@ extern u8 func_08813E18(Unk089CBBE4 *);
 void func_0883F270(Unk089CBBEC *arg0) {
     u16 btn;
     u8 v;
-    u8 *p;
+    Unk088CE05C *p;
 
     if (D_09A4F06C->unk88 != 0) {
         return;
@@ -179,8 +179,8 @@ void func_0883F270(Unk089CBBEC *arg0) {
             if (func_08828938(arg0, btn) == 0) {
                 switch (arg0->unk52D) {
                 case 0:
-                    p = ((u8 *)arg0->unk530);
-                    if (p[0x552] == 0 && (btn & 8)) {
+                    p = arg0->unk530;
+                    if (p->unk552 == 0 && (btn & 8)) {
                         func_08848D30(arg0);
                         func_08883988(D_08A62D8C, 0, 0x11, 0, 0, 0, 0, 0, 0);
                         break;

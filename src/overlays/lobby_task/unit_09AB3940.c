@@ -34,7 +34,6 @@ extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
 
-#define B(o, k) (*(u8 *)((o) + (k)))
 
 void func_09AB3940_lobby_task(UnkObj_A *p) {
     Vec v;
@@ -52,7 +51,7 @@ void func_09AB3940_lobby_task(UnkObj_A *p) {
         if ((u8)func_08864348(52.0f, &p->unk80, 0) == 1) {
             func_088140E4(D_089CBBE4, &v);
             func_08812F18(D_089CBBE4, 3, &v);
-            func_088C5FE4(D_09A4F060, 0, B((char *)D_09B23938_lobby_task, 4), -1);
+            func_088C5FE4(D_09A4F060, 0, (u8)D_09B23938_lobby_task->unk4, -1);
             func_088C5FE4(D_09A4F060, 1, 2, -1);
             func_088C5FE4(D_09A4F060, 2, 2, -1);
             func_088C5FE4(D_09A4F060, 5, 2, -1);

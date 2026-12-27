@@ -16,11 +16,10 @@ extern void func_08858238(Unk089CC438 *, Unk089CC438_696FC *, s32);
 void func_08855ED0(Unk089CC438 *arg0) {
     Unk089CC438_696FC *p;
     s32 i;
-    char *e;
     u8 *q;
 
-    for (i = 0, e = (char *)arg0; i < 5; i++, e += 0x70) {
-        p = (Unk089CC438_696FC *)(e + 0x699B8);
+    for (i = 0; i < 5; i++) {
+        p = (Unk089CC438_696FC *)&arg0->unk4A0.unk69518[i];
         p->unk1 = i;
         p->unk2 = 0;
         p->unk3 = 1;

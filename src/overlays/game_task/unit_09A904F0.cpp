@@ -45,7 +45,6 @@ extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 void func_09A904F0_game_task(Unk09A652A0 *o, s32 kind);
 }
 
-#define W(o, k) (*(s32 *)((o) + (k)))
 
 void func_09A904F0_game_task(Unk09A652A0 *o, s32 kind)
 {
@@ -78,7 +77,7 @@ void func_09A904F0_game_task(Unk09A652A0 *o, s32 kind)
             o->unk240.y = -10.0f;
             o->unk250.x = 0.0f;
             o->unk250.z = 0.0f;
-            W((char *)o, 0x254) = 0xBF3A2E8C;
+            *(s32 *)&o->unk250.y = 0xBF3A2E8C;
             break;
         }
         func_08865CEC(o, 0);

@@ -19,15 +19,15 @@ extern char D_09A2887C[];
 
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(Unk088AEF64_0 *);
-extern char *func_088AFE78(void);
+extern Unk088AFE78_r *func_088AFE78(void);
 extern char *func_088AFE84(void);
-extern void func_088AFE90(char *, u16);
-extern void func_088AFFBC(char *, u16);
-extern void func_088AFFD0(char *);
-extern void func_088AFFE8(char *, u8);
-extern s32 func_088B012C(char *);
+extern void func_088AFE90(Unk088AFE78_r *, u16);
+extern void func_088AFFBC(Unk088AFE78_r *, u16);
+extern void func_088AFFD0(Unk088AFE78_r *);
+extern void func_088AFFE8(Unk088AFE78_r *, u8);
+extern s32 func_088B012C(Unk088AFE78_r *);
 extern void func_088B01BC(u8, Unk088AEF64_0 *);
-extern void func_088B0240(char *, char *);
+extern void func_088B0240(Unk088AFE78_r *, char *);
 extern char *func_088B03CC(u16 *, char *);
 extern s32 func_088B68FC(void);
 
@@ -47,7 +47,7 @@ void func_088B60E8(void) {
 }
 
 void func_088B614C(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1, u16 arg2, u8 arg3) {
-    char *h;
+    Unk088AFE78_r *h;
     Unk088B21D0_0 id;
 
     h = func_088AFE78();
@@ -58,13 +58,13 @@ void func_088B614C(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1, u16 arg2, u8 arg3) 
     func_088AFFE8(h, arg3);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Unk088B21D0_0 *) (h + 4);
+        id = h->unk4.unk0;
     }
     *arg0 = id;
 }
 
 void func_088B624C(Unk088B21D0_0 *arg0, u8 arg1) {
-    char *h;
+    Unk088AFE78_r *h;
     Unk088B21D0_0 id;
 
     h = func_088AFE78();
@@ -75,7 +75,7 @@ void func_088B624C(Unk088B21D0_0 *arg0, u8 arg1) {
     func_088AFFE8(h, arg1);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Unk088B21D0_0 *) (h + 4);
+        id = h->unk4.unk0;
     }
     *arg0 = id;
 }

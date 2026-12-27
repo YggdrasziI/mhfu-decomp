@@ -35,10 +35,10 @@ extern s32 D_09A2886C;
 
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(Unk088AEF64_0 *);
-extern char *func_088AFE78(void);
-extern void func_088AFE90(char *, unsigned short);
-extern void func_088AFFD0(char *);
-extern s32 func_088B012C(char *);
+extern Unk088AFE78_r *func_088AFE78(void);
+extern void func_088AFE90(Unk088AFE78_r *, unsigned short);
+extern void func_088AFFD0(Unk088AFE78_r *);
+extern s32 func_088B012C(Unk088AFE78_r *);
 extern void func_088B01BC(u8, Unk088AEF64_0 *);
 extern s32 func_088B04B4(void *);
 extern s32 func_088B04EC(void *);
@@ -48,7 +48,7 @@ extern s32 func_088B7A10(Unk088AEF64_0 *);
 void func_088B7790(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1);
 
 void func_088B75B8(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1) {
-    char *h;
+    Unk088AFE78_r *h;
     Unk088B21D0_0 id;
 
     h = func_088AFE78();
@@ -57,7 +57,7 @@ void func_088B75B8(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1) {
     func_088AFE90(h, 0);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Unk088B21D0_0 *) (h + 4);
+        id = h->unk4.unk0;
     }
     *arg0 = id;
 }
@@ -94,7 +94,7 @@ void func_088B7728(void) {
 }
 
 void func_088B7790(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1) {
-    char *h;
+    Unk088AFE78_r *h;
     Unk088B21D0_0 id;
 
     h = func_088AFE78();
@@ -103,7 +103,7 @@ void func_088B7790(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1) {
     func_088AFE90(h, 1);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Unk088B21D0_0 *) (h + 4);
+        id = h->unk4.unk0;
     }
     *arg0 = id;
 }
