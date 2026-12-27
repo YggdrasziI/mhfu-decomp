@@ -128,10 +128,10 @@ void Unk089BE330::vfunc_0C() {
 
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;
-    mtx_trans(&m, *(f32 *)((char *)this + 0x50), *(f32 *)((char *)this + 0x54), *(f32 *)((char *)this + 0x58));
-    mtx_euler(&m, *(f32 *)((char *)this + 0x40), *(f32 *)(*(char **)((char *)this + 0x34) + 8), 0.0f);
+    mtx_trans(&m, this->unk50.x, this->unk50.y, this->unk50.z);
+    mtx_euler(&m, this->unk40, *(f32 *)((char *)this->unk34 + 8), 0.0f);
     func_08862354(&m, (char *)this->unk2C->unk10);
-    func_0886171C(this->unk2C, 0, this->unk30, *(u8 *)((char *)this + 0x3C));
+    func_0886171C(this->unk2C, 0, this->unk30, (u8)this->unk3C);
 }
 
 /* func_09CBFEE0_game_sub, overlay game_sub.ovl (ULES01213)
@@ -150,7 +150,7 @@ void Unk089BE330::vfunc_10() {
     bool eq = this->unk1C == pm;
     if (eq == true) {
         if (*(s16 *)((char *)this + 0x3C) != -1) {
-            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, (char *)this + 0x50, 0);
+            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, (char *)this + 0x50, 0);
         }
     }
 }

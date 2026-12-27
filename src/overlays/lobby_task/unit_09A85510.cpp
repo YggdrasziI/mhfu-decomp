@@ -36,7 +36,7 @@ extern void func_08868778(Unk08A62C5C *, char *);
 extern s32 func_09A7C9A8_lobby_task(Unk09B23690 *);
 extern void func_09A7D2D8_lobby_task(Unk09B23690 *, u8, u16, u8);
 extern void func_09A7D370_lobby_task(Unk09B23690 *, u8, u16);
-extern void func_09A85AE8_lobby_task(char *, s32);
+extern void func_09A85AE8_lobby_task(Unk09B23698 *, s32);
 extern s32 func_09AA6520_lobby_task(Unk09B23698 *, u16);
 extern s32 func_09AA6530_lobby_task(Unk09B23698 *, u8, u16);
 extern u8 func_09AA6678_lobby_task(Unk09B23698 *, u8, u16);
@@ -48,39 +48,39 @@ extern void func_09AB7178_lobby_task(char *);
 extern void func_09AB7428_lobby_task(char *);
 }
 
-#define MODEL(p) (*(char **)((p) + 0x9E0C))
+#define MODEL(p) ((p)->unk9E0C)
 
 extern "C" void func_09A85510_lobby_task(Unk09B23698 *arg0) {
-    char *obj = (char *)arg0;
-    u8 kind = (*(Ent **)(obj + 0x10))[*(s32 *)(obj + 0x40)].kind;
-    u16 id = (*(Ent **)(obj + 0x10))[*(s32 *)(obj + 0x40)].id;
+    Unk09B23698 *obj = arg0;
+    u8 kind = ((*(Ent **)&obj->unk10))[obj->unk40].kind;
+    u16 id = ((*(Ent **)&obj->unk10))[obj->unk40].id;
     u8 own;
     s32 part;
 
-    switch (*(s8 *)(obj + 0x2C)) {
+    switch (obj->unk2C) {
     case 0:
-        if ((*(s32 *)(obj + 0x4C) & 0x10) == 0 && *(s8 *)(obj + 0x2B) == 0 &&
-            (u8)func_09AA6520_lobby_task((Unk09B23698 *)obj, id) == 0 &&
-            (u8)func_09AA6530_lobby_task((Unk09B23698 *)obj, kind, id) == 0) {
-            (*(UnkObj_A **)(obj + 0x9E0C))->vfunc_14();
+        if ((obj->unk4C & 0x10) == 0 && obj->unk2B == 0 &&
+            (u8)func_09AA6520_lobby_task(obj, id) == 0 &&
+            (u8)func_09AA6530_lobby_task(obj, kind, id) == 0) {
+            ((*(UnkObj_A **)&obj->unk9E0C))->vfunc_14();
         }
         break;
     case 1:
-        if ((u8)func_09AA6520_lobby_task((Unk09B23698 *)obj, id) == 0 &&
-            (u8)func_09AA6530_lobby_task((Unk09B23698 *)obj, kind, id) == 0) {
+        if ((u8)func_09AA6520_lobby_task(obj, id) == 0 &&
+            (u8)func_09AA6530_lobby_task(obj, kind, id) == 0) {
             if (kind < 5) {
                 func_09A7D2D8_lobby_task(D_09B23690_lobby_task, kind, id, 1);
             } else {
                 func_09A7D370_lobby_task(D_09B23690_lobby_task, kind, id);
             }
         }
-        (*(s8 *)(obj + 0x2C))++;
+        obj->unk2C++;
     case 2:
         if ((u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) != 0) {
             break;
         }
-        if ((u8)func_09AA6520_lobby_task((Unk09B23698 *)obj, id) == 0 &&
-            (u8)func_09AA6530_lobby_task((Unk09B23698 *)obj, kind, id) == 0) {
+        if ((u8)func_09AA6520_lobby_task(obj, id) == 0 &&
+            (u8)func_09AA6530_lobby_task(obj, kind, id) == 0) {
             func_08868778(D_08A62C5C, MODEL(obj));
             func_09AB7178_lobby_task(MODEL(obj));
             if (kind < 5) {
@@ -116,13 +116,13 @@ extern "C" void func_09A85510_lobby_task(Unk09B23698 *arg0) {
                 }
             } else {
                 func_08867D10(D_08A62C5C, MODEL(obj));
-                if (*(s8 *)(obj + 0x23) == 2 && *(s8 *)(obj + 0x24) == 0 && *(s8 *)(obj + 0x25) == 1 &&
-                    (u8)func_09AA6678_lobby_task((Unk09B23698 *)obj, kind, id) == 1) {
+                if (obj->unk23 == 2 && obj->unk24 == 0 && obj->unk25 == 1 &&
+                    (u8)func_09AA6678_lobby_task(obj, kind, id) == 1) {
                     s32 m = func_0885CCD0(D_08A62C54, func_08851EC8(D_089CC438, kind, id));
 
                     func_09AB53C8_lobby_task(MODEL(obj), kind, m, func_08851EC8(D_089CC438, kind, id),
                                              *(u8 *)(*(char **)obj + 0x4E0), 0, 1,
-                                             *(u16 *)(obj + 0x9E18));
+                                             obj->unk9E18);
                 } else {
                     s32 m = func_0885CCD0(D_08A62C54, func_08851EC8(D_089CC438, kind, id));
 
@@ -131,7 +131,7 @@ extern "C" void func_09A85510_lobby_task(Unk09B23698 *arg0) {
                 }
             }
             func_09AB7428_lobby_task(MODEL(obj));
-            (*(UnkObj_A **)(obj + 0x9E0C))->vfunc_14();
+            ((*(UnkObj_A **)&obj->unk9E0C))->vfunc_14();
         }
         func_09A85AE8_lobby_task(obj, 0);
         break;

@@ -41,7 +41,7 @@ typedef struct Item {
 
 /* Draws the two digits of +0x44 and up to two sprites around them. */
 void func_09A81D10_lobby_task(Unk09B23698 *self) {
-    u16 id = (*(Item **)((char *)self + 0x10))[self->unk40].id;
+    u16 id = ((*(Item **)&self->unk10))[self->unk40].id;
     Pos pos[3] = {{0xDD, 0x40}, {0xDE, 0x30}, {0xDE, 0x50}};
     s16 *uv = (s16 *)(s32)D_08939904;
 

@@ -59,86 +59,87 @@ static inline u16 base_id(Unk09A4F060 *g, u16 id) {
     return func_id((char *)g, id);
 }
 
-u8 *func_09AB8D48_game_task(char *p, u8 *a) {
+u8 *func_09AB8D48_game_task(Unk09AC46B0 *p, u8 *a) {
     s32 i;
-    char *e;
+    Unk09AC46B0 *e;
+    Unk088CE05C *c;
 
-    *(u16 *)(p + 0x506) = a[0];
-    switch (*(u16 *)(p + 0x506)) {
+    p->unk506 = a[0];
+    switch (p->unk506) {
     case 0:
-        *(u16 *)(p + 0x506) = 0;
-        *(u16 *)(p + 0x508) = a[1];
-        *(u16 *)(p + 0x504) = a[2];
+        p->unk506 = 0;
+        p->unk508 = a[1];
+        p->unk504 = a[2];
         a += 3;
         break;
     case 1:
-        *(u16 *)(p + 0x506) = 1;
-        *(u16 *)(p + 0x508) = a[1];
-        *(u16 *)(p + 0x504) = a[2];
+        p->unk506 = 1;
+        p->unk508 = a[1];
+        p->unk504 = a[2];
         a += 3;
         break;
     case 2:
     case 4:
     case 5:
     case 6:
-        *(u16 *)(p + 0x508) = a[1];
-        *(u16 *)(p + 0x504) = a[2];
+        p->unk508 = a[1];
+        p->unk504 = a[2];
         a += 3;
         break;
     case 3:
-        *(u16 *)(p + 0x508) = a[1];
-        *(u16 *)(p + 0x504) = a[2];
-        *(u16 *)(p + 0x504) <<= 8;
-        *(u16 *)(p + 0x504) |= a[3];
+        p->unk508 = a[1];
+        p->unk504 = a[2];
+        p->unk504 <<= 8;
+        p->unk504 |= a[3];
         a += 4;
-        *(u16 *)(p + 0x504) = base_id(D_09A4F060, *(u16 *)(p + 0x504));
-        *(u16 *)(p + 0x508) = *(u16 *)(p + 0x504);
-        *(u16 *)(p + 0x2E0) = *(u16 *)(p + 0x504);
-        *(u16 *)(p + 0x540) = 0xFFFF;
+        p->unk504 = base_id(D_09A4F060, p->unk504);
+        p->unk508 = p->unk504;
+        p->unk2E0 = p->unk504;
+        p->unk540 = 0xFFFF;
         break;
     case 0xA:
-        *(u16 *)(p + 0x506) = 3;
-        *(u16 *)(p + 0x508) = a[1];
-        *(u16 *)(p + 0x504) = a[2];
+        p->unk506 = 3;
+        p->unk508 = a[1];
+        p->unk504 = a[2];
         a += 3;
-        if (*(u8 *)(p + 0x511) == 0xFF) {
-            *(u16 *)(p + 0x504) = *(u16 *)(p + 0x29A);
+        if (p->unk511 == 0xFF) {
+            p->unk504 = p->unk29A;
         } else {
-            e = (char *)func_088DCEBC(D_09A4F0C4, *(u8 *)(p + 0x511));
-            if (e != 0) {
-                *(u16 *)(p + 0x504) = *(u16 *)(e + 0x29A);
+            c = func_088DCEBC(D_09A4F0C4, p->unk511);
+            if (c != 0) {
+                p->unk504 = c->unk29A;
             } else {
-                *(u16 *)(p + 0x504) = *(u16 *)(p + 0x29A);
+                p->unk504 = p->unk29A;
             }
         }
-        *(u16 *)(p + 0x508) = *(u16 *)(p + 0x504);
-        *(u16 *)(p + 0x2E0) = *(u16 *)(p + 0x504);
-        *(u16 *)(p + 0x540) = 0xFFFF;
+        p->unk508 = p->unk504;
+        p->unk2E0 = p->unk504;
+        p->unk540 = 0xFFFF;
         break;
     case 0xD:
-        *(u16 *)(p + 0x506) = 0xD;
-        *(u16 *)(p + 0x508) = a[1];
-        *(u16 *)(p + 0x504) = a[2];
-        *(u16 *)(p + 0x504) = 0;
+        p->unk506 = 0xD;
+        p->unk508 = a[1];
+        p->unk504 = a[2];
+        p->unk504 = 0;
         a += 3;
         for (i = 0; i < 20; i++) {
-            e = (char *)get_entry(D_09C121B0_game_task, i);
-            if (e != 0 && (s32)((*(s32 *)(e + 4) & 1) != 0) != 0
-                && (s32)(*(u16 *)(p + 0x29A) == *(u16 *)(e + 0x29A)) != 0
+            e = get_entry(D_09C121B0_game_task, i);
+            if (e != 0 && (s32)((e->unk4 & 1) != 0) != 0
+                && (s32)(p->unk29A == e->unk29A) != 0
                 && p != e
-                && (s32)((*(s32 *)(e + 0x638) & 2) != 0) == 1) {
+                && (s32)((e->unk638 & 2) != 0) == 1) {
                 break;
             }
         }
         if (i < 20) {
-            *(u16 *)(p + 0x504) = i;
+            p->unk504 = i;
         } else {
-            *(u16 *)(p + 0x504) = 0xFF;
+            p->unk504 = 0xFF;
         }
         break;
     default:
-        *(u16 *)(p + 0x508) = a[1];
-        *(u16 *)(p + 0x504) = a[2];
+        p->unk508 = a[1];
+        p->unk504 = a[2];
         a += 3;
         break;
     }

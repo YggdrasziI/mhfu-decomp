@@ -52,8 +52,8 @@ extern s32 func_09AA6530_lobby_task(Unk09B23698 *, u8, u16);
 void func_09A85B90_lobby_task(Unk09B23698 *arg0) {
     UPt pos[5] = { { 8, 104 }, { 224, 152 }, { 120, 166 }, { 8, 256 }, { 192, 16 } };
     UPt off[4] = { { 92, 0 }, { 110, 2 }, { 0, 0 }, { 20, 2 } };
-    u8 kind = (*(Ent **)((char *)arg0 + 0x10))[arg0->unk40].kind;
-    u16 id = (((Ent *)arg0->unk10))[arg0->unk40].id;
+    u8 kind = ((*(Ent **)&arg0->unk10))[arg0->unk40].kind;
+    u16 id = ((*(Ent **)&arg0->unk10))[arg0->unk40].id;
     u8 shown;
     u16 x;
     u16 y;

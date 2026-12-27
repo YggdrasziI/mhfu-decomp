@@ -131,7 +131,7 @@ typedef struct Unk089CBBE4 {
     /* 0xA8C */ unsigned char unkA8C;
     /* 0xA8D */ unsigned char unkA8D;
     char padA8E[0x2];
-    /* 0xA90 */ char *unkA90;
+    /* 0xA90 */ unsigned char *unkA90;
     /* 0xA94 */ unsigned char unkA94;
     char padA95[0x3];
     /* 0xA98 */ float unkA98;
@@ -143,7 +143,8 @@ typedef struct Unk089CBBE4 {
     /* 0xAAB */ unsigned char unkAAB;
     /* 0xAAC */ char *unkAAC;
     /* 0xAB0 */ Unk089CBBE4_AB0 unkAB0[3]; /* func_08814E18 */
-    char padB10[0x4];
+    /* 0xB10 */ unsigned char unkB10;
+    char padB11[0x3];
     /* 0xB14 */ unsigned char unkB14;
     char padB15[0x1];
     /* 0xB16 */ unsigned short unkB16;
