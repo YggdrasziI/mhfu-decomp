@@ -47,8 +47,6 @@ typedef struct Col {
     u8 b;
 } Col;
 
-typedef struct VFx { virtual void vfunc_08(); virtual void vfunc_0C(char *, char *, float, float, float); } VFx;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -223,7 +221,7 @@ void Unk088CE05C::vfunc_4C() {
             break;
         case 2:
             if ((u32)anim->unk124 > 4) {
-                ((VFx *)(obj + 0x940))->vfunc_0C(p1, p0, 1.0f, 1.0f, 1.0f);
+                ((UnkObj_A_80_110 *)(obj + 0x940))->vfunc_0C((float *)p1, (float *)p0, 1.0f, 1.0f, 1.0f);
             }
             func_088D3DBC(this, obj, mdl, i, mtx);
             break;

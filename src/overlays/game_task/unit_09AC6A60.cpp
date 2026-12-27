@@ -121,10 +121,10 @@ void func_09AC6A60_game_task(Unk09AC46B0 *p) {
     p->unk3F4 = 0;
     func_09AC9608_game_task(p);
     p->unk2C8 = ((Nib *)D_09BB89B0_game_task[p->unk1E8].unk5C)->hi;
-    p->unk5FC = 0;
-    p->unk600 = 0;
-    p->unk604 = 0;
-    p->unk608 = 0;
+    p->unk5FC[0] = 0;
+    p->unk5FC[1] = 0;
+    p->unk5FC[2] = 0;
+    p->unk5FC[3] = 0;
     *(s32 *)&p->unk4B0 = 0x3F800000;
     p->unk769 = 0;
     p->unk480 = 0;

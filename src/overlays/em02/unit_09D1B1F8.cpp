@@ -14,14 +14,14 @@ typedef float f32;
 
 extern "C" {
 extern s16 D_09D29FD8_em02[];
-void func_09D1B1F8_em02(Unk089BE6B0 *p, s32 a1, s16 a2, UnkObj_A_50_8 *a3);
+void func_09D1B1F8_em02(Unk089BE6B0 *p, short a1, s16 a2, UnkObj_A_50_8 *a3);
 }
 
 static inline s32 flag20(Unk09AC46B0 *p) {
     return (p->unk638 & 0x20) ? 1 : 0;
 }
 
-void func_09D1B1F8_em02(Unk089BE6B0 *p, s32 a1, s16 a2, UnkObj_A_50_8 *a3) {
+void func_09D1B1F8_em02(Unk089BE6B0 *p, short a1, s16 a2, UnkObj_A_50_8 *a3) {
     Unk089BE6B0_790 *sub = &p->unk790;
     s16 v;
     s32 hi;

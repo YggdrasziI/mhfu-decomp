@@ -31,8 +31,6 @@ typedef struct Hdr {
     u8 unk5;
 } Hdr;
 
-typedef struct VFx { virtual void vfunc_08(); virtual void vfunc_0C(float *, Mtx *, float, float, float); } VFx;
-
 #define DEG_TO_RAD(a) (6.2831855f * ((a) / 360.0f))
 
 extern "C" {
@@ -943,7 +941,7 @@ void Unk09A652A0::vfunc_78() {
     } else {
         func_088CF2C8(this, this->unk612, 0x20);
     }
-    ((VFx *) bones)->vfunc_0C(this->unk10, &world, 1.0f, 1.0f, 1.0f);
+    bones->vfunc_0C(this->unk10, (float *)&world, 1.0f, 1.0f, 1.0f);
     func_08860648(bones);
     if (KIND == 3 || KIND == 9 || KIND == 4 || KIND == 6 || KIND == 10) {
         bones = mdl->unk110[1];
@@ -990,7 +988,7 @@ void Unk09A652A0::vfunc_78() {
         }
         vec_tfm3b(&tmp, &world, &ofs);
         vec_add((Vec *) &world.m[12], *(Vec *) &world.m[12], tmp);
-        ((VFx *) bones)->vfunc_0C(this->unk10, &world, 1.0f, 1.0f, 1.0f);
+        bones->vfunc_0C(this->unk10, (float *)&world, 1.0f, 1.0f, 1.0f);
         func_08860648(bones);
     }
     func_0884CDE4(D_089CBFFC, this->unk10);
@@ -1091,7 +1089,7 @@ void Unk09A652A0::vfunc_78() {
         RST_pos(2);
         mtx_scale(m3, scl2.x, scl2.y, scl2.z);
         RST_ofs(3);
-        ((VFx *) bones)->vfunc_0C(this->unk10, &world, 1.0f, 1.0f, 1.0f);
+        bones->vfunc_0C(this->unk10, (float *)&world, 1.0f, 1.0f, 1.0f);
         func_08860648(bones);
         for (i = 0; i < *(u16 *)(part->unk0 + 0x1C); i++) {
             if (i > 0 && HDR5 != 1) {

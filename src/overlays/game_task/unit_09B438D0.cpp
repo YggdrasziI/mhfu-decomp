@@ -30,7 +30,7 @@ static inline s32 func_test(u16 id) {
     return D_09CE5008[id] == 0;
 }
 
-void Unk089BCC44::vfunc_6C(int mode) {
+void Unk089BCC44::vfunc_6C(short mode) {
     Unk089BCC44_790 *s = &this->unk790;
     s32 n;
     u8 *list;

@@ -20,7 +20,7 @@ extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
  * entry id of the block at o + 0x50 to the byte at o + 0x230 (names are
  * hypotheses). Speed setting (loop unrolled by 8).
  */
-void Unk089BC074::vfunc_6C(int id) {
+void Unk089BC074::vfunc_6C(short id) {
     s32 n;
     u8 *idx;
     s32 i;

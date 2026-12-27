@@ -9,11 +9,11 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern "C" {
-extern void func_09D1B268_em14(Unk089BBD80 *, s32);
-extern void func_09D1B3F0_em14(Unk089BBD80 *, s32);
+extern void func_09D1B268_em14(Unk089BBD80 *, short);
+extern void func_09D1B3F0_em14(Unk089BBD80 *, short);
 }
 
-void Unk089BBD80::vfunc_6C(int arg1) {
+void Unk089BBD80::vfunc_6C(short arg1) {
     switch (((u8 *)this)[0x1E8]) {
     case 0xE:
     case 0x2B:

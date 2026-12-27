@@ -24,65 +24,27 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Anim {
-    char pad0[0x14];
-    float unk14;
-    char pad18[0x3C];
-    float unk54;
-} Anim;
-
-typedef struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual char *vfunc_20(s32);
-
-    char pad4[0x7C];
-    Anim unk80;
-    char padD8[0xCA];
-    u16 unk1A2;
-    char pad1A4[0x180];
-    u16 unk324[2];
-    char pad328[4];
-    u16 unk32C[2];
-    char pad330[4];
-    s16 unk334[2];
-    char pad338[4];
-    u8 unk33C;
-    char pad33D[0x21B];
-    u8 unk558;
-    char pad559[0xBB];
-    s32 unk614;
-    char pad618[0x66];
-    s8 unk67E;
-    char pad67F[0x1D];
-    float unk69C;
-} Obj;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
 extern void func_08863D58(UnkObj_A_80 *, char *, s32, float);
 extern void func_08863DF4(UnkObj_A_80 *, char *, u32, s32, float);
-extern void func_08863E70(Anim *, char *, s32, s32, s32);
-extern void func_08865648(Obj *);
+extern void func_08863E70(UnkObj_A_80 *, char *, s32, s32, s32);
+extern void func_08865648(UnkObj_A *);
 
-void func_088D5C7C(Obj *arg0) {
-    Anim *anim = &arg0->unk80;
+void func_088D5C7C(Unk088CE05C *arg0) {
+    UnkObj_A_80 *anim = &arg0->unk80;
     char *r;
     float f;
 
     if (arg0->unk33C != 0) {
-        anim->unk54 = 0.0f;
-        anim->unk14 = 0.0f;
+        anim->unk10[1].unk4 = 0.0f;
+        anim->unk10[0].unk4 = 0.0f;
     } else if (arg0->unk558 > 0) {
         arg0->unk558--;
-        anim->unk54 = 0.2f;
-        anim->unk14 = 0.2f;
+        anim->unk10[1].unk4 = 0.2f;
+        anim->unk10[0].unk4 = 0.2f;
     } else {
         arg0->unk558 = 0;
         switch (arg0->unk324[0]) {
@@ -90,8 +52,8 @@ void func_088D5C7C(Obj *arg0) {
         case 0x58A:
             if ((bool) (D_089CC438->unk6AF14 & 1) == 0) {
                 f = 2.0f * arg0->unk69C;
-                anim->unk54 = f;
-                anim->unk14 = f;
+                anim->unk10[1].unk4 = f;
+                anim->unk10[0].unk4 = f;
                 break;
             }
         case 0x195:
@@ -106,9 +68,9 @@ void func_088D5C7C(Obj *arg0) {
         case 0x1A3:
         case 0x1A6:
         case 0x1A7:
-            if (anim->unk14 <= 2.0f) {
-                anim->unk54 = 2.0f;
-                anim->unk14 = 2.0f;
+            if (anim->unk10[0].unk4 <= 2.0f) {
+                anim->unk10[1].unk4 = 2.0f;
+                anim->unk10[0].unk4 = 2.0f;
             }
             break;
         case 3:
@@ -118,8 +80,8 @@ void func_088D5C7C(Obj *arg0) {
             break;
         default:
             f = 2.0f * arg0->unk69C;
-            anim->unk54 = f;
-            anim->unk14 = f;
+            anim->unk10[1].unk4 = f;
+            anim->unk10[0].unk4 = f;
             break;
         }
     }
@@ -140,7 +102,7 @@ void func_088D5C7C(Obj *arg0) {
     func_08865648(arg0);
 }
 
-void func_088D5EF0(Obj *arg0, s32 arg1) {
+void func_088D5EF0(Unk088CE05C *arg0, s32 arg1) {
     arg0->unk67E = arg0->unk67E + arg1;
     if (arg0->unk67E > 100) {
         arg0->unk67E = 100;

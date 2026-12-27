@@ -10,8 +10,8 @@
     /* func_09ADA1A8_game_task */ virtual unsigned char vfunc_60();
     /* func_09ADA1B0_game_task */ virtual unsigned char vfunc_64();
     /* func_09AC4D28_game_task */ virtual void vfunc_68();
-    /* func_09ACC340_game_task */ virtual void vfunc_6C(int);
-    /* func_09ACC348_game_task */ virtual unsigned char vfunc_70(short);
+    /* func_09ACC340_game_task */ virtual void vfunc_6C(short);
+    /* func_09ACC348_game_task */ virtual int vfunc_70(short);
     /* func_09AC75A0_game_task */ virtual void vfunc_74();
     /* func_09AC75D0_game_task */ virtual void vfunc_78();
     /* func_09AC7600_game_task */ virtual void vfunc_7C();

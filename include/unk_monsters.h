@@ -45,7 +45,7 @@ typedef struct Unk09C121B0 {
 #else
     /* 0x1214 */ int unk1214[3]; /* pointer to member function */
 #endif
-    /* 0x1220 */ Unk088CE05C *unk1220[20]; /* the characters, func_09AB14E8 */
+    /* 0x1220 */ Unk09AC46B0 *unk1220[20]; /* the monsters, func_09AB14E8 */
     /* 0x1270 */ int unk1270; /* number of characters */
     char pad1274[0x4];
     /* 0x1278 */ unsigned char unk1278; /* a character asked for through the network, func_09AB3540 */

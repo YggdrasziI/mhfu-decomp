@@ -29,14 +29,14 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_09B68098_game_task(s32, u16, f32);
 extern void func_09C79178(Vec *, s32, s32, char *, f32);
 
-static inline Unk088CE05C *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
     return base->unk1220[i];
 }
 
-static inline Unk088CE05C *find_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *find_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
@@ -65,7 +65,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 u8 Unk089BD4B0::func_09B83E80_game_task() {
     Unk089BD4B0_104 *p;
     UnkObj_A *ent;
-    Unk088CE05C *e;
+    Unk09AC46B0 *e;
     s32 i;
     Unk089BD4B0_E0 *sub;
     u8 r;
@@ -135,7 +135,7 @@ u8 Unk089BD4B0::func_09B83E80_game_task() {
         if (ent == 0 || this->unk6C != 1) {
             return 1;
         } else {
-            Unk088CE05C *t = get_entry(D_09C121B0_game_task, this->unk6D);
+            Unk09AC46B0 *t = get_entry(D_09C121B0_game_task, this->unk6D);
             if (t == 0) {
                 return 1;
             }

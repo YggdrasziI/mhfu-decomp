@@ -9,12 +9,11 @@
  */
 #include "unk_player.h"
 #include "unk_save.h"
+#include "unk_objects.h"
 
 typedef short s16;
 typedef int s32;
 typedef unsigned char u8;
-
-typedef struct V24 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual char *vfunc_20(s32); virtual void vfunc_24(s32, char *, s32); } V24;
 
 typedef struct {
     u8 pad[0x40];
@@ -36,10 +35,10 @@ static inline s16 lookup(s16 i) {
 }
 
 void func_088C1344(Unk09A44C60 *arg0, s32 k) {
-    V24 *o; s32 kk; s16 v;
+    Unk088CE05C *o; s32 kk; s16 v;
     kk = k;
     v = lookup(kk);
-    o = (V24 *)func_088DCEBC(D_09A4F0C4, kk);
+    o = func_088DCEBC(D_09A4F0C4, kk);
     kk = v;
     o->vfunc_24(kk, o->vfunc_20(kk), -1);
 }

@@ -19,7 +19,7 @@ extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 }
 
-void Unk089BCE3C::vfunc_6C(int arg1) {
+void Unk089BCE3C::vfunc_6C(short arg1) {
     s32 n;
     u8 *e;
     s32 i;

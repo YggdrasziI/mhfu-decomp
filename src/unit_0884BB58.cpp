@@ -6,6 +6,7 @@
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -13,13 +14,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Node {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    s32 unk4;
-    struct Node *next;
-} Node;
 
 extern "C" {
 
@@ -37,7 +31,7 @@ void func_0884BB58(Unk089CBFFC *arg0) {
     s32 i;
     s32 j;
     s8 *cnt;
-    Node *n;
+    UnkObj_A *n;
 
     for (i = 0; i < 20; i++) {
         if (func_0884C89C(arg0, i) == 0) {
@@ -88,10 +82,10 @@ void func_0884BB58(Unk089CBFFC *arg0) {
         }
         cnt = &D_0893B7BC[i];
         for (j = 0; j < *cnt; j++) {
-            n = (Node *)arg0->unk1BC[i][j];
+            n = (UnkObj_A *)arg0->unk1BC[i][j];
             while (n != 0) {
                 n->vfunc_0C();
-                n = n->next;
+                n = n->unk8;
             }
         }
         if (i == 8 && D_089CC438->unk6AF0E != 0 && D_09A4F060->unk0 != 0

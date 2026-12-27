@@ -16,11 +16,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C();
-    virtual s32 vfunc_20(u16);
-} Obj;
-
 extern "C" {
 
 extern s32 func_08865C88(UnkObj_A *, s32);
@@ -38,23 +33,23 @@ static inline void vadd_t(float *src, float *dst) {
     }
 }
 
-void func_08865648(char *arg0) {
-    float v[4];
+void func_08865648(UnkObj_A *arg0) {
+    Vec v;
     u32 i;
 
-    if (func_08865C88((UnkObj_A *)arg0, 0x20000) == 0) {
-        func_088652DC((UnkObj_A *)arg0);
-        func_08863B70((UnkObj_A_80 *)(arg0 + 0x80), v, arg0 + 0x10);
-        vadd_t(v, (float *)(arg0 + 0x200));
+    if (func_08865C88(arg0, 0x20000) == 0) {
+        func_088652DC(arg0);
+        func_08863B70(&arg0->unk80, &v, (char *)arg0->unk10);
+        vadd_t(&v.x, &arg0->unk200.x);
     }
-    for (i = 0; i < *(u16 *)(arg0 + 0x1A2); i++) {
-        if (*(s8 *)(arg0 + (s32)i * 64 + 0xBE) == 0 && *(u8 *)(arg0 + i + 0x1A8) != 0 &&
-            ((Obj *)arg0)->vfunc_20(*(u16 *)(arg0 + i * 2 + 0x1B8)) != 0) {
-            func_0885F9A0((UnkObj_A_80_110 *)*(UnkObj_A_80_110 **)(arg0 + 0x190),
-                          (char *)((Obj *)arg0)->vfunc_20(*(u16 *)(arg0 + i * 2 + 0x1B8)), i, 1);
+    for (i = 0; i < arg0->unk80.unk122; i++) {
+        if (arg0->unk80.unk10[(s32)i].unk2E == 0 && arg0->unk80.unk128[i] != 0 &&
+            arg0->vfunc_20(arg0->unk80.unk138[i]) != 0) {
+            func_0885F9A0(arg0->unk80.unk110[0],
+                          arg0->vfunc_20(arg0->unk80.unk138[i]), i, 1);
         }
     }
-    func_088637C4((UnkObj_A_80 *)(arg0 + 0x80));
+    func_088637C4(&arg0->unk80);
 }
 
 }

@@ -31,14 +31,14 @@ extern void func_09C58C50(s32, s32, u8, Vec *, f32);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
 extern void func_09C8A570(Vec *, s32, u16, f32);
 
-static inline Unk088CE05C *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
     return base->unk1220[i];
 }
 
-static inline Unk088CE05C *find_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *find_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
@@ -83,11 +83,11 @@ static inline u16 cur_id(Unk089CC438 *g) {
 
 void Unk089BD548::vfunc_24() {
     u8 r;
-    Unk088CE05C *ent;
-    Unk088CE05C *e;
+    Unk09AC46B0 *ent;
+    Unk09AC46B0 *e;
     s32 i;
 
-    ent = (Unk088CE05C *)this->unk68;
+    ent = (Unk09AC46B0 *)this->unk68;
     this->unkC2++;
     r = 0;
     switch (this->unk8A) {
@@ -213,7 +213,7 @@ void Unk089BD548::vfunc_24() {
             this->unk14 = 0;
             this->unkC4 = 0;
         } else {
-            Unk088CE05C *t = get_entry(D_09C121B0_game_task, this->unk6D);
+            Unk09AC46B0 *t = get_entry(D_09C121B0_game_task, this->unk6D);
             if (t == 0) {
                 this->unk89 = 0;
                 this->unk8A = 6;

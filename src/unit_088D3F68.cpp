@@ -48,8 +48,6 @@ typedef struct Hdr {
     u8 unk5;
 } Hdr;
 
-typedef struct VFx { virtual void vfunc_08(); virtual void vfunc_0C(float *, Mtx *, float, float, float); } VFx;
-
 #define DEG_TO_RAD(a) (6.2831855f * ((a) / 360.0f))
 
 extern "C" {
@@ -431,7 +429,7 @@ void Unk088CE05C::vfunc_78() {
     }
     func_088D5B54(this);
     func_088CF2C8(this, this->unk612, 0x20);
-    ((VFx *) bones)->vfunc_0C(this->unk10, &world, 1.0f, 1.0f, 1.0f);
+    bones->vfunc_0C(this->unk10, (float *)&world, 1.0f, 1.0f, 1.0f);
     func_08860648(bones);
     if (KIND == 3 || KIND == 9 || KIND == 4 || KIND == 6 || KIND == 10) {
         bones = mdl->unk110[1];
@@ -471,7 +469,7 @@ void Unk088CE05C::vfunc_78() {
         }
         vec_tfm3(&tmp, &world, &ofs);
         vec_add((Vec *) &world.m[12], *(Vec *) &world.m[12], tmp);
-        ((VFx *) bones)->vfunc_0C(this->unk10, &world, 1.0f, 1.0f, 1.0f);
+        bones->vfunc_0C(this->unk10, (float *)&world, 1.0f, 1.0f, 1.0f);
         func_08860648(bones);
     }
     func_0884CDE4(D_089CBFFC, this->unk10);

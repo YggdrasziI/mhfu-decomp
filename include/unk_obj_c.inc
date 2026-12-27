@@ -169,10 +169,7 @@
     /* 0x5F7 */ unsigned char unk5F7;
     /* 0x5F8 */ unsigned short unk5F8;
     /* 0x5FA */ unsigned short unk5FA;
-    /* 0x5FC */ int unk5FC;
-    /* 0x600 */ int unk600;
-    /* 0x604 */ int unk604;
-    /* 0x608 */ int unk608;
+    /* 0x5FC */ unsigned int unk5FC[4]; /* angles, given by func_088EFC14 to the nodes 0x24 to 0x21 */
     /* 0x60C */ short unk60C;
     /* 0x60E */ unsigned short unk60E;
     /* 0x610 */ unsigned char unk610;

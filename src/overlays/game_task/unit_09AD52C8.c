@@ -435,8 +435,8 @@ void func_09AD52C8_game_task(Unk09AC46B0 *p, f32 *pos, s32 on) {
             break;
         }
     }
-    p->unk5FC = (u16)p->unk5FC;
-    p->unk600 = (u16)p->unk600;
-    p->unk604 = (u16)p->unk604;
-    p->unk608 = (u16)p->unk608;
+    p->unk5FC[0] = (u16)p->unk5FC[0];
+    p->unk5FC[1] = (u16)p->unk5FC[1];
+    p->unk5FC[2] = (u16)p->unk5FC[2];
+    p->unk5FC[3] = (u16)p->unk5FC[3];
 }

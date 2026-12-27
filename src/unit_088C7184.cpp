@@ -28,26 +28,6 @@ typedef struct VecI {
     s32 w;
 } VecI;
 
-typedef struct Area {
-    u16 id;
-    s16 type;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 radius;
-    f32 height;
-    f32 unk18;
-    f32 unk1C;
-    f32 unk20;
-    char pad24[0x10];
-} Area;
-
-typedef struct Source {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28();
-    virtual Area *vfunc_2C(s32);
-    virtual s8 vfunc_30(s32);
-} Source;
-
 typedef struct Table {
     s32 count;
     u16 *keys;
@@ -91,17 +71,17 @@ u16 func_088C722C(Unk09A4F060 *arg0, s32 arg1, u16 arg2) {
 }
 
 #pragma optimize_for_size reset
-Area *func_088C7280(Unk09A4F060 *arg0) {
-    return ((Source *)arg0->unk0)->vfunc_2C(arg0->unk284);
+Unk09A4F060_0_30 *func_088C7280(Unk09A4F060 *arg0) {
+    return arg0->unk0->vfunc_2C(arg0->unk284);
 }
 
 s8 func_088C7298(Unk09A4F060 *arg0) {
-    return ((Source *)arg0->unk0)->vfunc_30(arg0->unk284);
+    return arg0->unk0->vfunc_30(arg0->unk284);
 }
 
 #pragma optimize_for_size off
-Area *func_088C72B0(Unk09A4F060 *arg0, VecI *arg1) {
-    Area *a;
+Unk09A4F060_0_30 *func_088C72B0(Unk09A4F060 *arg0, VecI *arg1) {
+    Unk09A4F060_0_30 *a;
     s8 i;
     VecI v1;
     VecI v2;
@@ -112,25 +92,25 @@ Area *func_088C72B0(Unk09A4F060 *arg0, VecI *arg1) {
         return 0;
     }
     for (i = 0; i < func_088C7298(arg0); i++, a++) {
-        if (arg1->y >= a->y && arg1->y < a->y + a->height) {
-            switch (a->type) {
+        if (arg1->y >= a->unk8 && arg1->y < a->unk8 + a->unk14) {
+            switch (a->unk2) {
             case 0:
-                dx = arg1->x - a->x;
-                dz = arg1->z - a->z;
-                if (dx * dx + dz * dz <= a->radius * a->radius) {
+                dx = arg1->x - a->unk4;
+                dz = arg1->z - a->unkC;
+                if (dx * dx + dz * dz <= a->unk10 * a->unk10) {
                     return a;
                 }
                 break;
             case 1:
-                v1.x = a->x;
-                v1.y = a->y;
-                v1.z = a->z;
+                v1.x = a->unk4;
+                v1.y = a->unk8;
+                v1.z = a->unkC;
                 v1.w = 0;
                 v2.x = a->unk18;
                 v2.y = a->unk1C;
                 v2.z = a->unk20;
                 v2.w = 0;
-                if (func_09C36758(arg1, &v1, &v2, a->height, a->radius) != 0) {
+                if (func_09C36758(arg1, &v1, &v2, a->unk14, a->unk10) != 0) {
                     return a;
                 }
                 break;

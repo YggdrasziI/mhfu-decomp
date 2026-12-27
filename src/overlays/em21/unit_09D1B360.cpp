@@ -16,7 +16,7 @@ extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 }
 
 /* func_09D1B360_em21 */
-void Unk089BB990::vfunc_6C(int a1) {
+void Unk089BB990::vfunc_6C(short a1) {
     s32 n;
     u8 *p;
     s32 i;

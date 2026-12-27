@@ -23,8 +23,6 @@
 
 typedef short s16;
 typedef int s32;
-typedef struct V08_0 { virtual ~V08_0(); } V08_0;
-
 extern "C" {
 
 extern char D_089BAAA8;
@@ -53,7 +51,7 @@ extern char func_088129B8;
 extern Unk089CBBEC *func_08816B6C(Unk089CBBEC *, s16);
 extern int func_0884B234(Unk089CBFFC *, s16);
 extern int func_0884FA0C(s32, s16);
-extern void func_08859C40(char *, char **);
+extern void func_08859C40(void *, void *);
 extern int func_088607A8(Unk08A62C58 *, s16);
 extern int func_088664A8(Unk08A62C5C *, s16);
 extern int func_08880498(Unk08A62D8C *, s16);
@@ -78,7 +76,7 @@ Unk08A631A0 *func_08897ED8(Unk08A631A0 *arg0, s16 arg1) {
     s32 temp_v0_8;
     s32 temp_v0_9;
     s32 var_s1;
-    char **temp_a0_2;
+    Unk08A8B1E8_0 *temp_a0_2;
     char *temp_v0_14;
     char *var_s0;
 
@@ -170,11 +168,11 @@ Unk08A631A0 *func_08897ED8(Unk08A631A0 *arg0, s16 arg1) {
             var_s1 = 0;
             var_s0 = (char *)arg0;
             do {
-                temp_a0_2 = *(char ***)(var_s0 + 0x801A4);
+                temp_a0_2 = *(Unk08A8B1E8_0 **)(var_s0 + 0x801A4);
                 if (temp_a0_2 != 0) {
-                    delete ((V08_0 *) (temp_a0_2));
-                    func_08859C40((char *)&arg0->unk801A4.unk14010, *(char ***)(var_s0 + 0x801A4));
-                    *(char ***)(var_s0 + 0x801A4) = 0;
+                    delete temp_a0_2;
+                    func_08859C40(&arg0->unk801A4.unk14010, *(Unk08A8B1E8_0 **)(var_s0 + 0x801A4));
+                    *(Unk08A8B1E8_0 **)(var_s0 + 0x801A4) = 0;
                 }
                 var_s1 += 1;
                 var_s0 += 4;

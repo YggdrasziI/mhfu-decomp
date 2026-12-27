@@ -21,7 +21,7 @@ extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 }
 
-void Unk089BC854::vfunc_6C(int arg1) {
+void Unk089BC854::vfunc_6C(short arg1) {
     s32 count;
     u8 *ids;
     s32 i;

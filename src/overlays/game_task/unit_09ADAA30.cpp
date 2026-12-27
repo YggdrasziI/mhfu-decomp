@@ -69,7 +69,7 @@ static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s16 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (Unk09AC46B0 *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline u16 map_id(s32 id, const u16 &d, u16 e) {

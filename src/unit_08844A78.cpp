@@ -2,27 +2,21 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
-
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;
-typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40();
-    virtual u8 vfunc_44();
-} Obj;
 
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern u8 func_09AD8358(Obj *);
+extern u8 func_09AD8358(Unk09AC46B0 *);
 extern u8 func_088D6AC8(UnkObj_A *, s32);
 
 static inline float sin_vfpu(float x) {
@@ -39,7 +33,7 @@ static inline float sin_vfpu(float x) {
     return r;
 }
 
-u32 func_08844A78(Unk089CBBEC *arg0, Obj *arg1) {
+u32 func_08844A78(Unk089CBBEC *arg0, Unk09AC46B0 *arg1) {
     if (*((u8 *)arg1 + 0x298) == 5 || (u8)arg1->vfunc_44() == 1) {
         u32 phase;
         float ang;

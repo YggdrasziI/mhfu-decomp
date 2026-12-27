@@ -11,36 +11,13 @@
  */
 #include "unk_monsters.h"
 #include "unk_mtx.h"
+#include "unk_model.h"
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Sink {
-    virtual void vfunc_08();
-    virtual void vfunc_0C(Mtx *, Mtx *, float, float, float);
-} Sink;
-
-typedef struct Table {
-    char pad0[0x5FC];
-    /* 0x5FC */ u32 unk5FC[4];
-} Table;
-
-typedef struct Obj {
-    char pad0[0x90];
-    /* 0x090 */ Mtx unk90;
-    /* 0x0D0 */ Mtx unkD0;
-    char pad110[6];
-    /* 0x116 */ u16 unk116;
-    char pad118[0x30];
-    /* 0x148 */ Sink *unk148;
-    /* 0x14C */ Sink *unk14C;
-    /* 0x150 */ Mtx unk150;
-    /* 0x190 */ float unk190;
-    /* 0x194 */ float unk194;
-    /* 0x198 */ float unk198;
-} Obj;
 
 extern "C" {
 
@@ -107,22 +84,22 @@ static inline void rot_y(Mtx *m, float ang) {
     }
 }
 
-void func_088EFC14(Obj *self, Mtx *arg1, Mtx *arg2) {
-    Table *tbl;
+void func_088EFC14(UnkObj_A_80_110 *self, float *arg1, float *arg2) {
+    Unk09AC46B0 *tbl;
 
-    mtx_scale(&self->unk90, self->unk190, self->unk194, self->unk198);
-    mtx_mul(&self->unk90, &self->unk150, &self->unk90);
-    mtx_mul(&self->unkD0, arg1, &self->unk90);
-    mtx_mul(&self->unk90, arg2, &self->unk90);
+    mtx_scale((Mtx *)self->unk90, self->unk150[0].unk40[0], self->unk150[0].unk40[1], self->unk150[0].unk40[2]);
+    mtx_mul((Mtx *)self->unk90, (Mtx *)self->unk150[0].unk0, (Mtx *)self->unk90);
+    mtx_mul((Mtx *)self->unkD0, (Mtx *)arg1, (Mtx *)self->unk90);
+    mtx_mul((Mtx *)self->unk90, (Mtx *)arg2, (Mtx *)self->unk90);
     if ((u32) (self->unk116 - 0x21) < 4) {
-        tbl = *(Table **)(&D_09C121B0->unk1220);
+        tbl = D_09C121B0->unk1220[0];
         if (tbl != 0) {
-            rot_y(&self->unkD0, TO_RAD((float) tbl->unk5FC[0x24 - self->unk116]));
-            rot_y(&self->unk90, TO_RAD((float) tbl->unk5FC[0x24 - self->unk116]));
+            rot_y((Mtx *)self->unkD0, TO_RAD((float) tbl->unk5FC[0x24 - self->unk116]));
+            rot_y((Mtx *)self->unk90, TO_RAD((float) tbl->unk5FC[0x24 - self->unk116]));
         }
     }
     if (self->unk14C != 0) {
-        self->unk14C->vfunc_0C(&self->unkD0, &self->unk90, 1.0f, 1.0f, 1.0f);
+        self->unk14C->vfunc_0C(self->unkD0, self->unk90, 1.0f, 1.0f, 1.0f);
     }
     if (self->unk148 != 0) {
         self->unk148->vfunc_0C(arg1, arg2, 1.0f, 1.0f, 1.0f);

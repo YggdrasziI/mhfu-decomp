@@ -17,9 +17,6 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-typedef struct VA8_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44(); virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54(); virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64(); virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74(); virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84(); virtual void vfunc_88(); virtual void vfunc_8C(); virtual void vfunc_90(); virtual void vfunc_94(); virtual void vfunc_98(); virtual void vfunc_9C(); virtual void vfunc_A0(); virtual void vfunc_A4(); virtual s32 vfunc_A8(); } VA8_0;
-
-
 
 #pragma exceptions off
 
@@ -35,7 +32,7 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, void *, s32, s3
 extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, void *, s32, s32, s32);
 
 s32 func_088C6ADC(Unk09A4F060 *arg0) {
-    return ((VA8_0 *)arg0->unk0)->vfunc_A8();
+    return arg0->unk0->vfunc_A8();
 }
 
 /* func_088C6AF0 */

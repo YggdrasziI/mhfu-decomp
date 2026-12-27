@@ -15,6 +15,7 @@
 #include "unk_monsters.h"
 #include "unk_quest.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -23,8 +24,6 @@ typedef signed char s8;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct V40 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); } V40;
-
 typedef struct {
     u16 id;
     u16 pad;
@@ -42,13 +41,13 @@ extern int func_09AB2958(Unk09C121B0 *, char *);
 extern u16 func_0886B8DC(Unk08A62C7C *);
 extern void func_09AB2DD8(Unk09C121B0 *, s32, float *, s32);
 
-static inline V40 *get_obj(s32 i) {
+static inline Unk09AC46B0 *get_obj(s32 i) {
     Unk09C121B0 *base = D_09C121B0;
 
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (V40 *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline int in_first(Unk08A62C7C *p, u16 id) {
@@ -106,7 +105,7 @@ void func_088714F8(Unk08A62C7C *arg0) {
     };
     s32 i;
     u16 id;
-    V40 *obj;
+    Unk09AC46B0 *obj;
     char *e;
     Spot *s;
 

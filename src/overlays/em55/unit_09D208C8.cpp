@@ -13,7 +13,7 @@ extern void func_09D206D0_em55(Unk089BEE08 *, UnkObj_A_50_8 *, u16);
 }
 
 /* func_09D208C8_em55 */
-void Unk089BEE08::vfunc_6C(int a1) {
+void Unk089BEE08::vfunc_6C(short a1) {
     s32 n;
     u8 *p;
     s32 i;
