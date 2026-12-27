@@ -13,12 +13,13 @@ typedef int s32;
 typedef short s16;
 typedef signed char s8;
 
+#pragma optimize_for_size off
+
 extern "C" void func_09AD4B58_game_task(Unk09AC46B0 *o) {
     s8 i;
-    s32 off;
 
-    for (i = 0, off = 0; i < 8; i++, off += 2) {
-        if (*(s16 *)((char *)o + off + 0x3B8) > 0) {
+    for (i = 0; i < 8; i++) {
+        if (o->unk3B8[i] > 0) {
             o->vfunc_E8(i);
         }
     }

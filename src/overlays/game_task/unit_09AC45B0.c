@@ -14,32 +14,29 @@ typedef unsigned short u16;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
+#pragma optimize_for_size off
+
 u8 func_09AC45B0_game_task(Unk09AC46B0 *p, u16 mask) {
     s8 i;
     u8 sel;
     s32 best;
-    s32 k;
     Unk088CE05C *o;
 
     sel = 0xFF;
-    i = 0;
-    k = 0;
-    do {
+    for (i = 0; i < 4; i++) {
         if (p->unk503 & (1 << i)) {
             o = func_088DCEBC(D_09A4F0C4, i);
             if (o != 0 && (s32)(p->unk29A == o->unk29A) != 0 &&
                 (mask & o->unk424)) {
                 if (sel == 0xFF) {
-                    best = *(s32 *)((char *)p + k + 0x554);
+                    best = p->unk554[i];
                     sel = i;
-                } else if (best < *(s32 *)((char *)p + k + 0x554)) {
-                    best = *(s32 *)((char *)p + k + 0x554);
+                } else if (best < p->unk554[i]) {
+                    best = p->unk554[i];
                     sel = i;
                 }
             }
         }
-        i++;
-        k += 4;
-    } while (i < 4);
+    }
     return sel;
 }
