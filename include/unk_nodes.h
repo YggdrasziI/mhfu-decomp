@@ -211,7 +211,7 @@ typedef struct Unk09C18FD0_5000 {
 /* The object that D_09C18FD0 points to (game_task, unit_09B62908). The number in the name of a field is its offset. */
 #ifdef __cplusplus
 struct Unk09C18FD0;
-extern Unk09C18FD0 *D_09C18FD0_game_task;
+extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 struct Unk09C18FD0 : public UnkSingleton<Unk09C18FD0, &D_09C18FD0_game_task> {
     Unk09C18FD0();  /* func_09B62908 */
     ~Unk09C18FD0(); /* func_09B62A10 */
@@ -362,7 +362,7 @@ typedef struct Unk09D19760_19030 {
  * list of the elements made in it, and tables. */
 #ifdef __cplusplus
 struct Unk09D19760;
-extern Unk09D19760 *D_09D19760_game_sub;
+extern "C" Unk09D19760 *D_09D19760_game_sub;
 struct Unk09D19760 : public UnkSingleton<Unk09D19760, &D_09D19760_game_sub> {
 #else
 typedef struct Unk09D19760 {

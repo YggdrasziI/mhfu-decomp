@@ -7,7 +7,7 @@
  * read from the code, hypothesis). 0xC bytes, at 0x09C1B710 (static constructor at 0x09C1B680). */
 #ifdef __cplusplus
 struct Unk09C1B720;
-extern Unk09C1B720 *D_09C1B720_demo_sub;
+extern "C" Unk09C1B720 *D_09C1B720_demo_sub;
 struct Unk09C1B720 : public UnkSingleton<Unk09C1B720, &D_09C1B720_demo_sub> {
 #else
 typedef struct Unk09C1B720 {
@@ -37,7 +37,7 @@ typedef struct Unk09C1C0C8_8F8 {
  * 0x09C1B738 (static constructor at 0x09C1B6BC), just before the pointer. */
 #ifdef __cplusplus
 struct Unk09C1C0C8;
-extern Unk09C1C0C8 *D_09C1C0C8_demo_sub;
+extern "C" Unk09C1C0C8 *D_09C1C0C8_demo_sub;
 struct Unk09C1C0C8 : public UnkSingleton<Unk09C1C0C8, &D_09C1C0C8_demo_sub> {
 #else
 typedef struct Unk09C1C0C8 {

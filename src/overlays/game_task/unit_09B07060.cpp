@@ -17,10 +17,11 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-extern "C" {
 #include "unk_objects.h"
 #include "unk_kinds.h"
 #include "unk_records.h"
+
+extern "C" {
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 s32 func_09AC9020_game_task(Unk09AC46B0 *a0, s16 a1);

@@ -43,7 +43,7 @@ typedef struct Unk09D1A060_290 {
 
 #ifdef __cplusplus
 struct Unk09D1A060;
-extern Unk09D1A060 *D_09D1A060_game_sub;
+extern "C" Unk09D1A060 *D_09D1A060_game_sub;
 struct Unk09D1A060 : public UnkSingleton<Unk09D1A060, &D_09D1A060_game_sub> {
 #else
 typedef struct Unk09D1A060 {

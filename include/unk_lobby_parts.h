@@ -53,7 +53,7 @@ typedef struct Unk09B22D70_A780_20 {
 /* D_09B23928: search of the online halls; func_09A8E160 to func_09A90858 of lobby_task.ovl */
 #ifdef __cplusplus
 struct Unk09B22D70_A780;
-extern Unk09B22D70_A780 *D_09B23928_lobby_task;
+extern "C" Unk09B22D70_A780 *D_09B23928_lobby_task;
 struct Unk09B22D70_A780 : public UnkSingleton<Unk09B22D70_A780, &D_09B23928_lobby_task> {
     Unk09B22D70_A780() {} /* func_09A7C7D8_lobby_task */
 #else
@@ -95,7 +95,7 @@ typedef struct Unk09B22D70_D80C_14 {
 /* D_09B23B20: hiring of the kitchen cats; func_09AEF4B8 to func_09AF03B8 of lobby_task.ovl */
 #ifdef __cplusplus
 struct Unk09B22D70_D80C;
-extern Unk09B22D70_D80C *D_09B23B20_lobby_task;
+extern "C" Unk09B22D70_D80C *D_09B23B20_lobby_task;
 struct Unk09B22D70_D80C : public UnkSingleton<Unk09B22D70_D80C, &D_09B23B20_lobby_task> {
     Unk09B22D70_D80C() {} /* func_09A7C7C0_lobby_task */
 #else
@@ -127,7 +127,7 @@ typedef struct Unk09B22D70_D80C {
 /* D_09B0FFA0: the meals; func_09A683F8 to func_09A6C148 of lobby_task.ovl */
 #ifdef __cplusplus
 struct Unk09B22D70_DA88;
-extern Unk09B22D70_DA88 *D_09B0FFA0_lobby_task;
+extern "C" Unk09B22D70_DA88 *D_09B0FFA0_lobby_task;
 struct Unk09B22D70_DA88 : public UnkSingleton<Unk09B22D70_DA88, &D_09B0FFA0_lobby_task> {
     Unk09B22D70_DA88() {} /* func_09A7C7B0_lobby_task */
 #else
@@ -181,7 +181,7 @@ typedef struct Unk09B22D70_DAE0_160 {
 /* D_09B0FF98: selling and exchange; func_09A639E0 to func_09A68210 of lobby_task.ovl */
 #ifdef __cplusplus
 struct Unk09B22D70_DAE0;
-extern Unk09B22D70_DAE0 *D_09B0FF98_lobby_task;
+extern "C" Unk09B22D70_DAE0 *D_09B0FF98_lobby_task;
 struct Unk09B22D70_DAE0 : public UnkSingleton<Unk09B22D70_DAE0, &D_09B0FF98_lobby_task> {
     Unk09B22D70_DAE0() {} /* func_09A7C7A0_lobby_task */
 #else
@@ -213,7 +213,7 @@ typedef struct Unk09B22D70_DAE0 {
 /* D_09B0FF80: appearance and options of the player; func_09A5F280 to func_09A629F0 of lobby_task.ovl */
 #ifdef __cplusplus
 struct Unk09B22D70_12B10;
-extern Unk09B22D70_12B10 *D_09B0FF80_lobby_task;
+extern "C" Unk09B22D70_12B10 *D_09B0FF80_lobby_task;
 struct Unk09B22D70_12B10 : public UnkSingleton<Unk09B22D70_12B10, &D_09B0FF80_lobby_task> {
     Unk09B22D70_12B10() {} /* func_09A7C790_lobby_task */
 #else
@@ -267,7 +267,7 @@ typedef struct Unk09B22D70_12B10 {
 /* D_09B23948: func_09A93B50 to func_09A940A8 of lobby_task.ovl */
 #ifdef __cplusplus
 struct Unk09B22D70_12B58;
-extern Unk09B22D70_12B58 *D_09B23948_lobby_task;
+extern "C" Unk09B22D70_12B58 *D_09B23948_lobby_task;
 struct Unk09B22D70_12B58 : public UnkSingleton<Unk09B22D70_12B58, &D_09B23948_lobby_task> {
     Unk09B22D70_12B58() {} /* func_09A7C780_lobby_task */
 #else
@@ -290,7 +290,7 @@ typedef struct Unk09B22D70_12B58 {
 /* D_09B23940: func_09A937B8 to func_09A93AF8 of lobby_task.ovl */
 #ifdef __cplusplus
 struct Unk09B22D70_12B94;
-extern Unk09B22D70_12B94 *D_09B23940_lobby_task;
+extern "C" Unk09B22D70_12B94 *D_09B23940_lobby_task;
 struct Unk09B22D70_12B94 : public UnkSingleton<Unk09B22D70_12B94, &D_09B23940_lobby_task> {
     Unk09B22D70_12B94() {} /* func_09A7C770_lobby_task */
 #else
@@ -311,7 +311,7 @@ typedef struct Unk09B22D70_12B94 {
 /* D_09B23938: func_09A93020 to func_09A936D0 of lobby_task.ovl */
 #ifdef __cplusplus
 struct Unk09B22D70_12BA8;
-extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
+extern "C" Unk09B22D70_12BA8 *D_09B23938_lobby_task;
 struct Unk09B22D70_12BA8 : public UnkSingleton<Unk09B22D70_12BA8, &D_09B23938_lobby_task> {
     Unk09B22D70_12BA8() {} /* func_09A7C760_lobby_task */
 #else
@@ -332,7 +332,7 @@ typedef struct Unk09B22D70_12BA8 {
 /* D_09B23930: combination of items; func_09A91518 to func_09A92F88 of lobby_task.ovl */
 #ifdef __cplusplus
 struct Unk09B22D70_12BB0;
-extern Unk09B22D70_12BB0 *D_09B23930_lobby_task;
+extern "C" Unk09B22D70_12BB0 *D_09B23930_lobby_task;
 struct Unk09B22D70_12BB0 : public UnkSingleton<Unk09B22D70_12BB0, &D_09B23930_lobby_task> {
     Unk09B22D70_12BB0() {} /* func_09A7C750_lobby_task */
 #else
@@ -358,7 +358,7 @@ typedef struct Unk09B22D70_12BB0 {
 /* D_09B239D8: destination and price; func_09A94568 to func_09A955D0 of lobby_task.ovl */
 #ifdef __cplusplus
 struct Unk09B22D70_12C5C;
-extern Unk09B22D70_12C5C *D_09B239D8_lobby_task;
+extern "C" Unk09B22D70_12C5C *D_09B239D8_lobby_task;
 struct Unk09B22D70_12C5C : public UnkSingleton<Unk09B22D70_12C5C, &D_09B239D8_lobby_task> {
     Unk09B22D70_12C5C() {} /* func_09A7C740_lobby_task */
 #else
@@ -381,7 +381,7 @@ typedef struct Unk09B22D70_12C5C {
 /* D_09B239D0: func_09A941D8 to func_09A944B8 of lobby_task.ovl */
 #ifdef __cplusplus
 struct Unk09B22D70_12C64;
-extern Unk09B22D70_12C64 *D_09B239D0_lobby_task;
+extern "C" Unk09B22D70_12C64 *D_09B239D0_lobby_task;
 struct Unk09B22D70_12C64 : public UnkSingleton<Unk09B22D70_12C64, &D_09B239D0_lobby_task> {
     Unk09B22D70_12C64() {} /* func_09A7C730_lobby_task */
 #else

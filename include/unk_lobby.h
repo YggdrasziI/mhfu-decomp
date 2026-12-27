@@ -26,7 +26,7 @@ typedef struct Unk09B22D70_2C {
 
 #ifdef __cplusplus
 struct Unk09B22D70_12C74;
-extern Unk09B22D70_12C74 *D_09B0FF88_lobby_task;
+extern "C" Unk09B22D70_12C74 *D_09B0FF88_lobby_task;
 struct Unk09B22D70_12C74 : public UnkSingleton<Unk09B22D70_12C74, &D_09B0FF88_lobby_task> {
     Unk09B22D70_12C74() { unk2 = 0xFFFF; } /* func_09A7C718_lobby_task */
 #else
@@ -47,7 +47,7 @@ typedef struct Unk09B22D70_12C74 {
 
 #ifdef __cplusplus
 struct Unk09B22D70;
-extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern "C" Unk09B22D70 *D_09B22D70_lobby_task;
 struct Unk09B22D70 : public UnkSingleton<Unk09B22D70, &D_09B22D70_lobby_task> {
     Unk09B22D70() {}
     ~Unk09B22D70(); /* func_09A7C4E8_lobby_task */

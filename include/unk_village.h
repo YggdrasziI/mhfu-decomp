@@ -10,7 +10,7 @@
 /* Object of D_09CFB798: how far the player is in the game. Destructor func_09C1AC68. */
 #ifdef __cplusplus
 struct Unk09CFB798;
-extern Unk09CFB798 *D_09CFB798_game_sub;
+extern "C" Unk09CFB798 *D_09CFB798_game_sub;
 struct Unk09CFB798 : public UnkSingleton<Unk09CFB798, &D_09CFB798_game_sub> {
 #else
 typedef struct Unk09CFB798 {
@@ -38,7 +38,7 @@ typedef struct Unk09CFB898_4 {
  * and its menu. Constructor func_09C1ACB8, destructor func_09C1ACC8. */
 #ifdef __cplusplus
 struct Unk09CFB898;
-extern Unk09CFB898 *D_09CFB898_game_sub;
+extern "C" Unk09CFB898 *D_09CFB898_game_sub;
 struct Unk09CFB898 : public UnkSingleton<Unk09CFB898, &D_09CFB898_game_sub> {
 #else
 typedef struct Unk09CFB898 {
@@ -91,7 +91,7 @@ typedef int Unk09CFBBC8_308[3]; /* a C++ pointer to member */
  * Destructor func_09C28B30. */
 #ifdef __cplusplus
 struct Unk09CFBBC8;
-extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
+extern "C" Unk09CFBBC8 *D_09CFBBC8_game_sub;
 struct Unk09CFBBC8 : public UnkSingleton<Unk09CFBBC8, &D_09CFBBC8_game_sub> {
 #else
 typedef struct Unk09CFBBC8 {
@@ -151,7 +151,7 @@ typedef struct Unk09CFBBC8 {
  * Constructor func_09C28B80, destructor func_09C28B98. */
 #ifdef __cplusplus
 struct Unk09CFBBF0;
-extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
+extern "C" Unk09CFBBF0 *D_09CFBBF0_game_sub;
 struct Unk09CFBBF0 : public UnkSingleton<Unk09CFBBF0, &D_09CFBBF0_game_sub> {
 #else
 typedef struct Unk09CFBBF0 {
@@ -174,7 +174,7 @@ typedef struct Unk09CFBBF0 {
 /* Object of D_09CFBC28: a box with a text and a question. Destructor func_09C2BB88. */
 #ifdef __cplusplus
 struct Unk09CFBC28;
-extern Unk09CFBC28 *D_09CFBC28_game_sub;
+extern "C" Unk09CFBC28 *D_09CFBC28_game_sub;
 struct Unk09CFBC28 : public UnkSingleton<Unk09CFBC28, &D_09CFBC28_game_sub> {
 #else
 typedef struct Unk09CFBC28 {

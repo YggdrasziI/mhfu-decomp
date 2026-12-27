@@ -24,7 +24,7 @@ typedef struct Unk09C121B0_0 {
  * destructor is func_09AB4B18. Each list has 32 places, 0 when free, and a count. */
 #ifdef __cplusplus
 struct Unk09C121B0;
-extern Unk09C121B0 *D_09C121B0_game_task;
+extern "C" Unk09C121B0 *D_09C121B0_game_task;
 struct Unk09C121B0 : public UnkSingleton<Unk09C121B0, &D_09C121B0_game_task> {
     Unk09C121B0();  /* inline, in the unit of the object: its constant is written in each file that sees it */
     ~Unk09C121B0(); /* func_09AB4B18 */

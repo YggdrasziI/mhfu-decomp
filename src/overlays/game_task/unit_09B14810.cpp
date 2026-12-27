@@ -18,10 +18,11 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern "C" {
 #include "unk_objects.h"
 #include "unk_records.h"
 #include "unk_kinds.h"
+
+extern "C" {
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 

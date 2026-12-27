@@ -18,7 +18,7 @@ typedef struct Unk09B23690_0 {
  * func_09A7C818_lobby_task, destructor func_09A7C848_lobby_task. */
 #ifdef __cplusplus
 struct Unk09B23690;
-extern Unk09B23690 *D_09B23690_lobby_task;
+extern "C" Unk09B23690 *D_09B23690_lobby_task;
 struct Unk09B23690 : public UnkSingleton<Unk09B23690, &D_09B23690_lobby_task> {
     Unk09B23690(); /* func_09A7C818_lobby_task */
     ~Unk09B23690(); /* func_09A7C848_lobby_task */
@@ -48,7 +48,7 @@ typedef struct Unk09B23698_6C {
  * func_09A9FAC8 to func_09AA8FB0 of lobby_task.ovl. Part 0x40 of Unk09B22D70 (unk_lobby.h). */
 #ifdef __cplusplus
 struct Unk09B23698;
-extern Unk09B23698 *D_09B23698_lobby_task;
+extern "C" Unk09B23698 *D_09B23698_lobby_task;
 struct Unk09B23698 : public UnkSingleton<Unk09B23698, &D_09B23698_lobby_task> {
     Unk09B23698() {} /* func_09A7C7F8_lobby_task */
 #else
@@ -106,7 +106,7 @@ typedef struct Unk09B23698 {
  * lobby_task.ovl. Part 0x9E5C of Unk09B22D70 (unk_lobby.h). */
 #ifdef __cplusplus
 struct Unk09B23820;
-extern Unk09B23820 *D_09B23820_lobby_task;
+extern "C" Unk09B23820 *D_09B23820_lobby_task;
 struct Unk09B23820 : public UnkSingleton<Unk09B23820, &D_09B23820_lobby_task> {
     Unk09B23820() {} /* func_09A7C7E8_lobby_task */
 #else
@@ -155,7 +155,7 @@ typedef struct Unk09B23820 {
  * func_09ADC948_lobby_task. */
 #ifdef __cplusplus
 struct Unk09B23A98;
-extern Unk09B23A98 *D_09B23A98_lobby_task;
+extern "C" Unk09B23A98 *D_09B23A98_lobby_task;
 struct Unk09B23A98 : public UnkSingleton<Unk09B23A98, &D_09B23A98_lobby_task> {
     Unk09B23A98();  /* inline, in the unit of the object: its constant is written in each file that sees it */
     ~Unk09B23A98(); /* func_09ADC948_lobby_task */

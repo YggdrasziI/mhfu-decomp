@@ -7,7 +7,7 @@
 
 /* Nothing but its destructor reads its pointer; the size is the place of the pointer. */
 struct Unk09B23B10;
-extern Unk09B23B10 *D_09B23B10_lobby_task;
+extern "C" Unk09B23B10 *D_09B23B10_lobby_task;
 struct Unk09B23B10 : public UnkSingleton<Unk09B23B10, &D_09B23B10_lobby_task> {
     Unk09B23B10() {}
     ~Unk09B23B10();

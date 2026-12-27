@@ -21,7 +21,7 @@ typedef struct Entry {
 } Entry;
 
 /* an angle in degrees; the half rounds the positive ones, and is seen in the negative ones: -5 gives -909 */
-#define DEG(x) ((s32)((x) * 65536.0f / 360.0f + 0.5f))
+#define DEG(x) ((u16)(s32)((x) * 65536.0f / 360.0f + 0.5f))
 
 /* The last row is written with parentheses, not braces: it is a comma expression, and its value, 0.0f, is
  * converted when the module starts. */
