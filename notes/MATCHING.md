@@ -7424,7 +7424,7 @@ replaces another one often starts by calling it (`this->func_088CE298();` in fun
   is not a proof for a small one. The name says what proves it: `Unk<address>_<N>` the parameter N of the function
   (counted from 0), `_r` its result, no suffix for a variable. When a copy differs by the sign of a field, the unit
   that defines the function, then most of the callers, decide; the others keep a cast on the read. The three-float
-  vectors (`Vec3`, `V3`) and the packets on the stack are still private.
+  vectors are `Vec3` (`include/unk_vec.h`); the packets on the stack are still private.
 - `include/unk_vec.h`: `Vec`, four floats aligned to 16 bytes, for the fields of the classes: those of the lists (`include/unk_nodes.h`, `include/unk_lists.h`)
   and 0x200, 0x210, 0x220, 0x240, 0x250, 0x260 and 0x5D0 of `UnkObj_A`. Its name
   is not proven: it is the one that the units gave to their own copies. A unit that sees this header has no copy of its own.
