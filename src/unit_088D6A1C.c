@@ -6,8 +6,6 @@
  * object, and five bytes of the global record chosen by the id at +0x1E6.
  */
 
-#pragma optimize_for_size on
-
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -20,13 +18,11 @@ extern Unk089CC438 *D_089CC438;
 u8 func_088D6A1C(Unk089BB330 *arg0, u8 arg1) {
     s32 i;
 
-    i = 0;
-    do {
-        if (*(u8 *)((char *)arg0 + 0x676 + i) == arg1) {
+    for (i = 0; i < 6; i++) {
+        if (arg0->unk676[i] == arg1) {
             return 1;
         }
-        i++;
-    } while (i < 6);
+    }
     return 0;
 }
 
@@ -39,13 +35,10 @@ u8 func_088D6A54(UnkObj_A *arg0, u8 arg1) {
     } else {
         p = (u8 *)D_089CC438->unk30[arg0->unk1E6].unk79;
     }
-    i = 0;
-    do {
+    for (i = 0; i < 5; i++, p++) {
         if (*p == arg1) {
             return 1;
         }
-        i++;
-        p++;
-    } while (i < 5);
+    }
     return 0;
 }

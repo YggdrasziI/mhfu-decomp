@@ -28,12 +28,12 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09C58D68(Unk089BB330 *, s32, s32, s32, Vec *, f32);
+extern void func_09C58D68(Unk09AC46B0 *, s32, s32, s32, Vec *, f32);
 extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09B64070_game_task(Unk09C18FD0 *, Vec *, s32, u16, s32);
 
-void func_09B1CF80_game_task(Unk089BB330 *self) {
+void func_09B1CF80_game_task(Unk09AC46B0 *self) {
     Entry *e;
     s32 st;
 

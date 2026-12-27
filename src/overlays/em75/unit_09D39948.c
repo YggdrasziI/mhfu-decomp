@@ -31,17 +31,17 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern signed char func_088DE060(Unk09A4F0D0 *, u8);
 extern void func_08813024(Unk089CBBE4 *, s32, UnkObj_A *, s8);
-extern void func_09ACD390(Unk089BB330 *, s32, Vec *, f32);
+extern void func_09ACD390(Unk09AC46B0 *, s32, Vec *, f32);
 extern s32 func_09AD7708(UnkObj_A *p, u16 arg1);
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
-extern void func_09B661E8(Unk09C18FD0 *, Unk089BB330 *, s32);
-extern void func_09B66A78(Unk09C18FD0 *, Unk089BB330 *, s32, s32, s32, s32, s32);
+extern void func_09B661E8(Unk09C18FD0 *, Unk09AC46B0 *, s32);
+extern void func_09B66A78(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
 extern void func_09C6F370(f32, UnkObj_A *, s32, s32);
-extern void func_09C8A430(f32, Unk089BB330 *, s32, s32);
-extern void func_09C8ABE8(Unk089BB330 *, s32, s32, s32, f32, Vec *);
+extern void func_09C8A430(f32, Unk09AC46B0 *, s32, s32);
+extern void func_09C8ABE8(Unk09AC46B0 *, s32, s32, s32, f32, Vec *);
 extern void func_09C9BD10(Vec *pos, s32 a, s32 b, f32 f, s32 c);
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
-extern void func_09D1C910_em75(Unk089BB330 *, f32, Vec *, Vec *);
+extern void func_09D1C910_em75(Unk09AC46B0 *, f32, Vec *, Vec *);
 extern void func_09D3C058_em75(UnkObj_A *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -97,14 +97,14 @@ static inline void rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline s32 frame_scaled(Unk089BB330 *p, f32 t) {
+static inline s32 frame_scaled(Unk09AC46B0 *p, f32 t) {
     if (p->unk4B0 != 1.0f && t == 2.0f) {
         t *= p->unk4B0;
     }
     return func_08864348(&p->unk80, 0, t);
 }
 
-static inline s32 flag20(Unk089BB330 *p) {
+static inline s32 flag20(Unk09AC46B0 *p) {
     return (s32)((p->unk638 & 0x20) != 0);
 }
 
@@ -120,7 +120,7 @@ static inline UnkObj_A_70 *tbl_19A20(Unk09D19760 *g, u8 idx) {
 #define AT(t) func_08864348(&p->unk80, 0, t)
 #define AT1(t) ((u8)func_08864348(&p->unk80, 0, t) == 1)
 
-void func_09D39948_em75(Unk089BB330 *p, Unk089BB69C_790 *s) {
+void func_09D39948_em75(Unk09AC46B0 *p, Unk089BB69C_790 *s) {
     Vec v;
     Vec w;
     Vec ang;

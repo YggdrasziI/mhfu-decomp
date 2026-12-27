@@ -3,6 +3,7 @@
  */
 
 #include "unk_box.h"
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -14,13 +15,14 @@ typedef float f32;
 
 extern "C" {
 
-void Unk09B22D70_A888::func_09AE9780_lobby_task(char *o) {
+void Unk09B22D70_A888::func_09AE9780_lobby_task(char *arg0) {
+    Unk088CE05C *o = (Unk088CE05C *)arg0;
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        this->unk0[i] = *(u8 *)(o + i + 0x676);
-        this->unk6[i] = *(u8 *)(o + i + 0x634);
-        this->unkC[i] = *(s8 *)(o + i + 0x63A);
+        this->unk0[i] = o->unk676[i];
+        this->unk6[i] = o->unk634[i];
+        this->unkC[i] = o->unk63A[i];
     }
 }
 

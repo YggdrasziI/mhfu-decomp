@@ -3,26 +3,18 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
-#pragma optimize_for_size on
-
 #include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
 u8 func_088D6AC8(Unk09A652A0 *arg0, s32 arg1) {
-    s32 var_a2;
-    char *temp_v1;
+    s32 i;
 
-    var_a2 = 0;
-loop_1:
-    temp_v1 = (char *) ((s32)arg0 + var_a2);
-    if (*(u8 *)(temp_v1 + 0x634) == (arg1 & 0xFF)) {
-        return *(u8 *)(temp_v1 + 0x676);
+    for (i = 0; i < 6; i++) {
+        if (arg0->unk634[i] == (u8)arg1) {
+            return arg0->unk676[i];
+        }
     }
-    var_a2 += 1;
-    if (var_a2 >= 6) {
-        return 0U;
-    }
-    goto loop_1;
+    return 0;
 }

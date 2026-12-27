@@ -39,12 +39,12 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
 
 u8 func_09A6DF60_game_task(Unk09A652A0 *self) {
     s16 i;
-    Unk09A652A0 *e;
+    Unk09AC46B0 *e;
     Vec v;
     f32 d;
 
     for (i = 0; i < 20; i++) {
-        e = (Unk09A652A0 *)(get_entry(D_09C121B0_game_task, i));
+        e = (Unk09AC46B0 *)(get_entry(D_09C121B0_game_task, i));
         if (e == 0) {
             continue;
         }

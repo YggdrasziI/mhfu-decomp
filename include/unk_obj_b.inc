@@ -178,12 +178,8 @@
     /* 0x62E */ short unk62E;
     /* 0x630 */ short unk630;
     /* 0x632 */ short unk632;
-    char pad634[0x1];
-    /* 0x635 */ signed char unk635;
-    char pad636[0x1];
-    /* 0x637 */ unsigned char unk637;
-    /* 0x638 */ unsigned int unk638;
-    char pad63C[0x4];
+    /* 0x634 */ unsigned char unk634[6]; /* skills: identifiers (func_09AE9780_lobby_task) */
+    /* 0x63A */ signed char unk63A[6]; /* their values */
     /* 0x640 */ unsigned char unk640;
     /* 0x641 */ unsigned char unk641;
     /* 0x642 */ short unk642;
@@ -205,7 +201,7 @@
     /* 0x672 */ short unk672;
     /* 0x674 */ unsigned char unk674;
     /* 0x675 */ unsigned char unk675;
-    char pad676[0x6];
+    /* 0x676 */ unsigned char unk676[6]; /* their levels */
     /* 0x67C */ unsigned char unk67C;
     /* 0x67D */ unsigned char unk67D;
     /* 0x67E */ signed char unk67E;
@@ -249,5 +245,5 @@
     /* 0xF80 */ UnkObj_A_80 unkF80;
     /* 0x10C0 */ UnkObj_A_70 unk10C0;
     /* 0x10D0 */ unsigned char unk10D0[20];
-    /* 0x10E4 */ unsigned char unk10E4[6]; /* one for each part */
+    /* 0x10E4 */ unsigned char unk10E4[6]; /* one for each skill, func_08851DBC */
     char pad10EA[0x6];

@@ -20,12 +20,12 @@ extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 
 void Unk089BDC88::vfunc_14() {
-    Unk09A652A0 *obj;
+    Unk09AC46B0 *obj;
     Unk09D19760_19BC0 **list;
     s32 i;
     Unk09D19760_19BC0 *e;
 
-    obj = (Unk09A652A0 *)(this->unkC);
+    obj = (Unk09AC46B0 *)(this->unkC);
     if ((u8)func_08865BAC(obj) == 0) {
         return;
     }
