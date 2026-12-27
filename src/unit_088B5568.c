@@ -15,11 +15,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 typedef struct {
-    s8 b[6];
-} Addr6;
-
-typedef struct {
-    Addr6 unk0;
+    Unk09A29174 unk0;
     u8 unk6;
     u8 unk7;
 } Addr8;
@@ -37,13 +33,13 @@ typedef struct {
 
 extern s32 D_09A2886C;
 extern u8 D_09A28876;
-extern Addr6 D_09A2887C;
+extern Unk09A29174 D_09A2887C;
 extern AB D_09A28882;
 extern u8 D_09A28BEE;
-extern Addr6 D_09A28BFC;
+extern Unk09A29174 D_09A28BFC;
 extern u8 D_09A28C02;
 extern u8 D_09A28C03;
-extern Addr6 D_09A29174;
+extern Unk09A29174 D_09A29174;
 extern AB D_09A2917A;
 extern u8 D_09A2917E;
 
@@ -104,11 +100,11 @@ void func_088B5568(void) {
         D_09A28BEE = func_088B68FC();
         func_088B5EDC(&b38, &own);
         func_088B624C(&b24, D_09A28BEE);
-        *(Addr6 *) &D_09A28BFC = *(Addr6 *) &own;
+        *(Unk09A29174 *) &D_09A28BFC = *(Unk09A29174 *) &own;
         D_09A28C02 = own.unk6;
         D_09A28C03 = own.unk7;
         func_088B6A80(0x10);
-        *(Addr6 *) &D_09A29174 = *(Addr6 *) &D_09A2887C;
+        *(Unk09A29174 *) &D_09A29174 = *(Unk09A29174 *) &D_09A2887C;
         *(AB *) &D_09A2917A = *(AB *) &D_09A28882;
         D_09A2917E = D_09A28BEE;
         func_088B6A80(0x11);

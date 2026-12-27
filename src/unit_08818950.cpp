@@ -14,17 +14,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Box {
-    u8 unk0[0xC];
-    s16 x;
-    u16 y;
-    u16 h;
-    u8 unk12[2];
-    u16 *ids;
-    s32 color;
-    u8 unk1C[0xC];
-} Box;
-
 extern "C" {
 extern s32 D_0893AA94[];
 extern s32 D_0893AAB0[];
@@ -43,9 +32,9 @@ extern void sprintf(char *, char *, ...);
 extern void func_08819128(Unk089CBBEC *, u8, u16, s32);
 extern void func_088197A0(Unk089CBBEC *, s32, s32, s32, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
-extern void func_0882FA24(Box *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
 extern void func_0882FC50(Unk089CBBEC *, Unk0893B0F4 *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
@@ -90,11 +79,11 @@ extern "C" void func_08818950(Unk089CBBEC *p) {
             func_088915B0(D_08A631A8, 0x120, 0x52, 0, func_0885151C(D_089CC438, D_089AC9FE));
         }
     case 3: {
-        Box box;
+        Unk0882F580_1 box;
 
         func_0882FA24(&box, &D_0893B130, 0, 0, 0);
-        box.ids = D_089AC600;
-        box.color = D_0893AAB0[p->unk52F];
+        box.unk14 = D_089AC600;
+        box.unk18 = D_0893AAB0[p->unk52F];
         func_0882F580(p, &box, 0, p->unk58C, 0xFF, 0);
         break;
     }

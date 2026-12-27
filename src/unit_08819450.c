@@ -17,18 +17,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 typedef struct {
-    u8 unk0[0x16];
-    u16 unk16;
-} Item;
-
-typedef struct {
     s16 x;
     s16 y;
 } Pos;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
-extern Item D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 extern Unk089779D4 D_089779D4[];
 extern Pos D_0893AF54[];
 extern u16 D_089ACC70[];
@@ -50,7 +45,7 @@ extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_08819450(Unk089CBBEC *arg0, u16 id, s16 x, s16 y, s32 mode) {
-    Item *item;
+    Unk0899D198 *item;
     Unk089779D4 *rec;
     Unk089779D4_8 *slot;
     s32 i;

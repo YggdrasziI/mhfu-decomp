@@ -34,6 +34,7 @@
  * order, const D_0893B3C4 (values kept in saved registers), pointer reads,
  * inline helpers, decomp-permuter.
  */
+#include "unk_types_boot.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_objects.h"
@@ -47,19 +48,6 @@ typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct Box {
-    u8 unk0[6];
-    s16 unk6;
-    u8 unk8;
-    u8 unk9[3];
-    u16 unkC;
-    u16 unkE;
-    u16 unk10;
-    u8 unk12[2];
-    s32 unk14;
-    u8 unk18[0x10];
-} Box;
 
 typedef struct V3 {
     s16 x;
@@ -113,9 +101,9 @@ extern const s32 D_0893AEB8[];
 
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
-extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
@@ -135,7 +123,7 @@ extern void func_08838894(Unk089CBBEC *, char *, char *, s32, s16);
 #define COPY(D_, S_) ((D_).a = (S_).a, (D_).b = (S_).b, (D_).c = (S_).c, (D_).d = (S_).d, (D_).v = (S_).v)
 
 void func_0883A07C(Unk089CBBEC *arg0, s32 arg1, char *arg2) {
-    Box box;
+    Unk0882F580_1 box;
     s32 j;
     s32 m;
     s32 n;
@@ -166,12 +154,12 @@ void func_0883A07C(Unk089CBBEC *arg0, s32 arg1, char *arg2) {
     case 0:
         func_08890E38(D_08A631A8, 0);
         x = box.unkC + box.unk8 * 4;
-        func_08890DFC(D_08A631A8, x, box.unkE);
+        func_08890DFC(D_08A631A8, x, (u16)box.unkE);
         func_08890DE8(D_08A631A8, 0x10, 0xE);
         func_088911A0(D_08A631A8, arg2 + 8);
         func_08890DE8(D_08A631A8, 0xE, 0xE);
-        func_0881B384(arg0, x, box.unkE + box.unk10, &set->main);
-        func_08891474(D_08A631A8, x, box.unkE + box.unk10 * 2, &D_0893B3D0, set->unk68 + 1);
+        func_0881B384(arg0, x, (u16)box.unkE + (u16)box.unk10, &set->main);
+        func_08891474(D_08A631A8, x, (u16)box.unkE + (u16)box.unk10 * 2, &D_0893B3D0, set->unk68 + 1);
         func_0881B7F0(arg0, set->unk69, &set->main, D_0893B3BC, D_0893B3BE + D_0893B3C0, D_0893B3C0);
         break;
     case 1:

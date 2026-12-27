@@ -11,6 +11,8 @@
  * off, as in unit_088AAC80 (notes/MATCHING.md). */
 #pragma opt_rebuildconditionals off
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
@@ -24,13 +26,6 @@ typedef struct {
     char zero[8];
 } SockAddr;
 
-typedef struct {
-    s32 sock;
-    u8 addr[0x10];
-    u16 port;
-    char unk16[2];
-} Conn;
-
 extern s32 sceNetInetAccept(s32, SockAddr *, s32 *);
 extern s32 sceNetInetGetpeername(s32, SockAddr *, s32 *);
 extern s32 sceNetInetGetPspError(void);
@@ -38,7 +33,7 @@ extern s32 sceNetAdhocPtpAccept(s32, u8 *, u16 *, s32, s32);
 extern int memcpy(void *, void *, s32);
 extern s32 func_088AA14C(s32);
 extern s32 D_09A1D728;
-extern Conn D_09A1D72C[16];
+extern Unk09A1D72C D_09A1D72C[16];
 
 s32 func_088AA83C(s32 lsock, u8 *addr, u16 *port) {
     SockAddr sa;
@@ -46,7 +41,7 @@ s32 func_088AA83C(s32 lsock, u8 *addr, u16 *port) {
     s32 sock;
     s32 err;
     s32 i;
-    Conn *c;
+    Unk09A1D72C *c;
 
     if (D_09A1D728 != 1) {
         len = 0x10;
@@ -67,10 +62,10 @@ s32 func_088AA83C(s32 lsock, u8 *addr, u16 *port) {
         i = 0;
         c = D_09A1D72C;
         do {
-            if (c->sock < 0) {
-                D_09A1D72C[i].sock = sock;
-                memcpy(D_09A1D72C[i].addr, &sa.addr, 4);
-                D_09A1D72C[i].port = sa.port;
+            if (c->unk0 < 0) {
+                D_09A1D72C[i].unk0 = sock;
+                memcpy(D_09A1D72C[i].unk4, &sa.addr, 4);
+                D_09A1D72C[i].unk14 = sa.port;
                 break;
             }
             i++;

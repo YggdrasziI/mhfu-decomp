@@ -10,28 +10,16 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct {
-    u32 unk0;
-    u16 unk4;
-    u16 unk6;
-    u32 unk8;
-    u16 unkC;
-    u16 unkE;
-    u32 unk10;
-    u16 unk14;
-    u16 unk16;
-} Surface;
-
 extern Unk08A62C40 *D_08A62C40;
 extern u8 func_08859848(Unk08A62C40 *, char *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_08811E18(Unk089CBBE0 *, s32, u16, u16, u16, u16, s32);
-extern u8 func_088125A4(Unk089CBBE0 *, u8, Surface *);
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
 extern void func_08812264(Unk089CBBE0 *, u8);
 extern s32 func_08859480(Unk08A62C40 *, u32 *, s32, s32);
 
 u8 func_0881263C(Unk089CBBE0 *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5) {
     Unk08859848_5 tex;
-    Surface surf;
+    Unk088125A4_2 surf;
     u32 buf[32];
     u32 v;
     u32 *p;

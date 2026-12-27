@@ -1,6 +1,7 @@
 /* unit_09C253E8: 0x09C253E8-0x09C257C8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C253E8_game_sub.
  */
+#include "unk_types_boot.h"
 #include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -26,14 +27,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Box {
-    u8 unk0[0xC];
-    s16 x;
-    s16 y;
-    s16 h;
-    u8 unk12[0x16];
-} Box;
 
 /* Same 0x14 bytes seen as floats: the first initialiser is copied from
  * D_09CD06E0/D_09CD06E8/D_09CD06F0 with lwc1/swc1. */
@@ -70,8 +63,8 @@ extern char D_09CD0718_game_sub[];
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Box *, Unk09CD0610 *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s32, s32, char *, ...);
 extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
@@ -85,7 +78,7 @@ void func_09C253E8_game_sub(Unk09CFBBC8 *arg0)
 {
     char buf[0x20];
     union { Unk09CD0610 s; struct { F2 p, q; f32 r; } f; } u;
-    Box box;
+    Unk0882F580_1 box;
     char *p;
     u16 y;
     s32 i;
@@ -111,9 +104,9 @@ void func_09C253E8_game_sub(Unk09CFBBC8 *arg0)
         }
     }
     if ((u8)i == 3) {
-        func_08891474(D_08A631A8, box.x, box.y, func_0885151C(D_089CC438, D_089AC876));
+        func_08891474(D_08A631A8, (s16)box.unkC, box.unkE, func_0885151C(D_089CC438, D_089AC876));
     } else {
-        func_08891474(D_08A631A8, box.x, box.y, func_09A7B790(D_09B22D70, D_09B05300[(u8)p[1]]));
+        func_08891474(D_08A631A8, (s16)box.unkC, box.unkE, func_09A7B790(D_09B22D70, D_09B05300[(u8)p[1]]));
     }
     u.s.unk0 = D_09CD06F8_game_sub;
     u.s.unk2 = D_09CD06FA_game_sub;
@@ -127,21 +120,21 @@ void func_09C253E8_game_sub(Unk09CFBBC8 *arg0)
     u.s.unk10 = D_09CD0708_game_sub;
     func_0882FA24(&box, &u.s, 0, 0, 0);
     func_0882F580(D_089CBBEC, &box, 0, arg0->unk154, 0xFF, 0);
-    y = box.y;
+    y = box.unkE;
     sel = (u8)i;
-    for (j = 0; j < 3; j = (u8)(j + 1), y += box.h) {
+    for (j = 0; j < 3; j = (u8)(j + 1), y += box.unk10) {
         func_08890E38(D_08A631A8, 0);
         if (((char *)D_089CC438)[(u8)j * 0x70 + 0x69BEC] != 0) {
             if (sel == (u8)j) {
                 func_08890E38(D_08A631A8, 5);
             }
-            func_08891474(D_08A631A8, box.x, (s16)y,
+            func_08891474(D_08A631A8, (s16)box.unkC, (s16)y,
                           func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)((char *)D_089CC438 + (u8)j * 0x70 + 0x69BED)]));
         } else {
-            func_08891474(D_08A631A8, box.x, (s16)y, func_0885151C(D_089CC438, D_089AC876));
+            func_08891474(D_08A631A8, (s16)box.unkC, (s16)y, func_0885151C(D_089CC438, D_089AC876));
         }
     }
     c = (sel == 3) ? (u16)5 : (u16)0;
-    func_088915B0(D_08A631A8, box.x, (s16)y, (s8)c, func_09A7B790(D_09B22D70, D_09B05CFC));
+    func_088915B0(D_08A631A8, (s16)box.unkC, (s16)y, (s8)c, func_09A7B790(D_09B22D70, D_09B05CFC));
 }
 }

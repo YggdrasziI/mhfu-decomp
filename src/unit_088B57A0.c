@@ -17,10 +17,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    s8 b[0x14];
-} Id;
-
 extern char D_09A28E54[];
 extern char D_09A29364[];
 extern u8 D_09A28863;
@@ -44,13 +40,13 @@ extern char *func_088B0370(char *, char *);
 extern char *func_088B03BC(u8 *, char *);
 extern void func_088B6B14(s32);
 extern s32 func_088B7A10(Unk088AEF64_0 *);
-extern void func_088B7D78(u16, Unk088AEF64_0 *, Id *);
+extern void func_088B7D78(u16, Unk088AEF64_0 *, Unk088B21D0_0 *);
 
-void func_088B5AC8(Id *arg0, Unk088AEF64_0 *arg1, u16 arg2);
+void func_088B5AC8(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1, u16 arg2);
 
-void func_088B57A0(Id *arg0, Unk088AEF64_0 *arg1, u16 arg2) {
+void func_088B57A0(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1, u16 arg2) {
     char *h;
-    Id id;
+    Unk088B21D0_0 id;
 
     h = func_088AFE78();
     memset(&id, 0, sizeof(id));
@@ -59,15 +55,15 @@ void func_088B57A0(Id *arg0, Unk088AEF64_0 *arg1, u16 arg2) {
     func_088AFFBC(h, arg2);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Id *) (h + 4);
+        id = *(Unk088B21D0_0 *) (h + 4);
         func_088B7D78(1, arg1, &id);
     }
     *arg0 = id;
 }
 
-void func_088B5898(Id *arg0, Unk088AEF64_0 *arg1) {
+void func_088B5898(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1) {
     char *h;
-    Id id;
+    Unk088B21D0_0 id;
 
     h = func_088AFE78();
     memset(&id, 0, sizeof(id));
@@ -75,7 +71,7 @@ void func_088B5898(Id *arg0, Unk088AEF64_0 *arg1) {
     func_088AFE90(h, 0x13);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Id *) (h + 4);
+        id = *(Unk088B21D0_0 *) (h + 4);
     }
     *arg0 = id;
 }
@@ -113,7 +109,7 @@ void func_088B5968(void) {
 
 void func_088B5A70(void) {
     Unk088AEF64_0 own;
-    Id id;
+    Unk088B21D0_0 id;
     u16 err;
 
     err = 0;

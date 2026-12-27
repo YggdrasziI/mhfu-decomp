@@ -18,10 +18,6 @@ typedef unsigned short u16;
 typedef int s32;
 
 typedef struct {
-    s8 b[6];
-} B6;
-
-typedef struct {
     u8 a;
     u8 b;
 } AB;
@@ -35,7 +31,7 @@ typedef struct {
 } BA0;
 
 typedef struct {
-    B6 unk0;
+    Unk09A29174 unk0;
     u8 unk6;
     u8 unk7;
     B12 unk8;
@@ -61,13 +57,13 @@ typedef struct {
 
 extern s32 D_09A2886C;
 extern u8 D_09A28876;
-extern B6 D_09A2887C;
+extern Unk09A29174 D_09A2887C;
 extern AB D_09A28882;
 extern char D_09A291BC[];
 extern u8 D_09A28BED;
 extern u8 D_09A28BEE;
 extern u16 D_09A28BF0;
-extern B6 D_09A28BFC;
+extern Unk09A29174 D_09A28BFC;
 extern u8 D_09A28C02;
 extern u8 D_09A28C03;
 extern B12 D_09A28C04;
@@ -80,7 +76,7 @@ extern u8 D_09A28CC0;
 extern u8 D_09A28CC1;
 extern u8 D_09A28CC2;
 extern u8 D_09A28CC3;
-extern B6 D_09A29174;
+extern Unk09A29174 D_09A29174;
 extern AB D_09A2917A;
 extern u8 D_09A2917E;
 
@@ -168,7 +164,7 @@ void func_088B4FAC(void) {
         D_09A28BEE = func_088B68FC();
         func_088B5C30(&b44, &rec, &rec.unk8, &rec.unk20);
         func_088B624C(&b30, D_09A28BEE);
-        *(B6 *) &D_09A28BFC = *(B6 *) &rec;
+        *(Unk09A29174 *) &D_09A28BFC = *(Unk09A29174 *) &rec;
         D_09A28C02 = rec.unk6;
         D_09A28C03 = rec.unk7;
         *(B12 *) &D_09A28C04 = *(B12 *) &rec.unk8;
@@ -182,7 +178,7 @@ void func_088B4FAC(void) {
         D_09A28CC2 = rec.unkC6;
         D_09A28CC3 = rec.unkC7;
         func_088B6A80(0xF);
-        *(B6 *) &D_09A29174 = *(B6 *) &D_09A2887C;
+        *(Unk09A29174 *) &D_09A29174 = *(Unk09A29174 *) &D_09A2887C;
         *(AB *) &D_09A2917A = *(AB *) &D_09A28882;
         D_09A2917E = D_09A28BEE;
         func_088B6A80(0x11);

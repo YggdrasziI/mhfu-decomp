@@ -5,20 +5,15 @@
  * from this unit.
  */
 
+#include "unk_types_boot.h"
 #include "unk_peer.h"
-
-typedef struct {
-    char addr[0x10];
-    u16 port;
-    u16 unk12;
-} SockAddr;
 
 extern int memcpy(void *, void *, s32);
 extern int memcmp(void *, void *, int);
 extern s32 func_088AA9B4(s32, char *);
-extern s32 func_088AA370(SockAddr *);
+extern s32 func_088AA370(Unk088AA370_0 *);
 extern s32 func_088AA520(s32);
-extern s32 func_088AA67C(SockAddr *);
+extern s32 func_088AA67C(Unk088AA370_0 *);
 extern s32 func_088AA83C(s32, char *, u16 *);
 extern int func_088AAE10(char *);
 
@@ -28,7 +23,7 @@ extern int func_088AAE10(char *);
  * loop's counter `i` with its own pointer `f`. */
 s32 func_088A748C(Session *arg0) {
     s32 r;
-    SockAddr sa;
+    Unk088AA370_0 sa;
     char mac[0x10];
     u16 port;
     s32 i;
@@ -51,8 +46,8 @@ s32 func_088A748C(Session *arg0) {
                 }
                 break;
             case 2:
-                memcpy(sa.addr, e->addr, 0x10);
-                sa.port = arg0->self + 0x4E20;
+                memcpy(sa.unk0, e->addr, 0x10);
+                sa.unk10 = arg0->self + 0x4E20;
                 sa.unk12 = 0;
                 r = func_088AA370(&sa);
                 if (r < 0) {

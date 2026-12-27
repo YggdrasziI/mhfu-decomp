@@ -1,6 +1,7 @@
 /* unit_09C3AAA8: 0x09C3AAA8-0x09C3ACDC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3AAA8_game_sub.
  */
+#include "unk_types_boot.h"
 #include "unk_ground.h"
 #include "unk_game.h"
 #include "unk_vec.h"
@@ -20,20 +21,15 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Entry {
-    u16 unk0;
-    u16 flags;
-} Entry;
-
 extern Unk089CC438 *D_089CC438;
 
 extern s32 func_09C3A550_game_sub(Unk09D1A060 *p, Vec *out, void *arg2, Vec *v);
 extern u8 func_09C41458_game_sub(Unk09D1A060 *p, Vec *v, Vec *w, f32 f);
-extern Entry **func_09C41690_game_sub(Unk09D1A060 *p, s32 x, s32 y);
-extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *p, Entry *e);
-extern u8 func_09C3B728_game_sub(Unk09D1A060 *p, Entry *e, s32 n);
-extern s32 func_09C3ACE0_game_sub(Unk09D1A060 *p, Vec *v, Unk09C3ACE0_2 *q, Entry *e);
-extern void func_09C3B6F8_game_sub(Unk09D1A060 *p, Entry *e);
+extern Unk09C3B6F8_1 **func_09C41690_game_sub(Unk09D1A060 *p, s32 x, s32 y);
+extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *p, Unk09C3B6F8_1 *e);
+extern u8 func_09C3B728_game_sub(Unk09D1A060 *p, Unk09C3B6F8_1 *e, s32 n);
+extern s32 func_09C3ACE0_game_sub(Unk09D1A060 *p, Vec *v, Unk09C3ACE0_2 *q, Unk09C3B6F8_1 *e);
+extern void func_09C3B6F8_game_sub(Unk09D1A060 *p, Unk09C3B6F8_1 *e);
 
 static inline void vec_copy2(Vec *src, Vec *dst) {
     asm {
@@ -55,8 +51,8 @@ s32 func_09C3AAA8_game_sub(Unk09D1A060 *p, Vec *v, void *arg2, Vec *hit, f32 f, 
     s32 n;
     s32 x;
     s32 y;
-    Entry **list;
-    Entry *e;
+    Unk09C3B6F8_1 **list;
+    Unk09C3B6F8_1 *e;
 
     if (func_09C3A550_game_sub(p, &tmp, arg2, v) < 0) {
         return 0;
@@ -77,7 +73,7 @@ s32 func_09C3AAA8_game_sub(Unk09D1A060 *p, Vec *v, void *arg2, Vec *hit, f32 f, 
         for (y = p->unk8D1; y <= p->unk8D3; y++) {
             list = func_09C41690_game_sub(p, x, y);
             for (e = *list; (u32)e != 0xFFFFFFFF; e = *++list) {
-                if ((e->flags & mask) != 0) {
+                if ((e->unk2 & mask) != 0) {
                     continue;
                 }
                 if (func_09C3B6C0_game_sub(p, e) == 1) {

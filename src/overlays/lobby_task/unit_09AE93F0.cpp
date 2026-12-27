@@ -81,7 +81,7 @@ void func_09AE93F0_lobby_task(Unk09B22D70_A888 *self, char *arg1, s32 x, s32 y, 
             }
             func_088915B0(D_08A631A8, tx, (s16)box.unk26, 5, D_09B0B170_lobby_task, func_0885151C(D_089CC438, D_089AC8CE));
             sprintf(buf, D_09B0B178_lobby_task, page + 1, self->unk20);
-            tx = box.unk0 + box.unk4 - 0x15 - (box.unk8[0] >> 1) * func_08890E48(D_08A631A8, buf);
+            tx = box.unk0 + box.unk4 - 0x15 - (box.unk8 >> 1) * func_08890E48(D_08A631A8, buf);
             if (arrows) {
                 tx -= 0x14;
             }

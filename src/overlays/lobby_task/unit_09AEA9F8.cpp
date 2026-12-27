@@ -1,6 +1,7 @@
 /* unit_09AEA9F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEA9F8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_equip.h"
 #include "unk_box.h"
 #include "unk_text.h"
@@ -27,16 +28,6 @@ typedef struct {
     Unk089CC438_4C0 items[1];
 } Chest;
 
-typedef struct {
-    char pad_000[0x1E8];
-    u8 b1E8;
-    char pad_1E9[0x4E8 - 0x1E9];
-    Unk089CC438_4C0 weapon;
-    Unk089CC438_4C0 armor[5];
-    char pad_530[4];
-    u16 h534;
-} Player;
-
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
@@ -59,22 +50,22 @@ extern s32 D_09B0B240_lobby_task;
 
 extern void *memset(void *, int, unsigned int);
 extern int sprintf(char *, char *, ...);
-extern void func_08826FCC(Unk089CBBEC *, Player *, char *);
-extern void func_088277DC(Unk089CBBEC *, Player *);
+extern void func_08826FCC(Unk089CBBEC *, Unk088CE05C *, char *);
+extern void func_088277DC(Unk089CBBEC *, Unk088CE05C *);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern s32 func_08830078(Unk089CBBEC *, Unk089CC438_4C0 *, s16, s16, s32, char *, s32);
-extern void func_08838894(Unk089CBBEC *, Player *, u8 *, s32, s16);
+extern void func_08838894(Unk089CBBEC *, Unk088CE05C *, u8 *, s32, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_09AE93F0_lobby_task(Unk09B22D70_A888 *, Player *, s32, s32, u32);
+extern void func_09AE93F0_lobby_task(Unk09B22D70_A888 *, Unk088CE05C *, s32, s32, u32);
 extern void func_09AE9BD8_lobby_task(Unk09B22D70_A888 *, u16 *, s32, s32, s32, s32);
 extern void func_09AEB660_lobby_task(Unk09B22D70_A888 *, u16 *);
-extern void func_09AEBA60_lobby_task(Unk09B22D70_A888 *, Player *, s32, s16, s16);
+extern void func_09AEBA60_lobby_task(Unk09B22D70_A888 *, Unk088CE05C *, s32, s16, s16);
 
 static inline u8 flag(s32 m) {
     return (D_089CC438->unk4A0.unk6A79D & m) != 0;
@@ -93,7 +84,7 @@ void func_09AEA9F8_lobby_task(Unk09B22D70_A888 *self, s32 mode, u16 *slots, s32 
     Unk089CC438_4C0 weapon;
     Unk089CC438_4C0 armor[5];
     Chest *chest = (Chest *)&D_089CC438->unk4A0;
-    Player *p;
+    Unk088CE05C *p;
     s32 tab;
     s32 b1E8;
     s32 h534;
@@ -110,27 +101,27 @@ void func_09AEA9F8_lobby_task(Unk09B22D70_A888 *self, s32 mode, u16 *slots, s32 
     } else {
         D_09B0B23A_lobby_task = 5;
     }
-    p = (Player *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    b1E8 = p->b1E8;
-    h534 = p->h534;
+    p = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    b1E8 = p->unk1E8;
+    h534 = p->unk534;
     if (slots[0] != 0xFFFF) {
         boxWeapon = chest->weapon;
         for (i0 = 0; i0 < 5; i0++) {
             boxArmor[i0] = chest->armor[i0];
         }
-        weapon = p->weapon;
+        weapon = p->unk4E8;
         for (i1 = 0; i1 < 5; i1++) {
-            armor[i1] = p->armor[i1];
+            armor[i1] = p->unk4F4[i1];
         }
-        p->weapon = chest->items[slots[0]];
-        chest->weapon = p->weapon;
+        p->unk4E8 = chest->items[slots[0]];
+        chest->weapon = p->unk4E8;
         for (i = 0; i < 5; i++) {
             if (slots[i + 1] == 0xFFFF) {
                 memset(&chest->armor[i], 0, sizeof(Unk089CC438_4C0));
-                memset(&p->armor[i], 0, sizeof(Unk089CC438_4C0));
+                memset(&p->unk4F4[i], 0, sizeof(Unk089CC438_4C0));
             } else {
-                p->armor[i] = chest->items[slots[i + 1]];
-                chest->armor[i] = p->armor[i];
+                p->unk4F4[i] = chest->items[slots[i + 1]];
+                chest->armor[i] = p->unk4F4[i];
             }
         }
         self->unk1E = 1;
@@ -196,13 +187,13 @@ void func_09AEA9F8_lobby_task(Unk09B22D70_A888 *self, s32 mode, u16 *slots, s32 
         for (i2 = 0; i2 < 5; i2++) {
             chest->armor[i2] = boxArmor[i2];
         }
-        p->weapon = weapon;
+        p->unk4E8 = weapon;
         for (i3 = 0; i3 < 5; i3++) {
-            p->armor[i3] = armor[i3];
+            p->unk4F4[i3] = armor[i3];
         }
         func_088277DC(D_089CBBEC, p);
-        p->b1E8 = b1E8;
-        p->h534 = h534;
+        p->unk1E8 = b1E8;
+        p->unk534 = h534;
     }
 }
 

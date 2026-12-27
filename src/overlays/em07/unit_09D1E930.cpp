@@ -1,3 +1,4 @@
+#include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
@@ -9,30 +10,17 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    float x, y, z, w;
-    u16 type;
-    u16 count;
-    u16 kind;
-    u16 pad16;
-    u16 v18;
-    u8 v1A;
-    u8 pad1B;
-    s16 v1C;
-    u16 pad1E;
-} Ent;
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern s8 D_09D24900_em07[][2];
 extern float D_09D24908_em07[];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern s32 func_0886CC24(Unk08A62C7C *, Ent *, float *);
+extern s32 func_0886CC24(Unk08A62C7C *, Unk09A4F060_4 *, float *);
 void func_09D1E930_em07(Unk089BE7F0 *arg0);
 }
 
 void func_09D1E930_em07(Unk089BE7F0 *arg0) {
-    Ent e;
+    Unk09A4F060_4 e;
     Vec pos;
     Unk089BE7F0_790 *p;
     s8 mode;
@@ -49,29 +37,29 @@ void func_09D1E930_em07(Unk089BE7F0 *arg0) {
     if (arg0->unk1E8 == 7) {
         switch (mode) {
         default:
-            e.type = 0x3E9;
+            e.unk10 = 0x3E9;
             break;
         case 2:
-            e.type = 0x3EB;
+            e.unk10 = 0x3EB;
             break;
         case 4:
-            e.type = 0x40A;
+            e.unk10 = 0x40A;
             break;
         case 5:
-            e.type = 0x41B;
+            e.unk10 = 0x41B;
             break;
         }
     } else {
         switch (mode) {
         case 2:
         default:
-            e.type = 0x3ED;
+            e.unk10 = 0x3ED;
             break;
         case 4:
-            e.type = 0x40D;
+            e.unk10 = 0x40D;
             break;
         case 5:
-            e.type = 0x41D;
+            e.unk10 = 0x41D;
             break;
         }
     }
@@ -79,14 +67,14 @@ void func_09D1E930_em07(Unk089BE7F0 *arg0) {
     w = D_09D24908_em07;
     t = &D_09D24900_em07[0][0];
     for (; i < 3; i++, w++, t += 2) {
-        e.w = *w;
-        e.v18 = arg0->unk29A;
-        e.v1A = 1;
-        e.v1C = 0;
+        e.unkC = *w;
+        e.unk18 = arg0->unk29A;
+        e.unk1A = 1;
+        e.unk1C = 0;
         func_08865F24(arg0, &pos, t[0]);
         pos.y = arg0->unk2CC;
-        e.kind = 2;
-        e.count = t[1];
+        e.unk14 = 2;
+        e.unk12 = t[1];
         p->unk16[i] = func_0886CC24(D_08A62C7C, &e, &pos.x);
     }
 }

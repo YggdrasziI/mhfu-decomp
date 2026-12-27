@@ -15,20 +15,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct Ent {
-    s32 flags;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 time;
-    char **text;
-    u16 id;
-    s8 rank;
-    u8 unk1B;
-    s8 place;
-    u8 target;
-} Ent;
-
 extern u16 D_09B04A00_lobby_task;
 extern u16 D_09B04A02_lobby_task;
 extern u16 D_09B04A04_lobby_task;
@@ -85,10 +71,10 @@ extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BF18_lobby_task(Unk09B22D70 *, s32, char *);
 extern u8 func_09A7BFA8_lobby_task(Unk09B22D70 *);
-extern Ent *func_09A87D08_lobby_task(Unk09B23820 *, u16);
-extern s8 func_09A884C8_lobby_task(Unk09B23820 *, Ent *);
+extern Unk09A87D08_r *func_09A87D08_lobby_task(Unk09B23820 *, u16);
+extern s8 func_09A884C8_lobby_task(Unk09B23820 *, Unk09A87D08_r *);
 extern char *func_09A8A4B0_lobby_task(Unk09B23820 *, s32);
-extern void func_09A8D878_lobby_task(Unk09B23820 *, Ent *);
+extern void func_09A8D878_lobby_task(Unk09B23820 *, Unk09A87D08_r *);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 
@@ -108,7 +94,7 @@ void func_09A8CA40_lobby_task(Unk09B23820 *self) {
     char buf[0x100];
     Unk09B04728 *p = D_09B04728_lobby_task;
     Unk09B04728 *q = D_09B047F8_lobby_task;
-    Ent *ent = func_09A87D08_lobby_task(self, self->unk58);
+    Unk09A87D08_r *ent = func_09A87D08_lobby_task(self, self->unk58);
     s32 lang = D_08A631A0->unkF7A574;
     s8 kind;
     u16 x;
@@ -127,7 +113,7 @@ void func_09A8CA40_lobby_task(Unk09B23820 *self) {
                   D_089CC438->unk4A0.unk69250);
     func_09A8D878_lobby_task(self, ent);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
-    if ((u8)func_0884FE80(D_089CC438, ent->id) == 1) {
+    if ((u8)func_0884FE80(D_089CC438, ent->unk18) == 1) {
         draw(p[5].unk0, p[5].unk2, 5, TXT(D_09B05050_lobby_task));
     }
     kind = func_09A884C8_lobby_task(self, ent);
@@ -181,16 +167,16 @@ void func_09A8CA40_lobby_task(Unk09B23820 *self) {
         func_09A7BF18_lobby_task(D_09B22D70_lobby_task, ent->unk4, buf);
         strcat(buf, TXT(D_09B04DD4_lobby_task));
         draw(q[3].unk0, q[3].unk2, 0, buf);
-        func_09A7BF18_lobby_task(D_09B22D70_lobby_task, ent->time / 60 / 30, buf);
+        func_09A7BF18_lobby_task(D_09B22D70_lobby_task, ent->unk10 / 60 / 30, buf);
         strcat(buf, TXT(D_09B04DE4_lobby_task));
         draw(q[4].unk0, q[4].unk2, 0, buf);
-        draw(q[5].unk0, q[5].unk2, 0, func_0885151C(D_089CC438, D_089ACC04[ent->place]));
+        draw(q[5].unk0, q[5].unk2, 0, func_0885151C(D_089CC438, D_089ACC04[ent->unk1C]));
         func_08890E40(D_08A631A8, 0x10);
         draw(q[6].unk0, q[6].unk2, 0, func_09A8A4B0_lobby_task(self, 4));
         func_08890E40(D_08A631A8, 0xE);
         func_08890E40(D_08A631A8, 0x10);
-        if (ent->target <= 21) {
-            draw(q[7].unk0, q[7].unk2, 0, func_0885151C(D_089CC438, D_089ACC44[ent->target]));
+        if (ent->unk1D <= 21) {
+            draw(q[7].unk0, q[7].unk2, 0, func_0885151C(D_089CC438, D_089ACC44[ent->unk1D]));
         }
         func_08890E40(D_08A631A8, 0xE);
         break;
@@ -200,13 +186,13 @@ void func_09A8CA40_lobby_task(Unk09B23820 *self) {
         draw(p[12].unk0, p[12].unk2, 6, TXT(D_09B05178_lobby_task));
         draw(p[4].unk0, p[4].unk2, 6, TXT(D_09B0515C_lobby_task));
         buf[0] = 0;
-        if ((ent->id < 10000 || ent->id > 11999) && ent->rank >= 9) {
+        if ((ent->unk18 < 10000 || ent->unk18 > 11999) && ent->unk1A >= 9) {
             strcat(buf, func_0885151C(D_089CC438, D_089AC57A));
-            for (i = 8; i < ent->rank; i++) {
+            for (i = 8; i < ent->unk1A; i++) {
                 strcat(buf, TXT(D_09B04E1C_lobby_task));
             }
         } else {
-            for (i = 0; i < ent->rank; i++) {
+            for (i = 0; i < ent->unk1A; i++) {
                 strcat(buf, TXT(D_09B04E1C_lobby_task));
             }
         }

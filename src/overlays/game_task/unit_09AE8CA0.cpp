@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09AE8CA0_game_task.
  */
 
+#include "unk_types_game_task.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -11,16 +13,11 @@ typedef unsigned char u8;
 #include "unk_objects.h"
 #include "unk_records.h"
 
-typedef struct Hdr {
-    s16 h0;
-    s16 h2;
-} Hdr;
-
 extern "C" {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern Hdr *func_09AD1BB8_game_task(UnkObj_A *, char *, s16);
+extern Unk09AD1BB8_r *func_09AD1BB8_game_task(UnkObj_A *, char *, s16);
 void func_09AE8CA0_game_task(Unk09AC46B0 *o, u8 dir);
 }
 
@@ -54,7 +51,7 @@ static inline u16 get_id(UnkObj_A *o) {
 
 void func_09AE8CA0_game_task(Unk09AC46B0 *o, u8 dir) {
     char *rec = (char *)D_09BB89B0_game_task[o->unk1E8].unk158;
-    Hdr *h;
+    Unk09AD1BB8_r *h;
 
     if (o->unk1E8 == 0x22) {
         switch (get_id(o)) {
@@ -129,10 +126,10 @@ void func_09AE8CA0_game_task(Unk09AC46B0 *o, u8 dir) {
     }
     h = func_09AD1BB8_game_task(o, *(char **)(rec + 8), *(s16 *)&o->unk29A);
     if (h != 0) {
-        if (o->unk50E >= h->h2) {
+        if (o->unk50E >= h->unk2) {
             do {
-                o->unk50E -= (u16)h->h2;
-            } while (o->unk50E >= h->h2);
+                o->unk50E -= (u16)h->unk2;
+            } while (o->unk50E >= h->unk2);
         }
     } else {
         o->unk50E = 0;

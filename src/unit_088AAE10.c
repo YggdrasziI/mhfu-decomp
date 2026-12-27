@@ -18,12 +18,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    u8 addr[0x10];
-    u16 port;
-    u16 local_port;
-} Endpoint;
-
 extern s32 sceNetInetCloseWithRST(s32);
 extern s32 sceNetAdhocPtpClose(s32, s32);
 extern s32 sceNetGetLocalEtherAddr(u8 *);
@@ -65,7 +59,7 @@ s32 func_088AAE10(s32 *sock) {
     return 0;
 }
 
-s32 func_088AAED0(Endpoint *ep) {
+s32 func_088AAED0(Unk088AAED0_0 *ep) {
     s32 ret;
     u8 mac[8];
 
@@ -73,7 +67,7 @@ s32 func_088AAED0(Endpoint *ep) {
     if (ret < 0) {
         return ret;
     }
-    return func_088AA14C(sceNetAdhocPdpCreate(mac, ep->local_port, 0x2000, 0));
+    return func_088AA14C(sceNetAdhocPdpCreate(mac, ep->unk12, 0x2000, 0));
 }
 
 s32 func_088AAF28(s32 id, u8 *mac, u16 *port, void *buf, s16 len) {

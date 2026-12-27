@@ -6,23 +6,11 @@
  * and the radius of a shape description (VFPU code in asm blocks). Structure
  * and member names are hypotheses read from the code.
  */
+#include "unk_types_game_sub.h"
 #include "unk_vec.h"
 
 typedef int s32;
 typedef float f32;
-
-typedef struct {
-    s32 pad0[3];
-    f32 radius;
-} ShapeDesc;
-
-typedef struct {
-    s32 type;
-    s32 pad4[3];
-    Vec p0;
-    Vec p1;
-    f32 radius;
-} Shape;
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -38,13 +26,13 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-s32 func_09C37AC0_game_sub(f32 *a, f32 *b, ShapeDesc *d, Shape *out) {
+s32 func_09C37AC0_game_sub(f32 *a, f32 *b, Unk09C38658_1 *d, Unk09C37798_2 *out) {
     Vec *v;
 
-    out->radius = d->radius;
-    v = &out->p0;
+    out->unk30 = d->unkC;
+    v = &out->unk10;
     vec_set(v, a[0], a[1], a[2], 1.0f);
     vec_set(v + 1, b[0], b[1], b[2], 1.0f);
-    out->type = 0;
+    out->unk0 = 0;
     return 1;
 }

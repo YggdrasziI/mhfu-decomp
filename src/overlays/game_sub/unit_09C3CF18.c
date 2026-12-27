@@ -1,6 +1,7 @@
 /* unit_09C3CF18: 0x09C3CF18-0x09C3D1FC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3CF18_game_sub.
  */
+#include "unk_types_game_sub.h"
 #include "unk_ground.h"
 #include "unk_vec.h"
 
@@ -29,13 +30,6 @@ typedef struct Entry {
     s8 b91;
     u8 pad92[0xE];
 } Entry;
-
-typedef struct Param {
-    u8 pad00[0x20];
-    f32 dist;
-    u8 pad24[4];
-    u16 mode;
-} Param;
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -116,7 +110,7 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-u8 func_09C3CF18_game_sub(Unk09D1A060 *obj, Param *p, Vec *out, s8 idx, s8 *done) {
+u8 func_09C3CF18_game_sub(Unk09D1A060 *obj, Unk09C3C1B8_1 *p, Vec *out, s8 idx, s8 *done) {
     Vec d;
     Vec c;
     Vec b;
@@ -132,14 +126,14 @@ u8 func_09C3CF18_game_sub(Unk09D1A060 *obj, Param *p, Vec *out, s8 idx, s8 *done
             vec_sub(&e->v70, &e->v80, &b);
         }
         flat = 0;
-        if (p->mode == 1) {
+        if ((u16)p->unk28 == 1) {
             if (b.x != 0.0f || b.y == 0.0f || b.z != 0.0f) {
                 b.y = 0.0f;
                 flat = 1;
             }
         }
         vec_normalize(&b);
-        vec_scale(&c, &b, p->dist);
+        vec_scale(&c, &b, p->unk20);
         vec_add(&e->v70, &b, &c);
         vec_copy(&e->v60, &a);
         if (flat == 1) {
@@ -153,14 +147,14 @@ u8 func_09C3CF18_game_sub(Unk09D1A060 *obj, Param *p, Vec *out, s8 idx, s8 *done
     } else {
         vec_copy(&e->dir, &d);
         flat = 0;
-        if (p->mode == 1) {
+        if ((u16)p->unk28 == 1) {
             if (abs_vfpu(d.x) >= 0.001f || abs_vfpu(d.z) >= 0.001f) {
                 d.y = 0.0f;
                 flat = 1;
                 vec_normalize(&d);
             }
         }
-        vec_scale(&c, &d, p->dist);
+        vec_scale(&c, &d, p->unk20);
         vec_add(&e->v70, &b, &c);
         if (flat) {
             b.y = e->v60.y;

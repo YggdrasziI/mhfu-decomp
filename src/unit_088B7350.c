@@ -16,39 +16,28 @@ typedef unsigned char u8;
 typedef int s32;
 
 typedef struct {
-    s8 b[6];
-} B6;
-
-typedef struct {
     u8 a;
     u8 b;
 } AB;
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 pad[0x11];
-} Id;
-
 extern s32 D_09A2886C;
 extern u8 D_09A28876;
 extern char D_09A28AD0[];
-extern B6 D_09A28B98;
+extern Unk09A29174 D_09A28B98;
 extern AB D_09A28B9E;
 extern u8 D_09A28BEE;
 extern char D_09A28BFC[];
-extern B6 D_09A29174;
+extern Unk09A29174 D_09A29174;
 extern AB D_09A2917A;
 extern u8 D_09A2917E;
 extern u8 D_09A299A8;
 extern char D_09A29CD0[];
 
 extern void memset(void *, s32, s32);
-extern void func_088B21D0(Id *, u8);
+extern void func_088B21D0(Unk088B21D0_0 *, u8);
 extern u8 func_088B32B8(void);
 extern s32 func_088B6594(void *);
-extern void func_088B624C(Id *, u8);
+extern void func_088B624C(Unk088B21D0_0 *, u8);
 extern s32 func_088B66D0(void *);
 extern s32 func_088B6768(void *);
 extern s32 func_088B6864(void *);
@@ -64,8 +53,8 @@ extern void func_088B7978(Unk088AEF64_0 *);
  * names the second byte D_09A28B9E+0x1 (D_09A28B9F in the original):
  * asm_compare shows 99.86 %, the report counts 100 %. */
 void func_088B7350(Unk088AEF64_0 *arg0) {
-    Id b2C;
-    Id b18;
+    Unk088B21D0_0 b2C;
+    Unk088B21D0_0 b18;
 
     memset(D_09A28AD0, 0, 0xC8);
     *(Unk088AEF64_0 *) D_09A28AD0 = *arg0;
@@ -84,7 +73,7 @@ void func_088B7350(Unk088AEF64_0 *arg0) {
             func_088B7978(arg0);
             D_09A28BEE = func_088B68FC();
             func_088B624C(&b2C, D_09A28BEE);
-            *(B6 *) &D_09A29174 = *(B6 *) &D_09A28B98;
+            *(Unk09A29174 *) &D_09A29174 = *(Unk09A29174 *) &D_09A28B98;
             *(AB *) &D_09A2917A = *(AB *) &D_09A28B9E;
             D_09A2917E = D_09A28BEE;
             func_088B6A80(0x11);

@@ -7,41 +7,33 @@
  * the 9 or 8 bytes the caller passes copied when the mode is 1.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef int s32;
 
 extern void memset(void *, s32, s32);
 extern int memcpy(void *, void *, s32);
-typedef struct {
-    u8 busy;
-    u8 unk1;
-    char unk2[2];
-    u8 mode;
-    char unk5[7];
-    s32 unkC;
-    char unk10[8];
-} State;
-
-extern State D_09A1DB60;
+extern Unk09A1DB60 D_09A1DB60;
 extern char D_09A1DAF4[];
 extern char D_09A1DB00[];
 
 void func_088ACC60(u8 mode, void *src) {
-    memset(&D_09A1DB60, 0, sizeof(State));
-    D_09A1DB60.mode = mode;
+    memset(&D_09A1DB60, 0, sizeof(Unk09A1DB60));
+    D_09A1DB60.unk4 = mode;
     D_09A1DB60.unkC = -1;
-    switch (D_09A1DB60.mode) {
+    switch (D_09A1DB60.unk4) {
     case 1:
         memcpy(D_09A1DAF4, src, 9);
         break;
     }
-    D_09A1DB60.busy = 0;
+    D_09A1DB60.unk0 = 0;
 }
 
 void func_088ACCE8(void *src) {
-    D_09A1DB60.busy = 1;
+    D_09A1DB60.unk0 = 1;
     D_09A1DB60.unk1 = 0;
-    switch (D_09A1DB60.mode) {
+    switch (D_09A1DB60.unk4) {
     case 1:
         memcpy(D_09A1DB00, src, 8);
         break;

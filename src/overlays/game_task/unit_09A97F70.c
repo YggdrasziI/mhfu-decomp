@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A97F70_game_task.
  */
+#include "unk_types_game_sub.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_mtx.h"
@@ -19,20 +20,13 @@ typedef struct Col {
     u8 r, g, b, a;
 } __attribute__((aligned(4))) Col;
 
-typedef struct Rec {
-    u16 id;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-} Rec;
-
 extern Unk09D19760 *D_09D19760;
 extern Col D_09CD33F0[];
 extern u8 D_09BB76B8_game_task[][3];
 extern u8 D_09BB76D0_game_task[][3];
 
 extern void func_08862354(Mtx *, char *);
-extern Rec *func_09C34360(Unk09D19760 *, u16);
+extern Unk09CD3438 *func_09C34360(Unk09D19760 *, u16);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -42,7 +36,7 @@ extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 void func_09A97F70_game_task(Unk09A652A0 *a0, Mtx *m, u8 mode, s16 id) {
     s16 idx;
     u8 c0;
-    Rec *r;
+    Unk09CD3438 *r;
     s32 i;
     s32 n;
     u8 *e;

@@ -23,10 +23,6 @@ typedef struct {
     u8 pad[2];
 } Info14;
 
-typedef struct {
-    s8 b[0x14];
-} Id;
-
 extern s32 D_09A2886C;
 extern u8 D_09A28876;
 extern u8 D_09A299A8;
@@ -42,17 +38,17 @@ extern s32 func_088B6768(Unk088AEF64_0 *);
 extern u16 func_088B33BC(Unk088AEF64_0 *, u8);
 extern s32 func_088B3328(Unk088AEF64_0 *, u8);
 extern u8 func_088B32B8(void);
-extern void func_088B21D0(Id *, u8);
+extern void func_088B21D0(Unk088B21D0_0 *, u8);
 extern void func_088B6A80(s32);
-extern void func_088B1F2C(Id *, Unk088AEF64_0 *, u16);
+extern void func_088B1F2C(Unk088B21D0_0 *, Unk088AEF64_0 *, u16);
 
 void func_088B1DB0(void) {
     u8 c;
     u16 port;
     Unk088AEF64_0 own;
     Info14 info;
-    Id a;
-    Id b;
+    Unk088B21D0_0 a;
+    Unk088B21D0_0 b;
     char *src;
     u16 err;
     s32 ok;

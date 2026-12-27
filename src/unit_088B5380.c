@@ -16,37 +16,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    s8 b[6];
-} B6;
-
-typedef struct {
-    s8 b[0x12];
-} B12;
-
-typedef struct {
-    s8 b[0xA0];
-} BA0;
-
-typedef struct {
-    B6 unk0;
-    u8 unk6;
-    u8 unk7;
-    B12 unk8;
-    u16 unk1A;
-    u8 unk1C;
-    u8 unk1D;
-    u8 pad1E[2];
-    BA0 unk20;
-    u16 unkC0;
-    u8 unkC2;
-    u8 unkC3;
-    u8 unkC4;
-    u8 unkC5;
-    u8 unkC6;
-    u8 unkC7;
-} RecC8;
-
 extern void memset(void *, s32, s32);
 extern char *func_088AFE78(void);
 extern void func_088AFE90(char *, u16);
@@ -54,10 +23,10 @@ extern void func_088AFFBC(char *, u16);
 extern void func_088AFFD0(char *);
 extern void func_088B0010(char *, s32);
 extern s32 func_088B012C(char *);
-extern void func_088B01BC(u8, RecC8 *);
-extern void func_088B7D78(u16, RecC8 *, Unk088B21D0_0 *);
+extern void func_088B01BC(u8, Unk088AEF64_0 *);
+extern void func_088B7D78(u16, Unk088AEF64_0 *, Unk088B21D0_0 *);
 
-void func_088B5380(Unk088B21D0_0 *arg0, RecC8 *arg1, u16 arg2) {
+void func_088B5380(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1, u16 arg2) {
     char *h;
     Unk088B21D0_0 id;
 
@@ -74,7 +43,7 @@ void func_088B5380(Unk088B21D0_0 *arg0, RecC8 *arg1, u16 arg2) {
     *arg0 = id;
 }
 
-void func_088B5478(Unk088B21D0_0 *arg0, RecC8 *arg1, s32 arg2) {
+void func_088B5478(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1, s32 arg2) {
     char *h;
     Unk088B21D0_0 id;
 

@@ -10,6 +10,8 @@
  * Optimized for speed (loops of six unrolled).
  */
 
+#include "unk_objects.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -22,19 +24,11 @@ typedef struct Rec {
 
 extern Rec D_089B7B60[];
 
-struct Obj;
-s8 func_088D8DF4(struct Obj *, s32);
-void func_088D8DA4(struct Obj *, u8, u8 *, s32, s8);
+Unk088CE05C;
+s8 func_088D8DF4(Unk088CE05C *, s32);
+void func_088D8DA4(Unk088CE05C *, u8, u8 *, s32, s8);
 
-typedef struct Obj {
-    char pad0[0x634];
-    u8 val[6];
-    s8 level[6];
-    char pad640[0x36];
-    u8 id[6];
-} Obj;
-
-void func_088D897C(Obj *arg0) {
+void func_088D897C(Unk088CE05C *arg0) {
     s16 rank[6];
     u8 val[6];
     u8 id[6];
@@ -51,9 +45,9 @@ void func_088D897C(Obj *arg0) {
     rec = D_089B7B60;
     count = 0;
     for (i = 0; i < 6; i++) {
-        arg0->id[i] = 0;
-        arg0->val[i] = 0;
-        arg0->level[i] = 0;
+        arg0->unk676[i] = 0;
+        arg0->unk634[i] = 0;
+        arg0->unk63A[i] = 0;
     }
     for (; rec->key != 0xFF; rec++) {
         total = func_088D8DF4(arg0, rec->key);
@@ -72,14 +66,14 @@ void func_088D897C(Obj *arg0) {
         }
     }
     for (i = 0; i < 6; i++) {
-        if (arg0->id[i] != 0 && arg0->level[i] != 0) {
-            if (arg0->level[i] > 0) {
-                rank[i] = arg0->level[i] + 0xC8;
+        if (arg0->unk676[i] != 0 && arg0->unk63A[i] != 0) {
+            if (arg0->unk63A[i] > 0) {
+                rank[i] = arg0->unk63A[i] + 0xC8;
             } else {
-                rank[i] = (s16) -arg0->level[i] + 0x64;
+                rank[i] = (s16) -arg0->unk63A[i] + 0x64;
             }
-            val[i] = arg0->val[i];
-            id[i] = arg0->id[i];
+            val[i] = arg0->unk634[i];
+            id[i] = arg0->unk676[i];
         } else {
             rank[i] = 0;
             val[i] = 0;
@@ -102,8 +96,8 @@ void func_088D897C(Obj *arg0) {
         }
     }
     for (i = 0; i < 6; i++) {
-        arg0->level[i] = rank[i];
-        arg0->val[i] = val[i];
-        arg0->id[i] = id[i];
+        arg0->unk63A[i] = rank[i];
+        arg0->unk634[i] = val[i];
+        arg0->unk676[i] = id[i];
     }
 }

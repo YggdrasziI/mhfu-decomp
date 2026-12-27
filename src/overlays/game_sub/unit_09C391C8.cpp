@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C391C8_game_sub.
  */
 
+#include "unk_types_boot.h"
 #include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_stage.h"
@@ -37,10 +38,6 @@ typedef struct Info {
     char pad4[0x5C];
 } __attribute__((aligned(16))) Info;
 
-typedef struct Ent {
-    u8 unk0;
-} Ent;
-
 typedef struct Grid {
     u32 unk0;
     u32 unk4;
@@ -69,12 +66,12 @@ extern Unk09A4F060 *D_09A4F060;
 
 extern u8 func_09C3A458_game_sub(Unk09D1A060 *, Vec *);
 extern void func_09C3B4C0_game_sub(Unk09D1A060 *, Vec *);
-extern Ent **func_09C41690_game_sub(Unk09D1A060 *, s32, s32);
-extern void func_09C3C100_game_sub(Info *, Ent *);
-extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *, Ent *);
-extern u8 func_09C3B728_game_sub(Unk09D1A060 *, Ent *, s32);
+extern Unk09C3B6F8_1 **func_09C41690_game_sub(Unk09D1A060 *, s32, s32);
+extern void func_09C3C100_game_sub(Info *, Unk09C3B6F8_1 *);
+extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *, Unk09C3B6F8_1 *);
+extern u8 func_09C3B728_game_sub(Unk09D1A060 *, Unk09C3B6F8_1 *, s32);
 extern u8 func_09C3B760_game_sub(Unk09D1A060 *, Unk09C3C1B8_1 *, Info *, Vec *);
-extern void func_09C3B6F8_game_sub(Unk09D1A060 *, Ent *);
+extern void func_09C3B6F8_game_sub(Unk09D1A060 *, Unk09C3B6F8_1 *);
 extern s8 func_09C3C1B8_game_sub(Unk09D1A060 *, Unk09C3C1B8_1 *, Vec *, u8 *);
 
 }
@@ -223,8 +220,8 @@ extern "C" void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f3
     s32 i;
     s32 j;
     s32 k;
-    Ent **p;
-    Ent *e;
+    Unk09C3B6F8_1 **p;
+    Unk09C3B6F8_1 *e;
     Part *part;
     u16 a;
     s32 idx;
@@ -267,7 +264,7 @@ extern "C" void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f3
     }
     for (i = obj->unk8D0; i <= obj->unk8D2; i++) {
         for (j = obj->unk8D1; j <= obj->unk8D3; j++) {
-            for (p = func_09C41690_game_sub(obj, i, j); (e = *p) != (Ent *)-1; p++) {
+            for (p = func_09C41690_game_sub(obj, i, j); (e = *p) != (Unk09C3B6F8_1 *)-1; p++) {
                 func_09C3C100_game_sub(&info, e);
                 if ((info.unk2 & mask) == 0) {
                     if ((u8)func_09C3B6C0_game_sub(obj, e) != 1) {
@@ -288,7 +285,7 @@ extern "C" void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f3
     for (k = 0; k < obj->unk229; k++) {
         s8 b = obj->unk280[k];
         part = (Part *)&obj->unk290[b];
-        e = (Ent *)obj->unk258[b];
+        e = (Unk09C3B6F8_1 *)obj->unk258[b];
         func_09C3C100_game_sub(&info, e);
         {
             f32 cz = center->z;

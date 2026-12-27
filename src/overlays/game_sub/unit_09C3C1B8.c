@@ -21,6 +21,7 @@
  * flag and the stepped list pointer swapped registers.
  */
 
+#include "unk_types_game_sub.h"
 #include "unk_ground.h"
 #include "unk_vec.h"
 
@@ -28,13 +29,6 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct {
-    Vec a;
-    Vec b;
-    f32 r;
-    f32 d;
-} Query;
 
 typedef struct {
     char pad0[0x10];
@@ -49,7 +43,7 @@ typedef struct {
 
 extern const u8 D_09CD37F0_game_sub[];
 
-extern u8 func_09C3CF18_game_sub(Unk09D1A060 *o, Query *q, Vec *acc, s8 id, u8 *out);
+extern u8 func_09C3CF18_game_sub(Unk09D1A060 *o, Unk09C3C1B8_1 *q, Vec *acc, s8 id, u8 *out);
 extern void func_09C3D200_game_sub(Unk09D1A060 *o, Vec *acc, Vec *sum, f32 r);
 
 static inline void len3(Vec *v, f32 *pr) {
@@ -165,7 +159,7 @@ static inline void push(Unk09D1A060 *o, s32 id) {
     }
 }
 
-s8 func_09C3C1B8_game_sub(Unk09D1A060 *o, Query *q, Vec *c, u8 *out) {
+s8 func_09C3C1B8_game_sub(Unk09D1A060 *o, Unk09C3C1B8_1 *q, Vec *c, u8 *out) {
     s8 kinds[12];
     s8 ids[12];
     s8 listA[12];
@@ -219,9 +213,9 @@ s8 func_09C3C1B8_game_sub(Unk09D1A060 *o, Query *q, Vec *c, u8 *out) {
     }
     if (o->unk228 == 1) {
         if (func_09C3CF18_game_sub(o, q, &acc, 0, out) == 1) {
-            if (q->d != 0.0f) {
+            if (q->unk24 != 0.0f) {
                 len = vec_len(&acc);
-                max = 1.8f * q->d;
+                max = 1.8f * q->unk24;
                 if (len > max) {
                     vec_scale(&acc, &acc, max / len);
                 }
@@ -404,7 +398,7 @@ s8 func_09C3C1B8_game_sub(Unk09D1A060 *o, Query *q, Vec *c, u8 *out) {
     for (i4 = 0; i4 < nA; i4++) {
         id = listA[i4];
         if (func_09C3CF18_game_sub(o, q, &acc, id, out) == 1) {
-            func_09C3D200_game_sub(o, &acc, sum, q->r);
+            func_09C3D200_game_sub(o, &acc, sum, q->unk20);
             push(o, id);
         }
     }
@@ -422,7 +416,7 @@ s8 func_09C3C1B8_game_sub(Unk09D1A060 *o, Query *q, Vec *c, u8 *out) {
             continue;
         }
         if (func_09C3CF18_game_sub(o, q, &acc, id5, out) == 1) {
-            func_09C3D200_game_sub(o, &acc, sum, q->r);
+            func_09C3D200_game_sub(o, &acc, sum, q->unk20);
             push(o, id5);
         }
     }
@@ -454,9 +448,9 @@ s8 func_09C3C1B8_game_sub(Unk09D1A060 *o, Query *q, Vec *c, u8 *out) {
     } else {
         acc.z = sum[0].z + sum[2].z;
     }
-    if (q->d != 0.0f) {
+    if (q->unk24 != 0.0f) {
         len = vec_len(&acc);
-        max = 1.8f * q->d;
+        max = 1.8f * q->unk24;
         if (len > max) {
             vec_scale(&acc, &acc, max / len);
         }

@@ -4,6 +4,7 @@
  * D_09D2A3C0_em55, position from func_08865F24 with y from +0x2CC) and
  * stores the slot returned by func_0886CC24 at +0x7B6. One-iteration loop
  * over the key tables (same form as func_09D1AE80_em55). Offsets are raw. */
+#include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
@@ -16,31 +17,18 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    f32 x, y, z, w;
-    u16 type;
-    u16 count;
-    u16 kind;
-    u16 pad16;
-    u16 v18;
-    u8 v1A;
-    u8 pad1B;
-    s16 v1C;
-    u16 pad1E;
-} Ent;
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09D2A3B8 D_09D2A3B8_em55[];
 extern f32 D_09D2A3C0_em55[];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern s32 func_0886CC24(Unk08A62C7C *, Ent *, Vec *);
+extern s32 func_0886CC24(Unk08A62C7C *, Unk09A4F060_4 *, Vec *);
 void func_09D1AD68_em55(UnkObj_A *p);
 }
 
 void func_09D1AD68_em55(UnkObj_A *p) {
     Vec pos;
-    Ent e;
+    Unk09A4F060_4 e;
     s8 mode;
     Unk089BEE08_790 *s = &((Unk089BEE08 *)p)->unk790;
     Unk09D2A3B8 *k;
@@ -55,27 +43,27 @@ void func_09D1AD68_em55(UnkObj_A *p) {
     switch (mode) {
     case 1:
     default:
-        e.type = 0x406;
+        e.unk10 = 0x406;
         break;
     case 2:
-        e.type = 0x3F2;
+        e.unk10 = 0x3F2;
         break;
     case 4:
-        e.type = 0x40F;
+        e.unk10 = 0x40F;
         break;
     case 5:
-        e.type = 0x422;
+        e.unk10 = 0x422;
         break;
     }
     for (i = 0, fp = D_09D2A3C0_em55, k = D_09D2A3B8_em55; i < 1; i++, fp++, k++) {
-        e.w = *fp;
-        e.v18 = p->unk29A;
-        e.v1A = 1;
-        e.v1C = 0;
+        e.unkC = *fp;
+        e.unk18 = p->unk29A;
+        e.unk1A = 1;
+        e.unk1C = 0;
         func_08865F24(p, &pos, k->unk0);
         pos.y = p->unk2CC;
-        e.kind = 2;
-        e.count = k->unk1;
+        e.unk14 = 2;
+        e.unk12 = k->unk1;
         s->unk26[i] = func_0886CC24(D_08A62C7C, &e, &pos);
     }
 }

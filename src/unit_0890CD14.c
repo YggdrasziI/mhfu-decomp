@@ -13,6 +13,8 @@
 
 #pragma opt_propagation off
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef int s32;
 typedef unsigned int u32;
@@ -20,12 +22,6 @@ typedef unsigned char u8;
 
 typedef void (*Dtor)(char *, s32);
 typedef void (*Del)(char *);
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u8 *unk8;
-} Iter;
 
 typedef struct {
     s32 unk0;
@@ -47,16 +43,16 @@ typedef struct {
 
 extern u8 *func_0890C490(u8 *, s32 *);
 extern u8 *func_0890C3F4(u8 *, s32 *);
-extern u32 func_0890DC24(Ctx *, Iter *);
-extern void func_0890D7BC(u32, Iter *);
+extern u32 func_0890DC24(Ctx *, Unk0890D7BC_1 *);
+extern void func_0890D7BC(u32, Unk0890D7BC_1 *);
 extern void func_0890C224(void);
-extern void func_0890DB88(Ctx *, Iter *);
+extern void func_0890DB88(Ctx *, Unk0890D7BC_1 *);
 
 #define RD32(p) ((p)[0] | ((p)[1] << 8) | ((p)[2] << 16) | ((p)[3] << 24))
 #define REG8(f, x) ((f) ? (s8) ctx->unk20[x] : *(s8 *) (ctx->unk18 + (x)))
 #define REGP(f, x) ((f) ? (char *) ctx->unk20[x] : *(char **) (ctx->unk18 + (x)))
 
-void func_0890CD14(Ctx *ctx, Iter *it, u8 *stop) {
+void func_0890CD14(Ctx *ctx, Unk0890D7BC_1 *it, u8 *stop) {
     u8 *a;
     u32 b;
 

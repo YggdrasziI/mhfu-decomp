@@ -7,6 +7,7 @@
  * hypotheses read from the code. Optimized for speed; vec_scale takes its
  * source first (register order of the asm block bases).
  */
+#include "unk_types_game_sub.h"
 #include "unk_ground.h"
 #include "unk_vec.h"
 
@@ -15,12 +16,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Seg {
-    Vec p0;
-    Vec p1;
-    f32 radius;
-} Seg;
 
 typedef struct TriV {
     Vec v[3];
@@ -134,7 +129,7 @@ static inline Rec *set_rec(Unk09D1A060 *obj, Tri *tri) {
     return r;
 }
 
-u8 func_09C3B7D0_game_sub(Unk09D1A060 *obj, Seg *seg, Tri *tri) {
+u8 func_09C3B7D0_game_sub(Unk09D1A060 *obj, Unk09C3C1B8_1 *seg, Tri *tri) {
     Vec *v;
     s8 flag;
     f32 d0;
@@ -155,39 +150,39 @@ u8 func_09C3B7D0_game_sub(Unk09D1A060 *obj, Seg *seg, Tri *tri) {
     if (obj->unk228 >= 9) {
         return 0;
     }
-    vec_sub(v, &seg->p1, &d);
+    vec_sub(v, &seg->unk10, &d);
     if (vec_dot(&d, &v[3]) < 0.0f) {
         return 0;
     }
-    vec_sub(v, &seg->p0, &d);
+    vec_sub(v, &seg->unk0, &d);
     d0 = vec_dot(&d, &v[3]);
     if (d0 > 0.0f) {
         flag = 0;
     } else {
         flag = 1;
     }
-    if (d0 > seg->radius) {
+    if (d0 > seg->unk20) {
         return 0;
     }
-    if (d0 >= -seg->radius) {
+    if (d0 >= -seg->unk20) {
         vec_scale(&v[3], &p, d0);
-        vec_sub(&p, &seg->p0, &p);
+        vec_sub(&p, &seg->unk0, &p);
     } else {
-        vec_sub(&seg->p1, &seg->p0, &d);
+        vec_sub(&seg->unk10, &seg->unk0, &d);
         dd = vec_dot(&d, &v[3]);
         if (dd == 0.0f) {
             return 0;
         }
         vec_scale(&d, &d, -(d0 / dd));
-        vec_add(&p, &seg->p0, &d);
+        vec_add(&p, &seg->unk0, &d);
         flag |= 2;
     }
     if (func_09C3BEF0_game_sub(obj, &p, v)) {
         r = set_rec(obj, tri);
-        r->p60.x = seg->p0.x;
-        r->p60.y = seg->p0.y;
-        r->p60.z = seg->p0.z;
-        r->p60.w = seg->p0.w;
+        r->p60.x = seg->unk0.x;
+        r->p60.y = seg->unk0.y;
+        r->p60.z = seg->unk0.z;
+        r->p60.w = seg->unk0.w;
         r->flag = flag;
         r->b91 = 0;
         r->p70.x = p.x;
@@ -207,7 +202,7 @@ u8 func_09C3B7D0_game_sub(Unk09D1A060 *obj, Seg *seg, Tri *tri) {
     best = 8000.0f;
     pp = pts;
     if (!(flag & 2)) {
-        vec_copy(&seg->p0, &start);
+        vec_copy(&seg->unk0, &start);
     } else {
         vec_copy(&q, &start);
     }
@@ -219,12 +214,12 @@ u8 func_09C3B7D0_game_sub(Unk09D1A060 *obj, Seg *seg, Tri *tri) {
         }
         pp++;
     }
-    if (best < seg->radius) {
+    if (best < seg->unk20) {
         r = set_rec(obj, tri);
-        r->p60.x = seg->p0.x;
-        r->p60.y = seg->p0.y;
-        r->p60.z = seg->p0.z;
-        r->p60.w = seg->p0.w;
+        r->p60.x = seg->unk0.x;
+        r->p60.y = seg->unk0.y;
+        r->p60.z = seg->unk0.z;
+        r->p60.w = seg->unk0.w;
         r->flag = flag;
         r->p70 = hit;
         r->p80 = q;

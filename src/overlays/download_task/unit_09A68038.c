@@ -33,24 +33,16 @@ typedef struct Entry {
     s32 code;            /* 0x12C */
 } Entry;
 
-typedef struct {
-    s32 data;   /* 0x0 */
-    s8 result;  /* 0x4 */
-    s16 h6;     /* 0x6 */
-    s16 h8;     /* 0x8 */
-    s32 size;   /* 0xC */
-} Result;
-
 extern Entry D_09AA9140_download_task;
 extern char D_09AB6928_download_task[];
 extern void func_09A65AC8_download_task(Entry *, s8, Unk09A65AC8_2 *, char *);
 extern char *func_09A93D80_download_task(s32, s32);
 extern void strncpy(char *, char *, s32);
 
-void func_09A68038_download_task(Entry *e, Entry *c, Result *out) {
+void func_09A68038_download_task(Entry *e, Entry *c, Unk09A68228_r *out) {
     switch (e->result) {
     default:
-        out->data = 0;
+        out->unk0 = 0;
         break;
     case 2:
     case 3:
@@ -79,13 +71,13 @@ void func_09A68038_download_task(Entry *e, Entry *c, Result *out) {
             strncpy(D_09AB6928_download_task, func_09A93D80_download_task(2, 6), 0x200);
             break;
         }
-        out->data = (s32)D_09AB6928_download_task;
+        out->unk0 = (s32)D_09AB6928_download_task;
         break;
     case 7:
         func_09A65AC8_download_task(&D_09AA9140_download_task, e->u.b.op, &e->flags, 0);
         strncpy(D_09AB6928_download_task, func_09A93D80_download_task(2, 0), 0x200);
-        out->data = (s32)D_09AB6928_download_task;
+        out->unk0 = (s32)D_09AB6928_download_task;
         break;
     }
-    out->result = e->result;
+    out->unk4 = e->result;
 }

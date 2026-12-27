@@ -16,10 +16,6 @@ typedef short s16;
 typedef int s32;
 
 typedef struct {
-    s8 b[0x14];
-} Id;
-
-typedef struct {
     Unk088AEF64_0 addr;
     s16 timer;
     u8 retries;
@@ -49,11 +45,11 @@ extern s32 func_088B04EC(void *);
 extern s32 func_088B0514(void *, void *);
 extern s32 func_088B7A10(Unk088AEF64_0 *);
 
-void func_088B7790(Id *arg0, Unk088AEF64_0 *arg1);
+void func_088B7790(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1);
 
-void func_088B75B8(Id *arg0, Unk088AEF64_0 *arg1) {
+void func_088B75B8(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1) {
     char *h;
-    Id id;
+    Unk088B21D0_0 id;
 
     h = func_088AFE78();
     memset(&id, 0, sizeof(id));
@@ -61,7 +57,7 @@ void func_088B75B8(Id *arg0, Unk088AEF64_0 *arg1) {
     func_088AFE90(h, 0);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Id *) (h + 4);
+        id = *(Unk088B21D0_0 *) (h + 4);
     }
     *arg0 = id;
 }
@@ -88,7 +84,7 @@ void func_088B7688(void) {
 
 void func_088B7728(void) {
     Unk088AEF64_0 own;
-    Id id;
+    Unk088B21D0_0 id;
 
     func_088AEF64(&own);
     if (D_09A28876 == 0 && D_09A2886C == 2 && func_088B7A10(&own) == 0) {
@@ -97,9 +93,9 @@ void func_088B7728(void) {
     }
 }
 
-void func_088B7790(Id *arg0, Unk088AEF64_0 *arg1) {
+void func_088B7790(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1) {
     char *h;
-    Id id;
+    Unk088B21D0_0 id;
 
     h = func_088AFE78();
     memset(&id, 0, sizeof(id));
@@ -107,7 +103,7 @@ void func_088B7790(Id *arg0, Unk088AEF64_0 *arg1) {
     func_088AFE90(h, 1);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Id *) (h + 4);
+        id = *(Unk088B21D0_0 *) (h + 4);
     }
     *arg0 = id;
 }

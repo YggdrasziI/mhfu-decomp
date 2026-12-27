@@ -19,10 +19,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct {
-    s8 b[0x14];
-} Id;
-
-typedef struct {
     s8 b[6];
     u8 unk6;
     u8 unk7;
@@ -132,8 +128,8 @@ s32 func_088B7C7C(u16 idx, Unk088AEF64_0 *arg1, Info14 *arg2) {
     return 0;
 }
 
-void func_088B7D78(u16 idx, Unk088AEF64_0 *arg1, Id *arg2) {
-    Id id;
+void func_088B7D78(u16 idx, Unk088AEF64_0 *arg1, Unk088B21D0_0 *arg2) {
+    Unk088B21D0_0 id;
     s32 i;
     char *p;
 
@@ -142,7 +138,7 @@ void func_088B7D78(u16 idx, Unk088AEF64_0 *arg1, Id *arg2) {
     p = D_09A2851C;
     do {
         if (func_088B0514(p + 0x1BC18, arg1) == 0) {
-            *(Id *) (D_09A4413C + i * 0xA8 + idx * 0x14) = id;
+            *(Unk088B21D0_0 *) (D_09A4413C + i * 0xA8 + idx * 0x14) = id;
             return;
         }
         i++;

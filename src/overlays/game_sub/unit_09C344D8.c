@@ -6,20 +6,11 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_types_boot.h"
 #include "unk_vec.h"
 #include "unk_types_game_sub.h"
 
 typedef float f32;
-
-typedef struct {
-    Vec a;      /* 0x00 */
-    Vec b;      /* 0x10 */
-    f32 r;      /* 0x20 */
-    f32 pad[3];
-    Vec d;      /* 0x30 */
-    Vec c;      /* 0x40 */
-    f32 len;    /* 0x50 */
-} Dst;
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -71,15 +62,15 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09C344D8_game_sub(Unk09C344D8_0 *src, Dst *dst) {
+void func_09C344D8_game_sub(Unk09C344D8_0 *src, Unk09C344D8_1 *dst) {
     Vec t __attribute__((aligned(16)));
 
-    vec_copy(&dst->a, &src->unk0);
-    vec_copy(&dst->b, &src->unk10);
-    dst->r = src->unk20;
-    vec_sub(&dst->d, &src->unk10, &src->unk0);
+    vec_copy(&dst->unk0, &src->unk0);
+    vec_copy(&dst->unk10, &src->unk10);
+    dst->unk20 = src->unk20;
+    vec_sub(&dst->unk30, &src->unk10, &src->unk0);
     vec_add(&t, &src->unk0, &src->unk10);
-    vec_scale(&dst->c, &t, 0.5f);
-    dst->len = vec_dist(&src->unk0, &dst->c);
-    dst->len += src->unk20;
+    vec_scale(&dst->unk40, &t, 0.5f);
+    dst->unk50 = vec_dist(&src->unk0, &dst->unk40);
+    dst->unk50 += src->unk20;
 }

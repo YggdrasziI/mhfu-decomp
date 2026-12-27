@@ -1,6 +1,7 @@
 /* unit_09ADD8B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADD8B8_lobby_task.
  */
+#include "unk_types_boot.h"
 #include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_objects.h"
@@ -16,21 +17,13 @@ typedef unsigned short u16;
 typedef signed int s32;
 typedef unsigned int u32;
 
-/* Item data, 0x18 bytes each. */
-typedef struct {
-    char pad0[3];
-    u8 max;      /* 0x3 */
-    char pad4[0x12];
-    u16 unk16;   /* 0x16 */
-} ItemInfo;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern ItemInfo D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 extern u8 D_0899D19B[][24];
 
 extern void func_0881C098(Unk089CBBEC *, u8 *, u16, u8);
@@ -152,7 +145,7 @@ u16 Unk09B22D70_A888::func_09ADD8B8_lobby_task(u16 pad) {
             if (pad & 0xA000) {
                 Unk089CC438_390 *p = box->unk3F28 + this->unk46;
                 u16 n = p->unk0;
-                ItemInfo *info = &D_0899D198[n];
+                Unk0899D198 *info = &D_0899D198[n];
 
                 if (n != 0 && info->unk16 != 0) {
                     s8 *flag = &D_089CBBEC->unk5FF;

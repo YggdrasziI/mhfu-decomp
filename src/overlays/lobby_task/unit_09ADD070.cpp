@@ -1,6 +1,7 @@
 /* unit_09ADD070: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADD070_lobby_task.
  */
+#include "unk_types_boot.h"
 #include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_objects.h"
@@ -20,16 +21,11 @@ typedef int s32;
 /* Item page of the menu: picks one of the 24 pouch entries (+0x46), its
  * quantity (+0x58) and sends it to the box; returns the pad bits left. */
 
-typedef struct ItemData {
-    char pad0[0x16];
-    u16 unk16;
-} ItemData;
-
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern ItemData D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 extern Unk08A62C50 *D_08A62C50;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -103,7 +99,7 @@ u16 Unk09B22D70_A888::func_09ADD070_lobby_task(u16 pad) {
             }
             if (this->unk5D != 0) {
                 if (pad & 0xA000) {
-                    ItemData *d = &D_0899D198[e->unk0];
+                    Unk0899D198 *d = &D_0899D198[e->unk0];
 
                     if (e->unk0 != 0 && d->unk16 != 0) {
                         s8 *f = &D_089CBBEC->unk5FF;

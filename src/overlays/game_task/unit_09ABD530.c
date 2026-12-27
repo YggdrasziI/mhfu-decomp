@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABD530_game_task.
  */
+#include "unk_types_game_task.h"
 #include "unk_objects.h"
 
 /* func_09ABD530_game_task (game_task.ovl, ULES01213)
@@ -19,21 +20,16 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Hdr {
-    s16 h0;
-    s16 h2;
-} Hdr;
-
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern void func_09AB73D0_game_task(Unk09AC46B0 *self, u8 *p);
-extern Hdr *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s16);
+extern Unk09AD1BB8_r *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s16);
 extern char *func_09ABDA28_game_task(Unk09AC46B0 *, u8);
 
 char *func_09ABD530_game_task(Unk09AC46B0 *o, u8 *cmd) {
     char *tbl;
-    Hdr *h;
+    Unk09AD1BB8_r *h;
     u8 n;
 
     tbl = (char *)D_09BB89B0_game_task[o->unk1E8].unk158;
@@ -55,11 +51,11 @@ char *func_09ABD530_game_task(Unk09AC46B0 *o, u8 *cmd) {
             o->unk4C1 &= ~1;
             return (char *)(cmd + 5);
         }
-        if (o->unk531 != 1 && h->h2 < n) {
-            n = h->h2;
+        if (o->unk531 != 1 && h->unk2 < n) {
+            n = h->unk2;
         }
         o->unk535 = n;
-        o->unk536 = h->h2;
+        o->unk536 = h->unk2;
         *(char **)&o->unk4D8 = func_09ABDA28_game_task(o, o->unk52F);
         break;
     }

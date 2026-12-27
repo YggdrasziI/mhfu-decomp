@@ -11,15 +11,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    char pad0[0xA];
-    u8 unkA;
-    char padB;
-    s16 x;
-    s16 y;
-    char pad10[0x18];
-} Box;
-
 extern Unk09B22D70 *D_09B22D70;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC8CE;
@@ -30,16 +21,16 @@ extern Unk0893B0F4 D_0893B32C;
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882FC50(Unk089CBBEC *, Unk0893B0F4 *, char *, s32);
-extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
 extern void func_0881B9A0(Unk089CBBEC *, s16, s16, u8, u8, s32, u8);
 extern void func_08838894(Unk089CBBEC *, char *, char *, s32, s16);
 
 void func_08838640(Unk089CBBEC *arg0, char *arg1, s16 arg2, s16 arg3, s32 arg4) {
     Unk09B22D70_A888 *p = &D_09B22D70->unkA888;
-    Box box;
+    Unk0882F580_1 box;
     char text[0x40];
     Unk0893B0F4 rec;
     u8 sel = arg4 & 0xF;
@@ -59,7 +50,7 @@ void func_08838640(Unk089CBBEC *arg0, char *arg1, s16 arg2, s16 arg3, s32 arg4) 
         if (n > 1) {
             func_0882FB38(arg0, &box, (u8)sel, n, 0, 0);
         }
-        func_0881B9A0(arg0, box.x, box.y, sel, p->unk1F, 9, p->unk12.unk1);
+        func_0881B9A0(arg0, box.unkC, box.unkE, sel, p->unk1F, 9, p->unk12.unk1);
         func_0882FC50(arg0, &D_0893B32C, func_0885151C(D_089CC438, D_089AC8C6), 0xFF);
         func_08838894(arg0, arg1, (char *)&p->unk12, (s16)D_0893B32C.unkC, D_0893B32C.unkE + D_0893B32C.unk10);
     }

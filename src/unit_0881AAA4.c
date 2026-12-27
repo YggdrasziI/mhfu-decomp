@@ -13,6 +13,7 @@
  * fourth and s32 fifth (s32, u8 in unit_08838640): each is the only type
  * that orders or masks the arguments as the original.
  */
+#include "unk_types_boot.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_main.h"
@@ -26,18 +27,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Box {
-    u8 unk0[6];
-    s16 unk6;
-    u8 unk8[4];
-    u16 x;
-    u16 y;
-    u16 h;
-    s16 unk12;
-    void *unk14;
-    u8 unk18[0x10];
-} Box;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
@@ -66,9 +55,9 @@ extern s32 D_0893ABBC[];
 extern u8 func_08826F80(Unk089CBBEC *, int);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
-extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
@@ -89,7 +78,7 @@ extern void func_0881B9A0(Unk089CBBEC *, s16, s16, u8, s32, s32, u8);
 
 void func_0881AAA4(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 arg2) {
     u8 lvl;
-    Box box;
+    Unk0882F580_1 box;
     u32 a; /* filled by func_08852E38 */
     u32 b;
     char text[0x40];
@@ -127,27 +116,27 @@ void func_0881AAA4(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 arg2) {
     case 0:
         func_08890E38(D_08A631A8, 5);
         func_08890DE8(D_08A631A8, 0xE, 0xE);
-        y = box.y;
-        x = box.x + 0x38;
+        y = (u16)box.unkE;
+        x = box.unkC + 0x38;
         for (i = 7; i != 0; i--) {
             func_08891474(D_08A631A8, x, y, func_0885151C(D_089CC438, D_089AC8AA));
-            y += box.h;
+            y += (u16)box.unk10;
         }
         xx = x + 4;
         for (i = 4; i != 0; i--) {
             func_08891474(D_08A631A8, xx, y, func_0885151C(D_089CC438, D_089AC8AA));
-            y += box.h;
+            y += (u16)box.unk10;
         }
-        cx = box.x + 0x7C;
-        cy = box.y + box.h * 7;
-        for (k = 0, p = D_089AC8A0; k < 5; k++, cy += box.h, p++) {
+        cx = box.unkC + 0x7C;
+        cy = (u16)box.unkE + (u16)box.unk10 * 7;
+        for (k = 0, p = D_089AC8A0; k < 5; k++, cy += (u16)box.unk10, p++) {
             func_08891474(D_08A631A8, cx, cy, func_0885151C(D_089CC438, *p));
             func_08891474(D_08A631A8, cx + 0x46, cy, func_0885151C(D_089CC438, D_089AC8AA));
         }
         func_08890E38(D_08A631A8, 0);
-        x = box.x + 0x46;
-        func_0881B384(arg0, x, box.y + box.h, (char *)&arg1->unk4E8);
-        func_08890DFC(D_08A631A8, x, box.y + box.h * 6);
+        x = box.unkC + 0x46;
+        func_0881B384(arg0, x, (u16)box.unkE + (u16)box.unk10, (char *)&arg1->unk4E8);
+        func_08890DFC(D_08A631A8, x, (u16)box.unkE + (u16)box.unk10 * 6);
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
             func_08832884(arg0, arg0->unk536, text);
             func_0889134C(D_08A631A8, &D_08938478, text);
@@ -155,12 +144,12 @@ void func_0881AAA4(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 arg2) {
             func_0889134C(D_08A631A8, &D_08938478, func_0885151C(D_089CC438, D_089AD048));
         }
         func_08890DE8(D_08A631A8, 0x10, 0xE);
-        func_088912BC(D_08A631A8, x, box.y, (char *)&D_089CC438->unk4A0);
+        func_088912BC(D_08A631A8, x, (u16)box.unkE, (char *)&D_089CC438->unk4A0);
         g = D_089CC438;
-        func_08891474(D_08A631A8, x, box.y + box.h * 2, func_0885151C((Unk089CC438 *)g, D_089AC8CA), g->unk4A0.unk69250);
+        func_08891474(D_08A631A8, x, (u16)box.unkE + (u16)box.unk10 * 2, func_0885151C((Unk089CC438 *)g, D_089AC8CA), g->unk4A0.unk69250);
         func_08852E38(D_089CC438, &lvl, &a, &b);
-        func_08891474(D_08A631A8, x, box.y + box.h * 3, &D_08938548, lvl);
-        func_08890DFC(D_08A631A8, x, box.y + box.h * 4);
+        func_08891474(D_08A631A8, x, (u16)box.unkE + (u16)box.unk10 * 3, &D_08938548, lvl);
+        func_08890DFC(D_08A631A8, x, (u16)box.unkE + (u16)box.unk10 * 4);
         d = b - a;
         if (d < 0) {
             func_0889134C(D_08A631A8, &D_08938548, a);
@@ -168,18 +157,18 @@ void func_0881AAA4(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 arg2) {
             func_0889134C(D_08A631A8, func_0885151C(D_089CC438, D_089AC8C8), a, d);
         }
         g = D_089CC438;
-        func_08891474(D_08A631A8, x, box.y + box.h * 5, func_0885151C((Unk089CC438 *)g, D_089AC8CC), g->unk4A0.unk69248);
+        func_08891474(D_08A631A8, x, (u16)box.unkE + (u16)box.unk10 * 5, func_0885151C((Unk089CC438 *)g, D_089AC8CC), g->unk4A0.unk69248);
         xx = x + 4;
-        func_08891474(D_08A631A8, xx, box.y + box.h * 7, &D_08938594, arg1->unk41E);
-        func_08891474(D_08A631A8, xx, box.y + box.h * 8, &D_08938594, arg1->unk62E / 3);
-        func_08891474(D_08A631A8, xx, box.y + box.h * 9, &D_08938594, (u16)(D_0893ABBC[func_0885CD18(D_08A62C54, arg1->unk4E8.unk1, arg1->unk4E8.unk2)] * (u16)func_088DADD8(arg1) / 100));
-        func_08891474(D_08A631A8, xx, box.y + box.h * 10, &D_08938594, arg1->unk422);
-        x = box.x + 0xC9;
-        func_08891474(D_08A631A8, x, box.y + box.h * 7, &D_08938594, (s16)arg1->unk39C);
-        func_08891474(D_08A631A8, x, box.y + box.h * 8, &D_08938594, (s16)arg1->unk3A0);
-        func_08891474(D_08A631A8, x, box.y + box.h * 9, &D_08938594, (s16)arg1->unk3A4);
-        func_08891474(D_08A631A8, x, box.y + box.h * 10, &D_08938594, (s16)arg1->unk3AC);
-        func_08891474(D_08A631A8, x, box.y + box.h * 11, &D_08938594, (s16)arg1->unk3A8);
+        func_08891474(D_08A631A8, xx, (u16)box.unkE + (u16)box.unk10 * 7, &D_08938594, arg1->unk41E);
+        func_08891474(D_08A631A8, xx, (u16)box.unkE + (u16)box.unk10 * 8, &D_08938594, arg1->unk62E / 3);
+        func_08891474(D_08A631A8, xx, (u16)box.unkE + (u16)box.unk10 * 9, &D_08938594, (u16)(D_0893ABBC[func_0885CD18(D_08A62C54, arg1->unk4E8.unk1, arg1->unk4E8.unk2)] * (u16)func_088DADD8(arg1) / 100));
+        func_08891474(D_08A631A8, xx, (u16)box.unkE + (u16)box.unk10 * 10, &D_08938594, arg1->unk422);
+        x = box.unkC + 0xC9;
+        func_08891474(D_08A631A8, x, (u16)box.unkE + (u16)box.unk10 * 7, &D_08938594, (s16)arg1->unk39C);
+        func_08891474(D_08A631A8, x, (u16)box.unkE + (u16)box.unk10 * 8, &D_08938594, (s16)arg1->unk3A0);
+        func_08891474(D_08A631A8, x, (u16)box.unkE + (u16)box.unk10 * 9, &D_08938594, (s16)arg1->unk3A4);
+        func_08891474(D_08A631A8, x, (u16)box.unkE + (u16)box.unk10 * 10, &D_08938594, (s16)arg1->unk3AC);
+        func_08891474(D_08A631A8, x, (u16)box.unkE + (u16)box.unk10 * 11, &D_08938594, (s16)arg1->unk3A8);
         func_08890DE8(D_08A631A8, 0xE, 0xE);
         func_0881B7F0(arg0, (char *)D_089CC438->unk4A0.unk69254.unk24E, (char *)&arg1->unk4E8, D_0893B038, top, D_0893B03C);
         break;
@@ -188,7 +177,7 @@ void func_0881AAA4(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 arg2) {
         func_0881B5C4(arg0, arg1, D_0893B038, top);
         break;
     default:
-        func_0881B9A0(arg0, box.x, box.y, arg2 - 2, func_0882774C(arg0, arg1), 9, 0xFF);
+        func_0881B9A0(arg0, box.unkC, (u16)box.unkE, arg2 - 2, func_0882774C(arg0, arg1), 9, 0xFF);
         func_0881B5C4(arg0, arg1, D_0893B038, top);
         break;
     }

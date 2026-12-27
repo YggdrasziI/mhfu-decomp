@@ -14,19 +14,15 @@ typedef short s16;
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct {
-    s8 b[0x14];
-} Id;
-
 extern Unk09A2889C D_09A2889C;
 extern Unk09A2889C D_09A20210;
 extern u8 D_09A201F0[];
 
 extern void func_088AFA2C(u8 *, Unk09A2889C *);
-extern void func_088B158C(Id *, Unk09A2889C *);
+extern void func_088B158C(Unk088B158C_0 *, Unk09A2889C *);
 
 s32 func_088B0C8C(Unk09A2889C *arg0) {
-    Id id;
+    Unk088B158C_0 id;
 
     D_09A2889C = *arg0;
     D_09A20210 = *arg0;

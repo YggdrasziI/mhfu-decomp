@@ -15,10 +15,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct {
-    s8 b[6];
-} B6;
-
-typedef struct {
     s8 b[8];
 } B8;
 
@@ -48,7 +44,7 @@ typedef struct {
 } Rec64;
 
 typedef struct {
-    B6 unk0;
+    Unk09A29174 unk0;
     u8 unk6;
     u8 unk7;
     Unk09A28884 unk8;
@@ -71,7 +67,7 @@ extern u32 D_09A2886C;
 extern s32 D_09A28870;
 extern u8 D_09A28876;
 extern u8 D_09A28877;
-extern B6 D_09A2887C;
+extern Unk09A29174 D_09A2887C;
 extern u8 D_09A28882;
 extern u8 D_09A28883;
 extern Unk09A28884 D_09A28884;
@@ -130,7 +126,7 @@ s32 func_088B3778(char *arg0, char *arg1, char *arg2) {
     g->unk56 = 1;
     memcpy(g->unk5C, arg0 + 0x68, 8);
     memset(&rec, 0, 0xC8);
-    rec.unk0 = *(B6 *) &D_09A2887C;
+    rec.unk0 = *(Unk09A29174 *) &D_09A2887C;
     rec.unk6 = D_09A28882;
     rec.unk7 = D_09A28883;
     rec.unk8 = D_09A28884;

@@ -1,6 +1,8 @@
 /* unit_09A67F18: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67F18_download_task.
  */
+#include "unk_types_download_task.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -36,26 +38,18 @@ typedef struct Entry {
     s32 code;            /* 0x12C */
 } Entry;
 
-typedef struct {
-    s32 data;   /* 0x0 */
-    s8 result;  /* 0x4 */
-    s16 h6;     /* 0x6 */
-    s16 h8;     /* 0x8 */
-    s32 size;   /* 0xC */
-} Result;
-
 extern s32 func_09A671F0_download_task(Entry *);
 extern void func_09A65E50_download_task(Entry *);
 
-void func_09A67F18_download_task(Entry *e, Entry *c, Result *out) {
+void func_09A67F18_download_task(Entry *e, Entry *c, Unk09A68228_r *out) {
     if (c->state == 3) {
         c->u.data = e->buf;
         c->w110 = e->size;
         c->flags = e->flags;
         e->result = func_09A671F0_download_task(c);
         if (e->result != 0) {
-            out->data = 0;
-            out->result = e->result;
+            out->unk0 = 0;
+            out->unk4 = e->result;
             func_09A65E50_download_task(c);
             return;
         }
@@ -63,9 +57,9 @@ void func_09A67F18_download_task(Entry *e, Entry *c, Result *out) {
         c->flags = e->flags;
     }
     c->state = 5;
-    out->data = (s32)&c->cache;
-    out->result = e->result;
-    out->h6 = ((u16 *)&c->job)[0];
-    out->h8 = ((u16 *)&c->job)[1];
-    out->size = c->w110;
+    out->unk0 = (s32)&c->cache;
+    out->unk4 = e->result;
+    out->unk6 = ((u16 *)&c->job)[0];
+    out->unk8 = ((u16 *)&c->job)[1];
+    out->unkC = c->w110;
 }

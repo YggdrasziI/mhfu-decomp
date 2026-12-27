@@ -1,6 +1,7 @@
 /* unit_09B6D7C8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6D7C8_game_task.
  */
+#include "unk_types_game_task.h"
 #include "unk_lists.h"
 #include "unk_game.h"
 #pragma exceptions off
@@ -13,19 +14,12 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Info {
-    u8 b0;
-    u8 mdl;
-    s8 col;
-    char pad3[0x21];
-} Info;
-
 extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
-extern Info D_09BFE6E0_game_task[];
+extern Unk09BFE6E0 D_09BFE6E0_game_task[];
 extern u8 D_09BFED58_game_task[][3];
 extern u8 D_09BFED59_game_task[][3];
 extern u8 D_09BFED5A_game_task[][3];
@@ -261,7 +255,7 @@ static inline void tex_scale(f32 v, f32 u) {
 void Unk089BD3A0::vfunc_10(Unk09C18FD0_50A0 *p) {
     Mtx m;
     Unk089BD3A0_F0 *e;
-    Info *t;
+    Unk09BFE6E0 *t;
     char *mdl;
     UnkObj_A_70 *tex;
     s16 n;
@@ -285,12 +279,12 @@ void Unk089BD3A0::vfunc_10(Unk09C18FD0_50A0 *p) {
         }
     }
     t = &D_09BFE6E0_game_task[this->unkD];
-    if (t->mdl == 0xFF) {
+    if (t->unk1 == 0xFF) {
         return;
     }
     mdl = (char *)&D_09D19760->unk19040[0];
     tex = &D_09D19760->unk19460[0];
-    if (t->mdl == 0x62) {
+    if (t->unk1 == 0x62) {
         if (this->unkC2 > 0xE) {
             return;
         }
@@ -302,12 +296,12 @@ void Unk089BD3A0::vfunc_10(Unk09C18FD0_50A0 *p) {
         m.m[5] = 2.25f;
         m.m[10] = 2.25f;
         rot_z(&m, RAD(this->unk90[2]));
-        n = t->mdl + this->unkC2;
+        n = t->unk1 + this->unkC2;
         dl[1] = 0xDBFF8007;
         D_089CC000++;
     } else {
         mtx_identity(&m);
-        n = t->mdl;
+        n = t->unk1;
     }
     if (e->unk0 == 0) {
         pitch = atan2_vfpu(-this->unkA0.y, sqrt_vfpu(this->unkA0.x * this->unkA0.x + this->unkA0.z * this->unkA0.z));
@@ -324,8 +318,8 @@ void Unk089BD3A0::vfunc_10(Unk09C18FD0_50A0 *p) {
     m.m[13] = y;
     m.m[14] = z;
     func_08862BB8((UnkObj_A_50 *)mdl, n, 0xFF);
-    func_08862800((UnkObj_A_50 *)mdl, n, D_09BFED58_game_task[t->col][0], D_09BFED59_game_task[t->col][0], D_09BFED5A_game_task[t->col][0]);
-    func_088629DC((UnkObj_A_50 *)mdl, n, D_09BFED58_game_task[t->col][0], D_09BFED59_game_task[t->col][0], D_09BFED5A_game_task[t->col][0]);
+    func_08862800((UnkObj_A_50 *)mdl, n, D_09BFED58_game_task[(s8)t->unk2][0], D_09BFED59_game_task[(s8)t->unk2][0], D_09BFED5A_game_task[(s8)t->unk2][0]);
+    func_088629DC((UnkObj_A_50 *)mdl, n, D_09BFED58_game_task[(s8)t->unk2][0], D_09BFED59_game_task[(s8)t->unk2][0], D_09BFED5A_game_task[(s8)t->unk2][0]);
     func_08862354(&m, mdl + 0x10);
     func_0886171C((UnkObj_A_50 *)mdl, 0, tex, (u8)n);
     func_08862800((UnkObj_A_50 *)mdl, n, 0xFF, 0xFF, 0xFF);

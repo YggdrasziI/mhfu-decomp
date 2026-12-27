@@ -22,22 +22,8 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Area {
-    u16 id;
-    s16 type;
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 radius;
-    f32 height;
-    f32 unk18;
-    f32 unk1C;
-    f32 unk20;
-    char pad24[0x10];
-} Area;
-
 extern Unk09CE4708 D_09CE4708[];
-extern Area *func_088C7280(Unk09A4F060 *);
+extern Unk09A4F060_0_30 *func_088C7280(Unk09A4F060 *);
 extern s8 func_088C7298(Unk09A4F060 *);
 extern f32 func_088C75D4(Unk09A4F060 *, Vec *, Vec *, Vec *, f32);
 
@@ -55,7 +41,7 @@ u16 func_088C7424(Unk09A4F060 *arg0, u16 arg1, Vec *arg2) {
     Vec v3 __attribute__((aligned(16)));
     Vec v2 __attribute__((aligned(16)));
     Vec v1 __attribute__((aligned(16)));
-    Area *a;
+    Unk09A4F060_0_30 *a;
     u16 id;
     s8 i;
     f32 best;
@@ -70,18 +56,18 @@ u16 func_088C7424(Unk09A4F060 *arg0, u16 arg1, Vec *arg2) {
         best = 1e10f;
         id = 0;
         for (i = 0; i < func_088C7298(arg0); i++, a++) {
-            if (a->type == 0) {
-                dx = a->x;
-                dz = a->z;
+            if (a->unk2 == 0) {
+                dx = a->unk4;
+                dz = a->unkC;
                 dx -= arg2->x;
                 dz -= arg2->z;
                 sx = dx * dx + dz * dz;
                 sqrt_p(&sx, &sr);
-                d = sr - a->radius;
+                d = sr - a->unk10;
             } else {
-                v3.x = a->x;
+                v3.x = a->unk4;
                 v3.y = 0.0f;
-                v3.z = a->z;
+                v3.z = a->unkC;
                 v3.w = 1.0f;
                 v2.x = a->unk18;
                 v2.y = 0.0f;
@@ -91,10 +77,10 @@ u16 func_088C7424(Unk09A4F060 *arg0, u16 arg1, Vec *arg2) {
                 v1.y = 0.0f;
                 v1.z = arg2->z;
                 v1.w = 1.0f;
-                d = func_088C75D4(arg0, &v1, &v3, &v2, a->radius);
+                d = func_088C75D4(arg0, &v1, &v3, &v2, a->unk10);
             }
             if (best > d) {
-                id = a->id;
+                id = a->unk0;
                 best = d;
             }
         }

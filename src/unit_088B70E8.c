@@ -16,10 +16,6 @@ typedef unsigned short u16;
 typedef int s32;
 
 typedef struct {
-    s8 b[6];
-} B6;
-
-typedef struct {
     s8 b[8];
 } Addr8;
 
@@ -49,7 +45,7 @@ typedef struct {
 extern char D_09A2851C[];
 extern s32 D_09A2886C;
 extern u8 D_09A28876;
-extern B6 D_09A28B98;
+extern Unk09A29174 D_09A28B98;
 typedef struct {
     u8 a;
     u8 b;
@@ -58,7 +54,7 @@ typedef struct {
 extern AB D_09A28B9E;
 extern u8 D_09A28BEE;
 extern Addr8 D_09A28BFC;
-extern B6 D_09A29174;
+extern Unk09A29174 D_09A29174;
 extern AB D_09A2917A;
 extern u8 D_09A2917E;
 extern u8 D_09A299A8;
@@ -101,7 +97,7 @@ void func_088B70E8(void) {
                             D_09A28BEE = func_088B68FC();
                             func_088B5EDC(&b4C, r);
                             func_088B624C(&b38, D_09A28BEE);
-                            *(B6 *) &D_09A29174 = *(B6 *) &D_09A28B98;
+                            *(Unk09A29174 *) &D_09A29174 = *(Unk09A29174 *) &D_09A28B98;
                             *(AB *) &D_09A2917A = *(AB *) &D_09A28B9E;
                             D_09A2917E = D_09A28BEE;
                             func_088B6A80(0x11);

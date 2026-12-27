@@ -14,13 +14,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    s32 sock;
-    u8 addr[0x10];
-    u16 port;
-    char unk16[2];
-} Conn;
-
 extern s32 sceNetInetSocket(s32, s32, s32);
 extern s32 sceNetInetSetsockopt(s32, s32, s32, void *, s32);
 extern s32 sceNetInetClose(s32);
@@ -30,13 +23,13 @@ extern s32 sceNetAdhocPtpOpen(u8 *, u16, u8 *, u16, s32, s32, s32, s32);
 extern int memcpy(void *, void *, s32);
 extern s32 func_088AA14C(s32);
 extern s32 D_09A1D728;
-extern Conn D_09A1D72C[16];
+extern Unk09A1D72C D_09A1D72C[16];
 
 s32 func_088AA370(Unk088AA370_0 *ep) {
     s32 sock;
     s32 opt;
     s32 i;
-    Conn *c;
+    Unk09A1D72C *c;
     s32 ret;
     u8 mac[8];
 
@@ -58,10 +51,10 @@ s32 func_088AA370(Unk088AA370_0 *ep) {
         i = 0;
         c = D_09A1D72C;
         do {
-            if (c->sock < 0) {
-                D_09A1D72C[i].sock = sock;
-                memcpy(D_09A1D72C[i].addr, ep->unk0, 4);
-                D_09A1D72C[i].port = __builtin_allegrex_wsbh(ep->unk10);
+            if (c->unk0 < 0) {
+                D_09A1D72C[i].unk0 = sock;
+                memcpy(D_09A1D72C[i].unk4, ep->unk0, 4);
+                D_09A1D72C[i].unk14 = __builtin_allegrex_wsbh(ep->unk10);
                 break;
             }
             i++;
