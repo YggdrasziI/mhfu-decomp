@@ -98,27 +98,6 @@ struct Unk089BAEA4 : public Unk089BAB08 {
     /* func_088EFF1C */ virtual ~Unk089BAEA4();
 };
 
-/* table D_089BAC20 */
-struct Unk089BAC20 {
-    /* func_08898460 */ virtual ~Unk089BAC20() {}
-};
-
-/* table D_089BAAA8 */
-struct Unk089BAAA8 : public Unk089BAC20 {
-    /* func_0884F878 */ virtual ~Unk089BAAA8() {}
-};
-
-struct Unk089CC434;
-extern "C" Unk089CC434 *D_089CC434;
-struct Unk089BABAC_0 {
-    ~Unk089BABAC_0() { D_089CC434 = 0; }
-};
-
-/* table D_089BABAC */
-struct Unk089BABAC : public Unk089BABAC_0, public Unk089BAAA8 {
-    /* func_08897E5C */ virtual ~Unk089BABAC();
-};
-
 /* table D_089BDA5C */
 struct Unk089BDA5C : public Unk089BD4B0 {
     /* func_09B9E9B8_game_task */ virtual ~Unk089BDA5C();

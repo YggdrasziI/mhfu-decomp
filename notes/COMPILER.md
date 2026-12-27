@@ -144,7 +144,7 @@ compiler download) stubs the FLEXlm checkout like wibo does.
   to 1 (`#pragma pack` does not pack a structure of bytes and words). So a label that
   is not 4-aligned is its own `u8` global with `aligned(1)`. A word that is a pointer
   cannot sit in such a global; when one does, its label stays inside the global
-  before it (`unit_0899CD24`, `unit_0893B2A0`). Its address then reaches the link
+  before it (`unit_0893B2A0`). Its address then reaches the link
   through splat's undefined symbols, and objdiff counts the merged symbols as
   different. A data unit is
   not given the module's `.data` alignment of 8 (`tools/configure.py`): that
@@ -585,6 +585,12 @@ constructors, and writes them after the functions of the file, from the last mem
 Two forms seen in `.init` of game_task: the three loops of a constructor have the registers of the original only
 when each one declares its counter; and `(0, 0, 0.0f)`, in parentheses, as the last row of a table whose other rows are in
 braces, is a comma expression: its float is converted to `short` at run time (four tables of unit_09B549E0).
+
+BOOT.BIN has seven of them. Two are not objects: data that needs a computation at the start. An address cut in the two halves
+of a GE command (`0x01000000 | (u32)p & 0xFFFFFF`, unit_08859224) is written there, and so are pointers to members in a table:
+the compiler keeps each one as a constant of 12 bytes just before the record and copies it (54 records of unit_088CC828, 1,297
+instructions). The main object (0x08A8C500, unit_08897ED8) has the same order as in lobby_task:
+0x08897ED8-0x08898530 is one file.
 
 In the split: segment types `.init`, `.ctor` and `.bss` (and `fill` for the padding) with the name of the C++ unit
 (`tools/psp/splat_ext`, `extensions_path`), both sections in `section_order`.

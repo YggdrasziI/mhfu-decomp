@@ -202,11 +202,6 @@ typedef struct {
     Vec3 v40;
 } Arg;
 
-typedef struct {
-    u8 b0;
-    u8 b1;
-} Flags;
-
 typedef union {
     Msg1 m1;
     Msg2 m2;
@@ -225,7 +220,7 @@ extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern Flags *D_09A1DAEC;
+extern Unk09A1DAEC *D_09A1DAEC;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62C7C *D_08A62C7C;
 extern s32 func_088C7774(Unk09A4F060 *, u16);
@@ -268,7 +263,7 @@ void Unk09A652A0::vfunc_54(unsigned char type, int flags, void *arg, unsigned ch
             msg.m1.c26 = 0;
         }
         msg.m1.pos = *(Vec3 *)&this->unk200;
-        if (D_09A1DAEC->b0 == 0 && !((u16)flags & 0x40)) {
+        if (D_09A1DAEC->unk0 == 0 && !((u16)flags & 0x40)) {
             msg.m1.h14 = this->unk1F4;
         } else {
             msg.m1.h14 = this->unk320;
@@ -301,10 +296,10 @@ void Unk09A652A0::vfunc_54(unsigned char type, int flags, void *arg, unsigned ch
             msg.m1.d26 = 0;
         }
         msg.m1.c2E = (this->unk5F7[15] >> 1);
-        D_09A1DAEC->b1 = 1;
+        D_09A1DAEC->unk1 = 1;
         break;
     case 2:
-        if (D_09A1DAEC->b1 != 0) {
+        if (D_09A1DAEC->unk1 != 0) {
             return;
         }
         msg.m2.pos = *(Vec3 *)&this->unk200;
@@ -412,12 +407,12 @@ void Unk09A652A0::vfunc_54(unsigned char type, int flags, void *arg, unsigned ch
         msg.m10.f14 = (this->unk5F7[15] >> 1);
         break;
     case 11:
-        if (D_09A1DAEC->b1 != 0) {
+        if (D_09A1DAEC->unk1 != 0) {
             return;
         }
         msg.m11.pos = *(Vec3 *)&this->unk200;
         size = 0x18;
-        if (D_09A1DAEC->b0 == 0) {
+        if (D_09A1DAEC->unk0 == 0) {
             msg.m11.h14 = this->unk1F4;
         } else {
             msg.m11.h14 = this->unk320;
@@ -430,12 +425,12 @@ void Unk09A652A0::vfunc_54(unsigned char type, int flags, void *arg, unsigned ch
         msg.m11.c18 = this->unk62E;
         break;
     case 12:
-        if (D_09A1DAEC->b1 != 0) {
+        if (D_09A1DAEC->unk1 != 0) {
             return;
         }
         msg.m12.pos = *(Vec3 *)&this->unk200;
         size = 0x18;
-        if (D_09A1DAEC->b0 == 0) {
+        if (D_09A1DAEC->unk0 == 0) {
             msg.m12.h14 = this->unk1F4;
         } else {
             msg.m12.h14 = this->unk320;
@@ -458,12 +453,12 @@ void Unk09A652A0::vfunc_54(unsigned char type, int flags, void *arg, unsigned ch
         msg.m12.b18 = (this->unk5F7[15] >> 1);
         break;
     case 13:
-        if (D_09A1DAEC->b1 != 0) {
+        if (D_09A1DAEC->unk1 != 0) {
             return;
         }
         msg.m13.pos = *(Vec3 *)&this->unk200;
         size = 0x18;
-        if (D_09A1DAEC->b0 == 0) {
+        if (D_09A1DAEC->unk0 == 0) {
             msg.m13.h14 = this->unk1F4;
         } else {
             msg.m13.h14 = this->unk320;
@@ -478,12 +473,12 @@ void Unk09A652A0::vfunc_54(unsigned char type, int flags, void *arg, unsigned ch
         msg.m13.c1A = this->unk113C;
         break;
     case 14:
-        if (D_09A1DAEC->b1 != 0) {
+        if (D_09A1DAEC->unk1 != 0) {
             return;
         }
         msg.m14.pos = *(Vec3 *)&this->unk200;
         size = 0x18;
-        if (D_09A1DAEC->b0 == 0) {
+        if (D_09A1DAEC->unk0 == 0) {
             msg.m14.h14 = this->unk1F4;
         } else {
             msg.m14.h14 = this->unk320;

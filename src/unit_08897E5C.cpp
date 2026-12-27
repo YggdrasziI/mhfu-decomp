@@ -2,9 +2,9 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
-#include "unk_classes.h"
+#include "unk_queue.h"
 
 #pragma exceptions off
 
-Unk089BABAC::~Unk089BABAC() {
+Unk089CC434::~Unk089CC434() {
 }

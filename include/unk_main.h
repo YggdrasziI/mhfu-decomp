@@ -20,12 +20,21 @@
 #include "unk_sound.h"
 #include "unk_text.h"
 #include "unk_ui.h"
+#include "unk_singleton.h"
 
 /* The main object of the program, the object of D_08A631A0, which holds most of the others. The
  * positions come from its destructor func_08897ED8, which clears the pointer of each object it
  * holds (named here); its thread func_0888FD38 draws the frames. The parts that no unit reads
  * through this object stay `char`; the bounds of a part without type are those of the next one. */
+#ifdef __cplusplus
+struct Unk08A631A0;
+extern "C" Unk08A631A0 *D_08A631A0;
+struct Unk08A631A0 : public UnkSingleton<Unk08A631A0, &D_08A631A0> {
+    Unk08A631A0(); /* inline, in its unit */
+    ~Unk08A631A0(); /* func_08897ED8 */
+#else
 typedef struct Unk08A631A0 {
+#endif
     /* 0x0 */ Unk08A62C40 unk0; /* D_08A62C40 */
     /* 0x801A4 */ Unk08A8B1E8 unk801A4; /* D_08A8B1E8 */
     /* 0x941DC */ Unk08A62C64 unk941DC; /* D_08A62C64 */
@@ -70,6 +79,10 @@ typedef struct Unk08A631A0 {
     /* 0xF7F02C */ int unkF7F02C;
     /* 0xF7F030 */ int unkF7F030; /* thread */
     /* 0xF7F034 */ unsigned char unkF7F034;
+#ifdef __cplusplus
+};
+#else
 } Unk08A631A0;
+#endif
 
 #endif

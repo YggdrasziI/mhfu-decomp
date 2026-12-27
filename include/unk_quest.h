@@ -2,6 +2,7 @@
 #define UNK_QUEST_H
 
 #include "unk_objects.h"
+#include "unk_singleton.h"
 
 /* 0x4 bytes, cleared by func_08869904 */
 typedef struct Unk08A62C7C_6C {
@@ -53,7 +54,14 @@ typedef struct Unk08A62C7C_768 {
  * The fields are those read by the functions that always receive this object, and by the units
  * that name it (2026-12-24). The sign of the 8 and 16-bit fields is the most frequent one, not
  * proven. */
+#ifdef __cplusplus
+struct Unk08A62C7C;
+extern "C" Unk08A62C7C *D_08A62C7C;
+struct Unk08A62C7C : public UnkSingleton<Unk08A62C7C, &D_08A62C7C> {
+    Unk08A62C7C() {} /* func_088983A0 */
+#else
 typedef struct Unk08A62C7C {
+#endif
     /* 0x0 */ signed char unk0;
     /* 0x1 */ signed char unk1;
     char pad2[0x1];
@@ -166,6 +174,10 @@ typedef struct Unk08A62C7C {
     /* 0x8A0 */ int unk8A0;
     /* 0x8A4 */ signed char unk8A4;
     char pad8A5[0x3];
+#ifdef __cplusplus
+};
+#else
 } Unk08A62C7C;
+#endif
 
 #endif

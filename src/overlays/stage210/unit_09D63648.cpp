@@ -43,7 +43,7 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern Unk08A631A0 *D_08A631A0[];
+extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 }
@@ -457,8 +457,8 @@ void Unk089C90FC::vfunc_18() {
  * at 0x35 clamped to 3. Structure is a hypothesis read from the code.
  */
 void Unk089C90FC::func_09D64280_stage210() {
-    this->unk3A = (func_088900C4(D_08A631A0[0], 1) & 0x3F) + 10;
-    this->unk35 = func_088900C4(D_08A631A0[0], 1) % 6;
+    this->unk3A = (func_088900C4((&D_08A631A0)[0], 1) & 0x3F) + 10;
+    this->unk35 = func_088900C4((&D_08A631A0)[0], 1) % 6;
     if (this->unk35 > 3) {
         this->unk35 = 3;
     }
@@ -476,7 +476,7 @@ s32 Unk089C90FC::func_09D64300_stage210() {
     f32 x;
     u16 a;
 
-    this->unk3A = func_088900C4(D_08A631A0[0], 1) % 60 + 10;
+    this->unk3A = func_088900C4((&D_08A631A0)[0], 1) % 60 + 10;
     y = (5100.0f + 500.0f * (f32)(u32)this->unk36) - this->unk40;
     x = (5000.0f + 500.0f * (f32)(u32)this->unk37) - this->unk48;
     a = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(y, x) / 6.2831855f) - this->unk38;
@@ -486,7 +486,7 @@ s32 Unk089C90FC::func_09D64300_stage210() {
     if (a >= 0x8000 && a < 0xE000) {
         return 1;
     }
-    return func_088900C4(D_08A631A0[0], 1) & 3;
+    return func_088900C4((&D_08A631A0)[0], 1) & 3;
 }
 
 void Unk089C90FC::func_09D645E8_stage210(f32 z) {
@@ -526,8 +526,8 @@ void Unk089C90FC::func_09D64830_stage210(u8 dir) {
  */
 void Unk089C90FC::func_09D64860_stage210() {
     this->unk38 = 0;
-    this->unk37 = func_088900C4(D_08A631A0[0], 1) & 7;
-    this->unk36 = func_088900C4(D_08A631A0[0], 1) & 3;
+    this->unk37 = func_088900C4((&D_08A631A0)[0], 1) & 7;
+    this->unk36 = func_088900C4((&D_08A631A0)[0], 1) & 3;
     this->unk40 = 5100.0f + 500.0f * (f32)(u32)this->unk36;
     this->unk44 = -46.0f;
     this->unk48 = 5000.0f + 500.0f * (f32)(u32)this->unk37;

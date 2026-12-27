@@ -203,6 +203,9 @@ typedef struct Unk09C18FD0_502C {
 
 /* The heap that func_08859AE4 sets up and func_08859B44 allocates from. */
 typedef struct Unk09C18FD0_5000 {
+#ifdef __cplusplus
+    ~Unk09C18FD0_5000() {} /* func_08816AE4 */
+#endif
     /* 0x0 */ int unk0;
     /* 0x4 */ void *unk4;
     /* 0x8 */ int unk8[8];

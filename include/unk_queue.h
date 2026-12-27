@@ -1,6 +1,8 @@
 #ifndef UNK_QUEUE_H
 #define UNK_QUEUE_H
 
+#include "unk_singleton.h"
+
 /* Object of D_089CC434, which reads the numbered files of the disc in the background (role read
  * from the code): a ring of 128 requests, one thread that serves them and two that check and
  * copy what was read. Part 0x94200 of Unk08A631A0. Virtual tables D_089BAC20 (base), D_089BAAA8
@@ -36,10 +38,31 @@ typedef struct Unk089CC434_29348 {
     /* 0x2 */ unsigned short unk2; /* sector in it */
 } Unk089CC434_29348;
 
-/* C units see the virtual table as a pointer. */
-typedef struct Unk089CC434 {
 #ifdef __cplusplus
-    virtual void vfunc_08(int);
+/* table D_089BAC20 */
+struct Unk089BAC20 {
+    /* func_08898460 */ virtual ~Unk089BAC20() {}
+    virtual void vfunc_0C();
+    virtual void vfunc_10() = 0;
+    virtual void vfunc_14() = 0;
+    virtual int vfunc_18(unsigned short) = 0;
+    virtual int vfunc_1C(unsigned short) = 0;
+    virtual int vfunc_20(unsigned short, void *, int) = 0;
+    virtual void vfunc_24(unsigned short) = 0;
+    virtual void vfunc_28(void *, int) = 0;
+    virtual void vfunc_2C() = 0;
+    virtual void vfunc_30(int) = 0;
+    virtual int vfunc_34(unsigned short, void *, int, unsigned char, int *, unsigned char) = 0;
+    virtual int vfunc_38();
+    virtual int vfunc_3C(unsigned short);
+    virtual int vfunc_40(unsigned char);
+    virtual int vfunc_44(unsigned short, int) = 0;
+    virtual void vfunc_48() = 0;
+};
+
+/* table D_089BAAA8 */
+struct Unk089BAAA8 : public Unk089BAC20 {
+    /* func_0884F878 */ virtual ~Unk089BAAA8() {}
     virtual void vfunc_0C();
     virtual void vfunc_10();
     virtual void vfunc_14();
@@ -56,7 +79,17 @@ typedef struct Unk089CC434 {
     virtual int vfunc_40(unsigned char);
     virtual int vfunc_44(unsigned short, int);
     virtual void vfunc_48();
+};
+
+struct Unk089CC434;
+extern "C" Unk089CC434 *D_089CC434;
+/* table D_089BABAC */
+struct Unk089CC434 : public UnkSingleton<Unk089CC434, &D_089CC434>, public Unk089BAAA8 {
+    Unk089CC434() {} /* func_0889842C */
+    /* func_08897E5C */ virtual ~Unk089CC434();
 #else
+/* C units see the virtual table as a pointer. */
+typedef struct Unk089CC434 {
     /* 0x0 */ char *vt;
 #endif
     /* 0x4 */ Unk089CC434_4 unk4[128];
@@ -107,6 +140,10 @@ typedef struct Unk089CC434 {
     /* 0x2FBE8 */ int unk2FBE8; /* event flag of unk2FBEC */
     /* 0x2FBEC */ int unk2FBEC; /* thread func_0884E678 */
     char pad2FBF0[0x10];
+#ifdef __cplusplus
+};
+#else
 } Unk089CC434;
+#endif
 
 #endif

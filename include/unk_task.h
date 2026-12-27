@@ -3,6 +3,7 @@
 
 #include "psp_utility.h"
 #include "unk_nodes.h"
+#include "unk_singleton.h"
 
 /* What every task starts with; 0x1C bytes. func_08895644 creates the tasks, by kind (0x14). A task runs one of its own functions,
  * named by the pointer to member unk4: vfunc_10 first, which loads the overlay of the task and goes on to the function at its start. */
@@ -45,11 +46,23 @@ typedef struct Unk08A8B1E8_0 {
 #endif
 
 /* Object of D_08A8B1E8: the four tasks and their memory, part 0x801A4 of Unk08A631A0 */
+#ifdef __cplusplus
+struct Unk08A8B1E8;
+extern "C" Unk08A8B1E8 *D_08A8B1E8;
+struct Unk08A8B1E8 : public UnkSingleton<Unk08A8B1E8, &D_08A8B1E8> {
+    Unk08A8B1E8(); /* func_088984B8, inline, in unit_08897ED8 */
+    ~Unk08A8B1E8(); /* inline, in unit_08897ED8 */
+#else
 typedef struct Unk08A8B1E8 {
+#endif
     /* 0x0 */ Unk08A8B1E8_0 *unk0[4];
     /* 0x10 */ char unk10[0x14000]; /* memory of the heap */
     /* 0x14010 */ Unk09C18FD0_5000 unk14010; /* heap */
+#ifdef __cplusplus
+};
+#else
 } Unk08A8B1E8;
+#endif
 
 /* Object of D_089CC01C: the fade of the screen, task of kind 12; 0x34 bytes */
 #ifdef __cplusplus

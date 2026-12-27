@@ -2,18 +2,24 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#pragma exceptions off /* also for the base class of the header */
 #include "unk_text.h"
+#include "unk_nodes.h"
 
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char D_08A631B8;
+/* the heap of the characters; its memory is after it */
+Unk09C18FD0_5000 D_08A631B8;
+
+extern "C" {
+
 extern char D_08A631E0;
 extern s32 D_08A8B1E0;
 extern s32 D_08A8B1E4;
-extern void func_08859AE4(char *, char *, s32);
+extern void func_08859AE4(Unk09C18FD0_5000 *, char *, s32);
 extern void func_088908FC(Unk08A631A8 *, u8, s32);
 extern void func_08892E7C(Unk08A631A8 *);
 
@@ -40,4 +46,6 @@ void func_088907D8(Unk08A631A8 *arg0) {
     arg0->unk11C = (u16) (arg0->unk11A * arg0->unk11B);
     arg0->unk11E = (s16) (arg0->unk11C * 3);
     func_088908FC(arg0, temp_a1, -2);
+}
+
 }

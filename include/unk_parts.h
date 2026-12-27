@@ -1,6 +1,8 @@
 #ifndef UNK_PARTS_H
 #define UNK_PARTS_H
 
+#include "unk_singleton.h"
+
 /* Small parts of the object of D_08A631A0 (unk_main.h). The roles are read from the code that uses
  * them. */
 
@@ -23,7 +25,14 @@ typedef struct Unk08A62C60_40 {
 
 /* Object of D_08A62C60: the keyboard of the system, part 0xF0AABC of Unk08A631A0. The first 0x40
  * bytes are the parameters of sceUtilityOskInitStart. */
+#ifdef __cplusplus
+struct Unk08A62C60;
+extern "C" Unk08A62C60 *D_08A62C60;
+struct Unk08A62C60 : public UnkSingleton<Unk08A62C60, &D_08A62C60> {
+    Unk08A62C60() { unk74 = 0; } /* func_088983E8 */
+#else
 typedef struct Unk08A62C60 {
+#endif
     /* 0x0 */ int unk0; /* 0x40, size of the parameters */
     /* 0x4 */ int unk4;
     /* 0x8 */ int unk8;
@@ -41,21 +50,43 @@ typedef struct Unk08A62C60 {
     /* 0x76 */ unsigned char unk76;
     /* 0x77 */ unsigned char unk77;
     char pad78[0x4];
+#ifdef __cplusplus
+};
+#else
 } Unk08A62C60;
+#endif
 
 /* Object of D_09A1FDDC: the state of the ad hoc network, part 0xF0AB38 of Unk08A631A0 */
+#ifdef __cplusplus
+struct Unk09A1FDDC;
+extern "C" Unk09A1FDDC *D_09A1FDDC;
+struct Unk09A1FDDC : public UnkSingleton<Unk09A1FDDC, &D_09A1FDDC> {
+    Unk09A1FDDC() {} /* func_088983D8 */
+#else
 typedef struct Unk09A1FDDC {
+#endif
     /* 0x0 */ int unk0; /* last event, func_088ADEF0 */
     /* 0x4 */ int unk4;
     /* 0x8 */ int unk8; /* state, func_088ACB1C */
     /* 0xC */ unsigned char unkC; /* 1 while a change of state is awaited */
     /* 0xD */ unsigned char unkD;
     char padE[0x2];
+#ifdef __cplusplus
+};
+#else
 } Unk09A1FDDC;
+#endif
 
 /* Object of D_09A1DAEC: what the players send to each other during a quest, part 0xF0C6B0 of
  * Unk08A631A0 */
+#ifdef __cplusplus
+struct Unk09A1DAEC;
+extern "C" Unk09A1DAEC *D_09A1DAEC;
+struct Unk09A1DAEC : public UnkSingleton<Unk09A1DAEC, &D_09A1DAEC> {
+    Unk09A1DAEC() { unk0 = 0; } /* func_088983B0 */
+#else
 typedef struct Unk09A1DAEC {
+#endif
     /* 0x0 */ unsigned char unk0;
     /* 0x1 */ unsigned char unk1;
     /* 0x2 */ unsigned char unk2[4]; /* for each player */
@@ -73,7 +104,11 @@ typedef struct Unk09A1DAEC {
     /* 0x175 */ unsigned char unk175;
     /* 0x176 */ unsigned char unk176; /* the switch of the wireless network is on */
     char pad177[0x9];
+#ifdef __cplusplus
+};
+#else
 } Unk09A1DAEC;
+#endif
 
 /* what a scene does at one frame */
 typedef struct Unk09A4F06C_Act {
@@ -82,7 +117,9 @@ typedef struct Unk09A4F06C_Act {
     /* 0x8 */ int unk8;
 } Unk09A4F06C_Act;
 
-/* a scene, D_089B5648 and the next ones; 0x44 bytes */
+/* a scene, D_089B5648 and the next ones; 0x2C bytes */
+struct Unk09A4F06C;
+struct Unk09A4F06C_4;
 typedef struct Unk09A4F06C_Rec {
     /* 0x0 */ unsigned short unk0; /* id tested by func_0884FB38 */
     /* 0x2 */ unsigned short unk2; /* area */
@@ -93,14 +130,15 @@ typedef struct Unk09A4F06C_Rec {
     /* 0x8 */ unsigned short unk8;
     /* 0xA */ unsigned char unkA; /* flags */
     /* 0xB */ unsigned char unkB;
-    /* 0xC */ unsigned int unkC[7];
+    /* 0xC */ int unkC;
+#ifdef __cplusplus
+    /* 0x10 */ int (Unk09A4F06C::*unk10)(Unk09A4F06C_4 *); /* func_088CD2D4 */
+    /* 0x1C */ int (Unk09A4F06C::*unk1C)(Unk09A4F06C_4 *); /* func_088CD3FC */
+#else
+    /* 0x10 */ int unk10[3]; /* pointers to member functions */
+    /* 0x1C */ int unk1C[3];
+#endif
     /* 0x28 */ Unk09A4F06C_Act *unk28;
-    /* 0x2C */ unsigned int unk2C; /* 0, -1, func_088CD2D4: pointer to a member function */
-    /* 0x30 */ unsigned int unk30;
-    /* 0x34 */ void *unk34;
-    /* 0x38 */ unsigned int unk38; /* the same with func_088CD3FC */
-    /* 0x3C */ unsigned int unk3C;
-    /* 0x40 */ void *unk40;
 } Unk09A4F06C_Rec;
 
 /* a scene of the quest; 0x20 bytes */
@@ -112,7 +150,16 @@ typedef struct Unk09A4F06C_4 {
 } Unk09A4F06C_4;
 
 /* Object of D_09A4F06C: the scenes shown during a quest, part 0xF7A29C of Unk08A631A0 */
+#ifdef __cplusplus
+struct Unk09A4F06C;
+extern "C" Unk09A4F06C *D_09A4F06C;
+struct Unk09A4F06C : public UnkSingleton<Unk09A4F06C, &D_09A4F06C> {
+    Unk09A4F06C() {} /* func_08898360 */
+    int func_088CD2D4(Unk09A4F06C_4 *);
+    int func_088CD3FC(Unk09A4F06C_4 *);
+#else
 typedef struct Unk09A4F06C {
+#endif
     /* 0x0 */ unsigned char unk0; /* 1 while a scene plays */
     /* 0x1 */ unsigned char unk1; /* its number in unk4 */
     /* 0x4 */ Unk09A4F06C_4 unk4[4];
@@ -124,6 +171,10 @@ typedef struct Unk09A4F06C {
     /* 0x9A */ unsigned char unk9A;
     /* 0x9B */ unsigned char unk9B;
     /* 0x9C */ int unk9C; /* counter */
+#ifdef __cplusplus
+};
+#else
 } Unk09A4F06C;
+#endif
 
 #endif

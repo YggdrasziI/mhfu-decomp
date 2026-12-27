@@ -131,7 +131,7 @@ typedef struct {
 } __attribute__((aligned(16))) Ang;
 
 extern "C" {
-extern G *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D1A060 *D_09D1A060;
 extern Ent D_08933AE0[];
@@ -423,7 +423,7 @@ void Unk089CBBE4_B0::func_08886E50() {
     f32 lim;
     f32 h;
 
-    g = D_089CBBE4;
+    g = (G *)D_089CBBE4;
     if (g->unkA8D != 0) {
         arg0->unk91 = 0;
         arg0->unk98 = 0;

@@ -170,27 +170,8 @@ static inline s32 heading(Vec *p, Vec *q) {
     return ((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) & 0xFFFF;
 }
 
-struct Rec {
-    s8 unk0;
-    char pad1[1];
-    s8 unk2;
-    s8 unk3;
-    char pad4[0x12];
-    u8 unk16;
-    char pad17[0x59];
-};
-
-struct Global {
-    char pad0[0x28];
-    u8 unk28;
-    char pad29[0x696D3];
-    Rec rec[11];        /* 0x696FC */
-    char pad69BCC[0x20];
-    Rec rec2[5];        /* 0x69BEC */
-};
-
 extern "C" {
-extern Global *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A631A0 *D_08A631A0;
 extern char D_09B08B90_lobby_task[];
@@ -270,21 +251,21 @@ void func_09ABB6B8_lobby_task(Unk089BB034 *self) {
     self->unk4EC = func_088900C4(D_08A631A0, 1) % 100;
     if (self->unk481 == 8 && self->unk1E8 == 3) {
         if (self->unk4E0 != 0 && self->unk4E0->unkC == 0xAA) {
-            self->unk4F9 = D_089CC438->rec2[self->unk1E6].unk16;
-            self->unk4FA = D_089CC438->rec2[self->unk1E6].unk2;
+            self->unk4F9 = D_089CC438->unk4A0.unk6974C[self->unk1E6].unk16;
+            self->unk4FA = D_089CC438->unk4A0.unk6974C[self->unk1E6].unk2;
             self->unk4FB = 0;
         } else if (self->unk4E0 != 0 && self->unk4E0->unkC == 0xAB) {
-            self->unk4F9 = D_089CC438->rec[self->unk1E6].unk3;
-            self->unk4FA = D_089CC438->rec[self->unk1E6].unk2;
+            self->unk4F9 = D_089CC438->unk4A0.unk69254.unk8[self->unk1E6].unk3;
+            self->unk4FA = D_089CC438->unk4A0.unk69254.unk8[self->unk1E6].unk2;
             self->unk4FB = 1;
         } else if (self->unk4E0 != 0 && self->unk4E0->unkC == 0xAC) {
-            self->unk4F9 = D_089CC438->rec2[self->unk1E6].unk3;
-            self->unk4FA = D_089CC438->rec2[self->unk1E6].unk2;
+            self->unk4F9 = D_089CC438->unk4A0.unk6974C[self->unk1E6].unk3;
+            self->unk4FA = D_089CC438->unk4A0.unk6974C[self->unk1E6].unk2;
             self->unk4FB = 1;
         } else {
-            self->unk4F9 = D_089CC438->rec[self->unk1E6].unk3;
-            self->unk4FA = D_089CC438->rec[self->unk1E6].unk2;
-            if (((Rec *)((char *)D_089CC438 + 0x696FC))[self->unk1E6].unk0 == 3 || ((Rec *)((char *)D_089CC438 + 0x696FC))[self->unk1E6].unk0 == 1) {
+            self->unk4F9 = D_089CC438->unk4A0.unk69254.unk8[self->unk1E6].unk3;
+            self->unk4FA = D_089CC438->unk4A0.unk69254.unk8[self->unk1E6].unk2;
+            if (D_089CC438->unk4A0.unk69254.unk8[self->unk1E6].unk0 == 3 || D_089CC438->unk4A0.unk69254.unk8[self->unk1E6].unk0 == 1) {
                 self->unk4FB = 1;
             } else {
                 self->unk4FB = 0;

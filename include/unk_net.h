@@ -1,6 +1,8 @@
 #ifndef UNK_NET_H
 #define UNK_NET_H
 
+#include "unk_singleton.h"
+
 /* Object of D_09A0B544, 0x1B68 bytes, at 0xF0AB48 of Unk08A631A0. It looks tied to the ad hoc
  * network play (hypothesis). Sizes of the arrays from the loops and the offsets that follow them;
  * the sign of the 8 and 16-bit fields is the most frequent one, not proven. */
@@ -82,7 +84,14 @@ typedef struct Unk09A0B544_1B28 {
     char pad1C[0x4];
 } Unk09A0B544_1B28;
 
+#ifdef __cplusplus
+struct Unk09A0B544;
+extern "C" Unk09A0B544 *D_09A0B544;
+struct Unk09A0B544 : public UnkSingleton<Unk09A0B544, &D_09A0B544> {
+    Unk09A0B544() { unk4 = 0; } /* func_088983C4 */
+#else
 typedef struct Unk09A0B544 {
+#endif
     char pad0[0x4];
     /* 0x4 */ signed char unk4;
     /* 0x5 */ char unk5[0xC];
@@ -136,7 +145,11 @@ typedef struct Unk09A0B544 {
     char pad1AFD[0x3];
     /* 0x1B00 */ Unk09A0B544_1B00 unk1B00;
     /* 0x1B28 */ Unk09A0B544_1B28 unk1B28[2];
+#ifdef __cplusplus
+};
+#else
 } Unk09A0B544;
+#endif
 
 /* Object of D_09B23B10: search of another console in ad hoc mode, then exchange of data with it. The
  * start is the parameter of sceNetAdhocDiscoverInitStart. */

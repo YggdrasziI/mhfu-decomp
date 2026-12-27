@@ -2,6 +2,7 @@
 #define UNK_SOUND_H
 
 #include "unk_atrac3.h"
+#include "unk_singleton.h"
 
 /* Object of D_08A62D8C, the sound of the game: volumes, music and effects, and the memory their data
  * is loaded in (roles read from the code that uses it: it loads the audio modules of the PSP). It is
@@ -133,7 +134,15 @@ typedef struct Unk08A62D90 {
     /* 0x2A */ short unk2A; /* time left */
 } Unk08A62D90;
 
+#ifdef __cplusplus
+struct Unk08A62D8C;
+extern "C" Unk08A62D8C *D_08A62D8C;
+struct Unk08A62D8C : public UnkSingleton<Unk08A62D8C, &D_08A62D8C> {
+    Unk08A62D8C(); /* func_088803FC */
+    ~Unk08A62D8C(); /* func_08880498 */
+#else
 typedef struct Unk08A62D8C {
+#endif
     /* 0x0 */ Unk08A62D94 unk0; /* D_08A62D94 */
     /* 0x8980 */ Unk08A62D84 unk8980; /* D_08A62D84 */
     /* 0x8B00 */ Unk08A62D90 unk8B00; /* D_08A62D90 */
@@ -175,6 +184,10 @@ typedef struct Unk08A62D8C {
     /* 0x562468 */ unsigned short unk562468;
     /* 0x56246C */ float unk56246C;
     char pad562470[0x10];
+#ifdef __cplusplus
+};
+#else
 } Unk08A62D8C;
+#endif
 
 #endif

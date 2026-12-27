@@ -2,11 +2,14 @@
 #define UNK_CAMERA_H
 
 #include "unk_objects.h"
+#include "unk_singleton.h"
 
 /* 0x1A0 bytes: one of the six states of the camera. The same offsets are read in the elements
  * 3, 4 and 5 (2026-12-24); from 0x94 on they may have another role in each element. */
 typedef struct Unk089CBBE4_B0 {
 #ifdef __cplusplus
+    Unk089CBBE4_B0();     /* func_088129F8 */
+    ~Unk089CBBE4_B0() {} /* func_088129B8 */
     void func_088868AC(unsigned char);
     void func_08886B2C();
     void func_08886B68();
@@ -96,7 +99,14 @@ typedef struct Unk089CBBE4_AB0 {
  * six elements at 0xB0; the next object of the program starts 0xDD0 bytes further. The fields are
  * those read by the functions that always receive this object, and by the units that name it
  * (2026-12-24). The sign of the 8 and 16-bit fields is the most frequent one, not proven. */
+#ifdef __cplusplus
+struct Unk089CBBE4;
+extern "C" Unk089CBBE4 *D_089CBBE4;
+struct Unk089CBBE4 : public UnkSingleton<Unk089CBBE4, &D_089CBBE4> {
+    Unk089CBBE4(); /* func_08812938 */
+#else
 typedef struct Unk089CBBE4 {
+#endif
     /* 0x0 */ float unk0;
     /* 0x4 */ float unk4;
     /* 0x8 */ float unk8;
@@ -190,6 +200,10 @@ typedef struct Unk089CBBE4 {
     /* 0xDC0 */ int unkDC0;
     /* 0xDC4 */ signed char unkDC4;
     char padDC5[0xB];
+#ifdef __cplusplus
+};
+#else
 } Unk089CBBE4;
+#endif
 
 #endif

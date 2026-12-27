@@ -3,6 +3,7 @@
 
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_singleton.h"
 
 /* 0x18 bytes: func_0883D290 draws the five of them */
 typedef struct Unk089CBBEC_60C {
@@ -32,7 +33,15 @@ typedef struct Unk089CBBEC_E28 {
  * receive this object, and by the units that name it (2026-12-24). The sign of the 8 and 16-bit
  * fields is the most frequent one, not proven. The offsets read with several types, and the
  * tables whose bounds are not known, stay raw in the units. */
+#ifdef __cplusplus
+struct Unk089CBBEC;
+extern "C" Unk089CBBEC *D_089CBBEC;
+struct Unk089CBBEC : public UnkSingleton<Unk089CBBEC, &D_089CBBEC> {
+    Unk089CBBEC(); /* func_08816A60 */
+    ~Unk089CBBEC(); /* func_08816B6C */
+#else
 typedef struct Unk089CBBEC {
+#endif
     /* 0x0 */ char unk0[0x500]; /* memory of the heap, func_088306DC */
     /* 0x500 */ Unk09C18FD0_5000 unk500; /* heap */
     /* 0x528 */ int unk528;
@@ -277,6 +286,10 @@ typedef struct Unk089CBBEC {
     /* 0x1218 */ unsigned char unk1218;
     char pad1219[0x3];
     /* 0x121C */ int unk121C;
+#ifdef __cplusplus
+};
+#else
 } Unk089CBBEC;
+#endif
 
 #endif

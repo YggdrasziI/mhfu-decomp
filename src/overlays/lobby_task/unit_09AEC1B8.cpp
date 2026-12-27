@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AEC1B8_lobby_task.
  */
 #include "unk_box.h"
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -13,12 +14,10 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern "C" {
-typedef struct { u8 kind; u8 type; u16 c; u16 d; s16 e[3]; } Item;
-typedef struct { char pad[0x4CC]; Item equip[5]; char pad508[0x40]; Item box[1]; char pad554[0x6A6EA]; u8 color[5][4]; } Game;
 typedef struct { u16 weapon; u16 armor[5]; u8 color[5][4]; } Set;
 
-extern Game *D_089CC438;
-extern s32 func_08850868(Game *, u16);
+extern Unk089CC438 *D_089CC438;
+extern s32 func_08850868(Unk089CC438 *, u16);
 extern void *memset(void *, int, unsigned int);
 
 void func_09AEC1B8_lobby_task(Unk09B22D70_A888 *self, Set *set) {
@@ -32,17 +31,17 @@ void func_09AEC1B8_lobby_task(Unk09B22D70_A888 *self, Set *set) {
     for (i = 0; i < 5; i++) {
         if (set->armor[i] != 0xFFFF) {
             func_08850868(D_089CC438, set->armor[i]);
-            D_089CC438->equip[i] = D_089CC438->box[set->armor[i]];
+            (&D_089CC438->unk4A0.unk20[1])[i] = D_089CC438->unk4A0.unkA8[set->armor[i]];
         } else {
             self->func_09AE9B50_lobby_task(i);
-            memset(&D_089CC438->equip[i], 0, 12);
+            memset(&(&D_089CC438->unk4A0.unk20[1])[i], 0, 12);
         }
         {
-            Game *e = D_089CC438;
-            e->color[(u8)i][0] = set->color[i][0];
-            e->color[(u8)i][1] = set->color[i][1];
-            e->color[(u8)i][2] = set->color[i][2];
-            e->color[(u8)i][3] = set->color[i][3];
+            Unk089CC438 *e = D_089CC438;
+            e->unk4A0.unk6A79E_0[(u8)i][0] = set->color[i][0];
+            e->unk4A0.unk6A79E_0[(u8)i][1] = set->color[i][1];
+            e->unk4A0.unk6A79E_0[(u8)i][2] = set->color[i][2];
+            e->unk4A0.unk6A79E_0[(u8)i][3] = set->color[i][3];
         }
     }
 }

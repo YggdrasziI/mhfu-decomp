@@ -1,4 +1,4 @@
-/* unit_0899CD24: module boot (ULES01213), data 0x0899CD24-0x0899D174
+/* unit_0899CD94: module boot (ULES01213), data 0x0899CD94-0x0899D174
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label, raw words until their types are known.
  */
@@ -19,19 +19,6 @@ typedef unsigned int u32;
 /* D_0899D1A2 (0x0899D1A2) is inside the global before it */
 /* D_0899D1AE (0x0899D1AE) is inside the global before it */
 /* D_089A5597 (0x089A5597) is inside the global before it */
-
-u32 D_0899CD24[4] = {
-    0x00000000, 0xFFFF0000, 0x01E00000, 0xFFFF0110,
-};
-
-u32 D_0899CD34[24] = {
-    0x9C000000, 0x9D000200, 0x9E088000, 0x9F000200,
-    0xD3000701, 0x12800114, 0x00000000, 0x00000000,
-    0x04060002, 0xD3000000, 0x0F000000, 0x0C000000,
-    0x9C044000, 0x9D000200, 0x9E088000, 0x9F000200,
-    0xD3000701, 0x12800114, 0x00000000, 0x00000000,
-    0x04060002, 0xD3000000, 0x0F000000, 0x0C000000,
-};
 
 u32 D_0899CD94[221] = {
     0x01000000, 0x02000000, 0x10000000, 0x12000000,

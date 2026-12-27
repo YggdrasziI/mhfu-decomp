@@ -1,6 +1,8 @@
 #ifndef UNK_RESULT_H
 #define UNK_RESULT_H
 
+#include "unk_singleton.h"
+
 /* an item and how many of it */
 typedef struct Unk08A62CB4_10_18 {
     /* 0x0 */ unsigned short unk0; /* item */
@@ -34,7 +36,14 @@ typedef struct Unk08A62CB4_CC {
 
 /* Object of D_08A62CB4: the screens after a quest (role read from the code that uses it). It is the
  * part 0xF7A168 of Unk08A631A0. */
+#ifdef __cplusplus
+struct Unk08A62CB4;
+extern "C" Unk08A62CB4 *D_08A62CB4;
+struct Unk08A62CB4 : public UnkSingleton<Unk08A62CB4, &D_08A62CB4> {
+    Unk08A62CB4() {} /* func_08898390 */
+#else
 typedef struct Unk08A62CB4 {
+#endif
     char pad0[0x10];
     /* 0x10 */ Unk08A62CB4_10 unk10;
     /* 0xA0 */ int unkA0; /* state of func_08874C58 */
@@ -68,6 +77,10 @@ typedef struct Unk08A62CB4 {
     /* 0x124 */ int unk124;
     /* 0x128 */ int unk128;
     char pad12C[0x4];
+#ifdef __cplusplus
+};
+#else
 } Unk08A62CB4;
+#endif
 
 #endif

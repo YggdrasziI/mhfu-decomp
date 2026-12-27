@@ -2,6 +2,7 @@
 #define UNK_CARDS_H
 
 #include "unk_game.h"
+#include "unk_singleton.h"
 
 typedef struct Unk09A5242C_2C {
     /* 0x0 */ unsigned short unk0; /* 2: sent, func_088FC724 */
@@ -28,7 +29,15 @@ typedef struct Unk09A5242C_BC28 {
 
 /* Object of D_09A5242C: the screens of the cards of the players, func_088EFF78 to func_088FD170
  * (role read from the code, hypothesis). At least 0xC2B2 bytes. */
+#ifdef __cplusplus
+struct Unk09A5242C;
+extern "C" Unk09A5242C *D_09A5242C;
+struct Unk09A5242C : public UnkSingleton<Unk09A5242C, &D_09A5242C> {
+    Unk09A5242C(); /* func_088EFF78 */
+    ~Unk09A5242C(); /* func_088EFF88 */
+#else
 typedef struct Unk09A5242C {
+#endif
     /* 0x0 */ signed char unk0;
     /* 0x4 */ int unk4;
     /* 0x8 */ int unk8;
@@ -73,6 +82,10 @@ typedef struct Unk09A5242C {
     /* 0xABB0 */ Unk089CC438_4A58 unkABB0; /* the shown card */
     /* 0xBC28 */ Unk09A5242C_BC28 unkBC28[0x1A2];
     /* 0xC2B0 */ unsigned short unkC2B0; /* number of unkBC28 */
+#ifdef __cplusplus
+};
+#else
 } Unk09A5242C;
+#endif
 
 #endif

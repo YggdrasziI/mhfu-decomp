@@ -1827,7 +1827,7 @@ member_names = '(func_[0-9A-F]{8})_(?!<module>\b)\w+|func_[0-9A-F]{8}\w*'
 # The symbols of these classes that no source can name (destructor, virtual table, operator delete).
 member_symbols = "config/ULES01213/member_symbols.txt"
 # Written in the objects though each use is inline, and called by nothing: the original linker left them out.
-unused_functions = '__dt__\d+(UnkSingleton<.*>|Unk09B22D70_\w+|Unk09B23698|Unk09B23820)Fv'
+unused_functions = '__dt__\d+(UnkSingleton<.*>|Unk09B22D70_\w+|Unk09B23698|Unk09B23820|Unk089CBBE[048]|Unk08A62C(40|50|54|60|64|7C|B4)|Unk08A631A8|Unk08A8B1E8|Unk09A(0B544|1DAEC|1FDDC|44C60|4F06C))Fv'
 # The same for one module, when the file exists: the overlays have their own copies of the tables and of the
 # inline functions of some base classes.
 module_symbols = "config/ULES01213/member_symbols.<module>.txt"

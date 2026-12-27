@@ -2,6 +2,7 @@
 #define UNK_GAME_H
 
 #include "unk_equip.h"
+#include "unk_singleton.h"
 
 /* The elements of its tables. The number after the first one is where the type is first used. */
 
@@ -372,7 +373,10 @@ typedef struct Unk089CC438_4A0 {
     /* 0x6A79B */ unsigned char unk6A79B;
     /* 0x6A79C */ unsigned char unk6A79C;
     /* 0x6A79D */ unsigned char unk6A79D;
-    /* 0x6A79E */ Unk089CC438_6AC3E unk6A79E[5];
+    union {
+        /* 0x6A79E */ Unk089CC438_6AC3E unk6A79E[5];
+        /* 0x6A79E */ unsigned char unk6A79E_0[5][4]; /* the same, byte by byte (func_09AEC1B8_lobby_task) */
+    };
     char pad6A7B2[0x2];
     /* 0x6A7B4 */ unsigned int unk6A7B4[40];
     char pad6A854[0x82];
@@ -392,7 +396,15 @@ typedef struct Unk089CC438_4A0 {
  * offset. The bounds of the tables are the offsets where the next known part starts, most of
  * them the exact end of a whole number of elements. The size of the object is not known.
  * Plain C types only: the units define their own u8/s16/f32 typedefs. */
+#ifdef __cplusplus
+struct Unk089CC438;
+extern "C" Unk089CC438 *D_089CC438;
+struct Unk089CC438 : public UnkSingleton<Unk089CC438, &D_089CC438> {
+    Unk089CC438(); /* func_0884F8D4 */
+    ~Unk089CC438(); /* func_0884FA0C */
+#else
 typedef struct Unk089CC438 {
+#endif
     char pad0[0x1];
     /* 0x1 */ unsigned char unk1;
     /* 0x2 */ signed char unk2;
@@ -510,7 +522,11 @@ typedef struct Unk089CC438 {
     /* 0x6AF29 */ signed char unk6AF29;
     char pad6AF2A[0x12];
     /* 0x6AF3C */ int unk6AF3C;
+#ifdef __cplusplus
+};
+#else
 } Unk089CC438;
+#endif
 
 /* The file of the saved data, a buffer of 0x16A100 bytes that the object at D_09A44C60 holds at +0x94C: a head of 0x1000
  * bytes, three slots, six blocks of 0x6810 bytes, and at the end the digest (unit_088C022C, unit_088C0468). */

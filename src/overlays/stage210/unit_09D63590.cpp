@@ -18,7 +18,7 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-extern Unk08A631A0 *D_08A631A0[];
+extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void Unk089C90FC::func_09D63590_stage210() {
@@ -32,8 +32,8 @@ void Unk089C90FC::func_09D63590_stage210() {
         this->unk1C = pm;
     }
     this->unk35 = 0;
-    this->unk37 = func_088900C4(D_08A631A0[0], 1) & 7;
-    this->unk36 = func_088900C4(D_08A631A0[0], 1) & 3;
+    this->unk37 = func_088900C4((&D_08A631A0)[0], 1) & 7;
+    this->unk36 = func_088900C4((&D_08A631A0)[0], 1) & 3;
 }
 
 }

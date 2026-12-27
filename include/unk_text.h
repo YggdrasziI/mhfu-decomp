@@ -1,6 +1,8 @@
 #ifndef UNK_TEXT_H
 #define UNK_TEXT_H
 
+#include "unk_singleton.h"
+
 /* Object of D_08A631A8, the text on the screen (role read from the code that uses it): printf-like
  * functions add strings to one of six lists, func_08891B14 draws the lists. It is the part 0xEE4DC0 of
  * Unk08A631A0, whose next member is at + 0x25CF8; the tables below fill it without a gap. */
@@ -25,7 +27,14 @@ typedef struct Unk08A631A8_22B18 {
     /* 0x7 */ signed char unk7; /* color, as in Unk08A631A8_228 */
 } Unk08A631A8_22B18;
 
+#ifdef __cplusplus
+struct Unk08A631A8;
+extern "C" Unk08A631A8 *D_08A631A8;
+struct Unk08A631A8 : public UnkSingleton<Unk08A631A8, &D_08A631A8> {
+    Unk08A631A8() {} /* func_0889840C */
+#else
 typedef struct Unk08A631A8 {
+#endif
     /* 0x0 */ int unk0; /* result of sceFontNewLib */
     /* 0x4 */ int unk4; /* result of sceFontFindOptimumFont */
     /* 0x8 */ int unk8; /* result of sceFontOpen */
@@ -78,6 +87,10 @@ typedef struct Unk08A631A8 {
     /* 0x22968 */ unsigned char unk22968[0x1B0]; /* uses left before the place is free */
     /* 0x22B18 */ Unk08A631A8_22B18 unk22B18[6][10];
     /* 0x22CF8 */ char unk22CF8[0x3000]; /* the strings, in UTF-16 */
+#ifdef __cplusplus
+};
+#else
 } Unk08A631A8;
+#endif
 
 #endif

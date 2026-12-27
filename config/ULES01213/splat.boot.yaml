@@ -29,7 +29,8 @@ options:
   # .rodata.sceModuleInfo: gp
   gp_value: 0x089D3A80
   add_set_gp_64: false
-  section_order: [.text, .rodata, .data, .bss]
+  section_order: [.text, .rodata, .data, .init, .ctor, .bss]
+  extensions_path: tools/psp/splat_ext # segment types init and ctor
   find_file_boundaries: false
   migrate_rodata_to_functions: true
   disassemble_all: true
@@ -894,7 +895,7 @@ segments:
       - [0x57728, c, unit_08859174]
       - [0x5773C, c, unit_08859188]
       - [0x577CC, c, unit_08859218]
-      - [0x577D8, c, unit_08859224]
+      - [0x577D8, cpp, unit_08859224]
       - [0x5785C, c, unit_088592A8]
       - [0x57898, c, unit_088592E4]
       - [0x57A34, c, unit_08859480]
@@ -1647,7 +1648,7 @@ segments:
       - [0x8EC5C, c, unit_088906A8]
       - [0x8EC90, c, unit_088906DC]
       - [0x8ECCC, c, unit_08890718]
-      - [0x8ED8C, c, unit_088907D8]
+      - [0x8ED8C, cpp, unit_088907D8]
       - [0x8EEB0, c, unit_088908FC]
       - [0x8F0EC, c, unit_08890B38]
       - [0x8F170, c, unit_08890BBC]
@@ -1742,11 +1743,7 @@ segments:
       - [0x963D0, c, unit_08897E1C]
       - [0x96410, cpp, unit_08897E5C]
       - [0x9648C, cpp, unit_08897ED8]
-      - [0x96904, c, unit_08898350]
-      - [0x969E0, c, unit_0889842C]
-      - [0x96A5C, c, unit_088984A8]
-      - [0x96A6C, c, unit_088984B8]
-      - [0x96AC4, c, unit_08898510]
+      - [0x96AE4, cpp, unit_08898530]
       - [0x96AF4, c, unit_08898540]
       - [0x96B44, c, unit_08898590]
       - [0x96C48, c, unit_08898694]
@@ -2356,8 +2353,8 @@ segments:
       - [0xC158C, c, unit_088C2FD8]
       - [0xC1608, c, unit_088C3054]
       - [0xC166C, c, unit_088C30B8]
-      - [0xC16EC, c, unit_088C3138]
-      - [0xC1734, c, unit_088C3180]
+      - [0xC16EC, cpp, unit_088C3138]
+      - [0xC1734, cpp, unit_088C3180]
       - [0xC1784, c, unit_088C31D0]
       - [0xC1844, c, unit_088C3290]
       - [0xC189C, cpp, unit_088C32E8]
@@ -2565,7 +2562,7 @@ segments:
       - [0xDAE90, cpp, unit_088DC8DC]
       - [0xDB348, c, unit_088DCD94]
       - [0xDB3A0, cpp, unit_088DCDEC]
-      - [0xDB4A0, c, unit_088DCEEC]
+      - [0xDB4A0, cpp, unit_088DCEEC]
       - [0xDB4F0, cpp, unit_088DCF3C]
       - [0xDB524, cpp, unit_088DCF70]
       - [0xDB580, cpp, unit_088DCFCC]
@@ -2636,8 +2633,8 @@ segments:
       - [0xEE1B8, c, unit_088EFC04]
       - [0xEE1C8, cpp, unit_088EFC14]
       - [0xEE4D0, cpp, unit_088EFF1C]
-      - [0xEE52C, c, unit_088EFF78]
-      - [0xEE53C, c, unit_088EFF88]
+      - [0xEE52C, cpp, unit_088EFF78]
+      - [0xEE53C, cpp, unit_088EFF88]
       - [0xEE58C, c, unit_088EFFD8]
       - [0xEE5CC, c, unit_088F0018]
       - [0xEE5D4, c, unit_088F0020]
@@ -3059,7 +3056,8 @@ segments:
       - [0x19B174, .data, unit_08855160]
       - [0x19B1B0, .data, unit_0899CBFC]
       - [0x19B2B0, .data, unit_08858F1C]
-      - [0x19B2D8, .data, unit_0899CD24]
+      - [0x19B2D8, .data, unit_08859224]
+      - [0x19B348, .data, unit_0899CD94]
       - [0x19B728, .data, unit_0885A994]  # member pointers {0, 0x10, 0}, {0, -1, 0x0885AAEC}, {0, -1, 0x0885AC8C}
       - [0x19B74C, .data, unit_0899D198]
       - [0x1A4134, .data, unit_0885E664]
@@ -3129,7 +3127,8 @@ segments:
       - [0x1B3934, .data, unit_089B5380]
       - [0x1B3BCC, .data, unit_088CC568]  # member pointer {0, 0x10, 0}
       - [0x1B3BD8, .data, unit_088CC604]  # member pointer {0, -1, 0x09A5F280}
-      - [0x1B3BE4, .data, unit_089B5630]
+      - [0x1B3BE4, .data, unit_088CC828]  # the scenes, with their pointers to members
+      - [0x1B4A84, .data, unit_089B64D0]
       - [0x1B4B0C, .data, unit_088DAF18]  # member pointer {0, -1, 0x088DB1C0}
       - [0x1B4B18, .data, unit_088DAFC8]  # member pointer {0, -1, 0x088DB1C0}
       - [0x1B4B24, .data, unit_088DB1C0]  # member pointer {0, -1, 0x088DB250}
@@ -3153,9 +3152,34 @@ segments:
       - [0x1B7740, .data, unit_089B918C]
       - [0x1B77D0, .data, unit_08906744]  # member pointers {0, 0x10, 0}, {0, -1, 0x09A5F280}
       - [0x1B77E8, .data, unit_089B9234]
+      - [0x1B786C, .init, unit_08859224]
+      - [0x1B78BC, .init, unit_088907D8]
+      - [0x1B78D8, .init, unit_08897ED8]
+      - [0x1B7B0C, .init, unit_088C3180]
+      - [0x1B7B48, .init, unit_088CC828]
+      - [0x1B8F8C, .init, unit_088DCEEC]
+      - [0x1B8FC8, .init, unit_088EFF88]
+      - [0x1B9004, .ctor, unit_08859224]
+      - [0x1B9008, .ctor, unit_088907D8]
+      - [0x1B900C, .ctor, unit_08897ED8]
+      - [0x1B9010, .ctor, unit_088C3180]
+      - [0x1B9014, .ctor, unit_088CC828]
+      - [0x1B9018, .ctor, unit_088DCEEC]
+      - [0x1B901C, .ctor, unit_088EFF88]
+      - { start: 0x1B9020, type: .data, name: unit_089BAA6C, linker_section_order: .ctor }  # the virtual tables come after the list
       - { start: 0x1CA044, type: bss, vram: 0x089CBA90, name: bss }
       - { start: 0x1CA044, type: .bss, vram: 0x089CBAA0, name: newlib-1.12.0/libc/stdlib/malloc_r }
       - { start: 0x1CA044, type: bss, vram: 0x089CBAD4, name: bss_089CBAD4 }
+      - { start: 0x1CA044, type: .bss, vram: 0x08A631AC, name: unit_088907D8 }
+      - { start: 0x1CA044, type: bss, vram: 0x08A631E0, name: bss_08A631E0 }
+      - { start: 0x1CA044, type: .bss, vram: 0x08A8C4E4, name: unit_08897ED8 }
+      - { start: 0x1CA044, type: bss, vram: 0x09A0B538, name: bss_09A0B538 }
+      - { start: 0x1CA044, type: .bss, vram: 0x09A44C64, name: unit_088C3180 }
+      - { start: 0x1CA044, type: bss, vram: 0x09A4F064, name: bss_09A4F064 }
+      - { start: 0x1CA044, type: .bss, vram: 0x09A4F070, name: unit_088DCEEC }
+      - { start: 0x1CA044, type: bss, vram: 0x09A4F0C8, name: bss_09A4F0C8 }
+      - { start: 0x1CA044, type: .bss, vram: 0x09A5242C, name: unit_088EFF88 }
+      - { start: 0x1CA044, type: bss, vram: 0x09A5E6F8, name: bss_09A5E6F8 }
 
   - [0x1CA044, bin, elf_tail]
   - [0x1D251C]

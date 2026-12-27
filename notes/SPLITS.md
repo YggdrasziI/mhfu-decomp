@@ -2029,12 +2029,8 @@ bounds are hypotheses until neighbours are split.
 | `unit_08897298` | 0x08897298-0x088972A0 | 1 small function | 100 % |
 | `unit_08897E1C` | 0x08897E1C-0x08897E5C | 1 small function | 100 % |
 | `unit_08897E5C` | 0x08897E5C-0x08897ED8 | 1 small function | 100 % |
-| `unit_08897ED8` | 0x08897ED8-0x08898350 | 1 small function (C++) | 100 % |
-| `unit_08898350` | 0x08898350-0x0889842C | 13 setters of global pointers | 100 % |
-| `unit_0889842C` | 0x0889842C-0x088984A8 | 2 small functions | 100 % |
-| `unit_088984A8` | 0x088984A8-0x088984B8 | 1 small function | 100 % |
-| `unit_088984B8` | 0x088984B8-0x08898510 | 1 small function | 100 % |
-| `unit_08898510` | 0x08898510-0x08898540 | 3 small functions | 100 % |
+| `unit_08897ED8` | 0x08897ED8-0x08898530 | the main object of the program (0x08A8C500), its destructor, its initialiser and the constructors of its members (C++) | 100 % |
+| `unit_08898530` | 0x08898530-0x08898540 | 1 small function (C++) | 100 % |
 | `unit_08898540` | 0x08898540-0x08898590 | 1 small function | 100 % |
 | `unit_08898590` | 0x08898590-0x08898694 | 1 function (clears the 0x200 records of 12 bytes at +0x83C030, optimized for speed) | 100 % |
 | `unit_08898694` | 0x08898694-0x08898748 | 1 function (table of 12-byte entries, written by hand) | 100 % |

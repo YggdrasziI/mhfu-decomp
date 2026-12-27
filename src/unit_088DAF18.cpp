@@ -3,14 +3,12 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#pragma exceptions off /* also for the base class of the header */
 #include "unk_player.h"
 
 typedef void (Unk09A4F0C4::*PMF)();
 
-extern "C" Unk09A4F0C4 *D_09A4F0C4;
-
 Unk09A4F0C4::Unk09A4F0C4() {
-    D_09A4F0C4 = this;
     this->unkC[0] = 0;
     this->unk24[0] = 0;
     this->unkC[1] = 0;

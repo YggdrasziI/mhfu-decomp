@@ -3,6 +3,7 @@
 
 #include "psp_utility.h"
 #include "unk_game.h"
+#include "unk_singleton.h"
 
 typedef struct Unk09A44C60_9B0 {
     /* 0x0 */ char unk0[0x28];
@@ -10,7 +11,14 @@ typedef struct Unk09A44C60_9B0 {
 
 /* The object that D_09A44C60 points to: it saves and loads the game (system dialogs, unit_088BA870 and the next ones).
  * The number in the name of a field is its offset. Known up to 0x4A90; the end is not known. */
+#ifdef __cplusplus
+struct Unk09A44C60;
+extern "C" Unk09A44C60 *D_09A44C60;
+struct Unk09A44C60 : public UnkSingleton<Unk09A44C60, &D_09A44C60> {
+    Unk09A44C60() {} /* func_08898350 */
+#else
 typedef struct Unk09A44C60 {
+#endif
     /* 0x0 */ int unk0;
     /* 0x4 */ unsigned char unk4;
     char pad5[0x3];
@@ -67,6 +75,10 @@ typedef struct Unk09A44C60 {
     /* 0x4A89 */ unsigned char unk4A89;
     /* 0x4A8A */ unsigned char unk4A8A;
     /* 0x4A8C */ char *unk4A8C;
+#ifdef __cplusplus
+};
+#else
 } Unk09A44C60;
+#endif
 
 #endif

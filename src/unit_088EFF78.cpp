@@ -2,12 +2,8 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
-
+#pragma exceptions off /* also for the base class of the header */
 #include "unk_cards.h"
 
-extern Unk09A5242C *D_09A5242C;
-
-Unk09A5242C *func_088EFF78(Unk09A5242C *arg0) {
-    D_09A5242C = arg0;
-    return arg0;
+Unk09A5242C::Unk09A5242C() {
 }

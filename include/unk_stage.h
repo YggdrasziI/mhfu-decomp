@@ -3,6 +3,7 @@
 
 #include "unk_base.h"
 #include "unk_nodes.h"
+#include "unk_singleton.h"
 
 /* Object of D_09A4F060, the current area of the map: its model, its items and its effects (roles
  * read from the code that uses it). It is a static object at 0x09A44C70; the next variable is at
@@ -422,7 +423,15 @@ typedef struct Unk09A4F060_0 {
 } Unk09A4F060_0;
 #endif
 
+#ifdef __cplusplus
+struct Unk09A4F060;
+extern "C" Unk09A4F060 *D_09A4F060;
+struct Unk09A4F060 : public UnkSingleton<Unk09A4F060, &D_09A4F060> {
+    Unk09A4F060(); /* func_088C3138 */
+    ~Unk09A4F060(); /* func_088C3180 */
+#else
 typedef struct Unk09A4F060 {
+#endif
     /* 0x0 */ Unk09A4F060_0 *unk0; /* C++ object of the area, NULL before it is loaded */
     /* 0x4 */ Unk09A4F060_4 unk4[20];
     /* 0x284 */ int unk284; /* index in D_09CE4708 and D_09CE4808 */
@@ -444,6 +453,10 @@ typedef struct Unk09A4F060 {
     /* 0xA3E8 */ unsigned char unkA3E8; /* loaded */
     /* 0xA3E9 */ unsigned char unkA3E9;
     char padA3EA[0x6];
+#ifdef __cplusplus
+};
+#else
 } Unk09A4F060;
+#endif
 
 #endif
