@@ -20,7 +20,7 @@ extern "C" {
 
 extern Unk09C121B0 *D_09C121B0;
 extern char D_09D39588_em20[];
-extern s32 D_09D39150_em20[];
+extern UnkRec28_B *D_09D39150_em20[];
 extern void func_09AB37A8(Unk09C121B0 *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

@@ -15,7 +15,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 extern "C" {
 
 extern char D_09C02C68_game_task[];
-extern s32 D_09C02638_game_task[];
+extern UnkRec28_B *D_09C02638_game_task[];
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_09B814A0_game_task(Unk09C18FD0_502C *);
 extern void func_09B81ED0_game_task(Unk09C18FD0_502C *);

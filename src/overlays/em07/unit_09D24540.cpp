@@ -18,7 +18,7 @@ extern "C" {
 
 extern Unk09C121B0 *D_09C121B0;
 extern char D_09D26E10_em07[];
-extern s32 D_09D26580_em07[];
+extern UnkRec28_B *D_09D26580_em07[];
 
 static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {

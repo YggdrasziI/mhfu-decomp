@@ -37,7 +37,7 @@ extern "C" {
 extern Def D_09C0BD40_game_task[];
 extern Row D_09C06040_game_task[];
 extern char D_09C05EB8_game_task[];
-extern s32 D_09C05D18_game_task[];
+extern UnkRec28_B *D_09C05D18_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09D1A060 *D_09D1A060;
 extern Mtx *func_08865F68(UnkObj_A *, s32);

@@ -33,7 +33,7 @@ extern Unk09C121B0 *D_09C121B0;
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09D62308_em75[];
+extern UnkRec28_B *D_09D62308_em75[];
 extern char D_09D62378_em75[];
 extern Vec D_09D624E0_em75[];
 extern f32 D_09D62510_em75[];

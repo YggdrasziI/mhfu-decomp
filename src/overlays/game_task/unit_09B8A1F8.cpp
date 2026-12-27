@@ -20,7 +20,7 @@ typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09C04E50_game_task[];
+extern UnkRec28_B *D_09C04E50_game_task[];
 extern char D_09C04F78_game_task[];
 extern V3 D_09C04FE8_game_task[];
 extern V3 D_09C04FEC_game_task[];
@@ -115,11 +115,11 @@ void Unk089BD6A4::vfunc_20() {
     switch (this->unkD) {
     case 2:
     case 8:
-        this->unk34 = (int)D_09C04E50_game_task[this->unk26 + this->unk8B];
+        this->unk34 = D_09C04E50_game_task[this->unk26 + this->unk8B];
         this->unk38 = 0;
         break;
     default:
-        this->unk34 = (int)D_09C04E50_game_task[this->unk26];
+        this->unk34 = D_09C04E50_game_task[this->unk26];
         this->unk38 = 0;
         break;
     }

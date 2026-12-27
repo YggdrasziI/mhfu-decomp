@@ -7,6 +7,7 @@
 #include "unk_model.h"
 #include "unk_vec.h"
 #include "unk_singleton.h"
+#include "unk_records.h"
 
 struct Unk09C18FD0_502C;
 #ifdef __cplusplus
@@ -154,8 +155,8 @@ typedef struct Unk09C18FD0_502C {
     /* 0x31 */ unsigned char unk31;
     /* 0x32 */ unsigned char unk32;
     /* 0x33 */ unsigned char unk33;
-    /* 0x34 */ int unk34; /* a pointer in some units */
-    /* 0x38 */ int unk38; /* a pointer in some units */
+    /* 0x34 */ UnkRec28_B *unk34; /* volumes that hit, closed by unk0 -1 (func_09C421E8_game_sub) */
+    /* 0x38 */ UnkRec28_B *unk38; /* volumes that can be hit, closed the same way */
     /* 0x3C */ unsigned char unk3C;
     char pad3D[0x3];
     /* 0x40 */ Vec unk40; /* position */

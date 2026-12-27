@@ -34,7 +34,7 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09C121B0 *D_09C121B0;
 extern Unk09C18FD0 *D_09C18FD0;
-extern s32 D_09D616F8_em75[];
+extern UnkRec28_B *D_09D616F8_em75[];
 extern char D_09D61780_em75[];
 extern Ent D_09D61790_em75[];
 extern Ent3 D_09D61820_em75[];

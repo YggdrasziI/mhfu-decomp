@@ -17,7 +17,7 @@ extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern s32 D_09C080F0_game_task[];
+extern UnkRec28_B *D_09C080F0_game_task[];
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 
 static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
@@ -33,7 +33,7 @@ static inline char *get_entry(char *base, s32 i) {
     return ((char **)(base + 0x1220))[i];
 }
 
-extern s32 D_09C08700_game_task;
+extern UnkRec28_B *D_09C08700_game_task;
 extern char D_09C08738_game_task[];
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern char *func_09B66C68_game_task(Unk09C18FD0 *);

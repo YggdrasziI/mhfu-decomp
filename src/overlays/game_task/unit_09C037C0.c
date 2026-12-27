@@ -13,7 +13,7 @@ UnkRec28_B D_09C037C0_game_task[2] = {
     { -1, -1, 0x0, 0x0, 0x00, 0x00, 0x00, 0x00, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f },
 };
 
-void *D_09C03810_game_task[2] = {
+UnkRec28_B *D_09C03810_game_task[2] = {
     D_09C037C0_game_task, 0,
 };
 

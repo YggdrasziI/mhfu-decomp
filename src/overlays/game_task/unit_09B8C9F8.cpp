@@ -55,7 +55,7 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Row D_09C0BD40_game_task[];
 extern Var D_09C06040_game_task[];
-extern s32 D_09C05D18_game_task[];
+extern UnkRec28_B *D_09C05D18_game_task[];
 extern char D_09C05EB8_game_task[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);

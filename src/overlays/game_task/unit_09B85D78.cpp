@@ -12,7 +12,7 @@ typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern s32 D_09C03810_game_task;
+extern UnkRec28_B *D_09C03810_game_task;
 extern char D_09C03848_game_task[];
 extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
 

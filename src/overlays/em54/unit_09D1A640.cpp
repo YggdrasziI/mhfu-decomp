@@ -59,7 +59,7 @@ extern "C" {
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D1A060 *D_09D1A060;
-extern s32 D_09D34D60_em54[];
+extern UnkRec28_B *D_09D34D60_em54[];
 extern char D_09D34E80_em54[];
 extern s8 D_09D34E88_em54[];
 extern Vec D_09D35000_em54[];

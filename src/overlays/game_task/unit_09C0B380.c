@@ -22,7 +22,7 @@ UnkRec28_B D_09C0B420_game_task[3] = {
     { -1, -1, 0x0, 0x0, 0x00, 0x00, 0x00, 0x00, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f },
 };
 
-void *D_09C0B498_game_task[2] = {
+UnkRec28_B *D_09C0B498_game_task[2] = {
     D_09C0B380_game_task, D_09C0B420_game_task,
 };
 

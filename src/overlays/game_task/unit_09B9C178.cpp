@@ -21,7 +21,7 @@ extern "C" {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char D_09C0B318_game_task[];
-extern s16 *D_09C0B280_game_task[];
+extern UnkRec28_B *D_09C0B280_game_task[];
 extern B2 D_09C0B320_game_task[];
 extern B2 D_09C0B321_game_task[];
 extern B2 D_09C0B340_game_task[];
@@ -72,7 +72,7 @@ void Unk089BD94C::vfunc_20() {
     this->unkC4 = 0;
     mtx_copy(&this->unkE0, func_08865F68(e, 0xE));
     this->func_09B674C0_game_task(e, this->unkD, D_09C0B318_game_task);
-    *(s16 * *)&this->unk34 = D_09C0B280_game_task[this->unk26];
+    this->unk34 = D_09C0B280_game_task[this->unk26];
     this->unk38 = 0;
     this->unk18 = e->unk29A;
     if (**(s16 * *)&this->unk34 == 0x7E) {

@@ -25,7 +25,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern char *D_09C02ED0_game_task[];
+extern UnkRec28_B *D_09C02ED0_game_task[];
 extern char D_09C02F80_game_task[];
 extern s16 D_09C02F88_game_task[];
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
@@ -83,11 +83,11 @@ void Unk089BD4B0::vfunc_20() {
     case 6:
     default:
         this->unk34 = 0;
-        this->unk38 = (int)D_09C02ED0_game_task[this->unkD];
+        this->unk38 = D_09C02ED0_game_task[this->unkD];
         this->func_09B67638_game_task(0x100);
         break;
     case 4:
-        this->unk34 = (int)D_09C02ED0_game_task[this->unkD];
+        this->unk34 = D_09C02ED0_game_task[this->unkD];
         this->unk38 = 0;
         this->func_09B67638_game_task(0x400);
         this->unk90[1] = 0;
@@ -99,7 +99,7 @@ void Unk089BD4B0::vfunc_20() {
         this->func_09B837B0_game_task();
         break;
     case 5:
-        this->unk34 = (int)D_09C02ED0_game_task[this->unkD];
+        this->unk34 = D_09C02ED0_game_task[this->unkD];
         this->unk38 = 0;
         this->func_09B67638_game_task(4);
         this->func_09B846B8_game_task();
@@ -112,8 +112,8 @@ void Unk089BD4B0::vfunc_20() {
         break;
     case 7:
         this->unk14 = 0;
-        this->unk34 = (int)D_09C02ED0_game_task[this->unkD];
-        this->unk38 = (int)D_09C02ED0_game_task[0];
+        this->unk34 = D_09C02ED0_game_task[this->unkD];
+        this->unk38 = D_09C02ED0_game_task[0];
         this->func_09B67638_game_task(0x100);
         break;
     }

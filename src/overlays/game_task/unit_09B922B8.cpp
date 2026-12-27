@@ -13,7 +13,7 @@ extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern s32 D_09C080F0_game_task[];
+extern UnkRec28_B *D_09C080F0_game_task[];
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 
 static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {

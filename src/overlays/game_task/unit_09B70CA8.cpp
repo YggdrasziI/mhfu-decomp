@@ -60,7 +60,7 @@ extern f32 D_08979480;
 extern f32 D_08979468;
 extern Def D_09BFE6E0_game_task[];
 extern char D_09BFE6D8_game_task[];
-extern s32 D_09BFE370_game_task[];
+extern UnkRec28_B *D_09BFE370_game_task[];
 extern Unk09BFED48 D_09BFED48_game_task[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);

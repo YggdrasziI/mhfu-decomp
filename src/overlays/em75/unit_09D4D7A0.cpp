@@ -49,7 +49,7 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09C121B0 *D_09C121B0;
 extern Unk09D19760 *D_09D19760;
 extern Unk09D1A060 *D_09D1A060;
-extern char *D_09D616F8_em75[];
+extern UnkRec28_B *D_09D616F8_em75[];
 extern Row D_09D61820_em75[];
 extern char D_09D618A0_em75[];
 extern char D_09D618D8_em75[];
@@ -219,7 +219,7 @@ static inline s32 is_active(UnkObj_A *q) {
 
 static inline void set_shape(Unk089BF43C *o, s32 n) {
     o->unk26 = n;
-    o->unk34 = (int)D_09D616F8_em75[o->unk26];
+    o->unk34 = D_09D616F8_em75[o->unk26];
 }
 
 static inline void move_node(Unk089BF43C *o) {

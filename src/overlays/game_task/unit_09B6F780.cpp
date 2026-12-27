@@ -42,7 +42,7 @@ extern f32 D_08979474;
 extern V2 D_08979478;
 extern V2 D_089CC008;
 extern f32 D_089CC010;
-extern s32 D_09BFE370_game_task[];
+extern UnkRec28_B *D_09BFE370_game_task[];
 extern char D_09BFE6D8_game_task[];
 extern Ent D_09BFE6E0_game_task[];
 extern s32 D_09BFEB88_game_task[];

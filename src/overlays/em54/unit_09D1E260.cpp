@@ -23,7 +23,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0;
-extern s32 D_09D37508_em54[];
+extern UnkRec28_B *D_09D37508_em54[];
 extern char D_09D37540_em54[];
 extern f32 D_09D37548_em54[];
 extern f32 D_09D37568_em54[];

@@ -3,27 +3,23 @@
  * one global per label.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
+#include "unk_records.h"
 typedef unsigned int u32;
 
-extern u32 D_09D61D70_em75[20];
-extern u32 D_09D61DC0_em75[10];
+extern UnkRec28_B D_09D61D70_em75[2];
+extern UnkRec28_B D_09D61DC0_em75[1];
 extern u32 D_09D61DF0_em75[12];
 
-u32 D_09D61D70_em75[20] = {
-    0x0000007F, 0x00000000, 0x00000000, 0x43AF0000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+UnkRec28_B D_09D61D70_em75[2] = {
+    {127, 0, 0, 0, 0, 0, 0, 0, 350.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+    {-1, -1, 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 
-u32 D_09D61DC0_em75[10] = {
-    0xFFFFFFFF, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000,
+UnkRec28_B D_09D61DC0_em75[1] = {
+    {-1, -1, 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 
-void *D_09D61DE8_em75[2] = {
+UnkRec28_B *D_09D61DE8_em75[2] = {
     D_09D61D70_em75, D_09D61DC0_em75,
 };
 

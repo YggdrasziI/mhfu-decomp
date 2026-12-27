@@ -33,7 +33,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09D1A060 *D_09D1A060;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern s32 D_09C08DB8_game_task[];
+extern UnkRec28_B *D_09C08DB8_game_task[];
 extern Vec D_09C09860_game_task[];
 extern Vec D_09C09890_game_task[];
 extern Vec D_09C098D0_game_task[];

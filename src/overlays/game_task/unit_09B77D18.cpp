@@ -39,7 +39,7 @@ extern Unk09D1A060 *D_09D1A060;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A631A0 *D_08A631A0;
 extern s8 D_089AA1C8[];
-extern s32 D_09BFFE08_game_task[];
+extern UnkRec28_B *D_09BFFE08_game_task[];
 extern s16 D_09C00698_game_task[];
 extern s16 D_09C006A0_game_task[];
 extern f32 D_09C00CD0_game_task[];
@@ -500,7 +500,7 @@ void Unk089BD428::vfunc_20() {
     if (this->unkD != 8) {
         this->func_09B77C58_game_task(this->unk10);
     }
-    this->unk34 = (int)D_09BFFE08_game_task[this->unk26];
+    this->unk34 = D_09BFFE08_game_task[this->unk26];
     this->unk38 = 0;
     this->func_09B671B8_game_task();
     set_pm(this, &Unk09C18FD0_502C::vfunc_24);

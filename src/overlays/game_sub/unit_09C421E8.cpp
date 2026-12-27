@@ -19,11 +19,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Rec {
-    s16 id;
-    u8 pad[0x26];
-} Rec;
-
 typedef struct Hit {
     s32 type;
     s32 pad4[3];
@@ -39,10 +34,10 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C18FD0 *D_09C18FD0;
 extern s32 func_09C45090_game_sub(s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern s32 func_09C37950_game_sub(Vec *pos, Rec *d, Hit *out);
-extern s32 func_09C37AC0_game_sub(Vec *a, Vec *b, Rec *d, Hit *out);
-extern void func_09C386A0_game_sub(Unk09C18FD0_502C *p, Rec **prec);
-extern void func_09C37798_game_sub(UnkObj_A *e, Rec *rec, Hit *hit);
+extern s32 func_09C37950_game_sub(Vec *pos, UnkRec28_B *d, Hit *out);
+extern s32 func_09C37AC0_game_sub(Vec *a, Vec *b, UnkRec28_B *d, Hit *out);
+extern void func_09C386A0_game_sub(Unk09C18FD0_502C *p, UnkRec28_B **prec);
+extern void func_09C37798_game_sub(UnkObj_A *e, UnkRec28_B *rec, Hit *hit);
 extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern s32 func_09C34778_game_sub(void *a, void *b, Vec *out);
 extern s32 func_09C36138_game_sub(void *cap, Vec *p, Vec *out, f32 r);
@@ -64,8 +59,8 @@ static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
 }
 
 void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
-    Rec *rec1;
-    Rec *rec2;
+    UnkRec28_B *rec1;
+    UnkRec28_B *rec2;
     Vec seg1[6];
     Vec seg2[6];
     Vec out;
@@ -103,7 +98,7 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
                 goto next;
             }
         }
-        if (((Rec *)b->unk38) == 0) {
+        if (b->unk38 == 0) {
             goto next;
         }
         if (b->unk3C != 0) {
@@ -119,9 +114,9 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
         } else {
             e2 = (char *)get_entry(D_09C121B0, b->unk15);
         }
-        rec1 = ((Rec *)a->unk34);
-        if (rec1->id != -1) do {
-            switch (rec1->id) {
+        rec1 = a->unk34;
+        if (rec1->unk0 != -1) do {
+            switch (rec1->unk0) {
             case 0x7F:
                 func_09C37950_game_sub(&a->unk40, rec1, &hit1);
                 break;
@@ -138,9 +133,9 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
             if (hit1.type == 0) {
                 func_09C344D8_game_sub(&hit1.a, seg1);
             }
-            rec2 = ((Rec *)b->unk38);
-            if (rec2->id != -1) do {
-                switch (rec2->id) {
+            rec2 = b->unk38;
+            if (rec2->unk0 != -1) do {
+                switch (rec2->unk0) {
                 case 0x7F:
                     func_09C37950_game_sub(&b->unk40, rec2, &hit2);
                     break;
@@ -180,9 +175,9 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
                     goto next;
                 }
                 rec2++;
-            } while (rec2->id != -1);
+            } while (rec2->unk0 != -1);
             rec1++;
-        } while (rec1->id != -1);
+        } while (rec1->unk0 != -1);
     next:
         b = b->unk4;
     } while (b != 0);

@@ -8,36 +8,27 @@ typedef signed char s8;
 typedef signed short s16;
 #include "unk_records.h"
 
-extern u32 D_09BFDC98_game_task[20];
-extern u32 D_09BFDCE8_game_task[20];
-extern u32 D_09BFDD38_game_task[20];
+extern UnkRec28_B D_09BFDC98_game_task[2];
+extern UnkRec28_B D_09BFDCE8_game_task[2];
+extern UnkRec28_B D_09BFDD38_game_task[2];
 extern UnkRec18_C D_09BFDD98_game_task[14];
 
-u32 D_09BFDC98_game_task[20] = {
-    0x0000007F, 0x00000000, 0x00000000, 0x41F00000,
-    0x00000000, 0x41700000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+UnkRec28_B D_09BFDC98_game_task[2] = {
+    {127, 0, 0, 0, 0, 0, 0, 0, 30.0f, 0.0f, 15.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+    {-1, -1, 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 
-u32 D_09BFDCE8_game_task[20] = {
-    0x0001007E, 0x00000000, 0x00000000, 0x41F00000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+UnkRec28_B D_09BFDCE8_game_task[2] = {
+    {126, 1, 0, 0, 0, 0, 0, 0, 30.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+    {-1, -1, 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 
-u32 D_09BFDD38_game_task[20] = {
-    0x0001007E, 0x00000000, 0x00000000, 0x41F00000,
-    0x00000000, 0x41700000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0xFFFFFFFF, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
+UnkRec28_B D_09BFDD38_game_task[2] = {
+    {126, 1, 0, 0, 0, 0, 0, 0, 30.0f, 0.0f, 15.0f, 0.0f, 0.0f, 0.0f, 0.0f},
+    {-1, -1, 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f},
 };
 
-void *D_09BFDD88_game_task[4] = {
+UnkRec28_B *D_09BFDD88_game_task[4] = {
     D_09BFDC98_game_task, D_09BFDCE8_game_task, D_09BFDD38_game_task, 0,
 };
 

@@ -14,7 +14,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 extern "C" {
 
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern s32 D_09C06DF8_game_task[];
+extern UnkRec28_B *D_09C06DF8_game_task[];
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

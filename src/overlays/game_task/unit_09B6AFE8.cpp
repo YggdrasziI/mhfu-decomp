@@ -25,7 +25,7 @@ extern "C" {
 extern char D_09BFDEE8_game_task[];
 extern s8 D_09BFDEF0_game_task[];
 extern s8 D_09BFDF10_game_task[];
-extern s32 D_09BFDD88_game_task[];
+extern UnkRec28_B *D_09BFDD88_game_task[];
 extern Ent D_09BFE048_game_task[];
 extern Ent D_09BFE060_game_task[];
 extern Ent D_09BFE078_game_task[];

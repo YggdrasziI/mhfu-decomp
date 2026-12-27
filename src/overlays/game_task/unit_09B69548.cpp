@@ -19,7 +19,7 @@ extern "C" {
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern char D_09BFD698_game_task[];
-extern s32 D_09BFD128_game_task[];
+extern UnkRec28_B *D_09BFD128_game_task[];
 
 static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {

@@ -12,7 +12,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern s32 D_09D60768_em75[];
+extern UnkRec28_B *D_09D60768_em75[];
 
 void Unk089BF3B4::func_09D4B828_em75(char *e) {
     switch (this->unkD) {

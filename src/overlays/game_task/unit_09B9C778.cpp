@@ -12,7 +12,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 extern "C" {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern s32 D_09C0B280_game_task[];
+extern UnkRec28_B *D_09C0B280_game_task[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline void set_pmf(Unk09C18FD0_502C *o) {
