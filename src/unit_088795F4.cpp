@@ -69,7 +69,8 @@ typedef struct {
 
 extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
     Unk089BB330 *p;
-    char *rec;
+    Unk08A62C7C *quest;
+    Unk089CC438_696FC *rec;
     char *ent;
     u32 add;
     s32 j;
@@ -96,29 +97,29 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
     arg0->unkAA = 0xE10;
     arg0->unkA8 = 10;
     if (func_0886A30C(D_08A62C7C, 1) == 1) {
-        *(s32 *)((char *)D_08A62CB4 + 0x14) = D_08A62C7C->unk4C->unk3C;
+        D_08A62CB4->unk10.unk4 = D_08A62C7C->unk4C->unk3C;
     } else {
-        *(s32 *)((char *)D_08A62CB4 + 0x14) = D_08A62C7C->unk4C->unk40;
+        D_08A62CB4->unk10.unk4 = D_08A62C7C->unk4C->unk40;
     }
-    *(s32 *)((char *)D_08A62CB4 + 0x18) = *(s32 *)((char *)D_08A62CB4 + 0x14);
+    D_08A62CB4->unk10.unk8 = D_08A62CB4->unk10.unk4;
     p = (Unk089BB330 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    *(s32 *)((char *)D_08A62CB4 + 0x14) -= p->unk113E * 10;
-    pp = (s32 *)((char *)D_08A62CB4 + 0x14);
+    D_08A62CB4->unk10.unk4 -= p->unk113E * 10;
+    pp = &D_08A62CB4->unk10.unk4;
     if (*pp < 0) {
         *pp = 0;
     }
     if ((bool)(D_08A631A0->unkF7A57C & 1) == 1) {
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
             n = *(s8 *)&D_09A0B544->unkBBC.unk1;
-            rec = (char *)D_08A62C7C;
-            flags = *(s32 *)(rec + 0x28);
+            quest = D_08A62C7C;
+            flags = quest->unk28;
             add = 0;
             if (flags & 0x10) {
-                add = (*(s32 *)(rec + 0x5B0) + *(s32 *)(rec + 0x5B4)) / 400;
+                add = (quest->unk5B0[0] + quest->unk5B0[1]) / 400;
             } else if (flags & 0x1000000) {
                 add = (u32)arg0->unk120 / 200;
             } else if (!id_in_list(D_089CC438->unk6AF12)) {
-                add = *(u32 *)((char *)D_08A62CB4 + 0x14) / 20;
+                add = *(u32 *)&D_08A62CB4->unk10.unk4 / 20;
             }
             base = D_089CC438;
             sub = (char *)&base->unk4A0;
@@ -155,13 +156,13 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
                         }
                         if (k != 0 && k < 6) {
                             D_089CC438->unk4A0.unk6A79B += 2;
-                            cp = (u8 *)((char *)D_089CC438 + 0x6AC3B);
+                            cp = &D_089CC438->unk4A0.unk6A79B;
                             if (*cp > 99) {
                                 *cp = 99;
                             }
                         } else {
                             D_089CC438->unk4A0.unk6A79C += 1;
-                            cp = (u8 *)((char *)D_089CC438 + 0x6AC3C);
+                            cp = &D_089CC438->unk4A0.unk6A79C;
                             if (*cp > 99) {
                                 *cp = 99;
                             }
@@ -175,13 +176,13 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
     if (func_08873488(D_08A62C7C) == 0) {
         return;
     }
-    rec = func_08857C38(D_089CC438);
+    rec = (Unk089CC438_696FC *)func_08857C38(D_089CC438);
     p = (Unk089BB330 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    k = *(u32 *)((char *)D_08A62CB4 + 0x18);
+    k = *(u32 *)&D_08A62CB4->unk10.unk8;
     if (!id_in_list(D_089CC438->unk6AF12)) {
         a = k / 10;
-        b = *(u32 *)((char *)D_08A62CB4 + 0x18) / 100;
-        c = *(u32 *)((char *)D_08A62CB4 + 0x18) / 10;
+        b = *(u32 *)&D_08A62CB4->unk10.unk8 / 100;
+        c = *(u32 *)&D_08A62CB4->unk10.unk8 / 10;
         if (a < 20) {
             a = 20;
         }
@@ -197,37 +198,37 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
             a = a * 15 / 10;
             c = c * 15 / 10;
         }
-        *(u16 *)(rec + 0x26) += (u16)a;
-        if (*(u16 *)(rec + 0x26) > 10000) {
-            *(u16 *)(rec + 0x26) = 10000;
+        rec->unk26 += (u16)a;
+        if (rec->unk26 > 10000) {
+            rec->unk26 = 10000;
         }
-        *(u32 *)(rec + 0x30) += (u16)b;
-        if (*(u32 *)(rec + 0x30) > 9999) {
-            *(u32 *)(rec + 0x30) = 9999;
+        *(u32 *)&rec->unk30 += (u16)b;
+        if (*(u32 *)&rec->unk30 > 9999) {
+            *(u32 *)&rec->unk30 = 9999;
         }
-        r1 = step_of(*(s16 *)(rec + 0x2A));
-        if (*(s16 *)(rec + 0x2A) < 7000) {
-            *(s16 *)(rec + 0x2A) += (s16)(u16)c;
-            if (*(s16 *)(rec + 0x2A) >= 7000) {
-                *(s16 *)(rec + 0x2A) = 7000;
+        r1 = step_of(rec->unk2A);
+        if (rec->unk2A < 7000) {
+            rec->unk2A += (s16)(u16)c;
+            if (rec->unk2A >= 7000) {
+                rec->unk2A = 7000;
                 cp = &D_089CC438->unk4A0.unk672B8.unk1077;
                 if (*cp < 250) {
                     *cp += 1;
                 }
             }
         }
-        r2 = step_of(*(s16 *)(rec + 0x2A));
+        r2 = step_of(rec->unk2A);
         if (r1 < r2) {
-            *(s8 *)rec |= 0x80;
+            rec->unk0 |= 0x80;
             flag = 1;
         } else {
             flag = 0;
         }
         if (flag == 1) {
-            func_09C267D0((s32)D_09CFBBC8, rec);
+            func_09C267D0((s32)D_09CFBBC8, (char *)rec);
         }
     }
-    if (*(u8 *)(rec + 0x4A) < 0xFF) {
-        *(u8 *)(rec + 0x4A) += 1;
+    if (rec->unk4A < 0xFF) {
+        rec->unk4A += 1;
     }
 }

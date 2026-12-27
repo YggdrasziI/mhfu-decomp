@@ -1,6 +1,7 @@
 /* unit_09AEEC58: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEEC58_lobby_task.
  */
+#include "unk_net.h"
 #include "unk_village.h"
 #include "unk_heap.h"
 
@@ -40,22 +41,26 @@ extern s32 sceNetFreeThreadinfo(s32);
 extern s32 sceKernelDelayThread(u32);
 extern s32 sceKernelGetThreadId(void);
 extern u64 sceKernelGetSystemTimeWide(void);
-extern s32 func_09AEF2F0_lobby_task(char *, s32, char *, s32);
-extern s32 func_09AEF3A0_lobby_task(char *, s32, char *, s32);
+extern s32 func_09AEF2F0_lobby_task(Unk09B23B10 *, s32, char *, s32);
+extern s32 func_09AEF3A0_lobby_task(Unk09B23B10 *, s32, char *, s32);
 }
 
-static inline s32 running(char *p) {
-    return (*(u8 *)(p + 0x58) != 0) ^ 1;
+static inline s32 running(Unk09B23B10 *p) {
+    return (p->unk58 != 0) ^ 1;
 }
 
-static inline s32 mac_cmp(u8 *a, u8 *b) {
+typedef struct {
+    u8 v[6];
+} Mac;
+
+static inline s32 mac_cmp(Mac *a, Mac *b) {
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        if (a[i] < b[i]) {
+        if (a->v[i] < b->v[i]) {
             return -1;
         }
-        if (a[i] > b[i]) {
+        if (a->v[i] > b->v[i]) {
             return 1;
         }
     }
@@ -68,7 +73,7 @@ extern "C" s32 func_09AEEC58_lobby_task(s32 argc, void *argp) {
     u32 size = 0;
     u8 mac[6];
     Peer peer;
-    char *self = *(char **)argp;
+    Unk09B23B10 *self = *(Unk09B23B10 **)argp;
     s32 state = 0;
     s32 sock = -1;
     s32 listen = -1;
@@ -114,17 +119,17 @@ extern "C" s32 func_09AEEC58_lobby_task(s32 argc, void *argp) {
                 break;
             }
             peer = *list;
-            if (mac_cmp((u8 *)(self + 0x49), (u8 *)peer.mac) < 0) {
-                *(u8 *)(self + 0x51) = 1;
+            if (mac_cmp((Mac *)self->unk49, (Mac *)peer.mac) < 0) {
+                self->unk51 = 1;
                 state = 100;
             } else {
-                *(u8 *)(self + 0x51) = 0;
+                self->unk51 = 0;
                 state = 200;
                 retries = 5;
             }
             break;
         case 100:
-            listen = sceNetAdhocPtpListen((u8 *)(self + 0x49), 20004, 0x1690, 200000, 50, 1, 0);
+            listen = sceNetAdhocPtpListen(self->unk49, 20004, 0x1690, 200000, 50, 1, 0);
             if (listen < 0) {
                 ret = 2;
                 state = 0x12D;
@@ -149,26 +154,26 @@ extern "C" s32 func_09AEEC58_lobby_task(s32 argc, void *argp) {
                 sock = -1;
                 break;
             }
-            if (func_09AEF3A0_lobby_task(self, sock, *(char **)(self + 0x18), *(s32 *)(self + 0x20)) < 0) {
+            if (func_09AEF3A0_lobby_task(self, sock, self->unk18, self->unk20) < 0) {
                 ret = 2;
                 state = 0x12D;
                 break;
             }
-            memset(*(char **)(self + 0x24), 0, 4);
-            if (func_09AEF2F0_lobby_task(self, sock, *(char **)(self + 0x24), *(s32 *)(self + 0x2C)) < 0) {
+            memset(self->unk24, 0, 4);
+            if (func_09AEF2F0_lobby_task(self, sock, self->unk24, self->unk2C) < 0) {
                 ret = 2;
                 state = 0x12D;
                 break;
             }
-            D_09CFBBC8->unk304 = func_09C28A50(D_09CFBBC8, *(char **)(self + 0x24));
-            memcpy(*(char **)(self + 0x30), *(char **)(self + 0x34), *(s32 *)(self + 0x38));
-            if (func_09AEF3A0_lobby_task(self, sock, *(char **)(self + 0x30), *(s32 *)(self + 0x38)) < 0) {
+            D_09CFBBC8->unk304 = func_09C28A50(D_09CFBBC8, self->unk24);
+            memcpy(self->unk30, self->unk34, self->unk38);
+            if (func_09AEF3A0_lobby_task(self, sock, self->unk30, self->unk38) < 0) {
                 ret = 2;
                 state = 0x12D;
                 break;
             }
-            memset(*(char **)(self + 0x3C), 0, *(s32 *)(self + 0x44));
-            if (func_09AEF2F0_lobby_task(self, sock, *(char **)(self + 0x3C), *(s32 *)(self + 0x44)) < 0) {
+            memset(self->unk3C, 0, self->unk44);
+            if (func_09AEF2F0_lobby_task(self, sock, self->unk3C, self->unk44) < 0) {
                 ret = 2;
                 state = 0x12D;
                 break;
@@ -176,7 +181,7 @@ extern "C" s32 func_09AEEC58_lobby_task(s32 argc, void *argp) {
             state = 300;
             break;
         case 200:
-            sock = sceNetAdhocPtpOpen((u8 *)(self + 0x49), 0, (u8 *)peer.mac, 20004, 0x1690, 200000, 50, 0);
+            sock = sceNetAdhocPtpOpen(self->unk49, 0, (u8 *)peer.mac, 20004, 0x1690, 200000, 50, 0);
             if (sock < 0) {
                 ret = 2;
                 state = 0x12D;
@@ -200,26 +205,26 @@ extern "C" s32 func_09AEEC58_lobby_task(s32 argc, void *argp) {
                 state = 0x12D;
                 break;
             }
-            memset(*(char **)(self + 0x24), 0, *(s32 *)(self + 0x2C));
-            if (func_09AEF2F0_lobby_task(self, sock, *(char **)(self + 0x24), *(s32 *)(self + 0x2C)) < 0) {
+            memset(self->unk24, 0, self->unk2C);
+            if (func_09AEF2F0_lobby_task(self, sock, self->unk24, self->unk2C) < 0) {
                 ret = 2;
                 state = 0x12D;
                 break;
             }
-            if (func_09AEF3A0_lobby_task(self, sock, *(char **)(self + 0x18), *(s32 *)(self + 0x20)) < 0) {
+            if (func_09AEF3A0_lobby_task(self, sock, self->unk18, self->unk20) < 0) {
                 ret = 2;
                 state = 0x12D;
                 break;
             }
-            D_09CFBBC8->unk304 = func_09C28A50(D_09CFBBC8, *(char **)(self + 0x24));
-            memcpy(*(char **)(self + 0x30), *(char **)(self + 0x34), *(s32 *)(self + 0x38));
-            memset(*(char **)(self + 0x3C), 0, *(s32 *)(self + 0x44));
-            if (func_09AEF2F0_lobby_task(self, sock, *(char **)(self + 0x3C), *(s32 *)(self + 0x44)) < 0) {
+            D_09CFBBC8->unk304 = func_09C28A50(D_09CFBBC8, self->unk24);
+            memcpy(self->unk30, self->unk34, self->unk38);
+            memset(self->unk3C, 0, self->unk44);
+            if (func_09AEF2F0_lobby_task(self, sock, self->unk3C, self->unk44) < 0) {
                 ret = 2;
                 state = 0x12D;
                 break;
             }
-            if (func_09AEF3A0_lobby_task(self, sock, *(char **)(self + 0x30), *(s32 *)(self + 0x38)) < 0) {
+            if (func_09AEF3A0_lobby_task(self, sock, self->unk30, self->unk38) < 0) {
                 ret = 2;
                 state = 0x12D;
                 break;
@@ -240,7 +245,7 @@ extern "C" s32 func_09AEEC58_lobby_task(s32 argc, void *argp) {
             state = 302;
         case 302:
             sceNetFreeThreadinfo(sceKernelGetThreadId());
-            *(u8 *)(self + 0x58) = 1;
+            self->unk58 = 1;
             break;
         }
     }
