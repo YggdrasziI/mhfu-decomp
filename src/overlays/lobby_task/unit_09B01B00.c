@@ -38,6 +38,19 @@ typedef struct {
     u32 unkC;
 } UnkRec10_2;
 
+/* Template of a box: func_0882FA24 (Src), whose last member, a colour, is the next global. */
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+    u16 unk8;
+    u16 unkA;
+    void *unkC;
+} UnkRec10_3;
+
 extern u32 D_09B01B00_lobby_task[1];
 extern u32 D_09B01B10_lobby_task[2];
 extern char D_09B01BF0_lobby_task[8];
@@ -1221,9 +1234,7 @@ u32 D_09B02C60_lobby_task[2] = {
     0x8000C040, 0x00000000,
 };
 
-u32 D_09B02C68_lobby_task[4] = {
-    0x003900C8, 0x03000E0E, 0x00020012, (u32)&D_09B01B10_lobby_task,
-};
+UnkRec10_3 D_09B02C68_lobby_task = { 200, 57, 0xE, 0xE, 0, 3, 18, 2, D_09B01B10_lobby_task };
 
 u32 D_09B02C78_lobby_task[2] = {
     0x8000C040, 0x00000000,

@@ -4,11 +4,10 @@
  */
 
 typedef int s32;
-typedef struct { char b[16]; } E16;
+#include "unk_sema.h"
 
-extern char D_089B1FFC;
 extern s32 sceKernelSignalSema(s32, s32);
 
 void func_0889EF04(s32 arg0) {
-    sceKernelSignalSema(*(s32 *)((E16 *)((&D_089B1FFC)))[arg0].b, 1);
+    sceKernelSignalSema(D_089B1FF0[arg0].unkC, 1);
 }

@@ -87,10 +87,14 @@ u32 D_08932BF4[212] = {
     0xEC000000, 0xEE000000, 0x0F000000, 0x0C000000,
 };
 
-u32 D_08932F44[7] = {
-    0x00000010, 0x00000000, 0x00000020, (u32)&D_09A5ECF8,
-    0x00000000, 0x00000000, 0x00000000,
-};
+/* arguments of sceGeListEnQueue (func_08906E44): size, context, depth of the stack, stack */
+struct {
+    u32 unk0;
+    void *unk4;
+    u32 unk8;
+    void *unkC;
+    u32 unk10[3]; /* zero, past the size */
+} D_08932F44 = { 0x10, 0, 0x20, D_09A5ECF8, { 0 } };
 
 u32 D_08932F60[16] = {
     0xFFFFFFFC, 0x00000000, 0xFFFFFFFD, 0x00000001,
