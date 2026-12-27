@@ -59,6 +59,8 @@ struct Unk089BBE7C : public Unk09AC46B0 {
     /* func_09D1A240_em01 */ virtual void vfunc_74();
     /* func_09D1A280_em01 */ virtual void vfunc_78();
     /* func_09D29A48_em01 */ virtual void vfunc_7C();
+    /* func_09D2A8F0_em01 */ virtual void vfunc_80();
+    /* func_09D2F9C0_em01 */ virtual void vfunc_84();
     /* func_09D2F098_em01 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09D2D310_em01 */ virtual unsigned char vfunc_E0();
     /* func_09D2F480_em01 */ virtual void vfunc_E4();
@@ -110,6 +112,7 @@ struct Unk089BE6B0 : public Unk09AC46B0 {
     /* func_09D1AF60_em02 */ virtual void vfunc_6C(short a1);
     /* func_09D1A208_em02 */ virtual void vfunc_74();
     /* func_09D1A440_em02 */ virtual void vfunc_7C();
+    /* func_09D1BBC0_em02 */ virtual void vfunc_80();
     /* func_09D1E678_em02 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09D1A200_em02 */ virtual void vfunc_8C();
     /* func_09D26558_em02 */ virtual void vfunc_E4();
@@ -149,6 +152,7 @@ struct Unk089BE7F0 : public Unk09AC46B0 {
     /* func_09D1A200_em07 */ virtual void vfunc_74();
     /* func_09D1A2C0_em07 */ virtual void vfunc_7C();
     /* func_09D1AC70_em07 */ virtual void vfunc_80();
+    /* func_09D1A948_em07 */ virtual void vfunc_84();
     /* func_09D1E350_em07 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09D21638_em07 */ virtual void vfunc_94(unsigned char v);
     /* func_09D21650_em07 */ virtual unsigned char vfunc_98(unsigned char v);
@@ -210,6 +214,8 @@ struct Unk089BBD80 : public Unk09AC46B0 {
     /* func_09D1B200_em14 */ virtual void vfunc_6C(short arg1);
     /* func_09D1A368_em14 */ virtual void vfunc_74();
     /* func_09D1A3B0_em14 */ virtual void vfunc_78();
+    /* func_09D1A3B8_em14 */ virtual void vfunc_7C();
+    /* func_09D1B688_em14 */ virtual void vfunc_80();
     /* func_09D1E468_em14 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09D1A200_em14 */ virtual void vfunc_8C();
     /* func_09D1B630_em14 */ virtual unsigned char vfunc_E0();
@@ -270,6 +276,7 @@ struct Unk089BBC84 : public Unk09AC46B0 {
     /* func_09D1A200_em15 */ virtual void vfunc_74();
     /* func_09D1D840_em15 */ virtual void vfunc_78();
     /* func_09D1A3B8_em15 */ virtual void vfunc_7C();
+    /* func_09D1B2C8_em15 */ virtual void vfunc_80();
     /* func_09D1B240_em15 */ virtual void vfunc_84();
     /* func_09D1D4D0_em15 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09D27A28_em15 */ virtual void vfunc_9C(unsigned char v);
@@ -331,7 +338,9 @@ struct Unk089BBB88 : public Unk09AC46B0 {
     /* func_09D1A200_em17 */ virtual void vfunc_74();
     /* func_09D1D7B8_em17 */ virtual void vfunc_78();
     /* func_09D1A2B0_em17 */ virtual void vfunc_7C();
+    /* func_09D1AED0_em17 */ virtual void vfunc_80();
     /* func_09D1D298_em17 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
+    /* func_09D27CA0_em17 */ virtual int vfunc_DC(unsigned char);
     /* func_09D27BC0_em17 */ virtual unsigned char vfunc_E0();
     /* func_09D27AC0_em17 */ virtual void vfunc_E4();
     /* func_09D27BB8_em17 */ virtual void vfunc_EC();
@@ -384,6 +393,7 @@ struct Unk089BBA8C : public Unk09AC46B0 {
     /* func_09D1A200_em20 */ virtual void vfunc_74();
     /* func_09D1A240_em20 */ virtual void vfunc_78();
     /* func_09D1A318_em20 */ virtual void vfunc_7C();
+    /* func_09D29200_em20 */ virtual void vfunc_80();
     /* func_09D2C780_em20 */ virtual void vfunc_84();
     /* func_09D1B500_em20 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09D2C680_em20 */ virtual void vfunc_E4();
@@ -443,6 +453,7 @@ struct Unk089BB990 : public Unk09AC46B0 {
     /* func_09D1A318_em21 */ virtual void vfunc_74();
     /* func_09D1A360_em21 */ virtual void vfunc_78();
     /* func_09D1A368_em21 */ virtual void vfunc_7C();
+    /* func_09D1BA68_em21 */ virtual void vfunc_80();
     /* func_09D1B540_em21 */ virtual void vfunc_84();
     /* func_09D1D2F8_em21 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09D28950_em21 */ virtual int vfunc_DC(unsigned char arg1);
@@ -524,6 +535,7 @@ struct Unk089BB798 : public Unk09AC46B0 {
     /* func_09D1A200_em40 */ virtual void vfunc_74();
     /* func_09D1ACF0_em40 */ virtual void vfunc_78();
     /* func_09D1A300_em40 */ virtual void vfunc_7C();
+    /* func_09D28D98_em40 */ virtual void vfunc_80();
     /* func_09D1AFD8_em40 */ virtual void vfunc_84();
     /* func_09D1B5A0_em40 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09D2C3A8_em40 */ virtual unsigned char vfunc_E0();
@@ -581,6 +593,7 @@ struct Unk089BECA0 : public Unk09AC46B0 {
     /* func_09D2E4F0_em54 */ virtual void vfunc_6C(short v);
     /* func_09D20E40_em54 */ virtual void vfunc_74();
     /* func_09D2B328_em54 */ virtual void vfunc_7C();
+    /* func_09D2C970_em54 */ virtual void vfunc_80();
     /* func_09D2E978_em54 */ virtual void vfunc_84();
     /* func_09D20478_em54 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09D2E980_em54 */ virtual int vfunc_DC(unsigned char kind);
@@ -626,6 +639,7 @@ struct Unk089BEE08 : public Unk09AC46B0 {
     /* func_09D1AB28_em55 */ virtual void vfunc_48();
     /* func_09D208C8_em55 */ virtual void vfunc_6C(short a1);
     /* func_09D1AF68_em55 */ virtual void vfunc_74();
+    /* func_09D1DD58_em55 */ virtual void vfunc_7C();
     /* func_09D1E908_em55 */ virtual void vfunc_80();
     /* func_09D20AA0_em55 */ virtual void vfunc_84();
     /* func_09D1A9C0_em55 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
@@ -694,8 +708,10 @@ struct Unk089BEF04 : public Unk09AC46B0 {
     /* func_09D20FC0_em58 */ virtual void vfunc_18();
     /* func_09D1AD58_em58 */ virtual void vfunc_40();
     /* func_09D1ACE0_em58 */ virtual void vfunc_48();
+    /* func_09D20D28_em58 */ virtual void vfunc_6C(short);
     /* func_09D1B5E0_em58 */ virtual void vfunc_74();
     /* func_09D1FE08_em58 */ virtual void vfunc_7C();
+    /* func_09D20560_em58 */ virtual void vfunc_80();
     /* func_09D20F00_em58 */ virtual void vfunc_84();
     /* func_09D1AB28_em58 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09D21970_em58 */ virtual void vfunc_AC(unsigned char *q);
@@ -823,6 +839,7 @@ struct Unk089BB69C : public Unk09AC46B0 {
     /* func_09D3DD60_em75 */ virtual void vfunc_6C(short a1);
     /* func_09D25FD0_em75 */ virtual void vfunc_74();
     /* func_09D26010_em75 */ virtual void vfunc_78();
+    /* func_09D35328_em75 */ virtual void vfunc_7C();
     /* func_09D36C88_em75 */ virtual void vfunc_80();
     /* func_09D3F3B0_em75 */ virtual void vfunc_84();
     /* func_09D3D608_em75 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
@@ -879,6 +896,7 @@ struct Unk089BB5A0 : public Unk09AC46B0 {
     /* func_09D1B4D8_em82 */ virtual void vfunc_74();
     /* func_09D1B518_em82 */ virtual void vfunc_78();
     /* func_09D1B5E8_em82 */ virtual void vfunc_7C();
+    /* func_09D29BD8_em82 */ virtual void vfunc_80();
     /* func_09D2CBE0_em82 */ virtual void vfunc_84();
     /* func_09D1C2D0_em82 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09D2D428_em82 */ virtual int vfunc_DC(unsigned char arg1);
@@ -940,6 +958,7 @@ struct Unk089BB4A4 : public Unk09AC46B0 {
     /* func_09D1A318_em83 */ virtual void vfunc_74();
     /* func_09D1A360_em83 */ virtual void vfunc_78();
     /* func_09D1A368_em83 */ virtual void vfunc_7C();
+    /* func_09D1BC60_em83 */ virtual void vfunc_80();
     /* func_09D1B738_em83 */ virtual void vfunc_84();
     /* func_09D1D6E0_em83 */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09D28F00_em83 */ virtual int vfunc_DC(unsigned char flag);
@@ -1319,6 +1338,7 @@ struct Unk089BC950 : public Unk09AC46B0 {
     /* func_09B15298_game_task */ virtual void vfunc_74();
     /* func_09B16868_game_task */ virtual void vfunc_78();
     /* func_09B152D8_game_task */ virtual void vfunc_7C();
+    /* func_09B15F10_game_task */ virtual void vfunc_80();
     /* func_09B161B8_game_task */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09B1C9E0_game_task */ virtual void vfunc_E4();
     /* func_09B1CAD0_game_task */ virtual void vfunc_EC();
@@ -1347,6 +1367,7 @@ struct Unk089BD130 : public Unk09AC46B0 {
     /* func_09AFE228_game_task */ virtual void vfunc_18();
     /* func_09B60FB8_game_task */ virtual void vfunc_40();
     /* func_09B60FC0_game_task */ virtual void vfunc_6C(short);
+    /* func_09B60EF0_game_task */ virtual void vfunc_74();
     /* func_09B60FD0_game_task */ virtual void vfunc_7C();
     /* func_09B61750_game_task */ virtual void vfunc_80();
     /* func_09B60FC8_game_task */ virtual void vfunc_84();
@@ -1447,7 +1468,9 @@ struct Unk089BCB48 : public Unk09AC46B0 {
     /* func_09B1DFA8_game_task */ virtual void vfunc_74();
     /* func_09B1DFA0_game_task */ virtual void vfunc_78();
     /* func_09B1E000_game_task */ virtual void vfunc_7C();
+    /* func_09B278E0_game_task */ virtual void vfunc_80();
     /* func_09B1D700_game_task */ virtual void vfunc_84();
+    /* func_09B265C8_game_task */ virtual void vfunc_88(unsigned short, unsigned short, unsigned char);
     /* func_09B28D00_game_task */ virtual int vfunc_DC(unsigned char kind);
     /* func_09B1D308_game_task */ virtual unsigned char vfunc_E0();
     /* func_09B1D300_game_task */ virtual void vfunc_E4();
@@ -1501,11 +1524,15 @@ struct Unk089BCC44 : public Unk09AC46B0 {
     /* func_09B30660_game_task */ virtual void vfunc_48();
     /* func_09B31CB8_game_task */ virtual unsigned char vfunc_54();
     /* func_09B438D0_game_task */ virtual void vfunc_6C(short mode);
+    /* func_09B30938_game_task */ virtual void vfunc_74();
     /* func_09B30C90_game_task */ virtual void vfunc_78();
     /* func_09B3FFE8_game_task */ virtual void vfunc_7C();
+    /* func_09B41C00_game_task */ virtual void vfunc_80();
     /* func_09B448C8_game_task */ virtual void vfunc_84();
+    /* func_09B30C98_game_task */ virtual void vfunc_88(unsigned short, unsigned short, unsigned char);
     /* func_09B448C0_game_task */ virtual void vfunc_8C();
     /* func_09B44948_game_task */ virtual void vfunc_C8(unsigned char *arg1);
+    /* func_09B44398_game_task */ virtual int vfunc_DC(unsigned char);
     /* func_09B44838_game_task */ virtual unsigned char vfunc_E0();
     /* func_09B437A0_game_task */ virtual void vfunc_E4();
     /* func_09B417A8_game_task */ virtual void vfunc_E8(signed char i);
@@ -1637,6 +1664,7 @@ struct Unk089BCF38 : public Unk09AC46B0 {
     /* func_09B58060_game_task */ virtual void vfunc_74();
     /* func_09B580A0_game_task */ virtual void vfunc_78();
     /* func_09B5AA80_game_task */ virtual void vfunc_7C();
+    /* func_09B5AE40_game_task */ virtual void vfunc_80();
     /* func_09B5B508_game_task */ virtual void vfunc_84();
     /* func_09B580A8_game_task */ virtual void vfunc_88(unsigned short a1, unsigned short a2, unsigned char a3);
     /* func_09B5B500_game_task */ virtual unsigned char vfunc_E0();

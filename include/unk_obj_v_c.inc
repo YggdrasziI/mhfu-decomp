@@ -44,5 +44,5 @@
     /* func_09AD4BC8_game_task */ virtual void vfunc_E8(signed char);
     /* func_09AD2590_game_task */ virtual void vfunc_EC();
     /* func_09AD2900_game_task */ virtual void vfunc_F0();
-    virtual void vfunc_F4();
-    virtual void vfunc_F8();
+    /* func_09AC90C0_game_task */ virtual void vfunc_F4();
+    /* func_09AB4B10_game_task */ virtual void vfunc_F8();

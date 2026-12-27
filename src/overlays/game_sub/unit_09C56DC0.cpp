@@ -10,11 +10,10 @@
 
 #include "unk_nodes.h"
 
-extern "C" void func_09C56DC0_game_sub(Unk09D19760_19BC0 *p);
-
-void func_09C56DC0_game_sub(Unk09D19760_19BC0 *p) {
-    Unk09D19760_19030_0 *o = p->unk24;
+/* func_09C56DC0_game_sub */
+void Unk09D19760_19BC0::vfunc_0C() {
+    Unk09D19760_19030_0 *o = this->unk24;
     if (o != 0) {
-        o->vfunc_10(p);
+        o->vfunc_10(this);
     }
 }

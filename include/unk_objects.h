@@ -106,6 +106,7 @@ struct Unk09AC46B0 : public UnkObj_A {
     /* func_09AC4700_game_task */ virtual ~Unk09AC46B0();
 #include "unk_obj_v_c.inc"
 #include "unk_obj_c.inc"
+    /* func_09AC4D30_game_task */ virtual void vfunc_0C();
     /* func_09AC47C0_game_task */ virtual void vfunc_10();
     /* set at 0x3FC by func_09AC4C30_game_task */ void func_09AC49D8_game_task();
     /* func_09ADA4B0_game_task */ virtual void vfunc_2C();

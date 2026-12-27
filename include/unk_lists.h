@@ -201,6 +201,7 @@ struct Unk089BD290 : public Unk09C18FD0_502C {
     /* func_09B692C0_game_task */ virtual int vfunc_18();
     /* func_09B68318_game_task */ virtual void vfunc_20();
     /* func_09B68D30_game_task */ virtual void vfunc_24();
+    /* func_09B68FD0_game_task */ virtual void vfunc_2C();
     void func_09B69058_game_task(struct UnkObj_A *);
     void func_09B681F0_game_task(UnkObj_A *, int, int);
 };
@@ -475,10 +476,10 @@ struct Unk089BD4B0_E0 {
 struct Unk089BD4B0 : public Unk09C18FD0_502C {
     Unk089BD4B0(); /* func_09B81FF0_game_task */
     /* func_09B82050_game_task */ virtual ~Unk089BD4B0();
-    virtual void vfunc_44(struct UnkObj_A *);
-    virtual void vfunc_48(struct UnkObj_A *);
-    virtual void vfunc_4C(struct UnkObj_A *);
-    virtual void vfunc_50(struct UnkObj_A *); /* called by func_09B83E80 */
+    /* func_09B84EB8_game_task */ virtual void vfunc_44(struct UnkObj_A *);
+    /* func_09B84EF8_game_task */ virtual void vfunc_48(struct UnkObj_A *);
+    /* func_09B84F10_game_task */ virtual void vfunc_4C(struct UnkObj_A *);
+    /* func_09B84F50_game_task */ virtual void vfunc_50(struct UnkObj_A *); /* called by func_09B83E80 */
     /* 0xE0 */ Unk089BD4B0_E0 unkE0;
     /* 0x140 */ unsigned char unk140;
     char pad141[0xF];
@@ -517,8 +518,8 @@ struct Unk089BD504 : public Unk09C18FD0_502C {
 struct Unk089BD548 : public Unk09C18FD0_502C {
     Unk089BD548(); /* func_09B854F0_game_task */
     /* func_09B85528_game_task */ virtual ~Unk089BD548();
-    virtual void vfunc_44(struct UnkObj_A *); /* called by func_09B855A0 */
-    virtual void vfunc_48(); /* called by func_09B86678 and func_09B85EC8 */
+    /* func_09B867E0_game_task */ virtual void vfunc_44(struct UnkObj_A *); /* called by func_09B855A0 */
+    /* func_09B86820_game_task */ virtual void vfunc_48(); /* called by func_09B86678 and func_09B85EC8 */
     /* func_09B856F0_game_task */ virtual void vfunc_10(Unk09C18FD0_50A0 *);
     /* func_09B85CF0_game_task */ virtual void vfunc_14(int);
     /* func_09B85D78_game_task */ virtual void vfunc_20();
@@ -1102,6 +1103,7 @@ struct Unk089BDBE8_60 {
 /* table D_089BDBE8 */
 struct Unk089BDBE8 : public Unk09D19760_19030_0 {
     /* func_09C5B880_game_sub */ virtual ~Unk089BDBE8();
+    /* func_09C5AEA8_game_sub */ virtual void vfunc_10(struct Unk09D19760_19BC0 *);
     /* 0x60 */ Unk089BDBE8_60 unk60[2];
     /* 0xC0 */ short unkC0;
     char padC2[0xE];
@@ -1975,6 +1977,7 @@ struct Unk089BE020 : public Unk09D19760_19030_0 {
     /* func_09CA75F8_game_sub */ virtual void vfunc_10(Unk09D19760_19BC0 *arg1);
     /* func_09CA79D0_game_sub */ virtual void vfunc_14();
     /* func_09CA79F0_game_sub */ virtual void vfunc_1C();
+    /* func_09CA7BC8_game_sub */ virtual void vfunc_20();
     int func_09CA7DE0_game_sub(int, int, int, int, int, Vec *, int);
 };
 

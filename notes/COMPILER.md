@@ -614,4 +614,14 @@ several (unit_088614DC: the classes Unk089BAB18, UnkObj_A_80, Unk089BAB34), the 
 A slot that is 0 is a pure virtual function (UnkObj_A::vfunc_38, three of Unk089BACBC).
 
 In the split: segment type `.vtables` (`tools/psp/splat_ext`) with the name of the C++ unit; the fourth word of a line of
-config/ULES01213/member_symbols.txt names the unit whose copy stays. The tables of the overlays are still data, in unit_089BAEDC.
+config/ULES01213/member_symbols.txt names the unit whose copy stays.
+
+The 499 tables of the overlays (0x089BAEFC-0x089CBA6C) come from their C++ units too. Their code is in the overlay and
+the tables are in BOOT.BIN: `tools/psp/detached.py` makes, from the object of the unit and the linked overlay, an object
+with the `.vtables` section alone (`<unit>.vtables.o`), and splat.boot.yaml lists these objects by address. A group of
+overlays has its own copy of the tables of the shared base classes: the member_symbols file of the module names the unit
+that holds the copy. The order in a module is not always that of the addresses of the units: the ten monsters of game_task
+(destructors 09AB46F0-09AB4AB0) have their tables in descending order.
+
+Two tables stay data, D_089BAEDC and D_089BAEEC (unit_089BAEDC): their first word is not zero (RTTI), so they are of the
+runtime library.

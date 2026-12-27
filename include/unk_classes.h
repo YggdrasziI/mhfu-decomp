@@ -96,6 +96,10 @@ struct Unk089BAEA4 : public UnkObj_A_80_110 {
 /* table D_089BDA5C */
 struct Unk089BDA5C : public Unk089BD4B0 {
     /* func_09B9E9B8_game_task */ virtual ~Unk089BDA5C();
+    /* func_09B9E978_game_task */ virtual void vfunc_44(struct UnkObj_A *);
+    /* func_09B9E988_game_task */ virtual void vfunc_48(struct UnkObj_A *);
+    /* func_09B9E990_game_task */ virtual void vfunc_4C(struct UnkObj_A *);
+    /* func_09B9E9A8_game_task */ virtual void vfunc_50(struct UnkObj_A *);
 };
 
 /* table D_089BDB1C */

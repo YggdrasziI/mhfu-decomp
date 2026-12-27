@@ -204,6 +204,8 @@ def cc_variables(source: str, module: project.Module) -> dict | None:
         variables["cc_wrap"] += "".join(f"--symbol-names {file} " for file in symbol_files(module))
         if UNUSED_FUNCTIONS:
             variables["cc_wrap"] += f'--unused-function "{ninja_syntax.escape(UNUSED_FUNCTIONS)}" '
+    if source in detached_sources():
+        variables["cc_wrap"] = variables.get("cc_wrap", "") + "--detached-section .vtables "
     # a unit with an `.init` entry in the split: the name the split gives to its static initialiser
     init = ROOT / "asm" / version / module.name / "data" / Path(source).relative_to("src").with_suffix(".init.s")
     if source in init_sources(module.splat) and init.is_file():
@@ -236,6 +238,18 @@ def init_sources(module_splat: str) -> set:
     """Sources of the units whose static initialiser (`.init`) the split names."""
     text = (ROOT / config_dir / module_splat).read_text(encoding="utf-8")
     return {f"src/{u}.cpp" for u in re.findall(r"\[0x[0-9A-Fa-f]+, \.init, ([\w/]+)\]", text)}
+
+
+@functools.cache
+def detached_sources() -> set:
+    """Sources whose virtual tables (`.vtables`) the split of another module names: the tables
+    of the overlays are in the main program (tools/psp/detached.py)."""
+    found = set()
+    for module in modules():
+        text = (ROOT / config_dir / module.splat).read_text(encoding="utf-8")
+        found |= {f"src/{u}.cpp" for u in re.findall(r"\[0x[0-9A-Fa-f]+, \.vtables, ([\w/]+)\]", text)
+                  if source_module(f"src/{u}.cpp") != module.name}
+    return found
 
 
 def write_if_changed(path: Path, text: str) -> None:
@@ -398,6 +412,42 @@ def merge_interior_labels(module: str, text: str) -> str:
     return text
 
 
+@functools.cache
+def function_names(module: str) -> dict[int, str]:
+    """Functions of a module, as its split names them: address -> name."""
+    names = {}
+    for f in (ROOT / "asm" / version / module).rglob("*.s"):
+        if m := re.fullmatch(r"func_([0-9A-F]{8})(?:_\w+)?", f.stem):
+            names[int(m.group(1), 16)] = f.stem  # the file of one function: no need to read it
+            continue
+        for m in re.finditer(r"^glabel (\w+)\n(?:\s*\n)*\s*/\* [0-9A-F]+ ([0-9A-F]{8}) ", f.read_text(), re.M):
+            names[int(m.group(2), 16)] = m.group(1)
+    return names
+
+
+def write_detached_asm(module: str, unit: str, elsewhere: set) -> Path:
+    """Original of the virtual tables of one unit of another module. The split of this
+    module writes the addresses of that one as numbers: they get the names that its sources
+    use, with the suffix of the module only for its own functions ([compiler] member_names). The addresses of the functions of
+    a third module are added to `elsewhere`."""
+    text = (ROOT / "asm" / version / module / "data" / f"{unit}.vtables.s").read_text()
+    names = function_names(source_module(f"src/{unit}.cpp"))
+    here = function_names(module)
+
+    def word(m: re.Match) -> str:
+        address = int(m.group(2), 16)
+        name = here.get(address) or names.get(address)
+        if name is None:
+            elsewhere.add(address)
+        return m.group(1) + (name or f"func_{address:08X}")
+
+    text = re.sub(r"(\.word\s+)(?:0x|D_|func_)([0-9A-F]{8})(?<!0{8})\b\w*", word, text)
+    out = build_dir / "target" / f"{unit}.vtables.s"
+    (ROOT / out).parent.mkdir(parents=True, exist_ok=True)
+    write_if_changed(ROOT / out, re.sub(r"^nonmatching \S+\n", "", text, flags=re.M))
+    return out
+
+
 def write_target_asm(module: str, unit: str) -> Path | None:
     """Assembly of the original functions of one C unit, in address order, then the
     data splat wrote for it (`.data, <unit>` entries and the like), so that objdiff
@@ -545,6 +595,7 @@ def main() -> None:
     renames = "".join(f"--rename-section {r} " for r in project.CONFIG["compiler"].get("rename_sections", []))
     n.rule("cc", f"$python {psp}/compile.py --depfile-mw $out.d ${{cc_wrap}}{renames}{posix(tool('objcopy'))} $out {posix(cc_command)} -c $cc_flags -o $out $in",
            description="CC $in", depfile="$out.d", deps="gcc")
+    n.rule("detached", f"$python {psp}/detached.py .vtables $elf $in $out", description="TABLES $out")
     n.rule("bin", f"{tool('objcopy')} -I binary -O elf32-littlemips -B mips $in $out",
            description="BIN $in")
     n.rule("ld", f"$python {psp}/link.py {posix(tool('ld'))} $script $map $out $ld_flags $undefined",
@@ -573,6 +624,7 @@ def main() -> None:
     if not args.no_split:
         split_modules()
     for module in modules():
+        elsewhere = set()  # functions of a third module in the tables of write_detached_asm
         ld_script = build_dir / f"{module.name}.ld"
         if not (ROOT / ld_script).exists():
             split(module)
@@ -613,6 +665,17 @@ def main() -> None:
                     unit_objs.append(target_obj)
                 units.append(unit_entry)
                 unit_objs.append(obj)
+            elif src.endswith(".vtables"):
+                # the virtual tables of a unit of another module, with the addresses of its link
+                unit = Path(src).relative_to(build_dir / "src").with_suffix("").as_posix()
+                elf = posix(build_dir / f"{source_module(f'src/{unit}.cpp')}.elf")
+                n.build(obj, "detached", f"{src[:-len('.vtables')]}.cpp.o", implicit=[elf, f"{psp}/detached.py"],
+                        variables={"elf": elf})
+                target_obj = posix(build_dir / "target" / f"{unit}.vtables.o")
+                n.build(target_obj, "as", posix(write_detached_asm(module.name, unit, elsewhere)), implicit=as_deps)
+                units.append({"name": f"{unit}.vtables", "base_path": obj, "target_path": target_obj,
+                              "metadata": {"complete": True, "source_path": f"src/{unit}.cpp"}})
+                unit_objs += [target_obj, obj]
             else:
                 n.build(obj, "bin", src, implicit=[posix(binutils_stamp)])
         # NonMatching units: a source of src/ the linker script does not name. Its
@@ -640,6 +703,11 @@ def main() -> None:
             nonmatching.append(source)
         elf = build_dir / f"{module.name}.elf"
         undefined = undefined_symbols(module)
+        if elsewhere:
+            # splat lists the symbols that code uses: not those of these tables only
+            tables = build_dir / f"{module.name}.undefined_tables.ld"
+            write_if_changed(ROOT / tables, "".join(f"PROVIDE(func_{a:08X} = 0x{a:08X});\n" for a in sorted(elsewhere)))
+            undefined.append(tables)
         n.build(posix(elf), "ld", objs, implicit=[posix(ld_script), f"{psp}/link.py"] + [posix(u) for u in undefined],
                 variables={"script": posix(ld_script), "map": posix(elf.with_suffix(".map")),
                            "undefined": " ".join(f"-T {posix(u)}" for u in undefined)})

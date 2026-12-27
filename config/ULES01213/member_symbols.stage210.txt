@@ -1,7 +1,7 @@
 # The copies that stage210 has of the tables and inline functions of the base classes of the effects (include/unk_effects.h);
 # they replace the lines of member_symbols.txt for its sources.
-__vt__11Unk089BACBC D_089C912C extern
-__vt__11Unk089BAB34 D_089C911C extern
+__vt__11Unk089BACBC D_089C912C extern unit_09D63648
+__vt__11Unk089BAB34 D_089C911C extern unit_09D63648
 __dt__11Unk089BAB34Fv func_09D649F8_stage210 extern unit_09D63648
 __dt__11Unk089BACBCFv func_09D64A18_stage210 extern unit_09D63648
 vfunc_10__11Unk089BACBCFv func_09D64A48_stage210 extern unit_09D63648

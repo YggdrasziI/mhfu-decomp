@@ -14,13 +14,14 @@ struct Unk09C18FD0_502C;
 /* table D_089BD22C; destructor func_09B629F0 */
 struct Unk089BD22C {
     virtual ~Unk089BD22C() {}
+    virtual void vfunc_0C() = 0;
     static void operator delete(void *) {}
 };
 /* table D_089BD23C */
 struct Unk09C18FD0_50A0 : public Unk089BD22C {
     Unk09C18FD0_50A0();          /* func_09B629A8 */
     virtual ~Unk09C18FD0_50A0(); /* func_09B62978 */
-    virtual void vfunc_0C();     /* func_09B67030 */
+    /* func_09B67030_game_task */ virtual void vfunc_0C();
 #else
 typedef struct Unk09C18FD0_50A0 {
     /* 0x0 */ void *unk0; /* table of virtual functions */
@@ -77,20 +78,20 @@ typedef struct Unk09C18FD0_502C {
     /* func_09B67110 */ virtual ~Unk09C18FD0_502C();
     static void *operator new(size_t, void *); /* func_09B67158 */
     static void operator delete(void *); /* func_09B67160 */
-    virtual void vfunc_0C();
-    virtual void vfunc_10(struct Unk09C18FD0_50A0 *);
-    virtual void vfunc_14(int);
-    virtual int vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
+    /* func_09B67168_game_task */ virtual void vfunc_0C();
+    /* func_09B671A8_game_task */ virtual void vfunc_10(struct Unk09C18FD0_50A0 *);
+    /* func_09B671B0_game_task */ virtual void vfunc_14(int);
+    /* func_09B68148_game_task */ virtual int vfunc_18();
+    /* func_09B68150_game_task */ virtual void vfunc_1C();
+    /* func_09B671B8_game_task */ virtual void vfunc_20();
+    /* func_09B671E8_game_task */ virtual void vfunc_24();
+    /* func_09B67258_game_task */ virtual void vfunc_28();
+    /* func_09B672C8_game_task */ virtual void vfunc_2C();
+    /* func_09B672D8_game_task */ virtual void vfunc_30();
+    /* func_09B672E8_game_task */ virtual void vfunc_34();
+    /* func_09B672F8_game_task */ virtual void vfunc_38();
+    /* func_09B67320_game_task */ virtual void vfunc_3C();
+    /* func_09B67330_game_task */ virtual void vfunc_40();
     void func_09B671B0_game_task(int);
     void func_09B671B8_game_task();
     void func_09B671E8_game_task();
@@ -272,13 +273,13 @@ typedef struct Unk09D19760_19030_0 {
     /* func_09C56E20 */ virtual ~Unk09D19760_19030_0();
     static void *operator new(size_t, void *); /* func_09C56EC8 */
     static void operator delete(void *); /* func_09C56ED0 */
-    virtual void vfunc_0C();
-    virtual void vfunc_10(struct Unk09D19760_19BC0 *);
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
+    /* func_09C56E68_game_sub */ virtual void vfunc_0C();
+    /* func_09C56EA8_game_sub */ virtual void vfunc_10(struct Unk09D19760_19BC0 *);
+    /* func_09C56EB0_game_sub */ virtual void vfunc_14();
+    /* func_09C56ED8_game_sub */ virtual void vfunc_18();
+    /* func_09C56F58_game_sub */ virtual void vfunc_1C();
+    /* func_09C56F60_game_sub */ virtual void vfunc_20();
+    /* func_09C56F68_game_sub */ virtual void vfunc_24();
     void func_09C56EB8_game_sub(struct UnkObj_A_50 *, struct UnkObj_A_80 *, struct UnkObj_A_70 *);
     void func_09C56ED8_game_sub();
     void func_09C56F68_game_sub();
