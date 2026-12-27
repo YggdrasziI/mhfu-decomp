@@ -22,7 +22,7 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-void Unk089BE3F0::func_09CC3800_game_sub(s32 arg1, char *arg2) {
+void Unk089BE3F0::func_09CC3800_game_sub(s32 arg1, Unk089BE3F0_34 *arg2) {
     this->unk4 = 3;
     this->unk8 = 0;
     this->unkC = 0;

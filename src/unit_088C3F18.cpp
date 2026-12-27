@@ -80,7 +80,7 @@ void func_088C4644(Unk09A4F060 *arg0, Unk089BE3D0_34 *arg1) {
     o->func_09CC3480_game_sub(arg1);
 }
 
-void func_088C473C(Unk09A4F060 *arg0, s32 arg1, char *arg2) {
+void func_088C473C(Unk09A4F060 *arg0, s32 arg1, Unk089BE3F0_34 *arg2) {
     Unk089BE3F0 *o = make<Unk089BE3F0>(arg0);
     func_088C7130(arg0, o);
     Unk09A4F060_0 *a = arg0->unk0;

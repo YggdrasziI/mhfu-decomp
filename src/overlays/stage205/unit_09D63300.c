@@ -13,6 +13,11 @@ typedef signed short s16;
 #include "unk_effects.h"
 #include "unk_vec.h"
 
+
+typedef struct {
+    Unk089BE4F0_34 unk0;
+    u32 unkC; /* zero, read by no code */
+} UnkRec10;
 typedef struct {
     Unk089BE510_34 unk0;
     u32 unk50[16]; /* zero, read by no code */
@@ -127,9 +132,7 @@ Vec D_09D635E0_stage205[8] = {
     { 8800.0f, 0.0f, 10250.0f, 0.0f },
 };
 
-u32 D_09D63660_stage205[4] = {
-    0x00080004, (u32)D_09D635C0_stage205, (u32)D_09D635E0_stage205, 0x00000000,
-};
+UnkRec10 D_09D63660_stage205 = { { 4, 8, D_09D635C0_stage205, D_09D635E0_stage205 }, 0 };
 
 UnkRec90 D_09D63670_stage205 = {
     { { 9150.0f, -100.0f, 4500.0f, 0.0f }, { 10850.0f, 2000.0f, 15500.0f, 0.0f }, { 9150.0f, 200.0f, 4500.0f, 0.0f }, 0x3FF, 0, 0x1FFF, 0, 2, { 0 } },

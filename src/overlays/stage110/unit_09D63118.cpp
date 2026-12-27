@@ -19,7 +19,7 @@ extern Vec D_09D63D00_stage110;
 extern Vec D_09D63D10_stage110;
 
 extern void func_088C3640(Unk09A4F060 *, s32, Unk089BE1F0_34 *);
-extern void func_088C473C(Unk09A4F060 *, s32, char *);
+extern void func_088C473C(Unk09A4F060 *, s32, Unk089BE3F0_34 *);
 extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, unsigned char, short, s32);
 extern void func_088C4200(Unk09A4F060 *, s32, s32, s32, s32, Vec *, s32, s32, s32, Vec *, u16);
 

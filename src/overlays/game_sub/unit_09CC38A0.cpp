@@ -95,18 +95,18 @@ void Unk089BE3F0::vfunc_0C() {
     s32 i;
     s32 j;
     u8 c;
-    char *p;
+    Unk089BE3F0_34 *p;
     f32 x, z;
     u32 a;
 
-    vec_set(&pos, 0.0f, 0.0f, *(f32 *)(this->unk34 + 4), 0.0f);
-    for (i = 0; i < *(s16 *)(this->unk34 + 0x1A); i++) {
-        pos.x = *(f32 *)(this->unk34 + 0);
-        for (j = 0; j < *(s16 *)(this->unk34 + 0x18); j++) {
+    vec_set(&pos, 0.0f, 0.0f, this->unk34->unk4, 0.0f);
+    for (i = 0; i < this->unk34->unk1A; i++) {
+        pos.x = this->unk34->unk0;
+        for (j = 0; j < this->unk34->unk18; j++) {
             p = this->unk34;
-            c = (*(u8 **)(p + 0x1C) + i * *(s16 *)(p + 0x18))[j];
+            c = (p->unk1C + i * p->unk18)[j];
             if (c != 0xFF) {
-                if (func_088160F0(D_089CBBE4, &pos, *(f32 *)(p + 0x10), -*(f32 *)(p + 0x14)) != 0) {
+                if (func_088160F0(D_089CBBE4, &pos, p->unk10, -p->unk14) != 0) {
                     z = pos.z;
                     x = pos.x;
                     mtx_identity(m);
@@ -114,17 +114,17 @@ void Unk089BE3F0::vfunc_0C() {
                     m[14] = z;
                     m[13] = 0.0f;
                     p = this->unk34;
-                    if (*(u16 **)(p + 0x20) != 0) {
-                        a = (*(u16 **)(p + 0x20) + i * *(s16 *)(p + 0x18))[j];
+                    if (p->unk20 != 0) {
+                        a = (p->unk20 + i * p->unk18)[j];
                         rot_y(m, 6.2831855f * (360.0f * (f32)a / 65536.0f / 360.0f));
                     }
                     func_08862354(m, (char *)this->unk2C->unk10);
                     func_0886171C((UnkObj_A_50 *)(this->unk2C), 0, (UnkObj_A_70 *)(this->unk30), c & 0xF);
                 }
             }
-            pos.x += *(f32 *)(this->unk34 + 8);
+            pos.x += this->unk34->unk8;
         }
-        pos.z += *(f32 *)(this->unk34 + 0xC);
+        pos.z += this->unk34->unkC;
     }
 }
 

@@ -190,8 +190,22 @@ typedef struct Unk089BE4D0_34 {
     /* 0x20 */ Vec unk20;
 } Unk089BE4D0_34;
 
+/* A grid of cells, drawn by Unk089BE3F0. */
+typedef struct Unk089BE3F0_34 {
+    /* 0x0 */ float unk0; /* x of the first cell */
+    /* 0x4 */ float unk4; /* z of the first cell */
+    /* 0x8 */ float unk8; /* step in x */
+    /* 0xC */ float unkC; /* step in z */
+    /* 0x10 */ float unk10;
+    /* 0x14 */ float unk14;
+    /* 0x18 */ short unk18; /* cells in a row */
+    /* 0x1A */ short unk1A; /* rows */
+    /* 0x1C */ unsigned char *unk1C; /* what a cell draws, 0xFF: nothing */
+    /* 0x20 */ unsigned short *unk20; /* angle of each cell, or 0 */
+} Unk089BE3F0_34;
+
 typedef struct Unk089BE4F0_34 {
-    char pad0[0x2];
+    /* 0x0 */ unsigned short unk0;
     /* 0x2 */ unsigned short unk2;
     /* 0x4 */ unsigned short *unk4;
     /* 0x8 */ Vec *unk8;
@@ -678,13 +692,13 @@ struct Unk089BE3D0 : public Unk089BACBC {
 struct Unk089BE3F0 : public Unk089BACBC {
     Unk089BE3F0() { unk18 = 0x11; }
     /* its implicit destructor: func_09CC3C80_game_sub */
-    /* 0x34 */ char *unk34;
+    /* 0x34 */ Unk089BE3F0_34 *unk34;
     char pad38[0x8];
     /* 0x40 */ int unk40;
     /* 0x44 */ int unk44;
     /* 0x48 */ int unk48;
     char pad4C[0x4];
-    void func_09CC3800_game_sub(int, char *);
+    void func_09CC3800_game_sub(int, Unk089BE3F0_34 *);
     /* func_09CC38A0_game_sub */ virtual void vfunc_0C();
     /* func_09CC3B28_game_sub */ virtual void vfunc_10();
     /* func_09CC3BA8_game_sub */ virtual void vfunc_14();

@@ -28,6 +28,7 @@ options:
   symbol_addrs_path:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
+    - config/ULES01213/symbol_addrs.stage080.txt
   reloc_addrs_path: config/ULES01213/reloc_addrs.stage080.txt
   undefined_funcs_auto_path: build/ULES01213/stage080.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/stage080.undefined_syms_auto.txt

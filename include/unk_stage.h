@@ -453,4 +453,12 @@ typedef struct Unk09A4F060 {
 } Unk09A4F060;
 #endif
 
+typedef struct Unk089C30C8_98 {
+    /* 0x0 */ short unk0;
+    /* 0x2 */ unsigned short unk2;
+    /* 0x4 */ unsigned short unk4;
+    /* 0x6 */ char pad6[0x2];
+    /* 0x8 */ char *unk8;
+} Unk089C30C8_98;
+
 #endif

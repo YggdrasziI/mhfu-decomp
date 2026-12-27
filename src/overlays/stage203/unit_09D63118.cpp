@@ -12,9 +12,9 @@ extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 typedef float f32;
 
-extern char D_09D635B8_stage203[];
+extern Unk089BE3F0_34 D_09D635B8_stage203[];
 
-extern void func_088C473C(Unk09A4F060 *, s32, char *);
+extern void func_088C473C(Unk09A4F060 *, s32, Unk089BE3F0_34 *);
 extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, unsigned char, short, s32);
 
 static inline void vec_zero(Vec *dst) {

@@ -11,11 +11,11 @@ extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089BE370_34 D_09D63680_stage019[];
-extern char D_09D63770_stage019[];
+extern Unk089BE3F0_34 D_09D63770_stage019[];
 extern Vec D_09D637A0_stage019[];
 
 extern void func_088C435C(Unk09A4F060 *, Unk089BE370_34 *);
-extern void func_088C473C(Unk09A4F060 *, s32, char *);
+extern void func_088C473C(Unk09A4F060 *, s32, Unk089BE3F0_34 *);
 extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, unsigned char, short, s32);
 
 void Unk089C03FC::vfunc_24() {

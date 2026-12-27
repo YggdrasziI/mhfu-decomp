@@ -11,9 +11,9 @@ extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089BE370_34 D_09D634B8_stage002[];
-extern char D_09D634F0_stage002[];
+extern Unk089BE3F0_34 D_09D634F0_stage002[];
 extern void func_088C435C(Unk09A4F060 *, Unk089BE370_34 *);
-extern void func_088C473C(Unk09A4F060 *, s32, char *);
+extern void func_088C473C(Unk09A4F060 *, s32, Unk089BE3F0_34 *);
 
 void Unk089BF780::vfunc_24() {
     func_088C435C(D_09A4F060, D_09D634B8_stage002);
