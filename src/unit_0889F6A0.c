@@ -5,26 +5,23 @@
  */
 
 #include "unk_msg.h"
-
-typedef struct {
-    s32 w[18];
-} T48;
+#include "unk_snddrv.h"
 
 extern void func_088A4184(void);
-extern s32 func_088A4248(s32);
-extern T48 D_09A0C838[32];
+extern Unk09A0E3CC *func_088A4248(s32);
+extern Unk09A0C838 D_09A0C838[32];
 
 s32 func_0889F6A0(void) {
-    T48 t;
+    Unk09A0C838 t;
     s32 i;
-    T48 *p;
+    Unk09A0C838 *p;
 
-    clear((char *) &t, sizeof(T48));
+    clear((char *) &t, sizeof(Unk09A0C838));
     func_088A4184();
     for (i = 0, p = D_09A0C838; i < 32; i++, p++) {
         *p = t;
-        p->w[0] = 0;
-        p->w[4] = func_088A4248(i);
+        p->unk0 = 0;
+        p->unk10 = func_088A4248(i);
     }
     return 0;
 }

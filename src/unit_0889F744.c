@@ -3,12 +3,10 @@
  * Bounds (hypothesis): one function between unrelated code.
  */
 
-typedef struct {
-    char data[72];
-} Entry;
+#include "unk_snddrv.h"
 
-extern Entry D_09A0C838[];
+extern Unk09A0C838 D_09A0C838[];
 
-Entry *func_0889F744(unsigned int i) {
+Unk09A0C838 *func_0889F744(unsigned int i) {
     return &D_09A0C838[i & 0x1F];
 }

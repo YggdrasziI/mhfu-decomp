@@ -3,24 +3,19 @@
  * Bounds (hypothesis): one function (steps a global list cursor) between unrelated code.
  */
 
-typedef struct Node {
-    char pad0[4];
-    char *unk4;
-    char pad8[4];
-    struct Node *next;
-} Node;
+#include "unk_snddrv.h"
 
-extern Node *D_09A0C5D0;
+extern Unk09A0C638 *D_09A0C5D0;
 
-char *func_0889F47C(void) {
-    Node *n = D_09A0C5D0;
+Unk09A0C838 *func_0889F47C(void) {
+    Unk09A0C638 *n = D_09A0C5D0;
 
     if (n == 0) {
         return 0;
     }
-    n = n->next;
+    n = n->unkC;
     D_09A0C5D0 = n;
-    if (n->next == 0) {
+    if (n->unkC == 0) {
         D_09A0C5D0 = 0;
         return 0;
     }

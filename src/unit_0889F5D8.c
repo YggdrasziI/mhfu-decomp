@@ -1,38 +1,33 @@
 /* unit_0889F5D8: 0x0889F5D8-0x0889F6A0 (ULES01213) */
 
+#include "unk_snddrv.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
 
-typedef struct Node {
-    s32 unk0;
-    void *id;
-    struct Node *prev;
-    struct Node *next;
-} Node;
-
 extern s32 D_09A0C5DC;
-extern Node *D_09A0C5E0;
+extern Unk09A0C638 *D_09A0C5E0;
 extern s32 D_09A0C5EC;
-extern Node *D_09A0C5F4;
+extern Unk09A0C638 *D_09A0C5F4;
 
-s32 func_0889F5D8(s32 *arg0) {
-    Node *node;
-    Node *next;
+s32 func_0889F5D8(Unk09A0C838 *arg0) {
+    Unk09A0C638 *node;
+    Unk09A0C638 *next;
 
     if (D_09A0C5DC == 0) {
         return 0x8000001C;
     }
-    node = D_09A0C5E0->next;
-    for (next = node->next; next != 0; next = next->next) {
-        if (node->id == arg0) {
-            node->prev->next = next;
-            node->next->prev = node->prev;
+    node = D_09A0C5E0->unkC;
+    for (next = node->unkC; next != 0; next = next->unkC) {
+        if (node->unk4 == arg0) {
+            node->unk8->unkC = next;
+            node->unkC->unk8 = node->unk8;
             D_09A0C5DC--;
-            node->prev = D_09A0C5F4->prev;
-            node->next = D_09A0C5F4;
-            node->prev->next = node;
-            node->next->prev = node;
+            node->unk8 = D_09A0C5F4->unk8;
+            node->unkC = D_09A0C5F4;
+            node->unk8->unkC = node;
+            node->unkC->unk8 = node;
             D_09A0C5EC++;
             return 0;
         }

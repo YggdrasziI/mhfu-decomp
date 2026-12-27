@@ -3,19 +3,21 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_snddrv.h"
+
 typedef int s32;
 
-extern char *D_09A0C5D4;
+extern Unk09A0C638 *D_09A0C5D4;
 extern s32 D_09A0C5DC;
-extern char *D_09A0C5E0;
+extern Unk09A0C638 *D_09A0C5E0;
 
-char *func_0889F4BC(void) {
-    char *temp_v1;
+Unk09A0C838 *func_0889F4BC(void) {
+    Unk09A0C638 *temp_v1;
 
     if (D_09A0C5DC == 0) {
         return 0;
     }
-    temp_v1 = *(char **)(D_09A0C5E0 + 0xC);
+    temp_v1 = D_09A0C5E0->unkC;
     D_09A0C5D4 = temp_v1;
-    return *(char **)(temp_v1 + 4);
+    return temp_v1->unk4;
 }

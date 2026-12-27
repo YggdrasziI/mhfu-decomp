@@ -3,13 +3,15 @@
  * Next step of the list walk started by func_0889F4BC.
  */
 
+#include "unk_snddrv.h"
+
 typedef int s32;
 
-extern char *D_09A0C5D4;
+extern Unk09A0C638 *D_09A0C5D4;
 extern s32 D_09A0C5DC;
 
-char *func_0889F4F0(void) {
-    char *temp_v1;
+Unk09A0C838 *func_0889F4F0(void) {
+    Unk09A0C638 *temp_v1;
 
     if (D_09A0C5DC == 0) {
         return 0;
@@ -17,11 +19,11 @@ char *func_0889F4F0(void) {
     if (D_09A0C5D4 == 0) {
         return 0;
     }
-    temp_v1 = *(char **)(D_09A0C5D4 + 0xC);
+    temp_v1 = D_09A0C5D4->unkC;
     D_09A0C5D4 = temp_v1;
-    if (*(char **)(temp_v1 + 0xC) == 0) {
+    if (temp_v1->unkC == 0) {
         D_09A0C5D4 = 0;
         return 0;
     }
-    return *(char **)(temp_v1 + 4);
+    return temp_v1->unk4;
 }

@@ -6,13 +6,10 @@
  * the parameter differently.
  */
 
+#include "unk_snddrv.h"
+
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    s32 unk0;
-    char unk4[0x3C];
-} Msg;
 
 extern char D_089B2374;
 extern char D_089B237C;
@@ -20,26 +17,26 @@ extern char D_089B2384;
 extern s32 D_09A0B564;
 extern s32 D_09A0B568;
 extern int printf(char *, ...);
-extern s32 func_0889F1CC(s32, Msg *);
+extern s32 func_0889F1CC(s32, Unk09A0B5D0 *);
 extern s32 func_0889FB94(void);
 extern void func_088A0958(void);
 extern void func_088A0BF4(void);
-extern void func_088A0BFC(Msg *);
-extern void func_088A0C10(Msg *);
-extern void func_088A0C74(Msg *);
-extern void func_088A0D70(Msg *);
-extern void func_088A0DB0(Msg *);
-extern void func_088A0DB8(Msg *);
-extern void func_088A10E0(Msg *);
-extern void func_088A10E8(Msg *);
-extern void func_088A10F0(Msg *);
-extern void func_088A10F8(Msg *);
-extern void func_088A11F0(Msg *);
+extern void func_088A0BFC(Unk09A0B5D0 *);
+extern void func_088A0C10(Unk09A0B5D0 *);
+extern void func_088A0C74(Unk09A0B5D0 *);
+extern void func_088A0D70(Unk09A0B5D0 *);
+extern void func_088A0DB0(Unk09A0B5D0 *);
+extern void func_088A0DB8(Unk09A0B5D0 *);
+extern void func_088A10E0(Unk09A0B5D0 *);
+extern void func_088A10E8(Unk09A0B5D0 *);
+extern void func_088A10F0(Unk09A0B5D0 *);
+extern void func_088A10F8(Unk09A0B5D0 *);
+extern void func_088A11F0(Unk09A0B5D0 *);
 extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 
 s32 func_0889F9C4(void) {
-    Msg msg;
+    Unk09A0B5D0 msg;
     s32 ret;
     s32 temp_a0;
     s32 temp_v1;

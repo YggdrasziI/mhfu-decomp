@@ -1,5 +1,7 @@
 /* unit_088A4408: 0x088A4408-0x088A4504 (ULES01213) */
 
+#include "unk_snddrv.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -11,24 +13,7 @@ extern s32 func_08897524(s32, s32, s32, s32);
 extern s32 func_088973F8(s32);
 extern s32 func_08897434(s32);
 
-typedef struct {
-    char unk0[0x6];
-    u16 unk6;
-    char unk8[0x4];
-    s32 unkC;
-    s16 unk10;
-    s16 unk12;
-    u16 unk14;
-    u16 unk16;
-    u16 unk18;
-    char unk1A[0x6];
-    u16 unk20;
-    u16 unk22;
-    s32 unk24;
-    s32 unk28;
-} T;
-
-void func_088A4408(T *arg0) {
+void func_088A4408(Unk09A0E3CC *arg0) {
     s32 bit;
     s32 flags;
 
@@ -46,7 +31,7 @@ void func_088A4408(T *arg0) {
             func_08897580(arg0->unk6, arg0->unk16, arg0->unk18);
             break;
         case 0x4000:
-            func_08897524(arg0->unk6, arg0->unk24, arg0->unk28, 1);
+            func_08897524(arg0->unk6, (s32)arg0->unk24, arg0->unk28, 1);
             func_088973F8(arg0->unk6);
             break;
         case 0x8000:

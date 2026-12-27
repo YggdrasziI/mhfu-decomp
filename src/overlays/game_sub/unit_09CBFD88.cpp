@@ -131,7 +131,7 @@ void Unk089BE330::vfunc_0C() {
     mtx_trans(&m, this->unk50.x, this->unk50.y, this->unk50.z);
     mtx_euler(&m, this->unk40, *(f32 *)((char *)this->unk34 + 8), 0.0f);
     func_08862354(&m, (char *)this->unk2C->unk10);
-    func_0886171C(this->unk2C, 0, this->unk30, (u8)this->unk3C);
+    func_0886171C(this->unk2C, 0, this->unk30, *(u8 *)&this->unk3C);
 }
 
 /* func_09CBFEE0_game_sub, overlay game_sub.ovl (ULES01213)

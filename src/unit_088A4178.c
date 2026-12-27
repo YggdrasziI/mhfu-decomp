@@ -6,29 +6,12 @@
  * file), so the unit runs from func_088A4178 to the end of func_088A4344.
  */
 
+#include "unk_snddrv.h"
+
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-/* 0x2C-byte entry of the 32-entry table D_09A0E3CC. */
-typedef struct {
-    s32 unk0;
-    u16 unk4;
-    u16 unk6;
-    char unk8[0x4];
-    s32 unkC;
-    u16 unk10;
-    u16 unk12;
-    u16 unk14;
-    u16 unk16;
-    u16 unk18;
-    char unk1A[0x6];
-    u16 unk20;
-    u16 unk22;
-    char *unk24;
-    s32 unk28;
-} T;
 
 extern char D_09A0E3A0;
 extern s32 D_09A0E3B0;
@@ -38,16 +21,16 @@ extern s32 D_09A0E3BC;
 extern s32 D_09A0E3C0;
 extern s32 D_09A0E3C4;
 extern s32 D_09A0E3C8;
-extern s32 D_09A0E3CC;
+extern Unk09A0E3CC D_09A0E3CC[32];
 
-extern int memset(s32 *, s32, s32);
+extern int memset(void *, s32, s32);
 extern s32 sceKernelSuspendDispatchThread(void);
 extern s32 sceKernelResumeDispatchThread(s32);
 extern s32 func_088A3554(void);
 extern void func_088A412C(void);
-extern void func_088A4408(void *);
+extern void func_088A4408(Unk09A0E3CC *);
 
-void func_088A4344(T *arg0);
+void func_088A4344(Unk09A0E3CC *arg0);
 
 static char *func_088A4178(void) {
     return &D_09A0E3A0;
@@ -55,18 +38,18 @@ static char *func_088A4178(void) {
 
 void func_088A4184(void) {
     s32 var_s1;
-    char *var_s0;
+    Unk09A0E3CC *var_s0;
 
     func_088A412C();
-    memset(&D_09A0E3CC, 0, 0x580);
+    memset(D_09A0E3CC, 0, sizeof(D_09A0E3CC));
     var_s1 = 0;
-    var_s0 = (char *) (&D_09A0E3CC);
+    var_s0 = D_09A0E3CC;
     do {
-        *(s16 *)(var_s0 + 6) = var_s1;
-        *(s32 *)(var_s0 + 8) = (s32) (1 << var_s1);
-        func_088A4344((T *) (var_s0));
+        var_s0->unk6 = var_s1;
+        var_s0->unk8 = (s32) (1 << var_s1);
+        func_088A4344(var_s0);
         var_s1 += 1;
-        var_s0 += 0x2C;
+        var_s0 += 1;
     } while (var_s1 < 0x20);
     memset(&D_09A0E3B0, 0, 0x1C);
     D_09A0E3B0 = -1;
@@ -78,14 +61,14 @@ void func_088A4184(void) {
     D_09A0E3C8 = 0;
 }
 
-char *func_088A4248(u32 arg0) {
+Unk09A0E3CC *func_088A4248(u32 arg0) {
     if (arg0 >= 0x20U) {
         return 0;
     }
-    return (char *)&D_09A0E3CC + (arg0 * 0x2C);
+    return &D_09A0E3CC[arg0];
 }
 
-void func_088A4280(T *arg0) {
+void func_088A4280(Unk09A0E3CC *arg0) {
     s32 state;
 
     if (arg0->unk6 < 0x20) {
@@ -98,7 +81,7 @@ void func_088A4280(T *arg0) {
     }
 }
 
-void func_088A42F0(T *arg0) {
+void func_088A42F0(Unk09A0E3CC *arg0) {
     s32 state;
 
     if (arg0->unk6 < 0x20) {
@@ -109,7 +92,7 @@ void func_088A42F0(T *arg0) {
     }
 }
 
-void func_088A4344(T *arg0) {
+void func_088A4344(Unk09A0E3CC *arg0) {
     s32 state = sceKernelSuspendDispatchThread();
     arg0->unk10 = 0;
     arg0->unk12 = 0;

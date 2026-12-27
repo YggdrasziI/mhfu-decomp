@@ -3,32 +3,24 @@
  * Bounds (hypothesis): 1 function between unit_088A1500 and unit_088A16A4.
  */
 
+#include "unk_snddrv.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct {
-    char unk0[0x8];
-    s32 unk8;
-} Inner;
-
-typedef struct {
-    char unk0[0x10];
-    Inner *unk10;
-} Node;
-
 extern s32 D_09A0B564;
 extern s32 D_09A0B568;
-extern Node *func_0889F4BC(void);
-extern Node *func_0889F4F0(void);
-extern Node *func_0889F444(void);
-extern Node *func_0889F47C(void);
+extern Unk09A0C838 *func_0889F4BC(void);
+extern Unk09A0C838 *func_0889F4F0(void);
+extern Unk09A0C838 *func_0889F444(void);
+extern Unk09A0C838 *func_0889F47C(void);
 extern s32 func_0889F42C(void);
 extern s32 func_0889F438(void);
 extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 
 s32 func_088A1554(char *arg0) {
-    Node *node;
+    Unk09A0C838 *node;
     s32 temp_a0;
     s32 temp_v1;
     s32 a;
