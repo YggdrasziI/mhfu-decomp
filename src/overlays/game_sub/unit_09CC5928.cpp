@@ -22,7 +22,7 @@ typedef void (Unk089BACBC::*PMF)();
 extern "C" {
 
 extern u32 *D_089CC000;
-extern void func_08862354(f32 *, char *);
+extern void func_08862354(f32 *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
@@ -215,7 +215,7 @@ void Unk089BE470::vfunc_0C() {
     this->unk80.m[12] = ax;
     this->unk80.m[13] = ay;
     this->unk80.m[14] = az;
-    func_08862354(this->unk80.m, (char *)this->unk2C->unk10);
+    func_08862354(this->unk80.m, this->unk2C->unk10);
     func_0886171C(this->unk2C, 0, this->unk30, this->unk34->unk0);
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;

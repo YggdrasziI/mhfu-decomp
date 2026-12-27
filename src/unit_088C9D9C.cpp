@@ -26,7 +26,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-extern void func_08862354(float *, char *);
+extern void func_08862354(float *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, u8);
 }
 
@@ -160,7 +160,7 @@ void Unk09A4F060_0::vfunc_90(UnkObj_A_50 *arg1, Unk09A4F060_0_90 *arg2, unsigned
         rot_z(m.m, ang);
     }
     rot_y(m.m, arg2->unk8);
-    func_08862354(m.m, (char *)arg1->unk10);
+    func_08862354(m.m, arg1->unk10);
     func_0886171C(arg1, 0, &this->unk70, arg3);
-    func_08862354(this->unk10, (char *)arg1->unk10);
+    func_08862354(this->unk10, arg1->unk10);
 }

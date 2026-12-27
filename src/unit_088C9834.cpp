@@ -15,7 +15,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern "C" {
-extern void func_08862354(float *, char *);
+extern void func_08862354(float *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 }
 
@@ -87,7 +87,7 @@ void Unk09A4F060_0::vfunc_84(UnkObj_A_50 *arg1, Unk09A4F060_0_84 *arg2, unsigned
         m[13] = ty;
         m[14] = tz;
     }
-    func_08862354(m, (char *)arg1->unk10);
+    func_08862354(m, arg1->unk10);
     func_0886171C(arg1, 0, &this->unk70, arg3);
-    func_08862354(this->unk10, (char *)arg1->unk10);
+    func_08862354(this->unk10, arg1->unk10);
 }

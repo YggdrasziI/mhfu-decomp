@@ -55,7 +55,7 @@ extern u16 D_09CD0538_game_sub[];
 extern u16 D_09CD0550_game_sub[];
 
 extern s32 memcmp(void *, void *, s32);
-extern char *func_09C28958_game_sub(Unk09CFBBC8 *, Unk089CC438_696FC *);
+extern Unk089CC438_4A58 *func_09C28958_game_sub(Unk09CFBBC8 *, Unk089CC438_696FC *);
 extern s32 func_088581C0(Unk089CC438 *, u16);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09C289F0_game_sub(Unk09CFBBC8 *, s32);
@@ -66,7 +66,7 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
     u32 max;
     u16 h28;
     s32 sel;
-    char *s0;
+    Unk089CC438_4A58 *s0;
     u32 v;
     u64 w;
     u32 bits;
@@ -109,13 +109,13 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
     rec = &D_089CC438->unk4A0.unk6974C[a1];
     other = 0;
     if (memcmp(D_089CC438->unk4A0.unk672B8.unk248, &rec->unk60, 8) == 0) {
-        s0 = (char *)&D_089CC438->unk4A0.unk672B8;
+        s0 = &D_089CC438->unk4A0.unk672B8;
         tbl = D_09CD0280_game_sub;
     } else if ((s0 = func_09C28958_game_sub(a0, rec)) != 0) {
         tbl = D_09CD0350_game_sub;
         other = 1;
     } else {
-        s0 = (char *)&D_089CC438->unk4A0.unk672B8;
+        s0 = &D_089CC438->unk4A0.unk672B8;
         tbl = D_09CD0400_game_sub;
     }
     mask = 1 << func_088581C0(D_089CC438, (u16)rec->unk2A);
@@ -123,7 +123,7 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
     max = 0;
     min = 0xFF;
     for (i = 0; i < 11; i++) {
-        v = *(u16 *)(s0 + 0x628 + i * 2);
+        v = s0->unk628[i];
         if (max < v) {
             imax = i;
             max = v;
@@ -134,7 +134,7 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
     }
     cnt = 0;
     for (i = 0; i < 11; i++) {
-        if (*(u16 *)(s0 + 0x628 + i * 2) == min) {
+        if (s0->unk628[i] == min) {
             buf[cnt] = i;
             cnt++;
         }
@@ -145,21 +145,21 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
 
     cnt6 = 0;
     for (k = 0; k < 6; k++) {
-        if (*(u32 *)(s0 + 0x2AC + k * 0x14) >> 15) {
+        if (s0->unk2AC[k][0].unk1) {
             cnt6++;
         }
     }
     full6 = cnt6 == 6;
-    h26 = *(u16 *)(s0 + 0x26);
-    h28 = *(u16 *)(s0 + 0x28);
+    h26 = s0->unk20[3];
+    h28 = s0->unk20[4];
     sum = 0;
-    sum += *(u16 *)(s0 + 0x20);
-    sum += *(u16 *)(s0 + 0x22);
-    sum += *(u16 *)(s0 + 0x24);
+    sum += s0->unk20[0];
+    sum += s0->unk20[1];
+    sum += s0->unk20[2];
     sum += h26;
     sum += h28;
-    sum += *(u16 *)(s0 + 0x2A);
-    sum += *(u16 *)(s0 + 0x2C);
+    sum += s0->unk20[5];
+    sum += s0->unk20[6];
     n = 0;
     sum2 = 0;
     gmax = 0;
@@ -180,9 +180,9 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
     sc = 0;
     nc = 0;
     for (j = 0; j < 13; j++) {
-        if (*(s8 *)(s0 + 0xB90 + j * 0x40) != 0) {
+        if (s0->unkB90[j].unk0 != 0) {
             nc++;
-            sc += *(u8 *)(s0 + 0xB93 + j * 0x40);
+            sc += s0->unkB90[j].unk3;
         }
     }
     sc += nc;
@@ -245,7 +245,7 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
         case 13:
             cnt13 = 0;
             for (m = 0; m < 23; m++) {
-                if (*(u32 *)(s0 + 0x250 + m * 4) >> 15) {
+                if (s0->unk250[m].unk1) {
                     cnt13++;
                 }
             }
@@ -292,7 +292,7 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
             }
             break;
         case 2:
-            w = *(u64 *)(s0 + 0x148);
+            w = s0->unk148;
             bits = 0;
             b = 1;
             for (k2 = 0; k2 < 48; k2++, b <<= 1) {
@@ -318,10 +318,10 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
             break;
         case 3:
             lvl = 0;
-            if (*(u8 *)(s0 + 0x97) >= 3) {
+            if (s0->unk97 >= 3) {
                 lvl = 1;
             }
-            if (*(u8 *)(s0 + 0x97) >= 6) {
+            if (s0->unk97 >= 6) {
                 lvl = 2;
             }
             if (other) {
@@ -359,7 +359,7 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
             s32 k4;
             u32 c1;
 
-            w = *(u64 *)(s0 + 0x148);
+            w = s0->unk148;
             c1 = 0;
             c2 = 0;
             b = 1;

@@ -27,7 +27,7 @@ typedef void (Unk089BACBC::*PMF)();
 extern "C" {
 
 extern u32 *D_089CC000;
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
@@ -101,7 +101,7 @@ void Unk089BB20C::vfunc_0C() {
     D_089CC000 += 1;
     mtx_scale(&m, this->unk50.x, this->unk50.y, this->unk50.z);
     mtx_trans(&m, this->unk40.x, this->unk40.y, this->unk40.z);
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     func_08862D34((UnkObj_A_50 *)this->unk2C, this->unk3E, 2);
     func_08862BB8((UnkObj_A_50 *)this->unk2C, this->unk3E, this->unk39);
     func_088629DC((UnkObj_A_50 *)this->unk2C, this->unk3E, 0xFF, 0xFF, 0xFF);

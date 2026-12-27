@@ -17,7 +17,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760;
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern f32 func_09B89FD8_game_task(f32);
 extern f32 func_09B8A000_game_task(f32, f32);
@@ -197,7 +197,7 @@ void Unk089BD6A4::vfunc_10(Unk09C18FD0_50A0 *part) {
             return;
         }
         v3_set(&m.m[12], part->unk20.x, part->unk20.y, part->unk20.z);
-        func_08862354(&m, (char *)mdl->unk10);
+        func_08862354(&m, mdl->unk10);
         func_0886171C(mdl, 0, pal, (u8)n);
     }
 }

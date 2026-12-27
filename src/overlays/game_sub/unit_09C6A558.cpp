@@ -50,7 +50,7 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760_game_sub;
 
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
@@ -230,7 +230,7 @@ void Unk089BDD28::vfunc_10(Unk09D19760_19BC0 *arg1) {
         rot_z(&m, ANG(this->unk29 << 8));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         v3_set(&m.m[12], this->unk10.x, this->unk10.y, this->unk10.z);
-        func_08862354(&m, (char *)this->unk2C->unk10);
+        func_08862354(&m, this->unk2C->unk10);
         set_col(&col, k);
         func_08862800(this->unk2C, (u16)mode, col.r, col.g, col.b);
         func_088629DC(this->unk2C, (u16)mode, col.r, col.g, col.b);
@@ -247,7 +247,7 @@ void Unk089BDD28::vfunc_10(Unk09D19760_19BC0 *arg1) {
         rot_z(&m, ANG(this->unk2A << 8));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         v3_set(&m.m[12], this->unk10.x, this->unk10.y, this->unk10.z);
-        func_08862354(&m, (char *)this->unk2C->unk10);
+        func_08862354(&m, this->unk2C->unk10);
         set_col(&col, 0);
         func_08862800(this->unk2C, (u16)mode, col.r, col.g, col.b);
         func_088629DC(this->unk2C, (u16)mode, col.r, col.g, col.b);
@@ -264,7 +264,7 @@ void Unk089BDD28::vfunc_10(Unk09D19760_19BC0 *arg1) {
         rot_z(&m, ANG(this->unk2B << 8));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         v3_set(&m.m[12], this->unk10.x, this->unk10.y, this->unk10.z);
-        func_08862354(&m, (char *)this->unk2C->unk10);
+        func_08862354(&m, this->unk2C->unk10);
         set_col(&col, 0);
         func_08862800(this->unk2C, (u16)mode, col.r, col.g, col.b);
         func_088629DC(this->unk2C, (u16)mode, col.r, col.g, col.b);
@@ -295,7 +295,7 @@ void Unk089BDD28::vfunc_10(Unk09D19760_19BC0 *arg1) {
             rot_xyz(&m, ANG(this->unk2A << 8), ANG(this->unk2B << 8), (u16)(c + (u16)(this->unk2A << 8)));
         }
         v3_set(&m.m[12], this->unk10.x, this->unk10.y, this->unk10.z);
-        func_08862354(&m, (char *)this->unk2C->unk10);
+        func_08862354(&m, this->unk2C->unk10);
         draw2(mdl, tex, mode2, k);
     }
     *D_089CC000 = 0xE7000001;

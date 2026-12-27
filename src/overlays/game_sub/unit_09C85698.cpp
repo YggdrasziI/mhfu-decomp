@@ -18,7 +18,7 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089BDE18 *func_09C2EA90_game_sub(Unk09D19760 *pool);
 
-char *func_09C85698_game_sub(s32 kind, s16 id)
+Unk089BDE18 *func_09C85698_game_sub(s32 kind, s16 id)
 {
     Unk089BDE18 *e;
 
@@ -40,7 +40,7 @@ char *func_09C85698_game_sub(s32 kind, s16 id)
         g->unk19030.unk0 = e;
         g->unk19030.unk4 += 1;
     }
-    return (char *)e;
+    return e;
 }
 
 }

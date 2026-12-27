@@ -61,7 +61,7 @@ extern void func_09C19340(Unk09CFB798 *);
 extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern void func_09C1C260(Unk09CFB898 *, s32, s32);
 extern void func_09C1C2E0(Unk09CFB898 *, s32, s32);
-extern char *func_09C1C3D8(Unk09CFB898 *, s32, s32);
+extern Unk089CC438_390 *func_09C1C3D8(Unk09CFB898 *, s32, s32);
 extern s32 func_09C1C6D0(Unk09CFB898 *, s32, s32);
 extern void func_09C1E368(Unk09CFB898 *, u8);
 
@@ -81,10 +81,11 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
     char buf[0x100];
     Unk088CE05C *obj;
     Unk089BB034 *pl;
-    char *ent;
+    Unk089CC438_696FC *ent;
+    Unk089CC438_696FC *ch;
     char *s1;
     char *s3;
-    char *r;
+    Unk089CC438_390 *r;
     u8 *p;
     s8 *q;
     u16 id;
@@ -746,22 +747,22 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                             self->unk2C.unk10 = 0;
                             break;
                         case 0x52:
-                            ent = (char *)&D_089CC438->unk4A0.unk69254.unk8[pl->unk1E6];
-                            num = *(s16 *)(ent + 0x14);
-                            if (func_09A9F888_lobby_task(self, *(u16 *)(ent + 0x12), num) == 1) {
-                                *(s16 *)(ent + 0x12) = 0;
-                                *(s16 *)(ent + 0x14) = 0;
+                            ent = &D_089CC438->unk4A0.unk69254.unk8[pl->unk1E6];
+                            num = ent->unk12.unk2;
+                            if (func_09A9F888_lobby_task(self, ent->unk12.unk0, num) == 1) {
+                                ent->unk12.unk0 = 0;
+                                ent->unk12.unk2 = 0;
                                 func_09C1C260(D_09CFB898, pl->unk1E6, 1);
                             }
                             self->unk2C.unk10 = 0;
                             break;
                         case 0x53:
-                            ent = (char *)&D_089CC438->unk4A0.unk69254.unk8[pl->unk1E6];
+                            ent = &D_089CC438->unk4A0.unk69254.unk8[pl->unk1E6];
                             func_09C1C260(D_09CFB898, pl->unk1E6, 4);
                             if (self->unk2C.unkC == 0) {
                                 func_09A7BA50_lobby_task(self, 0);
                                 have = self->unk12DA4[0].unk2;
-                                num = *(s16 *)(ent + 0x14);
+                                num = ent->unk12.unk2;
                                 if (have + self->unk12DA4[0].unk4 >= num) {
                                     if (have > 0) {
                                         if (have < num) {
@@ -770,19 +771,19 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                                             have = num;
                                             num = 0;
                                         }
-                                        func_0885ACA8(D_08A62C50, *(u16 *)(ent + 0x12), -have);
+                                        func_0885ACA8(D_08A62C50, ent->unk12.unk0, -have);
                                         func_088D893C(obj);
                                     }
                                     if (num > 0) {
                                         func_0885B9E0(D_08A62C50, self->unk12DA4[0].unk0, num);
                                     }
                                     if ((s16)func_0885AED0(D_08A62C50, self->unk12DA4[0].unk0) + func_0885C33C(D_08A62C50, self->unk12DA4[0].unk0) == 0) {
-                                        func_08830728(D_089CBBEC, 1, 0x11, *(s16 *)(ent + 0x12));
+                                        func_08830728(D_089CBBEC, 1, 0x11, (s16)ent->unk12.unk0);
                                     } else {
-                                        func_08830728(D_089CBBEC, 1, 0x10, *(s16 *)(ent + 0x12));
+                                        func_08830728(D_089CBBEC, 1, 0x10, (s16)ent->unk12.unk0);
                                     }
-                                    *(s16 *)(ent + 0x12) = 0;
-                                    *(s16 *)(ent + 0x14) = 0;
+                                    ent->unk12.unk0 = 0;
+                                    ent->unk12.unk2 = 0;
                                     if ((u8)func_09C1C6D0(D_09CFB898, pl->unk1E6, 0xF) == 1) {
                                         func_09C1E368(D_09CFB898, pl->unk1E6);
                                     }
@@ -791,8 +792,8 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                                     self->unk0 = 0x24;
                                     self->unk4 = 0x55;
                                     r = func_09C1C3D8(D_09CFB898, pl->unk1E6, 1);
-                                    *(u16 *)(ent + 0x12) = *(u16 *)r;
-                                    *(s16 *)(ent + 0x14) = *(s16 *)(r + 2);
+                                    ent->unk12.unk0 = r->unk0;
+                                    ent->unk12.unk2 = r->unk2;
                                     self->unk2C.unk10 = 0x1C;
                                     self->unk14[0] = 1;
                                     return;
@@ -810,11 +811,11 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                             self->unk14[0] = 1;
                             return;
                         case 0x55:
-                            ent = (char *)&D_089CC438->unk4A0.unk69254.unk8[pl->unk1E6];
-                            num = *(s16 *)(ent + 0x14);
-                            if (func_09A9F888_lobby_task(self, *(u16 *)(ent + 0x12), num) == 1) {
-                                *(s16 *)(ent + 0x12) = 0;
-                                *(s16 *)(ent + 0x14) = 0;
+                            ent = &D_089CC438->unk4A0.unk69254.unk8[pl->unk1E6];
+                            num = ent->unk12.unk2;
+                            if (func_09A9F888_lobby_task(self, ent->unk12.unk0, num) == 1) {
+                                ent->unk12.unk0 = 0;
+                                ent->unk12.unk2 = 0;
                                 func_09C1C260(D_09CFB898, pl->unk1E6, 1);
                             }
                             self->unk2C.unk10 = 0;
@@ -845,24 +846,24 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                                     off = 0x80;
                                     break;
                             }
-                            ent = (char *)&D_089CC438->unk4A0.unk6974C[pl->unk1E6];
+                            ch = &D_089CC438->unk4A0.unk6974C[pl->unk1E6];
                             if (func_09A9F888_lobby_task(self, 0x396, cnt) == 1) {
-                                *(u16 *)(ent + 0x20) |= on;
-                                *(u16 *)(ent + 0x20) &= ~off;
+                                ch->unk20 |= on;
+                                ch->unk20 &= ~off;
                             }
                             self->unk2C.unk10 = 0;
                             break;
                         case 0x61:
-                            ent = (char *)&D_089CC438->unk4A0.unk6974C[pl->unk1E6];
-                            if (func_09A9F888_lobby_task(self, 0x414, *(u8 *)(ent + 0x24)) == 1) {
-                                *(u8 *)(ent + 0x24) = 0;
+                            ch = &D_089CC438->unk4A0.unk6974C[pl->unk1E6];
+                            if (func_09A9F888_lobby_task(self, 0x414, ch->unk24) == 1) {
+                                ch->unk24 = 0;
                             }
                             self->unk2C.unk10 = 0;
                             break;
                         case 0x62:
-                            ent = (char *)&D_089CC438->unk4A0.unk6974C[pl->unk1E6];
-                            if (func_09A9F888_lobby_task(self, 0x415, *(u8 *)(ent + 0x25)) == 1) {
-                                *(u8 *)(ent + 0x25) = 0;
+                            ch = &D_089CC438->unk4A0.unk6974C[pl->unk1E6];
+                            if (func_09A9F888_lobby_task(self, 0x415, ch->unk25) == 1) {
+                                ch->unk25 = 0;
                             }
                             self->unk2C.unk10 = 0;
                             break;

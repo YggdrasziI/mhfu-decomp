@@ -36,7 +36,7 @@ typedef struct Ang {
 
 extern "C" {
 
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
@@ -294,7 +294,7 @@ void Unk089BB22C::vfunc_0C() {
     mtx_identity(&m);
     rot_xyz(&m, this->unk70.x, this->unk70.y, this->unk70.z);
     mtx_set_trans(&m, this->unk50.x, this->unk50.y, this->unk50.z);
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     func_08862BB8((UnkObj_A_50 *)this->unk2C, this->unk3A, 0xFF);
     func_08862800((UnkObj_A_50 *)this->unk2C, this->unk3A, 0xFF, 0xFF, 0xFF);
     func_088629DC((UnkObj_A_50 *)this->unk2C, this->unk3A, 0xFF, 0xFF, 0xFF);

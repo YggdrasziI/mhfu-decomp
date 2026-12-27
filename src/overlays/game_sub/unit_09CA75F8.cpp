@@ -23,7 +23,7 @@ typedef float f32;
 
 extern "C" {
 
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -236,7 +236,7 @@ void Unk089BE020::vfunc_10(Unk09D19760_19BC0 *arg1) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     switch (this->unk60) {
     case 0xD:
         func_088629DC(this->unk2C, this->unk62, 0xFF, 0xFF, 0xFF);

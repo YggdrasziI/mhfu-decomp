@@ -125,7 +125,7 @@ s32 func_088C0E58(Unk09A44C60 *arg0) {
                 }
                 obj->vfunc_24(id, obj->vfunc_20(id), -1);
                 obj->unk4 |= 4;
-                obj->unk53A = func_0885187C(D_089CC438, n, 2);
+                obj->unk536[2] = func_0885187C(D_089CC438, n, 2);
                 func_088D2C14(obj);
                 (arg0->unk998)++;
             }

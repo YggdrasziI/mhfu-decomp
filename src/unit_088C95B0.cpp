@@ -21,7 +21,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_08862354(char *, char *);
+extern void func_08862354(char *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, u8);
 }
 
@@ -55,7 +55,7 @@ void Unk09A4F060_0::vfunc_7C(UnkObj_A_50 *arg1, Unk09A4F060_0_7C *arg2, unsigned
     m[12] = x;
     m[13] = y;
     m[14] = z;
-    func_08862354((char *)m, (char *)arg1->unk10);
+    func_08862354((char *)m, arg1->unk10);
     func_0886171C(arg1, 0, &this->unk70, arg3);
-    func_08862354((char *)this->unk10, (char *)arg1->unk10);
+    func_08862354((char *)this->unk10, arg1->unk10);
 }

@@ -14,7 +14,7 @@ typedef float f32;
 extern "C" {
 
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
@@ -40,7 +40,7 @@ void Unk089BF314::vfunc_10(Unk09D19760_19BC0 *arg1) {
 
     vec_set(&rot, 0.0f, 0.0f, this->unk6C, 0.0f);
     func_08861E9C(&this->unk80, &rot, &this->unk10, 3, &m);
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     func_08862800(this->unk2C, 7, this->unk64_0[0], this->unk64_0[1], this->unk64_0[2]);
     func_088629DC(this->unk2C, 7, this->unk64_0[0], this->unk64_0[1], this->unk64_0[2]);
     func_08862BB8(this->unk2C, 7, this->unk64_0[3]);

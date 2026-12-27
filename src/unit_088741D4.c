@@ -17,5 +17,5 @@ extern void memcpy(void *, void *, s32);
 
 void func_088741D4(Unk08A62CB4 *arg0) {
     Unk088CE05C *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    memcpy((char *)D_089CC438 + 0x43C8, (char *)p + 0x568, 0x60);
+    memcpy(D_089CC438->unk4A0.unk3F28, p->unk568, 0x60);
 }

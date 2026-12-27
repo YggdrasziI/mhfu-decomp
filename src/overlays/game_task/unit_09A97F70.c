@@ -25,7 +25,7 @@ extern Col D_09CD33F0[];
 extern u8 D_09BB76B8_game_task[][3];
 extern u8 D_09BB76D0_game_task[][3];
 
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern Unk09CD3438 *func_09C34360(Unk09D19760 *, u16);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
@@ -49,7 +49,7 @@ void func_09A97F70_game_task(Unk09A652A0 *a0, Mtx *m, u8 mode, s16 id) {
 
     w = &D_09D19760->unk19040[0];
     t = &D_09D19760->unk19460[0];
-    func_08862354(m, (char *)w->unk10);
+    func_08862354(m, w->unk10);
     switch (mode) {
     case 1:
         idx = a0->unk69A;

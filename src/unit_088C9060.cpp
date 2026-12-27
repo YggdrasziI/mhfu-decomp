@@ -16,7 +16,7 @@ typedef float f32;
 extern "C" {
 extern u32 *D_089CC000;
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
-extern void func_08862354(f32 *, char *);
+extern void func_08862354(f32 *, float *);
 }
 
 static inline void mtx_identity(float *dst) {
@@ -134,9 +134,9 @@ void Unk09A4F060_0::vfunc_74(UnkObj_A_50 *arg1, Unk09A4F060_0_74 *arg2, unsigned
     } else if (arg2->unk0 & 4) {
         rot_z(m, arg2->unk8);
     }
-    func_08862354(m, (char *)arg1->unk10);
+    func_08862354(m, arg1->unk10);
     func_0886171C(arg1, 0, &this->unk70, arg3);
-    func_08862354(this->unk10, (char *)arg1->unk10);
+    func_08862354(this->unk10, arg1->unk10);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
     *D_089CC000 = 0x4B000000;

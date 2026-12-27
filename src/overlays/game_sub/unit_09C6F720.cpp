@@ -49,7 +49,7 @@ extern u8 D_09CEABEA_game_sub[];
 
 extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08861C7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u8 arg4, u32 arg5);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u8 arg4, Col arg5);
 
@@ -366,7 +366,7 @@ void Unk089BDD78::vfunc_10(Unk09D19760_19BC0 *a1) {
         apply_rot_z(&m, rot.z);
         break;
     }
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     GE_PUT(0xDBFF0006);
     if ((u32)(this->unk24 - 1) < 2) {
         func_08861C7C(this->unk2C, this->unk30, &m, mode, k, (u32)(255.0f * p->unk34));

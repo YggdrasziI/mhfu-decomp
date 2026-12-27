@@ -19,7 +19,7 @@ extern Unk09D19760 *D_09D19760;
 extern s16 D_09C0B6C0_game_task[];
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -142,7 +142,7 @@ void Unk089BDA18::vfunc_10(Unk09C18FD0_50A0 *node) {
         mtx_scale(&m, this->unkA0.x, this->unkA0.x, this->unkA0.x);
         v3_set(&m.m[12], node->unk20.x, node->unk20.y, node->unk20.z);
         rot_xyz(&m, 0.0f, ANG(this->unk90[1]), 0.0f);
-        func_08862354(&m, (char *)mdl->unk10);
+        func_08862354(&m, mdl->unk10);
         mode = D_09C0B6C0_game_task[this->unkD];
         if (mode == 0x37) {
             n = func_08862748((UnkObj_A_50_0 *)(*(char **)mdl), mode);

@@ -37,7 +37,7 @@ extern void func_08823DB0(Unk089CBBEC *);
 extern s32 func_08823E18(Unk089CBBEC *, s32);
 extern void func_08824B14(Unk089CBBEC *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
-extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
+extern UnkObj_A *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_08813388(Unk089CBBE4 *, s32);
@@ -76,7 +76,7 @@ void Unk09A0FDC4::func_09A77168_lobby_task() {
         }
         break;
     case 3:
-        o = (UnkObj_A *)func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1B);
+        o = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1B);
         if (o != 0) {
             o->unk200.x = 10792.0f;
             o->unk200.y = -8.0f;

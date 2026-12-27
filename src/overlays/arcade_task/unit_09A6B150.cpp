@@ -79,7 +79,7 @@ s32 Unk089BAD98::func_09A6B150_arcade_task(s8 arg1) {
         obj = (Unk09A652A0 *)func_088DB608(D_09A4F0C4, n);
         obj->vfunc_24(1, obj->vfunc_20(1), -1);
         obj->unk4 |= 4;
-        obj->unk53A = func_0885187C(D_089CC438, n, 2);
+        obj->unk536[2] = func_0885187C(D_089CC438, n, 2);
         func_088D2C14(obj);
         return 1;
     }

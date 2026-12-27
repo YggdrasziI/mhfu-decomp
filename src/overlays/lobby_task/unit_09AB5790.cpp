@@ -75,7 +75,7 @@ extern void func_088140E4(Unk089CBBE4 *, Vec *);
 extern void func_08814104(Unk089CBBE4 *, Vec *);
 extern void func_08814268(Unk089CBBE4 *, Vec *, Vec *, Vec *);
 extern void func_0884CDE4(Unk089CBFFC *, Mtx *);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
@@ -527,7 +527,7 @@ void Unk089BAFB8::vfunc_0C() {
         vec_rot_y(&ofs, 6.2831855f * (360.0f * (float)this->unk1F4 / 65536.0f / 360.0f) +
                             D_09B07CE4_lobby_task[KIND][0]);
         vec_add((Vec *)&world.m[12], *(Vec *)&world.m[12], ofs);
-        func_08862354(&world, (char *)a->unk10);
+        func_08862354(&world, a->unk10);
         func_0886171C(a, 0, (UnkObj_A_70 *)b, (u8)(this->unk4E0 + 0x11));
     }
     bone2 = mdl->unk110[0];

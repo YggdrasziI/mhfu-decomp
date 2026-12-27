@@ -13,7 +13,7 @@ typedef float f32;
 
 extern "C" {
 
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -76,7 +76,7 @@ void Unk089BDD50::func_09C6C440_game_sub(Unk09D19760_19BC0 *arg1) {
     mtx_scale(&m, this->unk3C, this->unk3C, this->unk3C);
     v3_set(&m.m[12], this->unk10.x, 30.0f + this->unk10.y, this->unk10.z);
     rot_y(&m, ANG((u32)*(u16 *)&this->unk3A));
-    func_08862354(&m, (char *)this->unk2C + 0x10);
+    func_08862354(&m, this->unk2C->unk10);
     n = (u8)func_08862748((UnkObj_A_50_0 *)this->unk2C->unk0, 0x3A);
     p = func_08862768((UnkObj_A_50_0 *)this->unk2C->unk0, 0x3A, 0);
     for (i = 0; i < n; i++) {

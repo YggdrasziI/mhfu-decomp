@@ -45,11 +45,11 @@ s32 func_09C55FA0_game_sub(Unk09A652A0 *arg0, s32 arg1) {
     char *p;
 
     p = *(char **)((char *)D_089A9448 + arg0->unk4E0 * 20);
-    a = p[(u16)arg0->unk536];
+    a = p[arg0->unk536[0]];
     ret = 0;
-    d = (*(char **)((char *)D_089A9458 + arg0->unk4E0 * 20))[arg0->unk540];
-    c = (*(char **)((char *)D_089A9450 + arg0->unk4E0 * 20))[*(u16 *)((char *)arg0 + 0x53C)];
-    b = (*(char **)((char *)D_089A9454 + arg0->unk4E0 * 20))[arg0->unk53E];
+    d = (*(char **)((char *)D_089A9458 + arg0->unk4E0 * 20))[arg0->unk536[5]];
+    c = (*(char **)((char *)D_089A9450 + arg0->unk4E0 * 20))[arg0->unk536[3]];
+    b = (*(char **)((char *)D_089A9454 + arg0->unk4E0 * 20))[arg0->unk536[4]];
     flags = 0;
     if ((s32)((*(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1 &&
         (s32)(arg0->unk1E6 == D_089CC438->unk28) == 0) {
@@ -109,7 +109,7 @@ s32 func_09C55FA0_game_sub(Unk09A652A0 *arg0, s32 arg1) {
                 break;
             }
             p = *(char **)((char *)D_089A9448 + arg0->unk4E0 * 20 + arg1 * 4);
-            v = p[arg0->unk53E] * 2 + (func_088900C4(D_08A631A0, 1) & 1);
+            v = p[arg0->unk536[4]] * 2 + (func_088900C4(D_08A631A0, 1) & 1);
             ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, &arg0->unk200,
                                 arg0->unk408, arg0->unk40C, 0, 0);
             break;

@@ -14,7 +14,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
@@ -117,7 +117,7 @@ void Unk089BB0C4::func_09AF4C08_lobby_task() {
     mtx_rot_z(&rot, this->unk90.z);
     mul33(&m, &rot, &m);
     mtx_trans(&m, this->unk10.x, this->unk10.y, this->unk10.z);
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     func_08862BB8(this->unk2C, this->unk60, 0xFF);
     func_088629DC(this->unk2C, this->unk60, 0xFF, 0xFF, 0xFF);
     n = func_08862748((UnkObj_A_50_0 *)(*(char **)this->unk2C), (s16)this->unk60);

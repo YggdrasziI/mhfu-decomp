@@ -17,7 +17,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
 extern s16 D_09C03C58_game_task[];
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
-extern void func_08862354(f32 *, char *);
+extern void func_08862354(f32 *, float *);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 
@@ -136,7 +136,7 @@ void Unk089BD5D8::vfunc_10(Unk09C18FD0_50A0 *pos) {
         rot_x(m, 0.0f);
         rot_y(m, ang);
         rot_z(m, 0.0f);
-        func_08862354(m, (char *)mdl->unk10);
+        func_08862354(m, mdl->unk10);
         id = D_09C03C58_game_task[this->unkD];
         if (id == 0x37) {
             n = func_08862748((UnkObj_A_50_0 *)(*(char **)mdl), id);

@@ -42,7 +42,7 @@ extern Mtx *func_08865F68(UnkObj_A *, s16);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Unk09C34320_1 *out);
 extern void func_09C34320_game_sub(Unk09D19760 *unused, Unk09C34320_1 *out);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
@@ -267,7 +267,7 @@ void Unk089BE070::vfunc_10(Unk09D19760_19BC0 *arg1) {
     } else if (this->unk90 & 2) {
         mul33(&m, &m, (Mtx *)D_089CBBE4->unkCC0);
     }
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     if (this->unk60 & 8) {
         func_088522CC(D_089CC438, this->unkFC, this->unk38, &col);
     }

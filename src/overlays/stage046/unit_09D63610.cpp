@@ -20,7 +20,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern char D_09D64350_stage046[];
 extern s32 func_09C2AB58(Unk09CFBBF0 *);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -133,9 +133,9 @@ void Unk089C17D0::vfunc_98(UnkObj_A_50 *a1, void *r_) {
         mtx_identity(&rm);
         rot_y(&rm, a);
         mtx_mul3(&m, &rm, &m);
-        func_08862354(&m, (char *)a1->unk10);
+        func_08862354(&m, a1->unk10);
         func_0886171C(a1, 0, &this->unk70, r->unk2);
-        func_08862354((Mtx *)this->unk10, (char *)a1->unk10);
+        func_08862354((Mtx *)this->unk10, a1->unk10);
     }
 }
 

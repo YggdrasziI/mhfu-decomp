@@ -39,7 +39,7 @@ extern u32 *D_089CC000;
 extern u32 D_09CF2448_game_sub[];
 extern u32 D_09CF2458_game_sub;
 
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
@@ -300,7 +300,7 @@ void Unk089BDEE0::vfunc_10(Unk09D19760_19BC0 *arg1) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     if (this->unk40 & 0x80) {
         col.w = D_09CF2458_game_sub;
     } else {
@@ -332,7 +332,7 @@ void Unk089BDEE0::vfunc_10(Unk09D19760_19BC0 *arg1) {
     m.m[12] = t.x;
     m.m[13] = t.y;
     m.m[14] = t.z;
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     fb = 0.03125f * (u32)this->unk9F;
     *D_089CC000 = (*(s32 *)&fb >> 8) | 0x4B000000;
     D_089CC000 += 1;

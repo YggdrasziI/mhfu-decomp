@@ -13,10 +13,10 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk089BDC60 *func_09C2DCD0_game_sub(Unk09D19760 *p);
-char *func_09C647B8_game_sub(UnkObj_A *owner, u8 a, s32 b);
+Unk089BDC60 *func_09C647B8_game_sub(UnkObj_A *owner, u8 a, s32 b);
 }
 
-char *func_09C647B8_game_sub(UnkObj_A *owner, u8 a, s32 b) {
+Unk089BDC60 *func_09C647B8_game_sub(UnkObj_A *owner, u8 a, s32 b) {
     Unk089BDC60 *o;
 
     if (owner != 0 && (owner->unk1E9 != 2 || owner->unk1E8 != 4)) {
@@ -31,5 +31,5 @@ char *func_09C647B8_game_sub(UnkObj_A *owner, u8 a, s32 b) {
     o->unkC = owner;
     o->unk24 = a;
     o->unk29 = b;
-    return (char *)o;
+    return o;
 }

@@ -13,7 +13,7 @@ typedef float f32;
 extern "C" {
 
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
-extern void func_08862354(float *, char *);
+extern void func_08862354(float *, float *);
 
 static inline void mtx_identity(float *dst) {
     asm {
@@ -122,7 +122,7 @@ void Unk089BDB70::vfunc_10(Unk09D19760_19BC0 *arg1) {
     rot_x(m, ax);
     rot_y(m, ay);
     rot_z(m, az);
-    func_08862354(m, (char *)this->unk2C->unk10);
+    func_08862354(m, this->unk2C->unk10);
     func_0886171C(this->unk2C, 0, this->unk30, (u8)k);
 }
 

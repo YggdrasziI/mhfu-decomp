@@ -33,7 +33,7 @@ typedef union Bits {
 extern "C" {
 extern u32 *D_089CC000;
 extern f32 func_08897D28(f32 x);
-extern void func_08862354(char *, char *);
+extern void func_08862354(char *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 }
 
@@ -95,11 +95,11 @@ void Unk09A4F060_0::vfunc_8C(UnkObj_A_50 *arg1, Unk09A4F060_0_8C *arg2, unsigned
     m.m[13] = y;
     m.m[14] = z;
     rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)this->unk1C2 / 65536.0f / 360.0f));
-    func_08862354((char *)&m, (char *)arg1->unk10);
+    func_08862354((char *)&m, arg1->unk10);
     func_0886171C(arg1, 0, &this->unk70, arg3);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
     *D_089CC000 = 0x4B000000;
     D_089CC000++;
-    func_08862354((char *)this->unk10, (char *)arg1->unk10);
+    func_08862354((char *)this->unk10, arg1->unk10);
 }

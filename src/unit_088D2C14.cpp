@@ -66,7 +66,7 @@ void func_088D2C14(Unk088CE05C *arg0) {
     if ((u32)arg0->unk8D0[1].unk124 <= 4) {
         return;
     }
-    id = arg0->unk53A;
+    id = arg0->unk536[2];
     p = 0;
     if ((u8) func_08851C3C(D_089CC438, arg0->unk1E6, 2) == 1) {
         tbl = D_089B70B4[arg0->unk4E0];

@@ -21,9 +21,9 @@ static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
 }
 
 void Unk089BF3B4::vfunc_24() {
-    char *e;
+    Unk09AC46B0 *e;
 
-    e = (char *)get_entry(D_09C121B0, this->unk15);
+    e = get_entry(D_09C121B0, this->unk15);
     if (e == 0) {
         this->unk14 = 0;
         {
@@ -35,7 +35,7 @@ void Unk089BF3B4::vfunc_24() {
         }
         return;
     }
-        switch (*(u8 *)(e + 0x1E8)) {
+        switch (e->unk1E8) {
         case 0x4B:
         case 0x51:
             this->func_09D4B828_em75(e);

@@ -35,11 +35,11 @@ u16 func_09C1C610_game_sub(Unk09CFB898 *p, s32 idx)
     }
     r = &D_089CC438->unk4A0.unk69254.unk8[idx];
     for (i = 0; i < 8; i++) {
-        if (*(u16 *)&r->unk12.unk0[0] == D_09CCF858_game_sub[i].a && r->unk12.unk0[1] == D_09CCF858_game_sub[i].b) {
+        if (r->unk12.unk0 == D_09CCF858_game_sub[i].a && r->unk12.unk2 == D_09CCF858_game_sub[i].b) {
             return i + 12;
         }
     }
-    *(u16 *)&r->unk12.unk0[0] = D_09CCF858_game_sub[0].a;
-    r->unk12.unk0[1] = D_09CCF85A_game_sub;
+    r->unk12.unk0 = D_09CCF858_game_sub[0].a;
+    r->unk12.unk2 = D_09CCF85A_game_sub;
     return 12;
 }

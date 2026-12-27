@@ -33,7 +33,7 @@ typedef union Col {
 
 extern "C" {
 
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
@@ -147,7 +147,7 @@ void Unk089BB13C::vfunc_0C() {
         }
         mtx_make_rot_y(&m, ang);
         *(Vec3 *)&m.m[12] = *(Vec3 *)&pos;
-        func_08862354(&m, (char *)this->unk2C->unk10);
+        func_08862354(&m, this->unk2C->unk10);
         func_0886171C((UnkObj_A_50 *)this->unk2C, 0, (UnkObj_A_70 *)this->unk30, this->unk34->unk0);
     }
 }

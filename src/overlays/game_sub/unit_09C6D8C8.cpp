@@ -23,7 +23,7 @@ extern u8 D_09CE9E70_game_sub[];
 extern u8 D_09CE9E71_game_sub[];
 extern u8 D_09CE9E72_game_sub[];
 
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -94,7 +94,7 @@ void Unk089BDD50::func_09C6D8C8_game_sub(Unk09D19760_19BC0 *arg1) {
     g1 = D_09CE9E71_game_sub[idx];
     b1 = D_09CE9E72_game_sub[idx];
     rot_y(&m, ANG(this->unk3A));
-    func_08862354(&m, (char *)this->unk2C + 0x10);
+    func_08862354(&m, this->unk2C->unk10);
     n = (u8)func_08862748((UnkObj_A_50_0 *)this->unk2C->unk0, (s16)k);
     p = func_08862768((UnkObj_A_50_0 *)this->unk2C->unk0, (s16)k, 0);
     for (i = 0; i < n; i++) {

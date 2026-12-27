@@ -12,6 +12,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-u8 *func_09AAAB60_lobby_task(Unk09A0B544 *o, s32 idx) {
-    return (u8 *)&o->unk57C[idx & 0xFF];
+Unk09A0B544_57C *func_09AAAB60_lobby_task(Unk09A0B544 *o, s32 idx) {
+    return &o->unk57C[idx & 0xFF];
 }

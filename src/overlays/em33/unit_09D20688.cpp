@@ -16,7 +16,7 @@ extern "C" {
 
 extern u32 *D_089CC000;
 
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
@@ -103,7 +103,7 @@ void Unk089BEAFC::vfunc_10(Unk09D19760_19BC0 *pos) {
     m.m[12] = px;
     m.m[13] = py;
     m.m[14] = pz;
-    func_08862354(&m, (char *)this->unk84->unk10);
+    func_08862354(&m, this->unk84->unk10);
     func_08862D34(this->unk84, 0x54, 2);
     func_08862800(this->unk84, 0x54, this->unk64[0], this->unk64[1], this->unk64[2]);
     func_088629DC(this->unk84, 0x54, this->unk64[0], this->unk64[1], this->unk64[2]);

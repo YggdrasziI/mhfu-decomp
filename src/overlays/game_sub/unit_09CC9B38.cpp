@@ -27,7 +27,7 @@ extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
@@ -111,7 +111,7 @@ void Unk089BE550::vfunc_0C() {
     m.m[13] = ay;
     m.m[14] = az;
     mul33(&m, &m, (char *)D_089CBBE4->unkCC0);
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     fa = 0.25f * (f32)(this->unk3A % 4);
     fb = 0.25f * (f32)(this->unk3A / 4);
     *D_089CC000 = (*(u32 *)&fa >> 8) | 0x4A000000;

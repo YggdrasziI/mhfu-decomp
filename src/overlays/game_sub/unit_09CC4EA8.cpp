@@ -27,7 +27,7 @@ typedef struct Pt { f32 y; f32 a; f32 b; } Pt;
 
 extern "C" {
 
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern u8 D_09CF8E50_game_sub[][2];
 extern Unk089CBFFC *D_089CBFFC;
@@ -81,7 +81,7 @@ void Unk089BE450::vfunc_0C() {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     func_0886171C(this->unk2C, 0, this->unk30,
                   D_09CF8E50_game_sub[this->unk3C][0]);
 }

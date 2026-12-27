@@ -92,7 +92,7 @@ static inline void rot_z(float *m, float ang) {
 }
 
 extern "C" {
-extern void func_08862354(float *, char *);
+extern void func_08862354(float *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 }
 
@@ -116,7 +116,7 @@ void Unk09A4F060_0::vfunc_5C(UnkObj_A_50 *b, Unk09A4F060_0_5C *r, unsigned char 
     } else if (r->unk0 & 4) {
         rot_z(s.m, r->unk4);
     }
-    func_08862354(s.m, (char *)b->unk10);
+    func_08862354(s.m, b->unk10);
     func_0886171C(b, 0, &this->unk70, d);
-    func_08862354(this->unk10, (char *)b->unk10);
+    func_08862354(this->unk10, b->unk10);
 }

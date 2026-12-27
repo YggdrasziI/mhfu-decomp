@@ -40,7 +40,7 @@ extern Vec3 D_09BFEDB0_game_task[2];
 extern Vec3 D_09BFEDC8_game_task[2];
 extern Vec3 D_09BFEDE0_game_task[6];
 
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
@@ -137,7 +137,7 @@ void Unk089BD3A0::func_09B72AB8_game_task(Unk09C18FD0_50A0 *part) {
                 func_08862BB8(mdl, id, 0xFF);
                 *D_089CC000 = 0xDBFF1007;
                 D_089CC000 += 1;
-                func_08862354(&m, (char *)mdl->unk10);
+                func_08862354(&m, mdl->unk10);
                 func_088629DC(mdl, id, 0xFF, 0xFF, 0xBF);
                 func_08862D34(mdl, id, 2);
                 func_0886171C(mdl, 0, pal, (u8)id);

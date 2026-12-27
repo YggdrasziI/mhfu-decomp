@@ -129,7 +129,7 @@ void Unk089BAE28::vfunc_10() {
     this->unk531 = rec->unk13;
     this->unk532 = rec->unk14;
     func_088DA974(this, rec->unk15, 0xFF);
-    this->unk53A = func_0885187C(D_089CC438, this->unk1E6, 2);
+    this->unk536[2] = func_0885187C(D_089CC438, this->unk1E6, 2);
     this->unk534 = func_08851F20(D_089CC438, this->unk1E6);
     this->unk1E8 = func_0885CCD0(D_08A62C54, this->unk534);
     func_088DAD58(this, this->unk534);

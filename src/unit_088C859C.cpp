@@ -19,7 +19,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern "C" {
-extern void func_08862354(char *, char *);
+extern void func_08862354(char *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, u8);
 }
 
@@ -128,7 +128,7 @@ void Unk09A4F060_0::vfunc_60(UnkObj_A_50 *obj, Unk09A4F060_0_60 *xf, unsigned ch
     } else if (xf->unk0 & 4) {
         rot_z(m, xf->unk4);
     }
-    func_08862354((char *)m, (char *)obj->unk10);
+    func_08862354((char *)m, obj->unk10);
     func_0886171C(obj, 0, &this->unk70, arg);
-    func_08862354((char *)this->unk10, (char *)obj->unk10);
+    func_08862354((char *)this->unk10, obj->unk10);
 }

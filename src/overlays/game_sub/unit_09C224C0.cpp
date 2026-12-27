@@ -226,8 +226,8 @@ extern "C" s32 func_09C224C0_game_sub(Unk09CFBBC8 *p)
                 p->unk280.unk0.unk22 = 0;
                 p->unk280.unk0.unk2A = 0;
                 p->unk280.unk0.unk0 = 0;
-                p->unk280.unk0.unk12.unk0[0] = 0;
-                p->unk280.unk0.unk12.unk0[1] = 0;
+                p->unk280.unk0.unk12.unk0 = 0;
+                p->unk280.unk0.unk12.unk2 = 0;
                 p->unk280.unk0.unk20 &= 0xFF55;
                 p->unk280.unk0.unk20 |= 0x55;
                 p->unk280.unk0.unk24 = 0;

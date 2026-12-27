@@ -22,7 +22,7 @@ typedef void (Unk089BACBC::*PMF)();
 extern "C" {
 
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
-extern void func_08862354(float *, char *);
+extern void func_08862354(float *, float *);
 extern const f32 D_09CF8FD0_game_sub;
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
@@ -168,7 +168,7 @@ void Unk089BE510::vfunc_0C() {
     m[12] = x;
     m[13] = y;
     m[14] = z;
-    func_08862354(m, (char *)this->unk2C->unk10);
+    func_08862354(m, this->unk2C->unk10);
     func_0886171C(this->unk2C, 0, this->unk30, *(u8 *)(((char *)this->unk34) + 0x40));
 
     s = D_09CF8FD0_game_sub;
@@ -186,7 +186,7 @@ void Unk089BE510::vfunc_0C() {
     m[12] = x;
     m[13] = y;
     m[14] = z;
-    func_08862354(m, (char *)this->unk2C->unk10);
+    func_08862354(m, this->unk2C->unk10);
     func_0886171C(this->unk2C, 0, this->unk30, (u8)(*(s16 *)(((char *)this->unk34) + 0x40) + 1));
 }
 

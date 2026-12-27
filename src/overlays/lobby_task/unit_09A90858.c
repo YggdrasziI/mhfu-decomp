@@ -70,11 +70,11 @@ extern s32 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int strcat(char *, char *);
 extern void func_09A7BF18_lobby_task(Unk09B22D70 *, s32, char *);
-extern s8 func_09A884C8_lobby_task(Unk09B23820 *, char *);
+extern s8 func_09A884C8_lobby_task(Unk09B23820 *, Unk09A87D08_r *);
 extern void func_09A89388_lobby_task(Unk09B23820 *, u16, u16, u16 *);
-extern char *func_09A8F988_lobby_task(Unk09B22D70_A780 *);
+extern Unk09A87D08_r *func_09A8F988_lobby_task(Unk09B22D70_A780 *);
 extern char *func_09A8F9C8_lobby_task(Unk09B22D70_A780 *, s32);
-extern void func_09A91220_lobby_task(Unk09B22D70_A780 *, char *);
+extern void func_09A91220_lobby_task(Unk09B22D70_A780 *, Unk09A87D08_r *);
 extern void func_09A91330_lobby_task(Unk09B22D70_A780 *);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
@@ -83,7 +83,7 @@ extern void func_09A91330_lobby_task(Unk09B22D70_A780 *);
 /* Draws the quest sheet; its page is at +0x7. */
 void func_09A90858_lobby_task(Unk09B22D70_A780 *self) {
     char buf[0x100];
-    char *rec = func_09A8F988_lobby_task(self);
+    Unk09A87D08_r *rec = func_09A8F988_lobby_task(self);
     Unk09B04AB0 *t = D_09B04AB0_lobby_task;
     Unk09B04AB0 *v = D_09B04B58_lobby_task;
     s8 kind = func_09A884C8_lobby_task(D_09B23820_lobby_task, rec);
@@ -166,28 +166,28 @@ void func_09A90858_lobby_task(Unk09B22D70_A780 *self) {
         x = t[3].unk0;
         y = t[3].unk2;
         DRAW(x, y, 6, TXT(D_09B0516A_lobby_task));
-        func_09A7BF18_lobby_task(D_09B22D70_lobby_task, *(s32 *)(rec + 0x8), buf);
+        func_09A7BF18_lobby_task(D_09B22D70_lobby_task, rec->unk8, buf);
         strcat(buf, TXT(D_09B04DD4_lobby_task));
         DRAW(v[5].unk0, v[5].unk2, 0, buf);
-        func_09A7BF18_lobby_task(D_09B22D70_lobby_task, *(s32 *)(rec + 0x4), buf);
+        func_09A7BF18_lobby_task(D_09B22D70_lobby_task, rec->unk4, buf);
         strcat(buf, TXT(D_09B04DD4_lobby_task));
         DRAW(v[6].unk0, v[6].unk2, 0, buf);
-        func_09A7BF18_lobby_task(D_09B22D70_lobby_task, *(s32 *)(rec + 0x10) / 60 / 30, buf);
+        func_09A7BF18_lobby_task(D_09B22D70_lobby_task, rec->unk10 / 60 / 30, buf);
         strcat(buf, TXT(D_09B04DE4_lobby_task));
         DRAW(v[7].unk0, v[7].unk2, 0, buf);
         x = v[8].unk0;
         y = v[8].unk2;
-        DRAW(x, y, 0, func_0885151C(D_089CC438, D_089ACC04[*(s8 *)(rec + 0x1C)]));
+        DRAW(x, y, 0, func_0885151C(D_089CC438, D_089ACC04[rec->unk1C]));
         func_08890E40(D_08A631A8, 0x10);
         x = v[9].unk0;
         y = v[9].unk2;
         DRAW(x, y, 0, func_09A8F9C8_lobby_task(self, 4));
         func_08890E40(D_08A631A8, 0xE);
         func_08890E40(D_08A631A8, 0x10);
-        if (*(u8 *)(rec + 0x1D) < 0x16) {
+        if (rec->unk1D < 0x16) {
             x = v[10].unk0;
             y = v[10].unk2;
-            DRAW(x, y, 0, func_0885151C(D_089CC438, D_089ACC44[*(u8 *)(rec + 0x1D)]));
+            DRAW(x, y, 0, func_0885151C(D_089CC438, D_089ACC44[rec->unk1D]));
         }
         func_08890E40(D_08A631A8, 0xE);
         break;

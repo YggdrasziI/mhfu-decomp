@@ -15,14 +15,11 @@ extern s32 func_0885187C(Unk089CC438 *, s32, s32);
 void func_088DA2C4(Unk088CE05C *arg0) {
     s32 temp_v0;
     s32 var_s1;
-    char *var_s0;
 
     var_s1 = 0;
-    var_s0 = (char *)arg0;
     do {
         temp_v0 = func_0885187C(D_089CC438, (s32) arg0->unk1E6, var_s1);
+        arg0->unk536[var_s1] = (s16) temp_v0;
         var_s1 += 1;
-        *(s16 *)(var_s0 + 0x536) = (s16) temp_v0;
-        var_s0 += 2;
     } while (var_s1 < 6);
 }

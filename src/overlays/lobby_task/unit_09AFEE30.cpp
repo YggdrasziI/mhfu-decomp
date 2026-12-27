@@ -35,7 +35,7 @@ typedef struct Col {
 extern "C" {
 
 extern u32 *D_089CC000;
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
 extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
@@ -364,7 +364,7 @@ void Unk089BB26C::vfunc_0C() {
     mtx_scale(&m, *(f32 *)&this->unk70, this->unk70.y, this->unk70.z);
     rot_xyz(&m, *(f32 *)&this->unk80, this->unk80.y, this->unk80.z);
     mtx_pos(&m, *(f32 *)&this->unk40, this->unk40.y, this->unk40.z);
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     func_08862BB8((UnkObj_A_50 *)(this->unk2C), this->unk5C, this->unk5B);
     func_08862800((UnkObj_A_50 *)(this->unk2C), this->unk5C, 0xFF, 0xFF, 0xFF);
     func_088629DC((UnkObj_A_50 *)(this->unk2C), this->unk5C, 0xFF, 0xFF, 0xFF);

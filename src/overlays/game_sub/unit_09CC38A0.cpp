@@ -27,7 +27,7 @@ extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 func_088160F0(Unk089CBBE4 *, Vec *, f32, f32);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
-extern void func_08862354(float *, char *);
+extern void func_08862354(float *, float *);
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 extern Unk089CC438 *D_089CC438;
@@ -117,7 +117,7 @@ void Unk089BE3F0::vfunc_0C() {
                         a = (p->unk20 + i * p->unk18)[j];
                         rot_y(m, 6.2831855f * (360.0f * (f32)a / 65536.0f / 360.0f));
                     }
-                    func_08862354(m, (char *)this->unk2C->unk10);
+                    func_08862354(m, this->unk2C->unk10);
                     func_0886171C((UnkObj_A_50 *)(this->unk2C), 0, (UnkObj_A_70 *)(this->unk30), c & 0xF);
                 }
             }

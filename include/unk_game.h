@@ -11,10 +11,6 @@ typedef struct Unk089CC438_696FC_7 {
     unsigned char unk0[3];
 } Unk089CC438_696FC_7;
 
-typedef struct Unk089CC438_696FC_12 {
-    short unk0[2];
-} Unk089CC438_696FC_12;
-
 typedef struct Unk089CC438_696FC_34 {
     unsigned int unk0[2]; /* 64 bits of flags, low word first */
 } Unk089CC438_696FC_34;
@@ -194,7 +190,7 @@ typedef struct Unk089CC438_696FC {
     /* 0xE */ signed char unkE;
     /* 0xF */ unsigned char unkF;
     /* 0x10 */ unsigned short unk10;
-    /* 0x12 */ Unk089CC438_696FC_12 unk12;
+    /* 0x12 */ Unk089CC438_390 unk12; /* item and count */
     /* 0x16 */ unsigned char unk16;
     char pad17[0x1];
     /* 0x18 */ float unk18;

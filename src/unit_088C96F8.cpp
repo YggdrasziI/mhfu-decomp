@@ -14,7 +14,7 @@ typedef float f32;
 
 extern "C" {
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
-extern void func_08862354(char *, char *);
+extern void func_08862354(char *, float *);
 }
 
 static inline f32 sin_vfpu(f32 x) {
@@ -78,7 +78,7 @@ void Unk09A4F060_0::vfunc_80(UnkObj_A_50 *arg1, unsigned short *arg2, unsigned c
         m.m[13] = y;
         m.m[14] = z;
     }
-    func_08862354((char *)&m, (char *)arg1->unk10);
+    func_08862354((char *)&m, arg1->unk10);
     func_0886171C(arg1, 0, &this->unk70, arg3);
-    func_08862354((char *)this->unk10, (char *)arg1->unk10);
+    func_08862354((char *)this->unk10, arg1->unk10);
 }

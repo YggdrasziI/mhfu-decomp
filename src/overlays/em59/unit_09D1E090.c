@@ -1,6 +1,7 @@
 /* unit_09D1E090: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E090_em59.
  */
+#include "unk_equip.h"
 #include "unk_empty.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -24,7 +25,7 @@ extern Unk089CBBEC *D_089CBBEC;
 
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern void *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern char *func_0885C580(Unk08A62C50 *, s32);
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);

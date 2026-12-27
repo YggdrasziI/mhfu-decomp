@@ -2887,8 +2887,8 @@ struct Unk089BF3B4 : public Unk09C18FD0_502C {
     /* func_09D4B718_em75 */ virtual void vfunc_24();
     /* func_09D4C128_em75 */ virtual void vfunc_28();
     /* func_09D4C198_em75 */ virtual void vfunc_38();
-    void func_09D4B828_em75(char *);
-    void func_09D4BD28_em75(char *);
+    void func_09D4B828_em75(Unk09AC46B0 *);
+    void func_09D4BD28_em75(Unk09AC46B0 *);
     void func_09D4B318_em75(UnkObj_A *, int);
 };
 

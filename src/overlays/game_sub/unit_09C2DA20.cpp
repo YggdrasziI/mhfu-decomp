@@ -42,7 +42,7 @@ static inline Unk089BDC10 *create(Unk09D19760 *base)
     return 0;
 }
 
-extern "C" char *func_09C2DA20_game_sub(Unk09D19760 *arg0, s32 arg1)
+extern "C" Unk089BDC10 *func_09C2DA20_game_sub(Unk09D19760 *arg0, s32 arg1)
 {
     Unk089BDC10 *o;
     u32 id;
@@ -54,7 +54,7 @@ extern "C" char *func_09C2DA20_game_sub(Unk09D19760 *arg0, s32 arg1)
         o->unk20 = (id & 0xFFFFFF) | 0x4000000;
         k = func_088DE060(D_09A4F0D0, arg1);
         o->func_09C56EB8_game_sub(&arg0->unk194A0[(u8)k], &arg0->unk19520[(u8)k], &arg0->unk19A20[(u8)k]);
-        return (char *)o;
+        return o;
     }
     return 0;
 }

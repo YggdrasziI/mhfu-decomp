@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_equip.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -23,7 +24,7 @@ extern char D_0893B6F4[];
 extern u16 D_0893B6F2;
 extern u16 D_089AC848;
 
-extern u8 *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern char *func_0885151C(Unk089CC438 *, u16);
@@ -48,12 +49,12 @@ s32 func_088474DC(Unk089CBBEC *arg0, u8 arg1, s16 arg2) {
     if (key == 0xFF) {
         return 0;
     }
-    id = *(u16 *)func_08856884(D_089CC438, key);
+    id = func_08856884(D_089CC438, key)->unk0;
     ent = D_0899D198[id];
     if (!(ent[1] & 6)) {
         return 0;
     }
-    cnt = func_08856884(D_089CC438, key)[2];
+    cnt = *(u8 *)&func_08856884(D_089CC438, key)->unk2;
     if (cnt == 0) {
         return 0;
     }

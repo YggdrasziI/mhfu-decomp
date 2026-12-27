@@ -46,7 +46,7 @@ extern u8 D_09CD338A_game_sub[];
 extern s32 func_09C34250_game_sub(Unk09D19760 *a0, u8 id);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
@@ -456,7 +456,7 @@ void Unk089BDBC0::vfunc_10(Unk09D19760_19BC0 *arg1) {
         }
         a = 0xFF;
     }
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     func_08862D34(this->unk2C, (u16)mode, (u8)k);
     func_088629DC(this->unk2C, (u16)mode, r, g, b);
     func_08862BB8(this->unk2C, (u16)mode, a);
@@ -464,7 +464,7 @@ void Unk089BDBC0::vfunc_10(Unk09D19760_19BC0 *arg1) {
     if (this->unk24 == 0) {
         mtx_rot_z(&m2, 3.1415927f);
         mul33(&m, &m2, (char *)&m);
-        func_08862354(&m, (char *)this->unk2C->unk10);
+        func_08862354(&m, this->unk2C->unk10);
         func_0886171C(this->unk2C, 0, this->unk30, (u8)mode);
     }
     *D_089CC000 = 0x4A000000;

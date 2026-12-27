@@ -46,7 +46,7 @@ extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_0889A044(Unk09A0B544 *);
 extern void func_0889A064(Unk09A0B544 *);
 extern void func_0889A080(Unk09A0B544 *);
-extern char *func_0889CE10(Unk09A0B544 *, char *);
+extern Unk09A0B544_12DC *func_0889CE10(Unk09A0B544 *, char *);
 extern void func_09C2B9A0(Unk09CFBC28 *, u8);
 extern void memset(void *, s32, s32);
 }
@@ -66,7 +66,7 @@ static inline bool busy(void) {
 }
 
 void Unk089BAD98::func_09A66218_arcade_task() {
-    char *r;
+    Unk09A0B544_12DC *r;
 
     if (func_09A6D818_arcade_task() != 0) {
         return;
@@ -89,7 +89,7 @@ void Unk089BAD98::func_09A66218_arcade_task() {
                     break;
                 }
                 this->unk1A2 = D_09A0B544->unk146C;
-                if (*(u8 *)(r + 0x56) == D_09A0B544->unk146C) {
+                if (r->unk56 == D_09A0B544->unk146C) {
                     func_09C2B730(D_09CFBC28, 3, func_09A6E348_arcade_task(D_089B7EE4), 0x12);
                     func_09C2B9A0(D_09CFBC28, 0);
                     this->unk9D = 1;
@@ -138,8 +138,8 @@ void Unk089BAD98::func_09A66218_arcade_task() {
             D_09A0B544->unk1AFC = 1;
             break;
         }
-        if (*(u8 *)(r + 0x55) > 1) {
-            s8 need = *(s8 *)(r + 0x56);
+        if (r->unk55 > 1) {
+            s8 need = (s8)r->unk56;
             s8 have = D_09A0B544->unk146C;
 
             if (this->unk214 == 0) {

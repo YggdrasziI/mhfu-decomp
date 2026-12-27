@@ -16,19 +16,16 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 extern s32 memcmp(void *, void *, s32);
 
-void *func_09C28958_game_sub(Unk09CFBBC8 *arg0, char *arg1)
+Unk089CC438_4A58 *func_09C28958_game_sub(Unk09CFBBC8 *arg0, Unk089CC438_696FC *arg1)
 {
     u32 i;
-    s32 off;
 
     i = 0;
-    off = 0;
     do {
-        if (memcmp((char *)&D_089CC438->unk4A0.unk45B8[0].unk248[off], arg1 + 0x60, 8) == 0) {
-            return (char *)&D_089CC438->unk4A0.unk45B8[i];
+        if (memcmp(D_089CC438->unk4A0.unk45B8[i].unk248, &arg1->unk60, 8) == 0) {
+            return &D_089CC438->unk4A0.unk45B8[i];
         }
         i++;
-        off += 0x1078;
     } while (i < 0x60);
     return 0;
 }

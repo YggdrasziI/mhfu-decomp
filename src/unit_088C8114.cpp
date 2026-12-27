@@ -21,7 +21,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-extern void func_08862354(char *, char *);
+extern void func_08862354(char *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, unsigned char);
 }
 
@@ -129,7 +129,7 @@ void Unk09A4F060_0::vfunc_54(UnkObj_A_50 *a1, Unk09A4F060_0_54 *p, unsigned char
     } else if (p->unk0 & 4) {
         rot_z(&m, ang);
     }
-    func_08862354((char *)&m, (char *)a1->unk10);
+    func_08862354((char *)&m, a1->unk10);
     func_0886171C(a1, 0, &this->unk70, a3);
-    func_08862354((char *)this->unk10, (char *)a1->unk10);
+    func_08862354((char *)this->unk10, a1->unk10);
 }

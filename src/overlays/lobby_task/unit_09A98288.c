@@ -82,7 +82,7 @@ void func_09A98288_lobby_task(Unk09B22D70 *p, UnkObj_A *a1) {
         total = p->unk12DA4[0].unk2 + p->unk12DA4[0].unk4;
         if (total > 0) {
             n = 1;
-            if (total >= D_089CC438->unk4A0.unk69254.unk8[a1->unk1E6].unk12.unk0[1]) {
+            if (total >= D_089CC438->unk4A0.unk69254.unk8[a1->unk1E6].unk12.unk2) {
                 color = 0x80808080;
             }
         }

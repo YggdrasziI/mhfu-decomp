@@ -33,7 +33,7 @@ extern Unk09B22D70 *D_09B22D70;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
@@ -104,7 +104,7 @@ void Unk089BDF80::vfunc_10(Unk09D19760_19BC0 *arg1) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     func_08862800(this->unk2C, 0x86, 0xFF, 0, 0);
     func_0886171C(this->unk2C, 0, this->unk30, 0x86);
     func_08862800(this->unk2C, 0x86, 0xFD, 0xFD, 0xFE);

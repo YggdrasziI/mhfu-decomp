@@ -36,7 +36,7 @@ extern "C" {
 
 extern u32 *D_089CC000;
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec3 *trans, u16 order, Mtx *m);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
@@ -166,7 +166,7 @@ void Unk089BB28C::vfunc_0C() {
     *D_089CC000 = 0xDBFF0006;
     D_089CC000 += 1;
     func_08861E9C(&this->unk70, &this->unk80, (Vec3 *)&this->unk50, 6, &m);
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     func_08862BB8((UnkObj_A_50 *)this->unk2C, this->unk3A, this->unk36);
     func_08862800((UnkObj_A_50 *)this->unk2C, this->unk3A, 0xC0, 0xC0, 0xC0);
     func_088629DC((UnkObj_A_50 *)this->unk2C, this->unk3A, 0xC0, 0xC0, 0xC0);

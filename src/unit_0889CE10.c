@@ -6,7 +6,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
-u8 *func_0889CE10(Unk09A0B544 *arg0, u8 *arg1) {
+Unk09A0B544_12DC *func_0889CE10(Unk09A0B544 *arg0, u8 *arg1) {
     s32 i;
     s32 j;
     s32 r;
@@ -29,7 +29,7 @@ u8 *func_0889CE10(Unk09A0B544 *arg0, u8 *arg1) {
         r = 0;
     done:
         if (r == 0) {
-            return (u8 *)&arg0->unk12DC[i];
+            return &arg0->unk12DC[i];
         }
     }
     return 0;

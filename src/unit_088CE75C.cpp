@@ -81,7 +81,7 @@ void Unk088CE05C::vfunc_48() {
     ids = func_08862768((UnkObj_A_50_0 *)part->unk0, 0, 0);
     flags = 0;
     if ((u8) func_08851C3C(D_089CC438, this->unk1E6, 2) == 1) {
-        flags = D_089B7B38[this->unk4E0].unk0[*(s16 *)&this->unk53A];
+        flags = D_089B7B38[this->unk4E0].unk0[(s16)this->unk536[2]];
     }
     n = (u8) func_08862748((UnkObj_A_50_0 *)part->unk0, 0);
     for (i = 0; i < n; i++) {

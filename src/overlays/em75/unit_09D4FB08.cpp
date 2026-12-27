@@ -23,7 +23,7 @@ extern Unk09D19760 *D_09D19760;
 
 extern s8 func_088DE060(Unk09A4F0D0 *, u8);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -193,7 +193,7 @@ void Unk089BF4C4::vfunc_10(Unk09C18FD0_50A0 *arg1) {
         mul33(&r, &r, func_08865F68(e, 0x1F));
         mul33(&m, &m, &r);
         v3_set(&m.m[12], this->unk50.x, this->unk50.y, this->unk50.z);
-        func_08862354(&m, (char *)mdl->unk10);
+        func_08862354(&m, mdl->unk10);
         *D_089CC000 = 0xE7000001;
         dl = D_089CC000;
         D_089CC000 = dl + 1;
@@ -219,7 +219,7 @@ void Unk089BF4C4::vfunc_10(Unk09C18FD0_50A0 *arg1) {
             mtx_rot_y(&m, sub->unk40.y);
             mtx_rot_z(&m, sub->unk40.z);
             v3_set(&m.m[12], this->unk40.x, this->unk40.y, this->unk40.z);
-            func_08862354(&m, (char *)mdl->unk10);
+            func_08862354(&m, mdl->unk10);
             func_088629DC(mdl, 3, 0xFF, 0xFF, 0xFF);
             func_08862BB8(mdl, 3, sub->unk1);
             func_0886171C(mdl, 0, (UnkObj_A_70 *)tex, 3);
@@ -230,7 +230,7 @@ void Unk089BF4C4::vfunc_10(Unk09C18FD0_50A0 *arg1) {
             t = 5.5f * sub->unkC;
             mtx_scale(&m, t, t, t);
             v3_set(&m.m[12], arg1->unk20.x, arg1->unk20.y, arg1->unk20.z);
-            func_08862354(&m, (char *)mdl->unk10);
+            func_08862354(&m, mdl->unk10);
             func_088629DC(mdl, 0x32, 0xFF, 0xFF, 0xFF);
             t = (this->unk40.y - arg1->unk20.y) / 8000.0f;
             if (t > 0.9f) {

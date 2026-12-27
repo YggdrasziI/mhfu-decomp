@@ -172,7 +172,7 @@ void func_09A7D900_lobby_task(Unk09B23690 *arg0) {
         func_088DB534(D_09A4F0C4, 1);
         func_088D66F4(obj);
         func_088D897C(obj);
-        obj->unk53A = func_08851A68(D_089CC438, 2);
+        obj->unk536[2] = func_08851A68(D_089CC438, 2);
         obj->vfunc_48();
         func_088CEAB8(obj);
         func_088D2C14(obj);

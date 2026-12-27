@@ -13,7 +13,7 @@ typedef float f32;
 extern "C" {
 
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -144,7 +144,7 @@ void Unk089BDEB8::vfunc_10(Unk09D19760_19BC0 *arg1) {
     mtx_trans(&m, e->x, e->y, e->z);
     mtx_euler(&m, ANG(e->ax), ANG(e->ay), ANG(e->az));
     mtx_mul3(&m, &m, &scl);
-    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862354(&m, this->unk2C->unk10);
     func_0886171C(this->unk2C, 0, this->unk30, (u8)k);
 }
 

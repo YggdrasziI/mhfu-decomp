@@ -63,7 +63,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Frame D_09B0DBF0_lobby_task[4];
 extern Row D_09B0DC10_lobby_task[12];
 extern void func_088144B4(Unk089CBBE4 *, Mtx *, float, float, float, float);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
 extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
@@ -348,7 +348,7 @@ void Unk089BB1AC::vfunc_0C() {
             mtx_rot(&l, DEG(D_09B0DBF0_lobby_task[i].rx), DEG(D_09B0DBF0_lobby_task[i].ry), 0.0f);
             mul33(&m, &l, &m);
             mtx_trans(&m, this->unk590.x + D_09B0DBF0_lobby_task[i].x, this->unk590.y + D_09B0DBF0_lobby_task[i].y, -1000.0f + this->unk590.z);
-            func_08862354(&m, (char *)this->unk2C->unk10);
+            func_08862354(&m, this->unk2C->unk10);
             k = (u16)n;
             func_08862D34((UnkObj_A_50 *)this->unk2C, k, 2);
             func_08862BB8((UnkObj_A_50 *)this->unk2C, k, (255.0f * this->unk38));
@@ -381,7 +381,7 @@ void Unk089BB1AC::vfunc_0C() {
             rot_zq(&l, this->unk40[i].unk8);
             mul33(&m, &l, &m);
             mtx_trans(&m, this->unk40[i].unk10.x, this->unk40[i].unk10.y, this->unk40[i].unk10.z);
-            func_08862354(&m, (char *)this->unk2C->unk10);
+            func_08862354(&m, this->unk2C->unk10);
             func_08862BB8((UnkObj_A_50 *)this->unk2C, D_09B0DC10_lobby_task[i].anim, 0xFF);
             func_08862800((UnkObj_A_50 *)this->unk2C, D_09B0DC10_lobby_task[i].anim, 0xFF, 0xFF, 0xFF);
             func_088629DC((UnkObj_A_50 *)this->unk2C, D_09B0DC10_lobby_task[i].anim, 0xFF, 0xFF, 0xFF);
@@ -396,7 +396,7 @@ void Unk089BB1AC::vfunc_0C() {
             mtx_copy(&m, (Mtx *)D_089CBBE4->unkC80);
             rot_zq(&m, this->unk1C0[i].unk4);
             mtx_trans(&m, this->unk1C0[i].unk20.x, this->unk1C0[i].unk20.y, this->unk1C0[i].unk20.z);
-            func_08862354(&m, (char *)this->unk2C->unk10);
+            func_08862354(&m, this->unk2C->unk10);
             k = (u16)n;
             func_08862BB8((UnkObj_A_50 *)this->unk2C, k, 0xFF);
             func_08862800((UnkObj_A_50 *)this->unk2C, k, 0xFF, 0xFF, 0xFF);

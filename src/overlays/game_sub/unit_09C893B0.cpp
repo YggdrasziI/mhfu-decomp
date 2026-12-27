@@ -17,7 +17,7 @@ typedef float f32;
 extern "C" {
 
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
-extern void func_08862354(float *, char *);
+extern void func_08862354(float *, float *);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -144,7 +144,7 @@ void Unk089BDE40::func_09C893B0_game_sub(Unk09D19760_19BC0 *arg1) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(m.m, (char *)this->unk2C + 0x10);
+    func_08862354(m.m, this->unk2C->unk10);
     func_0886171C((UnkObj_A_50 *)(this->unk2C), 0, (UnkObj_A_70 *)(this->unk30), (u8)k);
 }
 

@@ -29,7 +29,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern f32 D_09CF8678_game_sub[];
 extern f32 func_08897D28(f32);
 extern s32 func_08816060(Unk089CBBE4 *, char *, f32);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
@@ -157,7 +157,7 @@ void Unk089BE2D0::vfunc_0C() {
                     m.m[13] = y;
                     m.m[14] = z;
                 }
-                func_08862354(&m, (char *)this->unk2C->unk10);
+                func_08862354(&m, this->unk2C->unk10);
                 d = this->unk34;
                 base = d->unk2;
                 tbl = d->unk18;

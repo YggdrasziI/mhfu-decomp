@@ -29,7 +29,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
 
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, u8);
-extern void func_08862354(float *, char *);
+extern void func_08862354(float *, float *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_08865044(char *, float *, s32, Vec4 *, Vec4 *, Vec4 *);
@@ -44,7 +44,7 @@ void func_088D18F0(UnkObj_A *arg0, float *arg1, s32 arg2) {
 
     a = &D_09D19760->unk19040[0];
     b = &D_09D19760->unk19460[0];
-    func_08862354(arg1, (char *)a->unk10);
+    func_08862354(arg1, a->unk10);
     func_088629DC(a, arg2, 0x80, 0x80, 0x80);
     func_0886171C(a, 0, b, arg2);
 }

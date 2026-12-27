@@ -36,7 +36,7 @@ void Unk089BAA80::func_09A64D90_edit_task(Unk089CC438_696FC *arg1, Unk09A44C60_9
     arg1->unkE = arg2->unk9;
     arg1->unkF = arg2->unkA;
     arg1->unk10 = arg2->unkC;
-    arg1->unk12.unk0[0] = func_09A66368_edit_task(arg2->unkE);
-    arg1->unk12.unk0[1] = arg2->unk10;
+    arg1->unk12.unk0 = func_09A66368_edit_task(arg2->unkE);
+    arg1->unk12.unk2 = arg2->unk10;
     func_08858238(D_089CC438, arg1, 1);
 }

@@ -34,7 +34,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern Col D_09CD35F8_game_sub[];
 
 extern char *func_09C343B0_game_sub(Unk09D19760 *, u16);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -141,7 +141,7 @@ void Unk089BDD50::func_09C6E020_game_sub(Unk09D19760_19BC0 *arg1) {
         v3_set(&m.m[12], arg1->unk10.x, arg1->unk10.y, arg1->unk10.z);
         break;
     }
-    func_08862354(&m, ((char *)this->unk2C) + 0x10);
+    func_08862354(&m, this->unk2C->unk10);
     md = mode;
     func_08862800((UnkObj_A_50 *)this->unk2C, md, col.c.b0, col.c.b1, col.c.b2);
     func_088629DC((UnkObj_A_50 *)this->unk2C, md, 0x80, 0x80, 0x80);

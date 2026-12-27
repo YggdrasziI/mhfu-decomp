@@ -42,7 +42,7 @@ extern u32 D_09B08640_lobby_task[][2];
 
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08865044(Unk089BB034 *, Mtx *, s32, Vec *, Vec *, Vec *);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
@@ -399,14 +399,14 @@ void func_09AB8780_lobby_task(Unk089BB034 *o) {
                     vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
                     vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);
                     func_08865044(o, &m, bone, &pos, &rot, &scale);
-                    func_08862354(&m, (char *)mdl->unk10);
+                    func_08862354(&m, mdl->unk10);
                     func_0886171C(mdl, 0, tex, (u8)part0);
                     break;
                 default:
                     n = D_089CC438->unk4A0.unk69D98.unk128.unk22;
                     if (n > 0 && n < 4) {
                         mtx_identity(&m);
-                        func_08862354(&m, (char *)mdl->unk10);
+                        func_08862354(&m, mdl->unk10);
                         func_0886171C(mdl, 0, tex, (u8)(n + 0x23));
                     }
                     if (n == 3 && (D_089CC438->unk1C & 0x1F) == 0) {
@@ -420,7 +420,7 @@ void func_09AB8780_lobby_task(Unk089BB034 *o) {
                 case 0x402:
                     set_rot_y(&m, 2.773328f);
                     v3_set(&m.m[12], 10546.0f, -29.0f, 10498.0f);
-                    func_08862354(&m, (char *)mdl->unk10);
+                    func_08862354(&m, mdl->unk10);
                     func_0886171C(mdl, 0, tex, (u8)part0);
                     break;
                 }
@@ -520,7 +520,7 @@ void func_09AB8780_lobby_task(Unk089BB034 *o) {
                         m.m[10] = size;
                         rot_xyz(&m, 0.0f, 0.0f, rz);
                         v3_set(&m.m[12], a.x, a.y, a.z);
-                        func_08862354(&m, (char *)mdl->unk10);
+                        func_08862354(&m, mdl->unk10);
                         func_0886171C(mdl, 0, tex, (u8)part);
                         if (o->unk1D7 == 1) {
                             switch (MODE) {
@@ -556,7 +556,7 @@ void func_09AB8780_lobby_task(Unk089BB034 *o) {
                 mdl = &D_09A4F060->unk0->unk1D0;
                 tex = &D_09A4F060->unk0->unk70;
                 func_08865044(o, &m, 6, &pos, &rot, &scale);
-                func_08862354(&m, (char *)mdl->unk10);
+                func_08862354(&m, mdl->unk10);
                 func_0886171C(mdl, 0, tex, (u8)part0);
                 *D_089CC000++ = 0x17000001;
             }
@@ -621,7 +621,7 @@ void func_09AB8780_lobby_task(Unk089BB034 *o) {
             rot_y(&m2, rot.y);
             v3_set(&m2.m[12], b.x, b.y, b.z);
             func_088629DC(mdl, 0x3C, 0x72, 0x71, 0x62);
-            func_08862354(&m2, (char *)mdl->unk10);
+            func_08862354(&m2, mdl->unk10);
             func_0886171C(mdl, 0, tex, 0x3C);
             if (o->unk4FB == 2) {
                 id0 = 0x13;
@@ -640,7 +640,7 @@ void func_09AB8780_lobby_task(Unk089BB034 *o) {
                 *(u32 *)e = D_09B08640_lobby_task[k][i];
             }
             v3_set(&m2.m[12], a.x, a.y, a.z);
-            func_08862354(&m2, (char *)mdl->unk10);
+            func_08862354(&m2, mdl->unk10);
             func_0886171C(mdl, 0, tex, (u8)id0);
             return;
         }
@@ -761,7 +761,7 @@ void func_09AB8780_lobby_task(Unk089BB034 *o) {
 
             mdl = &area->unk1D0;
             *D_089CC000++ = 0x17000000;
-            func_08862354(&m, (char *)mdl->unk10);
+            func_08862354(&m, mdl->unk10);
             func_0886171C(mdl, 0, &area->unk70, (u8)part);
             *D_089CC000++ = 0x17000001;
         }
