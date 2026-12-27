@@ -14,6 +14,7 @@
 
 #include "unk_draw.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -22,15 +23,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 w;
-    /* 0x6 */ s16 h;
-    /* 0x8 */ u16 u;
-    /* 0xA */ u16 v;
-} Sprite;
-
 /* Vertex words then commands, with their counts. */
 typedef struct {
     /* 0x00 */ s32 nVtx;
@@ -38,7 +30,7 @@ typedef struct {
     /* 0x08 */ u32 w[15];
 } Packet;
 
-extern Sprite D_089391A8[];
+extern Unk089391A8 D_089391A8[];
 extern Unk08A62C40 *D_08A62C40;
 
 extern void func_088314A0(Unk089CBBEC *, s32, s32);
@@ -79,13 +71,12 @@ static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
     }
 }
 
-
 void func_0882C3D0(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8 b, s32 mode, s32 idx) {
     Packet pkt;
-    Sprite *spr;
+    Unk089391A8 *spr;
 
     spr = &D_089391A8[idx];
-    func_088314A0(arg0, spr->u, spr->v);
+    func_088314A0(arg0, spr->unk8, spr->unkA);
     pkt.nVtx = 6;
     pkt.nCmd = 9;
     pkt.w[6] = 0x1E000001;
@@ -97,20 +88,20 @@ void func_0882C3D0(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8
     pkt.w[7] = 0xC9000100;
     switch (mode) {
     case 0:
-        pkt.w[0] = (spr->y << 16) | (spr->x + spr->w / 2);
-        pkt.w[3] = ((spr->y + spr->h) << 16) | (spr->x + spr->w);
+        pkt.w[0] = (spr->unk2 << 16) | (spr->unk0 + spr->unk4 / 2);
+        pkt.w[3] = ((spr->unk2 + spr->unk6) << 16) | (spr->unk0 + spr->unk4);
         break;
     case 1:
-        pkt.w[0] = (spr->y << 16) | spr->x;
-        pkt.w[3] = ((spr->y + spr->h) << 16) | (spr->x + spr->w / 2);
+        pkt.w[0] = (spr->unk2 << 16) | spr->unk0;
+        pkt.w[3] = ((spr->unk2 + spr->unk6) << 16) | (spr->unk0 + spr->unk4 / 2);
         break;
     case 2:
-        pkt.w[0] = (spr->y << 16) | (spr->x + spr->w - spr->w / 4);
-        pkt.w[3] = ((spr->y + spr->h) << 16) | (spr->x + spr->w);
+        pkt.w[0] = (spr->unk2 << 16) | (spr->unk0 + spr->unk4 - spr->unk4 / 4);
+        pkt.w[3] = ((spr->unk2 + spr->unk6) << 16) | (spr->unk0 + spr->unk4);
         break;
     case 3:
-        pkt.w[0] = (spr->y << 16) | spr->x;
-        pkt.w[3] = ((spr->y + spr->h) << 16) | (spr->x + spr->w / 4);
+        pkt.w[0] = (spr->unk2 << 16) | spr->unk0;
+        pkt.w[3] = ((spr->unk2 + spr->unk6) << 16) | (spr->unk0 + spr->unk4 / 4);
         break;
     }
     pkt.w[1] = (x << 16) | (((u32)(r * 32) >> 8) | (((u32)(g * 32) >> 8) << 5) | (((u32)(b * 32) >> 8) << 10) | 0x8000);

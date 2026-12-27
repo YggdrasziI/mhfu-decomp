@@ -9,22 +9,13 @@
 #include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct Box {
-    u8 unk0[0xC];
-    u16 x;
-    s16 y;
-    s16 h;
-    u8 unk12[6];
-    s32 color;
-    u8 unk1C[0xC];
-} Box;
 
 extern "C" {
 
@@ -36,13 +27,13 @@ extern char D_0893B220;
 extern u16 D_09B052C8[];
 
 extern void func_0883488C(Unk089CBBEC *, s32);
-extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_08838E30(Unk089CBBEC *arg0) {
-    Box box;
+    Unk0882F580_1 box;
     s8 marks[4];
     s32 i;
     s16 y;
@@ -61,9 +52,9 @@ void func_08838E30(Unk089CBBEC *arg0) {
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
             marks[2] = 10;
         }
-        y = box.y;
-        for (i = 0, ids = D_09B052C8, m = marks; i < 4; ids++, m++, y += box.h, i++) {
-            func_08892148(D_08A631A8, box.x, y, *m, &D_0893B220, func_09A7B790(D_09B22D70, *ids));
+        y = box.unkE;
+        for (i = 0, ids = D_09B052C8, m = marks; i < 4; ids++, m++, y += box.unk10, i++) {
+            func_08892148(D_08A631A8, box.unkC, y, *m, &D_0893B220, func_09A7B790(D_09B22D70, *ids));
         }
         break;
     }

@@ -10,18 +10,11 @@
  * word-by-word copies unscheduled. The jump table is jtbl_089331DC (16 words).
  */
 
+#include "unk_types_boot.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct {
-    s32 w0;
-    s32 w4;
-    u8 *action;
-    s32 wC;
-    s32 w10;
-    f32 f14;
-} Iter;
 
 typedef struct {
     s32 w[2];
@@ -40,7 +33,7 @@ typedef struct {
 } Ctx;
 
 typedef struct {
-    Iter it;
+    Unk0890D7BC_1 it;
     Ctx c;
 } State;
 
@@ -50,10 +43,10 @@ extern s32 func_0890D4C4(State *);
 extern char *func_0890C490(char *, s32 *);
 
 static inline u8 get_action(State *s) {
-    return s->it.action ? (*s->it.action & 0x1F) : 0;
+    return s->it.unk8 ? (*s->it.unk8 & 0x1F) : 0;
 }
 
-s32 *func_0890CBC0(Ctx *ctx, Iter *src) {
+s32 *func_0890CBC0(Ctx *ctx, Unk0890D7BC_1 *src) {
     State s;
     s32 off;
     s32 *p;
@@ -78,7 +71,7 @@ s32 *func_0890CBC0(Ctx *ctx, Iter *src) {
         }
     }
 out:
-    func_0890C490((char *)s.it.action + 1, &off);
+    func_0890C490((char *)s.it.unk8 + 1, &off);
     p = (s32 *)(s.c.base + off);
     ctx->w0 = p[1];
     ctx->w4 = p[0];

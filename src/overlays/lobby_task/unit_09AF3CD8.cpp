@@ -4,6 +4,7 @@
 #include "unk_camera.h"
 #include "unk_lists.h"
 #include "unk_game.h"
+#include "unk_types_game_sub.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -12,23 +13,19 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Col {
-    u8 r, g, b, a;
-} Col;
-
 extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
-extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
+extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Unk09C34320_1 *out);
 extern void func_08862354(Mtx *, f32 *);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
-extern void func_09C34320(Unk09D19760 *, Col *);
+extern void func_09C34320(Unk09D19760 *, Unk09C34320_1 *);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -103,8 +100,8 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
 }
 
 void Unk089BB09C::vfunc_10(Unk09D19760_19BC0 *arg1) {
-    Col col;
-    Col tint;
+    Unk09C34320_1 col;
+    Unk09C34320_1 tint;
     Mtx m;
     Mtx rot;
     u32 *dl;
@@ -124,12 +121,12 @@ void Unk089BB09C::vfunc_10(Unk09D19760_19BC0 *arg1) {
         func_088522CC(D_089CC438, this->unkC4, this->unk38, &col);
         if (this->unk24 == 4) {
             func_09C34320(D_09D19760, &tint);
-            col.r = tint.r;
-            col.g = tint.g;
-            col.b = tint.b;
+            col.unk0 = tint.unk0;
+            col.unk1 = tint.unk1;
+            col.unk2 = tint.unk2;
         }
-        func_08862BB8((UnkObj_A_50 *)this->unk2C, this->unk60, col.a);
-        func_088629DC((UnkObj_A_50 *)this->unk2C, this->unk60, col.r, col.g, col.b);
+        func_08862BB8((UnkObj_A_50 *)this->unk2C, this->unk60, col.unk3);
+        func_088629DC((UnkObj_A_50 *)this->unk2C, this->unk60, col.unk0, col.unk1, col.unk2);
     } else {
         func_08862BB8((UnkObj_A_50 *)this->unk2C, this->unk60, 0xFF);
         func_088629DC((UnkObj_A_50 *)this->unk2C, this->unk60, 0xFF, 0xFF, 0xFF);

@@ -10,20 +10,12 @@
  * Replies with func_088B1F2C (as func_088B5568).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[6];
-} Addr6;
-
-typedef struct {
-    Addr6 unk0;
-    u8 unk6;
-    u8 unk7;
-} Addr8;
 
 typedef struct {
     u8 unk0[0x11];
@@ -45,19 +37,19 @@ extern void func_088AEF64(char *);
 extern char *func_088B03CC(u16 *, char *);
 extern void * func_088B03BC(u8 *, char *);
 extern void func_088AEF98(Info14 *);
-extern s32 func_088B7C7C(u16, Addr8 *, Info14 *);
-extern s32 func_088B6768(Addr8 *);
-extern u16 func_088B33BC(Addr8 *, u8);
-extern s32 func_088B3328(Addr8 *, u8);
+extern s32 func_088B7C7C(u16, Unk088AEF64_0 *, Info14 *);
+extern s32 func_088B6768(Unk088AEF64_0 *);
+extern u16 func_088B33BC(Unk088AEF64_0 *, u8);
+extern s32 func_088B3328(Unk088AEF64_0 *, u8);
 extern u8 func_088B32B8(void);
 extern void func_088B21D0(Id *, u8);
 extern void func_088B6A80(s32);
-extern void func_088B1F2C(Id *, Addr8 *, u16);
+extern void func_088B1F2C(Id *, Unk088AEF64_0 *, u16);
 
 void func_088B1DB0(void) {
     u8 c;
     u16 port;
-    Addr8 own;
+    Unk088AEF64_0 own;
     Info14 info;
     Id a;
     Id b;

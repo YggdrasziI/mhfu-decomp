@@ -7,6 +7,7 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* func_09AA6120_game_task (game_task.ovl, ULES01213) */
 
@@ -18,18 +19,12 @@ typedef unsigned int u32;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct {
-    u8 pad0[2];
-    u8 rank;
-    u8 pad[0x15];
-} Item18;
-
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern "C" Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern "C" u16 D_089ACA8C;
-extern "C" Item18 D_0899D198[];
+extern "C" Unk0899D198 D_0899D198[];
 
 extern "C" Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern "C" u8 func_08865CB8(UnkObj_A *, s32, s32);
@@ -88,7 +83,7 @@ extern "C" s32 func_09AA6120_game_task(Unk09A652A0 *self) {
         if (d > lim) {
             continue;
         }
-        if (D_0899D198[e->unk5CA].rank >= 3) {
+        if (D_0899D198[e->unk5CA].unk2 >= 3) {
             continue;
         }
         if (func_088568AC(D_089CC438, e->unk5CA) == 0) {

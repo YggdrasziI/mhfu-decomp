@@ -4,19 +4,16 @@
  */
 #include "unk_draw.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Sprite {
-    char pad[0xC];
-} Sprite;
-
-extern Sprite D_089391A8[];
+extern Unk089391A8 D_089391A8[];
 extern Unk08A62C40 *D_08A62C40;
-extern void func_0883185C(Unk089CBBEC *, Sprite *);
+extern void func_0883185C(Unk089CBBEC *, Unk089391A8 *);
 extern u32 *func_088597FC(Unk08A62C40 *);
 extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_0885980C(Unk08A62C40 *, u32 *);

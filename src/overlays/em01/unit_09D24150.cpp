@@ -16,6 +16,7 @@
 #include "unk_game.h"
 #include "unk_mtx.h"
 #include "unk_classes.h"
+#include "unk_types_game_sub.h"
 #pragma exceptions off
 
 typedef signed char s8;
@@ -30,19 +31,13 @@ typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
 
-typedef struct Rec {
-    char pad00[0x18];
-    f32 f18;
-    f32 f1C;
-} Rec;
-
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0;
-extern Rec D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 extern char D_09D355A0_em01[];
 
 void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
@@ -1533,7 +1528,7 @@ void func_09D27368_em01(Unk089BBE7C *o) {
     IVec rot2;
     Unk089BB034 *e = (Unk089BB034 *)((UnkObj_A *)(*(char * *)&o->unk5C8));
     char *p = (char *)o + 0x790;
-    Rec *rec = &D_09CDEF40[o->unk29A];
+    Unk09CDEF40 *rec = &D_09CDEF40[o->unk29A];
     u8 st;
 
     if (e == 0) {
@@ -1631,7 +1626,7 @@ void func_09D27368_em01(Unk089BBE7C *o) {
         o->unk200.y -= 1.0f;
         break;
     case 4:
-        if (o->unk200.y <= 1000.0f + rec->f18) {
+        if (o->unk200.y <= 1000.0f + rec->unk18) {
             o->unk1D5 = st + 1;
             o->unk414 = 0x708;
         }

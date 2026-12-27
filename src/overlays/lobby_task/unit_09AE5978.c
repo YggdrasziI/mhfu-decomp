@@ -6,6 +6,7 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -27,24 +28,6 @@ typedef union Col {
     u8 c[4];
 } Col;
 
-typedef struct Box {
-    u16 tx;
-    u16 ty;
-    u16 tw;
-    u8 unk6[6];
-    s16 x;
-    s16 y;
-    s16 h;
-    s16 unk12;
-    char *tex;
-    s32 color;
-    u16 bx;
-    u16 by;
-    u16 bw;
-    u16 bh;
-    s16 cx;
-} Box;
-
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
@@ -64,9 +47,9 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern int sprintf(char *, char *, ...);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882F9A8(Unk089CBBEC *, u16 *, char *, s32, s32, s32);
-extern void func_0882FA24(Box *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
 extern void func_08832684(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E38(Unk08A631A8 *, s8);
@@ -141,7 +124,7 @@ void func_09AE5978_lobby_task(Unk09B22D70_A888 *self) {
     switch (self->unk66) {
     case 0:
     case 1: {
-        Box box;
+        Unk0882F580_1 box;
         Skin skin;
         Col out;
         s16 x;
@@ -151,8 +134,8 @@ void func_09AE5978_lobby_task(Unk09B22D70_A888 *self) {
 
         func_0882FA24(&box, D_09B0AF50_lobby_task, 0, 0, 0);
         func_0882F580(D_089CBBEC, &box, 0, self->unk65, 0xFF, 1);
-        x = box.x;
-        y = box.y;
+        x = box.unkC;
+        y = box.unkE;
         for (i = 0; i < 6; i++) {
             func_08890E38(D_08A631A8, 0);
             font = 0;
@@ -186,7 +169,7 @@ void func_09AE5978_lobby_task(Unk09B22D70_A888 *self) {
             func_08890E38(D_08A631A8, font);
             func_08891474(D_08A631A8, x + 0xE, y, D_09B0AE20_lobby_task,
                           func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B050D8_lobby_task[i]));
-            y += box.h;
+            y += box.unk10;
         }
         break;
     }

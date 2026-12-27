@@ -10,6 +10,7 @@
  */
 #include "unk_draw.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -17,18 +18,9 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-    u16 flags;
-    u16 id;
-} Sprite;
-
 extern Unk08A62C40 *D_08A62C40;
-extern Sprite D_089391A8[];
-extern void func_0883185C(Unk089CBBEC *, Sprite *);
+extern Unk089391A8 D_089391A8[];
+extern void func_0883185C(Unk089CBBEC *, Unk089391A8 *);
 extern u32 *func_088597FC(Unk08A62C40 *);
 extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_0885980C(Unk08A62C40 *, u32 *);

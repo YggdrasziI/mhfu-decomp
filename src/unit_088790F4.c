@@ -6,19 +6,14 @@
  */
 #include "unk_result.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef short s16;
 typedef int s32;
 typedef unsigned short u16;
 
-typedef struct {
-    char pad[0x10];
-    s32 value;
-    char pad2[4];
-} Item;
-
 extern Unk089CC438 *D_089CC438;
-extern Item D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 
 s32 func_088790F4(Unk08A62CB4 *arg0) {
     Unk089CC438_390 *s = (Unk089CC438_390 *)D_089CC438->unk390;
@@ -31,7 +26,7 @@ s32 func_088790F4(Unk08A62CB4 *arg0) {
         id = s->unk0;
         if (id != 0) {
             c = s->unk2;
-            sum += c * D_0899D198[id].value;
+            sum += c * D_0899D198[id].unk10;
         }
     }
     return sum;

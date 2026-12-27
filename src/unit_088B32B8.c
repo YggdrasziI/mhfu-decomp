@@ -7,17 +7,15 @@
  * 0xE48 and + 0x116C, and in the four 0x64-byte records at + 0xCB8.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
 typedef struct {
-    s8 b[8];
-} Addr8;
-
-typedef struct {
-    Addr8 addr;
+    Unk088AEF64_0 addr;
     char unk8[0xBD];
     u8 unkC5;
     char padC6[2];
@@ -104,7 +102,7 @@ u8 func_088B3424(void *arg0) {
     return 0;
 }
 
-Rec *func_088B34AC(Addr8 *arg0) {
+Rec *func_088B34AC(Unk088AEF64_0 *arg0) {
     s32 i;
     char *p;
     char *q;
@@ -125,7 +123,7 @@ Rec *func_088B34AC(Addr8 *arg0) {
     do {
         if (func_088B04B4(q + 0x116C) == 0) {
             off = j * sizeof(Rec);
-            *(Addr8 *) ((char *) D_09A29688 + off) = *arg0;
+            *(Unk088AEF64_0 *) ((char *) D_09A29688 + off) = *arg0;
             return (Rec *) ((D_09A2851C + off) + 0x116C);
         }
         j++;

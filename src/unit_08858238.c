@@ -4,6 +4,7 @@
  */
 #include "unk_main.h"
 #include "unk_game.h"
+#include "unk_types_game_sub.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -12,12 +13,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 typedef float f32;
-
-/* 6-byte table entries; each field is reached through its own symbol */
-typedef struct {
-    u16 val;
-    u8 pad[4];
-} Tbl16;
 
 typedef struct {
     u8 val;
@@ -71,7 +66,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern Tbl16 D_09CD01E0[];
+extern Unk09CD01E0 D_09CD01E0[];
 extern Tbl8 D_09CD01E2[];
 extern Tbl8 D_09CD01E3[];
 extern Tbl8 D_09CD01E4[];
@@ -104,7 +99,7 @@ void func_08858238(Unk089CC438 *arg0, Rec *arg1, s32 arg2) {
     } else {
         arg1->unk16 = arg1->unk3 - 1;
         if (arg1->unk16 != 0) {
-            arg1->unk26 = D_09CD01E0[(u8)((arg1->unk16 & 0xFF) - 1)].val;
+            arg1->unk26 = D_09CD01E0[(u8)((arg1->unk16 & 0xFF) - 1)].unk0;
         } else {
             arg1->unk26 = 0;
         }

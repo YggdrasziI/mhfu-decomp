@@ -4,6 +4,7 @@
 #include "unk_ground.h"
 #include "unk_game.h"
 #include "unk_vec.h"
+#include "unk_types_game_sub.h"
 
 /* func_09C3AAA8_game_sub: walks the grid cells of an area and collects
  * entries (structure and names are hypotheses read from the code).
@@ -24,12 +25,6 @@ typedef struct Entry {
     u16 flags;
 } Entry;
 
-typedef struct Query {
-    Vec a;
-    Vec b;
-    f32 f;
-} Query;
-
 extern Unk089CC438 *D_089CC438;
 
 extern s32 func_09C3A550_game_sub(Unk09D1A060 *p, Vec *out, void *arg2, Vec *v);
@@ -37,7 +32,7 @@ extern u8 func_09C41458_game_sub(Unk09D1A060 *p, Vec *v, Vec *w, f32 f);
 extern Entry **func_09C41690_game_sub(Unk09D1A060 *p, s32 x, s32 y);
 extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *p, Entry *e);
 extern u8 func_09C3B728_game_sub(Unk09D1A060 *p, Entry *e, s32 n);
-extern s32 func_09C3ACE0_game_sub(Unk09D1A060 *p, Vec *v, Query *q, Entry *e);
+extern s32 func_09C3ACE0_game_sub(Unk09D1A060 *p, Vec *v, Unk09C3ACE0_2 *q, Entry *e);
 extern void func_09C3B6F8_game_sub(Unk09D1A060 *p, Entry *e);
 
 static inline void vec_copy2(Vec *src, Vec *dst) {
@@ -56,7 +51,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 s32 func_09C3AAA8_game_sub(Unk09D1A060 *p, Vec *v, void *arg2, Vec *hit, f32 f, u16 mask) {
     Vec tmp;
-    Query q;
+    Unk09C3ACE0_2 q;
     s32 n;
     s32 x;
     s32 y;
@@ -75,9 +70,9 @@ s32 func_09C3AAA8_game_sub(Unk09D1A060 *p, Vec *v, void *arg2, Vec *hit, f32 f, 
     p->unk254 = 0;
     p->unk228 = 0;
     n = 0;
-    vec_copy2(&tmp, &q.a);
-    vec_copy(&q.b, v);
-    q.f = f;
+    vec_copy2(&tmp, &q.unk0);
+    vec_copy(&q.unk10, v);
+    q.unk20 = f;
     for (x = p->unk8D0; x <= p->unk8D2; x++) {
         for (y = p->unk8D1; y <= p->unk8D3; y++) {
             list = func_09C41690_game_sub(p, x, y);
@@ -92,7 +87,7 @@ s32 func_09C3AAA8_game_sub(Unk09D1A060 *p, Vec *v, void *arg2, Vec *hit, f32 f, 
                     continue;
                 }
                 if (func_09C3ACE0_game_sub(p, hit, &q, e) != 0) {
-                    vec_copy(&q.a, hit);
+                    vec_copy(&q.unk0, hit);
                     p->unk258[n] = (s32)e;
                     n++;
                 }

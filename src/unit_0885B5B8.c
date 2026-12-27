@@ -6,35 +6,24 @@
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-typedef struct {
-    s16 id;
-    u8 pad2[5];
-    u8 flags;
-    u8 pad8[2];
-} Entry;
-
-typedef struct {
-    u8 count;
-    u8 start;
-} Range;
-
-extern Range D_089A4E88[];
-extern Entry D_089A47D0[];
+extern Unk089A4E88 D_089A4E88[];
+extern Unk089A47D0 D_089A47D0[];
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 func_0885B160(Unk08A62C50 *, void *, Entry *, s32);
+extern u8 func_0885B160(Unk08A62C50 *, void *, Unk089A47D0 *, s32);
 
-Entry *func_0885B5B8(Unk08A62C50 *arg0, s16 a, s16 b, s32 arg3, s32 arg4, s32 arg5) {
-    Entry *e;
+Unk089A47D0 *func_0885B5B8(Unk08A62C50 *arg0, s16 a, s16 b, s32 arg3, s32 arg4, s32 arg5) {
+    Unk089A47D0 *e;
     s32 n;
-    Range *r;
+    Unk089A4E88 *r;
     s16 t;
 
     if (a > b) {
@@ -43,13 +32,13 @@ Entry *func_0885B5B8(Unk08A62C50 *arg0, s16 a, s16 b, s32 arg3, s32 arg4, s32 ar
         a = t;
     }
     r = &D_089A4E88[a];
-    n = r->count;
+    n = r->unk0;
     if (n == 0) {
         return 0;
     }
-    e = &D_089A47D0[r->start];
+    e = &D_089A47D0[r->unk1];
     if (n != 0) do {
-        if (e->id != b) {
+        if (e->unk0 != b) {
             goto next;
         }
         if (arg3 & 1) {
@@ -64,7 +53,7 @@ Entry *func_0885B5B8(Unk08A62C50 *arg0, s16 a, s16 b, s32 arg3, s32 arg4, s32 ar
             }
             break;
         case -1:
-            if (!(e->flags & 1)) {
+            if (!(e->unk7 & 1)) {
                 return e;
             }
             break;

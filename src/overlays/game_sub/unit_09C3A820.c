@@ -4,6 +4,7 @@
 #include "unk_ground.h"
 #include "unk_game.h"
 #include "unk_vec.h"
+#include "unk_types_game_sub.h"
 
 /* func_09C3A820_game_sub (game_sub.ovl, ULES01213)
  *
@@ -19,15 +20,6 @@ typedef unsigned char u8;
 typedef float f32;
 
 typedef struct {
-    Vec a;
-    Vec b;
-    f32 r;
-    f32 d;
-    s16 h0;
-    s16 h1;
-} Seg;
-
-typedef struct {
     s16 h0;
     u16 flags;
 } Ent;
@@ -40,9 +32,9 @@ extern Ent **func_09C41690_game_sub(Unk09D1A060 *o, s32 x, s32 y);
 extern void func_09C3C100_game_sub(void *buf, Ent *e);
 extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *o, Ent *e);
 extern u8 func_09C3B728_game_sub(Unk09D1A060 *o, Ent *e, s32 n);
-extern u8 func_09C3B7D0_game_sub(Unk09D1A060 *o, Seg *s, void *buf);
+extern u8 func_09C3B7D0_game_sub(Unk09D1A060 *o, Unk09C3C1B8_1 *s, void *buf);
 extern void func_09C3B6F8_game_sub(Unk09D1A060 *o, Ent *e);
-extern s8 func_09C3C1B8_game_sub(Unk09D1A060 *o, Seg *s, Vec *c, u8 *out);
+extern s8 func_09C3C1B8_game_sub(Unk09D1A060 *o, Unk09C3C1B8_1 *s, Vec *c, u8 *out);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -66,7 +58,7 @@ static inline void dist3(Vec *a, Vec *b, f32 *pr) {
 s8 func_09C3A820_game_sub(Unk09D1A060 *o, Vec *a, Vec *b, Vec *c, f32 r, u16 flags) {
     s32 n;
     Vec v;
-    Seg s;
+    Unk09C3C1B8_1 s;
     f32 d;
     Vec buf[6];
     u8 res;
@@ -88,13 +80,13 @@ s8 func_09C3A820_game_sub(Unk09D1A060 *o, Vec *a, Vec *b, Vec *c, f32 r, u16 fla
     o->unk228 = 0;
     o->unk229 = 0;
     n = 0;
-    vec_copy(&s.a, &v);
-    vec_copy(&s.b, a);
-    s.r = r;
-    s.h0 = 0;
-    s.h1 = 0;
-    dist3(&s.a, &s.b, &d);
-    s.d = d;
+    vec_copy(&s.unk0, &v);
+    vec_copy(&s.unk10, a);
+    s.unk20 = r;
+    s.unk28 = 0;
+    s.unk2A = 0;
+    dist3(&s.unk0, &s.unk10, &d);
+    s.unk24 = d;
     for (x = o->unk8D0; x <= o->unk8D2; x++) {
         for (y = o->unk8D1; y <= o->unk8D3; y++) {
             list = func_09C41690_game_sub(o, x, y);

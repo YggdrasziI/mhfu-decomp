@@ -13,6 +13,7 @@
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_types_boot.h"
 #pragma opt_propagation off
 
 typedef int s32;
@@ -21,10 +22,6 @@ typedef signed char s8;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct {
-    u8 c[4];
-} Rgb;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
@@ -46,7 +43,7 @@ typedef struct {
 
 extern Sz D_08939838;
 extern Sz D_0893982C;
-extern Rgb D_0893AF74[];
+extern Unk0893AF74 D_0893AF74[];
 
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
@@ -74,9 +71,9 @@ static inline void mtx_identity(float *m) {
     }
 }
 
-static inline void put_icon(Sz *p, Rgb *c, float *out, s32 h, s32 k) {
+static inline void put_icon(Sz *p, Unk0893AF74 *c, float *out, s32 h, s32 k) {
     func_0882B624(D_089CBBEC, (out[0] - (float)(p->w >> 1)), (out[1] - (float)h),
-                  c->c[0], c->c[1], c->c[2], k, 0);
+                  c->unk0[0], c->unk0[1], c->unk0[2], k, 0);
 }
 
 void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
@@ -90,7 +87,7 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
     u8 kind;
     u8 *rec;
     s16 w;
-    Rgb *c;
+    Unk0893AF74 *c;
     u8 k;
     Sz *p;
 

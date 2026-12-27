@@ -7,6 +7,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_game_sub.h"
 
 /* func_09C24730_game_sub: draws two frames and a header (strings of
  * D_09B04DE0 / D_09B05300), then either the six entries of row +0x165 of the
@@ -37,19 +38,6 @@ typedef struct Pos {
     u16 x;
     u16 y;
 } Pos;
-
-typedef struct Style {
-    u16 a;
-    u16 b;
-    u8 c;
-    u8 d;
-    u8 e;
-    u8 f;
-    u16 g;
-    u16 h;
-    s32 i;
-    s32 color;
-} Style;
 
 typedef struct Box {
     u16 x0;
@@ -88,7 +76,7 @@ extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32)
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s32, s16, char *, ...);
-extern void func_0882FA24(Box *, Style *, char *, s16, s16);
+extern void func_0882FA24(Box *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern s32 func_09C25E70_game_sub(Unk09CFBBC8 *, u64);
 extern char *func_0885151C(Unk089CC438 *, u16);
@@ -160,7 +148,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
     }
     if (a0->unk160 == 0) {
         buf[0] = 0;
-        func_0882FA24(&box, (Style *)st, buf, 0, 0);
+        func_0882FA24(&box, (Unk09CD0610 *)st, buf, 0, 0);
         func_0882F580(D_089CBBEC, &box, buf, a0->unk155, 0xFF, 0);
         y = box.y;
         full = 0;
@@ -340,8 +328,8 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
             func_08891474(D_08A631A8, (s16)((u16)box.x + 0x8C), (s16)y, D_09CD06B8_game_sub, *cost, t);
         }
     } else {
-        ((Style *)st)->h = func_09C25E70_game_sub(a0, FLAGS(REC(a0)));
-        func_0882FA24(&box, (Style *)st, 0, 0, 0);
+        ((Unk09CD0610 *)st)->unkA = func_09C25E70_game_sub(a0, FLAGS(REC(a0)));
+        func_0882FA24(&box, (Unk09CD0610 *)st, 0, 0, 0);
         func_0882F580(D_089CBBEC, &box, 0, a0->unk155, 0xFF, 0);
         y = box.y;
         for (i = 0; i < 36; i++) {

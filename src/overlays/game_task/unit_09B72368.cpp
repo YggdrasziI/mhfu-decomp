@@ -3,6 +3,7 @@
  */
 
 #include "unk_lists.h"
+#include "unk_types_game_task.h"
 
 extern "C" {
 typedef int s32;
@@ -12,19 +13,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Row {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    s16 h4;
-    u16 h6;
-    char pad8[0x1A];
-    u8 b22;
-    u8 b23;
-} Row;
-
-extern Row D_09BFE6E0_game_task[];
+extern Unk09BFE6E0 D_09BFE6E0_game_task[];
 extern s16 *D_09BFECF0_game_task[];
 extern f32 D_089CC018;
 extern f32 D_0897946C;
@@ -32,16 +21,16 @@ extern f32 D_08979484;
 
 s32 Unk089BD3A0::func_09B72368_game_task() {
     char *e = (char *)this + 0xF0;
-    Row *row = &D_09BFE6E0_game_task[this->unkD];
+    Unk09BFE6E0 *row = &D_09BFE6E0_game_task[this->unkD];
     s32 ret = 0;
     s16 *t;
     f32 k;
     f32 lim;
 
-    if (row->h4 == -1) {
+    if (row->unk4 == -1) {
         return ret;
     }
-    t = D_09BFECF0_game_task[row->h4];
+    t = D_09BFECF0_game_task[row->unk4];
     k = *(f32 *)(*(char **)(e + 0x30) + 0x14);
     if (*(u8 *)(e + 0x34) & 0x10) {
         k += D_089CC018;

@@ -14,6 +14,8 @@
  * buffer), and the sender address is a 16-byte buffer (stack layout).
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -21,20 +23,12 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct {
-    u8 mac[6];
-    char unk6[0xA];
-    u32 seq;
-    u16 active;
-    u16 unk16;
-} Peer;
-
-typedef struct {
     s32 len;
     u16 size;
     char *data;
 } Buf;
 
-extern Peer D_09A1FC5C[16];
+extern Unk09A1FC5C D_09A1FC5C[16];
 extern Buf D_09A1FC50;
 
 extern s32 func_088AAF28(void *, u8 *, u16 *, void *, s16);
@@ -46,12 +40,12 @@ s32 func_088AD87C(void *id, u8 *mac, u16 *port, void *out, s16 len) {
     Buf *b;
     u32 seq;
     s32 ret;
-    Peer *found;
+    Unk09A1FC5C *found;
     u16 from_port;
     s32 i;
-    Peer *t;
+    Unk09A1FC5C *t;
     u8 from[16];
-    Peer *e;
+    Unk09A1FC5C *e;
     s32 n;
 
     b = &D_09A1FC50;
@@ -66,7 +60,7 @@ s32 func_088AD87C(void *id, u8 *mac, u16 *port, void *out, s16 len) {
         e = t + 1;
         do {
             found = e;
-            if (e->active != 0 && memcmp(e, from, 6) == 0) {
+            if (e->unk14 != 0 && memcmp(e, from, 6) == 0) {
                 break;
             }
             i++;
@@ -77,17 +71,17 @@ s32 func_088AD87C(void *id, u8 *mac, u16 *port, void *out, s16 len) {
         }
         memcpy(&seq, b->data, 4);
         if (func_088AD12C(seq) != 0) {
-            if (found->active == 1) {
-                found->seq = func_088AD12C(seq);
-                found->active = 2;
-            } else if (found->active != 2) {
+            if (found->unk14 == 1) {
+                found->unk10 = func_088AD12C(seq);
+                found->unk14 = 2;
+            } else if (found->unk14 != 2) {
                 continue;
-            } else if (func_088AD12C(seq) <= found->seq) {
+            } else if (func_088AD12C(seq) <= found->unk10) {
                 continue;
             }
         }
         if (func_088AD12C(seq) != 0) {
-            found->seq = func_088AD12C(seq);
+            found->unk10 = func_088AD12C(seq);
         }
         memcpy(mac, found, 6);
         *port = from_port;

@@ -9,17 +9,11 @@
  * longer in the list. Record 0 is this console and is left alone.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    u8 mac[6];
-    char unk6[0xA];
-    s32 unk10;
-    u16 active;
-    u16 unk16;
-} Peer;
 
 typedef struct Entry {
     struct Entry *next;
@@ -27,16 +21,16 @@ typedef struct Entry {
     u8 mac[6];
 } Entry;
 
-extern Peer D_09A1FC5C[16];
+extern Unk09A1FC5C D_09A1FC5C[16];
 
 extern int memcmp(void *, void *, int);
 extern void memcpy(void *, const void *, s32);
 
 s32 func_088AD708(Entry *list, s32 valid) {
-    Peer *t;
+    Unk09A1FC5C *t;
     Entry *p;
     s32 i;
-    Peer *e;
+    Unk09A1FC5C *e;
     s32 j;
     Entry *q;
 
@@ -47,7 +41,7 @@ s32 func_088AD708(Entry *list, s32 valid) {
             i = 1;
             e = t + 1;
             do {
-                if (e->active != 0 && memcmp(e, p->mac, 6) == 0) {
+                if (e->unk14 != 0 && memcmp(e, p->mac, 6) == 0) {
                     break;
                 }
                 i++;
@@ -57,10 +51,10 @@ s32 func_088AD708(Entry *list, s32 valid) {
                 j = 1;
                 e = t + 1;
                 do {
-                    if (e->active == 0) {
+                    if (e->unk14 == 0) {
                         memcpy(e, p->mac, 6);
                         e->unk10 = 1;
-                        e->active = 1;
+                        e->unk14 = 1;
                         e->unk16 = 0xAAAA;
                         break;
                     }
@@ -74,7 +68,7 @@ s32 func_088AD708(Entry *list, s32 valid) {
     i = 1;
     e = t + 1;
     do {
-        if (e->active != 0) {
+        if (e->unk14 != 0) {
             q = valid ? list : 0;
             if (q != 0) {
                 do {
@@ -85,7 +79,7 @@ s32 func_088AD708(Entry *list, s32 valid) {
                 } while (q != 0);
             }
             if (q == 0) {
-                e->active = 0;
+                e->unk14 = 0;
             }
         }
         i++;

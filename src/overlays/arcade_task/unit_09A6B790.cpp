@@ -8,6 +8,7 @@
 
 #include "unk_task.h"
 #include "unk_draw.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -16,16 +17,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u16 unk8;
-    u16 unkA;
-    u32 unkC;
-    u32 unk10;
-    u32 unk14;
-} Tex;
 
 /* Four commands, jump words at w[4], w[5]. */
 
@@ -56,7 +47,7 @@ extern Unk08A62C40 *D_08A62C40;
 extern char *D_09A0B540;
 
 extern s32 func_08898898(void *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
+extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 }
@@ -98,7 +89,7 @@ static inline void submitC(Unk08A62C40 *list, PktC *pkt, s32 layer) { SUBMIT_BOD
 static inline void submitD(Unk08A62C40 *list, PktD *pkt, s32 layer) { SUBMIT_BODY(12) }
 
 void Unk089BAD98::func_09A6B790_arcade_task(u8 arg1) {
-    Tex tex;
+    Unk08859848_5 tex;
     PktD d;
     PktC c;
     PktA a;

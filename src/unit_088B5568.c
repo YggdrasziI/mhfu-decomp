@@ -7,6 +7,8 @@
  * D_09A28883 / D_09A2917B in the original: same addresses).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -33,10 +35,6 @@ typedef struct {
     u8 b;
 } AB;
 
-typedef struct {
-    u8 unk0[0x14];
-} Buf14;
-
 extern s32 D_09A2886C;
 extern u8 D_09A28876;
 extern Addr6 D_09A2887C;
@@ -57,14 +55,14 @@ extern void func_088AEF98(Info14 *);
 extern s32 func_088B7C7C(u16, Addr8 *, Info14 *);
 extern u8 func_088B3424(Addr8 *);
 extern s32 func_088B6768(Addr8 *);
-extern void func_088B5380(Buf14 *, Addr8 *, u16);
+extern void func_088B5380(Unk088B21D0_0 *, Addr8 *, u16);
 extern s32 func_088B6864(Addr8 *);
 extern void func_088B7978(Addr8 *);
 extern u8 func_088B68FC(void);
-extern void func_088B5EDC(Buf14 *, Addr8 *);
-extern void func_088B624C(Buf14 *, u8);
+extern void func_088B5EDC(Unk088B21D0_0 *, Addr8 *);
+extern void func_088B624C(Unk088B21D0_0 *, u8);
 extern void func_088B6A80(s32);
-extern void func_088B57A0(Buf14 *, Addr8 *, u16);
+extern void func_088B57A0(Unk088B21D0_0 *, Addr8 *, u16);
 
 /* The two bytes after the 6-byte address are copied as one 2-byte structure
  * declared on both globals (both loads before both stores); separate u8
@@ -74,10 +72,10 @@ void func_088B5568(void) {
     u16 port;
     Addr8 own;
     Info14 info;
-    Buf14 b4C;
-    Buf14 b38;
-    Buf14 b24;
-    Buf14 b10;
+    Unk088B21D0_0 b4C;
+    Unk088B21D0_0 b38;
+    Unk088B21D0_0 b24;
+    Unk088B21D0_0 b10;
     char *src;
     u16 err;
     s32 ok;

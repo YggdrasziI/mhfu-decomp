@@ -16,6 +16,7 @@
 #include "unk_draw.h"
 #include "unk_main.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -24,21 +25,12 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 w;
-    /* 0x6 */ s16 h;
-    /* 0x8 */ u16 u;
-    /* 0xA */ u16 v;
-} Sprite;
-
-typedef struct {
     /* 0x00 */ s32 nVtx;
     /* 0x04 */ s32 nCmd;
     /* 0x08 */ u32 w[17];
 } PacketC;
 
-extern Sprite D_089391A8[];
+extern Unk089391A8 D_089391A8[];
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62C40 *D_08A62C40;
 
@@ -83,10 +75,10 @@ static inline void submitC(Unk08A62C40 *list, PacketC *pkt, s32 layer) {
 void func_0882B1CC(Unk089CBBEC *arg0, u16 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6, s32 arg7) {
     PacketC pkt2;
     PacketC pkt1;
-    Sprite *spr;
+    Unk089391A8 *spr;
 
     spr = &D_089391A8[arg7];
-    func_088314A0(arg0, spr->u, spr->v);
+    func_088314A0(arg0, spr->unk8, spr->unkA);
     pkt2.nVtx = 8;
     pkt2.nCmd = 9;
     pkt2.w[8] = 0x1E000001;
@@ -105,22 +97,22 @@ void func_0882B1CC(Unk089CBBEC *arg0, u16 arg1, s32 arg2, s32 arg3, s32 arg4, s3
     pkt1.w[15] = 0x10000000;
     pkt1.w[16] = 0x08000000;
     pkt1.w[9] = 0xC9000100;
-    pkt2.w[0] = (spr->y << 16) | spr->x;
+    pkt2.w[0] = (spr->unk2 << 16) | spr->unk0;
     pkt2.w[1] = (arg3 & 0xFF) | ((arg4 & 0xFF) << 8) | ((arg5 & 0xFF) << 16) | ((arg6 & 0xFF) << 24);
     pkt2.w[2] = ((arg2 & 0xFFFF) << 16) | (arg1 & 0xFFFF);
     pkt2.w[3] = 0;
-    pkt2.w[4] = ((spr->y + spr->h) << 16) | (spr->x + spr->w);
+    pkt2.w[4] = ((spr->unk2 + spr->unk6) << 16) | (spr->unk0 + spr->unk4);
     pkt2.w[5] = (arg3 & 0xFF) | ((arg4 & 0xFF) << 8) | ((arg5 & 0xFF) << 16) | ((arg6 & 0xFF) << 24);
-    pkt2.w[6] = (((arg2 & 0xFFFF) + spr->h) << 16) | (((arg1 & 0xFFFF) + spr->w) & 0xFFFF);
+    pkt2.w[6] = (((arg2 & 0xFFFF) + spr->unk6) << 16) | (((arg1 & 0xFFFF) + spr->unk4) & 0xFFFF);
     pkt2.w[7] = 0;
     if (D_08A631A0->unkF7A574 == 2 && arg7 == 0x2F) {
         pkt1.w[0] = 0x980000;
         pkt1.w[1] = (arg3 & 0xFF) | ((arg4 & 0xFF) << 8) | ((arg5 & 0xFF) << 16) | ((arg6 & 0xFF) << 24);
         pkt1.w[2] = ((arg2 & 0xFFFF) << 16) | (((arg1 & 0xFFFF) + 0x68) & 0xFFFF);
         pkt1.w[3] = 0;
-        pkt1.w[4] = ((spr->h + 0x98) << 16) | 0xC;
+        pkt1.w[4] = ((spr->unk6 + 0x98) << 16) | 0xC;
         pkt1.w[5] = (arg3 & 0xFF) | ((arg4 & 0xFF) << 8) | ((arg5 & 0xFF) << 16) | ((arg6 & 0xFF) << 24);
-        pkt1.w[6] = (((arg2 & 0xFFFF) + spr->h) << 16) | (((arg1 & 0xFFFF) + 0x74) & 0xFFFF);
+        pkt1.w[6] = (((arg2 & 0xFFFF) + spr->unk6) << 16) | (((arg1 & 0xFFFF) + 0x74) & 0xFFFF);
         pkt1.w[7] = 0;
         submitC(D_08A62C40, &pkt1, arg0->unk534);
     }

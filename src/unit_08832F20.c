@@ -4,6 +4,7 @@
  */
 #include "unk_text.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -11,18 +12,11 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-} Rec;
-
 extern char D_08938478;
 extern char D_08938540;
 extern char D_0893879C;
-extern Rec D_08939430;
-extern Rec D_08939850;
+extern Unk08939850 D_08939430;
+extern Unk08939850 D_08939850;
 extern Unk08A631A8 *D_08A631A8;
 extern int sprintf(char *, char *, ...);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
@@ -34,10 +28,10 @@ extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_08832F20(Unk089CBBEC *arg0, s16 x, s16 y, u8 idx, u8 cnt, s32 flags) {
     char buf[16];
-    Rec *p;
+    Unk08939850 *p;
     s16 w;
     u8 m;
-    Rec *q;
+    Unk08939850 *q;
     s32 yy;
     s32 xx;
 

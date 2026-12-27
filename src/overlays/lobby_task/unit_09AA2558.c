@@ -5,6 +5,7 @@
 #include "unk_empty.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -30,18 +31,11 @@ static inline void slot_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
     d->unk6 = s->unk6;
 }
 
-typedef struct Weapon {
-    u8 type; /* 0x00 */
-    u8 unk1;
-    u16 id;  /* 0x02 */
-    u8 unk4[0x16];
-} Weapon; /* 0x1A */
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04EC2_lobby_task;
-extern Weapon D_0894932C[];
+extern Unk0894E628 D_0894932C[];
 extern s8 D_09B078F0_lobby_task[][2];
 
 extern void *memset(void *, int, unsigned int);
@@ -60,7 +54,7 @@ extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_09AA6520_lobby_task(Unk09B23698 *, u16);
 
-static inline Weapon *weapon(s32 i) {
+static inline Unk0894E628 *weapon(s32 i) {
     return &D_0894932C[i];
 }
 
@@ -74,7 +68,7 @@ void func_09AA2558_lobby_task(Unk09B23698 *o) {
     s32 avail;
     s32 pages;
     s8 cls;
-    Weapon *it;
+    Unk0894E628 *it;
 
     memset(&sl, 0, sizeof(sl));
     full = func_088506A4(D_089CC438) == 0xFFFF;
@@ -87,10 +81,10 @@ void func_09AA2558_lobby_task(Unk09B23698 *o) {
         o->unk48 = 0;
         i = 0;
         k = 0;
-        while (weapon(i)->type != 0xFF) {
+        while (weapon(i)->unk0 != 0xFF) {
             it = weapon(i);
-            sl.unk1 = it->type;
-            sl.unk2 = it->id;
+            sl.unk1 = it->unk0;
+            sl.unk2 = it->unk2;
             if (o->unk26 < 4) {
                 if (sl.unk1 != 5) {
                     i++;
@@ -109,16 +103,16 @@ void func_09AA2558_lobby_task(Unk09B23698 *o) {
             }
             avail = func_0885DFA0(D_08A62C54, 1, i, 0);
             if (avail != 0 && ((u8)func_0885DC30(D_08A62C54, (u8 *)&sl) & (1 << *(u8 *)(((char *)o->unk0) + 0x4E0)))) {
-                if ((u8)func_09AA6520_lobby_task(o, it->id) == 1) {
+                if ((u8)func_09AA6520_lobby_task(o, it->unk2) == 1) {
                     e->name = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC2_lobby_task);
                     e->price = 1000;
                 } else {
-                    e->name = func_0885C968(D_08A62C54, it->type, it->id);
-                    e->price = func_09AA65A8_lobby_task(o, it->type, it->id);
+                    e->name = func_0885C968(D_08A62C54, it->unk0, it->unk2);
+                    e->price = func_09AA65A8_lobby_task(o, it->unk0, it->unk2);
                 }
                 e->index = i;
-                e->type = it->type;
-                e->id = it->id;
+                e->type = it->unk0;
+                e->id = it->unk2;
                 if (full == 1) {
                     e->state = 1;
                 } else if (func_09A800E0_lobby_task(o, e->price) == 0) {

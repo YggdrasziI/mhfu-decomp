@@ -6,6 +6,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_game_sub.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -13,15 +14,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    u16 x, y;
-    u8 b4, b5, b6, b7;
-    s16 h8;
-    u16 hA;
-    s32 wC;
-    s32 w10;
-} Src;
 
 typedef struct {
     u16 x, y, w, h;
@@ -40,7 +32,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089AC578;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Src D_09B02DE0_lobby_task;
+extern Unk09CD0610 D_09B02DE0_lobby_task;
 extern s16 D_09B02DE8_lobby_task;
 extern u8 D_09B02DF8_lobby_task[];
 extern char D_09B02E00_lobby_task[];
@@ -51,7 +43,7 @@ extern s8 D_09B0FF90_lobby_task;
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882F580(Unk089CBBEC *, Dst *, char *, s32, s32, s32);
-extern void func_0882FA24(Dst *, Src *, s32, s16, s16);
+extern void func_0882FA24(Dst *, Unk09CD0610 *, s32, s16, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern s32 func_08890E48(Unk08A631A8 *, char *);

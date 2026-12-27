@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
 #include "unk_net.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -19,17 +20,13 @@ typedef struct {
     F2 b;
 } Arg;
 
-typedef struct {
-    char pad[0x64];
-} Buf;
-
-extern s32 func_088B3A3C(Buf *);
-extern void func_0889CA88(Unk09A0B544 *, Buf *);
+extern s32 func_088B3A3C(Unk088B3A3C_0 *);
+extern void func_0889CA88(Unk09A0B544 *, Unk088B3A3C_0 *);
 
 void func_0889C144(Arg *arg) {
     Arg copy;
     Unk09A0B544 *p;
-    Buf buf;
+    Unk088B3A3C_0 buf;
 
     copy.a = arg->a;
     copy.b = arg->b;

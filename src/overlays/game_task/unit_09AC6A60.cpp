@@ -43,21 +43,16 @@ typedef struct Nib {
     u8 hi : 4;
 } Nib;
 
-typedef struct Pair {
-    s32 a;
-    s32 b;
-    u8 pad[0x10];
-} Pair;
-
 #include "unk_game.h"
 #include "unk_records.h"
+#include "unk_types_game_task.h"
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern Pair D_09BC7E90_game_task[];
-extern Pair D_09BC7F20_game_task[];
-extern Pair D_09BC7F50_game_task[];
+extern Unk09BC7E90 D_09BC7E90_game_task[];
+extern Unk09BC7E90 D_09BC7F20_game_task[];
+extern Unk09BC7E90 D_09BC7F50_game_task[];
 
 extern void func_09ABAAC0_game_task(Unk09AC46B0 *p);
 extern void func_09AC7668_game_task(UnkObj_A *p);
@@ -74,9 +69,9 @@ void func_09AC6A60_game_task(Unk09AC46B0 *p) {
     s32 i;
     Slot *s;
     u8 k;
-    Pair *e1;
-    Pair *e2;
-    Pair *e3;
+    Unk09BC7E90 *e1;
+    Unk09BC7E90 *e2;
+    Unk09BC7E90 *e3;
 
     for (i = 0, s = (Slot *)(char *)p; i < 2; i++, s = (Slot *)((char *)s + 0x40)) {
         s->h6E8 = 0;
@@ -144,17 +139,17 @@ void func_09AC6A60_game_task(Unk09AC46B0 *p) {
     e1 = &D_09BC7E90_game_task[D_09BB89B0_game_task[p->unk1E8].unk14C[1]];
     e3 = D_09BC7F50_game_task;
     e2 = &D_09BC7F20_game_task[D_09BB89B0_game_task[p->unk1E8].unk14C[2]];
-    p->unk4A0 = e2->a;
-    p->unk4A4 = e1->a;
-    p->unk4A8 = e3->a;
+    p->unk4A0 = e2->unk0;
+    p->unk4A4 = e1->unk0;
+    p->unk4A8 = e3->unk0;
     if (p->unk498 <= 0) {
-        p->unk498 = e2->b;
+        p->unk498 = e2->unk4;
     }
     if (p->unk494 <= 0) {
-        p->unk494 = e1->b;
+        p->unk494 = e1->unk4;
     }
     if (p->unk49C <= 0) {
-        p->unk49C = e3->b;
+        p->unk49C = e3->unk4;
     }
     p->unk638 &= ~0x20;
     p->unk56C = 0;

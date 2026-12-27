@@ -3,6 +3,7 @@
  */
 #include "unk_shop.h"
 #include "unk_empty.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -12,17 +13,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mat {
-    u16 id;
-    s16 n;
-} Mat;
-
-typedef struct Rec26 {
-    char pad0[4];
-    Mat mat[4]; /* 0x04 */
-    char pad14[6];
-} Rec26;
-
 typedef struct Ent {
     s32 price; /* 0x00 */
     char pad4[0x8];
@@ -30,7 +20,7 @@ typedef struct Ent {
     u16 recipe; /* 0x0E */
 } Ent;
 
-extern Rec26 D_0894E628[];
+extern Unk0894E628 D_0894E628[];
 extern Unk08A62C50 *D_08A62C50;
 
 extern u8 func_09A800E0_lobby_task(Unk09B23698 *, u32);
@@ -38,7 +28,7 @@ extern s32 func_09AA48F8_lobby_task(Unk09B23698 *, u16, s32);
 extern s32 func_0885C3DC(Unk08A62C50 *, u16);
 
 u8 func_09AA9110_lobby_task(Unk09B23698 *o, Ent *e, s32 arg2) {
-    Rec26 *rec;
+    Unk0894E628 *rec;
     s32 i;
     s8 n;
 
@@ -51,7 +41,7 @@ u8 func_09AA9110_lobby_task(Unk09B23698 *o, Ent *e, s32 arg2) {
     }
     rec = &D_0894E628[e->recipe];
     for (i = 0; i < 4; i++) {
-        if (rec->mat[i].id != 0 && (u8)func_09AA48F8_lobby_task(o, rec->mat[i].id, rec->mat[i].n * n) == 0) {
+        if (rec->unk4[i].unk0 != 0 && (u8)func_09AA48F8_lobby_task(o, rec->unk4[i].unk0, rec->unk4[i].unk2 * n) == 0) {
             return 0;
         }
     }

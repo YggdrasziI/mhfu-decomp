@@ -6,6 +6,7 @@
 #include "unk_quest.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_types_boot.h"
 
 /* func_09A84DD8_game_task (game_task.ovl, ULES01213) */
 
@@ -15,21 +16,12 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Rec {
-    f32 x;
-    f32 y;
-    f32 z;
-    char pad_0C[0x6];
-    u16 n;
-    char pad_14[0x4];
-} Rec;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern Rec *func_08869570(Unk08A62C7C *a, u16 b);
+extern Unk08869570_r *func_08869570(Unk08A62C7C *a, u16 b);
 extern s32 func_09AB1420_game_task(Unk09C121B0 *, s32, s32, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -111,10 +103,10 @@ static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     return base->unk1220[i];
 }
 
-Rec *func_09A84DD8_game_task(UnkObj_A *self) {
+Unk08869570_r *func_09A84DD8_game_task(UnkObj_A *self) {
     f32 best_d;
-    Rec *best;
-    Rec *r;
+    Unk08869570_r *best;
+    Unk08869570_r *r;
     u8 hit;
     s32 i;
     UnkObj_A *e;
@@ -129,16 +121,16 @@ Rec *func_09A84DD8_game_task(UnkObj_A *self) {
     if (func_0884FA5C(D_089CC438, 1) == 0) {
         r = func_08869570(D_08A62C7C, self->unk29A);
         if (r != 0) {
-            while (r->x != -1.0f) {
-                if (r->n > 0) {
-                    vec_set(&pos, r->x, r->y, r->z, 1.0f);
+            while (r->unk0 != -1.0f) {
+                if (r->unk12 > 0) {
+                    vec_set(&pos, r->unk0, r->unk4, r->unk8, 1.0f);
                     vec_copy(&self->unk200, &a);
                     vec_copy(&pos, &b);
                     a.y = 0.0f;
                     b.y = 0.0f;
                     dd = dist3(&b, &a);
-                    if (dd <= best_d && self->unk200.y >= r->y - 600.0f &&
-                        self->unk200.y <= 600.0f + r->y) {
+                    if (dd <= best_d && self->unk200.y >= r->unk4 - 600.0f &&
+                        self->unk200.y <= 600.0f + r->unk4) {
                         hit = 0;
                         for (i = 0; i < 20; i++) {
                             e = (UnkObj_A *)get_entry(D_09C121B0_game_task, i);

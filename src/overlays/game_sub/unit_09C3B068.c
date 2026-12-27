@@ -3,6 +3,7 @@
  */
 #include "unk_ground.h"
 #include "unk_vec.h"
+#include "unk_types_game_sub.h"
 
 /* func_09C3B068_game_sub (game_sub.ovl, ULES01213): swept sphere against
  * a triangle edge (VFPU code in asm blocks). Names are hypotheses read
@@ -11,12 +12,6 @@
 
 typedef int s32;
 typedef float f32;
-
-typedef struct Seg {
-    Vec p0;
-    Vec p1;
-    f32 radius;
-} Seg;
 
 /* dst = a - b */
 static inline void vec_sub(Vec *b, Vec *a, Vec *dst) {
@@ -104,7 +99,7 @@ static inline f32 sqrt_vfpu(f32 x) {
     return r;
 }
 
-s32 func_09C3B068_game_sub(Unk09D1A060 *obj, Seg *s, Vec *edge, Vec *out) {
+s32 func_09C3B068_game_sub(Unk09D1A060 *obj, Unk09C3ACE0_2 *s, Vec *edge, Vec *out) {
     Vec n;
     Vec w;
     Vec u;
@@ -123,7 +118,7 @@ s32 func_09C3B068_game_sub(Unk09D1A060 *obj, Seg *s, Vec *edge, Vec *out) {
 
     vec_sub(&edge[0], &edge[1], &n);
     vec_normalize(&n, &n);
-    vec_sub(&s->p1, &s->p0, &d);
+    vec_sub(&s->unk10, &s->unk0, &d);
     k = vec_dot(&d, &n);
     vec_scale(&p, &n, k);
     vec_sub(&d, &p, &w);
@@ -131,13 +126,13 @@ s32 func_09C3B068_game_sub(Unk09D1A060 *obj, Seg *s, Vec *edge, Vec *out) {
     if (a == 0.0f) {
         return 0;
     }
-    vec_sub(&edge[0], &s->p1, &d);
+    vec_sub(&edge[0], &s->unk10, &d);
     k = vec_dot(&d, &n);
     vec_scale(&p, &n, k);
     vec_sub(&d, &p, &u);
     c = vec_dot(&u, &u);
     b = vec_dot(&w, &u);
-    disc = b * b - a * (c - s->radius * s->radius);
+    disc = b * b - a * (c - s->unk20 * s->unk20);
     if (disc >= 0.0f) {
         inv = 1.0f / a;
         sq = sqrt_vfpu(disc);
@@ -147,8 +142,8 @@ s32 func_09C3B068_game_sub(Unk09D1A060 *obj, Seg *s, Vec *edge, Vec *out) {
             t0 = t1;
         }
         if (t0 <= 1.0f) {
-            vec_scale(&d, &s->p0, t0);
-            vec_scale(&p, &s->p1, 1.0f - t0);
+            vec_scale(&d, &s->unk0, t0);
+            vec_scale(&p, &s->unk10, 1.0f - t0);
             vec_add(out, &d, &p);
             vec_sub(&edge[0], out, &d);
             h = vec_dot(&d, &n);

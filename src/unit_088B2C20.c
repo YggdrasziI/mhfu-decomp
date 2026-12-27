@@ -12,15 +12,14 @@
  * the next record (as in the original code).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    s8 b[0x14];
-} Id;
 
 typedef struct {
     s16 h[0xB];
@@ -47,13 +46,13 @@ extern u8 D_09A299A9;
 extern s32 func_088B04B4(Rec *);
 extern s32 func_088B04EC(Rec *);
 extern Rec *func_088B34AC(Rec *);
-extern void func_088B2300(Id *, Rec *, s32);
-extern void func_088B25B4(Id *, Rec *, s32);
+extern void func_088B2300(Unk088B2300_0 *, Rec *, s32);
+extern void func_088B25B4(Unk088B2300_0 *, Rec *, s32);
 extern s32 func_088B3594(Rec *);
 
 void func_088B2C20(u8 *arg0) {
-    Id a;
-    Id b;
+    Unk088B2300_0 a;
+    Unk088B2300_0 b;
     Rec *slot;
     s32 i;
     u8 n;

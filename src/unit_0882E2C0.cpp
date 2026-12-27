@@ -15,6 +15,7 @@
 #include "unk_objects.h"
 #include "unk_empty.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -23,20 +24,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    /* 0x0 */ u8 unk0;
-    /* 0x1 */ u8 mask;
-    char pad2[2];
-    /* 0x4 */ u8 flags;
-    /* 0x5 */ u8 unk5;
-    /* 0x6 */ u8 col;
-    char pad7;
-    /* 0x8 */ s16 bit;
-    char padA[0xE];
-} Entry;
-
 extern "C" {
-extern Entry D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 extern u8 D_0893AA5C[];
 extern u8 D_0893AA5D[];
 extern u8 D_0893AA5E[];
@@ -52,7 +41,7 @@ void func_0882E2C0(Unk089CBBEC *p, u16 id, u16 x, u16 y, u16 k, u16 h, u8 mode, 
 }
 
 void func_0882E2C0(Unk089CBBEC *p, u16 id, u16 x, u16 y, u16 k, u16 h, u8 mode, u8 layer) {
-    Entry *e;
+    Unk0899D198 *e;
     s32 v;
     u8 r;
     s32 a;
@@ -66,10 +55,10 @@ void func_0882E2C0(Unk089CBBEC *p, u16 id, u16 x, u16 y, u16 k, u16 h, u8 mode, 
     }
     func_08832B98(p, 1);
     v = func_088303B8(p, e->unk5, k < 0x15);
-    func_0882C11C(p, x, y, (s16)k, (s16)h, D_0893AA5C[e->col * 4], D_0893AA5D[e->col * 4],
-                  D_0893AA5E[e->col * 4], layer, v);
+    func_0882C11C(p, x, y, (s16)k, (s16)h, D_0893AA5C[e->unk6 * 4], D_0893AA5D[e->unk6 * 4],
+                  D_0893AA5E[e->unk6 * 4], layer, v);
     if (mode == 1) {
-        if (e->flags & 1) {
+        if (e->unk4 & 1) {
             func_0882C11C(p, x, y, (s16)k, (s16)h, 0xFF, 0xFF, 0xFF, layer, k < 0x15 ? 0xEE : 0x84);
         } else if (k > 0x14) {
             Unk088CE05C *q = (Unk088CE05C *)p->unk530;
@@ -90,11 +79,11 @@ void func_0882E2C0(Unk089CBBEC *p, u16 id, u16 x, u16 y, u16 k, u16 h, u8 mode, 
                 b = 6;
                 break;
             }
-            if (e->mask & b) {
+            if (e->unk1 & b) {
                 flag = 1;
-            } else if (e->mask & a) {
+            } else if (e->unk1 & a) {
                 m = func_088D7D6C((UnkObj_A *)((char *)p->unk530));
-                if (!((1 << e->bit) & m)) {
+                if (!((1 << e->unk8) & m)) {
                     flag = 1;
                 }
             }

@@ -9,14 +9,11 @@
  * 10000, func_088AFC28) or from 2 to 3 (func_088B7A5C). Returns 0.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    char unk0[0x12];
-    u16 unk12;
-} T14;
 
 extern char D_09A2851C[];
 extern u8 D_09A1FDE0;
@@ -33,12 +30,12 @@ extern char D_09A2889C[];
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
 extern s32 func_088B0554(u8 *);
-extern s32 func_088AAED0(T14 *);
+extern s32 func_088AAED0(Unk088AAED0_0 *);
 extern void func_088AFC28(void);
 extern void func_088B7A5C(void);
 
 s32 func_088B0B14(char *arg0) {
-    T14 t;
+    Unk088AAED0_0 t;
 
     memset(D_09A2851C, 0, 0x1C740);
     func_088B0554(D_09A201F0);

@@ -8,14 +8,12 @@
  * message of func_088AFE84 with status 0 and the value of func_088B68FC.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[8];
-} Addr8;
 
 typedef struct {
     s8 b[0x14];
@@ -24,7 +22,7 @@ typedef struct {
 extern char D_09A2887C[];
 
 extern void memset(void *, s32, s32);
-extern void func_088AEF64(Addr8 *);
+extern void func_088AEF64(Unk088AEF64_0 *);
 extern char *func_088AFE78(void);
 extern char *func_088AFE84(void);
 extern void func_088AFE90(char *, u16);
@@ -32,16 +30,16 @@ extern void func_088AFFBC(char *, u16);
 extern void func_088AFFD0(char *);
 extern void func_088AFFE8(char *, u8);
 extern s32 func_088B012C(char *);
-extern void func_088B01BC(u8, Addr8 *);
+extern void func_088B01BC(u8, Unk088AEF64_0 *);
 extern void func_088B0240(char *, char *);
 extern char *func_088B03CC(u16 *, char *);
 extern s32 func_088B68FC(void);
 
-void func_088B614C(Id *arg0, Addr8 *arg1, u16 arg2, u8 arg3);
+void func_088B614C(Id *arg0, Unk088AEF64_0 *arg1, u16 arg2, u8 arg3);
 
 void func_088B60E8(void) {
     u16 port;
-    Addr8 own;
+    Unk088AEF64_0 own;
     Id id;
     char *src;
 
@@ -52,7 +50,7 @@ void func_088B60E8(void) {
     func_088B614C(&id, &own, 0, (u8) func_088B68FC());
 }
 
-void func_088B614C(Id *arg0, Addr8 *arg1, u16 arg2, u8 arg3) {
+void func_088B614C(Id *arg0, Unk088AEF64_0 *arg1, u16 arg2, u8 arg3) {
     char *h;
     Id id;
 

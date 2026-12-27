@@ -2,18 +2,14 @@
  * Bounds (hypothesis): one function, func_09A6CE10_download_task.
  */
 
+#include "unk_types_download_task.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    u8 used;   /* 0x0 */
-    u8 kind;   /* 0x1 */
-    s32 color; /* 0x4 */
-} Slot;
 
 typedef struct {
     u8 v;
@@ -25,7 +21,7 @@ typedef struct {
     char pad4[4];
 } SlotWord;
 
-extern Slot D_09B8C628_download_task[];
+extern Unk09B8C628 D_09B8C628_download_task[];
 extern SlotByte D_09B8C629_download_task[];
 extern SlotWord D_09B8C62C_download_task[];
 
@@ -48,13 +44,13 @@ u8 func_09A6CE10_download_task(s32 color, u8 kind, u8 mode) {
     }
     color |= 0xFF000000;
     for (i = 0; i < 0x10; i++) {
-        if (color == D_09B8C628_download_task[i].color && kind == D_09B8C628_download_task[i].kind) {
+        if (color == D_09B8C628_download_task[i].unk4 && kind == D_09B8C628_download_task[i].unk1) {
             return i + 0xD;
         }
     }
     for (i = 2; i < 0x10; i++) {
-        if (D_09B8C628_download_task[i].used == 0) {
-            D_09B8C628_download_task[i].used = 1;
+        if (D_09B8C628_download_task[i].unk0 == 0) {
+            D_09B8C628_download_task[i].unk0 = 1;
             D_09B8C62C_download_task[i].v = color;
             D_09B8C629_download_task[i].v = kind;
             if ((s32)kind) {

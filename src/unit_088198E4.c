@@ -11,22 +11,13 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct Box {
-    u8 unk0[0xC];
-    u16 x;
-    s16 y;
-    s16 h;
-    u8 unk12[6];
-    s32 color;
-    u8 unk1C[0xC];
-} Box;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
@@ -44,9 +35,9 @@ extern char D_0893B0E0;
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
-extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
 extern s32 func_08828EEC(Unk089CBBEC *);
 extern s32 func_08828F14(Unk089CBBEC *, u16);
 extern s32 func_08828F3C(Unk089CBBEC *, Unk089CC438_390 *);
@@ -62,7 +53,7 @@ extern void func_08819CF8(Unk089CBBEC *, u8);
  * registers of y, flags & 0xC, colour and alt.
  */
 void func_088198E4(Unk089CBBEC *arg0, Unk089CC438_390 *list, s32 pos, s32 sel, s32 flags, s32 title) {
-    Box box;
+    Unk0882F580_1 box;
     char text[0x20];
     s32 first;
     s16 r;
@@ -79,7 +70,7 @@ void func_088198E4(Unk089CBBEC *arg0, Unk089CC438_390 *list, s32 pos, s32 sel, s
     sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC870[flags & 1]));
     func_0882FA24(&box, &D_0893B0E0, text, 0, D_08938554[title]);
     if (sel != 0) {
-        box.color = sel;
+        box.unk18 = sel;
         cur = pos - first;
     } else {
         cur = -1;
@@ -88,7 +79,7 @@ void func_088198E4(Unk089CBBEC *arg0, Unk089CC438_390 *list, s32 pos, s32 sel, s
     if (flags & 0x10) {
         func_0882FB38(arg0, &box, page, 3, 0, 0);
     }
-    y = box.y;
+    y = box.unkE;
     for (i = 8, e = list + first; i > 0; i--) {
         colour = 0;
         alt = 2;
@@ -127,13 +118,13 @@ void func_088198E4(Unk089CBBEC *arg0, Unk089CC438_390 *list, s32 pos, s32 sel, s
             }
         }
         func_08890E38(D_08A631A8, colour);
-        func_08890DFC(D_08A631A8, box.x, y);
+        func_08890DFC(D_08A631A8, box.unkC, y);
         if (e->unk0 == 0) {
             func_0889134C(D_08A631A8, &D_08938478, func_0885151C(D_089CC438, D_089AC876));
         } else {
             func_0889134C(D_08A631A8, &D_08938478, func_08851528(D_089CC438, e->unk0));
             if (D_0899D198[e->unk0][3] > 1) {
-                func_08890DFC(D_08A631A8, box.x + 0x72, y);
+                func_08890DFC(D_08A631A8, box.unkC + 0x72, y);
                 if (D_0899D198[e->unk0][3] == 0xFF) {
                     func_0889134C(D_08A631A8, &D_08938478, func_0885151C(D_089CC438, D_089AC878));
                 } else {
@@ -144,7 +135,7 @@ void func_088198E4(Unk089CBBEC *arg0, Unk089CC438_390 *list, s32 pos, s32 sel, s
                 }
             }
         }
-        y += box.h;
+        y += box.unk10;
         e++;
         first++;
     }

@@ -8,6 +8,7 @@
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_quest.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -16,16 +17,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef long long s64;
-
-typedef struct {
-    u8 type;
-    u8 pad1;
-    s16 a;
-    s16 b;
-    s16 c;
-    s16 d;
-    s16 pad;
-} Msg;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -38,7 +29,7 @@ extern u16 D_089AC5B4;
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0886CADC(Unk08A62C7C *);
-extern void func_088AB514(Unk09A1DAEC *, u8, Msg *);
+extern void func_088AB514(Unk09A1DAEC *, u8, Unk088AB514_2 *);
 extern void func_0886E36C(Unk08A62C7C *);
 extern s32 func_0886E828(Unk08A62C7C *, s32);
 extern void func_08872B7C(Unk08A62C7C *);
@@ -64,7 +55,7 @@ static inline u8 isActive(u8 i) {
 s32 func_0886B0E0(Unk08A62C7C *arg0) {
     Unk088CE05C *r;
     s32 i;
-    Msg m;
+    Unk088AB514_2 m;
 
     r = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     for (i = 0; i < 4; i++) {
@@ -85,19 +76,19 @@ s32 func_0886B0E0(Unk08A62C7C *arg0) {
     if (arg0->unk5AC != 0) {
         u32 v;
         s64 w;
-        m.type = 0xF;
-        m.a = 0;
+        m.unk0 = 0xF;
+        m.unk2 = 0;
         v = ((u32 *)&arg0->unk5AC)[arg0->unk5AC];
-        m.c = v;
-        m.b = v >> 16;
+        m.unk6 = v;
+        m.unk4 = v >> 16;
         func_088AB514(D_09A1DAEC, 6, &m);
         arg0->unk5AC = 0;
-        m.type = 0x10;
-        m.a = 0;
+        m.unk0 = 0x10;
+        m.unk2 = 0;
         w = *(s64 *)&arg0->unk5B8;
-        m.b = w;
-        m.c = w >> 16;
-        m.d = w >> 32;
+        m.unk4 = w;
+        m.unk6 = w >> 16;
+        m.unk8 = w >> 32;
         func_088AB514(D_09A1DAEC, 6, &m);
     }
     switch (arg0->unk0) {
@@ -168,10 +159,10 @@ s32 func_0886B0E0(Unk08A62C7C *arg0) {
             arg0->unk1 += 1;
             arg0->unk6 = 4;
             arg0->unk84[D_089CC438->unk28][0] = func_0884FCB0(D_089CC438);
-            m.type = 0xC;
-            m.a = 0;
-            m.b = arg0->unk84[D_089CC438->unk28][0];
-            m.c = 0;
+            m.unk0 = 0xC;
+            m.unk2 = 0;
+            m.unk4 = arg0->unk84[D_089CC438->unk28][0];
+            m.unk6 = 0;
             func_088AB514(D_09A1DAEC, 6, &m);
             *(u32 *)&arg0->unk110 |= 1 << D_089CC438->unk28;
             arg0->unk118 = 0x1518;
@@ -187,10 +178,10 @@ s32 func_0886B0E0(Unk08A62C7C *arg0) {
             }
             if (((u32)arg0->unk110 & 0xF) == 0xF || arg0->unk118 <= 0) {
                 arg0->unk1 += 1;
-                m.type = 0xD;
-                m.a = 0;
-                m.c = (u32)arg0->unk10C;
-                m.b = (u32)arg0->unk10C >> 16;
+                m.unk0 = 0xD;
+                m.unk2 = 0;
+                m.unk6 = (u32)arg0->unk10C;
+                m.unk4 = (u32)arg0->unk10C >> 16;
                 func_088AB514(D_09A1DAEC, 6, &m);
                 *(u32 *)&arg0->unk110 |= 1 << (D_089CC438->unk28 + 4);
                 arg0->unk118 = 0x708;

@@ -11,18 +11,11 @@
  * u32 local to keep the `or` operand order.
  */
 
+#include "unk_types_boot.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-    u32 unk10;
-    u32 unk14;
-} Info;
 
 typedef struct {
     s32 unk0;
@@ -47,15 +40,15 @@ typedef struct {
     s32 unk10;
 } Rec;
 
-extern void func_0890D7BC(u32, Info *);
+extern void func_0890D7BC(u32, Unk0890D7BC_1 *);
 extern void func_0890C224(void);
-extern void func_0890DB88(State *, Info *);
-extern s32 func_0890CBC0(State *, Info *);
-extern u8 *func_0890C6C8(State *, Info *, Pair *);
+extern void func_0890DB88(State *, Unk0890D7BC_1 *);
+extern s32 func_0890CBC0(State *, Unk0890D7BC_1 *);
+extern u8 *func_0890C6C8(State *, Unk0890D7BC_1 *, Pair *);
 extern u8 *func_0890C3F4(u8 *, s32 *);
 extern void *func_0890C490(u8 *, s32 *);
-extern void func_0890CD14(State *, Info *, u8 *);
-extern void func_0890D95C(State *, Info *, u32);
+extern void func_0890CD14(State *, Unk0890D7BC_1 *, u8 *);
+extern void func_0890D95C(State *, Unk0890D7BC_1 *, u32);
 
 static inline u8 *rd(u8 *q, s32 *out) {
     u32 lo = q[0];
@@ -64,7 +57,7 @@ static inline u8 *rd(u8 *q, s32 *out) {
 }
 
 void func_0890C564(State *s) {
-    Info info;
+    Unk0890D7BC_1 info;
     s32 b;
     s32 a;
     Pair pr;

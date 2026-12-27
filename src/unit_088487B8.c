@@ -7,6 +7,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* func_088487B8 (ULES01213)
  *
@@ -19,18 +20,12 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct {
-    u8 pad[0x10];
-    s32 price;
-    u8 pad2[4];
-} Item18;
-
 extern Unk08A62CB4 *D_08A62CB4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A44C5C *D_09A44C5C;
-extern Item18 D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 extern s16 D_0893B710, D_0893B712, D_0893B714;
 extern u16 D_0893B718, D_0893B71A, D_0893B71C, D_0893B71E;
 extern s16 D_0893B728, D_0893B72A, D_0893B72C, D_0893B72E, D_0893B730, D_0893B732;
@@ -97,7 +92,7 @@ void func_088487B8(Unk089CBBEC *arg0) {
             func_08891474(D_08A631A8, D_0893B72C + D_0893B730 * i, D_0893B72E + D_0893B732 * j,
                           func_08851528(D_089CC438, p->unk0));
             func_08891474(D_08A631A8, D_0893B740 + D_0893B730 * i, D_0893B742 + D_0893B732 * j,
-                          func_09A63198(D_09A44C5C, D_089B5412), D_0899D198[p->unk0].price, p->unk2);
+                          func_09A63198(D_09A44C5C, D_089B5412), D_0899D198[p->unk0].unk10, p->unk2);
         }
     }
     func_0887D02C(D_0893B74C, D_0893B74E, func_09A63198(D_09A44C5C, D_089B5414), 0xE);
@@ -109,7 +104,7 @@ void func_088487B8(Unk089CBBEC *arg0) {
         if (id == 0) {
             break;
         }
-        sum += p->unk2 * D_0899D198[id].price;
+        sum += p->unk2 * D_0899D198[id].unk10;
     }
     total = func_0887E9AC(D_08A62CB4, sum, 1);
     m = &D_08A62CB4->unk10;
@@ -120,7 +115,7 @@ void func_088487B8(Unk089CBBEC *arg0) {
         if (id == 0) {
             break;
         }
-        sum += p->unk2 * D_0899D198[id].price;
+        sum += p->unk2 * D_0899D198[id].unk10;
     }
     func_08891474(D_08A631A8, D_0893B74C, D_0893B74E, func_09A63198(D_09A44C5C, D_089B5416), sum, total);
     func_0887D02C(D_0893B744, D_0893B746, func_09A63198(D_09A44C5C, D_089B53CA), 0xE);

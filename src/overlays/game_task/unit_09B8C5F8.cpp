@@ -4,6 +4,7 @@
 #include "unk_objects.h"
 #include "unk_lists.h"
 #include "unk_nodes.h"
+#include "unk_types_game_task.h"
 
 #pragma exceptions off
 
@@ -15,13 +16,8 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Row {
-    s16 h0;
-    char pad2[0x1E];
-} Row;
-
 extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
-extern "C" Row D_09C0BD40_game_task[];
+extern "C" Unk09C0BD40 D_09C0BD40_game_task[];
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
 extern "C" void func_09B8C7B0_game_task(Unk09C18FD0_502C *, Unk089BD72C_E0 *, Unk09A652A0 *);
@@ -73,7 +69,7 @@ extern "C" void func_09B8C5F8_game_task(Unk09C18FD0_502C *o, Unk09A652A0 *owner,
         hit = &p->unkE0;
         p->unkD0 = owner->unk322 * (idx * 2 + 1);
         hit->unkD = owner->unk60E & 3;
-        hit->unkF = D_09C0BD40_game_task[kind].h0;
+        hit->unkF = D_09C0BD40_game_task[kind].unk0;
         func_09B8C7B0_game_task(o, hit, owner);
         func_09B8C7D8_game_task(o, hit, owner);
         hit->unk17 = lv;

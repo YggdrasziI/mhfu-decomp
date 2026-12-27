@@ -9,20 +9,11 @@
  * computed left operand first at the last cross product).
  */
 #include "unk_vec.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Capsule {
-    Vec p0;
-    Vec p1;
-    f32 radius;
-    f32 pad24[3];
-    Vec axis;
-    Vec center;
-    f32 bound;
-} Capsule;
 
 extern "C" s32 func_09C345D0_game_sub(float *arg0, float *arg1, float r0, float r1);
 
@@ -142,7 +133,7 @@ static inline void vec_normalize(Vec *v) {
     }
 }
 
-extern "C" s32 func_09C358C8_game_sub(Vec *p, Capsule *c, Vec *out, f32 r) {
+extern "C" s32 func_09C358C8_game_sub(Vec *p, Unk09C344D8_1 *c, Vec *out, f32 r) {
     Vec v70;
     Vec v60;
     Vec v50;
@@ -153,53 +144,53 @@ extern "C" s32 func_09C358C8_game_sub(Vec *p, Capsule *c, Vec *out, f32 r) {
     f32 sum;
     f32 rad;
 
-    if ((u8)func_09C345D0_game_sub((f32 *)p, (f32 *)&c->center, r, c->bound) == 0) {
+    if ((u8)func_09C345D0_game_sub((f32 *)p, (f32 *)&c->unk40, r, c->unk50) == 0) {
         return 0;
     }
-    vec_copy(&v70, &c->axis);
-    vec_sub(&v60, &c->p0, p);
+    vec_copy(&v70, &c->unk30);
+    vec_sub(&v60, &c->unk0, p);
     vec_cross(&v50, &v70, &v60);
     vec_cross(&v40, &v70, &v50);
     vec_normalize(&v40);
     t = vec_dot(&v40, &v60);
-    rad = c->radius;
+    rad = c->unk20;
     sum = r + rad;
     if (abs_vfpu(t) > sum) {
         return 0;
     }
     vec_scale(&v50, &v40, t);
     vec_add(&v30, p, &v50);
-    vec_sub(&v60, &v30, &c->p0);
+    vec_sub(&v60, &v30, &c->unk0);
     if (vec_dot(&v60, &v70) < 0.0f) {
-        if (vec_distsq(&c->p0, p) > sum * sum) {
+        if (vec_distsq(&c->unk0, p) > sum * sum) {
             return 0;
         }
-        vec_sub(&v60, p, &c->p0);
+        vec_sub(&v60, p, &c->unk0);
         vec_normalize(&v60);
         vec_scale(&v60, &v60, rad);
-        vec_add(out, &c->p0, &v60);
+        vec_add(out, &c->unk0, &v60);
         return 1;
     }
-    vec_sub(&v60, &v30, &c->p1);
+    vec_sub(&v60, &v30, &c->unk10);
     vec_scale(&v70, &v70, -1.0f);
     if (vec_dot(&v60, &v70) < 0.0f) {
-        if (vec_distsq(&c->p1, p) > sum * sum) {
+        if (vec_distsq(&c->unk10, p) > sum * sum) {
             return 0;
         }
-        vec_sub(&v60, p, &c->p1);
+        vec_sub(&v60, p, &c->unk10);
         vec_normalize(&v60);
         vec_scale(&v60, &v60, rad);
-        vec_add(out, &c->p1, &v60);
+        vec_add(out, &c->unk10, &v60);
         return 1;
     }
     if (abs_vfpu(t) < 0.001f) {
         vec_copy(&v20, &v30);
         v20.x += 5.0f;
-        vec_sub(&v60, &v20, &c->p1);
+        vec_sub(&v60, &v20, &c->unk10);
         vec_cross(&v50, &v60, &v70);
         if (vec_dot(&v50, &v50) < 0.001f) {
             v30.y += 5.0f;
-            vec_sub(&v60, &v20, &c->p1);
+            vec_sub(&v60, &v20, &c->unk10);
             vec_cross(&v50, &v60, &v70);
         }
         vec_cross2(&v60, v50, v70);
@@ -208,7 +199,7 @@ extern "C" s32 func_09C358C8_game_sub(Vec *p, Capsule *c, Vec *out, f32 r) {
         vec_sub(&v60, p, &v30);
         vec_normalize(&v60);
     }
-    vec_scale(&v60, &v60, c->radius);
+    vec_scale(&v60, &v60, c->unk20);
     vec_add(out, &v30, &v60);
     return 1;
 }

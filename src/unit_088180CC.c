@@ -5,6 +5,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* func_088180CC: dispatch on the two state bytes at 0x57E / 0x57F. */
 
@@ -14,23 +15,13 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Box {
-    u8 unk0[0xC];
-    u16 x;
-    s16 y;
-    s16 h;
-    u8 unk12[6];
-    s32 color;
-    u8 unk1C[0xC];
-} Box;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089AD118;
 extern char D_0893AFB4;
 
 extern void func_08818C94(Unk089CBBEC *, s32);
-extern void func_0882FA24(Box *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
 extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern void func_0881A30C(Unk089CBBEC *);
 extern void func_08819E10(Unk089CBBEC *);
@@ -43,7 +34,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
 void func_088180CC(Unk089CBBEC *arg0) {
-    Box box;
+    Unk0882F580_1 box;
 
     switch (arg0->unk57E) {
     case 0:

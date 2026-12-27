@@ -7,20 +7,12 @@
  * Replies with func_088B20C4 (as func_088B1DB0).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[6];
-} Addr6;
-
-typedef struct {
-    Addr6 unk0;
-    u8 unk6;
-    u8 unk7;
-} Addr8;
 
 typedef struct {
     s8 b[0x14];
@@ -28,12 +20,12 @@ typedef struct {
 
 extern u8 D_09A28876;
 
-extern void func_088AEF64(Addr8 *);
-extern s32 func_088B6768(Addr8 *);
-extern void func_088B20C4(Id *, Addr8 *, u16);
+extern void func_088AEF64(Unk088AEF64_0 *);
+extern s32 func_088B6768(Unk088AEF64_0 *);
+extern void func_088B20C4(Id *, Unk088AEF64_0 *, u16);
 
 void func_088B2058(void) {
-    Addr8 own;
+    Unk088AEF64_0 own;
     Id b;
     u16 err;
 

@@ -5,22 +5,17 @@
 #include "unk_result.h"
 #include "unk_quest.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 
-typedef struct {
-    u16 id;
-    u16 key;
-    u16 unk4;
-} Entry;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern Entry D_089A8624[];
-extern Entry D_089A857C[];
+extern Unk089A8624 D_089A8624[];
+extern Unk089A8624 D_089A857C[];
 
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
@@ -30,7 +25,7 @@ extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_0884FE80(Unk089CC438 *, u16);
 
 s32 func_08874278(Unk08A62CB4 *arg0, s32 arg1) {
-    Entry *e;
+    Unk089A8624 *e;
     s32 i;
     s32 idx;
 
@@ -52,14 +47,14 @@ s32 func_08874278(Unk08A62CB4 *arg0, s32 arg1) {
     } else if (idx >= 0xB && idx < 0x39) {
         e = D_089A8624;
         for (i = 0; i < 0x26; i++, e++) {
-            if (idx == e->key && func_0884FB38(D_089CC438, e->id)) {
+            if (idx == e->unk2 && func_0884FB38(D_089CC438, e->unk0)) {
                 return 1;
             }
         }
     } else if (idx >= 0 && idx < 0xB) {
         e = D_089A857C;
         for (i = 0; i < 0x1C; i++, e++) {
-            if (idx == e->key && func_0884FE80(D_089CC438, e->id)) {
+            if (idx == e->unk2 && func_0884FE80(D_089CC438, e->unk0)) {
                 return 1;
             }
         }

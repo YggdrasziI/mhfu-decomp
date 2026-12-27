@@ -5,6 +5,7 @@
 #include "unk_empty.h"
 #include "unk_main.h"
 #include "unk_ui.h"
+#include "unk_types_lobby_task.h"
 
 /* Draws the icon of a row of the goods list at (x, y), or the "owned" mark. */
 
@@ -13,15 +14,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct Row {
-    s32 price;
-    char *name;
-    s16 state;
-    u16 kind;
-    s16 id;
-    u16 idx;
-} Row;
 
 typedef struct Item {
     u16 icon;
@@ -39,22 +31,22 @@ extern void func_08831338(Unk089CBBEC *, s16, s16, u16, u16, s32, s32, u8, u8);
 extern s32 func_0885F354(Unk08A62C54 *, u8, u16, u8);
 
 #define OWNED(kind) \
-    ((u8)func_0885F354(D_08A62C54, kind, e->idx, 2) == 1 && (D_08A631A0->unkF7A554 & 0x10) != 0)
+    ((u8)func_0885F354(D_08A62C54, kind, e->unkE, 2) == 1 && (D_08A631A0->unkF7A554 & 0x10) != 0)
 #define MARK() func_0882B624(D_089CBBEC, x + 5, (s16)(y - 1), 0xC0, 0x30, 0, 0x1B9, 0)
-#define PIECE() func_08831338(D_089CBBEC, e->kind, e->id, (u16)x, (u16)(s16)(y - 1), 0x10, 0x10, 0xFF, 0)
+#define PIECE() func_08831338(D_089CBBEC, e->unkA, e->unkC, (u16)x, (u16)(s16)(y - 1), 0x10, 0x10, 0xFF, 0)
 #define ICON(n) func_0882E2C0(D_089CBBEC, n, x, (s16)(y - 1), 0x10, 0x10, 1, 0xFF)
 
-void func_09A81388_lobby_task(Unk09B23698 *arg0, s16 x, s16 y, Row *e) {
+void func_09A81388_lobby_task(Unk09B23698 *arg0, s16 x, s16 y, Unk09A81388_3 *e) {
     switch (arg0->unk23) {
     case 0:
-        ICON(e->id);
+        ICON(e->unkC);
         break;
     case 1:
         PIECE();
         break;
     case 2:
         if (arg0->unk25 == 0) {
-            if ((u16)e->kind >= 5) {
+            if ((u16)e->unkA >= 5) {
                 if (OWNED(0)) {
                     MARK();
                 } else {
@@ -68,7 +60,7 @@ void func_09A81388_lobby_task(Unk09B23698 *arg0, s16 x, s16 y, Row *e) {
                 }
             }
         } else if (arg0->unk25 == 1 && arg0->unk24 == 1) {
-            ICON(D_08959F08[e->idx].icon);
+            ICON(D_08959F08[e->unkE].icon);
         } else {
             PIECE();
         }
@@ -78,10 +70,10 @@ void func_09A81388_lobby_task(Unk09B23698 *arg0, s16 x, s16 y, Row *e) {
             if (OWNED(2)) {
                 MARK();
             } else {
-                ICON(e->id);
+                ICON(e->unkC);
             }
         } else {
-            ICON(e->id);
+            ICON(e->unkC);
         }
         break;
     }

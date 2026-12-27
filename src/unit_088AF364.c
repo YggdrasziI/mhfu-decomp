@@ -7,14 +7,12 @@
  * returns 0, zeroes otherwise (as func_088AE718).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[0x14];
-} Id;
 
 extern char D_09A201F8[];
 extern char D_09A20210[];
@@ -28,9 +26,9 @@ extern void func_088B01BC(u8, char *);
 extern void func_088B0284(char *, char *);
 extern void func_088B02C8(char *, char *);
 
-void func_088AF364(Id *arg0, char *arg1) {
+void func_088AF364(Unk088AF364_0 *arg0, char *arg1) {
     char *h;
-    Id id;
+    Unk088AF364_0 id;
 
     h = func_088AFE78();
     memset(&id, 0, sizeof(id));
@@ -40,7 +38,7 @@ void func_088AF364(Id *arg0, char *arg1) {
     func_088B02C8(h, D_09A20210);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Id *) (h + 4);
+        id = *(Unk088AF364_0 *) (h + 4);
     }
     *arg0 = id;
 }

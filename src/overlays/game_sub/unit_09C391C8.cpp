@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_stage.h"
+#include "unk_types_game_sub.h"
 
 /* func_09C391C8_game_sub: gathers the entries of the grid cells around a
  * position, keeps those that pass the tests, then sets direction bits.
@@ -29,15 +30,6 @@ typedef float f32;
 #define VPFXT_HALF .word 0xDD00F0FF
 #define VPFXD_SAT_Y .word 0xDE000004
 #define VFIM_S010_M1 .word 0xDF81BC00
-
-typedef struct Query {
-    Vec pos;
-    Vec from;
-    f32 radius;
-    f32 dist;
-    s16 unkE8;
-    s16 unkEA;
-} Query;
 
 typedef struct Info {
     u16 unk0;
@@ -81,9 +73,9 @@ extern Ent **func_09C41690_game_sub(Unk09D1A060 *, s32, s32);
 extern void func_09C3C100_game_sub(Info *, Ent *);
 extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *, Ent *);
 extern u8 func_09C3B728_game_sub(Unk09D1A060 *, Ent *, s32);
-extern u8 func_09C3B760_game_sub(Unk09D1A060 *, Query *, Info *, Vec *);
+extern u8 func_09C3B760_game_sub(Unk09D1A060 *, Unk09C3C1B8_1 *, Info *, Vec *);
 extern void func_09C3B6F8_game_sub(Unk09D1A060 *, Ent *);
-extern s8 func_09C3C1B8_game_sub(Unk09D1A060 *, Query *, Vec *, u8 *);
+extern s8 func_09C3C1B8_game_sub(Unk09D1A060 *, Unk09C3C1B8_1 *, Vec *, u8 *);
 
 }
 
@@ -218,7 +210,7 @@ static inline float atan2_vfpu(float y, float x) {
 
 extern "C" void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, UnkObj_A *ctx) {
     Grid *grid = (Grid *)obj->unk210;
-    Query q;
+    Unk09C3C1B8_1 q;
     Info info;
     Vec dir;
     f32 len;
@@ -243,15 +235,15 @@ extern "C" void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f3
     obj->unk254 = 0;
     obj->unk228 = 0;
     obj->unk229 = 0;
-    q.pos = *pos;
-    q.from = *from;
-    q.radius = radius;
-    q.unkE8 = 1;
-    q.unkEA = 1;
+    q.unk0 = *pos;
+    q.unk10 = *from;
+    q.unk20 = radius;
+    q.unk28 = 1;
+    q.unk2A = 1;
     center = &ctx->unk200;
     count = 0;
-    dist_vfpu(q.pos, q.from, &len);
-    q.dist = len;
+    dist_vfpu(q.unk0, q.unk10, &len);
+    q.unk24 = len;
     if (grid->unk0 <= grid->unk4) {
         n = (s32)(obj->unk218 * (radius + radius));
     } else {

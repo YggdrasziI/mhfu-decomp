@@ -9,13 +9,11 @@
  * +0x17E is clear, then clears +0x17E of the four records.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
-
-typedef struct {
-    s8 b[0x14];
-} Id;
 
 extern s32 D_09A202C8;
 extern s32 D_09A201E8;
@@ -27,12 +25,12 @@ extern u8 D_09A20026;
 extern u8 D_09A200EE;
 extern u8 D_09A201B6;
 
-extern void func_088AF110(Id *);
+extern void func_088AF110(Unk088AF110_0 *);
 extern void func_088AFAD0(char *);
 extern s32 func_088B04B4(char *);
 
 void func_088AF020(void) {
-    Id id;
+    Unk088AF110_0 id;
     s32 i;
     char *r;
 

@@ -8,15 +8,11 @@
  * ad hoc mode, a PTP socket. Errors go through func_088AA14C.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    u8 addr[0x10];
-    u16 port;
-    u16 local_port;
-} Endpoint;
 
 typedef struct {
     s32 sock;
@@ -36,7 +32,7 @@ extern s32 func_088AA14C(s32);
 extern s32 D_09A1D728;
 extern Conn D_09A1D72C[16];
 
-s32 func_088AA370(Endpoint *ep) {
+s32 func_088AA370(Unk088AA370_0 *ep) {
     s32 sock;
     s32 opt;
     s32 i;
@@ -64,8 +60,8 @@ s32 func_088AA370(Endpoint *ep) {
         do {
             if (c->sock < 0) {
                 D_09A1D72C[i].sock = sock;
-                memcpy(D_09A1D72C[i].addr, ep->addr, 4);
-                D_09A1D72C[i].port = __builtin_allegrex_wsbh(ep->port);
+                memcpy(D_09A1D72C[i].addr, ep->unk0, 4);
+                D_09A1D72C[i].port = __builtin_allegrex_wsbh(ep->unk10);
                 break;
             }
             i++;
@@ -77,7 +73,7 @@ s32 func_088AA370(Endpoint *ep) {
     if (ret < 0) {
         return ret;
     }
-    return func_088AA14C(sceNetAdhocPtpOpen(mac, ep->local_port, ep->addr,
-                                            ep->port, 0x2000, 0x3D090, 0x64,
+    return func_088AA14C(sceNetAdhocPtpOpen(mac, ep->unk12, ep->unk0,
+                                            ep->unk10, 0x2000, 0x3D090, 0x64,
                                             0));
 }

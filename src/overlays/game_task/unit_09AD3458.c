@@ -9,26 +9,20 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Ent {
-    u8 pad0[0xC];
-    s32 wC;
-    s32 w10;
-    u8 pad14[0x4];
-} Ent;
-
 #include "unk_records.h"
+#include "unk_types_game_task.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern Ent D_09BC7E90_game_task[];
+extern Unk09BC7E90 D_09BC7E90_game_task[];
 extern u8 D_09BCCA89_game_task[];
 
 void func_09AD3458_game_task(Unk09AC46B0 *p) {
-    Ent *e = &D_09BC7E90_game_task[D_09BB89B0_game_task[p->unk1E8].unk14C[1]];
+    Unk09BC7E90 *e = &D_09BC7E90_game_task[D_09BB89B0_game_task[p->unk1E8].unk14C[1]];
     s32 v;
     if (p->unk4B9 == 0) {
-        v = e->wC;
+        v = e->unkC;
     } else {
-        v = e->w10;
+        v = e->unk10;
     }
     if ((p->unk494 -= v) < 0) {
         p->unk494 = 0;

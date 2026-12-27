@@ -5,6 +5,7 @@
 #include "unk_task.h"
 #include "unk_draw.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 /* Draws cell n of a four-column sheet (0x3A x 0x3E pixels) at (x, y): a
  * 12-command texture packet from func_08859848 (image at arg0 + 0x1990) then an
@@ -15,16 +16,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u16 unk8;
-    u16 unkA;
-    u32 unkC;
-    u32 unk10;
-    u32 unk14;
-} Tex;
 
 /* Twelve commands, jump words at w[12], w[13]. */
 
@@ -46,7 +37,7 @@ extern "C" {
 extern Unk08A62C40 *D_08A62C40;
 extern Unk089CBBEC *D_089CBBEC;
 
-extern u8 func_08859848(Unk08A62C40 *, char *, s32, s32, s32, Tex *);
+extern u8 func_08859848(Unk08A62C40 *, char *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 }
@@ -88,7 +79,7 @@ static inline void submitT(Unk08A62C40 *list, PktT *pkt, s32 layer) { SUBMIT_BOD
 static inline void submitS(Unk08A62C40 *list, PktS *pkt, s32 layer) { SUBMIT_BODY(12) }
 
 void Unk089BAEB4::func_09A618E8_install_task(s32 x, s32 y, s32 n) {
-    Tex tex;
+    Unk08859848_5 tex;
     PktT pt;
     PktS ps;
     u32 hi;

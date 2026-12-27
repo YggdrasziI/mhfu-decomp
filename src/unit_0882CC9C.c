@@ -8,12 +8,13 @@
  * the display list of D_08A62C40.
  * NonMatching (98.61 %): the w[6]/w[9] stores and the pt[1].z/pt[1].x/pt[2].x
  * loads come in another order and registers; statement order searched. The
- * w[2] store is right once spr->w is read into a local just before it.
+ * w[2] store is right once spr->unk4 is read into a local just before it.
  * submit is the helper of func_0882B624 with the address words at w[15]/w[16].
  */
 
 #include "unk_draw.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -21,15 +22,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 w;
-    /* 0x6 */ s16 h;
-    /* 0x8 */ u16 u;
-    /* 0xA */ u16 v;
-} Sprite;
 
 typedef struct {
     /* 0x0 */ s16 x;
@@ -43,7 +35,7 @@ typedef struct {
     /* 0x08 */ u32 w[20];
 } Packet;
 
-extern Sprite D_089391A8[];
+extern Unk089391A8 D_089391A8[];
 extern Unk08A62C40 *D_08A62C40;
 
 extern void func_088314A0(Unk089CBBEC *, s32, s32);
@@ -86,12 +78,12 @@ static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
 
 void func_0882CC9C(Unk089CBBEC *arg0, Point *pt, u8 r, u8 g, u8 b, s32 idx) {
     Packet pkt;
-    Sprite *spr;
+    Unk089391A8 *spr;
     u32 col;
     s16 sw;
 
     spr = &D_089391A8[idx];
-    func_088314A0(arg0, spr->u, spr->v);
+    func_088314A0(arg0, spr->unk8, spr->unkA);
     col = ((u32)(r * 32) >> 8) | (((u32)(g * 32) >> 8) << 5) | (((u32)(b * 32) >> 8) << 10) | 0x8000;
     pkt.nVtx = 12;
     pkt.nCmd = 8;
@@ -101,13 +93,13 @@ void func_0882CC9C(Unk089CBBEC *arg0, Point *pt, u8 r, u8 g, u8 b, s32 idx) {
     pkt.w[17] = 0x04040004;
     pkt.w[18] = 0x10000000;
     pkt.w[19] = 0x08000000;
-    pkt.w[0] = (spr->y << 16) | spr->x;
+    pkt.w[0] = (spr->unk2 << 16) | spr->unk0;
     pkt.w[1] = (pt[0].x << 16) | col;
-    sw = spr->w;
+    sw = spr->unk4;
     pkt.w[2] = pt[0].z;
-    pkt.w[3] = ((spr->y + spr->h) << 16) | spr->x;
-    pkt.w[6] = (spr->y << 16) | (spr->x + sw);
-    pkt.w[9] = ((spr->y + spr->h) << 16) | (spr->x + sw);
+    pkt.w[3] = ((spr->unk2 + spr->unk6) << 16) | spr->unk0;
+    pkt.w[6] = (spr->unk2 << 16) | (spr->unk0 + sw);
+    pkt.w[9] = ((spr->unk2 + spr->unk6) << 16) | (spr->unk0 + sw);
     pkt.w[4] = (pt[1].x << 16) | col;
     pkt.w[7] = (pt[2].x << 16) | col;
     pkt.w[5] = pt[1].z;

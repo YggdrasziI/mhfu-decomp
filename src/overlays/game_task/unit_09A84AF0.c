@@ -14,21 +14,11 @@ typedef int s32;
 typedef float f32;
 
 #include "unk_records.h"
-
-typedef struct Rec {
-    s16 id;
-    s16 pad2[3];
-    u8 f8;
-    u8 f9;
-    u8 fA;
-    u8 fB;
-    f32 fC;
-    u8 pad10[0x18];
-} Rec;
+#include "unk_types_game_sub.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern void func_09C38658(Unk09A652A0 *e, Rec **prec);
-extern void func_09A84CE0_game_task(char *, UnkObj_A *, Rec *, Vec *);
+extern void func_09C38658(Unk09A652A0 *e, Unk09C38658_1 **prec);
+extern void func_09A84CE0_game_task(char *, UnkObj_A *, Unk09C38658_1 *, Vec *);
 extern u8 func_09A87428_game_task(char *, UnkObj_A *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -64,23 +54,23 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-Rec *func_09A84AF0_game_task(Unk09A652A0 *self, Unk09A652A0 *e) {
+Unk09C38658_1 *func_09A84AF0_game_task(Unk09A652A0 *self, Unk09A652A0 *e) {
     f32 best_d = 200000.0f;
-    Rec *rec;
-    Rec *best;
+    Unk09C38658_1 *rec;
+    Unk09C38658_1 *best;
     Vec v;
     f32 d;
 
-    rec = (Rec *)D_09BB89B0_game_task[e->unk1E8].unk50;
+    rec = (Unk09C38658_1 *)D_09BB89B0_game_task[e->unk1E8].unk50;
     best = 0;
-    while (rec->id != -1) {
-        if (rec->id == 0x7D) {
+    while (rec->unk0 != -1) {
+        if (rec->unk0 == 0x7D) {
             func_09C38658(e, &rec);
-        } else if (!(rec->f8 & 4) && !(rec->f9 & 0xE) && !(rec->fA & 0xF) && !(rec->fB & 1)) {
+        } else if (!(rec->unk8 & 4) && !(rec->unk9 & 0xE) && !(rec->unkA & 0xF) && !(rec->unkB & 1)) {
             func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, rec, &v);
             if (func_09A87428_game_task((char *)self, (UnkObj_A *)e) != 0 ||
-                !(v.y - rec->fC * e->unk220.x > 300.0f + self->unk200.y)) {
-                d = dist_xz(&self->unk200, &v) - rec->fC * e->unk220.x;
+                !(v.y - rec->unkC * e->unk220.x > 300.0f + self->unk200.y)) {
+                d = dist_xz(&self->unk200, &v) - rec->unkC * e->unk220.x;
                 if (d < best_d) {
                     best = rec;
                     best_d = d;

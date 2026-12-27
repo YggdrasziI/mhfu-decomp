@@ -5,6 +5,8 @@
  * is linked from this unit.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -19,10 +21,6 @@ typedef struct {
 typedef struct {
     s8 b[8];
 } B8;
-
-typedef struct {
-    s8 b[0x12];
-} B12;
 
 typedef struct {
     s8 b[0xA0];
@@ -53,7 +51,7 @@ typedef struct {
     B6 unk0;
     u8 unk6;
     u8 unk7;
-    B12 unk8;
+    Unk09A28884 unk8;
     u16 unk1A;
     u8 unk1C;
     u8 unk1D;
@@ -76,7 +74,7 @@ extern u8 D_09A28877;
 extern B6 D_09A2887C;
 extern u8 D_09A28882;
 extern u8 D_09A28883;
-extern B12 D_09A28884;
+extern Unk09A28884 D_09A28884;
 extern u16 D_09A28896;
 extern u8 D_09A28898;
 extern u8 D_09A28899;

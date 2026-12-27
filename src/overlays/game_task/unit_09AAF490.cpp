@@ -7,6 +7,7 @@
 #include "unk_game.h"
 #include "unk_lists.h"
 #include "unk_objects.h"
+#include "unk_types_game_task.h"
 
 extern "C" {
 /* func_09AAF490_game_task (game_task.ovl, ULES01213)
@@ -28,15 +29,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    f32 f0;
-    f32 start0;
-    f32 end0;
-    f32 start1;
-    f32 end1;
-} Window;
-
-extern Window D_09BB8168_game_task[];
+extern Unk09BB8168 D_09BB8168_game_task[];
 extern char D_09BB80A8_game_task[];
 extern char D_09BB80C0_game_task[];
 extern char D_09BB80E8_game_task[];
@@ -82,7 +75,7 @@ static inline u8 in_window(UnkObj_A_80 *anim, f32 a, f32 b) {
 }
 
 void Unk089BB404::func_09AAF490_game_task(s32 idx) {
-    Window *w;
+    Unk09BB8168 *w;
     UnkObj_A *m;
     Vec v60;
     Vec v50;
@@ -92,7 +85,7 @@ void Unk089BB404::func_09AAF490_game_task(s32 idx) {
 
     w = &D_09BB8168_game_task[idx];
     m = this->unkC;
-    if (in_window(&m->unk80, w->start0, w->end0) == 1) {
+    if (in_window(&m->unk80, w->unk4, w->unk8) == 1) {
         if (this->unk38 % 3 == 0) {
             vec_zero(&v60);
             vec_set(&v50, 0.0f, 3.14159265f, 0.0f, 0.0f);
@@ -109,7 +102,7 @@ void Unk089BB404::func_09AAF490_game_task(s32 idx) {
                           &this->unk60, D_09BB8108_game_task, &v40, D_09BB8120_game_task, D_09BB8148_game_task);
         }
     }
-    if (in_window(&m->unk80, w->start1, w->end1) == 1) {
+    if (in_window(&m->unk80, w->unkC, w->unk10) == 1) {
         if (this->unk38 % 3 == 0) {
             vec_zero(&v60);
             vec_set(&v50, 0.0f, -3.14159265f, 0.0f, 0.0f);

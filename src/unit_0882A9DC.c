@@ -8,6 +8,7 @@
 
 #include "unk_draw.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -16,15 +17,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    /* 0x0 */ s16 u;
-    /* 0x2 */ s16 v;
-    /* 0x4 */ s16 w;
-    /* 0x6 */ s16 h;
-    /* 0x8 */ u16 tu;
-    /* 0xA */ u16 tv;
-} Sprite;
-
 /* Two vertices without colour then nine commands. */
 typedef struct {
     /* 0x00 */ s32 nVtx;
@@ -32,7 +24,7 @@ typedef struct {
     /* 0x08 */ u32 w[15];
 } Packet;
 
-extern Sprite D_089391A8[];
+extern Unk089391A8 D_089391A8[];
 extern Unk08A62C40 *D_08A62C40;
 
 extern void func_088314A0(Unk089CBBEC *, s32, s32);
@@ -75,10 +67,10 @@ static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
 
 void func_0882A9DC(Unk089CBBEC *arg0, u16 x, u16 y, s32 idx) {
     Packet pkt;
-    Sprite *spr;
+    Unk089391A8 *spr;
 
     spr = &D_089391A8[idx];
-    func_088314A0(arg0, spr->tu, spr->tv);
+    func_088314A0(arg0, spr->unk8, spr->unkA);
     pkt.nVtx = 6;
     pkt.nCmd = 9;
     pkt.w[6] = 0x1E000001;
@@ -88,11 +80,11 @@ void func_0882A9DC(Unk089CBBEC *arg0, u16 x, u16 y, s32 idx) {
     pkt.w[13] = 0x10000000;
     pkt.w[14] = 0x08000000;
     pkt.w[7] = 0xC9000100;
-    pkt.w[0] = (spr->v << 16) | spr->u;
+    pkt.w[0] = (spr->unk2 << 16) | spr->unk0;
     pkt.w[1] = (x << 16) | 0xFFFF;
     pkt.w[2] = y;
-    pkt.w[3] = ((spr->v + spr->h) << 16) | (spr->u + spr->w);
-    pkt.w[4] = ((x + spr->w) << 16) | 0xFFFF;
-    pkt.w[5] = (y + spr->h) & 0xFFFF;
+    pkt.w[3] = ((spr->unk2 + spr->unk6) << 16) | (spr->unk0 + spr->unk4);
+    pkt.w[4] = ((x + spr->unk4) << 16) | 0xFFFF;
+    pkt.w[5] = (y + spr->unk6) & 0xFFFF;
     submit(D_08A62C40, &pkt, arg0->unk534);
 }

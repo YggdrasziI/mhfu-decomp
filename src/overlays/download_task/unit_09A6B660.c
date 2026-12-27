@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6B660_download_task.
  */
 #include "unk_browser.h"
+#include "unk_types_download_task.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -14,11 +15,7 @@ typedef unsigned int u32;
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G (char *)D_09AAD6E0_download_task
 
-typedef struct {
-    s32 f[2];
-} Slot;
-
-extern Slot D_09B8C628_download_task[];
+extern Unk09B8C628 D_09B8C628_download_task[];
 
 extern void memset(void *, s32, s32);
 extern void func_09A96408_download_task(void);

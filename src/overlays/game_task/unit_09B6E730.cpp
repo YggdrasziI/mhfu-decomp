@@ -7,6 +7,7 @@
 #include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_nodes.h"
+#include "unk_types_game_task.h"
 
 typedef int s32;
 typedef short s16;
@@ -15,21 +16,9 @@ typedef unsigned char u8;
 typedef float f32;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-typedef struct Row {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    s16 h4;
-    u16 h6;
-    char pad8[0x1A];
-    u8 b22;
-    u8 b23;
-} Row;
-
 extern "C" {
 
-extern Row D_09BFE6E0_game_task[];
+extern Unk09BFE6E0 D_09BFE6E0_game_task[];
 extern Unk09BFED48 D_09BFED48_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk089CC438 *D_089CC438;
@@ -135,9 +124,9 @@ SET_STATE(set_F38, &Unk09C18FD0_502C::vfunc_24)
 SET_STATE(set_F48, &Unk09C18FD0_502C::vfunc_28)
 SET_STATE(set_F58, &Unk09C18FD0_502C::vfunc_28)
 
-static inline void move_node(Unk09C18FD0_502C *o, char *e, Row *row) {
+static inline void move_node(Unk09C18FD0_502C *o, char *e, Unk09BFE6E0 *row) {
     if (((char *)o->unk84) != 0) {
-        if (row->b1 == 0x62) {
+        if (row->unk1 == 0x62) {
             vec_copy((Vec *)(e + 0x10), &o->unk84->unk20);
         } else {
             vec_copy((Vec *)(&o->unk40), &o->unk84->unk20);
@@ -177,7 +166,7 @@ void Unk089BD3A0::vfunc_2C() {
     Vec d;
     Vec mid;
     char *e;
-    Row *row;
+    Unk09BFE6E0 *row;
     Mtx *m;
 
     if (this->unk8B == 0xFE) {
@@ -190,7 +179,7 @@ void Unk089BD3A0::vfunc_2C() {
     row = &D_09BFE6E0_game_task[this->unkD];
     *(u8 *)(e + 2) = 0;
     hit_step(this, e);
-    switch (row->b22) {
+    switch (row->unk22) {
     default:
         set_EA8((char *)this);
         goto draw;
@@ -236,7 +225,7 @@ void Unk089BD3A0::vfunc_2C() {
         set_EF8((char *)this);
         goto draw;
     case 8:
-        if (++this->unk8A < row->b23) {
+        if (++this->unk8A < row->unk23) {
             *(u8 *)(e + 3) = 2;
         } else {
             this->unk14 = 0;
@@ -244,12 +233,12 @@ void Unk089BD3A0::vfunc_2C() {
         set_F08((char *)this);
         break;
     case 7:
-        this->func_09B72178_game_task(&D_09BFED48_game_task[row->b23], *(f32 *)(e + 0x2C));
+        this->func_09B72178_game_task(&D_09BFED48_game_task[row->unk23], *(f32 *)(e + 0x2C));
         this->unk14 = 0;
         set_F18((char *)this);
         goto draw;
     case 6:
-        if (++this->unk8A < row->b23) {
+        if (++this->unk8A < row->unk23) {
             *(u8 *)(e + 3) = 4;
         } else {
             this->unk14 = 0;

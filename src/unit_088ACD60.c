@@ -7,6 +7,8 @@
  * to 0x09A1DBC4), exit callback and power callback.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
@@ -16,12 +18,7 @@ typedef struct {
     void *arg;
 } Handler;
 
-typedef struct {
-    char unk0[0x14];
-    s32 unk14;
-} State;
-
-extern State D_09A1DB60;
+extern Unk09A1DB60 D_09A1DB60;
 extern s32 D_09A1DB74;
 extern Handler D_09A1DB78[8];
 extern s32 D_09A1DBB8;
@@ -36,7 +33,7 @@ extern void memset(void *, s32, s32);
 extern void memcpy(void *, const void *, s32);
 
 s32 func_088ACD60(void) {
-    State *s = &D_09A1DB60;
+    Unk09A1DB60 *s = &D_09A1DB60;
 
     if (D_09A1DB74 != 0) {
         return s->unk14;

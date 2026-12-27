@@ -9,32 +9,14 @@
  * on each of the three ways (three `andi 0xFF` in the original).
  */
 
+#include "unk_types_download_task.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-/* One queued character, 0x10 bytes; the list ends at glyph == 0. */
-typedef struct {
-    s32 glyph;  /* 0x00 */
-    s32 kind;   /* 0x04 */
-    f32 x, y;   /* 0x08 */
-} Char;
-
-/* Glyph cache entry, 0x18 bytes. */
-typedef struct Glyph {
-    s8 state;            /* 0x00 */
-    u8 page;             /* 0x01 */
-    u8 cell;             /* 0x02 */
-    u8 kind;             /* 0x03 */
-    u16 index;           /* 0x04 */
-    u16 code;            /* 0x06 */
-    u16 u, v, w, h;      /* 0x08 */
-    struct Glyph *prev;  /* 0x10 */
-    struct Glyph *next;  /* 0x14 */
-} Glyph;
 
 typedef struct {
     u32 bitmapWidth;   /* 0x00 */
@@ -58,17 +40,17 @@ extern s32 func_09A68B68_download_task(s32, s32);
 extern s32 func_09A68B18_download_task(s32);
 extern u16 func_09A68C98_download_task(u16);
 extern s32 func_09A693B0_download_task(u16);
-extern Glyph *func_09A69238_download_task(Glyph *, u16, s32);
-extern Glyph *func_09A69168_download_task(Glyph *, u16, s32);
-extern Glyph *func_09A69278_download_task(Glyph *, u16, s32);
-static void func_09A69150_download_task(Char *p, s32 glyph, s32 kind, f32 x, f32 y) {
-    p->glyph = glyph;
-    p->kind = kind;
-    p->x = x;
-    p->y = y;
-    p[1].glyph = 0;
+extern Unk09AAB720 *func_09A69238_download_task(Unk09AAB720 *, u16, s32);
+extern Unk09AAB720 *func_09A69168_download_task(Unk09AAB720 *, u16, s32);
+extern Unk09AAB720 *func_09A69278_download_task(Unk09AAB720 *, u16, s32);
+static void func_09A69150_download_task(Unk09AA9710 *p, s32 glyph, s32 kind, f32 x, f32 y) {
+    p->unk0 = glyph;
+    p->unk4 = kind;
+    p->unk8 = x;
+    p->unkC = y;
+    p[1].unk0 = 0;
 }
-extern void func_09A68E30_download_task(Char *, u32, s32);
+extern void func_09A68E30_download_task(Unk09AA9710 *, u32, s32);
 extern s32 sceFontGetCharInfo(s32, s32, CharInfo *);
 extern s32 sceFontGetCharGlyphImage(s32, s32, GlyphImage *);
 extern int printf(char *, ...);
@@ -76,11 +58,11 @@ extern int printf(char *, ...);
 extern f32 D_09AA9708_download_task;
 extern f32 D_09AA9700_download_task;
 extern f32 D_09AA96F8_download_task;
-extern Char D_09AA9710_download_task[];
+extern Unk09AA9710 D_09AA9710_download_task[];
 extern const u16 D_09A99C20_download_task[];
-extern Glyph *D_09AAB718_download_task; /* free list */
-extern Glyph *D_09AAB720_download_task; /* most recent */
-extern Glyph *D_09AAB710_download_task; /* oldest */
+extern Unk09AAB720 *D_09AAB718_download_task; /* free list */
+extern Unk09AAB720 *D_09AAB720_download_task; /* most recent */
+extern Unk09AAB720 *D_09AAB710_download_task; /* oldest */
 
 extern s32 D_09AA96F0_download_task;
 extern char *D_09AA95D0_download_task;
@@ -103,10 +85,10 @@ void func_09A69460_download_task(const u8 *str, u32 color, s32 arg2, s32 utf8, f
     f32 cx;
     f32 cy;
     f32 cw;
-    Glyph *g;
+    Unk09AAB720 *g;
     f32 ch;
     f32 hw;
-    Char *p;
+    Unk09AA9710 *p;
     CharInfo info;
     u16 code;
 
@@ -192,19 +174,19 @@ void func_09A69460_download_task(const u8 *str, u32 color, s32 arg2, s32 utf8, f
                 u32 ucs;
                 u8 cell;
 
-                ucs = g->code;
+                ucs = g->unk6;
                 err = sceFontGetCharInfo(D_09AA96F0_download_task, ucs, &info);
                 if (err != 0) {
-                    printf(D_09A9D748_download_task, g->index, err);
+                    printf(D_09A9D748_download_task, g->unk4, err);
                     return;
                 }
-                g->page = g->index / 110;
-                g->cell = g->index % 110;
-                D_09AACBDC_download_task = D_09AA95D0_download_task + (g->page << 15);
+                g->unk1 = g->unk4 / 110;
+                g->unk2 = g->unk4 % 110;
+                D_09AACBDC_download_task = D_09AA95D0_download_task + (g->unk1 << 15);
                 if (info.bitmapLeft < 0) {
                     info.bitmapLeft = 0;
                 }
-                cell = g->cell;
+                cell = g->unk2;
                 D_09AACBCC_download_task = ((info.bitmapLeft + (cell % 11) * 22) << 6) + 0x40;
                 D_09AACBD0_download_task = (((cell / 11) * 24) << 6) + (D_09AA95FC_download_task - (info.bitmapTop << 6));
                 err = sceFontGetCharGlyphImage(D_09AA96F0_download_task, ucs, &D_09AACBC8_download_task);
@@ -221,24 +203,24 @@ void func_09A69460_download_task(const u8 *str, u32 color, s32 arg2, s32 utf8, f
                         return;
                     }
                 }
-                g->u = (g->cell % 11) * 22;
-                g->v = (g->cell / 11) * 24;
-                g->w = 21;
-                g->h = 23;
+                g->unk8 = (g->unk2 % 11) * 22;
+                g->unkA = (g->unk2 / 11) * 24;
+                g->unkC = 21;
+                g->unkE = 23;
                 if ((u16) ucs == 0xBF) {
-                    g->u -= 2;
-                    g->v += 1;
-                    g->w += 3;
-                    g->h += 1;
+                    g->unk8 -= 2;
+                    g->unkA += 1;
+                    g->unkC += 3;
+                    g->unkE += 1;
                 }
-                func_09A69150_download_task(p, g->index + 1, k, cx, cy);
+                func_09A69150_download_task(p, g->unk4 + 1, k, cx, cy);
             } else {
                 k = (u8) kind;
                 func_09A69150_download_task(p, -1, k, cx, cy);
             }
         } else {
             k = (u8) kind;
-            func_09A69150_download_task(p, g->index + 1, k, cx, cy);
+            func_09A69150_download_task(p, g->unk4 + 1, k, cx, cy);
         }
         if (k & 1) {
             cx += hw / 2.0f;
@@ -249,7 +231,7 @@ void func_09A69460_download_task(const u8 *str, u32 color, s32 arg2, s32 utf8, f
         n++;
         str++;
     }
-    if (D_09AA9710_download_task[0].glyph != 0) {
+    if (D_09AA9710_download_task[0].unk0 != 0) {
         func_09A68E30_download_task(D_09AA9710_download_task, color, arg2);
     }
 }

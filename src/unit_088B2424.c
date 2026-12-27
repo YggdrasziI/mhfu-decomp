@@ -8,20 +8,12 @@
  * func_088B6A80(1), else calls func_088B7A50(4) and func_088B6A80(0xE).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[6];
-} Addr6;
-
-typedef struct {
-    Addr6 unk0;
-    u8 unk6;
-    u8 unk7;
-} Addr8;
 
 typedef struct {
     s8 b[0x14];
@@ -31,17 +23,17 @@ extern s32 D_09A2886C;
 extern s32 D_09A28870;
 
 extern char *func_088AFE84(void);
-extern void func_088AEF64(Addr8 *);
+extern void func_088AEF64(Unk088AEF64_0 *);
 extern char *func_088B03CC(u16 *, char *);
-extern s32 func_088B7A10(Addr8 *);
+extern s32 func_088B7A10(Unk088AEF64_0 *);
 extern s32 func_088B7A38(s32);
-extern void func_088B24E4(Id *, Addr8 *);
+extern void func_088B24E4(Id *, Unk088AEF64_0 *);
 extern void func_088B6A80(s32);
 extern void func_088B7A50(s32);
 
 void func_088B2424(void) {
     u16 port;
-    Addr8 own;
+    Unk088AEF64_0 own;
     Id b;
     char *src;
     s32 bad;

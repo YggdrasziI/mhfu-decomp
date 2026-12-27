@@ -7,26 +7,18 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    u8 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-} Msg;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A1DAEC *D_09A1DAEC;
 extern void func_08813D40(Unk089CBBE4 *);
-extern void func_088AB514(Unk09A1DAEC *, u8, Msg *);
+extern void func_088AB514(Unk09A1DAEC *, u8, Unk088AB514_2 *);
 }
 
 static inline bool is_own(UnkObj_A *obj) {
@@ -35,7 +27,7 @@ static inline bool is_own(UnkObj_A *obj) {
 
 extern "C" {
 void func_08872AAC(Unk08A62C7C *arg0, UnkObj_A *arg1) {
-    Msg msg;
+    Unk088AB514_2 msg;
 
     D_089CC438->unk418 = 1;
     arg0->unk678 = 0x4650;

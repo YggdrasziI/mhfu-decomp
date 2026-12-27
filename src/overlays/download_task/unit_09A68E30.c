@@ -1,32 +1,14 @@
 /* unit_09A68E30: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A68E30_download_task.
  */
+#include "unk_types_download_task.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-/* One queued character, 0x10 bytes; the list ends at glyph == 0. */
-typedef struct {
-    s32 glyph;  /* 0x00 */
-    s32 kind;   /* 0x04 */
-    f32 x, y;   /* 0x08 */
-} Char;
-
-/* Glyph cache entry, 0x18 bytes. */
-typedef struct Glyph {
-    s8 state;            /* 0x00 */
-    u8 page;             /* 0x01 */
-    u8 cell;             /* 0x02 */
-    u8 kind;             /* 0x03 */
-    u16 index;           /* 0x04 */
-    u16 code;            /* 0x06 */
-    u16 u, v, w, h;      /* 0x08 */
-    struct Glyph *prev;  /* 0x10 */
-    struct Glyph *next;  /* 0x14 */
-} Glyph;
 
 extern void func_089079D0(s32);
 extern void func_08907CEC(u32);
@@ -43,9 +25,9 @@ extern u32 D_09A9D600_download_task[];
 extern f32 D_09AA9708_download_task;
 extern f32 D_09AA9700_download_task;
 extern char *D_09AA95D0_download_task;
-extern Glyph D_09AAB728_download_task[];
+extern Unk09AAB720 D_09AAB728_download_task[];
 
-void func_09A68E30_download_task(Char *p, u32 color, s32 unused) {
+void func_09A68E30_download_task(Unk09AA9710 *p, u32 color, s32 unused) {
     u32 w;
     u16 h;
 
@@ -58,19 +40,19 @@ void func_09A68E30_download_task(Char *p, u32 color, s32 unused) {
     func_08907DA4(1, 1);
     w = (u16) (u32) (22.0f * D_09AA9708_download_task);
     h = (u16) (D_09AA9700_download_task < 1.0f ? (u32) (24.0f * D_09AA9700_download_task) : (u32) (22.0f * D_09AA9700_download_task));
-    if (p->glyph != 0) do {
-        Glyph *g = &D_09AAB728_download_task[p->glyph - 1];
+    if (p->unk0 != 0) do {
+        Unk09AAB720 *g = &D_09AAB728_download_task[p->unk0 - 1];
 
-        if (p->glyph > 0) {
+        if (p->unk0 > 0) {
             u16 u1;
             u16 v1;
 
-            func_08907E3C(0, 0x100, 0x100, 0x100, D_09AA95D0_download_task + (g->page << 15));
-            u1 = g->u + g->w;
-            v1 = g->v + g->h;
-            func_09A68D28_download_task(p->x, p->y, p->kind == 1 ? (u32) ((f32) w / 2.0f) : w, h, g->u, g->v, u1, v1);
+            func_08907E3C(0, 0x100, 0x100, 0x100, D_09AA95D0_download_task + (g->unk1 << 15));
+            u1 = g->unk8 + g->unkC;
+            v1 = g->unkA + g->unkE;
+            func_09A68D28_download_task(p->unk8, p->unkC, p->unk4 == 1 ? (u32) ((f32) w / 2.0f) : w, h, g->unk8, g->unkA, u1, v1);
         }
         p++;
-    } while (p->glyph != 0);
+    } while (p->unk0 != 0);
     func_08907A28(9);
 }

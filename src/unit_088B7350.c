@@ -9,6 +9,8 @@
  * it in D_09A28BFC (event 0x10); event 6 in every case.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
@@ -21,10 +23,6 @@ typedef struct {
     u8 a;
     u8 b;
 } AB;
-
-typedef struct {
-    s8 b[8];
-} Addr8;
 
 typedef struct {
     u8 unk0;
@@ -56,28 +54,28 @@ extern s32 func_088B6768(void *);
 extern s32 func_088B6864(void *);
 extern u8 func_088B68FC(void);
 extern void func_088B6A80(s32);
-extern s32 func_088B7A10(Addr8 *);
+extern s32 func_088B7A10(Unk088AEF64_0 *);
 extern void func_088B7A50(s32);
-extern void func_088B7978(Addr8 *);
+extern void func_088B7978(Unk088AEF64_0 *);
 
 /* The two bytes after the 6-byte name are one 2-byte structure copied
  * through casts (both loads before both stores; a plain assignment of the
  * same externs stores the first byte before loading the second). objdiff
  * names the second byte D_09A28B9E+0x1 (D_09A28B9F in the original):
  * asm_compare shows 99.86 %, the report counts 100 %. */
-void func_088B7350(Addr8 *arg0) {
+void func_088B7350(Unk088AEF64_0 *arg0) {
     Id b2C;
     Id b18;
 
     memset(D_09A28AD0, 0, 0xC8);
-    *(Addr8 *) D_09A28AD0 = *arg0;
+    *(Unk088AEF64_0 *) D_09A28AD0 = *arg0;
     if (func_088B6594(arg0) == 0) {
         if (func_088B7A10(arg0) == 0 && D_09A2886C == 2) {
             func_088B7A50(4);
             func_088B6A80(0xE);
         }
         if (func_088B66D0(arg0) != 0) {
-            *(Addr8 *) D_09A29CD0 = *arg0;
+            *(Unk088AEF64_0 *) D_09A29CD0 = *arg0;
             func_088B6A80(0xD);
         }
     } else if (func_088B6768(arg0) == 0) {
@@ -95,7 +93,7 @@ void func_088B7350(Addr8 *arg0) {
             func_088B6A80(3);
         }
         memset(D_09A28BFC, 0, 0xC8);
-        *(Addr8 *) D_09A28BFC = *arg0;
+        *(Unk088AEF64_0 *) D_09A28BFC = *arg0;
         func_088B6A80(0x10);
     }
     func_088B6A80(6);

@@ -1,6 +1,8 @@
 /* unit_09A67918: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67918_download_task.
  */
+#include "unk_types_download_task.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -8,16 +10,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u8 kind;
-    u8 bits;
-} Flags;
-
 typedef struct Entry {
     struct Entry *next; /* 0x000 */
     char name[0x100];   /* 0x004 */
     s32 state;          /* 0x104 */
-    Flags flags;        /* 0x108 */
+    Unk09A65AC8_2 flags;        /* 0x108 */
     u8 pad10A[2];
     union {
         struct {
@@ -42,7 +39,7 @@ extern char *func_09A94688_download_task(char *, char *);
 extern s32 func_09A69D28_download_task(void);
 extern char *func_09A69C48_download_task(void);
 extern void func_09A67820_download_task(char *, char *, s32, s32, char *, s32, char *, s32);
-extern Entry *func_09A66F80_download_task(char *, s32, Flags *);
+extern Entry *func_09A66F80_download_task(char *, s32, Unk09A65AC8_2 *);
 extern char D_09ACED40_download_task[];
 
 void func_09A67918_download_task(Entry *e) {

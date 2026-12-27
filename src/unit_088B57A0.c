@@ -10,14 +10,12 @@
  * func_088B5A70 answers with error 0x8014 unless D_09A28876 is set.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[8];
-} Addr8;
 
 typedef struct {
     s8 b[0x14];
@@ -31,7 +29,7 @@ extern s32 D_09A2886C;
 
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
-extern void func_088AEF64(Addr8 *);
+extern void func_088AEF64(Unk088AEF64_0 *);
 extern s32 func_088AEFE4(s8);
 extern char *func_088AFE78(void);
 extern char *func_088AFE84(void);
@@ -39,18 +37,18 @@ extern void func_088AFE90(char *, u16);
 extern void func_088AFFBC(char *, u16);
 extern void func_088AFFD0(char *);
 extern s32 func_088B012C(char *);
-extern void func_088B01BC(u8, Addr8 *);
+extern void func_088B01BC(u8, Unk088AEF64_0 *);
 extern char *func_088B0318(char *, char *);
 extern char *func_088B0324(char *, char *);
 extern char *func_088B0370(char *, char *);
 extern char *func_088B03BC(u8 *, char *);
 extern void func_088B6B14(s32);
-extern s32 func_088B7A10(Addr8 *);
-extern void func_088B7D78(u16, Addr8 *, Id *);
+extern s32 func_088B7A10(Unk088AEF64_0 *);
+extern void func_088B7D78(u16, Unk088AEF64_0 *, Id *);
 
-void func_088B5AC8(Id *arg0, Addr8 *arg1, u16 arg2);
+void func_088B5AC8(Id *arg0, Unk088AEF64_0 *arg1, u16 arg2);
 
-void func_088B57A0(Id *arg0, Addr8 *arg1, u16 arg2) {
+void func_088B57A0(Id *arg0, Unk088AEF64_0 *arg1, u16 arg2) {
     char *h;
     Id id;
 
@@ -67,7 +65,7 @@ void func_088B57A0(Id *arg0, Addr8 *arg1, u16 arg2) {
     *arg0 = id;
 }
 
-void func_088B5898(Id *arg0, Addr8 *arg1) {
+void func_088B5898(Id *arg0, Unk088AEF64_0 *arg1) {
     char *h;
     Id id;
 
@@ -83,7 +81,7 @@ void func_088B5898(Id *arg0, Addr8 *arg1) {
 }
 
 void func_088B5968(void) {
-    Addr8 own;
+    Unk088AEF64_0 own;
     u8 n;
     char *src;
     s32 i;
@@ -114,7 +112,7 @@ void func_088B5968(void) {
 }
 
 void func_088B5A70(void) {
-    Addr8 own;
+    Unk088AEF64_0 own;
     Id id;
     u16 err;
 

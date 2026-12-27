@@ -2,17 +2,13 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
-
-typedef struct {
-    u8 id;
-    s8 val;
-} Pair;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
@@ -25,25 +21,25 @@ extern u16 D_089ACC70[];
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
-extern void func_08821774(Unk089CBBEC *, char *, Pair *);
-extern s32 func_08821828(Unk089CBBEC *, Pair *, Pair *);
+extern void func_08821774(Unk089CBBEC *, char *, Unk08821828_1 *);
+extern s32 func_08821828(Unk089CBBEC *, Unk08821828_1 *, Unk08821828_1 *);
 extern void func_08890E38(Unk08A631A8 *, s32);
 extern void func_08890DFC(Unk08A631A8 *, s32, s16);
 extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
 void func_0882148C(Unk089CBBEC *arg0, char *arg1, s16 x, s16 y, char *arg4, u8 flags) {
-    Pair cur[10];
+    Unk08821828_1 cur[10];
     s8 col[9];
-    Pair other[10];
-    Pair *p;
+    Unk08821828_1 other[10];
+    Unk08821828_1 *p;
     s32 i;
     s32 xx;
     s8 c;
     s16 yy;
     s8 *w;
     s32 j;
-    Pair *o;
+    Unk08821828_1 *o;
     s16 x0;
     s8 *q;
     s32 top;
@@ -95,19 +91,19 @@ void func_0882148C(Unk089CBBEC *arg0, char *arg1, s16 x, s16 y, char *arg4, u8 f
     for (; j < 9; j++, w++, p++) {
         func_08890E38(D_08A631A8, c);
         func_08890DFC(D_08A631A8, xx, yy);
-        if (p->id == 0) {
+        if (p->unk0 == 0) {
             if (j != 0) {
                 return;
             }
             func_0889134C(D_08A631A8, D_08938478, func_0885151C(D_089CC438, D_089AC9D2));
             return;
         }
-        func_0889134C(D_08A631A8, D_08938478, func_0885151C(D_089CC438, D_089ACC70[p->id]));
-        if (p->id != 1) {
+        func_0889134C(D_08A631A8, D_08938478, func_0885151C(D_089CC438, D_089ACC70[p->unk0]));
+        if (p->unk0 != 1) {
             x0 = xx;
             func_08891474(D_08A631A8, x0 + 0x46, yy, D_08938478, func_0885151C(D_089CC438, D_089AC8AA));
             func_08890E38(D_08A631A8, *w);
-            func_08891474(D_08A631A8, x0 + 0x54, yy, D_089385DC, p->val);
+            func_08891474(D_08A631A8, x0 + 0x54, yy, D_089385DC, p->unk1);
         }
         yy += 16;
         if (j == 4) {

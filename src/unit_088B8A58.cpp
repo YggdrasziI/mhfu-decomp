@@ -8,6 +8,7 @@
 #include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 #pragma opt_unroll_loops off
 
 /* func_088B8A58 (ULES01213), piece text_088B8A58, size 0xC80.
@@ -39,16 +40,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 typedef struct { u16 x; u16 y; } Pt;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u16 unk8;
-    u16 unkA;
-    u32 unkC;
-    u32 unk10;
-    u32 unk14;
-} Tex;
 
 /* Four commands, jump words at w[4], w[5]. */
 typedef struct {
@@ -83,7 +74,7 @@ extern f32 D_089B2B00[];
 extern s16 D_089B2B30;
 
 extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
+extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_08890E08(Unk08A631A8 *, s8);
@@ -145,7 +136,7 @@ static inline u16 getcol(s32 fl) {
 void Unk089BAC20::func_088B8A58() {
     PktD d;
     PktC c;
-    Tex tex;
+    Unk08859848_5 tex;
     PktA b;
     PktA a;
     u32 hi;

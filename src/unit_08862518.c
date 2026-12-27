@@ -4,6 +4,7 @@
  */
 #include "unk_model.h"
 #include "unk_draw.h"
+#include "unk_types_boot.h"
 
 /* func_08862518: builds texture-setup display-list commands for each entry. */
 
@@ -12,22 +13,12 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u16 unk8;
-    u16 unkA;
-    u32 unkC;
-    u32 unk10;
-    u32 unk14;
-} Tex;
-
 extern Unk08A62C40 *D_08A62C40;
-extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Tex *);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 
 s32 func_08862518(UnkObj_A_70 *arg0, UnkObj_A_70_4 *arg1, UnkObj_A_50_0 *arg2, u8 arg3) {
-    Tex tex;
+    Unk08859848_5 tex;
     UnkObj_A_70_4 *p;
     u32 hi;
     s32 i;

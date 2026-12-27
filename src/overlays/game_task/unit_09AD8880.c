@@ -8,6 +8,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_types_game_sub.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -47,13 +48,7 @@ typedef struct Param {
     f32 unk5C;
 } Param;
 
-typedef struct Ent {
-    char pad0[0x18];
-    f32 unk18;
-    char pad1C[4];
-} Ent;
-
-extern Ent D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 extern f32 D_09BCC5A8_game_task[];
 
 void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
@@ -63,7 +58,7 @@ static inline u8 busy(Unk09AC46B0 *o) {
 }
 
 void func_09AD8880_game_task(Unk09AC46B0 *o, s32 flags, Param *p) {
-    Ent *ent;
+    Unk09CDEF40 *ent;
     s32 rot;
     s32 abs;
     s32 lim;

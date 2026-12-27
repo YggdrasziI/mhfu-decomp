@@ -11,6 +11,8 @@
  * (notes/MATCHING.md). */
 #pragma opt_rebuildconditionals off
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -22,13 +24,6 @@ typedef struct {
     u16 local_port;
 } Endpoint;
 
-typedef struct {
-    s32 sock;
-    u8 addr[0x10];
-    u16 port;
-    char unk16[2];
-} Conn;
-
 extern s32 sceNetInetCloseWithRST(s32);
 extern s32 sceNetAdhocPtpClose(s32, s32);
 extern s32 sceNetGetLocalEtherAddr(u8 *);
@@ -38,11 +33,11 @@ extern s32 sceNetAdhocPdpSend(s32, u8 *, u16, void *, s32, s32, s32);
 extern int memcpy(void *, void *, s32);
 extern s32 func_088AA14C(s32);
 extern s32 D_09A1D728;
-extern Conn D_09A1D72C[16];
+extern Unk09A1D72C D_09A1D72C[16];
 
 s32 func_088AAE10(s32 *sock) {
     s32 i;
-    Conn *c;
+    Unk09A1D72C *c;
     s32 s;
 
     if (D_09A1D728 != 1) {
@@ -51,8 +46,8 @@ s32 func_088AAE10(s32 *sock) {
             i = 0;
             c = D_09A1D72C;
             do {
-                if (s == c->sock) {
-                    D_09A1D72C[i].sock = -1;
+                if (s == c->unk0) {
+                    D_09A1D72C[i].unk0 = -1;
                     break;
                 }
                 i++;

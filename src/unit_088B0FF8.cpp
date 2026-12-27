@@ -6,6 +6,8 @@
  * C++: structure copied member by member.
  */
 
+#include "unk_types_boot.h"
+
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
@@ -16,10 +18,6 @@ typedef struct {
 } Addr6;
 
 typedef struct {
-    s8 unk0[0x12];
-} Bytes12;
-
-typedef struct {
     s8 unk0[0xA0];
 } BytesA0;
 
@@ -27,7 +25,7 @@ typedef struct {
     Addr6 unk0;
     u8 unk6;
     u8 unk7;
-    Bytes12 unk8;
+    Unk09A28884 unk8;
     u16 unk1A;
     u8 unk1C;
     u8 unk1D;
@@ -54,7 +52,7 @@ extern u8 D_09A28875;
 extern UnkC8 D_09A2887C;
 extern u8 D_09A28882;
 extern u8 D_09A28883;
-extern Bytes12 D_09A28884;
+extern Unk09A28884 D_09A28884;
 extern u16 D_09A28896;
 extern u8 D_09A28898;
 extern u8 D_09A28899;

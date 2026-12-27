@@ -10,6 +10,7 @@
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef short s16;
@@ -30,20 +31,10 @@ typedef struct Box {
     u8 unk1C[0xC];
 } Box;
 
-typedef struct {
-    u8 pad0;
-    u8 a;
-    u8 b;
-    u8 id;
-    u8 pad4[8];
-    u8 kind;
-    u8 padD;
-} Entry;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C7C *D_08A62C7C;
-extern Entry D_08930BDC[];
+extern Unk08930BDC D_08930BDC[];
 extern u16 D_089AC60A;
 extern u16 D_089AC638;
 extern u16 D_089AC63A;
@@ -74,7 +65,7 @@ extern u8 func_0886D644(Unk08A62C7C *, s16);
 extern s32 func_0885028C(Unk089CC438 *, u8, u8 *);
 extern u16 func_08850338(Unk089CC438 *, u8, u8 *);
 extern float func_08850238(Unk089CC438 *, u8, u16);
-extern s16 func_0881A7A4(Unk089CBBEC *, Entry *, s16, s16, s16);
+extern s16 func_0881A7A4(Unk089CBBEC *, Unk08930BDC *, s16, s16, s16);
 extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_0882FE34(Unk089CBBEC *, u16, u16, u16, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
@@ -85,7 +76,7 @@ void func_08819E10(Unk089CBBEC *arg0) {
     char buf1[0x10];
     char buf2[0x10];
     u8 b;
-    Entry *e;
+    Unk08930BDC *e;
     u16 n;
     s32 m;
     char *s;
@@ -105,19 +96,19 @@ void func_08819E10(Unk089CBBEC *arg0) {
             func_0882FB38(arg0, &box, func_08852FA0(D_089CC438, *(u8 *)&arg0->unk5D9) - 1, n, 0, 0);
         }
         s = func_0885151C(D_089CC438, D_089AC63A);
-        func_088920A8(D_08A631A8, box.x, box.y, s, func_0885151C(D_089CC438, D_089AC65C[e->id]));
+        func_088920A8(D_08A631A8, box.x, box.y, s, func_0885151C(D_089CC438, D_089AC65C[e->unk3]));
         s = func_0885151C(D_089CC438, D_089AC63C);
-        func_088920A8(D_08A631A8, box.x, box.y + 0x10, s, func_0885151C(D_089CC438, D_089AC648[e->kind]));
-        m = func_08850520(D_089CC438, e->id);
+        func_088920A8(D_08A631A8, box.x, box.y + 0x10, s, func_0885151C(D_089CC438, D_089AC648[e->unkC]));
+        m = func_08850520(D_089CC438, e->unk3);
         func_088920A8(D_08A631A8, box.x, box.y + 0x20, func_0885151C(D_089CC438, D_089AC63E), m);
         func_08890E40(D_08A631A8, 0xE);
         func_08891474(D_08A631A8, box.x, box.y + 0x50, &D_08938478, func_08851674(D_089CC438, arg0->unk5D9));
-        if ((u8)func_0886D644(D_08A62C7C, e->id) == 1) {
+        if ((u8)func_0886D644(D_08A62C7C, e->unk3) == 1) {
             if (m > 0) {
-                v = func_0885028C(D_089CC438, e->id, &b);
+                v = func_0885028C(D_089CC438, e->unk3, &b);
                 f1 = func_08850238(D_089CC438, b, v);
                 func_0881A7A4(arg0, e, box.x + 0x4D, box.y + 0x30, v);
-                v = func_08850338(D_089CC438, e->id, &b);
+                v = func_08850338(D_089CC438, e->unk3, &b);
                 f2 = func_08850238(D_089CC438, b, v);
                 func_0881A7A4(arg0, e, box.x + 0x4D, box.y + 0x3E, v);
                 sprintf(buf1, func_0885151C(D_089CC438, D_089AC642), f1);
@@ -132,7 +123,7 @@ void func_08819E10(Unk089CBBEC *arg0) {
             func_088920A8(D_08A631A8, box.x + 0x62, box.y + 0x3E, p2);
         }
         func_0882AF70(arg0, box.x0 + 0x9F, box.y0 + 0x25, 0x58, 0x40, 0xAF);
-        func_0882FE34(arg0, box.x0 + 0xB3, box.y0 + 0x2C, e->a, e->b);
+        func_0882FE34(arg0, box.x0 + 0xB3, box.y0 + 0x2C, e->unk1, e->unk2);
     } else {
         s = func_0885151C(D_089CC438, D_089AC638);
         func_088915B0(D_08A631A8, box.x0 + ((box.w - 0x70) >> 1), box.y + 0x50, 0, &D_08938478, s);

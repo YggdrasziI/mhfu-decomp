@@ -5,6 +5,7 @@
 typedef signed char s8;
 #include "unk_shop.h"
 #include "unk_save.h"
+#include "unk_types_lobby_task.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -12,33 +13,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Quest {
-    s32 flags;   /* 0x00 */
-    s32 fee;     /* 0x04 */
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 text;    /* 0x14 */
-    u16 id;      /* 0x18 */
-    s8 unk1A;
-    s8 unk1B;
-    s8 unk1C;
-    u8 cond;     /* 0x1D */
-    s8 unk1E;
-    s8 unk1F;
-    s32 unk20;
-    u16 unk24;
-    s16 unk26;
-    s32 unk28;
-    u16 unk2C;
-    s16 unk2E;
-} Quest;
-
 extern Unk09A44C60 *D_09A44C60;
 
-Quest *func_09A88370_lobby_task(Unk09B23820 *o, u8 i) {
+Unk09A87D08_r *func_09A88370_lobby_task(Unk09B23820 *o, u8 i) {
     char *p;
-    Quest *q;
+    Unk09A87D08_r *q;
 
     if (*(u8 *)D_09A44C60->unk9B0[i].unk0 == 0) {
         return 0;
@@ -48,8 +27,8 @@ Quest *func_09A88370_lobby_task(Unk09B23820 *o, u8 i) {
         return 0;
     }
     *(char **)&o->unk78 = p;
-    q = (Quest *)(*(s32 *)p + (s32)p);
-    if (q->flags & 0x1000000) {
+    q = (Unk09A87D08_r *)(*(s32 *)p + (s32)p);
+    if (q->unk0 & 0x1000000) {
         return 0;
     }
     return q;

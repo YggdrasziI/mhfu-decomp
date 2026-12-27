@@ -7,6 +7,8 @@
  * stores it at D_09A28BFC (as func_088B4FAC) and calls func_088B6B14(0xF).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -45,10 +47,6 @@ typedef struct {
 } RecC8;
 
 typedef struct {
-    s8 b[8];
-} Addr8;
-
-typedef struct {
     u8 a;
     u8 b;
 } AB;
@@ -68,7 +66,7 @@ extern u8 D_09A28CC2;
 extern u8 D_09A28CC3;
 extern char D_09A28B98[];
 
-extern void func_088AEF64(Addr8 *);
+extern void func_088AEF64(Unk088AEF64_0 *);
 extern char *func_088AFE84(void);
 extern char *func_088B0318(RecC8 *, char *);
 extern char *func_088B0324(B12 *, char *);
@@ -82,7 +80,7 @@ extern void func_088B6B14(s32);
  * second byte of each pair is then named D_09A28C18+0x1 / D_09A28CBE+0x1
  * instead of D_09A28C19 / D_09A28CBF (name-only difference). */
 void func_088B5D3C(void) {
-    Addr8 own;
+    Unk088AEF64_0 own;
     RecC8 rec;
     char *src;
 

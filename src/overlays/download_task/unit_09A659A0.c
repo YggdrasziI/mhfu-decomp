@@ -4,30 +4,27 @@
  * are static: their callers match only when they see the definition.
  */
 
+#include "unk_types_download_task.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u8 kind;
-    u8 bits;
-} Flags;
-
 /* Common start of the records of every list, also the type of the list heads. */
 typedef struct Entry {
     struct Entry *next; /* 0x000 */
     char name[0x100];   /* 0x004 */
     s32 used;           /* 0x104 */
-    Flags flags;        /* 0x108 */
+    Unk09A65AC8_2 flags;        /* 0x108 */
 } Entry;                /* 0x10C */
 
 typedef struct Request {
     struct Request *next; /* 0x000 */
     char name[0x100];     /* 0x004 */
     s32 used;             /* 0x104 */
-    Flags flags;          /* 0x108 */
+    Unk09A65AC8_2 flags;          /* 0x108 */
     char unk10A[2];       /* 0x10A */
     u8 type;              /* 0x10C */
     u8 unk10D;            /* 0x10D */
@@ -45,7 +42,7 @@ typedef struct Buffer {
     struct Buffer *next; /* 0x000 */
     char name[0x100];    /* 0x004 */
     s32 used;            /* 0x104 */
-    Flags flags;         /* 0x108 */
+    Unk09A65AC8_2 flags;         /* 0x108 */
     char *data;          /* 0x10C */
     s32 unk110;          /* 0x110 */
 } Buffer;                /* 0x114 */
@@ -54,7 +51,7 @@ typedef struct Job {
     struct Job *next; /* 0x000 */
     char name[0x100]; /* 0x004 */
     s32 used;         /* 0x104 */
-    Flags flags;      /* 0x108 */
+    Unk09A65AC8_2 flags;      /* 0x108 */
     void *unk10C;       /* 0x10C */
     s32 unk110;       /* 0x110 */
     void *unk114;     /* 0x114 */
@@ -66,7 +63,7 @@ typedef struct Cookie {
     struct Cookie *next; /* 0x000 */
     char name[0x100];    /* 0x004 */
     s32 used;            /* 0x104 */
-    Flags flags;         /* 0x108 */
+    Unk09A65AC8_2 flags;         /* 0x108 */
     char unk10A[2];      /* 0x10A */
     char data[0x100];    /* 0x10C */
 } Cookie;                /* 0x20C */
@@ -230,7 +227,7 @@ Entry *func_09A65A88_download_task(Entry *list, Entry *cur) {
     return cur;
 }
 
-void func_09A65AC8_download_task(Entry *list, s8 op, Flags *flags, char *name) {
+void func_09A65AC8_download_task(Entry *list, s8 op, Unk09A65AC8_2 *flags, char *name) {
     switch (op) {
     case 4:
         D_09AA9138_download_task = func_09A659A0_download_task(list, D_09AA9138_download_task);
@@ -249,16 +246,16 @@ void func_09A65AC8_download_task(Entry *list, s8 op, Flags *flags, char *name) {
     }
 }
 
-static void func_09A65BA8_download_task(Flags *f, u8 mask, s32 on) {
+static void func_09A65BA8_download_task(Unk09A65AC8_2 *f, u8 mask, s32 on) {
     if (on != 0) {
-        f->bits |= mask;
+        f->unk1 |= mask;
     } else {
-        f->bits &= ~mask;
+        f->unk1 &= ~mask;
     }
 }
 
-static u8 func_09A65BE0_download_task(Flags *f, u16 mask) {
-    return f->bits & mask;
+static u8 func_09A65BE0_download_task(Unk09A65AC8_2 *f, u16 mask) {
+    return f->unk1 & mask;
 }
 
 Entry *func_09A65BF8_download_task(Entry *list, char *name) {
@@ -519,7 +516,7 @@ s32 func_09A66770_download_task(void) {
     return e != func_09A659C8_download_task(&D_09AA9140_download_task, e);
 }
 
-static Flags *func_09A667A0_download_task(void) {
+static Unk09A65AC8_2 *func_09A667A0_download_task(void) {
     return &D_09AA9138_download_task->flags;
 }
 
@@ -535,8 +532,8 @@ char *func_09A667B0_download_task(void) {
     r->type = 6;
     r->unk10D = 1;
     r->path = D_09AA9138_download_task->name;
-    r->flags.kind = ++D_09AA8F10_download_task;
-    r->flags.bits = func_09A667A0_download_task()->bits;
+    r->flags.unk0 = ++D_09AA8F10_download_task;
+    r->flags.unk1 = func_09A667A0_download_task()->unk1;
     return D_09AA9138_download_task->name;
 }
 
@@ -579,8 +576,8 @@ s32 func_09A66940_download_task(char **name) {
     r->type = 1;
     r->unk10D = 1;
     r->path = func_09A668A8_download_task();
-    r->flags.kind = ++D_09AA8F10_download_task;
-    r->flags.bits = 0;
+    r->flags.unk0 = ++D_09AA8F10_download_task;
+    r->flags.unk1 = 0;
     return 1;
 }
 
@@ -596,8 +593,8 @@ s32 func_09A669C8_download_task(char **name) {
     r->type = 3;
     r->unk10D = 1;
     r->path = func_09A668A8_download_task();
-    r->flags.kind = ++D_09AA8F10_download_task;
-    r->flags.bits = 0;
+    r->flags.unk0 = ++D_09AA8F10_download_task;
+    r->flags.unk1 = 0;
     func_09A65BA8_download_task(&r->flags, 1, 1);
     return 1;
 }
@@ -713,7 +710,7 @@ s32 func_09A66EE0_download_task(char **name, u8 *data, s32 size) {
     return 1;
 }
 
-Entry *func_09A66F80_download_task(char *name, s32 type, Flags *flags) {
+Entry *func_09A66F80_download_task(char *name, s32 type, Unk09A65AC8_2 *flags) {
     Entry *e;
 
     switch (func_09A94A60_download_task(name)) {
@@ -758,12 +755,12 @@ Entry *func_09A66F80_download_task(char *name, s32 type, Flags *flags) {
     return e;
 }
 
-Entry *func_09A670C0_download_task(char *name, s32 arg1, Flags *flags) {
+Entry *func_09A670C0_download_task(char *name, s32 arg1, Unk09A65AC8_2 *flags) {
     Entry *e = func_09A65BF8_download_task(&D_09AA9250_download_task, name);
 
     if (e != 0) {
         if (e->used == 5) {
-            if (D_09AA8F11_download_task != 0 && e->flags.kind != flags->kind) {
+            if (D_09AA8F11_download_task != 0 && e->flags.unk0 != flags->unk0) {
                 func_09A65E50_download_task((Job *)e);
                 return 0;
             }
@@ -818,7 +815,7 @@ s32 func_09A671F0_download_task(Job *job) {
                 job->unk114 = 0;
                 return 5;
             }
-            if (e->flags.kind == func_09A667A0_download_task()->kind) {
+            if (e->flags.unk0 == func_09A667A0_download_task()->unk0) {
                 job->used = 6;
                 job->unk114 = 0;
                 return 5;

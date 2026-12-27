@@ -10,6 +10,8 @@
  * func_088B2300 to each collected address.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -21,11 +23,7 @@ typedef struct {
 } Id;
 
 typedef struct {
-    s8 b[8];
-} Addr8;
-
-typedef struct {
-    Addr8 addr;
+    Unk088AEF64_0 addr;
     char unk8[0xBD];
     u8 unkC5;
     char padC6[2];
@@ -37,17 +35,17 @@ extern u8 D_09A299A9;
 
 extern void memset(void *, s32, s32);
 extern s32 func_088B04B4(void *);
-extern void func_088B2300(Id *, Addr8 *, s32);
+extern void func_088B2300(Id *, Unk088AEF64_0 *, s32);
 
 void func_088B2D74(u8 *arg0) {
-    Addr8 *q;
+    Unk088AEF64_0 *q;
     s32 j;
-    Addr8 buf[4];
+    Unk088AEF64_0 buf[4];
     Id a;
     s32 i;
     s32 n;
     char *p;
-    Addr8 *dst;
+    Unk088AEF64_0 *dst;
 
     memset(buf, 0, sizeof(buf));
     n = 0;

@@ -4,6 +4,7 @@
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_ui.h"
+#include "unk_types_lobby_task.h"
 
 /* unit_09A91330: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A91330_lobby_task.
@@ -16,15 +17,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 w;
-    /* 0x6 */ s16 h;
-    /* 0x8 */ s32 step;
-} Layout;
-
-extern Layout D_09B04AB0_lobby_task[];
+extern Unk09B04AB0 D_09B04AB0_lobby_task[];
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
@@ -40,7 +33,7 @@ extern void func_088912F8(Unk08A631A8 *, s16, s16, s8, char *);
 
 /* Draws the members (icon, label, name with its shadow). */
 void func_09A91330_lobby_task(Unk09B22D70_A780 *self) {
-    Layout *t;
+    Unk09B04AB0 *t;
     s32 off;
     s32 n;
     s32 i;
@@ -62,12 +55,12 @@ void func_09A91330_lobby_task(Unk09B22D70_A780 *self) {
         char *ent = (char *)D_09A0B544 + ofs;
         char *name;
 
-        x = t[11].x;
-        y = t[11].y + t[11].step * i;
+        x = t[11].unk0;
+        y = t[11].unk2 + t[11].unk8 * i;
         func_08831338(D_089CBBEC, *(u8 *)(ent + 0x29D), *(s16 *)(ent + 0x29E), x, y, 0x18, 0x18, 0xFF, 0);
         str = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04DDE_lobby_task);
-        x = t[12].x;
-        y = t[12].y + t[12].step * i;
+        x = t[12].unk0;
+        y = t[12].unk2 + t[12].unk8 * i;
         func_0889198C(D_08A631A8, x, y, 1, 0, str, 2, 2);
         x += 0x30;
         name = (char *)D_09A0B544 + ofs + 0x264;

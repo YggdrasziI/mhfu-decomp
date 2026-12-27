@@ -5,6 +5,7 @@
 #include "unk_player.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
+#include "unk_types_game_sub.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -13,13 +14,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct {
-    char pad0[0x18];
-    f32 f18;
-    char pad1[0x4];
-} Ent;
-
-extern Ent D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char D_09D329B8_em82[];
 
@@ -79,7 +74,7 @@ void func_09D23000_em82(Unk09AC46B0 *s) {
     Vec v50;
     Unk089BB5A0_790 *w;
     Unk088CE05C *p;
-    Ent *e;
+    Unk09CDEF40 *e;
     u8 st;
     f32 f;
 
@@ -176,7 +171,7 @@ void func_09D23000_em82(Unk09AC46B0 *s) {
         }
         break;
     case 4:
-        if (s->unk200.y <= 1000.0f + e->f18) {
+        if (s->unk200.y <= 1000.0f + e->unk18) {
             s->unk1D5 = st + 1;
             s->unk414 = 600;
         }

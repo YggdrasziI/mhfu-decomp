@@ -9,6 +9,7 @@
  * Both build their bits from func_088D6A1C tests (ids 0xC3-0xC7, 0x3A-0x42).
  */
 #include "unk_objects.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -17,14 +18,9 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Rec {
-    s32 unk0;
-    char pad4[0x18];
-} Rec;
-
 extern "C" {
 
-extern Rec D_08960BB4[];
+extern Unk08960BB4 D_08960BB4[];
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 s32 func_088D7DE8(UnkObj_A *arg0);

@@ -3,22 +3,18 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    u8 unk0;
-    u8 pad1[0x27];
-} Entry;
-
-extern Entry D_08963258[];
-extern Entry D_08967678[];
-extern Entry D_0896F850[];
-extern Entry D_0896B818[];
-extern Entry D_08973838[];
+extern Unk08963258 D_08963258[];
+extern Unk08963258 D_08967678[];
+extern Unk08963258 D_0896F850[];
+extern Unk08963258 D_0896B818[];
+extern Unk08963258 D_08973838[];
 
 void func_08850D04(Unk089CC438 *arg0) {
     Unk089CC438_4A0 *p = &arg0->unk4A0;

@@ -8,16 +8,12 @@
  * through func_088AA14C.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    u8 addr[0x10];
-    u16 port;
-    u16 local_port;
-} Endpoint;
 
 typedef struct {
     u8 len;
@@ -39,7 +35,7 @@ extern void memset(void *, s32, s32);
 extern s32 func_088AA14C(s32);
 extern s32 D_09A1D728;
 
-s32 func_088AA67C(Endpoint *ep) {
+s32 func_088AA67C(Unk088AA370_0 *ep) {
     s32 sock;
     s32 opt;
     s32 ret;
@@ -64,7 +60,7 @@ s32 func_088AA67C(Endpoint *ep) {
         memset(&sa, 0, 0x10);
         sa.family = 2;
         sa.addr = 0;
-        sa.port = __builtin_allegrex_wsbh(ep->local_port);
+        sa.port = __builtin_allegrex_wsbh(ep->unk12);
         if (sceNetInetBind(sock, &sa, 0x10) < 0) {
             sceNetInetClose(sock);
             return func_088AA14C(sceNetInetGetPspError());
@@ -79,6 +75,6 @@ s32 func_088AA67C(Endpoint *ep) {
     if (ret < 0) {
         return ret;
     }
-    return func_088AA14C(sceNetAdhocPtpListen(mac, ep->local_port, 0x2000,
+    return func_088AA14C(sceNetAdhocPtpListen(mac, ep->unk12, 0x2000,
                                               0x3D090, 0x64, 3, 0));
 }

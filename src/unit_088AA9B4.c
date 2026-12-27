@@ -11,18 +11,13 @@
  * again when the caller's refresh flag is set.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    s32 sock;
-    u8 addr[0x10];
-    u16 port;
-    char unk16[2];
-} Conn;
 
 typedef struct {
     u16 state;
@@ -59,7 +54,7 @@ extern s32 sceNetAdhocGetPtpStat(s32 *, void *);
 extern s32 memcmp(void *, void *, s32);
 extern s32 func_088AA14C(s32);
 extern s32 D_09A1D728;
-extern Conn D_09A1D72C[16];
+extern Unk09A1D72C D_09A1D72C[16];
 extern char D_09A1D8AC[];
 
 s32 func_088AA9B4(s32 sock, ConnStat *st) {
@@ -67,9 +62,9 @@ s32 func_088AA9B4(s32 sock, ConnStat *st) {
     TcpStat *t;
     PtpStat *p;
     s32 i;
-    Conn *c;
+    Unk09A1D72C *c;
     s32 len;
-    Conn *q;
+    Unk09A1D72C *q;
 
     st->state = 0;
     st->recv = 0;
@@ -91,7 +86,7 @@ s32 func_088AA9B4(s32 sock, ConnStat *st) {
         q = D_09A1D72C;
         do {
             c = q;
-            if (sock == q->sock) {
+            if (sock == q->unk0) {
                 break;
             }
             i++;
@@ -103,8 +98,8 @@ s32 func_088AA9B4(s32 sock, ConnStat *st) {
         t = (TcpStat *) D_09A1D8AC;
         if (t != 0) {
             do {
-                if (memcmp(t->faddr, c->addr, 4) == 0 &&
-                    t->fport == c->port) {
+                if (memcmp(t->faddr, c->unk4, 4) == 0 &&
+                    t->fport == c->unk14) {
                     switch (t->state) {
                     case 0:
                     default:

@@ -7,14 +7,12 @@
  * then D_09A28884 and D_09A2889C; as func_088B4950.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[0x14];
-} Id;
 
 extern char D_09A28884[];
 extern char D_09A2889C[];
@@ -30,9 +28,9 @@ extern void func_088B01BC(u8, char *);
 extern void func_088B0284(char *, char *);
 extern void func_088B02C8(char *, char *);
 
-void func_088B4E54(Id *arg0, char *arg1, char *arg2, s32 arg3) {
+void func_088B4E54(Unk088B21D0_0 *arg0, char *arg1, char *arg2, s32 arg3) {
     char *h;
-    Id id;
+    Unk088B21D0_0 id;
     char zero[4];
 
     h = func_088AFE78();
@@ -50,7 +48,7 @@ void func_088B4E54(Id *arg0, char *arg1, char *arg2, s32 arg3) {
     func_088B02C8(h, D_09A2889C);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Id *) (h + 4);
+        id = *(Unk088B21D0_0 *) (h + 4);
     }
     *arg0 = id;
 }

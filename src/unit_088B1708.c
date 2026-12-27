@@ -11,14 +11,12 @@
  * handler 10 (event 0x8005 on failure). Returns 0.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[0x14];
-} Id;
 
 extern s32 D_09A2886C;
 extern u8 D_09A28876;
@@ -34,11 +32,11 @@ extern void func_088B6A80(s32);
 extern u16 func_088B33BC(char *, u8);
 extern s32 func_088B3328(char *, u8);
 extern u8 func_088B32B8(void);
-extern void func_088B21D0(Id *, u8);
+extern void func_088B21D0(Unk088B21D0_0 *, u8);
 extern s32 func_088AFB48(char *);
 
 s32 func_088B1708(u8 arg0, s32 arg1, s32 arg2) {
-    Id id;
+    Unk088B21D0_0 id;
 
     switch (D_09A2886C) {
     case 5:

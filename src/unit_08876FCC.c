@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_result.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef short s16;
@@ -11,18 +12,12 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 typedef struct {
-    u8 pad[0x10];
-    s32 price;
-    u8 pad2[4];
-} Item18;
-
-typedef struct {
     u16 id;
     s16 qty;
 } Entry;
 
 extern Unk08A62CB4 *D_08A62CB4;
-extern Item18 D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 extern s32 func_0887E9AC(Unk08A62CB4 *, s32, s32);
 
 void func_08876FCC(Unk08A62CB4 *arg0) {
@@ -44,7 +39,7 @@ void func_08876FCC(Unk08A62CB4 *arg0) {
         if (id == 0) {
             break;
         }
-        sum += p->qty * D_0899D198[id].price;
+        sum += p->qty * D_0899D198[id].unk10;
     }
     arg0->unk10.unk4 = func_0887E9AC(D_08A62CB4, sum, 1);
     sum = 0;
@@ -54,7 +49,7 @@ void func_08876FCC(Unk08A62CB4 *arg0) {
         if (id == 0) {
             break;
         }
-        sum += p->qty * D_0899D198[id].price;
+        sum += p->qty * D_0899D198[id].unk10;
     }
     arg0->unk10.unk0 = sum;
     D_08A62CB4->unk10.unkD = D_08A62CB4->unk10.unkC;

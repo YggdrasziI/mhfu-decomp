@@ -5,6 +5,7 @@
 #include "unk_empty.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -30,17 +31,10 @@ static inline void slot_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
     d->unk6 = s->unk6;
 }
 
-typedef struct Weapon {
-    u8 type; /* 0x00 */
-    u8 unk1;
-    u16 id;  /* 0x02 */
-    u8 unk4[0x16];
-} Weapon; /* 0x1A */
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Weapon D_0893B818[];
+extern Unk0894E628 D_0893B818[];
 extern u8 D_09B078F8_lobby_task[];
 extern u16 D_09B239E0_lobby_task[][2];
 
@@ -67,7 +61,7 @@ static inline u16 last(u8 t) {
 
 s32 func_09AA29B8_lobby_task(Unk09B23698 *o) {
     Unk089CC438_4C0 sl;
-    Weapon *it;
+    Unk0894E628 *it;
     Ent *e;
     s32 i;
     s32 k;
@@ -106,17 +100,17 @@ s32 func_09AA29B8_lobby_task(Unk09B23698 *o) {
             break;
         }
         for (; i <= last(type); i++, it++) {
-            sl.unk1 = it->type;
-            sl.unk2 = it->id;
+            sl.unk1 = it->unk0;
+            sl.unk2 = it->unk2;
             rec = func_0885CA50(D_08A62C54, (u8 *)&sl);
-            if (it->type == type && (mask & rec[4])) {
+            if (it->unk0 == type && (mask & rec[4])) {
                 avail = func_0885DFA0(D_08A62C54, 0, i, 0);
                 if (avail != 0 && ((u8)func_0885DC30(D_08A62C54, (u8 *)&sl) & (1 << *(u8 *)(((char *)o->unk0) + 0x4E0)))) {
-                    e->name = func_0885C968(D_08A62C54, it->type, it->id);
-                    e->price = func_09AA65A8_lobby_task(o, it->type, it->id);
+                    e->name = func_0885C968(D_08A62C54, it->unk0, it->unk2);
+                    e->price = func_09AA65A8_lobby_task(o, it->unk0, it->unk2);
                     e->index = i;
-                    e->type = it->type;
-                    e->id = it->id;
+                    e->type = it->unk0;
+                    e->id = it->unk2;
                     if (full == 1) {
                         e->state = 1;
                     } else if (func_09A800E0_lobby_task(o, e->price) == 0) {

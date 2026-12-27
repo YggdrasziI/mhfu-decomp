@@ -4,6 +4,7 @@
 #include "unk_equip.h"
 #include "unk_box.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -13,14 +14,8 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    u8 v;
-    u8 pad[0x17];
-} ItemByte;
-
-
 extern Unk089CC438 *D_089CC438;
-extern ItemByte D_0899D19B[];
+extern Unk0899D19B D_0899D19B[];
 
 extern "C" u8 func_09AE7F08_lobby_task(Unk09B22D70_A888 *, Unk089CC438_390 *);
 
@@ -33,5 +28,5 @@ extern "C" bool func_09AE7E80_lobby_task(Unk09B22D70_A888 *self) {
         return 0;
     }
     e = (char *)((Unk089CC438_390 *)(g + 0x3F28) + self->unk46);
-    return D_0899D19B[((Unk089CC438_390 *)e)->unk0].v - ((Unk089CC438_390 *)e)->unk2 >= 2;
+    return D_0899D19B[((Unk089CC438_390 *)e)->unk0].unk0 - ((Unk089CC438_390 *)e)->unk2 >= 2;
 }

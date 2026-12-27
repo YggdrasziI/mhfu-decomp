@@ -8,12 +8,10 @@
  * request 3 for it (func_088AF25C, reply dropped).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef int s32;
-
-typedef struct {
-    s8 b[0x14];
-} Id;
 
 extern s32 D_09A1FE04;
 extern char D_09A1FE08[];
@@ -23,11 +21,11 @@ extern void func_088AEF64(char *);
 extern s32 func_088AEDA0(char *, char *);
 extern s32 func_088AF7E0(char *);
 extern void func_088AFAD0(char *);
-extern void func_088AF25C(Id *, char *);
+extern void func_088AF25C(Unk088AF25C_0 *, char *);
 
 void func_088AF1D4(void) {
     char key[8];
-    Id id;
+    Unk088AF25C_0 id;
     s32 lost;
 
     memset(key, 0, sizeof(key));

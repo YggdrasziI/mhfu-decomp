@@ -4,6 +4,7 @@
 #include "unk_game.h"
 #include "unk_vec.h"
 #include "unk_lists.h"
+#include "unk_types_game_task.h"
 
 extern "C" {
 typedef int s32;
@@ -13,19 +14,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Row {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    s16 h4;
-    u16 h6;
-    char pad8[0x1A];
-    u8 b22;
-    u8 b23;
-} Row;
-
-extern Row D_09BFE6E0_game_task[];
+extern Unk09BFE6E0 D_09BFE6E0_game_task[];
 extern u16 D_09BFED40_game_task[];
 extern Unk089CC438 *D_089CC438;
 extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
@@ -36,11 +25,11 @@ static inline u16 cur_id(Unk089CC438 *g) {
 
 void Unk089BD3A0::func_09B71FD0_game_task() {
     char *e = (char *)this + 0xF0;
-    Row *row = &D_09BFE6E0_game_task[this->unkD];
+    Unk09BFE6E0 *row = &D_09BFE6E0_game_task[this->unkD];
 
     switch (*(u8 *)(e + 0x26)) {
     case 0:
-        if (this->unkC2 > D_09BFED40_game_task[row->b3] || this->unk8A > 0) {
+        if (this->unkC2 > D_09BFED40_game_task[row->unk3] || this->unk8A > 0) {
             *(u8 *)(e + 0x26) += 1;
             if (this->unkE0 == 0 && this->unk18 == cur_id(D_089CC438)) {
                 func_09C859A8(&this->unk40, this->unk90, &this->unk50, 4, 0);
@@ -51,15 +40,15 @@ void Unk089BD3A0::func_09B71FD0_game_task() {
         *(u8 *)(e + 0x26) += 1;
         break;
     }
-    if (row->h6 != 0) {
+    if (row->unk6 != 0) {
         switch (*(u8 *)(e + 0x27)) {
         case 0:
             *(u8 *)(e + 0x27) += 1;
             this->func_09B72898_game_task();
             break;
         case 1:
-            if (row->b22 == 8 || row->b22 == 6) {
-                if ((this->unk8A < row->b23) == 0) {
+            if (row->unk22 == 8 || row->unk22 == 6) {
+                if ((this->unk8A < row->unk23) == 0) {
                     *(u8 *)(e + 0x27) += 1;
                 } else {
                     this->func_09B72960_game_task();

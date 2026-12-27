@@ -4,6 +4,7 @@
 #include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
+#include "unk_types_game_sub.h"
 /* func_09C38AA8_game_sub (game_sub.ovl, ULES01213)
  *
  * C++: virtual call 0x28 on D_09A4F060->unk0, record copies member by member.
@@ -20,15 +21,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Loc {
-    Vec p0;
-    Vec p1;
-    f32 f;
-    f32 dist;
-    s16 a;
-    s16 b;
-} Loc;
 
 typedef struct Buf {
     u16 unk0;
@@ -67,9 +59,9 @@ extern s32 *func_09C41690_game_sub(Unk09D1A060 *, s32, s32);
 extern void func_09C3C100_game_sub(Buf *, s32);
 extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *, s32);
 extern u8 func_09C3B728_game_sub(Unk09D1A060 *, s32, s32);
-extern u8 func_09C3B760_game_sub(Unk09D1A060 *, Loc *, Buf *, Vec *);
+extern u8 func_09C3B760_game_sub(Unk09D1A060 *, Unk09C3C1B8_1 *, Buf *, Vec *);
 extern void func_09C3B6F8_game_sub(Unk09D1A060 *, s32);
-extern s8 func_09C3C1B8_game_sub(Unk09D1A060 *, Loc *, Vec *, u8 *);
+extern s8 func_09C3C1B8_game_sub(Unk09D1A060 *, Unk09C3C1B8_1 *, Vec *, u8 *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -214,7 +206,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 }
 
 void func_09C38AA8_game_sub(Unk09D1A060 *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, UnkObj_A *arg4) {
-    Loc loc;
+    Unk09C3C1B8_1 loc;
     Buf buf;
     Vec v;
     Rec tmp;
@@ -242,14 +234,14 @@ void func_09C38AA8_game_sub(Unk09D1A060 *arg0, Vec *arg1, Vec *arg2, f32 f, u16 
     arg0->unk254 = 0;
     arg0->unk228 = 0;
     arg0->unk229 = 0;
-    loc.p0 = *arg2;
-    loc.p1 = *arg1;
-    loc.f = f;
-    loc.a = 1;
-    loc.b = 1;
+    loc.unk0 = *arg2;
+    loc.unk10 = *arg1;
+    loc.unk20 = f;
+    loc.unk28 = 1;
+    loc.unk2A = 1;
     pos = &arg4->unk200;
     n = 0;
-    loc.dist = vec_dist(&loc.p0, &loc.p1);
+    loc.unk24 = vec_dist(&loc.unk0, &loc.unk10);
     mask = func_088DA324(arg4, arg4) == 1 ? 0x7FFF : 0xFFFF;
     func_09C3B4C0_game_sub(arg0, arg2);
     for (i = arg0->unk8D0; i <= arg0->unk8D2; i++) {

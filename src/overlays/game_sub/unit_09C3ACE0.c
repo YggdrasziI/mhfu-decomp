@@ -3,6 +3,7 @@
  */
 #include "unk_ground.h"
 #include "unk_vec.h"
+#include "unk_types_game_sub.h"
 
 /* func_09C3ACE0_game_sub (game_sub.ovl, ULES01213): swept sphere against
  * a triangle (VFPU code in asm blocks). Names are hypotheses read from
@@ -14,12 +15,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Seg {
-    Vec p0;
-    Vec p1;
-    f32 radius;
-} Seg;
 
 typedef struct Tri {
     u8 b0;
@@ -37,8 +32,8 @@ typedef struct Edge {
 
 extern void func_09C3C100_game_sub(Tri *dst, void *src);
 extern s32 func_09C3BEF0_game_sub(Unk09D1A060 *obj, Vec *p, Vec *tri);
-extern s32 func_09C3B068_game_sub(Unk09D1A060 *obj, Seg *s, Vec *edge, Vec *out);
-extern s32 func_09C3B330_game_sub(Unk09D1A060 *obj, Seg *s, Vec *tri, Vec *out);
+extern s32 func_09C3B068_game_sub(Unk09D1A060 *obj, Unk09C3ACE0_2 *s, Vec *edge, Vec *out);
+extern s32 func_09C3B330_game_sub(Unk09D1A060 *obj, Unk09C3ACE0_2 *s, Vec *tri, Vec *out);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -106,31 +101,31 @@ static inline f32 vec_dot(Vec *a, Vec *b) {
     return r;
 }
 
-s32 func_09C3ACE0_game_sub(Unk09D1A060 *obj, Vec *out, Seg *seg, void *src) {
+s32 func_09C3ACE0_game_sub(Unk09D1A060 *obj, Vec *out, Unk09C3ACE0_2 *seg, void *src) {
     f32 t;
     f32 denom;
     Edge tmp;
     Vec d;
     Vec dir;
     Tri tri;
-    Seg s;
+    Unk09C3ACE0_2 s;
     Edge e;
     Vec res;
-    Seg *ps;
+    Unk09C3ACE0_2 *ps;
 
     func_09C3C100_game_sub(&tri, src);
-    vec_sub(&tri.v[0], &seg->p1, &d);
+    vec_sub(&tri.v[0], &seg->unk10, &d);
     if (vec_dot(&d, &tri.n) < 0.0f) {
         return 0;
     }
     ps = &s;
-    vec_copy(&seg->p0, &ps->p0);
-    vec_copy(&seg->p1, &ps->p1);
-    ps->radius = seg->radius;
-    vec_sub(&ps->p1, &ps->p0, &dir);
+    vec_copy(&seg->unk0, &ps->unk0);
+    vec_copy(&seg->unk10, &ps->unk10);
+    ps->unk20 = seg->unk20;
+    vec_sub(&ps->unk10, &ps->unk0, &dir);
     if (dir.x == 0.0f && dir.y == 0.0f && dir.z == 0.0f) {
-        vec_add(&ps->p1, &ps->p0, &tri.n);
-        vec_sub(&ps->p1, &ps->p0, &dir);
+        vec_add(&ps->unk10, &ps->unk0, &tri.n);
+        vec_sub(&ps->unk10, &ps->unk0, &dir);
         denom = -1.0f;
     } else {
         denom = vec_dot(&dir, &tri.n);
@@ -138,17 +133,17 @@ s32 func_09C3ACE0_game_sub(Unk09D1A060 *obj, Vec *out, Seg *seg, void *src) {
             return 0;
         }
     }
-    vec_sub(&ps->p1, &tri.v[0], &d);
+    vec_sub(&ps->unk10, &tri.v[0], &d);
     t = vec_dot(&d, &tri.n);
-    t = (t + ps->radius) / denom;
+    t = (t + ps->unk20) / denom;
     if (t >= 1.0f) {
         return 0;
     }
     if (t < 0.0f) {
         return 0;
     }
-    vec_blend(&d, &ps->p0, &ps->p1, t, 1.0f - t);
-    vec_scale(&tmp.a, &tri.n, ps->radius);
+    vec_blend(&d, &ps->unk0, &ps->unk10, t, 1.0f - t);
+    vec_scale(&tmp.a, &tri.n, ps->unk20);
     vec_sub(&tmp.a, &d, &tmp.a);
     if (func_09C3BEF0_game_sub(obj, &tmp.a, &tri.v[0])) {
         vec_copy(&d, out);

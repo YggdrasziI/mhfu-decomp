@@ -7,6 +7,8 @@
  * the key arg0.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
@@ -15,11 +17,7 @@ extern char D_09A1FDE0[];
 
 extern s32 func_088B0514(char *, char *);
 
-typedef struct {
-    s16 h[0x52];
-} Body;
-
-void func_088AFA2C(char *arg0, Body *arg1) {
+void func_088AFA2C(char *arg0, Unk09A2889C *arg1) {
     s32 i;
     char *b;
     char *r;
@@ -29,7 +27,7 @@ void func_088AFA2C(char *arg0, Body *arg1) {
     do {
         r = b + 0xB8;
         if (!func_088B0514(r, arg0)) {
-            *(Body *) (r + 0x20) = *arg1;
+            *(Unk09A2889C *) (r + 0x20) = *arg1;
             return;
         }
         i++;

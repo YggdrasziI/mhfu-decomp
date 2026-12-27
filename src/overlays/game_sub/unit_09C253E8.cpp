@@ -7,6 +7,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_game_sub.h"
 
 /* unit_09C253E8: overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C253E8_game_sub.
@@ -33,19 +34,6 @@ typedef struct Box {
     s16 h;
     u8 unk12[0x16];
 } Box;
-
-typedef struct Style {
-    u16 a;
-    u16 b;
-    u8 c;
-    u8 d;
-    u8 e;
-    u8 f;
-    u16 g;
-    u16 h;
-    s32 i;
-    s32 color;
-} Style;
 
 /* Same 0x14 bytes seen as floats: the first initialiser is copied from
  * D_09CD06E0/D_09CD06E8/D_09CD06F0 with lwc1/swc1. */
@@ -82,7 +70,7 @@ extern char D_09CD0718_game_sub[];
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Box *, Style *, char *, s16, s16);
+extern void func_0882FA24(Box *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s32, s32, char *, ...);
@@ -96,7 +84,7 @@ static inline char *slot(Unk089CC438 *base, u8 k)
 void func_09C253E8_game_sub(Unk09CFBBC8 *arg0)
 {
     char buf[0x20];
-    union { Style s; struct { F2 p, q; f32 r; } f; } u;
+    union { Unk09CD0610 s; struct { F2 p, q; f32 r; } f; } u;
     Box box;
     char *p;
     u16 y;
@@ -127,16 +115,16 @@ void func_09C253E8_game_sub(Unk09CFBBC8 *arg0)
     } else {
         func_08891474(D_08A631A8, box.x, box.y, func_09A7B790(D_09B22D70, D_09B05300[(u8)p[1]]));
     }
-    u.s.a = D_09CD06F8_game_sub;
-    u.s.b = D_09CD06FA_game_sub;
-    u.s.c = D_09CD06FC_game_sub;
-    u.s.d = D_09CD06FD_game_sub;
-    u.s.e = D_09CD06FE_game_sub;
-    u.s.f = D_09CD06FF_game_sub;
-    u.s.g = D_09CD0700_game_sub;
-    u.s.h = D_09CD0702_game_sub;
-    u.s.i = D_09CD0704_game_sub;
-    u.s.color = D_09CD0708_game_sub;
+    u.s.unk0 = D_09CD06F8_game_sub;
+    u.s.unk2 = D_09CD06FA_game_sub;
+    u.s.unk4 = D_09CD06FC_game_sub;
+    u.s.unk5 = D_09CD06FD_game_sub;
+    u.s.unk6 = D_09CD06FE_game_sub;
+    u.s.unk7 = D_09CD06FF_game_sub;
+    u.s.unk8 = D_09CD0700_game_sub;
+    u.s.unkA = D_09CD0702_game_sub;
+    u.s.unkC = D_09CD0704_game_sub;
+    u.s.unk10 = D_09CD0708_game_sub;
     func_0882FA24(&box, &u.s, 0, 0, 0);
     func_0882F580(D_089CBBEC, &box, 0, arg0->unk154, 0xFF, 0);
     y = box.y;

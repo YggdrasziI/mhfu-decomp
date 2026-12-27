@@ -6,20 +6,11 @@
  * blocks). Structure and member names are hypotheses read from the code.
  */
 #include "unk_vec.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Capsule {
-    Vec p0;
-    Vec p1;
-    f32 radius;
-    f32 pad24[3];
-    Vec axis;
-    Vec center;
-    f32 bound;
-} Capsule;
 
 extern s32 func_09C345D0_game_sub(f32 *arg0, f32 *arg1, f32 r0, f32 r1);
 
@@ -125,7 +116,7 @@ static inline void vec_normalize(Vec *dst, Vec *src) {
     }
 }
 
-u8 func_09C35D88_game_sub(Capsule *c, Vec *pt, Vec *out, f32 *outd, f32 r) {
+u8 func_09C35D88_game_sub(Unk09C344D8_1 *c, Vec *pt, Vec *out, f32 *outd, f32 r) {
     Vec axis;
     Vec d;
     Vec n;
@@ -142,12 +133,12 @@ u8 func_09C35D88_game_sub(Capsule *c, Vec *pt, Vec *out, f32 *outd, f32 r) {
     f32 t;
     f32 len;
 
-    if ((u8)func_09C345D0_game_sub((f32 *)pt, (f32 *)&c->center, r, c->bound) == 0) {
+    if ((u8)func_09C345D0_game_sub((f32 *)pt, (f32 *)&c->unk40, r, c->unk50) == 0) {
         return 0;
     }
-    rsum = c->radius + r;
-    vec_copy(&axis, &c->axis);
-    vec_sub(&c->p0, pt, &d);
+    rsum = c->unk20 + r;
+    vec_copy(&axis, &c->unk30);
+    vec_sub(&c->unk0, pt, &d);
     vec_cross(&v0, &axis, &d);
     vec_cross(&v1, &axis, &v0);
     vec_normalize(&n, &v1);
@@ -157,7 +148,7 @@ u8 func_09C35D88_game_sub(Capsule *c, Vec *pt, Vec *out, f32 *outd, f32 r) {
     }
     vec_scale(&s, &n, t);
     vec_add(&q, &s, pt);
-    vec_sub(&q, &c->p0, &v70);
+    vec_sub(&q, &c->unk0, &v70);
     if (vec_dot(&v70, &axis) < 0.0f) {
         len = vec_len(&d);
         if (len > rsum) {
@@ -170,9 +161,9 @@ u8 func_09C35D88_game_sub(Capsule *c, Vec *pt, Vec *out, f32 *outd, f32 r) {
         return 1;
     }
     vec_scale(&axis, &axis, -1.0f);
-    vec_sub(&q, &c->p1, &v50);
+    vec_sub(&q, &c->unk10, &v50);
     if (vec_dot(&v50, &axis) < 0.0f) {
-        vec_sub(&c->p1, pt, &v40);
+        vec_sub(&c->unk10, pt, &v40);
         len = vec_len(&v40);
         if (len > rsum) {
             return 0;

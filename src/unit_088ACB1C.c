@@ -9,18 +9,10 @@
  * address from the access point information.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef int s32;
-
-typedef struct {
-    u8 busy;
-    u8 unk1;
-    char unk2[2];
-    u8 mode;
-    char unk5[7];
-    s32 unkC;
-    char unk10[8];
-} State;
 
 extern s32 sceNetGetLocalEtherAddr(u8 *);
 extern s32 sceNetApctlGetInfo(s32, void *);
@@ -29,20 +21,20 @@ extern void memset(void *, s32, s32);
 extern int memcpy(void *, void *, s32);
 extern void func_088AC0D0(void);
 extern void func_088AC0D8(void);
-extern s32 func_088AC308(State *);
-extern s32 func_088AC5E0(State *);
-extern s32 func_088AC870(State *);
-extern State D_09A1DB60;
+extern s32 func_088AC308(Unk09A1DB60 *);
+extern s32 func_088AC5E0(Unk09A1DB60 *);
+extern s32 func_088AC870(Unk09A1DB60 *);
+extern Unk09A1DB60 D_09A1DB60;
 extern s32 D_09A1DB54;
 extern u8 D_09A1DB58[6];
 
 s32 func_088ACB1C(void) {
-    State *s = &D_09A1DB60;
+    Unk09A1DB60 *s = &D_09A1DB60;
     s32 ret;
     u8 mac[8];
     char info[0x80];
 
-    switch (s->busy) {
+    switch (s->unk0) {
     case 0:
         ret = func_088AC5E0(s);
         break;
@@ -62,7 +54,7 @@ s32 func_088ACB1C(void) {
         } else {
             memcpy(D_09A1DB58, mac, 6);
         }
-        switch (s->mode) {
+        switch (s->unk4) {
         case 1:
             func_088AC0D0();
             break;

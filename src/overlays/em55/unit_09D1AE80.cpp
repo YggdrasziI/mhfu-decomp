@@ -4,6 +4,7 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
+#include "unk_types_em55.h"
 
 /* func_09D1AE80_em55: if the effect slot at +0x7B6 is set (not -1), fills
  * a stack vector with func_08865F24 (key from D_09D2A3B8_em55), replaces
@@ -18,12 +19,7 @@ typedef float f32;
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-typedef struct Key {
-    s8 key;
-    s8 pad;
-} Key;
-
-extern Key D_09D2A3B8_em55[];
+extern Unk09D2A3B8 D_09D2A3B8_em55[];
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
@@ -36,12 +32,12 @@ void func_09D1AE80_em55(UnkObj_A *p) {
     Vec v;
     s32 i;
     Unk089BEE08_790 *sub = &((Unk089BEE08 *)p)->unk790;
-    Key *k;
+    Unk09D2A3B8 *k;
 
     for (i = 0, k = D_09D2A3B8_em55; i < 1; i++, k++) {
         s8 *slot = &sub->unk26[i];
         if (*slot != -1) {
-            func_08865F24(p, &v, k->key);
+            func_08865F24(p, &v, k->unk0);
             v.y = p->unk2CC;
             func_0886CE4C(D_08A62C7C, *slot, &v);
             if (func_0886CDF8(D_08A62C7C, *slot) <= 0) {

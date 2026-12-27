@@ -3,6 +3,7 @@
  */
 #include "unk_lists.h"
 #include "unk_nodes.h"
+#include "unk_types_game_task.h"
 
 typedef int s32;
 typedef short s16;
@@ -11,21 +12,9 @@ typedef unsigned char u8;
 typedef float f32;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-typedef struct Row {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    s16 h4;
-    u16 h6;
-    char pad8[0x1A];
-    u8 b22;
-    u8 b23;
-} Row;
-
 extern "C" {
 
-extern Row D_09BFE6E0_game_task[];
+extern Unk09BFE6E0 D_09BFE6E0_game_task[];
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -47,11 +36,11 @@ SET_STATE(set_E58, &Unk09C18FD0_502C::vfunc_28)
 SET_STATE(set_E68, &Unk09C18FD0_502C::vfunc_28)
 SET_STATE(set_E78, &Unk09C18FD0_502C::vfunc_28)
 
-static inline void move_node2(Unk089BD3A0 *o, Row *row) {
+static inline void move_node2(Unk089BD3A0 *o, Unk09BFE6E0 *row) {
     if (((char *)o->unk84) != 0) {
         char *e = (char *)o + 0xF0;
 
-        if (row->b1 == 0x62) {
+        if (row->unk1 == 0x62) {
             vec_copy((Vec *)(e + 0x10), &o->unk84->unk20);
         } else {
             vec_copy((Vec *)(&o->unk40), &o->unk84->unk20);
@@ -61,7 +50,7 @@ static inline void move_node2(Unk089BD3A0 *o, Row *row) {
 }
 
 void Unk089BD3A0::vfunc_24() {
-    Row *row;
+    Unk09BFE6E0 *row;
 
     if (this->unk3C != 0) {
         this->unk14 = 0;

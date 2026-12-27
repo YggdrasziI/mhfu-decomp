@@ -7,19 +7,11 @@
  * are hypotheses read from the code.
  */
 #include "unk_vec.h"
+#include "unk_types_game_sub.h"
 
 typedef int s32;
 typedef short s16;
 typedef float f32;
-
-typedef struct {
-    s16 pad0;
-    s16 kind;
-    s32 pad4[2];
-    f32 radius;
-    f32 off0[3];
-    f32 off1[3];
-} ShapeDesc;
 
 typedef struct {
     s32 type;
@@ -50,20 +42,20 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-s32 func_09C37950_game_sub(f32 *pos, ShapeDesc *d, Shape *out) {
+s32 func_09C37950_game_sub(f32 *pos, Unk09C38658_1 *d, Shape *out) {
     Vec *v;
 
-    switch (d->kind) {
+    switch (d->unk2) {
     case 0:
-        out->u.sphere.radius = d->radius;
-        vec_set(&out->p0, pos[0] + d->off0[0], pos[1] + d->off0[1], pos[2] + d->off0[2], 1.0f);
+        out->u.sphere.radius = d->unkC;
+        vec_set(&out->p0, pos[0] + d->unk10[0], pos[1] + d->unk10[1], pos[2] + d->unk10[2], 1.0f);
         out->type = 1;
         return 0;
     case 1:
-        out->u.capsule.radius = d->radius;
+        out->u.capsule.radius = d->unkC;
         v = &out->p0;
-        vec_set(v, pos[0] + d->off0[0], pos[1] + d->off0[1], pos[2] + d->off0[2], 1.0f);
-        vec_set(v + 1, pos[0] + d->off1[0], pos[1] + d->off1[1], pos[2] + d->off1[2], 1.0f);
+        vec_set(v, pos[0] + d->unk10[0], pos[1] + d->unk10[1], pos[2] + d->unk10[2], 1.0f);
+        vec_set(v + 1, pos[0] + d->unk1C[0], pos[1] + d->unk1C[1], pos[2] + d->unk1C[2], 1.0f);
         out->type = 0;
         return 1;
     }

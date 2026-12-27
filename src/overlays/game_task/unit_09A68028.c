@@ -5,20 +5,15 @@
 #include "unk_equip.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_types_boot.h"
 
 typedef short s16;
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct {
-    u8 pad0;
-    u8 kind;
-    u8 pad[0x16];
-} Item18;
-
 extern Unk089CC438 *D_089CC438;
-extern Item18 D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 
 void func_09A68028_game_task(Unk088CE05C *arg0) {
@@ -31,7 +26,7 @@ void func_09A68028_game_task(Unk088CE05C *arg0) {
         do {
             id = func_08856884(D_089CC438, (u8)i)->unk0;
             if (id != 0) {
-                if ((D_0899D198[id].kind == 1) & (func_08856884(D_089CC438, (u8)i)->unk2 > 0)) {
+                if ((D_0899D198[id].unk1 == 1) & (func_08856884(D_089CC438, (u8)i)->unk2 > 0)) {
                     *(s16 *)&arg0->unk648 = (u8)i;
                     return;
                 }

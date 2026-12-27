@@ -6,6 +6,7 @@
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* func_0885B048
  *
@@ -18,16 +19,9 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    u8 pad0[6];
-    u8 bit;
-    u8 flags;
-    u8 pad8[2];
-} Entry;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Entry D_089A47D0[];
+extern Unk089A47D0 D_089A47D0[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0885B160(Unk08A62C50 *, void *, char *, s32);
@@ -36,7 +30,7 @@ u16 func_0885B048(Unk08A62C50 *arg0, u8 mode) {
     Unk089CC438_4A0 *base;
     Unk088CE05C *p;
     u16 n;
-    Entry *e;
+    Unk089A47D0 *e;
     unsigned int i;
 
     base = &D_089CC438->unk4A0;
@@ -54,13 +48,13 @@ u16 func_0885B048(Unk08A62C50 *arg0, u8 mode) {
     n = 0;
     e = D_089A47D0;
     for (i = 0xAC; i != 0; i--, e++) {
-        if (base->unk3FCC[e->bit >> 3] & (1 << (e->bit & 7))) {
+        if (base->unk3FCC[e->unk6 >> 3] & (1 << (e->unk6 & 7))) {
             if (mode == 1) {
-                if (!(e->flags & 1)) {
+                if (!(e->unk7 & 1)) {
                     n++;
                 }
             } else if (mode == 3) {
-                if ((e->flags & 1) == 1) {
+                if ((e->unk7 & 1) == 1) {
                     n++;
                 }
             } else {

@@ -4,29 +4,21 @@
  */
 #include "unk_ui.h"
 #include "unk_objects.h"
+#include "unk_types_game_sub.h"
 
 /* func_09ACFC00_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct {
-    f32 x;      /* 0x00 */
-    f32 y;      /* 0x04 */
-    char pad08[0x8];
-    f32 w;      /* 0x10 */
-    f32 h;      /* 0x14 */
-    char pad18[0x8];
-} Area;
-
 extern Unk089CBBEC *D_089CBBEC;
-extern Area D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 extern f32 D_09BCC5A8_game_task[];
 
 extern s32 func_088290A4(Unk089CBBEC *, f32 *, f32 *, u16);
 
 void func_09ACFC00_game_task(Unk09AC46B0 *self, f32 *out) {
-    Area *e;
+    Unk09CDEF40 *e;
     f32 x1, y1, x2, y2;
     f32 dx, dy;
     f32 a, t, r, x, z, b;
@@ -36,32 +28,32 @@ void func_09ACFC00_game_task(Unk09AC46B0 *self, f32 *out) {
     func_088290A4(D_089CBBEC, &x2, &y2, self->unk2E0);
     dx = x2 - x1;
     dy = y2 - y1;
-    x1 -= e->x;
-    y1 -= e->y;
+    x1 -= e->unk0;
+    y1 -= e->unk4;
     out[0] = dx + x1;
     out[2] = dy + y1;
     x = out[0];
-    if (x > 0.0f && x < e->w) {
+    if (x > 0.0f && x < e->unk10) {
         z = out[2];
-        if (z > 0.0f && z < e->h) {
-            r = e->h / e->w;
+        if (z > 0.0f && z < e->unk14) {
+            r = e->unk14 / e->unk10;
             if (x < x1) {
                 a = x / x1;
             } else {
-                a = (e->w - x) / (e->w - x1);
+                a = (e->unk10 - x) / (e->unk10 - x1);
             }
             if (z < y1) {
                 b = z / x1;
             } else {
-                b = (e->h - z) / (e->h - y1);
+                b = (e->unk14 - z) / (e->unk14 - y1);
             }
             b *= r;
             if (a <= b) {
                 if (x < x1) {
                     out[0] = 0.0f;
                 } else {
-                    x = e->w - x;
-                    out[0] = e->w;
+                    x = e->unk10 - x;
+                    out[0] = e->unk10;
                 }
                 t = r * (a / b);
                 if (out[2] < y1) {
@@ -73,8 +65,8 @@ void func_09ACFC00_game_task(Unk09AC46B0 *self, f32 *out) {
                 if (z < y1) {
                     out[2] = 0.0f;
                 } else {
-                    z = e->h - z;
-                    out[2] = e->h;
+                    z = e->unk14 - z;
+                    out[2] = e->unk14;
                 }
                 t = b / a / r;
                 if (out[0] < x1) {

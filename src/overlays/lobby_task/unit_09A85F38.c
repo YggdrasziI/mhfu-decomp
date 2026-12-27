@@ -6,6 +6,7 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* Draws the detail window of one item: icon, name, rarity and price lines, description window. */
 
@@ -22,16 +23,11 @@ typedef struct Item {      /* 0x18 bytes */
     u16 unk16;
 } Item;
 
-typedef struct Kind {      /* 0x10 bytes */
-    u8 unk0;
-    char pad1[0xF];
-} Kind;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Item D_0899D198[];
-extern Kind D_089779D4[];
+extern Unk089779D4 D_089779D4[];
 extern u16 D_089AC8EE;
 extern u16 D_089AC9CC;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -65,7 +61,7 @@ extern void func_09A82170_lobby_task(Unk09B23698 *, u16, s16, s16, s32);
 void func_09A85F38_lobby_task(Unk09B23698 *arg0, u16 id) {
     char buf[0x100];
     Item *item = &D_0899D198[id];
-    Kind *kind = &D_089779D4[item->unk16];
+    Unk089779D4 *kind = &D_089779D4[item->unk16];
     char *str;
     u16 x;
     u16 y;

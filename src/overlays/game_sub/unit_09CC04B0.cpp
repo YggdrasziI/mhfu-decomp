@@ -11,6 +11,7 @@
 #include "unk_main.h"
 #include "unk_game.h"
 #include "unk_camera.h"
+#include "unk_types_game_sub.h"
 
 typedef int s32;
 typedef short s16;
@@ -19,12 +20,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 typedef void (Unk089BACBC::*PMF)();
-
-typedef struct Seg {
-    Vec p0;
-    Vec p1;
-    f32 radius;
-} Seg;
 
 extern "C" {
 
@@ -41,7 +36,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern f32 func_09C35790_game_sub(Vec *, Vec *, Vec *, Vec *);
-extern s32 func_09C368D0_game_sub(Vec *, Seg *, Vec *, Vec *);
+extern s32 func_09C368D0_game_sub(Vec *, Unk09C368D0_1 *, Vec *, Vec *);
 
 }
 
@@ -182,7 +177,7 @@ void Unk089BE350::vfunc_18() {
     Vec c2;
     Vec d;
     Vec v;
-    Seg seg;
+    Unk09C368D0_1 seg;
     Vec out;
     f32 d1;
     f32 d2;
@@ -228,13 +223,13 @@ void Unk089BE350::vfunc_18() {
         } else {
             far = 1;
         }
-        seg.radius = 0.0f;
+        seg.unk20 = 0.0f;
         if (far == 0) {
-            vec_copy(&seg.p0, &this->unk50[0]);
-            vec_copy(&seg.p1, &this->unk50[1]);
+            vec_copy(&seg.unk0, &this->unk50[0]);
+            vec_copy(&seg.unk10, &this->unk50[1]);
         } else {
-            vec_copy(&seg.p0, &this->unk50[1]);
-            vec_copy(&seg.p1, &this->unk50[2]);
+            vec_copy(&seg.unk0, &this->unk50[1]);
+            vec_copy(&seg.unk10, &this->unk50[2]);
         }
         vec_normalize(&d, &d);
         if ((u8)func_09C368D0_game_sub(&out, &seg, &pos, &d) == 1) {

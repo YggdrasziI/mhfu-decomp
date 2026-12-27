@@ -8,6 +8,8 @@
  * func_088B012C fails.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -17,34 +19,30 @@ typedef struct {
     s8 b[0x14];
 } Id;
 
-typedef struct {
-    s8 b[8];
-} Addr8;
-
 extern char D_09A28B98[];
 extern u8 D_09A28876;
 
 extern void memset(void *, s32, s32);
-extern void func_088AEF64(Addr8 *);
+extern void func_088AEF64(Unk088AEF64_0 *);
 extern char *func_088AFE78(void);
 extern void func_088AFE90(char *, u16);
 extern void func_088AFFBC(char *, u16);
 extern void func_088AFFD0(char *);
 extern s32 func_088B012C(char *);
-extern void func_088B01BC(u8, Addr8 *);
+extern void func_088B01BC(u8, Unk088AEF64_0 *);
 extern void func_088B63A4(char *);
 
-void func_088B4A94(Id *arg0, Addr8 *arg1);
+void func_088B4A94(Id *arg0, Unk088AEF64_0 *arg1);
 
 void func_088B4A6C(void) {
-    Addr8 addr;
+    Unk088AEF64_0 addr;
     Id id;
 
     func_088AEF64(&addr);
     func_088B4A94(&id, &addr);
 }
 
-void func_088B4A94(Id *arg0, Addr8 *arg1) {
+void func_088B4A94(Id *arg0, Unk088AEF64_0 *arg1) {
     char *h;
     Id id;
 

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6B988_download_task.
  */
 #include "unk_browser.h"
+#include "unk_types_download_task.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -20,12 +21,7 @@ typedef struct Slot {
     char *b;   /* 0xC */
 } Slot; /* 0x10 */
 
-typedef struct Names {
-    char a[6][0x1A]; /* 0x00 */
-    char b[6][0x26]; /* 0x9C */
-} Names; /* 0x180 */
-
-extern Names D_09AAD728_download_task;
+extern Unk09AAD728 D_09AAD728_download_task;
 extern s32 D_09AAD6F0_download_task;
 extern int memset(void *, s32, s32);
 extern int strcpy(char *, char *);
@@ -46,7 +42,7 @@ void func_09A6B988_download_task(void) {
     if (stat[1] == 0) {
         func_09A97748_download_task(0xE, &D_09AAD6F0_download_task);
         if (D_09AAD6F0_download_task != 0) {
-            memset(b, 0, sizeof(Names));
+            memset(b, 0, sizeof(Unk09AAD728));
             for (i = 0, a = b; i < 6; i++, a += 0x1A, b += 0x26) {
                 slot.index = i;
                 func_09A97748_download_task(0x12, &slot);

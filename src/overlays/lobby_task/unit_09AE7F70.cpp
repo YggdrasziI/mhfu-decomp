@@ -5,6 +5,7 @@
 #include "unk_empty.h"
 #include "unk_sound.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 #pragma exceptions off
 
@@ -21,17 +22,12 @@ typedef struct {
     s16 n;
 } Stack;
 
-typedef struct {
-    u8 v;
-    u8 pad[0x17];
-} ItemByte;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk08A62D8C *D_08A62D8C;
-extern ItemByte D_0899D19B[];
+extern Unk0899D19B D_0899D19B[];
 
 extern s32 func_0885C3DC(Unk08A62C50 *, u16);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -52,13 +48,13 @@ void Unk09B22D70_A888::func_09AE7F70_lobby_task(u16 btn, u8 mode) {
     switch (mode) {
     case 0:
         max = BOX(obj->unk40[0])->n;
-        n = D_0899D19B[POUCH(obj->unk46)->id].v - POUCH(obj->unk46)->n;
+        n = D_0899D19B[POUCH(obj->unk46)->id].unk0 - POUCH(obj->unk46)->n;
         if (max > n) {
             max = n;
         }
         break;
     case 1:
-        max = D_0899D19B[BOX(obj->unk40[0])->id].v;
+        max = D_0899D19B[BOX(obj->unk40[0])->id].unk0;
         n = BOX(obj->unk40[0])->n;
         if (max > n) {
             max = n;

@@ -14,6 +14,7 @@
 #include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_game.h"
+#include "unk_types_game_sub.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -23,12 +24,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 typedef void (Unk089BACBC::*PMF)();
-
-typedef struct Src {
-    Vec a;      /* 0x00 */
-    Vec b;      /* 0x10 */
-    f32 r;      /* 0x20 */
-} Src;
 
 typedef struct Dst {
     Vec a;      /* 0x00 */
@@ -57,7 +52,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09C344D8_game_sub(Src *src, Dst *dst);
+extern void func_09C344D8_game_sub(Unk09C344D8_0 *src, Dst *dst);
 extern u8 func_09C35D88_game_sub(Dst *seg, Unk089BE1F0_1C *b, Vec *out, f32 *outd, f32 r);
 
 }
@@ -324,7 +319,7 @@ void Unk089BE1F0::vfunc_18() {
  */
 u8 Unk089BE1F0::func_09CBB388_game_sub(Vec *v) {
     f32 outd;
-    Src src;
+    Unk09C344D8_0 src;
     Dst seg;
     Vec out;
     Unk089BE1F0_1C *c;
@@ -332,15 +327,15 @@ u8 Unk089BE1F0::func_09CBB388_game_sub(Vec *v) {
     s32 i;
 
     cam = (Vec *)&D_089CBBE4->unkC80[12];
-    src.a.x = cam->x;
-    src.a.y = cam->y;
-    src.a.z = cam->z;
-    src.a.w = cam->w;
-    src.b.x = v->x;
-    src.b.y = v->y;
-    src.b.z = v->z;
-    src.b.w = v->w;
-    src.r = 5.0f;
+    src.unk0.x = cam->x;
+    src.unk0.y = cam->y;
+    src.unk0.z = cam->z;
+    src.unk0.w = cam->w;
+    src.unk10.x = v->x;
+    src.unk10.y = v->y;
+    src.unk10.z = v->z;
+    src.unk10.w = v->w;
+    src.unk20 = 5.0f;
     func_09C344D8_game_sub(&src, &seg);
     c = this->unk34->unk1C;
     for (i = 0; i < this->unk34->unk18; i++, c++) {

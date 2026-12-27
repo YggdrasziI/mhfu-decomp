@@ -5,6 +5,7 @@
 #include "unk_draw.h"
 #include "unk_main.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 /* func_09A604C0_gallery_task (overlay gallery_task, ULES01213), size 0x928.
  *
@@ -27,16 +28,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u16 unk8;
-    u16 unkA;
-    u32 unkC;
-    u32 unk10;
-    u32 unk14;
-} Tex;
-
 /* Twelve commands, jump words at w[12], w[13]. */
 typedef struct {
     s32 nVtx;
@@ -57,7 +48,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 
 extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
+extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern s32 func_09A603F8_gallery_task(char *, s8);
@@ -100,7 +91,7 @@ static inline void submitT(Unk08A62C40 *list, PktT *pkt, s32 layer) { SUBMIT_BOD
 static inline void submitS(Unk08A62C40 *list, PktS *pkt, s32 layer) { SUBMIT_BODY(12) }
 
 void func_09A604C0_gallery_task(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 mode, s32 n) {
-    Tex tex;
+    Unk08859848_5 tex;
     PktT pt;
     PktS ps;
     u32 hi;

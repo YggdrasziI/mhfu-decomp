@@ -18,33 +18,16 @@ typedef float f32;
 
 #include "unk_objects.h"
 #include "unk_records.h"
-
-typedef struct Rec {
-    s16 id;
-    s16 pad2[3];
-    u8 f8;
-    u8 f9;
-    u8 fA;
-    u8 fB;
-    u8 padC[0x1C];
-} Rec;
+#include "unk_types_game_sub.h"
 
 typedef struct Sphere {
     Vec c;
     f32 r;
 } Sphere;
 
-typedef struct Hit {
-    s32 type;
-    s32 pad4[3];
-    Vec a;
-    Vec b;
-    f32 r;
-} Hit;
-
 extern UnkRec1D0_A D_09BB89B0[];
-extern void func_09C38658_game_sub(UnkObj_A *e, Rec **prec);
-extern void func_09C37798_game_sub(UnkObj_A *e, Rec *rec, Hit *hit);
+extern void func_09C38658_game_sub(UnkObj_A *e, Unk09C38658_1 **prec);
+extern void func_09C37798_game_sub(UnkObj_A *e, Unk09C38658_1 *rec, Unk09C37798_2 *hit);
 extern s32 func_09C346C8_game_sub(Vec *a, Vec *b, Vec *out, f32 *outd, f32 r1, f32 r2);
 extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern u8 func_09C35D88_game_sub(void *seg, Vec *b, Vec *out, f32 *outd, f32 r);
@@ -136,10 +119,10 @@ static inline void vec_sub_r(Vec *b, Vec *a, Vec *dst) {
 
 void func_09C37F30_game_sub(UnkObj_A *a, UnkObj_A *b) {
     f32 outd[2];
-    Rec *rec;
+    Unk09C38658_1 *rec;
     Vec out[2];
     Vec saved;
-    Hit hit;
+    Unk09C37798_2 hit;
     Vec seg[6];
     Vec sum;
     Vec tmp;
@@ -152,13 +135,13 @@ void func_09C37F30_game_sub(UnkObj_A *a, UnkObj_A *b) {
 
     vec_copy_s(&a->unk200, &saved);
     n = 0;
-    rec = (Rec *)D_09BB89B0[b->unk1E8].unk50;
-    while (rec->id != -1) {
-        if ((rec->f8 & 4) || (rec->f9 & 2) || (rec->f9 & 8) || (rec->fA & 8) || (rec->fA & 2) || (rec->fB & 4) || (rec->fB & 1)) {
+    rec = (Unk09C38658_1 *)D_09BB89B0[b->unk1E8].unk50;
+    while (rec->unk0 != -1) {
+        if ((rec->unk8 & 4) || (rec->unk9 & 2) || (rec->unk9 & 8) || (rec->unkA & 8) || (rec->unkA & 2) || (rec->unkB & 4) || (rec->unkB & 1)) {
             rec++;
             continue;
         }
-        switch (rec->id) {
+        switch (rec->unk0) {
         case 0x7D:
             func_09C38658_game_sub(b, &rec);
             continue;
@@ -168,12 +151,12 @@ void func_09C37F30_game_sub(UnkObj_A *a, UnkObj_A *b) {
         }
         func_09C37798_game_sub(b, rec, &hit);
         for (i = 0; i < 2; i++) {
-            if (hit.type == 1) {
-                r = (u8)func_09C346C8_game_sub((Vec *)((char *)a + i * 0x20 + 0x4A0), &hit.a, &out[n], &outd[n],
-                                           *(f32 *)((char *)a + i * 0x20 + 0x4B0), hit.b.x);
+            if (hit.unk0 == 1) {
+                r = (u8)func_09C346C8_game_sub((Vec *)((char *)a + i * 0x20 + 0x4A0), &hit.unk10, &out[n], &outd[n],
+                                           *(f32 *)((char *)a + i * 0x20 + 0x4B0), hit.unk20.x);
             } else {
                 Vec *o;
-                func_09C344D8_game_sub(&hit.a, seg);
+                func_09C344D8_game_sub(&hit.unk10, seg);
                 o = (Vec *)((char *)out + n * 16);
                 r = (u8)func_09C35D88_game_sub(seg, (Vec *)((char *)a + i * 0x20 + 0x4A0), o, &outd[n],
                                            *(f32 *)((char *)a + i * 0x20 + 0x4B0));

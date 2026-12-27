@@ -10,6 +10,7 @@
 
 #include "unk_draw.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -18,15 +19,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 w;
-    /* 0x6 */ s16 h;
-    /* 0x8 */ u16 u;
-    /* 0xA */ u16 v;
-} Sprite;
-
 /* Vertex words then commands, with their counts. */
 typedef struct {
     /* 0x00 */ s32 nVtx;
@@ -34,7 +26,7 @@ typedef struct {
     /* 0x08 */ u32 w[24];
 } Packet;
 
-extern Sprite D_089391A8[];
+extern Unk089391A8 D_089391A8[];
 extern Unk08A62C40 *D_08A62C40;
 
 extern void func_088314A0(Unk089CBBEC *, s32, s32);
@@ -77,11 +69,11 @@ static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
 
 void func_0882CF58(Unk089CBBEC *arg0, s16 *pts, u8 r, u8 g, u8 b, u8 a, s32 idx) {
     Packet pkt;
-    Sprite *spr;
+    Unk089391A8 *spr;
     u32 col;
 
     spr = &D_089391A8[idx];
-    func_088314A0(arg0, spr->u, spr->v);
+    func_088314A0(arg0, spr->unk8, spr->unkA);
     col = (a << 24) | ((b << 16) | (r | (g << 8)));
     pkt.w[1] = col;
     pkt.w[5] = col;
@@ -95,13 +87,13 @@ void func_0882CF58(Unk089CBBEC *arg0, s16 *pts, u8 r, u8 g, u8 b, u8 a, s32 idx)
     pkt.w[21] = 0x04040004;
     pkt.w[22] = 0x10000000;
     pkt.w[23] = 0x08000000;
-    pkt.w[0] = (spr->y << 16) | spr->x;
+    pkt.w[0] = (spr->unk2 << 16) | spr->unk0;
     pkt.w[2] = (pts[1] << 16) | (u16)pts[0];
-    pkt.w[4] = ((spr->y + spr->h) << 16) | spr->x;
+    pkt.w[4] = ((spr->unk2 + spr->unk6) << 16) | spr->unk0;
     pkt.w[6] = (pts[3] << 16) | (u16)pts[2];
-    pkt.w[8] = (spr->y << 16) | (spr->x + spr->w);
+    pkt.w[8] = (spr->unk2 << 16) | (spr->unk0 + spr->unk4);
     pkt.w[10] = (pts[5] << 16) | (u16)pts[4];
-    pkt.w[12] = ((spr->y + spr->h) << 16) | (spr->x + spr->w);
+    pkt.w[12] = ((spr->unk2 + spr->unk6) << 16) | (spr->unk0 + spr->unk4);
     pkt.w[14] = (pts[7] << 16) | (u16)pts[6];
     pkt.w[3] = 0;
     pkt.w[7] = 0;

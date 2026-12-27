@@ -20,6 +20,7 @@
  */
 #include "unk_download.h"
 #include "unk_browser.h"
+#include "unk_types_download_task.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -32,12 +33,6 @@ typedef float f32;
 /* State of the page browser: view position and size, scroll bars, page links. */
 /* Cursor, menu entry and open list. */
 /* One element of the page. */
-/* Names of the six slots. */
-typedef struct Names {
-    char a[6][0x1A];      /* 0x00 */
-    char b[6][0x26];      /* 0x9C */
-} Names; /* 0x180 */
-
 /* Arguments of func_09A97748 (a service number and its argument). */
 typedef struct Stat {
     s32 state;
@@ -65,7 +60,7 @@ extern s32 D_09AAD708_download_task;
 extern s32 D_09AAD710_download_task;
 extern s32 D_09AAD718_download_task;
 extern char *D_09AAD720_download_task;
-extern Names D_09AAD728_download_task;
+extern Unk09AAD728 D_09AAD728_download_task;
 extern Unk09B950F0 *D_09AAD8A4_download_task[]; /* D_09AAD8A8 - 1 */
 extern Unk09B950F0 *D_09AAD8A8_download_task[]; /* 0x2F7 elements */
 
@@ -1105,7 +1100,7 @@ void func_09A72770_download_task(void) {
 
 void func_09A72998_download_task(void) {
     if (D_09B895C4_download_task & 0x4000) {
-        strcpy(D_09AAD728_download_task.a[D_09AAD6E0_download_task->unk897D - 1], D_09AAD720_download_task);
+        strcpy(D_09AAD728_download_task.unk0[D_09AAD6E0_download_task->unk897D - 1], D_09AAD720_download_task);
         func_09A6B320_download_task();
         func_09A78910_download_task(1);
     }

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* func_08853E20: fills 31 per-slot records (value, two scaled values, two
  * 2-bit ranks against D_08930BDC thresholds, a flag), then a 0..6 grade.
@@ -17,21 +18,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 typedef struct {
-    u8 pad0[4];
-    s16 lo;
-    s16 mid;
-    s16 hi;
-    u8 pad[4];
-} Entry;
-
-typedef struct {
     u8 id;
     u8 pad;
 } Key;
 
 extern const Key D_0899CB60[];
 extern u8 D_0899CBA0[];
-extern Entry D_08930BDC[];
+extern Unk08930BDC D_08930BDC[];
 extern Unk089CC438 *D_089CC438;
 
 extern u16 func_08850520(Unk089CC438 *, u8);
@@ -60,22 +53,22 @@ void func_08853E20(Unk089CC438 *p) {
         p->unk4A0.unk672B8.unk150[i].unk2 = func_08850520(p, D_0899CB60[i].id);
         v = func_0885028C(p, D_0899CB60[i].id, &buf);
         p->unk4A0.unk672B8.unk150[i].unk4 = (u32)((func_08850238(p, buf, v) + 0.05f) * 10.0f);
-        if (v <= D_08930BDC[D_0899CBA0[i]].hi) {
+        if (v <= D_08930BDC[D_0899CBA0[i]].unk8) {
             p->unk4A0.unk672B8.unk150[i].unk0_1 = 3;
-        } else if (v >= D_08930BDC[D_0899CBA0[i]].mid) {
+        } else if (v >= D_08930BDC[D_0899CBA0[i]].unk6) {
             p->unk4A0.unk672B8.unk150[i].unk0_1 = 2;
-        } else if (v >= D_08930BDC[D_0899CBA0[i]].lo) {
+        } else if (v >= D_08930BDC[D_0899CBA0[i]].unk4) {
             p->unk4A0.unk672B8.unk150[i].unk0_1 = 1;
         } else {
             p->unk4A0.unk672B8.unk150[i].unk0_1 = 0;
         }
         w = func_08850338(p, D_0899CB60[i].id, &buf);
         p->unk4A0.unk672B8.unk150[i].unk6 = (u32)((func_08850238(p, buf, w) + 0.05f) * 10.0f);
-        if (w <= D_08930BDC[D_0899CBA0[i]].hi) {
+        if (w <= D_08930BDC[D_0899CBA0[i]].unk8) {
             p->unk4A0.unk672B8.unk150[i].unk0_3 = 3;
-        } else if (w >= D_08930BDC[D_0899CBA0[i]].mid) {
+        } else if (w >= D_08930BDC[D_0899CBA0[i]].unk6) {
             p->unk4A0.unk672B8.unk150[i].unk0_3 = 2;
-        } else if (w >= D_08930BDC[D_0899CBA0[i]].lo) {
+        } else if (w >= D_08930BDC[D_0899CBA0[i]].unk4) {
             p->unk4A0.unk672B8.unk150[i].unk0_3 = 1;
         } else {
             p->unk4A0.unk672B8.unk150[i].unk0_3 = 0;

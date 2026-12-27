@@ -8,22 +8,10 @@
  * unk5.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef int s32;
-
-typedef struct {
-    u8 busy;
-    u8 step;
-    u8 unk2;
-    u8 unk3;
-    u8 mode;
-    u8 unk5;
-    char unk6[2];
-    s32 err;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} State;
 
 extern s32 sceNetApctlDisconnect(void);
 extern s32 sceNetAdhocctlDisconnect(void);
@@ -38,7 +26,7 @@ extern s32 func_088AA368(void);
 extern void func_088AC0E0(void);
 extern void func_09A69C00(void);
 
-s32 func_088AC870(State *s) {
+s32 func_088AC870(Unk09A1DB60 *s) {
     switch (s->unk2) {
     case 0:
         s->unk2 = 0xA;
@@ -49,7 +37,7 @@ s32 func_088AC870(State *s) {
         } else if (s->unk10 & 4) {
             s->unk2 += 2;
         } else {
-            switch (s->mode) {
+            switch (s->unk4) {
             case 2:
                 sceNetApctlDisconnect();
                 break;
@@ -72,7 +60,7 @@ s32 func_088AC870(State *s) {
         if (s->unk5 < 4) {
             s->unk2++;
         } else {
-            switch (s->mode) {
+            switch (s->unk4) {
             case 2:
                 func_09A69C00();
                 sceNetApctlDelHandler(s->unkC);
@@ -90,7 +78,7 @@ s32 func_088AC870(State *s) {
         if (s->unk5 < 2) {
             s->unk2++;
         } else {
-            switch (s->mode) {
+            switch (s->unk4) {
             case 2:
                 sceNetApctlTerm();
                 break;
@@ -106,7 +94,7 @@ s32 func_088AC870(State *s) {
         if (s->unk5 <= 0) {
             s->unk2++;
         } else {
-            switch (s->mode) {
+            switch (s->unk4) {
             case 2:
                 sceNetInetTerm();
                 break;

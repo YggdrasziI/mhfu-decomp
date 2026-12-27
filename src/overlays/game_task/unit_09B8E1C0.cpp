@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_lists.h"
+#include "unk_types_boot.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -13,14 +14,9 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Weapon {
-    u32 flags;
-    char pad4[0x18];
-} Weapon;
-
 extern "C" {
 
-extern Weapon D_08960BB4[];
+extern Unk08960BB4 D_08960BB4[];
 extern f32 D_09C05FE8_game_task[];
 extern f32 D_09C06000_game_task[];
 extern f32 D_09C06010_game_task[];
@@ -56,7 +52,7 @@ void Unk089BD72C::func_09B8E1C0_game_task() {
             this->unk2A = v;
         }
     } else {
-        flags = D_08960BB4[*(u16 *)((char *)this->unk10 + 0x4EA)].flags;
+        flags = D_08960BB4[*(u16 *)((char *)this->unk10 + 0x4EA)].unk0;
         if (this->unk28 == 4) {
             k = D_09C06010_game_task[e->unkD];
             if (flags & 0x100) {

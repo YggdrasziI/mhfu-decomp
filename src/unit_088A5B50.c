@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_types_boot.h"
+
 typedef int s32;
 
 typedef struct {
@@ -16,13 +18,7 @@ extern s32 D_09A0EB50;
 extern s32 D_09A0EB68;
 extern s32 D_09A0EB6C;
 extern s32 D_09A0EB74;
-typedef struct {
-    s32 unk0;
-    char unk4[0x40];
-    s32 unk44;
-} E;
-
-extern E D_09A0EB80[];
+extern Unk09A0EB80 D_09A0EB80[];
 extern char D_089B2710[];
 extern char D_089B2718[];
 extern char D_089B2720[];

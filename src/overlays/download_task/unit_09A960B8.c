@@ -2,21 +2,14 @@
  * Bounds (hypothesis): one function, func_09A960B8_download_task.
  */
 
+#include "unk_types_download_task.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-/* Pad state of the game. */
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    char pad8[0x14 - 0x8];
-} PadIn;
 
 /* Pad state of the page browser. */
 typedef struct {
@@ -28,7 +21,7 @@ typedef struct {
     char pad9[0x10 - 0x9];
 } PadOut;
 
-extern PadIn D_09AA8E68_download_task[];
+extern Unk09AA8E68 D_09AA8E68_download_task[];
 extern s16 D_09AA8E74_download_task;
 extern s16 D_09AA8E76_download_task;
 extern PadOut D_09B895C0_download_task[];
@@ -37,7 +30,7 @@ extern s8 D_09B895CB_download_task;
 
 void func_09A960B8_download_task(void) {
     s32 i = 0;
-    PadIn *in = D_09AA8E68_download_task;
+    Unk09AA8E68 *in = D_09AA8E68_download_task;
     PadOut *out = D_09B895C0_download_task;
     s16 x = D_09AA8E74_download_task;
     s16 y = D_09AA8E76_download_task;

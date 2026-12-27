@@ -6,15 +6,10 @@
  * (VFPU code in asm blocks). Names are hypotheses read from the code.
  */
 #include "unk_vec.h"
+#include "unk_types_game_sub.h"
 
 typedef int s32;
 typedef float f32;
-
-typedef struct Seg {
-    Vec p0;
-    Vec p1;
-    f32 radius;
-} Seg;
 
 static inline void vec_sub(Vec *dst, Vec *a, Vec *b) {
     asm {
@@ -71,7 +66,7 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-s32 func_09C368D0_game_sub(Vec *out, Seg *seg, Vec *pt, Vec *n) {
+s32 func_09C368D0_game_sub(Vec *out, Unk09C368D0_1 *seg, Vec *pt, Vec *n) {
     Vec d0;
     Vec d1;
     Vec tmp;
@@ -80,27 +75,27 @@ s32 func_09C368D0_game_sub(Vec *out, Seg *seg, Vec *pt, Vec *n) {
     f32 a0;
     f32 a1;
 
-    vec_sub(&d0, &seg->p0, pt);
-    vec_sub(&d1, &seg->p1, pt);
+    vec_sub(&d0, &seg->unk0, pt);
+    vec_sub(&d1, &seg->unk10, pt);
     t0 = vec_dot(n, &d0);
     t1 = vec_dot(n, &d1);
     a0 = abs_vfpu(t0);
     a1 = abs_vfpu(t1);
     if ((t0 > 0.0f && t1 < 0.0f) || (t0 < 0.0f && t1 > 0.0f)) {
         f32 t = a0 / (a0 + a1);
-        vec_sub(&tmp, &seg->p1, &seg->p0);
+        vec_sub(&tmp, &seg->unk10, &seg->unk0);
         vec_scale(&tmp, &tmp, t);
-        vec_add(out, &seg->p0, &tmp);
+        vec_add(out, &seg->unk0, &tmp);
         return 1;
     }
     if (a0 <= a1) {
-        if (a0 <= seg->radius) {
+        if (a0 <= seg->unk20) {
             vec_scale(&tmp, n, -a0);
-            vec_add(out, &seg->p0, &tmp);
+            vec_add(out, &seg->unk0, &tmp);
         }
-    } else if (a1 <= seg->radius) {
+    } else if (a1 <= seg->unk20) {
         vec_scale(&tmp, n, -a1);
-        vec_add(out, &seg->p1, &tmp);
+        vec_add(out, &seg->unk10, &tmp);
     }
     return 0;
 }

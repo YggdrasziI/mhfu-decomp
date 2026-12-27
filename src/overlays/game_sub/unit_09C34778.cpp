@@ -9,20 +9,11 @@
  * addresses computed left operand first at those call sites).
  */
 #include "unk_vec.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Capsule {
-    Vec p0;
-    Vec p1;
-    f32 radius;
-    f32 pad24[3];
-    Vec axis;
-    Vec center;
-    f32 bound;
-} Capsule;
 
 extern "C" s32 func_09C34588_game_sub(f32 *arg0, f32 *arg1, f32 arg2);
 extern "C" void func_09C36628_game_sub(Vec *a, Vec *b, Vec *dir, Vec *pt, f32 len, Vec *out);
@@ -171,7 +162,7 @@ static inline void vec_sub2(Vec *dst, Vec &ra, Vec &rb) {
     }
 }
 
-extern "C" s32 func_09C34778_game_sub(Capsule *a, Capsule *b, Vec *out) {
+extern "C" s32 func_09C34778_game_sub(Unk09C344D8_1 *a, Unk09C344D8_1 *b, Vec *out) {
     Vec dA;
     Vec dB;
     Vec v70;
@@ -196,25 +187,25 @@ extern "C" s32 func_09C34778_game_sub(Capsule *a, Capsule *b, Vec *out) {
     u8 zoneA;
     u8 zoneB;
 
-    if ((u8)func_09C34588_game_sub((f32 *)&a->center, (f32 *)&b->center, a->bound + b->bound) == 0) {
+    if ((u8)func_09C34588_game_sub((f32 *)&a->unk40, (f32 *)&b->unk40, a->unk50 + b->unk50) == 0) {
         return 0;
     }
-    ra = a->radius;
-    lenA = 2.0f * (a->bound - ra);
-    rb = b->radius;
+    ra = a->unk20;
+    lenA = 2.0f * (a->unk50 - ra);
+    rb = b->unk20;
     rsum = ra + rb;
     if (lenA < 0.001f) {
         lenA = 0.001f;
     }
-    lenB = 2.0f * (b->bound - rb);
+    lenB = 2.0f * (b->unk50 - rb);
     if (lenB < 0.001f) {
         lenB = 0.001f;
     }
-    vec_scale(&dA, &a->axis, 1.0f / lenA);
-    vec_scale(&dB, &b->axis, 1.0f / lenB);
+    vec_scale(&dA, &a->unk30, 1.0f / lenA);
+    vec_scale(&dB, &b->unk30, 1.0f / lenB);
     dot = vec_dot(&dA, &dB);
     if (1.0f - abs_vfpu(dot) < 0.001f) {
-        vec_sub(&v70, &a->p0, &b->p0);
+        vec_sub(&v70, &a->unk0, &b->unk0);
         t = vec_dot(&v70, &dB);
         d = vec_dot(&v70, &v70) - t * t;
         if (d < 0.0f) {
@@ -232,15 +223,15 @@ extern "C" s32 func_09C34778_game_sub(Capsule *a, Capsule *b, Vec *out) {
                 vec_cross(&v30, &dB, &v60);
             }
             vec_normalize(&v30);
-            vec_scale(&v30, &v30, b->radius);
+            vec_scale(&v30, &v30, b->unk20);
         } else {
             vec_scale(&v30, &dB, t);
-            vec_add(&v50, &b->p0, &v30);
-            vec_sub(&v30, &a->p0, &v50);
-            vec_scale(&v30, &v30, b->radius / dist);
+            vec_add(&v50, &b->unk0, &v30);
+            vec_sub(&v30, &a->unk0, &v50);
+            vec_scale(&v30, &v30, b->unk20 / dist);
         }
         if (t < 0.0f) {
-            vec_sub(&v60, &a->p1, &b->p0);
+            vec_sub(&v60, &a->unk10, &b->unk0);
             u = vec_dot(&v60, &dB);
             if (u >= 0.0f) {
                 if (u < lenB) {
@@ -249,7 +240,7 @@ extern "C" s32 func_09C34778_game_sub(Capsule *a, Capsule *b, Vec *out) {
                     x = 0.5f * lenB;
                 }
                 vec_scale(&v70, &dB, x);
-                vec_add(&v50, &b->p0, &v70);
+                vec_add(&v50, &b->unk0, &v70);
                 vec_add(out, &v50, &v30);
                 return 1;
             }
@@ -259,8 +250,8 @@ extern "C" s32 func_09C34778_game_sub(Capsule *a, Capsule *b, Vec *out) {
                     if (d < 0.001f) {
                         d = 0.001f;
                     }
-                    vec_scale(&v60, &v60, b->radius / d);
-                    vec_add(out, &b->p0, &v60);
+                    vec_scale(&v60, &v60, b->unk20 / d);
+                    vec_add(out, &b->unk0, &v60);
                     return 1;
                 }
                 return 0;
@@ -270,14 +261,14 @@ extern "C" s32 func_09C34778_game_sub(Capsule *a, Capsule *b, Vec *out) {
                 if (d < 0.001f) {
                     d = 0.001f;
                 }
-                vec_scale(&v70, &v70, b->radius / d);
-                vec_add(out, &b->p0, &v70);
+                vec_scale(&v70, &v70, b->unk20 / d);
+                vec_add(out, &b->unk0, &v70);
                 return 1;
             }
             return 0;
         }
         if (t <= lenB) {
-            vec_sub(&v60, &a->p1, &b->p0);
+            vec_sub(&v60, &a->unk10, &b->unk0);
             u = vec_dot(&v60, &dB);
             if (u < 0.0f) {
                 x = 0.5f * t;
@@ -287,19 +278,19 @@ extern "C" s32 func_09C34778_game_sub(Capsule *a, Capsule *b, Vec *out) {
                 x = t + 0.5f * (u - t);
             }
             vec_scale(&v70, &dB, x);
-            vec_add(&v50, &b->p0, &v70);
+            vec_add(&v50, &b->unk0, &v70);
             vec_add(out, &v50, &v30);
             return 1;
         }
-        vec_sub(&v60, &a->p1, &b->p0);
+        vec_sub(&v60, &a->unk10, &b->unk0);
         u = vec_dot(&v60, &dB);
         if (u < 0.0f) {
-            vec_add2(out, b->center, v30);
+            vec_add2(out, b->unk40, v30);
             return 1;
         }
         if (u <= lenB) {
             vec_scale(&v70, &dB, u + 0.5f * (lenB - u));
-            vec_add(&v50, &b->p0, &v70);
+            vec_add(&v50, &b->unk0, &v70);
             vec_add(out, &v50, &v30);
             return 1;
         }
@@ -309,8 +300,8 @@ extern "C" s32 func_09C34778_game_sub(Capsule *a, Capsule *b, Vec *out) {
                 if (d < 0.001f) {
                     d = 0.001f;
                 }
-                vec_scale(&v70, &v70, b->radius / d);
-                vec_add(out, &b->p0, &v70);
+                vec_scale(&v70, &v70, b->unk20 / d);
+                vec_add(out, &b->unk0, &v70);
                 return 1;
             }
         } else {
@@ -319,15 +310,15 @@ extern "C" s32 func_09C34778_game_sub(Capsule *a, Capsule *b, Vec *out) {
                 if (d < 0.001f) {
                     d = 0.001f;
                 }
-                vec_scale(&v60, &v60, b->radius / d);
-                vec_add(out, &b->p0, &v60);
+                vec_scale(&v60, &v60, b->unk20 / d);
+                vec_add(out, &b->unk0, &v60);
                 return 1;
             }
         }
         return 0;
     }
 
-    vec_sub(&v70, &b->p0, &a->p0);
+    vec_sub(&v70, &b->unk0, &a->unk0);
     t = vec_dot(&v70, &dA);
     u = vec_dot(&v70, &dB);
     tA = t - u * dot;
@@ -351,44 +342,44 @@ extern "C" s32 func_09C34778_game_sub(Capsule *a, Capsule *b, Vec *out) {
     }
     switch (zoneA) {
     case 0:
-        func_09C36628_game_sub(&b->p0, &b->p1, &dB, &a->p0, lenB, &v50);
-        vec_sub(&v70, &a->p0, &v50);
+        func_09C36628_game_sub(&b->unk0, &b->unk10, &dB, &a->unk0, lenB, &v50);
+        vec_sub(&v70, &a->unk0, &v50);
         dist = vec_len(&v70);
         switch (zoneB) {
         case 0:
-            func_09C36628_game_sub(&a->p0, &a->p1, &dA, &b->p0, lenA, &v40);
-            vec_sub(&v60, &v40, &b->p0);
+            func_09C36628_game_sub(&a->unk0, &a->unk10, &dA, &b->unk0, lenA, &v40);
+            vec_sub(&v60, &v40, &b->unk0);
             d = vec_len(&v60);
             if (dist < d) {
                 if (dist <= rsum) {
-                    func_09C35730_game_sub(&v50, &v70, dist, out, b->radius);
+                    func_09C35730_game_sub(&v50, &v70, dist, out, b->unk20);
                     return 1;
                 }
             } else {
                 if (d <= rsum) {
-                    func_09C35730_game_sub(&b->p0, &v60, d, out, b->radius);
+                    func_09C35730_game_sub(&b->unk0, &v60, d, out, b->unk20);
                     return 1;
                 }
             }
             return 0;
         case 1:
             if (dist <= rsum) {
-                func_09C35730_game_sub(&v50, &v70, dist, out, b->radius);
+                func_09C35730_game_sub(&v50, &v70, dist, out, b->unk20);
                 return 1;
             }
             return 0;
         case 2:
-            func_09C36628_game_sub(&a->p0, &a->p1, &dA, &b->p1, lenA, &v40);
-            vec_sub2(&v60, v40, b->p1);
+            func_09C36628_game_sub(&a->unk0, &a->unk10, &dA, &b->unk10, lenA, &v40);
+            vec_sub2(&v60, v40, b->unk10);
             d = vec_len(&v60);
             if (dist < d) {
                 if (dist <= rsum) {
-                    func_09C35730_game_sub(&v50, &v70, dist, out, b->radius);
+                    func_09C35730_game_sub(&v50, &v70, dist, out, b->unk20);
                     return 1;
                 }
             } else {
                 if (d <= rsum) {
-                    func_09C35730_game_sub(&b->p1, &v60, d, out, b->radius);
+                    func_09C35730_game_sub(&b->unk10, &v60, d, out, b->unk20);
                     return 1;
                 }
             }
@@ -398,81 +389,81 @@ extern "C" s32 func_09C34778_game_sub(Capsule *a, Capsule *b, Vec *out) {
     case 1:
         switch (zoneB) {
         case 0:
-            func_09C36628_game_sub(&a->p0, &a->p1, &dA, &b->p0, lenA, &v50);
-            vec_sub(&v70, &v50, &b->p0);
+            func_09C36628_game_sub(&a->unk0, &a->unk10, &dA, &b->unk0, lenA, &v50);
+            vec_sub(&v70, &v50, &b->unk0);
             d = vec_len(&v70);
             if (d <= rsum) {
-                func_09C35730_game_sub(&b->p0, &v70, d, out, b->radius);
+                func_09C35730_game_sub(&b->unk0, &v70, d, out, b->unk20);
                 return 1;
             }
             return 0;
         case 1:
             vec_scale(&v70, &dA, tA);
-            vec_add(&v50, &a->p0, &v70);
+            vec_add(&v50, &a->unk0, &v70);
             vec_scale(&v70, &dB, tB);
-            vec_add(&v40, &b->p0, &v70);
+            vec_add(&v40, &b->unk0, &v70);
             vec_sub(&v70, &v50, &v40);
             d = vec_len(&v70);
             if (d <= rsum) {
                 if (d < 0.001f) {
                     vec_cross(&v70, &dA, &dB);
-                    vec_scale(&v70, &v70, b->radius);
+                    vec_scale(&v70, &v70, b->unk20);
                     vec_add(out, &v40, &v70);
                 } else {
-                    func_09C35730_game_sub(&v40, &v70, d, out, b->radius);
+                    func_09C35730_game_sub(&v40, &v70, d, out, b->unk20);
                 }
                 return 1;
             }
             return 0;
         case 2:
-            func_09C36628_game_sub(&a->p0, &a->p1, &dA, &b->p1, lenA, &v50);
-            vec_sub2(&v70, v50, b->p1);
+            func_09C36628_game_sub(&a->unk0, &a->unk10, &dA, &b->unk10, lenA, &v50);
+            vec_sub2(&v70, v50, b->unk10);
             d = vec_len(&v70);
             if (d <= rsum) {
-                func_09C35730_game_sub(&b->p1, &v70, d, out, b->radius);
+                func_09C35730_game_sub(&b->unk10, &v70, d, out, b->unk20);
                 return 1;
             }
             return 0;
         }
     case 2:
-        func_09C36628_game_sub(&b->p0, &b->p1, &dB, &a->p1, lenB, &v50);
-        vec_sub2(&v70, a->p1, v50);
+        func_09C36628_game_sub(&b->unk0, &b->unk10, &dB, &a->unk10, lenB, &v50);
+        vec_sub2(&v70, a->unk10, v50);
         dist = vec_len(&v70);
         switch (zoneB) {
         case 0:
-            func_09C36628_game_sub(&a->p0, &a->p1, &dA, &b->p0, lenA, &v40);
-            vec_sub(&v60, &v40, &b->p0);
+            func_09C36628_game_sub(&a->unk0, &a->unk10, &dA, &b->unk0, lenA, &v40);
+            vec_sub(&v60, &v40, &b->unk0);
             d = vec_len(&v60);
             if (dist < d) {
                 if (dist <= rsum) {
-                    func_09C35730_game_sub(&v50, &v70, dist, out, b->radius);
+                    func_09C35730_game_sub(&v50, &v70, dist, out, b->unk20);
                     return 1;
                 }
             } else {
                 if (d <= rsum) {
-                    func_09C35730_game_sub(&b->p0, &v60, d, out, b->radius);
+                    func_09C35730_game_sub(&b->unk0, &v60, d, out, b->unk20);
                     return 1;
                 }
             }
             return 0;
         case 1:
             if (dist <= rsum) {
-                func_09C35730_game_sub(&v50, &v70, dist, out, b->radius);
+                func_09C35730_game_sub(&v50, &v70, dist, out, b->unk20);
                 return 1;
             }
             return 0;
         case 2:
-            func_09C36628_game_sub(&a->p0, &a->p1, &dA, &b->p1, lenA, &v40);
-            vec_sub2(&v60, v40, b->p1);
+            func_09C36628_game_sub(&a->unk0, &a->unk10, &dA, &b->unk10, lenA, &v40);
+            vec_sub2(&v60, v40, b->unk10);
             d = vec_len(&v60);
             if (dist < d) {
                 if (dist <= rsum) {
-                    func_09C35730_game_sub(&v50, &v70, dist, out, b->radius);
+                    func_09C35730_game_sub(&v50, &v70, dist, out, b->unk20);
                     return 1;
                 }
             } else {
                 if (d <= rsum) {
-                    func_09C35730_game_sub(&b->p1, &v60, d, out, b->radius);
+                    func_09C35730_game_sub(&b->unk10, &v60, d, out, b->unk20);
                     return 1;
                 }
             }

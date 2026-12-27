@@ -5,6 +5,8 @@
  * func_088EF9C8 and copies the text back when it is done.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -13,20 +15,9 @@ typedef unsigned int u32;
 
 /* The keyboard's field description (0x34 bytes) and the parameter block of
  * sceUtilityOskInitStart (0x40 bytes), as words. */
-typedef struct {
-    s32 w[13];
-} OskData;
-
-typedef struct {
-    /* 0x00 */ s32 w[13];
-    /* 0x34 */ OskData *data;
-    /* 0x38 */ s32 state;
-    /* 0x3C */ s32 unk3C;
-} OskParams;
-
 /* D_09A521B4.w[11] */
 extern s32 D_09A521E0;
-extern OskParams D_09A521E8;
+extern Unk09A521E8 D_09A521E8;
 extern u16 D_09A52228[0x101];
 
 extern s32 func_088DD708(void *, u32, const u16 *);
@@ -39,7 +30,7 @@ extern s32 sceUtilityOskGetStatus(void);
  * beq 201 to the shared block). The `seb` of the default case comes with an
  * `s8` result variable. */
 s8 func_088EFB18(void *arg0, short arg1, short arg2) {
-    OskParams *params;
+    Unk09A521E8 *params;
     s8 ret;
 
     params = &D_09A521E8;
@@ -65,7 +56,7 @@ s8 func_088EFB18(void *arg0, short arg1, short arg2) {
         ret = 1;
         break;
     case 0:
-        switch (params->w[7]) {
+        switch (params->unk0[7]) {
         case 0x80110201:
         case 0x80110202:
         case 0x801102FF:

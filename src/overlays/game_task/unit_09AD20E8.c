@@ -21,12 +21,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Ent {
-    u8 pad0[0x8];
-    s32 w8;
-    u8 padC[0xC];
-} Ent;
-
 typedef struct Pt {
     Vec pos;
     f32 r;
@@ -46,13 +40,14 @@ typedef struct Pl {
 
 #include "unk_game.h"
 #include "unk_records.h"
+#include "unk_types_game_task.h"
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09D1A060 *D_09D1A060;
 extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern Ent D_09BC7E90_game_task[];
+extern Unk09BC7E90 D_09BC7E90_game_task[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Pt *, Vec *, u16);
@@ -76,7 +71,7 @@ u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
     s32 i;
     s32 n;
     s32 j;
-    Ent *t;
+    Unk09BC7E90 *t;
     Pl *p;
     Pt *e;
     u8 r;
@@ -87,7 +82,7 @@ u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
     best = -1.0f;
     found = 0;
     t = &D_09BC7E90_game_task[D_09BB89B0_game_task[o->unk1E8].unk14C[1]];
-    if (o->unk494 <= t->w8 && o->unk280 == 0) {
+    if (o->unk494 <= t->unk8 && o->unk280 == 0) {
         n = 0;
         i = 0;
         do {

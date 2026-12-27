@@ -4,6 +4,7 @@
 #include "unk_task.h"
 #include "unk_empty.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -11,16 +12,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u8 unk0[2];
-    u8 type;
-    u8 unk3[0xD];
-    s32 price;
-    s32 unk14;
-} Item;
-
 extern "C" {
-extern Item D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 extern Unk08A62C50 *D_08A62C50;
 extern Unk089CC438 *D_089CC438;
 extern u16 func_08853ABC(Unk089CC438 *, s32, s32, u16);
@@ -32,9 +25,9 @@ void Unk089BAA80::func_09A64080_edit_task(Unk089CC438_390 *arg1, s32 arg2) {
     s32 i;
 
     for (i = 0; i < arg2; i++) {
-        Item *item = &D_0899D198[arg1->unk0];
+        Unk0899D198 *item = &D_0899D198[arg1->unk0];
 
-        switch (item->type) {
+        switch (item->unk2) {
             case 0:
             case 1:
             case 2: {
@@ -49,7 +42,7 @@ void Unk089BAA80::func_09A64080_edit_task(Unk089CC438_390 *arg1, s32 arg2) {
             case 4:
             case 5:
             case 6:
-                func_0884FBA4(D_089CC438, item->price * arg1->unk2);
+                func_0884FBA4(D_089CC438, item->unk10 * arg1->unk2);
                 break;
         }
         arg1++;

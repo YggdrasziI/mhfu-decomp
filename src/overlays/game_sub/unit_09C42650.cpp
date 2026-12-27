@@ -19,16 +19,7 @@ typedef int s32;
 typedef float f32;
 
 #include "unk_records.h"
-
-typedef struct Rec {
-    s16 id;
-    s16 pad2[3];
-    u8 f8;
-    u8 f9;
-    u8 fA;
-    u8 fB;
-    u8 padC[0x1C];
-} Rec;
+#include "unk_types_game_sub.h"
 
 typedef struct Hit {
     s32 type;
@@ -52,11 +43,11 @@ extern "C" {
 
 extern UnkRec1D0_A D_09BB89B0[];
 extern Unk09D19760 *D_09D19760_game_sub;
-extern void func_09C386A0_game_sub(char *p, Rec **prec);
-extern void func_09C38658_game_sub(UnkObj_A *e, Rec **prec);
-extern s32 func_09C37AC0_game_sub(char *a, char *b, Rec *rec, Hit *hit);
-extern s32 func_09C37950_game_sub(char *pos, Rec *rec, Hit *hit);
-extern void func_09C37798_game_sub(UnkObj_A *e, Rec *rec, Hit *hit);
+extern void func_09C386A0_game_sub(char *p, Unk09C38658_1 **prec);
+extern void func_09C38658_game_sub(UnkObj_A *e, Unk09C38658_1 **prec);
+extern s32 func_09C37AC0_game_sub(char *a, char *b, Unk09C38658_1 *rec, Hit *hit);
+extern s32 func_09C37950_game_sub(char *pos, Unk09C38658_1 *rec, Hit *hit);
+extern void func_09C37798_game_sub(UnkObj_A *e, Unk09C38658_1 *rec, Hit *hit);
 extern void func_09C344D8_game_sub(Vec *src, Capsule *dst);
 extern s32 func_09C36138_game_sub(Capsule *cap, Vec *p, Vec *out, f32 r);
 extern s32 func_09C34618_game_sub(Vec *a, Vec *b, Vec *out, f32 r1, f32 r2);
@@ -64,13 +55,13 @@ extern s32 func_09C34778_game_sub(Capsule *a, Capsule *b, Vec *out);
 extern s32 func_09C358C8_game_sub(Vec *p, Capsule *c, Vec *out, f32 r);
 extern void func_09C42CA0_game_sub(char *a, Unk09AC46B0 *e, Vec *p, Vec *q);
 extern void func_09C42F00_game_sub(char *a, UnkObj_A *b, Unk09AC46B0 *e, Vec *out);
-extern void func_09C43458_game_sub(char *a, Unk09A652A0 *b, Unk09AC46B0 *e, Rec *r1, Rec *r2, Vec *out);
+extern void func_09C43458_game_sub(char *a, Unk09A652A0 *b, Unk09AC46B0 *e, Unk09C38658_1 *r1, Unk09C38658_1 *r2, Vec *out);
 extern void func_09C2C270_game_sub(Unk09D19760 *a0, char *a, Unk09A652A0 *b, UnkObj_A *e, Vec *out);
 extern s32 func_09C45090_game_sub(s32 k);
 
 void func_09C42650_game_sub(char *a, Unk09A652A0 *b, Unk09AC46B0 *e) {
-    Rec *rec1;
-    Rec *rec2;
+    Unk09C38658_1 *rec1;
+    Unk09C38658_1 *rec2;
     Vec out;
     Capsule seg1;
     Capsule seg2;
@@ -86,10 +77,10 @@ void func_09C42650_game_sub(char *a, Unk09A652A0 *b, Unk09AC46B0 *e) {
     if (e->unk35E != 0) {
         return;
     }
-    if (*(Rec **)(a + 0x34) == 0) {
+    if (*(Unk09C38658_1 **)(a + 0x34) == 0) {
         return;
     }
-    rec1 = *(Rec **)(a + 0x34);
+    rec1 = *(Unk09C38658_1 **)(a + 0x34);
     if (e->unk1E9 == 0) {
         if (e->unk298 == 3) {
             if (*(u8 *)(a + 0x1F) != 13) {
@@ -99,8 +90,8 @@ void func_09C42650_game_sub(char *a, Unk09A652A0 *b, Unk09AC46B0 *e) {
             return;
         }
     }
-    while (rec1->id != -1) {
-        switch (rec1->id) {
+    while (rec1->unk0 != -1) {
+        switch (rec1->unk0) {
         case 0x7F:
             func_09C37950_game_sub(a + 0x40, rec1, &hit1);
             break;
@@ -140,9 +131,9 @@ void func_09C42650_game_sub(char *a, Unk09A652A0 *b, Unk09AC46B0 *e) {
                 }
             }
         } else {
-            rec2 = (Rec *)D_09BB89B0[e->unk1E8].unk50;
-            while (rec2->id != -1) {
-                switch (rec2->id) {
+            rec2 = (Unk09C38658_1 *)D_09BB89B0[e->unk1E8].unk50;
+            while (rec2->unk0 != -1) {
+                switch (rec2->unk0) {
                 case 0x7F:
                 case 0x7E:
                     func_09C37950_game_sub((char *)&e->unk200, rec2, &hit2);
@@ -154,7 +145,7 @@ void func_09C42650_game_sub(char *a, Unk09A652A0 *b, Unk09AC46B0 *e) {
                     func_09C37798_game_sub(e, rec2, &hit2);
                     break;
                 }
-                if (rec2->fA & 2) {
+                if (rec2->unkA & 2) {
                     if (e->unk635 == 0) {
                         goto next;
                     }
@@ -162,19 +153,19 @@ void func_09C42650_game_sub(char *a, Unk09A652A0 *b, Unk09AC46B0 *e) {
                         goto next;
                     }
                 }
-                if (rec2->fA & 8) {
+                if (rec2->unkA & 8) {
                     if (e->unk634 == 0) {
                         goto next;
                     }
                 }
-                f9 = rec2->f9;
+                f9 = rec2->unk9;
                 if (f9 & 4) {
                     goto next;
                 }
-                if (rec2->fB & 1) {
+                if (rec2->unkB & 1) {
                     goto next;
                 }
-                f8 = rec2->f8;
+                f8 = rec2->unk8;
                 if (f8 & 4) {
                     if (e->unk6DB == 0) {
                         goto next;
@@ -208,7 +199,7 @@ void func_09C42650_game_sub(char *a, Unk09A652A0 *b, Unk09AC46B0 *e) {
                     }
                 }
                 if ((u8)func_09C45090_game_sub(*(u8 *)(a + 0x1F)) == 1) {
-                    if (!(rec2->f8 & 2)) {
+                    if (!(rec2->unk8 & 2)) {
                         goto next;
                     }
                 }
@@ -217,7 +208,7 @@ void func_09C42650_game_sub(char *a, Unk09A652A0 *b, Unk09AC46B0 *e) {
                         goto next;
                     }
                 }
-                if (rec2->f9 & 8) {
+                if (rec2->unk9 & 8) {
                     if (*(u16 *)(a + 0x28) != 8) {
                         goto next;
                     }

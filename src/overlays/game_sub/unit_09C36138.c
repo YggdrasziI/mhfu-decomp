@@ -6,20 +6,11 @@
  * blocks). Structure and member names are hypotheses read from the code.
  */
 #include "unk_vec.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Capsule {
-    Vec p0;
-    Vec p1;
-    f32 radius;
-    f32 pad24[3];
-    Vec axis;
-    Vec center;
-    f32 bound;
-} Capsule;
 
 extern s32 func_09C34588_game_sub(f32 *arg0, f32 *arg1, f32 arg2);
 
@@ -124,7 +115,7 @@ static inline void vec_normalize(Vec *v) {
     }
 }
 
-s32 func_09C36138_game_sub(Capsule *cap, Vec *p, Vec *out, f32 r) {
+s32 func_09C36138_game_sub(Unk09C344D8_1 *cap, Vec *p, Vec *out, f32 r) {
     Vec axis;
     Vec d;
     Vec v40;
@@ -133,24 +124,24 @@ s32 func_09C36138_game_sub(Capsule *cap, Vec *p, Vec *out, f32 r) {
     f32 sum;
     f32 t;
 
-    if ((u8)func_09C34588_game_sub((f32 *)p, (f32 *)&cap->center, cap->bound + r) == 0) {
+    if ((u8)func_09C34588_game_sub((f32 *)p, (f32 *)&cap->unk40, cap->unk50 + r) == 0) {
         return 0;
     }
-    vec_copy(&axis, &cap->axis);
-    vec_sub(&d, &cap->p0, p);
+    vec_copy(&axis, &cap->unk30);
+    vec_sub(&d, &cap->unk0, p);
     vec_cross(&v40, &axis, &d);
     vec_cross(&n, &axis, &v40);
     vec_normalize(&n);
-    sum = cap->radius + r;
+    sum = cap->unk20 + r;
     t = vec_dot(&n, &d);
     if (abs_vfpu(t) > sum) {
         return 0;
     }
     vec_scale(&v40, &n, t);
     vec_add(&q, p, &v40);
-    vec_sub(&d, &q, &cap->p0);
+    vec_sub(&d, &q, &cap->unk0);
     if (vec_dot(&d, &axis) < 0.0f) {
-        vec_sub(&d, &cap->p0, p);
+        vec_sub(&d, &cap->unk0, p);
         if (vec_sqlen(&d) > sum * sum) {
             return 0;
         }
@@ -159,10 +150,10 @@ s32 func_09C36138_game_sub(Capsule *cap, Vec *p, Vec *out, f32 r) {
         vec_add(out, out, p);
         return 1;
     }
-    vec_sub(&d, &q, &cap->p1);
+    vec_sub(&d, &q, &cap->unk10);
     vec_scale(&axis, &axis, -1.0f);
     if (vec_dot(&d, &axis) < 0.0f) {
-        vec_sub(&d, &cap->p1, p);
+        vec_sub(&d, &cap->unk10, p);
         if (vec_sqlen(&d) > sum * sum) {
             return 0;
         }

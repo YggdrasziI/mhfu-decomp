@@ -6,6 +6,7 @@
  * Data: the jump table jtbl_09AA86F0 (0x09AA86F0, 21 words).
  */
 #include "unk_page.h"
+#include "unk_types_download_task.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -16,13 +17,7 @@ typedef unsigned int u32;
 
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
-typedef struct Keyword {
-    char *name;
-    u8 len;
-    u8 id;
-} Keyword;
-
-extern Keyword D_09A9E0D0_download_task[];
+extern Unk09A9E0D0 D_09A9E0D0_download_task[];
 extern char D_09A9E178_download_task[]; /* "=" */
 extern char D_09A9E180_download_task[]; /* "ON" */
 extern char D_09A9E188_download_task[]; /* ";" */
@@ -33,7 +28,7 @@ extern void *memset(void *, s32, u32);
 extern void *memcpy(void *, const void *, u32);
 extern s32 strncmp(char *, char *, u32);
 extern char *strstr(char *, char *);
-extern s32 func_09A8D380_download_task(char *, Keyword *, u16);
+extern s32 func_09A8D380_download_task(char *, Unk09A9E0D0 *, u16);
 extern s32 func_09A869D8_download_task(char *, s32);
 extern s32 func_09A86AC8_download_task(s32 *, u8 *);
 

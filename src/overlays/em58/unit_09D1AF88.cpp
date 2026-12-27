@@ -4,6 +4,7 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
+#include "unk_types_em58.h"
 
 /* func_09D1AF88_em58: picks an effect id from the quest mode (6 when flag
  * 0x400000 of D_08A62C7C+0x28 is set, else the s8 at +0x44 of its +0x4C
@@ -32,12 +33,7 @@ typedef struct {
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-typedef struct Key {
-    s8 key;
-    s8 count;
-} Key;
-
-extern Key D_09D28E20_em58[];
+extern Unk09D28E20 D_09D28E20_em58[];
 extern float D_09D28E28_em58[];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_0886CC24(Unk08A62C7C *, Ent *, Vec *);
@@ -49,7 +45,7 @@ void func_09D1AF88_em58(Unk089BEF04 *p) {
     Ent e;
     s8 mode;
     Unk089BEF04_790 *s = &p->unk790;
-    Key *k;
+    Unk09D28E20 *k;
     s32 i;
     float *fp;
 
@@ -84,10 +80,10 @@ void func_09D1AF88_em58(Unk089BEF04 *p) {
         e.v18 = p->unk29A;
         e.v1A = 1;
         e.v1C = 0;
-        func_08865F24(p, &pos, k->key);
+        func_08865F24(p, &pos, k->unk0);
         pos.y = p->unk2CC;
         e.kind = 2;
-        e.count = k->count;
+        e.count = k->unk1;
         s->unk49[i] = func_0886CC24(D_08A62C7C, &e, &pos);
     }
 }

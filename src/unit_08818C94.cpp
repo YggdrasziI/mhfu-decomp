@@ -19,22 +19,13 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct Box {
-    u8 unk0[0xC];
-    u16 x;
-    s16 y;
-    s16 h;
-    u8 unk12[6];
-    s32 color;
-    u8 unk1C[0xC];
-} Box;
 
 extern "C" {
 
@@ -50,9 +41,9 @@ extern u16 D_089B54E0[];
 extern void func_0883488C(Unk089CBBEC *arg0, s32 arg1);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
-extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
+extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
 extern s32 func_088239FC(Unk089CBBEC *);
 extern s32 func_0882A864(Unk089CBBEC *, char *);
 extern u8 func_09A6E5A8(Unk09A652A0 *);
@@ -61,7 +52,7 @@ extern char *func_09A63198(Unk09A44C5C *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_08818C94(Unk089CBBEC *arg0, s32 arg1) {
-    Box box;
+    Unk0882F580_1 box;
     char text[0x20];
     s8 marks[8];
     s16 q;
@@ -80,7 +71,7 @@ void func_08818C94(Unk089CBBEC *arg0, s32 arg1) {
     sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC850));
     func_0882FA24(&box, &D_0893AF8C, text, 0, 0);
     if ((s8) arg1 != 0) {
-        box.color = 0x80808080;
+        box.unk18 = 0x80808080;
     }
     first = (s16) first;
     func_0882F580(arg0, &box, text, arg0->unk57D - first, 0xFF, 0);
@@ -116,9 +107,9 @@ void func_08818C94(Unk089CBBEC *arg0, s32 arg1) {
         }
         marks[5] = 10;
     }
-    y = box.y;
-    for (i = 0, ids = &D_089B54E0[first], m = marks; i < 6; i++, ids++, m++, y += box.h) {
-        func_088915B0(D_08A631A8, box.x, y, *m, func_09A63198(D_09A44C5C, *ids));
+    y = box.unkE;
+    for (i = 0, ids = &D_089B54E0[first], m = marks; i < 6; i++, ids++, m++, y += box.unk10) {
+        func_088915B0(D_08A631A8, box.unkC, y, *m, func_09A63198(D_09A44C5C, *ids));
     }
 }
 

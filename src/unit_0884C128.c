@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_draw.h"
+#include "unk_types_boot.h"
 
 /* func_0884C128: 0x0884C128-0x0884C22C (ULES01213)
  *
@@ -15,21 +16,14 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    u32 unk8;
-    s32 unkC[3];
-} Surface;
-
 extern Unk089CBBE0 *D_089CBBE0;
 extern Unk08A62C40 *D_08A62C40;
 
-extern u8 func_088125A4(Unk089CBBE0 *, u8, Surface *);
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
 extern s32 func_08859480(Unk08A62C40 *, u32 *, s32, s32);
 
 void func_0884C128(Unk089CBFFC *arg0) {
-    Surface surf;
+    Unk088125A4_2 surf;
     u32 cmd[16];
 
     func_088125A4(D_089CBBE0, (u8)(D_08A62C40->unk4 ^ 1), &surf);

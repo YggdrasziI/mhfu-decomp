@@ -5,6 +5,7 @@
 #include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_types_game_sub.h"
 
 /* func_09C3E598_game_sub: collects the heights of up to five planes under
  * the x/z position (with their 4-byte headers), keeps those near a flagged
@@ -44,12 +45,6 @@ typedef struct Plane {
     f32 f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34;
 } Plane;
 
-typedef struct Area {
-    char pad00[0x18];
-    f32 f18;
-    f32 f1C;
-} Area;
-
 typedef struct Flags {
     u8 b0 : 5;
     u8 b5 : 1;
@@ -62,7 +57,7 @@ extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CC438 *D_089CC438;
-extern Area D_09CDEF40_game_sub[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_09C3A360_game_sub(Unk09D1A060 *, Vec *);
@@ -108,7 +103,7 @@ extern "C" s32 func_09C3E598_game_sub(Unk09D1A060 *arg0, UnkObj_A *obj, Vec *pos
         *outN = 0;
     }
     if ((u8)func_08865BAC(obj) == 0) {
-        *outH = ((Area *)(s32)D_09CDEF40_game_sub)[obj->unk29A].f18;
+        *outH = ((Unk09CDEF40 *)(s32)D_09CDEF40_game_sub)[obj->unk29A].unk18;
         *outW = 0;
         out->a = 0;
         out->b = 0;
@@ -160,7 +155,7 @@ extern "C" s32 func_09C3E598_game_sub(Unk09D1A060 *arg0, UnkObj_A *obj, Vec *pos
             }
         }
     } else {
-        *outH = ((Area *)(s32)D_09CDEF40_game_sub)[D_089CC438->unk6AF0E].f1C;
+        *outH = ((Unk09CDEF40 *)(s32)D_09CDEF40_game_sub)[D_089CC438->unk6AF0E].unk1C;
         *outW = 0;
         out->a = 0;
         out->b = 0;

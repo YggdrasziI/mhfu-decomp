@@ -10,15 +10,13 @@
  * library.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    s8 b[8];
-} Addr8;
 
 typedef struct {
     s8 b[0x14];
@@ -39,10 +37,10 @@ extern u32 D_09A1FE04;
 extern char D_09A1FE08[];
 
 extern void memset(void *, s32, s32);
-extern void func_088AEF64(Addr8 *);
-extern s32 func_088AEDA0(Addr8 *, char *);
-extern s32 func_088AF7E0(Addr8 *);
-extern void func_088AFAD0(Addr8 *);
+extern void func_088AEF64(Unk088AEF64_0 *);
+extern s32 func_088AEDA0(Unk088AEF64_0 *, char *);
+extern s32 func_088AF7E0(Unk088AEF64_0 *);
+extern void func_088AFAD0(Unk088AEF64_0 *);
 extern s32 func_088B04B4(void *);
 extern s32 func_088B0514(void *, void *);
 
@@ -56,7 +54,7 @@ void func_088B7A5C(void) {
     q = D_09A2851C;
     do {
         if (func_088B04B4(p + 0xB8)) {
-            *(Addr8 *) (q + 0x1BC18) = *(Addr8 *) (p + 0xB8);
+            *(Unk088AEF64_0 *) (q + 0x1BC18) = *(Unk088AEF64_0 *) (p + 0xB8);
             q += 0xA8;
         }
         i++;
@@ -64,7 +62,7 @@ void func_088B7A5C(void) {
     } while (i < 4);
 }
 
-void func_088B7AF4(Addr8 *arg0) {
+void func_088B7AF4(Unk088AEF64_0 *arg0) {
     s32 i;
     char *p;
     char *q;
@@ -83,7 +81,7 @@ void func_088B7AF4(Addr8 *arg0) {
     q = D_09A2851C;
     do {
         if (func_088B04B4(q + 0x1BC18) == 0) {
-            *(Addr8 *) (D_09A44134 + j * 0xA8) = *arg0;
+            *(Unk088AEF64_0 *) (D_09A44134 + j * 0xA8) = *arg0;
             return;
         }
         j++;
@@ -91,7 +89,7 @@ void func_088B7AF4(Addr8 *arg0) {
     } while (j < 4);
 }
 
-void func_088B7BD8(Addr8 *arg0) {
+void func_088B7BD8(Unk088AEF64_0 *arg0) {
     s32 i;
     char *p;
 
@@ -107,7 +105,7 @@ void func_088B7BD8(Addr8 *arg0) {
     } while (i < 4);
 }
 
-s32 func_088B7C7C(u16 idx, Addr8 *arg1, Info14 *arg2) {
+s32 func_088B7C7C(u16 idx, Unk088AEF64_0 *arg1, Info14 *arg2) {
     Info14 info;
     u8 k6;
     u8 k7;
@@ -134,7 +132,7 @@ s32 func_088B7C7C(u16 idx, Addr8 *arg1, Info14 *arg2) {
     return 0;
 }
 
-void func_088B7D78(u16 idx, Addr8 *arg1, Id *arg2) {
+void func_088B7D78(u16 idx, Unk088AEF64_0 *arg1, Id *arg2) {
     Id id;
     s32 i;
     char *p;
@@ -153,7 +151,7 @@ void func_088B7D78(u16 idx, Addr8 *arg1, Id *arg2) {
 }
 
 void func_088B7E74(u16 code) {
-    Addr8 own;
+    Unk088AEF64_0 own;
     s32 t;
 
     memset(&own, 0, sizeof(own));

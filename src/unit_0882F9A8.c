@@ -5,19 +5,16 @@
  * stack buffer, then draws it with func_0882F580 and the other arguments.
  */
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 
-typedef struct {
-    char data[0x28];
-} Box;
-
-extern void func_0882FA24(Box *, char *, char *, short, short);
-extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, short, short);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 
 void func_0882F9A8(Unk089CBBEC *arg0, char *arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5)
 {
-    Box box;
+    Unk0882F580_1 box;
 
     func_0882FA24(&box, arg1, arg2, 0, 0);
     func_0882F580(arg0, &box, arg2, arg3, arg4, arg5);

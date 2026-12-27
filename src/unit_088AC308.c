@@ -10,21 +10,10 @@
  * the order of the stores; the values are copied from the code.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef int s32;
-
-typedef struct {
-    u8 busy;
-    u8 step;
-    u8 unk2;
-    u8 unk3;
-    u8 mode;
-    char unk5[3];
-    s32 err;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} State;
 
 typedef struct {
     s32 size;
@@ -52,12 +41,12 @@ extern Netconf D_09A1DB0C;
 extern s32 D_09A1DB50;
 extern char D_09A1DB00[];
 
-s32 func_088AC308(State *s) {
+s32 func_088AC308(Unk09A1DB60 *s) {
     s32 ret;
 
-    switch (s->step) {
+    switch (s->unk1) {
     case 0:
-        s->step = 0xA;
+        s->unk1 = 0xA;
         s->unk2 = 0;
         s->unk3 = 0;
         s->unk14 = 0;
@@ -89,7 +78,7 @@ s32 func_088AC308(State *s) {
         D_09A1DB0C.accessThread = 0x2C;
         D_09A1DB0C.fontThread = 0x2B;
         D_09A1DB0C.soundThread = 0x29;
-        switch (s->mode) {
+        switch (s->unk4) {
         case 2:
             D_09A1DB0C.action = 0;
             D_09A1DB0C.hotspot = 1;
@@ -102,35 +91,35 @@ s32 func_088AC308(State *s) {
         }
         ret = sceUtilityNetconfInitStart(&D_09A1DB0C);
         if (ret < 0) {
-            s->err = ret;
-            s->step = 0x5A;
+            s->unk8 = ret;
+            s->unk1 = 0x5A;
         } else {
-            s->step++;
+            s->unk1++;
         }
         break;
     case 0xB:
         ret = sceUtilityNetconfGetStatus();
         if (ret < 0) {
-            s->err = ret;
-            s->step = 0x5A;
+            s->unk8 = ret;
+            s->unk1 = 0x5A;
         } else if (ret == 2) {
             ret = sceUtilityNetconfUpdate(2);
             if (ret < 0) {
-                s->err = ret;
-                s->step = 0x5A;
+                s->unk8 = ret;
+                s->unk1 = 0x5A;
             }
         } else if (ret == 3) {
             ret = sceUtilityNetconfShutdownStart();
             if (ret < 0) {
-                s->err = ret;
-                s->step = 0x5A;
+                s->unk8 = ret;
+                s->unk1 = 0x5A;
             }
         } else if (ret == 0) {
             if (D_09A1DB0C.result == 0) {
-                s->step++;
+                s->unk1++;
             } else {
-                s->err = D_09A1DB0C.result;
-                s->step = 0x5A;
+                s->unk8 = D_09A1DB0C.result;
+                s->unk1 = 0x5A;
             }
         }
         break;
@@ -143,12 +132,12 @@ s32 func_088AC308(State *s) {
         } else if (ret == 3) {
             sceUtilityNetconfShutdownStart();
         } else if (ret == 0) {
-            s->step++;
+            s->unk1++;
         }
         break;
     case 0x5B:
-        s->busy = 2;
-        s->step = 0;
+        s->unk0 = 2;
+        s->unk1 = 0;
         return 3;
     default:
         break;

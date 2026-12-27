@@ -7,6 +7,7 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* func_09AA2C50_game_task */
 
@@ -17,19 +18,13 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef struct {
-    u8 pad[0x10];
-    s32 price;
-    u8 pad2[4];
-} Item18;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62CB4 *D_08A62CB4;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
-extern Item18 D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_0884FBA4(Unk089CC438 *, s32);
@@ -75,7 +70,7 @@ void func_09AA2C50_game_task(Unk09A652A0 *arg0, s32 arg1) {
                         if (id == 0) {
                             break;
                         }
-                        sum += p->unk2 * D_0899D198[id].price;
+                        sum += p->unk2 * D_0899D198[id].unk10;
                     }
                     func_0884FBA4(D_089CC438, sum);
                     m = &D_08A62CB4->unk10;
@@ -86,7 +81,7 @@ void func_09AA2C50_game_task(Unk09A652A0 *arg0, s32 arg1) {
                         if (id == 0) {
                             break;
                         }
-                        sum += p->unk2 * D_0899D198[id].price;
+                        sum += p->unk2 * D_0899D198[id].unk10;
                     }
                     func_0884FC0C(D_089CC438, func_0887E9AC(D_08A62CB4, sum, 1));
                     func_08848620(D_089CBBEC);

@@ -17,35 +17,18 @@ typedef int s32;
 typedef float f32;
 
 #include "unk_records.h"
-
-typedef struct Rec {
-    s16 id;
-    s16 pad2[3];
-    u8 f8;
-    u8 f9;
-    u8 fA;
-    u8 fB;
-    u8 padC[0x1C];
-} Rec;
+#include "unk_types_game_sub.h"
 
 typedef struct Sphere {
     Vec c;
     f32 r;
 } Sphere;
 
-typedef struct Hit {
-    s32 type;
-    s32 pad4[3];
-    Vec a;
-    Vec b;
-    f32 r;
-} Hit;
-
 extern Unk09C121B0 *D_09C121B0;
 extern UnkRec1D0_A D_09BB89B0[];
 extern u8 func_08865BAC(UnkObj_A *);
-extern void func_09C38658_game_sub(UnkObj_A *e, Rec **prec);
-extern void func_09C37798_game_sub(UnkObj_A *e, Rec *rec, Hit *hit);
+extern void func_09C38658_game_sub(UnkObj_A *e, Unk09C38658_1 **prec);
+extern void func_09C37798_game_sub(UnkObj_A *e, Unk09C38658_1 *rec, Unk09C37798_2 *hit);
 extern s32 func_09C346C8_game_sub(Vec *a, Vec *b, Vec *out, f32 *outd, f32 r1, f32 r2);
 extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern u8 func_09C35D88_game_sub(void *seg, Vec *b, Vec *out, f32 *outd, f32 r);
@@ -108,10 +91,10 @@ void func_09C36C30_game_sub(Unk09D1A060 *arg0, Vec *pos) {
     Sphere me;
     Vec push;
     Vec cur;
-    Hit hit;
+    Unk09C37798_2 hit;
     Vec out;
     Vec seg[6];
-    Rec *rec;
+    Unk09C38658_1 *rec;
     f32 outd;
     s32 i;
     Unk09AC46B0 *e;
@@ -131,25 +114,25 @@ void func_09C36C30_game_sub(Unk09D1A060 *arg0, Vec *pos) {
             continue;
         }
         vec_copy(&cur, pos);
-        rec = (Rec *)D_09BB89B0[e->unk1E8].unk50;
-        while (rec->id != -1) {
-            if ((rec->f8 & 4) || (rec->f9 & 2) || (rec->f9 & 8) || (rec->fA & 8) || (rec->fA & 2) || (rec->fB & 2)) {
+        rec = (Unk09C38658_1 *)D_09BB89B0[e->unk1E8].unk50;
+        while (rec->unk0 != -1) {
+            if ((rec->unk8 & 4) || (rec->unk9 & 2) || (rec->unk9 & 8) || (rec->unkA & 8) || (rec->unkA & 2) || (rec->unkB & 2)) {
                 rec++;
                 continue;
             }
-            if (rec->id == 0x7D) {
+            if (rec->unk0 == 0x7D) {
                 func_09C38658_game_sub((UnkObj_A *)e, &rec);
                 continue;
             }
             func_09C37798_game_sub((UnkObj_A *)e, rec, &hit);
-            if (hit.type == 1) {
-                if (func_09C346C8_game_sub(&hit.a, &cur, &out, &outd, hit.b.x, me.r)) {
+            if (hit.unk0 == 1) {
+                if (func_09C346C8_game_sub(&hit.unk10, &cur, &out, &outd, hit.unk20.x, me.r)) {
                     push_axis(&push.x, &out.x);
                     push_axis(&push.y, &out.y);
                     push_axis(&push.z, &out.z);
                 }
             } else {
-                func_09C344D8_game_sub(&hit.a, seg);
+                func_09C344D8_game_sub(&hit.unk10, seg);
                 if (func_09C35D88_game_sub(seg, &cur, &out, &outd, me.r)) {
                     push_axis(&push.x, &out.x);
                     push_axis(&push.y, &out.y);

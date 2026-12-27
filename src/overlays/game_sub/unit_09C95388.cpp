@@ -7,6 +7,7 @@
  */
 #include "unk_lists.h"
 #include "unk_main.h"
+#include "unk_types_game_sub.h"
 
 /* func_09C95388_game_sub (game_sub.ovl, ULES01213)
  *
@@ -29,15 +30,10 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Rec {
-    char pad0[8];
-    f32 f8;
-} Rec;
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern Rec D_09CD3438_game_sub[];
+extern Unk09CD3438 D_09CD3438_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -84,7 +80,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 }
 
 void Unk089BDF08::func_09C95388_game_sub() {
-    Rec *rec;
+    Unk09CD3438 *rec;
     Unk089BDF08_60 *s;
     s8 r;
     Vec v;
@@ -120,14 +116,14 @@ void Unk089BDF08::func_09C95388_game_sub() {
         }
         return;
     case 1:
-        s->unk20.x += rec->f8 / 10.0f;
-        s->unk20.y += rec->f8 / 10.0f;
-        s->unk20.z += rec->f8 / 10.0f;
+        s->unk20.x += rec->unk8 / 10.0f;
+        s->unk20.y += rec->unk8 / 10.0f;
+        s->unk20.z += rec->unk8 / 10.0f;
         if ((f32)--this->unk38 <= 0.0f) {
             this->unk29 = 1;
             this->unk2A = 0;
             this->unk38 = (func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
-            vec_set(&s->unk20, rec->f8, rec->f8, rec->f8, 0.0f);
+            vec_set(&s->unk20, rec->unk8, rec->unk8, rec->unk8, 0.0f);
         }
         break;
     }

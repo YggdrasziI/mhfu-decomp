@@ -5,18 +5,14 @@
  */
 
 #include "unk_peer.h"
-
-typedef struct {
-    char unk0[0x12];
-    u16 unk12;
-} T14;
+#include "unk_types_boot.h"
 
 extern s32 func_088A748C(Session *);
 extern void func_088A84B4(void *, s32, unsigned char);
-extern s32 func_088AAED0(T14 *);
+extern s32 func_088AAED0(Unk088AAED0_0 *);
 
 s32 func_088A7788(Session *arg0) {
-    T14 t;
+    Unk088AAED0_0 t;
     s32 ret;
     s32 i;
     Peer *e;

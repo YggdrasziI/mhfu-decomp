@@ -5,6 +5,7 @@
 #include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 /* unit_0883185C: 0x0883185C-0x08831CB0 (ULES01213)
  *
@@ -23,28 +24,6 @@ typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u16 unk8;
-    u16 unkA;
-    u32 unkC;
-    u32 unk10;
-    u32 unk14;
-} Tex;
-
-typedef struct {
-    u32 unk0;
-    u16 unk4;
-    u16 unk6;
-    u32 unk8;
-    u16 unkC;
-    u16 unkE;
-    u32 unk10;
-    u16 unk14;
-    u16 unk16;
-} Surface;
 
 typedef struct {
     s16 x;
@@ -67,15 +46,15 @@ extern Unk09A0B540 *D_09A0B540;
 extern Unk089CBBE0 *D_089CBBE0;
 extern u32 *func_088597FC(Unk08A62C40 *);
 extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
+extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
-extern u8 func_088125A4(Unk089CBBE0 *, u8, Surface *);
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
 extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_0885980C(Unk08A62C40 *, u32 *);
 
 void func_0883185C(Unk089CBBEC *arg0, Sprite *arg1) {
-    Tex tex;
-    Surface surf;
+    Unk08859848_5 tex;
+    Unk088125A4_2 surf;
     s32 n;
     u32 *p;
     u32 unit;

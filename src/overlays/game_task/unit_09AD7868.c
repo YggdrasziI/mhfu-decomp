@@ -9,6 +9,7 @@
 #include "unk_quest.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -17,22 +18,12 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u16 ids[21];
-    u8 b2A;
-    u8 pad2B;
-    float f2C;
-    s16 h30;
-    u8 b32;
-    u8 b33;
-} Row;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Row D_09CD8FB0[];
+extern Unk09CD8FB0 D_09CD8FB0[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -41,7 +32,7 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_09AD7868_game_task(Unk09AC46B0 *arg0, float *arg1) {
     Unk09A4F060_4 e;
-    Row *row;
+    Unk09CD8FB0 *row;
     s32 mode;
     s32 k;
     Unk089CC438 *g;
@@ -60,7 +51,7 @@ void func_09AD7868_game_task(Unk09AC46B0 *arg0, float *arg1) {
     if (k == 0x33 || k == 0x54 || k == 0x34 || k == 0x55 ||
         func_088D6A54((UnkObj_A *)func_088DCEBC(D_09A4F0C4, g->unk28), 0x2E) ||
         (func_088900C4(D_08A631A0, 0) & 0x1F) < 0x11) {
-        e.unk10 = row->ids[mode + 14];
+        e.unk10 = row->unk0[mode + 14];
         e.unk18 = arg0->unk29A;
         e.unk12 = 1;
         e.unk14 = 0;

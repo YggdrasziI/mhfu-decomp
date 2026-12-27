@@ -5,6 +5,7 @@
 #include "unk_monsters.h"
 #include "unk_objects.h"
 #include "unk_lists.h"
+#include "unk_types_game_task.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -14,27 +15,10 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 typedef void (Unk09C18FD0_502C::*PMF)();
-typedef struct Def {
-    s16 h0;
-    s16 h2;
-    char pad4[0x10];
-    f32 f14;
-    f32 f18;
-    s16 h1C;
-    u8 b1E;
-    u8 b1F;
-} Def;
-
-typedef struct Row {
-    char pad0[0x10];
-    f32 f10;
-    f32 f14;
-} Row;
-
 extern "C" {
 
-extern Def D_09C0BD40_game_task[];
-extern Row D_09C06040_game_task[];
+extern Unk09C0BD40 D_09C0BD40_game_task[];
+extern Unk09C06040 D_09C06040_game_task[];
 extern char D_09C05EB8_game_task[];
 extern UnkRec28_B *D_09C05D18_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
@@ -160,8 +144,8 @@ SET_STATE(set_1D0, &Unk09C18FD0_502C::vfunc_28)
 
 void Unk089BD72C::func_09B8E808_game_task() {
     Unk089BD72C_E0 *e = &this->unkE0;
-    Def *def = &D_09C0BD40_game_task[this->unkD];
-    Row *row = &D_09C06040_game_task[this->unkE0.unkD];
+    Unk09C0BD40 *def = &D_09C0BD40_game_task[this->unkD];
+    Unk09C06040 *row = &D_09C06040_game_task[this->unkE0.unkD];
     Mtx m;
     Mtx *src;
     Vec tr;
@@ -173,9 +157,9 @@ void Unk089BD72C::func_09B8E808_game_task() {
     vec_copy((Vec *)(&this->unk40), (Vec *)(&this->unk50));
     this->unk1D = 0x63;
     if (this->unk8A > 0) {
-        switch (def->b1E) {
+        switch (def->unk1E) {
         case 1:
-            if (this->unkC2 >= def->b1F) {
+            if (this->unkC2 >= def->unk1F) {
                 set_1A0((char *)this);
                 return;
             }
@@ -218,7 +202,7 @@ void Unk089BD72C::func_09B8E808_game_task() {
     speed = sqrt_vfpu(this->unkA0.x * this->unkA0.x + this->unkA0.z * this->unkA0.z);
     if (this->unkC2 < 0x14 &&
         this->func_09B8F038_game_task(this->unkD0, this->unkC2, 0x3045, 1) < 0x2000) {
-        f = def->f18 * row->f14;
+        f = def->unk18 * row->unk14;
         if (e->unk12 & 2) {
             f *= 4.0f;
         } else if (e->unk12 & 4) {
@@ -228,13 +212,13 @@ void Unk089BD72C::func_09B8E808_game_task() {
     } else {
         acc.x = 0.0f;
     }
-    acc.y = speed * (def->f14 + row->f10) *
+    acc.y = speed * (def->unk14 + row->unk10) *
             this->func_09B8F060_game_task(this->func_09B8F038_game_task(this->unkD0, this->unkC2, 0x147F, 2), 0xE);
     acc.z = 0.0f;
     vec_rot_x(&acc, ANG(this->unk90[0]));
     vec_rot_y(&acc, ANG(this->unk90[1]));
     vec_add3((Vec *)(&this->unkA0), &acc, (Vec *)(&this->unkA0));
-    if (this->unkC2 < def->h1C) {
+    if (this->unkC2 < def->unk1C) {
         this->func_09B67B98_game_task();
     } else {
         this->func_09B67BB8_game_task();

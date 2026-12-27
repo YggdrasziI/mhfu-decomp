@@ -4,6 +4,7 @@
  */
 #include "unk_empty.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* func_0885DFA0: picks a 0x1A-byte record from one of three tables
  * (D_0893B818 / D_0894932C / D_0894E628, by type 0/1/2), checks its four
@@ -13,7 +14,7 @@
  * from byte 1 of the record (0 when byte 1 is 2 and func_08857A80(.., 0xE)
  * fails).
  * Speed setting needed; the slot pointer steps by 4 bytes through the record
- * (`Rec *` stepped by `(char *) + 4`, fields read as e->e[0]); the declaration
+ * (`Rec *` stepped by `(char *) + 4`, fields read as e->unk4[0]); the declaration
  * order of the locals sets the saved registers.
  */
 
@@ -24,23 +25,9 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u16 id;
-    s16 need;
-} Req;
-
-typedef struct {
-    u8 f0;
-    u8 f1;
-    u16 f2;
-    Req e[4];
-    u8 flags[4];
-    u8 pad18[2];
-} Rec;
-
-extern Rec D_0893B818[];
-extern Rec D_0894932C[];
-extern Rec D_0894E628[];
+extern Unk0894E628 D_0893B818[];
+extern Unk0894E628 D_0894932C[];
+extern Unk0894E628 D_0894E628[];
 extern Unk08A62C50 *D_08A62C50;
 extern Unk089CC438 *D_089CC438;
 
@@ -57,8 +44,8 @@ s32 func_0885DFA0(Unk08A62C54 *arg0, u16 type, s16 idx, s32 mode) {
     s32 b;
     s32 sum;
     u8 mask;
-    Rec *r;
-    Rec *e;
+    Unk0894E628 *r;
+    Unk0894E628 *e;
     u8 cntB;
 
     switch (type) {
@@ -77,38 +64,38 @@ s32 func_0885DFA0(Unk08A62C54 *arg0, u16 type, s16 idx, s32 mode) {
     mask = 0;
     i = 0;
     e = r;
-    for (; i < 4; i++, e = (Rec *)((char *)e + 4)) {
-        if (e->e[0].id == 0 || e->e[0].need == 0) {
+    for (; i < 4; i++, e = (Unk0894E628 *)((char *)e + 4)) {
+        if (e->unk4[0].unk0 == 0 || e->unk4[0].unk2 == 0) {
             mask |= (u8)(1 << i);
             continue;
         }
-        ok = func_0885C5CC(D_08A62C50, e->e[0].id) == 1;
+        ok = func_0885C5CC(D_08A62C50, e->unk4[0].unk0) == 1;
         switch (mode) {
         case 0:
-            a = (s16)func_0885AED0(D_08A62C50, e->e[0].id);
-            b = func_0885C33C(D_08A62C50, e->e[0].id);
+            a = (s16)func_0885AED0(D_08A62C50, e->unk4[0].unk0);
+            b = func_0885C33C(D_08A62C50, e->unk4[0].unk0);
             break;
         case 1:
-            a = (s16)func_0885AED0(D_08A62C50, e->e[0].id);
+            a = (s16)func_0885AED0(D_08A62C50, e->unk4[0].unk0);
             b = 0;
             break;
         case 2:
             a = 0;
-            b = func_0885C33C(D_08A62C50, e->e[0].id);
+            b = func_0885C33C(D_08A62C50, e->unk4[0].unk0);
             break;
         }
         sum = a + b;
-        if (r->flags[i] != 0) {
+        if (r->unk14[i] != 0) {
             cntB++;
             if (ok > 0) {
                 cntA++;
             }
         }
-        if (sum >= e->e[0].need) {
+        if (sum >= e->unk4[0].unk2) {
             mask |= (u8)(1 << i);
         }
     }
-    if (r->f1 == 2 && (u8)func_08857A80(D_089CC438, 0xE) == 0) {
+    if (r->unk1 == 2 && (u8)func_08857A80(D_089CC438, 0xE) == 0) {
         return 0;
     }
     if (mask == 0xF) {
@@ -117,7 +104,7 @@ s32 func_0885DFA0(Unk08A62C54 *arg0, u16 type, s16 idx, s32 mode) {
     if (cntB != 0 && cntB == cntA) {
         return 1;
     }
-    if (r->f1 != 0) {
+    if (r->unk1 != 0) {
         return 1;
     }
     return 0;

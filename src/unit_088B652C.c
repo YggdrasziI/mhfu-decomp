@@ -8,6 +8,8 @@
  * count, find, add and remove.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -20,10 +22,6 @@ typedef struct {
 typedef struct {
     s32 w[0x32];
 } BlkC8;
-
-typedef struct {
-    s16 h[0x52];
-} PartA4;
 
 extern char D_09A2851C[];
 extern char D_09A291D4[];
@@ -182,7 +180,7 @@ u8 func_088B68FC(void) {
     return n;
 }
 
-void func_088B6964(void *arg0, PartA4 *arg1) {
+void func_088B6964(void *arg0, Unk09A29D44 *arg1) {
     s32 i;
     char *p;
     char *q;
@@ -192,7 +190,7 @@ void func_088B6964(void *arg0, PartA4 *arg1) {
     do {
         q = p + 0xE48;
         if (func_088B0514(q, arg0) == 0) {
-            *(PartA4 *) (q + 0x20) = *arg1;
+            *(Unk09A29D44 *) (q + 0x20) = *arg1;
             return;
         }
         i++;

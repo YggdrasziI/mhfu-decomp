@@ -1,0 +1,513 @@
+#ifndef UNK_TYPES_BOOT_H
+#define UNK_TYPES_BOOT_H
+
+#include "unk_vec.h"
+
+/* Structures that several units of BOOT.BIN and of the overlays share. Each is named after the function or the data that uses it, given
+ * above it (_N: from the parameter N of the function, _r: from its result); the words after a field are the role
+ * that the units gave to it. */
+
+/* func_08821828 (parameter 2), func_08821828 (parameter 3) */
+typedef struct Unk08821828_1 {
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ signed char unk1;
+} Unk08821828_1; /* 0x2 bytes */
+
+/* func_0882F580 (parameter 2), func_0882FA24 (parameter 1). The list box func_0882F580 draws; its template is at
+ * D_089B852C. */
+typedef struct Unk0882F580_1 {
+    /* 0x0 */ unsigned short unk0; /* data */
+    /* 0x2 */ unsigned short unk2;
+    /* 0x4 */ unsigned short unk4;
+    /* 0x6 */ unsigned short unk6;
+    /* 0x8 */ unsigned char unk8[4]; /* font */
+    /* 0xC */ unsigned short unkC; /* row x */
+    /* 0xE */ short unkE; /* row y */
+    /* 0x10 */ short unk10; /* step */
+    /* 0x12 */ unsigned short unk12; /* count */
+    /* 0x14 */ int unk14; /* icon */
+    /* 0x18 */ int unk18; /* color */
+    /* 0x1C */ unsigned short unk1C;
+    /* 0x1E */ unsigned short unk1E;
+    /* 0x20 */ unsigned short unk20;
+    /* 0x22 */ unsigned short unk22;
+    /* 0x24 */ short unk24; /* title x */
+    /* 0x26 */ unsigned short unk26; /* title y */
+} Unk0882F580_1; /* 0x28 bytes */
+
+/* func_0883029C (parameter 2) */
+typedef struct Unk0883029C_1 {
+    /* 0x0 */ unsigned char unk0; /* type */
+    /* 0x1 */ unsigned char unk1; /* kind */
+    /* 0x2 */ unsigned short unk2;
+    char pad4[0x8];
+} Unk0883029C_1; /* 0xC bytes */
+
+/* func_08859848 (parameter 6) */
+typedef struct Unk08859848_5 {
+    /* 0x0 */ unsigned int unk0; /* data */
+    /* 0x4 */ unsigned int unk4; /* type */
+    /* 0x8 */ unsigned short unk8;
+    /* 0xA */ unsigned short unkA;
+    /* 0xC */ unsigned int unkC;
+    /* 0x10 */ unsigned int unk10; /* pal type */
+    /* 0x14 */ unsigned int unk14; /* pal count */
+} Unk08859848_5; /* 0x18 bytes */
+
+/* func_08869570, func_09A84DD8 */
+typedef struct Unk08869570_r {
+    /* 0x0 */ float unk0;
+    /* 0x4 */ float unk4;
+    /* 0x8 */ float unk8;
+    /* 0xC */ float unkC;
+    /* 0x10 */ unsigned short unk10;
+    /* 0x12 */ unsigned short unk12;
+    /* 0x14 */ unsigned short unk14;
+    /* 0x16 */ unsigned short unk16;
+} Unk08869570_r; /* 0x18 bytes */
+
+/* func_0889E1E0 */
+typedef struct Unk0889E1E0_r {
+    /* 0x0 */ signed char unk0[8];
+} Unk0889E1E0_r; /* 0x8 bytes */
+
+/* func_0889EADC (parameter 3), func_088B826C (parameter 4) */
+typedef struct Unk0889EADC_2 {
+    /* 0x0 */ int unk0[15];
+} Unk0889EADC_2; /* 0x3C bytes */
+
+/* func_088AA370 (parameter 1), func_088AA67C (parameter 1) */
+typedef struct Unk088AA370_0 {
+    /* 0x0 */ unsigned char unk0[16]; /* addr */
+    /* 0x10 */ unsigned short unk10; /* port */
+    /* 0x12 */ unsigned short unk12; /* local port */
+} Unk088AA370_0; /* 0x14 bytes */
+
+/* func_088AB514 (parameter 3) */
+typedef struct Unk088AB514_2 {
+    /* 0x0 */ unsigned char unk0; /* type */
+    char pad1[0x1];
+    /* 0x2 */ short unk2; /* zero */
+    /* 0x4 */ short unk4; /* item */
+    /* 0x6 */ short unk6; /* count */
+    /* 0x8 */ short unk8;
+    /* 0xA */ short unkA;
+} Unk088AB514_2; /* 0xC bytes */
+
+/* func_088AE718 (parameter 1) */
+typedef struct Unk088AE718_0 {
+    /* 0x0 */ signed char unk0[20];
+} Unk088AE718_0; /* 0x14 bytes */
+
+/* func_088AEF64 (parameter 1), func_088B7A10 (parameter 1) */
+typedef struct Unk088AEF64_0 {
+    /* 0x0 */ signed char unk0[8];
+} Unk088AEF64_0; /* 0x8 bytes */
+
+/* func_088AF110 (parameter 1) */
+typedef struct Unk088AF110_0 {
+    /* 0x0 */ signed char unk0[20];
+} Unk088AF110_0; /* 0x14 bytes */
+
+/* func_088AF25C (parameter 1) */
+typedef struct Unk088AF25C_0 {
+    /* 0x0 */ signed char unk0[20];
+} Unk088AF25C_0; /* 0x14 bytes */
+
+/* func_088AF364 (parameter 1) */
+typedef struct Unk088AF364_0 {
+    /* 0x0 */ signed char unk0[20];
+} Unk088AF364_0; /* 0x14 bytes */
+
+/* func_088AF5E4 (parameter 1) */
+typedef struct Unk088AF5E4_0 {
+    /* 0x0 */ signed char unk0[20];
+} Unk088AF5E4_0; /* 0x14 bytes */
+
+/* func_088B14C0 (parameter 1) */
+typedef struct Unk088B14C0_0 {
+    /* 0x0 */ signed char unk0[20];
+} Unk088B14C0_0; /* 0x14 bytes */
+
+/* func_088B2854 (parameter 1) */
+typedef struct Unk088B2854_0 {
+    /* 0x0 */ signed char unk0[20];
+} Unk088B2854_0; /* 0x14 bytes */
+
+typedef struct Unk088B3A3C_0_0 {
+    /* 0x0 */ signed char unk0[8];
+} Unk088B3A3C_0_0; /* 0x8 bytes */
+
+typedef struct Unk088B3A3C_0_8 {
+    /* 0x0 */ short unk0[35];
+} Unk088B3A3C_0_8; /* 0x46 bytes */
+
+typedef struct Unk088B3A3C_0_5A {
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ unsigned char unk1;
+} Unk088B3A3C_0_5A; /* 0x2 bytes */
+
+typedef struct Unk088B3A3C_0_5C {
+    /* 0x0 */ signed char unk0[8];
+} Unk088B3A3C_0_5C; /* 0x8 bytes */
+
+/* func_088B3A3C (parameter 1), func_0889CA88 (parameter 2) */
+typedef struct Unk088B3A3C_0 {
+    /* 0x0 */ Unk088B3A3C_0_0 unk0; /* addr */
+    /* 0x8 */ Unk088B3A3C_0_8 unk8; /* data */
+    char pad4E[0x2];
+    /* 0x50 */ unsigned int unk50;
+    /* 0x54 */ unsigned char unk54;
+    /* 0x55 */ unsigned char unk55;
+    /* 0x56 */ unsigned char unk56;
+    /* 0x57 */ unsigned char unk57;
+    /* 0x58 */ unsigned short unk58;
+    /* 0x5A */ Unk088B3A3C_0_5A unk5A;
+    /* 0x5C */ Unk088B3A3C_0_5C unk5C; /* tail */
+} Unk088B3A3C_0; /* 0x64 bytes */
+
+/* func_088B48A4 (parameter 1), func_088B4858 (parameter 1) */
+typedef struct Unk088B48A4_0 {
+    /* 0x0 */ char unk0[32];
+    /* 0x20 */ unsigned char unk20;
+    /* 0x21 */ unsigned char unk21;
+    /* 0x22 */ char unk22;
+    /* 0x23 */ unsigned char unk23;
+    /* 0x24 */ char unk24[2];
+    /* 0x26 */ unsigned short unk26;
+} Unk088B48A4_0; /* 0x28 bytes */
+
+/* func_0890D7BC (parameter 2), func_0890DB88 (parameter 2) */
+typedef struct Unk0890D7BC_1 {
+    /* 0x0 */ unsigned int unk0;
+    /* 0x4 */ unsigned int unk4;
+    /* 0x8 */ unsigned char *unk8; /* action */
+    /* 0xC */ int unkC;
+    /* 0x10 */ int unk10;
+    /* 0x14 */ float unk14;
+} Unk0890D7BC_1; /* 0x18 bytes */
+
+/* D_08930BDC, func_0881A7A4 (parameter 2) */
+typedef struct Unk08930BDC {
+    char pad0[0x1];
+    /* 0x1 */ unsigned char unk1;
+    /* 0x2 */ unsigned char unk2;
+    /* 0x3 */ unsigned char unk3;
+    /* 0x4 */ short unk4;
+    /* 0x6 */ short unk6; /* need */
+    /* 0x8 */ short unk8;
+    char padA[0x2];
+    /* 0xC */ unsigned char unkC; /* kind */
+} Unk08930BDC; /* 0xE bytes */
+
+/* D_0893843C */
+typedef struct Unk0893843C {
+    /* 0x0 */ unsigned short unk0;
+    /* 0x2 */ unsigned short unk2; /* size */
+    /* 0x4 */ unsigned short unk4; /* flags */
+} Unk0893843C; /* 0x6 bytes */
+
+/* D_089391A8, func_0883185C (parameter 2) */
+typedef struct Unk089391A8 {
+    /* 0x0 */ short unk0;
+    /* 0x2 */ short unk2;
+    /* 0x4 */ short unk4;
+    /* 0x6 */ short unk6;
+    /* 0x8 */ unsigned short unk8; /* flags */
+    /* 0xA */ unsigned short unkA;
+} Unk089391A8; /* 0xC bytes */
+
+/* D_0893925C, D_08939244 */
+typedef struct Unk0893925C {
+    /* 0x0 */ short unk0;
+    /* 0x2 */ short unk2;
+    /* 0x4 */ short unk4;
+    /* 0x6 */ short unk6;
+} Unk0893925C; /* 0x8 bytes */
+
+/* D_08939850, D_08939430 */
+typedef struct Unk08939850 {
+    /* 0x0 */ short unk0;
+    /* 0x2 */ short unk2;
+    /* 0x4 */ short unk4;
+    /* 0x6 */ short unk6;
+} Unk08939850; /* 0x8 bytes */
+
+/* D_0893AF74 */
+typedef struct Unk0893AF74 {
+    /* 0x0 */ unsigned char unk0[4];
+} Unk0893AF74; /* 0x4 bytes */
+
+/* func_0882FC50 (parameter 2), D_0893B0F4 */
+typedef struct Unk0893B0F4 {
+    /* 0x0 */ unsigned short unk0;
+    /* 0x2 */ unsigned short unk2;
+    /* 0x4 */ unsigned short unk4;
+    /* 0x6 */ unsigned short unk6;
+    /* 0x8 */ unsigned char unk8;
+    /* 0x9 */ unsigned char unk9;
+    /* 0xA */ unsigned char unkA;
+    /* 0xB */ unsigned char unkB;
+    /* 0xC */ unsigned short unkC;
+    /* 0xE */ unsigned short unkE;
+    /* 0x10 */ int unk10; /* color */
+} Unk0893B0F4; /* 0x14 bytes */
+
+typedef struct Unk0894E628_4 {
+    /* 0x0 */ unsigned short unk0;
+    /* 0x2 */ short unk2; /* need */
+} Unk0894E628_4; /* 0x4 bytes */
+
+/* D_0894E628, D_0893B818 */
+typedef struct Unk0894E628 {
+    /* 0x0 */ unsigned char unk0; /* type */
+    /* 0x1 */ unsigned char unk1;
+    /* 0x2 */ unsigned short unk2;
+    /* 0x4 */ Unk0894E628_4 unk4[4];
+    /* 0x14 */ unsigned char unk14[4]; /* flags */
+    char pad18[0x2];
+} Unk0894E628; /* 0x1A bytes */
+
+/* D_08960BAC */
+typedef struct Unk08960BAC {
+    /* 0x0 */ unsigned char unk0; /* kind */
+    char pad1[0x1B];
+} Unk08960BAC; /* 0x1C bytes */
+
+/* D_08960BB4 */
+typedef struct Unk08960BB4 {
+    /* 0x0 */ int unk0; /* flags */
+    char pad4[0x18];
+} Unk08960BB4; /* 0x1C bytes */
+
+/* D_08963258, D_0896F850 */
+typedef struct Unk08963258 {
+    /* 0x0 */ unsigned char unk0;
+    char pad1[0x27];
+} Unk08963258; /* 0x28 bytes */
+
+typedef struct Unk089779D4_8 {
+    /* 0x0 */ unsigned char unk0; /* kind */
+    /* 0x1 */ signed char unk1; /* count */
+} Unk089779D4_8; /* 0x2 bytes */
+
+/* D_089779D4 */
+typedef struct Unk089779D4 {
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ unsigned char unk1[7];
+    /* 0x8 */ Unk089779D4_8 unk8[4]; /* slot */
+} Unk089779D4; /* 0x10 bytes */
+
+/* D_0899D198. Item data, 0x18 bytes each. */
+typedef struct Unk0899D198 {
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ unsigned char unk1; /* mask */
+    /* 0x2 */ unsigned char unk2; /* type */
+    /* 0x3 */ unsigned char unk3;
+    /* 0x4 */ unsigned char unk4; /* flags */
+    /* 0x5 */ unsigned char unk5;
+    /* 0x6 */ unsigned char unk6;
+    char pad7[0x1];
+    /* 0x8 */ short unk8;
+    char padA[0x2];
+    /* 0xC */ int unkC; /* price */
+    /* 0x10 */ int unk10; /* price */
+    /* 0x14 */ int unk14;
+} Unk0899D198; /* 0x18 bytes */
+
+/* D_0899D19B */
+typedef struct Unk0899D19B {
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ unsigned char unk1[23];
+} Unk0899D19B; /* 0x18 bytes */
+
+/* D_0899D1A4 */
+typedef struct Unk0899D1A4 {
+    /* 0x0 */ unsigned int unk0; /* price */
+    char pad4[0x14];
+} Unk0899D1A4; /* 0x18 bytes */
+
+/* D_089A47D0, func_0885B160 (parameter 3) */
+typedef struct Unk089A47D0 {
+    /* 0x0 */ short unk0;
+    char pad2[0x4];
+    /* 0x6 */ unsigned char unk6;
+    /* 0x7 */ unsigned char unk7; /* flags */
+    char pad8[0x2];
+} Unk089A47D0; /* 0xA bytes */
+
+/* D_089A8624, D_089A857C */
+typedef struct Unk089A8624 {
+    /* 0x0 */ unsigned short unk0;
+    /* 0x2 */ unsigned short unk2;
+    /* 0x4 */ unsigned short unk4;
+} Unk089A8624; /* 0x6 bytes */
+
+/* D_09A0EB80 */
+typedef struct Unk09A0EB80 {
+    /* 0x0 */ int unk0;
+    /* 0x4 */ char unk4[64];
+    /* 0x44 */ int unk44;
+} Unk09A0EB80; /* 0x48 bytes */
+
+/* D_09A1D72C */
+typedef struct Unk09A1D72C {
+    /* 0x0 */ int unk0; /* sock */
+    /* 0x4 */ unsigned char unk4[16]; /* addr */
+    /* 0x14 */ unsigned short unk14; /* port */
+    /* 0x16 */ char unk16[2];
+} Unk09A1D72C; /* 0x18 bytes */
+
+/* D_09A1DB60, func_088AC308 (parameter 1) */
+typedef struct Unk09A1DB60 {
+    /* 0x0 */ unsigned char unk0; /* busy */
+    /* 0x1 */ unsigned char unk1; /* step */
+    /* 0x2 */ unsigned char unk2;
+    /* 0x3 */ unsigned char unk3;
+    /* 0x4 */ unsigned char unk4; /* mode */
+    /* 0x5 */ unsigned char unk5;
+    /* 0x6 */ char unk6[2];
+    /* 0x8 */ int unk8;
+    /* 0xC */ int unkC;
+    /* 0x10 */ int unk10;
+    /* 0x14 */ int unk14;
+} Unk09A1DB60; /* 0x18 bytes */
+
+/* D_09A1FC5C */
+typedef struct Unk09A1FC5C {
+    /* 0x0 */ unsigned char unk0[6];
+    /* 0x6 */ char unk6[10];
+    /* 0x10 */ int unk10;
+    /* 0x14 */ unsigned short unk14; /* active */
+    /* 0x16 */ unsigned short unk16;
+} Unk09A1FC5C; /* 0x18 bytes */
+
+/* D_09A28884 */
+typedef struct Unk09A28884 {
+    /* 0x0 */ signed char unk0[18];
+} Unk09A28884; /* 0x12 bytes */
+
+/* D_09A2889C, func_088AFA2C (parameter 2) */
+typedef struct Unk09A2889C {
+    /* 0x0 */ short unk0[82];
+} Unk09A2889C; /* 0xA4 bytes */
+
+typedef struct Unk09A29CD0_0 {
+    /* 0x0 */ signed char unk0[6];
+} Unk09A29CD0_0; /* 0x6 bytes */
+
+/* D_09A29CD0, func_088B3744 (parameter 1) */
+typedef struct Unk09A29CD0 {
+    /* 0x0 */ Unk09A29CD0_0 unk0;
+    /* 0x6 */ unsigned char unk6;
+    /* 0x7 */ unsigned char unk7;
+} Unk09A29CD0; /* 0x8 bytes */
+
+/* func_088B6964 (parameter 2), func_088B1668 (parameter 2) */
+typedef struct Unk09A29D44 {
+    /* 0x0 */ short unk0[82];
+} Unk09A29D44; /* 0xA4 bytes */
+
+/* D_09A521E8 */
+typedef struct Unk09A521E8 {
+    /* 0x0 */ int unk0[13];
+    /* 0x34 */ void *unk34; /* data */
+    /* 0x38 */ int unk38; /* state */
+    /* 0x3C */ int unk3C;
+} Unk09A521E8; /* 0x40 bytes */
+
+/* func_09AD7A08 (parameter 2) */
+typedef struct Unk09AD7A08_1 {
+    /* 0x0 */ float unk0[4];
+} Unk09AD7A08_1; /* 0x10 bytes */
+
+/* func_09C344D8 (parameter 2), func_09C34778 (parameter 2) */
+typedef struct Unk09C344D8_1 {
+    /* 0x0 */ Vec unk0;
+    /* 0x10 */ Vec unk10;
+    /* 0x20 */ float unk20; /* radius */
+    char pad24[0xC];
+    /* 0x30 */ Vec unk30; /* axis */
+    /* 0x40 */ Vec unk40; /* center */
+    /* 0x50 */ float unk50; /* bound */
+} Unk09C344D8_1; /* 0x54 bytes */
+
+/* func_09C3B6F8 (parameter 2), func_09C3B6C0 (parameter 2) */
+typedef struct Unk09C3B6F8_1 {
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ unsigned char unk1;
+    /* 0x2 */ unsigned short unk2;
+    /* 0x4 */ float unk4;
+    /* 0x8 */ float unk8;
+    /* 0xC */ float unkC;
+    /* 0x10 */ float unk10;
+    /* 0x14 */ float unk14;
+    /* 0x18 */ float unk18;
+    /* 0x1C */ float unk1C;
+    /* 0x20 */ float unk20;
+    /* 0x24 */ float unk24;
+    /* 0x28 */ float unk28;
+    /* 0x2C */ float unk2C;
+    /* 0x30 */ float unk30;
+    /* 0x34 */ float unk34;
+} Unk09C3B6F8_1; /* 0x38 bytes */
+
+/* func_088125A4 (parameter 3) */
+typedef struct Unk088125A4_2 {
+    /* 0x0 */ unsigned int unk0;
+    /* 0x4 */ unsigned short unk4;
+    /* 0x6 */ unsigned short unk6;
+    /* 0x8 */ unsigned int unk8;
+    /* 0xC */ unsigned short unkC;
+    /* 0xE */ unsigned short unkE;
+    /* 0x10 */ unsigned int unk10;
+    /* 0x14 */ unsigned short unk14;
+    /* 0x16 */ unsigned short unk16;
+} Unk088125A4_2; /* 0x18 bytes */
+
+/* func_088AAED0 (parameter 1) */
+typedef struct Unk088AAED0_0 {
+    /* 0x0 */ char unk0[18]; /* addr */
+    /* 0x12 */ unsigned short unk12; /* local port */
+} Unk088AAED0_0; /* 0x14 bytes */
+
+/* func_088B21D0 (parameter 1), func_088B6BFC (parameter 1) */
+typedef struct Unk088B21D0_0 {
+    /* 0x0 */ signed char unk0[20];
+} Unk088B21D0_0; /* 0x14 bytes */
+
+/* func_088B2300 (parameter 1), func_088B25B4 (parameter 1) */
+typedef struct Unk088B2300_0 {
+    /* 0x0 */ signed char unk0[20];
+} Unk088B2300_0; /* 0x14 bytes */
+
+/* D_08960B9C */
+typedef struct Unk08960B9C {
+    /* 0x0 */ unsigned short unk0;
+    char pad2[0x1A];
+} Unk08960B9C; /* 0x1C bytes */
+
+/* D_0899D1AE */
+typedef struct Unk0899D1AE {
+    /* 0x0 */ unsigned short unk0; /* recipe */
+    /* 0x2 */ unsigned short unk2[11];
+} Unk0899D1AE; /* 0x18 bytes */
+
+/* D_089A4E88 */
+typedef struct Unk089A4E88 {
+    /* 0x0 */ unsigned char unk0; /* count */
+    /* 0x1 */ unsigned char unk1; /* start */
+} Unk089A4E88; /* 0x2 bytes */
+
+/* D_09CD8FB0 */
+typedef struct Unk09CD8FB0 {
+    /* 0x0 */ unsigned short unk0[21];
+    /* 0x2A */ unsigned char unk2A;
+    /* 0x2B */ unsigned char unk2B;
+    /* 0x2C */ float unk2C;
+    /* 0x30 */ short unk30;
+    /* 0x32 */ unsigned char unk32;
+    /* 0x33 */ unsigned char unk33;
+} Unk09CD8FB0; /* 0x34 bytes */
+
+#endif

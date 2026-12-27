@@ -6,6 +6,7 @@
 #include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_types_game_sub.h"
 #pragma exceptions off
 
 /* func_09CAF468_game_sub (game_sub.ovl, ULES01213)
@@ -30,10 +31,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Col {
-    u8 r, g, b, a;
-} Col;
-
 extern "C" {
 
 extern u32 *D_089CC000;
@@ -42,8 +39,8 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
 
 extern Mtx *func_08865F68(UnkObj_A *, s16);
-extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
-extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
+extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Unk09C34320_1 *out);
+extern void func_09C34320_game_sub(Unk09D19760 *unused, Unk09C34320_1 *out);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern void func_08862354(Mtx *, char *);
 extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
@@ -229,7 +226,7 @@ void Unk089BE070::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     Mtx r;
     Mtx tmp;
-    Col col;
+    Unk09C34320_1 col;
     f32 fa;
     f32 fu;
     f32 fv;
@@ -279,14 +276,14 @@ void Unk089BE070::vfunc_10(Unk09D19760_19BC0 *arg1) {
     }
     if (this->unk60 & 0x10) {
         func_08852618(D_089CC438, this->unk100, &fa, (f32)this->unk38);
-        col.a = (u32)(255.0f * fa);
+        col.unk3 = (u32)(255.0f * fa);
     }
     if ((this->unk60 & 8) || (this->unk90 & 0x20)) {
-        func_08862800(this->unk2C, this->unk92, col.r, col.g, col.b);
-        func_088629DC(this->unk2C, this->unk92, col.r, col.g, col.b);
+        func_08862800(this->unk2C, this->unk92, col.unk0, col.unk1, col.unk2);
+        func_088629DC(this->unk2C, this->unk92, col.unk0, col.unk1, col.unk2);
     }
     if ((this->unk60 & 8) || (this->unk60 & 0x10)) {
-        func_08862BB8(this->unk2C, this->unk92, col.a);
+        func_08862BB8(this->unk2C, this->unk92, col.unk3);
     }
     func_08862D34(this->unk2C, this->unk92, (u8)((this->unk90 & 0xF000) >> 12));
     if (this->unk90 & 0x80) {

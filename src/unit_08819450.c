@@ -9,6 +9,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
@@ -21,17 +22,6 @@ typedef struct {
 } Item;
 
 typedef struct {
-    u8 kind;
-    s8 count;
-} Slot;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1[7];
-    Slot slot[4];
-} Rec;
-
-typedef struct {
     s16 x;
     s16 y;
 } Pos;
@@ -39,7 +29,7 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern Item D_0899D198[];
-extern Rec D_089779D4[];
+extern Unk089779D4 D_089779D4[];
 extern Pos D_0893AF54[];
 extern u16 D_089ACC70[];
 extern u16 D_089AC87C;
@@ -61,8 +51,8 @@ extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_08819450(Unk089CBBEC *arg0, u16 id, s16 x, s16 y, s32 mode) {
     Item *item;
-    Rec *rec;
-    Slot *slot;
+    Unk089779D4 *rec;
+    Unk089779D4_8 *slot;
     s32 i;
     Pos *pos;
 
@@ -87,23 +77,23 @@ void func_08819450(Unk089CBBEC *arg0, u16 id, s16 x, s16 y, s32 mode) {
         break;
     case 1:
         rec = &D_089779D4[item->unk16];
-        slot = rec->slot;
+        slot = rec->unk8;
         i = 0;
         pos = D_0893AF54;
         do {
             func_08890DFC(D_08A631A8, x + pos->x, y + pos->y);
-            if (slot->kind == 0) {
+            if (slot->unk0 == 0) {
                 if (i == 0) {
                     func_0889134C(D_08A631A8, &D_08938478, func_0885151C(D_089CC438, D_089AC9D2));
                 }
                 break;
             }
             func_08890DE8(D_08A631A8, 12, 14);
-            func_0889134C(D_08A631A8, &D_08938478, func_0885151C(D_089CC438, D_089ACC70[slot->kind]));
-            if (slot->kind != 1) {
+            func_0889134C(D_08A631A8, &D_08938478, func_0885151C(D_089CC438, D_089ACC70[slot->unk0]));
+            if (slot->unk0 != 1) {
                 func_08890DE8(D_08A631A8, 14, 14);
                 func_08890DFC(D_08A631A8, x + pos->x + 0x3C, y + pos->y);
-                func_0889134C(D_08A631A8, func_0885151C(D_089CC438, D_089AC87E), slot->count);
+                func_0889134C(D_08A631A8, func_0885151C(D_089CC438, D_089AC87E), slot->unk1);
             }
             i++;
             pos++;

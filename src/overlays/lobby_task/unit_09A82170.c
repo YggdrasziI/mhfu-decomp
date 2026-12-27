@@ -5,6 +5,7 @@
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -36,31 +37,15 @@ typedef struct Pos {
     s16 y;
 } Pos;
 
-typedef struct Mat {
-    /* 0x0 */ u8 id;
-    /* 0x1 */ s8 num;
-} Mat;
-
-typedef struct Recipe {
-    /* 0x0 */ u8 unk0;
-    /* 0x1 */ u8 unk1[7];
-    /* 0x8 */ Mat mat[4];
-} Recipe;
-
-typedef struct ItemRec {
-    /* 0x00 */ u16 recipe;
-    /* 0x02 */ u16 unk2[11];
-} ItemRec;
-
-extern ItemRec D_0899D1AE[];
-extern Recipe D_089779D4[];
+extern Unk0899D1AE D_0899D1AE[];
+extern Unk089779D4 D_089779D4[];
 
 /* Draws the (up to four) entries of a record, name and signed value, then its first byte. */
 void func_09A82170_lobby_task(Unk09B23698 *self, u16 id, s16 x, s16 y, s32 flag) {
     Pos a[4] = {{0, 0}, {0, 0x10}, {0x60, 0}, {0x60, 0x10}};
     Pos b[4] = {{0, 0}, {0x6C, 0}, {0, 0x10}, {0x6C, 0x10}};
-    Recipe *rec;
-    Mat *m;
+    Unk089779D4 *rec;
+    Unk089779D4_8 *m;
     u16 px;
     s32 i;
     Pos *pa;
@@ -69,8 +54,8 @@ void func_09A82170_lobby_task(Unk09B23698 *self, u16 id, s16 x, s16 y, s32 flag)
 
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
-    rec = &D_089779D4[D_0899D1AE[id].recipe];
-    for (i = 0, m = rec->mat, pa = a, pb = b; i < 4; i++, pa++, pb++, m++) {
+    rec = &D_089779D4[D_0899D1AE[id].unk0];
+    for (i = 0, m = rec->unk8, pa = a, pb = b; i < 4; i++, pa++, pb++, m++) {
         if (flag == 0) {
             px = x + (u16)pa->x;
             py = y + (u16)pa->y;
@@ -79,23 +64,23 @@ void func_09A82170_lobby_task(Unk09B23698 *self, u16 id, s16 x, s16 y, s32 flag)
             py = y + (u16)pb->y;
         }
         func_08890DFC(D_08A631A8, px, py);
-        if (m->id == 0) {
+        if (m->unk0 == 0) {
             if (i == 0) {
                 func_0889134C(D_08A631A8, D_09B04160_lobby_task, func_0885151C(D_089CC438, D_089AC9D2));
             }
             break;
         }
         func_08890DE8(D_08A631A8, 0xC, 0xE);
-        func_0889134C(D_08A631A8, D_09B04160_lobby_task, func_0885151C(D_089CC438, D_089ACC70[m->id]));
-        if (m->id != 1) {
+        func_0889134C(D_08A631A8, D_09B04160_lobby_task, func_0885151C(D_089CC438, D_089ACC70[m->unk0]));
+        if (m->unk0 != 1) {
             func_08890DE8(D_08A631A8, 0xE, 0xE);
             func_08890DFC(D_08A631A8, (u16)(px + 0x3C), py);
             if (flag == 0) {
-                func_0889134C(D_08A631A8, D_09B04260_lobby_task, m->num);
+                func_0889134C(D_08A631A8, D_09B04260_lobby_task, m->unk1);
             } else {
                 func_0889134C(D_08A631A8, D_09B04268_lobby_task,
                               func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04DE0_lobby_task),
-                              m->num);
+                              m->unk1);
             }
         }
     }

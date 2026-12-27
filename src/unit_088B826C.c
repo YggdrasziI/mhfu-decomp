@@ -5,23 +5,20 @@
  */
 
 #include "unk_msg.h"
-
-typedef struct {
-    s32 w[15];
-} T3C;
+#include "unk_types_boot.h"
 
 extern u8 func_088B8164(float);
 extern s32 func_088B81F8(float);
-extern s32 func_0889EADC(s32, s32, T3C *);
+extern s32 func_0889EADC(s32, s32, Unk0889EADC_2 *);
 
-s32 func_088B826C(float f, s32 arg0, s32 arg1, T3C *src) {
-    T3C t = { 0 };
+s32 func_088B826C(float f, s32 arg0, s32 arg1, Unk0889EADC_2 *src) {
+    Unk0889EADC_2 t = { 0 };
 
     if (src != 0) {
         t = *src;
     }
-    t.w[0] |= 0x1100;
-    t.w[13] = func_088B8164(f) & 0xFF;
-    t.w[9] = func_088B81F8(f);
+    t.unk0[0] |= 0x1100;
+    t.unk0[13] = func_088B8164(f) & 0xFF;
+    t.unk0[9] = func_088B81F8(f);
     return func_0889EADC(arg0, arg1, &t);
 }

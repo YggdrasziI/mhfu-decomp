@@ -9,21 +9,13 @@
  */
 #include "unk_draw.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-
-typedef struct {
-    s16 u;
-    s16 v;
-    s16 du;
-    s16 dv;
-    u16 unk8;
-    u16 unkA;
-} Ent;
 
 typedef struct {
     s32 n0;
@@ -33,7 +25,7 @@ typedef struct {
     u32 w2[3];
 } Cmd;
 
-extern Ent D_089391A8[];
+extern Unk089391A8 D_089391A8[];
 extern Unk08A62C40 *D_08A62C40;
 extern void func_088314A0(Unk089CBBEC *, s32, s32);
 extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
@@ -71,7 +63,7 @@ static inline s32 push(Unk08A62C40 *l, Cmd *c, s32 id) {
 
 void func_0882AF70(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, s32 idx) {
     Cmd c;
-    Ent *e;
+    Unk089391A8 *e;
 
     e = &D_089391A8[idx];
     func_088314A0(arg0, e->unk8, e->unkA);
@@ -88,7 +80,7 @@ void func_0882AF70(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, s32 idx) {
     c.w[5] = ((y & 0xFFFF) + (h & 0xFFFF)) & 0xFFFF;
     c.w2[2] = 0x08000000;
     c.w[7] = 0xC9000100;
-    c.w[0] = (e->v << 16) | e->u;
-    c.w[3] = ((e->v + e->dv) << 16) | (e->u + e->du);
+    c.w[0] = (e->unk2 << 16) | e->unk0;
+    c.w[3] = ((e->unk2 + e->unk6) << 16) | (e->unk0 + e->unk4);
     push(D_08A62C40, &c, arg0->unk534);
 }

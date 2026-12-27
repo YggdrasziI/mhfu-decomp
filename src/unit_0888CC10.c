@@ -4,6 +4,7 @@
  */
 #include "unk_ground.h"
 #include "unk_camera.h"
+#include "unk_types_boot.h"
 
 /* func_0888CC10: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
@@ -12,12 +13,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct {
-    u16 id;
-    u16 size;
-    u16 flags;
-} Entry;
 
 /* 0x30-byte key of the table at +0xE0, ended by a negative frame. */
 typedef struct {
@@ -31,7 +26,7 @@ typedef struct {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D1A060 *D_09D1A060;
-extern Entry D_0893843C[];
+extern Unk0893843C D_0893843C[];
 
 extern void func_088140C4(Unk089CBBE4 *, Vec *);
 extern s32 func_09C3AAA8(Unk09D1A060 *, Vec *, Vec *, f32, Vec *, u16);
@@ -96,7 +91,7 @@ u8 func_0888CC10(Unk089CBBE4_B0 *arg0) {
     Unk089CBBE4_B0_A0_5 *cam;
     Key *k;
     s32 frame;
-    Entry *e;
+    Unk0893843C *e;
     Unk089CBBE4 *g;
     Vec tmp50;
     Vec tmp40;
@@ -114,7 +109,7 @@ u8 func_0888CC10(Unk089CBBE4_B0 *arg0) {
     frame = arg0->unk94 * 2;
     k = ((Key *)arg0->unkA0.view5.unk40);
     e = &D_0893843C[arg0->unkA0.view5.unk9C];
-    if (e->flags & 2) {
+    if (e->unk4 & 2) {
         func_088140C4((Unk089CBBE4 *)g, &tmp50);
         vec_copy(&tmp50, &cam->unk0);
     }
@@ -145,7 +140,7 @@ u8 func_0888CC10(Unk089CBBE4_B0 *arg0) {
         }
         k++;
     }
-    if (e->flags & 1) {
+    if (e->unk4 & 1) {
         /* read through &cam->unk0 (+0x50), not arg0->unkF0: the original uses 0x50(s3) */
         pl = (Unk088CE05C *)cam->unk50;
         if (pl != 0) {
@@ -155,7 +150,7 @@ u8 func_0888CC10(Unk089CBBE4_B0 *arg0) {
             vec_add3(&arg0->unk10, &pl->unk200, &arg0->unk10);
         }
     }
-    if (e->flags & 2) {
+    if (e->unk4 & 2) {
         rad28 = 28.0f;
         mask = 0x8009;
         if (func_09C3AAA8(D_09D1A060, &cam->unk0, &arg0->unk0, rad28, &tmp30, mask) != 0) {

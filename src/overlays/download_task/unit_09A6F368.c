@@ -5,6 +5,7 @@
  */
 #include "unk_download.h"
 #include "unk_browser.h"
+#include "unk_types_download_task.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -18,18 +19,10 @@ extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 extern Unk09B950F0 *D_09AAD8A8_download_task[];
 
-typedef struct Result {
-    s32 *data;        /* 0x0 */
-    s8 result;        /* 0x4 */
-    u16 h6;           /* 0x6 */
-    u16 h8;           /* 0x8 */
-    s32 size;         /* 0xC */
-} Result;
-
 extern char D_09A9DB60_download_task[];
 extern u32 D_09AAE4F8_download_task;
 extern u32 D_09AAE500_download_task;
-extern Result *func_09A68228_download_task(char **);
+extern Unk09A68228_r *func_09A68228_download_task(char **);
 extern s32 func_09A68410_download_task(char **);
 extern void func_09A6EF80_download_task(s32);
 extern u32 strlen(char *);
@@ -155,7 +148,7 @@ void func_09A6F6A8_download_task(u8 *p, u32 *out) {
 
 s32 func_09A6F8F0_download_task(void) {
     s8 err = 0;
-    Result *r;
+    Unk09A68228_r *r;
     s32 size;
     u8 *p;
 
@@ -170,8 +163,8 @@ s32 func_09A6F8F0_download_task(void) {
     if (r == 0) {
         return 0;
     }
-    if (r->data == 0 || r->result != 0) {
-        func_09A6EF80_download_task(r->result);
+    if (r->unk0 == 0 || r->unk4 != 0) {
+        func_09A6EF80_download_task(r->unk4);
         D_09AAD8A8_download_task[D_09AAD6E0_download_task->unk8878]->unk5 = 2;
         D_09AAD6E0_download_task->unk37 = 8;
         D_09AAD6E0_download_task->unk848 = 0;
@@ -181,7 +174,7 @@ s32 func_09A6F8F0_download_task(void) {
     D_09AAD6E0_download_task->unk8870 = 1;
     p = D_09AAD6E0_download_task->unk886C;
     if (D_09AAD6E0_download_task->unk8871 == 0) {
-        if (r->size != D_09AAE500_download_task) {
+        if (r->unkC != D_09AAE500_download_task) {
             err = 1;
         } else {
             s32 sum = 0;
@@ -195,7 +188,7 @@ s32 func_09A6F8F0_download_task(void) {
             }
         }
     } else if (D_09AAD6E0_download_task->unk8871 == 1) {
-        if (r->size < 0) {
+        if (r->unkC < 0) {
             err = 1;
         } else if (strncmp(D_09A9DB60_download_task, p, strlen(D_09A9DB60_download_task)) != 0) {
             err = 1;

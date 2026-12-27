@@ -7,19 +7,17 @@
  * 0x8000. Returns 0.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef int s32;
 
-typedef struct {
-    s8 b[0x14];
-} Id;
-
 extern s32 func_088B04B4(char *);
-extern void func_088AE718(Id *, char *, char *);
+extern void func_088AE718(Unk088AE718_0 *, char *, char *);
 extern void func_088B6A08(unsigned short, s32, void *);
 
 s32 func_088B09D0(char *arg0, char *arg1, s32 arg2, char *arg3) {
-    Id id;
+    Unk088AE718_0 id;
 
     if (!func_088B04B4(arg0)) {
         func_088B6A08(0x8000, arg2, arg3);

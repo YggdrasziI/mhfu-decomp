@@ -2,6 +2,7 @@
 #include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -9,12 +10,8 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    u8 c[4];
-} Rgb;
-
 extern u8 *D_09A0B544;
-extern Rgb D_0893AF74[];
+extern Unk0893AF74 D_0893AF74[];
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 
@@ -33,7 +30,7 @@ void func_0883B53C(Unk089CBBEC *p, s16 x, s16 y, s32 idx, s32 mode) {
     s16 ty;
     s32 col;
     s32 off;
-    Rgb *c;
+    Unk0893AF74 *c;
 
     tx = x + 0x48;
     ty = y - 1;
@@ -49,17 +46,17 @@ void func_0883B53C(Unk089CBBEC *p, s16 x, s16 y, s32 idx, s32 mode) {
         case 3:
             c = &D_0893AF74[func_0889E1BC(D_09A0B544, idx)];
             if ((s32)(D_09A0B544[off + 0x63A] != 0) == 1) {
-                func_0882B624(p, tx, ty, c->c[0], c->c[1], c->c[2], 0x8C, 0);
+                func_0882B624(p, tx, ty, c->unk0[0], c->unk0[1], c->unk0[2], 0x8C, 0);
             } else {
-                func_0882B624(p, tx + 7, ty, c->c[0], c->c[1], c->c[2], 0x8B, 0);
+                func_0882B624(p, tx + 7, ty, c->unk0[0], c->unk0[1], c->unk0[2], 0x8B, 0);
             }
             break;
         case 4:
             c = &D_0893AF74[func_0889E1BC(D_09A0B544, idx)];
             if ((s32)(D_09A0B544[off + 0x63A] != 0) == 1) {
-                func_0882B624(p, tx, ty, c->c[0], c->c[1], c->c[2], 0x8C, 0);
+                func_0882B624(p, tx, ty, c->unk0[0], c->unk0[1], c->unk0[2], 0x8C, 0);
             } else if (D_08A631A0->unkF7A554 & 0x10) {
-                func_0882B624(p, tx + 7, ty, c->c[0], c->c[1], c->c[2], 0x8B, 0);
+                func_0882B624(p, tx + 7, ty, c->unk0[0], c->unk0[1], c->unk0[2], 0x8B, 0);
             }
             break;
         }

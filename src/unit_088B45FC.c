@@ -8,6 +8,8 @@
  * dispatches the phase of the record D_09A440E4 (as func_088B3130).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -29,32 +31,22 @@ typedef struct {
     F2 p1;
 } Result;
 
-typedef struct {
-    char unk0[0x20];
-    u8 unk20;
-    u8 unk21;
-    char unk22;
-    u8 unk23;
-    char unk24[2];
-    u16 unk26;
-} Record;
-
 extern char D_09A440BC[];
 extern char D_09A440E4[];
 
-extern void func_088B455C(Record *);
-extern void func_088B45B0(Record *);
-extern void func_088B46EC(Record *);
-extern void func_088B4858(Record *);
-extern void func_088B48A4(Record *);
+extern void func_088B455C(Unk088B48A4_0 *);
+extern void func_088B45B0(Unk088B48A4_0 *);
+extern void func_088B46EC(Unk088B48A4_0 *);
+extern void func_088B4858(Unk088B48A4_0 *);
+extern void func_088B48A4(Unk088B48A4_0 *);
 
 void func_088B45FC(Result *arg0) {
     Result res;
-    Record *r;
+    Unk088B48A4_0 *r;
 
     res.p0 = arg0->p0;
     res.p1 = arg0->p1;
-    r = (Record *) D_09A440BC;
+    r = (Unk088B48A4_0 *) D_09A440BC;
 
     if (*(s8 *) &res.p1.a == 0) {
         r->unk23 = 1;
@@ -67,7 +59,7 @@ void func_088B45FC(Result *arg0) {
 }
 
 void func_088B4670(void) {
-    Record *p = (Record *) D_09A440E4;
+    Unk088B48A4_0 *p = (Unk088B48A4_0 *) D_09A440E4;
 
     if (p->unk20 != 0) {
         switch (p->unk21) {

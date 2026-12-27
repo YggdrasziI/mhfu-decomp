@@ -9,18 +9,13 @@
 #include "unk_result.h"
 #include "unk_quest.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct {
-    char pad0[0x10];
-    s32 unk10;
-    char pad14[4];
-} Item18;
 
 typedef struct {
     char pad0[0x404];
@@ -36,7 +31,7 @@ extern u8 D_089A870A[10][3];
 extern u8 D_089A8728;
 extern u8 D_089A8729;
 extern u8 D_089A872A;
-extern Item18 D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 
 extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_0886A35C(Unk08A62C7C *, s32);

@@ -13,6 +13,7 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef short s16;
@@ -32,14 +33,6 @@ typedef struct {
     s32 time;
     s32 unk4;
 } TimeEntry;
-
-typedef struct {
-    u8 kind;
-    s16 a;
-    s16 b;
-    s16 c;
-    s32 unk8;
-} Msg;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
@@ -66,7 +59,7 @@ extern s16 func_0886E060(Unk08A62C7C *, s32);
 extern s32 func_08870194(Unk08A62C7C *);
 extern u8 func_0887276C(Unk08A62C7C *, u8);
 extern void func_0886F65C(Unk08A62C7C *, char *);
-extern void func_088AB514(Unk09A1DAEC *, u8, Msg *);
+extern void func_088AB514(Unk09A1DAEC *, u8, Unk088AB514_2 *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
@@ -88,7 +81,7 @@ static inline s32 get_entry(Unk09C121B0 *base, s32 i) {
 
 s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
     char buf[0x80];
-    Msg msg;
+    Unk088AB514_2 msg;
     Cmd *cmd;
     s32 t;
     s32 n;
@@ -246,10 +239,10 @@ s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
             D_089CC438->unk2E = 3;
             pc++;
             arg0->unk110 |= 1 << (D_089CC438->unk28 + 8);
-            msg.kind = 2;
-            msg.a = 0;
-            msg.b = 0;
-            msg.c = 0;
+            msg.unk0 = 2;
+            msg.unk2 = 0;
+            msg.unk4 = 0;
+            msg.unk6 = 0;
             func_088AB514(D_09A1DAEC, 6, &msg);
             continue;
         case 0x2D:
@@ -276,10 +269,10 @@ s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
             D_089CC438->unk2E = 5;
             pc++;
             arg0->unk6 = 5;
-            msg.kind = 4;
-            msg.a = 0;
-            msg.b = 0;
-            msg.c = 0;
+            msg.unk0 = 4;
+            msg.unk2 = 0;
+            msg.unk4 = 0;
+            msg.unk6 = 0;
             func_088AB514(D_09A1DAEC, 6, &msg);
             continue;
         case 0x1F:
@@ -324,10 +317,10 @@ s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
             pc++;
             arg0->unk6 = 5;
             func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5B0));
-            msg.kind = 0xA;
-            msg.a = 0;
-            msg.b = 0;
-            msg.c = 0;
+            msg.unk0 = 0xA;
+            msg.unk2 = 0;
+            msg.unk4 = 0;
+            msg.unk6 = 0;
             func_088AB514(D_09A1DAEC, 6, &msg);
             continue;
         case 0x26:
@@ -341,10 +334,10 @@ s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
             D_089CC438->unk2E = 3;
             pc++;
             arg0->unk110 |= 1 << (D_089CC438->unk28 + 8);
-            msg.kind = 0xB;
-            msg.a = 0;
-            msg.b = 0;
-            msg.c = 0;
+            msg.unk0 = 0xB;
+            msg.unk2 = 0;
+            msg.unk4 = 0;
+            msg.unk6 = 0;
             func_088AB514(D_09A1DAEC, 6, &msg);
             continue;
         case 0x28:

@@ -7,14 +7,9 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_vec.h"
+#include "unk_types_game_sub.h"
 
 typedef float f32;
-
-typedef struct {
-    Vec a;      /* 0x00 */
-    Vec b;      /* 0x10 */
-    f32 r;      /* 0x20 */
-} Src;
 
 typedef struct {
     Vec a;      /* 0x00 */
@@ -76,15 +71,15 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09C344D8_game_sub(Src *src, Dst *dst) {
+void func_09C344D8_game_sub(Unk09C344D8_0 *src, Dst *dst) {
     Vec t __attribute__((aligned(16)));
 
-    vec_copy(&dst->a, &src->a);
-    vec_copy(&dst->b, &src->b);
-    dst->r = src->r;
-    vec_sub(&dst->d, &src->b, &src->a);
-    vec_add(&t, &src->a, &src->b);
+    vec_copy(&dst->a, &src->unk0);
+    vec_copy(&dst->b, &src->unk10);
+    dst->r = src->unk20;
+    vec_sub(&dst->d, &src->unk10, &src->unk0);
+    vec_add(&t, &src->unk0, &src->unk10);
     vec_scale(&dst->c, &t, 0.5f);
-    dst->len = vec_dist(&src->a, &dst->c);
-    dst->len += src->r;
+    dst->len = vec_dist(&src->unk0, &dst->c);
+    dst->len += src->unk20;
 }

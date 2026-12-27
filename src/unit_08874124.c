@@ -4,27 +4,22 @@
  */
 #include "unk_result.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    u16 id;
-    u16 unk2;
-    u16 key;
-} Entry;
-
-extern Entry D_089A8624[];
+extern Unk089A8624 D_089A8624[];
 extern Unk089CC438 *D_089CC438;
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 
 s32 func_08874124(Unk08A62CB4 *arg0, s32 arg1) {
-    Entry *p = D_089A8624;
+    Unk089A8624 *p = D_089A8624;
     s32 i = 0;
 
     do {
-        if (p->key == arg1) {
-            arg1 = p->id;
+        if (p->unk4 == arg1) {
+            arg1 = p->unk0;
             if (arg1 != 0x164) {
                 switch (func_0884FB38(D_089CC438, arg1)) {
                 case 0:

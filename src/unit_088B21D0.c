@@ -7,14 +7,12 @@
  * func_088B1204).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[0x14];
-} Id;
 
 extern char *func_088AFE78(void);
 extern void memset(void *, s32, s32);
@@ -24,9 +22,9 @@ extern s32 func_088B012C(char *);
 extern void func_088B01BC(u8, char *);
 extern void func_088AFFE8(char *, u8);
 
-void func_088B21D0(Id *arg0, u8 arg1) {
+void func_088B21D0(Unk088B21D0_0 *arg0, u8 arg1) {
     char *h;
-    Id id;
+    Unk088B21D0_0 id;
 
     h = func_088AFE78();
     memset(&id, 0, sizeof(id));
@@ -35,7 +33,7 @@ void func_088B21D0(Id *arg0, u8 arg1) {
     func_088AFFE8(h, arg1);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
-        id = *(Id *) (h + 4);
+        id = *(Unk088B21D0_0 *) (h + 4);
     }
     *arg0 = id;
 }

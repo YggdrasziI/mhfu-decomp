@@ -7,6 +7,7 @@
 #include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_game.h"
+#include "unk_types_game_sub.h"
 #pragma exceptions off
 
 /* func_09CA7180_game_sub (game_sub.ovl, ULES01213)
@@ -24,18 +25,12 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Entry {
-    u8 b0;
-    char pad1[0xF];
-    Vec pos;
-} Entry;
-
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Entry D_09CE2150_game_sub[];
+extern Unk09CE2150 D_09CE2150_game_sub[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
@@ -69,7 +64,7 @@ static inline f32 vsinf(f32 a) {
 
 static inline u8 is_active(void) {
     Unk09A4F060 *g = D_09A4F060;
-    if (g->unkA2C8 == 1 && (s32)(D_09CE2150_game_sub[g->unk288].b0 == 1) == 1) {
+    if (g->unkA2C8 == 1 && (s32)(D_09CE2150_game_sub[g->unk288].unk0 == 1) == 1) {
         return 1;
     }
     return 0;
@@ -93,7 +88,7 @@ void Unk089BDFF8::vfunc_20() {
         this->unk40 = 0;
     }
     ang = 6.2831855f * ((f32)this->unk3A * 360.0f / 65536.0f / 360.0f);
-    vec_load(&base, &D_09CE2150_game_sub[D_09A4F060->unk288].pos);
+    vec_load(&base, &D_09CE2150_game_sub[D_09A4F060->unk288].unk10);
     out.x = base.x + 1400.0f * vsinf(3.0f * ang);
     out.y = base.y + 1400.0f * vsinf(4.0f * ang);
     out.z = base.z + 1400.0f * vsinf(5.0f * ang);

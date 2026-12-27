@@ -5,22 +5,17 @@
 #include "unk_files.h"
 #include "unk_camera.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    u16 id;
-    u16 size;
-    u16 flags;
-} Entry;
-
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Entry D_0893843C[];
+extern Unk0893843C D_0893843C[];
 extern u16 D_0893843E[];
 extern char *func_088B89B0(s32, s32);
 extern u8 func_0888CC10(Unk089CBBE4_B0 *);
@@ -30,7 +25,7 @@ s32 func_0888C9F8(Unk089CBBE4_B0 *arg0) {
     Unk089CBBE4 *g = D_089CBBE4;
     s32 ret;
     s32 i;
-    Entry *e = 0;
+    Unk0893843C *e = 0;
     s32 p;
     Unk09A4F0D0 *r;
 
@@ -42,8 +37,8 @@ s32 func_0888C9F8(Unk089CBBE4_B0 *arg0) {
     switch (arg0->unk9C) {
     case 0:
         s->unk40 = 0;
-        for (i = 0; D_0893843C[i].id != 0xFFFF; i++) {
-            if (s->unk4E == D_0893843C[i].id) {
+        for (i = 0; D_0893843C[i].unk0 != 0xFFFF; i++) {
+            if (s->unk4E == D_0893843C[i].unk0) {
                 r = D_09A4F0D0;
                 if (r->unk0[0].unk0 & 2) {
                     p = r->unk0[0].unk4;
@@ -62,7 +57,7 @@ s32 func_0888C9F8(Unk089CBBE4_B0 *arg0) {
             ret = 1;
             break;
         }
-        if (e->flags & 4) {
+        if (e->unk4 & 4) {
             s->unk9A = 1;
         }
         arg0->unk94 = 0;

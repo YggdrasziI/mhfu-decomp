@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A659E8_lobby_task.
  */
 #include "unk_lobby_parts.h"
+#include "unk_types_lobby_task.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -11,28 +12,16 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Ent {
-    s32 price;
-    s32 state;
-    u16 id;
-    u16 padA;
-} Ent; /* 0xC */
-
-typedef struct Item {
-    u16 price;
-    u16 unk2;
-} Item;
-
 /* The table starts 2 bytes lower; the price is the second half of each record. */
-extern Item D_09B02E0A_lobby_task[];
+extern Unk09B02E0A D_09B02E0A_lobby_task[];
 
 extern u8 func_09A65450_lobby_task(Unk09B22D70_DAE0 *, u32);
 
-void func_09A659E8_lobby_task(Unk09B22D70_DAE0 *self, Ent *e, u16 id) {
-    e->id = id;
-    e->price = D_09B02E0A_lobby_task[id].price;
-    e->state = 0;
-    if (func_09A65450_lobby_task(self, e->price) == 0) {
-        e->state = 1;
+void func_09A659E8_lobby_task(Unk09B22D70_DAE0 *self, Unk09A65A78_1 *e, u16 id) {
+    e->unk8 = id;
+    e->unk0 = D_09B02E0A_lobby_task[id].unk0;
+    e->unk4 = 0;
+    if (func_09A65450_lobby_task(self, e->unk0) == 0) {
+        e->unk4 = 1;
     }
 }

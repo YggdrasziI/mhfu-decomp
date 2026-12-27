@@ -8,15 +8,13 @@
  * func_088B2854.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[0x14];
-} Id;
 
 typedef struct {
     char unk0[0xC8];
@@ -31,10 +29,10 @@ extern Rec D_09A299B0[];
 
 extern void memcpy(void *, void *, s32);
 extern s32 func_088B04EC(Rec *);
-extern void func_088B2854(Id *, Rec *, u8 *, Rec *);
+extern void func_088B2854(Unk088B2854_0 *, Rec *, u8 *, Rec *);
 
 void func_088B2FFC(u8 *arg0) {
-    Id a;
+    Unk088B2854_0 a;
     s32 i;
     Rec *rec;
 

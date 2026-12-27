@@ -12,6 +12,7 @@
 #include "unk_objects.h"
 #include "unk_lists.h"
 #include "unk_game.h"
+#include "unk_types_game_task.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -23,18 +24,6 @@ typedef float f32;
 typedef void (Unk09C18FD0_502C::*PMF)();
 typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
-typedef struct Row {
-    s16 h0;
-    s16 h2;
-    f32 f4;
-    f32 f8;
-    f32 fC;
-    f32 f10;
-    char pad14[0xA];
-    u8 b1E;
-    u8 b1F;
-} Row;
-
 extern "C" {
 
 /* The same matrix seen as rows. */
@@ -42,18 +31,10 @@ typedef struct RowMtx {
     Vec r[4];
 } RowMtx;
 
-typedef struct Var {
-    f32 f0;
-    f32 f4;
-    f32 f8;
-    f32 fC;
-    char pad10[8];
-} Var;
-
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Row D_09C0BD40_game_task[];
-extern Var D_09C06040_game_task[];
+extern Unk09C0BD40 D_09C0BD40_game_task[];
+extern Unk09C06040 D_09C06040_game_task[];
 extern UnkRec28_B *D_09C05D18_game_task[];
 extern char D_09C05EB8_game_task[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -424,10 +405,10 @@ void Unk089BD72C::vfunc_14(s32 arg1) {
 
 void Unk089BD72C::vfunc_20() {
     Vec v;
-    Row *row;
+    Unk09C0BD40 *row;
     Unk089BD72C_E0 *hit;
     Unk088CE05C *e;
-    Var *var;
+    Unk09C06040 *var;
     Mtx *m;
     Unk09C18FD0_50A0 *n;
     u16 ay;
@@ -445,14 +426,14 @@ void Unk089BD72C::vfunc_20() {
     case 2:
     case 1:
     case 4:
-        if (row->h0 == 2) {
+        if (row->unk0 == 2) {
             this->func_09B67638_game_task(9);
         } else {
             this->func_09B67638_game_task(0x1009);
         }
         break;
     default:
-        if (row->h0 == 2) {
+        if (row->unk0 == 2) {
             this->func_09B67638_game_task(0x19);
         } else {
             this->func_09B67638_game_task(0x1019);
@@ -485,8 +466,8 @@ void Unk089BD72C::vfunc_20() {
     this->unk66 = this->unk90[1];
     var = &D_09C06040_game_task[hit->unkD];
     fl = hit->unk12;
-    amp = row->f8 * var->f4;
-    amp2 = row->f10 * var->fC;
+    amp = row->unk8 * var->unk4;
+    amp2 = row->unk10 * var->unkC;
     if (fl & 2) {
         amp2 *= 2.0f;
     } else if (fl & 4) {
@@ -494,8 +475,8 @@ void Unk089BD72C::vfunc_20() {
     }
     this->unkA0.x = 0.0f;
     this->unkA0.y = 0.0f;
-    this->unkA0.z = row->f4 + var->f0 + amp * this->func_09B8F060_game_task(this->unkD0, 0x10);
-    switch (row->h0) {
+    this->unkA0.z = row->unk4 + var->unk0 + amp * this->func_09B8F060_game_task(this->unkD0, 0x10);
+    switch (row->unk0) {
     case 0:
         this->unkA0.z *= 1.0f - 0.2f * (f32)(u32)this->unk8B;
         break;
@@ -503,10 +484,10 @@ void Unk089BD72C::vfunc_20() {
     vec_rot_x(&this->unkA0, ANG(this->unk90[0]));
     vec_rot_y(&this->unkA0, ANG(this->unk90[1]));
     this->unkB0.x = 0.0f;
-    this->unkB0.y = -(row->fC + var->f8) + amp2 * this->func_09B8F060_game_task(this->unkD0 >> 1, 0xF);
+    this->unkB0.y = -(row->unkC + var->unk8) + amp2 * this->func_09B8F060_game_task(this->unkD0 >> 1, 0xF);
     this->unkB0.z = 0.0f;
     vec_copy(&this->unk40, &this->unk50);
-    if (row->h2 != -1) {
+    if (row->unk2 != -1) {
         this->func_09B8E628_game_task();
     }
     this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
@@ -572,14 +553,14 @@ void Unk089BD72C::vfunc_28() {
 
 /* func_09B8D880_game_task */
 void Unk089BD72C::vfunc_2C() {
-    Row *row = &D_09C0BD40_game_task[this->unkD];
+    Unk09C0BD40 *row = &D_09C0BD40_game_task[this->unkD];
 
     if (this->unk8B == 0xFF) {
         set_step(this, &Unk09C18FD0_502C::vfunc_28);
         move_node(this);
         return;
     }
-    switch (row->b1E) {
+    switch (row->unk1E) {
     case 0:
     case 1:
     default:
@@ -587,7 +568,7 @@ void Unk089BD72C::vfunc_2C() {
         move_node(this);
         return;
     case 2:
-        if (++this->unk8A < row->b1F) {
+        if (++this->unk8A < row->unk1F) {
             this->unkC4 = 2;
         } else {
             this->unk14 = 0;

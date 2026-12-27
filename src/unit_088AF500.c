@@ -9,14 +9,12 @@
  * and the status (func_088AF5E4, reply dropped).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[0x14];
-} Id;
 
 extern u8 D_09A1FDE0;
 
@@ -31,11 +29,11 @@ extern s32 func_088AF848(char *);
 extern void func_088AFAD0(char *);
 extern u8 func_088AFBC0(void);
 extern void func_088B12E8(char *);
-extern void func_088AF5E4(Id *, char *, u16);
+extern void func_088AF5E4(Unk088AF5E4_0 *, char *, u16);
 
 void func_088AF500(void) {
     char rec[0xC8];
-    Id id;
+    Unk088AF5E4_0 id;
     u16 status;
     char *n;
 

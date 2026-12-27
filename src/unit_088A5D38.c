@@ -3,13 +3,9 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
-typedef int s32;
+#include "unk_types_boot.h"
 
-typedef struct {
-    s32 unk0;
-    char unk4[0x40];
-    s32 unk44;
-} T;
+typedef int s32;
 
 extern s32 D_09A0B564;
 extern s32 D_09A0B568;
@@ -17,7 +13,7 @@ extern s32 D_09A0EB50;
 extern s32 D_09A0EB68;
 extern s32 D_09A0EB6C;
 extern s32 D_09A0EB70;
-extern T D_09A0EB80[];
+extern Unk09A0EB80 D_09A0EB80[];
 extern char D_089B2710[];
 extern char D_089B2718[];
 extern char D_089B2748[];
@@ -33,7 +29,7 @@ s32 func_088A5D38(void) {
     s32 result;
     s32 temp_a0;
     s32 temp_v1;
-    T *entry;
+    Unk09A0EB80 *entry;
 
     if (sceKernelPollSema(D_09A0EB68, 1) != 0) {
         return 0;

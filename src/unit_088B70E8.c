@@ -7,6 +7,8 @@
  * dropped and announced (events 0x11, 3, 0x10), else it is polled again.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -20,13 +22,6 @@ typedef struct {
 typedef struct {
     s8 b[8];
 } Addr8;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 pad[0x11];
-} Id;
 
 /* The 0x14-byte result given to callbacks: +0x8 an argument, +0xC a
  * status byte, +0x10 a 16-bit code. */
@@ -43,46 +38,7 @@ typedef void (*ResFn)(Res *);
 
 typedef float f32;
 
-typedef struct {
-    f32 a, b, c, d;
-} F4;
-
 /* The same result copied one member at a time through float registers. */
-typedef struct {
-    F4 p0;
-    f32 p1;
-} ResF;
-
-typedef struct {
-    u8 used;
-    u8 retries;
-    u8 pad2[2];
-    ResFn cb;
-    s32 arg;
-    Id id;
-    s32 timer;
-    u8 handle[0x318];
-} Slot;
-
-typedef struct {
-    void (*fn)(void);
-    s32 unk4;
-    s32 unk8;
-    u8 padC[0x14];
-    u8 unk20;
-    u8 pad21[7];
-} Ent28;
-
-typedef struct {
-    u8 pad0[4];
-    ResFn cb;
-    s32 arg;
-    u8 pad0C[0x14];
-    u8 unk20;
-    u8 unk21;
-    u8 unk22;
-} State;
-
 typedef struct {
     Addr8 addr;
     s16 timer;
@@ -108,13 +64,13 @@ extern u8 D_09A2917E;
 extern u8 D_09A299A8;
 extern s32 func_088B04B4(void *);
 extern s32 func_088B04EC(void *);
-extern void func_088B21D0(Id *, u8);
+extern void func_088B21D0(Unk088B21D0_0 *, u8);
 extern u8 func_088B32B8(void);
-extern void func_088B5EDC(Id *, Peer *);
-extern void func_088B624C(Id *, u8);
+extern void func_088B5EDC(Unk088B21D0_0 *, Peer *);
+extern void func_088B624C(Unk088B21D0_0 *, u8);
 extern s32 func_088B6864(void *);
 extern u8 func_088B68FC(void);
-extern void func_088B75B8(Id *, Peer *);
+extern void func_088B75B8(Unk088B21D0_0 *, Peer *);
 extern void func_088B7978(Peer *);
 
 void func_088B6A80(s32 arg0);
@@ -122,10 +78,10 @@ void func_088B6A80(s32 arg0);
 /* The two bytes D_09A28B9E/F are copied as one AB structure (both loaded
  * before either store); the retry test is written `> 4` (slti $at). */
 void func_088B70E8(void) {
-    Id b4C;
-    Id b38;
-    Id b24;
-    Id b10;
+    Unk088B21D0_0 b4C;
+    Unk088B21D0_0 b38;
+    Unk088B21D0_0 b24;
+    Unk088B21D0_0 b10;
     s32 i;
     Peer *r;
     char *p;

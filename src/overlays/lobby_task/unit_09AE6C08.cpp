@@ -6,6 +6,7 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 #pragma exceptions off
 
@@ -26,12 +27,6 @@ typedef struct LayoutS {
     s16 unk2[7];
 } LayoutS;
 
-typedef struct Item {
-    u8 unk0[2];
-    u8 rare;
-    u8 unk3[21];
-} Item;
-
 typedef struct Style {
     u8 unk0[20];
 } Style;
@@ -39,7 +34,7 @@ typedef struct Style {
 extern "C" {
 
 extern u16 *D_0893AF34[];
-extern Item D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 extern const u16 D_089AC864;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
@@ -72,7 +67,7 @@ static inline u8 has_flag(u32 x, u32 k) {
 
 void Unk09B22D70_A888::func_09AE6C08_lobby_task(u8 kind, u16 id, s32 mode) {
     s32 i = 0;
-    Item *item;
+    Unk0899D198 *item;
 
     if (kind < 8 && id != 0xFFFF) {
         if (kind == 1 && id > 0x18) {
@@ -86,9 +81,9 @@ void Unk09B22D70_A888::func_09AE6C08_lobby_task(u8 kind, u16 id, s32 mode) {
             func_08819450(D_089CBBEC, n, D_09B0B014_lobby_task[i].v + 0x30, D_09B0B016_lobby_task[i].v + 9, mode);
             item = &D_0899D198[n];
             func_0882E2C0(D_089CBBEC, n, D_09B0B008_lobby_task[i].v, D_09B0B00A_lobby_task[i].v, D_09B0B00C_lobby_task[i].v, D_09B0B00E_lobby_task[i].v, 1, 0xFF);
-            func_08890E38(D_08A631A8, func_088303A0(D_089CBBEC, item->rare));
+            func_08890E38(D_08A631A8, func_088303A0(D_089CBBEC, item->unk2));
             func_08890DE8(D_08A631A8, 0xC, 0xC);
-            func_088920A8(D_08A631A8, D_09B0B010_lobby_task[i].v, D_09B0B012_lobby_task[i].v, func_0885151C(D_089CC438, D_089AC864), item->rare + 1);
+            func_088920A8(D_08A631A8, D_09B0B010_lobby_task[i].v, D_09B0B012_lobby_task[i].v, func_0885151C(D_089CC438, D_089AC864), item->unk2 + 1);
         } else {
             if (has_flag(this->unk30, 1) == 1) {
                 i = 1;

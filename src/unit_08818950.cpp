@@ -6,6 +6,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef short s16;
@@ -24,24 +25,10 @@ typedef struct Box {
     u8 unk1C[0xC];
 } Box;
 
-typedef struct Frame {
-    u16 x;
-    u16 y;
-    u16 w;
-    u16 h;
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    u16 u;
-    u16 v;
-    s32 color;
-} Frame;
-
 extern "C" {
 extern s32 D_0893AA94[];
 extern s32 D_0893AAB0[];
-extern const Frame D_0893B0F4;
+extern const Unk0893B0F4 D_0893B0F4;
 extern char D_0893B108;
 extern char D_0893B11C;
 extern char D_0893B130;
@@ -59,7 +46,7 @@ extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
-extern void func_0882FC50(Unk089CBBEC *, Frame *, char *, s32);
+extern void func_0882FC50(Unk089CBBEC *, Unk0893B0F4 *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
@@ -75,24 +62,24 @@ extern "C" void func_08818950(Unk089CBBEC *p) {
     }
     func_088197A0(p, p->unk586, D_0893AA94[p->unk52F], 0x10, 0);
     if (p->unk592 == 0) {
-        Frame f = D_0893B0F4;
+        Unk0893B0F4 f = D_0893B0F4;
 
         n = func_08890E48(D_08A631A8, func_0885151C(D_089CC438, D_089AC84C));
-        n = n * f.b0;
-        f.u = 0xF0 - (n >> 2);
-        f.w = ((n >> 1) + 0x20) / 16 * 16;
-        f.x = 0xF0 - (f.w >> 1);
+        n = n * f.unk8;
+        f.unkC = 0xF0 - (n >> 2);
+        f.unk4 = ((n >> 1) + 0x20) / 16 * 16;
+        f.unk0 = 0xF0 - (f.unk4 >> 1);
         func_0882FC50(p, &f, func_0885151C(D_089CC438, D_089AC84C), 0xFF);
         p->unk530->unk614 &= ~1;
     } else {
         lvl = p->unk593;
         if (lvl < 2) {
-            func_0882FC50(p, (Frame *)&D_0893B108, func_08851528(D_089CC438, p->unk590), 0xFF);
+            func_0882FC50(p, (Unk0893B0F4 *)&D_0893B108, func_08851528(D_089CC438, p->unk590), 0xFF);
         } else {
             char buf[64];
 
             sprintf(buf, func_0885151C(D_089CC438, D_089AC84E), func_08851528(D_089CC438, p->unk590), lvl);
-            func_0882FC50(p, (Frame *)&D_0893B11C, buf, 0xFF);
+            func_0882FC50(p, (Unk0893B0F4 *)&D_0893B11C, buf, 0xFF);
         }
     }
     func_08819128(p, 1, p->unk58E, -1);

@@ -8,21 +8,19 @@
  * (message kinds 0 and 1, as func_088B4950), timeout reset and insertion.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
 typedef struct {
-    s8 b[8];
-} Addr8;
-
-typedef struct {
     s8 b[0x14];
 } Id;
 
 typedef struct {
-    Addr8 addr;
+    Unk088AEF64_0 addr;
     s16 timer;
     u8 retries;
     u8 unkB;
@@ -40,20 +38,20 @@ extern u8 D_09A28876;
 extern s32 D_09A2886C;
 
 extern void memset(void *, s32, s32);
-extern void func_088AEF64(Addr8 *);
+extern void func_088AEF64(Unk088AEF64_0 *);
 extern char *func_088AFE78(void);
 extern void func_088AFE90(char *, unsigned short);
 extern void func_088AFFD0(char *);
 extern s32 func_088B012C(char *);
-extern void func_088B01BC(u8, Addr8 *);
+extern void func_088B01BC(u8, Unk088AEF64_0 *);
 extern s32 func_088B04B4(void *);
 extern s32 func_088B04EC(void *);
 extern s32 func_088B0514(void *, void *);
-extern s32 func_088B7A10(Addr8 *);
+extern s32 func_088B7A10(Unk088AEF64_0 *);
 
-void func_088B7790(Id *arg0, Addr8 *arg1);
+void func_088B7790(Id *arg0, Unk088AEF64_0 *arg1);
 
-void func_088B75B8(Id *arg0, Addr8 *arg1) {
+void func_088B75B8(Id *arg0, Unk088AEF64_0 *arg1) {
     char *h;
     Id id;
 
@@ -69,7 +67,7 @@ void func_088B75B8(Id *arg0, Addr8 *arg1) {
 }
 
 void func_088B7688(void) {
-    Addr8 own;
+    Unk088AEF64_0 own;
     s32 i;
     char *p;
 
@@ -89,7 +87,7 @@ void func_088B7688(void) {
 }
 
 void func_088B7728(void) {
-    Addr8 own;
+    Unk088AEF64_0 own;
     Id id;
 
     func_088AEF64(&own);
@@ -99,7 +97,7 @@ void func_088B7728(void) {
     }
 }
 
-void func_088B7790(Id *arg0, Addr8 *arg1) {
+void func_088B7790(Id *arg0, Unk088AEF64_0 *arg1) {
     char *h;
     Id id;
 
@@ -114,7 +112,7 @@ void func_088B7790(Id *arg0, Addr8 *arg1) {
     *arg0 = id;
 }
 
-void func_088B7860(Addr8 *arg0) {
+void func_088B7860(Unk088AEF64_0 *arg0) {
     s32 i;
     char *p;
     Peer *q;

@@ -10,13 +10,11 @@
  * func_088AF7E0 returned non-zero.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
-
-typedef struct {
-    s8 b[0x14];
-} Id;
 
 extern u8 D_09A4403C;
 extern u8 D_09A28875;
@@ -30,13 +28,13 @@ extern char *func_088B0324(char *, char *);
 extern s32 func_088B0370(char *, char *);
 extern s32 func_088AF7E0(char *);
 extern s32 func_088AF848(char *);
-extern void func_088B14C0(Id *);
+extern void func_088B14C0(Unk088B14C0_0 *);
 extern void func_088B6A80(s32);
 
 void func_088B13B8(void) {
     char rec[0xC8];
-    Id a;
-    Id b;
+    Unk088B14C0_0 a;
+    Unk088B14C0_0 b;
     char *n;
 
     n = func_088AFE84();

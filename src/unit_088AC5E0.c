@@ -9,22 +9,10 @@
  * unit_088AC0E8). Mode 1 is ad hoc, mode 2 infrastructure.
  */
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef int s32;
-
-typedef struct {
-    u8 busy;
-    u8 step;
-    u8 unk2;
-    u8 unk3;
-    u8 mode;
-    u8 unk5;
-    char unk6[2];
-    s32 err;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} State;
 
 extern s32 sceNetInit(s32, s32, s32, s32, s32);
 extern s32 sceNetInetInit(void);
@@ -40,27 +28,27 @@ extern void func_088AC1FC(s32, s32, s32, s32);
 extern void func_09A69B58(void);
 extern char D_09A1DAF0[];
 
-s32 func_088AC5E0(State *s) {
+s32 func_088AC5E0(Unk09A1DB60 *s) {
     s32 ret = 0;
 
-    switch (s->step) {
+    switch (s->unk1) {
     case 0:
-        s->step = 0xA;
+        s->unk1 = 0xA;
         s->unk5 = 0;
         s->unk2 = 0;
         s->unk3 = 0;
         s->unk14 = 0;
         s->unk10 = 0;
-        s->err = 0;
+        s->unk8 = 0;
         break;
     case 0xA:
         ret = sceNetInit(0x20000, 0x20, 0, 0x20, 0);
         if (ret < 0) {
-            s->err = ret;
-            s->busy = 2;
-            s->step = 0;
+            s->unk8 = ret;
+            s->unk0 = 2;
+            s->unk1 = 0;
         } else {
-            switch (s->mode) {
+            switch (s->unk4) {
             case 2:
                 func_088AA304(1, 0);
                 break;
@@ -70,11 +58,11 @@ s32 func_088AC5E0(State *s) {
             }
             func_088AC0E0();
             s->unk5 = 1;
-            s->step++;
+            s->unk1++;
         }
         break;
     case 0xB:
-        switch (s->mode) {
+        switch (s->unk4) {
         case 2:
             ret = sceNetInetInit();
             break;
@@ -83,16 +71,16 @@ s32 func_088AC5E0(State *s) {
             break;
         }
         if (ret < 0) {
-            s->err = ret;
-            s->busy = 2;
-            s->step = 0;
+            s->unk8 = ret;
+            s->unk0 = 2;
+            s->unk1 = 0;
         } else {
             s->unk5 = 2;
-            s->step++;
+            s->unk1++;
         }
         break;
     case 0xC:
-        switch (s->mode) {
+        switch (s->unk4) {
         case 2:
             ret = sceNetApctlInit(0x2000, 0x30);
             break;
@@ -101,16 +89,16 @@ s32 func_088AC5E0(State *s) {
             break;
         }
         if (ret < 0) {
-            s->err = ret;
-            s->busy = 2;
-            s->step = 0;
+            s->unk8 = ret;
+            s->unk0 = 2;
+            s->unk1 = 0;
         } else {
             s->unk5 = 3;
-            s->step++;
+            s->unk1++;
         }
         break;
     case 0xD:
-        switch (s->mode) {
+        switch (s->unk4) {
         case 2:
             ret = sceNetApctlAddHandler(func_088AC1FC, 0);
             func_09A69B58();
@@ -120,18 +108,18 @@ s32 func_088AC5E0(State *s) {
             break;
         }
         if (ret < 0) {
-            s->err = ret;
-            s->busy = 2;
-            s->step = 0;
+            s->unk8 = ret;
+            s->unk0 = 2;
+            s->unk1 = 0;
         } else {
             s->unkC = ret;
             s->unk5 = 4;
-            s->step++;
+            s->unk1++;
         }
         break;
     case 0xE:
-        s->busy = 1;
-        s->step = 0;
+        s->unk0 = 1;
+        s->unk1 = 0;
         return 1;
     default:
         break;

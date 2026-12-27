@@ -34,13 +34,8 @@ typedef struct Rec {
     u16 h16;
 } Rec;
 
-typedef struct Hdr {
-    s16 h0;
-    s16 h2;
-    Rec *recs;
-} Hdr;
-
 #include "unk_records.h"
+#include "unk_types_game_task.h"
 
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09D1A060 *D_09D1A060;
@@ -51,7 +46,7 @@ extern u16 D_09CE5220[];
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern char *func_09AC32C8_game_task(Unk09AC46B0 *, u8);
-extern Hdr *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s16);
+extern Unk09AD1BB8_r *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s16);
 extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Vec *, Vec *, u16);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -189,7 +184,7 @@ char *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
     char *tbl;
     u16 id;
     f32 h;
-    Hdr *hdr;
+    Unk09AD1BB8_r *hdr;
     Rec *recs;
     Item *items;
     Vec v;
@@ -216,14 +211,14 @@ char *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
         return (char *)cmd;
     }
     hdr = func_09AD1BB8_game_task(o, *(char **)(tbl + 0x18), (s16)o->unk29A);
-    recs = hdr->recs;
+    recs = hdr->unk4;
     if (recs == 0) {
         return (char *)cmd;
     }
     o->unk2E0 = conv_id(wide, id);
     if (o->unk2E0 == 0xFFFF) {
         best = -1.0f;
-        for (i = 0; i < hdr->h2; i++, recs++) {
+        for (i = 0; i < hdr->unk2; i++, recs++) {
             items = recs->items;
             if (items == 0) {
                 sel = 0;
@@ -241,7 +236,7 @@ char *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
         }
         i = sel;
     } else {
-        for (i = 0; i < hdr->h2; i++, recs++) {
+        for (i = 0; i < hdr->unk2; i++, recs++) {
             if (o->unk2E0 == conv_id2(recs->h0)) {
                 found = 1;
                 break;
@@ -252,7 +247,7 @@ char *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
         }
     }
     o->unk568 = i;
-    recs = hdr->recs;
+    recs = hdr->unk4;
     items = recs[get_b568(o)].items;
     found = 0;
     if (o->unk29A != cur_map(D_089CC438)) {

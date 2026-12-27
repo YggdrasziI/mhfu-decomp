@@ -13,6 +13,7 @@
 
 #include "unk_draw.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -21,15 +22,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    /* 0x0 */ u16 x;
-    /* 0x2 */ u16 y;
-    /* 0x4 */ s16 w;
-    /* 0x6 */ s16 h;
-    /* 0x8 */ u16 u;
-    /* 0xA */ u16 v;
-} Sprite;
-
 /* Vertex words then commands, with their counts. */
 typedef struct {
     /* 0x00 */ s32 nVtx;
@@ -37,7 +29,7 @@ typedef struct {
     /* 0x08 */ u32 w[15];
 } Packet;
 
-extern Sprite D_089391A8[];
+extern Unk089391A8 D_089391A8[];
 extern Unk08A62C40 *D_08A62C40;
 
 extern void func_088314A0(Unk089CBBEC *, s32, s32);
@@ -80,7 +72,7 @@ static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
 
 void func_0882B624(Unk089CBBEC *arg0, u16 x, u16 y, u8 r, u8 g, u8 b, s32 idx, s32 flip) {
     Packet pkt;
-    Sprite *spr;
+    Unk089391A8 *spr;
     u16 col;
     u16 u0;
     u16 v0;
@@ -90,13 +82,13 @@ void func_0882B624(Unk089CBBEC *arg0, u16 x, u16 y, u8 r, u8 g, u8 b, s32 idx, s
     u16 y2;
 
     spr = &D_089391A8[idx];
-    func_088314A0(arg0, spr->u, spr->v);
-    u0 = spr->x;
-    x2 = x + spr->w;
-    u1 = u0 + spr->w;
-    v0 = spr->y;
-    y2 = y + spr->h;
-    v1 = v0 + spr->h;
+    func_088314A0(arg0, spr->unk8, spr->unkA);
+    u0 = spr->unk0;
+    x2 = x + spr->unk4;
+    u1 = u0 + spr->unk4;
+    v0 = spr->unk2;
+    y2 = y + spr->unk6;
+    v1 = v0 + spr->unk6;
     col = ((u32)(r * 32) >> 8) | (((u32)(g * 32) >> 8) << 5) | (((u32)(b * 32) >> 8) << 10) | 0x8000;
     if (flip == 3 || flip == 1) {
         u0 ^= u1;

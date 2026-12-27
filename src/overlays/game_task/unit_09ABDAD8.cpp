@@ -6,6 +6,7 @@
  */
 #include "unk_stage.h"
 #include "unk_objects.h"
+#include "unk_types_game_sub.h"
 #pragma opt_rebuildconditionals off
 typedef int s32;
 typedef unsigned int u32;
@@ -14,20 +15,11 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Area {
-    f32 x;
-    f32 y;
-    char pad8[8];
-    f32 w;
-    f32 h;
-    char pad18[8];
-} Area;
-
 extern "C" Unk09A4F060 *D_09A4F060;
 extern "C" u16 D_09CE4808[];
 extern "C" u16 D_09CE5008[];
 extern "C" u16 D_09CE5220[];
-extern "C" Area D_09CDEF40[];
+extern "C" Unk09CDEF40 D_09CDEF40[];
 
 extern "C" s16 *func_09ABE400_game_task(Unk09AC46B0 *self);
 extern "C" s16 *func_09ABE5C8_game_task(Unk09AC46B0 *self, s32 id);
@@ -116,7 +108,7 @@ extern "C" u8 *func_09ABDAD8_game_task(Unk09AC46B0 *self, u8 *cmd) {
     u8 cnt;
     u8 best;
     u16 min;
-    Area *ar;
+    Unk09CDEF40 *ar;
 
     id = (u16)(cmd[0] << 8);
     id = (u16)(id | cmd[1]);
@@ -142,11 +134,11 @@ extern "C" u8 *func_09ABDAD8_game_task(Unk09AC46B0 *self, u8 *cmd) {
             }
         }
         ar = &D_09CDEF40[self->unk29A];
-        from.x = ar->x + ar->w / 2.0f;
-        from.z = ar->y + ar->h / 2.0f;
+        from.x = ar->unk0 + ar->unk10 / 2.0f;
+        from.z = ar->unk4 + ar->unk14 / 2.0f;
         ar = &D_09CDEF40[(u16)id];
-        to.x = ar->x + ar->w / 2.0f;
-        to.z = ar->y + ar->h / 2.0f;
+        to.x = ar->unk0 + ar->unk10 / 2.0f;
+        to.z = ar->unk4 + ar->unk14 / 2.0f;
         i = 0;
         cnt = 0;
         for (; i < 8; i++) {
@@ -155,8 +147,8 @@ extern "C" u8 *func_09ABDAD8_game_task(Unk09AC46B0 *self, u8 *cmd) {
             }
             ids[i] = list[i];
             ar = &D_09CDEF40[(u16)list[i]];
-            pos[i].x = ar->x + ar->w / 2.0f;
-            pos[i].z = ar->y + ar->h / 2.0f;
+            pos[i].x = ar->unk0 + ar->unk10 / 2.0f;
+            pos[i].z = ar->unk4 + ar->unk14 / 2.0f;
             cnt++;
         }
         n = cnt;

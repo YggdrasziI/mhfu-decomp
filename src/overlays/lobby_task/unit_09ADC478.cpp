@@ -8,6 +8,7 @@
 #include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#include "unk_types_lobby_task.h"
 
 #pragma exceptions off
 
@@ -18,18 +19,13 @@ typedef int s32;
 /* Tells whether entry `arg1` of the list of stage `arg2` is present now; the
  * first byte of the 0x18-byte entry gives the kind of character. */
 
-typedef struct Entry {
-    u8 kind;
-    char pad1[0x17];
-} Entry;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09CFBBF0 *D_09CFBBF0;
-extern Entry *D_09B0AD68_lobby_task[];
+extern Unk09B0AD68 *D_09B0AD68_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B22D70_D80C *D_09B23B20_lobby_task;
 
@@ -45,11 +41,11 @@ static inline s32 eq(u8 a, u8 b) {
 }
 
 u8 func_09ADC478_lobby_task(Unk09B23A98 *arg0, s32 arg1, u16 arg2) {
-    Entry *tbl;
+    Unk09B0AD68 *tbl;
 
     tbl = D_09B0AD68_lobby_task[func_088C722C(D_09A4F060, 0, arg2)];
     if (tbl != 0) {
-        switch (tbl[arg1].kind) {
+        switch (tbl[arg1].unk0) {
         case 5:
             if (func_0884FB38(D_089CC438, 7) == 1 || func_0884FB38(D_089CC438, 0x5D) == 1) {
                 return 1;

@@ -3,6 +3,7 @@
  */
 #include "unk_ground.h"
 #include "unk_vec.h"
+#include "unk_types_game_sub.h"
 
 /* func_09C3B330_game_sub (game_sub.ovl, ULES01213): swept sphere against
  * the three vertices of a triangle (VFPU code in asm blocks); writes the
@@ -14,12 +15,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Seg {
-    Vec p0;
-    Vec p1;
-    f32 radius;
-} Seg;
 
 /* dst = a - b */
 static inline void vec_sub(Vec *b, Vec *a, Vec *dst) {
@@ -77,7 +72,7 @@ static inline f32 vsqrt(f32 x) {
     return r;
 }
 
-s32 func_09C3B330_game_sub(Unk09D1A060 *obj, Seg *s, Vec *tri, Vec *out) {
+s32 func_09C3B330_game_sub(Unk09D1A060 *obj, Unk09C3ACE0_2 *s, Vec *tri, Vec *out) {
     Vec dir;
     Vec w;
     Vec b;
@@ -94,14 +89,14 @@ s32 func_09C3B330_game_sub(Unk09D1A060 *obj, Seg *s, Vec *tri, Vec *out) {
     s32 i;
 
     tmin = 10.0f;
-    vec_sub(&s->p1, &s->p0, &dir);
+    vec_sub(&s->unk10, &s->unk0, &dir);
     aa = vec_dot(&dir, &dir);
     inv = 1.0f / aa;
     for (i = 0; i < 3; i++, tri++) {
-        vec_sub(tri, &s->p1, &w);
+        vec_sub(tri, &s->unk10, &w);
         cc = vec_dot(&w, &w);
         bb = vec_dot(&dir, &w);
-        disc = bb * bb - aa * (cc - s->radius * s->radius);
+        disc = bb * bb - aa * (cc - s->unk20 * s->unk20);
         if (disc >= 0.0f) {
             sq = vsqrt(disc);
             bb = -bb;
@@ -116,8 +111,8 @@ s32 func_09C3B330_game_sub(Unk09D1A060 *obj, Seg *s, Vec *tri, Vec *out) {
         }
     }
     if (tmin <= 1.0f) {
-        vec_scale(&s->p0, &a, tmin);
-        vec_scale(&s->p1, &b, 1.0f - tmin);
+        vec_scale(&s->unk0, &a, tmin);
+        vec_scale(&s->unk10, &b, 1.0f - tmin);
         vec_add(out, &a, &b);
         return 1;
     }

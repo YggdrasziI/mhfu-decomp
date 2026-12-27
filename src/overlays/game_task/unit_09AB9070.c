@@ -43,20 +43,6 @@ typedef struct Elem {
     char pad8[0x10];
 } Elem;
 
-typedef struct List {
-    s16 pad0;
-    s16 count;
-    Elem *elems;
-} List;
-
-typedef struct Area {
-    char pad0[0x10];
-    f32 f10;
-    f32 f14;
-    f32 f18;
-    char pad1C[4];
-} Area;
-
 typedef struct Ent {
     Vec3 p;
     char padC[8];
@@ -174,16 +160,18 @@ static inline void ang_to_vec(Vec *dst, IVec *src) {
 }
 
 #include "unk_records.h"
+#include "unk_types_game_sub.h"
+#include "unk_types_game_task.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Area D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8_game_task(Unk09AC46B0 *, u8, Vec3 *, s32);
 extern Vec3 *func_09AD1D08_game_task(Unk09AC46B0 *, char *);
-extern List *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s32);
+extern Unk09AD1BB8_r *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s32);
 extern void func_09ACFFD0_game_task(Unk09AC46B0 *);
 extern u16 func_09AC8AF0_game_task(Unk09AC46B0 *, Vec *, Vec3 *);
 extern void func_09AB9F78_game_task(Vec *, IVec *);
@@ -218,8 +206,8 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
     char **tbl;
     Vec3 *r;
     Vec3 *t;
-    Area *a;
-    List *q;
+    Unk09CDEF40 *a;
+    Unk09AD1BB8_r *q;
     Elem *el;
     Rec20 *rec;
     Ent *e;
@@ -288,25 +276,25 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
                 a = &D_09CDEF40[*(u16 *)(s16 *)&o->unk29A];
                 switch (o->unk504) {
                 case 0:
-                    out->x = 0.2f * a->f10;
-                    out->y = 1000.0f + a->f18;
-                    out->z = 0.2f * a->f14;
+                    out->x = 0.2f * a->unk10;
+                    out->y = 1000.0f + a->unk18;
+                    out->z = 0.2f * a->unk14;
                     break;
                 case 1:
-                    out->x = 0.2f * a->f10;
-                    out->y = 1000.0f + a->f18;
-                    out->z = 0.8f * a->f14;
+                    out->x = 0.2f * a->unk10;
+                    out->y = 1000.0f + a->unk18;
+                    out->z = 0.8f * a->unk14;
                     break;
                 case 2:
-                    out->x = 0.8f * a->f10;
-                    out->y = 1000.0f + a->f18;
-                    out->z = 0.8f * a->f14;
+                    out->x = 0.8f * a->unk10;
+                    out->y = 1000.0f + a->unk18;
+                    out->z = 0.8f * a->unk14;
                     break;
                 case 3:
                 default:
-                    out->x = 0.8f * a->f10;
-                    out->y = 1000.0f + a->f18;
-                    out->z = 0.2f * a->f14;
+                    out->x = 0.8f * a->unk10;
+                    out->y = 1000.0f + a->unk18;
+                    out->z = 0.2f * a->unk14;
                     break;
                 }
                 break;
@@ -453,13 +441,13 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
             r = func_09AD1D08_game_task(o, tbl[0]);
             goto L0;
         }
-        el = q->elems;
+        el = q->unk4;
         if (el == 0) {
             r = func_09AD1D08_game_task(o, tbl[0]);
             goto L0;
         }
         i = o->unk50C;
-        if (i >= q->count) {
+        if (i >= q->unk2) {
             r = func_09AD1D08_game_task(o, tbl[0]);
             goto L0;
         }
@@ -512,7 +500,7 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
         cnt = p->unk292;
         r = func_09AD1D08_game_task(o, tbl[0]);
         q = func_09AD1BB8_game_task(o, tbl[0], *(s16 *)&o->unk29A);
-        if (q->count <= cnt) {
+        if (q->unk2 <= cnt) {
             cnt = 0;
         }
         r += cnt;

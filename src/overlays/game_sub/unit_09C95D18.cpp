@@ -16,6 +16,7 @@
 #include "unk_mtx.h"
 #include "unk_objects.h"
 #include "unk_lists.h"
+#include "unk_types_game_sub.h"
 
 extern "C" {
 
@@ -27,17 +28,10 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Rec {
-    u16 id;
-    s8 b2;
-    s8 b3;
-    char pad4[8];
-} Rec;
-
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Rec D_09CD3438_game_sub[];
+extern Unk09CD3438 D_09CD3438_game_sub[];
 extern u16 D_09CF2530_game_sub[];
 extern u8 D_09CF2540_game_sub[];
 
@@ -365,7 +359,7 @@ void Unk089BDF08::func_09C95D18_game_sub() {
     Vec c;
     Vec r;
     Unk09D19760_19030_0 *tgt;
-    Rec *rec;
+    Unk09CD3438 *rec;
     Unk089BDF08_60 *sub;
     Unk088CE05C *e;
     s32 n;
@@ -405,7 +399,7 @@ void Unk089BDF08::func_09C95D18_game_sub() {
             if (this->unk2A < 8) {
                 this->unk29 = 3;
                 this->unk2A = 0;
-                e->unk692 = D_09CD3438_game_sub[sub->unk60].id;
+                e->unk692 = D_09CD3438_game_sub[sub->unk60].unk0;
                 return;
             }
         }
@@ -423,7 +417,7 @@ void Unk089BDF08::func_09C95D18_game_sub() {
                 }
             }
         } else {
-            sub->unk3C = func_088900C4(D_08A631A0, 1) % rec->b3 + 1;
+            sub->unk3C = func_088900C4(D_08A631A0, 1) % rec->unk3 + 1;
         }
     case 1:
         if (sub->unk3C-- <= 0) {
@@ -464,7 +458,7 @@ void Unk089BDF08::func_09C95D18_game_sub() {
             break;
         }
         if (this->unk2A == 5) {
-            e->unk5F0 = rec->b2 + D_09CF2530_game_sub[func_088900C4(D_08A631A0, 1) & 3];
+            e->unk5F0 = rec->unk2 + D_09CF2530_game_sub[func_088900C4(D_08A631A0, 1) & 3];
             if ((func_088900C4(D_08A631A0, 1) & 3) == 0) {
                 e->unk690 = 0;
             }

@@ -12,6 +12,7 @@
  * Field and helper names are hypotheses read from the code.
  */
 #include "unk_lists.h"
+#include "unk_types_game_sub.h"
 #pragma exceptions off
 
 typedef unsigned char u8;
@@ -24,17 +25,9 @@ typedef struct B4 {
     u8 b0, b1, b2, b3;
 } B4;
 
-typedef struct Rec {
-    u16 id;
-    char pad2[2];
-    s16 mode;
-    u16 col;
-    char pad8[4];
-} Rec;
-
 extern "C" {
 
-extern Rec D_09CD3438_game_sub[];
+extern Unk09CD3438 D_09CD3438_game_sub[];
 extern f32 D_09CD33F0_game_sub[];
 extern u8 D_09CF2548_game_sub;
 
@@ -133,7 +126,7 @@ typedef union Col {
 void Unk089BDF08::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     Col col;
-    Rec *r;
+    Unk09CD3438 *r;
     s16 mode;
     f32 sx, sy, sz;
     f32 az, ax, ay;
@@ -143,7 +136,7 @@ void Unk089BDF08::vfunc_10(Unk09D19760_19BC0 *arg1) {
     sz = this->unk60.unk20.z;
     sy = this->unk60.unk20.y;
     sx = this->unk60.unk20.x;
-    mode = r->mode;
+    mode = r->unk4;
     mtx_identity(&m);
     m.m[0] = sx;
     m.m[5] = sy;
@@ -161,7 +154,7 @@ void Unk089BDF08::vfunc_10(Unk09D19760_19BC0 *arg1) {
     m.m[13] = y;
     m.m[14] = z;
     func_08862354(&m, (char *)this->unk2C->unk10);
-    col.f = D_09CD33F0_game_sub[r->col];
+    col.f = D_09CD33F0_game_sub[r->unk6];
     func_08862800(this->unk2C, (u16)mode, col.c.b0, col.c.b1, col.c.b2);
     func_088629DC(this->unk2C, (u16)mode, D_09CF2548_game_sub, D_09CF2548_game_sub, D_09CF2548_game_sub);
     func_08862BB8(this->unk2C, (u16)mode, col.c.b3);

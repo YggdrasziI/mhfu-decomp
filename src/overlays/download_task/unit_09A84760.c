@@ -3,6 +3,7 @@
  */
 #include "unk_download.h"
 #include "unk_browser.h"
+#include "unk_types_download_task.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -11,33 +12,26 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Rect {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} Rect;
-
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 /* Picture of each frame, then the pictures themselves. */
 extern s16 D_09A9DE40_download_task[16];
-extern Rect D_09A9DE60_download_task[4];
+extern Unk09A9DF50 D_09A9DE60_download_task[4];
 extern s16 D_09A9DE80_download_task[16];
-extern Rect D_09A9DEA0_download_task[2];
+extern Unk09A9DF50 D_09A9DEA0_download_task[2];
 extern s16 D_09A9DEB0_download_task[16];
-extern Rect D_09A9DED0_download_task[3];
+extern Unk09A9DF50 D_09A9DED0_download_task[3];
 extern s16 D_09A9DEE8_download_task[16];
-extern Rect D_09A9DF08_download_task[4];
+extern Unk09A9DF50 D_09A9DF08_download_task[4];
 extern s16 D_09A9DF28_download_task[4];
-extern Rect D_09A9DF30_download_task[3];
-extern Rect D_09A9DF48_download_task;
-extern Rect D_09A9DF50_download_task;
-extern Rect D_09A9DF58_download_task;
+extern Unk09A9DF50 D_09A9DF30_download_task[3];
+extern Unk09A9DF50 D_09A9DF48_download_task;
+extern Unk09A9DF50 D_09A9DF50_download_task;
+extern Unk09A9DF50 D_09A9DF58_download_task;
 
 extern void func_09A96610_download_task(Unk09B950F0 *);
 extern void func_09A97748_download_task(s32, void *);
-extern void func_09A846C8_download_task(Unk09B950F0 *, s16, s16, Rect *);
+extern void func_09A846C8_download_task(Unk09B950F0 *, s16, s16, Unk09A9DF50 *);
 
 void func_09A84760_download_task(Unk09B950F0 *o) {
     switch (o->unkA) {

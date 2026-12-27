@@ -7,6 +7,7 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
+#include "unk_types_em55.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -28,14 +29,9 @@ typedef struct {
     u16 pad1E;
 } Ent;
 
-typedef struct Key {
-    s8 key;
-    s8 count;
-} Key;
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-extern Key D_09D2A3B8_em55[];
+extern Unk09D2A3B8 D_09D2A3B8_em55[];
 extern f32 D_09D2A3C0_em55[];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_0886CC24(Unk08A62C7C *, Ent *, Vec *);
@@ -47,7 +43,7 @@ void func_09D1AD68_em55(UnkObj_A *p) {
     Ent e;
     s8 mode;
     Unk089BEE08_790 *s = &((Unk089BEE08 *)p)->unk790;
-    Key *k;
+    Unk09D2A3B8 *k;
     s32 i;
     f32 *fp;
 
@@ -76,10 +72,10 @@ void func_09D1AD68_em55(UnkObj_A *p) {
         e.v18 = p->unk29A;
         e.v1A = 1;
         e.v1C = 0;
-        func_08865F24(p, &pos, k->key);
+        func_08865F24(p, &pos, k->unk0);
         pos.y = p->unk2CC;
         e.kind = 2;
-        e.count = k->count;
+        e.count = k->unk1;
         s->unk26[i] = func_0886CC24(D_08A62C7C, &e, &pos);
     }
 }

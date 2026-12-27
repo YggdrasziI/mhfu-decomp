@@ -5,6 +5,7 @@
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_types_boot.h"
 
 /* func_09AAAA40_game_task (game_task.ovl, ULES01213) */
 
@@ -13,21 +14,10 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Rec {
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 r;
-    u16 id;
-    u16 n;
-    char pad_14[0x2];
-    u16 t;
-} Rec;
-
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A631A0 *D_08A631A0;
 
-extern Rec *func_08869570(Unk08A62C7C *a, u16 b);
+extern Unk08869570_r *func_08869570(Unk08A62C7C *a, u16 b);
 extern s32 func_08870AC4(Unk08A62C7C *, s32);
 extern u8 func_088D6AC8(UnkObj_A *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
@@ -37,20 +27,20 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 u16 func_09AAAA40_game_task(UnkObj_A *self) {
     u16 id;
     u16 s1;
-    Rec *r;
+    Unk08869570_r *r;
     f32 dx, dz;
 
     r = func_08869570(D_08A62C7C, self->unk29A);
     if (r == 0) {
         return 0xFFFF;
     }
-    while (r->x != -1.0f) {
-        if (self->unk200.y >= r->y - 200.0f && self->unk200.y < 100.0f + r->y) {
-            dx = self->unk200.x - r->x;
-            dz = self->unk200.z - r->z;
-            if (dx * dx + dz * dz <= r->r * r->r) {
-                if (r->n > 0) {
-                id = func_08870AC4(D_08A62C7C, r->id & 0x7FFF);
+    while (r->unk0 != -1.0f) {
+        if (self->unk200.y >= r->unk4 - 200.0f && self->unk200.y < 100.0f + r->unk4) {
+            dx = self->unk200.x - r->unk0;
+            dz = self->unk200.z - r->unk8;
+            if (dx * dx + dz * dz <= r->unkC * r->unkC) {
+                if (r->unk12 > 0) {
+                id = func_08870AC4(D_08A62C7C, r->unk10 & 0x7FFF);
                 if (id != 0 && id != 0xFFFF) {
                     s1 = 4;
                     if (func_088D6AC8(self, 0x34) != 0) {
@@ -69,16 +59,16 @@ u16 func_09AAAA40_game_task(UnkObj_A *self) {
                             s1 -= 2;
                         }
                     }
-                    if (r->n != 0xFF) {
-                        if (r->t > 0) {
-                            r->t--;
+                    if (r->unk12 != 0xFF) {
+                        if (r->unk16 > 0) {
+                            r->unk16--;
                         }
-                        if (r->t > 0) {
-                            r->n--;
+                        if (r->unk16 > 0) {
+                            r->unk12--;
                         } else if ((func_088900C4(D_08A631A0, 1) & 0x1F) > s1) {
-                            r->n--;
+                            r->unk12--;
                         } else {
-                            r->n = 0;
+                            r->unk12 = 0;
                         }
                     }
                 }

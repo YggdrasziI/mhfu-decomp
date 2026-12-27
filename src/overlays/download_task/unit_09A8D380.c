@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A8D380_download_task.
  */
 #include "unk_page.h"
+#include "unk_types_download_task.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -12,19 +13,12 @@ typedef unsigned int u32;
 
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
-/* Keywords. */
-typedef struct Key {
-    char *name;
-    u8 len;
-    u8 id;
-} Key;
-
 extern u8 D_09A9FA60_download_task[]; /* lower case */
 
 extern s32 strlen(char *);
 extern s32 strncmp(char *, char *, u32);
 
-s32 func_09A8D380_download_task(char *s, Key *key, u16 count) {
+s32 func_09A8D380_download_task(char *s, Unk09A9E0D0 *key, u16 count) {
     s32 len = (u16)strlen(s);
     u16 i;
 
@@ -33,8 +27,8 @@ s32 func_09A8D380_download_task(char *s, Key *key, u16 count) {
     }
     D_09AAE4D0_download_task->unkF540[i] = 0;
     for (i = 0; i < count; i++, key++) {
-        if (strncmp(D_09AAE4D0_download_task->unkF540, key->name, key->len) == 0) {
-            return key->id;
+        if (strncmp(D_09AAE4D0_download_task->unkF540, key->unk0, key->unk4) == 0) {
+            return key->unk5;
         }
     }
     return 0;

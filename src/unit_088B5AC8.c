@@ -6,14 +6,12 @@
  * on success it lists the accepted 0xC8-byte records at D_09A29364.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    s8 b[8];
-} Addr8;
 
 typedef struct {
     s8 b[0x14];
@@ -28,14 +26,14 @@ extern void func_088AFFD0(char *);
 extern s32 func_088B012C(char *);
 extern void func_088AFFBC(char *, u16);
 extern void func_088AFFE8(char *, u8);
-extern void func_088B01BC(u8, Addr8 *);
+extern void func_088B01BC(u8, Unk088AEF64_0 *);
 extern void func_088B0240(char *, char *);
 extern void func_088B0284(char *, char *);
 extern void func_088B02C8(char *, char *);
 extern s32 func_088B04B4(char *);
 extern s32 func_088B68FC(void);
 
-void func_088B5AC8(Id *arg0, Addr8 *arg1, u16 arg2) {
+void func_088B5AC8(Id *arg0, Unk088AEF64_0 *arg1, u16 arg2) {
     s32 i;
     char *p;
     char *h;

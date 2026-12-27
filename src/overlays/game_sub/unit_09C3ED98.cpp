@@ -5,6 +5,7 @@
 #include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_types_game_sub.h"
 /* func_09C3ED98_game_sub: collects up to five planes under a point (heights
  * from the plane equations, ids from the plane records), picks the highest
  * one within 50 (or 100 when flag 0x40 is set) above the point, or the
@@ -43,12 +44,6 @@ typedef struct Plane {
     f32 f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34;
 } Plane;
 
-typedef struct Area {
-    char pad[0x18];
-    f32 f18;
-    f32 f1C;
-} Area;
-
 typedef struct Obj {
     char pad000[0x1E8];
     u8 u1E8;
@@ -67,7 +62,7 @@ extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CC438 *D_089CC438;
-extern Area D_09CDEF40_game_sub[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_09C3A360_game_sub(Unk09D1A060 *, f32 *);
 extern Plane **func_09C3B670_game_sub(Unk09D1A060 *, f32 *);
@@ -139,11 +134,11 @@ s32 func_09C3ED98_game_sub(Unk09D1A060 *arg0, Obj *obj, f32 *pos, Id *out, f32 *
     obj->flags &= ~0x20;
     obj->flags &= ~0x40;
     if ((u8)func_08865BAC((UnkObj_A *)obj) == 0) {
-        Area *ar = &D_09CDEF40_game_sub[obj->u29A];
+        Unk09CDEF40 *ar = &D_09CDEF40_game_sub[obj->u29A];
         if (obj->u1E9 == 1 && (obj->u1E8 == 0x15 || obj->u1E8 == 0x2E)) {
-            *outH = ar->f1C;
+            *outH = ar->unk1C;
         } else {
-            *outH = ar->f18;
+            *outH = ar->unk18;
         }
         *outH2 = 0;
         out->a = 0;
@@ -195,9 +190,9 @@ s32 func_09C3ED98_game_sub(Unk09D1A060 *arg0, Obj *obj, f32 *pos, Id *out, f32 *
             }
         }
     } else {
-        Area *ar = &D_09CDEF40_game_sub[D_089CC438->unk6AF0E];
+        Unk09CDEF40 *ar = &D_09CDEF40_game_sub[D_089CC438->unk6AF0E];
 
-        *outH = ar->f1C;
+        *outH = ar->unk1C;
         *outH2 = 0;
         out->a = 0;
         out->b = 0;

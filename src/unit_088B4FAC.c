@@ -9,6 +9,8 @@
  * and 0x11); the answer goes back through func_088B5380.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -31,10 +33,6 @@ typedef struct {
 typedef struct {
     s8 b[0xA0];
 } BA0;
-
-typedef struct {
-    s8 b[0x14];
-} Id;
 
 typedef struct {
     B6 unk0;
@@ -95,8 +93,8 @@ extern char *func_088B0324(B12 *, char *);
 extern s32 func_088B0370(BA0 *, char *);
 extern char *func_088B03CC(u16 *, char *);
 extern char *func_088B040C(char *, u16, char *);
-extern void func_088B5C30(Id *, RecC8 *, B12 *, BA0 *);
-extern void func_088B624C(Id *, u8);
+extern void func_088B5C30(Unk088B21D0_0 *, RecC8 *, B12 *, BA0 *);
+extern void func_088B624C(Unk088B21D0_0 *, u8);
 extern s32 func_088B6768(RecC8 *);
 extern s32 func_088B67D0(RecC8 *);
 extern u8 func_088B68FC(void);
@@ -104,7 +102,7 @@ extern void func_088B6A80(s32);
 extern void func_088B7860(RecC8 *);
 extern s32 func_088B7C7C(u16, RecC8 *, Info14 *);
 
-void func_088B5380(Id *arg0, RecC8 *arg1, u16 arg2);
+void func_088B5380(Unk088B21D0_0 *arg0, RecC8 *arg1, u16 arg2);
 
 /* Byte pairs loaded together then stored together (rec +0x1C/+0x1D,
  * +0xC2/+0xC3, D_09A28882/83): one copy of a two-byte structure each.
@@ -116,10 +114,10 @@ void func_088B4FAC(void) {
     char key[0x16];
     Info14 info;
     RecC8 rec;
-    Id b58;
-    Id b44;
-    Id b30;
-    Id b1C;
+    Unk088B21D0_0 b58;
+    Unk088B21D0_0 b44;
+    Unk088B21D0_0 b30;
+    Unk088B21D0_0 b1C;
     char *src;
     u16 err;
     s32 ok;

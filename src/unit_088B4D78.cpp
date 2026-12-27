@@ -5,23 +5,15 @@
  * C++: structure copied member by member.
  */
 
+#include "unk_types_boot.h"
+
 typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct {
-    s8 unk0[6];
-} Addr6;
-
-typedef struct {
-    Addr6 unk0;
-    u8 unk6;
-    u8 unk7;
-} Addr8;
-
 extern "C" {
 extern s32 D_09A2886C;
-extern Addr8 D_09A29CD0;
+extern Unk09A29CD0 D_09A29CD0;
 extern u8 D_09A29CD6;
 extern u8 D_09A29CD7;
 
@@ -35,7 +27,7 @@ extern s32 func_088B7A10(char *);
 extern void func_088B7A50(s32);
 
 void func_088B4D78(void) {
-    Addr8 addr;
+    Unk09A29CD0 addr;
     s32 src = (s32) func_088AFE84();
 
     memset(&addr, 0, 8);
@@ -47,7 +39,7 @@ void func_088B4D78(void) {
         }
     }
     if (func_088B66D0((char *) &addr) != 0) {
-        *(Addr6 *) &D_09A29CD0 = *(Addr6 *) &addr;
+        *(Unk09A29CD0_0 *) &D_09A29CD0 = *(Unk09A29CD0_0 *) &addr;
         D_09A29CD6 = addr.unk6;
         D_09A29CD7 = addr.unk7;
         func_088B6B14(0xD);

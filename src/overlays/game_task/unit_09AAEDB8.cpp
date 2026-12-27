@@ -6,6 +6,7 @@
 #include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_types_game_task.h"
 
 /* func_09AAEDB8_game_task: when bit 1 of +0x48 is set, sets the pointer to
  * member at +0x4C ({0, 0x24, 0} = &Unk09D19760_19030_0::vfunc_24, unit's .data at 0x09BB82D0).
@@ -25,17 +26,12 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Ent {
-    s16 id;
-    char pad2[0x12];
-} Ent;
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
-extern Ent D_09BB8168_game_task[];
+extern Unk09BB8168 D_09BB8168_game_task[];
 extern char D_09BB8038_game_task[];
 extern char D_09BB8060_game_task[];
 extern char D_09BB8088_game_task[];
@@ -92,10 +88,10 @@ void Unk089BB404::vfunc_20() {
         }
         found = -1;
         i = 0;
-        if (D_09BB8168_game_task[0].id >= 0) {
+        if (D_09BB8168_game_task[0].unk0 >= 0) {
             key = this->unkC->unk324[0];
-            for (; D_09BB8168_game_task[i].id >= 0; i++) {
-                id = D_09BB8168_game_task[i].id;
+            for (; D_09BB8168_game_task[i].unk0 >= 0; i++) {
+                id = D_09BB8168_game_task[i].unk0;
                 if (id == key) {
                     found = i;
                 }

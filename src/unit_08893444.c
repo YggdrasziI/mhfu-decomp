@@ -8,6 +8,7 @@
 
 #include "unk_draw.h"
 #include "unk_text.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -34,15 +35,8 @@ typedef struct {
     s32 buffer;
 } GlyphImage;
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC[3];
-} Surface;
-
 extern Unk089CBBE0 *D_089CBBE0;
-extern u8 func_088125A4(Unk089CBBE0 *, u8, Surface *);
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
 extern s32 func_08894874(Unk08A631A8 *, s32);
 extern s32 sceFontGetCharInfo(s32, s32, CharInfo *);
 extern s32 sceFontGetCharGlyphImage(s32, s32, GlyphImage *);
@@ -50,7 +44,7 @@ extern s32 sceFontGetCharGlyphImage(s32, s32, GlyphImage *);
 void func_08893444(Unk08A631A8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     GlyphImage glyph;
     CharInfo info;
-    Surface surf;
+    Unk088125A4_2 surf;
     u8 *p;
     s32 j;
     s32 i;

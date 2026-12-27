@@ -10,6 +10,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -41,20 +42,6 @@ typedef struct {
     u16 tx;    /* 0x24 */
     u16 ty;    /* 0x26 */
 } Layout;
-
-typedef struct {
-    u16 x;     /* 0x00 */
-    u16 y;     /* 0x02 */
-    u16 w;     /* 0x04 */
-    u16 h;     /* 0x06 */
-    u8 b8;     /* 0x08 */
-    u8 b9;     /* 0x09 */
-    u8 bA;     /* 0x0A */
-    u8 bB;     /* 0x0B */
-    u16 hC;    /* 0x0C */
-    u16 hE;    /* 0x0E */
-    s32 w10;   /* 0x10 */
-} Box;
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
@@ -88,7 +75,7 @@ extern const u16 D_0893B26E;
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
-extern void func_0882FC50(Unk089CBBEC *, Box *, char *, s32);
+extern void func_0882FC50(Unk089CBBEC *, Unk0893B0F4 *, char *, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882F580(Unk089CBBEC *, Layout *, char *, s32, s32, s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -130,15 +117,15 @@ void func_088378A8(Unk089CBBEC *arg0, u32 arg1) {
     func_08890E08(D_08A631A8, arg1);
     func_08825DA8(arg0);
     {
-        Box box = { 0x170, 0, 0x68, 0x20, 0xE, 0xE, 0, 1, 0x190, 0xA, 0x10 };
+        Unk0893B0F4 box = { 0x170, 0, 0x68, 0x20, 0xE, 0xE, 0, 1, 0x190, 0xA, 0x10 };
         Layout lay;
         if (arg0->unk528 & 0x2000) {
             func_0882FC50(arg0, &box, func_09A7B790(D_09B22D70, D_09B05C90), 0xFF);
-            func_0882A9DC(arg0, box.hC - 0x18, box.hE - 2, 0x36);
+            func_0882A9DC(arg0, box.unkC - 0x18, box.unkE - 2, 0x36);
             return;
         }
         func_0882FC50(arg0, &box, func_09A7B790(D_09B22D70, D_09B05C92), 0xFF);
-        func_0882A9DC(arg0, box.hC - 0x18, box.hE - 2, 0x36);
+        func_0882A9DC(arg0, box.unkC - 0x18, box.unkE - 2, 0x36);
         lay.x = D_0893B248;
         lay.y = D_0893B24A;
         lay.w = D_0893B24C;

@@ -5,6 +5,7 @@
 #include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#include "unk_types_lobby_task.h"
 
 /* Fills the list of the menu from the progress counters of the save. */
 
@@ -15,12 +16,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Ent {
-    s32 id;
-    s32 state;
-    s32 unk8;
-} Ent;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09CFB798 *D_09CFB798;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -28,9 +23,9 @@ extern u16 D_09B02E78_lobby_task[];
 extern u16 D_09B05C80_lobby_task;
 
 extern int memset(void *, s32, s32);
-extern void func_09A659E8_lobby_task(Unk09B22D70_DAE0 *, Ent *, u16);
-extern void func_09A65A48_lobby_task(Unk09B22D70_DAE0 *, Ent *, u16);
-extern void func_09A65A78_lobby_task(Unk09B22D70_DAE0 *, Ent *, u16);
+extern void func_09A659E8_lobby_task(Unk09B22D70_DAE0 *, Unk09A65A78_1 *, u16);
+extern void func_09A65A48_lobby_task(Unk09B22D70_DAE0 *, Unk09A65A78_1 *, u16);
+extern void func_09A65A78_lobby_task(Unk09B22D70_DAE0 *, Unk09A65A78_1 *, u16);
 extern u8 func_09C19080(s32, u16);
 extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
@@ -41,11 +36,11 @@ static inline u8 isOpen(Unk089CC438 *p) {
 
 void func_09A64840_lobby_task(Unk09B22D70_DAE0 *arg0) {
     Unk089CC438_6A238 *rec;
-    Ent *e;
+    Unk09A65A78_1 *e;
     u16 id;
     s32 n;
 
-    e = (Ent *)&arg0->unk1C;
+    e = (Unk09A65A78_1 *)&arg0->unk1C;
     rec = &D_089CC438->unk4A0.unk69D98;
     memset((u8 *)&arg0->unk160, 0, 0x144);
     if (arg0->unk3 == 0) {
@@ -368,7 +363,7 @@ void func_09A64840_lobby_task(Unk09B22D70_DAE0 *arg0) {
         s32 i;
 
         for (i = 0; i < 8; i++) {
-            e[i].state = 2;
+            e[i].unk4 = 2;
         }
         arg0->unk10 = 8;
         *(char **)&arg0->unk18 = 0;

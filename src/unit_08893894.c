@@ -8,6 +8,7 @@
  */
 #include "unk_draw.h"
 #include "unk_text.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -15,18 +16,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
-
-typedef struct {
-    u32 unk0;
-    u16 unk4;
-    u16 unk6;
-    u32 unk8;
-    u16 unkC;
-    u16 unkE;
-    u32 unk10;
-    u16 unk14;
-    u16 unk16;
-} Tex;
 
 typedef struct {
     u8 pad0[4];
@@ -37,7 +26,7 @@ typedef struct {
 
 extern Unk089CBBE0 *D_089CBBE0;
 extern Unk08A62C40 *D_08A62C40;
-extern u8 func_088125A4(Unk089CBBE0 *, u8, Tex *);
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
 extern s32 func_08894988(Unk08A631A8 *);
 extern s32 func_088952E4(Unk08A631A8 *, u16);
 extern u32 *func_088597FC(Unk08A62C40 *);
@@ -46,7 +35,7 @@ extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_0885980C(Unk08A62C40 *, u32 *);
 
 void func_08893894(Unk08A631A8 *arg0, u16 arg1, s32 arg2, Item *arg3) {
-    Tex tex;
+    Unk088125A4_2 tex;
     u32 c;
     s16 off;
     u32 col;

@@ -6,6 +6,7 @@
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_game.h"
+#include "unk_types_game_task.h"
 /* unit_09B79378: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B79378_game_task.
  * Update, by kind (+0xD), of the effect object started by func_09B77D18:
@@ -24,10 +25,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct F3 {
-    f32 v, pad4, pad8;
-} F3;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
 typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
@@ -48,9 +45,9 @@ extern s16 D_09C00DB0_game_task[];
 extern s16 D_09C00E08_game_task[];
 extern s16 D_09C00E60_game_task[];
 extern s16 D_09C00EB8_game_task[];
-extern F3 D_09C01110_game_task[];
-extern F3 D_09C01114_game_task[];
-extern F3 D_09C01118_game_task[];
+extern Unk09C01118 D_09C01110_game_task[];
+extern Unk09C01118 D_09C01114_game_task[];
+extern Unk09C01118 D_09C01118_game_task[];
 extern void func_08812F64(Unk089CBBE4 *, s32);
 extern void func_08852114(Unk089CC438 *, char *, Vec *, f32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
@@ -1721,9 +1718,9 @@ void Unk089BD428::vfunc_24() {
                 Mtx m;
                 func_08865F24(owner, &this->unk40, this->unk118);
                 mtx_copy(&m, func_08865F68(own, this->unk118));
-                v.x = D_09C01110_game_task[this->unkD].v;
-                v.y = D_09C01114_game_task[this->unkD].v;
-                v.z = D_09C01118_game_task[this->unkD].v;
+                v.x = D_09C01110_game_task[this->unkD].unk0;
+                v.y = D_09C01114_game_task[this->unkD].unk0;
+                v.z = D_09C01118_game_task[this->unkD].unk0;
                 vec_xform(&m, &v);
                 vec_add(&this->unk40, &v);
                 vec_copy(&this->unk40, &this->unk50);

@@ -5,6 +5,7 @@
 #include "unk_ground.h"
 #include "unk_player.h"
 #include "unk_main.h"
+#include "unk_types_game_task.h"
 /* unit_09B77D18: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B77D18_game_task.
  * Start of an effect object made of several parts (0x30 bytes each from
@@ -22,10 +23,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-
-typedef struct F3 {
-    f32 v, pad4, pad8;
-} F3;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
 typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
@@ -45,13 +42,13 @@ extern f32 D_09C00CD0_game_task[];
 extern s16 D_09C00D58_game_task[];
 extern f32 D_09C00FC0_game_task[];
 extern f32 D_09C01068_game_task[];
-extern F3 D_09C01110_game_task[];
-extern F3 D_09C01114_game_task[];
-extern F3 D_09C01118_game_task[];
+extern Unk09C01118 D_09C01110_game_task[];
+extern Unk09C01118 D_09C01114_game_task[];
+extern Unk09C01118 D_09C01118_game_task[];
 extern s16 D_09C01308_game_task[];
-extern F3 D_09C014C8_game_task[];
-extern F3 D_09C014CC_game_task[];
-extern F3 D_09C014D0_game_task[];
+extern Unk09C01118 D_09C014C8_game_task[];
+extern Unk09C01118 D_09C014CC_game_task[];
+extern Unk09C01118 D_09C014D0_game_task[];
 extern f32 D_09C015E8_game_task[];
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08866284(UnkObj_A *);
@@ -212,8 +209,8 @@ void Unk089BD428::vfunc_20() {
     this->unkA0.y = 0.0f;
     this->unkA0.z = D_09C00FC0_game_task[this->unkD];
     if (this->unk89 != 1) {
-        vec_set(&off, D_09C01110_game_task[this->unkD].v, D_09C01114_game_task[this->unkD].v,
-                D_09C01118_game_task[this->unkD].v, 0.0f);
+        vec_set(&off, D_09C01110_game_task[this->unkD].unk0, D_09C01114_game_task[this->unkD].unk0,
+                D_09C01118_game_task[this->unkD].unk0, 0.0f);
         mtx = func_08865F68(own, this->unk118);
         vec_xform(mtx, &off);
         vec_add(&this->unk40, &off);
@@ -260,8 +257,8 @@ void Unk089BD428::vfunc_20() {
     switch (this->unkD) {
     case 12: {
         Vec t2;
-        vec_set(&t2, D_09C014C8_game_task[this->unk8B].v, D_09C014CC_game_task[this->unk8B].v,
-                D_09C014D0_game_task[this->unk8B].v, 0.0f);
+        vec_set(&t2, D_09C014C8_game_task[this->unk8B].unk0, D_09C014CC_game_task[this->unk8B].unk0,
+                D_09C014D0_game_task[this->unk8B].unk0, 0.0f);
         vec_copy(&off, &t2);
         vec_rot_y(&off, ANG(this->unk90[1]));
         vec_add(&this->unk40, &off);

@@ -5,6 +5,7 @@
 #include "unk_shop.h"
 #include "unk_main.h"
 #include "unk_ui.h"
+#include "unk_types_lobby_task.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -13,15 +14,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 w;
-    /* 0x6 */ s16 h;
-    /* 0x8 */ s32 step;
-} Layout;
-
-extern Layout D_09B04AB0_lobby_task[];
+extern Unk09B04AB0 D_09B04AB0_lobby_task[];
 extern u16 D_09B04ABC_lobby_task;
 extern s16 D_09B04ABE_lobby_task;
 extern u16 D_09B04AC0_lobby_task;
@@ -43,7 +36,7 @@ extern void func_09A8DB58_lobby_task(Unk09B23820 *, s8);
 
 /* Frame of the quest sheet. */
 void func_09A91220_lobby_task(Unk09B22D70_A780 *self, char *rec) {
-    Layout *t = D_09B04AB0_lobby_task;
+    Unk09B04AB0 *t = D_09B04AB0_lobby_task;
     s32 x;
     s32 y;
     s32 w;
@@ -58,8 +51,8 @@ void func_09A91220_lobby_task(Unk09B22D70_A780 *self, char *rec) {
     h = D_09B04B22_lobby_task;
     func_0882D8DC(D_089CBBEC, x, y, w, h, 0, 0, 0, 0x80);
     if (D_08A631A0->unkF7A554 & 0x10) {
-        x = (u16)t[2].x;
-        y = t[2].y;
+        x = (u16)t[2].unk0;
+        y = t[2].unk2;
         func_0882A9DC(D_089CBBEC, x, (u16)(y - 2), 0x35);
     }
 }

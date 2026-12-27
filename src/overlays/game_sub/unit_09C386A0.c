@@ -3,18 +3,15 @@
  */
 #include "unk_objects.h"
 #include "unk_nodes.h"
+#include "unk_types_game_sub.h"
 
 /* func_09C386A0_game_sub: step a record pointer past one 0x28-byte record,
  * or let func_09C38658_game_sub do it when the entry is active. */
 typedef unsigned char u8;
 
-typedef struct Rec {
-    u8 pad[0x28];
-} Rec;
+extern void func_09C38658_game_sub(UnkObj_A *e, Unk09C38658_1 **prec);
 
-extern void func_09C38658_game_sub(UnkObj_A *e, Rec **prec);
-
-void func_09C386A0_game_sub(Unk09C18FD0_502C *p, Rec **prec)
+void func_09C386A0_game_sub(Unk09C18FD0_502C *p, Unk09C38658_1 **prec)
 {
     if (p->unkE == 0xFF || p->unkF == 0) {
         *prec = *prec + 1;

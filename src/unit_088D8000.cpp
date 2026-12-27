@@ -14,6 +14,7 @@
 #include "unk_empty.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -27,16 +28,11 @@ typedef struct Info {
     char pad2[0x16];
 } Info;
 
-typedef struct Rec {
-    u8 unk0;
-    char pad1[0x1B];
-} Rec;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C50 *D_08A62C50;
-extern Rec D_08960BAC[];
+extern Unk08960BAC D_08960BAC[];
 extern u8 D_089786F8[][0x20];
 extern Info D_0899D1A0[];
 

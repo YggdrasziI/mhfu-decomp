@@ -6,16 +6,14 @@
  * Returns 0.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef int s32;
 
-typedef struct {
-    s8 b[8];
-} Key;
+extern Unk088AEF64_0 D_09A28AD0;
 
-extern Key D_09A28AD0;
-
-s32 func_088B0EFC(Key *arg0) {
+s32 func_088B0EFC(Unk088AEF64_0 *arg0) {
     *arg0 = D_09A28AD0;
     return 0;
 }

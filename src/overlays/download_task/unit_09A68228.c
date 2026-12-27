@@ -1,6 +1,8 @@
 /* unit_09A68228: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A68228_download_task.
  */
+#include "unk_types_download_task.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -36,28 +38,20 @@ typedef struct Entry {
     s32 code;            /* 0x12C */
 } Entry;
 
-typedef struct {
-    s32 data;   /* 0x0 */
-    s8 result;  /* 0x4 */
-    s16 h6;     /* 0x6 */
-    s16 h8;     /* 0x8 */
-    s32 size;   /* 0xC */
-} Result;
-
 extern Entry D_09AA8F18_download_task;
-extern Result D_09AA8F00_download_task;
+extern Unk09A68228_r D_09AA8F00_download_task;
 extern s8 D_09AA8F04_download_task;
 extern s32 func_09A940F0_download_task(char *, char *);
-extern void func_09A67E20_download_task(Entry *, Entry *, Result *);
-extern void func_09A67F18_download_task(Entry *, Entry *, Result *);
-extern void func_09A67FF0_download_task(Entry *, Entry *, Result *);
-extern void func_09A68038_download_task(Entry *, Entry *, Result *);
+extern void func_09A67E20_download_task(Entry *, Entry *, Unk09A68228_r *);
+extern void func_09A67F18_download_task(Entry *, Entry *, Unk09A68228_r *);
+extern void func_09A67FF0_download_task(Entry *, Entry *, Unk09A68228_r *);
+extern void func_09A68038_download_task(Entry *, Entry *, Unk09A68228_r *);
 extern void func_09A65E08_download_task(Entry *);
 extern void func_09A65E50_download_task(Entry *);
 extern s32 func_09A69D68_download_task(char *);
 extern void func_09A658F0_download_task(Entry *);
 
-Result *func_09A68228_download_task(char **arg0) {
+Unk09A68228_r *func_09A68228_download_task(char **arg0) {
     Entry *e = &D_09AA8F18_download_task;
 
     for (;;) {
@@ -96,14 +90,14 @@ Result *func_09A68228_download_task(char **arg0) {
                 }
                 break;
             case 2:
-                D_09AA8F00_download_task.data = 0;
+                D_09AA8F00_download_task.unk0 = 0;
                 D_09AA8F04_download_task = e->result;
                 if (e->cache != 0) {
                     func_09A65E50_download_task(e->cache);
                 }
                 break;
             case 3:
-                D_09AA8F00_download_task.data = 0;
+                D_09AA8F00_download_task.unk0 = 0;
                 D_09AA8F04_download_task = e->result;
                 break;
             }

@@ -9,21 +9,17 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-typedef struct Entry {
-    u8 pad0[0x14];
-    s32 w14;
-} Entry;
-
 #include "unk_records.h"
+#include "unk_types_game_task.h"
 
 extern "C" {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern Entry D_09BC7F20_game_task[];
+extern Unk09BC7E90 D_09BC7F20_game_task[];
 }
 
 void Unk09AC46B0::vfunc_50() {
-    Entry *e = &D_09BC7F20_game_task[D_09BB89B0_game_task[this->unk1E8].unk14C[2]];
-    s32 d = e->w14;
+    Unk09BC7E90 *e = &D_09BC7F20_game_task[D_09BB89B0_game_task[this->unk1E8].unk14C[2]];
+    s32 d = e->unk14;
     s32 v = this->unk498;
 
     if (d < v) {

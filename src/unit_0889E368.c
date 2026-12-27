@@ -1,17 +1,14 @@
 /* unit_0889E368: 0x0889E368-0x0889E440 (ULES01213) */
 #include "unk_net.h"
 #include "unk_main.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 
-typedef struct {
-    s8 a[8];
-} Id8;
-
 extern Unk08A631A0 *D_08A631A0;
-extern Id8 func_0889E1E0(Unk09A0B544 *);
+extern Unk0889E1E0_r func_0889E1E0(Unk09A0B544 *);
 extern u8 *func_0889C518(Unk09A0B544 *);
 
 static inline s32 cmp6(u8 *a, u8 *b) {
@@ -27,7 +24,7 @@ s32 func_0889E368(Unk09A0B544 *arg0) {
 
     if (on) {
         u8 id[8];
-        *(Id8 *)id = func_0889E1E0(arg0);
+        *(Unk0889E1E0_r *)id = func_0889E1E0(arg0);
         return cmp6(id, func_0889C518(arg0)) == 0;
     }
     return 1;

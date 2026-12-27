@@ -13,27 +13,18 @@
 #include "unk_quest.h"
 #include "unk_game.h"
 #include "unk_vec.h"
+#include "unk_types_boot.h"
 
 typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
-
-typedef struct Entry {
-    float x;
-    float y;
-    float z;
-    char padC[6];
-    u16 unk12;
-    u16 unk14;
-    char pad16[2];
-} Entry;
 
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09A4F060 *D_09A4F060;
-extern Entry *func_08869570(Unk08A62C7C *, s32);
+extern Unk08869570_r *func_08869570(Unk08A62C7C *, s32);
 extern void func_088C5764(Unk09A4F060 *, s32, s16, Vec *, Vec *);
 extern void func_088CB364(Unk09A4F060_0 *);
 
@@ -55,7 +46,7 @@ static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
 void Unk09A4F060_0::vfunc_50() {
     Vec a;
     Vec b;
-    Entry *e;
+    Unk08869570_r *e;
 
     if (this->unk3A0 != 0) {
         if (this->unk3A0 == 1) {
@@ -81,10 +72,10 @@ void Unk09A4F060_0::vfunc_50() {
         e = func_08869570(D_08A62C7C, D_089CC438->unk6AF0E);
     }
     if (e != 0) {
-        if (e->x != -1.0f) do {
+        if (e->unk0 != -1.0f) do {
             if (e->unk12 > 0 && e->unk14 == 4 && D_09A4F060->unk0->vfunc_28()->unk14[9] != -1 &&
                 (this->unk1C0 & 0x7F) == 0) {
-                vec_set(&a, e->x, e->y + 65.0f, e->z, 0.0f);
+                vec_set(&a, e->unk0, e->unk4 + 65.0f, e->unk8, 0.0f);
                 vec_set(&b, 64.0f, 64.0f, 64.0f, 0.0f);
                 switch (D_089CC438->unk6AF0E) {
                 case 0x82:
@@ -97,7 +88,7 @@ void Unk09A4F060_0::vfunc_50() {
                 }
             }
             e++;
-        } while (e->x != -1.0f);
+        } while (e->unk0 != -1.0f);
     }
     func_088CB364(this);
     this->vfunc_20();

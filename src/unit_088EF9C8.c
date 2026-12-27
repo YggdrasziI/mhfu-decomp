@@ -4,6 +4,8 @@
  * Starts the system's on-screen keyboard (unit_088EFB18 follows its state).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -16,15 +18,8 @@ typedef struct {
     s32 w[13];
 } OskData;
 
-typedef struct {
-    /* 0x00 */ s32 w[13];
-    /* 0x34 */ OskData *data;
-    /* 0x38 */ s32 state;
-    /* 0x3C */ s32 unk3C;
-} OskParams;
-
 extern OskData D_09A521B4;
-extern OskParams D_09A521E8;
+extern Unk09A521E8 D_09A521E8;
 extern u16 D_09A52228[0x101];
 
 extern void *memset(void *, s32, s32);
@@ -39,11 +34,11 @@ extern s32 sceUtilityOskInitStart(void *);
  * an integer cast keeps it in one register ($v1); a plain `&D_09A521B4` is
  * folded into every store. */
 s32 func_088EF9C8(void *arg0, u8 arg1, u16 arg2, void *arg3) {
-    OskParams *params;
+    Unk09A521E8 *params;
     OskData *data;
     s32 type;
 
-    params = (OskParams *)(s32)&D_09A521E8;
+    params = (Unk09A521E8 *)(s32)&D_09A521E8;
     memset(D_09A52228, 0, 0x202);
     func_088DD638(D_09A52228, 0x202, arg3);
     switch (arg1) {
@@ -54,18 +49,18 @@ s32 func_088EF9C8(void *arg0, u8 arg1, u16 arg2, void *arg3) {
         type = 0xD;
         break;
     }
-    memset((OskParams *)(s32)&D_09A521E8, 0, 0x40);
-    params->w[0] = 0x40;
-    params->w[1] = 1;
-    params->w[2] = 1;
-    params->w[12] = 1;
-    params->w[3] = 0x2A;
-    params->w[4] = 0x2C;
-    params->w[5] = 0x2B;
-    params->w[6] = 0x29;
-    params->data = &D_09A521B4;
-    params->w[8] = 0;
-    params->w[9] = 0;
+    memset((Unk09A521E8 *)(s32)&D_09A521E8, 0, 0x40);
+    params->unk0[0] = 0x40;
+    params->unk0[1] = 1;
+    params->unk0[2] = 1;
+    params->unk0[12] = 1;
+    params->unk0[3] = 0x2A;
+    params->unk0[4] = 0x2C;
+    params->unk0[5] = 0x2B;
+    params->unk0[6] = 0x29;
+    params->unk34 = &D_09A521B4;
+    params->unk0[8] = 0;
+    params->unk0[9] = 0;
     memset(&D_09A521B4, 0, 0x34);
     data = (OskData *) (s32) &D_09A521B4;
     data->w[12] = arg2;

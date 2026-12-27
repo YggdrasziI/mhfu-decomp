@@ -9,6 +9,8 @@
  * buffer of func_088AFE78 into arg0 (zero when func_088B012C fails).
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -31,16 +33,6 @@ typedef struct {
 } Result;
 
 typedef struct {
-    char unk0[0x20];
-    u8 unk20;
-    u8 unk21;
-    char unk22;
-    u8 unk23;
-    char unk24[2];
-    u16 unk26;
-} Record;
-
-typedef struct {
     s8 b[0x14];
 } Id;
 
@@ -52,16 +44,16 @@ extern void func_088AFE90(char *, u16);
 extern void func_088AFFD0(char *);
 extern s32 func_088B012C(char *);
 extern void func_088B01BC(u8, char *);
-extern void func_088B4858(Record *);
-extern void func_088B48A4(Record *);
+extern void func_088B4858(Unk088B48A4_0 *);
+extern void func_088B48A4(Unk088B48A4_0 *);
 
 void func_088B48DC(Result *arg0) {
     Result res;
-    Record *r;
+    Unk088B48A4_0 *r;
 
     res.p0 = arg0->p0;
     res.p1 = arg0->p1;
-    r = (Record *) D_09A440E4;
+    r = (Unk088B48A4_0 *) D_09A440E4;
 
     if (*(s8 *) &res.p1.a == 0) {
         r->unk23 = 1;

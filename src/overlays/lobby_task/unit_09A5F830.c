@@ -5,6 +5,7 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_lobby_task.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -12,30 +13,15 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    char pad0[8];
-    u16 unk8;
-    u16 unkA;
-    u8 unkC;
-    u8 unkD;
-    char padE[2];
-} Entry;
-
-typedef struct {
-    Entry *entries;
-    u8 count;
-    char pad5[3];
-} Page;
-
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern Page D_09B02BD0_lobby_task[];
+extern Unk09B02BD0 D_09B02BD0_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, s32);
 extern u16 func_0884FB6C(Unk089CC438 *);
-extern u8 func_09A5FB78_lobby_task(Unk09B22D70_12B10 *, Entry *);
+extern u8 func_09A5FB78_lobby_task(Unk09B22D70_12B10 *, Unk09A5FB78_1 *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 
 s32 func_09A5F830_lobby_task(Unk09B22D70_12B10 *arg0) {
@@ -48,7 +34,7 @@ s32 func_09A5F830_lobby_task(Unk09B22D70_12B10 *arg0) {
         n = arg0->unkA % 8;
     }
     if (pad & 0x4000) {
-        if (func_09A5FB78_lobby_task(arg0, &D_09B02BD0_lobby_task[arg0->unk8].entries[arg0->unkB]) == 1) {
+        if (func_09A5FB78_lobby_task(arg0, &D_09B02BD0_lobby_task[arg0->unk8].unk0[arg0->unkB]) == 1) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
             return 0;
         }

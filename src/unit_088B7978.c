@@ -6,13 +6,11 @@
  * whose address is arg0.
  */
 
+#include "unk_types_boot.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
-
-typedef struct {
-    s8 b[8];
-} Addr8;
 
 extern char D_09A2851C[];
 extern u8 D_09A28876;
@@ -20,7 +18,7 @@ extern u8 D_09A28876;
 extern void memset(void *, s32, s32);
 extern s32 func_088B0514(void *, void *);
 
-void func_088B7978(Addr8 *arg0) {
+void func_088B7978(Unk088AEF64_0 *arg0) {
     s32 i;
     char *p;
 

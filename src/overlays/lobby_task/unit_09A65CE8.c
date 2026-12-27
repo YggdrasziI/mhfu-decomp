@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A65CE8_lobby_task.
  */
 #include "unk_lobby_parts.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -11,13 +12,8 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Rec {
-    u32 price;
-    u8 pad4[0x14];
-} Rec; /* 0x18 */
-
-extern Rec D_0899D1A4[];
+extern Unk0899D1A4 D_0899D1A4[];
 
 s32 func_09A65CE8_lobby_task(Unk09B22D70_DAE0 *self, u16 id) {
-    return (s32)(f32)D_0899D1A4[id].price;
+    return (s32)(f32)D_0899D1A4[id].unk0;
 }
