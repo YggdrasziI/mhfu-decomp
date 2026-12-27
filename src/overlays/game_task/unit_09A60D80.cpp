@@ -8,10 +8,10 @@
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_game.h"
+#include "unk_area_tables.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
-typedef struct Ent { u16 id; u16 pad[3]; } Ent;
 
 extern "C" {
 extern Unk08A62D90 *D_08A62D90;
@@ -20,7 +20,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F06C *D_09A4F06C;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CC434 *D_089CC434;
-extern Ent D_09CE4F10[];
+extern Unk09CE4F10 D_09CE4F10[];
 
 extern void func_08886134(Unk08A62D90 *);
 extern s32 func_0888606C(Unk08A62D90 *);
@@ -47,7 +47,7 @@ void Unk09A44C5C::func_09A60D80_game_task() {
     u16 a;
     u16 b;
     s32 found;
-    Ent *e;
+    Unk09CE4F10 *e;
     s32 state;
     u16 c;
 
@@ -55,8 +55,8 @@ void Unk09A44C5C::func_09A60D80_game_task() {
     if (func_0888607C(D_08A62D90, func_0888606C(D_08A62D90))) {
         a = func_08882CFC(D_08A62D8C, func_088C6AD4(D_09A4F060) + 0x12);
         b = func_08886124(D_08A62D90);
-        for (e = D_09CE4F10, found = 0; e->id != 0xFFFF; e++) {
-            if (e->id == D_089CC438->unk6AF0E) {
+        for (e = D_09CE4F10, found = 0; e->area != 0xFFFF; e++) {
+            if (e->area == D_089CC438->unk6AF0E) {
                 found = 1;
                 break;
             }

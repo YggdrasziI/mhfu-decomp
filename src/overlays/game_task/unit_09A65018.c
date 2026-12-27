@@ -5,6 +5,7 @@
 #include "unk_sound.h"
 #include "unk_quest.h"
 #include "unk_game.h"
+#include "unk_area_tables.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -13,25 +14,25 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern u16 D_09CE4C78[];
+extern Unk09CE4C78 D_09CE4C78[];
 
 void func_09A65018_game_task(Unk08A62D90 *arg0, u16 arg1) {
-    u16 *p;
+    Unk09CE4C78 *p;
     char *d;
     s32 flag;
 
     arg0->unk1C[1] = 0xFFFF;
     arg0->unk1C[0] = 0xFFFF;
-    p = (u16 *)(s32)D_09CE4C78;
-    if (*p != 0xFFFF) {
+    p = (Unk09CE4C78 *)(s32)D_09CE4C78;
+    if (p->area != 0xFFFF) {
         d = (char *)arg0;
         do {
-            if (*p == arg1) {
-                *(u16 *)(d + 0x1C) = p[2];
+            if (p->area == arg1) {
+                *(u16 *)(d + 0x1C) = p->unk4;
                 d += 2;
             }
-            p += 4;
-        } while (*p != 0xFFFF);
+            p++;
+        } while (p->area != 0xFFFF);
     }
     if (!(arg0->unk14 & 1)) {
         switch (arg1) {

@@ -6,20 +6,16 @@
 #include "unk_sound.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_area_tables.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Pair {
-    u16 a;
-    u16 b;
-} Pair;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern u16 D_09CE4808[];
-extern Pair D_09CE4E50[];
+extern Unk09CE4E50 D_09CE4E50[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern u16 D_09BB74B0_game_task[];
@@ -75,8 +71,8 @@ u16 func_09A648F0_game_task(Unk08A62D90 *p) {
             e = get_entry(D_09C121B0_game_task, i);
             if (e != 0) {
                 for (j = 0; j < 15; j++) {
-                    if (D_09CE4E50[j].a == e->unk1E8) {
-                        v = D_09CE4E50[j].b;
+                    if (D_09CE4E50[j].unk0 == e->unk1E8) {
+                        v = D_09CE4E50[j].unk2;
                         if (D_089CC438->unk6AF0E == 0x109) {
                             v = 0x19E9;
                         }

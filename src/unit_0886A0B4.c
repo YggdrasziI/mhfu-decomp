@@ -6,6 +6,7 @@
 #include "unk_player.h"
 #include "unk_quest.h"
 #include "unk_game.h"
+#include "unk_area_tables.h"
 #pragma optimize_for_size off
 /* func_0886A0B4: picks a weighted random entry from a table. */
 
@@ -17,7 +18,7 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern u16 **D_09CD3CF0[];
-extern u16 **D_09CE470C[];
+extern Unk09CE4708 D_09CE4708[];
 extern int func_08856D60(Unk089CC438 *o, u8 v);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
@@ -73,7 +74,7 @@ void func_0886A0B4(Unk08A62C7C *arg0, s32 arg1) {
         }
     } else if ((u16)arg1 == 0xFF) {
         if (D_089CC438->unk480 == 0) {
-            D_089CC438->unk6AF0E = **(u16 **)((char *)D_09CE470C + D_089CC438->unk6AF10 * 8);
+            D_089CC438->unk6AF0E = *D_09CE4708[D_089CC438->unk6AF10].areas;
         } else {
             D_089CC438->unk6AF0E = D_089CC438->unk484;
         }

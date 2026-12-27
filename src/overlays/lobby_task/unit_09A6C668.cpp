@@ -18,6 +18,7 @@
 #include "unk_quest.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_area_tables.h"
 
 /* First step of the lobby scene (state at +0x1C): memory, start position, resources
  * and sounds, then sets the next step at +0x2C (pointer to member).
@@ -56,7 +57,7 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09A5242C *D_09A5242C;
 extern Pos D_09CE14C0[];
 extern Pos D_09CE1950[];
-extern char *D_09CE470C[][2];
+extern Unk09CE4708 D_09CE4708[];
 extern Unk09CFB798 *D_09CFB798;
 extern Unk09CFB898 *D_09CFB898;
 extern Unk09D19760 *D_09D19760;
@@ -198,7 +199,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
             Unk09A4F060 *w = D_09A4F060;
 
             w->unk284 = area;
-            w->unk288 = *(u16 *)D_09CE470C[area][0];
+            w->unk288 = *D_09CE4708[area].areas;
         }
         D_09A4F060->unk288 = MAP_ID((char *)D_089CC438);
         {

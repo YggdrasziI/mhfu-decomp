@@ -7,6 +7,7 @@
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_game.h"
+#include "unk_area_tables.h"
 
 /* func_09A75A80_game_task: picks the next action of an object (calls
  * func_09A77750_game_task with an action id) from its state bytes, timers,
@@ -152,7 +153,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09D1A060 *D_09D1A060;
-extern char *D_09CE470C[][2];
+extern Unk09CE4708 D_09CE4708[];
 
 extern void func_09A77750_game_task(Obj *, u8);
 extern Ent *func_09A84DD8_game_task(Obj *);
@@ -555,7 +556,7 @@ void func_09A75A80_game_task(Obj *p) {
                 }
             }
         }
-        if (p->h13BE == 0 && p->h29A != *(u16 *)D_09CE470C[D_09A4F060->unk284][0] &&
+        if (p->h13BE == 0 && p->h29A != *D_09CE4708[D_09A4F060->unk284].areas &&
             p->tgt->h2E4 > 0) {
             if ((bool)(p->flags & 0x100000) == 1) {
                 if (p->tgt->h2E4 <= p->tgt->h41E * 30 / 100) {

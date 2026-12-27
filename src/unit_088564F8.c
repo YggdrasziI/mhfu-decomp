@@ -4,12 +4,13 @@
  */
 #include "unk_stage.h"
 #include "unk_game.h"
+#include "unk_area_tables.h"
 
 typedef int s32;
 typedef unsigned short u16;
 
 extern Unk09A4F060 *D_09A4F060;
-extern u16 *D_09CE470C[];
+extern Unk09CE4708 D_09CE4708[];
 
 s32 func_088564F8(Unk089CC438 *arg0) {
     u16 r;
@@ -20,7 +21,7 @@ s32 func_088564F8(Unk089CC438 *arg0) {
     } else if (v == 0xC5) {
         r = 0x7F;
     } else {
-        r = *D_09CE470C[D_09A4F060->unk284 * 2];
+        r = *D_09CE4708[D_09A4F060->unk284].areas;
     }
     return r;
 }

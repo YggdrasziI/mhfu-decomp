@@ -8,6 +8,7 @@
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_area_tables.h"
 
 /* func_08843A7C (ULES01213), 0x08843A7C-0x0884424C
  *
@@ -33,7 +34,7 @@ extern f32 D_08938A7C[];
 extern f32 D_0893897C[];
 extern f32 D_08938980[];
 extern Unk09A4F060 *D_09A4F060;
-extern u16 *D_09CE470C[];
+extern Unk09CE4708 D_09CE4708[];
 extern Unk09C121B0 *D_09C121B0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
@@ -115,7 +116,7 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
     bx = arg1 - dx;
     by = arg2 - (s16)(5.0f * scale * (oy - iy));
     func_08832B98(arg0, 1);
-    if (arg0->unk578 == (u8)func_088446CC(arg0, *D_09CE470C[D_09A4F060->unk284 * 2])) {
+    if (arg0->unk578 == (u8)func_088446CC(arg0, *D_09CE4708[D_09A4F060->unk284].areas)) {
         fx = 150.0f * (base + arg0->unk564 * D_0893897C[idx * 2]) - ix;
         if (fx >= 0.0f && fx <= (30.4f * scale)) {
             fy = 150.0f * (base + arg0->unk568 * D_08938980[idx * 2]) - iy;

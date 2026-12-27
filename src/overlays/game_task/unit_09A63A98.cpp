@@ -8,6 +8,7 @@
 #include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_game.h"
+#include "unk_area_tables.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -16,11 +17,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct {
-    u16 a;
-    u16 b;
-} Pair;
 
 extern "C" {
 
@@ -32,7 +28,7 @@ extern Unk08A62D90 *D_08A62D90;
 extern Unk08A62D94 *D_08A62D94;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F06C *D_09A4F06C;
-extern Pair D_09CE4848[];
+extern Unk09CE4848 D_09CE4848[];
 
 extern s32 func_088C6AD4(Unk09A4F060 *);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
@@ -133,7 +129,7 @@ void func_09A63A98_game_task(Unk08A62D90 *o) {
     case 2:
         flags = o->unk14;
         if (!(flags & 4)) {
-            o->unkC = D_09CE4848[D_09A4F060->unk288].a;
+            o->unkC = D_09CE4848[D_09A4F060->unk288].unk0;
             func_08881458(D_08A62D8C, 0x12, o->unkC, 0xFFFF, 0xFFFF, 2);
             o->unk14 |= 4;
         } else if (!(flags & 8)) {

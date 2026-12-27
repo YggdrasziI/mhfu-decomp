@@ -4,6 +4,7 @@
  */
 #include "unk_sound.h"
 #include "unk_stage.h"
+#include "unk_area_tables.h"
 
 /* func_09A650D8_game_task: returns the halfword at +0xC of p, or the first
  * member of the D_09CE4848 pair selected by the halfword at +0x288 of
@@ -12,13 +13,8 @@
 typedef int s32;
 typedef unsigned short u16;
 
-typedef struct {
-    u16 a;
-    u16 b;
-} Pair;
-
 extern Unk09A4F060 *D_09A4F060;
-extern Pair D_09CE4848[];
+extern Unk09CE4848 D_09CE4848[];
 
 u16 func_09A650D8_game_task(Unk08A62D90 *p) {
     u16 key;
@@ -31,7 +27,7 @@ u16 func_09A650D8_game_task(Unk08A62D90 *p) {
     r = key;
     for (i = 0; i < 2; i++) {
         if (key == p->unk1C[0]) {
-            r = D_09CE4848[*g].a;
+            r = D_09CE4848[*g].unk0;
         }
         p = (Unk08A62D90 *)((char *)p + 2);
     }

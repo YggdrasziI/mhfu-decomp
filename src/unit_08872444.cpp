@@ -7,6 +7,7 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_area_tables.h"
 
 /* Optimized for speed: the inner loop is guarded and tested at the bottom.
  * The flag bytes are read into a u8 local so that the `and` takes the byte
@@ -19,15 +20,9 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    u8 id;
-    u8 bit;
-    u16 vals[6];
-} Rec;
-
 extern "C" {
-extern Rec D_09CDE6C0[];
-extern s32 D_09CDD850[];
+extern Unk09CDE6C0 D_09CDE6C0[];
+extern u16 *D_09CDD850[]; /* lists {chance, item, count} */
 extern s8 D_089A7F64[];
 extern s8 D_089A7F74[];
 extern s8 D_089A7F78[];
@@ -39,14 +34,14 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_0887265C(s32, char *);
+extern s32 func_0887265C(u16 *, short *);
 void func_08872444(Unk08A62C7C *arg0);
 }
 
 void func_08872444(Unk08A62C7C *arg0) {
     s32 i = 16;
-    Rec *rec;
-    s32 val;
+    Unk09CDE6C0 *rec;
+    u16 *val;
     s8 *chances;
     Unk088CE05C *obj;
     s32 mask;
@@ -75,7 +70,7 @@ void func_08872444(Unk08A62C7C *arg0) {
             }
             arg0->unk61C[id] = f | (u8)mask;
         }
-        v = rec->vals[*(s8 *)(((char *)arg0->unk4C) + 0x44)];
+        v = rec->lists[*(s8 *)(((char *)arg0->unk4C) + 0x44)];
         if (v == 0xFFFF) {
             continue;
         }
@@ -97,7 +92,7 @@ void func_08872444(Unk08A62C7C *arg0) {
             if ((s32)((u16)func_088900C4(D_08A631A0, 0) & 0x1F) >= c) {
                 break;
             }
-            D_089CC438->unk390[i].unk0 = func_0887265C(val, (char *)D_089CC438 + i * 4 + 0x392);
+            D_089CC438->unk390[i].unk0 = func_0887265C(val, (short *)&D_089CC438->unk390[i].unk2);
             chances++;
         }
     }

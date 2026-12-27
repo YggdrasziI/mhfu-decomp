@@ -8,6 +8,7 @@
 #include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#include "unk_area_tables.h"
 
 typedef int s32;
 typedef short s16;
@@ -16,14 +17,12 @@ typedef unsigned char u8;
 
 typedef void (Unk09A0FDC4::*PMF)();
 
-typedef struct { u16 unk0, unk2; } Rec4;
-
 extern "C" {
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
-extern Rec4 D_09CE4848[];
+extern Unk09CE4848 D_09CE4848[];
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
@@ -52,7 +51,7 @@ static inline void set_state(Unk09A0FDC4 *p) {
 }
 
 void Unk09A0FDC4::func_09A77DD0_lobby_task() {
-    Rec4 *rec;
+    Unk09CE4848 *rec;
     switch (this->unk1C) {
     case 0:
         func_09ADC250_lobby_task(D_09B23A98_lobby_task);

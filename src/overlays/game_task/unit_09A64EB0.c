@@ -3,15 +3,11 @@
  * Bounds (hypothesis): one function, func_09A64EB0_game_task.
  */
 #include "unk_sound.h"
+#include "unk_area_tables.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct {
-    u16 id;
-    u8 *list;
-} Entry_09CE4F10;
 
 typedef struct {
     u8 pad0[0x19];
@@ -19,20 +15,20 @@ typedef struct {
     u8 b1A;
 } Obj_09A64EB0;
 
-extern Entry_09CE4F10 D_09CE4F10[];
+extern Unk09CE4F10 D_09CE4F10[];
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_09A64EB0_game_task(Obj_09A64EB0 *p, u16 id)
 {
-    Entry_09CE4F10 *e = D_09CE4F10;
+    Unk09CE4F10 *e = D_09CE4F10;
     u8 *q;
 
     while (1) {
-        if (e->id == 0xFFFF) {
+        if (e->area == 0xFFFF) {
             return;
         }
-        if (e->id == id) {
+        if (e->area == id) {
             q = e->list;
             while (1) {
                 if (q[0] == 0xFF) {

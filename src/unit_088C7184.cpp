@@ -12,6 +12,7 @@
  */
 
 #include "unk_stage.h"
+#include "unk_area_tables.h"
 
 #pragma exceptions off
 
@@ -28,14 +29,9 @@ typedef struct VecI {
     s32 w;
 } VecI;
 
-typedef struct Table {
-    s32 count;
-    u16 *keys;
-} Table;
-
 extern "C" {
 
-extern Table D_09CE4708[];
+extern Unk09CE4708 D_09CE4708[];
 extern void func_08859C40(void *, void *);
 extern s32 func_09C36758(VecI *, VecI *, VecI *, f32, f32);
 
@@ -63,7 +59,7 @@ u16 func_088C722C(Unk09A4F060 *arg0, s32 arg1, u16 arg2) {
     s32 i;
 
     for (i = 0; i < D_09CE4708[arg1].count; i++) {
-        if (D_09CE4708[arg1].keys[i] == arg2) {
+        if (D_09CE4708[arg1].areas[i] == arg2) {
             return i;
         }
     }

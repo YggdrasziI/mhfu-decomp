@@ -17,6 +17,7 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_area_tables.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -46,7 +47,7 @@ extern s32 D_0893B608[];
 extern Unk09C121B0 *D_09C121B0;
 extern Ent D_09CDEF40[];
 extern Unk09A4F060 *D_09A4F060;
-extern u16 *D_09CE470C[];
+extern Unk09CE4708 D_09CE4708[];
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern void func_088444A4(Unk089CBBEC *, Unk09A652A0 *);
@@ -176,7 +177,7 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
         }
     }
     side = arg0->unk578;
-    if (side == (u8)func_088446CC(arg0, *D_09CE470C[D_09A4F060->unk284 * 2])) {
+    if (side == (u8)func_088446CC(arg0, *D_09CE4708[D_09A4F060->unk284].areas)) {
         x = sx * D_0893897C[idx * 2];
         y = sy * D_08938980[idx * 2];
         func_0882A9DC(arg0, (f32)arg1 + (x - 6.0f), (f32)arg2 + (y - 6.0f), 0x94);

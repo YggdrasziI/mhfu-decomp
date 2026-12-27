@@ -12,6 +12,7 @@
 #include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_vec.h"
+#include "unk_area_tables.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -23,7 +24,6 @@ typedef float f32;
 
 typedef void (Unk09A0FDC4::*PMF)();
 
-typedef struct { u16 unk0, unk2; } Rec4;
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC01C *D_089CC01C;
@@ -32,7 +32,7 @@ extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Rec4 D_09CE4848[];
+extern Unk09CE4848 D_09CE4848[];
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
@@ -76,7 +76,7 @@ static inline void set_state_b(Unk09A0FDC4 *p) {
 }
 
 void Unk09A0FDC4::func_09A77450_lobby_task() {
-    Rec4 *rec;
+    Unk09CE4848 *rec;
     Unk088CE05C *pl;
     UnkObj_A *npc;
 

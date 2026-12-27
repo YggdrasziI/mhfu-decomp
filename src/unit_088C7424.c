@@ -7,13 +7,14 @@
  *
  * Returns the id of the 0x34-byte area record (same records as
  * func_088C72B0) nearest to a point in the XZ plane, or a default id from
- * D_09CE470C when the owner has no records. Type 0 areas: distance to the
+ * the table D_09CE4708 when the owner has no records. Type 0 areas: distance to the
  * circle edge (VFPU vsqrt.s); other types: func_088C75D4.
  * Optimized for speed (constant built with lui/ori); the local vectors are
  * 16-byte aligned.
  */
 
 #include "unk_stage.h"
+#include "unk_area_tables.h"
 
 #pragma optimize_for_size off
 
@@ -37,7 +38,7 @@ typedef struct Area {
     char pad24[0x10];
 } Area;
 
-extern u16 *D_09CE470C[];
+extern Unk09CE4708 D_09CE4708[];
 extern Area *func_088C7280(Unk09A4F060 *);
 extern s8 func_088C7298(Unk09A4F060 *);
 extern f32 func_088C75D4(Unk09A4F060 *, Vec *, Vec *, Vec *, f32);
@@ -66,7 +67,7 @@ u16 func_088C7424(Unk09A4F060 *arg0, u16 arg1, Vec *arg2) {
 
     a = func_088C7280(arg0);
     if (a == 0) {
-        return *D_09CE470C[arg0->unk284 * 2];
+        return *D_09CE4708[arg0->unk284].areas;
     } else {
         best = 1e10f;
         id = 0;

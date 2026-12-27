@@ -16,6 +16,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_area_tables.h"
 
 /* func_09A61180_game_task: a state machine on a task object (state at
  * +0x34) that ends by setting the next step at +0x4, a pointer to member
@@ -55,7 +56,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09CE470C[][2];
+extern Unk09CE4708 D_09CE4708[];
 extern Pos D_09CE10A0[];
 
 extern s32 func_088564F8(Unk089CC438 *);
@@ -127,7 +128,7 @@ void Unk09A44C5C::func_09A61180_game_task() {
             D_089CC438->unk6AF0E = func_088564F8(D_089CC438);
         } else {
             D_089CC438->unk6AF0E =
-                *(u16 *)D_09CE470C[D_09A4F060->unk284][0];
+                *D_09CE4708[D_09A4F060->unk284].areas;
         }
         D_09A4F060->unk288 = D_089CC438->unk6AF0E;
         *(Pos **)&this->unk50 = &D_09CE10A0[D_09A4F060->unk288];
