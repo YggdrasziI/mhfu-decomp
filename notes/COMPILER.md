@@ -602,3 +602,16 @@ Unk089BAC20 end at 0x29320, rounded up to 64 bytes, and those of Unk089BAAA8 sta
 
 In the split: segment types `.init`, `.ctor` and `.bss` (and `fill` for the padding) with the name of the C++ unit
 (`tools/psp/splat_ext`, `extensions_path`), both sections in `section_order`.
+
+## Virtual tables (2026-12-27)
+
+The compiler writes the table of a class (`__vt__<class>`) in a read-only section of its own, `.vtables`, in every object that
+needs it; the copy of an object that defines the first virtual function that is not inline is global, the others are weak.
+In BOOT.BIN they come right after the `.ctor` list, 0x089BAA6C-0x089CBA70, and their order is that of a link of the whole game
+where each table stays with its unit: the 28 tables of BOOT.BIN in the order of the code of their units, then those of
+edit_task, lobby_task, game_task, game_sub, the em overlays and the stages, module after module. When one object holds
+several (unit_088614DC: the classes Unk089BAB18, UnkObj_A_80, Unk089BAB34), the order of the compiler is that of the game.
+A slot that is 0 is a pure virtual function (UnkObj_A::vfunc_38, three of Unk089BACBC).
+
+In the split: segment type `.vtables` (`tools/psp/splat_ext`) with the name of the C++ unit; the fourth word of a line of
+config/ULES01213/member_symbols.txt names the unit whose copy stays. The tables of the overlays are still data, in unit_089BAEDC.
