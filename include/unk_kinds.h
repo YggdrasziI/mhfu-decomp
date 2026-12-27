@@ -1384,7 +1384,8 @@ struct Unk089BD130 : public Unk09AC46B0 {
 /* game_task: kinds 12, 25, 70; table D_089BC560, object of 0x800 bytes */
 typedef struct Unk089BC560_790 {
     /* 0x0 */ unsigned char unk0;
-    char pad1[0x5];
+    char pad1[0x3];
+    /* 0x4 */ short unk4; /* frames of the step, func_09B038F8_game_task */
     /* 0x6 */ short unk6;
     char pad8[0x2];
     /* 0xA */ unsigned char unkA;

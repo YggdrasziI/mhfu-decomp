@@ -14,8 +14,7 @@
  * of padding.
  *
  * Optimized for speed (rotated loops, division by 10 as a multiplication,
- * records reached by strength reduction of the index), with loop unrolling
- * off: the byte-wise clear of the widths is one byte per pass.
+ * records reached by strength reduction of the index).
  *
  * Register allocation: one counter per loop (`k` for the names, `j` for the
  * details), `line` declared before them; the language is re-read into a

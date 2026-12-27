@@ -7,9 +7,6 @@
  * asm blocks"). Optimized for speed: the divisions by 12 and 60 are
  * multiplications.
  *
- * #pragma opt_unroll_loops off (hypothesis): without it the compiler unrolls
- * the  /= 12 loop by 8, the original keeps one division per pass.
- *
  * Register allocation: the two base-12 digit loops are one inline helper,
  * the coordinates of the last loop are derived from its counter (strength
  * reduced by the compiler), the loops of the row list start their counter

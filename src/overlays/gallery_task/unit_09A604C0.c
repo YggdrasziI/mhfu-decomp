@@ -15,8 +15,7 @@
  * test kept). If both func_09A603F8_gallery_task and func_09A60438_gallery_task
  * accept the current entry, a second texture + sprite pair is drawn whose
  * position depends on a frame counter % 24.
- * - Speed setting (n / 3 as a multiplication, n % 3 as a div) with loop
- *   unrolling off (copy loops stay rolled).
+ * - Speed setting (n / 3 as a multiplication, n % 3 as a div).
  * - tex.unk8 read into a u32 local (kept in a saved register across the call).
  * - Store order of the sprite words searched (scheduling depends on it).
  */

@@ -4,8 +4,7 @@
  */
 
 /* func_0888B884: VFPU asm block (notes/COMPILER.md, "VFPU in asm blocks").
- * Speed setting, rolled inline clear (opt_unroll_loops off) and the asm base
- * pointers set by hand in the loop pre-header (opt_loop_invariants off). The
+ * The base pointers of the asm are set by hand in the loop pre-header (opt_loop_invariants off). The
  * declaration order pt, pd, i sets the loop registers. */
 #include "unk_vec.h"
 
