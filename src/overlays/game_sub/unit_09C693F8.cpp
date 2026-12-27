@@ -21,13 +21,6 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Ent {
-    char pad00[4];
-    s8 b4;
-    char pad05[0x29];
-    s16 h2E;
-};
-
 static inline void vec_copy2(Vec *src, Vec *dst) {
     asm {
         lv.q C000, 0(src)
@@ -44,21 +37,21 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-Ent *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
+Unk08A62C7C_768_0 *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
 void func_0886CE10(Unk08A62C7C *, s32);
 void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
 s32 func_0886CDF8(Unk08A62C7C *, s32);
 char *func_08865F68(UnkObj_A *, s16);
 
 void Unk089BDCD8::vfunc_20() {
-    Ent *e;
+    Unk08A62C7C_768_0 *e;
     char *m;
     s32 r;
 
     UnkObj_A *o = this->unkC;
     this->unk48 |= 0x10;
     e = func_0886DD3C(D_08A62C7C, o);
-    if (e != 0 && this->unk67 > e->b4 && e->h2E == 2) {
+    if (e != 0 && this->unk67 > e->unk4 && e->unk2E == 2) {
         this->unk48 &= ~0x10;
         { PMF pm = &Unk09D19760_19030_0::vfunc_24; if (pm) { this->unk4C = pm; } }
         if (this->unk2B != 0xFF) {

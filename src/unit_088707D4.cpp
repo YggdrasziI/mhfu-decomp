@@ -17,7 +17,7 @@ typedef unsigned short u16;
 extern "C" {
 extern Unk09C121B0 *D_09C121B0;
 
-extern char *func_0886DE78(Unk08A62C7C *, s32, u16);
+extern Unk08A62C7C_768_0 *func_0886DE78(Unk08A62C7C *, s32, u16);
 extern void func_09AC9608(UnkObj_A *);
 extern void func_09AC8630(UnkObj_A *, u16, u16);
 extern void func_0886AEEC(Unk08A62C7C *, UnkObj_A *);
@@ -36,7 +36,7 @@ inline char *get(Unk09C121B0 *b, s32 i) {
 inline u8 test(char *p) { return (*(u32 *) (p + 4) & 1) != 0; }
 
 void func_088707D4(Unk08A62C7C *arg0, s16 *arg1) {
-    char *s;
+    Unk08A62C7C_768_0 *s;
     Unk09AC46B0 *p;
     u16 lvl;
     s16 flags;
@@ -49,7 +49,7 @@ void func_088707D4(Unk08A62C7C *arg0, s16 *arg1) {
     if (s == 0) {
         return;
     }
-    flags = *(s16 *) (s + 0x2E);
+    flags = s->unk2E;
     if (!(flags & 6)) {
         return;
     }
@@ -58,13 +58,13 @@ void func_088707D4(Unk08A62C7C *arg0, s16 *arg1) {
         if (p == 0) {
             continue;
         }
-        if (p->unk1E6 != *(s8 *) (s + 0x34)) {
+        if (p->unk1E6 != s->unk34) {
             continue;
         }
-        if (p->unk4AC != *(u8 *) (s + 0x2C)) {
+        if (p->unk4AC != (u8)s->unk2C) {
             continue;
         }
-        if (p->unk1E8 != *(s16 *) s) {
+        if (p->unk1E8 != s->unk0) {
             return;
         }
         if (!test((char *)p)) {
@@ -78,7 +78,7 @@ void func_088707D4(Unk08A62C7C *arg0, s16 *arg1) {
                 return;
             }
         } else {
-            if (!(*(s8 *) (s + 4) > lvl)) {
+            if (!(s->unk4 > lvl)) {
                 return;
             }
         }
@@ -87,20 +87,20 @@ void func_088707D4(Unk08A62C7C *arg0, s16 *arg1) {
         }
         func_09AC8630(p, 5, 0);
         p->unk230 = 0xFF;
-        *(s16 *) (s + 0x2E) = 2;
+        s->unk2E = 2;
         p->unk2E4 = 0;
         func_0886AEEC(arg0, p);
         return;
     }
-    if (*(s8 *) (s + 4) > lvl) {
-        func_0886AF2C(arg0, *(u16 *) s);
-        func_0886BD84(arg0, *(u16 *) s);
-        (*(s8 *) (s + 4))--;
-        if (*(s8 *) (s + 4) > 0) {
-            *(s16 *) (s + 0x2E) = 2;
+    if (s->unk4 > lvl) {
+        func_0886AF2C(arg0, (u16)s->unk0);
+        func_0886BD84(arg0, (u16)s->unk0);
+        s->unk4--;
+        if (s->unk4 > 0) {
+            s->unk2E = 2;
         } else {
-            *(s16 *) (s + 0x2E) = 1;
-            *(s8 *) (s + 0x34) = -1;
+            s->unk2E = 1;
+            s->unk34 = -1;
         }
     }
 }

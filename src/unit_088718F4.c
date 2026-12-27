@@ -21,7 +21,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0D0 *D_09A4F0D0;
 
 extern s32 func_0887184C(Unk08A62C7C *, s32);
-extern char *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
+extern Unk08A62C7C_768_0 *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
 extern void func_09AF4050(UnkObj_A *);
 extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
 extern void func_08871B34(Unk08A62C7C *, UnkObj_A *);
@@ -29,12 +29,12 @@ extern void func_09AB2E68(Unk09C121B0 *, s32);
 extern void func_0886D2E4(Unk08A62C7C *, u16);
 extern void func_09AB46A8(Unk09C121B0 *, u8);
 extern void func_088DE3D4(Unk09A4F0D0 *, u32);
-extern s32 *func_088697D4(Unk08A62C7C *, u16, s32, s8);
+extern void *func_088697D4(Unk08A62C7C *, u16, s32, s8);
 
 void func_088718F4(Unk08A62C7C *arg0) {
     s32 i;
     UnkObj_A *obj;
-    char *p;
+    Unk08A62C7C_768_0 *p;
     s32 *list;
 
     for (i = 0; i < 20; i++) {
@@ -53,20 +53,20 @@ void func_088718F4(Unk08A62C7C *arg0) {
             continue;
         }
         p = func_0886DD3C(arg0, obj);
-        if (p != 0 && *(s16 *)(p + 0x2E) != 1) {
+        if (p != 0 && p->unk2E != 1) {
             if (obj->unk1E8 == 0x17) {
                 func_09AF4050(obj);
             }
             if (obj->unk1D4 >= 2 || obj->unk298 == 5) {
                 func_0886AB7C(arg0, obj);
-                if (*(s16 *)(p + 0x2E) & 4) {
-                    *(s16 *)(p + 0x2E) = 2;
-                    *(s16 *)(p + 0x32) = -1;
+                if (p->unk2E & 4) {
+                    p->unk2E = 2;
+                    p->unk32 = -1;
                 }
             } else {
-                *(s16 *)(p + 0x32) = obj->unk2E4;
+                p->unk32 = obj->unk2E4;
             }
-            *(s8 *)(p + 0x34) = -1;
+            p->unk34 = -1;
         }
         func_08871B34(arg0, obj);
         func_09AB2E68(D_09C121B0, i);

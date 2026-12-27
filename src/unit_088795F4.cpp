@@ -97,9 +97,9 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
     arg0->unkAA = 0xE10;
     arg0->unkA8 = 10;
     if (func_0886A30C(D_08A62C7C, 1) == 1) {
-        *(s32 *)((char *)D_08A62CB4 + 0x14) = *(s32 *)((char *)D_08A62C7C->unk4C + 0x3C);
+        *(s32 *)((char *)D_08A62CB4 + 0x14) = D_08A62C7C->unk4C->unk3C;
     } else {
-        *(s32 *)((char *)D_08A62CB4 + 0x14) = *(s32 *)((char *)D_08A62C7C->unk4C + 0x40);
+        *(s32 *)((char *)D_08A62CB4 + 0x14) = D_08A62C7C->unk4C->unk40;
     }
     *(s32 *)((char *)D_08A62CB4 + 0x18) = *(s32 *)((char *)D_08A62CB4 + 0x14);
     p = (Unk089BB330 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);

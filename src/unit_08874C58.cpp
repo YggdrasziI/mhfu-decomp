@@ -196,7 +196,7 @@ s32 func_08874C58(Unk08A62CB4 *arg0) {
             arg0->unkA0 = 0x1B;
             func_0884D790(D_089CC01C, 1, 0);
             func_088588BC(D_089CC438, (char *)&D_08A62C7C->unk684, 0,
-                          *(u16 *)(((char *)D_08A62C7C->unk68) + 0x18));
+                          D_08A62C7C->unk68->unk18);
             return 0;
         }
         func_08879198(arg0);
@@ -282,13 +282,13 @@ s32 func_08874C58(Unk08A62CB4 *arg0) {
             func_08823DB0(D_089CBBEC);
             arg0->unkA0 += 1;
             func_088588BC(D_089CC438, (char *)&D_08A62C7C->unk684, 4,
-                          *(u16 *)(((char *)D_08A62C7C->unk68) + 0x18));
+                          D_08A62C7C->unk68->unk18);
         } else {
             arg0->unkA0 = 0xC;
             func_088D8900(s2);
             func_088765C0(arg0);
             func_088588BC(D_089CC438, (char *)&D_08A62C7C->unk684, 1,
-                          *(u16 *)(((char *)D_08A62C7C->unk68) + 0x18));
+                          D_08A62C7C->unk68->unk18);
         }
         func_08872980(D_08A62C7C);
         break;

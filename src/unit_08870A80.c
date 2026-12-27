@@ -23,12 +23,12 @@ typedef struct {
 extern Unk09A1DAEC *D_09A1DAEC;
 extern void func_088AB514(Unk09A1DAEC *, u8, Msg *);
 
-void func_08870A80(Unk08A62C7C *arg0, char *arg1, UnkObj_A *arg2) {
+void func_08870A80(Unk08A62C7C *arg0, Unk08A62C7C_768_0 *arg1, UnkObj_A *arg2) {
     Msg m;
 
     m.type = 8;
     m.a = 0;
-    m.b = *(s16 *)(arg1 + 0x2C);
+    m.b = arg1->unk2C;
     m.c = arg2->unk29A;
     func_088AB514(D_09A1DAEC, 6, &m);
 }

@@ -26,7 +26,7 @@ extern Unk08A62CB4 *D_08A62CB4;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09C121B0 *D_09C121B0;
 extern u8 D_08A62C8C[];
-extern char D_08A5C440[];
+extern Unk08A62C7C_4C D_08A5C440;
 extern u8 D_089A7EA4, D_089A7EA5, D_089A7EA6, D_089A7EA7, D_089A7EA8;
 extern u8 D_089A7EA9, D_089A7EAA, D_089A7EAB, D_089A7EAC, D_089A7EAD;
 extern u8 D_08A62C80, D_08A62C81, D_08A62C82, D_08A62C83, D_08A62C84;
@@ -61,7 +61,7 @@ static inline u8 test_F7A57C(void) {
 
 void func_08869904(Unk08A62C7C *arg0) {
     s32 i;
-    char *base;
+    Unk08A62C7C_4C *base;
     Unk089CC438_4A0 *p;
     Unk08A62CB4 *q;
 
@@ -140,39 +140,39 @@ void func_08869904(Unk08A62C7C *arg0) {
     arg0->unk10 = 0;
     arg0->unk4 = 0;
     arg0->unk5C0 = 0;
-    base = D_08A5C440;
+    base = &D_08A5C440;
     arg0->unk50 = (s32)base;
     arg0->unk4C = base;
-    arg0->unk68 = (char *)(*(s32 *)arg0->unk4C + arg0->unk50);
-    D_089CC438->unk6AF10 = *(s8 *)(arg0->unk68 + 0x1C);
+    arg0->unk68 = (Unk08A62C7C_68 *)(arg0->unk4C->unk0 + arg0->unk50);
+    D_089CC438->unk6AF10 = arg0->unk68->unk1C;
     func_0886A0B4(arg0, 0xFF);
     arg0->unk10 = func_0886A35C(arg0, 1);
     arg0->unk83 = (arg0->unk10 - 1) / 9000;
     if (arg0->unk83 > 2) {
         arg0->unk83 = 2;
     }
-    arg0->unk54 = (char *)(*(s32 *)(base + 0x10) + arg0->unk50);
+    arg0->unk54 = (char *)(base->unk10 + arg0->unk50);
     arg0->unk1C = 0;
     arg0->unk1E = 0;
-    arg0->unk58 = *(s32 *)(arg0->unk68 + 0x14) + arg0->unk50;
-    arg0->unk718 = (char *)(*(s32 *)(base + 0x18) + arg0->unk50);
-    arg0->unk71C = (char *)(*(s32 *)(base + 0x14) + arg0->unk50);
-    arg0->unk60 = *(s32 *)(base + 0x1C) + arg0->unk50;
-    arg0->unk5C = (char *)(*(s32 *)(base + 0xC) + arg0->unk50);
-    arg0->unk14 = *(s32 *)(arg0->unk68 + 0x8);
-    arg0->unk18 = *(s32 *)(arg0->unk68 + 0xC);
-    arg0->unk28 = *(s32 *)(arg0->unk68 + 0x0);
-    arg0->unk7C0 = *(s8 *)(base + 0x4B);
-    arg0->unk116 = *(s8 *)(base + 0x49);
+    arg0->unk58 = arg0->unk68->unk14 + arg0->unk50;
+    arg0->unk718 = (char *)(base->unk18 + arg0->unk50);
+    arg0->unk71C = (Unk08A62C7C_71C *)(base->unk14 + arg0->unk50);
+    arg0->unk60 = base->unk1C + arg0->unk50;
+    arg0->unk5C = (char *)(base->unkC + arg0->unk50);
+    arg0->unk14 = arg0->unk68->unk8;
+    arg0->unk18 = arg0->unk68->unkC;
+    arg0->unk28 = arg0->unk68->unk0;
+    arg0->unk7C0 = base->unk4B;
+    arg0->unk116 = base->unk49;
     func_08872BFC(arg0, (char *)&arg0->unk7C0);
     if (func_088698EC(arg0) == 1) {
         D_089CC438->unk41A = 1;
     } else {
         D_089CC438->unk41A = 0;
     }
-    arg0->unk12D = *(s8 *)(base + 0x46);
-    arg0->unk12E = *(s8 *)(base + 0x47);
-    arg0->unk12F = *(s8 *)(base + 0x48);
+    arg0->unk12D = base->unk46;
+    arg0->unk12E = base->unk47;
+    arg0->unk12F = base->unk48;
     arg0->unk130 = 0;
     arg0->unk131 = arg0->unk10 / 9000;
     func_0886E27C(arg0);

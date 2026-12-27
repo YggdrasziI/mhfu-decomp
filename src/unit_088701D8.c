@@ -21,7 +21,7 @@ s16 func_088701D8(Unk08A62C7C *arg0) {
 
     base = *(char **)&arg0->unk50;
     sum = 0;
-    p = func_0884FC94(D_089CC438, *(u8 *)(base + *(s32 *)(base + *(s32 *)(((char *)arg0->unk4C) + 0x14) + 0xC)));
+    p = func_0884FC94(D_089CC438, *(u8 *)(base + *(s32 *)(base + arg0->unk4C->unk14 + 0xC)));
     while ((c = *p) != 0xFF) {
         sum += *(s16 *)&arg0->unk29C[c];
         p++;

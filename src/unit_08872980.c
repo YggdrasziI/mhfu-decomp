@@ -26,15 +26,15 @@ void func_08872980(Unk08A62C7C *arg0) {
     }
     game = D_089CC438;
     if (game->unk6AF12 >= 10000 && game->unk6AF12 < 20000) {
-        if (*(s8 *)(((char *)arg0->unk68) + 0x1A) < 7) {
+        if (arg0->unk68->unk1A < 7) {
             rank = 0;
         } else {
             rank = 1;
         }
     } else {
-        if (*(s8 *)(((char *)arg0->unk68) + 0x1A) < 6) {
+        if (arg0->unk68->unk1A < 6) {
             rank = 2;
-        } else if (*(s8 *)(((char *)arg0->unk68) + 0x1A) < 9) {
+        } else if (arg0->unk68->unk1A < 9) {
             rank = 3;
         } else {
             rank = 4;

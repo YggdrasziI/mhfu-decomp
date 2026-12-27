@@ -70,7 +70,7 @@ void func_08872444(Unk08A62C7C *arg0) {
             }
             arg0->unk61C[id] = f | (u8)mask;
         }
-        v = rec->lists[*(s8 *)(((char *)arg0->unk4C) + 0x44)];
+        v = rec->lists[arg0->unk4C->unk44];
         if (v == 0xFFFF) {
             continue;
         }

@@ -7,32 +7,15 @@
  * table at +0x768 (5 entries each, count byte at +0x1E of the list),
  * copying two of the entry's fields into per-list byte arrays. */
 
+#include "unk_quest.h"
+
 typedef signed char s8;
 typedef short s16;
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s8 unk4;
-} Item;
-
-typedef struct {
-    Item *items[5];
-    s8 unk14[5];
-    s8 unk19[5];
-    s8 count;
-    char pad[44 - 0x1F];
-} List;
-
-typedef struct {
-    char pad0[0x768];
-    List lists[1];
-} Owner;
-
-void func_0886A4CC(Owner *p, int i, Item *item)
+void func_0886A4CC(Unk08A62C7C *p, int i, Unk08A62C7C_768_0 *item)
 {
-    p->lists[i].items[p->lists[i].count] = item;
-    p->lists[i].unk19[p->lists[i].count] = item->unk4;
-    p->lists[i].unk14[p->lists[i].count] = item->unk0;
-    p->lists[i].count++;
+    p->unk768[i].unk0[p->unk768[i].unk1E] = item;
+    p->unk768[i].unk19[p->unk768[i].unk1E] = item->unk4;
+    p->unk768[i].unk14[p->unk768[i].unk1E] = item->unk0;
+    p->unk768[i].unk1E++;
 }

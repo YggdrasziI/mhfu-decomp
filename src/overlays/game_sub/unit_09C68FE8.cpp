@@ -51,7 +51,7 @@ s32 Unk089BDCD8::func_09C68FE8_game_sub() {
     if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {
-        mode = *(s8 *)(((char *)D_08A62C7C->unk4C) + 0x44);
+        mode = D_08A62C7C->unk4C->unk44;
     }
     e.type = row->ids[mode];
     e.count = row->b2B;

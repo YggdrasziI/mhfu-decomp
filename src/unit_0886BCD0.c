@@ -13,35 +13,28 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    s32 state;
-    u16 id;
-    s8 need;
-    s8 level;
-} Entry;
-
 extern Unk089CC438 *D_089CC438;
 extern s32 func_088568AC(Unk089CC438 *, u16);
 extern void func_0886BBE4(Unk08A62C7C *);
 
 void func_0886BCD0(Unk08A62C7C *arg0) {
-    Entry *e;
+    Unk08A62C7C_74C *e;
     s32 i;
 
-    e = (Entry *)(&arg0->unk74C);
+    e = arg0->unk74C;
     for (i = 0; i < 2; i++, e++) {
-        switch (e->state) {
+        switch (e->unk0) {
         case 0:
             break;
         case 1:
             break;
         case 2:
-            if (func_088568AC(D_089CC438, e->id) >= e->need) {
-                if (arg0->unk20 < e->level) {
-                    arg0->unk20 = e->level;
+            if (func_088568AC(D_089CC438, e->unk4) >= e->unk6) {
+                if (arg0->unk20 < e->unk7) {
+                    arg0->unk20 = e->unk7;
                     func_0886BBE4(arg0);
                 }
-                e->state = 0;
+                e->unk0 = 0;
             }
             break;
         }

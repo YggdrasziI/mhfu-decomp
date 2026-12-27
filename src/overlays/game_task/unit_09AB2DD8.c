@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB2DD8_game_task.
  */
+#include "unk_quest.h"
 #include "unk_monsters.h"
 
 /* func_09AB2DD8_game_task (game_task.ovl, ULES01213) */
@@ -12,35 +13,22 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct {
-    s16 type;
-    s16 h2;
-    char pad_4[0x18];
-    s32 rot;
-    f32 x, y, z;
-    s16 h2C;
-    s16 pad_2E;
-    s16 h30;
-    s16 h32;
-    char pad_34[0x8];
-} Param;
-
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void *memset(void *, int, unsigned int);
-extern char *func_09AB2958_game_task(Unk09C121B0 *, Param *);
+extern char *func_09AB2958_game_task(Unk09C121B0 *, Unk08A62C7C_768_0 *);
 
 char *func_09AB2DD8_game_task(Unk09C121B0 *p, u8 type, f32 *pos, s32 rot) {
-    Param prm;
+    Unk08A62C7C_768_0 prm;
 
-    memset(&prm, 0, sizeof(Param));
-    prm.type = type;
-    prm.x = pos[0];
-    prm.y = pos[1];
-    prm.z = pos[2];
-    prm.h32 = -1;
-    prm.h2C = -1;
-    prm.h30 = 100;
-    prm.rot = rot;
+    memset(&prm, 0, sizeof(Unk08A62C7C_768_0));
+    prm.unk0 = type;
+    prm.unk20[0] = pos[0];
+    prm.unk20[1] = pos[1];
+    prm.unk20[2] = pos[2];
+    prm.unk32 = -1;
+    prm.unk2C = -1;
+    prm.unk30 = 100;
+    prm.unk1C = rot;
     return func_09AB2958_game_task(D_09C121B0_game_task, &prm);
 }

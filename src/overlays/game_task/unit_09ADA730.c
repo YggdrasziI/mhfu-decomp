@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ADA730_game_task.
  */
+#include "unk_quest.h"
 #include "unk_monsters.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -30,24 +31,10 @@ typedef struct Work {
     Vec v2;
 } Work;
 
-typedef struct {
-    s16 type;
-    s16 h2;
-    char pad_4;
-    s8 b5;
-    u8 b6;
-    char pad_7[0x25];
-    s16 h2C;
-    s16 pad_2E;
-    s16 h30;
-    s16 h32;
-    char pad_34[0x8];
-} Param;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-extern char *func_09AB2958_game_task(Unk09C121B0 *, Param *);
+extern char *func_09AB2958_game_task(Unk09C121B0 *, Unk08A62C7C_768_0 *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
@@ -93,7 +80,7 @@ static inline void fsqrt(f32 *src, f32 *dst) {
 }
 
 void func_09ADA730_game_task(Unk09AC46B0 *p) {
-    Param prm;
+    Unk08A62C7C_768_0 prm;
     f32 sq;
     f32 d;
     Mtx m;
@@ -104,13 +91,13 @@ void func_09ADA730_game_task(Unk09AC46B0 *p) {
     if (p->unk29A != g->unk6AF0E) {
         return;
     }
-    prm.type = 0x38;
-    prm.h2 = 1;
-    prm.h32 = -1;
-    prm.h30 = 100;
-    prm.b5 = p->unk4BC;
-    prm.h2C = -1;
-    prm.b6 = 1;
+    prm.unk0 = 0x38;
+    prm.unk2 = 1;
+    prm.unk32 = -1;
+    prm.unk30 = 100;
+    prm.unk5 = p->unk4BC;
+    prm.unk2C = -1;
+    prm.unk6 = 1;
     c = (UnkObj_A *)func_09AB2958_game_task(D_09C121B0_game_task, &prm);
     if (c == 0) {
         return;

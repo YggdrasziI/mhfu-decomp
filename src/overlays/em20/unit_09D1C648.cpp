@@ -39,7 +39,7 @@ void func_09D1C648_em20(Unk089BBA8C *p) {
     if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {
-        mode = *(s8 *)(((char *)D_08A62C7C->unk4C) + 0x44);
+        mode = D_08A62C7C->unk4C->unk44;
     }
     if (p->unk1E8 == 0x14) {
         switch (mode) {

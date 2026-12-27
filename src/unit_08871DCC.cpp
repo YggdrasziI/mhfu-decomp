@@ -77,8 +77,8 @@ void func_08871DCC(Unk08A62C7C *arg0) {
     flag = func_08880D94(D_08A62D8C, b, 1);
     func_08880D94(D_08A62D8C, c, 2);
     for (k = 0; k < count; k++) {
-        for (j = 0; j < *(s8 *)((char *)arg0 + k * 0x2C + 0x786); j++) {
-            v = D_089CC434->vfunc_18(D_09BC8400[*(s8 *)((char *)arg0 + k * 0x2C + 0x77C + j)][1]);
+        for (j = 0; j < arg0->unk768[k].unk1E; j++) {
+            v = D_089CC434->vfunc_18(D_09BC8400[arg0->unk768[k].unk14[j]][1]);
             if (vals[k] < v) {
                 vals[k] = v;
             }

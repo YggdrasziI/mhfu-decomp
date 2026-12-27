@@ -67,7 +67,7 @@ void func_09AD7868_game_task(Unk09AC46B0 *arg0, float *arg1) {
     if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {
-        mode = *(s8 *)(((char *)D_08A62C7C->unk4C) + 0x44);
+        mode = D_08A62C7C->unk4C->unk44;
     }
     if (k == 0x33 || k == 0x54 || k == 0x34 || k == 0x55 ||
         func_088D6A54((UnkObj_A *)func_088DCEBC(D_09A4F0C4, g->unk28), 0x2E) ||

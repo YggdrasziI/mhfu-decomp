@@ -11,7 +11,7 @@ extern void func_0886DC68(Unk08A62C7C *, void *, s32 *);
 
 void func_0886D4D8(Unk08A62C7C *arg0) {
     s32 sp1C;
-    char *temp_a1;
+    Unk08A62C7C_71C *temp_a1;
     char *temp_a1_2;
 
     sp1C = 0;

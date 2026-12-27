@@ -23,7 +23,6 @@ extern "C" bool func_0886A7D8(Unk08A62C7C *arg0, s32 arg1) {
     bool ret;
     Unk089CC438 *g;
     s32 i;
-    u8 *e;
     s8 *sel;
     u8 self;
     idx = arg1;
@@ -31,14 +30,13 @@ extern "C" bool func_0886A7D8(Unk08A62C7C *arg0, s32 arg1) {
     g = D_089CC438;
     self = g->unk28;
     i = 0;
-    e = (u8 *)arg0 + idx * 0x2C;
-    sel = (s8 *)(e + 0x787);
+    sel = &arg0->unk768[idx].unk1F;
     for (; i < 4; i++) {
         if (self == i) {
             continue;
         }
         if (func_active((Unk089CC438 *)g, i) != 0) {
-            if (!((e + 0x788)[*sel] & (1 << i))) {
+            if (!(arg0->unk768[idx].unk20[*sel] & (1 << i))) {
                 ret = false;
             }
         }

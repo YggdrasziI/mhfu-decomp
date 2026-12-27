@@ -11,13 +11,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct {
-    /* 0x00 */ s32 val[7];
-    /* 0x1C */ u8 pad1C[3];
-    /* 0x1F */ s8 idx;
-    /* 0x20 */ u8 pad20[0xC];
-} Entry; /* size 0x2C */
-
-s32 func_0886A87C(Unk08A62C7C *p, u8 n) {
-    return ((Entry *)&p->unk768)[n].val[p->unk768[n].unk1F];
+Unk08A62C7C_768_0 *func_0886A87C(Unk08A62C7C *p, u8 n) {
+    return p->unk768[n].unk0[p->unk768[n].unk1F];
 }

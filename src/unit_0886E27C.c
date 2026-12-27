@@ -12,8 +12,8 @@ void func_0886E27C(Unk08A62C7C *arg0) {
     s32 *p;
     s32 i;
 
-    arg0->unk67C = *(signed char *)(((char *)arg0->unk68) + 0x1E);
-    p = (s32 *)(((char *)arg0->unk68) + 0x20);
+    arg0->unk67C = arg0->unk68->unk1E;
+    p = arg0->unk68->unk20[0];
     for (i = 0; i < 2; i++, p += 2) {
         if (*p != 0) {
             func_0886E2EC(arg0, p);

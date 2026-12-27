@@ -115,14 +115,14 @@ void func_08849D7C(Unk089CBBEC *arg0) {
                 } else {
                     {
                         s8 b = g0->unk768[0].unk19[0];
-                        a0 = (u8)b - *(s8 *)(g0->unk768[0].unk0[0] + 4);
+                        a0 = (u8)b - g0->unk768[0].unk0[0]->unk4;
                     }
                     func_08890DFC(D_08A631A8, 0x188, 0x70);
                     func_0884A66C(arg0, a0, 0);
                     func_08891474(D_08A631A8, 0xFC, 0x80, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C(D_089CC438, D_089AC710[v0]));
                     g0 = D_08A62C7C;
                     a0 = g0->unk768[1].unk19[0];
-                    a0 = (s32)a0 - *(s8 *)(g0->unk768[1].unk0[0] + 4);
+                    a0 = (s32)a0 - g0->unk768[1].unk0[0]->unk4;
                     func_08890DFC(D_08A631A8, 0x188, 0x80);
                     func_0884A66C(arg0, a0, 0);
                 }
@@ -164,7 +164,7 @@ void func_08849D7C(Unk089CBBEC *arg0) {
                 if (v2 == 0) {
                     continue;
                 }
-                a0 = v2 - *(s8 *)(g2->unk768[0].unk0[i1] + 4);
+                a0 = v2 - g2->unk768[0].unk0[i1]->unk4;
                 k0 = g2->unk768[0].unk14[i1];
                 func_08891474(D_08A631A8, 0xFC, y, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C(D_089CC438, D_089AC710[k0]));
                 func_08890DFC(D_08A631A8, 0x188, y);

@@ -17,11 +17,11 @@ extern u16 D_09BC8400[][3];
 extern s32 D_089ABD18[][2];
 
 extern char *func_08869774(Unk08A62C7C *, s32);
-extern char *func_09AB2958(Unk09C121B0 *, char *);
+extern char *func_09AB2958(Unk09C121B0 *, Unk08A62C7C_768_0 *);
 extern void func_09AB35F0(Unk09C121B0 *);
 
 void func_08871BC4(Unk08A62C7C *arg0) {
-    char *p;
+    Unk08A62C7C_768_0 *p;
     Unk09AC46B0 *obj;
     s32 count;
     s32 prev5F4;
@@ -29,18 +29,18 @@ void func_08871BC4(Unk08A62C7C *arg0) {
     s32 prev274;
     s32 x;
 
-    p = func_08869774(arg0, 1);
+    p = (Unk08A62C7C_768_0 *)func_08869774(arg0, 1);
     prev274 = 0;
     prev1E8 = 0;
     prev5F4 = 0;
     count = 0;
     if (p != 0) {
         for (;;) {
-            if (*(s16 *)p < 0) {
+            if (p->unk0 < 0) {
                 break;
             }
             obj = (Unk09AC46B0 *)func_09AB2958(D_09C121B0, p);
-            if (obj != 0 && *(s8 *)(p + 0x35) != 0) {
+            if (obj != 0 && p->unk35 != 0) {
                 arg0->unk720 = (UnkObj_A *)obj;
                 if (D_09BC8400[obj->unk1E8][0] == D_09BC8400[prev1E8][0]) {
                     x = obj->unk5F4;
@@ -79,7 +79,7 @@ void func_08871BC4(Unk08A62C7C *arg0) {
                 prev274 = obj->unk274;
                 count++;
             }
-            p += 0x3C;
+            p++;
         }
     }
     func_09AB35F0(D_09C121B0);

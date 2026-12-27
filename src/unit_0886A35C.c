@@ -23,7 +23,7 @@ s32 func_0886A35C(Unk08A62C7C *a0, s32 a1) {
         v = clamp_zero(a0->unk10);
         break;
     case 1:
-        v = *(s32 *)(((char *)a0->unk68) + 0x10);
+        v = a0->unk68->unk10;
         break;
     default:
         v = clamp_zero(a0->unk10);

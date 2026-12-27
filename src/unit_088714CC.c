@@ -3,17 +3,15 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_quest.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 
 /* 0x2C-byte record; the function reads fields at 0x77C/0x787 past a record
  * index, so the records are addressed as raw bytes. */
-typedef struct {
-    u8 b[0x2C];
-} Rec2C;
-
 extern int func_09AB31C8(u8);
 
-int func_088714CC(Rec2C *e, u8 i) {
-    return func_09AB31C8(e[i].b[0x77C + (s8)e[i].b[0x787]]);
+int func_088714CC(Unk08A62C7C *e, u8 i) {
+    return func_09AB31C8(e->unk768[i].unk14[e->unk768[i].unk1F]);
 }

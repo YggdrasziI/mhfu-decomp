@@ -21,7 +21,7 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089BDCD8 *func_09C2E100_game_sub(Unk09D19760 *);
-extern char *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
+extern Unk08A62C7C_768_0 *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
 extern u8 func_09AC5770(UnkObj_A *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -40,7 +40,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 
 void func_09C68728_game_sub(UnkObj_A *ent, s16 a, Vec *pos, s16 ang, u8 b, s16 c, u8 d) {
     Unk089BDCD8 *o;
-    char *e;
+    Unk08A62C7C_768_0 *e;
     Unk09D19760 *g;
 
     if (ent != 0) {
@@ -48,7 +48,7 @@ void func_09C68728_game_sub(UnkObj_A *ent, s16 a, Vec *pos, s16 ang, u8 b, s16 c
         if (o != 0) {
             e = func_0886DD3C(D_08A62C7C, ent);
             if (e != 0) {
-                o->unk67 = *(s8 *)(e + 4);
+                o->unk67 = e->unk4;
             }
             o->func_09C56ED8_game_sub();
             o->unk48 |= 4;

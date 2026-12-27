@@ -3,20 +3,23 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_quest.h"
+
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-s32 func_08872B40(char *arg0) {
+#pragma optimize_for_size off
+
+s32 func_08872B40(Unk08A62C7C *arg0) {
     s16 sum;
     s32 i;
 
     sum = 0;
     for (i = 0; i < 2; i++) {
-        if (*(s8 *)(arg0 + 0x786) > 0) {
-            sum += *(s8 *)(*(char **)(arg0 + 0x768) + 4);
+        if (arg0->unk768[i].unk1E > 0) {
+            sum += arg0->unk768[i].unk0[0]->unk4;
         }
-        arg0 += 0x2C;
     }
     return sum;
 }

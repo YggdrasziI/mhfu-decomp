@@ -467,7 +467,7 @@ static inline s32 get_unk45(Unk08A62C7C *p) {
     if (D_089CC438->unk480 != 0) {
         return 0;
     }
-    return *(s8 *)((char *)p->unk4C + 0x45);
+    return p->unk4C->unk45;
 }
 
 s32 func_088CD044(char *arg0) {

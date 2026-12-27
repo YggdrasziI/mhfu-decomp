@@ -21,7 +21,7 @@ void func_0886F65C(Unk08A62C7C *arg0, char *arg1) {
     if (*(s16 *)(arg1 + 0x2E4) != 0) {
         return;
     }
-    mode = *(s8 *)(((char *)D_08A62C7C->unk4C) + 0x44);
+    mode = D_08A62C7C->unk4C->unk44;
     if (mode == 5) {
         switch (*(u8 *)(arg1 + 0x1E8)) {
         case 0x36:

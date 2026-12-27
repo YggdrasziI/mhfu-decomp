@@ -10,27 +10,20 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    s32 a;
-    u16 b;
-    s8 c;
-    s8 d;
-} Entry;
-
 void func_0886BE50(Unk08A62C7C *p)
 {
-    Entry *dst;
-    Entry *src;
+    Unk08A62C7C_74C *dst;
+    Unk08A62C7C_74C *src;
     s32 i;
 
-    dst = (Entry *)(&p->unk74C);
-    src = (Entry *)(((char *)p->unk4C) + 0x28);
+    dst = p->unk74C;
+    src = p->unk4C->unk28;
     for (i = 0; i < 2; i++, dst++, src++) {
-        if (src->a != 0) {
-            dst->a = src->a;
-            dst->b = src->b;
-            dst->c = src->c;
-            dst->d = i + 1;
+        if (src->unk0 != 0) {
+            dst->unk0 = src->unk0;
+            dst->unk4 = src->unk4;
+            dst->unk6 = src->unk6;
+            dst->unk7 = i + 1;
         }
     }
 }

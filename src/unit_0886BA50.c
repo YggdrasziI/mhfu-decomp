@@ -35,8 +35,8 @@ void func_0886BA50(Unk08A62C7C *arg0, UnkObj_A *arg1) {
         if (arg0->unk768[0].unk1E != 0 && arg0->unk768[1].unk1E == 0) {
             flag = 1;
         } else if (arg0->unk768[0].unk1E != 0 && arg0->unk768[1].unk1E != 0
-                   && *(s8 *)&arg0->unk768[0].unk19[0] != *(s8 *)(((char *)arg0->unk768[0].unk0[0]) + 4)
-                   && *(s8 *)&arg0->unk768[1].unk19[0] != *(s8 *)(((char *)arg0->unk768[1].unk0[0]) + 4)) {
+                   && (s8)arg0->unk768[0].unk19[0] != arg0->unk768[0].unk0[0]->unk4
+                   && (s8)arg0->unk768[1].unk19[0] != arg0->unk768[1].unk0[0]->unk4) {
             flag = 1;
         }
         if (arg0->unk12F > 0) {

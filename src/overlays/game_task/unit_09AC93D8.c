@@ -52,7 +52,7 @@ s32 func_09AC93D8_game_task(UnkObj_A *arg0) {
     if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {
-        mode = *(s8 *)(((char *)D_08A62C7C->unk4C) + 0x44);
+        mode = D_08A62C7C->unk4C->unk44;
     }
     e.type = row->ids[mode];
     e.count = row->b2A;

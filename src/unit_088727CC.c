@@ -24,15 +24,15 @@ extern u8 func_0887276C(char *, u8);
 static inline s32 rank(Unk08A62C7C *arg0) {
     u16 h = D_089CC438->unk6AF12;
     if (h >= 10000 && h < 20000) {
-        if (*(s8 *)(arg0->unk68 + 0x1A) < 7) {
+        if (arg0->unk68->unk1A < 7) {
             return 0;
         }
         return 1;
     }
-    if (*(s8 *)(arg0->unk68 + 0x1A) < 6) {
+    if (arg0->unk68->unk1A < 6) {
         return 2;
     }
-    if (*(s8 *)(arg0->unk68 + 0x1A) < 9) {
+    if (arg0->unk68->unk1A < 9) {
         return 3;
     }
     return 4;

@@ -12,30 +12,22 @@ typedef int s32;
 
 extern void func_08872BFC(Unk08A62C7C *, char *);
 
-void func_08872FB8(Unk08A62C7C *arg0, Unk09AC46B0 *arg1) {
-    s32 var_t1;
-    u16 temp_a2;
-    char *temp_a3;
-    char *var_t0;
+#pragma optimize_for_size off
 
-    temp_a2 = arg1->unk1E6;
-    if ((s32) temp_a2 < 2) {
-        var_t1 = 0;
-        var_t0 = (char *) ((s32)arg0 + (temp_a2 * 0x2C));
-loop_2:
-        temp_a3 = *(char **)(var_t0 + 0x768);
-        if ((temp_a3 != 0) && (arg1->unk4AC == *(s16 *)(temp_a3 + 0x2C))) {
-            arg1->unk4BC = (s8) *(s8 *)(temp_a3 + 5);
-            func_08872BFC(arg0, ((char *)&arg1->unk4BC));
-            return;
+void func_08872FB8(Unk08A62C7C *arg0, Unk09AC46B0 *arg1) {
+    s32 i;
+    Unk08A62C7C_768_0 *p;
+    s32 k = arg1->unk1E6;
+
+    if (k < 2) {
+        for (i = 0; i < 5; i++) {
+            p = arg0->unk768[k].unk0[i];
+            if (p != 0 && arg1->unk4AC == p->unk2C) {
+                arg1->unk4BC = p->unk5;
+                func_08872BFC(arg0, (char *)&arg1->unk4BC);
+                return;
+            }
         }
-        var_t1 += 1;
-        var_t0 += 4;
-        if (var_t1 >= 5) {
-            goto block_6;
-        }
-        goto loop_2;
     }
-block_6:
-    arg1->unk4BC = (s8) arg0->unk7C0;
+    arg1->unk4BC = arg0->unk7C0;
 }

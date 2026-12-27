@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A91030_game_task.
  */
+#include "unk_quest.h"
 #include "unk_monsters.h"
 #include "unk_files.h"
 #include "unk_camera.h"
@@ -18,19 +19,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct {
-    s16 type;
-    s16 h2;
-    char pad_4[0x18];
-    s32 rot;
-    f32 x, y, z;
-    s16 h2C;
-    s16 pad_2E;
-    s16 h30;
-    s16 h32;
-    char pad_34[0x8];
-} Param;
-
 extern "C" {
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09C121B0 *D_09C121B0_game_task;
@@ -38,7 +26,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern s32 func_088DDF94(Unk09A4F0D0 *, u8);
-extern char *func_09AB2958_game_task(Unk09C121B0 *, Param *);
+extern char *func_09AB2958_game_task(Unk09C121B0 *, Unk08A62C7C_768_0 *);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08813CF8(Unk089CBBE4 *);
@@ -50,7 +38,7 @@ void func_09A91030_game_task(Unk09A652A0 *p);
 void func_09A91030_game_task(Unk09A652A0 *p) {
     s16 r;
     Unk09A652A0 *c;
-    Param prm;
+    Unk08A62C7C_768_0 prm;
 
     p->unk2BA = 10;
     p->unk35E = 10;
@@ -61,15 +49,15 @@ void func_09A91030_game_task(Unk09A652A0 *p) {
         p->unk1D6 = 0;
         r = -1;
         if (func_088DDF94(D_09A4F0D0, 0x12) != 0) {
-            prm.type = 0x12;
-            prm.h2 = 0;
-            prm.x = p->unk200.x;
-            prm.y = p->unk200.y;
-            prm.z = p->unk200.z;
-            prm.rot = p->unk1F4;
-            prm.h32 = 100;
-            prm.h2C = r;
-            prm.h30 = 100;
+            prm.unk0 = 0x12;
+            prm.unk2 = 0;
+            prm.unk20[0] = p->unk200.x;
+            prm.unk20[1] = p->unk200.y;
+            prm.unk20[2] = p->unk200.z;
+            prm.unk1C = p->unk1F4;
+            prm.unk32 = 100;
+            prm.unk2C = r;
+            prm.unk30 = 100;
             c = (Unk09A652A0 *)(func_09AB2958_game_task(D_09C121B0_game_task, &prm));
             if (c != 0) {
                 *(s32 *)((char *)c + 0x7B4) = p->unk1E6;

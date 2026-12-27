@@ -28,7 +28,7 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089BDCD8 *func_09C2E100_game_sub(Unk09D19760 *);
-extern char *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
+extern Unk08A62C7C_768_0 *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
 extern u8 func_09AC5770(UnkObj_A *);
 extern char *func_08865F68(UnkObj_A *, s32);
 
@@ -164,7 +164,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 
 void func_09C683D8_game_sub(UnkObj_A *ent, u8 a, s16 b, u8 c) {
     Unk089BDCD8 *o;
-    char *s;
+    Unk08A62C7C_768_0 *s;
     char *m;
     Vec v;
     Vec out;
@@ -175,7 +175,7 @@ void func_09C683D8_game_sub(UnkObj_A *ent, u8 a, s16 b, u8 c) {
         if (o != 0) {
             s = func_0886DD3C(D_08A62C7C, ent);
             if (s != 0) {
-                o->unk67 = *(s8 *)(s + 4);
+                o->unk67 = s->unk4;
             }
             o->func_09C56ED8_game_sub();
             o->unk48 |= 4;

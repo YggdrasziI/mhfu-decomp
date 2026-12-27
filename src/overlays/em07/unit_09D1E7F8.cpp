@@ -42,7 +42,7 @@ void func_09D1E7F8_em07(Unk089BE7F0 *p) {
     if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {
-        mode = *(s8 *)(((char *)D_08A62C7C->unk4C) + 0x44);
+        mode = D_08A62C7C->unk4C->unk44;
     }
     if (p->unk1E8 == 7) {
         switch (mode) {

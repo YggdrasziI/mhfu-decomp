@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB2958_game_task.
  */
+#include "unk_quest.h"
 #include "unk_monsters.h"
 #include "unk_models.h"
 #include "unk_sound.h"
@@ -24,16 +25,16 @@ extern Unk08A62D8C *D_08A62D8C;
 UnkObj_A *func_09AB15D8_game_task(Unk09C121B0 *, u8);
 void func_09AB2C08_game_task(Unk09C121B0 *, UnkObj_A *);
 s32 func_09AB14E8_game_task(Unk09C121B0 *, UnkObj_A *);
-void func_09AB2CC8_game_task(Unk09C121B0 *, UnkObj_A *, char *);
+void func_09AB2CC8_game_task(Unk09C121B0 *, UnkObj_A *, Unk08A62C7C_768_0 *);
 s32 func_088855D0(Unk08A62D8C *, s32);
 s32 func_09ACBF40_game_task(UnkObj_A *);
 
-UnkObj_A *func_09AB2958_game_task(Unk09C121B0 *arg0, char *arg1) {
+UnkObj_A *func_09AB2958_game_task(Unk09C121B0 *arg0, Unk08A62C7C_768_0 *arg1) {
     UnkObj_A *o;
     Unk09AC46B0 *self;
     Unk08A62C5C *base;
 
-    o = func_09AB15D8_game_task(arg0, *(u8 *)arg1);
+    o = func_09AB15D8_game_task(arg0, (u8)arg1->unk0);
     if (o == 0) {
         return o;
     }
@@ -48,11 +49,11 @@ UnkObj_A *func_09AB2958_game_task(Unk09C121B0 *arg0, char *arg1) {
     self->unk1C0 = 3;
     *(char **)&base->unk80064[3] = (char *)self;
     base->unk800A0 += 1;
-    self->unk1E8 = *(s16 *)arg1;
+    self->unk1E8 = arg1->unk0;
     func_09AB2C08_game_task(arg0, o);
     o->vfunc_10();
     self->unk1E6 = func_09AB14E8_game_task(arg0, o);
-    *(u8 *)(arg1 + 0x34) = self->unk1E6;
+    arg1->unk34 = self->unk1E6;
     func_09AB2CC8_game_task(arg0, o, arg1);
     self->unk5F6 = func_088855D0(D_08A62D8C, self->unk1E8);
     self->unk5F4 = func_09ACBF40_game_task(o);

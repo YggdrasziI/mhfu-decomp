@@ -12,19 +12,12 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef int s32;
 
-typedef struct {
-    s32 id;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-} Ent;
-
 extern Unk089CC438 *D_089CC438;
 
 s32 func_088697D4(Unk08A62C7C *arg0, u16 arg1, s32 arg2, s8 arg3) {
     s32 *tbl;
     char *base;
-    Ent *e;
+    Unk08A62C7C_71C *e;
     s32 v;
 
     tbl = ((s32 *)arg0->unk718);
@@ -35,12 +28,12 @@ s32 func_088697D4(Unk08A62C7C *arg0, u16 arg1, s32 arg2, s8 arg3) {
         return 0;
     }
     base = *(char **)&arg0->unk50;
-    e = (Ent *)((char *)tbl[arg3] + (s32)base);
+    e = (Unk08A62C7C_71C *)((char *)tbl[arg3] + (s32)base);
     for (;;) {
-        if (e->id == 0) {
+        if (e->unk0 == 0) {
             return 0;
         }
-        if (e->id == arg1) {
+        if (e->unk0 == arg1) {
             break;
         }
         e++;

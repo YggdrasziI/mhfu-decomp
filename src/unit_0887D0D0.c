@@ -62,14 +62,14 @@ void func_0887D0D0(Unk08A62CB4 *arg0) {
     Unk08A62C7C *g;
     Slot *p;
 
-    arg0->unk10C = *(s32 *) (((char *)D_08A62C7C->unk4C) + 0x3C) * 10;
+    arg0->unk10C = D_08A62C7C->unk4C->unk3C * 10;
     arg0->unk110 = 0;
     for (i = 0; i <= 0x59; i++) {
         Glob *q = (Glob *) (char *)D_08A62C7C;
         arg0->unk110 += D_089A872C[i] * (u16) (q->x[0][i] - q->x[1][i]);
     }
     g = D_08A62C7C;
-    v = *(s32 *) (((char *)g->unk68) + 0x10) / 9000;
+    v = g->unk68->unk10 / 9000;
     lvl = 0;
     if (v > 0 && v < 11) {
         lvl = v - 1;

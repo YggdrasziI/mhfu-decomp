@@ -166,7 +166,7 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
         break;
     case 21:
         k = arg1;
-        ((u8 (*)[44])(arg0->unk768[0].unk20))[*(s16 *)(arg2 + 4)][*(s16 *)(arg2 + 6)] |= (u8)(1 << k);
+        arg0->unk768[*(s16 *)(arg2 + 4)].unk20[*(s16 *)(arg2 + 6)] |= (u8)(1 << k);
         break;
     }
 }

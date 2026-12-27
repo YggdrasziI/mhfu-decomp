@@ -14,11 +14,11 @@ typedef unsigned int u32;
 
 extern UnkRec1D0_A D_09BB89B0[];
 
-void func_0886D5E4(Unk08A62C7C *arg0, char *arg1, s32 *arg2) {
-    *(s16 *)(arg1 + 0x2E) = 2;
-    *(s16 *)(arg1 + 0x32) = -1;
-    *(s8 *)(arg1 + 0x34) = -1;
-    *(s16 *)(arg1 + 0x2C) = (s16) *arg2;
-    *(s8 *)(arg1 + 0x35) = (s8) ((u32) (*(u8 *)((char *)&D_09BB89B0[*(s16 *)arg1] + 0x5C) << 0x1D) >> 0x1F);
+void func_0886D5E4(Unk08A62C7C *arg0, Unk08A62C7C_768_0 *arg1, s32 *arg2) {
+    arg1->unk2E = 2;
+    arg1->unk32 = -1;
+    arg1->unk34 = -1;
+    arg1->unk2C = (s16) *arg2;
+    arg1->unk35 = (s8) ((u32) (*(u8 *)((char *)&D_09BB89B0[arg1->unk0] + 0x5C) << 0x1D) >> 0x1F);
     *arg2 += 1;
 }

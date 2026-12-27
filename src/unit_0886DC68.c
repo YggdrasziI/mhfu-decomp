@@ -11,19 +11,12 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-} Ent;
-
 extern Unk089CC438 *D_089CC438;
-extern void func_0886D5E4(Unk08A62C7C *arg0, char *arg1, s32 *arg2);
+extern void func_0886D5E4(Unk08A62C7C *arg0, Unk08A62C7C_768_0 *arg1, s32 *arg2);
 
-void func_0886DC68(Unk08A62C7C *arg0, Ent **arg1, s32 *arg2) {
-    char *p;
-    Ent *e;
+void func_0886DC68(Unk08A62C7C *arg0, Unk08A62C7C_71C **arg1, s32 *arg2) {
+    Unk08A62C7C_768_0 *p;
+    Unk08A62C7C_71C *e;
 
     for (;;) {
         if (*arg1 == 0) {
@@ -32,21 +25,21 @@ void func_0886DC68(Unk08A62C7C *arg0, Ent **arg1, s32 *arg2) {
         if (D_089CC438->unk6AF12 == 0) {
             e = *arg1;
         } else {
-            e = (Ent *)((char *)*arg1 + arg0->unk50);
+            e = (Unk08A62C7C_71C *)((char *)*arg1 + arg0->unk50);
         }
         for (;;) {
             if (e->unk8 == 0) {
                 break;
             }
             if (e->unkC != 0) {
-                p = (char *)e->unkC + arg0->unk50;
+                p = (Unk08A62C7C_768_0 *)((char *)e->unkC + arg0->unk50);
                 for (;;) {
-                    if (*(s16 *)p == -1) {
+                    if (p->unk0 == -1) {
                         break;
                     }
                     func_0886D5E4(arg0, p, arg2);
-                    *(s16 *)(p + 0x30) = 100;
-                    p += 0x3C;
+                    p->unk30 = 100;
+                    p++;
                 }
             }
             e++;

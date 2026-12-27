@@ -112,10 +112,10 @@ void func_08876AA8(Unk08A62CB4 *arg0) {
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
             if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
                 if (func_0887CA08(arg0) == 1) {
-                    val = *(s32 *)(((char *)D_08A62C7C->unk68) + 4);
+                    val = D_08A62C7C->unk68->unk4;
                 }
             } else {
-                val = *(s32 *)(((char *)D_08A62C7C->unk68) + 4);
+                val = D_08A62C7C->unk68->unk4;
             }
         }
         func_0887D02C(0xF4, D_089A87E4, func_09A63198(D_09A44C5C, D_089B53BE), 0x10);

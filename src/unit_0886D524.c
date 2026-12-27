@@ -22,7 +22,7 @@ u16 func_0886D524(Unk08A62C7C *arg0) {
 
     t = D_089A8148[D_089A8164[func_0886B8DC(arg0) & 0x1F]];
     v = t[func_0886B8DC(arg0) & 0x1F];
-    k = *(s8 *)(((char *)arg0->unk4C) + 0x4A);
+    k = arg0->unk4C->unk4A;
     if (v < D_08A62C80[k * 2]) {
         v = D_08A62C80[k * 2];
     }

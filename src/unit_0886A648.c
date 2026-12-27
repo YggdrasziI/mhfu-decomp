@@ -33,16 +33,15 @@ void func_0886A648(Unk08A62C7C *arg0) {
 
     for (i = 0; i < 2; i++) {
         if (get_entry(D_09C121B0, i) == 0) {
-            s8 n = *(s8 *)((char *)arg0 + i * 0x2C + 0x786);
-            if (n > 0 && *(s8 *)((char *)arg0 + i * 0x2C + 0x787) < n) {
-                char *q = (char *)arg0 + i * 0x2C + *(s8 *)((char *)arg0 + i * 0x2C + 0x787);
-                if (*(u8 *)(q + 0x78D) == 0) {
-                    a = *(u8 *)(q + 0x77C);
-                    b = *(u8 *)(q + 0x77B);
+            s8 n = arg0->unk768[i].unk1E;
+            if (n > 0 && arg0->unk768[i].unk1F < n) {
+                if (arg0->unk768[i].unk25[arg0->unk768[i].unk1F] == 0) {
+                    a = arg0->unk768[i].unk14[arg0->unk768[i].unk1F];
+                    b = (u8)arg0->unk768[i].unk14[arg0->unk768[i].unk1F - 1];
                     func_09AB46A8(D_09C121B0, b);
                     func_088DE3D4(D_09A4F0D0, b);
                     func_09AB2B40(D_09C121B0, a);
-                    *(u8 *)((char *)arg0 + i * 0x2C + *(s8 *)((char *)arg0 + i * 0x2C + 0x787) + 0x78D) = 1;
+                    arg0->unk768[i].unk25[arg0->unk768[i].unk1F] = 1;
                 }
             }
         }

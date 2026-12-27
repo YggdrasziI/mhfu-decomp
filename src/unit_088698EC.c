@@ -8,5 +8,5 @@ typedef int s32;
 typedef unsigned char u8;
 
 u8 func_088698EC(Unk08A62C7C *arg0) {
-    return (*((s32 *)arg0->unk68) & 0x800000) != 0;
+    return (arg0->unk68->unk0 & 0x800000) != 0;
 }

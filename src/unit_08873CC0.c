@@ -71,7 +71,7 @@ void func_08873CC0(char *arg0) {
     u8 rank;
 
     buf = func_08898694(D_09A0B540, 0x19, 0xB4);
-    mode = *(s8 *)(D_08A62C7C->unk4C + 0x44);
+    mode = D_08A62C7C->unk4C->unk44;
     if (mode == 1) {
         mode = 0;
     } else if (mode == 2) {

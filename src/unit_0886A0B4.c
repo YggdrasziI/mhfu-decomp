@@ -26,7 +26,7 @@ static inline s32 func_sel(Unk08A62C7C *a0) {
     if (D_089CC438->unk480 != 0) {
         return 0;
     }
-    return *(s8 *)(((char *)a0->unk4C) + 0x45);
+    return a0->unk4C->unk45;
 }
 
 void func_0886A0B4(Unk08A62C7C *arg0, s32 arg1) {
@@ -37,7 +37,7 @@ void func_0886A0B4(Unk08A62C7C *arg0, s32 arg1) {
     s32 r;
     s32 acc;
 
-    tbls = D_09CD3CF0[*(s8 *)(((char *)arg0->unk68) + 0x1C)];
+    tbls = D_09CD3CF0[arg0->unk68->unk1C];
     if (func_sel(arg0) != 0) {
         if (func_sel(arg0) == 1) {
             if (func_08856D60(D_089CC438, 0x1F) == 0) {

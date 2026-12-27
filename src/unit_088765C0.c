@@ -38,10 +38,10 @@ void func_088765C0(Unk08A62CB4 *arg0) {
         }
         if ((s32)((*(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1) {
             if (func_0887CA08(arg0) == 1) {
-                D_08A62CB4->unk10.unk4 += *(s32 *)(((char *)D_08A62C7C->unk68) + 4) * 2;
+                D_08A62CB4->unk10.unk4 += D_08A62C7C->unk68->unk4 * 2;
             }
         } else {
-            D_08A62CB4->unk10.unk4 += *(s32 *)(((char *)D_08A62C7C->unk68) + 4) * 2;
+            D_08A62CB4->unk10.unk4 += D_08A62C7C->unk68->unk4 * 2;
         }
     }
 }

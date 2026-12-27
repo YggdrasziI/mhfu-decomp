@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -25,7 +26,7 @@ static inline u8 func_test(Obj *o, s32 bit) {
 }
 
 void func_0887370C(Obj *arg0, char **arg1, u16 *arg2) {
-    char *q;
+    Unk08A62C7C_768_0 *q;
     char *p;
 
     while (1) {
@@ -43,16 +44,16 @@ void func_0887370C(Obj *arg0, char **arg1, u16 *arg2) {
                 break;
             }
             if (*(s32 *)(p + 0xC) != 0) {
-                q = *(char **)(p + 0xC) + arg0->unk50;
+                q = (Unk08A62C7C_768_0 *)(*(char **)(p + 0xC) + arg0->unk50);
                 while (1) {
-                    if (*(s16 *)q == -1) {
+                    if (q->unk0 == -1) {
                         break;
                     }
-                    if (!func_test(arg0, *(s16 *)(q + 0x2C))) {
-                        arg2[*(s16 *)q] += *(s8 *)(q + 4);
-                        arg0->flags[*(s16 *)(q + 0x2C) / 32] |= 1 << (*(s16 *)(q + 0x2C) % 32);
+                    if (!func_test(arg0, q->unk2C)) {
+                        arg2[q->unk0] += q->unk4;
+                        arg0->flags[q->unk2C / 32] |= 1 << (q->unk2C % 32);
                     }
-                    q += 0x3C;
+                    q++;
                 }
             }
             p += 0x10;
