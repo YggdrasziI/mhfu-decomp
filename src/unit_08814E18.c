@@ -20,15 +20,16 @@ static inline void vcopy(void *src, void *dst) {
     }
 }
 
+#pragma optimize_for_size off
+
 void func_08814E18(Unk089CBBE4 *arg0) {
     s32 i;
-    char *e;
     Unk089CBBE4_B0 *p;
 
-    for (i = 0, e = (char *)arg0; i < 3; i++, e += 0x20) {
-        if (*(u8 *)(e + 0xAC0) != 0) {
-            if (--*(s16 *)(e + 0xAC2) <= 0) {
-                *(u8 *)(e + 0xAC0) = 0;
+    for (i = 0; i < 3; i++) {
+        if ((u8)arg0->unkAB0[i].unk10 != 0) {
+            if (--arg0->unkAB0[i].unk12 <= 0) {
+                *(u8 *)&arg0->unkAB0[i].unk10 = 0;
             }
         }
     }

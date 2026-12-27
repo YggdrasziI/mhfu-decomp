@@ -11,13 +11,14 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
 
+#pragma optimize_for_size off
+
 void Unk089BDF30::vfunc_24() {
     s32 i;
-    char *p;
 
-    for (i = 0, p = (char *)this; i < 5; i++, p += 4) {
-        if (*(s32 *)(p + 0x78) != 0) {
-            func_09C33870_game_sub(D_09D19760_game_sub, *(char **)(p + 0x78), 1);
+    for (i = 0; i < 5; i++) {
+        if (*(s32 *)&unk78[i] != 0) {
+            func_09C33870_game_sub(D_09D19760_game_sub, *(char * *)&unk78[i], 1);
         }
     }
     this->func_09C56F68_game_sub();

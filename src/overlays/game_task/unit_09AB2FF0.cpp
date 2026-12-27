@@ -62,23 +62,24 @@ static inline void unlink(UnkObj_A *obj, Unk08A62C5C *g) {
     COUNT(g)--;
 }
 
+#pragma optimize_for_size off
+
 void func_09AB2FF0_game_task(Unk09C121B0 *arg0) {
     s32 i;
-    char *p;
     UnkObj_A *obj;
     Unk08A62C5C *g;
 
-    for (i = 0, p = (char *)arg0; i < 20; i++, p += 4) {
-        if (*(UnkObj_A **)(p + 0x1220) != 0) {
+    for (i = 0; i < 20; i++) {
+        if (*(UnkObj_A * *)&arg0->unk1220[i] != 0) {
             func_09C33EE0(D_09D19760,
-                          func_088DE060(D_09A4F0D0, *(u8 *)((char *) *(UnkObj_A **)(p + 0x1220) + 0x1E8)));
-            func_088688C8(D_08A62C5C, *(UnkObj_A **)(p + 0x1220));
-            unlink(*(UnkObj_A **)(p + 0x1220), D_08A62C5C);
-            obj = *(UnkObj_A **)(p + 0x1220);
+                          func_088DE060(D_09A4F0D0, *(u8 *)((char *) *(UnkObj_A * *)&arg0->unk1220[i] + 0x1E8)));
+            func_088688C8(D_08A62C5C, *(UnkObj_A * *)&arg0->unk1220[i]);
+            unlink(*(UnkObj_A * *)&arg0->unk1220[i], D_08A62C5C);
+            obj = *(UnkObj_A * *)&arg0->unk1220[i];
             g = D_08A62C5C;
             delete obj;
             func_08859C40(&g->unk80000, obj);
-            *(UnkObj_A **)(p + 0x1220) = 0;
+            *(UnkObj_A * *)&arg0->unk1220[i] = 0;
         }
     }
     arg0->unk1270 = 0;

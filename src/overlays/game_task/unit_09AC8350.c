@@ -24,6 +24,8 @@ void func_09ACC180_game_task(Unk09AC46B0 *o, s32 v);
 void func_09ACC230_game_task(Unk09AC46B0 *o, s32 v);
 void func_09ACC2B8_game_task(Unk09AC46B0 *o, s32 v);
 
+#pragma optimize_for_size off
+
 void func_09AC8350_game_task(Unk09AC46B0 *o, s16 *gain, s16 *loss) {
     u32 i;
     s16 max;
@@ -32,21 +34,20 @@ void func_09AC8350_game_task(Unk09AC46B0 *o, s16 *gain, s16 *loss) {
     s32 k;
     u8 m;
     s32 off;
-    char *p;
 
     max = 0;
     best = 0;
-    for (i = 0, p = (char *)o; i < 8; i++, p += 2) {
-        v = (s16)(s32)(*(s16 *)(p + 0x3B8) * o->unk384);
-        if (*(s16 *)(p + 0x3B8) > 0 && v == 0) {
+    for (i = 0; i < 8; i++) {
+        v = (s16)(s32)(o->unk3B8[i] * o->unk384);
+        if (o->unk3B8[i] > 0 && v == 0) {
             v = 1;
         }
         if (v < 0) {
             *loss -= v;
         } else {
             *gain += v;
-            if (max < *(s16 *)(p + 0x3B8)) {
-                max = *(s16 *)(p + 0x3B8);
+            if (max < o->unk3B8[i]) {
+                max = o->unk3B8[i];
                 best = i;
             }
         }

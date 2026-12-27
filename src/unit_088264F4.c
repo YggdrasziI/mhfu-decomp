@@ -42,8 +42,8 @@ void func_088264F4(Unk089CBBEC *arg0, u16 arg1) {
             if (*(u16 *)(hdr + 4) == i) {
                 *(char **)&arg0->unk5A8 = rec;
                 arg0->unk5BB = key;
-                arg0->unk5AC = sz.w;
-                arg0->unk5AE = sz.h;
+                arg0->unk5AC[0] = sz.w;
+                arg0->unk5AC[1] = sz.h;
             }
             *out = *(s16 *)(rec + 2);
             if ((u8)func_0885B718(D_08A62C50, rec, 1, 0) == 1) {

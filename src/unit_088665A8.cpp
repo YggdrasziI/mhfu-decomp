@@ -14,14 +14,15 @@ extern "C" {
 extern void func_08859AE4(void *, void *, s32);
 extern void func_08859C40(void *, UnkObj_A *);
 
+#pragma optimize_for_size off
+
 void func_088665A8(Unk08A62C5C *arg0) {
     s32 i;
-    char *p;
     Unk09A652A0 *o;
     Unk09A652A0 *next;
 
-    for (i = 0, p = (char *)arg0; i < 15; i++) {
-        o = (Unk09A652A0 *)(*(UnkObj_A **)(p + 0x80028));
+    for (i = 0; i < 15; i++) {
+        o = (Unk09A652A0 *)(arg0->unk80028[i]);
         if (o != 0) {
             next = (Unk09A652A0 *)((o->unk1C4));
             delete o;
@@ -33,9 +34,8 @@ void func_088665A8(Unk08A62C5C *arg0) {
                 next = o;
             } while (o != 0);
         }
-        *(s32 *)(p + 0x80028) = 0;
-        *(s32 *)(p + 0x80064) = 0;
-        p += 4;
+        *(s32 *)&arg0->unk80028[i] = 0;
+        *(s32 *)&arg0->unk80064[i] = 0;
     }
     arg0->unk800A0 = 0;
     func_08859AE4(&arg0->unk80000, (char *)arg0, 0x80000);

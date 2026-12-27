@@ -34,6 +34,8 @@ extern int func_0881CB0C(Unk089CBBEC *o);
 extern s32 func_0881E8F8(Unk089CBBEC *arg0);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 
+#pragma optimize_for_size off
+
 s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
     Unk088CE05C *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 ret = 1;
@@ -72,19 +74,16 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
             s32 count;
             u32 i;
-            char *rec;
 
             arg0->unk5E8 |= 4;
             ((char *)arg0)[0x57E] = 0;
             ((char *)arg0)[0x57F] = 0;
             *(char **)&arg0->unk118C = (char *)&D_089CC438->unk4A0.unk6974C;
             count = 0;
-            rec = (char *)D_089CC438;
             for (i = 0; i < 13; i++) {
-                if (*(s8 *)(rec + 0x69BEC) != 0) {
+                if (D_089CC438->unk4A0.unk6974C[i].unk0 != 0) {
                     count++;
                 }
-                rec += 0x70;
             }
             if ((u8) count != 0) {
                 arg0->unk5FC = arg0->unk57F + 0x12;

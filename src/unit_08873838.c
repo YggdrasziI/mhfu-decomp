@@ -10,16 +10,9 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-typedef struct {
-    u8 pad0[0x7CC];
-    s8 unk7CC[90];
-    u8 pad826[2];
-    s32 unk828[20];
-    s16 unk878[20];
-    s32 unk8A0;
-} Struct08873838;
+#include "unk_quest.h"
 
-void func_08873838(Struct08873838 *arg0) {
+void func_08873838(Unk08A62C7C *arg0) {
     s32 i;
 
     for (i = 0; i < 20; i++) {

@@ -73,10 +73,10 @@ void func_08816BE4(Unk089CBBEC *p) {
         p->unk568 *= 1.0f / D_08938880[k];
         p->unk576 = 0;
         p->unk577 = 0;
-        p->unk548 = p->unk53C = p->unk56C = -1;
-        p->unk54A = p->unk53E = p->unk56E = -1;
-        p->unk54C = p->unk540 = p->unk570 = -1;
-        p->unk54E = p->unk542 = p->unk572 = -1;
+        p->unk548 = p->unk53C = p->unk56C[0] = -1;
+        p->unk54A = p->unk53E = p->unk56C[1] = -1;
+        p->unk54C = p->unk540 = p->unk56C[2] = -1;
+        p->unk54E = p->unk542 = p->unk56C[3] = -1;
         p->unk579 = 4;
         p->unk57A = 0;
         p->unk528 &= ~1;
@@ -97,12 +97,12 @@ void func_08816BE4(Unk089CBBEC *p) {
         p->unk11AE = 0;
     }
     func_088306DC(p);
-    p->unk112C = 0;
-    p->unk1138 = 0;
-    p->unk1144 = 0;
-    p->unk1150 = 0;
-    p->unk115C = 0;
-    p->unk1168 = 0;
+    p->unk112A[0].unk2 = 0;
+    p->unk112A[1].unk2 = 0;
+    p->unk112A[2].unk2 = 0;
+    p->unk112A[3].unk2 = 0;
+    p->unk112A[4].unk2 = 0;
+    p->unk112A[5].unk2 = 0;
     p->unk538 = 0;
     p->unk11AC = 0;
     p->unk11AB = 0;

@@ -150,10 +150,10 @@ void func_088172D8(Unk089CBBEC *arg0) {
         } else {
             switch (arg0->unk5B8) {
             case 2:
-                func_08818028(arg0, D_089384D8, D_089384DA + D_0893848C, arg0->unk5B0, arg0->unk5AC, 1);
+                func_08818028(arg0, D_089384D8, D_089384DA + D_0893848C, arg0->unk5B0, arg0->unk5AC[0], 1);
                 break;
             default:
-                func_08818028(arg0, D_08938488[0], D_08938488[1] + D_0893848C, arg0->unk5B0, arg0->unk5AC, 1);
+                func_08818028(arg0, D_08938488[0], D_08938488[1] + D_0893848C, arg0->unk5B0, arg0->unk5AC[0], 1);
                 break;
             }
         }
@@ -168,7 +168,7 @@ void func_088172D8(Unk089CBBEC *arg0) {
             }
             if (arg0->unk5B8 == 1) {
                 func_088915B0(D_08A631A8, (s16) (D_0893849C + D_089384A0 * 3 + xoffs[sel]), (s16) D_0893849E, 3, &D_08938478, func_0885151C(D_089CC438, D_089AC846));
-                if (func_0885B5B8(D_08A62C50, *(s16 *)&arg0->unk5AC, tbl[arg0->unk586].a, 0, 0, 0) != 0) {
+                if (func_0885B5B8(D_08A62C50, *(s16 *)&arg0->unk5AC[0], tbl[arg0->unk586].a, 0, 0, 0) != 0) {
                     func_08818028(arg0, D_0893849C, D_0893849E + D_089384A0, arg0->unk586, tbl[arg0->unk586].a, 0);
                 } else {
                     func_08818028(arg0, D_0893849C, D_0893849E + D_089384A0, 0xFF, tbl[arg0->unk586].a, 0);
@@ -176,10 +176,10 @@ void func_088172D8(Unk089CBBEC *arg0) {
             } else {
                 switch (arg0->unk5B8) {
                 case 2:
-                    func_08818028(arg0, D_089384EC, D_0893849E + D_089384F0, arg0->unk5B1, arg0->unk5AE, 1);
+                    func_08818028(arg0, D_089384EC, D_0893849E + D_089384F0, arg0->unk5B1, arg0->unk5AC[1], 1);
                     break;
                 default:
-                    func_08818028(arg0, D_0893849C, D_0893849E + D_089384A0, arg0->unk5B1, arg0->unk5AE, 1);
+                    func_08818028(arg0, D_0893849C, D_0893849E + D_089384A0, arg0->unk5B1, arg0->unk5AC[1], 1);
                     break;
                 }
             }

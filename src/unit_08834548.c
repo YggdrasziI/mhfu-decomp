@@ -26,10 +26,10 @@ void func_08834548(Unk089CBBEC *arg0) {
     arg0->unk528 = temp_a2;
     arg0->unk528 = (s32) (temp_a2 & ~0x100);
     D_089CC438->unk10 = 0;
-    arg0->unk112C = 0;
-    arg0->unk1138 = 0;
-    arg0->unk1144 = 0;
-    arg0->unk1150 = 0;
-    arg0->unk115C = 0;
-    arg0->unk1168 = 0;
+    arg0->unk112A[0].unk2 = 0;
+    arg0->unk112A[1].unk2 = 0;
+    arg0->unk112A[2].unk2 = 0;
+    arg0->unk112A[3].unk2 = 0;
+    arg0->unk112A[4].unk2 = 0;
+    arg0->unk112A[5].unk2 = 0;
 }

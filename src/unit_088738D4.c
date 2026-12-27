@@ -9,30 +9,25 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    char pad0[0x828];
-    s32 ids[20];
-    u16 counts[20];
-    u32 total;
-} Obj;
+#include "unk_quest.h"
 
-void func_088738D4(Obj *arg0, s32 arg1) {
+void func_088738D4(Unk08A62C7C *arg0, char *arg1) {
     s32 i;
     s32 j;
 
-    if (arg0->total < 300) {
+    if (arg0->unk8A0 < 300) {
         for (i = 0; i < 20; i++) {
-            if (arg0->ids[i] == arg1) {
-                arg0->counts[i]++;
-                arg0->total++;
+            if (arg0->unk828[i] == arg1) {
+                arg0->unk878[i]++;
+                arg0->unk8A0++;
                 return;
             }
         }
         for (j = 0; j < 20; j++) {
-            if (arg0->ids[j] == 0) {
-                arg0->ids[j] = arg1;
-                arg0->counts[j]++;
-                arg0->total++;
+            if (arg0->unk828[j] == 0) {
+                arg0->unk828[j] = arg1;
+                arg0->unk878[j]++;
+                arg0->unk8A0++;
                 return;
             }
         }

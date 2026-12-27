@@ -7,18 +7,17 @@
 typedef signed char s8;
 typedef int s32;
 
+#pragma optimize_for_size off
+
 char *func_08857C38(Unk089CC438 *arg0) {
     s32 var_a1;
-    char *var_v1;
 
     var_a1 = 0;
-    var_v1 = (char *)arg0;
 loop_1:
-    if (*(s8 *)(var_v1 + 0x69BEC) & 2) {
+    if (arg0->unk4A0.unk6974C[var_a1].unk0 & 2) {
         return (char *)&arg0->unk4A0.unk6974C[var_a1];
     }
     var_a1 += 1;
-    var_v1 += 0x70;
     if (var_a1 >= 3) {
         return 0;
     }

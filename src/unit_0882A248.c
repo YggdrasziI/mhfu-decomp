@@ -6,16 +6,15 @@
 
 typedef signed char s8;
 
-char *func_0882A248(Unk089CBBEC *p) {
-    int i = 0;
-    char *q = (char *)p;
+#pragma optimize_for_size off
 
-    do {
-        if (*(s8 *)(q + 0x112C) == 0) {
-            return (char *)p + i * 0xC + 0x112A;
+Unk089CBBEC_112A *func_0882A248(Unk089CBBEC *p) {
+    int i;
+
+    for (i = 0; i < 6; i++) {
+        if (p->unk112A[i].unk2 == 0) {
+            return &p->unk112A[i];
         }
-        i++;
-        q += 0xC;
-    } while (i < 6);
+    }
     return 0;
 }

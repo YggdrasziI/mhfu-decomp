@@ -107,8 +107,8 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
                 if (p & 0x4000) {
                     if ((u8)func_088286E4(arg0, arg0->unk586, tbl[arg0->unk586].a) == 1) {
                         arg0->unk5B0 = arg0->unk586;
-                        arg0->unk5AC = tbl[arg0->unk5B0].a;
-                        arg0->unk5AE = 0xFFFF;
+                        arg0->unk5AC[0] = tbl[arg0->unk5B0].a;
+                        arg0->unk5AC[1] = 0xFFFF;
                         arg0->unk5B8 += 1;
                         func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
                     } else {
@@ -135,13 +135,13 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
                 arg0->unk586 = 0;
                 i = 0;
                 do {
-                    if (arg0->unk5AC == func_08856884(D_089CC438, i)->a) {
+                    if (arg0->unk5AC[0] == func_08856884(D_089CC438, i)->a) {
                         arg0->unk5B0 = i;
                         break;
                     }
                     if (i == 0x17) {
                         arg0->unk5B0 = 0xFF;
-                        arg0->unk5AC = 0xFFFF;
+                        arg0->unk5AC[0] = 0xFFFF;
                         arg0->unk5B8 = 0;
                     }
                     i++;
@@ -158,7 +158,7 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
                 arg0->unk5E8 |= 4;
                 arg0->unk5FC = 6;
                 func_08883988(D_08A62D8C, 0, 0xF, 0, 0, 0, 0, 0, 0);
-            } else if ((u8)func_088286E4(arg0, arg0->unk5B0, arg0->unk5AC) == 1) {
+            } else if ((u8)func_088286E4(arg0, arg0->unk5B0, arg0->unk5AC[0]) == 1) {
                 func_0881C098(arg0, &arg0->unk586, pad, 0x18);
                 if (p & 0x2000) {
                     func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
@@ -166,7 +166,7 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
                 } else if (p & 0x4000) {
                     if ((u8)func_08828784(arg0, arg0->unk586, arg0->unk5B0) == 1) {
                         arg0->unk5B1 = arg0->unk586;
-                        arg0->unk5AE = tbl[arg0->unk5B1].a;
+                        arg0->unk5AC[1] = tbl[arg0->unk5B1].a;
                         arg0->unk5B9 = 0;
                         arg0->unk5B8 += 1;
                         func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -177,7 +177,7 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
             } else {
             reset:
                 arg0->unk5B0 = 0xFF;
-                arg0->unk5AC = 0xFFFF;
+                arg0->unk5AC[0] = 0xFFFF;
                 arg0->unk5B8 = 0;
             }
         }
@@ -189,20 +189,20 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
         func_0881C098(arg0, &arg0->unk586, (u16)(pad & 0xA0), 0x18);
         arg0->unk5BA = 0;
         arg0->unk528 &= ~0x80;
-        if ((u8)func_088286E4(arg0, arg0->unk5B0, arg0->unk5AC) == 0) {
-            arg0->unk5B0 = func_08857558(D_089CC438, arg0->unk5AC);
+        if ((u8)func_088286E4(arg0, arg0->unk5B0, arg0->unk5AC[0]) == 0) {
+            arg0->unk5B0 = func_08857558(D_089CC438, arg0->unk5AC[0]);
             if (arg0->unk5B0 == 0xFF) {
                 arg0->unk5BA |= 4;
             }
         }
-        if ((u8)func_088286E4(arg0, arg0->unk5B1, arg0->unk5AE) == 0) {
-            arg0->unk5B1 = func_08857558(D_089CC438, arg0->unk5AE);
+        if ((u8)func_088286E4(arg0, arg0->unk5B1, arg0->unk5AC[1]) == 0) {
+            arg0->unk5B1 = func_08857558(D_089CC438, arg0->unk5AC[1]);
             if (arg0->unk5B1 == 0xFF) {
                 arg0->unk5BA |= 4;
             }
         }
         if (arg0->unk5BA == 0) {
-            if (func_0885B7D0(D_08A62C50, *(s16 *)&arg0->unk5AC, *(s16 *)&arg0->unk5AE) != 0) {
+            if (func_0885B7D0(D_08A62C50, *(s16 *)&arg0->unk5AC[0], *(s16 *)&arg0->unk5AC[1]) != 0) {
                 r = func_088569F8(D_089CC438, *(u16 *)&arg0->unk5B4);
                 if (r == 0) {
                     arg0->unk5BA |= 1;
@@ -248,8 +248,8 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
                 arg0->unk586 = 0;
                 arg0->unk5B1 = 0xFF;
                 arg0->unk5B0 = 0xFF;
-                arg0->unk5AE = 0xFFFF;
-                arg0->unk5AC = 0xFFFF;
+                arg0->unk5AC[1] = 0xFFFF;
+                arg0->unk5AC[0] = 0xFFFF;
                 arg0->unk5B8 = 0;
                 func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
                 break;
@@ -262,7 +262,7 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
             ret &= ~0x2000;
             if (arg0->unk5BA != 0) {
                 arg0->unk5B0 = 0xFF;
-                arg0->unk5AC = 0xFFFF;
+                arg0->unk5AC[0] = 0xFFFF;
                 arg0->unk5B8 = 0;
             } else {
                 if (arg0->unk5B1 < 0x18) {
@@ -273,7 +273,7 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
                 arg0->unk5B8 = 1;
             }
             arg0->unk5B1 = 0xFF;
-            arg0->unk5AE = 0xFFFF;
+            arg0->unk5AC[1] = 0xFFFF;
             arg0->unk5B4 = -1;
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         }
@@ -357,16 +357,16 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
         if (arg0->unk52F != 0) {
             break;
         }
-        if (arg0->unk5AC != tbl[arg0->unk5B0].a) {
+        if (arg0->unk5AC[0] != tbl[arg0->unk5B0].a) {
             arg0->unk5B0 = 0xFF;
-        } else if (arg0->unk5AE != tbl[arg0->unk5B1].a) {
+        } else if (arg0->unk5AC[1] != tbl[arg0->unk5B1].a) {
             arg0->unk5B1 = 0xFF;
         }
         arg0->unk528 |= 0x200;
         arg0->unk528 &= ~8;
         arg0->unk5B8 = 2;
         if (arg0->unk5B0 != 0xFF && arg0->unk5B1 != 0xFF &&
-            func_0885B5B8(D_08A62C50, *(s16 *)&arg0->unk5AC, *(s16 *)&arg0->unk5AE, 0, 0, 0) == 0) {
+            func_0885B5B8(D_08A62C50, *(s16 *)&arg0->unk5AC[0], *(s16 *)&arg0->unk5AC[1], 0, 0, 0) == 0) {
             func_08826688(arg0);
             arg0->unk5E8 &= ~4;
         }

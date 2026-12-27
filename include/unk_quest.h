@@ -246,12 +246,12 @@ typedef struct Unk08A62C7C {
     /* 0x767 */ unsigned char unk767;
     /* 0x768 */ Unk08A62C7C_768 unk768[2];
     /* 0x7C0 */ signed char unk7C0;
-    char pad7C1[0x67];
-    /* 0x828 */ char *unk828;
-    char pad82C[0x4C];
-    /* 0x878 */ unsigned short unk878;
-    char pad87A[0x26];
-    /* 0x8A0 */ int unk8A0;
+    char unk7C1[0xB]; /* a text (func_0886F894) */
+    /* 0x7CC */ signed char unk7CC[90];
+    char pad826[0x2];
+    /* 0x828 */ char *unk828[20];
+    /* 0x878 */ unsigned short unk878[20]; /* how many of each unk828 */
+    /* 0x8A0 */ unsigned int unk8A0;
     /* 0x8A4 */ signed char unk8A4;
     char pad8A5[0x3];
 #ifdef __cplusplus

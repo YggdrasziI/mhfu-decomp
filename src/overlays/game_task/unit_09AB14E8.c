@@ -23,14 +23,14 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern int func_0886A73C(char *o);
 
+#pragma optimize_for_size off
+
 s32 func_09AB14E8_game_task(Unk09C121B0 *self, UnkObj_A *e) {
     s32 i;
-    char *p;
 
     i = 0;
-    p = (char *)self;
     do {
-        if (*(char **)(p + 0x1220) == 0) {
+        if (*(char * *)&self->unk1220[i] == 0) {
             if ((i < func_0886A73C((char *)D_08A62C7C) &&
                  ((Flags *)D_09BB89B0_game_task[e->unk1E8].unk5C)->f2) ||
                 i >= func_0886A73C((char *)D_08A62C7C)) {
@@ -41,7 +41,6 @@ s32 func_09AB14E8_game_task(Unk09C121B0 *self, UnkObj_A *e) {
             }
         }
         i++;
-        p += 4;
     } while (i < 20);
     return -1;
 }

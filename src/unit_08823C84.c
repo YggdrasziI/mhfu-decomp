@@ -10,13 +10,14 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
+#pragma optimize_for_size off
+
 s32 func_08823C84(Unk089CBBEC *arg0) {
     s32 n = 0;
     s32 i;
-    char *p;
 
-    for (i = 0, p = (char *)arg0; i < 20; i++, p += 0x24) {
-        if (*(u8 *)(p + 0xE28) != 0) {
+    for (i = 0; i < 20; i++) {
+        if (arg0->unkE28[i].unk0 != 0) {
             n++;
         }
     }

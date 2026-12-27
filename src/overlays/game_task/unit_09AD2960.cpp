@@ -19,17 +19,18 @@ extern void func_09AD29F8_game_task(Unk09AC46B0 *self, s32 a, s32 b, u8 i);
 void func_09AD2960_game_task(Unk09AC46B0 *self);
 }
 
+#pragma optimize_for_size off
+
 void func_09AD2960_game_task(Unk09AC46B0 *self) {
     s32 i;
-    char *p;
     s32 *r;
 
-    for (i = 0, p = (char *)self; i < 4; i++, p += 2) {
+    for (i = 0; i < 4; i++) {
         if (func_088DCEBC(D_09A4F0C4, i) == 0) {
             continue;
         }
-        if (*(s16 *)(p + 0x48A) != *(s16 *)(p + 0x482)) {
-            *(s16 *)(p + 0x48A) = *(s16 *)(p + 0x482);
+        if (self->unk48A[i] != self->unk482[i]) {
+            self->unk48A[i] = self->unk482[i];
             r = func_09AD2B18_game_task(self, 1, i);
             func_09AD29F8_game_task(self, r[0], r[1], i);
         }

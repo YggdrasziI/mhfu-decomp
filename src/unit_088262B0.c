@@ -75,8 +75,8 @@ s32 func_088262B0(Unk089CBBEC *arg0) {
             if (pg->f4 == count) {
                 *(Entry **)&arg0->unk5A8 = e;
                 arg0->unk5BB = key;
-                arg0->unk5AC = ab[0];
-                arg0->unk5AE = ab[1];
+                arg0->unk5AC[0] = ab[0];
+                arg0->unk5AC[1] = ab[1];
             }
             *out = e->h2;
             if (func_0885B718(D_08A62C50, e, 1, 0) == 1) {

@@ -98,6 +98,7 @@ s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
     s32 e;
     Cmd *q;
     char *s;
+    UnkObj_A *obj;
     u8 *f;
 
     if (D_089CC438->unk2E == 2) {
@@ -236,11 +237,11 @@ s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
             pc++;
             break;
         case -1:
-            s = ((char *)arg0->unk720);
-            if (s != 0 && (u8)func_0887276C(arg0, *(u8 *)(s + 0x1E8)) != 0xFF) {
-                arg0->unk114 = *(s16 *)(s + 0x2E4);
-                *(u8 *)((char *)arg0 + *(u8 *)(s + 0x1E8) + 0x5C2) = *(u16 *)(s + 0x774);
-                func_0886F65C(arg0, s);
+            obj = arg0->unk720;
+            if (obj != 0 && (u8)func_0887276C(arg0, (u8)obj->unk1E8) != 0xFF) {
+                arg0->unk114 = obj->unk2E4;
+                arg0->unk5C2[(u8)obj->unk1E8] = ((Unk09AC46B0 *)obj)->unk774;
+                func_0886F65C(arg0, (char *)obj);
             }
             D_089CC438->unkC = 0x81;
             arg0->unk6 = 3;
@@ -332,11 +333,11 @@ s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
             func_088AB514(D_09A1DAEC, 6, &msg);
             continue;
         case 0x26:
-            s = ((char *)arg0->unk720);
-            if (s != 0 && (u8)func_0887276C(arg0, *(u8 *)(s + 0x1E8)) != 0xFF) {
-                arg0->unk114 = *(s16 *)(s + 0x2E4);
-                *(u8 *)((char *)arg0 + *(u8 *)(s + 0x1E8) + 0x5C2) = *(u16 *)(s + 0x774);
-                func_0886F65C(arg0, s);
+            obj = arg0->unk720;
+            if (obj != 0 && (u8)func_0887276C(arg0, (u8)obj->unk1E8) != 0xFF) {
+                arg0->unk114 = obj->unk2E4;
+                arg0->unk5C2[(u8)obj->unk1E8] = ((Unk09AC46B0 *)obj)->unk774;
+                func_0886F65C(arg0, (char *)obj);
             }
             arg0->unk6 = 3;
             D_089CC438->unk2E = 3;
@@ -349,9 +350,9 @@ s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
             func_088AB514(D_09A1DAEC, 6, &msg);
             continue;
         case 0x28:
-            s = ((char *)arg0->unk720);
-            if (*(s16 *)(s + 0x2E4) <= arg0->unk114 - cmd->arg) {
-                arg0->unk114 = *(s16 *)(s + 0x2E4);
+            obj = arg0->unk720;
+            if (obj->unk2E4 <= arg0->unk114 - cmd->arg) {
+                arg0->unk114 = obj->unk2E4;
                 pc++;
                 continue;
             }

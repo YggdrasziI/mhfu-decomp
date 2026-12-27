@@ -15,26 +15,23 @@ extern Unk08A631A8 *D_08A631A8;
 extern void func_08823B58(Unk089CBBEC *);
 extern void func_08825DA8(Unk089CBBEC *);
 extern u8 func_088567B4(Unk089CC438 *);
-extern void func_0885A1B8(char *);
+extern void func_0885A1B8(Unk089CBBEC_E28 *);
 extern void func_08890E08(Unk08A631A8 *, s8);
 
-void func_08823A50(Unk089CBBEC *arg0) {
-    s32 var_s1;
-    char *var_s0;
+#pragma optimize_for_size off
 
-    var_s0 = (char *)arg0;
-    if ((func_088567B4(D_089CC438) & 0xFF) != 1) {
-        *(s8 *)(var_s0 + 0x534) = 0xE;
+void func_08823A50(Unk089CBBEC *arg0) {
+    s32 i;
+
+    if ((u8)func_088567B4(D_089CC438) != 1) {
+        arg0->unk534 = 0xE;
         func_08890E08(D_08A631A8, 5);
-        func_08825DA8((Unk089CBBEC *)var_s0);
-        func_08823B58((Unk089CBBEC *)var_s0);
-        var_s1 = 0;
-        do {
-            if (*(u8 *)(var_s0 + 0xE28) != 0) {
-                func_0885A1B8(var_s0 + 0xE28);
+        func_08825DA8(arg0);
+        func_08823B58(arg0);
+        for (i = 0; i < 20; i++) {
+            if (arg0->unkE28[i].unk0 != 0) {
+                func_0885A1B8(&arg0->unkE28[i]);
             }
-            var_s1 += 1;
-            var_s0 += 0x24;
-        } while (var_s1 < 0x14);
+        }
     }
 }

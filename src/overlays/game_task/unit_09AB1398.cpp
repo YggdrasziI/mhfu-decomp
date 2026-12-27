@@ -18,11 +18,10 @@ extern void func_09AB2E68_game_task(Unk09C121B0 *, s32);
 
 void Unk09C121B0::func_09AB1398_game_task() {
     s32 i;
-    char *p;
 
     func_088666B4(D_08A62C5C, 3);
-    for (i = 0, p = (char *)this; i < 20; i++, p += 4) {
-        char *e = *(char **)(p + 0x1220);
+    for (i = 0; i < 20; i++) {
+        char *e = *(char * *)&unk1220[i];
         if (e == 0) {
             continue;
         }

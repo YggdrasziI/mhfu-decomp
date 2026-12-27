@@ -21,14 +21,10 @@ extern Unk089CC438 *D_089CC438;
 s32 func_09C289F0_game_sub(Unk09CFBBC8 *a0, u16 id)
 {
     u32 i;
-    char *base;
-
-    base = (char *)D_089CC438;
     for (i = 0; i < 3; i++) {
-        if (*(s8 *)(base + 0x69BEC) != 0 && *(u16 *)(base + 0x69BFC) == id) {
+        if (D_089CC438->unk4A0.unk6974C[i].unk0 != 0 && D_089CC438->unk4A0.unk6974C[i].unk10 == id) {
             return 1;
         }
-        base += 0x70;
     }
     return 0;
 }

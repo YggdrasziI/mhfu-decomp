@@ -18,7 +18,7 @@ s32 func_09AC92B0_game_task(Unk09AC46B0 *p, u8 mode, s16 t) {
     s8 i;
     s32 off4;
     s32 off2;
-    char *e;
+    Unk089BB330 *e;
 
     if (p->unk4B9 == mode) {
         return 0;
@@ -36,9 +36,9 @@ s32 func_09AC92B0_game_task(Unk09AC46B0 *p, u8 mode, s16 t) {
         *(s32 *)((char *)p + off4 + 0x554) = 0;
         *(s16 *)((char *)p + off2 + 0x514) = 0;
         if (p->unk4BA & (1 << i)) {
-            e = (char *)func_088DCEBC(D_09A4F0C4, i);
-            if (e != 0 && (s32)((*(s32 *)(e + 4) & 1) != 0) != 0 && (s32)((*(s32 *)(e + 0x111C) & 1) != 0) != 0) {
-                *(s32 *)(e + 0x111C) &= ~1;
+            e = (Unk089BB330 *)func_088DCEBC(D_09A4F0C4, i);
+            if (e != 0 && (s32)((e->unk4 & 1) != 0) != 0 && (s32)(((s32)e->unk111C & 1) != 0) != 0) {
+                *(s32 *)&e->unk111C &= ~1;
             }
         }
     }

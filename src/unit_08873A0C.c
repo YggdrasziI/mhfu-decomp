@@ -35,7 +35,6 @@ void func_08873A0C(Unk08A62C7C *arg0) {
     s32 j;
     char *q;
     u16 *p;
-    char *r;
     s32 a;
     s32 b;
     u16 t;
@@ -52,19 +51,17 @@ void func_08873A0C(Unk08A62C7C *arg0) {
     i = 0;
     q = (char *)arg0;
     p = buf;
-    r = (char *)arg0;
     while ((obj = *(char **)(q + 0x828)) != 0 && i < 20) {
         id = func_08870AC4(arg0, *(u16 *)(obj + 0x10) & 0x7FFF);
         if (id != 0 && !(D_0899D198[id][4] & 6)) {
             *p++ = id;
             count++;
         }
-        if (*(u16 *)(r + 0x878) > 0) {
-            (*(u16 *)(r + 0x878))--;
+        if (arg0->unk878[i] > 0) {
+            arg0->unk878[i]--;
         }
-        if (*(u16 *)(r + 0x878) == 0) {
+        if (arg0->unk878[i] == 0) {
             q += 4;
-            r += 2;
             i++;
         }
     }

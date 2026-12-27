@@ -14,16 +14,16 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 
+#pragma optimize_for_size off
+
 u8 func_09C275C8_game_sub(Unk09CFBBC8 *arg0)
 {
     u8 n;
     u32 i;
-    char *p;
 
     n = 0;
-    p = (char *)D_089CC438;
-    for (i = 0; i < 3; i++, p += 0x70) {
-        if (*(s8 *)(p + 0x69BEC) != 0)
+    for (i = 0; i < 3; i++) {
+        if (D_089CC438->unk4A0.unk6974C[i].unk0 != 0)
             n++;
     }
     return n;

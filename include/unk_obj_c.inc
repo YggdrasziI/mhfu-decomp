@@ -14,8 +14,7 @@
     /* 0x480 */ unsigned char unk480;
     /* 0x481 */ unsigned char unk481;
     /* 0x482 */ short unk482[4]; /* one for each player: func_09C43458_game_sub adds to it */
-    /* 0x48A */ short unk48A;
-    char pad48C[0x6];
+    /* 0x48A */ short unk48A[4]; /* one for each player (func_09AD2960_game_task) */
     /* 0x492 */ signed char unk492;
     char pad493[0x1];
     /* 0x494 */ int unk494;

@@ -19,21 +19,20 @@ extern Unk089CC438 *D_089CC438;
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_088D8900(UnkObj_A *);
 
+#pragma optimize_for_size off
+
 void func_08828884(Unk089CBBEC *arg0) {
     s32 var_s2;
     u16 temp_a1;
-    char *var_s1;
 
     if (arg0->unk528 & 8) {
         var_s2 = 0;
-        var_s1 = (char *)arg0;
         do {
-            temp_a1 = *(u16 *)(var_s1 + 0x5AC);
+            temp_a1 = arg0->unk5AC[var_s2];
             if (temp_a1 != 0xFFFF) {
                 func_088D72A4((UnkObj_A *)arg0->unk530, temp_a1, 1, 0);
             }
             var_s2 += 1;
-            var_s1 += 2;
         } while (var_s2 < 2);
         if ((bool) (D_089CC438->unk6AF14 & 1) == 1) {
             func_088D8900((UnkObj_A *)(s32)arg0->unk530);

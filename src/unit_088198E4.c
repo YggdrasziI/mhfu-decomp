@@ -102,7 +102,7 @@ void func_088198E4(Unk089CBBEC *arg0, Entry *list, s32 pos, s32 sel, s32 flags, 
                 if (flags & 8) {
                     if ((u8) func_08828F14(arg0, first) == 1) {
                         colour = 5;
-                    } else if (func_0885B5B8(D_08A62C50, *(s16 *)&arg0->unk5AC, (s16) e->id, 0, 0, 0) == 0) {
+                    } else if (func_0885B5B8(D_08A62C50, *(s16 *)&arg0->unk5AC[0], (s16) e->id, 0, 0, 0) == 0) {
                         colour = 10;
                         alt = 13;
                     }

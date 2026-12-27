@@ -13,17 +13,18 @@ typedef unsigned char u8;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
+#pragma optimize_for_size off
+
 u8 func_09AC9B08_game_task(Unk09AC46B0 *p) {
     s32 i;
-    char *q;
 
-    for (i = 0, q = (char *)p; i < 4; i++, q += 2) {
+    for (i = 0; i < 4; i++) {
         if (p->unk513 & (1 << i)) {
             p->unk503 |= (u8)(1 << i);
-            *(s16 *)(q + 0x514) =
+            p->unk514[i] =
                 D_09BB89B0_game_task[p->unk1E8].unk146;
         } else if (p->unk503 & (1 << i)) {
-            if (--*(s16 *)(q + 0x514) <= 0) {
+            if (--p->unk514[i] <= 0) {
                 p->unk503 &= (u8)~(1 << i);
             }
         }

@@ -7,13 +7,14 @@
 /* func_09AB3B48_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 
+#pragma optimize_for_size off
+
 void func_09AB3B48_game_task(Unk09C121B0 *obj, s32 value) {
     s32 i;
-    char *p;
 
-    for (i = 0, p = (char *)obj; i < 32; i++, p += 4) {
-        if (*(s32 *)(p + 0x188) == value) {
-            *(s32 *)(p + 0x188) = 0;
+    for (i = 0; i < 32; i++) {
+        if (*(s32 *)&obj->unk188[i] == value) {
+            *(s32 *)&obj->unk188[i] = 0;
             obj->unk20A -= 1;
         }
     }

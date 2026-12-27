@@ -8,7 +8,7 @@ typedef int s32;
 typedef unsigned short u16;
 
 s32 func_08828EEC(Unk089CBBEC *p) {
-    if (p->unk5AC == 0xFFFF || p->unk5AE == 0xFFFF) {
+    if (p->unk5AC[0] == 0xFFFF || p->unk5AC[1] == 0xFFFF) {
         return 0;
     }
     return 1;

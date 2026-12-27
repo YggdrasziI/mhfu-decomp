@@ -12,6 +12,20 @@ typedef struct Unk089CBBEC_60C {
 } Unk089CBBEC_60C;
 
 /* 0x24 bytes: a message of the queue, added by func_08830728, func_088307BC and func_08830850 */
+/* an effect drawn by func_0882A168 */
+typedef struct Unk089CBBEC_112A {
+    /* 0x0 */ signed char unk0; /* the step */
+    /* 0x1 */ signed char unk1;
+    /* 0x2 */ signed char unk2; /* used */
+    /* 0x3 */ signed char unk3; /* the kind */
+    /* 0x4 */ short unk4; /* x */
+    /* 0x6 */ short unk6; /* y */
+    /* 0x8 */ unsigned char unk8;
+    /* 0x9 */ unsigned char unk9;
+    /* 0xA */ unsigned char unkA;
+    /* 0xB */ unsigned char unkB;
+} Unk089CBBEC_112A;
+
 typedef struct Unk089CBBEC_E28 {
 #ifdef __cplusplus
     Unk089CBBEC_E28() {}  /* func_08816B64 */
@@ -77,10 +91,7 @@ typedef struct Unk089CBBEC {
     /* 0x562 */ short unk562;
     /* 0x564 */ float unk564;
     /* 0x568 */ float unk568;
-    /* 0x56C */ short unk56C;
-    /* 0x56E */ short unk56E;
-    /* 0x570 */ short unk570;
-    /* 0x572 */ short unk572;
+    /* 0x56C */ short unk56C[4];
     char pad574[0x2];
     /* 0x576 */ unsigned char unk576;
     /* 0x577 */ unsigned char unk577;
@@ -126,8 +137,7 @@ typedef struct Unk089CBBEC {
     /* 0x5A4 */ unsigned short unk5A4;
     char pad5A6[0x2];
     /* 0x5A8 */ char *unk5A8;
-    /* 0x5AC */ unsigned short unk5AC;
-    /* 0x5AE */ unsigned short unk5AE;
+    /* 0x5AC */ unsigned short unk5AC[2];
     /* 0x5B0 */ unsigned char unk5B0;
     /* 0x5B1 */ unsigned char unk5B1;
     /* 0x5B2 */ short unk5B2;
@@ -225,20 +235,9 @@ typedef struct Unk089CBBEC {
     /* 0x111C */ unsigned char unk111C;
     /* 0x111D */ unsigned char unk111D;
     /* 0x111E */ unsigned short unk111E;
-    char pad1120[0xC];
-    /* 0x112C */ unsigned char unk112C;
-    /* 0x112D */ signed char unk112D;
-    char pad112E[0xA];
-    /* 0x1138 */ unsigned char unk1138;
-    char pad1139[0xB];
-    /* 0x1144 */ unsigned char unk1144;
-    char pad1145[0xB];
-    /* 0x1150 */ unsigned char unk1150;
-    char pad1151[0xB];
-    /* 0x115C */ unsigned char unk115C;
-    char pad115D[0xB];
-    /* 0x1168 */ unsigned char unk1168;
-    char pad1169[0x11];
+    char pad1120[0xA];
+    /* 0x112A */ Unk089CBBEC_112A unk112A[6];
+    char pad1172[0x8];
     /* 0x117A */ unsigned char unk117A;
     /* 0x117B */ unsigned char unk117B;
     /* 0x117C */ unsigned char unk117C;

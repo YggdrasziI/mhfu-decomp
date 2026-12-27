@@ -8,15 +8,15 @@
 typedef int s32;
 typedef signed char s8;
 
+#pragma optimize_for_size off
+
 void func_09AB3B08_game_task(Unk09C121B0 *self, s32 value) {
     s32 i;
-    char *p;
 
-    for (i = 0, p = (char *)self; i < 32; i++) {
-        if (*(s32 *)(p + 0x108) == value) {
-            *(s32 *)(p + 0x108) = 0;
+    for (i = 0; i < 32; i++) {
+        if (*(s32 *)&self->unk108[i] == value) {
+            *(s32 *)&self->unk108[i] = 0;
             (self->unk209)--;
         }
-        p += 4;
     }
 }

@@ -12,19 +12,18 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
+#pragma optimize_for_size off
+
 s32 func_09C1B600_game_sub(Unk09CFB898 *a0)
 {
     s32 i;
     s32 n;
-    char *p;
 
     n = 0;
-    p = (char *)D_089CC438;
     for (i = 0; i < 5; i++) {
-        if (*(s8 *)(p + 0x696FC) != 0) {
+        if (D_089CC438->unk4A0.unk69254.unk8[i].unk0 != 0) {
             n++;
         }
-        p += 0x70;
     }
     return n;
 }
