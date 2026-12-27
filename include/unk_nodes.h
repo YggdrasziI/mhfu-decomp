@@ -9,8 +9,21 @@
 #include "unk_singleton.h"
 
 struct Unk09C18FD0_502C;
+#ifdef __cplusplus
+/* table D_089BD22C; destructor func_09B629F0 */
+struct Unk089BD22C {
+    virtual ~Unk089BD22C() {}
+    static void operator delete(void *) {}
+};
+/* table D_089BD23C */
+struct Unk09C18FD0_50A0 : public Unk089BD22C {
+    Unk09C18FD0_50A0();          /* func_09B629A8 */
+    virtual ~Unk09C18FD0_50A0(); /* func_09B62978 */
+    virtual void vfunc_0C();     /* func_09B67030 */
+#else
 typedef struct Unk09C18FD0_50A0 {
-    /* 0x0 */ int unk0;
+    /* 0x0 */ void *unk0; /* table of virtual functions */
+#endif
     /* 0x4 */ int unk4;
     /* 0x8 */ int unk8;
     /* 0xC */ int unkC;
@@ -23,7 +36,11 @@ typedef struct Unk09C18FD0_50A0 {
 #else
     /* 0x34 */ int unk34[3]; /* a pointer to member function in the C++ units */
 #endif
+#ifdef __cplusplus
+};
+#else
 } Unk09C18FD0_50A0;
+#endif
 
 typedef struct Unk09C18FD0_502C_C8 {
     /* 0x0 */ unsigned char unk0;
@@ -192,7 +209,15 @@ typedef struct Unk09C18FD0_5000 {
 } Unk09C18FD0_5000;
 
 /* The object that D_09C18FD0 points to (game_task, unit_09B62908). The number in the name of a field is its offset. */
+#ifdef __cplusplus
+struct Unk09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
+struct Unk09C18FD0 : public UnkSingleton<Unk09C18FD0, &D_09C18FD0_game_task> {
+    Unk09C18FD0();  /* func_09B62908 */
+    ~Unk09C18FD0(); /* func_09B62A10 */
+#else
 typedef struct Unk09C18FD0 {
+#endif
     /* 0x0 */ char unk0[0x5000]; /* the memory of the heap */
     /* 0x5000 */ Unk09C18FD0_5000 unk5000;
     /* 0x5028 */ char unk5028;
@@ -202,7 +227,11 @@ typedef struct Unk09C18FD0 {
     /* 0x5038 */ unsigned char unk5038[96]; /* the elements of unk50A0 in use */
     char pad5098[0x8];
     /* 0x50A0 */ Unk09C18FD0_50A0 unk50A0[96];
+#ifdef __cplusplus
+};
+#else
 } Unk09C18FD0;
+#endif
 
 /* An element of the two tables at the end of Unk09D19760; func_09C56DA8 clears it. */
 #ifdef __cplusplus

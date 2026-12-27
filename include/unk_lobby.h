@@ -4,6 +4,7 @@
 #include "unk_box.h"
 #include "unk_lobby_parts.h"
 #include "unk_shop.h"
+#include "unk_singleton.h"
 
 /* Object of D_09B22D70, the menus and the dialogues of lobby_task. It is a static object at
  * 0x09B0FFC0; the next variable is at + 0x12DB0. The parts come from its constructor and its
@@ -23,7 +24,14 @@ typedef struct Unk09B22D70_2C {
     /* 0x12 */ unsigned short unk12;
 } Unk09B22D70_2C;
 
+#ifdef __cplusplus
+struct Unk09B22D70_12C74;
+extern Unk09B22D70_12C74 *D_09B0FF88_lobby_task;
+struct Unk09B22D70_12C74 : public UnkSingleton<Unk09B22D70_12C74, &D_09B0FF88_lobby_task> {
+    Unk09B22D70_12C74() { unk2 = 0xFFFF; } /* func_09A7C718_lobby_task */
+#else
 typedef struct Unk09B22D70_12C74 {
+#endif
     char pad0[0x1];
     /* 0x1 */ unsigned char unk1;
     /* 0x2 */ unsigned short unk2;
@@ -31,9 +39,21 @@ typedef struct Unk09B22D70_12C74 {
     /* 0x14 */ unsigned short unk14;
     /* 0x16 */ unsigned short unk16;
     /* 0x18 */ char unk18[0x100]; /* text built by func_09A9EE50_lobby_task */
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70_12C74;
+#endif
 
+#ifdef __cplusplus
+struct Unk09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+struct Unk09B22D70 : public UnkSingleton<Unk09B22D70, &D_09B22D70_lobby_task> {
+    Unk09B22D70() {}
+    ~Unk09B22D70(); /* func_09A7C4E8_lobby_task */
+#else
 typedef struct Unk09B22D70 {
+#endif
     /* 0x0 */ int unk0; /* state */
     /* 0x4 */ int unk4;
     /* 0x8 */ unsigned char unk8;
@@ -82,6 +102,10 @@ typedef struct Unk09B22D70 {
     /* 0x12D9C */ int unk12D9C;
     /* 0x12DA0 */ int unk12DA0;
     /* 0x12DA4 */ Unk09B22D70_12DA4 unk12DA4[2]; /* 2: from the size, not proven */
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70;
+#endif
 
 #endif

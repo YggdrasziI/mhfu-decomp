@@ -2,6 +2,7 @@
 #define UNK_MONSTERS_H
 
 #include "unk_objects.h"
+#include "unk_singleton.h"
 
 /* Element of the first list of Unk09C121B0, held by the part of some kinds (unk_kinds.h). func_09AC76C8_game_task looks for
  * one in the area of a monster, made by another monster of the same family (role read from the code). */
@@ -19,12 +20,18 @@ typedef struct Unk09C121B0_0 {
 } Unk09C121B0_0;
 
 /* Object of D_09C121B0 of game_task.ovl, the characters of the area that no player controls (role
- * read from the code): 20 places, with the lists that their functions share. Constructor
- * func_09AB1328, destructor func_09AB4B18. Each list has 32 places, 0 when free, and a count. */
-typedef struct Unk09C121B0 {
+ * read from the code): 20 places, with the lists that their functions share. Its
+ * destructor is func_09AB4B18. Each list has 32 places, 0 when free, and a count. */
 #ifdef __cplusplus
+struct Unk09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
+struct Unk09C121B0 : public UnkSingleton<Unk09C121B0, &D_09C121B0_game_task> {
+    Unk09C121B0();  /* inline, in the unit of the object: its constant is written in each file that sees it */
+    ~Unk09C121B0(); /* func_09AB4B18 */
     void func_09AB1328_game_task();
     void func_09AB1398_game_task();
+#else
+typedef struct Unk09C121B0 {
 #endif
     /* 0x0 */ Unk09C121B0_0 *unk0[32]; /* added by func_09AB34A0, removed by func_09AB3460 */
     /* 0x80 */ signed char unk80; /* number of elements of unk0 */
@@ -47,11 +54,16 @@ typedef struct Unk09C121B0 {
 #endif
     /* 0x1220 */ Unk09AC46B0 *unk1220[20]; /* the monsters, func_09AB14E8 */
     /* 0x1270 */ int unk1270; /* number of characters */
-    char pad1274[0x4];
+    /* 0x1274 */ int unk1274;
     /* 0x1278 */ unsigned char unk1278; /* a character asked for through the network, func_09AB3540 */
     char pad1279[0x3];
     /* 0x127C */ int unk127C; /* its place in unk1220 */
     /* 0x1280 */ int unk1280;
+    char pad1284[0xC];
+#ifdef __cplusplus
+};
+#else
 } Unk09C121B0;
+#endif
 
 #endif

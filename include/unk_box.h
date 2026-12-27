@@ -10,6 +10,9 @@ struct Unk089CC438_6AC3E;
  * equipment are stored, sold, combined and shown; func_09ADC998 to func_09AEC6A0 of
  * lobby_task.ovl (role read from the code, hypothesis). */
 typedef struct Unk09B22D70_A888 {
+#ifdef __cplusplus
+    Unk09B22D70_A888() {} /* func_09A7C7D0_lobby_task */
+#endif
     /* 0x0 */ unsigned char unk0[6]; /* skills of a character: levels, identifiers, values; func_09AE9780_lobby_task */
     /* 0x6 */ unsigned char unk6[6];
     /* 0xC */ signed char unkC[6];

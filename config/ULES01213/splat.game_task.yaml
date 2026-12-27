@@ -38,7 +38,8 @@ options:
   add_set_gp_64: false
   global_vram_start: 0x08800000
   global_vram_end: 0x0A000000
-  section_order: [.text, .rodata, .data, .bss]
+  section_order: [.text, .rodata, .data, .init, .ctor, .bss]
+  extensions_path: tools/psp/splat_ext # segment types init and ctor
   find_file_boundaries: false
   migrate_rodata_to_functions: true
   disassemble_all: true
@@ -664,7 +665,7 @@ segments:
       - [0x55850, cpp, overlays/game_task/unit_09AB4A50]
       - [0x558B0, cpp, overlays/game_task/unit_09AB4AB0]
       - [0x55910, c, overlays/game_task/unit_09AB4B10]
-      - [0x55918, c, overlays/game_task/unit_09AB4B18]
+      - [0x55918, cpp, overlays/game_task/unit_09AB4B18]
       - [0x55968, cpp, overlays/game_task/unit_09AB4B68]
       - [0x57470, c, overlays/game_task/unit_09AB6670]
       - [0x57478, c, overlays/game_task/unit_09AB6678]
@@ -2357,11 +2358,11 @@ segments:
       - [0x103648, c, overlays/game_task/unit_09B62848]
       - [0x1036A0, c, overlays/game_task/unit_09B628A0]
       - [0x1036A8, cpp, overlays/game_task/unit_09B628A8]
-      - [0x103708, c, overlays/game_task/unit_09B62908]
-      - [0x103778, c, overlays/game_task/unit_09B62978]
+      - [0x103708, cpp, overlays/game_task/unit_09B62908]
+      - [0x103778, cpp, overlays/game_task/unit_09B62978]
       - [0x1037A8, cpp, overlays/game_task/unit_09B629A8]
       - [0x1037F0, c, overlays/game_task/unit_09B629F0]
-      - [0x103810, c, overlays/game_task/unit_09B62A10]
+      - [0x103810, cpp, overlays/game_task/unit_09B62A10]
       - [0x103880, cpp, overlays/game_task/unit_09B62A80]
       - [0x103A90, cpp, overlays/game_task/unit_09B62C90]
       - [0x103BA0, cpp, overlays/game_task/unit_09B62DA0]
@@ -3110,13 +3111,18 @@ segments:
       - [0x1595E0, .data, overlays/game_task/unit_09AB1078]  # member pointers {0, 0x24, 0}, {0, 0x24, 0}, {0, 0x20, 0}, 8-aligned
       - [0x15960C, pad, pad_09BB880C]     # 4 bytes, the next one is 8-aligned
       - [0x159610, .data, overlays/game_task/unit_09AB1220]  # pointer to member {0, 0x24, 0}
-      - [0x15961C, .data, overlays/game_task/unit_09BB881C]  # zero word
+      - [0x15961C, pad, pad_09BB881C]     # 4 bytes, the next one is 8-aligned
+      - [0x159620, .data, overlays/game_task/unit_09AB4B18]  # member pointer {0, -1, 0x09AB1328}
+      - [0x15962C, pad, pad_09BB882C]     # 4 bytes, the next one is 8-aligned
+      - [0x159630, .data, overlays/game_task/unit_09BB8830]
       - [0x159798, .data, overlays/game_task/unit_09AB1328]  # member pointer {0, -1, 0x09AB1398}, 8-aligned
       - [0x1597A4, .data, overlays/game_task/unit_09BB89A4]
       - [0x16FF70, .data, overlays/game_task/unit_09AC2B80]  # initialised local s32[3]
       - [0x16FF7C, .data, overlays/game_task/unit_09BCF17C]  # zero word
       - [0x16FF80, .data, overlays/game_task/unit_09AC4C30]  # pointer to member {0, -1, func_09AC49D8_game_task}
       - [0x16FF8C, .data, overlays/game_task/unit_09BCF18C]  # zero word
+      - [0x196360, .data, overlays/game_task/unit_09B549E0]
+      - [0x1964F0, .data, overlays/game_task/unit_09BF56F0]
       - [0x19C440, .data, overlays/game_task/unit_09B5D3D8]  # initialised locals Vec[2]
       - [0x19C460, .data, overlays/game_task/unit_09B5D970]  # initialised local Vec
       - [0x19C470, .data, overlays/game_task/unit_09BFB670]
@@ -3747,7 +3753,19 @@ segments:
       - { start: 0x1B1A80, type: .rodata, name: overlays/game_task/unit_09BB4E18, linker_section_order: .data }  # jump table
       - [0x1B1AD4, .data, overlays/game_task/unit_09C10CD4]
       - { start: 0x1B1AD8, type: .rodata, name: overlays/game_task/unit_09BB5340, linker_section_order: .data }  # jump table
-      - [0x1B1AF0, .data, overlays/game_task/unit_09C10CF0]
+      - { start: 0x1B1AF0, type: fill, name: fill_09C10CF0, linker_section_order: .data }
+      - [0x1B1B00, .init, overlays/game_task/unit_09AB4B18]
+      - [0x1B1C70, .init, overlays/game_task/unit_09B549E0]
+      - [0x1B1CA0, .init, overlays/game_task/unit_09B62A10]
+      - { start: 0x1B1CDC, type: fill, name: fill_09C10EDC, linker_section_order: .init }
+      - [0x1B1CE0, .ctor, overlays/game_task/unit_09AB4B18]
+      - [0x1B1CE4, .ctor, overlays/game_task/unit_09B549E0]
+      - [0x1B1CE8, .ctor, overlays/game_task/unit_09B62A10]
+      - [0x1B1CEC, pad, pad_09C10EEC]
       - { start: 0x1b1d00, type: bss, vram: 0x09C10F00, name: bss_09C10F00 }
+      - { start: 0x1b1d00, type: .bss, vram: 0x09C10F10, name: overlays/game_task/unit_09AB4B18 }
+      - { start: 0x1b1d00, type: bss, vram: 0x09C121B4, name: bss_09C121B4 }
+      - { start: 0x1b1d00, type: .bss, vram: 0x09C12718, name: overlays/game_task/unit_09B62A10 }
+      - { start: 0x1b1d00, type: bss, vram: 0x09C18FD4, name: bss_09C18FD4 }
 
   - [0x1b1d00]

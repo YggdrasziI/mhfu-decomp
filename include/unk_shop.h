@@ -3,6 +3,7 @@
 
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_singleton.h"
 
 /* Four objects of lobby_task.ovl. The roles are read from the code (hypotheses). */
 
@@ -15,11 +16,23 @@ typedef struct Unk09B23690_0 {
 
 /* Object of D_09B23690: a queue of requests; the first one is the current one. Constructor
  * func_09A7C818_lobby_task, destructor func_09A7C848_lobby_task. */
+#ifdef __cplusplus
+struct Unk09B23690;
+extern Unk09B23690 *D_09B23690_lobby_task;
+struct Unk09B23690 : public UnkSingleton<Unk09B23690, &D_09B23690_lobby_task> {
+    Unk09B23690(); /* func_09A7C818_lobby_task */
+    ~Unk09B23690(); /* func_09A7C848_lobby_task */
+#else
 typedef struct Unk09B23690 {
+#endif
     /* 0x0 */ Unk09B23690_0 unk0[8];
     /* 0x420 */ int unk420; /* step of the current request */
     /* 0x424 */ unsigned char unk424;
+#ifdef __cplusplus
+};
+#else
 } Unk09B23690;
+#endif
 
 /* an element of the lists of D_09B23698 */
 typedef struct Unk09B23698_6C {
@@ -33,7 +46,14 @@ typedef struct Unk09B23698_6C {
 
 /* Object of D_09B23698: the shop and the forge, func_09A7E5D8 to func_09A85F38 and
  * func_09A9FAC8 to func_09AA8FB0 of lobby_task.ovl. Part 0x40 of Unk09B22D70 (unk_lobby.h). */
+#ifdef __cplusplus
+struct Unk09B23698;
+extern Unk09B23698 *D_09B23698_lobby_task;
+struct Unk09B23698 : public UnkSingleton<Unk09B23698, &D_09B23698_lobby_task> {
+    Unk09B23698() {} /* func_09A7C7F8_lobby_task */
+#else
 typedef struct Unk09B23698 {
+#endif
     /* 0x0 */ Unk088CE05C *unk0; /* the player */
     /* 0x4 */ char *unk4;
     /* 0x8 */ char *unk8; /* title */
@@ -76,11 +96,22 @@ typedef struct Unk09B23698 {
     /* 0x9E10 */ unsigned short unk9E10[4];
     /* 0x9E18 */ unsigned short unk9E18;
     /* 0x9E1A */ unsigned char unk9E1A;
+#ifdef __cplusplus
+};
+#else
 } Unk09B23698;
+#endif
 
 /* Object of D_09B23820: the board of the quests, func_09A86290 to func_09A8DBC0 of
  * lobby_task.ovl. Part 0x9E5C of Unk09B22D70 (unk_lobby.h). */
+#ifdef __cplusplus
+struct Unk09B23820;
+extern Unk09B23820 *D_09B23820_lobby_task;
+struct Unk09B23820 : public UnkSingleton<Unk09B23820, &D_09B23820_lobby_task> {
+    Unk09B23820() {} /* func_09A7C7E8_lobby_task */
+#else
 typedef struct Unk09B23820 {
+#endif
     /* 0x0 */ signed char unk0;
     /* 0x1 */ signed char unk1;
     /* 0x2 */ signed char unk2;
@@ -114,14 +145,37 @@ typedef struct Unk09B23820 {
     /* 0x8CC */ char unk8CC[0x12]; /* unk4 and unk16 as texts */
     /* 0x8DE */ char unk8DE[0x42];
     /* 0x920 */ unsigned char unk920;
+#ifdef __cplusplus
+};
+#else
 } Unk09B23820;
+#endif
 
 /* Object of D_09B23A98: the characters that func_09ADBB50 creates. Destructor
  * func_09ADC948_lobby_task. */
+#ifdef __cplusplus
+struct Unk09B23A98;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
+struct Unk09B23A98 : public UnkSingleton<Unk09B23A98, &D_09B23A98_lobby_task> {
+    Unk09B23A98();  /* inline, in the unit of the object: its constant is written in each file that sees it */
+    ~Unk09B23A98(); /* func_09ADC948_lobby_task */
+    void func_09ADB250_lobby_task();
+    void func_09ADB2C8_lobby_task();
+#else
 typedef struct Unk09B23A98 {
-    /* 0x0 */ int unk0[3]; /* a C++ pointer to member, called by func_09ADB208_lobby_task */
+#endif
+#ifdef __cplusplus
+    /* 0x0 */ void (Unk09B23A98::*unk0)(); /* the current step, called by func_09ADB208_lobby_task */
+#else
+    /* 0x0 */ int unk0[3]; /* a C++ pointer to member: the current step, called by func_09ADB208_lobby_task */
+#endif
     /* 0xC */ UnkObj_A *unkC[20];
     /* 0x5C */ int unk5C; /* number of elements of unkC */
+    /* 0x60 */ int unk60; /* cleared by func_09ADB250_lobby_task */
+#ifdef __cplusplus
+};
+#else
 } Unk09B23A98;
+#endif
 
 #endif

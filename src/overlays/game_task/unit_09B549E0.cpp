@@ -20,8 +20,76 @@ typedef struct Entry {
     f32 val;
 } Entry;
 
+/* an angle in degrees; the half rounds the positive ones, and is seen in the negative ones: -5 gives -909 */
+#define DEG(x) ((s32)((x) * 65536.0f / 360.0f + 0.5f))
+
+/* The last row is written with parentheses, not braces: it is a comma expression, and its value, 0.0f, is
+ * converted when the module starts. */
+Entry D_09BF5560_game_task[12] = {
+    { 5, DEG(45), 14.0f },
+    { 32, DEG(5), 8.0f },
+    { 53, DEG(-130), 18.0f },
+    { 72, DEG(140), 10.5f },
+    { 130, DEG(-160), 7.5f },
+    { 156, DEG(-70), 15.0f },
+    { 172, DEG(120), 16.0f },
+    { 196, DEG(60), 8.0f },
+    { 226, DEG(-5), 15.0f },
+    { 240, DEG(180), 18.0f },
+    { 280, DEG(-40), 8.0f },
+    (0, 0, 0.0f),
+};
+
+Entry D_09BF55C0_game_task[12] = {
+    { 5, DEG(0), 15.0f },
+    { 32, DEG(-5), 20.0f },
+    { 53, DEG(80), 13.0f },
+    { 74, DEG(-35), 7.5f },
+    { 136, DEG(-65), 14.0f },
+    { 156, DEG(20), 8.0f },
+    { 176, DEG(-20), 18.0f },
+    { 196, DEG(60), 9.0f },
+    { 222, DEG(20), 18.0f },
+    { 250, DEG(40), 16.0f },
+    { 280, DEG(-5), 7.0f },
+    (0, 0, 0.0f),
+};
+
+Entry D_09BF5620_game_task[12] = {
+    { 5, DEG(0), 38.0f },
+    { 32, DEG(10), 35.0f },
+    { 53, DEG(-30), 18.0f },
+    { 74, DEG(-20), 30.0f },
+    { 136, DEG(40), 9.0f },
+    { 156, DEG(20), 30.0f },
+    { 176, DEG(-5), 7.5f },
+    { 196, DEG(20), 22.0f },
+    { 222, DEG(-120), 8.0f },
+    { 250, DEG(10), 25.0f },
+    { 288, DEG(125), 7.0f },
+    (0, 0, 0.0f),
+};
+
+Entry D_09BF5680_game_task[12] = {
+    { 5, DEG(0), 38.0f },
+    { 32, DEG(10), 35.0f },
+    { 53, DEG(-30), 18.0f },
+    { 74, DEG(-20), 30.0f },
+    { 136, DEG(40), 9.0f },
+    { 156, DEG(20), 30.0f },
+    { 176, DEG(-5), 7.5f },
+    { 196, DEG(20), 22.0f },
+    { 222, DEG(-120), 8.0f },
+    { 250, DEG(10), 25.0f },
+    { 288, DEG(125), 7.0f },
+    (0, 0, 0.0f),
+};
+
+Entry *D_09BF56E0_game_task[] = {
+    D_09BF5560_game_task, D_09BF55C0_game_task, D_09BF5620_game_task, D_09BF5680_game_task,
+};
+
 extern "C" {
-extern Entry *D_09BF56E0_game_task[];
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);

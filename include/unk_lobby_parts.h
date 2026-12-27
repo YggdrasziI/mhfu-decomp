@@ -2,6 +2,7 @@
 #define UNK_LOBBY_PARTS_H
 
 #include "unk_game.h"
+#include "unk_singleton.h"
 
 /* The small parts of Unk09B22D70 (unk_lobby.h). Every size is the distance to the next part. The
  * roles are read from the code (hypotheses). */
@@ -50,7 +51,14 @@ typedef struct Unk09B22D70_A780_20 {
 } Unk09B22D70_A780_20;
 
 /* D_09B23928: search of the online halls; func_09A8E160 to func_09A90858 of lobby_task.ovl */
+#ifdef __cplusplus
+struct Unk09B22D70_A780;
+extern Unk09B22D70_A780 *D_09B23928_lobby_task;
+struct Unk09B22D70_A780 : public UnkSingleton<Unk09B22D70_A780, &D_09B23928_lobby_task> {
+    Unk09B22D70_A780() {} /* func_09A7C7D8_lobby_task */
+#else
 typedef struct Unk09B22D70_A780 {
+#endif
     /* 0x0 */ signed char unk0; /* step */
     /* 0x1 */ signed char unk1;
     /* 0x2 */ signed char unk2; /* cursor */
@@ -72,7 +80,11 @@ typedef struct Unk09B22D70_A780 {
     /* 0xE4 */ char unkE4[0x20]; /* text */
     /* 0x104 */ unsigned char unk104;
     /* 0x105 */ signed char unk105;
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70_A780;
+#endif
 
 typedef struct Unk09B22D70_D80C_14 {
     /* 0x0 */ int unk0; /* price */
@@ -81,7 +93,14 @@ typedef struct Unk09B22D70_D80C_14 {
 } Unk09B22D70_D80C_14;
 
 /* D_09B23B20: hiring of the kitchen cats; func_09AEF4B8 to func_09AF03B8 of lobby_task.ovl */
+#ifdef __cplusplus
+struct Unk09B22D70_D80C;
+extern Unk09B22D70_D80C *D_09B23B20_lobby_task;
+struct Unk09B22D70_D80C : public UnkSingleton<Unk09B22D70_D80C, &D_09B23B20_lobby_task> {
+    Unk09B22D70_D80C() {} /* func_09A7C7C0_lobby_task */
+#else
 typedef struct Unk09B22D70_D80C {
+#endif
     /* 0x0 */ unsigned char unk0;
     /* 0x1 */ unsigned char unk1;
     /* 0x2 */ signed char unk2; /* step */
@@ -99,10 +118,21 @@ typedef struct Unk09B22D70_D80C {
     /* 0x10 */ char *unk10; /* text */
     /* 0x14 */ Unk09B22D70_D80C_14 unk14[5];
     /* 0x26C */ signed char unk26C[16]; /* name */
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70_D80C;
+#endif
 
 /* D_09B0FFA0: the meals; func_09A683F8 to func_09A6C148 of lobby_task.ovl */
+#ifdef __cplusplus
+struct Unk09B22D70_DA88;
+extern Unk09B22D70_DA88 *D_09B0FFA0_lobby_task;
+struct Unk09B22D70_DA88 : public UnkSingleton<Unk09B22D70_DA88, &D_09B0FFA0_lobby_task> {
+    Unk09B22D70_DA88() {} /* func_09A7C7B0_lobby_task */
+#else
 typedef struct Unk09B22D70_DA88 {
+#endif
     /* 0x0 */ signed char unk0; /* state */
     /* 0x1 */ signed char unk1;
     /* 0x2 */ signed char unk2; /* step */
@@ -128,7 +158,11 @@ typedef struct Unk09B22D70_DA88 {
     /* 0x23 */ signed char unk23;
     /* 0x24 */ int unk24; /* number of unk28 */
     /* 0x28 */ Unk09B22D70_12DA4 unk28[8];
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70_DA88;
+#endif
 
 typedef struct Unk09B22D70_DAE0_1C {
     /* 0x0 */ int unk0; /* price */
@@ -145,7 +179,14 @@ typedef struct Unk09B22D70_DAE0_160 {
 } Unk09B22D70_DAE0_160;
 
 /* D_09B0FF98: selling and exchange; func_09A639E0 to func_09A68210 of lobby_task.ovl */
+#ifdef __cplusplus
+struct Unk09B22D70_DAE0;
+extern Unk09B22D70_DAE0 *D_09B0FF98_lobby_task;
+struct Unk09B22D70_DAE0 : public UnkSingleton<Unk09B22D70_DAE0, &D_09B0FF98_lobby_task> {
+    Unk09B22D70_DAE0() {} /* func_09A7C7A0_lobby_task */
+#else
 typedef struct Unk09B22D70_DAE0 {
+#endif
     /* 0x0 */ signed char unk0;
     /* 0x1 */ signed char unk1; /* step */
     /* 0x2 */ signed char unk2;
@@ -163,10 +204,21 @@ typedef struct Unk09B22D70_DAE0 {
     /* 0x18 */ char *unk18; /* text */
     /* 0x1C */ Unk09B22D70_DAE0_1C unk1C[27];
     /* 0x160 */ Unk09B22D70_DAE0_160 unk160[0x4ED];
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70_DAE0;
+#endif
 
 /* D_09B0FF80: appearance and options of the player; func_09A5F280 to func_09A629F0 of lobby_task.ovl */
+#ifdef __cplusplus
+struct Unk09B22D70_12B10;
+extern Unk09B22D70_12B10 *D_09B0FF80_lobby_task;
+struct Unk09B22D70_12B10 : public UnkSingleton<Unk09B22D70_12B10, &D_09B0FF80_lobby_task> {
+    Unk09B22D70_12B10() {} /* func_09A7C790_lobby_task */
+#else
 typedef struct Unk09B22D70_12B10 {
+#endif
     /* 0x0 */ signed char unk0;
     /* 0x1 */ signed char unk1;
     /* 0x2 */ signed char unk2;
@@ -206,10 +258,21 @@ typedef struct Unk09B22D70_12B10 {
     /* 0x3E */ unsigned char unk3E;
     /* 0x3F */ unsigned char unk3F;
     /* 0x40 */ unsigned char unk40[8];
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70_12B10;
+#endif
 
 /* D_09B23948: func_09A93B50 to func_09A940A8 of lobby_task.ovl */
+#ifdef __cplusplus
+struct Unk09B22D70_12B58;
+extern Unk09B22D70_12B58 *D_09B23948_lobby_task;
+struct Unk09B22D70_12B58 : public UnkSingleton<Unk09B22D70_12B58, &D_09B23948_lobby_task> {
+    Unk09B22D70_12B58() {} /* func_09A7C780_lobby_task */
+#else
 typedef struct Unk09B22D70_12B58 {
+#endif
     /* 0x0 */ signed char unk0; /* step */
     /* 0x1 */ signed char unk1;
     /* 0x2 */ signed char unk2; /* cursor */
@@ -218,30 +281,63 @@ typedef struct Unk09B22D70_12B58 {
     /* 0x8 */ unsigned short unk8; /* chosen item */
     /* 0xC */ int unkC; /* number of unk10 */
     /* 0x10 */ Unk09B22D70_12DA4 unk10[7];
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70_12B58;
+#endif
 
 /* D_09B23940: func_09A937B8 to func_09A93AF8 of lobby_task.ovl */
+#ifdef __cplusplus
+struct Unk09B22D70_12B94;
+extern Unk09B22D70_12B94 *D_09B23940_lobby_task;
+struct Unk09B22D70_12B94 : public UnkSingleton<Unk09B22D70_12B94, &D_09B23940_lobby_task> {
+    Unk09B22D70_12B94() {} /* func_09A7C770_lobby_task */
+#else
 typedef struct Unk09B22D70_12B94 {
+#endif
     /* 0x0 */ float unk0; /* a distance */
     /* 0x4 */ signed char unk4; /* step */
     char pad5[0x1];
     /* 0x6 */ signed char unk6;
     /* 0x8 */ int unk8; /* number of unkC */
     /* 0xC */ Unk09B22D70_12DA4 unkC;
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70_12B94;
+#endif
 
 /* D_09B23938: func_09A93020 to func_09A936D0 of lobby_task.ovl */
+#ifdef __cplusplus
+struct Unk09B22D70_12BA8;
+extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
+struct Unk09B22D70_12BA8 : public UnkSingleton<Unk09B22D70_12BA8, &D_09B23938_lobby_task> {
+    Unk09B22D70_12BA8() {} /* func_09A7C760_lobby_task */
+#else
 typedef struct Unk09B22D70_12BA8 {
+#endif
     /* 0x0 */ signed char unk0; /* step */
     /* 0x1 */ signed char unk1;
     /* 0x2 */ signed char unk2;
     /* 0x3 */ signed char unk3;
     /* 0x4 */ signed char unk4;
     char pad5[0x3];
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70_12BA8;
+#endif
 
 /* D_09B23930: combination of items; func_09A91518 to func_09A92F88 of lobby_task.ovl */
+#ifdef __cplusplus
+struct Unk09B22D70_12BB0;
+extern Unk09B22D70_12BB0 *D_09B23930_lobby_task;
+struct Unk09B22D70_12BB0 : public UnkSingleton<Unk09B22D70_12BB0, &D_09B23930_lobby_task> {
+    Unk09B22D70_12BB0() {} /* func_09A7C750_lobby_task */
+#else
 typedef struct Unk09B22D70_12BB0 {
+#endif
     /* 0x0 */ signed char unk0; /* step */
     /* 0x1 */ signed char unk1;
     /* 0x2 */ signed char unk2;
@@ -253,10 +349,21 @@ typedef struct Unk09B22D70_12BB0 {
     /* 0x48 */ signed char unk48; /* number of unk6 */
     /* 0x4C */ int unk4C; /* number of unk50 */
     /* 0x50 */ Unk09B22D70_12DA4 unk50[15];
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70_12BB0;
+#endif
 
 /* D_09B239D8: destination and price; func_09A94568 to func_09A955D0 of lobby_task.ovl */
+#ifdef __cplusplus
+struct Unk09B22D70_12C5C;
+extern Unk09B22D70_12C5C *D_09B239D8_lobby_task;
+struct Unk09B22D70_12C5C : public UnkSingleton<Unk09B22D70_12C5C, &D_09B239D8_lobby_task> {
+    Unk09B22D70_12C5C() {} /* func_09A7C740_lobby_task */
+#else
 typedef struct Unk09B22D70_12C5C {
+#endif
     /* 0x0 */ signed char unk0; /* step */
     /* 0x1 */ signed char unk1;
     /* 0x2 */ signed char unk2;
@@ -265,13 +372,28 @@ typedef struct Unk09B22D70_12C5C {
     /* 0x5 */ unsigned char unk5;
     /* 0x6 */ unsigned char unk6;
     char pad7[0x1];
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70_12C5C;
+#endif
 
 /* D_09B239D0: func_09A941D8 to func_09A944B8 of lobby_task.ovl */
+#ifdef __cplusplus
+struct Unk09B22D70_12C64;
+extern Unk09B22D70_12C64 *D_09B239D0_lobby_task;
+struct Unk09B22D70_12C64 : public UnkSingleton<Unk09B22D70_12C64, &D_09B239D0_lobby_task> {
+    Unk09B22D70_12C64() {} /* func_09A7C730_lobby_task */
+#else
 typedef struct Unk09B22D70_12C64 {
+#endif
     /* 0x0 */ signed char unk0; /* step */
     /* 0x4 */ int unk4; /* number of unk8 */
     /* 0x8 */ Unk09B22D70_12DA4 unk8;
+#ifdef __cplusplus
+};
+#else
 } Unk09B22D70_12C64;
+#endif
 
 #endif

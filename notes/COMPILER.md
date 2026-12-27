@@ -578,5 +578,13 @@ object, then its pointer. There is one `.init` for each source file, so the `.ct
 order of the files that have such an object. The compiler also writes the destructor of the base out of line,
 used by nothing: `compile.py --unused-function` leaves it out, as the original linker did.
 
+A static object with many members that have inline constructors shows more: past some size, the compiler calls these
+constructors, and writes them after the functions of the file, from the last member to the first, then the one of the base.
+0x09A7C4E8-0x09A7C818 of lobby_task is in that order, so its destructor and the 16 constructors after it are one file.
+
+Two forms seen in `.init` of game_task: the three loops of a constructor have the registers of the original only
+when each one declares its counter; and `(0, 0, 0.0f)`, in parentheses, as the last row of a table whose other rows are in
+braces, is a comma expression: its float is converted to `short` at run time (four tables of unit_09B549E0).
+
 In the split: segment types `.init`, `.ctor` and `.bss` (and `fill` for the padding) with the name of the C++ unit
 (`tools/psp/splat_ext`, `extensions_path`), both sections in `section_order`.

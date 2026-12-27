@@ -1,4 +1,4 @@
-/* unit_09BB881C: module game_task (ULES01213), data 0x09BB881C-0x09BB8998
+/* unit_09BB8830: module game_task (ULES01213), data 0x09BB8830-0x09BB8998
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * the 90 records 0x1D0 bytes long at 0x09BB89B0 are one global (its field labels are
@@ -32,12 +32,6 @@ extern /* 0x09BC4F58-0x09BC6E40: rows of 10 bytes (lbu at +0..+9, row = index * 
  * through the pointer arrays at word 0x10C of the 0x1D0-byte records, indexed by the
  * s8 at +0x481 of the object: func_09C43458_game_sub. */
 UnkRec48 D_09BC4F58_game_task;
-extern char func_09AB1328_game_task[];
-
-u32 D_09BB881C_game_task[5] = {
-    0x00000000, 0x00000000, 0xFFFFFFFF, (u32)&func_09AB1328_game_task,
-    0x00000000,
-};
 
 u32 D_09BB8830_game_task[90] = {
     0x00000000, 0x00014F90, 0x00027EB0, 0x0000C470,

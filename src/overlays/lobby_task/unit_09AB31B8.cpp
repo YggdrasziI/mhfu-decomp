@@ -14,15 +14,9 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Sel {
-    char pad0[3];
-    s8 unk3; /* 0x3 */
-    u8 unk4; /* 0x4 */
-} Sel;
-
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Sel *D_09B23938_lobby_task;
+extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
 extern f32 D_09B07C98_lobby_task[];
 extern u8 D_09B07C90_lobby_task[];
 extern u8 D_09B07C80_lobby_task[][3];
@@ -107,7 +101,7 @@ extern "C" void func_09AB31B8_lobby_task(Unk088CE05C *o) {
                     sel = 0;
                 }
             } else {
-                Sel *q;
+                Unk09B22D70_12BA8 *q;
 
                 sum = 0;
                 q = D_09B23938_lobby_task;
