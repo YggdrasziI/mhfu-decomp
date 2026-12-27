@@ -10,3 +10,12 @@ func_09D2A9F0_em21 = 0x09D2A9F0; // type:func size:0x8
 // state function after it with no label of its own.
 func_09D22220_em21 = 0x09D22220; // type:func size:0x1C
 func_09D22240_em21 = 0x09D22240; // type:func size:0x10C
+// Named by the tables of the monsters: D_09BB89B0 and D_09BD3780 of game_task, D_08938234 of BOOT.BIN.
+D_09D2B418_em21 = 0x09D2B418;
+D_09D2B438_em21 = 0x09D2B438;
+D_09D2B448_em21 = 0x09D2B448;
+D_09D2B450_em21 = 0x09D2B450;
+D_09D2B8E8_em21 = 0x09D2B8E8;
+D_09D2BE88_em21 = 0x09D2BE88;
+D_09D2DBE8_em21 = 0x09D2DBE8;
+D_09D2E660_em21 = 0x09D2E660;

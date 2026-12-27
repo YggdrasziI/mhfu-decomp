@@ -9,10 +9,9 @@ typedef signed char s8;
 #include "unk_records.h"
 
 typedef struct {
-    UnkRec8_A unk0[19];
-    void *unk98[7];
-    u32 unkB4[17];
-} UnkRecF8;
+    void *unk0[7];
+    u32 unk1C;
+} UnkRec20;
 
 extern UnkRecC_A D_09D29B80_em14[4];
 extern UnkRecC_A D_09D29BB0_em14[4];
@@ -73,7 +72,7 @@ extern UnkRec18_A D_09D2A678_em14[4];
 extern UnkRec14_A D_09D2A6D8_em14[2];
 extern UnkRec14_A D_09D2A700_em14[2];
 extern UnkRec18_A D_09D2A728_em14[2];
-extern UnkRecF8 D_09D2A758_em14;
+extern UnkRec8_A D_09D2A758_em14[19];
 extern u32 D_09D2A858_em14[14];
 extern u32 D_09D2A890_em14[38];
 extern u32 D_09D2A928_em14[20];
@@ -281,7 +280,7 @@ extern void *D_09D2EC78_em14[4];
 extern void *D_09D2EC88_em14[4];
 extern void *D_09D2EC98_em14[4];
 extern void *D_09D2ECA8_em14[6];
-extern void *D_09D2ECC0_em14[40];
+extern void *D_09D2ECC0_em14[4];
 extern UnkRec28_B D_09D2ED60_em14[2];
 extern UnkRec28_B D_09D2EDB0_em14[3];
 extern UnkRec28_B D_09D2EE28_em14[3];
@@ -701,37 +700,29 @@ UnkRec18_A D_09D2A728_em14[2] = {
     { 0xDE, 0x2, &D_09D2A700_em14, 16855.2f, -1000.0f, 9738.2f, 0xC001, 0x0 },
 };
 
-UnkRecF8 D_09D2A758_em14 = {
+UnkRec8_A D_09D2A758_em14[19] = {
+    { 0x2F, 0x2, &D_09D29F18_em14 }, { 0x30, 0x4, &D_09D2A048_em14 }, { 0x31, 0x2, &D_09D2A0F8_em14 }, { 0x33, 0x4, &D_09D2A1C8_em14 },
+    { 0x34, 0x2, &D_09D2A278_em14 }, { 0x37, 0x2, &D_09D2A2F8_em14 }, { 0x8D, 0x2, &D_09D29F18_em14 }, { 0x8E, 0x4, &D_09D2A048_em14 },
+    { 0x8F, 0x2, &D_09D2A0F8_em14 }, { 0x91, 0x4, &D_09D2A1C8_em14 }, { 0x92, 0x2, &D_09D2A278_em14 }, { 0x95, 0x2, &D_09D2A2F8_em14 },
+    { 0xD4, 0x2, &D_09D2A3B8_em14 }, { 0xD9, 0x2, &D_09D2A438_em14 }, { 0xDA, 0x2, &D_09D2A4B8_em14 }, { 0xDB, 0x2, &D_09D2A538_em14 },
+    { 0xDE, 0x4, &D_09D2A678_em14 }, { 0xDF, 0x2, &D_09D2A728_em14 }, { -1, 0x0, 0 },
+};
+UnkRec20 D_09D2A7F0_em14 = {
     {
-        { 0x2F, 0x2, &D_09D29F18_em14 },
-        { 0x30, 0x4, &D_09D2A048_em14 },
-        { 0x31, 0x2, &D_09D2A0F8_em14 },
-        { 0x33, 0x4, &D_09D2A1C8_em14 },
-        { 0x34, 0x2, &D_09D2A278_em14 },
-        { 0x37, 0x2, &D_09D2A2F8_em14 },
-        { 0x8D, 0x2, &D_09D29F18_em14 },
-        { 0x8E, 0x4, &D_09D2A048_em14 },
-        { 0x8F, 0x2, &D_09D2A0F8_em14 },
-        { 0x91, 0x4, &D_09D2A1C8_em14 },
-        { 0x92, 0x2, &D_09D2A278_em14 },
-        { 0x95, 0x2, &D_09D2A2F8_em14 },
-        { 0xD4, 0x2, &D_09D2A3B8_em14 },
-        { 0xD9, 0x2, &D_09D2A438_em14 },
-        { 0xDA, 0x2, &D_09D2A4B8_em14 },
-        { 0xDB, 0x2, &D_09D2A538_em14 },
-        { 0xDE, 0x4, &D_09D2A678_em14 },
-        { 0xDF, 0x2, &D_09D2A728_em14 },
-        { -1, 0x0, 0 },
+        /* read through a word field of the 0x1D0-byte records at 0x09BB8B08 (game_task), entry 14 */
+        (void *)0x09BC93F0, &D_09D29E40_em14, (void *)0x09BCA960, &D_09D29EB0_em14,
+        &D_09D29EB8_em14, &D_09D29EC0_em14, &D_09D2A758_em14,
     },
-    /* read through a word field of the 0x1D0-byte records at 0x09BB8B08 (game_task), entry 14 */
-    { (void *)0x09BC93F0, &D_09D29E40_em14, (void *)0x09BCA960, &D_09D29EB0_em14, &D_09D29EB8_em14, &D_09D29EC0_em14, &D_09D2A758_em14 },
-    {
-        0x00000000, 0x0708FFFF, 0x00000000, 0x2328008D,
-        0x15180476, 0x15180477, 0x23280091, 0x15180092,
-        0x1518047D, 0x151800D4, 0x151804C1, 0x232800DA,
-        0x151804C3, 0x232800DE, 0x232800DF, 0x2328FFFF,
-        0x00000000,
-    },
+    0x00000000,
+};
+u32 D_09D2A810_em14[2] = {
+    0x0708FFFF, 0x00000000,
+};
+u32 D_09D2A818_em14[14] = {
+    0x2328008D, 0x15180476, 0x15180477, 0x23280091,
+    0x15180092, 0x1518047D, 0x151800D4, 0x151804C1,
+    0x232800DA, 0x151804C3, 0x232800DE, 0x232800DF,
+    0x2328FFFF, 0x00000000,
 };
 
 s8 D_09D2A850_em14[8] = {
@@ -934,9 +925,11 @@ u32 D_09D2AFBC_em14[7] = {
     0x00000003, 0x00000007, 0x00000008,
 };
 
-u32 D_09D2AFD8_em14[1010] = {
+u32 D_09D2AFD8_em14[8] = {
     0x00000000, 0x00000000, 0x00000000, 0x0E382000,
     0x00000001, 0x00000001, 0x00000001, 0x00000000,
+};
+u32 D_09D2AFF8_em14[360] = {
     0x00000022, 0x00060000, 0x08000002, 0x42DC0000,
     0x00000000, 0x41F00000, 0x40A00000, 0x00000000,
     0x41C80000, 0x430F0000, 0x00000022, 0x00060000,
@@ -1027,6 +1020,8 @@ u32 D_09D2AFD8_em14[1010] = {
     0x00000000, 0x00000000, 0xFFFFFFFF, 0xFFFFFFFF,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+u32 D_09D2B598_em14[360] = {
     0x00010029, 0x00070004, 0x00000000, 0x420C0000,
     0x00000000, 0xC2200000, 0xC1980000, 0x00000000,
     0xC1700000, 0xC3200000, 0x0001002A, 0x00070004,
@@ -1117,6 +1112,8 @@ u32 D_09D2AFD8_em14[1010] = {
     0x00000000, 0x00000000, 0xFFFFFFFF, 0xFFFFFFFF,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+u32 D_09D2BB38_em14[282] = {
     0x0000FF00, 0x00000000, 0x0000FF01, 0x06060000,
     0x0000FF02, 0x00000000, 0x0000FF03, 0x06040000,
     0x0000FF04, 0x00000000, 0x0000FF06, 0x08040000,
@@ -2552,8 +2549,10 @@ void *D_09D2ECA8_em14[6] = {
     &D_09D2E290_em14, 0,
 };
 
-void *D_09D2ECC0_em14[40] = {
+void *D_09D2ECC0_em14[4] = {
     0, &D_09D2E298_em14, &D_09D2E2A0_em14, 0,
+};
+void *D_09D2ECD0_em14[36] = {
     &D_09D2E9B8_em14, &D_09D2E9D0_em14, &D_09D2EA28_em14, &D_09D2EAA8_em14,
     &D_09D2EAB0_em14, &D_09D2EB00_em14, &D_09D2EB08_em14, &D_09D2EB10_em14,
     0, &D_09D2EAB8_em14, 0, &D_09D2EB18_em14,

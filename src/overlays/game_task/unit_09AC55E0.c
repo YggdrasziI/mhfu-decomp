@@ -11,10 +11,10 @@ typedef unsigned char u8;
 typedef short s16;
 
 extern u8 D_09BCDC50_game_task[];
-extern s32 D_09BD3780_game_task[];
+extern Unk09AC46B0_640 *D_09BD3780_game_task[];
 
 void func_09AC55E0_game_task(Unk09AC46B0 *self, s32 idx) {
     self->unk80.unk122 = D_09BCDC50_game_task[idx];
-    *(s32 *)&self->unk640 = D_09BD3780_game_task[idx];
+    self->unk640 = D_09BD3780_game_task[idx];
     self->unk1E8 = idx;
 }

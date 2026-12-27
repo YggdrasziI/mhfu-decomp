@@ -16,7 +16,7 @@ typedef float f32;
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08938234[];
+extern void *D_08938234[];
 
 extern s32 func_0888B1C0(Unk089CBBE4_B0 *);
 
@@ -42,7 +42,7 @@ s32 func_0888AFEC(Unk089CBBE4_B0 *arg0) {
     case 0:
         arg0->unk9C = st + 1;
         if (*(u8 *)(s1 + 0x4E) != 0xFF) {
-            *(s32 *)(s1 + 0x40) = D_08938234[*(u8 *)(s1 + 0x4E)];
+            *(void **)(s1 + 0x40) = D_08938234[*(u8 *)(s1 + 0x4E)];
         }
         vec_copy((char *)g->unk20, (char *)arg0);
         vec_copy((char *)g->unk20, s1);

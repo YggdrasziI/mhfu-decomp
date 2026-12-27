@@ -6,7 +6,7 @@ typedef unsigned char u8;
 
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
-extern s32 D_08938234[];
+extern void *D_08938234[];
 
 extern s32 func_0888AFEC(char *);
 extern s32 func_0888C9F8(char *);
@@ -25,7 +25,7 @@ void Unk089CBBE4_B0::func_0888A1FC() {
             *(s32 *)(s1 + 0x50) = s0->unkA7C;
             s1[0x9B] = 0;
             *(s32 *)&this->unk9C = 0;
-            if (D_08938234[*(u8 *)(s1 + 0x4E)] == -1) {
+            if (D_08938234[*(u8 *)(s1 + 0x4E)] == (void *)-1) {
                 this->unk98 = 2;
                 ret = func_0888C9F8((char *)this);
             } else {

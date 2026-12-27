@@ -10,3 +10,11 @@ func_09D2B590_em83 = 0x09D2B590; // type:func size:0x8
 // own label size (called by func_09D27D58_em83 at 0x09D27EDC).
 func_09D225E8_em83 = 0x09D225E8; // type:func size:0x1C
 func_09D22608_em83 = 0x09D22608; // type:func size:0x110
+// Named by the tables of the monsters: D_09BB89B0 and D_09BD3780 of game_task, D_08938234 of BOOT.BIN.
+D_09D2E010_em83 = 0x09D2E010;
+D_09D2E748_em83 = 0x09D2E748;
+D_09D2E768_em83 = 0x09D2E768;
+D_09D2E778_em83 = 0x09D2E778;
+D_09D2E780_em83 = 0x09D2E780;
+D_09D2EAB0_em83 = 0x09D2EAB0;
+D_09D2EEE8_em83 = 0x09D2EEE8;

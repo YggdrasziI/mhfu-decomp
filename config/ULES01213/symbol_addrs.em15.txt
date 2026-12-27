@@ -11,3 +11,14 @@ func_09D2A290_em15 = 0x09D2A290; // type:func size:0x8
 func_09D1EBE8_em15 = 0x09D1EBE8; // type:func size:0x3C
 func_09D1EC28_em15 = 0x09D1EC28; // type:func size:0x48
 func_09D1EC70_em15 = 0x09D1EC70; // type:func size:0x40
+// Named by the tables of the monsters: D_09BB89B0 and D_09BD3780 of game_task, D_08938234 of BOOT.BIN.
+D_09D2C930_em15 = 0x09D2C930;
+D_09D2DF00_em15 = 0x09D2DF00;
+D_09D2EB10_em15 = 0x09D2EB10;
+D_09D2EB30_em15 = 0x09D2EB30;
+D_09D2EB38_em15 = 0x09D2EB38;
+D_09D2EED0_em15 = 0x09D2EED0;
+D_09D2F7F0_em15 = 0x09D2F7F0;
+D_09D2F870_em15 = 0x09D2F870;
+D_09D2FD20_em15 = 0x09D2FD20;
+D_09D30188_em15 = 0x09D30188;

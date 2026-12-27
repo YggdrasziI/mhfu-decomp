@@ -8,12 +8,10 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 #include "unk_records.h"
 
-/* same layout as UnkRec190 of em33, with 17 list entries */
 typedef struct {
-    UnkRec8_A unk0[17];
-    void *unk88[7];
-    u32 unkA4[13];
-} UnkRecD8;
+    void *unk0[7];
+    u32 unk1C;
+} UnkRec20;
 
 extern UnkRecC_A D_09D2C280_em17[8];
 extern UnkRec40_B D_09D2C2E0_em17;
@@ -85,7 +83,7 @@ extern UnkRec18_A D_09D2D270_em17[2];
 extern UnkRec40_C D_09D2D2A0_em17;
 extern UnkRec40_C D_09D2D2E0_em17;
 extern UnkRec18_A D_09D2D320_em17[2];
-extern UnkRecD8 D_09D2D350_em17;
+extern UnkRec8_A D_09D2D350_em17[17];
 extern UnkRec8_B D_09D2D428_em17[7];
 extern UnkRec8_B D_09D2D460_em17[19];
 extern UnkRec8_B D_09D2D4F8_em17[10];
@@ -248,7 +246,7 @@ extern void *D_09D30CF0_em17[2];
 extern void *D_09D30CF8_em17[2];
 extern void *D_09D30D00_em17[40];
 extern void *D_09D30DA0_em17[4];
-extern void *D_09D30DB0_em17[32];
+extern void *D_09D30DB0_em17[8];
 extern UnkRec28_B D_09D30E30_em17[2];
 extern UnkRec28_B D_09D30E80_em17[3];
 extern UnkRec28_B D_09D30EF8_em17[3];
@@ -819,34 +817,28 @@ UnkRec18_A D_09D2D320_em17[2] = {
     { 0xE4, 0x3, &D_09D2D2E0_em17, 3875.0f, 0.0f, 10029.7f, 0x4000, 0x0 },
 };
 
-UnkRecD8 D_09D2D350_em17 = {
+UnkRec8_A D_09D2D350_em17[17] = {
+    { 0x9C, 0x2, &D_09D2CA50_em17 }, { 0x9D, 0x2, &D_09D2CB00_em17 }, { 0x9E, 0x2, &D_09D2CB80_em17 }, { 0xA0, 0x2, &D_09D2CC00_em17 },
+    { 0xA2, 0x2, &D_09D2CCB0_em17 }, { 0xA3, 0x2, &D_09D2CD60_em17 }, { 0xA6, 0x2, &D_09D2CDE0_em17 }, { 0xA7, 0x2, &D_09D2CEB0_em17 },
+    { 0xA8, 0x2, &D_09D2CF30_em17 }, { 0xE2, 0x1, &D_09D2CF88_em17 }, { 0xE4, 0x1, &D_09D2CFC8_em17 }, { 0xEF, 0x2, &D_09D2D060_em17 },
+    { 0xF0, 0x2, &D_09D2D130_em17 }, { 0xF5, 0x2, &D_09D2D1F0_em17 }, { 0xF6, 0x2, &D_09D2D270_em17 }, { 0xE7, 0x2, &D_09D2D320_em17 },
+    { -1, 0x0, 0 },
+};
+UnkRec20 D_09D2D3D8_em17 = {
     {
-        { 0x9C, 0x2, &D_09D2CA50_em17 },
-        { 0x9D, 0x2, &D_09D2CB00_em17 },
-        { 0x9E, 0x2, &D_09D2CB80_em17 },
-        { 0xA0, 0x2, &D_09D2CC00_em17 },
-        { 0xA2, 0x2, &D_09D2CCB0_em17 },
-        { 0xA3, 0x2, &D_09D2CD60_em17 },
-        { 0xA6, 0x2, &D_09D2CDE0_em17 },
-        { 0xA7, 0x2, &D_09D2CEB0_em17 },
-        { 0xA8, 0x2, &D_09D2CF30_em17 },
-        { 0xE2, 0x1, &D_09D2CF88_em17 },
-        { 0xE4, 0x1, &D_09D2CFC8_em17 },
-        { 0xEF, 0x2, &D_09D2D060_em17 },
-        { 0xF0, 0x2, &D_09D2D130_em17 },
-        { 0xF5, 0x2, &D_09D2D1F0_em17 },
-        { 0xF6, 0x2, &D_09D2D270_em17 },
-        { 0xE7, 0x2, &D_09D2D320_em17 },
-        { -1, 0x0, 0 },
+        /* read through a word field of the 0x1D0-byte records at 0x09BB8B08 (game_task), entries 17, 22, 47 */
+        (void *)0x09BC93F0, &D_09D2C910_em17, (void *)0x09BCA960, &D_09D2C9B8_em17,
+        &D_09D2C9C0_em17, &D_09D2C9C8_em17, &D_09D2D350_em17,
     },
-    /* read through a word field of the 0x1D0-byte records at 0x09BB8B08 (game_task), entries 17, 22, 47 */
-    { (void *)0x09BC93F0, &D_09D2C910_em17, (void *)0x09BCA960, &D_09D2C9B8_em17, &D_09D2C9C0_em17, &D_09D2C9C8_em17, &D_09D2D350_em17 },
-    {
-        0x00000000, 0x0708FFFF, 0x00000000, 0x2328009C,
-        0x0708009D, 0x2328009E, 0x232800A0, 0x0708048F,
-        0x232800EE, 0x1C2000EF, 0x1C2000F0, 0x232800F4,
-        0x2328FFFF,
-    },
+    0x00000000,
+};
+u32 D_09D2D3F8_em17[2] = {
+    0x0708FFFF, 0x00000000,
+};
+u32 D_09D2D400_em17[10] = {
+    0x2328009C, 0x0708009D, 0x2328009E, 0x232800A0,
+    0x0708048F, 0x232800EE, 0x1C2000EF, 0x1C2000F0,
+    0x232800F4, 0x2328FFFF,
 };
 
 UnkRec8_B D_09D2D428_em17[7] = {
@@ -1146,9 +1138,11 @@ u16 D_09D2DB82_em17[7] __attribute__((aligned(2))) = {
     0x038E, 0x004A, 0xF8E5, 0x005A, 0x038E, 0x0048, 0xF8E5,
 };
 
-u32 D_09D2DB90_em17[990] = {
+u32 D_09D2DB90_em17[8] = {
     0x00000000, 0x00000000, 0x00000000, 0x0E384000,
     0x00000002, 0x00000006, 0x00000005, 0x00000000,
+};
+u32 D_09D2DBB0_em17[360] = {
     0x00010029, 0x00070004, 0x00000000, 0x42480000,
     0x00000000, 0xC2820000, 0xC1980000, 0x00000000,
     0xC2100000, 0xC3200000, 0x0001002A, 0x00070004,
@@ -1239,6 +1233,8 @@ u32 D_09D2DB90_em17[990] = {
     0x00000000, 0x00000000, 0xFFFFFFFF, 0xFFFFFFFF,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+u32 D_09D2E150_em17[340] = {
     0x00010029, 0x00070004, 0x00000000, 0x42480000,
     0x00000000, 0xC2820000, 0xC1980000, 0x00000000,
     0xC2100000, 0xC3200000, 0x0001002A, 0x00070004,
@@ -1324,6 +1320,8 @@ u32 D_09D2DB90_em17[990] = {
     0x00000000, 0x00000000, 0xFFFFFFFF, 0xFFFFFFFF,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+u32 D_09D2E6A0_em17[282] = {
     0x0000FF00, 0x00000000, 0x0000FF01, 0x06060000,
     0x0000FF02, 0x06060000, 0x0000FF03, 0x06040000,
     0x0000FF04, 0x06060000, 0x0000FF06, 0x08040000,
@@ -2427,9 +2425,11 @@ void *D_09D30DA0_em17[4] = {
     0, &D_09D30710_em17, &D_09D30718_em17, &D_09D30720_em17,
 };
 
-void *D_09D30DB0_em17[32] = {
+void *D_09D30DB0_em17[8] = {
     0, &D_09D30728_em17, &D_09D30730_em17, &D_09D30738_em17,
     &D_09D30740_em17, &D_09D30748_em17, &D_09D30750_em17, 0,
+};
+void *D_09D30DD0_em17[24] = {
     &D_09D30B88_em17, &D_09D30BA0_em17, &D_09D30C08_em17, &D_09D30C88_em17,
     &D_09D30C90_em17, &D_09D30CD8_em17, &D_09D30CE0_em17, 0,
     0, &D_09D30C98_em17, 0, &D_09D30CE8_em17,

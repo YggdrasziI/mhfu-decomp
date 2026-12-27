@@ -10,3 +10,12 @@ func_09D29B10_em14 = 0x09D29B10; // type:func size:0x8
 // calls end the ones before them); each is padded to 16 bytes.
 func_09D1FAF0_em14 = 0x09D1FAF0; // type:func size:0x40
 func_09D1FB30_em14 = 0x09D1FB30; // type:func size:0x54
+// Named by the tables of the monsters: D_09BB89B0 and D_09BD3780 of game_task, D_08938234 of BOOT.BIN.
+D_09D2A7F0_em14 = 0x09D2A7F0;
+D_09D2A810_em14 = 0x09D2A810;
+D_09D2A818_em14 = 0x09D2A818;
+D_09D2AFF8_em14 = 0x09D2AFF8;
+D_09D2B598_em14 = 0x09D2B598;
+D_09D2BB38_em14 = 0x09D2BB38;
+D_09D2ECD0_em14 = 0x09D2ECD0;
+D_09D2FF58_em14 = 0x09D2FF58;
