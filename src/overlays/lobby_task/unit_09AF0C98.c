@@ -1,6 +1,7 @@
 /* unit_09AF0C98: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF0C98_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_game.h"
 
 /* Takes a record out of the offer and moves the next ones up. */
@@ -14,32 +15,6 @@ typedef unsigned int u32;
 
 
 /* One line of the list: price, state (0 can be taken, 1 locked, 2 empty), record. */
-typedef struct {
-    /* 0x00 */ s32 price;
-    /* 0x04 */ s32 state;
-    /* 0x08 */ Unk089CC438_696FC rec;
-} Entry;
-
-typedef struct {
-    /* 0x00 */ u8 last;
-    /* 0x01 */ u8 unk1;
-    /* 0x02 */ s8 step;
-    /* 0x03 */ u8 kind;
-    /* 0x04 */ s8 count;
-    /* 0x05 */ s8 mode;
-    /* 0x06 */ s8 cur;
-    /* 0x07 */ u8 lines;
-    /* 0x08 */ s8 yesno;
-    /* 0x09 */ u8 unk9;
-    /* 0x0A */ u8 limit;
-    /* 0x0B */ s8 page;
-    /* 0x0C */ s16 timer;
-    /* 0x0E */ s16 flags;
-    /* 0x10 */ char *text;
-    /* 0x14 */ Entry ent[5];
-    /* 0x26C */ s8 name[16];
-} Menu;
-
 extern Unk089CC438 *D_089CC438;
 extern void memset(void *, s32, s32);
 
@@ -82,7 +57,7 @@ static inline void rec_copy(Unk089CC438_696FC *d, Unk089CC438_696FC *s) {
     d->unk60 = s->unk60;
 }
 
-void func_09AF0C98_lobby_task(Menu *m, s8 idx, s32 kind) {
+void func_09AF0C98_lobby_task(Unk09B22D70_D80C *m, s8 idx, s32 kind) {
     Unk089CC438_4A0 *save = &D_089CC438->unk4A0;
     s32 i;
 

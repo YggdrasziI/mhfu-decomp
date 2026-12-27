@@ -11,6 +11,7 @@
  * range test, and the search loop is a plain `for`: together they give the
  * saved registers of the index, mode and count (none alone does).
  */
+#include "unk_equip.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -20,11 +21,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Pair {
-    u16 unk0;
-    s16 unk2;
-} Pair;
 
 typedef struct Info {
     u8 unk0;
@@ -39,7 +35,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Info D_0899D198[];
 
-extern Pair *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_088D7D6C(UnkObj_A *);
 
 static inline bool is_own(UnkObj_A *obj) {

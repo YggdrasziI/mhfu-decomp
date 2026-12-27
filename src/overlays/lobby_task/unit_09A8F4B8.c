@@ -20,26 +20,6 @@ typedef struct Addr {
     u8 b7;
 } Addr;
 
-typedef struct Room {
-    s32 id;       /* 0x00 */
-    u8 unk4;
-    u8 unk5;
-    u8 count;     /* 0x06 */
-    u8 max;       /* 0x07 */
-    u8 unk8;
-    u8 unk9;
-    u8 unkA;
-    u8 unkB;
-    u8 unkC;
-    u8 unkD;
-    u8 unkE;
-    u8 unkF;
-    u8 unk10;
-    char pad11[2];
-    u8 valid;     /* 0x13 */
-    Addr addr;    /* 0x14 */
-} Room; /* 0x1C */
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09CFBC28 *D_09CFBC28;
@@ -54,12 +34,12 @@ extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern int sprintf(char *, char *, ...);
-extern Room *func_09A8F678_lobby_task(Unk09B22D70_A780 *);
+extern Unk09B22D70_A780_20 *func_09A8F678_lobby_task(Unk09B22D70_A780 *);
 extern s32 func_09A8F798_lobby_task(Unk09B22D70_A780 *);
 
 s32 func_09A8F4B8_lobby_task(Unk09B22D70_A780 *o) {
     u16 pad;
-    Room *r;
+    Unk09B22D70_A780_20 *r;
     char *a;
     char *b;
 
@@ -90,9 +70,9 @@ s32 func_09A8F4B8_lobby_task(Unk09B22D70_A780 *o) {
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
     }
     r = func_09A8F678_lobby_task(o);
-    a = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[r->count]);
+    a = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[r->unk6]);
     b = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E1E_lobby_task);
     sprintf((char *)o->unkE4, D_09B04BE0_lobby_task, a, b,
-                  func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[r->max]));
+                  func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[r->unk7]));
     return 2;
 }

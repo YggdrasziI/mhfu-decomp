@@ -11,70 +11,37 @@ typedef int s32;
 typedef unsigned int u32;
 typedef long long s64;
 
-/* One element of the page (table, row or cell). */
-typedef struct Node {
-    struct Node *parent;  /* 0x00 */
-    char pad4[0x8 - 0x4];
-    struct Node *next;    /* 0x08 */
-    struct Node *child;   /* 0x0C */
-    char pad10[0x14 - 0x10];
-    s32 unk14;            /* 0x14 */
-    s32 unk18;            /* 0x18 */
-    char pad1C[0x1E - 0x1C];
-    u8 unk1E;             /* 0x1E */
-    char pad1F;
-    u16 w;                /* 0x20 */
-    u16 h;                /* 0x22 */
-    u16 minW;             /* 0x24 */
-    u16 maxW;             /* 0x26 */
-    char pad28[0x2C - 0x28];
-    u16 x;                /* 0x2C */
-    u16 y;                /* 0x2E */
-    char pad30[0x34 - 0x30];
-    u8 unk34;             /* 0x34 */
-    u8 unk35;             /* 0x35 */
-    char pad36[0x44 - 0x36];
-    u16 unk44;            /* 0x44 */
-    char pad46[0x49 - 0x46];
-    u8 unk49;             /* 0x49 */
-    u8 flags;             /* 0x4A */
-    u8 span;              /* 0x4B: columns of the cell */
-    u8 unk4C;             /* 0x4C */
-    char pad4D[0x51 - 0x4D];
-    u8 unk51;             /* 0x51 */
-} Node;
-
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
-s32 func_09A932C0_download_task(Node *t, Node **cell, u16 *minW, u16 *maxW, s32 col) {
-    Node *c = *cell;
+s32 func_09A932C0_download_task(Unk09AAE4D0_20A8 *t, Unk09AAE4D0_20A8 **cell, u16 *minW, u16 *maxW, s32 col) {
+    Unk09AAE4D0_20A8 *c = *cell;
     s32 i;
     u16 mx;
     u16 mn;
-    u16 w = c->minW;
-    u16 m = c->maxW;
+    u16 w = c->unk24;
+    u16 m = c->unk26;
 
     mn = mx = 0;
     if (w != 0) {
-        mn = (w - (c->span - 1) * (c->unk35 + c->unk34 * 2)) / c->span;
+        mn = (w - (c->unk4B - 1) * (c->unk35 + c->unk34 * 2)) / c->unk4B;
     }
     if (m) {
-        mx = (m - (c->span - 1) * (c->unk35 + c->unk34 * 2)) / c->span;
+        mx = (m - (c->unk4B - 1) * (c->unk35 + c->unk34 * 2)) / c->unk4B;
     }
-    if (mn > mx || (c->flags & 1)) {
+    if (mn > mx || (c->unk4A & 1)) {
         mx = mn;
         m = w;
     }
     w += *minW;
     m += *maxW;
-    for (i = 0; i < c->span - 1; i++) {
+    for (i = 0; i < c->unk4B - 1; i++) {
         *minW += (u16)(mn + (t->unk35 + t->unk34 * 2));
         *maxW += (u16)(mx + (t->unk35 + t->unk34 * 2));
         D_09AAE4D0_download_task->unkF440[col].unk2 = *minW;
         D_09AAE4D0_download_task->unkF440[col].unk0 = 8;
         D_09AAE4D0_download_task->unkF4C0[col].unk2 = *maxW;
-        D_09AAE4D0_download_task->unkF4C0[col].unk0 = (*cell)->flags | 8;
-        c = (*cell)->next;
+        D_09AAE4D0_download_task->unkF4C0[col].unk0 = (*cell)->unk4A | 8;
+        c = (*cell)->unk8;
         *cell = c;
         if (c == 0) {
             return 0;
@@ -84,8 +51,8 @@ s32 func_09A932C0_download_task(Node *t, Node **cell, u16 *minW, u16 *maxW, s32 
         }
     }
     D_09AAE4D0_download_task->unkF440[col].unk2 = *minW = w + (t->unk35 + t->unk34 * 2);
-    D_09AAE4D0_download_task->unkF440[col].unk0 = (*cell)->flags;
+    D_09AAE4D0_download_task->unkF440[col].unk0 = (*cell)->unk4A;
     D_09AAE4D0_download_task->unkF4C0[col].unk2 = *maxW = m + (t->unk35 + t->unk34 * 2);
-    D_09AAE4D0_download_task->unkF4C0[col].unk0 = (*cell)->flags;
+    D_09AAE4D0_download_task->unkF4C0[col].unk0 = (*cell)->unk4A;
     return col;
 }

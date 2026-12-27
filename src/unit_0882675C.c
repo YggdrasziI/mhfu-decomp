@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_equip.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -11,20 +12,13 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
-typedef struct Pair {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-} Pair;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern Pair *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_0882675C(Unk089CBBEC *arg0, u16 arg1) {
-    Pair *tbl;
+    Unk089CC438_390 *tbl;
     u8 max;
     u8 cur;
     s16 r;

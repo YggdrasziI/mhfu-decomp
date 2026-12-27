@@ -34,7 +34,7 @@ typedef struct Unk09B22D70_A780_20 {
     /* 0x0 */ int unk0;
     /* 0x4 */ unsigned char unk4;
     /* 0x5 */ unsigned char unk5;
-    /* 0x6 */ unsigned char unk6;
+    /* 0x6 */ unsigned char unk6; /* count */
     /* 0x7 */ unsigned char unk7;
     /* 0x8 */ unsigned char unk8;
     /* 0x9 */ unsigned char unk9;
@@ -46,8 +46,8 @@ typedef struct Unk09B22D70_A780_20 {
     /* 0xF */ unsigned char unkF;
     /* 0x10 */ unsigned char unk10;
     char pad11[0x2];
-    /* 0x13 */ unsigned char unk13;
-    /* 0x14 */ Unk09B22D70_A780_20_14 unk14;
+    /* 0x13 */ unsigned char unk13; /* valid */
+    /* 0x14 */ Unk09B22D70_A780_20_14 unk14; /* addr */
 } Unk09B22D70_A780_20;
 
 /* D_09B23928: search of the online halls; func_09A8E160 to func_09A90858 of lobby_task.ovl */
@@ -101,19 +101,19 @@ struct Unk09B22D70_D80C : public UnkSingleton<Unk09B22D70_D80C, &D_09B23B20_lobb
 #else
 typedef struct Unk09B22D70_D80C {
 #endif
-    /* 0x0 */ unsigned char unk0;
+    /* 0x0 */ unsigned char unk0; /* last */
     /* 0x1 */ unsigned char unk1;
     /* 0x2 */ signed char unk2; /* step */
-    /* 0x3 */ unsigned char unk3;
+    /* 0x3 */ unsigned char unk3; /* kind */
     /* 0x4 */ signed char unk4; /* number of unk14 */
-    /* 0x5 */ signed char unk5;
+    /* 0x5 */ signed char unk5; /* mode */
     /* 0x6 */ signed char unk6; /* cursor */
-    /* 0x7 */ unsigned char unk7;
-    /* 0x8 */ signed char unk8;
+    /* 0x7 */ unsigned char unk7; /* lines */
+    /* 0x8 */ signed char unk8; /* yesno */
     /* 0x9 */ unsigned char unk9;
-    /* 0xA */ unsigned char unkA;
+    /* 0xA */ unsigned char unkA; /* limit */
     /* 0xB */ signed char unkB; /* page */
-    /* 0xC */ short unkC;
+    /* 0xC */ short unkC; /* timer */
     /* 0xE */ short unkE; /* flags */
     /* 0x10 */ char *unk10; /* text */
     /* 0x14 */ Unk09B22D70_D80C_14 unk14[5];

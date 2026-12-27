@@ -1,6 +1,7 @@
 /* unit_09A80840: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A80840_download_task.
  */
+#include "unk_download.h"
 #include "unk_browser.h"
 
 typedef signed int s32;
@@ -9,40 +10,31 @@ typedef unsigned short u16;
 typedef short s16;
 typedef float f32;
 
-typedef struct Panel {
-    char pad00[0x24];
-    f32 x;
-    f32 y;
-    char pad2C[0x4];
-    f32 w;
-    f32 h;
-} Panel;
-
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G D_09AAD6E0_download_task
 
 extern void func_09A79008_download_task(s32, void *, s16, s16, s16, s16, s16, s16, s16, s16);
 
-void func_09A80840_download_task(Panel *p, u8 id) {
+void func_09A80840_download_task(Unk09B950F0 *p, u8 id) {
     f32 x, y, dx, dy, over;
     f32 w, h, tw, th;
     s32 n;
 
     n = 0;
-    y = p->y - G->unk8;
+    y = p->unk28 - G->unk8;
     for (;;) {
         dy = 0.0f;
-        over = y + G->unk6BC[id] - (p->h + (p->y - G->unk8));
+        over = y + G->unk6BC[id] - (p->unk34 + (p->unk28 - G->unk8));
         if (over > 0.0f) {
             dy = over;
             if (over == 0.0f) {
                 return;
             }
         }
-        x = p->x - G->unk4;
+        x = p->unk24 - G->unk4;
         for (;;) {
             dx = 0.0f;
-            over = x + G->unk694[id] - (p->w + (p->x - G->unk4));
+            over = x + G->unk694[id] - (p->unk30 + (p->unk24 - G->unk4));
             if (over > 0.0f) {
                 dx = over;
                 if (over == 0.0f) {

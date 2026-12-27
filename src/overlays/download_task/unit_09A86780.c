@@ -11,34 +11,12 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-/* One task of the page browser. */
-typedef struct Task {
-    u8 unk0;              /* 0x00 */
-    u8 unk1;              /* 0x01 */
-    char pad2[0x9 - 0x2];
-    s8 state;             /* 0x09 */
-    s8 step;              /* 0x0A */
-    s8 unkB;              /* 0x0B */
-    s16 unkC;             /* 0x0C */
-    s16 timer;            /* 0x0E */
-    s16 unk10;            /* 0x10 */
-    s16 unk12;            /* 0x12 */
-    void (*update)();     /* 0x14 */
-    void (*render)();     /* 0x18 */
-    char pad1C[0x24 - 0x1C];
-    f32 x;                /* 0x24 */
-    f32 y;                /* 0x28 */
-    char pad2C[0x30 - 0x2C];
-    f32 w;                /* 0x30 */
-    f32 h;                /* 0x34 */
-} Task;
-
 /* State of the page browser. */
 /* Cursor and menu entry. */
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 extern Unk09AAD6E8 *D_09AAD6E8_download_task;
 
-void func_09A86780_download_task(Task *t) {
+void func_09A86780_download_task(Unk09B950F0 *t) {
     if (D_09AAD6E8_download_task->unk28 != 0) {
         D_09AAD6E8_download_task->unk4 = D_09AAD6E8_download_task->unk28;
         D_09AAD6E8_download_task->unk28 = 0;
@@ -46,29 +24,29 @@ void func_09A86780_download_task(Task *t) {
     switch (D_09AAD6E0_download_task->unk740) {
     case 1:
         if (D_09AAD6E0_download_task->unk37 != 8) {
-            t->state = 0;
+            t->unk9 = 0;
             break;
         }
     case 2:
     case 3:
-        t->state = 1;
+        t->unk9 = 1;
         break;
     case 15:
-        t->state = D_09AAD6E0_download_task->unk740;
-        t->x = 0.0f;
-        t->y = 24.0f;
-        t->w = 480.0f;
-        t->h = 224.0f;
+        t->unk9 = D_09AAD6E0_download_task->unk740;
+        t->unk24 = 0.0f;
+        t->unk28 = 24.0f;
+        t->unk30 = 480.0f;
+        t->unk34 = 224.0f;
         break;
     default:
-        t->state = D_09AAD6E0_download_task->unk740;
-        t->x = 45.0f;
-        t->y = 24.0f;
-        t->w = 390.0f;
-        t->h = 224.0f;
+        t->unk9 = D_09AAD6E0_download_task->unk740;
+        t->unk24 = 45.0f;
+        t->unk28 = 24.0f;
+        t->unk30 = 390.0f;
+        t->unk34 = 224.0f;
         break;
     case 38:
-        t->state = 99;
+        t->unk9 = 99;
         break;
     }
 }

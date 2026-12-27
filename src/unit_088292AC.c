@@ -4,9 +4,10 @@
  *
  * The compaction source pointer is volatile: the original reads its key
  * again after the zero test.
- * The three saved keys are Rec locals never set on every path: their
+ * The three saved keys are Unk089CC438_390 locals never set on every path: their
  * initial values are loaded from the stack in the prologue.
  */
+#include "unk_equip.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_ui.h"
@@ -18,29 +19,24 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct {
-    u16 key;
-    s16 val;
-} Rec;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern Rec *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_088295C0(Unk089CBBEC *, Unk09A652A0 *);
 extern u16 func_088D7AD8(UnkObj_A *, u16, u8);
 extern void func_088D8000(Unk09A652A0 *);
-extern void func_0885C5DC(Rec *, u32);
+extern void func_0885C5DC(Unk089CC438_390 *, u32);
 extern void func_088D893C(Unk09A652A0 *);
 
 void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
-    Rec a;
-    Rec b;
-    Rec c;
+    Unk089CC438_390 a;
+    Unk089CC438_390 b;
+    Unk089CC438_390 c;
     Unk09A652A0 *p;
-    Rec *tbl;
-    Rec *e;
-    volatile Rec *f;
+    Unk089CC438_390 *tbl;
+    Unk089CC438_390 *e;
+    volatile Unk089CC438_390 *f;
     u32 i;
     u32 j;
     u32 n;
@@ -52,7 +48,7 @@ void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
     if (arg1 == 0) {
         tbl = func_08856884(D_089CC438, 0);
     } else {
-        tbl = (Rec *)D_089CC438->unk4A0.unk3F28;
+        tbl = (Unk089CC438_390 *)D_089CC438->unk4A0.unk3F28;
     }
     flags = D_089CC438->unk6AF14;
     if (!((s32)((flags & 1) != 0) != 0 || (s32)((flags & 8) != 0) != 0)) {
@@ -65,33 +61,33 @@ void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
         func_088D8000(p);
         p->unk67C = s0;
         p->unk5F6 = s1;
-        a.key = func_08856884(D_089CC438, p->unk648)->key;
+        a.unk0 = func_08856884(D_089CC438, p->unk648)->unk0;
         if (*(u8 *)&p->unk686 != 0xFF) {
-            b.key = func_08856884(D_089CC438, *(u8 *)&p->unk686)->key;
+            b.unk0 = func_08856884(D_089CC438, *(u8 *)&p->unk686)->unk0;
         } else {
-            b.key = 0;
+            b.unk0 = 0;
         }
         if (p->unk5F6 != 0xFF) {
-            c.key = func_08856884(D_089CC438, p->unk5F6)->key;
+            c.unk0 = func_08856884(D_089CC438, p->unk5F6)->unk0;
         }
     }
     j = 0x18;
     e = tbl;
     n = 0;
     for (i = 0x18; i != 0 && j != 0; i--, e++) {
-        if (e->key != 0) {
+        if (e->unk0 != 0) {
             n++;
         } else {
             j = i - 1;
             f = e + 1;
             if (j != 0) {
                 do {
-                    if (f->key != 0) {
+                    if (f->unk0 != 0) {
                         n++;
-                        e->key = f->key;
-                        e->val = f->val;
-                        f->val = 0;
-                        f->key = 0;
+                        e->unk0 = f->unk0;
+                        e->unk2 = f->unk2;
+                        f->unk2 = 0;
+                        f->unk0 = 0;
                         break;
                     }
                     j--;
@@ -107,7 +103,7 @@ void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
             e = func_08856884(D_089CC438, 0);
             i = 0;
             do {
-                    if (e->key == a.key) {
+                    if (e->unk0 == a.unk0) {
                         p->unk648 = i;
                         break;
                     }
@@ -117,7 +113,7 @@ void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
             e = func_08856884(D_089CC438, 0);
             i = 0;
             do {
-                    if (e->key == b.key) {
+                    if (e->unk0 == b.unk0) {
                         p->unk686 = (u8)i;
                         break;
                     }
@@ -128,7 +124,7 @@ void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
                 e = func_08856884(D_089CC438, 0);
                 i = 0;
                 do {
-                        if (e->key == c.key) {
+                        if (e->unk0 == c.unk0) {
                             p->unk5F6 = i;
                             break;
                         }

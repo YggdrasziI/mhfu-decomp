@@ -5,6 +5,8 @@
  * Optimized for speed: divisions by a constant are multiplications.
  */
 
+#include "unk_equip.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -12,16 +14,11 @@ typedef unsigned short u16;
 
 extern "C" {
 
-typedef struct {
-    u16 key;
-    s16 val;
-} Rec;
-
-void func_0885C5DC(Rec *a, u32 n) {
+void func_0885C5DC(Unk089CC438_390 *a, u32 n) {
     s32 h = 1;
     u32 i;
     s32 j;
-    Rec t;
+    Unk089CC438_390 t;
 
     if (n > 1) {
         do {
@@ -32,11 +29,11 @@ void func_0885C5DC(Rec *a, u32 n) {
         for (i = h; i < n; i++) {
             t = a[i];
             for (j = i - h; j >= 0; j -= h) {
-                if (!(a[j].key > t.key)) {
-                    if (t.key != a[j].key) {
+                if (!(a[j].unk0 > t.unk0)) {
+                    if (t.unk0 != a[j].unk0) {
                         break;
                     }
-                    if (!(a[j].val < t.val)) {
+                    if (!(a[j].unk2 < t.unk2)) {
                         break;
                     }
                 }

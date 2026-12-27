@@ -11,47 +11,14 @@ typedef int s32;
 typedef unsigned int u32;
 typedef long long s64;
 
-/* One element of the page (table, row or cell). */
-typedef struct Node {
-    struct Node *parent;  /* 0x00 */
-    char pad4[0x8 - 0x4];
-    struct Node *next;    /* 0x08 */
-    struct Node *child;   /* 0x0C */
-    char pad10[0x14 - 0x10];
-    s32 unk14;            /* 0x14 */
-    s32 unk18;            /* 0x18 */
-    char pad1C[0x1E - 0x1C];
-    u8 unk1E;             /* 0x1E */
-    char pad1F;
-    u16 w;                /* 0x20 */
-    u16 h;                /* 0x22 */
-    u16 minW;             /* 0x24 */
-    u16 maxW;             /* 0x26 */
-    char pad28[0x2C - 0x28];
-    u16 x;                /* 0x2C */
-    u16 y;                /* 0x2E */
-    char pad30[0x34 - 0x30];
-    u8 unk34;             /* 0x34 */
-    u8 unk35;             /* 0x35 */
-    char pad36[0x44 - 0x36];
-    u16 unk44;            /* 0x44 */
-    char pad46[0x49 - 0x46];
-    u8 unk49;             /* 0x49 */
-    u8 flags;             /* 0x4A */
-    u8 span;              /* 0x4B: columns of the cell */
-    u8 unk4C;             /* 0x4C */
-    char pad4D[0x51 - 0x4D];
-    u8 unk51;             /* 0x51 */
-} Node;
-
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
 /* Gives the cells of a table their position and width. */
-void func_09A937D8_download_task(Node *t) {
-    Node *row;
+void func_09A937D8_download_task(Unk09AAE4D0_20A8 *t) {
+    Unk09AAE4D0_20A8 *row;
     u16 left;
     s32 span;
-    Node *cell;
+    Unk09AAE4D0_20A8 *cell;
     s32 col;
     s32 i;
     u16 x;
@@ -60,31 +27,31 @@ void func_09A937D8_download_task(Node *t) {
     do {
         col = 0;
         left = 0;
-        cell = row->child;
+        cell = row->unkC;
         if (cell != 0) {
-            x = cell->x;
+            x = cell->unk2C;
             do {
-                span = cell->span;
+                span = cell->unk4B;
                 if (span != 0) {
                     col += (u8)span - 1;
                 }
-                cell->x = x;
-                cell->w = D_09AAE4D0_download_task->unkF340[col].unk2 - left - (t->unk35 + t->unk34 * 2);
+                cell->unk2C = x;
+                cell->unk20 = D_09AAE4D0_download_task->unkF340[col].unk2 - left - (t->unk35 + t->unk34 * 2);
                 x += (u16)(D_09AAE4D0_download_task->unkF340[col].unk2 - left);
                 left = D_09AAE4D0_download_task->unkF340[col].unk2;
-                span = cell->span;
+                span = cell->unk4B;
                 if (span != 0) {
                     for (i = (u8)span - 1; i > 0; i--) {
-                        if (cell->next == 0) {
+                        if (cell->unk8 == 0) {
                             break;
                         }
-                        cell = cell->next;
+                        cell = cell->unk8;
                     }
                 }
-                cell = cell->next;
+                cell = cell->unk8;
                 col++;
             } while (cell != 0);
         }
-        row = row->next;
+        row = row->unk8;
     } while (row != 0);
 }

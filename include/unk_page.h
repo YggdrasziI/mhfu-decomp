@@ -97,7 +97,7 @@ typedef struct Unk09AAE4D0_20A8 {
     /* 0x20 */ unsigned short unk20; /* width and height */
     /* 0x22 */ unsigned short unk22;
     /* 0x24 */ unsigned short unk24; /* smallest and largest width */
-    /* 0x26 */ unsigned short unk26;
+    /* 0x26 */ unsigned short unk26; /* max w */
     /* 0x28 */ unsigned short unk28;
     /* 0x2A */ unsigned short unk2A;
     /* 0x2C */ unsigned short unk2C; /* position */
@@ -105,7 +105,7 @@ typedef struct Unk09AAE4D0_20A8 {
     /* 0x30 */ unsigned short unk30;
     /* 0x32 */ unsigned short unk32;
     /* 0x34 */ unsigned char unk34;
-    /* 0x35 */ unsigned char unk35;
+    /* 0x35 */ unsigned char unk35; /* border */
     /* 0x36 */ unsigned short unk36;
     /* 0x38 */ unsigned short unk38;
     /* 0x3A */ unsigned short unk3A; /* index of another node, 0 if none */
@@ -116,9 +116,9 @@ typedef struct Unk09AAE4D0_20A8 {
     /* 0x44 */ unsigned short unk44;
     /* 0x46 */ unsigned short unk46; /* index of the next one */
     /* 0x48 */ unsigned char unk48;
-    /* 0x49 */ unsigned char unk49;
+    /* 0x49 */ unsigned char unk49; /* spacing */
     /* 0x4A */ unsigned char unk4A; /* flags, 5 width given, 2 height given */
-    /* 0x4B */ unsigned char unk4B;
+    /* 0x4B */ unsigned char unk4B; /* span */
     /* 0x4C */ unsigned char unk4C;
     /* 0x4D */ unsigned char unk4D;
     /* 0x4E */ unsigned char unk4E; /* 2 centre, 3 right */
@@ -163,7 +163,7 @@ typedef struct Unk09AAE4D0_DD6C {
 
 /* a column or a line of a table */
 typedef struct Unk09AAE4D0_F340 {
-    /* 0x0 */ unsigned char unk0;
+    /* 0x0 */ unsigned char unk0; /* flags */
     /* 0x2 */ unsigned short unk2;
 } Unk09AAE4D0_F340;
 

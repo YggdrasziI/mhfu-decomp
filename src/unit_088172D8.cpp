@@ -11,6 +11,7 @@
  * The table search is a `do { } while` (entered without a guard). The
  * coordinates read from u16 globals: lh when passed, lhu when summed.
  */
+#include "unk_equip.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_main.h"
@@ -22,11 +23,6 @@ typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct Pair {
-    u16 a;
-    u16 b;
-} Pair;
 
 typedef struct Pos {
     s16 x;
@@ -85,7 +81,7 @@ extern s32 D_0893B168;
 extern s8 D_0893AF2C[];
 extern u8 D_0899D19B[][24];
 
-extern Pair *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, s32);
 extern void func_0882FC50(Unk089CBBEC *, void *, char *, s32);
@@ -102,14 +98,14 @@ extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern s32 func_0885BE08(Unk08A62C50 *, char *, s32);
 extern u8 func_0885C718(s8);
 extern char *func_08825104(Unk089CBBEC *, char *);
-extern s32 func_08828F3C(Unk089CBBEC *, Pair *);
+extern s32 func_08828F3C(Unk089CBBEC *, Unk089CC438_390 *);
 extern s32 func_088568AC(Unk089CC438 *, s32);
 extern void func_088197A0(Unk089CBBEC *, s32, s32, s32, s32);
 
 void func_088172D8(Unk089CBBEC *arg0) {
     s16 xoffs[7] = { 8, 0x20, 0x1F, 0x30, 0x20, 0x25, 8 };
     s32 sel;
-    Pair *tbl;
+    Unk089CC438_390 *tbl;
     s32 color;
     s32 flags;
     s16 y;
@@ -118,7 +114,7 @@ void func_088172D8(Unk089CBBEC *arg0) {
     s32 cnt;
     char *str;
     s32 i;
-    Pair *p;
+    Unk089CC438_390 *p;
     s16 key;
     s16 r;
     u8 st;
@@ -127,7 +123,7 @@ void func_088172D8(Unk089CBBEC *arg0) {
     if ((bool) (D_089CC438->unk6AF14 & 0x200) == 1) {
         tbl = func_08856884(D_089CC438, 0);
     } else {
-        tbl = (Pair *)D_089CC438->unk4A0.unk3F28;
+        tbl = (Unk089CC438_390 *)D_089CC438->unk4A0.unk3F28;
     }
     color = 0;
     flags = 5;
@@ -142,10 +138,10 @@ void func_088172D8(Unk089CBBEC *arg0) {
         }
         if (arg0->unk5B8 == 0) {
             func_088915B0(D_08A631A8, (s16) (D_08938488[0] + D_0893848C * 3 + xoffs[sel]), (s16) D_08938488[1], 3, &D_08938478, func_0885151C(D_089CC438, D_089AC846));
-            if ((u8) func_088286E4(arg0, arg0->unk586, tbl[arg0->unk586].a) == 1) {
-                func_08818028(arg0, D_08938488[0], D_08938488[1] + D_0893848C, arg0->unk586, tbl[arg0->unk586].a, 0);
+            if ((u8) func_088286E4(arg0, arg0->unk586, tbl[arg0->unk586].unk0) == 1) {
+                func_08818028(arg0, D_08938488[0], D_08938488[1] + D_0893848C, arg0->unk586, tbl[arg0->unk586].unk0, 0);
             } else {
-                func_08818028(arg0, D_08938488[0], D_08938488[1] + D_0893848C, 0xFF, tbl[arg0->unk586].a, 0);
+                func_08818028(arg0, D_08938488[0], D_08938488[1] + D_0893848C, 0xFF, tbl[arg0->unk586].unk0, 0);
             }
         } else {
             switch (arg0->unk5B8) {
@@ -168,10 +164,10 @@ void func_088172D8(Unk089CBBEC *arg0) {
             }
             if (arg0->unk5B8 == 1) {
                 func_088915B0(D_08A631A8, (s16) (D_0893849C + D_089384A0 * 3 + xoffs[sel]), (s16) D_0893849E, 3, &D_08938478, func_0885151C(D_089CC438, D_089AC846));
-                if (func_0885B5B8(D_08A62C50, *(s16 *)&arg0->unk5AC[0], tbl[arg0->unk586].a, 0, 0, 0) != 0) {
-                    func_08818028(arg0, D_0893849C, D_0893849E + D_089384A0, arg0->unk586, tbl[arg0->unk586].a, 0);
+                if (func_0885B5B8(D_08A62C50, *(s16 *)&arg0->unk5AC[0], tbl[arg0->unk586].unk0, 0, 0, 0) != 0) {
+                    func_08818028(arg0, D_0893849C, D_0893849E + D_089384A0, arg0->unk586, tbl[arg0->unk586].unk0, 0);
                 } else {
-                    func_08818028(arg0, D_0893849C, D_0893849E + D_089384A0, 0xFF, tbl[arg0->unk586].a, 0);
+                    func_08818028(arg0, D_0893849C, D_0893849E + D_089384A0, 0xFF, tbl[arg0->unk586].unk0, 0);
                 }
             } else {
                 switch (arg0->unk5B8) {
@@ -244,7 +240,7 @@ void func_088172D8(Unk089CBBEC *arg0) {
             i = 0;
             p = tbl;
             do {
-                if (key == p->a) {
+                if (key == p->unk0) {
                     r = func_08828F3C(arg0, &tbl[i]);
                     if (r >= 0) {
                         switch (r) {
@@ -294,7 +290,7 @@ void func_088172D8(Unk089CBBEC *arg0) {
             i = 0;
             p = tbl;
             do {
-                if (key == p->a) {
+                if (key == p->unk0) {
                     r = func_08828F3C(arg0, &tbl[i]);
                     if (r >= 0) {
                         switch (r) {

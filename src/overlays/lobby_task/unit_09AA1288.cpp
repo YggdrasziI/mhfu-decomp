@@ -1,6 +1,7 @@
 /* unit_09AA1288: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA1288_lobby_task.
  */
+#include "unk_equip.h"
 #include "unk_box.h"
 #include "unk_shop.h"
 #include "unk_empty.h"
@@ -15,18 +16,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    s16 v[3];
-} Slots;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    Slots unk6;
-} Rec;
 
 typedef struct {
     u32 unk0;
@@ -74,8 +63,8 @@ typedef struct {
     s32 unk4C;
     s8 unk50;
     char pad51[1];
-    Rec unk52;
-    Rec unk5E;
+    Unk089CC438_4C0 unk52;
+    Unk089CC438_4C0 unk5E;
     char pad6A[0x9E1A - 0x6A];
     u8 unk9E1A;
 } Menu;
@@ -92,17 +81,17 @@ extern u16 D_09B04E66_lobby_task;
 extern void *memset(void *, int, unsigned int);
 extern void func_0884FBA4(Unk089CC438 *, s32);
 extern s32 func_088507F4(Unk089CC438 *, u16);
-extern s32 func_0885DD9C(Unk08A62C54 *, Rec *);
+extern s32 func_0885DD9C(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7D3C0_lobby_task(Unk09B23690 *);
 extern void func_09A85AE8_lobby_task(Menu *, s32);
-extern void func_09AA1940_lobby_task(Menu *, Rec *);
+extern void func_09AA1940_lobby_task(Menu *, Unk089CC438_4C0 *);
 
 /* Buys (+0x24 == 0) or sells (+0x24 == 1) the selected entry (hypothesis). */
 u8 func_09AA1288_lobby_task(Unk09B23698 *arg0) {
     Menu *obj = (Menu *)arg0;
-    Rec rec;
+    Unk089CC438_4C0 rec;
     u8 ret;
 
     memset(&rec, 0, sizeof(rec));

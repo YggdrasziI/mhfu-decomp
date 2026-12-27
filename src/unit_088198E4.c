@@ -6,6 +6,7 @@
  * Optimized for speed: the 8-row loop counts down. Same family as
  * func_08818C94 (a Box, then one coloured line per row).
  */
+#include "unk_equip.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
@@ -26,11 +27,6 @@ typedef struct Box {
     s32 color;
     u8 unk1C[0xC];
 } Box;
-
-typedef struct {
-    u16 id;
-    s16 count;
-} Entry;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
@@ -53,7 +49,7 @@ extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern s32 func_08828EEC(Unk089CBBEC *);
 extern s32 func_08828F14(Unk089CBBEC *, u16);
-extern s32 func_08828F3C(Unk089CBBEC *, Entry *);
+extern s32 func_08828F3C(Unk089CBBEC *, Unk089CC438_390 *);
 extern u8 func_0885B3A0(Unk08A62C50 *, s16, s32, s32);
 extern char *func_0885B5B8(Unk08A62C50 *, s32, s16, s32, s32, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
@@ -65,7 +61,7 @@ extern void func_08819CF8(Unk089CBBEC *, u8);
  * for header after the counter: this gives the parameters the saved
  * registers of y, flags & 0xC, colour and alt.
  */
-void func_088198E4(Unk089CBBEC *arg0, Entry *list, s32 pos, s32 sel, s32 flags, s32 title) {
+void func_088198E4(Unk089CBBEC *arg0, Unk089CC438_390 *list, s32 pos, s32 sel, s32 flags, s32 title) {
     Box box;
     char text[0x20];
     s32 first;
@@ -76,7 +72,7 @@ void func_088198E4(Unk089CBBEC *arg0, Entry *list, s32 pos, s32 sel, s32 flags, 
     s32 i;
     s8 colour;
     s8 alt;
-    Entry *e;
+    Unk089CC438_390 *e;
 
     page = pos / 8;
     first = page * 8;
@@ -101,11 +97,11 @@ void func_088198E4(Unk089CBBEC *arg0, Entry *list, s32 pos, s32 sel, s32 flags, 
                 if (flags & 8) {
                     if ((u8) func_08828F14(arg0, first) == 1) {
                         colour = 5;
-                    } else if (func_0885B5B8(D_08A62C50, *(s16 *)&arg0->unk5AC[0], (s16) e->id, 0, 0, 0) == 0) {
+                    } else if (func_0885B5B8(D_08A62C50, *(s16 *)&arg0->unk5AC[0], (s16) e->unk0, 0, 0, 0) == 0) {
                         colour = 10;
                         alt = 13;
                     }
-                } else if ((u8) func_0885B3A0(D_08A62C50, e->id, 0, 0) == 0) {
+                } else if ((u8) func_0885B3A0(D_08A62C50, e->unk0, 0, 0) == 0) {
                     colour = 10;
                     alt = 13;
                 } else if ((u8) func_08828F14(arg0, first) == 1) {
@@ -132,19 +128,19 @@ void func_088198E4(Unk089CBBEC *arg0, Entry *list, s32 pos, s32 sel, s32 flags, 
         }
         func_08890E38(D_08A631A8, colour);
         func_08890DFC(D_08A631A8, box.x, y);
-        if (e->id == 0) {
+        if (e->unk0 == 0) {
             func_0889134C(D_08A631A8, &D_08938478, func_0885151C(D_089CC438, D_089AC876));
         } else {
-            func_0889134C(D_08A631A8, &D_08938478, func_08851528(D_089CC438, e->id));
-            if (D_0899D198[e->id][3] > 1) {
+            func_0889134C(D_08A631A8, &D_08938478, func_08851528(D_089CC438, e->unk0));
+            if (D_0899D198[e->unk0][3] > 1) {
                 func_08890DFC(D_08A631A8, box.x + 0x72, y);
-                if (D_0899D198[e->id][3] == 0xFF) {
+                if (D_0899D198[e->unk0][3] == 0xFF) {
                     func_0889134C(D_08A631A8, &D_08938478, func_0885151C(D_089CC438, D_089AC878));
                 } else {
-                    if (e->count >= D_0899D198[e->id][3]) {
+                    if (e->unk2 >= D_0899D198[e->unk0][3]) {
                         func_08890E38(D_08A631A8, alt);
                     }
-                    func_0889134C(D_08A631A8, &D_0893855C, e->count);
+                    func_0889134C(D_08A631A8, &D_0893855C, e->unk2);
                 }
             }
         }

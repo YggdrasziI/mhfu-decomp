@@ -9,14 +9,9 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Cell {
-    u16 w;
-    u16 h;
-} Cell;
-
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
-extern void func_09A8DF48_download_task(Unk09AAE4D0_CCB2 *, Cell **);
-extern void func_09A8DC98_download_task(Cell **);
+extern void func_09A8DF48_download_task(Unk09AAE4D0_CCB2 *, Unk09AAE4D0_1108 **);
+extern void func_09A8DC98_download_task(Unk09AAE4D0_1108 **);
 extern void func_09A8CB28_download_task(Unk09AAE4D0_CCB2 *);
 extern void func_09A8D9C0_download_task(Unk09AAE4D0_CCB2 *);
 
@@ -26,13 +21,13 @@ static inline void raise(u16 *p, u16 v) {
     }
 }
 
-void func_09A8FD30_download_task(Cell **cell, Unk09AAE4D0_CCB2 *ln) {
+void func_09A8FD30_download_task(Unk09AAE4D0_1108 **cell, Unk09AAE4D0_CCB2 *ln) {
     if (D_09AAE4D0_download_task->unk181 == -10) {
         raise(&D_09AAE4D0_download_task->unk17C, ln->unk4);
     } else if (D_09AAE4D0_download_task->unk181 == 1) {
         u16 *h;
-        (*cell)->w = ln->unk4;
-        h = &(*cell)->h;
+        (*cell)->unk0 = ln->unk4;
+        h = &(*cell)->unk2;
         if (*h == 0) {
             *h = D_09AAE4D0_download_task->unk17A;
         }

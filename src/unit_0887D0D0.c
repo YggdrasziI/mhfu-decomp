@@ -5,6 +5,7 @@
  * Optimized for speed: loops unrolled by 8, divisions by a constant are
  * multiplications.
  */
+#include "unk_equip.h"
 #include "unk_result.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -14,11 +15,6 @@ typedef unsigned int u32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct {
-    u16 id;
-    s16 count;
-} Slot;
 
 typedef struct {
     char pad0[0x10];
@@ -42,7 +38,7 @@ extern u8 D_089A8729;
 extern u8 D_089A872A;
 extern Item18 D_0899D198[];
 
-extern Slot *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern s32 func_0887E320(Unk08A62CB4 *);
@@ -59,7 +55,7 @@ void func_0887D0D0(Unk08A62CB4 *arg0) {
     s32 v;
     s32 r;
     Unk08A62C7C *g;
-    Slot *p;
+    Unk089CC438_390 *p;
 
     arg0->unk10C = D_08A62C7C->unk4C->unk3C * 10;
     arg0->unk110 = 0;
@@ -87,7 +83,7 @@ void func_0887D0D0(Unk08A62CB4 *arg0) {
     arg0->unk118 = 0;
     p = func_08856884(D_089CC438, 0);
     for (j = 0; j < 0x18; j++) {
-        arg0->unk118 += p[j].count * D_0899D198[p[j].id].unk10;
+        arg0->unk118 += p[j].unk2 * D_0899D198[p[j].unk0].unk10;
     }
     arg0->unk120 = (u32) (arg0->unk11C *
         (arg0->unk10C + arg0->unk110 + arg0->unk114 + arg0->unk118)) / 100;

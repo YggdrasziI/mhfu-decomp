@@ -16,78 +16,17 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    s8 b[18];
-} B18;
-
-typedef struct {
-    s8 b[16];
-} B16;
-
-typedef struct {
-    u8 b[3];
-} U3;
-
-typedef struct {
-    s16 a;
-    s16 b;
-} S2;
-
-typedef struct {
-    float a;
-    float b;
-} F2;
-
-typedef struct {
-    s8 unk0;
-    u8 unk1;
-    s8 unk2;
-    s8 unk3;
-    s16 unk4;
-    s8 unk6;
-    U3 unk7;
-    U3 unkA;
-    s8 unkD;
-    s8 unkE;
-    u8 unkF;
-    u16 unk10;
-    S2 unk12;
-    u8 unk16;
-    float unk18;
-    float unk1C;
-    u16 unk20;
-    u16 unk22;
-    u8 unk24;
-    u8 unk25;
-    u16 unk26;
-    u8 unk28;
-    s8 unk29;
-    s16 unk2A;
-    u8 unk2C;
-    s32 unk30;
-    F2 unk34;
-    F2 unk3C;
-    U3 unk44;
-    U3 unk47;
-    u8 unk4A;
-    u8 unk4B;
-    u8 unk4C;
-    u8 unk4D;
-    B18 unk4E;
-    B16 name;
-} Rec;
-
 /* One line of the list: price, state (0 can be taken, 1 locked, 2 empty), record. */
 typedef struct {
     /* 0x00 */ s32 price;
     /* 0x04 */ s32 state;
-    /* 0x08 */ Rec rec;
+    /* 0x08 */ Unk089CC438_696FC rec;
 } Entry;
 
 typedef struct {
     /* 0x00000 */ u8 unk0[0x694A8];
-    /* 0x694A8 */ Rec special;
-    /* 0x69518 */ Rec offer[5];
+    /* 0x694A8 */ Unk089CC438_696FC special;
+    /* 0x69518 */ Unk089CC438_696FC offer[5];
 } Save;
 
 typedef struct {
@@ -104,17 +43,17 @@ extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 memcmp(void *, void *, s32);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_0884FBA4(Unk089CC438 *, s32);
-extern void func_09C267D0(char *, Rec *);
+extern void func_09C267D0(char *, Unk089CC438_696FC *);
 extern s32 func_09C26678(Unk09CFBBC8 *);
 extern void func_08858840(Unk089CC438 *, s32, s32);
-extern void func_09C1B8C0(Unk09CFB898 *, Rec *, s32);
+extern void func_09C1B8C0(Unk09CFB898 *, Unk089CC438_696FC *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
 extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 extern void func_09C1BBC8(Unk09CFB898 *, s32);
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
-extern Rec *func_09AF0AB0_lobby_task(Rec *, Rec *);
+extern Unk089CC438_696FC *func_09AF0AB0_lobby_task(Unk089CC438_696FC *, Unk089CC438_696FC *);
 extern void func_09AF0C98_lobby_task(Unk09B22D70_D80C *, s8, s32);
 
 static inline s8 find_free(Unk089CC438 *g) {
@@ -128,7 +67,7 @@ static inline s8 find_free(Unk089CC438 *g) {
     return -1;
 }
 
-static inline void rec_copy(Rec *d, Rec *s) {
+static inline void rec_copy(Unk089CC438_696FC *d, Unk089CC438_696FC *s) {
     d->unk0 = s->unk0;
     d->unk1 = s->unk1;
     d->unk2 = s->unk2;
@@ -164,7 +103,7 @@ static inline void rec_copy(Rec *d, Rec *s) {
     d->unk4C = s->unk4C;
     d->unk4D = s->unk4D;
     d->unk4E = s->unk4E;
-    d->name = s->name;
+    d->unk60 = s->unk60;
 }
 
 static inline void clear_pair(Unk089CC438 *g, u8 i) {
@@ -175,7 +114,7 @@ static inline void clear_pair(Unk089CC438 *g, u8 i) {
 void func_09AF04C0_lobby_task(Unk09B22D70_D80C *m) {
     Entry *e = (Entry *)&m->unk14[m->unk6];
     Save *save = (Save *)(&D_089CC438->unk4A0);
-    Rec *d;
+    Unk089CC438_696FC *d;
 
     switch (m->unk5) {
     case 0:
@@ -186,7 +125,7 @@ void func_09AF04C0_lobby_task(Unk09B22D70_D80C *m) {
             Unk09CFBBC8 *mgr = D_09CFBBC8;
 
             if (slot < 13) {
-                func_09AF0AB0_lobby_task((Rec *)&D_089CC438->unk4A0.unk6974C[slot], &e->rec);
+                func_09AF0AB0_lobby_task((Unk089CC438_696FC *)&D_089CC438->unk4A0.unk6974C[slot], &e->rec);
                 if (slot < 3) {
                     D_089CC438->unk4A0.unk6974C[slot].unk0 = 8;
                 } else {
@@ -204,7 +143,7 @@ void func_09AF04C0_lobby_task(Unk09B22D70_D80C *m) {
         }
         if (m->unk3 == 1) {
             m->unk0 = e->rec.unk1;
-            memcpy((char *)m->unk26C, &e->rec.name, 0x10);
+            memcpy((char *)m->unk26C, &e->rec.unk60, 0x10);
             func_0884FAFC(D_089CC438, 0x30);
         }
         func_09AF0C98_lobby_task(m, m->unk6, (s8)m->unk3);
@@ -218,13 +157,13 @@ void func_09AF04C0_lobby_task(Unk09B22D70_D80C *m) {
             u8 first[3] = {0, 3, 8};
             u8 slot = m->unk6 + first[m->unkB];
 
-            memset((Rec *)&D_089CC438->unk4A0.unk6974C[slot], 0, 0x70);
+            memset((Unk089CC438_696FC *)&D_089CC438->unk4A0.unk6974C[slot], 0, 0x70);
             D_089CC438->unk4A0.unk69D00 &= ~(1 << slot);
             clear_pair(D_089CC438, slot);
             func_09C26678(D_09CFBBC8);
         } else {
             if (func_09ADC438_lobby_task(D_09B23A98_lobby_task, 7) != 0 && e->rec.unk1 == m->unk0 &&
-                memcmp((char *)m->unk26C, &e->rec.name, 0x10) == 0) {
+                memcmp((char *)m->unk26C, &e->rec.unk60, 0x10) == 0) {
                 m->unk0 = 0xFF;
                 func_0884FAC4(D_089CC438, 0x30);
                 d = &save->special;

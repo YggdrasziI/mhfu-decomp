@@ -6,74 +6,15 @@
 /* func_0889BCB4: copies a 0x70-byte record member by member and returns
  * the destination. Member types follow the loads of the original. */
 
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    s8 b[18];
-} B18;
-
-typedef struct {
-    s8 b[16];
-} B16;
-
-typedef struct {
-    u8 b[3];
-} U3;
-
-typedef struct {
-    s16 a;
-    s16 b;
-} S2;
-
-typedef struct {
-    float a;
-    float b;
-} F2;
-
-typedef struct {
-    s8 unk0;
-    u8 unk1;
-    s8 unk2;
-    s8 unk3;
-    s16 unk4;
-    s8 unk6;
-    U3 unk7;
-    U3 unkA;
-    s8 unkD;
-    s8 unkE;
-    u8 unkF;
-    u16 unk10;
-    S2 unk12;
-    u8 unk16;
-    float unk18;
-    float unk1C;
-    u16 unk20;
-    u16 unk22;
-    u8 unk24;
-    u8 unk25;
-    u16 unk26;
-    u8 unk28;
-    s8 unk29;
-    s16 unk2A;
-    u8 unk2C;
-    s32 unk30;
-    F2 unk34;
-    F2 unk3C;
-    U3 unk44;
-    U3 unk47;
-    u8 unk4A;
-    u8 unk4B;
-    u8 unk4C;
-    u8 unk4D;
-    B18 unk4E;
-    B16 unk60;
-} Rec;
-
-Rec *func_0889BCB4(Rec *d, Rec *s) {
+Unk089CC438_696FC *func_0889BCB4(Unk089CC438_696FC *d, Unk089CC438_696FC *s) {
     d->unk0 = s->unk0;
     d->unk1 = s->unk1;
     d->unk2 = s->unk2;

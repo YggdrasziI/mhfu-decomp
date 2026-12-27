@@ -8,18 +8,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-/* Extent of one line of the page. */
-typedef struct Line {
-    u16 x;                /* 0x00 */
-    u16 y;                /* 0x02 */
-} Line;
-
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
 extern void func_09A8D9C0_download_task(Unk09AAE4D0_CCB2 *);
-extern u16 func_09A8DF78_download_task(Unk09AAE4D0_20A8 *, Line **, Unk09AAE4D0_CCB2 *, u16);
+extern u16 func_09A8DF78_download_task(Unk09AAE4D0_20A8 *, Unk09AAE4D0_1108 **, Unk09AAE4D0_CCB2 *, u16);
 
-void func_09A8E0D8_download_task(u16 *x, u16 *y, u16 w, Line **line) {
+void func_09A8E0D8_download_task(u16 *x, u16 *y, u16 w, Unk09AAE4D0_1108 **line) {
     u16 top = 0;
     u16 end = *x + w;
     Unk09AAE4D0_20A8 *b = &D_09AAE4D0_download_task->unk20A8[D_09AAE4D0_download_task->unkCC8C];

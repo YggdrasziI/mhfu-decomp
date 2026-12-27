@@ -14,6 +14,7 @@
  * (keeps the shifted value in a saved register across the call).
  */
 
+#include "unk_equip.h"
 #include "unk_empty.h"
 #include "unk_tables.h"
 
@@ -23,26 +24,14 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    s16 v[3];
-} S16x3;
+extern u8 func_0885EF20(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1);
+extern s32 func_0885F194(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1);
+extern s32 func_0885EE48(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1);
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    S16x3 unk6;
-} Item;
-
-extern u8 func_0885EF20(Unk08A62C54 *arg0, Item *arg1);
-extern s32 func_0885F194(Unk08A62C54 *arg0, Item *arg1);
-extern s32 func_0885EE48(Unk08A62C54 *arg0, Item *arg1);
-
-s32 func_0885EBC8(Unk08A62C54 *arg0, Item *arg1) {
+s32 func_0885EBC8(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
     u32 sum;
     s32 n;
-    Item tmp;
+    Unk089CC438_4C0 tmp;
 
     if (arg1->unk2 == 0) {
         return 0;

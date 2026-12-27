@@ -8,6 +8,7 @@
  * (VFPU normalize and atan2 in asm blocks). Structure and member names are
  * hypotheses read from the code.
  */
+#include "unk_objects.h"
 #include "unk_vec.h"
 
 typedef int s32;
@@ -24,11 +25,6 @@ typedef struct Obj {
     char pad23[0x43];
     u16 unk66;
 } Obj;
-
-typedef struct Out {
-    char pad0[0x360];
-    u16 ang;
-} Out;
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -154,7 +150,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void func_09C42CA0_game_sub(Obj *obj, Out *out, Vec *p, Vec *q) {
+void func_09C42CA0_game_sub(Obj *obj, Unk09AC46B0 *out, Vec *p, Vec *q) {
     Vec v;
 
     if (obj->flags & 0x10) {
@@ -163,8 +159,8 @@ void func_09C42CA0_game_sub(Obj *obj, Out *out, Vec *p, Vec *q) {
         v.z = p->z - q->z;
         v.w = 0.0f;
         vec_normalize(&v);
-        out->ang = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
+        out->unk360 = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
     } else {
-        out->ang = obj->unk66 + (u16)(s32)(0.5f + 65536.0f * (f32)obj->deg / 360.0f);
+        out->unk360 = obj->unk66 + (u16)(s32)(0.5f + 65536.0f * (f32)obj->deg / 360.0f);
     }
 }

@@ -12,41 +12,12 @@ typedef unsigned int u32;
 
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
-/* Block of the page. */
-typedef struct Box {
-    char pad0[0x20];
-    u16 unk20;            /* 0x20 */
-    u16 unk22;            /* 0x22 */
-    u16 unk24;            /* 0x24 */
-    u16 unk26;            /* 0x26 */
-    u16 unk28;            /* 0x28 */
-    char pad2A[2];
-    u16 unk2C;            /* 0x2C */
-    char pad2E[2];
-    u16 unk30;            /* 0x30 */
-    char pad32[2];
-    u8 unk34;             /* 0x34 */
-    u8 unk35;             /* 0x35 */
-    char pad36[0x3C - 0x36];
-    u16 unk3C;            /* 0x3C */
-    char pad3E[0x44 - 0x3E];
-    u16 unk44;            /* 0x44 */
-    char pad46[2];
-    u8 unk48;             /* 0x48 */
-    char pad49[2];
-    u8 unk4B;             /* 0x4B */
-    u8 unk4C;             /* 0x4C */
-    char pad4D[5];
-    u8 unk52;             /* 0x52 */
-    u8 unk53;             /* 0x53 */
-} Box;
-
 s32 func_09A921A8_download_task(void *a, u8 *b, u8 c);
-s32 func_09A91488_download_task(Box **box, Box **parent);
+s32 func_09A91488_download_task(Unk09AAE4D0_20A8 **box, Unk09AAE4D0_20A8 **parent);
 void func_09A8CAC0_download_task(s32 a);
 void func_09A8FE98_download_task(u8 *a, u8 b);
-void func_09A93A20_download_task(Box *box);
-s32 func_09A91AA8_download_task(Box *box);
+void func_09A93A20_download_task(Unk09AAE4D0_20A8 *box);
+s32 func_09A91AA8_download_task(Unk09AAE4D0_20A8 *box);
 void func_09A8D9C0_download_task(void *a);
 void func_09A8DC60_download_task(void);
 
@@ -54,8 +25,8 @@ void func_09A8DC60_download_task(void);
 #define MAX_U16(dst, val) if ((dst) < (val)) { (dst) = (val); }
 
 s32 func_09A8C648_download_task(char **a, u8 *b) {
-    Box *box;
-    Box *parent;
+    Unk09AAE4D0_20A8 *box;
+    Unk09AAE4D0_20A8 *parent;
     s32 r;
     u8 n;
 

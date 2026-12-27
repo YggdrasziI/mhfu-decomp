@@ -43,10 +43,10 @@ typedef struct Unk09B950F0 {
     /* 0x7 */ unsigned char unk7;
     /* 0x8 */ unsigned char unk8;
     /* 0x9 */ signed char unk9; /* next step */
-    /* 0xA */ signed char unkA;
+    /* 0xA */ signed char unkA; /* step */
     /* 0xB */ signed char unkB;
     /* 0xC */ short unkC;
-    /* 0xE */ short unkE;
+    /* 0xE */ short unkE; /* timer */
     /* 0x10 */ short unk10;
     /* 0x12 */ short unk12;
     /* 0x14 */ void (*unk14)(struct Unk09B950F0 *); /* update */

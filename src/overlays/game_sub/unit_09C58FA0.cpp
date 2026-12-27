@@ -18,29 +18,11 @@ typedef unsigned short u16;
 typedef short s16;
 typedef float f32;
 
-typedef struct Obj {
-    char pad0[0x4];
-    struct Obj *next;
-    struct Obj *prev;
-    char pad0C[0x4];
-    Vec pos;
-    char pad20[0x4];
-    u8 unk24;
-    char pad25[0x4];
-    u8 unk29;
-    u8 unk2A;
-    u8 unk2B;
-    char pad2C[0xE];
-    s16 unk3A;
-    f32 unk3C;
-    u8 unk40;
-} Obj;
-
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C2D7B0_game_sub(Unk09D19760 *);
+extern Unk09D19760_19030_0 *func_09C2D7B0_game_sub(Unk09D19760 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -50,7 +32,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 }
 
 void func_09C58FA0_game_sub(UnkObj_A *owner, s16 kind, u8 b24, u8 b29, Vec *vec, f32 f) {
-    Obj *o;
+    Unk09D19760_19030_0 *o;
     Unk09D19760 *w;
 
     if (owner != 0 && (func_08865BAC(owner) & 0xFF)) {
@@ -59,7 +41,7 @@ void func_09C58FA0_game_sub(UnkObj_A *owner, s16 kind, u8 b24, u8 b29, Vec *vec,
             ((Unk09D19760_19030_0 *)o)->func_09C56ED8_game_sub();
             o->unk24 = b24;
             o->unk3C = f;
-            vec_copy(&o->pos, vec);
+            vec_copy(&o->unk10, vec);
             o->unk29 = b29;
             o->unk40 = 0;
             switch (kind) {
@@ -84,10 +66,10 @@ void func_09C58FA0_game_sub(UnkObj_A *owner, s16 kind, u8 b24, u8 b29, Vec *vec,
             o->unk2B = 0;
             o->unk3A = 0;
             w = D_09D19760_game_sub;
-            o->prev = 0;
-            o->next = 0;
+            o->unk8 = 0;
+            o->unk4 = 0;
             if (w->unk19030.unk0 != 0) {
-                o->next = (Obj *)w->unk19030.unk0;
+                o->unk4 = (Unk09D19760_19030_0 *)w->unk19030.unk0;
                 w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
             w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;

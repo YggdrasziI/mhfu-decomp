@@ -7,6 +7,7 @@
  * and the switch jump table (jtbl_08931188, 0x18 bytes) belong to this unit.
  * func_0884706C is defined `(void)` but is called with arg0 in a0.
  */
+#include "unk_equip.h"
 #include "unk_objects.h"
 #include "unk_text.h"
 #include "unk_ui.h"
@@ -18,12 +19,6 @@ typedef signed char s8;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct {
-    u16 unk0;
-    u8 unk2;
-    u8 unk3;
-} Slot;
 
 typedef struct {
     s16 unk0;
@@ -53,7 +48,7 @@ extern s16 func_0884706C(Unk089CBBEC *);
 extern u8 func_0882693C(Unk089CBBEC *, s32);
 extern u16 func_088D81FC(Unk09A652A0 *, u16, u8);
 extern void func_0882C3D0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, s32, s32);
-extern Slot *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern void func_0882E0D0(Unk089CBBEC *, u16, u16, u16, u16, u16, s8);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
@@ -244,7 +239,7 @@ void func_08845EA8(Unk089CBBEC *arg0) {
         return;
     }
     {
-        Slot *s;
+        Unk089CC438_390 *s;
         u8 r0;
         u8 r1;
         u8 r2;

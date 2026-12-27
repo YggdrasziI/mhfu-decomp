@@ -212,7 +212,7 @@ typedef struct Unk089CC438_696FC {
     /* 0x4C */ unsigned char unk4C;
     /* 0x4D */ unsigned char unk4D;
     /* 0x4E */ Unk089CC438_696FC_4E unk4E;
-    /* 0x60 */ Unk089CC438_696FC_60 unk60;
+    /* 0x60 */ Unk089CC438_696FC_60 unk60; /* name */
 } Unk089CC438_696FC;
 
 typedef struct Unk089CC438_6A2E8 {

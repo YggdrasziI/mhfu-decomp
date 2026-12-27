@@ -13,18 +13,14 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef signed int s32;
 
-typedef struct Rec {
-    char b[0x30];
-} Rec;
+extern void func_09C56DA8_game_sub(Unk09D19760_19BC0 *);
 
-extern void func_09C56DA8_game_sub(Rec *);
-
-Rec *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode)
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode)
 {
     s16 start;
     s16 run;
     u8 *flags;
-    Rec *recs;
+    Unk09D19760_19BC0 *recs;
     s32 n;
     s32 found;
     s32 i;
@@ -36,11 +32,11 @@ Rec *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode)
     if (mode == 1) {
         n = 0x52;
         flags = p->unk19A60;
-        recs = (Rec *)((char *)p + 0x19BC0);
+        recs = (Unk09D19760_19BC0 *)((char *)p + 0x19BC0);
     } else {
         n = 0x100;
         flags = p->unk19AB2;
-        recs = (Rec *)((char *)p + 0x1AB20);
+        recs = (Unk09D19760_19BC0 *)((char *)p + 0x1AB20);
     }
     for (i = 0; i < n; i++) {
         if (flags[i] == 0) {

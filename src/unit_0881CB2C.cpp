@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_equip.h"
 #include "unk_objects.h"
 #include "unk_empty.h"
 #include "unk_sound.h"
@@ -24,11 +25,6 @@ typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
-
-typedef struct Pair {
-    u16 a;
-    s16 b;
-} Pair;
 
 typedef struct B2 {
     u8 a;
@@ -53,7 +49,7 @@ extern Unk08A62C50 *D_08A62C50;
 extern Unk09A0B544 *D_09A0B544;
 extern u8 D_0899D19B[][24];
 
-extern Pair *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern void func_088862A8(Unk08A62D90 *, s32);
 extern void func_08885E3C(Unk08A62D90 *, s32);
 extern void func_0881C520(Unk089CBBEC *, u16, u16);
@@ -80,7 +76,7 @@ extern void func_08834548(Unk089CBBEC *);
 
 u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
     Unk088CE05C *w = arg0->unk530;
-    Pair *tbl = func_08856884(D_089CC438, 0);
+    Unk089CC438_390 *tbl = func_08856884(D_089CC438, 0);
     u8 ok;
 
     if (arg0->unk1207 != 0) {
@@ -119,7 +115,7 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
         if (!(pad & 0x2000)) {
             func_0881C1C8(arg0, &arg0->unk586, pad);
             if (pad & 0x4000) {
-                if (tbl[arg0->unk586].a != 0) {
+                if (tbl[arg0->unk586].unk0 != 0) {
                     arg0->unk585 += 1;
                     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
                 } else {
@@ -129,13 +125,13 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
         }
         break;
     case 1:
-        if (tbl[arg0->unk586].a == 0) {
+        if (tbl[arg0->unk586].unk0 == 0) {
             arg0->unk585 = 0;
             pad &= ~0x2000;
             break;
         }
         func_0881C2E4(arg0, &arg0->unk588, pad, 4);
-        func_0881C240(arg0, tbl[arg0->unk586].a, pad & 0x8000);
+        func_0881C240(arg0, tbl[arg0->unk586].unk0, pad & 0x8000);
         if (pad & 0x2000) {
             arg0->unk585 -= 1;
             pad &= ~0x2000;
@@ -156,7 +152,7 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
                 if ((u8)func_08829928(arg0) == 1) {
                     arg0->unk58A = 1;
                     arg0->unk585 += 1;
-                    if (tbl[arg0->unk586].b != 1) {
+                    if (tbl[arg0->unk586].unk2 != 1) {
                         arg0->unk58B = 0;
                         arg0->unk589 = 0;
                     } else {
@@ -168,10 +164,10 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
                 }
                 break;
             case 2:
-                if ((u8)func_08829A48(arg0, tbl[arg0->unk586].a) == 1) {
+                if ((u8)func_08829A48(arg0, tbl[arg0->unk586].unk0) == 1) {
                     arg0->unk58A = 1;
                     arg0->unk585 += 1;
-                    if (tbl[arg0->unk586].b != 1) {
+                    if (tbl[arg0->unk586].unk2 != 1) {
                         arg0->unk58B = 0;
                         arg0->unk589 = 0;
                     } else {
@@ -191,7 +187,7 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
         }
         break;
     case 2:
-        if (tbl[arg0->unk586].a == 0) {
+        if (tbl[arg0->unk586].unk0 == 0) {
             arg0->unk585 = 0;
             pad = 0;
             arg0->unk5FC = func_08826734(arg0, arg0->unk586) + 0x18;
@@ -247,7 +243,7 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
             case 1:
                 if (pad & 0x2000) {
                     pad &= ~0x2000;
-                    if (tbl[arg0->unk586].b != 1 && D_0899D19B[tbl[arg0->unk586].a][0] != 0xFF) {
+                    if (tbl[arg0->unk586].unk2 != 1 && D_0899D19B[tbl[arg0->unk586].unk0][0] != 0xFF) {
                         arg0->unk589 = 0;
                         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
                     } else {
@@ -294,13 +290,13 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
                     }
                     if (ok == 1) {
                         w->unk5C9 = arg0->unk587;
-                        w->unk5CA = tbl[arg0->unk586].a;
+                        w->unk5CA = tbl[arg0->unk586].unk0;
                         w->unk5CC = arg0->unk58A;
                         w->unk614 |= 0x40;
                         if ((bool)(D_089CC438->unk6AF14 & 1) != 0) {
                             char *e = func_0883B3D4(arg0, arg0->unk587);
                             *(Name8 *)&w->unk5CE[0] = *(Name8 *)e;
-                            func_0889D3FC(D_09A0B544, e, tbl[arg0->unk586].a, arg0->unk58A);
+                            func_0889D3FC(D_09A0B544, e, tbl[arg0->unk586].unk0, arg0->unk58A);
                             func_0889D6EC(D_09A0B544);
                         }
                         arg0->unk585 = 3;
@@ -313,7 +309,7 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
             }
             break;
         case 2:
-            if ((u8)func_08829A48(arg0, tbl[arg0->unk586].a) == 0) {
+            if ((u8)func_08829A48(arg0, tbl[arg0->unk586].unk0) == 0) {
                 arg0->unk585 = 1;
                 pad &= ~0x2000;
                 arg0->unk5FC = func_08826734(arg0, arg0->unk586) + 0x18;
@@ -340,7 +336,7 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
                 func_0881C520(arg0, pad, 0x50);
                 if (pad & 0x4000) {
                     if (arg0->unk537 == 0) {
-                        func_08829E6C(arg0, tbl[arg0->unk586].a, arg0->unk58A);
+                        func_08829E6C(arg0, tbl[arg0->unk586].unk0, arg0->unk58A);
                         arg0->unk585 = 0;
                         arg0->unk588 = 0;
                         func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -351,7 +347,7 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
                 }
                 if (pad & 0x2000) {
                     pad &= ~0x2000;
-                    if (func_08856884(D_089CC438, arg0->unk586)->b != 1 &&
+                    if (func_08856884(D_089CC438, arg0->unk586)->unk2 != 1 &&
                         func_0885C580(D_08A62C50, arg0->unk586)[3] != 0xFF) {
                         arg0->unk589 = 0;
                         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
@@ -372,21 +368,21 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
             func_0881C098(arg0, &arg0->unk595, pad, 0x18);
             if (pad & 0x4000) {
                 if (arg0->unk586 != arg0->unk595) {
-                    Pair *p;
-                    Pair *q;
-                    Pair *r;
+                    Unk089CC438_390 *p;
+                    Unk089CC438_390 *q;
+                    Unk089CC438_390 *r;
                     u16 ta;
                     s16 tb;
 
                     p = &tbl[arg0->unk586];
-                    ta = p->a;
-                    tb = p->b;
+                    ta = p->unk0;
+                    tb = p->unk2;
                     q = &tbl[arg0->unk595];
-                    p->a = q->a;
-                    p->b = q->b;
+                    p->unk0 = q->unk0;
+                    p->unk2 = q->unk2;
                     r = &tbl[arg0->unk595];
-                    r->a = ta;
-                    r->b = tb;
+                    r->unk0 = ta;
+                    r->unk2 = tb;
                     if ((bool)(D_089CC438->unk6AF14 & 1) == 0) {
                         if (arg0->unk586 == *(u8 *)&w->unk686) {
                             w->unk686 = arg0->unk595;

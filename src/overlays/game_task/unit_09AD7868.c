@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD7868_game_task.
  */
+#include "unk_stage.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -15,19 +16,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    float x, y, z, w;
-    u16 type;
-    u16 count;
-    u16 kind;
-    u16 pad16;
-    u16 v18;
-    u8 v1A;
-    u8 pad1B;
-    s16 v1C;
-    u16 pad1E;
-} Ent;
 
 typedef struct {
     u16 ids[21];
@@ -48,11 +36,11 @@ extern Row D_09CD8FB0[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_0886CC24(Unk08A62C7C *, Ent *, float *);
+extern s32 func_0886CC24(Unk08A62C7C *, Unk09A4F060_4 *, float *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_09AD7868_game_task(Unk09AC46B0 *arg0, float *arg1) {
-    Ent e;
+    Unk09A4F060_4 e;
     Row *row;
     s32 mode;
     s32 k;
@@ -72,13 +60,13 @@ void func_09AD7868_game_task(Unk09AC46B0 *arg0, float *arg1) {
     if (k == 0x33 || k == 0x54 || k == 0x34 || k == 0x55 ||
         func_088D6A54((UnkObj_A *)func_088DCEBC(D_09A4F0C4, g->unk28), 0x2E) ||
         (func_088900C4(D_08A631A0, 0) & 0x1F) < 0x11) {
-        e.type = row->ids[mode + 14];
-        e.v18 = arg0->unk29A;
-        e.count = 1;
-        e.kind = 0;
-        e.w = 150.0f;
-        e.v1C = 0xE10;
-        e.v1A = 0;
+        e.unk10 = row->ids[mode + 14];
+        e.unk18 = arg0->unk29A;
+        e.unk12 = 1;
+        e.unk14 = 0;
+        e.unkC = 150.0f;
+        e.unk1C = 0xE10;
+        e.unk1A = 0;
         func_0886CC24(D_08A62C7C, &e, arg1);
         func_08883988(D_08A62D8C, 1, 0x8C, 0, 0, 0, 0, 0, 0);
     }

@@ -1,6 +1,7 @@
 /* unit_09AA0268: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA0268_lobby_task.
  */
+#include "unk_equip.h"
 #include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_lobby.h"
@@ -13,13 +14,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u8 unk0;
-    u8 kind;
-    u16 id;
-    u16 unk4[4];
-} Rec; /* 0xC */
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -31,7 +25,7 @@ extern u8 func_08850C9C(Unk089CC438 *, s32);
 extern s16 func_08850E58(Unk089CC438 *);
 extern s16 func_08850EC4(Unk089CC438 *);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
-extern s32 func_0885DD38(Unk08A62C54 *, Rec *);
+extern s32 func_0885DD38(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 /* Fills the list (+0x6C) with the equipment of the box. */
@@ -39,7 +33,7 @@ void func_09AA0268_lobby_task(Unk09B23698 *arg0, s32 arg1) {
     s16 n = func_08850EC4(D_089CC438);
     s32 i;
     Unk09B23698_6C *e = arg0->unk6C;
-    Rec *rec = (Rec *)D_089CC438->unk4A0.unkA8;
+    Unk089CC438_4C0 *rec = (Unk089CC438_4C0 *)D_089CC438->unk4A0.unkA8;
 
     arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E6A_lobby_task);
     if (arg1 == 0) {
@@ -54,15 +48,15 @@ void func_09AA0268_lobby_task(Unk09B23698 *arg0, s32 arg1) {
             e->unkA = 0;
             e->unkC = 0;
         } else {
-            e->unk4 = func_0885C968(D_08A62C54, rec->kind, rec->id);
+            e->unk4 = func_0885C968(D_08A62C54, rec->unk1, rec->unk2);
             e->unk0 = (s32)func_0885DD38(D_08A62C54, rec);
             if ((u8)func_08850C9C(D_089CC438, i) == 1) {
                 e->unk8 = 1;
             } else {
                 e->unk8 = 0;
             }
-            e->unkA = rec->kind;
-            e->unkC = rec->id;
+            e->unkA = rec->unk1;
+            e->unkC = rec->unk2;
         }
     }
     arg0->unk48 = n;

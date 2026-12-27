@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C96A48_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_lists.h"
 #pragma exceptions off
 
@@ -26,15 +27,10 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Node {
-    char pad0[0x20];
-    u32 id;
-} Node;
-
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Node *func_09C33980_game_sub(Unk09D19760 *p, s32 n);
+extern Unk09D19760_19030_0 *func_09C33980_game_sub(Unk09D19760 *p, s32 n);
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -172,7 +168,7 @@ void Unk089BDF08::func_09C96A48_game_sub() {
     Unk09D19760_19030_0 *t;
     s32 n;
     s32 i;
-    Node *e;
+    Unk09D19760_19030_0 *e;
     Vec v;
     s32 d;
     s32 a;
@@ -183,7 +179,7 @@ void Unk089BDF08::func_09C96A48_game_sub() {
     n = D_09D19760_game_sub->unk19030.unk4;
     for (i = 0; i < n; i++) {
         e = func_09C33980_game_sub(D_09D19760_game_sub, i);
-        if ((u8)((e->id & 0xFF000000) >> 24) == 0x16 && e->id == t->unk20) {
+        if ((u8)((e->unk20 & 0xFF000000) >> 24) == 0x16 && e->unk20 == t->unk20) {
             break;
         }
     }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A654F0_game_task.
  */
+#include "unk_equip.h"
 #include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_task.h"
@@ -16,11 +17,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct {
-    s16 a;
-    s16 b;
-} Pair;
 
 extern "C" {
 
@@ -43,7 +39,7 @@ extern u8 func_088DAB94(Unk09A652A0 *, s16);
 extern void func_09A703A8_game_task(Unk09A652A0 *);
 extern void func_09A68028_game_task(Unk09A652A0 *);
 extern void func_09A68118_game_task(Unk09A652A0 *);
-extern Pair *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern u8 func_088D6A1C(Unk09A652A0 *, u8);
 extern u8 func_088D6A54(Unk09A652A0 *, u8);
 extern u16 func_088D7AD8(Unk09A652A0 *, u16, u8);
@@ -67,11 +63,11 @@ static inline bool isA(Unk09A652A0 *p) {
 }
 
 static inline void setA(u16 v) {
-    func_08856884(D_089CC438, 0x18)->a = v;
+    func_08856884(D_089CC438, 0x18)->unk0 = v;
 }
 
 static inline void setB(u16 v) {
-    func_08856884(D_089CC438, 0x18)->b = v;
+    func_08856884(D_089CC438, 0x18)->unk2 = v;
 }
 
 void Unk09A652A0::vfunc_40() {
@@ -185,7 +181,7 @@ void Unk09A652A0::vfunc_40() {
         }
         this->unk686 = func_088D7AD8(this, 0, 2);
         if (this->unk686 != 0xFF) {
-            this->unk646 = func_08856884(D_089CC438, this->unk686)->b;
+            this->unk646 = func_08856884(D_089CC438, this->unk686)->unk2;
         } else {
             this->unk646 = 0;
         }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A99FD0_game_task.
  */
+#include "unk_equip.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -10,13 +11,8 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct Pair {
-    u16 id;
-    s16 n;
-} Pair;
-
 extern Unk089CC438 *D_089CC438;
-extern Pair *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 
 u16 func_09A99FD0_game_task(Unk09A652A0 *p)
 {
@@ -28,8 +24,8 @@ u16 func_09A99FD0_game_task(Unk09A652A0 *p)
     }
     ret = 0xFFFF;
     for (i = 0; i < 24; i++) {
-        if (func_08856884(D_089CC438, i)->n != 0) {
-            switch (func_08856884(D_089CC438, i)->id) {
+        if (func_08856884(D_089CC438, i)->unk2 != 0) {
+            switch (func_08856884(D_089CC438, i)->unk0) {
             case 0x36C:
             case 0x36D:
             case 0x36A:
@@ -61,7 +57,7 @@ u16 func_09A99FD0_game_task(Unk09A652A0 *p)
             case 0x470:
             case 0x469:
             case 0x462:
-                ret = func_08856884(D_089CC438, i)->id;
+                ret = func_08856884(D_089CC438, i)->unk0;
                 break;
             }
         }

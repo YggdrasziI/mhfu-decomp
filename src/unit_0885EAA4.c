@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_equip.h"
 #include "unk_empty.h"
 
 /* func_0885EAA4: for an item (kind unk1, index unk2), returns the byte at
@@ -16,13 +17,6 @@ typedef unsigned short u16;
 typedef int s32;
 
 typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u8 unk4;
-} Item;
-
-typedef struct {
     char pad0[0xC];
     u8 unkC;
     char pad[0x28 - 0xD];
@@ -30,9 +24,9 @@ typedef struct {
 
 extern UnkRec40 *D_08978474[];
 
-extern u8 func_0885EF20(Unk08A62C54 *arg0, Item *arg1);
+extern u8 func_0885EF20(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1);
 
-s32 func_0885EAA4(Unk08A62C54 *arg0, Item *arg1) {
+s32 func_0885EAA4(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
     UnkRec40 *rec;
     u8 n;
     u8 r;

@@ -9,15 +9,10 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Cell {
-    u16 w;
-    u16 h;
-} Cell;
-
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
-extern void func_09A8DBA0_download_task(Cell *, Unk09AAE4D0_CCB2 *);
+extern void func_09A8DBA0_download_task(Unk09AAE4D0_1108 *, Unk09AAE4D0_CCB2 *);
 
-void func_09A8FCA8_download_task(Cell **cell, Unk09AAE4D0_CCB2 *ln) {
+void func_09A8FCA8_download_task(Unk09AAE4D0_1108 **cell, Unk09AAE4D0_CCB2 *ln) {
     if (D_09AAE4D0_download_task->unk18 != 0) {
         D_09AAE4D0_download_task->unkCCB2[0].unkC = ln->unk4 - ln->unk0;
         D_09AAE4D0_download_task->unk1C[D_09AAE4D0_download_task->unk18] = 0;

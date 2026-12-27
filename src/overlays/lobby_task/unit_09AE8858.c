@@ -1,6 +1,7 @@
 /* unit_09AE8858: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE8858_lobby_task.
  */
+#include "unk_equip.h"
 #include "unk_box.h"
 
 typedef signed char s8;
@@ -11,33 +12,19 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    s16 slot0;
-    s16 slot1;
-    s16 slot2;
-} Slots;
+extern u32 func_09AE8A88_lobby_task(Unk09B22D70_A888 *, Unk089CC438_4C0 *);
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    Slots slots;
-} Equip; /* 0xC */
-
-extern u32 func_09AE8A88_lobby_task(Unk09B22D70_A888 *, Equip *);
-
-static inline void equip_copy(Equip *d, Equip *s) {
+static inline void equip_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
     d->unk0 = s->unk0;
     d->unk1 = s->unk1;
     d->unk2 = s->unk2;
     d->unk4 = s->unk4;
-    d->slots = s->slots;
+    d->unk6 = s->unk6;
 }
 
 /* Shell sort of an equipment list by sort key. */
-void func_09AE8858_lobby_task(Unk09B22D70_A888 *self, Equip *list, u32 n) {
-    Equip tmp;
+void func_09AE8858_lobby_task(Unk09B22D70_A888 *self, Unk089CC438_4C0 *list, u32 n) {
+    Unk089CC438_4C0 tmp;
     s32 j;
     s32 h;
     u32 i;

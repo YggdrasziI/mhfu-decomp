@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C391C8_game_sub.
  */
 
+#include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_stage.h"
 
@@ -62,17 +63,6 @@ typedef struct Part {
     f32 unk78;
     char pad7C[0x24];
 } Part;
-
-typedef struct Ctx {
-    char pad0[0x1F4];
-    u32 unk1F4;
-    char pad1F8[8];
-    Vec unk200;
-    char pad210[0x68];
-    u32 unk278;
-    char pad27C[2];
-    u8 unk27E;
-} Ctx;
 
 typedef struct Flags {
     u8 unk0_0 : 1;
@@ -226,7 +216,7 @@ static inline float atan2_vfpu(float y, float x) {
     return r;
 }
 
-extern "C" void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, Ctx *ctx) {
+extern "C" void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, UnkObj_A *ctx) {
     Grid *grid = (Grid *)obj->unk210;
     Query q;
     Info info;

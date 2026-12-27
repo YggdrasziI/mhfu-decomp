@@ -1,6 +1,7 @@
 /* unit_09AEA9F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEA9F8_lobby_task.
  */
+#include "unk_equip.h"
 #include "unk_box.h"
 #include "unk_text.h"
 #include "unk_player.h"
@@ -19,33 +20,19 @@ typedef float f32;
 /* C++: the items are copied member by member. */
 
 typedef struct {
-    s16 a;
-    s16 b;
-    s16 c;
-} Slots;
-
-typedef struct {
-    u8 used;
-    u8 kind;
-    u16 id;
-    u16 h4;
-    Slots slots;
-} Item;
-
-typedef struct {
     char pad_00[0x20];
-    Item weapon;
-    Item armor[5];
+    Unk089CC438_4C0 weapon;
+    Unk089CC438_4C0 armor[5];
     char pad_68[0x40];
-    Item items[1];
+    Unk089CC438_4C0 items[1];
 } Chest;
 
 typedef struct {
     char pad_000[0x1E8];
     u8 b1E8;
     char pad_1E9[0x4E8 - 0x1E9];
-    Item weapon;
-    Item armor[5];
+    Unk089CC438_4C0 weapon;
+    Unk089CC438_4C0 armor[5];
     char pad_530[4];
     u16 h534;
 } Player;
@@ -76,7 +63,7 @@ extern void func_08826FCC(Unk089CBBEC *, Player *, char *);
 extern void func_088277DC(Unk089CBBEC *, Player *);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
-extern s32 func_08830078(Unk089CBBEC *, Item *, s16, s16, s32, char *, s32);
+extern s32 func_08830078(Unk089CBBEC *, Unk089CC438_4C0 *, s16, s16, s32, char *, s32);
 extern void func_08838894(Unk089CBBEC *, Player *, u8 *, s32, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
@@ -101,10 +88,10 @@ static inline s32 self_flag(Unk09B22D70_A888 *self, s32 m) {
  * the current page, then put the worn equipment back. */
 void func_09AEA9F8_lobby_task(Unk09B22D70_A888 *self, s32 mode, u16 *slots, s32 page, s32 sel, s32 count, s32 flags) {
     char buf[0x40];
-    Item boxWeapon;
-    Item boxArmor[5];
-    Item weapon;
-    Item armor[5];
+    Unk089CC438_4C0 boxWeapon;
+    Unk089CC438_4C0 boxArmor[5];
+    Unk089CC438_4C0 weapon;
+    Unk089CC438_4C0 armor[5];
     Chest *chest = (Chest *)&D_089CC438->unk4A0;
     Player *p;
     s32 tab;
@@ -139,8 +126,8 @@ void func_09AEA9F8_lobby_task(Unk09B22D70_A888 *self, s32 mode, u16 *slots, s32 
         chest->weapon = p->weapon;
         for (i = 0; i < 5; i++) {
             if (slots[i + 1] == 0xFFFF) {
-                memset(&chest->armor[i], 0, sizeof(Item));
-                memset(&p->armor[i], 0, sizeof(Item));
+                memset(&chest->armor[i], 0, sizeof(Unk089CC438_4C0));
+                memset(&p->armor[i], 0, sizeof(Unk089CC438_4C0));
             } else {
                 p->armor[i] = chest->items[slots[i + 1]];
                 chest->armor[i] = p->armor[i];

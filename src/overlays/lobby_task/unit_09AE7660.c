@@ -1,6 +1,7 @@
 /* unit_09AE7660: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE7660_lobby_task.
  */
+#include "unk_equip.h"
 #include "unk_box.h"
 
 typedef signed char s8;
@@ -10,11 +11,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Slot {
-    u16 id;
-    s16 num;
-} Slot;
-
 typedef struct Item {
     u8 max;
     u8 unk1[23];
@@ -22,12 +18,12 @@ typedef struct Item {
 
 extern Item D_0899D19B[];
 
-u16 func_09AE7660_lobby_task(Unk09B22D70_A888 *self, Slot *slots, u16 id, u16 num, u32 count) {
+u16 func_09AE7660_lobby_task(Unk09B22D70_A888 *self, Unk089CC438_390 *slots, u16 id, u16 num, u32 count) {
     u32 max;
     u32 i;
     u32 room;
     s32 have;
-    Slot *p = slots;
+    Unk089CC438_390 *p = slots;
 
     if (D_0899D19B[id].max == 0xFF) {
         max = 0xFF;
@@ -39,25 +35,25 @@ u16 func_09AE7660_lobby_task(Unk09B22D70_A888 *self, Slot *slots, u16 id, u16 nu
             num = max;
         }
         for (i = count; i != 0; i--, p++) {
-            if (p->id == id) {
-                have = p->num;
+            if (p->unk0 == id) {
+                have = p->unk2;
                 if ((u32)have < max) {
                     room = max - have;
                     if (room >= num) {
-                        p->num = have + (s16)num;
+                        p->unk2 = have + (s16)num;
                         return 0;
                     }
                     num -= room;
-                    p->num = max;
+                    p->unk2 = max;
                 }
             }
         }
         p = slots;
     }
     for (; count != 0; count--, p++) {
-        if (p->id == 0) {
-            p->id = id;
-            p->num = num;
+        if (p->unk0 == 0) {
+            p->unk0 = id;
+            p->unk2 = num;
             return 0;
         }
     }

@@ -19,7 +19,7 @@ typedef struct Unk09A4F060_4 {
     /* 0xC */ float unkC; /* radius */
     /* 0x10 */ unsigned short unk10; /* kind */
     /* 0x12 */ unsigned short unk12; /* count */
-    /* 0x14 */ unsigned short unk14;
+    /* 0x14 */ unsigned short unk14; /* kind */
     char pad16[0x2];
     /* 0x18 */ unsigned short unk18; /* area */
     /* 0x1A */ unsigned char unk1A; /* flags */

@@ -1,6 +1,7 @@
 /* unit_09AEA080: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEA080_lobby_task.
  */
+#include "unk_equip.h"
 #include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_text.h"
@@ -15,13 +16,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct {
-    u8 used;
-    u8 kind;
-    u16 id;
-    char pad_04[8];
-} Item;
 
 typedef struct {
     u8 c[4];
@@ -60,7 +54,7 @@ extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern Item *func_09AEA638_lobby_task(Unk09B22D70_A888 *, s32, s32 *);
+extern Unk089CC438_4C0 *func_09AEA638_lobby_task(Unk09B22D70_A888 *, s32, s32 *);
 extern u8 func_09AEC400_lobby_task(Unk09B22D70_A888 *, u16 *, u16);
 
 /* Page of seven items of one kind, with marks on the ones in use. */
@@ -79,7 +73,7 @@ void func_09AEA080_lobby_task(Unk09B22D70_A888 *self, s32 kind, s32 sel, s32 cou
     s32 skip;
     s32 j;
     s32 i;
-    Item *e;
+    Unk089CC438_4C0 *e;
 
     if (kind == -1) {
         func_0882F580(D_089CBBEC, D_09B0B1E8_lobby_task, D_09B0B168_lobby_task, -1, 0xFF, 0);
@@ -138,7 +132,7 @@ void func_09AEA080_lobby_task(Unk09B22D70_A888 *self, s32 kind, s32 sel, s32 cou
     }
     for (j = 0; j < rows; j++) {
         e = func_09AEA638_lobby_task(self, kind, &pos);
-        func_08831338(D_089CBBEC, e->kind, (s16)e->id, (u16)D_09B0B214_lobby_task,
+        func_08831338(D_089CBBEC, e->unk1, (s16)e->unk2, (u16)D_09B0B214_lobby_task,
                       (u16)(D_09B0B216_lobby_task + D_09B0B1F8_lobby_task * j), (u16)D_09B0B218_lobby_task,
                       (u16)D_09B0B21A_lobby_task, 0xFF, dim);
         if (func_08850C9C(D_089CC438, pos - 1)) {
@@ -158,6 +152,6 @@ void func_09AEA080_lobby_task(Unk09B22D70_A888 *self, s32 kind, s32 sel, s32 cou
         }
         func_08891474(D_08A631A8, (s16)D_09B0B1F4_lobby_task,
                       D_09B0B1F6_lobby_task + D_09B0B1F8_lobby_task * j,
-                      func_0885C968(D_08A62C54, e->kind, e->id));
+                      func_0885C968(D_08A62C54, e->unk1, e->unk2));
     }
 }

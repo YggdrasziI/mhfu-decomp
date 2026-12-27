@@ -123,7 +123,7 @@ typedef struct Unk09C18FD0_502C {
     /* 0x4 */ struct Unk09C18FD0_502C *unk4; /* next */
     /* 0x8 */ struct Unk09C18FD0_502C *unk8; /* previous */
     /* 0xC */ unsigned char unkC;
-    /* 0xD */ unsigned char unkD;
+    /* 0xD */ unsigned char unkD; /* kind */
     /* 0xE */ unsigned char unkE;
     /* 0xF */ unsigned char unkF;
     /* 0x10 */ struct UnkObj_A *unk10; /* what made it */
@@ -292,10 +292,10 @@ typedef struct Unk09D19760_19030_0 {
 #endif
     /* 0x4 */ struct Unk09D19760_19030_0 *unk4; /* next */
     /* 0x8 */ struct Unk09D19760_19030_0 *unk8; /* previous */
-    /* 0xC */ struct UnkObj_A *unkC;
+    /* 0xC */ struct UnkObj_A *unkC; /* owner */
     /* 0x10 */ Vec unk10;
     /* 0x20 */ int unk20; /* a number from unk1902C, and the kind in the high byte */
-    /* 0x24 */ unsigned char unk24;
+    /* 0x24 */ unsigned char unk24; /* kind */
     char pad25[0x3];
     /* 0x28 */ unsigned char unk28;
     /* 0x29 */ unsigned char unk29;
@@ -306,7 +306,7 @@ typedef struct Unk09D19760_19030_0 {
     /* 0x34 */ UnkObj_A_80 *unk34;
     /* 0x38 */ short unk38;
     /* 0x3A */ short unk3A;
-    /* 0x3C */ float unk3C;
+    /* 0x3C */ float unk3C; /* scale */
     /* 0x40 */ unsigned char unk40;
     /* 0x41 */ unsigned char unk41;
     char pad42[0x2];

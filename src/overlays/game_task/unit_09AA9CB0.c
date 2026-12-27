@@ -136,17 +136,6 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-typedef struct Obj {
-    char pad0[0x1E6];
-    u16 f1E6;
-    char pad1E8[0x1F4 - 0x1E8];
-    u32 f1F4;
-    char pad1F8[0x278 - 0x1F8];
-    u32 f278;
-    char pad27C[0x320 - 0x27C];
-    u16 f320;
-} Obj;
-
 extern Unk09D1A060 *D_09D1A060;
 
 extern u8 func_08865BAC(UnkObj_A *);
@@ -156,7 +145,7 @@ static inline f32 vec_yaw(Vec *v) {
     return atan2_vfpu(-v->z, v->x);
 }
 
-s32 func_09AA9CB0_game_task(Obj *p) {
+s32 func_09AA9CB0_game_task(UnkObj_A *p) {
     s32 i;
     u16 k;
     s32 a;
@@ -167,11 +156,11 @@ s32 func_09AA9CB0_game_task(Obj *p) {
     if (func_08865BAC((UnkObj_A *)p) == 0) {
         return 0;
     }
-    if (p->f278 & 0xE0000007) {
+    if (p->unk278 & 0xE0000007) {
     i = 0;
     zero = 0.0f;
     for (; i < 10; i++) {
-        Unk09D1A060_0 *e = &D_09D1A060->unk0[p->f1E6][i];
+        Unk09D1A060_0 *e = &D_09D1A060->unk0[p->unk1E6][i];
         k = e->unk0;
         if (k == 0) {
             break;
@@ -188,8 +177,8 @@ s32 func_09AA9CB0_game_task(Obj *p) {
         a = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f);
         if (k & 2) {
             t = a - 0x4000;
-            p->f1F4 = (u16)t;
-            p->f320 = t;
+            p->unk1F4 = (u16)t;
+            p->unk320 = t;
             return 1;
         }
     }

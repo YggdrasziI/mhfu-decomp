@@ -1,6 +1,7 @@
 /* unit_09AB36B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB36B8_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -14,14 +15,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Sel {
-    char pad0[3];
-    s8 unk3; /* 0x3 */
-    u8 unk4; /* 0x4 */
-} Sel;
-
 extern Unk09CFBBF0 *D_09CFBBF0;
-extern Sel *D_09B23938_lobby_task;
+extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62D8C *D_08A62D8C;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD7A08_game_task.
  */
+#include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -15,19 +16,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    float x, y, z, w;
-    u16 type;
-    u16 count;
-    u16 kind;
-    u16 pad16;
-    u16 v18;
-    u8 v1A;
-    u8 pad1B;
-    s16 v1C;
-    u16 pad1E;
-} Ent;
 
 typedef struct {
     u16 pad[14];
@@ -47,11 +35,11 @@ extern s32 D_09BCFBE0_game_task[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_0886CC24(Unk08A62C7C *, Ent *, void *);
+extern s32 func_0886CC24(Unk08A62C7C *, Unk09A4F060_4 *, void *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_09AD7A08_game_task(Unk09AC46B0 *arg0, void *arg1, s32 arg2) {
-    Ent e;
+    Unk09A4F060_4 e;
     Row *row;
     s32 mode;
     s32 id;
@@ -74,21 +62,21 @@ void func_09AD7A08_game_task(Unk09AC46B0 *arg0, void *arg1, s32 arg2) {
     switch (id) {
     case 0x3A:
         if (mode == 5) {
-            e.type = 0x433;
+            e.unk10 = 0x433;
         } else {
-            e.type = 0x434;
+            e.unk10 = 0x434;
         }
         break;
     case 0x34:
-        e.type = D_09BCFB70_game_task[mode][arg2];
+        e.unk10 = D_09BCFB70_game_task[mode][arg2];
         break;
     case 0x55:
         if (mode == 5) {
-            e.type = D_09BCFBC8_game_task[arg2];
+            e.unk10 = D_09BCFBC8_game_task[arg2];
         } else if (mode == 4) {
-            e.type = D_09BCFBE0_game_task[arg2];
+            e.unk10 = D_09BCFBE0_game_task[arg2];
         } else {
-            e.type = D_09BCFBD4_game_task[arg2];
+            e.unk10 = D_09BCFBD4_game_task[arg2];
         }
         break;
     default:
@@ -98,15 +86,15 @@ void func_09AD7A08_game_task(Unk09AC46B0 *arg0, void *arg1, s32 arg2) {
                 return;
             }
         }
-        e.type = row->ids[mode];
+        e.unk10 = row->ids[mode];
         break;
     }
-    e.v18 = arg0->unk29A;
-    e.count = 1;
-    e.w = 150.0f;
-    e.v1C = 0xE10;
-    e.kind = 0;
-    e.v1A = 0;
+    e.unk18 = arg0->unk29A;
+    e.unk12 = 1;
+    e.unkC = 150.0f;
+    e.unk1C = 0xE10;
+    e.unk14 = 0;
+    e.unk1A = 0;
     arg0->unk630 = func_0886CC24(D_08A62C7C, &e, arg1);
     arg0->unk632 = 0xE10;
     func_08883988(D_08A62D8C, 1, 0x8C, 0, 0, 0, 0, 0, 0);

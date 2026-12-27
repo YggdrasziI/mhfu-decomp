@@ -11,23 +11,18 @@
 
 typedef int s32;
 
-typedef struct Node {
-    s32 unk0;
-    struct Node *next;
-} Node;
-
-Node *func_09C33980_game_sub(Unk09D19760 *p, s32 n) {
-    Node *e;
+Unk09D19760_19030_0 *func_09C33980_game_sub(Unk09D19760 *p, s32 n) {
+    Unk09D19760_19030_0 *e;
     s32 i;
 
     if (n >= p->unk19030.unk4) {
         return 0;
     }
-    e = (Node *)p->unk19030.unk0;
+    e = (Unk09D19760_19030_0 *)p->unk19030.unk0;
     i = 0;
     if (n > 0) {
         do {
-            e = e->next;
+            e = e->unk4;
             switch ((s32)e) {
             case 0:
                 return 0;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_equip.h"
 #include "unk_empty.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
@@ -30,18 +31,13 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Pair {
-    u16 a;
-    u16 b;
-} Pair;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62C50 *D_08A62C50;
 extern s32 D_08A62C74;
 extern Unk08A62D90 *D_08A62D90;
 
-extern Pair *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern void func_0881C520(Unk089CBBEC *, s32, u16);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088292AC(Unk089CBBEC *, u8);
@@ -65,7 +61,7 @@ extern char *func_0885B5B8(Unk08A62C50 *, s32, s32, s32, s32, s32);
 u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
 {
     UnkObj_A *work = *(UnkObj_A **)&arg0->unk530;
-    Pair *tbl = func_08856884(D_089CC438, 0);
+    Unk089CC438_390 *tbl = func_08856884(D_089CC438, 0);
     u16 ret = pad;
     u16 p;
     u32 i;
@@ -105,9 +101,9 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
             } else if (!(p & 0x2000)) {
                 func_0881C098(arg0, &arg0->unk586, pad, 0x18);
                 if (p & 0x4000) {
-                    if ((u8)func_088286E4(arg0, arg0->unk586, tbl[arg0->unk586].a) == 1) {
+                    if ((u8)func_088286E4(arg0, arg0->unk586, tbl[arg0->unk586].unk0) == 1) {
                         arg0->unk5B0 = arg0->unk586;
-                        arg0->unk5AC[0] = tbl[arg0->unk5B0].a;
+                        arg0->unk5AC[0] = tbl[arg0->unk5B0].unk0;
                         arg0->unk5AC[1] = 0xFFFF;
                         arg0->unk5B8 += 1;
                         func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -135,7 +131,7 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
                 arg0->unk586 = 0;
                 i = 0;
                 do {
-                    if (arg0->unk5AC[0] == func_08856884(D_089CC438, i)->a) {
+                    if (arg0->unk5AC[0] == func_08856884(D_089CC438, i)->unk0) {
                         arg0->unk5B0 = i;
                         break;
                     }
@@ -166,7 +162,7 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
                 } else if (p & 0x4000) {
                     if ((u8)func_08828784(arg0, arg0->unk586, arg0->unk5B0) == 1) {
                         arg0->unk5B1 = arg0->unk586;
-                        arg0->unk5AC[1] = tbl[arg0->unk5B1].a;
+                        arg0->unk5AC[1] = tbl[arg0->unk5B1].unk0;
                         arg0->unk5B9 = 0;
                         arg0->unk5B8 += 1;
                         func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -207,8 +203,8 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
                 if (r == 0) {
                     arg0->unk5BA |= 1;
                     arg0->unk5FC = 0xC;
-                } else if (r < 0 && (s16)tbl[arg0->unk5B0].b > 1 &&
-                           (s16)tbl[arg0->unk5B1].b > 1) {
+                } else if (r < 0 && (s16)tbl[arg0->unk5B0].unk2 > 1 &&
+                           (s16)tbl[arg0->unk5B1].unk2 > 1) {
                     arg0->unk5BA |= 2;
                     arg0->unk5FC = 0xD;
                 }
@@ -237,8 +233,8 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
                     }
                     arg0->unk5B8 += 1;
                     arg0->unk5B6 = func_0885B82C(D_08A62C50, (char *)arg0 + 0x5E5, work,
-                                                           (s16)tbl[arg0->unk5B0].a,
-                                                           (s16)tbl[arg0->unk5B1].a, 0);
+                                                           (s16)tbl[arg0->unk5B0].unk0,
+                                                           (s16)tbl[arg0->unk5B1].unk0, 0);
                     arg0->unk528 |= 8;
                 } else {
                     func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
@@ -292,10 +288,10 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
             arg0->unk5E5 = 1;
             func_08829EEC(arg0, 2);
         }
-        if (tbl[arg0->unk5B0].a == 0) {
+        if (tbl[arg0->unk5B0].unk0 == 0) {
             arg0->unk5B0 = 0xFF;
         }
-        if (tbl[arg0->unk5B1].a == 0) {
+        if (tbl[arg0->unk5B1].unk0 == 0) {
             arg0->unk5B1 = 0xFF;
         }
         arg0->unk5FC = arg0->unk5B6 + 0x18;
@@ -357,9 +353,9 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
         if (arg0->unk52F != 0) {
             break;
         }
-        if (arg0->unk5AC[0] != tbl[arg0->unk5B0].a) {
+        if (arg0->unk5AC[0] != tbl[arg0->unk5B0].unk0) {
             arg0->unk5B0 = 0xFF;
-        } else if (arg0->unk5AC[1] != tbl[arg0->unk5B1].a) {
+        } else if (arg0->unk5AC[1] != tbl[arg0->unk5B1].unk0) {
             arg0->unk5B1 = 0xFF;
         }
         arg0->unk528 |= 0x200;

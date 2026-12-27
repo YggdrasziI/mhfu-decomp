@@ -14,6 +14,7 @@
  * masked id), and the +0x648 field read as `s16` for the `u16` parameter of
  * func_0885C580 (as `u16` its load comes after the load of D_08A62C50).
  */
+#include "unk_equip.h"
 #include "unk_objects.h"
 #include "unk_empty.h"
 #include "unk_game.h"
@@ -25,11 +26,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Pair {
-    u16 unk0;
-    s16 unk2;
-} Pair;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -37,7 +33,7 @@ extern Unk08A62C50 *D_08A62C50;
 extern u8 D_0899D198[];
 extern u8 D_0899D19B[];
 
-extern Pair *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_088568AC(Unk089CC438 *, u16);
 extern void func_0885ACA0(Unk08A62C50 *, u16);
 extern u8 *func_0885C580(Unk08A62C50 *, u16);

@@ -6,6 +6,7 @@
  */
 #pragma exceptions off
 
+#include "unk_nodes.h"
 #include "unk_model.h"
 #include "unk_mtx.h"
 #include "unk_effects.h"
@@ -25,13 +26,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 typedef void (Unk089BACBC::*PMF)();
-
-typedef struct Node {
-    char pad0[0x10];
-    Vec pos;
-    u32 id;
-    u8 kind;
-} Node;
 
 typedef struct V3 {
     f32 x, y, z;
@@ -64,7 +58,7 @@ extern char D_09B0E240_lobby_task[];
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
-extern Node *func_09C33980(Unk09D19760 *, s32);
+extern Unk09D19760_19030_0 *func_09C33980(Unk09D19760 *, s32);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern char D_09B0E278_lobby_task[];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
@@ -497,7 +491,7 @@ void Unk089BB26C::func_09AFF6B8_lobby_task() {
     f32 t;
     f32 d;
     f32 sc;
-    Node *e;
+    Unk09D19760_19030_0 *e;
 
     if (this->unk57 == 0) {
         func_08852114(D_089CC438, D_09B0E240_lobby_task, &this->unk70, (f32)(u32)this->unk5E);
@@ -536,8 +530,8 @@ void Unk089BB26C::func_09AFF6B8_lobby_task() {
                 if (e == 0) {
                     break;
                 }
-                if ((u8)((e->id & 0xFF000000) >> 24) == 0x30 && e->kind == 2) {
-                    vec_add(&e->pos, &pos, &pos);
+                if ((u8)((e->unk20 & 0xFF000000) >> 24) == 0x30 && e->unk24 == 2) {
+                    vec_add(&e->unk10, &pos, &pos);
                     cnt++;
                 }
             }

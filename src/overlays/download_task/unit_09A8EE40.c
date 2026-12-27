@@ -10,12 +10,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-/* Size of a line. */
-typedef struct Line {
-    u16 w;
-    u16 h;
-} Line;
-
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 extern void func_09A81E20_download_task(u16, u16, u16, u16, char *, char *, char *, u8);
 extern void *memcpy(void *, const void *, u32);
@@ -23,7 +17,7 @@ extern void func_09A81D40_download_task(u16, u16, u16, u16, char *, char *, u8);
 extern void func_09A8D5E0_download_task(void);
 
 /* Draws the text at (x, y), y counted from the bottom of its line. */
-void func_09A8EE40_download_task(u16 x, u16 y, Line *line) {
+void func_09A8EE40_download_task(u16 x, u16 y, Unk09AAE4D0_1108 *line) {
     Unk09AAE4D0_9D8_2 *t;
     Unk09AAE4D0_DD6C *a;
     u16 x2;
@@ -34,7 +28,7 @@ void func_09A8EE40_download_task(u16 x, u16 y, Line *line) {
         return;
     }
     t = &D_09AAE4D0_download_task->unk9D8.unk2;
-    y2 = y + line->h;
+    y2 = y + line->unk2;
     x2 = x + t->unk300;
     y1 = y2 - t->unk302;
     switch (D_09AAE4D0_download_task->unk180) {

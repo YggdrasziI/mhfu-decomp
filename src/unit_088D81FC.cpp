@@ -12,6 +12,7 @@
  * C++: bool conversion, an inline test of the object id against the global
  * one.
  */
+#include "unk_equip.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -21,11 +22,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Pair {
-    u16 unk0;
-    s16 unk2;
-} Pair;
 
 typedef struct Info {
     u8 unk0;
@@ -38,7 +34,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Info D_0899D198[];
 
-extern Pair *func_08856884(Unk089CC438 *, s32);
+extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern u16 func_088D7AD8(UnkObj_A *, u16, u8);
 extern void func_088D8000(Unk09A652A0 *);
 extern void func_088D81F0(UnkObj_A *);
