@@ -5,16 +5,12 @@
 
 #pragma optimize_for_size off
 
+#include "unk_atrac3.h"
+
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    char unk0[0x6C];
-    s32 unk6C;
-    u32 unk70;
-} T;
-
-void func_088A2378(T *arg0, s32 arg1) {
+void func_088A2378(Unk09A0D260 *arg0, s32 arg1) {
     if (arg1 < 0) {
         arg1 = 0;
     }

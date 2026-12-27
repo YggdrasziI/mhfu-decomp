@@ -3,8 +3,10 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_atrac3.h"
+
 typedef int s32;
 
-void func_088A232C(char *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x60) = (s32) (arg1 != 0);
+void func_088A232C(Unk09A0D260 *arg0, s32 arg1) {
+    arg0->unk60 = arg1 != 0;
 }

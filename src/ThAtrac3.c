@@ -19,26 +19,27 @@
  * printf calls to it; it is probably part of the file too (hypothesis) and
  * stays in its own unit. Function names are not known (func_<address>).
  */
+#include "unk_atrac3.h"
 
 typedef int s32;
 
 extern int sceAtracReleaseAtracID(s32);
 extern int sceAtracSetLoopNum(s32, s32);
-extern int memset(char *, s32, s32);
+extern int memset(void *, s32, s32);
 extern s32 sceKernelCreateSema(char *, s32, s32, s32, s32);
 extern s32 sceKernelSignalSema(s32, s32);
 extern s32 sceKernelWaitSema(s32, s32, s32);
 extern char D_089B243C;
-extern s32 D_09A0D250;
+extern void (*D_09A0D250)(Unk09A0D260 *);
 extern s32 D_09A0D254;
 extern char D_09A0D258;
 extern char D_09A0D25C;
-extern char D_09A0D260;
+extern Unk09A0D260 D_09A0D260[4];
 extern s32 D_09A0DA70;
 extern s32 func_088A407C(void);
 void func_088A18B8(void);
 s32 func_088A18E8(s32);
-extern s32 func_088A198C(s32, s32, s32, s32);
+extern Unk09A0D260 *func_088A198C(s32, s32, s32, s32);
 
 void func_088A173C(void *arg0) {
     *(s32 *)arg0 = sceKernelCreateSema(&D_089B243C, 0x100, 1, 1, 0);
@@ -52,26 +53,26 @@ void func_088A178C(void *arg0) {
     sceKernelSignalSema(*(s32 *)arg0, 1);
 }
 
-void func_088A1798(char *arg0) {
+void func_088A1798(Unk09A0D260 *arg0) {
     s32 temp_a0;
 
-    temp_a0 = *(s32 *)(arg0 + 8);
+    temp_a0 = arg0->unk8;
     if (temp_a0 != -1) {
         sceAtracReleaseAtracID(temp_a0);
-        *(s32 *)(arg0 + 8) = -1;
+        arg0->unk8 = -1;
     }
 }
 
-void func_088A17D8(char *arg0) {
-    sceAtracSetLoopNum(*(s32 *)(arg0 + 8), 0x7FFFFFFF);
-    *(s32 *)(arg0 + 0x48) = 1;
-    *(s32 *)(arg0 + 0x4C) = 0;
+void func_088A17D8(Unk09A0D260 *arg0) {
+    sceAtracSetLoopNum(arg0->unk8, 0x7FFFFFFF);
+    arg0->unk48 = 1;
+    arg0->unk4C = 0;
 }
 
-void func_088A1814(char *arg0) {
-    sceAtracSetLoopNum(*(s32 *)(arg0 + 8), 0);
-    *(s32 *)(arg0 + 0x48) = 0;
-    *(s32 *)(arg0 + 0x4C) = 0;
+void func_088A1814(Unk09A0D260 *arg0) {
+    sceAtracSetLoopNum(arg0->unk8, 0);
+    arg0->unk48 = 0;
+    arg0->unk4C = 0;
 }
 
 void func_088A1848(s32 arg0) {
@@ -86,7 +87,7 @@ void func_088A1848(s32 arg0) {
 }
 
 void func_088A18B8(void) {
-    memset(&D_09A0D260, 0, 0x810);
+    memset(D_09A0D260, 0, sizeof(D_09A0D260));
     D_09A0D250 = 0;
 }
 
@@ -103,8 +104,8 @@ s32 func_088A18E8(s32 arg0) {
     return old;
 }
 
-s32 func_088A1914(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 temp_s0;
+Unk09A0D260 *func_088A1914(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    Unk09A0D260 *temp_s0;
 
     func_088A177C(&D_09A0D258);
     temp_s0 = func_088A198C(arg0, arg1, arg2, arg3);

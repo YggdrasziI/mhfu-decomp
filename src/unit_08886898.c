@@ -3,10 +3,10 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
-typedef int s32;
+#include "unk_atrac3.h"
 
-extern void func_088A23C4(char *);
+extern void func_088A23C4(Unk09A0D260 *);
 
-void func_08886898(char *arg0) {
+void func_08886898(Unk09A0D260 *arg0) {
     func_088A23C4(arg0);
 }

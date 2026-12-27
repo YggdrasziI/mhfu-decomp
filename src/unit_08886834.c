@@ -8,7 +8,7 @@
 
 typedef int s32;
 
-extern void func_088A232C(s32, s32);
+extern void func_088A232C(Unk09A0D260 *, s32);
 
 void func_08886834(Unk08A62D94 *arg0, s32 arg1, s32 arg2) {
     func_088A232C(arg0->unk0[arg1].unk0, arg2);

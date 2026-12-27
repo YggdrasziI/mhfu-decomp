@@ -2,29 +2,31 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_atrac3.h"
 
-typedef int s32;
+/* Bit pattern 0x00800000. */
+#define MARK 1.17549435e-38f
 
-void func_088A3244(char *arg0) {
-    *(s32 *)arg0 = 0x800000;
-    *(s32 *)(arg0 + 4) = 0x800000;
-    *(s32 *)(arg0 + 8) = 0x800000;
-    *(s32 *)(arg0 + 0xC) = 0x800000;
-    *(s32 *)(arg0 + 0x10) = 0x800000;
-    *(s32 *)(arg0 + 0x14) = 0x800000;
-    *(s32 *)(arg0 + 0x18) = 0x800000;
-    *(s32 *)(arg0 + 0x1C) = 0x800000;
-    *(s32 *)(arg0 + 0x20) = 0x800000;
-    *(s32 *)(arg0 + 0x24) = 0x800000;
-    *(s32 *)(arg0 + 0x28) = 0x800000;
-    *(s32 *)(arg0 + 0x2C) = 0x800000;
-    *(s32 *)(arg0 + 0x30) = 0x800000;
-    *(s32 *)(arg0 + 0x34) = 0x800000;
-    *(s32 *)(arg0 + 0x38) = 0x800000;
-    *(s32 *)(arg0 + 0x3C) = 0x800000;
-    *(s32 *)(arg0 + 0x40) = 0x800000;
-    *(s32 *)(arg0 + 0x44) = 0x800000;
-    *(s32 *)(arg0 + 0x48) = 0x800000;
-    *(s32 *)(arg0 + 0x4C) = 0x800000;
-    *(s32 *)(arg0 + 0x50) = 0x800000;
+void func_088A3244(Unk09A0D260_150 *arg0) {
+    arg0->unk0[0] = MARK;
+    arg0->unk0[1] = MARK;
+    arg0->unk0[2] = MARK;
+    arg0->unk0[3] = MARK;
+    arg0->unk0[4] = MARK;
+    arg0->unk0[5] = MARK;
+    arg0->unk0[6] = MARK;
+    arg0->unk0[7] = MARK;
+    arg0->unk0[8] = MARK;
+    arg0->unk0[9] = MARK;
+    arg0->unk0[10] = MARK;
+    arg0->unk0[11] = MARK;
+    arg0->unk0[12] = MARK;
+    arg0->unk0[13] = MARK;
+    arg0->unk0[14] = MARK;
+    arg0->unk0[15] = MARK;
+    arg0->unk0[16] = MARK;
+    arg0->unk0[17] = MARK;
+    arg0->unk0[18] = MARK;
+    arg0->unk0[19] = MARK;
+    arg0->unk0[20] = MARK;
 }

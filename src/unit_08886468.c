@@ -3,12 +3,13 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 #include "unk_sound.h"
+#include "unk_atrac3.h"
 
 typedef short s16;
 typedef int s32;
 
 extern void func_08886850(Unk08A62D94 *, s32, s32);
-extern s32 func_088A2338(void *);
+extern s32 func_088A2338(Unk09A0D260 *);
 
 void func_08886468(Unk08A62D94 *arg0) {
     s16 temp_a0;
@@ -32,7 +33,7 @@ void func_08886468(Unk08A62D94 *arg0) {
                 temp_a2 = var_s0->unk10;
                 func_08886850(arg0, var_s1, temp_a2 + ((s32) ((var_s0->unk12 - temp_a2) * (temp_a3 - temp_v0)) / temp_a3));
             }
-            var_s0->unk8 = func_088A2338((void *)var_s0->unk0);
+            var_s0->unk8 = func_088A2338(var_s0->unk0);
         }
         var_s1 += 1;
         var_s0 += 1;

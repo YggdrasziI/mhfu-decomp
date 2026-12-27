@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_atrac3.h"
 
 typedef int s32;
 
@@ -13,47 +14,47 @@ extern int sceAtracGetRemainFrame(s32, s32 *);
 extern int sceAtracGetSoundSample(s32, s32 *, s32 *, s32 *);
 extern int sceAtracGetBitrate(s32, s32 *);
 
-s32 func_088A1E70(char *arg0, void *arg1, s32 arg2) {
+s32 func_088A1E70(Unk09A0D260 *arg0, void *arg1, s32 arg2) {
     s32 temp;
     s32 half;
 
-    *(void **)(arg0 + 0xA0) = arg1;
-    *(s32 *)(arg0 + 0x90) = arg2;
+    arg0->unkA0 = arg1;
+    arg0->unk90 = arg2;
     func_088A177C(&D_09A0D25C);
-    *(s32 *)(arg0 + 0x8) = sceAtracSetDataAndGetID(*(void **)(arg0 + 0xA0), *(s32 *)(arg0 + 0x90));
-    *(s32 *)(arg0 + 0x54) = 1;
+    arg0->unk8 = sceAtracSetDataAndGetID(arg0->unkA0, arg0->unk90);
+    arg0->unk54 = 1;
     func_088A178C(&D_09A0D25C);
-    if (*(s32 *)(arg0 + 0x8) < 0) {
+    if (arg0->unk8 < 0) {
         return -1;
     }
-    sceAtracGetRemainFrame(*(s32 *)(arg0 + 0x8), (s32 *)(arg0 + 0x14));
-    temp = *(s32 *)(arg0 + 0x14);
+    sceAtracGetRemainFrame(arg0->unk8, &arg0->unk14);
+    temp = arg0->unk14;
     switch (temp) {
     default:
         half = temp / 2;
-        *(s32 *)(arg0 + 0x130) = half;
+        arg0->unk130 = half;
         if (half <= 0) {
-            *(s32 *)(arg0 + 0x130) = 1;
+            arg0->unk130 = 1;
         }
         break;
     case -3:
     case -2:
     case -1:
-        *(s32 *)(arg0 + 0x130) = 0;
+        arg0->unk130 = 0;
         break;
     }
-    *(s32 *)(arg0 + 0x134) = 0;
-    *(s32 *)(arg0 + 0x138) = 0;
-    *(s32 *)(arg0 + 0x13C) = 0;
-    sceAtracGetSoundSample(*(s32 *)(arg0 + 0x8), (s32 *)(arg0 + 0x30), (s32 *)(arg0 + 0x34),
-                           (s32 *)(arg0 + 0x38));
-    sceAtracGetBitrate(*(s32 *)(arg0 + 0x8), (s32 *)(arg0 + 0x50));
-    switch (*(s32 *)(arg0 + 0x50)) {
+    arg0->unk134 = 0;
+    arg0->unk138 = 0;
+    arg0->unk13C = 0;
+    sceAtracGetSoundSample(arg0->unk8, &arg0->unk30, &arg0->unk34,
+                           &arg0->unk38);
+    sceAtracGetBitrate(arg0->unk8, &arg0->unk50);
+    switch (arg0->unk50) {
     case 0x34:
     case 0x42:
     case 0x69:
     case 0x84:
-        *(s32 *)(arg0 + 0x1C) = 0;
+        arg0->unk1C = 0;
         break;
     case 0x20:
     case 0x30:
@@ -65,13 +66,13 @@ s32 func_088A1E70(char *arg0, void *arg1, s32 arg2) {
     case 0x100:
     case 0x140:
     case 0x160:
-        *(s32 *)(arg0 + 0x1C) = 1;
+        arg0->unk1C = 1;
         break;
     }
-    *(s32 *)(arg0 + 0x44) = !(*(s32 *)(arg0 + 0x34) == -1 && *(s32 *)(arg0 + 0x38) == -1);
-    *(s32 *)(arg0 + 0x48) = 0;
-    *(s32 *)(arg0 + 0x3C) = 0;
-    *(s32 *)(arg0 + 0x40) = 0;
-    *(s32 *)(arg0 + 0x54) = 2;
+    arg0->unk44 = !(arg0->unk34 == -1 && arg0->unk38 == -1);
+    arg0->unk48 = 0;
+    arg0->unk3C = 0;
+    arg0->unk40 = 0;
+    arg0->unk54 = 2;
     return 0;
 }

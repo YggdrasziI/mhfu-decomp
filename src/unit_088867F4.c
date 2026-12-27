@@ -6,8 +6,8 @@
 
 typedef int s32;
 
-extern void func_088A2204(s32);
-extern s32 func_088A2338(s32);
+extern void func_088A2204(Unk09A0D260 *);
+extern s32 func_088A2338(Unk09A0D260 *);
 
 void func_088867F4(Unk08A62D94 *arg0, s32 arg1) {
     Unk08A62D94_0 *temp_s0;

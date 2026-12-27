@@ -1,6 +1,8 @@
 #ifndef UNK_SOUND_H
 #define UNK_SOUND_H
 
+#include "unk_atrac3.h"
+
 /* Object of D_08A62D8C, the sound of the game: volumes, music and effects, and the memory their data
  * is loaded in (roles read from the code that uses it: it loads the audio modules of the PSP). It is
  * the part at 0xC4A80 of Unk08A631A0, which gives its size. Constructor func_088803FC, destructor
@@ -52,7 +54,7 @@ typedef struct Unk08A62D8C_56243C {
 
 /* one of the two voices of the music; 0x18 bytes */
 typedef struct Unk08A62D94_0 {
-    /* 0x00 */ int unk0; /* returned by func_088A1914, 0 for none */
+    /* 0x00 */ Unk09A0D260 *unk0; /* returned by func_088A1914, 0 for none */
     /* 0x04 */ int unk4; /* element of unk30, -1 for none */
     /* 0x08 */ int unk8; /* state, returned by func_088A2338 */
     /* 0x0C */ short unkC; /* volume */

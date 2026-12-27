@@ -6,7 +6,7 @@
 
 typedef int s32;
 
-extern s32 func_088A1914(s32, s32, s32, s32);
+extern Unk09A0D260 *func_088A1914(s32, s32, s32, s32);
 
 void func_08886674(Unk08A62D94 *arg0, s32 arg1) {
     Unk08A62D94_0 *temp_s0;

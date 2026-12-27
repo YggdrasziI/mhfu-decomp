@@ -37,7 +37,7 @@ extern "C" void func_09A61D98_install_task(s32 arg0, Unk089BAEB4 *o) {
     if (o->unk12998 >= 600000) {
         o->unk12998 -= 600000;
         o->unk129A4 = o->unk129A0;
-        o->unk129A0 = *(s32 *)(D_08A62D94->unk0[0].unk0 + 0x4C);
+        o->unk129A0 = D_08A62D94->unk0[0].unk0->unk4C;
         if (o->unk129A4 != o->unk129A0) {
             o->unk12998 = 0;
         }

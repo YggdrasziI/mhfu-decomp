@@ -3,13 +3,14 @@
  * Calls the optional callback stored in D_09A0D250 (when set), passing the
  * argument through unchanged in a0.
  */
+#include "unk_atrac3.h"
 
 typedef int s32;
 
-extern s32 D_09A0D250;
+extern void (*D_09A0D250)(Unk09A0D260 *);
 
-void func_088A2410(void *arg0) {
+void func_088A2410(Unk09A0D260 *arg0) {
     if (D_09A0D250 != 0) {
-        ((void (*)(void *))D_09A0D250)(arg0);
+        D_09A0D250(arg0);
     }
 }

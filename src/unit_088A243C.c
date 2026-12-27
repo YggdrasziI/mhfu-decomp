@@ -20,96 +20,13 @@
  * result through a pointer. Jump table jtbl_08931F50 (6 words) is the switch
  * on unk54.
  *
- * Stream and Mixer are two views of the same object (the decoder fields used
- * by func_088A2A78, and the output fields used by func_088A2498).
  */
+#include "unk_atrac3.h"
 
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    s16 l;
-    s16 r;
-} Smp;
-
-typedef struct {
-    char unk0[0x8];
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    char unk1C[0x8];
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    char unk30[0x4];
-    u32 unk34;
-    u32 unk38;
-    s32 unk3C;
-    s32 unk40;
-    s32 unk44;
-    s32 unk48;
-    s32 unk4C;
-    char unk50[0x4];
-    s32 unk54;
-    s32 unk58;
-    s32 unk5C;
-    s32 unk60;
-    char unk64[0x14];
-    s32 unk78;
-    s32 unk7C;
-    char unk80[0x4];
-    s32 unk84;
-    s32 unk88;
-    s32 unk8C;
-    char unk90[0x8];
-    Smp *unk98[2];
-    char unkA0[0x4];
-    s32 unkA4;
-    s32 unkA8;
-    char unkAC[0x4];
-    s32 unkB0[16][2];
-    s32 unk130;
-    s32 unk134;
-    s32 unk138;
-    s32 unk13C;
-} Stream;
-
-typedef struct {
-    char unk0[0x2C];
-    float unk2C;
-    char unk30[0x8];
-    float unk38;
-    float unk3C;
-    float unk40;
-    float unk44;
-    float unk48;
-    float unk4C;
-    float unk50;
-    float unk54[4];
-    char unk64[0x10];
-    float unk74[4];
-} U;
-
-typedef struct {
-    char unk0[0x24];
-    s32 unk24;
-    s32 unk28;
-    char unk2C[0x38];
-    s32 unk64;
-    char unk68[0x8];
-    u32 unk70;
-    u32 unk74;
-    char unk78[0x10];
-    s32 unk88;
-    char unk8C[0xC];
-    char *unk98[2];
-    char unkA0[0xB0];
-    U unk150;
-} Mixer;
 
 extern char D_09A0D258;
 extern char D_09A0D25C;
@@ -122,15 +39,15 @@ extern float cosf(float);
 extern float sinf(float);
 extern s32 func_088979B4(s32, s32, s32);
 extern int func_08897A08(s32, s32);
-extern s32 func_08897AE0(s32, s32, s32, char *);
+extern s32 func_08897AE0(s32, s32, s32, void *);
 extern s32 func_08897B84(s32);
 extern void func_088A177C(char *);
 extern void func_088A178C(char *);
-extern void func_088A1798(void *);
-extern void func_088A1814(char *);
-extern s32 func_088A1E70(char *, s32, s32);
-extern void func_088A2410(void *);
-extern int sceAtracDecodeData(s32, Smp *, s32 *, s32 *, s32 *);
+extern void func_088A1798(Unk09A0D260 *);
+extern void func_088A1814(Unk09A0D260 *);
+extern s32 func_088A1E70(Unk09A0D260 *, void *, s32);
+extern void func_088A2410(Unk09A0D260 *);
+extern int sceAtracDecodeData(s32, Unk09A0D260_98 *, s32 *, s32 *, s32 *);
 extern int sceAtracGetNextDecodePosition(s32, s32 *);
 extern int sceAtracGetStreamDataInfo(s32, s32 *, s32 *, s32 *);
 extern int sceAtracGetLoopStatus(s32, s32 *, s32 *);
@@ -139,11 +56,11 @@ extern s32 sceKernelDelayThread(u32);
 extern s32 sceKernelDelayThreadCB(u32);
 extern s32 sceKernelExitThread(s32);
 
-s32 func_088A2A78(Stream *arg0);
+s32 func_088A2A78(Unk09A0D260 *arg0);
 
 #pragma optimize_for_size off
 
-static s32 func_088A243C(Stream *arg0, s32 *arg1) {
+static s32 func_088A243C(Unk09A0D260 *arg0, s32 *arg1) {
     if (arg0->unkA4 != 0) {
         arg1[0] = arg0->unkB0[arg0->unkA8][0];
         arg1[1] = arg0->unkB0[arg0->unkA8][1];
@@ -167,13 +84,13 @@ static inline void clear(void *p, u32 n) {
 
 #pragma opt_unroll_loops off
 
-s32 func_088A2498(s32 arg0, Mixer **arg1) {
-    Mixer *t = *arg1;
+s32 func_088A2498(s32 arg0, Unk09A0D260 **arg1) {
+    Unk09A0D260 *t = *arg1;
     volatile s32 ret = 0;
 
     while (t->unk64 == 0) {
         func_088A177C(&D_09A0D258);
-        ret = func_088A2A78((Stream *)t);
+        ret = func_088A2A78(t);
         func_088A178C(&D_09A0D258);
         if (ret >= 0) {
             float a;
@@ -183,7 +100,7 @@ s32 func_088A2498(s32 arg0, Mixer **arg1) {
                 s32 cnt[2];
                 char *q;
                 u32 k;
-                U *u;
+                Unk09A0D260_150 *u;
                 s16 *buf;
                 s32 i;
                 s32 n;
@@ -193,14 +110,14 @@ s32 func_088A2498(s32 arg0, Mixer **arg1) {
                 float v3, v0, v1, v2;
 
                 buf = (s16 *)t->unk98[t->unk28]; u = &t->unk150; q = (char *)cnt; k = 8; if (q != 0) do { *q = 0; k--; q++; } while (k != 0);
-                hi = u->unk44;
-                lo = u->unk40;
-                top = u->unk4C;
-                bot = u->unk50;
-                lim = u->unk48;
-                gmin = u->unk3C;
-                gmax = u->unk38;
-                scale = u->unk2C;
+                hi = u->unk0[17];
+                lo = u->unk0[16];
+                top = u->unk0[19];
+                bot = u->unk0[20];
+                lim = u->unk0[18];
+                gmin = u->unk0[15];
+                gmax = u->unk0[14];
+                scale = u->unk0[11];
                 p0 = u->unk54[0];
                 p1 = u->unk54[1];
                 p2 = u->unk54[2];
@@ -306,14 +223,14 @@ s32 func_088A2498(s32 arg0, Mixer **arg1) {
 
 #pragma opt_unroll_loops reset
 
-static inline void decode(Stream *arg0, s32 *out) {
+static inline void decode(Unk09A0D260 *arg0, s32 *out) {
     s32 res;
     s32 loop;
     s32 i;
     s32 n;
-    Smp *src;
-    Smp *dst;
-    Smp *p;
+    Unk09A0D260_98 *src;
+    Unk09A0D260_98 *dst;
+    Unk09A0D260_98 *p;
     u32 j;
     s32 info[2];
 
@@ -335,8 +252,8 @@ static inline void decode(Stream *arg0, s32 *out) {
     src = arg0->unk98[arg0->unk28] + arg0->unk88;
     dst = arg0->unk98[(arg0->unk28 + 1) & 1];
     for (i = 0; i < n; i++) {
-        dst->l = src->l;
-        dst->r = src->r;
+        dst->unk0 = src->unk0;
+        dst->unk2 = src->unk2;
         src++;
         dst++;
     }
@@ -372,10 +289,10 @@ static inline void decode(Stream *arg0, s32 *out) {
     arg0->unk84 = arg0->unk84 + arg0->unkC;
     if (arg0->unk44 != 1) {
         arg0->unk4C = 0;
-    } else if (arg0->unk84 < arg0->unk38) {
+    } else if (arg0->unk84 < (u32)arg0->unk38) {
         arg0->unk4C = 0;
     } else {
-        arg0->unk4C = (arg0->unk84 - arg0->unk34) / (arg0->unk38 - arg0->unk34);
+        arg0->unk4C = (u32)(arg0->unk84 - arg0->unk34) / (u32)(arg0->unk38 - arg0->unk34);
     }
     if (arg0->unk10 != 0) {
         switch (arg0->unk2C) {
@@ -390,14 +307,14 @@ static inline void decode(Stream *arg0, s32 *out) {
             }
             func_088A1798(arg0);
             arg0->unk54 = 5;
-            if ((*out = func_088A1E70((char *)arg0, info[0], info[1])) < 0) {
+            if ((*out = func_088A1E70(arg0, (void *)info[0], info[1])) < 0) {
                 arg0->unk5C = arg0->unk8;
                 arg0->unk58 = 3;
                 arg0->unk54 = 6;
                 func_088A2410(arg0);
                 return;
             }
-            func_088A1814((char *)arg0);
+            func_088A1814(arg0);
             arg0->unk54 = 3;
             break;
         }
@@ -405,13 +322,13 @@ static inline void decode(Stream *arg0, s32 *out) {
     if (arg0->unk78 & 0x80) {
         p = arg0->unk98[arg0->unk28];
         for (j = 0; j < arg0->unkC; j++) {
-            p->l = -p->l;
+            p->unk0 = -p->unk0;
             p++;
         }
     }
 }
 
-s32 func_088A2A78(Stream *arg0) {
+s32 func_088A2A78(Unk09A0D260 *arg0) {
     s32 ret;
 
     ret = 0;

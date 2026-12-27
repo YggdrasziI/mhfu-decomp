@@ -2,24 +2,10 @@
  *
  * Bounds (hypothesis): 1 function between its neighbours.
  */
+#include "unk_atrac3.h"
 
 typedef int s32;
 typedef signed char s8;
-
-typedef struct {
-    s32 unk0;
-    float unk4;
-    float unk8;
-    float unkC;
-    float unk10;
-    float unk14;
-    float unk18;
-    float unk1C;
-    char unk20[0x14];
-    float unk34;
-    float unk38;
-    char unk3C[0x78];
-} Param;
 
 extern s8 D_09A0DB44;
 extern int D_09A0DA8C;
@@ -38,8 +24,8 @@ extern char D_089B254C[];
 extern char D_089B2554[];
 extern char D_089B2570[];
 
-extern void func_088A3ED4(Param *);
-extern void func_088A3AB0(Param *);
+extern void func_088A3ED4(Unk09A0D260_150 *);
+extern void func_088A3AB0(Unk09A0D260_150 *);
 extern s32 func_088A356C(void);
 extern s32 sceKernelCreateThread(const char *, void *, s32, s32, s32, void *);
 extern s32 sceKernelStartThread(s32, s32, void *);
@@ -53,21 +39,21 @@ extern int func_08897A78(s32, s32, s32);
 extern int func_08897B48(s32, s32);
 
 s32 func_088A32A0(s32 arg0, s32 arg1) {
-    Param p;
+    Unk09A0D260_150 p;
     s32 ret;
 
     D_09A0DB44 = 0;
     D_09A0DA8C = 0;
     func_088A3ED4(&p);
-    p.unk4 = D_089B24E0[0];
-    p.unk8 = D_089B24E0[1];
-    p.unkC = D_089B24E8[0];
-    p.unk10 = D_089B24E8[1];
-    p.unk14 = D_089B24F0[0];
-    p.unk18 = D_089B24F0[1];
-    p.unk1C = D_089B24F8[0];
-    p.unk34 = D_089B2510;
-    p.unk38 = D_089B2510;
+    p.unk0[1] = D_089B24E0[0];
+    p.unk0[2] = D_089B24E0[1];
+    p.unk0[3] = D_089B24E8[0];
+    p.unk0[4] = D_089B24E8[1];
+    p.unk0[5] = D_089B24F0[0];
+    p.unk0[6] = D_089B24F0[1];
+    p.unk0[7] = D_089B24F8[0];
+    p.unk0[13] = D_089B2510;
+    p.unk0[14] = D_089B2510;
     func_088A3AB0(&p);
     if (arg1 < 0 || arg1 > 2) { return -1; }
     D_09A0DA80 = sceKernelCreateThread(D_089B2530, func_088A356C, arg0, 0x1000, 0, 0);

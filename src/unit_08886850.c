@@ -5,7 +5,7 @@
 typedef int s32;
 typedef short s16;
 
-extern void func_088A2378(s32, s32);
+extern void func_088A2378(Unk09A0D260 *, s32);
 
 void func_08886850(Unk08A62D94 *arg0, s32 arg1, s32 arg2) {
     Unk08A62D94_0 *e = &arg0->unk0[arg1];

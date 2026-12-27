@@ -248,7 +248,7 @@ void func_09A97748_download_task(s32 service, void *arg) {
         *(s32 *)arg = D_08A631A0->unkF7A574;
         break;
     case 0x2D:
-        *(s32 *)arg = *(s32 *)(D_08A62D94->unk0[0].unk0 + 0x4C);
+        *(s32 *)arg = D_08A62D94->unk0[0].unk0->unk4C;
         break;
     case 0x2E:
         func_088BF858(D_09A44C60, 1);
