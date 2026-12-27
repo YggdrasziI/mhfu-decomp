@@ -7,25 +7,25 @@
 typedef unsigned char u8;
 typedef short s16;
 
-typedef char Obj;
+#include "unk_objects.h"
 
-extern void func_09ACC558_game_task(Obj *);
-extern void func_09ACC640_game_task(Obj *);
-extern void func_09ACC7B8_game_task(Obj *);
+extern void func_09ACC558_game_task(Unk09AC46B0 *);
+extern void func_09ACC640_game_task(Unk09AC46B0 *);
+extern void func_09ACC7B8_game_task(Unk09AC46B0 *);
 
-void func_09ACC8A0_game_task(Obj *p) {
-    if (*(u8 *)(p + 0x522) & 8) {
+void func_09ACC8A0_game_task(Unk09AC46B0 *p) {
+    if (p->unk522 & 8) {
         func_09ACC7B8_game_task(p);
     }
-    if (*(u8 *)(p + 0x522) & 1) {
+    if (p->unk522 & 1) {
         func_09ACC640_game_task(p);
     }
-    if (*(u8 *)(p + 0x522) & 2) {
+    if (p->unk522 & 2) {
         func_09ACC558_game_task(p);
     }
-    *(u8 *)(p + 0x3CF) = 4;
-    *(u8 *)(p + 0x521) = 5;
-    *(u8 *)(p + 0x522) |= 0x10;
-    *(u8 *)(p + 0x523) = 1;
-    *(s16 *)(p + 0x782) = 0x1518;
+    p->unk3CF = 4;
+    p->unk521 = 5;
+    p->unk522 |= 0x10;
+    p->unk523 = 1;
+    p->unk782 = 0x1518;
 }

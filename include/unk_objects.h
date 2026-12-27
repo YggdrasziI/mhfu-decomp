@@ -96,6 +96,29 @@ typedef struct Unk09AC46B0_640 {
     /* 0x7 */ signed char unk7;
 } Unk09AC46B0_640;
 
+/* A copy of the state of a monster, 0x40 bytes: written by func_09ACE750, put back by func_09AC7258 and func_09ACF3A0 */
+typedef struct Unk09AC46B0_6E8 {
+    /* 0x0 */ short unk0; /* in use */
+    /* 0x2 */ unsigned char unk2;
+    /* 0x3 */ unsigned char unk3;
+    char pad4[0x1];
+    /* 0x5 */ unsigned char unk5; /* unk50A */
+    /* 0x6 */ unsigned short unk6; /* unk50E */
+    /* 0x8 */ unsigned short unk8; /* unk50C */
+    char padA[0x2];
+    /* 0xC */ float unkC[3]; /* unk200 */
+    /* 0x18 */ unsigned short unk18[3]; /* unk1F0, unk1F4, unk1F8 */
+    char pad1E[0x18];
+    /* 0x36 */ unsigned char unk36; /* unk298 */
+    /* 0x37 */ unsigned char unk37; /* unk299 */
+    /* 0x38 */ short unk38; /* unk414 */
+    /* 0x3A */ unsigned short unk3A; /* unk322 */
+    char pad3C[0x2];
+    /* 0x3E */ unsigned char unk3E_0 : 4; /* for unk29A */
+    unsigned char unk3E_4 : 4;
+    char pad3F[0x1];
+} Unk09AC46B0_6E8;
+
 /* The monsters: constructor func_09AC46B0_game_task (it calls the one of UnkObj_A), table D_089BBF78; the 60 kinds are made by
  * func_09AB15D8_game_task, 0x7A0 to 0x820 bytes, each with its own table. The bytes from 0x790 depend on the kind.
  * The virtual functions are named after their offset in the table; their types are those of the calls, and those of the
@@ -202,14 +225,14 @@ typedef struct Unk088CE05C {
 
 /* elements of Unk09A652A0: the counts are those of the units, and each table ends where the next one starts */
 typedef struct Unk089BB330_1224 {
-    /* 0x0 */ char *unk0;
+    /* 0x0 */ Unk09AC46B0 *unk0;
     /* 0x4 */ unsigned char unk4;
     /* 0x5 */ unsigned char unk5;
     char pad6[0x2];
 } Unk089BB330_1224;
 
 typedef struct Unk089BB330_12C4 {
-    /* 0x0 */ char *unk0;
+    /* 0x0 */ Unk09AC46B0 *unk0;
     /* 0x4 */ unsigned char unk4;
     char pad5[0x3];
 } Unk089BB330_12C4;

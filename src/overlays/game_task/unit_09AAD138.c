@@ -25,18 +25,18 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i)
 u8 func_09AAD138_game_task(UnkObj_A *arg0)
 {
     Unk09C121B0 *base;
-    char *e;
+    Unk09AC46B0 *e;
     s32 i;
     u8 k;
 
     if (arg0->unk29C != 0) {
         base = D_09C121B0_game_task;
         for (i = 0; i < 20; i++) {
-            e = get_entry(base, i);
-            if (e != 0 && arg0->unk3F0 == *(u8 *)(e + 0x1E4)) {
-                k = *(u8 *)(e + 0x1E8);
+            e = (Unk09AC46B0 *)get_entry(base, i);
+            if (e != 0 && arg0->unk3F0 == e->unk1E4) {
+                k = e->unk1E8;
                 if (k == 7 || k == 0x32 || k == 0x37 || k == 0x3A || k == 0x48) {
-                    if (*(s8 *)(e + 0x480) == 0) {
+                    if ((s8)e->unk480 == 0) {
                         break;
                     }
                     return 1;

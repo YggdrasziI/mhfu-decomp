@@ -26,7 +26,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C121B0 *D_09C121B0;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C421E8_game_sub(Unk09C18FD0_502C *);
-extern void func_09C425E0_game_sub(Unk09C18FD0_502C *, char *, char *);
+extern void func_09C425E0_game_sub(Unk09C18FD0_502C *, Unk09AC46B0 *, Unk09AC46B0 *);
 
 static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -37,8 +37,8 @@ static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
 
 void func_09C41E58_game_sub(void) {
     u16 id;
-    char *t;
-    char *e;
+    Unk09AC46B0 *t;
+    Unk09AC46B0 *e;
     Unk09C18FD0_502C *o;
     s32 k;
     s32 i;
@@ -55,9 +55,9 @@ void func_09C41E58_game_sub(void) {
             t = 0;
         } else {
             if (o->unkF == 0) {
-                t = (char *)func_088DCEBC(D_09A4F0C4, o->unk15);
+                t = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, o->unk15);
             } else {
-                t = (char *)get_entry(D_09C121B0, o->unk15);
+                t = (Unk09AC46B0 *)get_entry(D_09C121B0, o->unk15);
             }
             if (t == 0) {
                 o = o->unk4;
@@ -69,12 +69,12 @@ void func_09C41E58_game_sub(void) {
             if (i < 0 || i >= 20) {
                 e = 0;
             } else {
-                e = (char *)b->unk1220[i];
+                e = b->unk1220[i];
             }
             if (e == 0) {
                 continue;
             }
-            if (*(u16 *)(e + 0x29A) != o->unk18) {
+            if (e->unk29A != o->unk18) {
                 continue;
             }
             if (o->func_09B67628_game_task(0x80) != 0) {
@@ -88,7 +88,7 @@ void func_09C41E58_game_sub(void) {
                 j = 16;
             } else {
                 for (j = 0; j < 16; j++) {
-                    if (id == *(u16 *)(e + 0x33E + j * 2)) {
+                    if (id == (u16)e->unk33E[j]) {
                         break;
                     }
                 }
@@ -96,29 +96,29 @@ void func_09C41E58_game_sub(void) {
             if (j < 16) {
                 continue;
             }
-            if (*(u8 *)(e + 0x285) != 0) {
+            if (e->unk285 != 0) {
                 continue;
             }
-            if (*(s32 *)(e + 0x2F0) != 0) {
+            if (((s32)e->unk2F0) != 0) {
                 continue;
             }
             switch (o->unk1F) {
             case 9:
-                if (*(u8 *)(e + 0x280) == 4) {
+                if (e->unk280 == 4) {
                     continue;
                 }
-                if (*(u8 *)(e + 0x613) > 0) {
+                if (e->unk613 > 0) {
                     continue;
                 }
             case 8:
             case 12:
-                if (*(u8 *)(e + 0x280) == 2) {
+                if (e->unk280 == 2) {
                     continue;
                 }
-                if (*(s16 *)(e + 0x2E4) <= 0) {
+                if (e->unk2E4 <= 0) {
                     continue;
                 }
-                if (*(f32 *)(e + 0x204) < o->unk40.y - 150.0f) {
+                if (e->unk200.y < o->unk40.y - 150.0f) {
                     continue;
                 }
                 func_09C425E0_game_sub(o, t, e);
@@ -129,11 +129,11 @@ void func_09C41E58_game_sub(void) {
             }
         }
         for (k = 0; k < 4; k++) {
-            e = (char *)func_088DCEBC(D_09A4F0C4, k);
+            e = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, k);
             if (e == 0) {
                 continue;
             }
-            if (*(u16 *)(e + 0x29A) != o->unk18) {
+            if (e->unk29A != o->unk18) {
                 continue;
             }
             if (o->func_09B67628_game_task(0x400) != 0) {
@@ -147,7 +147,7 @@ void func_09C41E58_game_sub(void) {
                 j = 16;
             } else {
                 for (j = 0; j < 16; j++) {
-                    if (id == *(u16 *)(e + 0x33E + j * 2)) {
+                    if (id == (u16)e->unk33E[j]) {
                         break;
                     }
                 }
@@ -155,7 +155,7 @@ void func_09C41E58_game_sub(void) {
             if (j < 16) {
                 continue;
             }
-            if (*(u8 *)(e + 0x285) != 0) {
+            if (e->unk285 != 0) {
                 continue;
             }
             switch (o->unk1F) {

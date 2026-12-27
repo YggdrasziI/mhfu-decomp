@@ -25,21 +25,21 @@ s32 func_09AC88F0_game_task(void)
 {
     Unk09C121B0 *base;
     s32 i;
-    char *p;
+    Unk09AC46B0 *p;
 
     base = D_09C121B0_game_task;
     for (i = 0; i < 20; i++) {
-        p = slot_get(base, i);
-        if (p != 0 && (s32)((*(s32 *)(p + 4) & 1) != 0) != 0) {
-            switch (*(u8 *)(p + 0x1E8)) {
+        p = (Unk09AC46B0 *)slot_get(base, i);
+        if (p != 0 && (s32)((p->unk4 & 1) != 0) != 0) {
+            switch (p->unk1E8) {
             case 7:
             case 0x32:
-                if (*(s16 *)(p + 0x2E4) <= *(s16 *)(p + 0x41E) / 2) {
+                if (p->unk2E4 <= p->unk41E / 2) {
                     return 1;
                 }
                 break;
             case 0x37:
-                if (*(s16 *)(p + 0x2E4) <= *(s16 *)(p + 0x41E) / 2) {
+                if (p->unk2E4 <= p->unk41E / 2) {
                     return 1;
                 }
                 break;

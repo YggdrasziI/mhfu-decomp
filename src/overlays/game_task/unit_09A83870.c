@@ -61,7 +61,7 @@ char *func_09A83870_game_task(Unk089BB330 *self, u32 best0, u32 lim, s32 flag) {
     u32 best;
     char *res;
     s32 i;
-    char *e;
+    Unk09AC46B0 *e;
     s32 j;
     s32 k;
     char *r;
@@ -71,11 +71,11 @@ char *func_09A83870_game_task(Unk089BB330 *self, u32 best0, u32 lim, s32 flag) {
     best = best0;
     res = 0;
     for (i = 0; i < 20; i++) {
-        e = (char *)get_entry(D_09C121B0_game_task, i);
+        e = get_entry(D_09C121B0_game_task, i);
         if (e == 0) {
             continue;
         }
-        if ((s32)((*(u32 *)(e + 0x638) & 4) != 0) != 1) {
+        if ((s32)((e->unk638 & 4) != 0) != 1) {
             continue;
         }
         if (func_09A83E58_game_task((Unk09A652A0 *)self, (UnkObj_A *)e) == 1) {
@@ -104,22 +104,22 @@ char *func_09A83870_game_task(Unk089BB330 *self, u32 best0, u32 lim, s32 flag) {
             continue;
         }
         func_09A84CE0_game_task((Unk09A652A0 *)self, (UnkObj_A *)e, r, &v);
-        d = xz_dist(&self->unk200, &v) - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220);
+        d = xz_dist(&self->unk200, &v) - *(f32 *)(r + 0xC) * e->unk220.x;
         if (func_09A87428_game_task((Unk09A652A0 *)self, (UnkObj_A *)e) == 1) {
             if (d < (f32)best) {
-                res = e;
+                res = (char *)e;
                 best = (u32)d;
             }
-        } else if (*(u8 *)(e + 0x280) == 2) {
+        } else if (e->unk280 == 2) {
             if (d < (f32)lim &&
-                v.y - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220) < 300.0f + self->unk200.y &&
+                v.y - *(f32 *)(r + 0xC) * e->unk220.x < 300.0f + self->unk200.y &&
                 d < (f32)best) {
-                res = e;
+                res = (char *)e;
                 best = (u32)d;
             }
-        } else if (*(u8 *)(e + 0x280) != 4) {
+        } else if (e->unk280 != 4) {
             if (d < (f32)best) {
-                res = e;
+                res = (char *)e;
                 best = (u32)d;
             }
         }

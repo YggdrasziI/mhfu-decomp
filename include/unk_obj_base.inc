@@ -103,7 +103,7 @@
     /* 0x334 */ short unk334[4]; /* one for each track */
     /* 0x33C */ unsigned char unk33C;
     /* 0x33D */ unsigned char unk33D;
-    /* 0x33E */ short unk33E[16]; /* the size is not proven */
+    /* 0x33E */ short unk33E[16]; /* func_09C41E58_game_sub goes through all of it */
     /* 0x35E */ unsigned short unk35E;
     /* 0x360 */ unsigned short unk360;
     char pad362[0x2];

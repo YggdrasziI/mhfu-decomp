@@ -55,7 +55,7 @@
     /* 0x1220 */ char *unk1220;
     /* 0x1224 */ Unk089BB330_1224 unk1224[20];
     /* 0x12C4 */ Unk089BB330_12C4 unk12C4[20];
-    /* 0x1364 */ char *unk1364[20];
+    /* 0x1364 */ Unk09AC46B0 *unk1364[20];
     /* 0x13B4 */ short unk13B4;
     /* 0x13B6 */ short unk13B6[9];
     /* 0x13C8 */ unsigned char unk13C8;

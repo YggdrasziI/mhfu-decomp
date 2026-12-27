@@ -81,14 +81,14 @@ extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
 extern void func_08852E38(Unk089CC438 *, u8 *, u32 *, u32 *);
 extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
-extern s32 func_088DADD8(char *);
+extern s32 func_088DADD8(Unk088CE05C *);
 extern void func_0881B7F0(Unk089CBBEC *, char *, char *, s32, s16, s16);
-extern void func_0881B408(Unk089CBBEC *, char *, s32);
-extern void func_0881B5C4(Unk089CBBEC *, char *, s16, s16);
-extern s32 func_0882774C(Unk089CBBEC *, char *);
+extern void func_0881B408(Unk089CBBEC *, Unk088CE05C *, s32);
+extern void func_0881B5C4(Unk089CBBEC *, Unk088CE05C *, s16, s16);
+extern s32 func_0882774C(Unk089CBBEC *, Unk088CE05C *);
 extern void func_0881B9A0(Unk089CBBEC *, s16, s16, u8, s32, s32, u8);
 
-void func_0881AAA4(Unk089CBBEC *arg0, char *arg1, u8 arg2) {
+void func_0881AAA4(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 arg2) {
     u8 lvl;
     Box box;
     u32 a; /* filled by func_08852E38 */
@@ -147,7 +147,7 @@ void func_0881AAA4(Unk089CBBEC *arg0, char *arg1, u8 arg2) {
         }
         func_08890E38(D_08A631A8, 0);
         x = box.x + 0x46;
-        func_0881B384(arg0, x, box.y + box.h, arg1 + 0x4E8);
+        func_0881B384(arg0, x, box.y + box.h, (char *)&arg1->unk4E8);
         func_08890DFC(D_08A631A8, x, box.y + box.h * 6);
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
             func_08832884(arg0, arg0->unk536, text);
@@ -171,18 +171,18 @@ void func_0881AAA4(Unk089CBBEC *arg0, char *arg1, u8 arg2) {
         g = D_089CC438;
         func_08891474(D_08A631A8, x, box.y + box.h * 5, func_0885151C((Unk089CC438 *)g, D_089AC8CC), g->unk4A0.unk69248);
         xx = x + 4;
-        func_08891474(D_08A631A8, xx, box.y + box.h * 7, &D_08938594, *(s16 *)(arg1 + 0x41E));
-        func_08891474(D_08A631A8, xx, box.y + box.h * 8, &D_08938594, *(s16 *)(arg1 + 0x62E) / 3);
-        func_08891474(D_08A631A8, xx, box.y + box.h * 9, &D_08938594, (u16)(D_0893ABBC[func_0885CD18(D_08A62C54, *(u8 *)(arg1 + 0x4E9), *(u16 *)(arg1 + 0x4EA))] * (u16)func_088DADD8(arg1) / 100));
-        func_08891474(D_08A631A8, xx, box.y + box.h * 10, &D_08938594, *(u16 *)(arg1 + 0x422));
+        func_08891474(D_08A631A8, xx, box.y + box.h * 7, &D_08938594, arg1->unk41E);
+        func_08891474(D_08A631A8, xx, box.y + box.h * 8, &D_08938594, arg1->unk62E / 3);
+        func_08891474(D_08A631A8, xx, box.y + box.h * 9, &D_08938594, (u16)(D_0893ABBC[func_0885CD18(D_08A62C54, arg1->unk4E8.unk1, arg1->unk4E8.unk2)] * (u16)func_088DADD8(arg1) / 100));
+        func_08891474(D_08A631A8, xx, box.y + box.h * 10, &D_08938594, arg1->unk422);
         x = box.x + 0xC9;
-        func_08891474(D_08A631A8, x, box.y + box.h * 7, &D_08938594, (s16)*(f32 *)(arg1 + 0x39C));
-        func_08891474(D_08A631A8, x, box.y + box.h * 8, &D_08938594, (s16)*(f32 *)(arg1 + 0x3A0));
-        func_08891474(D_08A631A8, x, box.y + box.h * 9, &D_08938594, (s16)*(f32 *)(arg1 + 0x3A4));
-        func_08891474(D_08A631A8, x, box.y + box.h * 10, &D_08938594, (s16)*(f32 *)(arg1 + 0x3AC));
-        func_08891474(D_08A631A8, x, box.y + box.h * 11, &D_08938594, (s16)*(f32 *)(arg1 + 0x3A8));
+        func_08891474(D_08A631A8, x, box.y + box.h * 7, &D_08938594, (s16)arg1->unk39C);
+        func_08891474(D_08A631A8, x, box.y + box.h * 8, &D_08938594, (s16)arg1->unk3A0);
+        func_08891474(D_08A631A8, x, box.y + box.h * 9, &D_08938594, (s16)arg1->unk3A4);
+        func_08891474(D_08A631A8, x, box.y + box.h * 10, &D_08938594, (s16)arg1->unk3AC);
+        func_08891474(D_08A631A8, x, box.y + box.h * 11, &D_08938594, (s16)arg1->unk3A8);
         func_08890DE8(D_08A631A8, 0xE, 0xE);
-        func_0881B7F0(arg0, (char *)D_089CC438->unk4A0.unk69254.unk24E, arg1 + 0x4E8, D_0893B038, top, D_0893B03C);
+        func_0881B7F0(arg0, (char *)D_089CC438->unk4A0.unk69254.unk24E, (char *)&arg1->unk4E8, D_0893B038, top, D_0893B03C);
         break;
     case 1:
         func_0881B408(arg0, arg1, 0);

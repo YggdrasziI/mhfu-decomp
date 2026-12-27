@@ -35,23 +35,23 @@ static inline void ge_blend_fix(u8 c) {
     D_089CC000++;
 }
 
-static inline s32 is_flag20(char *p) {
-    return (*(s32 *)(p + 0x638) & 0x20) ? 1 : 0;
+static inline s32 is_flag20(Unk09AC46B0 *p) {
+    return (p->unk638 & 0x20) ? 1 : 0;
 }
 
 #define FADE(ofs) \
     func_08852618((Unk089CC438 *)((char *)D_089CC438), (f32)(D_089CC438->unk1C % 96 + (ofs)), D_09D54B98_em75, &a)
 #define SEL(y, n) if (is_flag20(p) == 0) e[8] = n; else e[8] = y
 
-void func_09D3E0E0_em75(char *p, s32 kind) {
+void func_09D3E0E0_em75(Unk09AC46B0 *p, s32 kind) {
     s32 n;
     u8 *idx;
     s32 i;
     u8 *e;
     f32 a;
 
-    n = (u8)func_08862748((UnkObj_A_50_0 *)(*(char **)(p + 0x50)), kind);
-    idx = func_08862768((UnkObj_A_50_0 *)(*(char **)(p + 0x50)), kind, 0);
+    n = (u8)func_08862748((UnkObj_A_50_0 *)(((char *)p->unk50.unk0)), kind);
+    idx = func_08862768((UnkObj_A_50_0 *)(((char *)p->unk50.unk0)), kind, 0);
     switch (kind) {
     case 2:
         ge_tex_offset_u((D_089CC438->unk1C & 0x3F) / 64.0f);
@@ -62,8 +62,8 @@ void func_09D3E0E0_em75(char *p, s32 kind) {
         break;
     }
     for (i = 0; i < n; i++, idx++) {
-        e = *(u8 **)(p + 0x58) + *idx * 16;
-        e[3] = *(u8 *)(p + 0x230);
+        e = ((u8 *)p->unk50.unk8) + *idx * 16;
+        e[3] = p->unk230;
         switch (kind) {
         case 1:
             switch (i) {
@@ -71,7 +71,7 @@ void func_09D3E0E0_em75(char *p, s32 kind) {
                 SEL(6, 4);
                 break;
             case 3:
-                if (!(*(u8 *)(p + 0x2B8) & 1)) e[3] = 0;
+                if (!(p->unk2B8 & 1)) e[3] = 0;
                 break;
             }
             break;
@@ -85,38 +85,38 @@ void func_09D3E0E0_em75(char *p, s32 kind) {
         case 3:
             switch (i) {
             case 2:
-                if (*(u8 *)(p + 0x582) >= 2) e[3] = 0;
+                if (p->unk57C[0].unk6 >= 2) e[3] = 0;
                 break;
             case 3:
                 if ((u8)func_09AD7708((UnkObj_A *)p, 1) == 1) e[3] = 0;
                 break;
             case 4:
-                if (*(u8 *)(p + 0x582) < 2) e[3] = 0;
+                if (p->unk57C[0].unk6 < 2) e[3] = 0;
                 break;
             case 5:
                 if ((u8)func_09AD7708((UnkObj_A *)p, 1) == 0) e[3] = 0;
                 break;
             case 7:
-                if (*(u8 *)(p + 0x592) >= 2) e[3] = 0;
+                if (p->unk57C[2].unk6 >= 2) e[3] = 0;
                 break;
             case 8:
-                if (*(u8 *)(p + 0x592) < 2) e[3] = 0;
+                if (p->unk57C[2].unk6 < 2) e[3] = 0;
                 break;
             }
             break;
         case 4:
             switch (i) {
             case 3:
-                if (*(u8 *)(p + 0x5B2) >= 2) e[3] = 0;
+                if (p->unk57C[6].unk6 >= 2) e[3] = 0;
                 break;
             case 4:
-                if (*(u8 *)(p + 0x5A2) >= 2) e[3] = 0;
+                if (p->unk57C[4].unk6 >= 2) e[3] = 0;
                 break;
             case 5:
-                if (*(u8 *)(p + 0x5B2) < 2) e[3] = 0;
+                if (p->unk57C[6].unk6 < 2) e[3] = 0;
                 break;
             case 6:
-                if (*(u8 *)(p + 0x5A2) < 2) e[3] = 0;
+                if (p->unk57C[4].unk6 < 2) e[3] = 0;
                 break;
             case 7:
                 SEL(5, 3);
@@ -125,10 +125,10 @@ void func_09D3E0E0_em75(char *p, s32 kind) {
                 SEL(5, 2);
                 break;
             case 9:
-                if (*(u16 *)(p + 0x324) == 0x429 || *(u16 *)(p + 0x324) == 0x43B) e[3] = 0;
+                if (p->unk324[0] == 0x429 || p->unk324[0] == 0x43B) e[3] = 0;
                 break;
             case 10:
-                if (*(u16 *)(p + 0x324) != 0x429 && *(u16 *)(p + 0x324) != 0x43B) e[3] = 0;
+                if (p->unk324[0] != 0x429 && p->unk324[0] != 0x43B) e[3] = 0;
                 break;
             }
             break;
@@ -175,21 +175,21 @@ void func_09D3E0E0_em75(char *p, s32 kind) {
                 }
                 break;
             case 3:
-                if (!(*(u8 *)(p + 0x2B8) & 1) || *(u16 *)(p + 0x324) == 0x429 || *(u16 *)(p + 0x324) == 0x43B) {
+                if (!(p->unk2B8 & 1) || p->unk324[0] == 0x429 || p->unk324[0] == 0x43B) {
                     e[3] = 0;
                 } else {
                     SEL(6, 4);
                 }
                 break;
             case 5:
-                if (*(u16 *)(p + 0x324) == 0x429 || *(u16 *)(p + 0x324) == 0x43B) {
+                if (p->unk324[0] == 0x429 || p->unk324[0] == 0x43B) {
                     e[3] = 0;
                 } else {
                     SEL(6, 4);
                 }
                 break;
             case 6:
-                if (*(u16 *)(p + 0x324) != 0x429 && *(u16 *)(p + 0x324) != 0x43B) {
+                if (p->unk324[0] != 0x429 && p->unk324[0] != 0x43B) {
                     e[3] = 0;
                 } else {
                     SEL(6, 4);
@@ -216,7 +216,7 @@ void func_09D3E0E0_em75(char *p, s32 kind) {
                 }
                 break;
             default:
-                ge_blend_fix(*(u8 *)(p + 0x230));
+                ge_blend_fix(p->unk230);
                 break;
             }
             break;
@@ -231,12 +231,12 @@ void func_09D3E0E0_em75(char *p, s32 kind) {
                 }
                 break;
             case 1:
-                if (is_flag20(p) == 0 || *(u16 *)(p + 0x324) == 0x429 || *(u16 *)(p + 0x324) == 0x43B) {
+                if (is_flag20(p) == 0 || p->unk324[0] == 0x429 || p->unk324[0] == 0x43B) {
                     e[3] = 0;
                 }
                 break;
             case 2:
-                if (is_flag20(p) == 0 || (*(u16 *)(p + 0x324) != 0x429 && *(u16 *)(p + 0x324) != 0x43B)) {
+                if (is_flag20(p) == 0 || (p->unk324[0] != 0x429 && p->unk324[0] != 0x43B)) {
                     e[3] = 0;
                 }
                 break;
@@ -245,7 +245,7 @@ void func_09D3E0E0_em75(char *p, s32 kind) {
         case 9:
             switch (i) {
             case 0:
-                if (is_flag20(p) == 0 || *(u8 *)(p + 0x2B8) & 1) {
+                if (is_flag20(p) == 0 || p->unk2B8 & 1) {
                     e[3] = 0;
                 } else {
                     FADE(4);

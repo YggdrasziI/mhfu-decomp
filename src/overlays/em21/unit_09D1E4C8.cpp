@@ -27,17 +27,17 @@ static inline char *get_entry(Mgr *base, s32 i) {
 
 u8 func_09D1E4C8_em21(Unk089BB990 *self, char *p) {
     s16 i;
-    char *e;
+    Unk09AC46B0 *e;
     u32 f;
     u16 *q = (u16 *)(p + 0x29A);
 
     for (i = 0; i < 20; i++) {
-        e = get_entry((Mgr *)(char *)D_09C121B0, i);
+        e = (Unk09AC46B0 *)get_entry((Mgr *)(char *)D_09C121B0, i);
         if (e != 0) {
-            if (e != (char *)self && (s32)((*(u32 *)(e + 4) & 1) != 0) != 0) {
-                f = *(u32 *)(e + 0x638);
-                if ((s32)((f & 0x8000) != 0) != 0 && (s32)(*(u16 *)(e + 0x29A) == *q) != 0) {
-                    if ((s32)((f & 0x40) != 0) != 0 || (*(u8 *)(e + 0x298) == 4 && *(u8 *)(e + 0x299) == 0xF)) {
+            if (e != self && (s32)(((u32)e->unk4 & 1) != 0) != 0) {
+                f = e->unk638;
+                if ((s32)((f & 0x8000) != 0) != 0 && (s32)(e->unk29A == *q) != 0) {
+                    if ((s32)((f & 0x40) != 0) != 0 || (e->unk298 == 4 && e->unk299 == 0xF)) {
                         return 0;
                     }
                 }
