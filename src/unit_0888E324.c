@@ -3,13 +3,15 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_camera.h"
+
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
 typedef float f32;
 
-void func_0888E324(char *arg0, s32 arg1) {
-    *(s8 *)(arg0 + 0x9C) = 1;
-    *(s16 *)(arg0 + 0x94) = (s16) (arg1 - 1);
-    *(f32 *)(arg0 + 0x190) = (f32) (1.0f / (f32) arg1);
+void func_0888E324(Unk089CBBE4_B0 *arg0, s32 arg1) {
+    arg0->unk9C = 1;
+    arg0->unk94 = (s16) (arg1 - 1);
+    arg0->unk190 = (f32) (1.0f / (f32) arg1);
 }

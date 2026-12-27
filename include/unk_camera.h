@@ -203,13 +203,24 @@ typedef struct Unk089CBBE4_B0_A0_5_6C {
     /* 0x6 */ short unk6;
 } Unk089CBBE4_B0_A0_5_6C;
 
+/* a command of the camera, read by func_0888B1C0 */
+typedef struct Unk089CBBE4_B0_A0_5_40 {
+    /* 0x0 */ signed char unk0; /* the command */
+    /* 0x1 */ signed char unk1; /* its size, in words */
+    /* 0x2 */ union {
+        signed char b[2];
+        short h;
+    } unk2;
+    /* 0x4 */ int unk4[1]; /* the other parameters, their number depends on the command */
+} Unk089CBBE4_B0_A0_5_40;
+
 typedef struct Unk089CBBE4_B0_A0_5 {
     /* 0x0 */ VecA4 unk0;
     /* 0x10 */ VecA4 unk10;
     /* 0x20 */ VecA4 unk20;
     /* 0x30 */ VecA4 unk30;
-    /* 0x40 */ char *unk40; /* next command */
-    /* 0x44 */ char *unk44;
+    /* 0x40 */ Unk089CBBE4_B0_A0_5_40 *unk40; /* next command */
+    /* 0x44 */ Unk089CBBE4_B0_A0_5_40 *unk44;
     /* 0x48 */ unsigned char unk48;
     /* 0x49 */ unsigned char unk49;
     /* 0x4A */ unsigned char unk4A;
@@ -229,7 +240,7 @@ typedef struct Unk089CBBE4_B0_A0_5 {
     /* 0x6A */ short unk6A;
     /* 0x6C */ Unk089CBBE4_B0_A0_5_6C unk6C[4];
     /* 0x8C */ unsigned char unk8C[4];
-    /* 0x90 */ char *unk90;
+    /* 0x90 */ Unk089CBBE4_B0_A0_5_40 *unk90;
     /* 0x94 */ float unk94;
     /* 0x98 */ unsigned char unk98;
     /* 0x99 */ unsigned char unk99;

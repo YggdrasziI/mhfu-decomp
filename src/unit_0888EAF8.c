@@ -210,7 +210,7 @@ static inline float cos_vfpu(float x) {
     return r;
 }
 
-void func_0888EAF8(Unk089CBBE4_B0 *arg0, char *arg1) {
+void func_0888EAF8(Unk089CBBE4_B0 *arg0, Unk089CBBE4_B0_A0_5_40 *arg1) {
     s16 ang[2];
     Pl *pl;
     Unk089CBBE4_B0_A0_5 *c;
