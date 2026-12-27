@@ -12,9 +12,11 @@ extern "C" {
 extern void memset(void *, s32, s32);
 }
 
+#pragma optimize_for_size off
+
 Unk089CC438::Unk089CC438() {
     s32 i;
-    char *p;
+    s32 j;
 
     unk6AF14 = 0;
     unk6AF0E = 0xFF;
@@ -27,16 +29,11 @@ Unk089CC438::Unk089CC438() {
     unk47C = 0;
     unk424 = 0;
     memset(&unk4A0, 0, 0x6A938);
-    i = 0;
-    p = (char *)this;
-    for (; i < 20; i++) {
-        *(u16 *)(p + 0x47D4) = 0xFFFF;
-        *(u16 *)(p + 0x47D6) = 0xFFFF;
-        *(u16 *)(p + 0x47D8) = 0xFFFF;
-        *(u16 *)(p + 0x47DA) = 0xFFFF;
-        *(u16 *)(p + 0x47DC) = 0xFFFF;
-        *(u16 *)(p + 0x47DE) = 0xFFFF;
-        p += 0x20;
+    for (i = 0; i < 20; i++) {
+        unk4A0.unk4334[i].unk0 = 0xFFFF;
+        for (j = 0; j < 5; j++) {
+            unk4A0.unk4334[i].unk2[j] = 0xFFFF;
+        }
     }
     unk30[0].unk0 = 0;
     unk30[1].unk0 = 0;

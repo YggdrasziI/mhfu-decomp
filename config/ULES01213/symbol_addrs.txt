@@ -507,3 +507,5 @@ func_0880C690 = 0x0880C690; // type:func size:0x150
 D_089B1FF0 = 0x089B1FF0; // size:0xB0
 // one table of 8 records of 0x20 bytes, the settings of the camera (func_08886B68); func_08814BE0 reads records 1 to 5 field by field
 D_08933AE0 = 0x08933AE0; // size:0x100
+// one constant of three words, copied whole on the stack by func_08855F98
+D_0899CBFC = 0x0899CBFC; // size:0xC

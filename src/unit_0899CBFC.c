@@ -6,16 +6,9 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-u32 D_0899CBFC[1] = {
-    0x00000002,
-};
-
-u32 D_0899CC00[1] = {
-    0x00000003,
-};
-
-u32 D_0899CC04[1] = {
-    0x00000005,
+/* how many draws in each row, at least (func_08855F98) */
+u32 D_0899CBFC[3] = {
+    2, 3, 5,
 };
 
 u32 D_0899CC08[61] = {
