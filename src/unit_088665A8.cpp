@@ -17,17 +17,17 @@ extern void func_08859C40(void *, UnkObj_A *);
 void func_088665A8(Unk08A62C5C *arg0) {
     s32 i;
     char *p;
-    UnkObj_A *o;
-    UnkObj_A *next;
+    Unk09A652A0 *o;
+    Unk09A652A0 *next;
 
     for (i = 0, p = (char *)arg0; i < 15; i++) {
-        o = *(UnkObj_A **)(p + 0x80028);
+        o = (Unk09A652A0 *)(*(UnkObj_A **)(p + 0x80028));
         if (o != 0) {
-            next = *(UnkObj_A **)((char *)o + 0x1C4);
+            next = (Unk09A652A0 *)((o->unk1C4));
             delete o;
             func_08859C40(&arg0->unk80000, o);
             if (next != 0) do {
-                o = *(UnkObj_A **)((char *)next + 0x1C4);
+                o = (Unk09A652A0 *)((next->unk1C4));
                 delete next;
                 func_08859C40(&arg0->unk80000, next);
                 next = o;

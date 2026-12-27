@@ -26,7 +26,7 @@ void Unk089BAD98::func_09A6D748_arcade_task() {
     o = func_088DCEBC(D_09A4F0C4, 5);
     o->unk4 |= 4;
     g = D_089CC01C;
-    *(s32 *)((char *)g + 0x30) = g->unk1C;
+    g->unk30 = g->unk1C;
     g->unk1C = 0;
     this->unk90 = 0;
     func_09A6AFE0_arcade_task(1);

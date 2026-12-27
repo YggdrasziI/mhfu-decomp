@@ -145,7 +145,7 @@ void func_09AB3F30_lobby_task(Unk088CE05C *p) {
         g = D_089CBBEC;
         g->unk534 = 9;
         func_08890E08(D_08A631A8, 0);
-        func_08825DA8((Unk089CBBEC *)g);
+        func_08825DA8(g);
         func_08890E38(D_08A631A8, 0);
         func_08890DE8(D_08A631A8, 14, 14);
         w = 0x78;
@@ -172,7 +172,7 @@ void func_09AB3F30_lobby_task(Unk088CE05C *p) {
                     *(s32 *)((char *)e + 0x48) |= 8;
                 }
             }
-            *(u8 *)((char *)D_09B23940_lobby_task + 6) = func_09A93AF8_lobby_task(D_09B23940_lobby_task);
+            D_09B23940_lobby_task->unk6 = func_09A93AF8_lobby_task(D_09B23940_lobby_task);
             p->unk564 = 0;
             p->unk614 &= ~0x1000;
             D_09CFBBF0->unk8 = 2;

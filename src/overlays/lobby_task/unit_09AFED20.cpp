@@ -21,7 +21,7 @@ void Unk089BB26C::func_09AFED20_lobby_task(u8 a1, char *a2, u8 a3, Vec *a4, Vec 
     this->unkC = 0;
     PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)((char *)this + 0x1C) = pm;
+        *(PMF *)&this->unk1C = pm;
     }
     this->unk54 = a1;
     this->unk50 = a2;

@@ -44,14 +44,14 @@ extern u8 func_09C275C8_game_sub(Unk09CFBBC8 *);
 extern void func_09C1C0F0_game_sub(Unk09CFB898 *, s32);
 extern void func_09C1BF90_game_sub(Unk09CFB898 *);
 
-static inline u8 same_id(char *g, char *p)
+static inline u8 same_id(Unk089CC438 *g, char *p)
 {
-    if (*(u8 *)(g + 0x6992C) == 1 && *p != 0) {
-        u8 b = *(u8 *)(g + 0x6992F);
+    if (g->unk4A0.unk69254.unk238 == 1 && *p != 0) {
+        u8 b = g->unk4A0.unk69254.unk23B;
         if ((s8)b == -1) {
             return 0;
         }
-        if (memcmp(g + b * 0x70 + 0x6975C, p + 0x60, 0x10) == 0) {
+        if (memcmp((char *)g + b * 0x70 + 0x6975C, p + 0x60, 0x10) == 0) {
             return 1;
         }
     }
@@ -120,7 +120,7 @@ void func_09C1AEC0_game_sub(Unk09CFB898 *a0)
             if (*p == 0) {
                 continue;
             }
-            if (same_id((char *)g, p) == 1) {
+            if (same_id(g, p) == 1) {
                 e->unk4 = 7;
                 e->unk8 = 0x11;
                 e[1].unk1 = 1;

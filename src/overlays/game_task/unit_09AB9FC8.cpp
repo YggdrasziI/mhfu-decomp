@@ -22,49 +22,49 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 s32 func_09AB9FC8_game_task(Unk09AC46B0 *self, u8 id, f32 *out, s32 flag);
 }
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 s32 func_09AB9FC8_game_task(Unk09AC46B0 *self, u8 id, f32 *out, s32 flag) {
-    char *e;
+    Unk088CE05C *e;
 
     if ((signed char)flag == 0 && self->unk50A == 13) {
         if (id == 0xFF) {
             return 0;
         }
-        e = get_entry(D_09C121B0_game_task, id);
+        e = (Unk088CE05C *)get_entry(D_09C121B0_game_task, id);
         if (e == 0) {
             return 0;
         }
-        out[0] = *(f32 *)(e + 0x200);
-        out[1] = *(f32 *)(e + 0x204);
-        out[2] = *(f32 *)(e + 0x208);
+        out[0] = e->unk200.x;
+        out[1] = e->unk200.y;
+        out[2] = e->unk200.z;
     } else if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
         if (id == 0xFF) {
             return 0;
         }
-        e = (char *)func_088DCEBC(D_09A4F0C4, id);
+        e = func_088DCEBC(D_09A4F0C4, id);
         if (e == 0) {
             return 0;
         }
-        out[0] = *(f32 *)(e + 0x200);
-        out[1] = *(f32 *)(e + 0x204);
-        out[2] = *(f32 *)(e + 0x208);
+        out[0] = e->unk200.x;
+        out[1] = e->unk200.y;
+        out[2] = e->unk200.z;
     } else {
         if (id == 0xFF) {
             return 0;
         }
-        e = (char *)func_088DCEBC(D_09A4F0C4, id);
+        e = func_088DCEBC(D_09A4F0C4, id);
         if (e == 0) {
             return 0;
         }
-        out[0] = *(f32 *)(e + 0x200);
-        out[1] = *(f32 *)(e + 0x204);
-        out[2] = *(f32 *)(e + 0x208);
+        out[0] = e->unk200.x;
+        out[1] = e->unk200.y;
+        out[2] = e->unk200.z;
     }
     return 1;
 }

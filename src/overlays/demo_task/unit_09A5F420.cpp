@@ -41,7 +41,7 @@ void Unk089BAC80::func_09A5F420_demo_task() {
         {
             Unk089CC01C *p = D_089CC01C;
 
-            *(s32 *)((char *)p + 0x30) = p->unk1C;
+            p->unk30 = p->unk1C;
             p->unk1C = 0;
         }
         func_088B96D8(D_089CC434, 0, 0);

@@ -40,7 +40,6 @@ static inline s32 in_frames(Unk09A652A0 *p, f32 lo, f32 hi) {
     return r;
 }
 
-
 void func_09BAB940_game_task(Unk09A652A0 *p, s32 arg1) {
     switch (p->unk1D5) {
     case 0:
@@ -48,14 +47,14 @@ void func_09BAB940_game_task(Unk09A652A0 *p, s32 arg1) {
         case 0:
         default:
             p->unk614 |= 0x800;
-            (p->unk1D5)++;
+            p->unk1D5++;
             p->unk1D7 = 0xFF;
             p->unk414 = 0;
             func_09A6F4C0_game_task(p, 0, 1, 0);
             func_088D5C74(p, 0x57B, 4, 0);
             func_08865CEC(p, 0);
             func_09B62E48_game_task(D_09C18FD0_game_task, p, 0x3B, 0);
-            *(s16 *)((char *)p + 0x468) = 0x28;
+            p->unk468 = 0x28;
             break;
         case 1:
         case 2:
@@ -87,11 +86,11 @@ void func_09BAB940_game_task(Unk09A652A0 *p, s32 arg1) {
                 }
                 func_08865CEC(p, 0);
                 func_09A6F4C0_game_task(p, 0, 1, 0);
-                *(s16 *)((char *)p + 0x468) = 0x28;
+                p->unk468 = 0x28;
                 break;
             case 1:
                 if (!(p->unk80.unk10[0].unk2C & 1)) {
-                    (p->unk1D5)++;
+                    p->unk1D5++;
                     p->unk1D7 = 0xFF;
                     p->unk414 = 0;
                     switch (arg1) {
@@ -127,11 +126,11 @@ void func_09BAB940_game_task(Unk09A652A0 *p, s32 arg1) {
             func_09C5F6E0(p, 0x11, 5, 0);
         }
         if (p->unk1D7 == 0xFF && (u8)in_frames(p, 28.0f, 68.0f)) {
-            p->unk1D7 = func_09BAD868_game_task((Unk09A652A0 *)p);
-            p->unk1D7 = func_09BAD8E8_game_task((Unk09A652A0 *)p, 3, p->unk1D7, 1);
+            p->unk1D7 = func_09BAD868_game_task(p);
+            p->unk1D7 = func_09BAD8E8_game_task(p, 3, p->unk1D7, 1);
         }
         if ((u8)func_08864408(68.0f, &p->unk80, 0) != 0 && p->unk1D7 != 0xFF) {
-            func_09BAD8E8_game_task((Unk09A652A0 *)p, 3, p->unk1D7, 0);
+            func_09BAD8E8_game_task(p, 3, p->unk1D7, 0);
         } else if ((u8)in_frames(p, 80.0f, 128.0f)) {
             func_09A8B000_game_task(p);
         }

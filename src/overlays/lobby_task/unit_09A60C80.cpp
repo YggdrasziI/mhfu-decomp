@@ -93,12 +93,12 @@ extern "C" void func_09A60C80_lobby_task(Unk09B22D70_12B10 *arg0, u16 pad) {
         n = *(u16 *)&arg0->unk18;
         if (n != 0) {
             func_09AB53C8_lobby_task(((char *)arg0->unk34), 1, 2, (u16)n - 1,
-                                     *(u8 *)((char *)q + 0x4E0), 1, 0, 0);
+                                     q->unk4E0, 1, 0, 0);
         } else {
             func_09AB53C8_lobby_task(((char *)arg0->unk34), 1, 2, (q)->unk532,
-                                     *(u8 *)((char *)q + 0x4E0), 1, 0, 0);
+                                     q->unk4E0, 1, 0, 0);
         }
-        func_09AB7428_lobby_task(((char *)arg0->unk34));
+        func_09AB7428_lobby_task((char *)arg0->unk34);
     case 2:
         (((Unk088CE05C *)arg0->unk34))->vfunc_14();
         func_09AB5558_lobby_task(((char *)arg0->unk34), arg0->unk30);

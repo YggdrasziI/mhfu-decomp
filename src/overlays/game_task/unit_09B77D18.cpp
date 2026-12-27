@@ -1,5 +1,10 @@
 #include "unk_lists.h"
 #include "unk_objects.h"
+#include "unk_monsters.h"
+#include "unk_nodes.h"
+#include "unk_ground.h"
+#include "unk_player.h"
+#include "unk_main.h"
 #pragma optimize_for_size off
 /* unit_09B77D18: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B77D18_game_task.
@@ -28,11 +33,11 @@ typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
 extern "C" {
 
-extern char *D_09C121B0_game_task;
-extern char *D_09C18FD0_game_task;
-extern char *D_09D1A060;
-extern char *D_09A4F0C4;
-extern char *D_08A631A0;
+extern Unk09C121B0 *D_09C121B0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
+extern Unk09D1A060 *D_09D1A060;
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern Unk08A631A0 *D_08A631A0;
 extern s8 D_089AA1C8[];
 extern s32 D_09BFFE08_game_task[];
 extern s16 D_09C00698_game_task[];
@@ -51,12 +56,12 @@ extern F3 D_09C014D0_game_task[];
 extern f32 D_09C015E8_game_task[];
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08866284(UnkObj_A *);
-extern u16 func_088900C4(char *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern UnkObj_A *func_088DCEBC(void *, s32);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern Unk09C18FD0_50A0 *func_09B66C68_game_task(char *);
-extern f32 func_09C3DA00(char *, Vec *);
-extern f32 func_09C3FB70(char *, Vec *, s32);
+extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
+extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 
 static inline UnkObj_A *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -193,7 +198,7 @@ void Unk089BD428::vfunc_20() {
     UnkObj_A *own2;
 
     p = this->unk130;
-    own = get_entry(D_09C121B0_game_task, this->unk15);
+    own = get_entry((char *)D_09C121B0_game_task, this->unk15);
     this->func_09B67638_game_task(0x200);
     this->unk3C = 0;
     this->unk18 = own->unk29A;

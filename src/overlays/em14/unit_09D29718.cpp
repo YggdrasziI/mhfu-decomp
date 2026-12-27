@@ -20,11 +20,11 @@ extern Unk09C121B0 *D_09C121B0;
 extern char D_09D2FBA0_em14[];
 extern s32 D_09D2F788_em14[];
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline f32 abs_vfpu(f32 x) {
@@ -39,32 +39,32 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-static inline void set_pmf(char *o) {
+static inline void set_pmf(Unk089BE930 *o) {
     PMF pm = &Unk09C18FD0_502C::vfunc_24;
 
     if (pm) {
-        *(PMF *)(o + 0x78) = pm;
+        *(PMF *)&o->unk78 = pm;
     }
 }
 
 void Unk089BE930::vfunc_20() {
-    char *o = (char *)this;
-    char *e;
+    Unk089BE930 *o = this;
+    Unk09AC46B0 *e;
     s32 a;
     s32 b;
 
-    e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
+    e = get_entry(D_09C121B0, o->unk15);
     this->func_09B67638_game_task(0x20);
-    this->func_09B674C0_game_task((UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D2FBA0_em14);
-    *(s32 *)(o + 0x34) = D_09D2F788_em14[*(u8 *)(o + 0x26)];
-    *(s32 *)(o + 0x38) = 0;
-    *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);
-    if (*(u8 *)(o + 0x1C) != 0) {
-        a = abs_vfpu(*(s16 *)(e + 0x334) % 100);
-        b = abs_vfpu((f32)(u32)*(u16 *)(e + 0x32C));
-        *(u8 *)(o + 0x1C) += (u8)(a - b - 1);
-        if (*(s8 *)(o + 0x1C) < 0) {
-            *(u8 *)(o + 0x1C) = 0;
+    this->func_09B674C0_game_task(e, o->unkD, D_09D2FBA0_em14);
+    o->unk34 = D_09D2F788_em14[o->unk26];
+    o->unk38 = 0;
+    o->unk18 = e->unk29A;
+    if (o->unk1C != 0) {
+        a = abs_vfpu(e->unk334[0] % 100);
+        b = abs_vfpu((f32)(u32)e->unk32C[0]);
+        o->unk1C += (u8)(a - b - 1);
+        if ((s8)o->unk1C < 0) {
+            o->unk1C = 0;
         }
     }
     this->func_09B671B8_game_task();

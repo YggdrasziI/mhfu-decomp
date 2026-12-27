@@ -57,7 +57,7 @@ void func_09BA1008_game_task(Unk09A652A0 *obj, s32 kind) {
     case 0:
         obj->unk614 |= 0x800;
         obj->unk1D7 = 0;
-        *(s16 *)((char *)obj + 0x468) = 0x3C;
+        obj->unk468 = 0x3C;
         switch (kind) {
         case 0:
         default:
@@ -83,14 +83,14 @@ void func_09BA1008_game_task(Unk09A652A0 *obj, s32 kind) {
             case 3: {
             s32 a = obj->unk1F4 - 0x2000;
             obj->unk1F4 = a & 0xFFFF;
-            *(s16 *)((char *)obj + 0x320) = a;
+            obj->unk320 = a;
             func_088D5C74(obj, 0x58E, 0, 0);
             break;
         }
             case 4: {
             s32 a = obj->unk1F4 - 0x2000;
             obj->unk1F4 = a & 0xFFFF;
-            *(s16 *)((char *)obj + 0x320) = a;
+            obj->unk320 = a;
             func_088D5C74(obj, 0x591, 0, 0);
             break;
         }
@@ -131,7 +131,7 @@ void func_09BA1008_game_task(Unk09A652A0 *obj, s32 kind) {
             v.x = 30.0f;
             v.y = 0.0f;
             v.z = -150.0f;
-            vec_xform((Mtx *)((char *)obj + 0x10), &v, &r);
+            vec_xform((Mtx *)obj->unk10, &v, &r);
             v.x = obj->unk200.x + r.x;
             v.y = 15.0f + (obj->unk200.y + r.y);
             v.z = obj->unk200.z + r.z;
@@ -139,7 +139,7 @@ void func_09BA1008_game_task(Unk09A652A0 *obj, s32 kind) {
             func_08812F90(D_089CBBE4, 0, obj);
         }
         if ((u8)in_range(obj, 116.0f, 192.0f) != 0) {
-            func_09BA2D68_game_task((Unk09A652A0 *)obj, 2);
+            func_09BA2D68_game_task(obj, 2);
         }
         break;
     case 2:
@@ -156,7 +156,7 @@ void func_09BA1008_game_task(Unk09A652A0 *obj, s32 kind) {
             break;
         }
         if ((u8)in_range(obj, 116.0f, 192.0f) != 0) {
-            func_09BA2D68_game_task((Unk09A652A0 *)obj, 2);
+            func_09BA2D68_game_task(obj, 2);
         }
         break;
     }

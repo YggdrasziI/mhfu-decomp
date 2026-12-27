@@ -149,7 +149,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
     Vec off;
     f32 scale;
     f32 savedY;
-    UnkObj_A *ow;
+    Unk09A652A0 *ow;
     Unk089BDFD0_60 *e;
     Mtx *m;
     s16 n;
@@ -160,7 +160,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
     u16 bits;
 
     n = D_09CF5BA8_game_sub[this->unk24];
-    ow = this->unkC;
+    ow = (Unk09A652A0 *)this->unkC;
     e = this->unk60;
     switch (this->unk24) {
     case 3:
@@ -220,7 +220,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
         this->unk2A = 0;
         this->unk2B = 0;
         this->unk40 = 0;
-        this->unk3A = (*(u32 *)((char *)ow + 0x638) & 0x20) != 0;
+        this->unk3A = (ow->unk638 & 0x20) != 0;
         this->unk3C = this->unkC->unk220.x;
         break;
     case 13:

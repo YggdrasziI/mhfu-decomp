@@ -10,6 +10,7 @@
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
@@ -46,7 +47,7 @@ extern u16 func_0885ACA8(Unk08A62C50 *, u16, s16);
 extern s32 func_0885AED0(Unk08A62C50 *, u16);
 extern s16 func_0885B9E0(Unk08A62C50 *, u16, s16);
 extern s32 func_0885C33C(Unk08A62C50 *, u16);
-extern void func_088D893C(char *);
+extern void func_088D893C(Unk088CE05C *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088FD168(Unk09A5242C *, Unk089CC438_4A58 *);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
@@ -80,7 +81,7 @@ static inline void reset(Unk09B22D70 *self) {
 void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
     char buf[0x100];
     Unk088CE05C *obj;
-    UnkObj_A *pl;
+    Unk089BB034 *pl;
     char *ent;
     char *s1;
     char *s3;
@@ -96,14 +97,14 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
     u8 off;
 
     obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    pl = *(UnkObj_A **)((char *)obj + 0x2F4);
+    pl = (Unk089BB034 *)((obj->unk2F4));
     if (pl == 0) {
         reset(self);
         return;
     }
     switch (self->unk14[0]) {
         case 0:
-            func_09A95C08_lobby_task(self, pl);
+            func_09A95C08_lobby_task(self, (UnkObj_A *)pl);
             self->unk14[0] += 1;
             break;
         case 1:
@@ -368,7 +369,7 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                             func_0884FAC4(D_089CC438, 0x16F);
                             break;
                         case 0x32:
-                            p = (u8 *)((char *)D_089CC438 + 0x6AC3B);
+                            p = &D_089CC438->unk4A0.unk6A79B;
                             if (*p > 99) {
                                 *p = 99;
                             }
@@ -377,7 +378,7 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                             }
                             break;
                         case 0x33:
-                            p = (u8 *)((char *)D_089CC438 + 0x6AC3C);
+                            p = &D_089CC438->unk4A0.unk6A79C;
                             if (*p > 99) {
                                 *p = 99;
                             }
@@ -708,7 +709,7 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                         case 0x4e:
                             if (func_09A9F888_lobby_task(self, 0x394, 2) == 1) {
                                 D_089CC438->unk4A0.unk69254.unk4 -= 10;
-                                q = (s8 *)((char *)D_089CC438 + 0x696f8);
+                                q = &D_089CC438->unk4A0.unk69254.unk4;
                                 if (*q < 0) {
                                     *q = 0;
                                 }
@@ -718,7 +719,7 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                         case 0x4f:
                             if (func_09A9F888_lobby_task(self, 0x394, 3) == 1) {
                                 D_089CC438->unk4A0.unk69254.unk5 -= 10;
-                                q = (s8 *)((char *)D_089CC438 + 0x696f9);
+                                q = &D_089CC438->unk4A0.unk69254.unk5;
                                 if (*q < 0) {
                                     *q = 0;
                                 }
@@ -728,7 +729,7 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                         case 0x50:
                             if (func_09A9F888_lobby_task(self, 0x394, 4) == 1) {
                                 D_089CC438->unk4A0.unk69254.unk6 -= 10;
-                                q = (s8 *)((char *)D_089CC438 + 0x696fa);
+                                q = &D_089CC438->unk4A0.unk69254.unk6;
                                 if (*q < 0) {
                                     *q = 0;
                                 }
@@ -738,7 +739,7 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                         case 0x51:
                             if (func_09A9F888_lobby_task(self, 0x395, 2) == 1) {
                                 D_089CC438->unk4A0.unk69254.unk7 -= 10;
-                                q = (s8 *)((char *)D_089CC438 + 0x696fb);
+                                q = &D_089CC438->unk4A0.unk69254.unk7;
                                 if (*q < 0) {
                                     *q = 0;
                                 }
@@ -771,7 +772,7 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                                             num = 0;
                                         }
                                         func_0885ACA8(D_08A62C50, *(u16 *)(ent + 0x12), -have);
-                                        func_088D893C((char *)obj);
+                                        func_088D893C(obj);
                                     }
                                     if (num > 0) {
                                         func_0885B9E0(D_08A62C50, self->unk12DA4[0].unk0, num);
@@ -872,11 +873,11 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                         case 0x66:
                             break;
                     }
-                    *(u8 *)((char *)pl + 0x483) = 0;
+                    pl->unk483 = 0;
                     reset(self);
                     break;
             }
-            func_09A98288_lobby_task(self, pl);
+            func_09A98288_lobby_task(self, (UnkObj_A *)pl);
             break;
     }
 }

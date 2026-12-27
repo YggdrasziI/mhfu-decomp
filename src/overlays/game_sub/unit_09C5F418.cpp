@@ -25,21 +25,21 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void Unk089BDC10::func_09C5F418_game_sub(Unk089BDC10_60 *arg1)
 {
-    switch (*(s16 *)((char *)arg1 + 0x40)) {
+    switch (arg1->unk40) {
     case 0:
-        *(s16 *)((char *)arg1 + 0x42) = 1;
-        *(s16 *)((char *)arg1 + 0x48) = func_088900C4(D_08A631A0, 1);
+        arg1->unk42 = 1;
+        arg1->unk48 = func_088900C4(D_08A631A0, 1);
         break;
     case 1:
-        *(s16 *)((char *)arg1 + 0x42) = 1;
+        arg1->unk42 = 1;
         break;
     case 2:
-        *(s16 *)((char *)arg1 + 0x42) = 1;
-        *(s16 *)((char *)arg1 + 0x48) = func_088900C4(D_08A631A0, 1);
+        arg1->unk42 = 1;
+        arg1->unk48 = func_088900C4(D_08A631A0, 1);
         break;
     case 3:
-        *(s16 *)((char *)arg1 + 0x42) = -1;
-        *(s16 *)((char *)arg1 + 0x48) = func_088900C4(D_08A631A0, 1);
+        arg1->unk42 = -1;
+        arg1->unk48 = func_088900C4(D_08A631A0, 1);
         break;
     }
 }

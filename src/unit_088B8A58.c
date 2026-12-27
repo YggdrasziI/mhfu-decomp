@@ -124,7 +124,7 @@ extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
                 src++;                                                         \
             } while (i < n);                                                   \
         }                                                                      \
-        func_088596C8((Unk08A62C40 *)list, cur + skip, count, layer);                         \
+        func_088596C8(list, cur + skip, count, layer);                         \
     }
 
 static inline void submitA(Unk08A62C40 *list, PktA *pkt, s32 layer) { SUBMIT_BODY(4) }
@@ -158,7 +158,7 @@ void func_088B8A58(Unk089CC434 *arg0) {
     s32 x;
     u16 col;
     s16 v;
-    char *s;
+    Unk08A631A0 *s;
 
     if (arg0->unk2930C == 0) {
         return;
@@ -220,9 +220,9 @@ void func_088B8A58(Unk089CC434 *arg0) {
         submitC(D_08A62C40, &c, 2);
     }
 
-    s = (char *)D_08A631A0;
-    x = *(s32 *)(s + 0xF7A574);
-    if (*(s32 *)(s + 0xF7A554) & 1) {
+    s = D_08A631A0;
+    x = s->unkF7A574;
+    if (s->unkF7A554 & 1) {
         n = ++arg0->unk29310;
         if (n & 1) {
             arg0->unk29310 = n + 1;
@@ -270,8 +270,8 @@ void func_088B8A58(Unk089CC434 *arg0) {
 
     if ((s32)((arg0->unk29308 & 1) != 0) != 0) {
         pos = *(Pt *)&D_089B2B30;
-        s = (char *)D_089CBBEC;
-        *(u8 *)(s + 0x534) = 9;
+        s = (Unk08A631A0 *)D_089CBBEC;
+        *(u8 *)((char *)s + 0x534) = 9;
         func_08890E08(D_08A631A8, 0);
         func_08825DA8((Unk089CBBEC *)s);
         func_08832B98(D_089CBBEC, 1);

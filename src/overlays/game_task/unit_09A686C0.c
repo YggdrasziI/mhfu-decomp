@@ -18,11 +18,11 @@ typedef float f32;
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline void vec_normalize(Vec *v) {
@@ -155,7 +155,7 @@ static inline u16 vec_angle(Vec *v) {
 void func_09A686C0_game_task(Unk09A652A0 *self) {
     u8 mask;
     s16 i;
-    char *e;
+    Unk09AC46B0 *e;
     Vec v;
     u8 t;
 
@@ -168,35 +168,35 @@ void func_09A686C0_game_task(Unk09A652A0 *self) {
         if (e == 0) {
             continue;
         }
-        if (*(u16 *)(e + 0x29A) != self->unk29A) {
+        if (e->unk29A != self->unk29A) {
             continue;
         }
-        if ((s32)((*(u32 *)(e + 0x638) & 8) != 0) == 0) {
+        if ((s32)((e->unk638 & 8) != 0) == 0) {
             continue;
         }
-        if (*(u8 *)(e + 0x298) == 5) {
+        if (e->unk298 == 5) {
             continue;
         }
-        if ((*(u8 *)(e + 0x503) & mask) == 0) {
+        if ((e->unk503 & mask) == 0) {
             continue;
         }
-        if (*(u8 *)(e + 0x4B9) != 1) {
+        if (e->unk4B9 != 1) {
             continue;
         }
-        *(u8 *)(e + 0x4BA) |= mask;
-        self->unk2F4 = e;
+        e->unk4BA |= mask;
+        self->unk2F4 = (char *)e;
         v.y = 0.0f;
         v.w = 0.0f;
-        v.x = *(f32 *)(e + 0x200) - self->unk200.x;
-        v.z = *(f32 *)(e + 0x208) - self->unk200.z;
+        v.x = e->unk200.x - self->unk200.x;
+        v.z = e->unk200.z - self->unk200.z;
         vec_normalize(&v);
         self->unk2C0 = (u16)(vec_angle(&v) + 0x4000);
-        t = *(u8 *)(e + 0x1E8);
+        t = e->unk1E8;
         if (t != 0xF && t != 0x2D) {
             self->unk566 = 1;
         }
         self->unk111C |= 0x100;
-        t = *(u8 *)(e + 0x1E8);
+        t = e->unk1E8;
         if (t == 0x1B || t == 0x1C || t == 0x1F || t == 0x4D || t == 0xF || t == 0x2D) {
             self->unk111C |= 1;
         }

@@ -9,6 +9,7 @@
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_save.h"
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -63,8 +64,8 @@ extern void func_088C0468(Unk09A44C60 *);
 
 /* Copies the two option blocks of the game to the save data. */
 static inline void save_options(Unk09A44C60 *st) {
-    memcpy(st->unk94C, (char *)D_089CC438 + 0x6ADD8, 0xE);
-    memcpy(&st->unk94C->unk10, (char *)D_089CC438 + 0x6ADE8, 0x14);
+    memcpy(st->unk94C, (char *)&D_089CC438->unk6ADD8, 0xE);
+    memcpy(&st->unk94C->unk10, (char *)&D_089CC438->unk6ADE8, 0x14);
 }
 
 static inline void save_quest(Unk09A44C60 *st, s32 index, char *data, char *name) {

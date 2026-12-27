@@ -74,12 +74,12 @@ static inline u8 busy(void) {
     return 1;
 }
 
-static inline void place(UnkObj_A *o, s32 motion, s32 angle) {
-    ((Unk088CE05C *)o)->vfunc_6C(0, motion, 0);
+static inline void place(Unk088CE05C *o, s32 motion, s32 angle) {
+    o->vfunc_6C(0, motion, 0);
     o->unk200.x = 2340.0f;
     o->unk200.y = 0.0f;
     o->unk200.z = 640.0f;
-    o->unk1F4 = *(u16 *)((char *)o + 0x320) = angle;
+    o->unk1F4 = o->unk320 = angle;
 }
 
 void Unk09A0FDC4::func_09A6EB98_lobby_task() {

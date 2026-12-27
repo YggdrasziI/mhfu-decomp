@@ -4,6 +4,7 @@
  */
 #include "unk_lists.h"
 #include "unk_monsters.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -16,15 +17,15 @@ extern "C" {
 extern Unk09C121B0 *D_09C121B0;
 extern void func_09AB3B48(Unk09C121B0 *t, void *p);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void Unk089BEA4C::vfunc_24() {
-    char *e;
+    Unk09AC46B0 *e;
 
     e = get_entry(D_09C121B0, this->unk15);
     switch (this->unkD) {
@@ -37,7 +38,7 @@ void Unk089BEA4C::vfunc_24() {
     if (this->unkD == 0x16) {
         this->unkFA = 5;
     }
-    if (*(u16 *)(e + 0x324) == this->unkC2 && this->unk14 != 0) {
+    if (e->unk324[0] == this->unkC2 && this->unk14 != 0) {
         return;
     }
     this->unk14 = 0;

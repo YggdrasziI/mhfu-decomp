@@ -5,6 +5,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_model.h"
 
 /* func_09A98A10_game_task: unless func_08865CB8(a0, 5, 9) is set with state
  * 0x33 at +0x324 and the byte at +0xBE set, looks up an entry with
@@ -69,7 +70,7 @@ void func_09A98A10_game_task(Unk09A652A0 *a0, s32 a1) {
     float mtx[16] __attribute__((aligned(16)));
     u8 *e;
     char *rec;
-    char *mdl;
+    UnkObj_A_50 *mdl;
     UnkObj_A_70 *tex;
     u8 n;
     u8 *p;
@@ -81,10 +82,10 @@ void func_09A98A10_game_task(Unk09A652A0 *a0, s32 a1) {
     }
     e = func_09C343B0(D_09D19760, a1);
     rec = D_09CD3630 + e[2] * 64;
-    mdl = (char *)&D_09D19760->unk19040[0];
+    mdl = &D_09D19760->unk19040[0];
     tex = &D_09D19760->unk19460[0];
     func_08865044((char *)a0, mtx, 0xE, rec + 0x20, rec + 0x30, rec + 0x10);
-    func_08862354(mtx, mdl + 0x10);
+    func_08862354(mtx, (char *)mdl->unk10);
     *D_089CC000 = (*(u32 *)(rec + 4) >> 8) | 0x4B000000;
     D_089CC000++;
     f.v = D_09CD35F8[e[3]];
@@ -92,17 +93,17 @@ void func_09A98A10_game_task(Unk09A652A0 *a0, s32 a1) {
     p = func_08862768((UnkObj_A_50_0 *)(*(char **)mdl), *(s16 *)rec, 0);
     for (i = 0; i < n; i++) {
         if (i == 0) {
-            *(s32 *)(*(char **)(mdl + 8) + p[i] * 16) = *(s32 *)&f.v;
+            *(s32 *)((char *)mdl->unk8 + p[i] * 16) = *(s32 *)&f.v;
         }
     }
     if (*(u16 *)(e + 4) & 2) {
-        func_08862BB8((UnkObj_A_50 *)mdl, *(u16 *)rec,
+        func_08862BB8(mdl, *(u16 *)rec,
             (255.0f * (0.875f + 0.075f * sin_vfpu(6.2831855f * (360.0f * (f32)(D_089CC438->unk1C << 9) / 65536.0f / 360.0f)))));
     } else {
-        func_08862BB8((UnkObj_A_50 *)mdl, *(u16 *)rec, 0xFF);
+        func_08862BB8(mdl, *(u16 *)rec, 0xFF);
     }
-    func_088629DC((UnkObj_A_50 *)mdl, *(u16 *)rec, 0x80, 0x80, 0x80);
-    func_0886171C((UnkObj_A_50 *)mdl, 0, tex, *(u8 *)rec);
+    func_088629DC(mdl, *(u16 *)rec, 0x80, 0x80, 0x80);
+    func_0886171C(mdl, 0, tex, *(u8 *)rec);
     *D_089CC000 = 0x4B000000;
     D_089CC000++;
 }

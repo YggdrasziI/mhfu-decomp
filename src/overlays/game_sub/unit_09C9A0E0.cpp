@@ -75,15 +75,15 @@ static inline void rot_y(Mtx *m, float ang) {
 
 void Unk089BDF80::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Mtx m;
-    char *c;
+    UnkObj_A *c;
     f32 x, y, z;
 
-    c = ((char *)this->unkC);
-    if (*(s32 *)(c + 0x2F4) == 0) {
+    c = this->unkC;
+    if (((s32)c->unk2F4) == 0) {
         return;
     }
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
-        if ((s32)((*(u8 *)(c + 0x298) & 6) != 0) == 1) {
+        if ((s32)((c->unk298 & 6) != 0) == 1) {
             return;
         }
         if (*(s8 *)&D_09B22D70->unk1F != 0) {

@@ -253,7 +253,7 @@ void Unk089BB114::func_09AF77E0_lobby_task() {
     u16 ang;
     u16 diff;
 
-    if (func_08865CB8((UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 8, 0x10)) {
+    if (func_08865CB8(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 8, 0x10)) {
         set_pm(this);
         this->unk48 &= ~0x10;
         return;
@@ -272,9 +272,9 @@ void Unk089BB114::func_09AF77E0_lobby_task() {
             this->unk28++;
         } else {
             cur = ANGR(this->unk90.y);
-            d.x = *(f32 *)((char *)ent + 0x40) - this->unk10.x;
+            d.x = ent->unk10[12] - this->unk10.x;
             d.y = 0.0f;
-            d.z = *(f32 *)((char *)ent + 0x48) - this->unk10.z;
+            d.z = ent->unk10[14] - this->unk10.z;
             d.w = 0.0f;
             ang = ANGR(vec_yaw(&d)) + 0x4000;
             this->unk90.y = ANG((u32)ang);
@@ -293,7 +293,7 @@ void Unk089BB114::func_09AF77E0_lobby_task() {
             mtx_make_rot_y(&m, this->unk90.y);
             vec_xform(&v, &v, &m);
             vec_add(&v, &this->unk10, &this->unk10);
-            if (dist_sq((Vec *)((char *)ent + 0x40), &this->unk10) < 400.0f) {
+            if (dist_sq((Vec *)&ent->unk10[12], &this->unk10) < 400.0f) {
                 if (this->unk2A > 1) {
                     this->unk2A = (s32)this->unk2A >> 1;
                 }

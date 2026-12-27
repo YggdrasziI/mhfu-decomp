@@ -36,7 +36,7 @@ s32 func_09AB14E8_game_task(Unk09C121B0 *self, UnkObj_A *e) {
                 i >= func_0886A73C((char *)D_08A62C7C)) {
                 *(char **)((char *)(i * 4) + (s32)self + 0x1220) = (char *)e;
                 e->unk1E4 = i;
-                (self->unk1270)++;
+                self->unk1270++;
                 return i;
             }
         }

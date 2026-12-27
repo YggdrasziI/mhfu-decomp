@@ -36,7 +36,7 @@ extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09CFBBF0 *D_09CFBBF0;
@@ -195,10 +195,10 @@ void Unk089BB24C::vfunc_0C() {
     rot_xyz(&m, this->unk60.x, this->unk60.y, this->unk60.z);
     mtx_set_trans(&m, this->unk50.x, this->unk50.y, this->unk50.z);
     func_08862354(&m, (char *)this->unk2C->unk10);
-    func_08862BB8((UnkObj_A_50 *)this->unk2C, this->unk3A, this->unk80[3]);
-    func_08862800((UnkObj_A_50 *)this->unk2C, this->unk3A, 0xFF, 0xFF, 0xFF);
-    func_088629DC((UnkObj_A_50 *)this->unk2C, this->unk3A, this->unk80[0], this->unk80[1], this->unk80[2]);
-    func_0886171C((UnkObj_A_50 *)this->unk2C, 0, (UnkObj_A_70 *)this->unk30, (u8)this->unk3A);
+    func_08862BB8(this->unk2C, this->unk3A, this->unk80[3]);
+    func_08862800(this->unk2C, this->unk3A, 0xFF, 0xFF, 0xFF);
+    func_088629DC(this->unk2C, this->unk3A, this->unk80[0], this->unk80[1], this->unk80[2]);
+    func_0886171C(this->unk2C, 0, this->unk30, (u8)this->unk3A);
     *D_089CC000 = 0xE7000000;
     D_089CC000++;
     *D_089CC000 = 0xDBFF8007;
@@ -211,8 +211,8 @@ void Unk089BB24C::vfunc_10() {
     bool eq = this->unk1C == pm;
 
     if (eq == true) {
-        if (*(s16 *)((char *)this + 0x3A) >= 0) {
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)this, (char *)this + 0x50, 0);
+        if (this->unk3A >= 0) {
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)this, &this->unk50, 0);
         }
     }
 }

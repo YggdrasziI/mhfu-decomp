@@ -105,11 +105,11 @@ static inline f32 dist3r(Vec *b, Vec *a) {
     return r;
 }
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 Rec *func_09A84DD8_game_task(UnkObj_A *self) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -10,7 +11,7 @@ typedef unsigned short u16;
 
 extern s32 memcmp(void *, void *, s32);
 
-void func_0885128C(char *arg0, s32 arg1)
+void func_0885128C(Unk089CC438 *arg0, s32 arg1)
 {
     char *base;
     char *q;
@@ -20,7 +21,7 @@ void func_0885128C(char *arg0, s32 arg1)
     s32 lv;
     s32 f;
 
-    base = arg0 + arg1 * 0x1078 + 0x4A58;
+    base = (char *)arg0 + arg1 * 0x1078 + 0x4A58;
     if (*(u16 *)base == 0) {
         return;
     }
@@ -29,10 +30,10 @@ void func_0885128C(char *arg0, s32 arg1)
         if (*(s8 *)q == 0) {
             continue;
         }
-        if (memcmp(arg0 + 0x679A0, q + 0x2A, 8) != 0) {
+        if (memcmp(arg0->unk4A0.unk672B8.unk248, q + 0x2A, 8) != 0) {
             continue;
         }
-        p = arg0 + 0x69BEC;
+        p = (char *)arg0 + 0x69BEC;
         j = 0;
         do {
             if (*(s8 *)p != 0 && memcmp(p + 0x60, q + 0x2A, 0x10) == 0) {

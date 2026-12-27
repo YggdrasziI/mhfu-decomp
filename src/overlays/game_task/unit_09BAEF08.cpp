@@ -55,7 +55,7 @@ void func_09BAEF08_game_task(Unk09A652A0 *p) {
         func_08865CEC(p, 0);
         func_09B62E48_game_task(D_09C18FD0_game_task, p, 0x52, 0);
         func_09A6F4C0_game_task(p, 0, 1, 0);
-        *(u16 *)((char *)p + 0x468) = 0x32;
+        p->unk468 = 0x32;
         break;
     case 1:
     default:
@@ -73,9 +73,9 @@ void func_09BAEF08_game_task(Unk09A652A0 *p) {
             if (func_08864408(62.0f, &p->unk80, 0) != 0 && p->unk1D6 != 0) {
                 func_09A67778_game_task(p, 1, 0x24, 4);
             } else if ((u8)in_frames(p, 70.0f, 80.0f)) {
-                func_09BB04E0_game_task((Unk09A652A0 *)p, 1);
+                func_09BB04E0_game_task(p, 1);
             } else if ((u8)in_frames(p, 80.0f, 104.0f)) {
-                func_09BB02C0_game_task((Unk09A652A0 *)p, 1);
+                func_09BB02C0_game_task(p, 1);
             }
         }
         break;

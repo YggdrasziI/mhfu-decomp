@@ -16,7 +16,7 @@ extern "C" {
 void Unk089BDC60::func_09C64858_game_sub(Unk089BDC60_60 *arg1, s16 *arg2, s16 arg3, s16 *arg4)
 {
     *arg2 += arg3;
-    if (*(u16 *)((char *)arg1 + 0x3A) != 0) {
+    if (arg1->unk3A != 0) {
         *arg4 += 1;
     }
 }

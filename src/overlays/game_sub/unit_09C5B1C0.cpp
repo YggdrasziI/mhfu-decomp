@@ -59,14 +59,14 @@ extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09C5B4E8_game_sub(Unk09D19760_19030_0 *o, Mtx *m, Unk089BDBE8_60 *e, u8 k);
 
 void Unk089BDBE8::vfunc_20() {
-    char *owner;
+    UnkObj_A *owner;
     Unk089BDBE8_60 *e;
     s16 i;
     s16 n;
     Mtx m;
     Vec v;
 
-    owner = ((char *)this->unkC);
+    owner = this->unkC;
     e = this->unk60;
     this->unk48 &= ~0x10;
     if (!(bool)(this->unk48 & 2) == false) {
@@ -76,18 +76,18 @@ void Unk089BDBE8::vfunc_20() {
         }
         return;
     }
-    if ((s32)((*(s32 *)(owner + 4) & 4) != 0) == 1 || (u8)func_08865BAC((UnkObj_A *)owner) == 0) return;
+    if ((s32)((owner->unk4 & 4) != 0) == 1 || (u8)func_08865BAC(owner) == 0) return;
     if (D_089CC438->unk422 == 1) return;
-    if (*(u8 *)(owner + 0x298) == 2 || *(u8 *)(owner + 0x298) == 6) return;
-    if ((*(u16 *)(owner + 0x424) & 0x8000) == 0) {
-        if (*(u16 *)(owner + 0x324) != 0x3FB) return;
-        if (func_08864408(22.0f, (UnkObj_A_80 *)(owner + 0x80), 0)) return;
+    if (owner->unk298 == 2 || owner->unk298 == 6) return;
+    if ((owner->unk424 & 0x8000) == 0) {
+        if (owner->unk324[0] != 0x3FB) return;
+        if (func_08864408(22.0f, &owner->unk80, 0)) return;
     }
-    if (*(u16 *)(owner + 0x324) == 0x3FA) {
-        if (!func_08864408(32.0f, (UnkObj_A_80 *)(owner + 0x80), 0)) return;
+    if (owner->unk324[0] == 0x3FA) {
+        if (!func_08864408(32.0f, &owner->unk80, 0)) return;
     }
-    if (*(u16 *)(owner + 0x324) == 0x3C) goto end;
-    else if (*(u16 *)(owner + 0x324) == 0x3D) {
+    if (owner->unk324[0] == 0x3C) goto end;
+    else if (owner->unk324[0] == 0x3D) {
     end:
         return;
     }

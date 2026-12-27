@@ -6,6 +6,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_vec.h"
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -21,12 +22,12 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 }
 
 void func_09C85948_game_sub(Vec *pos, s32 id, s8 a, s8 b) {
-    char *e;
+    Unk09D19760_19030_0 *e;
 
-    e = func_09C85C68_game_sub(id);
+    e = (Unk09D19760_19030_0 *)func_09C85C68_game_sub(id);
     if (e != 0) {
-        *(s8 *)(e + 0x2B) = a;
-        vec_copy((Vec *)(e + 0x10), pos);
-        *(s8 *)(e + 0x60) = b;
+        e->unk2B = a;
+        vec_copy(&e->unk10, pos);
+        *(s8 *)((char *)e + 0x60) = b;
     }
 }

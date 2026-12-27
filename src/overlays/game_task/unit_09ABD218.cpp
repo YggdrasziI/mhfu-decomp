@@ -38,7 +38,7 @@ extern "C" u8 *func_09ABD218_game_task(Unk09AC46B0 *p, u8 *q) {
             p->unk52B = v;
             break;
         case 3:
-            *(s8 *)((char *)p + 0x4B4) = (s8)v;
+            p->unk4B4 = (s8)v;
             break;
         case 4:
             p->unk52E = v;

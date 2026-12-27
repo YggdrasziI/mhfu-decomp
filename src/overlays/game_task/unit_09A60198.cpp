@@ -100,7 +100,7 @@ static inline s32 is_flag(void) {
 void Unk09A44C5C::func_09A60198_game_task() {
     s32 i;
     s32 off;
-    char *p;
+    Unk089CC438 *p;
     s32 id;
     Unk09A652A0 *e;
     Src *s;
@@ -136,7 +136,7 @@ void Unk09A44C5C::func_09A60198_game_task() {
                     func_09C94810(D_09A4F060->unk0->vfunc_44() + off, D_09CE5438);
                 } else {
                     Unk09A4F060_0 *v = D_09A4F060->unk0;
-                    func_09C94810(v->vfunc_44() + off, v->vfunc_3C(*(u8 *)(((char *)D_08A62C7C->unk4C) + 0x44)));
+                    func_09C94810(v->vfunc_44() + off, v->vfunc_3C(*(u8 *)((char *)D_08A62C7C->unk4C + 0x44)));
                 }
                 off += 0x20;
                 i++;
@@ -144,7 +144,7 @@ void Unk09A44C5C::func_09A60198_game_task() {
         }
         this->unk54 = 0;
         if (is_flag()) {
-            p = (char *)D_09A1DAEC;
+            p = (Unk089CC438 *)D_09A1DAEC;
             func_088A73B0();
             ((Unk09A1DAEC *)p)->unk175 = 0;
         }
@@ -202,14 +202,14 @@ void Unk09A44C5C::func_09A60198_game_task() {
             }
             return;
         }
-        p = (char *)D_089CC438;
-        if (*(u8 *)(p + 0x480) != 0) {
-            c = (s32 *)(p + 0x488);
+        p = D_089CC438;
+        if (p->unk480 != 0) {
+            c = &p->unk488;
             if (*c > 0) {
                 *c = *c - 1;
             }
-            p = (char *)D_089CC438;
-            if (*(u8 *)(p + 0x422) == 0 || *(s32 *)(p + 0x488) <= 0x10 || (D_08A62C6C & 0x2000)) {
+            p = D_089CC438;
+            if (p->unk422 == 0 || p->unk488 <= 0x10 || (D_08A62C6C & 0x2000)) {
                 func_0884D790(D_089CC01C, 0x10, 1);
                 func_08885870(D_08A62D8C, 0x10, 0);
                 func_08882B68(D_08A62D8C, 0x10);
@@ -232,7 +232,7 @@ void Unk09A44C5C::func_09A60198_game_task() {
             }
             this->unk34 = 0;
             if (is_flag()) {
-                p = (char *)D_09A1DAEC;
+                p = (Unk089CC438 *)D_09A1DAEC;
                 func_088A73A8(0x3C);
                 ((Unk09A1DAEC *)p)->unk175 = 1;
             }
@@ -252,7 +252,7 @@ void Unk09A44C5C::func_09A60198_game_task() {
             }
             this->unk34 = 0;
             if (is_flag()) {
-                p = (char *)D_09A1DAEC;
+                p = (Unk089CC438 *)D_09A1DAEC;
                 func_088A73A8(0x3C);
                 ((Unk09A1DAEC *)p)->unk175 = 1;
             }

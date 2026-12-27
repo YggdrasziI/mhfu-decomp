@@ -130,7 +130,7 @@ void Unk089BAA80::func_09A63568_edit_task() {
     s32 k;
     u16 id;
 
-    f = (u32 *)((char *)D_089CC438 + 0x6ADE8);
+    f = (u32 *)&D_089CC438->unk6ADE8;
     g = D_09A44C60->unk95C;
     f[0] |= g[0];
     f[1] |= g[1];

@@ -27,22 +27,22 @@ extern void func_09A677F8(Unk088CE05C *, s32, s32, s32);
 Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *arg0, s32 arg1);
 
 void func_088DCDEC(Unk09A4F0C4 *arg0) {
-    Unk088CE05C *obj;
+    Unk09A652A0 *obj;
     s32 i;
 
     for (i = 0; i < 6; i++) {
-        obj = (Unk088CE05C *)func_088DCEBC(arg0, i);
+        obj = (Unk09A652A0 *)(func_088DCEBC(arg0, i));
         if (obj != 0) {
-            *((u8 *) obj + 0x276) = 0;
+            *((char *)&obj->unk276) = 0;
         }
     }
-    obj = (Unk088CE05C *)func_088DCEBC(arg0, D_089CC438->unk28);
+    obj = (Unk09A652A0 *)(func_088DCEBC(arg0, D_089CC438->unk28));
     if ((u8) func_08865CB8(obj, 5, 0) == 1) {
         obj->vfunc_6C(5, 0, 0);
     } else {
         func_09A677F8(obj, 0, 0, 0);
     }
-    *(s32 *)((char *) obj + 0x614) &= ~1;
+    obj->unk614 &= ~1;
 }
 
 Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *arg0, s32 arg1) {

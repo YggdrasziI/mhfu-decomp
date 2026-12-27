@@ -45,13 +45,13 @@ void Unk089BAC80::func_09A5F670_demo_task() {
 
     p->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8((Unk089CBBEC *)p);
+    func_08825DA8(p);
     func_08832548(D_089CBBEC, 9);
     switch (this->unk1C) {
     case 0: {
         Unk089CC01C *q = D_089CC01C;
         if (q->unk1C == 0) {
-            q->unk1C = *(s32 *)((char *)q + 0x30);
+            q->unk1C = q->unk30;
         }
         func_0884D790(D_089CC01C, 1, 0);
         func_088B97A0(D_089CC434);

@@ -42,7 +42,7 @@ void func_09C29E40_game_sub(void)
     u16 r;
 
     for (j = 0; j < 32; j++) {
-        *(s16 *)((char *)D_089CC438 + j * 4 + 0x390) = 0;
+        *(s16 *)&D_089CC438->unk390[j].unk0 = 0;
         D_089CC438->unk390[j].unk2 = 0;
     }
     n = D_09CD3208_game_sub[((char *)D_09B23940)[6]];
@@ -52,7 +52,7 @@ void func_09C29E40_game_sub(void)
         r = func_088900C4(D_08A631A0, 1) % 100;
         while (e->id != 0) {
             if (r < e->w) {
-                *(s16 *)((char *)D_089CC438 + i * 4 + 0x390) = e->id;
+                *(s16 *)&D_089CC438->unk390[i].unk0 = e->id;
                 D_089CC438->unk390[i].unk2 = e->val;
                 break;
             }

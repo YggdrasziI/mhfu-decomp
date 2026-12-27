@@ -13,6 +13,7 @@
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_quest.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -31,7 +32,7 @@ typedef struct {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern s8 D_089A7F64[];
 extern s8 D_089A7F68[];
@@ -45,7 +46,7 @@ extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088701D8(char *);
 extern s32 func_0886F78C(char *);
-extern s32 func_0886A35C(char *, s32);
+extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern void func_08872444(char *);
 void func_0886F894(char *arg0);
 }
@@ -87,7 +88,7 @@ void func_0886F894(char *arg0) {
     D_089CC438->unk410[1] = 0;
     for (i = 0; i < 32; i++) {
         D_089CC438->unk390[i].unk0 = 0;
-        *(u16 *)((char *)D_089CC438 + i * 4 + 0x392) = 0;
+        *(u16 *)&D_089CC438->unk390[i].unk2 = 0;
     }
     cnt = 0;
     e = *(Ent **)(arg0 + 0x5C);
@@ -215,7 +216,7 @@ void func_0886F894(char *arg0) {
         } while (e->id != 0xFFFF);
     }
     func_08872444(arg0);
-    a = (Unk089CC438_390 *)D_089CC438->unk390;
+    a = D_089CC438->unk390;
     for (si = 0; si < 15; si++, a++) {
         b = &D_089CC438->unk390[si + 1];
         for (sj = si + 1; sj <= 15; sj++, b++) {

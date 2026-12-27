@@ -17,7 +17,7 @@ extern void func_0883448C(Unk089CBBEC *arg0);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 s32 func_08834B0C(Unk089CBBEC *arg0, s32 arg1) {
-    u8 *p = (u8 *)((char *)arg0 + 0x1118);
+    u8 *p = (u8 *)&arg0->unk1118;
     u16 keys;
     u16 res;
 

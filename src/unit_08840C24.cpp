@@ -37,7 +37,7 @@ static inline f32 cos_vfpu(f32 x) {
 }
 
 u32 func_08840C24(Unk089CBBEC *arg0, s32 arg1) {
-    Unk088CE05C *p = arg0->unk530;
+    Unk09A652A0 *p = (Unk09A652A0 *)arg0->unk530;
     u32 col = 0xFF10C010;
     s16 step = 0;
     u8 k;
@@ -45,7 +45,7 @@ u32 func_08840C24(Unk089CBBEC *arg0, s32 arg1) {
     u8 b;
     f32 c;
 
-    if (*(u16 *)((char *)p + 0x624) == 0) {
+    if (p->unk624 == 0) {
         k = func_088D6AC8(p, 0x30);
         if (k != 0x7B) {
             if ((u8)func_088DAE98(p, 0x100) == 0) {

@@ -35,7 +35,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Vec D_09CF2460_game_sub[];
 
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -141,42 +141,42 @@ void Unk089BDEE0::func_09C94218_game_sub(Vec *out, UnkObj_A *obj) {
     }
     switch (kind) {
     case 0x327:
-        if (!func_08864408(20.0f, (char *)obj + 0x80, 0)) {
+        if (!func_08864408(20.0f, &obj->unk80, 0)) {
             row = 0;
-        } else if (!func_08864408(30.0f, (char *)obj + 0x80, 0)) {
+        } else if (!func_08864408(30.0f, &obj->unk80, 0)) {
             row = 1;
         } else {
             row = 2;
         }
         break;
     case 0x328:
-        if (!func_08864408(20.0f, (char *)obj + 0x80, 0)) {
+        if (!func_08864408(20.0f, &obj->unk80, 0)) {
             row = 1;
-        } else if (!func_08864408(26.0f, (char *)obj + 0x80, 0)) {
+        } else if (!func_08864408(26.0f, &obj->unk80, 0)) {
             row = 2;
-        } else if (!func_08864408(28.0f, (char *)obj + 0x80, 0)) {
+        } else if (!func_08864408(28.0f, &obj->unk80, 0)) {
             row = 1;
         } else {
             row = 0;
         }
         break;
     case 0x329:
-        if (!func_08864408(36.0f, (char *)obj + 0x80, 0)) {
+        if (!func_08864408(36.0f, &obj->unk80, 0)) {
             row = 1;
-        } else if (!func_08864408(40.0f, (char *)obj + 0x80, 0)) {
+        } else if (!func_08864408(40.0f, &obj->unk80, 0)) {
             row = 2;
-        } else if (!func_08864408(42.0f, (char *)obj + 0x80, 0)) {
+        } else if (!func_08864408(42.0f, &obj->unk80, 0)) {
             row = 1;
         } else {
             row = 0;
         }
         break;
     case 0x32A:
-        if (!func_08864408(20.0f, (char *)obj + 0x80, 0)) {
+        if (!func_08864408(20.0f, &obj->unk80, 0)) {
             row = 1;
-        } else if (func_08864408(22.0f, (char *)obj + 0x80, 0)) {
+        } else if (func_08864408(22.0f, &obj->unk80, 0)) {
             row = 2;
-        } else if (func_08864408(24.0f, (char *)obj + 0x80, 0)) {
+        } else if (func_08864408(24.0f, &obj->unk80, 0)) {
             row = 1;
         } else {
             row = 0;
@@ -187,7 +187,7 @@ void Unk089BDEE0::func_09C94218_game_sub(Vec *out, UnkObj_A *obj) {
         break;
     }
     pm = &m;
-    mtx_copy(pm, (Mtx *)(*(char **)((char *)obj + 0x190) + 0x2A70));
+    mtx_copy(pm, (Mtx *)((char *)obj->unk80.unk110[0] + 0x2A70));
     tmp.x = -9.2f;
     tmp.y = -1.7f;
     tmp.z = 12.0f;

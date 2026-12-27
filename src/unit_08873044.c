@@ -4,6 +4,7 @@
  */
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_quest.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -21,11 +22,11 @@ extern s32 D_089A854C[];
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 
-void func_08873044(u8 *arg0, u8 arg1, s32 arg2, s32 arg3) {
+void func_08873044(Unk08A62C7C *arg0, u8 arg1, s32 arg2, s32 arg3) {
     s32 var_s0;
     u8 var_v1;
 
-    if (*(u32 *)(arg0 + 0x28) & 0x400000) {
+    if ((u32)arg0->unk28 & 0x400000) {
         return;
     }
     switch (arg1) {
@@ -50,25 +51,25 @@ void func_08873044(u8 *arg0, u8 arg1, s32 arg2, s32 arg3) {
         break;
     }
     if (!var_v1) {
-        if (arg3 > 20 && arg2 < 21 && arg0[0x766] == 0) {
-            arg0[0x766] = 1;
+        if (arg3 > 20 && arg2 < 21 && arg0->unk762[4] == 0) {
+            arg0->unk762[4] = 1;
             func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A854C[var_s0 * 5]]));
         }
-        if (arg3 > 10 && arg2 < 11 && arg0[0x765] == 0) {
-            arg0[0x765] = 1;
+        if (arg3 > 10 && arg2 < 11 && arg0->unk762[3] == 0) {
+            arg0->unk762[3] = 1;
             func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A8548[var_s0 * 5]]));
         }
-        if (arg3 > 5 && arg2 < 6 && arg0[0x764] == 0) {
-            arg0[0x764] = 1;
+        if (arg3 > 5 && arg2 < 6 && arg0->unk762[2] == 0) {
+            arg0->unk762[2] = 1;
             func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A8544[var_s0 * 5]]));
         }
     } else {
-        if (arg3 > 2 && arg2 < 3 && arg0[0x763] == 0) {
-            arg0[0x763] = 1;
+        if (arg3 > 2 && arg2 < 3 && arg0->unk762[1] == 0) {
+            arg0->unk762[1] = 1;
             func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A8540[var_s0 * 5]]));
         }
-        if (arg3 > 1 && arg2 < 2 && arg0[0x762] == 0) {
-            arg0[0x762] = 1;
+        if (arg3 > 1 && arg2 < 2 && arg0->unk762[0] == 0) {
+            arg0->unk762[0] = 1;
             func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A853C[var_s0 * 5]]));
         }
     }

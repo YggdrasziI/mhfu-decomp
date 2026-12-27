@@ -23,7 +23,7 @@ void func_09AA4C00_game_task(Unk09A652A0 *p) {
     p->unk35E = 3;
     switch (p->unk1D5) {
     case 0:
-        (p->unk1D5)++;
+        p->unk1D5++;
         if (p->unk324[0] != 1) {
             func_088D5C74(p, 1, 6, 0);
         }

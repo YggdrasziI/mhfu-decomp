@@ -8,6 +8,7 @@
  * definition) so that no extra seb is emitted before the calls.
  */
 #include "unk_game.h"
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -24,9 +25,9 @@ extern s32 func_088D27CC(char *);
 extern void func_088D5EF0(char *, s8);
 extern void func_09A8B328_game_task(char *, u16, u16);
 
-static inline s32 is_self(char *o)
+static inline s32 is_self(Unk09A652A0 *o)
 {
-    if (*(u16 *)(o + 0x1E6) == D_089CC438->unk28) {
+    if (o->unk1E6 == D_089CC438->unk28) {
         return 1;
     }
     return 0;
@@ -48,7 +49,7 @@ void func_09AA4CD0_game_task(char *p)
     s8 e;
     u32 x;
 
-    if (is_self(p) && *(u8 *)(p + 0x5F3) == 1 && *(u16 *)(p + 0x324) == 0x3E9) {
+    if (is_self((Unk09A652A0 *)p) && *(u8 *)(p + 0x5F3) == 1 && *(u16 *)(p + 0x324) == 0x3E9) {
         if (*(u8 *)(p + 0x564) != 0 || (bool)(*(u32 *)(p + 0x614) & 0x1000) != 0) {
             *(u8 *)(p + 0x564) = 10;
         }

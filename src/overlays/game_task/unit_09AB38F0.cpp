@@ -43,11 +43,11 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline f32 xz_dist(Vec *p, Vec *q) {
@@ -65,7 +65,7 @@ static inline f32 xz_dist(Vec *p, Vec *q) {
 extern "C" bool func_09AB38F0_game_task(Unk09C121B0 *self, char *arg) {
     s32 i;
     s32 found;
-    char *e;
+    Unk09AC46B0 *e;
     Unk088CE05C *o;
     s32 *r;
     Vec v;
@@ -74,16 +74,16 @@ extern "C" bool func_09AB38F0_game_task(Unk09C121B0 *self, char *arg) {
     i = 0;
     do {
         e = get_entry(self, i);
-        if (e != 0 && (bool)(*(s32 *)(e + 4) & 1) != 0) {
+        if (e != 0 && (bool)(e->unk4 & 1) != 0) {
             o = func_088DCEBC(D_09A4F0C4, *(u8 *)(arg + 0x14));
-            if (o != 0 && *(u16 *)(e + 0x29A) == o->unk29A &&
+            if (o != 0 && e->unk29A == o->unk29A &&
                 o->unk298 != 3) {
-                *(u8 *)(e + 0x503) |= (u8)(1 << *(u8 *)(arg + 0x14));
-                *(s16 *)(e + 0x514 + *(u8 *)(arg + 0x14) * 2) =
-                    D_09BB89B0_game_task[*(u8 *)(e + 0x1E8)].unk146;
-                r = func_09AD2B18_game_task((UnkObj_A *)e, 7, *(u8 *)(arg + 0x14));
-                func_09AD29F8_game_task((Unk09AC46B0 *)e, r[0], r[1], *(u8 *)(arg + 0x14));
-                func_09AB9FC8_game_task((UnkObj_A *)e, *(u8 *)(arg + 0x14), &v, 0);
+                e->unk503 |= (u8)(1 << *(u8 *)(arg + 0x14));
+                *(s16 *)((char *)e + 0x514 + *(u8 *)(arg + 0x14) * 2) =
+                    D_09BB89B0_game_task[e->unk1E8].unk146;
+                r = func_09AD2B18_game_task(e, 7, *(u8 *)(arg + 0x14));
+                func_09AD29F8_game_task(e, r[0], r[1], *(u8 *)(arg + 0x14));
+                func_09AB9FC8_game_task(e, *(u8 *)(arg + 0x14), &v, 0);
                 if (xz_dist((Vec *)arg, &v) <= *(f32 *)(arg + 0x10)) {
                     found = 1;
                 }

@@ -7,6 +7,6 @@
 typedef signed char s8;
 typedef unsigned short u16;
 
-void func_088D81E4(UnkObj_A *arg0) {
-    arg0->unk5F6 = (s8) *(u16 *)((char *)arg0 + 0x686);
+void func_088D81E4(Unk09A652A0 *arg0) {
+    arg0->unk5F6 = (s8) arg0->unk686;
 }

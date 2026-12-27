@@ -21,7 +21,7 @@ typedef union Color {
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern u32 *D_089CC000;
-extern Color func_088CBBAC(char *arg1, u8 *a, u8 *b, float t);
+extern Color func_088CBBAC(Unk09A4F060_0 *arg1, u8 *a, u8 *b, float t);
 }
 
 #define VPFXS_ABS .word 0xDC000FE4
@@ -133,47 +133,47 @@ static inline float atan2_vfpu(float y, float x) {
 }
 
 void Unk09A4F060_0::vfunc_9C() {
-    char *arg0 = (char *)this;
+    Unk09A4F060_0 *arg0 = this;
     f32 t;
     u16 a;
     u16 b;
     u16 d;
 
     a = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-D_089CBBE4->unkC80[8], -D_089CBBE4->unkC80[10]) / 6.2831855f);
-    b = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(*(f32 *)(arg0 + 0x3A4), *(f32 *)(arg0 + 0x3AC)) / 6.2831855f);
-    *(s16 *)(arg0 + 0x3EA) = *(s16 *)(arg0 + 0x3F6) = *(s16 *)(arg0 + 0x3B0);
+    b = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(arg0->unk3A4[0], arg0->unk3A4[2]) / 6.2831855f);
+    arg0->unk3E4[0].unk6 = arg0->unk3E4[1].unk6 = arg0->unk3B0;
     d = b - a;
-    *(u16 *)(arg0 + 0x402) = *(u16 *)(arg0 + 0x40E) = (u32)(272.0f * ((f32)*(s16 *)(arg0 + 0x3B2) / 448.0f));
+    arg0->unk3E4[2].unk6 = arg0->unk3E4[3].unk6 = (u32)(272.0f * ((f32)arg0->unk3B2 / 448.0f));
     if (d < 0x4000) {
         t = (f32)d / 16384.0f;
-        ((Color *)(arg0 + 0x3E4))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3B4), (u8 *)(arg0 + 0x3BC), t).w;
-        ((Color *)(arg0 + 0x3F0))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3B4), (u8 *)(arg0 + 0x3C0), t).w;
-        ((Color *)(arg0 + 0x3FC))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3C4), (u8 *)(arg0 + 0x3CC), t).w;
-        ((Color *)(arg0 + 0x408))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3C4), (u8 *)(arg0 + 0x3D0), t).w;
+        ((Color *)arg0->unk3E4)->w = func_088CBBAC(arg0, (u8 *)arg0->unk3B4, (u8 *)&arg0->unk3B4[2], t).w;
+        ((Color *)&arg0->unk3E4[1].unk0)->w = func_088CBBAC(arg0, (u8 *)arg0->unk3B4, (u8 *)&arg0->unk3B4[3], t).w;
+        ((Color *)&arg0->unk3E4[2].unk0)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[4], (u8 *)&arg0->unk3B4[6], t).w;
+        ((Color *)&arg0->unk3E4[3].unk0)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[4], (u8 *)&arg0->unk3B4[7], t).w;
     } else if (d < 0x8000) {
         t = (f32)(d - 0x4000) / 16384.0f;
-        ((Color *)(arg0 + 0x3E4))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3BC), (u8 *)(arg0 + 0x3B8), t).w;
-        ((Color *)(arg0 + 0x3F0))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3C0), (u8 *)(arg0 + 0x3B8), t).w;
-        ((Color *)(arg0 + 0x3FC))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3CC), (u8 *)(arg0 + 0x3C8), t).w;
-        ((Color *)(arg0 + 0x408))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3D0), (u8 *)(arg0 + 0x3C8), t).w;
+        ((Color *)arg0->unk3E4)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[2], (u8 *)&arg0->unk3B4[1], t).w;
+        ((Color *)&arg0->unk3E4[1].unk0)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[3], (u8 *)&arg0->unk3B4[1], t).w;
+        ((Color *)&arg0->unk3E4[2].unk0)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[6], (u8 *)&arg0->unk3B4[5], t).w;
+        ((Color *)&arg0->unk3E4[3].unk0)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[7], (u8 *)&arg0->unk3B4[5], t).w;
     } else if (d < 0xC000) {
         t = (f32)(d - 0x8000) / 16384.0f;
-        ((Color *)(arg0 + 0x3E4))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3B8), (u8 *)(arg0 + 0x3C0), t).w;
-        ((Color *)(arg0 + 0x3F0))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3B8), (u8 *)(arg0 + 0x3BC), t).w;
-        ((Color *)(arg0 + 0x3FC))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3C8), (u8 *)(arg0 + 0x3D0), t).w;
-        ((Color *)(arg0 + 0x408))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3C8), (u8 *)(arg0 + 0x3CC), t).w;
+        ((Color *)arg0->unk3E4)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[1], (u8 *)&arg0->unk3B4[3], t).w;
+        ((Color *)&arg0->unk3E4[1].unk0)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[1], (u8 *)&arg0->unk3B4[2], t).w;
+        ((Color *)&arg0->unk3E4[2].unk0)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[5], (u8 *)&arg0->unk3B4[7], t).w;
+        ((Color *)&arg0->unk3E4[3].unk0)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[5], (u8 *)&arg0->unk3B4[6], t).w;
     } else {
         t = (f32)(d - 0xC000) / 16384.0f;
-        ((Color *)(arg0 + 0x3E4))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3C0), (u8 *)(arg0 + 0x3B4), t).w;
-        ((Color *)(arg0 + 0x3F0))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3BC), (u8 *)(arg0 + 0x3B4), t).w;
-        ((Color *)(arg0 + 0x3FC))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3D0), (u8 *)(arg0 + 0x3C4), t).w;
-        ((Color *)(arg0 + 0x408))->w = func_088CBBAC(arg0, (u8 *)(arg0 + 0x3CC), (u8 *)(arg0 + 0x3C4), t).w;
+        ((Color *)arg0->unk3E4)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[3], (u8 *)arg0->unk3B4, t).w;
+        ((Color *)&arg0->unk3E4[1].unk0)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[2], (u8 *)arg0->unk3B4, t).w;
+        ((Color *)&arg0->unk3E4[2].unk0)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[7], (u8 *)&arg0->unk3B4[4], t).w;
+        ((Color *)&arg0->unk3E4[3].unk0)->w = func_088CBBAC(arg0, (u8 *)&arg0->unk3B4[6], (u8 *)&arg0->unk3B4[4], t).w;
     }
     *D_089CC000 = 0x1280011C;
     D_089CC000++;
-    *D_089CC000 = (((u32)(arg0 + 0x3E4) & 0xFF000000) >> 8) | 0x10000000;
+    *D_089CC000 = (((u32)(arg0->unk3E4) & 0xFF000000) >> 8) | 0x10000000;
     D_089CC000++;
-    *D_089CC000 = (((u32)(arg0 + 0x3E4) << 8) >> 8) | 0x01000000;
+    *D_089CC000 = (((u32)(arg0->unk3E4) << 8) >> 8) | 0x01000000;
     D_089CC000++;
     *D_089CC000 = 0x04040004;
     D_089CC000++;

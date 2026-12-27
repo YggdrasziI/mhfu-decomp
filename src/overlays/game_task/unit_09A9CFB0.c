@@ -111,7 +111,7 @@ extern s32 func_09C3F640(Unk09D1A060 *, UnkObj_A *, Vec *, float *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 
-void func_09A9CFB0_game_task(UnkObj_A *o, s32 arg) {
+void func_09A9CFB0_game_task(Unk09A652A0 *o, s32 arg) {
     SVec ang;
     f32 h;
     Mtx m;
@@ -125,7 +125,7 @@ void func_09A9CFB0_game_task(UnkObj_A *o, s32 arg) {
     case 0:
         o->unk1D5 = o->unk1D5 + 1;
         o->unk3F4 = 0;
-        *(s16 *)((char *)o + 0x320) = o->unk1F4;
+        o->unk320 = o->unk1F4;
         func_088D5C74((UnkObj_A *)o, 0x11, 0, 0);
         o->unk414 = 30;
         func_09A6F4C0_game_task((UnkObj_A *)o, 0, 0, 0);
@@ -159,7 +159,7 @@ void func_09A9CFB0_game_task(UnkObj_A *o, s32 arg) {
         }
         if (func_08865CB8((UnkObj_A *)o, 0, 0x1B) == 1) {
             if (o->unk460 == 0 && o->unk461 == 9) {
-                *(s8 *)((char *)o + 0x675) += 1;
+                *(s8 *)&o->unk675 += 1;
             }
         }
         break;

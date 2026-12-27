@@ -52,7 +52,7 @@ void Unk089C0284::vfunc_98(UnkObj_A_50 *arg1, void *arg2_) {
         m[14] = z;
         func_08862354(m, (char *)arg1->unk10);
         func_0886171C(arg1, 0, &this->unk70, arg2[2]);
-        func_08862354((float *)((char *)this + 0x10), (char *)arg1->unk10);
+        func_08862354(this->unk10, (char *)arg1->unk10);
     }
 }
 

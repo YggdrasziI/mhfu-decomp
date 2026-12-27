@@ -145,13 +145,14 @@ typedef struct Unk08A62C7C {
     char pad74B[0x1];
     /* 0x74C */ Unk08A62C7C_74C unk74C[2];
     /* 0x75C */ unsigned char unk75C[6];
-    char pad762[0x5];
+    /* 0x762 */ unsigned char unk762[5];
     /* 0x767 */ unsigned char unk767;
     /* 0x768 */ Unk08A62C7C_768 unk768[2];
     /* 0x7C0 */ signed char unk7C0;
     char pad7C1[0xDF];
     /* 0x8A0 */ int unk8A0;
-    char pad8A4[0x4];
+    /* 0x8A4 */ signed char unk8A4;
+    char pad8A5[0x3];
 } Unk08A62C7C;
 
 #endif

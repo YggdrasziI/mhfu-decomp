@@ -66,8 +66,8 @@ void func_09AF30A0_lobby_task(Vec *pos, u8 kind) {
     *(f32 *)&o->unk80 = 0.0f;
     o->unk80.y = (40.0f + (f32)(func_088900C4(D_08A631A0, 1) % 20)) / (f32)(u32)o->unk62;
     o->unk80.z = 0.0f;
-    *(char **)((char *)o + 0xC0) = D_09B0D780_lobby_task;
-    *(char **)((char *)o + 0xC4) = D_09B0D7A8_lobby_task;
+    o->unkC0 = D_09B0D780_lobby_task;
+    o->unkC4 = D_09B0D7A8_lobby_task;
     p = D_09D19760;
     o->unk8 = 0;
     o->unk4 = 0;

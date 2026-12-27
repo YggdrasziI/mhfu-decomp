@@ -45,11 +45,11 @@ static inline void set_step(Unk089BDAB0 *o, PMF pm) {
 
 void Unk089BDAB0::vfunc_20() {
     Unk09C18FD0_50A0 *n;
-    char *w;
+    UnkObj_A *w;
 
-    w = (char *)this->unk10;
+    w = this->unk10;
     this->unk128 = 1.0f;
-    if ((s32)((*(s32 *)(w + 0x638) & 0x20) != 0) != 0) {
+    if ((s32)((*(s32 *)((char *)w + 0x638) & 0x20) != 0) != 0) {
         this->unk128 *= 2.0f;
     }
     this->unk14 = 0;

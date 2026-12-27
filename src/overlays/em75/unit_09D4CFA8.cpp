@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_draw.h"
 #include "unk_game.h"
+#include "unk_nodes.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -22,14 +23,14 @@ static inline u8 same_area(Unk089CC438 *g, u16 id) {
 }
 
 void Unk089BF43C::vfunc_14(s32 arg1) {
-    char *p;
+    UnkObj_A *p;
 
     if (same_area(D_089CC438, this->unk18)) {
-        p = ((char *)this->unk84);
-        if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
-            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)p, p + 0x20, 0);
+        p = (UnkObj_A *)this->unk84;
+        if (p != 0 && (s32)((p->unk4 & 4) != 0) == 0) {
+            func_0884CBD8(D_089CBFFC, 5, p, (char *)&p->unk10[4], 0);
             if ((u8)arg1 == 0) {
-                *(s32 *)(((char *)this->unk84) + 4) |= 4;
+                this->unk84->unk4 |= 4;
             }
         }
         this->func_09B671B0_game_task(arg1);

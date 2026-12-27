@@ -14,7 +14,7 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-u8 func_088D6A1C(UnkObj_A *arg0, u8 arg1) {
+u8 func_088D6A1C(Unk089BB330 *arg0, u8 arg1) {
     s32 i;
 
     i = 0;

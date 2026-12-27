@@ -27,5 +27,5 @@ u8 func_08850C9C(Unk089CC438 *arg0, s32 arg1) {
     if (temp_v1->unk4020[4] == arg1) {
         return 1;
     }
-    return *(u16 *)((char *)temp_v1 + 0x402A) == arg1;
+    return temp_v1->unk4020[5] == arg1;
 }

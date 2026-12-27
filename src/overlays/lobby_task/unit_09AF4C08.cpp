@@ -118,14 +118,14 @@ void Unk089BB0C4::func_09AF4C08_lobby_task() {
     mtx_rot_z(&rot, this->unk90.z);
     mul33(&m, &rot, &m);
     mtx_trans(&m, this->unk10.x, this->unk10.y, this->unk10.z);
-    func_08862354(&m, (char *)this->unk2C + 0x10);
+    func_08862354(&m, (char *)this->unk2C->unk10);
     func_08862BB8(this->unk2C, this->unk60, 0xFF);
     func_088629DC(this->unk2C, this->unk60, 0xFF, 0xFF, 0xFF);
     n = func_08862748((UnkObj_A_50_0 *)(*(char **)this->unk2C), (s16)this->unk60);
     if (n > 1) {
         p = func_08862768((UnkObj_A_50_0 *)(*(char **)this->unk2C), (s16)this->unk60, 0);
         for (i = 0; i < n; i++) {
-            e = *(u8 **)((char *)this->unk2C + 8) + *p++ * 16;
+            e = ((u8 *)this->unk2C->unk8) + *p++ * 16;
             if (i == 0 || (i == 2 && this->unk24 != 0)) {
                 e[3] = 0xFF;
             } else {

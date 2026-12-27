@@ -106,12 +106,12 @@ void Unk09A0FDC4::func_09A77450_lobby_task() {
         }
         func_08865A9C(npc, 0x20000);
         func_09ABD3B8_lobby_task(npc, 0, 0x82);
-        ((Vec *)&pl->unk200)->x = 10821.0f;
-        ((Vec *)&pl->unk200)->y = -2.0f;
-        ((Vec *)&pl->unk200)->z = 10151.0f;
-        *(Vec *)&pl->unk210 = *(Vec *)&pl->unk200;
-        pl->unk1F4 = *(u16 *)((char *)pl + 0x320) = 0xF289;
-        *(s32 *)((char *)pl + 0x2F4) = 0;
+        (&pl->unk200)->x = 10821.0f;
+        (&pl->unk200)->y = -2.0f;
+        (&pl->unk200)->z = 10151.0f;
+        *(Vec *)&pl->unk210 = *&pl->unk200;
+        pl->unk1F4 = pl->unk320 = 0xF289;
+        *(s32 *)&pl->unk2F4 = 0;
         D_09CFBBF0->unk8 = 0;
         this->unk1C += 1;
         break;

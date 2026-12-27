@@ -11,8 +11,8 @@ typedef float f32;
 
 char *func_09C3B670_game_sub(Unk09D1A060 *p, f32 *pos)
 {
-    char *grid = ((char *)p->unk214);
+    Unk09D1A060_210 *grid = p->unk214;
     s32 x = (s32)(pos[0] * p->unk220);
     s32 z = (s32)(pos[2] * p->unk224);
-    return (*(char ***)(grid + 0x18))[z + x * *(s32 *)(grid + 0xC)];
+    return (((char **)grid->unk18))[z + x * (s32)grid->unkC];
 }

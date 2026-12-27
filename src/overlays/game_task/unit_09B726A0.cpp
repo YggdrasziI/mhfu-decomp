@@ -23,14 +23,14 @@ extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_088D27F4(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern s32 func_09A6F598_game_task(Unk09A652A0 *, s32);
-extern s32 func_09C556E0(char *, s32, s32, f32 *, s32, s32);
+extern s32 func_09C556E0(Unk09A652A0 *, s32, s32, f32 *, s32, s32);
 
 static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
 void Unk089BD3A0::func_09B726A0_game_task(s16 arg1) {
-    char *owner = ((char *)this->unk10);
+    Unk09A652A0 *owner = (Unk09A652A0 *)this->unk10;
     s16 base;
 
     if (this->unk18 == cur_id(D_089CC438)) {
@@ -46,8 +46,8 @@ void Unk089BD3A0::func_09B726A0_game_task(s16 arg1) {
             break;
         case 1:
             if (this->unkD != 0x20) {
-                if ((u8)func_088D27F4((UnkObj_A *)owner) == 1) {
-                    if (*(u8 *)(owner + 0x1E8) == 1) {
+                if ((u8)func_088D27F4(owner) == 1) {
+                    if (owner->unk1E8 == 1) {
                         base = 5;
                     } else {
                         base = 6;
@@ -55,7 +55,7 @@ void Unk089BD3A0::func_09B726A0_game_task(s16 arg1) {
                 } else {
                     base = 0;
                 }
-                switch (func_09A6F598_game_task((Unk09A652A0 *)owner, this->unkD)) {
+                switch (func_09A6F598_game_task(owner, this->unkD)) {
                 case 0:
                     func_09C556E0(owner, base + 0xA, 0, (f32 *)((char *)this + 0x40), 1, 0);
                     break;

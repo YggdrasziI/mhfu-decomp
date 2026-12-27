@@ -226,7 +226,7 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
     Rec20 *rec;
     Ent *e;
     Unk09C121B0 *g;
-    char *p;
+    Unk088CE05C *p;
     s32 i;
     s32 n;
     s8 k;
@@ -506,12 +506,12 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
         break;
     case 11:
         o->unk542 = o->unk50C;
-        p = (char *)func_088DCEBC(D_09A4F0C4, o->unk542);
-        o->unk2F4 = p;
+        p = func_088DCEBC(D_09A4F0C4, o->unk542);
+        o->unk2F4 = (char *)p;
         if (p == 0) {
             break;
         }
-        cnt = *(u16 *)(p + 0x292);
+        cnt = p->unk292;
         r = func_09AD1D08_game_task(o, tbl[0]);
         q = func_09AD1BB8_game_task(o, tbl[0], *(s16 *)&o->unk29A);
         if (q->count <= cnt) {
@@ -567,14 +567,14 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
                 o->unk50E = o->unk504;
             }
             o->unk542 = o->unk504;
-            p = get_slot(o->unk542);
+            p = (Unk088CE05C *)get_slot(o->unk542);
             if (p == 0) {
                 o->unk50E = 0xFF;
                 o->unk542 = 0xFF;
                 o->unk2F4 = 0;
                 break;
             }
-            o->unk2F4 = p;
+            o->unk2F4 = (char *)p;
             func_09AB9FC8_game_task(o, o->unk542, out, 0);
         }
         break;

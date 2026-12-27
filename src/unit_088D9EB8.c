@@ -33,10 +33,10 @@ void func_088D9EB8(UnkObj_A *arg0, s16 arg1, float arg2) {
     }
 }
 
-void func_088D9F3C(UnkObj_A *arg0) {
+void func_088D9F3C(Unk088CE05C *arg0) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        ((float *)((char *)arg0 + 0x39C))[i] += *(s8 *)((char *)D_089CC438 + 0x6993D + i);
+        (&arg0->unk39C)[i] += *(s8 *)((char *)D_089CC438 + 0x6993D + i);
     }
 }

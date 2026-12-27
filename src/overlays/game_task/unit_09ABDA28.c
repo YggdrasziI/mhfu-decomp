@@ -9,10 +9,10 @@
 
 typedef unsigned char u8;
 
-char *func_09ABDA28_game_task(UnkObj_A *self, u8 i) {
+char *func_09ABDA28_game_task(Unk09AC46B0 *self, u8 i) {
     char **tbl;
 
-    tbl = *(char ***)(*(char **)((char *)self + 0x4C8) + 0x8);
+    tbl = *(char ***)(*(char * *)&self->unk4C8 + 0x8);
     if (tbl == 0) {
         return 0;
     }

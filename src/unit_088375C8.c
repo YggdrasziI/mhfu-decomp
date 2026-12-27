@@ -74,7 +74,7 @@ void func_088375C8(Unk089CBBEC *arg0, u32 arg1) {
     func_08825DA8(arg0);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 14, 14);
-    q = *(char **)((char *)p + 0x554);
+    q = ((char *)p->unk554);
     if (q != 0 && *(u16 *)(q + 2) == 2) {
         if (--arg0->unk535 <= 0) {
             ((char *)arg0)[0x535] = 0x28;

@@ -19,11 +19,11 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 extern char D_09C07200_game_task[];
 extern s32 D_09C06DF8_game_task[];
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -45,49 +45,49 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-static inline void set_pmf(char *o) {
+static inline void set_pmf(Unk089BD770 *o) {
     PMF pm = &Unk09C18FD0_502C::vfunc_24;
 
     if (pm) {
-        *(PMF *)(o + 0x78) = pm;
+        *(PMF *)&o->unk78 = pm;
     }
 }
 
 void Unk089BD770::vfunc_20() {
-    char *o = (char *)this;
+    Unk089BD770 *o = this;
     UnkObj_A *e;
     s32 a;
     s32 b;
 
-    e = (UnkObj_A *)get_entry(D_09C121B0_game_task, *(u8 *)(o + 0x15));
+    e = get_entry(D_09C121B0_game_task, o->unk15);
     this->func_09B67638_game_task(0x20);
-    this->func_09B674C0_game_task(e, *(u8 *)(o + 0xD), D_09C07200_game_task);
-    *(s32 *)(o + 0x34) = D_09C06DF8_game_task[*(u8 *)(o + 0x26)];
-    *(s32 *)(o + 0x38) = 0;
-    *(u16 *)(o + 0x18) = e->unk29A;
-    switch (*(u8 *)(o + 0xD)) {
+    this->func_09B674C0_game_task(e, o->unkD, D_09C07200_game_task);
+    o->unk34 = D_09C06DF8_game_task[o->unk26];
+    o->unk38 = 0;
+    o->unk18 = e->unk29A;
+    switch (o->unkD) {
     default:
-        vec_copy(&e->unk200, (Vec *)(o + 0x40));
+        vec_copy(&e->unk200, &o->unk40);
         break;
     case 0xB:
-        vec_copy(&e->unk200, (Vec *)(o + 0x40));
-        *(f32 *)(o + 0x44) = e->unk2CC;
+        vec_copy(&e->unk200, &o->unk40);
+        o->unk40.y = e->unk2CC;
         break;
     }
-    switch (*(u8 *)(o + 0x26)) {
+    switch (o->unk26) {
     case 5:
-        *(f32 *)(o + 0xD4) = e->unk220.x;
+        o->unkD4 = e->unk220.x;
         break;
     default:
-        *(f32 *)(o + 0xD4) = 1.0f;
+        o->unkD4 = 1.0f;
         break;
     }
-    if (*(u8 *)(o + 0x1C) != 0) {
+    if (o->unk1C != 0) {
         a = abs_vfpu(e->unk334[0] % 100);
         b = abs_vfpu((f32)(u32)e->unk32C[0]);
-        *(u8 *)(o + 0x1C) += (u8)(a - b - 1);
-        if (*(s8 *)(o + 0x1C) < 0) {
-            *(u8 *)(o + 0x1C) = 0;
+        o->unk1C += (u8)(a - b - 1);
+        if ((s8)o->unk1C < 0) {
+            o->unk1C = 0;
         }
     }
     this->func_09B671B8_game_task();

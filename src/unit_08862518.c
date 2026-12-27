@@ -24,10 +24,10 @@ typedef struct {
 } Tex;
 
 extern Unk08A62C40 *D_08A62C40;
-extern u8 func_08859848(Unk08A62C40 *, char *, s32, s32, s32, Tex *);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Tex *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 
-s32 func_08862518(UnkObj_A_70 *arg0, UnkObj_A_70_4 *arg1, char *arg2, u8 arg3) {
+s32 func_08862518(UnkObj_A_70 *arg0, UnkObj_A_70_4 *arg1, UnkObj_A_50_0 *arg2, u8 arg3) {
     Tex tex;
     UnkObj_A_70_4 *p;
     u32 hi;
@@ -35,7 +35,7 @@ s32 func_08862518(UnkObj_A_70 *arg0, UnkObj_A_70_4 *arg1, char *arg2, u8 arg3) {
 
     if (arg0 != 0) {
         arg0->unk4 = arg1;
-        for (i = 0; i < *(s32 *)(arg2 + 8); i++) {
+        for (i = 0; i < arg2->unk8; i++) {
             if (!func_08859848(D_08A62C40, arg2, i, 0, 0, &tex)) {
                 return 0;
             }
@@ -50,8 +50,8 @@ s32 func_08862518(UnkObj_A_70 *arg0, UnkObj_A_70_4 *arg1, char *arg2, u8 arg3) {
             p->unk0[6] = ((tex.unkC & 0xFF000000) >> 8) | 0xB1000000;
             p->unk0[7] = ((tex.unk14 + 7) >> 3) | 0xC4000000;
         }
-        arg0->unk0 = arg2;
-        arg0->unk8 = *(s32 *)(arg2 + 8);
+        arg0->unk0 = (char *)arg2;
+        arg0->unk8 = arg2->unk8;
         return 1;
     }
     return 0;

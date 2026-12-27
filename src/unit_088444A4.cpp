@@ -23,7 +23,7 @@ void func_088444A4(Unk089CBBEC *arg0, Unk09A652A0 *arg1);
 
 void func_088444A4(Unk089CBBEC *arg0, Unk09A652A0 *arg1) {
     u8 v;
-    Unk088CE05C *e;
+    Unk09A652A0 *e;
 
     arg0->unk5E7 = 0;
     v = func_088D6AC8(arg1, 0x39);
@@ -34,9 +34,9 @@ void func_088444A4(Unk089CBBEC *arg0, Unk09A652A0 *arg1) {
             arg0->unk5E7 = 2;
         }
     }
-    e = func_088DCEBC(D_09A4F0C4, 1);
+    e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, 1);
     if ((arg1->unk10F8 | (arg1->unk62A | arg1->unk10F6)) != 0
-        || (e != 0 && e->unk1E8 == 0xC && *(u16 *)((char *)e + 0x10F8) != 0)
+        || (e != 0 && e->unk1E8 == 0xC && e->unk10F8 != 0)
         || func_088DA150((char *)arg1, 6)) {
         arg0->unk5E7 |= 1;
     }

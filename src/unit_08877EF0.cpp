@@ -68,7 +68,7 @@ extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern char *func_09A63198(Unk09A44C5C *, u16);
 extern void func_0887941C(Unk08A62CB4 *, s32, char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern int sprintf(char *, char *, ...);
+extern int sprintf(char *, Unk089CBBEC *, ...);
 extern s16 func_0887959C(Unk08A62CB4 *, char *, s16);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern float func_08850238(Unk089CC438 *, u8, u16);
@@ -87,7 +87,7 @@ void func_08877EF0(Unk08A62CB4 *arg0) {
     char text[0x100];
     u8 *e;
     char *r;
-    char *g;
+    Unk089CBBEC *g;
     u16 *msg;
     s32 a;
     s32 b;
@@ -101,14 +101,14 @@ void func_08877EF0(Unk08A62CB4 *arg0) {
     func_08890DE8(D_08A631A8, 0x10, 0x10);
     s16 offs[7] = {0, 0, 8, 8, 8, 8, 0};
     D_089A8898 = D_089A887C[0] = D_089A8878[0] = offs[D_08A631A0->unkF7A574] + 0x13C;
-    g = (char *)D_089CBBEC;
-    g[0x534] = 9;
+    g = D_089CBBEC;
+    g->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8((Unk089CBBEC *)g);
+    func_08825DA8(g);
     func_08832548(D_089CBBEC, 0);
     func_0882DCA0(D_089CBBEC, 0x18, 0x30, 0x1B0, 0xB0, 0xFF);
     func_0887941C(arg0, D_089A8874, func_09A63198(D_09A44C5C, D_089B53AA));
-    g = func_0885151C(D_089CC438, D_089AC63A);
+    g = (Unk089CBBEC *)func_0885151C(D_089CC438, D_089AC63A);
     sprintf(text, g, func_0885151C(D_089CC438, D_089AC65C[e[0]]));
     func_0887941C(arg0, D_089A8876, text);
     switch (func_0887959C(arg0, r, *(s16 *) (e + 2))) {
@@ -133,11 +133,11 @@ void func_08877EF0(Unk08A62CB4 *arg0) {
     func_0887D02C(D_089A8878[0], D_089A8878[1], func_09A63198(D_09A44C5C, *msg), 0x10);
     f = func_08850238(D_089CC438, e[0], *(u16 *) (e + 2)) + 0.05f;
     if (*(u16 *) (e + 2) == 0) {
-        sprintf(text, func_09A63198(D_09A44C5C, D_089B53B0));
+        sprintf((char *)text, (Unk089CBBEC *)(func_09A63198(D_09A44C5C, D_089B53B0)));
     } else {
         a = f;
         b = (s32) (10.0f * f) % 10;
-        sprintf(text, func_09A63198(D_09A44C5C, D_089B53B6), a, b);
+        sprintf((char *)text, (Unk089CBBEC *)(func_09A63198(D_09A44C5C, D_089B53B6)), a, b);
     }
     func_08891474(D_08A631A8, D_089A8878[0], D_089A8878[1], text);
     if (e[1] != 2) {

@@ -64,7 +64,6 @@ extern void func_09A70068(char *);
 void func_088AB980(s32 arg0, s32 arg1, Msg *msg);
 }
 
-
 /* Assumed layout of the object at D_089CC438: a two-word bit set at 0x410. */
 typedef struct {
     char pad[0x410];
@@ -80,7 +79,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
     u8 b28[8];
     u8 b20[8];
     G *gg;
-    Unk088CE05C *p;
+    Unk09A652A0 *p;
     s32 n;
     s32 i;
     u8 *q;
@@ -109,14 +108,14 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
     case 2:
         n = msg->unk5;
         if (n != 0xFF && D_089CC438->unk28 == msg->unk4) {
-            p = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, msg->unk4);
+            p = (Unk09A652A0 *)(func_088DCEBC(D_09A4F0C4, msg->unk4));
             p->unk614 &= ~0x10000;
             arg0 = ((u16 *) (&D_089CC438->unk390))[(u8) n * 2];
-            func_088D72A4(p, arg0, ((s16 *) ((char *)D_089CC438 + 0x392))[(u8) n * 2], 0);
+            func_088D72A4(p, arg0, ((s16 *)&D_089CC438->unk390[0].unk2)[(u8) n * 2], 0);
             func_0884853C(D_089CBBEC, arg0, n);
         } else {
-            p = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, msg->unk4);
-            *(s16 *) ((char *)p + 0x5EC) = 1;
+            p = (Unk09A652A0 *)(func_088DCEBC(D_09A4F0C4, msg->unk4));
+            *(s16 *)&p->unk5EC = 1;
         }
         D_089CC438->unk410[0] = msg->unk8;
         D_089CC438->unk410[1] = msg->unkC;
@@ -144,13 +143,13 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
     case 4:
         n = msg->unk5;
         if (n != 0xFF && D_089CC438->unk28 == msg->unk4) {
-            p = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, msg->unk4);
+            p = (Unk09A652A0 *)(func_088DCEBC(D_09A4F0C4, msg->unk4));
             if ((u8) func_08865CB8(p, 0, 0x7F) == 1) {
                 func_09A6FE20(p, n);
             } else {
                 b30[1] = n;
                 func_088AB6D0((Unk09A1DAEC *)arg0, 5, b30);
-                *(s16 *) ((char *)p + 0x5EC) = 0;
+                *(s16 *)&p->unk5EC = 0;
             }
         } else {
             *(s16 *) ((char *)func_088DCEBC(D_09A4F0C4, msg->unk4) + 0x5EC) = 0;

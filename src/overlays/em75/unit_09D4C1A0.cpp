@@ -6,7 +6,7 @@
 #pragma exceptions off
 
 Unk089BF3F8::Unk089BF3F8() {
-    char *p = (char *)this;
+    Unk089BF3F8 *p = this;
 
-    *(int *)(p + 0xE0) = -1;
+    p->unkE0 = -1;
 }

@@ -42,7 +42,7 @@ extern void func_088D2C14(Unk088CE05C *);
 /* Copies record arg1 of the block of func_09A6DF80 into slot arg1 of
  * D_089CC438 + 0x30, then sets up the object of the slot; 1 when done. */
 s32 Unk089BAD98::func_09A6B150_arcade_task(s8 arg1) {
-    Unk088CE05C *obj;
+    Unk09A652A0 *obj;
     Slot *d;
     Info *di;
     Unk089BAD98_DF80 *s;
@@ -69,18 +69,18 @@ s32 Unk089BAD98::func_09A6B150_arcade_task(s8 arg1) {
         di->ent[j].unk2 = s->unkE[j].unk2;
         di->ent[j].unk4 = s->unkE[j].unk4;
         di->ent[j].unk6 = s->unkE[j].unk6;
-        u8 *e = (u8 *)&D_089CC438->unk4A0.unk6A79E[j];
-        di->extra[j][0] = e[0];
-        di->extra[j][1] = e[1];
-        di->extra[j][2] = e[2];
-        di->extra[j][3] = e[3];
+        Unk089CC438_6AC3E *e = &D_089CC438->unk4A0.unk6A79E[j];
+        di->extra[j][0] = ((u8 *)e)[0];
+        di->extra[j][1] = e->unk1;
+        di->extra[j][2] = e->unk2;
+        di->extra[j][3] = e->unk3;
     }
     n = arg1;
     if ((u8)func_088DBBBC(D_09A4F0C4, n) == 1) {
-        obj = func_088DB608(D_09A4F0C4, n);
+        obj = (Unk09A652A0 *)func_088DB608(D_09A4F0C4, n);
         obj->vfunc_24(1, obj->vfunc_20(1), -1);
-        *(s32 *)((char *)obj + 4) |= 4;
-        *(s16 *)((char *)obj + 0x53A) = func_0885187C(D_089CC438, n, 2);
+        obj->unk4 |= 4;
+        obj->unk53A = func_0885187C(D_089CC438, n, 2);
         func_088D2C14(obj);
         return 1;
     }

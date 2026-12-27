@@ -5,6 +5,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 /* func_088474DC (ULES01213), 0x088474DC-0x088476F4. */
 
@@ -57,7 +58,7 @@ s32 func_088474DC(Unk089CBBEC *arg0, u8 arg1, s16 arg2) {
         return 0;
     }
     if (obj->unk1E8 != 10) {
-        if (ent[8] != *(u8 *)((char *)obj + 0x689)) {
+        if (ent[8] != obj->unk689) {
             v = 5;
         } else {
             v = 0;

@@ -36,23 +36,23 @@ void func_088908FC(Unk08A631A8 *arg0, u8 arg1, s32 arg2) {
     func_08811E18(D_089CBBE0, 4, 0x100, 0x100, 4, 0, -1);
     func_08811E18(D_089CBBE0, 5, 0x100, 0x100, 4, 0, -1);
     p = D_089CBBE0;
-    *(u16 *)((char *)p + 0x5C) = 2;
+    p->unk0[3].unk14 = 2;
     src = D_08931ABC;
-    dst = *(u16 **)((char *)p + 0x58);
+    dst = ((u16 *)p->unk0[3].unk4.unkC);
     for (i = 0; i < 0x40; i++) {
         *dst++ = *src++;
     }
     p = D_089CBBE0;
-    *(u16 *)((char *)p + 0x74) = 2;
+    p->unk0[4].unk14 = 2;
     src = D_08931ABC;
-    dst = *(u16 **)((char *)p + 0x70);
+    dst = ((u16 *)p->unk0[4].unk4.unkC);
     for (i = 0; i < 0x40; i++) {
         *dst++ = *src++;
     }
     p = D_089CBBE0;
-    *(u16 *)((char *)p + 0x8C) = 2;
+    p->unk0[5].unk14 = 2;
     src = D_08931ABC;
-    dst = *(u16 **)((char *)p + 0x88);
+    dst = ((u16 *)p->unk0[5].unk4.unkC);
     for (i = 0; i < 0x40; i++) {
         *dst++ = *src++;
     }

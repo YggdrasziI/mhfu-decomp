@@ -55,7 +55,7 @@ void func_09C296A8_game_sub(void)
 
     for (i = 0; i < 32; i++) {
         D_089CC438->unk390[i].unk0 = 0;
-        *(u16 *)((char *)D_089CC438 + i * 4 + 0x392) = 0;
+        *(u16 *)&D_089CC438->unk390[i].unk2 = 0;
     }
     switch (D_09B23948->unk8) {
     case 0x54:

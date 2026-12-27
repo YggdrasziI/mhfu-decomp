@@ -10,6 +10,7 @@
 #include "unk_player.h"
 #include "unk_save.h"
 #include "unk_objects.h"
+#include "unk_game.h"
 
 typedef short s16;
 typedef int s32;

@@ -33,7 +33,7 @@ s32 func_09C27418_game_sub(Unk09CFBBC8 *arg0)
         return 1;
     }
     for (i = 0; i < 3; i++) {
-        if (arg0->unk1E0[i] != *(u8 *)((char *)D_089CC438 + i + 0x6A19D)) {
+        if (arg0->unk1E0[i] != D_089CC438->unk4A0.unk69CFD[i]) {
             return 1;
         }
         e = (char *)&D_089CC438->unk4A0.unk6974C[i];

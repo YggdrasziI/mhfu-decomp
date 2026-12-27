@@ -98,9 +98,9 @@ static inline s32 test_flag(Unk089CC438 *g, u32 n) {
 
 void func_088FD170(Unk09A5242C *arg0) {
     u32 *flags;
-    char *s6;
+    Unk089CC438_4A58 *s6;
     char *p;
-    char *e;
+    Unk089CC438_696FC *e;
     Unk089CC438_6A238 *s0;
     s32 found;
     s32 sum;
@@ -398,10 +398,10 @@ void func_088FD170(Unk09A5242C *arg0) {
     if (U8(0X6A546) >= 0x14) SET(0x177);
     if (U8(0X6A547) >= 0x14) SET(0x178);
     if (U8(0x6A548) >= 0x14 && U8(0x6A549) >= 0x14) SET(0x17A);
-    s6 = (char *)&D_089CC438->unk4A0.unk672B8;
+    s6 = &D_089CC438->unk4A0.unk672B8;
     sum = 0;
     for (i = 0; i < 7; i++) {
-        sum += ((u16 *)(s6 + 0x20))[i];
+        sum += s6->unk20[i];
     }
     if (sum >= 100) SET(0xAC);
     if (sum >= 1000) SET(0x179);
@@ -470,11 +470,11 @@ void func_088FD170(Unk09A5242C *arg0) {
     sum = 0;
     found = 0;
     for (i = 0; i < 13; i++) {
-        e = (char *)&D_089CC438->unk4A0.unk6974C[i];
+        e = &D_089CC438->unk4A0.unk6974C[i];
         if (*(s8 *)e != 0) {
-            sum += func_088581C0(D_089CC438, *(u16 *)(e + 0x2A));
-            if (((u64)*(u32 *)(e + 0x3C) + ((u64)*(u32 *)(e + 0x40) << 32)) == 0xFFFFFFFFFULL
-                && memcmp((char *)&D_089CC438->unk4A0.unk672B8, e + 0x4E, 0x12) == 0) {
+            sum += func_088581C0(D_089CC438, (u16)e->unk2A);
+            if (((u64)*(u32 *)&e->unk3C + ((u64)*(u32 *)((char *)e + 0x40) << 32)) == 0xFFFFFFFFFULL
+                && memcmp((char *)&D_089CC438->unk4A0.unk672B8, &e->unk4E, 0x12) == 0) {
                 found = 1;
             }
         }
@@ -487,12 +487,12 @@ void func_088FD170(Unk09A5242C *arg0) {
     if (found) SET(0x187);
     sum = 0;
     for (i = 0; i < 7; i++) {
-        if (*(u32 *)(s6 + i * 4 + 0xA8) >= D_089B839C[i]) sum++;
+        if (s6->unkA8[i] >= D_089B839C[i]) sum++;
     }
     if (sum >= 7) SET(0xEA);
-    if (*(u64 *)(s6 + 0xA0) == 0x7FFFFFFFFULL) SET(0xEB);
-    if (((BF *)(s6 + 0x148))->lo == 0xFFFFFFULL) SET(0xEC);
-    if (*(u64 *)(s6 + 0x148) == 0xFFFFFFFFFFFFULL) SET(0x188);
+    if (*(u64 *)&s6->unkA0 == 0x7FFFFFFFFULL) SET(0xEB);
+    if (((BF *)&s6->unk148)->lo == 0xFFFFFFULL) SET(0xEC);
+    if (*(u64 *)&s6->unk148 == 0xFFFFFFFFFFFFULL) SET(0x188);
     if (D_089CC438->unk4A0.unk3FC8 >= 360000) SET(0xED);
     if (S32(0x696F0) >= 200000) SET(0xEE);
     if (S32(0x696F0) >= 999999) SET(0x189);

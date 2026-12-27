@@ -48,7 +48,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09A4F06C;
+extern Unk09A4F06C *D_09A4F06C;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern u16 D_09CE4808[];
 typedef struct Pair { u16 unk0; u16 unk2; } Pair;
@@ -249,7 +249,7 @@ static inline s32 get_unk45(Unk08A62C7C *p) {
     if (D_089CC438->unk480 != 0) {
         return 0;
     }
-    return *(s8 *)(((char *)p->unk4C) + 0x45);
+    return *(s8 *)((char *)p->unk4C + 0x45);
 }
 
 s32 func_088CD044(char *arg0) {
@@ -363,7 +363,7 @@ s32 func_088CD2D4(Unk09A4F06C *arg0, Unk09A4F06C_4 *arg1) {
 s32 func_088CD3FC(Unk09A4F06C *arg0, char *arg1) {
     s32 id;
     s32 vol;
-    char *p;
+    Unk09A4F06C_Rec *p;
     s32 k;
 
     switch (*(u8 *)(arg1 + 1)) {
@@ -439,8 +439,8 @@ s32 func_088CD3FC(Unk09A4F06C *arg0, char *arg1) {
     if (D_089CC438->unk480 == 0 && arg0->unk9A != 0 && arg0->unk9B != 0 &&
         D_089CC434->vfunc_38() == 0 &&
         (u16) ((D_09A4F0D0->unk0[42].unk0 & 3) ? D_09A4F0D0->unk0[42].unk2 : 0xFFFF) == 0xFFFF) {
-        p = *(char **)(D_09A4F06C + 0x20);
-        k = p != 0 ? *(u8 *)(p + 4) : 0;
+        p = D_09A4F06C->unk4[0].unk1C;
+        k = p != 0 ? p->unk4 : 0;
         if (k == 0x3B) {
             func_088DDBD8(D_09A4F0D0, 0x2A, 0x197D, 0);
         } else {

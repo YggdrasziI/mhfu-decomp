@@ -9,7 +9,7 @@
 typedef signed char s8;
 typedef unsigned long long u64;
 
-extern "C" s8 func_09A882D0_game_task(UnkObj_A *p) {
+extern "C" s8 func_09A882D0_game_task(Unk088CE05C *p) {
     s8 r = 0;
     if ((bool)(*(u64 *)((char *)p + 0x11E0) & 0x1000000) == 1) {
         r = *(s8 *)((char *)p + 0x1209);

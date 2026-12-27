@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_mtx.h"
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -48,14 +49,14 @@ void func_09A97F70_game_task(Unk09A652A0 *a0, Mtx *m, u8 mode, s16 id) {
     u8 *e;
     u8 c1;
     u8 c2;
-    char *w;
+    UnkObj_A_50 *w;
     u8 *p;
     Col c;
     UnkObj_A_70 *t;
 
-    w = (char *)&D_09D19760->unk19040[0];
+    w = &D_09D19760->unk19040[0];
     t = &D_09D19760->unk19460[0];
-    func_08862354(m, w + 0x10);
+    func_08862354(m, (char *)w->unk10);
     switch (mode) {
     case 1:
         idx = a0->unk69A;
@@ -87,15 +88,15 @@ void func_09A97F70_game_task(Unk09A652A0 *a0, Mtx *m, u8 mode, s16 id) {
     case 6:
         r = func_09C34360(D_09D19760, id);
         c = D_09CD33F0[r->unk6];
-        func_08862800((UnkObj_A_50 *)w, r->unk4, c.r, c.g, c.b);
-        func_088629DC((UnkObj_A_50 *)w, r->unk4, c.r, c.g, c.b);
-        func_0886171C((UnkObj_A_50 *)w, 0, t, (u8)r->unk4);
+        func_08862800(w, r->unk4, c.r, c.g, c.b);
+        func_088629DC(w, r->unk4, c.r, c.g, c.b);
+        func_0886171C(w, 0, t, (u8)r->unk4);
         return;
     }
     n = (u8)func_08862748((UnkObj_A_50_0 *)(*(char **)w), (s16)id);
     p = func_08862768((UnkObj_A_50_0 *)(*(char **)w), (s16)id, 0);
     for (i = 0; i < n; i++) {
-        e = *(u8 **)(w + 8) + *p * 16;
+        e = ((u8 *)w->unk8) + *p * 16;
         p++;
         switch (i) {
         case 0:
@@ -116,5 +117,5 @@ void func_09A97F70_game_task(Unk09A652A0 *a0, Mtx *m, u8 mode, s16 id) {
             break;
         }
     }
-    func_0886171C((UnkObj_A_50 *)w, 0, t, (u8)id);
+    func_0886171C(w, 0, t, (u8)id);
 }

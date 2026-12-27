@@ -39,9 +39,9 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C18FD0 *D_09C18FD0;
 extern s32 func_09C45090_game_sub(s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern s32 func_09C37950_game_sub(char *pos, Rec *d, Hit *out);
-extern s32 func_09C37AC0_game_sub(char *a, char *b, Rec *d, Hit *out);
-extern void func_09C386A0_game_sub(char *p, Rec **prec);
+extern s32 func_09C37950_game_sub(Vec *pos, Rec *d, Hit *out);
+extern s32 func_09C37AC0_game_sub(Vec *a, Vec *b, Rec *d, Hit *out);
+extern void func_09C386A0_game_sub(Unk09C18FD0_502C *p, Rec **prec);
 extern void func_09C37798_game_sub(UnkObj_A *e, Rec *rec, Hit *hit);
 extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern s32 func_09C34778_game_sub(void *a, void *b, Vec *out);
@@ -56,14 +56,14 @@ static inline char *get_entry1(Unk09C121B0 *base, s32 i) {
     return *(char **)((char *)(i * 4) + (s32)base + 0x1220);
 }
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
-void func_09C421E8_game_sub(char *a) {
+void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
     Rec *rec1;
     Rec *rec2;
     Vec seg1[6];
@@ -71,12 +71,12 @@ void func_09C421E8_game_sub(char *a) {
     Vec out;
     Hit hit1;
     Hit hit2;
-    char *b;
+    Unk09C18FD0_502C *b;
     char *e1;
     char *e2;
     u8 r;
 
-    switch (*(u8 *)(a + 0x1F)) {
+    switch (a->unk1F) {
     case 5:
     case 6:
     case 7:
@@ -85,48 +85,48 @@ void func_09C421E8_game_sub(char *a) {
     case 12:
         return;
     }
-    if ((u8)func_09C45090_game_sub(*(u8 *)(a + 0x1F)) == 1) {
+    if ((u8)func_09C45090_game_sub(a->unk1F) == 1) {
         return;
     }
-    if (*(u8 *)(a + 0xF) == 0) {
-        e1 = (char *)func_088DCEBC(D_09A4F0C4, *(u8 *)(a + 0x15));
+    if (a->unkF == 0) {
+        e1 = (char *)func_088DCEBC(D_09A4F0C4, a->unk15);
     } else {
-        e1 = get_entry1(D_09C121B0, *(u8 *)(a + 0x15));
+        e1 = get_entry1(D_09C121B0, a->unk15);
     }
-    b = ((char *)D_09C18FD0->unk502C);
+    b = D_09C18FD0->unk502C;
     if (b != 0) do {
-        if (*(u16 *)(a + 0x18) != *(u16 *)(b + 0x18)) {
+        if (a->unk18 != b->unk18) {
             goto next;
         }
-        if (*(u8 *)(b + 0xF) == *(u8 *)(a + 0xF)) {
-            if (*(u8 *)(a + 0xE) != 0xFF && *(u8 *)(b + 0xE) != 0xFF) {
+        if (b->unkF == a->unkF) {
+            if (a->unkE != 0xFF && b->unkE != 0xFF) {
                 goto next;
             }
         }
-        if (*(Rec **)(b + 0x38) == 0) {
+        if (((Rec *)b->unk38) == 0) {
             goto next;
         }
-        if (*(u8 *)(b + 0x3C) != 0) {
+        if (b->unk3C != 0) {
             goto next;
         }
-        if (((Unk09C18FD0_502C *)b)->func_09B67628_game_task(0x100) != 0 && *(u8 *)(a + 0xF) != 0) {
-            if (((Unk09C18FD0_502C *)a)->func_09B67628_game_task(0x200) == 0) {
+        if (b->func_09B67628_game_task(0x100) != 0 && a->unkF != 0) {
+            if (a->func_09B67628_game_task(0x200) == 0) {
                 goto next;
             }
         }
-        if (*(u8 *)(b + 0xF) == 0) {
-            e2 = (char *)func_088DCEBC(D_09A4F0C4, *(u8 *)(b + 0x15));
+        if (b->unkF == 0) {
+            e2 = (char *)func_088DCEBC(D_09A4F0C4, b->unk15);
         } else {
-            e2 = get_entry(D_09C121B0, *(u8 *)(b + 0x15));
+            e2 = (char *)get_entry(D_09C121B0, b->unk15);
         }
-        rec1 = *(Rec **)(a + 0x34);
+        rec1 = ((Rec *)a->unk34);
         if (rec1->id != -1) do {
             switch (rec1->id) {
             case 0x7F:
-                func_09C37950_game_sub(a + 0x40, rec1, &hit1);
+                func_09C37950_game_sub(&a->unk40, rec1, &hit1);
                 break;
             case 0x7E:
-                func_09C37AC0_game_sub(a + 0x40, a + 0x50, rec1, &hit1);
+                func_09C37AC0_game_sub(&a->unk40, &a->unk50, rec1, &hit1);
                 break;
             case 0x7D:
                 func_09C386A0_game_sub(a, &rec1);
@@ -138,14 +138,14 @@ void func_09C421E8_game_sub(char *a) {
             if (hit1.type == 0) {
                 func_09C344D8_game_sub(&hit1.a, seg1);
             }
-            rec2 = *(Rec **)(b + 0x38);
+            rec2 = ((Rec *)b->unk38);
             if (rec2->id != -1) do {
                 switch (rec2->id) {
                 case 0x7F:
-                    func_09C37950_game_sub(b + 0x40, rec2, &hit2);
+                    func_09C37950_game_sub(&b->unk40, rec2, &hit2);
                     break;
                 case 0x7E:
-                    func_09C37AC0_game_sub(b + 0x40, b + 0x50, rec2, &hit2);
+                    func_09C37AC0_game_sub(&b->unk40, &b->unk50, rec2, &hit2);
                     break;
                 case 0x7D:
                     func_09C386A0_game_sub(b, &rec2);
@@ -171,11 +171,11 @@ void func_09C421E8_game_sub(char *a) {
                     }
                 }
                 if (r == 1) {
-                    *(u8 *)(b + 0x3C) = 1;
-                    if (*(u8 *)(a + 0xE) == 0xFF) {
-                        *(char **)(b + 0x60) = 0;
+                    b->unk3C = 1;
+                    if (a->unkE == 0xFF) {
+                        *(char **)((char *)b + 0x60) = 0;
                     } else {
-                        *(char **)(b + 0x60) = e2;
+                        *(char **)((char *)b + 0x60) = e2;
                     }
                     goto next;
                 }
@@ -184,7 +184,7 @@ void func_09C421E8_game_sub(char *a) {
             rec1++;
         } while (rec1->id != -1);
     next:
-        b = *(char **)(b + 4);
+        b = b->unk4;
     } while (b != 0);
 }
 

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B6E480_game_task.
  */
 #include "unk_lists.h"
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef short s16;
@@ -38,7 +39,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     static inline void name(char *o) { \
         PMF pm = method; \
         if (pm) { \
-            *(PMF *)(o + 0x78) = pm; \
+            *(PMF *)((char *)o + 0x78) = pm; \
         } \
     }
 
@@ -46,16 +47,16 @@ SET_STATE(set_E58, &Unk09C18FD0_502C::vfunc_28)
 SET_STATE(set_E68, &Unk09C18FD0_502C::vfunc_28)
 SET_STATE(set_E78, &Unk09C18FD0_502C::vfunc_28)
 
-static inline void move_node2(Unk09C18FD0_502C *o, Row *row) {
+static inline void move_node2(Unk089BD3A0 *o, Row *row) {
     if (((char *)o->unk84) != 0) {
         char *e = (char *)o + 0xF0;
 
         if (row->b1 == 0x62) {
-            vec_copy((Vec *)(e + 0x10), (Vec *)(((char *)o->unk84) + 0x20));
+            vec_copy((Vec *)(e + 0x10), &o->unk84->unk20);
         } else {
-            vec_copy((Vec *)(&o->unk40), (Vec *)(((char *)o->unk84) + 0x20));
+            vec_copy((Vec *)(&o->unk40), &o->unk84->unk20);
         }
-        *(s32 *)(((char *)o->unk84) + 4) &= ~4;
+        o->unk84->unk4 &= ~4;
     }
 }
 

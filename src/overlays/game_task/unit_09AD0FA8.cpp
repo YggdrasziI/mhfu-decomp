@@ -20,7 +20,7 @@ void func_09AD0FA8_game_task(Unk09AC46B0 *arg0);
 void func_09AD0FA8_game_task(Unk09AC46B0 *arg0) {
     s32 i;
     s32 n;
-    u8 st = *(u8 *)((char *)arg0 + 0x4B8);
+    u8 st = arg0->unk4B8;
     switch (st) {
     case 0:
         return;

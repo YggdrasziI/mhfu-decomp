@@ -58,14 +58,14 @@ extern u8 func_08864408(UnkObj_A_80 *, s32, float);
 extern void func_09C60B50_game_sub(Unk089BDC38 *o, Vec *v, s16 i);
 
 void Unk089BDC38::vfunc_20() {
-    char *owner;
+    UnkObj_A *owner;
     s32 i;
     s16 n;
     s32 j;
     Mtx m;
     Vec v;
 
-    owner = (char *)this->unkC;
+    owner = this->unkC;
     if (!(bool)(this->unk48 & 2) == false) {
         this->unk48 &= ~0x10;
         {
@@ -78,7 +78,7 @@ void Unk089BDC38::vfunc_20() {
     }
     this->unk48 |= 0x10;
     if (this->unk38 != -1) {
-        if (--this->unk38 <= 0 || (*(u16 *)&this->unk3A != *(u16 *)(owner + 0x324) && this->unk62 != *(u16 *)(owner + 0x324))) {
+        if (--this->unk38 <= 0 || (*(u16 *)&this->unk3A != owner->unk324[0] && this->unk62 != owner->unk324[0])) {
             this->unk48 &= ~0x10;
             {
                 PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -107,18 +107,18 @@ void Unk089BDC38::vfunc_20() {
         m.r[3].z += v.z;
         mtx_copy(&m, &this->unk70[0][i]);
         if (this->unk38 == -1) {
-            if ((*(u16 *)(owner + 0x424) & 0x8000) == 0) {
-                if (*(u16 *)(owner + 0x324) != 0x3FB) continue;
-                if (func_08864408((UnkObj_A_80 *)(owner + 0x80), 0, 22.0f)) continue;
+            if ((owner->unk424 & 0x8000) == 0) {
+                if (owner->unk324[0] != 0x3FB) continue;
+                if (func_08864408(&owner->unk80, 0, 22.0f)) continue;
             }
-            if (*(u16 *)(owner + 0x324) == 0x3FA) {
-                if (!func_08864408((UnkObj_A_80 *)(owner + 0x80), 0, 32.0f)) continue;
+            if (owner->unk324[0] == 0x3FA) {
+                if (!func_08864408(&owner->unk80, 0, 32.0f)) continue;
             }
-            if (*(u16 *)(owner + 0x324) == 0x3C || *(u16 *)(owner + 0x324) == 0x3D) continue;
-            if (*(u8 *)(owner + 0x298) == 2 || *(u8 *)(owner + 0x298) == 6) continue;
+            if (owner->unk324[0] == 0x3C || owner->unk324[0] == 0x3D) continue;
+            if (owner->unk298 == 2 || owner->unk298 == 6) continue;
         }
-        if ((s32)((*(s32 *)(owner + 4) & 4) != 0) == 1) continue;
-        if ((u8)func_08865BAC((UnkObj_A *)owner) == 0) continue;
+        if ((s32)((owner->unk4 & 4) != 0) == 1) continue;
+        if ((u8)func_08865BAC(owner) == 0) continue;
         if (D_089CC438->unk422 == 1) continue;
         ((Rec *)this->unk44)[i].pos = *(V3 *)&this->unk70[0][i].r[3];
         ((Rec *)this->unk44)[i].flags &= ~4;

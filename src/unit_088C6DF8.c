@@ -26,10 +26,10 @@ extern s32 func_0886271C(UnkObj_A_50_0 *);
 extern char *func_08862710(UnkObj_A_50_0 *);
 extern s32 func_088C70D8(Unk09A4F060 *, s32);
 extern s32 func_088623DC(UnkObj_A_50 *, s32, UnkObj_A_50_0 *, s32);
-extern s32 func_08862518(UnkObj_A_70 *, s32, char *, u8);
-extern void func_088CAEC8(Unk09A4F060_0 *, char *);
+extern s32 func_08862518(UnkObj_A_70 *, s32, UnkObj_A_50_0 *, u8);
+extern void func_088CAEC8(Unk09A4F060_0 *, UnkObj_A_50_0 *);
 extern void func_08814A14(Unk089CBBE4 *, char *);
-extern void func_09C386E8(Unk09D1A060 *, char *);
+extern void func_09C386E8(Unk09D1A060 *, UnkObj_A_50_0 *);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 extern s32 sceDmacMemcpy(s32, char *, s32);
 
@@ -37,7 +37,7 @@ extern s32 sceDmacMemcpy(s32, char *, s32);
  * between the first and the third part (a / b), and the first part computes
  * the `* 16` term in `size` before it holds the size. */
 void func_088C6DF8(Unk09A4F060 *arg0, char *arg1, u8 arg2) {
-    char *r;
+    UnkObj_A_50_0 *r;
     s32 size;
     s32 a;
     s32 b;
@@ -47,41 +47,41 @@ void func_088C6DF8(Unk09A4F060 *arg0, char *arg1, u8 arg2) {
     arg0->unkA2C0 = 0;
     arg0->unkA2E4 = arg1;
 
-    r = func_088B89B0(arg1, 0);
-    b = *(u16 *)(r + 0x1C);
-    size = func_088627AC((UnkObj_A_50_0 *)r) * 16;
+    r = (UnkObj_A_50_0 *)func_088B89B0(arg1, 0);
+    b = r->unk1C;
+    size = func_088627AC(r) * 16;
     a = func_08859B44(&arg0->unkA28C, size + b * 8, 0x10);
-    size = func_0886271C((UnkObj_A_50_0 *)r);
+    size = func_0886271C(r);
     dst = func_088C70D8(arg0, size);
     sceKernelDcacheWritebackInvalidateAll();
-    sceDmacMemcpy(dst, func_08862710((UnkObj_A_50_0 *)r), size);
-    func_088623DC(&arg0->unk0->unk50, a, (UnkObj_A_50_0 *)r, dst);
+    sceDmacMemcpy(dst, func_08862710(r), size);
+    func_088623DC(&arg0->unk0->unk50, a, r, dst);
 
-    r = func_088B89B0(arg1, 1);
+    r = (UnkObj_A_50_0 *)func_088B89B0(arg1, 1);
     if (r != 0) {
-        func_08862518(&arg0->unk0->unk70, func_08859B44(&arg0->unkA28C, *(s32 *)(r + 8) << 5, 0x10), r, 0);
+        func_08862518(&arg0->unk0->unk70, func_08859B44(&arg0->unkA28C, r->unk8 << 5, 0x10), r, 0);
     }
 
-    r = func_088B89B0(arg1, 3);
+    r = (UnkObj_A_50_0 *)func_088B89B0(arg1, 3);
     if (r != 0) {
         func_088CAEC8(arg0->unk0, r);
     }
 
-    r = func_088B89B0(arg1, 2);
+    r = (UnkObj_A_50_0 *)func_088B89B0(arg1, 2);
     if (r != 0) {
-        a = *(u16 *)(r + 0x1C);
-        b = func_088627AC((UnkObj_A_50_0 *)r) * 16;
+        a = r->unk1C;
+        b = func_088627AC(r) * 16;
         b = func_08859B44(&arg0->unkA28C, b + a * 8, 0x10);
-        size = func_0886271C((UnkObj_A_50_0 *)r);
+        size = func_0886271C(r);
         dst = func_088C70D8(arg0, size);
         sceKernelDcacheWritebackInvalidateAll();
-        sceDmacMemcpy(dst, func_08862710((UnkObj_A_50_0 *)r), size);
-        func_088623DC(&arg0->unk0->unk1D0, b, (UnkObj_A_50_0 *)r, dst);
+        sceDmacMemcpy(dst, func_08862710(r), size);
+        func_088623DC(&arg0->unk0->unk1D0, b, r, dst);
     }
 
     if (arg2 == 1) {
         func_08814A14(D_089CBBE4, func_088B89B0(arg1, 4));
-        r = func_088B89B0(arg1, 5);
+        r = (UnkObj_A_50_0 *)func_088B89B0(arg1, 5);
         if (r != 0) {
             func_09C386E8(D_09D1A060, r);
         }

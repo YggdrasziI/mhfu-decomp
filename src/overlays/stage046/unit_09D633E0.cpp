@@ -55,7 +55,7 @@ static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
 void Unk089C17D0::vfunc_50() {
     Vec a;
     Vec b;
-    char *p;
+    Unk089CC438_6A238 *p;
     s32 n;
     s32 i;
 
@@ -68,11 +68,11 @@ void Unk089C17D0::vfunc_50() {
         break;
     }
 
-    p = (char *)&D_089CC438->unk4A0.unk69D98;
-    n = *(u8 *)(p + 3) + 1;
+    p = &D_089CC438->unk4A0.unk69D98;
+    n = p->unk3 + 1;
     i = 0;
     if (i < n) do {
-        if (*(u16 *)(p + i * 8 + 0x30) != 0) {
+        if (*(u16 *)((char *)p + i * 8 + 0x30) != 0) {
             if (((D_089CC438->unk1C + i * 32) & 0x7F) == 0) {
                 vec_set(&a, D_09D64CB0_stage046[i].x, D_09D64CB0_stage046[i].y + 65.0f, D_09D64CB0_stage046[i].z, 0.0f);
                 vec_set(&b, 64.0f, 64.0f, 64.0f, 0.0f);

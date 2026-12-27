@@ -7,6 +7,7 @@
  * by member).
  */
 #include "unk_ui.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -38,13 +39,13 @@ typedef struct {
 
 extern "C" {
 
-Rec *func_0881ED64(Unk089CBBEC *arg0, Rec *arg1, u8 arg2, char *arg3) {
+Rec *func_0881ED64(Unk089CBBEC *arg0, Rec *arg1, u8 arg2, Unk088CE05C *arg3) {
     Ent *e;
 
     arg1->unk0 = arg1->unk4 = 0;
     switch (arg2) {
     case 0:
-        *arg1 = *(Rec *)(arg3 + 0x4E8);
+        *arg1 = *(Rec *)&arg3->unk4E8.unk0;
         arg1->unk0 = 1;
         return arg1;
     case 1:
@@ -65,7 +66,7 @@ Rec *func_0881ED64(Unk089CBBEC *arg0, Rec *arg1, u8 arg2, char *arg3) {
     default:
         return 0;
     }
-    e = (Ent *)(arg3 + 0x4F4 + arg1->unk1 * sizeof(Ent));
+    e = (Ent *)((char *)arg3 + 0x4F4 + arg1->unk1 * sizeof(Ent));
     if (e->unk2 == 0) {
         return 0;
     }

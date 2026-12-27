@@ -20,14 +20,14 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
 extern char *func_09A84AF0_game_task(Unk09A652A0 *, Unk09A652A0 *);
-extern void func_09A84CE0_game_task(char *, UnkObj_A *, char *, Vec *);
-extern u8 func_09A87428_game_task(char *, UnkObj_A *);
+extern void func_09A84CE0_game_task(Unk09A652A0 *, UnkObj_A *, char *, Vec *);
+extern u8 func_09A87428_game_task(Unk09A652A0 *, UnkObj_A *);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -63,7 +63,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-char *func_09A83460_game_task(Unk09A652A0 *self, u32 a0, u32 b, s32 c) {
+char *func_09A83460_game_task(Unk089BB330 *self, u32 a0, u32 b, s32 c) {
     u32 a;
     char *best;
     Vec v;
@@ -79,19 +79,19 @@ char *func_09A83460_game_task(Unk09A652A0 *self, u32 a0, u32 b, s32 c) {
     a = a0;
     best = 0;
     for (i = 0; i < 20; i++) {
-        e = get_entry(D_09C121B0_game_task, i);
+        e = (char *)get_entry(D_09C121B0_game_task, i);
         if (e == 0) {
             continue;
         }
         if ((s32)((*(u32 *)(e + 0x638) & 4) != 0) != 0) {
             continue;
         }
-        if (func_09A83C78_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1) {
+        if (func_09A83C78_game_task((Unk09A652A0 *)self, (UnkObj_A *)e) == 1) {
             continue;
         }
         found = 0;
         for (j = 0; j < 20; j++) {
-            if (e == *(char **)((char *)self + 0x1364 + j * 4)) {
+            if (e == self->unk1364[j]) {
                 found = 1;
             }
         }
@@ -100,21 +100,21 @@ char *func_09A83460_game_task(Unk09A652A0 *self, u32 a0, u32 b, s32 c) {
         }
         if (c == 0) {
             for (m = 0; m < 20; m++) {
-                if (e == *(char **)((char *)self + 0x12C4 + m * 8)) {
+                if (e == self->unk12C4[m].unk0) {
                     break;
                 }
             }
-            if (m < 20 && *(u8 *)((char *)self + 0x12C8 + m * 8) == 1) {
+            if (m < 20 && self->unk12C4[m].unk4 == 1) {
                 continue;
             }
         }
-        r = func_09A84AF0_game_task((Unk09A652A0 *)(char *)self, (Unk09A652A0 *)e);
+        r = func_09A84AF0_game_task((Unk09A652A0 *)self, (Unk09A652A0 *)e);
         if (r == 0) {
             continue;
         }
-        func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, r, &v);
+        func_09A84CE0_game_task((Unk09A652A0 *)self, (UnkObj_A *)e, r, &v);
         d = dist_xz(&self->unk200, &v) - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220);
-        k = func_09A87428_game_task((char *)self, (UnkObj_A *)e);
+        k = func_09A87428_game_task((Unk09A652A0 *)self, (UnkObj_A *)e);
         if (k == 1) {
             if (d < (f32)a) {
                 best = e;

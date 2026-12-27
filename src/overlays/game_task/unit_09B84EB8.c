@@ -9,14 +9,14 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 
-static inline u8 is_cur(char *g, u16 id) {
-    return id == *(u8 *)(g + 0x28);
+static inline u8 is_cur(Unk089CC438 *g, u16 id) {
+    return id == g->unk28;
 }
 
 void func_09B84EB8_game_task(char *o, char *owner) {
     Unk089CC438 *g = D_089CC438;
 
-    if (is_cur((char *)g, *(u16 *)(owner + 0x1E6)) == 1) {
+    if (is_cur(g, *(u16 *)(owner + 0x1E6)) == 1) {
         g->unk38C++;
         *(u8 *)(o + 0x8B) = 1;
     }

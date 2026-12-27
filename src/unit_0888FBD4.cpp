@@ -22,11 +22,11 @@ typedef struct {
     u8 b93;
 } Sub;
 
-static inline bool check(char *obj) {
-    if (*(u8 *)(obj + 0x298) != 2) {
+static inline bool check(Unk088CE05C *obj) {
+    if (obj->unk298 != 2) {
         return false;
     }
-    switch (*(u8 *)(obj + 0x299)) {
+    switch (obj->unk299) {
     case 2:
     case 5:
     case 7:
@@ -44,12 +44,12 @@ extern "C" void func_0888FBD4(char *arg0) {
 
     arg0[0x133] = 0;
     if ((bool)(D_089CC438->unk6AF14 & 1) == 0) {
-        if ((u8)check((char *)obj) == 1) {
+        if ((u8)check(obj) == 1) {
             p->b93 = 1;
         }
     }
     if (p->b93 == 0) {
-        t = func_09A6F6B0((Unk09A652A0 *)(char *)obj);
+        t = func_09A6F6B0((Unk09A652A0 *)obj);
     } else {
         t = -1;
     }

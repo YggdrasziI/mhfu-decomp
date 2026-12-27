@@ -248,7 +248,7 @@ void Unk089BE1F0::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
     bool eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(char *)this, (char *)this + 0x40, 0);
+        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)this, (char *)this + 0x40, 0);
     }
 }
 
@@ -280,14 +280,14 @@ void Unk089BE1F0::vfunc_14() {
 void Unk089BE1F0::vfunc_18() {
     Vec v;
     Vec d;
-    char *p;
+    Unk09A4F060_0 *p;
     Unk088CE05C *pl;
     Unk089BE1F0_34 *a;
     u8 flag;
     Mtx *cam;
 
-    p = (char *)D_09A4F060->unk0;
-    vec_set(&v, *(f32 *)(p + 0x3A4), *(f32 *)(p + 0x3A8), *(f32 *)(p + 0x3AC), 0.0f);
+    p = D_09A4F060->unk0;
+    vec_set(&v, p->unk3A4[0], p->unk3A4[1], p->unk3A4[2], 0.0f);
     flag = this->func_09CBB388_game_sub(&v);
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     a = this->unk34;

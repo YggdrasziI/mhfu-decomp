@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A639C0_lobby_task.
  */
 #include "unk_game.h"
+#include "unk_lobby.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -12,6 +13,6 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 
-void func_09A639C0_lobby_task(char *arg0) {
-    *(u16 *)(arg0 + 2) = D_089CC438->unk6AF0E;
+void func_09A639C0_lobby_task(Unk09B22D70_12C74 *arg0) {
+    arg0->unk2 = D_089CC438->unk6AF0E;
 }

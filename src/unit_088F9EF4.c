@@ -93,7 +93,7 @@ void func_088F9EF4(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     temp = D_089CBBEC;
     temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
-    func_08825DA8((Unk089CBBEC *)temp);
+    func_08825DA8(temp);
     frame = &D_089B81F8[arg2];
     func_0882DCB0(D_089CBBEC, 0x10, 0x28, 0xC0, 0xD8, 0xFF, *frame);
     {
@@ -149,17 +149,17 @@ void func_088F9EF4(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                 func_0882C11C(D_089CBBEC, part * 0x10 + 0x18B, line * 0x10 + 0x33, 0x10, 0xE, 0xFF, 0xFF, 0xFF, 0x66, 0x15A);
             }
             func_0882C11C(D_089CBBEC, part * 0x10 + 0x18B, line * 0x10 + 0x33, 0x10, 0xE, 0xFF, 0xFF, 0xFF, 0x66, 0x15B);
-            if (*(u32 *)((char *)arg1 + 0xA8 + line * 4) >= D_089B839C[line]) {
+            if (arg1->unkA8[line] >= D_089B839C[line]) {
                 func_08890E38(D_08A631A8, 7);
-            } else if (*(u32 *)((char *)arg1 + 0xA8 + line * 4) >= D_089B8688[line]) {
+            } else if (arg1->unkA8[line] >= D_089B8688[line]) {
                 func_08890E38(D_08A631A8, 0xB);
             }
-            sprintf(arg0->unk88, D_089B86C4, *(u32 *)((char *)arg1 + 0xA8 + line * 4));
+            sprintf(arg0->unk88, D_089B86C4, arg1->unkA8[line]);
             func_0887D02C(0x1C4, y, arg0->unk88, 0xE);
             func_08890E38(D_08A631A8, 0);
-            if (*(u32 *)((char *)arg1 + 0xA8 + line * 4) >= D_089B839C[line]) {
+            if (arg1->unkA8[line] >= D_089B839C[line]) {
                 func_0882A9DC(D_089CBBEC, 0x17A, y, 0x20);
-            } else if (*(u32 *)((char *)arg1 + 0xA8 + line * 4) >= D_089B8688[line]) {
+            } else if (arg1->unkA8[line] >= D_089B8688[line]) {
                 func_0882A9DC(D_089CBBEC, 0x17A, y, 0x1F);
             }
         }

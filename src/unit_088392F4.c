@@ -63,7 +63,7 @@ void func_088392F4(Unk089CBBEC *arg0, Unk089CC438 *arg1) {
     float mtx[16] __attribute__((aligned(16)));
     float in[4] __attribute__((aligned(16)));
     float out[4] __attribute__((aligned(16)));
-    UnkObj_A *obj;
+    Unk09AC46B0 *obj;
     char *rec;
     char *str;
     s32 col;
@@ -76,11 +76,11 @@ void func_088392F4(Unk089CBBEC *arg0, Unk089CC438 *arg1) {
     func_08890DE8(D_08A631A8, 0xC, 0xC);
     i = 0;
     do {
-        obj = (UnkObj_A *)func_09ADC408(D_09B23A98, i);
+        obj = (Unk09AC46B0 *)(func_09ADC408(D_09B23A98, i));
         if (obj == 0) {
             goto next;
         }
-        if ((s32)((*(s32 *)((char *)obj + 4) & 1) != 0) != 1) {
+        if ((s32)((obj->unk4 & 1) != 0) != 1) {
             goto next;
         }
         if (obj->unk480 == 0x1C) {

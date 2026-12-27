@@ -32,17 +32,17 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern signed char func_088DE060(Unk09A4F0D0 *, u8);
 extern void func_08813024(Unk089CBBE4 *, s32, UnkObj_A *, s8);
-extern void func_09ACD390(char *, s32, Vec *, f32);
+extern void func_09ACD390(Unk089BB330 *, s32, Vec *, f32);
 extern s32 func_09AD7708(UnkObj_A *p, u16 arg1);
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
-extern void func_09B661E8(Unk09C18FD0 *, char *, s32);
-extern void func_09B66A78(Unk09C18FD0 *, char *, s32, s32, s32, s32, s32);
+extern void func_09B661E8(Unk09C18FD0 *, Unk089BB330 *, s32);
+extern void func_09B66A78(Unk09C18FD0 *, Unk089BB330 *, s32, s32, s32, s32, s32);
 extern void func_09C6F370(f32, UnkObj_A *, s32, s32);
-extern void func_09C8A430(f32, char *, s32, s32);
-extern void func_09C8ABE8(char *, s32, s32, s32, f32, Vec *);
+extern void func_09C8A430(f32, Unk089BB330 *, s32, s32);
+extern void func_09C8ABE8(Unk089BB330 *, s32, s32, s32, f32, Vec *);
 extern void func_09C9BD10(Vec *pos, s32 a, s32 b, f32 f, s32 c);
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
-extern void func_09D1C910_em75(char *, f32, Vec *, Vec *);
+extern void func_09D1C910_em75(Unk089BB330 *, f32, Vec *, Vec *);
 extern void func_09D3C058_em75(UnkObj_A *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -98,15 +98,15 @@ static inline void rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline s32 frame_scaled(char *p, f32 t) {
-    if (*(f32 *)(p + 0x4B0) != 1.0f && t == 2.0f) {
-        t *= *(f32 *)(p + 0x4B0);
+static inline s32 frame_scaled(Unk089BB330 *p, f32 t) {
+    if (p->unk4B0 != 1.0f && t == 2.0f) {
+        t *= p->unk4B0;
     }
-    return func_08864348((UnkObj_A_80 *)(p + 0x80), 0, t);
+    return func_08864348(&p->unk80, 0, t);
 }
 
-static inline s32 flag20(char *p) {
-    return (s32)((*(u32 *)(p + 0x638) & 0x20) != 0);
+static inline s32 flag20(Unk089BB330 *p) {
+    return (s32)((p->unk638 & 0x20) != 0);
 }
 
 static inline UnkObj_A_50 *tbl_194A0(Unk09D19760 *g, u8 idx) {
@@ -117,11 +117,11 @@ static inline UnkObj_A_70 *tbl_19A20(Unk09D19760 *g, u8 idx) {
     return &g->unk19A20[idx];
 }
 
-#define KIND(p) (*(u8 *)((p) + 0x1E8))
-#define AT(t) func_08864348((UnkObj_A_80 *)(p + 0x80), 0, t)
-#define AT1(t) ((u8)func_08864348((UnkObj_A_80 *)(p + 0x80), 0, t) == 1)
+#define KIND(p) ((p)->unk1E8)
+#define AT(t) func_08864348(&p->unk80, 0, t)
+#define AT1(t) ((u8)func_08864348(&p->unk80, 0, t) == 1)
 
-void func_09D39948_em75(char *p, Unk089BB69C_790 *s) {
+void func_09D39948_em75(Unk089BB330 *p, Unk089BB69C_790 *s) {
     Vec v;
     Vec w;
     Vec ang;
@@ -308,7 +308,7 @@ void func_09D39948_em75(char *p, Unk089BB69C_790 *s) {
             if (AT1(250.0f)) {
                 func_09C6F370(10.0f, (UnkObj_A *)p, 0x30, 0);
             }
-        } else if (!(*(u8 *)(p + 0x2B8) & 1)) {
+        } else if (!(p->unk2B8 & 1)) {
             s32 i;
             for (i = 0; i < 7; i++) {
                 if ((u8)frame_scaled(p, 188.0f + 10.0f * (f32)i) == 1) {
@@ -428,7 +428,7 @@ void func_09D39948_em75(char *p, Unk089BB69C_790 *s) {
             if (AT1(134.0f)) {
                 func_09C8A430(1.2f, p, 0, 0);
             }
-            if (*(u8 *)(p + 0x298) == 0 && *(u8 *)(p + 0x299) == 0x1F && func_08864408(360.0f, (UnkObj_A_80 *)(p + 0x80), 0)) {
+            if (p->unk298 == 0 && p->unk299 == 0x1F && func_08864408(360.0f, &p->unk80, 0)) {
                 Vec t = {0.0f, 130.0f, 200.0f, 0.0f};
                 func_09ACD390(p, 0x21, &t, 1.6f);
             }
@@ -436,7 +436,7 @@ void func_09D39948_em75(char *p, Unk089BB69C_790 *s) {
             if (AT(140.0f)) {
                 func_09C8A430(1.0f, p, 0, 0);
             }
-            if (*(u8 *)(p + 0x298) == 0 && *(u8 *)(p + 0x299) == 0x1F && func_08864408(360.0f, (UnkObj_A_80 *)(p + 0x80), 0)) {
+            if (p->unk298 == 0 && p->unk299 == 0x1F && func_08864408(360.0f, &p->unk80, 0)) {
                 Vec t = {0.0f, 80.0f, 150.0f, 0.0f};
                 func_09ACD390(p, 0x25, &t, 1.6f);
             }
@@ -475,7 +475,7 @@ void func_09D39948_em75(char *p, Unk089BB69C_790 *s) {
         }
         if (AT(156.0f)) {
             func_08813024(D_089CBBE4, 5, (UnkObj_A *)p, 1);
-            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)(p + 0x200), 0x12);
+            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, &p->unk200, 0x12);
         }
         break;
     case 0x446:
@@ -488,7 +488,7 @@ void func_09D39948_em75(char *p, Unk089BB69C_790 *s) {
         if (AT1(188.0f)) {
             func_09C6F370(10.0f, (UnkObj_A *)p, 2, 7);
             func_08813024(D_089CBBE4, 5, (UnkObj_A *)p, 1);
-            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)(p + 0x200), 0x12);
+            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, &p->unk200, 0x12);
         }
         if (AT(248.0f)) {
             func_09B661E8(D_09C18FD0, p, 26);
@@ -518,32 +518,32 @@ void func_09D39948_em75(char *p, Unk089BB69C_790 *s) {
                 s32 idx = func_088DE060(D_09A4F0D0, KIND(p));
                 if (idx != -1) {
                     func_08865F24((UnkObj_A *)p, &v, 2);
-                    v.y = *(f32 *)(p + 0x2CC);
-                    vec_scale(&D_09D58A00_em75, &w, *(f32 *)(p + 0x228));
-                    rot_y(&w, 6.2831855f * (360.0f * (f32)(u32)(u16)*(s32 *)(p + 0x1F4) / 65536.0f / 360.0f));
+                    v.y = p->unk2CC;
+                    vec_scale(&D_09D58A00_em75, &w, p->unk220.z);
+                    rot_y(&w, 6.2831855f * (360.0f * (f32)(u32)(u16)p->unk1F4 / 65536.0f / 360.0f));
                     vec_add(&v, &w);
                     vec_set(&ang, 0.0f, 3.1415927f, 0.0f, 0.0f);
                     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-                    func_09CAE3D0(0x100C, (UnkObj_A_50 *)tbl_194A0(D_09D19760, idx), (UnkObj_A_70 *)tbl_19A20(D_09D19760, idx), 6, 10,
+                    func_09CAE3D0(0x100C, tbl_194A0(D_09D19760, idx), tbl_19A20(D_09D19760, idx), 6, 10,
                                   &v, &ang, &scl, D_09D58A10_em75, D_09D58A58_em75);
                 }
             }
             if (AT1(152.0f)) {
                 func_08865F24((UnkObj_A *)p, &v, 2);
-                vec_set(&w, 0.0f, 0.0f, 800.0f * *(f32 *)(p + 0x228), 0.0f);
-                rot_y(&w, 6.2831855f * (360.0f * (f32)*(s32 *)(p + 0x1F4) / 65536.0f / 360.0f));
+                vec_set(&w, 0.0f, 0.0f, 800.0f * p->unk220.z, 0.0f);
+                rot_y(&w, 6.2831855f * (360.0f * (f32)p->unk1F4 / 65536.0f / 360.0f));
                 vec_add(&v, &w);
-                v.y = *(f32 *)(p + 0x2CC);
-                func_09C9BD10(&v, (u16)*(s32 *)(p + 0x1F4), 0x2C, 1.5f, KIND(p));
+                v.y = p->unk2CC;
+                func_09C9BD10(&v, (u16)p->unk1F4, 0x2C, 1.5f, KIND(p));
                 if (KIND(p) == 0x58) {
-                    if (*(u8 *)(p + 0x298) == 6 && *(u8 *)(p + 0x299) == 6) {
+                    if (p->unk298 == 6 && p->unk299 == 6) {
                         func_09B66A78(D_09C18FD0, p, 3, 0, 0x71C, 0, 1);
                         func_09B66A78(D_09C18FD0, p, 3, 0, 0, 0x1555, 1);
                         func_09B66A78(D_09C18FD0, p, 3, 0, 0, 0xEAAC, 1);
-                    } else if (*(u8 *)(p + 0x299) == 0x1F) {
+                    } else if (p->unk299 == 0x1F) {
                         func_09B66A78(D_09C18FD0, p, 3, 0, 0, 0x5555, 0);
                         func_09B66A78(D_09C18FD0, p, 3, 0, 0, 0xAAAC, 0);
-                    } else if (*(u8 *)(p + 0x299) == 0x20) {
+                    } else if (p->unk299 == 0x20) {
                         func_09B66A78(D_09C18FD0, p, 3, 0, 0x38E, 0x6E39, 0);
                         func_09B66A78(D_09C18FD0, p, 3, 0, 0x38E, 0x91C8, 0);
                     } else {

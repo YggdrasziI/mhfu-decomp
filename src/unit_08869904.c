@@ -7,6 +7,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_quest.h"
 
 /* func_08869904 (0x08869904-0x0886A054): clears and sets up many fields of arg0 (role unknown). */
 
@@ -32,7 +33,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62CB4 *D_08A62CB4;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk09C121B0 *D_09C121B0;
 extern u8 D_08A62C8C[];
 extern char D_08A5C440[];
@@ -61,8 +62,8 @@ extern s32 func_08855410(Unk089CC438 *);
 extern void memcpy(void *, void *, unsigned int);
 extern void func_08872E48(char *, s32);
 extern void func_08873554(char *, char *);
-extern s32 func_08873488(char *);
-extern void func_08873838(char *);
+extern s32 func_08873488(Unk08A62C7C *);
+extern void func_08873838(Unk08A62C7C *);
 
 static inline u8 test_F7A57C(void) {
     return (D_08A631A0->unkF7A57C & 1) != 0;
@@ -72,7 +73,7 @@ void func_08869904(char *arg0) {
     S134 *s = (S134 *)arg0;
     s32 i;
     char *base;
-    char *p;
+    Unk089CC438_4A0 *p;
     Unk08A62CB4 *q;
 
     D_089CC438->unk2E = 2;
@@ -196,11 +197,11 @@ void func_08869904(char *arg0) {
     func_0886D4D8(arg0);
     func_08895EA0(D_089CBBEC);
     if (func_08855410(D_089CC438) != 0) {
-        p = (char *)&D_089CC438->unk4A0;
-        memcpy((char *)D_089CC438->unk6ADFC, p + 0x3F28, 0x60);
+        p = &D_089CC438->unk4A0;
+        memcpy((char *)D_089CC438->unk6ADFC, p->unk3F28, 0x60);
         for (i = 0; i < 24; i++) {
-            *(s16 *)(p + 0x3F2A + i * 4) = 0;
-            *(s16 *)(p + 0x3F28 + i * 4) = 0;
+            p->unk3F28[i].unk2 = 0;
+            *(s16 *)&p->unk3F28[i].unk0 = 0;
         }
     }
     for (i = 0; i < 6; i++) {

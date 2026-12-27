@@ -3,6 +3,7 @@
  */
 #include "unk_lists.h"
 #include "unk_monsters.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -15,21 +16,21 @@ extern "C" {
 
 extern Unk09C121B0 *D_09C121B0;
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void Unk089BEB24::vfunc_24() {
-    char *e;
+    Unk09AC46B0 *e;
 
     e = get_entry(D_09C121B0, this->unk15);
     switch (this->unkD) {
     case 0x1C:
         this->unk1D = 0x63;
-        if (*(u16 *)(e + 0x324) == this->unkC2 && this->unk14 != 0) {
+        if (e->unk324[0] == this->unkC2 && this->unk14 != 0) {
             return;
         }
         this->unk14 = 0;
@@ -43,11 +44,11 @@ void Unk089BEB24::vfunc_24() {
         }
         break;
     case 0x13:
-        if (*(u16 *)(e + 0x324) == 0x3F9) {
+        if (e->unk324[0] == 0x3F9) {
             this->unk1D = 0x63;
         }
-        if (*(u16 *)(e + 0x324) == 0x3F9 || *(u16 *)(e + 0x324) == 0x3E9) {
-            if (this->unk14 != 0 && (u32)(*(u8 *)(e + 0x298) - 4) >= 2) {
+        if (e->unk324[0] == 0x3F9 || e->unk324[0] == 0x3E9) {
+            if (this->unk14 != 0 && (u32)(e->unk298 - 4) >= 2) {
                 return;
             }
         }
@@ -62,11 +63,11 @@ void Unk089BEB24::vfunc_24() {
         }
         return;
     case 0x17:
-        if (*(u16 *)(e + 0x324) == 0x450) {
+        if (e->unk324[0] == 0x450) {
             this->unk1D = 0x63;
         }
-        if (*(u16 *)(e + 0x324) == 0x450 || *(u16 *)(e + 0x324) == 0x44D) {
-            if (this->unk14 != 0 && (u32)(*(u8 *)(e + 0x298) - 4) >= 2) {
+        if (e->unk324[0] == 0x450 || e->unk324[0] == 0x44D) {
+            if (this->unk14 != 0 && (u32)(e->unk298 - 4) >= 2) {
                 return;
             }
         }
@@ -81,7 +82,7 @@ void Unk089BEB24::vfunc_24() {
         }
         return;
     default:
-        if (*(u16 *)(e + 0x324) == this->unkC2 && this->unk14 != 0) {
+        if (e->unk324[0] == this->unkC2 && this->unk14 != 0) {
             return;
         }
         this->unk14 = 0;

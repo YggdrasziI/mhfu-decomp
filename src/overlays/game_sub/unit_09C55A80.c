@@ -15,7 +15,7 @@ s32 func_09C55A80_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2) {
     s32 r;
 
     r = 0;
-    if (*(u8 *)((char *)arg0 + 0x46A) == 0 && func_08864348((UnkObj_A_80 *)((char *)arg0 + 0x80), 0, (float)arg1)) {
+    if (*(u8 *)((char *)arg0 + 0x46A) == 0 && func_08864348(&arg0->unk80, 0, (float)arg1)) {
         r = func_09C556E0_game_sub(arg0, arg2, 0, &arg0->unk200, 0x13, 10);
     }
     return r;

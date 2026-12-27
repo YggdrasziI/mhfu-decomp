@@ -18,7 +18,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08938234[];
 
-extern s32 func_0888B1C0(char *);
+extern s32 func_0888B1C0(Unk089CBBE4_B0 *);
 
 static inline void vec_copy(char *src, char *dst) {
     asm {
@@ -27,33 +27,33 @@ static inline void vec_copy(char *src, char *dst) {
     }
 }
 
-s32 func_0888AFEC(char *arg0) {
+s32 func_0888AFEC(Unk089CBBE4_B0 *arg0) {
     Unk089CBBE4 *g = D_089CBBE4;
-    char *s1 = arg0 + 0xA0;
+    char *s1 = (char *)arg0 + 0xA0;
     s32 ret;
     u8 st;
 
-    if (*(u8 *)(arg0 + 0x13A) != 0 && (g->unkA72 & 1) &&
+    if (arg0->unk13A != 0 && (g->unkA72 & 1) &&
         D_089CC438->unk480 == 0) {
         return 1;
     }
-    st = *(u8 *)(arg0 + 0x9C);
+    st = arg0->unk9C;
     switch (st) {
     case 0:
-        arg0[0x9C] = st + 1;
+        arg0->unk9C = st + 1;
         if (*(u8 *)(s1 + 0x4E) != 0xFF) {
             *(s32 *)(s1 + 0x40) = D_08938234[*(u8 *)(s1 + 0x4E)];
         }
-        vec_copy((char *)g->unk20, arg0);
+        vec_copy((char *)g->unk20, (char *)arg0);
         vec_copy((char *)g->unk20, s1);
         vec_copy((char *)g->unk20, s1 + 0x10);
-        vec_copy((char *)g->unk30, arg0 + 0x10);
+        vec_copy((char *)g->unk30, (char *)arg0->unk10);
         vec_copy((char *)g->unk30, s1 + 0x20);
         vec_copy((char *)g->unk30, s1 + 0x30);
-        *(f32 *)(arg0 + 0x80) = g->unkA0;
-        *(f32 *)(arg0 + 0x88) = g->unkA8;
-        *(s16 *)(s1 + 0x64) = *(s16 *)(s1 + 0x66) = (s16)(10430.3779f * *(f32 *)(arg0 + 0x80));
-        *(s16 *)(s1 + 0x68) = *(s16 *)(s1 + 0x6A) = (s16)(10430.3779f * *(f32 *)(arg0 + 0x88));
+        arg0->unk80 = g->unkA0;
+        arg0->unk88 = g->unkA8;
+        *(s16 *)(s1 + 0x64) = *(s16 *)(s1 + 0x66) = (s16)(10430.3779f * arg0->unk80);
+        *(s16 *)(s1 + 0x68) = *(s16 *)(s1 + 0x6A) = (s16)(10430.3779f * arg0->unk88);
         *(s16 *)(s1 + 0x6E) = *(s16 *)(s1 + 0x76) = *(s16 *)(s1 + 0x7E) = *(s16 *)(s1 + 0x86) = 0;
         *(s32 *)(s1 + 0x8C) = 0;
         s1[0x98] = 0;
@@ -68,11 +68,11 @@ s32 func_0888AFEC(char *arg0) {
         *(s16 *)(s1 + 0x62) = 0;
         *(f32 *)(s1 + 0x54) = 512.0f;
         *(f32 *)(s1 + 0x58) = 512.0f;
-        *(s16 *)(arg0 + 0x94) = *(s16 *)(arg0 + 0x96) = -1;
+        arg0->unk94 = *(s16 *)((char *)arg0 + 0x96) = -1;
     case 1:
         ret = func_0888B1C0(arg0);
         if (ret > 0) {
-            *(u8 *)(arg0 + 0x9C) += 1;
+            arg0->unk9C += 1;
             goto one;
         }
         break;

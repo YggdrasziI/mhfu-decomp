@@ -211,8 +211,8 @@ extern void func_09ABD368_lobby_task(Unk089BB034 *, s32);
 
 static inline void draw_help(Unk09B22D70 *t) {
     t->unk2C.unk8 = -1;
-    *(char **)&t->unk2C.unk4 = func_09A9F420_lobby_task((Unk09B22D70 *)t, t->unk2C.unk10);
-    t->unk2C.unkE = func_0883095C(D_089CBBEC, ((char *)t->unk2C.unk4), t->unk2C.unk8, func_09A9F480_lobby_task((Unk09B22D70 *)t, t->unk2C.unk10), t->unk2C.unkC);
+    *(char **)&t->unk2C.unk4 = func_09A9F420_lobby_task(t, t->unk2C.unk10);
+    t->unk2C.unkE = func_0883095C(D_089CBBEC, ((char *)t->unk2C.unk4), t->unk2C.unk8, func_09A9F480_lobby_task(t, t->unk2C.unk10), t->unk2C.unkC);
 }
 
 void func_09AC8130_lobby_task(Unk089BB034 *self) {
@@ -244,9 +244,9 @@ void func_09AC8130_lobby_task(Unk089BB034 *self) {
         }
         break;
     case 2:
-        to.x = *(f32 *)((char *)p + 0x200);
-        to.y = *(f32 *)((char *)p + 0x204);
-        to.z = *(f32 *)((char *)p + 0x208);
+        to.x = p->unk200.x;
+        to.y = p->unk200.y;
+        to.z = p->unk200.z;
         to.w = 0.0f;
         if (vec_dist(&self->unk200, &to) < 78.0f) {
             Vec v;
@@ -259,9 +259,9 @@ void func_09AC8130_lobby_task(Unk089BB034 *self) {
             v.x *= 78.0f;
             v.y *= 78.0f;
             v.z *= 78.0f;
-            self->unk4A0.x = *(f32 *)((char *)p + 0x200) + v.x;
+            self->unk4A0.x = p->unk200.x + v.x;
             self->unk4A0.y = self->unk200.y;
-            self->unk4A0.z = *(f32 *)((char *)p + 0x208) + v.z;
+            self->unk4A0.z = p->unk200.z + v.z;
             self->unk4A0.w = 0.0f;
             func_09ABD368_lobby_task(self, 0x14);
             func_09ABD108_lobby_task(self, 0x3F2, 4, 0, 0);
@@ -269,9 +269,9 @@ void func_09AC8130_lobby_task(Unk089BB034 *self) {
         }
         break;
     case 3:
-        to.x = *(f32 *)((char *)p + 0x200);
-        to.y = *(f32 *)((char *)p + 0x204);
-        to.z = *(f32 *)((char *)p + 0x208);
+        to.x = p->unk200.x;
+        to.y = p->unk200.y;
+        to.z = p->unk200.z;
         to.w = 0.0f;
         self->unk1F4 += (s16)(u16)(heading(&to, &self->unk200) - self->unk1F4) / 5;
         break;

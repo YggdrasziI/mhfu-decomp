@@ -5,6 +5,7 @@
  */
 #include "unk_lists.h"
 #include "unk_monsters.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -15,25 +16,25 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern Unk09C121B0 *D_09C121B0;
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void Unk089BE9B8::vfunc_24() {
-    char *e;
+    Unk09AC46B0 *e;
 
     e = get_entry(D_09C121B0, this->unk15);
     switch (this->unkD) {
     case 0xB:
     case 0x1B:
-        if (*(u16 *)(e + 0x324) == 0x3F9) {
+        if (e->unk324[0] == 0x3F9) {
             this->unk1D = 0x3C;
         }
-        if (*(u16 *)(e + 0x324) == 0x3F9 || *(u16 *)(e + 0x324) == 0x44C) {
-            if (this->unk14 != 0 && (u32)(*(u8 *)(e + 0x298) - 4) >= 2) {
+        if (e->unk324[0] == 0x3F9 || e->unk324[0] == 0x44C) {
+            if (this->unk14 != 0 && (u32)(e->unk298 - 4) >= 2) {
                 return;
             }
         }
@@ -47,10 +48,10 @@ void Unk089BE9B8::vfunc_24() {
         return;
     case 0xC:
     case 0xE:
-        if (*(u16 *)(e + 0x324) == 0x457) {
+        if (e->unk324[0] == 0x457) {
             this->unk1D = 0x12;
         }
-        if (this->unk14 == 0 || (u32)(*(u8 *)(e + 0x298) - 4) < 2) {
+        if (this->unk14 == 0 || (u32)(e->unk298 - 4) < 2) {
             this->unk14 = 0;
             {
                 PMF pm = &Unk09C18FD0_502C::vfunc_28;
@@ -61,7 +62,7 @@ void Unk089BE9B8::vfunc_24() {
         }
         break;
     default:
-        if (*(u16 *)(e + 0x324) != this->unkC2 || this->unk14 == 0) {
+        if (e->unk324[0] != this->unkC2 || this->unk14 == 0) {
             this->unk14 = 0;
             {
                 PMF pm = &Unk09C18FD0_502C::vfunc_28;

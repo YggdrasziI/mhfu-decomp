@@ -33,11 +33,11 @@ extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_09CAED10(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline f32 abs_vfpu(f32 x) {
@@ -102,27 +102,27 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void set_pmf_none(char *o) {
+static inline void set_pmf_none(Unk089BF3F8 *o) {
     PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
     if (pm) {
-        *(PMF *)(o + 0x78) = pm;
+        *(PMF *)&o->unk78 = pm;
     }
 }
 
-static inline void set_pmf_fail(char *o) {
+static inline void set_pmf_fail(Unk089BF3F8 *o) {
     PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
     if (pm) {
-        *(PMF *)(o + 0x78) = pm;
+        *(PMF *)&o->unk78 = pm;
     }
 }
 
-static inline void set_pmf_next(char *o) {
+static inline void set_pmf_next(Unk089BF3F8 *o) {
     PMF pm = &Unk09C18FD0_502C::vfunc_24;
 
     if (pm) {
-        *(PMF *)(o + 0x78) = pm;
+        *(PMF *)&o->unk78 = pm;
     }
 }
 
@@ -132,13 +132,13 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline u8 is_current(char *o) {
-    return *(u16 *)(o + 0x18) == cur_id(D_089CC438);
+static inline u8 is_current(Unk089BF3F8 *o) {
+    return o->unk18 == cur_id(D_089CC438);
 }
 
 void Unk089BF3F8::vfunc_20() {
-    char *o = (char *)this;
-    UnkObj_A *e;
+    Unk089BF3F8 *o = this;
+    Unk09A652A0 *e;
     s32 a;
     s32 b;
     u8 idx;
@@ -148,31 +148,31 @@ void Unk089BF3F8::vfunc_20() {
     Vec rot;
     Vec scl;
 
-    e = (UnkObj_A *)get_entry(D_09C121B0, *(u8 *)(o + 0x15));
+    e = (Unk09A652A0 *)(get_entry(D_09C121B0, o->unk15));
     if (e == 0) {
         set_pmf_none(o);
         return;
     }
     this->func_09B67638_game_task(0x200);
-    this->func_09B674C0_game_task(e, *(u8 *)(o + 0xD), D_09D61438_em75);
-    *(s32 *)(o + 0x34) = D_09D613E8_em75[*(u8 *)(o + 0x26)];
-    *(s32 *)(o + 0x38) = 0;
-    *(u16 *)(o + 0x18) = e->unk29A;
-    if (*(u8 *)(o + 0x1C) != 0) {
-        if (*(u8 *)(o + 0xD) == 3) {
-            a = abs_vfpu(*(s16 *)((char *)e + 0x336) % 100);
-            b = abs_vfpu((f32)(u32)*(u16 *)((char *)e + 0x32E));
+    this->func_09B674C0_game_task(e, o->unkD, D_09D61438_em75);
+    o->unk34 = D_09D613E8_em75[o->unk26];
+    o->unk38 = 0;
+    o->unk18 = e->unk29A;
+    if (o->unk1C != 0) {
+        if (o->unkD == 3) {
+            a = abs_vfpu(e->unk334[1] % 100);
+            b = abs_vfpu((f32)(u32)e->unk32C[1]);
         } else {
             a = abs_vfpu(e->unk334[0] % 100);
             b = abs_vfpu((f32)(u32)e->unk32C[0]);
         }
-        *(u8 *)(o + 0x1C) += (u8)(a - b - 1);
-        if (*(s8 *)(o + 0x1C) < 0) {
-            *(u8 *)(o + 0x1C) = 0;
+        o->unk1C += (u8)(a - b - 1);
+        if ((s8)o->unk1C < 0) {
+            o->unk1C = 0;
         }
     }
     this->func_09B671B8_game_task();
-    switch (*(u8 *)(o + 0xD)) {
+    switch (o->unkD) {
     case 1:
         func_08865F24(e, &pos, 0x21);
         vec_copy(&D_09D61440_em75, &off);
@@ -183,11 +183,11 @@ void Unk089BF3F8::vfunc_20() {
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
             k = func_088DE060(D_09A4F0D0, e->unk1E8);
             idx = k;
-            *(s32 *)(o + 0xE0) = func_09CAED10(0x1C, &D_09D19760->unk194A0[idx], &D_09D19760->unk19A20[idx],
+            o->unkE0 = func_09CAED10(0x1C, &D_09D19760->unk194A0[idx], &D_09D19760->unk19A20[idx],
                                                4, 0x55, &pos, &rot, &scl, D_09D61450_em75, D_09D61478_em75,
                                                D_09D61530_em75, D_09D61550_em75);
         }
-        if (*(s32 *)(o + 0xE0) == -1) {
+        if (o->unkE0 == -1) {
             set_pmf_fail(o);
             return;
         }

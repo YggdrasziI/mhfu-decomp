@@ -20,10 +20,10 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk08A62C7C *D_08A62C7C;
 
-extern void func_09A84CE0_game_task(char *, UnkObj_A *, char *, Vec *);
+extern void func_09A84CE0_game_task(Unk09A652A0 *, UnkObj_A *, char *, Vec *);
 extern u8 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
 extern void func_09A75930_game_task(Unk089BB330 *p, s32 a, s32 b, s32 c);
-extern u8 func_09A87428_game_task(char *, UnkObj_A *);
+extern u8 func_09A87428_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
 extern void func_09B667F0_game_task(Unk09C18FD0 *, Unk09A652A0 *, s32);
@@ -32,7 +32,7 @@ static inline UnkObj_A *find_entry(Unk09C121B0 *base, s16 id) {
     s32 i;
     for (i = 0; i < 20; i++) {
         if ((char *)base->unk1220[i] != 0 &&
-            *(s16 *)((char *)base->unk1220[i] + 0x4AC) == id) {
+            base->unk1220[i]->unk4AC == id) {
             return base->unk1220[i];
         }
     }
@@ -47,10 +47,10 @@ s32 func_09A812C0_game_task(Unk089BB330 *self) {
     Vec v20;
 
     r = 0;
-    flag = (s16 *)((char *)self + 0x15FE);
+    flag = (s16 *)&self->unk15FE;
     switch (self->unk120C) {
     case 0:
-        func_09A75930_game_task((Unk089BB330 *)self, 0x40C, 4, 0);
+        func_09A75930_game_task(self, 0x40C, 4, 0);
         self->unk15FC = 20;
         self->unk468 = 1000;
         self->unk120C = 1;
@@ -67,31 +67,31 @@ s32 func_09A812C0_game_task(Unk089BB330 *self) {
     case 2:
         if (--self->unk15FC <= 0) {
             self->unk15FC = 150;
-            func_09A75930_game_task((Unk089BB330 *)self, 0x3F8, 4, 0);
+            func_09A75930_game_task(self, 0x3F8, 4, 0);
             D_08A62C7C->unk681++;
             self->unk120C = 3;
         }
         break;
     case 3:
         e = find_entry(D_09C121B0_game_task, self->unk1218);
-        if (e == 0 || func_09A87428_game_task((char *)self, e) == 1 ||
-            func_09A83C78_game_task((Unk09A652A0 *)self, e) == 1 ||
-            func_09A83E58_game_task((Unk09A652A0 *)self, e) == 1) {
+        if (e == 0 || func_09A87428_game_task(self, e) == 1 ||
+            func_09A83C78_game_task(self, e) == 1 ||
+            func_09A83E58_game_task(self, e) == 1) {
             self->unk15FC = 30;
             self->unk120C = 4;
         } else if (--self->unk15FC <= 0) {
-            func_09A75930_game_task((Unk089BB330 *)self, 0x3F4, 4, 0);
+            func_09A75930_game_task(self, 0x3F4, 4, 0);
             *flag = 0;
             self->unk15FC = 30;
             self->unk120C = 5;
         } else {
-            func_09A84CE0_game_task((char *)self, e, self->unk121C, &v30);
-            func_09A85200_game_task((Unk09A652A0 *)self, &v30, (s32)(1536.0f * self->unk11D0), 0);
+            func_09A84CE0_game_task(self, e, self->unk121C, &v30);
+            func_09A85200_game_task(self, &v30, (s32)(1536.0f * self->unk11D0), 0);
         }
         break;
     case 4:
         if (--self->unk15FC <= 0) {
-            func_09A75930_game_task((Unk089BB330 *)self, 0x3F4, 4, 0);
+            func_09A75930_game_task(self, 0x3F4, 4, 0);
             *flag = 0;
             self->unk15FC = 30;
             self->unk120C = 5;
@@ -103,10 +103,10 @@ s32 func_09A812C0_game_task(Unk089BB330 *self) {
             r = 1;
         }
         e = find_entry(D_09C121B0_game_task, self->unk1218);
-        if (e != 0 && func_09A83C78_game_task((Unk09A652A0 *)self, e) == 0 &&
-            func_09A83E58_game_task((Unk09A652A0 *)self, e) == 0) {
-            func_09A84CE0_game_task((char *)self, e, self->unk121C, &v20);
-            func_09A85200_game_task((Unk09A652A0 *)self, &v20, (s32)(1536.0f * self->unk11D0), 1);
+        if (e != 0 && func_09A83C78_game_task(self, e) == 0 &&
+            func_09A83E58_game_task(self, e) == 0) {
+            func_09A84CE0_game_task(self, e, self->unk121C, &v20);
+            func_09A85200_game_task(self, &v20, (s32)(1536.0f * self->unk11D0), 1);
         }
         break;
     default:

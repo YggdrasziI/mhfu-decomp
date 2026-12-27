@@ -158,7 +158,7 @@ void Unk089CBBE4_B0::func_088883C0() {
     Vec r1;
     Unk089CBBE4 *g;
     char *s3;
-    char *s1;
+    Unk089CBBE4_B0 *s1;
     char *s0;
     char *cam;
     char *q;
@@ -173,9 +173,9 @@ void Unk089CBBE4_B0::func_088883C0() {
 
     g = D_089CBBE4;
     cam = (char *)this + 0xA0;
-    s1 = (char *)&g->unkB0;
+    s1 = (Unk089CBBE4_B0 *)&g->unkB0;
     s3 = ((char *)g->unkA84);
-    s0 = s1 + 0xA0;
+    s0 = (char *)s1 + 0xA0;
     if (((u8 *)g)[0x141] == 0) {
         this->unk91 = 0;
         *(s32 *)&this->unk98 = 0;
@@ -313,8 +313,8 @@ void Unk089CBBE4_B0::func_088883C0() {
         q1.z = q1.z + d.z * t;
     }
     vec_copy2((Vec *)(cam + 0x10), &q1);
-    this->unk80 = *(f32 *)(s1 + 0x80);
-    this->unk88 = *(f32 *)(s1 + 0x88);
+    this->unk80 = s1->unk80;
+    this->unk88 = s1->unk88;
     vec_copy((Vec *)cam, (Vec *)this->unk0);
     vec_copy((Vec *)(cam + 0x10), (Vec *)this->unk10);
 }

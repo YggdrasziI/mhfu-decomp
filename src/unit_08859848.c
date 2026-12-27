@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_draw.h"
+#include "unk_model.h"
 
 /* func_08859848 (ULES01213), 0x29C bytes.
  *
@@ -31,7 +32,7 @@ typedef struct {
     s32 palCount; /* 0x14 */
 } Out;
 
-u8 func_08859848(Unk08A62C40 *arg0, char *hdr, s32 i, s32 j, u32 k, Out *out) {
+u8 func_08859848(Unk08A62C40 *arg0, UnkObj_A_50_0 *hdr, s32 i, s32 j, u32 k, Out *out) {
     char *p;
     char *q;
     char *r;
@@ -46,9 +47,9 @@ u8 func_08859848(Unk08A62C40 *arg0, char *hdr, s32 i, s32 j, u32 k, Out *out) {
     s32 palType;
     char *pal;
 
-    if (hdr[0] != '.' || hdr[1] != 'T' || hdr[2] != 'M' || hdr[3] != 'H') return 0;
-    if (i >= *(s32 *)(hdr + 8)) return 0;
-    p = hdr + 0x10;
+    if (((char *)hdr)[0] != '.' || ((char *)hdr)[1] != 'T' || ((char *)hdr)[2] != 'M' || ((char *)hdr)[3] != 'H') return 0;
+    if (i >= hdr->unk8) return 0;
+    p = (char *)hdr + 0x10;
     for (n = 0; n < i; n++) p += *(s32 *)p;
     if (*(s32 *)(p + 4) != 0) return 0;
     if ((u32)j >= *(u32 *)(p + 8)) return 0;

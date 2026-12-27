@@ -57,20 +57,20 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 void Unk089BD5D8::func_09B88338_game_task() {
     Vec target;
     f32 d;
-    char *e = ((char *)this->unk10);
+    Unk09AC46B0 *e = (Unk09AC46B0 *)(this->unk10);
 
     switch (this->unk89) {
     case 0:
         this->unk89++;
         this->unkC2 = 300;
-        if (func_09B52158_game_task((UnkObj_A *)e) == -1 || func_09B52158_game_task((UnkObj_A *)e) == 1) {
+        if (func_09B52158_game_task(e) == -1 || func_09B52158_game_task(e) == 1) {
             set_pm(this, &Unk09C18FD0_502C::vfunc_28);
             return;
         }
-        this->func_09B87180_game_task((UnkObj_A *)e);
+        this->func_09B87180_game_task(e);
         break;
     case 1:
-        func_09AB9FC8_game_task((UnkObj_A *)e, *(u8 *)(e + 0x542), &target, 0);
+        func_09AB9FC8_game_task(e, e->unk542, &target, 0);
         d = vec_dist(&this->unk40, &target);
         if ((this->unkC2 & 0x1F) == 0) {
             func_09C6F4B8(&this->unk40, 0x15, 0.5f);

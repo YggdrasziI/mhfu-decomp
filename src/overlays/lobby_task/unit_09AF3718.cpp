@@ -72,8 +72,8 @@ void func_09AF3718_lobby_task(Vec *pos, s32 life) {
         *(f32 *)&o->unk80 = 0.0f;
         o->unk80.y = (40.0f + (f32)((u16)func_088900C4(D_08A631A0, 1) % 60)) / (f32)o->unk62;
         o->unk80.z = 0.0f;
-        *(char **)((char *)o + 0xC0) = D_09B0D828_lobby_task;
-        *(char **)((char *)o + 0xC4) = D_09B0D860_lobby_task;
+        o->unkC0 = D_09B0D828_lobby_task;
+        o->unkC4 = D_09B0D860_lobby_task;
         link(D_09D19760, o);
         if (o->func_09AF4028_lobby_task() == 0) {
             set_pm(o);

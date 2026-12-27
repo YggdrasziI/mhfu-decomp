@@ -48,19 +48,19 @@ static inline f32 sin_vfpu(f32 x) {
 }
 
 void Unk089BDF80::vfunc_20() {
-    char *owner;
+    UnkObj_A *owner;
     Unk09AC46B0 *p;
     s16 k;
 
     this->unk48 &= ~0x10;
-    owner = ((char *)this->unkC);
-    p = (Unk09AC46B0 *)*(char **)(owner + 0x2F4);
-    if (p == 0 || (s32)((*(u32 *)(owner + 4) & 2) != 0) == 0 || (u8)func_08865BAC((UnkObj_A *)owner) == 0) return;
+    owner = this->unkC;
+    p = (Unk09AC46B0 *)owner->unk2F4;
+    if (p == 0 || (s32)(((u32)owner->unk4 & 2) != 0) == 0 || (u8)func_08865BAC(owner) == 0) return;
     (this->unk38)++;
     if (p->unk1E9 != 2) {
         k = 0;
     } else {
-        if (*(s8 *)((char *)p + 0x482) == 1) {
+        if (*(s8 *)&p->unk482[0] == 1) {
             return;
         }
         switch (p->unk481) {

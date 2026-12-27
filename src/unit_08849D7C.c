@@ -12,6 +12,7 @@
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 /* func_08849D7C (ULES01213), piece text_08849D7C, 0x08849D7C-0x0884A66C.
  *
@@ -99,29 +100,29 @@ void func_08849D7C(Unk089CBBEC *arg0) {
             k0 = D_08A62C7C->unk768[0].unk14[0];
             func_08891474(D_08A631A8, 0xFC, 0x70, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C(D_089CC438, D_089AC710[k0]));
             g0 = D_08A62C7C;
-            if (*(s8 *)((char *)g0 + 0x7B2) == 0) {
+            if (g0->unk768[1].unk1E == 0) {
                 func_08890DFC(D_08A631A8, 0x188, 0x70);
                 g0 = D_08A62C7C;
-                func_0884A66C(arg0, (u16)(*(u16 *)((char *)(*(u8 *)(*(char **)((char *)g0 + 0x720) + 0x1E8) * 2) + (s32)g0 + 0x29C) +
-                                          *(u16 *)((char *)(*(u8 *)(*(char **)((char *)g0 + 0x720) + 0x1E8) * 2) + (s32)g0 + 0x350)), 0);
+                func_0884A66C(arg0, (u16)(*(u16 *)((char *)(g0->unk720->unk1E8 * 2) + (s32)g0 + 0x29C) +
+                                          *(u16 *)((char *)(g0->unk720->unk1E8 * 2) + (s32)g0 + 0x350)), 0);
             } else {
-                v0 = *(s8 *)((char *)g0 + 0x7A8);
+                v0 = g0->unk768[1].unk14[0];
                 if (k0 == v0) {
                     func_08890DFC(D_08A631A8, 0x188, 0x70);
                     g0 = D_08A62C7C;
-                    func_0884A66C(arg0, (u16)(*(u16 *)((char *)(*(u8 *)(*(char **)((char *)g0 + 0x720) + 0x1E8) * 2) + (s32)g0 + 0x29C) +
-                                              *(u16 *)((char *)(*(u8 *)(*(char **)((char *)g0 + 0x720) + 0x1E8) * 2) + (s32)g0 + 0x350)), 0);
+                    func_0884A66C(arg0, (u16)(*(u16 *)((char *)(g0->unk720->unk1E8 * 2) + (s32)g0 + 0x29C) +
+                                              *(u16 *)((char *)(g0->unk720->unk1E8 * 2) + (s32)g0 + 0x350)), 0);
                 } else {
                     {
-                        s8 b = *(u8 *)((char *)g0 + 0x781);
-                        a0 = (u8)b - *(s8 *)(*(char **)((char *)g0 + 0x768) + 4);
+                        s8 b = g0->unk768[0].unk19[0];
+                        a0 = (u8)b - *(s8 *)(g0->unk768[0].unk0[0] + 4);
                     }
                     func_08890DFC(D_08A631A8, 0x188, 0x70);
                     func_0884A66C(arg0, a0, 0);
                     func_08891474(D_08A631A8, 0xFC, 0x80, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C(D_089CC438, D_089AC710[v0]));
                     g0 = D_08A62C7C;
-                    a0 = *(u8 *)((char *)g0 + 0x7AD);
-                    a0 = (s32)a0 - *(s8 *)(*(char **)((char *)g0 + 0x794) + 4);
+                    a0 = g0->unk768[1].unk19[0];
+                    a0 = (s32)a0 - *(s8 *)(g0->unk768[1].unk0[0] + 4);
                     func_08890DFC(D_08A631A8, 0x188, 0x80);
                     func_0884A66C(arg0, a0, 0);
                 }
@@ -140,7 +141,7 @@ void func_08849D7C(Unk089CBBEC *arg0) {
                     }
                     g1 = D_08A62C7C;
                     a1 = 1;
-                    b1 = *(u8 *)((char *)g1 + func_08872DC4((Unk08A62C7C *)g1, i1) * 2 + 0x29C);
+                    b1 = *(u8 *)((char *)g1 + func_08872DC4(g1, i1) * 2 + 0x29C);
                 } else {
                     if (func_08872D74(D_08A62C7C, i1) != 2) {
                         continue;
@@ -159,12 +160,12 @@ void func_08849D7C(Unk089CBBEC *arg0) {
             n2 = D_08A62C7C->unk768[0].unk1E;
             for (i1 = 0; i1 < n2; i1++) {
                 g2 = D_08A62C7C;
-                v2 = *(u8 *)((char *)g2 + i1 + 0x781);
+                v2 = g2->unk768[0].unk19[i1];
                 if (v2 == 0) {
                     continue;
                 }
                 a0 = v2 - *(s8 *)(g2->unk768[0].unk0[i1] + 4);
-                k0 = *(s8 *)((char *)g2 + i1 + 0x77C);
+                k0 = g2->unk768[0].unk14[i1];
                 func_08891474(D_08A631A8, 0xFC, y, func_09A63198(D_09A44C5C, D_089B5592), func_0885151C(D_089CC438, D_089AC710[k0]));
                 func_08890DFC(D_08A631A8, 0x188, y);
                 func_0884A66C(arg0, a0, (u8)v2);

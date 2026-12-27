@@ -153,9 +153,9 @@ void Unk089BE138::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Vec pos;
     Vec vel;
     Mtx m;
-    char *owner = ((char *)(((void *)this->unkC)));
+    char *owner = ((char *)this->unkC);
     s32 mode = 0;
-    UnkObj_A_80_110 *bones = *(UnkObj_A_80_110 **)((char *)this->unk34 + 0x110);
+    UnkObj_A_80_110 *bones = this->unk34->unk110[0];
     s32 j;
     s32 i;
 

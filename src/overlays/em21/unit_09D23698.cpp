@@ -23,18 +23,18 @@ static inline s32 is_set(char *e) {
 void func_09D23698_em21(Unk089BB990 *p) {
     switch (p->unk1D5) {
     case 0:
-        (p->unk1D5)++;
+        p->unk1D5++;
         p->unk410 &= ~2;
         func_09ABAEF0(p);
         func_09AC5228(p, 0x3C, 0, 0);
         break;
     case 1:
         if ((s32)(is_set((char *)(p->unk1D7 * 0x40) + (s32)p) != 0) == 0) {
-            (p->unk1D5)++;
+            p->unk1D5++;
             func_09D1E3D8_em21(p);
             break;
         }
-        if ((s32)(is_set((char *)p + 0x40) != 0) == 0) {
+        if ((s32)(is_set((char *)&p->unk10[12]) != 0) == 0) {
             func_09AC5228(p, 1, 0, 0);
         }
         if ((s32)(is_set((char *)&p->unk80) != 0) == 0) {

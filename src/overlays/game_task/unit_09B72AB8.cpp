@@ -8,6 +8,7 @@
 #include "unk_lists.h"
 #include "unk_game.h"
 #include "unk_mtx.h"
+#include "unk_model.h"
 
 typedef int s32;
 typedef short s16;
@@ -89,7 +90,7 @@ void Unk089BD3A0::func_09B72AB8_game_task(Unk09C18FD0_50A0 *part) {
     Vec scl;
     Sub *sub = (Sub *)&this->unkF0;
     f32 x, y, z;
-    char *mdl;
+    UnkObj_A_50 *mdl;
     s32 idx;
     UnkObj_A_70 *pal;
     s16 side;
@@ -101,7 +102,7 @@ void Unk089BD3A0::func_09B72AB8_game_task(Unk09C18FD0_50A0 *part) {
     if ((s32)(this->unk18 == cur_id(D_089CC438)) != 0) {
         if (sub->b1 < 3) {
             idx = part->unk10;
-            mdl = (char *)&D_09D19760->unk19040[0];
+            mdl = &D_09D19760->unk19040[0];
             pal = &D_09D19760->unk19460[0];
             side = *(s16 *)((char *)sub + idx * 12 + 0x42) & 1;
             i = 0;
@@ -136,13 +137,13 @@ void Unk089BD3A0::func_09B72AB8_game_task(Unk09C18FD0_50A0 *part) {
                 m.m[13] = py;
                 m.m[14] = pz;
                 mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
-                func_08862BB8((UnkObj_A_50 *)mdl, id, 0xFF);
+                func_08862BB8(mdl, id, 0xFF);
                 *D_089CC000 = 0xDBFF1007;
                 D_089CC000 += 1;
-                func_08862354(&m, mdl + 0x10);
-                func_088629DC((UnkObj_A_50 *)mdl, id, 0xFF, 0xFF, 0xBF);
-                func_08862D34((UnkObj_A_50 *)mdl, id, 2);
-                func_0886171C((UnkObj_A_50 *)mdl, 0, pal, (u8)id);
+                func_08862354(&m, (char *)mdl->unk10);
+                func_088629DC(mdl, id, 0xFF, 0xFF, 0xBF);
+                func_08862D34(mdl, id, 2);
+                func_0886171C(mdl, 0, pal, (u8)id);
                 i++;
             } while (i < 2);
             *D_089CC000 = 0xDBFF0006;

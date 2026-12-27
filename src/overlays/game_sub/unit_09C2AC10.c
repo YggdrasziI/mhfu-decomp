@@ -90,7 +90,7 @@ void func_09C2AC10_game_sub(Unk09CFBBF0 *arg0)
 
         lvl = base[(u8)p[1]];
         if ((u8)p[1] == 4) {
-            u8 *c = (u8 *)((char *)D_089CC438 + 0x6ADA9);
+            u8 *c = &D_089CC438->unk4A0.unk6A909;
             if (*c < 100) {
                 (*c)++;
             }

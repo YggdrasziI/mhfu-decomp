@@ -16,6 +16,7 @@
  */
 
 #include "unk_lists.h"
+#include "unk_objects.h"
 
 #pragma optimize_for_size off
 
@@ -30,7 +31,7 @@ extern "C" {
 
 extern Vec D_09CF6AA0_game_sub[4];
 
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_09CB1218_game_sub(Unk089BE098 *, Unk089BE098_6C_0 *, u8);
 
 static inline void rot_yp(Vec *v, f32 a) {
@@ -65,7 +66,7 @@ static inline void vec_add(Vec *a, Vec *b, Vec *dst) {
 void Unk089BE098::vfunc_20() {
     Unk089BE098_6C *sub;
     Unk089BE098_6C_0 *rec;
-    char *tgt;
+    UnkObj_A *tgt;
     u8 i;
 
     sub = &this->unk6C;
@@ -73,18 +74,18 @@ void Unk089BE098::vfunc_20() {
     rec = sub->unk0;
     switch (this->unk24) {
     case 0: case 2:
-        tgt = ((char *)this->unkC);
+        tgt = this->unkC;
         break;
     case 1:
-        tgt = ((char *)this->unkC);
-        if (*(u8 *)(tgt + 0x1E9) == 0) {
-            tgt = this->unk68;
+        tgt = this->unkC;
+        if (tgt->unk1E9 == 0) {
+            tgt = (UnkObj_A *)this->unk68;
         }
         break;
     }
 
-    if (*(u16 *)(tgt + 0x324) != 0x424 || (u8)func_08864408(tgt + 0x80, 0, 40.0f) != 0) {
-        if (*(u16 *)(tgt + 0x324) != 0x423) {
+    if (tgt->unk324[0] != 0x424 || (u8)func_08864408(&tgt->unk80, 0, 40.0f) != 0) {
+        if (tgt->unk324[0] != 0x423) {
             this->unk29 = 1;
         }
     }
@@ -129,7 +130,7 @@ void Unk089BE098::vfunc_20() {
                 e->unk10.z = s[14];
             }
             if (this->unk24 == 2) {
-                rec->unk4->unk10.y = *(f32 *)(((char *)this->unkC) + 0x2CC);
+                rec->unk4->unk10.y = this->unkC->unk2CC;
             }
             rec->unk0 = -5;
             continue;

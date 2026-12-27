@@ -3,6 +3,7 @@
  */
 #include "unk_lists.h"
 #include "unk_game.h"
+#include "unk_model.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -128,7 +129,7 @@ static inline u8 same_id(u16 id, Unk089CC438 *g) {
 
 void Unk089BDA18::vfunc_10(Unk09C18FD0_50A0 *node) {
     Mtx m;
-    char *mdl;
+    UnkObj_A_50 *mdl;
     UnkObj_A_70 *pal;
     s32 mode;
     s32 n;
@@ -136,25 +137,25 @@ void Unk089BDA18::vfunc_10(Unk09C18FD0_50A0 *node) {
     s32 i;
     u8 *e;
 
-    mdl = (char *)&D_09D19760->unk19040[0];
+    mdl = &D_09D19760->unk19040[0];
     pal = &D_09D19760->unk19460[0];
     if (same_id(this->unk18, D_089CC438)) {
         mtx_scale(&m, this->unkA0.x, this->unkA0.x, this->unkA0.x);
         v3_set(&m.m[12], node->unk20.x, node->unk20.y, node->unk20.z);
         rot_xyz(&m, 0.0f, ANG(this->unk90[1]), 0.0f);
-        func_08862354(&m, mdl + 0x10);
+        func_08862354(&m, (char *)mdl->unk10);
         mode = D_09C0B6C0_game_task[this->unkD];
         if (mode == 0x37) {
             n = func_08862748((UnkObj_A_50_0 *)(*(char **)mdl), mode);
             t = func_08862768((UnkObj_A_50_0 *)(*(char **)mdl), mode, 0);
             for (i = 0; i < n; i++) {
-                e = *(u8 **)(mdl + 8) + *t++ * 16;
+                e = ((u8 *)mdl->unk8) + *t++ * 16;
                 if (i > 0) {
                     e[3] = 0;
                 }
             }
         }
-        func_0886171C((UnkObj_A_50 *)mdl, 0, pal, (u8)mode);
+        func_0886171C(mdl, 0, pal, (u8)mode);
     }
 }
 

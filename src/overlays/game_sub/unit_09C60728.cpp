@@ -145,11 +145,11 @@ void Unk089BDC38::func_09C60728_game_sub(Mtx *arg1, s16 arg2) {
     Vec scale;
     Mtx mz;
     Mtx my;
-    UnkObj_A *obj;
+    Unk09A652A0 *obj;
     s32 idx;
 
     idx = this->unk60;
-    obj = this->unkC;
+    obj = (Unk09A652A0 *)this->unkC;
     if (idx != -1) {
         if (this->unk24 == 1 || (this->unk24 == 3 && arg2 == 0)) {
             vec_copy((Vec *)((char *)&D_09CE70B0_game_sub[(s16)idx * 4] + 0x10), &scale);
@@ -189,7 +189,7 @@ void Unk089BDC38::func_09C60728_game_sub(Mtx *arg1, s16 arg2) {
             arg1->m[10] *= 2.1f;
             break;
         default:
-            if ((s32)((*(u32 *)((char *)obj + 0x614) & 0x800) != 0) == 1) {
+            if ((s32)(((u32)obj->unk614 & 0x800) != 0) == 1) {
                 mtx_copy(arg1, func_08865F68(obj, 0xE));
             } else {
                 mtx_copy(arg1, func_08865F68(obj, 0x12));

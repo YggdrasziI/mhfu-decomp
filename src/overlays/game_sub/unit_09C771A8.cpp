@@ -268,7 +268,7 @@ void Unk089BDDA0::func_09C771A8_game_sub() {
                     Vec own;
                     UnkObj_A_80_110 *b;
 
-                    b = (UnkObj_A_80_110 *)(*(char * *)((char *)ow + 0x190) + 0x1970);
+                    b = (UnkObj_A_80_110 *)((char *)ow->unk80.unk110[0] + 0x1970);
                     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
                     if (D_089CC438->unk1C % 8 == 0) {
                         func_08865F24(this->unkC, &own, 0xB);
@@ -276,7 +276,7 @@ void Unk089BDDA0::func_09C771A8_game_sub() {
                         vec_add(&own, &pos, &pos);
                         vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                         vec_set(&rnd, 0.0f, 0.0f, 0.043633234f, 0.0f);
-                        func_09CAD4A8_game_sub(0x210D, (UnkObj_A_50 *)this->unk2C, this->unk30, 0x23, 0xC, &pos, &ang, &scl,
+                        func_09CAD4A8_game_sub(0x210D, this->unk2C, this->unk30, 0x23, 0xC, &pos, &ang, &scl,
                                                D_09CEB870_game_sub, &rnd, D_09CEB880_game_sub, D_09CEB8A8_game_sub);
                     }
                     if ((D_089CC438->unk1C - 4) % 8 == 0) {
@@ -285,14 +285,14 @@ void Unk089BDDA0::func_09C771A8_game_sub() {
                         vec_add(&own, &pos, &pos);
                         vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                         vec_set(&rnd, 0.0f, 0.0f, -0.043633234f, 0.0f);
-                        func_09CAD4A8_game_sub(0x210D, (UnkObj_A_50 *)this->unk2C, this->unk30, 0x23, 0xC, &pos, &ang, &scl,
+                        func_09CAD4A8_game_sub(0x210D, this->unk2C, this->unk30, 0x23, 0xC, &pos, &ang, &scl,
                                                D_09CEB8E0_game_sub, &rnd, D_09CEB8F0_game_sub, D_09CEB918_game_sub);
                     }
                     if (D_089CC438->unk1C % 12 == 0) {
                         func_08865F24(this->unkC, &pos, 0xB);
                         vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                         vec_set(&rnd, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 51) / 360.0f) / 12.0f, 0.0f);
-                        func_09CADE18_game_sub(0x110D, (UnkObj_A_50 *)this->unk2C, this->unk30, 0x4A, 0x18, &pos, &ang, &scl,
+                        func_09CADE18_game_sub(0x110D, this->unk2C, this->unk30, 0x4A, 0x18, &pos, &ang, &scl,
                                                D_09CEB938_game_sub, &rnd, D_09CEB960_game_sub, D_09CEB998_game_sub);
                     }
                 } else if ((u8)func_09B57060(ow) == 0) {
@@ -309,7 +309,7 @@ void Unk089BDDA0::func_09C771A8_game_sub() {
                         func_08865F24(this->unkC, &pos, 0xB);
                         vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                         vec_set(&rnd, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 51) / 360.0f) / 12.0f, 0.0f);
-                        func_09CADE18_game_sub(0x110D, (UnkObj_A_50 *)this->unk2C, this->unk30, 0x4A, 0x18, &pos, &ang, &scl,
+                        func_09CADE18_game_sub(0x110D, this->unk2C, this->unk30, 0x4A, 0x18, &pos, &ang, &scl,
                                                D_09CEBA38_game_sub, &rnd, D_09CEBA60_game_sub, D_09CEBA98_game_sub);
                         {
                             UnkObj_A *w = this->unkC;
@@ -328,7 +328,7 @@ void Unk089BDDA0::func_09C771A8_game_sub() {
                             func_08865F24(this->unkC, &pos, 0xB);
                             vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                             vec_set(&rnd, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 51) / 360.0f) / 12.0f, 0.0f);
-                            func_09CADE18_game_sub(0x110D, (UnkObj_A_50 *)this->unk2C, this->unk30, 0x4A, 0x18, &pos, &ang, &scl,
+                            func_09CADE18_game_sub(0x110D, this->unk2C, this->unk30, 0x4A, 0x18, &pos, &ang, &scl,
                                                    D_09CEB9B8_game_sub, &rnd, D_09CEB9E0_game_sub, D_09CEBA18_game_sub);
                             this->unk3A = 0;
                         }

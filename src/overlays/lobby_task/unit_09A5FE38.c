@@ -87,7 +87,7 @@ s32 func_09A5FE38_lobby_task(Unk09B22D70_12B10 *arg0) {
         break;
     case 1:
         arg0->unk12 = arg0->unk9 + 0xA;
-        func_0881C2E4(D_089CBBEC, (u8 *)((char *)arg0 + 0x9), pad, arg0->unkA);
+        func_0881C2E4(D_089CBBEC, &arg0->unk9, pad, arg0->unkA);
         arg0->unk6 = 1;
         if (pad & 0x4000) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
@@ -109,11 +109,11 @@ s32 func_09A5FE38_lobby_task(Unk09B22D70_12B10 *arg0) {
                 p->unk4020[4] = arg0->unk20[3];
                 p->unk4020[5] = arg0->unk20[4];
                 func_08850910(D_089CC438);
-                equip_copy((Equip *)((char *)D_089CC438 + 0x78), (Equip *)((char *)p + 0x38));
-                equip_copy((Equip *)((char *)D_089CC438 + 0x6C), (Equip *)((char *)p + 0x2C));
-                equip_copy((Equip *)((char *)D_089CC438 + 0x84), (Equip *)((char *)p + 0x44));
-                equip_copy((Equip *)((char *)D_089CC438 + 0x90), (Equip *)((char *)p + 0x50));
-                equip_copy((Equip *)((char *)D_089CC438 + 0x9C), (Equip *)((char *)p + 0x5C));
+                equip_copy((Equip *)&D_089CC438->unk30[0].unk30[2].unk0, (Equip *)&p->unk20[2].unk0);
+                equip_copy((Equip *)&D_089CC438->unk30[0].unk30[1].unk0, (Equip *)&p->unk20[1].unk0);
+                equip_copy((Equip *)&D_089CC438->unk30[0].unk30[3].unk0, (Equip *)&p->unk20[3].unk0);
+                equip_copy((Equip *)&D_089CC438->unk30[0].unk30[4].unk0, (Equip *)&p->unk20[4].unk0);
+                equip_copy((Equip *)&D_089CC438->unk30[0].unk30[5].unk0, (Equip *)&p->unk20[5].unk0);
                 func_09A7D290_lobby_task(D_09B23690_lobby_task);
             }
             arg0->unk2 = 6;

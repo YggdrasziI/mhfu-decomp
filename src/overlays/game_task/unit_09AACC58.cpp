@@ -23,9 +23,9 @@ void func_09A6A638_game_task(Unk09A652A0 *, s16);
 void func_09AACC58_game_task(char *p);
 }
 
-static inline bool same_id(char *p)
+static inline bool same_id(Unk09A652A0 *p)
 {
-    return *(u16 *)(p + 0x1E6) == D_089CC438->unk28;
+    return p->unk1E6 == D_089CC438->unk28;
 }
 
 void func_09AACC58_game_task(char *p)
@@ -33,7 +33,7 @@ void func_09AACC58_game_task(char *p)
     if ((u8)func_09A70210_game_task((Unk09A652A0 *)p) == 1) {
         return;
     }
-    if (same_id(p) != 1) {
+    if (same_id((Unk09A652A0 *)p) != 1) {
         return;
     }
     if ((u8)func_088D6A1C((UnkObj_A *)p, 0x4B) != 1) {

@@ -53,14 +53,14 @@ s32 func_09CAD0F8_game_sub(s32 a, s32 b, s32 c, s32 d, Vec *v0, Vec *v1,
     }
     o->vfunc_18();
     o->func_09CAFDD8_game_sub(a, (UnkObj_A_50 *)b, (UnkObj_A_70 *)c, 0, d);
-    *(s16 *)((char *)o + 0x60) = 0x8D;
-    vec_copy((Vec *)((char *)o + 0xA0), v0);
-    vec_copy((Vec *)((char *)o + 0x70), v1);
-    vec_copy((Vec *)((char *)o + 0xC0), v2);
-    *(s32 *)((char *)o + 0xF0) = e;
-    *(s32 *)((char *)o + 0xF8) = f;
-    *(s32 *)((char *)o + 0xFC) = g;
-    *(s32 *)((char *)o + 0x10C) = h;
+    o->unk60 = 0x8D;
+    vec_copy(&o->unkA0, v0);
+    vec_copy(&o->unk70, v1);
+    vec_copy(&o->unkC0, v2);
+    *(s32 *)&o->unkF0 = e;
+    *(s32 *)&o->unkF8 = f;
+    *(s32 *)&o->unkFC = g;
+    *(s32 *)&o->unk10C = h;
     p = D_09D19760_game_sub;
     n = (Node *)o;
     n->prev = 0;
@@ -74,11 +74,11 @@ s32 func_09CAD0F8_game_sub(s32 a, s32 b, s32 c, s32 d, Vec *v0, Vec *v1,
     if (o->func_09CAFDF0_game_sub() == 0) {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            *(PMF *)((char *)o + 0x4C) = pm;
+            *(PMF *)&o->unk4C = pm;
         }
         return -1;
     }
-    return *(s32 *)((char *)o + 0x20);
+    return o->unk20;
 }
 
 }

@@ -83,6 +83,6 @@ s32 func_08867F34(Unk08A62C5C *arg0, char *arg1, u8 arg2, u8 arg3) {
     r = func_088B89B0(*slot, 2);
     a = func_08859B44(&arg0->unk80000, 0x40, 16);
     func_08862518((UnkObj_A_70 *)(arg3 == 0 ? arg1 + 0x70 : arg1 + (arg3 - 1) * 0x10 + 0xF10), (char *)a, r, 0);
-    func_08862518((UnkObj_A_70 *)(arg3 == 0 ? arg1 + 0x70 : arg1 + (arg3 - 1) * 0x10 + 0xF10), (char *)a, ((char **)((char *)arg0 + 0x80274))[arg2 * 8], 1);
+    func_08862518((UnkObj_A_70 *)(arg3 == 0 ? arg1 + 0x70 : arg1 + (arg3 - 1) * 0x10 + 0xF10), (char *)a, ((char * *)&arg0->unk80258[7])[arg2 * 8], 1);
     return 1;
 }

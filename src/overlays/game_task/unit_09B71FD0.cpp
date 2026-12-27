@@ -43,7 +43,7 @@ void Unk089BD3A0::func_09B71FD0_game_task() {
         if (this->unkC2 > D_09BFED40_game_task[row->b3] || this->unk8A > 0) {
             *(u8 *)(e + 0x26) += 1;
             if (this->unkE0 == 0 && this->unk18 == cur_id(D_089CC438)) {
-                func_09C859A8(&this->unk40, (s32 *)((char *)this + 0x90), &this->unk50, 4, 0);
+                func_09C859A8(&this->unk40, this->unk90, &this->unk50, 4, 0);
             }
         }
         break;

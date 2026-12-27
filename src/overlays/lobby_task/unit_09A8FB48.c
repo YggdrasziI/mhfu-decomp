@@ -35,11 +35,11 @@ static inline s32 net_ok(Unk09A0B544 *p) {
 s32 func_09A8FB48_lobby_task(Unk09B22D70_A780 *arg0) {
     switch (arg0->unk1) {
     case 0: {
-        char *ent = func_09A8F678_lobby_task(arg0);
+        Unk09B22D70_A780_20 *ent = (Unk09B22D70_A780_20 *)func_09A8F678_lobby_task(arg0);
         u8 r;
 
         if (ent != 0) {
-            r = func_08899D00(D_09A0B544, ((char *)arg0->unk1C), *(u8 *)(ent + 0x5) != 0 ? (char *)arg0 + 0x90 : 0);
+            r = func_08899D00(D_09A0B544, ((char *)arg0->unk1C), ent->unk5 != 0 ? (char *)arg0 + 0x90 : 0);
         }
         if (ent != 0 && r == 1) {
             arg0->unk1 += 1;

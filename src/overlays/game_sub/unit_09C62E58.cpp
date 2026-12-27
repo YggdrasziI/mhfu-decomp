@@ -13,10 +13,10 @@ extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void Unk089BDC60::func_09C62E58_game_sub(Unk089BDC60_60 *p) {
-    *(s16 *)((char *)p + 0x36) = 0;
-    *(s16 *)((char *)p + 0x2E) = func_088900C4(D_08A631A0, 1);
-    *(s16 *)((char *)p + 0x30) = func_088900C4(D_08A631A0, 1);
-    *(s16 *)((char *)p + 0x32) = func_088900C4(D_08A631A0, 1);
+    p->unk36 = 0;
+    p->unk2E = func_088900C4(D_08A631A0, 1);
+    p->unk30 = func_088900C4(D_08A631A0, 1);
+    p->unk32 = func_088900C4(D_08A631A0, 1);
 }
 
 }

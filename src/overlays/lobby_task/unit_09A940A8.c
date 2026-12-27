@@ -38,21 +38,21 @@ extern int sprintf(char *, char *, ...);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 
 void func_09A940A8_lobby_task(Unk09B22D70_12B58 *arg0) {
-    char *m = (char *)&D_09B22D70_lobby_task->unk2C;
+    Unk09B22D70_2C *m = &D_09B22D70_lobby_task->unk2C;
     s32 w;
     u16 id;
     char *p;
 
-    *(char **)(m + 4) = func_09A9F420_lobby_task(D_09B22D70_lobby_task, *(u16 *)(m + 0x10));
-    w = func_09A9F480_lobby_task(D_09B22D70_lobby_task, *(u16 *)(m + 0x10));
+    m->unk4 = func_09A9F420_lobby_task(D_09B22D70_lobby_task, m->unk10);
+    w = func_09A9F480_lobby_task(D_09B22D70_lobby_task, m->unk10);
     id = ((Ent *)(&arg0->unk10))[arg0->unk2].id;
     strcpy(D_09B23950_lobby_task, D_09B04D18_lobby_task);
-    strcat(D_09B23950_lobby_task, *(char **)(m + 4));
-    strcpy(D_09B23950_lobby_task, *(char **)(m + 4));
+    strcat(D_09B23950_lobby_task, m->unk4);
+    strcpy(D_09B23950_lobby_task, m->unk4);
     p = strrchr(D_09B23950_lobby_task, '#');
     if (p != 0) {
         sprintf(p, D_09B04D20_lobby_task, func_08851528(D_089CC438, id));
-        strcat(D_09B23950_lobby_task, strrchr(*(char **)(m + 4), '#') + 1);
+        strcat(D_09B23950_lobby_task, strrchr(m->unk4, '#') + 1);
     }
-    *(s8 *)(m + 0xE) = func_0883095C(D_089CBBEC, D_09B23950_lobby_task, -1, w, *(s8 *)(m + 0xC));
+    m->unkE = func_0883095C(D_089CBBEC, D_09B23950_lobby_task, -1, w, m->unkC);
 }

@@ -7,6 +7,7 @@
 #include "unk_draw.h"
 #include "unk_models.h"
 #include "unk_files.h"
+#include "unk_objects.h"
 
 #pragma opt_propagation off
 typedef unsigned char u8;
@@ -29,15 +30,15 @@ extern Unk089CBBE0 *D_089CBBE0;
 extern s32 func_08812610(Unk089CBBE0 *, s32);
 extern u8 func_08812144(Unk089CBBE0 *, u8, s32, s32);
 extern s32 func_08859B44(void *, s32, s32);
-extern void func_08862510(char *, s32, s32, s32);
-extern void func_088626D0(char *, Unk08A62C5C *, s32);
+extern void func_08862510(UnkObj_A *, s32, s32, s32);
+extern void func_088626D0(UnkObj_A *, Unk08A62C5C *, s32);
 extern s32 func_08862710(UnkObj_A_50_0 *);
 extern s32 func_0886271C(UnkObj_A_50_0 *);
 extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern s32 func_088B89B0(s32, s32);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 extern s32 sceDmacMemcpy(s32, s32, s32);
-extern s32 func_09ADB7E0_lobby_task(char *, s32, s32, float, float, float);
+extern s32 func_09ADB7E0_lobby_task(UnkObj_A_80 *, s32, s32, float, float, float);
 
 static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
     if (tbl->unk0[i].unk0 & 2) {
@@ -55,8 +56,8 @@ static inline s32 node_count(s32 part) {
     return n;
 }
 
-void func_09ADB550_lobby_task(Unk09B23A98 *arg0, char *arg1, u8 arg2) {
-    Xform *xf = (Xform *)(arg1 + 0x50);
+void func_09ADB550_lobby_task(Unk09B23A98 *arg0, UnkObj_A *arg1, u8 arg2) {
+    Xform *xf = (Xform *)&arg1->unk50;
     s32 slot = arg2 + 0x10;
     s32 size;
     s32 mem;
@@ -85,22 +86,22 @@ void func_09ADB550_lobby_task(Unk09B23A98 *arg0, char *arg1, u8 arg2) {
         func_08862510(arg1, mem, part, func_08862710((UnkObj_A_50_0 *)part));
     }
     tmp = func_088B89B0(res, 0);
-    func_09ADB7E0_lobby_task(arg1 + 0x80, func_08859B44(&D_08A62C5C->unk80000, node_count(tmp) * 0x250, 0x10), tmp,
+    func_09ADB7E0_lobby_task(&arg1->unk80, func_08859B44(&D_08A62C5C->unk80000, node_count(tmp) * 0x250, 0x10), tmp,
                              xf->x, xf->y, xf->z);
     part2 = func_088B89B0(res, 2);
     func_088626D0(arg1, (Unk08A62C5C *)(func_08859B44(&D_08A62C5C->unk80000, *(s32 *)(part2 + 8) << 5, 0x10)), part2);
     part3 = func_088B89B0(res, 3);
     if (part3 != 0) {
-        *(s32 *)(arg1 + 0x1AC) = part3;
+        *(s32 *)&arg1->unk80.unk12C = part3;
         switch (arg2) {
         case 1:
-            *(s16 *)(arg1 + 0x1A2) = 1;
+            arg1->unk80.unk122 = 1;
             break;
         case 2:
-            *(s16 *)(arg1 + 0x1A2) = 1;
+            arg1->unk80.unk122 = 1;
             break;
         case 4:
-            *(s16 *)(arg1 + 0x1A2) = 1;
+            arg1->unk80.unk122 = 1;
             break;
         }
     }

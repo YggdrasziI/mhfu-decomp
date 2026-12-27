@@ -44,11 +44,11 @@ extern void func_0886E130(Unk08A62C7C *, s32, s32);
 void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2);
 }
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
@@ -116,7 +116,7 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
     case 12:
         k = arg1;
         arg0->unk110 |= 1 << k;
-        (arg0->unk84[0])[k * 2] = *(s16 *)(arg2 + 4);
+        arg0->unk84[0][k * 2] = *(s16 *)(arg2 + 4);
         break;
     case 13:
         k = arg1;
@@ -137,7 +137,7 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
         if (*(s16 *)(arg2 + 0xA) != -1) {
             *(char **)&arg0->unk24 = 0;
             for (j = 0; j < 20; j++) {
-                f = get_entry(D_09C121B0, j);
+                f = (char *)get_entry(D_09C121B0, j);
                 if (f != 0 && *(s16 *)(f + 0x4AC) == *(s16 *)(arg2 + 0xA)) {
                     *(char **)&arg0->unk24 = f;
                     break;
@@ -167,7 +167,7 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
         break;
     case 21:
         k = arg1;
-        ((u8 (*)[44])((char *)arg0 + 0x788))[*(s16 *)(arg2 + 4)][*(s16 *)(arg2 + 6)] |= (u8)(1 << k);
+        ((u8 (*)[44])(arg0->unk768[0].unk20))[*(s16 *)(arg2 + 4)][*(s16 *)(arg2 + 6)] |= (u8)(1 << k);
         break;
     }
 }

@@ -15,8 +15,8 @@ void func_09A67E30_game_task(UnkObj_A *arg0, s16 arg1, s32 arg2) {
     arg0->unk324[0] = 0x3F9;
     v = arg1 / 2;
     arg0->unk334[0] = v;
-    *(s16 *)((char *)arg0 + 0x336) = v;
+    arg0->unk334[1] = v;
     arg0->unk32C[0] = 8;
-    *(s16 *)((char *)arg0 + 0x32E) = 8;
-    func_08865A64((UnkObj_A *)(char *)arg0, 1);
+    arg0->unk32C[1] = 8;
+    func_08865A64(arg0, 1);
 }

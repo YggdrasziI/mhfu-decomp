@@ -22,7 +22,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_08866284(UnkObj_A *);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
-extern void func_088D8DA4(char *, u8, u8 *, s32, s8);
+extern void func_088D8DA4(Unk089BB330 *, u8, u8 *, s32, s8);
 extern void func_09A75930_game_task(Unk089BB330 *p, s32 id, s32 a2, s32 a3);
 void func_09A77750_game_task(Unk089BB330 *s, u8 mode);
 }
@@ -68,7 +68,7 @@ void func_09A77750_game_task(Unk089BB330 *s, u8 mode) {
     if (mode == 0x17 || mode == 0x13) {
         if (s->unk15D6 == 1) {
             if (s->unk15F0 <= 100.0f) {
-                if (dist_xz(&s->unk200, (Vec *)((char *)s + 0x15E0)) <= 50.0f) {
+                if (dist_xz(&s->unk200, (Vec *)&s->unk15E0) <= 50.0f) {
                     s->unk15D6 = 0;
                     mode = 0x12;
                 }
@@ -82,7 +82,7 @@ void func_09A77750_game_task(Unk089BB330 *s, u8 mode) {
         s->unk15EC = s->unk200.w;
     } else if (mode == 0x11) {
         if (s->unk15D6 == 1) {
-            s->unk15F0 = dist_xz(&s->unk200, (Vec *)((char *)s + 0x15E0));
+            s->unk15F0 = dist_xz(&s->unk200, (Vec *)&s->unk15E0);
             s->unk15E0 = s->unk200.x;
             s->unk15E4 = s->unk200.y;
             s->unk15E8 = s->unk200.z;
@@ -122,9 +122,9 @@ void func_09A77750_game_task(Unk089BB330 *s, u8 mode) {
     s->unk15CE = 0;
     func_08865A9C(s, 0x10000);
     b = 0;
-    func_088D8DA4((char *)s, 0, &b, 0, 0);
+    func_088D8DA4(s, 0, &b, 0, 0);
     for (i = 0; i < 20; i++) {
-        *(s32 *)((char *)s + 0x1364 + i * 4) = 0;
+        *(s32 *)&s->unk1364[i] = 0;
     }
     s->unk15FC = 0;
     *(s32 *)&s->unk240.x = 0;

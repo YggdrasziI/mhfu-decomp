@@ -20,11 +20,11 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline u16 map_id(u16 id) {
@@ -37,15 +37,15 @@ static inline u16 map_id(u16 id) {
     return (v != 0xFFFF) ? v : id;
 }
 
-static inline s32 has_id(char *g) {
-    if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
+static inline s32 has_id(Unk09A4F060 *g) {
+    if (D_09CE4808[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
 }
 
 static inline u16 func_id(char *g, u16 id) {
-    s32 f = has_id(g);
+    s32 f = has_id((Unk09A4F060 *)g);
     if (f == D_09CE5008[id]) {
         return id;
     }
@@ -122,7 +122,7 @@ u8 *func_09AB8D48_game_task(char *p, u8 *a) {
         *(u16 *)(p + 0x504) = 0;
         a += 3;
         for (i = 0; i < 20; i++) {
-            e = get_entry(D_09C121B0_game_task, i);
+            e = (char *)get_entry(D_09C121B0_game_task, i);
             if (e != 0 && (s32)((*(s32 *)(e + 4) & 1) != 0) != 0
                 && (s32)(*(u16 *)(p + 0x29A) == *(u16 *)(e + 0x29A)) != 0
                 && p != e

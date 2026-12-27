@@ -41,19 +41,19 @@ extern s16 func_0886C768(Unk08A62C7C *, s32, s32);
 extern s32 func_0886E578(Unk08A62C7C *, s32, u16);
 extern s16 func_0886E6F4(Unk08A62C7C *, s32);
 extern s16 func_088D72A4(UnkObj_A *, s32, s16, u8);
-extern s16 func_088D773C(char *, s32);
+extern s16 func_088D773C(Unk09A652A0 *, s32);
 
-#define OWN(o) ((Pair *)((o) + 0x568))
+#define OWN(o) ((Pair *)((char *)(o) + 0x568))
 
 static inline u8 get_max(u16 id) {
     return D_0899D19B[id * 0x18];
 }
 
-static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
+static inline bool is_own(Unk09A652A0 *obj) {
+    return obj->unk1E6 == D_089CC438->unk28;
 }
 
-s32 func_088D777C(char *arg0, s32 arg1, s16 arg2) {
+s32 func_088D777C(Unk09A652A0 *arg0, s32 arg1, s16 arg2) {
     s32 ret;
     s32 i;
     u16 own;
@@ -84,10 +84,10 @@ s32 func_088D777C(char *arg0, s32 arg1, s16 arg2) {
         arg2 += d;
     }
     i = 0;
-    p = arg0;
+    p = (char *)arg0;
     do {
         if (*(u16 *)(p + 0x568) == (arg1 & 0xFFFF)) {
-            cnt = (s16 *) &((Pair *)(arg0 + 0x56A))[i];
+            cnt = (s16 *) &((Pair *)&arg0->unk56A)[i];
             *cnt += arg2;
             if (*cnt <= 0) {
                 OWN(arg0)[i].unk0 = 0;
@@ -104,7 +104,7 @@ s32 func_088D777C(char *arg0, s32 arg1, s16 arg2) {
     return ret;
 }
 
-u16 func_088D7904(char *arg0, s32 arg1, s16 arg2) {
+u16 func_088D7904(Unk09A652A0 *arg0, s32 arg1, s16 arg2) {
     s16 best;
     s32 j;
     s32 i;
@@ -127,15 +127,15 @@ u16 func_088D7904(char *arg0, s32 arg1, s16 arg2) {
     }
     if (func_0886C768(D_08A62C7C, arg1, 1) == 0) {
         j = 0;
-        p = arg0;
+        p = (char *)arg0;
         do {
             if (*(u16 *)(p + 0x542) == 0) {
-                ((Pair *)(arg0 + 0x542))[j].unk0 = arg1;
+                ((Pair *)&arg0->unk542)[j].unk0 = arg1;
                 if (arg2 >= best) {
                     arg2 = best;
                 }
-                *(s16 *) &((Pair *)(arg0 + 0x544))[j] = (s8) arg2;
-                func_088D72A4((UnkObj_A *)arg0, arg1, -arg2, 0);
+                *(s16 *) &((Pair *)&arg0->unk544)[j] = (s8) arg2;
+                func_088D72A4(arg0, arg1, -arg2, 0);
                 return arg2;
             }
             j++;
@@ -143,14 +143,14 @@ u16 func_088D7904(char *arg0, s32 arg1, s16 arg2) {
         } while (j < 4);
     } else {
         i = 0;
-        p = arg0;
+        p = (char *)arg0;
         do {
             if (*(u16 *)(p + 0x542) == (arg1 & 0xFFFF)) {
                 if (arg2 >= best) {
                     arg2 = best;
                 }
-                ((Pair *)(arg0 + 0x542))[i].unk2 += (s8) arg2;
-                func_088D72A4((UnkObj_A *)arg0, arg1, -arg2, 0);
+                ((Pair *)&arg0->unk542)[i].unk2 += (s8) arg2;
+                func_088D72A4(arg0, arg1, -arg2, 0);
                 return arg2;
             }
             i++;

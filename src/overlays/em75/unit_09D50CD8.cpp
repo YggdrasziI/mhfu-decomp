@@ -75,11 +75,11 @@ extern void func_08884C9C(Unk08A62D8C *, f32);
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -163,7 +163,7 @@ void Unk089BF4C4::func_09D50CD8_em75() {
     Vec hit;
     Vec ang;
     Vec scl;
-    char *e;
+    Unk09AC46B0 *e;
     Unk089BF4C4_F0 *sub;
     char *mem;
     Unk089BF4C4 *n;
@@ -181,9 +181,9 @@ void Unk089BF4C4::func_09D50CD8_em75() {
     this->unk84->unk4 &= ~4;
     vec_copy(&D_09D62380_em75, &dir);
     vec_rot_x(&dir, -0.08726647f);
-    m = func_08865F68((UnkObj_A *)e, 0x1F);
+    m = func_08865F68(e, 0x1F);
     mtx_apply(m, &dir);
-    func_08865F24((UnkObj_A *)e, &this->unk50, 0x1F);
+    func_08865F24(e, &this->unk50, 0x1F);
     func_08897BD8(&this->unk50, &this->unk50, &dir);
     if ((f32)this->unkC2 < 10.0f) {
         len = 9000.0f * ((f32)this->unkC2 / 10.0f);
@@ -192,7 +192,7 @@ void Unk089BF4C4::func_09D50CD8_em75() {
     }
     vec_set(&far, 0.0f, 0.0f, len, 0.0f);
     vec_rot_x(&far, -0.08726647f);
-    m = func_08865F68((UnkObj_A *)e, 0x1F);
+    m = func_08865F68(e, 0x1F);
     mtx_apply(m, &far);
     func_08897BD8(&this->unk40, &this->unk50, &far);
     func_08852618(D_089CC438, this->unkC2, D_09D623D8_em75, &sub->unk8);
@@ -205,7 +205,7 @@ void Unk089BF4C4::func_09D50CD8_em75() {
     }
     if (this->unkC2 % step == 0) {
         if (func_09C3E040(D_09D1A060, &this->unk50, &this->unk40, &hit) == 1) {
-            idx = func_088DE060(D_09A4F0D0, *(u8 *)(e + 0x1E8));
+            idx = func_088DE060(D_09A4F0D0, e->unk1E8);
             s = 0.7f + 0.2f * func_088526B4(D_089CC438);
             vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
             vec_set(&scl, s, s, s, 0.0f);
@@ -228,13 +228,13 @@ void Unk089BF4C4::func_09D50CD8_em75() {
                 mem = func_08859B44(&D_09C18FD0->unk5000, 0x150, 0x10);
                 n = (Unk089BF4C4 *)(mem != 0 ? make(mem) : 0);
                 if (n != 0) {
-                    n->func_09D4FA60_em75((UnkObj_A *)e, 2, *(s8 *)&sub->unk5, 0, 0, 0);
+                    n->func_09D4FA60_em75(e, 2, *(s8 *)&sub->unk5, 0, 0, 0);
                     *(u8 *)&n->unkF0 = this->unkC4;
                     vec_copy(&hit, (Vec *)((char *)n + 0x110));
                     func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &far, &this->unk40));
                     type = this->unkC;
-                    snd = func_08866284((UnkObj_A *)e);
-                    func_09ACB3E0((UnkObj_A *)e, D_09D62528_em75[this->unkC4], D_089AA1C8[*(u8 *)(e + 0x1E8)], snd, type, &hit, 0x11);
+                    snd = func_08866284(e);
+                    func_09ACB3E0(e, D_09D62528_em75[this->unkC4], D_089AA1C8[e->unk1E8], snd, type, &hit, 0x11);
                 }
             }
             this->unkC4++;
@@ -242,7 +242,7 @@ void Unk089BF4C4::func_09D50CD8_em75() {
         sub->unk2++;
     }
     vec_copy(&this->unk50, &this->unk84->unk20);
-    if (sub->unk0 == *(u16 *)(e + 0x324) && this->unkC2 < 43 && this->unk14 != 0) {
+    if (sub->unk0 == e->unk324[0] && this->unkC2 < 43 && this->unk14 != 0) {
         return;
     }
     this->unk14 = 0;

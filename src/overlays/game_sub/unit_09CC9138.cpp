@@ -27,7 +27,7 @@ void Unk089BE530::func_09CC9138_game_sub(Unk089BE530_34 *arg1) {
     this->unkC = 0;
     pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)((char *)this + 0x1C) = pm;
+        *(PMF *)&this->unk1C = pm;
     }
     this->unk34 = arg1;
 }

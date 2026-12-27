@@ -34,7 +34,7 @@ void Unk089BE350::func_09CC03A0_game_sub(s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     this->unkC = 0;
     PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)((char *)this + 0x1C) = pm;
+        *(PMF *)&this->unk1C = pm;
     }
     this->unk28 = arg1;
     this->unk54 = arg2;

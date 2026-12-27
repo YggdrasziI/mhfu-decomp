@@ -48,11 +48,11 @@ extern void func_08844744(Unk089CBBEC *, UnkObj_A *, f32, f32, f32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08844FC8(Unk089CBBEC *, s32, s32, f32, f32, f32);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
@@ -73,7 +73,7 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
     s32 by;
     f32 fx;
     f32 fy;
-    char *q;
+    Unk09AC46B0 *q;
     s32 j;
     Unk088CE05C *o;
     f32 base;
@@ -129,11 +129,11 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
     for (i = 0; i < 20; i++) {
         q = get_entry(D_09C121B0, i);
         if (func_08844578(arg0, (UnkObj_A *)q) != 0) {
-            fx = 150.0f * (base + *(f32 *)(q + 0x260) * arg0->unk564) - ix;
+            fx = 150.0f * (base + q->unk260.x * arg0->unk564) - ix;
             if (fx < 0.0f || fx > (30.4f * scale)) {
                 continue;
             }
-            fy = 150.0f * (base + *(f32 *)(q + 0x268) * arg0->unk568) - iy;
+            fy = 150.0f * (base + q->unk260.z * arg0->unk568) - iy;
             if (fy < 0.0f || fy > (30.4f * scale)) {
                 continue;
             }

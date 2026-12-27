@@ -17,7 +17,6 @@
  * optimized for speed, the helpers between them are not.
  */
 
-
 #include "unk_model.h"
 #include "unk_objects.h"
 typedef unsigned char u8;
@@ -140,15 +139,15 @@ Block *func_09AB42C8_game_task(UnkObj_A_80_110 *a, Block *b) {
 }
 
 void func_09AB42D8_game_task(UnkObj_A_80_110 *self, UnkObj_A_80_110 *value) {
-    *(UnkObj_A_80_110 **)((char *)self + 0x148) = value;
+    self->unk148 = value;
 }
 
 void func_09AB42E0_game_task(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
-    *(UnkObj_A_80_110 **)((char *)obj + 0x14C) = value;
+    obj->unk14C = value;
 }
 
 void func_09AB42E8_game_task(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
-    *(UnkObj_A_80_110 **)((char *)obj + 0x144) = value;
+    obj->unk144 = value;
 }
 
 Block *func_09AB42F0_game_task(UnkObj_A_80_110 *a, Header *b) {

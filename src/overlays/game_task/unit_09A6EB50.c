@@ -102,7 +102,7 @@ extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832940(Unk089CBBEC *, s16, s16, u32);
 
-void func_09A6EB50_game_task(UnkObj_A *o) {
+void func_09A6EB50_game_task(Unk09A652A0 *o) {
     Mtx m;
     Vec in;
     Vec out;
@@ -112,7 +112,7 @@ void func_09A6EB50_game_task(UnkObj_A *o) {
     in.x = 0.0f;
     in.z = 1000.0f;
     mtx_identity(&m);
-    mtx_euler(&m, 9.58738e-5f * (f32)-*(s16 *)((char *)o + 0x680), 9.58738e-5f * (f32)o->unk1F4, 0.0f);
+    mtx_euler(&m, 9.58738e-5f * (f32)-o->unk680, 9.58738e-5f * (f32)o->unk1F4, 0.0f);
     vec_xform(&in, &m, &in);
     in.x += o->unk200.x;
     in.y += 100.0f + o->unk200.y;
@@ -122,7 +122,7 @@ void func_09A6EB50_game_task(UnkObj_A *o) {
         g = D_089CBBEC;
         ((char *)g)[0x534] = 9;
         func_08890E08(D_08A631A8, 0);
-        func_08825DA8((Unk089CBBEC *)g);
+        func_08825DA8(g);
         func_08832940(D_089CBBEC, out.x, out.y, 0xF0FF0000);
     }
 }

@@ -24,11 +24,11 @@ extern void func_09D1B788_em58(Unk09AC46B0 *p);
 void func_09D1D078_em58(Unk09AC46B0 *p);
 }
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline s32 in_range(Unk09AC46B0 *p, f32 lo, f32 hi) {
@@ -40,7 +40,7 @@ static inline s32 in_range(Unk09AC46B0 *p, f32 lo, f32 hi) {
 
 void func_09D1D078_em58(Unk09AC46B0 *p) {
     s32 i;
-    char *e;
+    Unk09AC46B0 *e;
 
     switch (p->unk1D5) {
     case 0:
@@ -52,7 +52,7 @@ void func_09D1D078_em58(Unk09AC46B0 *p) {
         func_09AC5228(p, 0x31, 0, 0);
         for (i = 0; i < 20; i++) {
             e = get_entry(D_09C121B0, i);
-            if (e != 0 && *(u8 *)(e + 0x1E8) == 0x38) {
+            if (e != 0 && e->unk1E8 == 0x38) {
                 if (p->unk1D6 > 0) {
                     p->unk1D6 -= 1;
                 }

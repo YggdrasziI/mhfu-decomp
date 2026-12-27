@@ -13,21 +13,21 @@ extern void func_088C0468(Unk09A44C60 *);
 extern int sceKernelExitDeleteThread(s32);
 
 s32 func_088C2FD8(s32 arg0, char **arg1) {
-    char *temp_s0;
+    Unk09A44C60 *temp_s0;
 
-    temp_s0 = *arg1;
-    func_088C0468((Unk09A44C60 *)temp_s0);
-    *(s8 *)(temp_s0 + 0x4A88) = 0;
+    temp_s0 = (Unk09A44C60 *)(*arg1);
+    func_088C0468(temp_s0);
+    temp_s0->unk4A88 = 0;
     sceKernelExitDeleteThread(0);
     return 0;
 }
 
 s32 func_088C3010(s32 arg0, char **arg1) {
-    char *temp_s0;
+    Unk09A44C60 *temp_s0;
 
-    temp_s0 = *arg1;
-    *(s8 *)(temp_s0 + 0x4A89) = func_088C022C((Unk09A44C60 *)temp_s0, *(void **)(temp_s0 + 0x4A8C), *(u8 *)(temp_s0 + 0x4A8A));
-    *(s8 *)(temp_s0 + 0x4A88) = 0;
+    temp_s0 = (Unk09A44C60 *)(*arg1);
+    temp_s0->unk4A89 = func_088C022C(temp_s0, ((void *)temp_s0->unk4A8C), temp_s0->unk4A8A);
+    temp_s0->unk4A88 = 0;
     sceKernelExitDeleteThread(0);
     return 0;
 }

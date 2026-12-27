@@ -51,9 +51,9 @@ void Unk089BE048::vfunc_14() {
         break;
     case 2:
         if (this->unk44 != 0) {
-            char *own = (char *)this->unkC;
-            if ((s32)(*(u16 *)(own + 0x1E6) == D_089CC438->unk28) == 1) {
-                if ((u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)own) == 0) {
+            Unk09A652A0 *own = (Unk09A652A0 *)this->unkC;
+            if ((s32)(own->unk1E6 == D_089CC438->unk28) == 1) {
+                if ((u8)func_08814048(D_089CBBE4, own) == 0) {
                     func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(this->unk44), &this->unk44->unk10, 0);
                 }
             }

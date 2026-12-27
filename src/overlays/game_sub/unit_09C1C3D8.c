@@ -20,7 +20,7 @@ extern s32 func_09C1B600_game_sub(Unk09CFB898 *p);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 s32 *func_09C1C3D8_game_sub(Unk09CFB898 *p, s32 idx, s32 flag) {
-    char *e;
+    Unk089CC438_696FC *e;
     s8 v;
     s8 lvl;
     u16 r;
@@ -28,10 +28,10 @@ s32 *func_09C1C3D8_game_sub(Unk09CFB898 *p, s32 idx, s32 flag) {
     if (idx >= func_09C1B600_game_sub(p)) {
         return D_09CCF558_game_sub[0];
     }
-    e = (char *)&D_089CC438->unk4A0.unk69254.unk8[idx];
-    v = D_09CCF41F_game_sub[*(s8 *)(e + 6)][0];
-    v = (s8)(v + *(s8 *)(e + 0xD)) * 2;
-    lvl = *(s8 *)(e + 3);
+    e = &D_089CC438->unk4A0.unk69254.unk8[idx];
+    v = D_09CCF41F_game_sub[e->unk6][0];
+    v = (s8)(v + e->unkD) * 2;
+    lvl = e->unk3;
     if (lvl > 3) {
         if (lvl < 6) {
             v++;

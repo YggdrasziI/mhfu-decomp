@@ -47,7 +47,7 @@ extern f32 func_09C3DA00_game_sub(Unk09D1A060 *, Vec *);
 
 void Unk089BDB98::vfunc_20() {
     s32 i;
-    char *owner;
+    UnkObj_A *owner;
     s32 j;
     char *r;
     f32 h;
@@ -64,9 +64,9 @@ void Unk089BDB98::vfunc_20() {
     for (i = 0; i < this->unk41; i++) {
         this->unk44[i].unk4 |= 4;
     }
-    owner = (char *)this->unkC;
-    if ((s32)((*(s32 *)(owner + 4) & 4) != 0) == 1) return;
-    if ((u8)func_08865BAC((UnkObj_A *)owner) == 0) return;
+    owner = this->unkC;
+    if ((s32)((owner->unk4 & 4) != 0) == 1) return;
+    if ((u8)func_08865BAC(owner) == 0) return;
     switch (this->unkC->unk276) {
     case 0:
         if (this->unkC->unk1E9 != 0 ||
@@ -74,13 +74,13 @@ void Unk089BDB98::vfunc_20() {
             (s32)(*(u8 *)((char *)this->unkC + 0x564) != 0) != 1) {
             switch (this->unk24) {
             case 1:
-                this->unk10.x = *(f32 *)(func_08865F68((UnkObj_A *)this->unkC, 10) + 0x30);
+                this->unk10.x = *(f32 *)(func_08865F68(this->unkC, 10) + 0x30);
                 this->unk10.y = this->unkC->unk2CC;
-                this->unk10.z = *(f32 *)(func_08865F68((UnkObj_A *)this->unkC, 10) + 0x38);
+                this->unk10.z = *(f32 *)(func_08865F68(this->unkC, 10) + 0x38);
                 break;
             case 2:
                 for (j = 0; j < this->unk41; j++) {
-                    r = func_08865F68((UnkObj_A *)this->unkC, D_09CE54E0_game_sub[j]);
+                    r = func_08865F68(this->unkC, D_09CE54E0_game_sub[j]);
                     *(V3 *)&this->unk44[j].unk10 = *(V3 *)(r + 0x30);
                     h = func_09C3DA00_game_sub(D_09D1A060_game_sub, &this->unk44[j].unk10);
                     if (!(this->unk44[j].unk10.y < h + 8.0f)) {
@@ -90,7 +90,7 @@ void Unk089BDB98::vfunc_20() {
                 }
                 return;
             default:
-                func_08865F24((UnkObj_A *)this->unkC, &this->unk10, 2);
+                func_08865F24(this->unkC, &this->unk10, 2);
                 this->unk10.y = this->unkC->unk2CC;
                 break;
             }

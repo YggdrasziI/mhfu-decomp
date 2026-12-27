@@ -71,7 +71,7 @@ void func_0887EBFC(Unk08A62CB4 *arg0) {
         }
     }
     g = D_089CC438;
-    p = (u8 *) ((char *)g + 0x6ADD0);
+    p = (u8 *)&g->unk4A0.unk6A930;
     c = *p;
     if (g->unk4A0.unk3FC8 / 60 / 60 >= (c + 1) * 100 && c != 0xFF) {
         *p = c + 1;
@@ -140,7 +140,7 @@ void func_0887EBFC(Unk08A62CB4 *arg0) {
                 break;
             }
             D_089CC438->unk4A0.unk6A8D8 += c;
-            p = (u8 *) ((char *)D_089CC438 + 0x6AD78);
+            p = (u8 *)&D_089CC438->unk4A0.unk6A8D8;
             if (*(u32 *) p > 999999999) {
                 *(u32 *) p = 999999999;
             }
@@ -179,6 +179,6 @@ void func_0887EBFC(Unk08A62CB4 *arg0) {
             }
         }
     }
-    sprintf((char *)D_08A62C7C + 0x6DE, func_0886BEA4(D_08A62C7C, 0));
+    sprintf(&D_08A62C7C->unk684.unk24[54], func_0886BEA4(D_08A62C7C, 0));
     func_08858904(D_089CC438, (char *)&D_08A62C7C->unk684);
 }

@@ -4,6 +4,7 @@
  */
 #include "unk_models.h"
 #include "unk_model.h"
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -25,7 +26,7 @@ extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);
 extern void func_088641C0(UnkObj_A_80 *);
 extern s32 func_08862518(UnkObj_A_70 *, UnkObj_A_80_110 *, char *, u8);
 
-s32 func_08868234(Unk08A62C5C *arg0, char *arg1, u8 arg2) {
+s32 func_08868234(Unk08A62C5C *arg0, Unk088CE05C *arg1, u8 arg2) {
     u8 idx = arg2;
     s32 slot = (u8)(idx * 8 + 6);
     char **ent = (char **)(arg0->unk80258) + slot;
@@ -54,7 +55,7 @@ s32 func_08868234(Unk08A62C5C *arg0, char *arg1, u8 arg2) {
     } else {
         dst = func_08862710(res);
     }
-    func_088623DC((UnkObj_A_50 *)(arg1 + 0xF60), buf, res, dst);
+    func_088623DC(&arg1->unkF60, buf, res, dst);
 
     hdr = (s32 *)func_088B89B0(*ent, 1);
     if (hdr == 0) {
@@ -65,10 +66,10 @@ s32 func_08868234(Unk08A62C5C *arg0, char *arg1, u8 arg2) {
         n--;
     }
     buf = func_08859B44(&arg0->unk80000, n * 0x250, 0x10);
-    z = *(f32 *)(arg1 + 0xF78);
-    y = *(f32 *)(arg1 + 0xF74);
-    x = *(f32 *)(arg1 + 0xF70);
-    model = arg1 + 0xF80;
+    z = arg1->unkF60.unk10[2];
+    y = arg1->unkF60.unk10[1];
+    x = arg1->unkF60.unk10[0];
+    model = (char *)arg1 + 0xF80;
     if (model != 0) {
         func_088642FC((UnkObj_A_80 *)model);
         func_0886789C(model, (char *)hdr, buf, x, y, z);
@@ -81,6 +82,6 @@ s32 func_08868234(Unk08A62C5C *arg0, char *arg1, u8 arg2) {
         return 0;
     }
     buf = func_08859B44(&arg0->unk80000, hdr[2] << 5, 0x10);
-    func_08862518((UnkObj_A_70 *)(arg1 + 0x10C0), buf, (char *)hdr, 0);
+    func_08862518(&arg1->unk10C0, buf, (char *)hdr, 0);
     return 1;
 }

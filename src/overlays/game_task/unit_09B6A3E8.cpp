@@ -3,6 +3,7 @@
  */
 #include "unk_lists.h"
 #include "unk_game.h"
+#include "unk_model.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -129,7 +130,7 @@ static inline void mtx_trans(Mtx *m, f32 x, f32 y, f32 z) {
 
 void Unk089BD35C::vfunc_10(Unk09C18FD0_50A0 *arg1) {
     Mtx m;
-    char *w;
+    UnkObj_A_50 *w;
     UnkObj_A_70 *t;
     s16 id;
     s32 i;
@@ -140,7 +141,7 @@ void Unk089BD35C::vfunc_10(Unk09C18FD0_50A0 *arg1) {
     if (is_cur(this->unk18, D_089CC438) == 0) {
         return;
     }
-    w = (char *)&D_09D19760->unk19040[0];
+    w = &D_09D19760->unk19040[0];
     t = &D_09D19760->unk19460[0];
     mtx_trans(&m, arg1->unk20.x, arg1->unk20.y, arg1->unk20.z);
     switch (D_09BFDF30_game_task[this->unkD]) {
@@ -167,11 +168,11 @@ void Unk089BD35C::vfunc_10(Unk09C18FD0_50A0 *arg1) {
         break;
     }
     id = D_09BFDF50_game_task[this->unkD];
-    func_08862354(&m, w + 0x10);
+    func_08862354(&m, (char *)w->unk10);
     n = (u8)func_08862748((UnkObj_A_50_0 *)(*(char **)w), id);
     p = func_08862768((UnkObj_A_50_0 *)(*(char **)w), id, 0);
     for (i = 0; i < n; i++) {
-        e = *(u8 **)(w + 8) + *p * 16;
+        e = ((u8 *)w->unk8) + *p * 16;
         p++;
         if (i > 0 && D_09BFDF50_game_task[this->unkD] == 0x37) {
             e[3] = 0;
@@ -180,7 +181,7 @@ void Unk089BD35C::vfunc_10(Unk09C18FD0_50A0 *arg1) {
         e[1] = 0xFF;
         e[2] = 0xFF;
     }
-    func_0886171C((UnkObj_A_50 *)w, 0, t, (u8)id);
+    func_0886171C(w, 0, t, (u8)id);
 }
 
 }

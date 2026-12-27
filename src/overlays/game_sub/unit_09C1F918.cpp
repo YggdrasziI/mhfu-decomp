@@ -32,7 +32,7 @@ extern void func_09C26678_game_sub(Unk09CFBBC8 *);
 void Unk09CFBBC8::func_09C1F918_game_sub() {
     u8 i;
     u8 n;
-    char *e;
+    Unk089CC438_696FC *e;
 
     switch (this->unk150) {
     case 0:
@@ -42,10 +42,10 @@ void Unk09CFBBC8::func_09C1F918_game_sub() {
         if (!func_08855278(D_089CC438, 0x2B)) {
             i = 0;
             do {
-                e = (char *)&D_089CC438->unk4A0.unk6974C[i];
+                e = &D_089CC438->unk4A0.unk6974C[i];
                 if (*(s8 *)e != 0
-                    && *(u32 *)(e + 0x3C) + ((u64)*(u32 *)(e + 0x40) << 32) == 0xFFFFFFFFFULL
-                    && memcmp((char *)&D_089CC438->unk4A0.unk672B8, e + 0x4E, 0x12) == 0) {
+                    && *(u32 *)&e->unk3C + ((u64)*(u32 *)((char *)e + 0x40) << 32) == 0xFFFFFFFFFULL
+                    && memcmp((char *)&D_089CC438->unk4A0.unk672B8, &e->unk4E, 0x12) == 0) {
                     func_088551F0(D_089CC438, 0x2B);
                     func_08830728(D_089CBBEC, 7, 0x2B, 0);
                     break;
@@ -56,8 +56,8 @@ void Unk09CFBBC8::func_09C1F918_game_sub() {
         if (!func_08855278(D_089CC438, 0x2C)) {
             n = 0;
             for (i = 0; i < 13; i++) {
-                e = (char *)&D_089CC438->unk4A0.unk6974C[i];
-                if (*(s8 *)e != 0 && *(s16 *)(e + 0x2A) == 7000) {
+                e = &D_089CC438->unk4A0.unk6974C[i];
+                if (*(s8 *)e != 0 && e->unk2A == 7000) {
                     n++;
                 }
             }

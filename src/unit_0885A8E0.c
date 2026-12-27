@@ -2,9 +2,10 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_ui.h"
 
 typedef unsigned char u8;
 
-void func_0885A8E0(char *arg0) {
-    *(u8 *)(arg0 + 2) = (u8) (*(u8 *)(arg0 + 2) + 1);
+void func_0885A8E0(Unk089CBBEC_E28 *arg0) {
+    arg0->unk2 = (u8) (arg0->unk2 + 1);
 }

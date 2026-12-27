@@ -61,7 +61,7 @@ void func_09AB4540_lobby_task(Unk088CE05C *p) {
         p->unk210.w = p->unk200.w;
         p->unk320 = p->unk1F4 = 0x8000;
         func_088D5C74(p, 0x729, 0, 0);
-        func_088C60FC(D_09A4F060, 2, p, *(u8 *)((char *)D_09B23940_lobby_task + 6), 0, 0);
+        func_088C60FC(D_09A4F060, 2, p, (u8)D_09B23940_lobby_task->unk6, 0, 0);
         p->unk410 &= ~1;
         p->unk1D5++;
         break;
@@ -77,7 +77,7 @@ void func_09AB4540_lobby_task(Unk088CE05C *p) {
             i = D_09B23940_lobby_task->unk6;
             func_08882E24(D_08A62D8C, 1, D_09B07CB0_lobby_task[i][0], D_09B07CB2_lobby_task[i][0]);
             D_09CFBBF0->unk8 = 3;
-            ((Unk088CE05C *)p)->vfunc_6C(8, i + 0x11, 0);
+            (p)->vfunc_6C(8, i + 0x11, 0);
         }
         break;
     case 3:

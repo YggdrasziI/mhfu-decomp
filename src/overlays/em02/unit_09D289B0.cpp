@@ -3,6 +3,7 @@
  */
 #include "unk_lists.h"
 #include "unk_monsters.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -14,11 +15,11 @@ extern "C" {
 
 extern Unk09C121B0 *D_09C121B0;
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 #define SET_PMF(name, method) \
@@ -35,7 +36,7 @@ SET_PMF(set_pmf_750, &Unk09C18FD0_502C::vfunc_28)
 SET_PMF(set_pmf_760, &Unk09C18FD0_502C::vfunc_28)
 
 void Unk089BE7AC::vfunc_24() {
-    char *e;
+    Unk09AC46B0 *e;
 
     e = get_entry(D_09C121B0, this->unk15);
     switch (this->unkD) {
@@ -46,7 +47,7 @@ void Unk089BE7AC::vfunc_24() {
     if (this->unkD == 30) {
         switch (this->unk8A) {
         case 0:
-            if (*(u16 *)(e + 0x324) == 0x40C) {
+            if (e->unk324[0] == 0x40C) {
                 (this->unk8A)++;
                 this->unk1D = 60;
             } else {
@@ -54,18 +55,18 @@ void Unk089BE7AC::vfunc_24() {
             }
             break;
         case 1:
-            if (*(u16 *)(e + 0x324) != 0x40C || this->unk14 == 0) {
+            if (e->unk324[0] != 0x40C || this->unk14 == 0) {
                 set_pmf_740((char *)this);
             }
             break;
         }
-        if (!(*(u8 *)(e + 0x298) == 3 &&
-              (*(u8 *)(e + 0x299) == 12 || *(u8 *)(e + 0x299) == 13 || *(u8 *)(e + 0x299) == 20)) ||
-            *(u8 *)(e + 0x298) == 4 || *(u8 *)(e + 0x298) == 5) {
+        if (!(e->unk298 == 3 &&
+              (e->unk299 == 12 || e->unk299 == 13 || e->unk299 == 20)) ||
+            e->unk298 == 4 || e->unk298 == 5) {
             set_pmf_750((char *)this);
         }
     } else {
-        if (*(u16 *)(e + 0x324) != this->unkC2 || this->unk14 == 0) {
+        if (e->unk324[0] != this->unkC2 || this->unk14 == 0) {
             set_pmf_760((char *)this);
         }
     }

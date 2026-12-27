@@ -66,12 +66,12 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-static inline char *get_obj(s16 i) {
+static inline Unk09AC46B0 *get_obj(s16 i) {
     Unk09C121B0 *t = D_09C121B0_game_task;
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)t->unk1220[i];
+    return t->unk1220[i];
 }
 
 void func_09A84588_game_task(Unk089BB330 *s) {
@@ -85,7 +85,7 @@ void func_09A84588_game_task(Unk089BB330 *s) {
 
     s->unk15D2 = 1;
     for (i = 0; i < 20; i++) {
-        o = get_obj(i);
+        o = (char *)get_obj(i);
         if (o == 0) {
             continue;
         }

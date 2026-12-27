@@ -28,12 +28,12 @@ extern void func_09C2B998(Unk09CFBC28 *);
 
 /* Leaves the quest download screen: frees its buffers and resets the menu. */
 void func_09A8FF98_lobby_task(Unk09B22D70_A780 *self) {
-    char *obj = (char *)self;
-    if (*(char **)(obj + 0xC) != 0) {
+    Unk09B22D70_A780 *obj = self;
+    if (obj->unkC != 0) {
         func_08898748(D_09A0B540, 0x19);
         func_08870D30(D_08A62C7C);
-        *(char **)(obj + 0xC) = 0;
-        *(char **)(obj + 0x10) = 0;
+        obj->unkC = 0;
+        obj->unk10 = 0;
     }
     func_09C2B998(D_09CFBC28);
     memset(D_09A0B544->unk12C8, 0, 8);

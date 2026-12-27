@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC55E0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC55E0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -12,8 +13,8 @@ typedef short s16;
 extern u8 D_09BCDC50_game_task[];
 extern s32 D_09BD3780_game_task[];
 
-void func_09AC55E0_game_task(char *self, s32 idx) {
-    *(s16 *)(self + 0x1A2) = D_09BCDC50_game_task[idx];
-    *(s32 *)(self + 0x640) = D_09BD3780_game_task[idx];
-    *(u8 *)(self + 0x1E8) = idx;
+void func_09AC55E0_game_task(Unk09AC46B0 *self, s32 idx) {
+    self->unk80.unk122 = D_09BCDC50_game_task[idx];
+    *(s32 *)&self->unk640 = D_09BD3780_game_task[idx];
+    self->unk1E8 = idx;
 }

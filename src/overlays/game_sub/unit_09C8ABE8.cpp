@@ -25,7 +25,7 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk089BDE90 *func_09C2EE50_game_sub(Unk09D19760 *);
-extern s16 func_09C8FD00_game_sub(Vec *, char *, u8, u8, Vec *);
+extern s16 func_09C8FD00_game_sub(Vec *, UnkObj_A *, u8, u8, Vec *);
 extern s32 func_09C91320_game_sub(Vec *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -35,17 +35,17 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C8ABE8_game_sub(char *ent, s32 a, u8 kind, u8 b, f32 scale, Vec *pos) {
+void func_09C8ABE8_game_sub(UnkObj_A *ent, s32 a, u8 kind, u8 b, f32 scale, Vec *pos) {
     Vec v;
     Unk089BDE90 *o;
     Unk09D19760 *g;
 
     if ((u8)kind != 0x1E) {
-        if (ent == 0 || (u8)func_08865BAC((UnkObj_A *)ent) == 0) {
+        if (ent == 0 || (u8)func_08865BAC(ent) == 0) {
             return;
         }
     } else {
-        if (ent != 0 && (u8)func_08865BAC((UnkObj_A *)ent) == 0) {
+        if (ent != 0 && (u8)func_08865BAC(ent) == 0) {
             return;
         }
     }
@@ -57,10 +57,10 @@ void func_09C8ABE8_game_sub(char *ent, s32 a, u8 kind, u8 b, f32 scale, Vec *pos
         o->func_09C56ED8_game_sub();
         o->unk2E0 = a;
         o->unk24 = kind;
-        o->unkC = (UnkObj_A *)ent;
+        o->unkC = ent;
         o->unk3C = scale;
         if (ent != 0) {
-            o->unk3C = o->unk3C * *(f32 *)(ent + 0x220);
+            o->unk3C = o->unk3C * ent->unk220.x;
         }
         vec_copy(&v, &o->unk10);
         o->unk2B = b;

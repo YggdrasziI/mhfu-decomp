@@ -59,20 +59,20 @@ void Unk089BAEFC::vfunc_0C() {
         func_08861184(D_08A62C58, 1);
         return;
     }
-    func_0884CDE4(D_089CBFFC, (char *)this + 0x10);
+    func_0884CDE4(D_089CBFFC, (char *)this->unk10);
     func_0886477C(&this->unk50, &this->unk80, &this->unk70,
                   this->unk482 * 4 +
                       (3 - D_089B65DC[this->unk480][this->unk483]));
     func_0886477C(&this->unk50, &this->unk80, &this->unk70, this->unk483 + 0x20);
     group = this->unk484 + 0x40;
-    ids = func_08862768((UnkObj_A_50_0 *)(*(char **)((char *)this + 0x50)), group, 0);
+    ids = func_08862768(this->unk50.unk0, group, 0);
     if (this->unk480 == 0 && this->unk484 == 0x11) {
         u8 v = D_089B65DC[this->unk480][this->unk483];
-        Mat *mat = &(*(Mat **)((char *)this + 0x58))[ids[1]];
+        Mat *mat = &(((Mat *)this->unk50.unk8))[ids[1]];
 
         mat->unk0[8] = v + 0x9B;
     }
-    m = &(*(Mat **)((char *)this + 0x58))[ids[0]];
+    m = &(((Mat *)this->unk50.unk8))[ids[0]];
     m->unk0[0] = 0.65f * (f32)(u32)this->unk488[0];
     m->unk0[1] = 0.65f * (f32)(u32)this->unk488[1];
     m->unk0[2] = 0.65f * (f32)(u32)this->unk488[2];

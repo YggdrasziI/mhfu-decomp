@@ -43,16 +43,16 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline char *get_owner(Unk09C121B0 *g, s32 i) {
+static inline Unk09AC46B0 *get_owner(Unk09C121B0 *g, s32 i) {
     if (i < 0 || i >= 0x14) {
         return 0;
     }
-    return (char *)g->unk1220[i];
+    return g->unk1220[i];
 }
 
 void Unk089BF4C4::func_09D51510_em75() {
     Unk089BF4C4_F0_2 *m = &this->unkF0_2;
-    char *owner = get_owner(D_09C121B0, this->unk15);
+    Unk09AC46B0 *owner = get_owner(D_09C121B0, this->unk15);
     s32 mask = ~4;
     Vec pos;
     f32 h;
@@ -72,8 +72,8 @@ void Unk089BF4C4::func_09D51510_em75() {
                 func_08812F18(D_089CBBE4, 2, &pos);
                 func_09C9BB28(&pos, 0x29, 1.3f, this->unk10->unk1E8);
                 u8 kind = this->unkC;
-                func_09ACB3E0((UnkObj_A *)owner, 0x3B, D_089AA1C8[*(u8 *)(owner + 0x1E8)], func_08866284((UnkObj_A *)owner),
-                              kind, &pos, D_089AB79C[*(u8 *)(owner + 0x1E8)]);
+                func_09ACB3E0(owner, 0x3B, D_089AA1C8[owner->unk1E8], func_08866284(owner),
+                              kind, &pos, D_089AB79C[owner->unk1E8]);
                 this->unk89 += 1;
             }
         }

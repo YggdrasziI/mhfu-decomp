@@ -19,14 +19,14 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void Unk089BB47C::vfunc_14() {
-    char *owner = *(char **)((char *)this + 0xC);
+    UnkObj_A *owner = this->unkC;
 
-    if ((s32)((*(s32 *)(owner + 4) & 4) != 0) != 0) {
+    if ((s32)((owner->unk4 & 4) != 0) != 0) {
         return;
     }
-    if ((u8)func_08865BAC((UnkObj_A *)owner) == 1) {
-        char *p = *(char **)((char *)this + 0x44);
-        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, p + 0x10, 0);
+    if ((u8)func_08865BAC(owner) == 1) {
+        UnkObj_A *p = (UnkObj_A *)this->unk44;
+        func_0884CBD8(D_089CBFFC, 7, p, (char *)p->unk10, 0);
     }
 }
 

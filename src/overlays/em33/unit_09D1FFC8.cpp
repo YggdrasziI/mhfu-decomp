@@ -10,6 +10,8 @@ typedef float f32;
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 #include "unk_records.h"
+#include "unk_nodes.h"
+#include "unk_objects.h"
 
 extern "C" {
 extern UnkRec1D0_A D_09BB89B0[];
@@ -39,13 +41,13 @@ static inline void set_pmf(Unk09D19760_19030_0 *o) {
 }
 
 void Unk089BEAD4::vfunc_1C() {
-    Unk09D19760_19030_0 *o = this;
-    char *p;
+    Unk089BEAD4 *o = this;
+    UnkObj_A *p;
     f32 s;
 
     o->unk38 = 0;
-    p = ((char *)o->unkC);
-    s = *(f32 *)(p + 0x220) / D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[0];
+    p = o->unkC;
+    s = p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0];
     vec_set((Vec *)((char *)o + 0x70), s, s, s, 0.0f);
     set_pmf(o);
     this->vfunc_20();

@@ -85,7 +85,7 @@ void func_08892A88(Unk08A631A8 *arg0, Unk08A631A8_22B18 *arg1, u8 arg2, s32 arg3
             if (arg1->unk7 < 0) {
                 col = arg0->unk164;
             } else {
-                col = *(u32 *)((char *)arg0 + 0x168 + arg1->unk7 * 4);
+                col = (u32)arg0->unk168[arg1->unk7];
             }
             col |= 0xFF000000;
         } else {

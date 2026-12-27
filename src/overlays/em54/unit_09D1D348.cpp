@@ -3,6 +3,7 @@
  */
 #include "unk_lists.h"
 #include "unk_monsters.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -13,15 +14,15 @@ extern "C" {
 
 extern Unk09C121B0 *D_09C121B0;
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void Unk089BEBD4::vfunc_24() {
-    char *e;
+    Unk09AC46B0 *e;
 
     e = get_entry(D_09C121B0, this->unk15);
     switch (this->unkD) {
@@ -31,7 +32,7 @@ void Unk089BEBD4::vfunc_24() {
     case 9:
         switch (this->unk89) {
         case 0:
-            if (*(u16 *)(e + 0x324) == 0x3F6) {
+            if (e->unk324[0] == 0x3F6) {
                 this->unk89 += 1;
                 this->unk1D = 0x1F;
             } else {
@@ -48,7 +49,7 @@ void Unk089BEBD4::vfunc_24() {
     case 0x1A:
         switch (this->unk89) {
         case 0:
-            if (*(u16 *)(e + 0x324) == 0x3F6) {
+            if (e->unk324[0] == 0x3F6) {
                 this->unk89 += 1;
                 this->unk1D = 1;
             } else {
@@ -62,7 +63,7 @@ void Unk089BEBD4::vfunc_24() {
     case 0x1D:
         switch (this->unk89) {
         case 0:
-            if (*(u16 *)(e + 0x324) == 0x409) {
+            if (e->unk324[0] == 0x409) {
                 this->unk89 += 1;
                 this->unk1D = 0x20;
             } else {
@@ -76,7 +77,7 @@ void Unk089BEBD4::vfunc_24() {
     }
     switch (this->unkD) {
     case 8:
-        if ((*(u16 *)(e + 0x324) != 0x3FD && *(u16 *)(e + 0x324) != 0x3FE && *(u16 *)(e + 0x324) != 0x3FF) || this->unk14 == 0) {
+        if ((e->unk324[0] != 0x3FD && e->unk324[0] != 0x3FE && e->unk324[0] != 0x3FF) || this->unk14 == 0) {
             this->unk14 = 0;
             {
                 {
@@ -90,7 +91,7 @@ void Unk089BEBD4::vfunc_24() {
         break;
     case 9:
     case 0x1A:
-        if ((*(u16 *)(e + 0x324) != 0x3F4 && *(u16 *)(e + 0x324) != 0x3F5 && *(u16 *)(e + 0x324) != 0x3F6) || this->unk14 == 0) {
+        if ((e->unk324[0] != 0x3F4 && e->unk324[0] != 0x3F5 && e->unk324[0] != 0x3F6) || this->unk14 == 0) {
             this->unk14 = 0;
             {
                 {
@@ -103,7 +104,7 @@ void Unk089BEBD4::vfunc_24() {
         }
         break;
     case 0x1D:
-        if ((*(u16 *)(e + 0x324) != 0x411 && *(u16 *)(e + 0x324) != 0x409) || this->unk14 == 0) {
+        if ((e->unk324[0] != 0x411 && e->unk324[0] != 0x409) || this->unk14 == 0) {
             this->unk14 = 0;
             {
                 {
@@ -116,7 +117,7 @@ void Unk089BEBD4::vfunc_24() {
         }
         break;
     default:
-        if ((*(u16 *)(e + 0x324) != this->unkC2) || this->unk14 == 0) {
+        if ((e->unk324[0] != this->unkC2) || this->unk14 == 0) {
             this->unk14 = 0;
             {
                 {

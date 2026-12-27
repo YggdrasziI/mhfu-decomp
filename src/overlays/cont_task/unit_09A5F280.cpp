@@ -76,12 +76,12 @@ static inline s32 busy(void) {
 }
 
 void Unk089BAA6C::func_09A5F280_cont_task() {
-    char *g;
+    Unk089CC438 *g;
     s32 r;
 
     D_089CC438->unk1C += 1;
-    g = (char *)D_089CBBEC;
-    *(u8 *)(g + 0x534) = 9;
+    g = (Unk089CC438 *)D_089CBBEC;
+    *(u8 *)&g->unk4A0.unk68[22] = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8((Unk089CBBEC *)g);
     switch (this->unk1C) {
@@ -134,10 +134,10 @@ void Unk089BAA6C::func_09A5F280_cont_task() {
         func_088665A8(D_08A62C5C);
         func_08880760(D_08A62D8C, D_089CC438->unk6ADD9);
         func_08856C34(D_089CC438);
-        g = (char *)D_089CC438;
-        if (!func_0884FB38((Unk089CC438 *)g, 0xCA) && (*(u32 *)(g + 0x6ADF8) & 0x1000000)) {
-            func_0884FC0C((Unk089CC438 *)g, 0xBB8);
-            func_0884FAC4((Unk089CC438 *)g, 0xCA);
+        g = D_089CC438;
+        if (!func_0884FB38(g, 0xCA) && ((u32)g->unk6ADF8 & 0x1000000)) {
+            func_0884FC0C(g, 0xBB8);
+            func_0884FAC4(g, 0xCA);
         }
         func_088577E0(D_089CC438);
         D_089CC438->unk6AF14 &= ~0x20;

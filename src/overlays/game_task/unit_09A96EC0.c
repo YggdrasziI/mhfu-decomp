@@ -16,7 +16,7 @@ typedef struct {
     f32 y;
 } Key;
 
-f32 func_09A96EC0_game_task(char *o, Key *p) {
+f32 func_09A96EC0_game_task(Unk09A652A0 *o, Key *p) {
     for (;; p++) {
         s32 end = 0;
         if (!(-1.001f < p->x) == 0 && p->x < -0.999f) {
@@ -25,9 +25,9 @@ f32 func_09A96EC0_game_task(char *o, Key *p) {
         if (end) {
             return p->y;
         }
-        if (func_08864408(p->x, (UnkObj_A_80 *)(o + 0x80), 0)) {
-            if (func_08864408(p[1].x, (UnkObj_A_80 *)(o + 0x80), 0) == 0) {
-                return p->y + (p[1].y - p->y) * ((*(f32 *)(o + 0x90) - p->x) / (p[1].x - p->x));
+        if (func_08864408(p->x, &o->unk80, 0)) {
+            if (func_08864408(p[1].x, &o->unk80, 0) == 0) {
+                return p->y + (p[1].y - p->y) * ((o->unk80.unk10[0].unk0 - p->x) / (p[1].x - p->x));
             }
         }
     }

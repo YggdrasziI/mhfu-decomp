@@ -106,7 +106,7 @@ extern void func_09ADB4B0_lobby_task(Unk09B23A98 *, u16);
 }
 
 #define STATE(p) (p->unk1C)
-#define MAP_ID(g) (*(u16 *)((g) + 0x6AF0E))
+#define MAP_ID(g) (*(u16 *)((char *)(g) + 0x6AF0E))
 #define SET_NEXT(p, f) { PMF pm = &Unk09A0FDC4::f; if (pm) { p->unk2C = pm; } }
 #define COUNT(p) (p->unk28)
 #define SLOT(i) ((D_09A4F0D0->unk0[(i)].unk0 & 2) ? (char *)D_09A4F0D0->unk0[(i)].unk4 : 0)
@@ -121,8 +121,8 @@ static inline bool loading(Unk09A4F0D0 *t) {
     return func_088DDF10(t, 0xD) != 0 || func_088DDF10(t, 0xE) != 0 || func_088DDF10(t, 0xF) != 0;
 }
 
-static inline s32 net_flag(char *p, s32 k) {
-    return (*(s32 *)(p + 0x12C0) & k) != 0;
+static inline s32 net_flag(Unk089CC01C *p, s32 k) {
+    return (*(s32 *)((char *)p + 0x12C0) & k) != 0;
 }
 
 void Unk09A0FDC4::func_09A6C668_lobby_task() {
@@ -220,7 +220,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
     case 11: {
         char *p = (char *)D_09A0B544;
 
-        if (net_flag(p, 8)) {
+        if (net_flag((Unk089CC01C *)p, 8)) {
             break;
         }
         func_08899BB0((Unk09A0B544 *)p);
@@ -228,7 +228,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
         break;
     }
     case 12:
-        if (net_flag((char *)D_09A0B544, 0x20)) {
+        if (net_flag((Unk089CC01C *)D_09A0B544, 0x20)) {
             break;
         }
         STATE(this)++;

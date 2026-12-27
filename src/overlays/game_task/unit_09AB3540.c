@@ -12,11 +12,11 @@ typedef unsigned char u8;
 extern void func_088AB500(u8 *, u8 *, char *);
 extern void func_09ACE878_game_task(UnkObj_A *, s32, char *);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void func_09AB3540_game_task(Unk09C121B0 *self, s32 arg1, char *pkt) {
@@ -25,7 +25,7 @@ void func_09AB3540_game_task(Unk09C121B0 *self, s32 arg1, char *pkt) {
     char *e;
 
     func_088AB500(&mode, &type, pkt);
-    e = get_entry(self, *(u8 *)(pkt + 4));
+    e = (char *)get_entry(self, *(u8 *)(pkt + 4));
     if (e != 0) {
         func_09ACE878_game_task((UnkObj_A *)e, arg1, pkt);
     } else if (type == 4) {

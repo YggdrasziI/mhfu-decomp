@@ -4,6 +4,7 @@
 
 #include "unk_shop.h"
 #include "unk_lobby.h"
+#include "unk_objects.h"
 
 #pragma optimize_for_size off
 typedef signed char s8;
@@ -19,15 +20,15 @@ extern char *func_09ADC408_lobby_task(Unk09B23A98 *, s32);
 
 void func_09A9EDF0_lobby_task(Unk09B22D70 *p) {
     s32 i;
-    char *e;
+    UnkObj_A *e;
 
     for (i = 0; i < 20; i++) {
-        e = func_09ADC408_lobby_task(D_09B23A98_lobby_task, i);
+        e = (UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, i);
         if (e == 0) {
             break;
         }
-        if (*(s32 *)(e + 0x4) & 1) {
-            *(s8 *)(e + 0x483) = 0;
+        if (e->unk4 & 1) {
+            *(s8 *)((char *)e + 0x483) = 0;
         }
     }
 }

@@ -2,6 +2,7 @@
 #include "unk_objects.h"
 #include "unk_kinds.h"
 #include "unk_game.h"
+#include "unk_model.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -29,10 +30,10 @@ static inline f32 vsin(f32 ang) {
     return r;
 }
 
-static inline void set_col(u8 *p, f32 f) {
-    p[0] = f;
-    p[1] = 0x28;
-    p[2] = 0x37;
+static inline void set_col(UnkObj_A_50_8 *p, f32 f) {
+    p->unk0[0] = f;
+    p->unk0[1] = 0x28;
+    p->unk0[2] = 0x37;
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
@@ -48,6 +49,6 @@ void func_09D206D0_em55(Unk089BEE08 *a0, UnkObj_A_50_8 *out, u16 idx) {
     } else {
         f = 220.0f + 35.0f * (0.5f * (1.0f + vsin(ANG(D_089CC438->unk1C << 14))));
     }
-    set_col((u8 *)out, f);
-    set_col(out->unk4, f);
+    set_col(out, f);
+    set_col((UnkObj_A_50_8 *)out->unk4, f);
 }

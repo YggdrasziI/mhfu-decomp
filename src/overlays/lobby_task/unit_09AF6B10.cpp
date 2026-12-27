@@ -77,7 +77,7 @@ void func_09AF6B10_lobby_task(s32 kind, s16 id, UnkObj_A *ent, Vec *pos, Vec *sc
     o->unk80.z = (f32)(u32)col[2];
     vec_set(&o->unk90, 0.0f, 0.0f, 0.0f, 0.0f);
     o->unk3C = 0.08726647f;
-    *(char **)((char *)o + 0xB0) = 0;
+    o->unkB0 = 0;
     g = D_09D19760;
     o->unk8 = 0;
     o->unk4 = 0;

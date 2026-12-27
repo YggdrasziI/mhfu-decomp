@@ -24,7 +24,7 @@ u8 func_09C264A8_game_sub(Unk09CFBBC8 *arg0)
 
     n = 0;
     for (i = 0; i < 3; i++) {
-        if (func_088581C0(D_089CC438, *(u16 *)((char *)D_089CC438 + i * 0x70 + 0x69C16)) == 5) {
+        if (func_088581C0(D_089CC438, (u16)D_089CC438->unk4A0.unk6974C[i].unk2A) == 5) {
             n++;
         }
     }

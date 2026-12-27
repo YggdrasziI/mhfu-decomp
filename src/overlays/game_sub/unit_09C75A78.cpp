@@ -126,7 +126,7 @@ void Unk089BDDA0::vfunc_10(Unk09D19760_19BC0 *a1) {
     Vec rot;
     Vec scale;
     Unk089BDDA0_60 *p;
-    char *g;
+    Unk09A4F060_0 *g;
     u8 *cur;
     u8 *prev;
     u16 order;
@@ -139,7 +139,7 @@ void Unk089BDDA0::vfunc_10(Unk09D19760_19BC0 *a1) {
     p = &this->unk60[a1->unk20];
     order = 0;
     k = 1;
-    g = (char *)D_09A4F060->unk0;
+    g = D_09A4F060->unk0;
     GE_PUT(0xE7000001);
     col.c.b0 = col.c.b1 = col.c.b2 = 0xFF;
     col.c.b3 = (u32)(255.0f * p->unk24);
@@ -250,7 +250,7 @@ void Unk089BDDA0::vfunc_10(Unk09D19760_19BC0 *a1) {
         scale.x = p->unk0.x;
         scale.y = p->unk0.y;
         scale.z = p->unk0.z;
-        h = *(s16 *)(g + 0x3A0);
+        h = g->unk3A0;
         mode = (s16)(a1->unk20 + 0x51);
         if (h == 1) {
             if (h == 2) {

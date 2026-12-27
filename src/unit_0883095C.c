@@ -113,7 +113,7 @@ s32 func_0883095C(Unk089CBBEC *arg0, char *arg1, u32 arg2, s32 arg3, s32 arg4) {
     case 2:
         arg0->unk5F0 |= 8;
         if (arg0->unk5F8 == 0) {
-            (arg0->unk5F8)++;
+            arg0->unk5F8++;
             inline_0883095C(0x1F, 0x86);
         }
         break;

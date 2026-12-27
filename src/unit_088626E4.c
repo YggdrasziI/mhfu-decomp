@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_classes.h"
 
 typedef int s32;
 typedef float f32;
@@ -16,9 +17,9 @@ static inline void mtx_identity(f32 *dst) {
     }
 }
 
-void func_088626E4(char *p) {
-    *(s32 *)(p + 0x4) = 3;
-    *(s32 *)(p + 0x8) = 0;
-    *(s32 *)(p + 0xC) = 0;
-    mtx_identity((f32 *)(p + 0x10));
+void func_088626E4(Unk089BAFB8 *p) {
+    p->unk4 = 3;
+    *(s32 *)&p->unk8 = 0;
+    *(s32 *)&p->unkC = 0;
+    mtx_identity(p->unk10);
 }

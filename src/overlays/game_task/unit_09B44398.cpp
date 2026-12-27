@@ -54,21 +54,21 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
-static inline u8 same_id(Unk09AC46B0 *a, char *b) {
-    return a->unk29A == *(u16 *)(b + 0x29A);
+static inline u8 same_id(Unk09AC46B0 *a, Unk09AC46B0 *b) {
+    return a->unk29A == b->unk29A;
 }
 
 u8 func_09B44398_game_task(Unk09AC46B0 *self, u8 kind) {
     Unk089BCC44_790 *sub = &((Unk089BCC44 *)self)->unk790;
     s16 i;
-    char *e;
+    Unk09AC46B0 *e;
 
     switch (kind) {
     case 0:
@@ -107,7 +107,7 @@ u8 func_09B44398_game_task(Unk09AC46B0 *self, u8 kind) {
         for (i = 0; i < 20; i++) {
             e = get_entry(D_09C121B0_game_task, i);
             if (e != 0 && same_id(self, e)) {
-                u8 k = *(u8 *)(e + 0x1E8);
+                u8 k = e->unk1E8;
                 if (k == 0x33 || k == 0x54) {
                     if (func_08865CB8(self, 0, 0x23) != 0) {
                         return 1;

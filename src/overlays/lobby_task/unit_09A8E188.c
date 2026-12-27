@@ -121,7 +121,7 @@ static inline void leave(Unk09B22D70_A780 *self, s32 kind) {
 void func_09A8E188_lobby_task(Unk09B22D70_A780 *self) {
     u16 key;
     List *list;
-    char *rec;
+    Unk09B22D70_A780_20 *rec;
     Unk088CE05C *player;
     s32 i;
 
@@ -333,7 +333,7 @@ void func_09A8E188_lobby_task(Unk09B22D70_A780 *self) {
     case 13:
         switch (func_09A8FB48_lobby_task(self)) {
         case 0:
-            rec = func_09A8F678_lobby_task(self);
+            rec = (Unk09B22D70_A780_20 *)func_09A8F678_lobby_task(self);
             if (self->unk4 != *(u16 *)rec) {
                 self->unk0 = 0x14;
                 func_09A7BF70_lobby_task(D_09B22D70_lobby_task);
@@ -344,12 +344,12 @@ void func_09A8E188_lobby_task(Unk09B22D70_A780 *self) {
                 D_09B23820_lobby_task->unk58 = self->unk4;
                 D_089CC438->unk47C = 0;
                 D_089CC438->unk388 = (*(u32 *)rec & 0xFFFF0000) >> 16;
-                D_089CC438->unk38A = *(u8 *)(rec + 0xF);
-                D_089CC438->unk38B = *(u8 *)(rec + 0x10);
-                D_08A62C8C[0] = *(u8 *)(rec + 0xB);
-                D_08A62C8D = *(u8 *)(rec + 0xC);
-                D_08A62C8E = *(u8 *)(rec + 0xD);
-                D_08A62C8F = *(u8 *)(rec + 0xE);
+                D_089CC438->unk38A = rec->unkF;
+                D_089CC438->unk38B = rec->unk10;
+                D_08A62C8C[0] = rec->unkB;
+                D_08A62C8D = rec->unkC;
+                D_08A62C8E = rec->unkD;
+                D_08A62C8F = rec->unkE;
                 for (i = 4; i < 15; i++) {
                     D_08A62C8C[i] = 0;
                 }

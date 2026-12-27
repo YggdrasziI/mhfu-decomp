@@ -71,8 +71,8 @@ extern "C" void func_09C267D0_game_sub(char *p, char *r)
         if (memcmp(((Tbl *)D_089CC438)->s[i].unk8, r + 0x4E, 0x12) == 0) {
             d = D_089CC438;
             if (((Tbl *)d)->s[i].unk0 == *(u8 *)(r + 1)) {
-                if ((*(Slot *)((char *)(i * 0x1C) + (s32)d + 0x68740)).unk1 <= func_088581C0((Unk089CC438 *)d, *(u16 *)(r + 0x2A))) {
-                    ((Slot *)((char *)d + 0x68740))[i].unk4.w = 0;
+                if ((*(Slot *)((char *)(i * 0x1C) + (s32)d + 0x68740)).unk1 <= func_088581C0(d, *(u16 *)(r + 0x2A))) {
+                    ((Slot *)&d->unk4A0.unk672B8.unkFE8[0].unk0)[i].unk4.w = 0;
                     break;
                 }
                 return;

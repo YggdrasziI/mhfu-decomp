@@ -14,10 +14,10 @@ extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 func_08830F74(Unk089CBBEC *);
-extern s32 func_0888D708(char *);
+extern s32 func_0888D708(Unk089CBBE4_B0 *);
 
-u8 func_0888D600(char *arg0) {
-    Unk088CE05C *p = (Unk088CE05C *)D_089CBBE4->unkA84;
+u8 func_0888D600(Unk089CBBE4_B0 *arg0) {
+    Unk088CE05C *p = D_089CBBE4->unkA84;
     u8 kind;
 
     if (D_089CBBEC->unk554 != 0) {
@@ -41,7 +41,7 @@ u8 func_0888D600(char *arg0) {
             return 0;
         }
     }
-    return *(signed char *)(arg0 + 0x131) < 0;
+    return *(signed char *)((char *)arg0 + 0x131) < 0;
 }
 
 }

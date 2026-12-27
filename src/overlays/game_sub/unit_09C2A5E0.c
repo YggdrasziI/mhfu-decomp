@@ -30,7 +30,7 @@ void func_09C2A5E0_game_sub(void)
 
     n = 0;
     for (i = 0; i < 32; i++) {
-        *(s16 *)((char *)D_089CC438 + 0x390 + i * 4) = 0;
+        *(s16 *)&D_089CC438->unk390[i].unk0 = 0;
         D_089CC438->unk390[i].unk2 = 0;
     }
     for (j = 0; j < 3; j++) {
@@ -41,11 +41,11 @@ void func_09C2A5E0_game_sub(void)
     }
     for (k = 0; k < n; k++) {
         if (k == 0) {
-            *(s16 *)((char *)D_089CC438 + 0x390 + k * 4) = 0x306;
+            *(s16 *)&D_089CC438->unk390[k].unk0 = 0x306;
         } else if (func_088900C4(D_08A631A0, 1) % 100 < 60) {
-            *(s16 *)((char *)D_089CC438 + 0x390 + k * 4) = 0x306;
+            *(s16 *)&D_089CC438->unk390[k].unk0 = 0x306;
         } else {
-            *(s16 *)((char *)D_089CC438 + 0x390 + k * 4) = 0x307;
+            *(s16 *)&D_089CC438->unk390[k].unk0 = 0x307;
         }
         D_089CC438->unk390[k].unk2 = 1;
     }

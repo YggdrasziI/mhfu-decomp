@@ -34,7 +34,7 @@ void Unk089BE8EC::func_09D242B0_em07(UnkObj_A *o, s32 arg2)
     o->unk33D = 0;
     o->unk3F8 = 0;
     this->unk89 = 0;
-    *(u8 *)((char *)this + 0xE0) = 0;
+    this->unkE0 = 0;
     g = D_09C18FD0;
     n = g->unk502C;
     if (n == 0) {

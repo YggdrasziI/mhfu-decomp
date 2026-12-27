@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_camera.h"
+#include "unk_objects.h"
 
 /* func_08888B98: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
  * The yaw goes through vec_yaw (atan2 two inline levels deep) and the pitch
@@ -57,7 +58,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern char D_08A62DA0[];
 
 extern void func_0888D0A8(Obj *, Vec *, char *);
-extern s32 func_0888A330(Obj *, char *, u8);
+extern s32 func_0888A330(Obj *, Vec *, u8);
 extern void func_0888B600(Obj *, Vec *, char *, float);
 extern void func_0888B6AC(Obj *, Vec *, char *, Vec *);
 extern void func_0888B7FC(Obj *, Cam *, char *);
@@ -289,7 +290,7 @@ static inline s16 vec_yaw(Vec *d) {
 void Unk089CBBE4_B0::func_08888B98() {
     Obj *arg0 = (Obj *)this;
     Unk089CBBE4 *g = D_089CBBE4;
-    char *w = ((char *)g->unkA84);
+    Unk088CE05C *w = g->unkA84;
     Cam *c;
     char *s2;
     char *s1;
@@ -325,15 +326,15 @@ void Unk089CBBE4_B0::func_08888B98() {
             c->f40 = g->unkC;
             break;
         case 3:
-            c->pos.x = *(f32 *)(w + 0x200) + *(f32 *)(s2 + 0x20);
-            c->pos.y = *(f32 *)(w + 0x204) + *(f32 *)(s2 + 0x24);
-            c->pos.z = *(f32 *)(w + 0x208) + *(f32 *)(s2 + 0x28);
+            c->pos.x = w->unk200.x + *(f32 *)(s2 + 0x20);
+            c->pos.y = w->unk200.y + *(f32 *)(s2 + 0x24);
+            c->pos.z = w->unk200.z + *(f32 *)(s2 + 0x28);
             c->pos.w = 1.0f;
             func_0888D0A8(arg0, &c->tgt, s2);
             c->f40 = g->unkC;
             break;
         case 2:
-            func_0888A330(arg0, w + 0x200, 0);
+            func_0888A330(arg0, &w->unk200, 0);
             func_0888B600(arg0, &v, D_08A62DA0 + g->unkAA0 * 0x40, g->unkA98);
             func_0888B6AC(arg0, &c->tgt, s2, &v);
             func_0888B7FC(arg0, c, s2);
@@ -369,9 +370,9 @@ void Unk089CBBE4_B0::func_08888B98() {
             c->f44 = *(f32 *)(s2 + 0x54);
             break;
         case 3:
-            c->pos.x = *(f32 *)(w + 0x200) + *(f32 *)(s2 + 0x20);
-            c->pos.y = *(f32 *)(w + 0x204) + *(f32 *)(s2 + 0x24);
-            c->pos.z = *(f32 *)(w + 0x208) + *(f32 *)(s2 + 0x28);
+            c->pos.x = w->unk200.x + *(f32 *)(s2 + 0x20);
+            c->pos.y = w->unk200.y + *(f32 *)(s2 + 0x24);
+            c->pos.z = w->unk200.z + *(f32 *)(s2 + 0x28);
             func_0888D0A8(arg0, &c->tgt, s2);
             scale = *(f32 *)(s2 + 0x50);
             c->f44 = *(f32 *)(s2 + 0x54);
@@ -379,9 +380,9 @@ void Unk089CBBE4_B0::func_08888B98() {
         case 2:
             s1 = s2 + 0x20;
             if (g->unkA8B == 0) {
-                func_0888A330(arg0, w + 0x200, 1);
+                func_0888A330(arg0, &w->unk200, 1);
             } else {
-                func_0888A330(arg0, w + 0x200, 0);
+                func_0888A330(arg0, &w->unk200, 0);
             }
             func_0888B600(arg0, &v, D_08A62DA0 + g->unkAA0 * 0x40, g->unkA98);
             scale = func_0888C318(arg0, s1, g->unkAA0, g->unkA9C);

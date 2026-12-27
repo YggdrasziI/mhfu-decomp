@@ -6,9 +6,9 @@
 
 /* func_09AD82C8_game_task (game_task.ovl, ULES01213) */
 
-int func_09AD82C8_game_task(UnkObj_A *p)
+int func_09AD82C8_game_task(Unk09AC46B0 *p)
 {
-    signed char x = *(signed char *)((char *)p + 0x4BC);
+    signed char x = p->unk4BC;
 
     if (x >= 0 && x < 8) {
         return 0;

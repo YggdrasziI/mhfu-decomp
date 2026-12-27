@@ -11,14 +11,14 @@ typedef int s32;
 extern "C" {
 
 void func_09B62E00_game_task(Unk09C18FD0 *p) {
-    char *n;
+    Unk09C18FD0_502C *n;
 
     if (p->unk5034 != 0) {
-        n = ((char *)p->unk502C);
+        n = p->unk502C;
         if (n != 0) {
             do {
-                ((Unk09C18FD0_502C *)n)->func_09B67698_game_task();
-                n = *(char **)(n + 4);
+                n->func_09B67698_game_task();
+                n = n->unk4;
             } while (n != 0);
         }
     }

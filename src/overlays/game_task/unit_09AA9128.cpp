@@ -16,5 +16,5 @@ void func_09AA9128_game_task(Unk09A652A0 *p);
 void func_09AA9128_game_task(Unk09A652A0 *p) {
     p->unk614 &= ~0x1000;
     p->unk564 = 0;
-    *(s16 *)((char *)p + 0x680) = 0;
+    p->unk680 = 0;
 }

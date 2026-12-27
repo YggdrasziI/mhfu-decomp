@@ -41,7 +41,7 @@ extern Unk09A0B544 *D_09A0B544;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern char *D_09B0FF88_lobby_task;
+extern Unk09B22D70_12C74 *D_09B0FF88_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_08860A04(Unk08A62C58 *, u16);
 extern u8 func_08881970(Unk08A62D8C *);
@@ -79,8 +79,8 @@ void Unk09A0FDC4::func_09A6CF80_lobby_task() {
     char *e;
     u16 id;
 
-    if (MAP_ID((char *)D_089CC438) == *(u16 *)(D_09B0FF88_lobby_task + 2)) {
-        *(u16 *)(D_09B0FF88_lobby_task + 2) = 0xFFFF;
+    if (MAP_ID((char *)D_089CC438) == D_09B0FF88_lobby_task->unk2) {
+        D_09B0FF88_lobby_task->unk2 = 0xFFFF;
         func_088C6B84(D_09A4F060);
         SET_NEXT(this, func_09A6D540_lobby_task);
         return;
@@ -100,7 +100,7 @@ void Unk09A0FDC4::func_09A6CF80_lobby_task() {
         if (e != 0 && (*(u8 *)(e + 2) & 2)) {
             Unk089CC01C *p = D_089CC01C;
 
-            *(s32 *)((char *)p + 0x30) = p->unk1C;
+            p->unk30 = p->unk1C;
             p->unk1C = 0;
             func_088B96D8(D_089CC434, 0, 0);
         }

@@ -19,11 +19,11 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
@@ -40,19 +40,19 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
 
 u8 func_09A6DF60_game_task(Unk09A652A0 *self) {
     s16 i;
-    UnkObj_A *e;
+    Unk09A652A0 *e;
     Vec v;
     f32 d;
 
     for (i = 0; i < 20; i++) {
-        e = (UnkObj_A *)get_entry(D_09C121B0_game_task, i);
+        e = (Unk09A652A0 *)(get_entry(D_09C121B0_game_task, i));
         if (e == 0) {
             continue;
         }
         if (e->unk29A != self->unk29A) {
             continue;
         }
-        if (*(s8 *)((char *)e + 0x635) == 0) {
+        if (e->unk635 == 0) {
             continue;
         }
         switch (e->unk1E8) {

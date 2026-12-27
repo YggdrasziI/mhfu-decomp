@@ -26,9 +26,9 @@ extern u16 *func_08856884(Unk089CC438 *, s32);
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 
-#define IS_LOCAL(o) ((s32)(*(u16 *)((o) + 0x1E6) == D_089CC438->unk28))
+#define IS_LOCAL(o) ((s32)((o)->unk1E6 == D_089CC438->unk28))
 
-void func_09B38708_game_task(Unk09AC46B0 *self, char *obj) {
+void func_09B38708_game_task(Unk09AC46B0 *self, UnkObj_A *obj) {
     s32 list[24];
     s32 i;
     s32 n;
@@ -41,7 +41,7 @@ void func_09B38708_game_task(Unk09AC46B0 *self, char *obj) {
         if (func_0886A30C(D_08A62C7C, 1) != 0) {
             return;
         }
-        if (func_088D6A1C((UnkObj_A *)obj, 0x5C) == 1 || func_088D6A1C((UnkObj_A *)obj, 0xD6) == 1) {
+        if (func_088D6A1C(obj, 0x5C) == 1 || func_088D6A1C(obj, 0xD6) == 1) {
             return;
         }
         n = 0;
@@ -56,8 +56,8 @@ void func_09B38708_game_task(Unk09AC46B0 *self, char *obj) {
         }
         if (n != 0) {
             id = *(s16 *)func_08856884(D_089CC438, list[self->unk322 % n]);
-            func_088D72A4((UnkObj_A *)obj, id, -1, 0);
-            if (*(u16 *)(obj + 0x1E6) == D_089CC438->unk28) {
+            func_088D72A4(obj, id, -1, 0);
+            if (obj->unk1E6 == D_089CC438->unk28) {
                 func_08830728(D_089CBBEC, 1, 6, id);
             }
         }

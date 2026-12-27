@@ -11,6 +11,7 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef short s16;
@@ -51,12 +52,12 @@ static inline u8 busy(void) {
 
 s32 func_09A614C0_lobby_task(Unk09B22D70_12B10 *arg0) {
     u16 pad;
-    UnkObj_A *npc;
+    Unk089BB034 *npc;
     UnkObj_A *o;
     s32 a;
 
     pad = func_0884FB6C(D_089CC438);
-    npc = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1D);
+    npc = (Unk089BB034 *)func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1D);
     switch (arg0->unk2) {
     case 0:
         switch (arg0->unk3) {
@@ -88,8 +89,8 @@ s32 func_09A614C0_lobby_task(Unk09B22D70_12B10 *arg0) {
             return 3;
         }
         if (pad & 0x4000) {
-            u8 sel = (arg0->unk40)[arg0->unk9];
-            u8 *cur = (u8 *)((char *)D_089CC438 + 0x6A5EB);
+            u8 sel = arg0->unk40[arg0->unk9];
+            u8 *cur = &D_089CC438->unk4A0.unk6A14B;
 
             if (*cur != sel) {
                 *cur = sel;
@@ -100,7 +101,7 @@ s32 func_09A614C0_lobby_task(Unk09B22D70_12B10 *arg0) {
                 func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
             }
         } else {
-            func_0881C2E4(D_089CBBEC, (u8 *)((char *)arg0 + 9), pad, arg0->unkA);
+            func_0881C2E4(D_089CBBEC, &arg0->unk9, pad, arg0->unkA);
         }
         break;
     case 2:
@@ -108,9 +109,9 @@ s32 func_09A614C0_lobby_task(Unk09B22D70_12B10 *arg0) {
             a = npc->unk230;
             npc->unk230 = a > 0x10 ? a - 0x10 : 0;
             if (npc->unk230 == 0) {
-                *(u8 *)((char *)npc + 0x4E9) |= 2;
+                npc->unk4E9 |= 2;
                 npc->unk4 |= 4;
-                func_08868968(D_08A62C5C, npc);
+                func_08868968(D_08A62C5C, (UnkObj_A *)npc);
                 func_09ADB4F8_lobby_task(D_09B23A98_lobby_task, 4);
                 func_09ADB410_lobby_task(D_09B23A98_lobby_task, 4);
                 arg0->unk2 = 3;
@@ -119,10 +120,10 @@ s32 func_09A614C0_lobby_task(Unk09B22D70_12B10 *arg0) {
         break;
     case 3:
         if ((u8)func_088DDF10(D_09A4F0D0, 0x14) == 0) {
-            func_09ADB550_lobby_task(D_09B23A98_lobby_task, npc, 4);
-            *(u8 *)((char *)npc + 0x4E9) &= ~2;
+            func_09ADB550_lobby_task(D_09B23A98_lobby_task, (UnkObj_A *)npc, 4);
+            npc->unk4E9 &= ~2;
             npc->unk4 &= ~4;
-            func_09ABD3B8_lobby_task(npc, 0, 0x90);
+            func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x90);
             arg0->unk2 = 4;
         }
         break;

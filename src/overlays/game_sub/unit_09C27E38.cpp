@@ -57,7 +57,7 @@ extern u16 D_09CD0538_game_sub[];
 extern u16 D_09CD0550_game_sub[];
 
 extern s32 memcmp(void *, void *, s32);
-extern char *func_09C28958_game_sub(Unk09CFBBC8 *, char *);
+extern char *func_09C28958_game_sub(Unk09CFBBC8 *, Unk089CC438_696FC *);
 extern s32 func_088581C0(Unk089CC438 *, u16);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09C289F0_game_sub(Unk09CFBBC8 *, s32);
@@ -86,7 +86,7 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
     u8 i;
     s32 r;
     s32 full6;
-    char *rec;
+    Unk089CC438_696FC *rec;
     u8 mask;
     s32 imax;
     u32 gnc;
@@ -108,9 +108,9 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
     u8 lvl;
     s32 k2;
 
-    rec = (char *)&D_089CC438->unk4A0.unk6974C[a1];
+    rec = &D_089CC438->unk4A0.unk6974C[a1];
     other = 0;
-    if (memcmp(D_089CC438->unk4A0.unk672B8.unk248, rec + 0x60, 8) == 0) {
+    if (memcmp(D_089CC438->unk4A0.unk672B8.unk248, &rec->unk60, 8) == 0) {
         s0 = (char *)&D_089CC438->unk4A0.unk672B8;
         tbl = D_09CD0280_game_sub;
     } else if ((s0 = func_09C28958_game_sub(a0, rec)) != 0) {
@@ -120,7 +120,7 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
         s0 = (char *)&D_089CC438->unk4A0.unk672B8;
         tbl = D_09CD0400_game_sub;
     }
-    mask = 1 << func_088581C0(D_089CC438, *(u16 *)(rec + 0x2A));
+    mask = 1 << func_088581C0(D_089CC438, (u16)rec->unk2A);
 
     max = 0;
     min = 0xFF;

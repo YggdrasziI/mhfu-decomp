@@ -106,8 +106,8 @@ static inline f32 vec_dist_xz(Vec *a, Vec *b) {
     return r;
 }
 
-static inline s32 cur_flag(char *g) {
-    if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
+static inline s32 cur_flag(Unk09A4F060 *g) {
+    if (D_09CE4808[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -124,7 +124,7 @@ static inline u16 map_id(u16 id) {
 }
 
 static inline u16 base_id(char *g, u16 id) {
-    s32 f = cur_flag(g);
+    s32 f = cur_flag((Unk09A4F060 *)g);
     if (f == D_09CE5008[id]) {
         return id;
     }
@@ -142,7 +142,7 @@ static inline u16 map_x(u32 id, u16 d, s32 e) {
 }
 
 static inline u16 base_x(Unk09A4F060 *g, u32 id, u16 d, s32 e) {
-    s32 f = cur_flag((char *)g);
+    s32 f = cur_flag(g);
     if (f == D_09CE5008[d]) {
         return id;
     }

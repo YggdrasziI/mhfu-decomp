@@ -187,14 +187,14 @@ static inline float atan2_vfpu(float y, float x) {
     return r;
 }
 
-static inline char *slot_get(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *slot_get(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 0x14) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
-void func_088D6B00(UnkObj_A *arg0) {
+void func_088D6B00(Unk09A652A0 *arg0) {
     u32 step;
     s32 lean;
     u32 diff;
@@ -221,9 +221,9 @@ void func_088D6B00(UnkObj_A *arg0) {
     } else {
         lean = 0x80;
     }
-    diff = (u16) (*(u16 *)((char *)arg0 + 0x320) - (u16) arg0->unk1F4);
+    diff = (u16) (arg0->unk320 - (u16) arg0->unk1F4);
     if ((u16) (diff + step) < step * 2) {
-        arg0->unk1F4 = *(u16 *)((char *)arg0 + 0x320);
+        arg0->unk1F4 = arg0->unk320;
         if (arg0->unk41A + 0x300 <= 0x600) {
             arg0->unk41A = 0;
         } else if (arg0->unk41A < 0x8000) {
@@ -249,8 +249,8 @@ void func_088D6B00(UnkObj_A *arg0) {
 
 void func_088D6D10(Unk088CE05C *arg0) {
     float best = 1500.0f;
-    char *target;
-    char *obj;
+    Unk09AC46B0 *target;
+    Unk09AC46B0 *obj;
     u32 i;
     float d;
     Vec v;
@@ -259,15 +259,15 @@ void func_088D6D10(Unk088CE05C *arg0) {
     u16 dir;
     u16 cur;
 
-    *(u8 *)((char *)arg0 + 0x68B) = 0;
+    arg0->unk68B = 0;
     if (arg0->unk324[0] == 0x26) {
         if ((bool) (D_089CC438->unk6AF14 & 1) != 0) {
             for (i = 0; i < 0x14; i++) {
-                obj = func_09ADC408(D_09B23A98, i);
+                obj = (Unk09AC46B0 *)func_09ADC408(D_09B23A98, i);
                 if (obj != 0) {
-                    d = vec_dist(*&arg0->unk200, *(Vec *)(obj + 0x200));
+                    d = vec_dist(*&arg0->unk200, *(Vec *)&obj->unk200.x);
                     if (d <= best) {
-                        *(u8 *)((char *)arg0 + 0x68B) = 1;
+                        arg0->unk68B = 1;
                         best = d;
                         target = obj;
                     }
@@ -277,19 +277,19 @@ void func_088D6D10(Unk088CE05C *arg0) {
             for (i = 0; i < 0x14; i++) {
                 obj = slot_get(D_09C121B0, i);
                 if (obj != 0) {
-                    if ((bool) (*(s32 *)(obj + 0x638) & 4) != 0) {
-                        d = vec_dist(*&arg0->unk200, *(Vec *)(obj + 0x200));
+                    if ((bool) ((s32)obj->unk638 & 4) != 0) {
+                        d = vec_dist(*&arg0->unk200, *(Vec *)&obj->unk200.x);
                         if (d <= best) {
                             best = d;
                             target = obj;
-                            *(u8 *)((char *)arg0 + 0x68B) = 1;
+                            arg0->unk68B = 1;
                         }
                     }
                 }
             }
         }
     }
-    if (*(u8 *)((char *)arg0 + 0x68B) == 0) {
+    if (arg0->unk68B == 0) {
         cur = arg0->unk68C;
         if (cur != 0) {
             if (cur + 0x400 <= 0x800 && cur + 0x400 >= 0) {
@@ -301,10 +301,10 @@ void func_088D6D10(Unk088CE05C *arg0) {
             }
         }
     } else {
-        v.x = *(float *)(target + 0x200) - arg0->unk200.x;
+        v.x = target->unk200.x - arg0->unk200.x;
         v.y = 0.0f;
         v.w = 0.0f;
-        v.z = *(float *)(target + 0x208) - arg0->unk200.z;
+        v.z = target->unk200.z - arg0->unk200.z;
         vec_normalize(&v, &v);
         ang = atan2_vfpu(-v.z, v.x);
         dir = (u16) (s32) (0.5f + 65536.0f * ang / 6.2831855f) + 0x4000;

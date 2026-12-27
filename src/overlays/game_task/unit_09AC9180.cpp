@@ -24,9 +24,9 @@ extern "C" UnkRec1D0_A D_09BB89B0_game_task[];
 extern "C" Ent **D_09BC7E80_game_task[];
 extern Unk08A62C7C *D_08A62C7C;
 
-extern "C" f32 func_09AC9180_game_task(UnkObj_A *p) {
+extern "C" f32 func_09AC9180_game_task(Unk09AC46B0 *p) {
     u8 id = p->unk1E8;
-    s8 i = *(s8 *)((char *)p + 0x4BC);
+    s8 i = p->unk4BC;
     bool f = id == 0x59;
     Ent *q;
 

@@ -37,10 +37,10 @@ void func_09BAA5E8_game_task(Unk09A652A0 *p) {
 
     switch (p->unk1D5) {
     case 0:
-        (p->unk1D5)++;
+        p->unk1D5++;
         func_088D5C74(p, 0x57F, 2, 0);
         func_09A6F4C0_game_task(p, 0, 1, 0);
-        *(s16 *)((char *)p + 0x468) = 0x1C;
+        p->unk468 = 0x1C;
         func_09B62E48_game_task(D_09C18FD0_game_task, p, 0x30, 0);
         return;
     case 1:
@@ -62,7 +62,7 @@ void func_09BAA5E8_game_task(Unk09A652A0 *p) {
             }
         }
         if (is_own(p) == 1 && (u8)func_08864408(132.0f, &p->unk80, 0) != 0) {
-            func_09BAAB38_game_task((Unk09A652A0 *)p, 1);
+            func_09BAAB38_game_task(p, 1);
         }
     }
 }

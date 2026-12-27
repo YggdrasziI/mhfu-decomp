@@ -15,7 +15,7 @@ extern void func_09A8CE88_download_task(char *, u8 *, s32, s32);
 extern s32 func_09A8D0C0_download_task(u8 *, s32);
 
 s32 func_09A8B1D8_download_task(char *src) {
-    char *p;
+    Unk09AAE4D0_20A8 *p;
     s32 size = 0;
 
     func_09A8CE88_download_task(src, ((u8 *)D_09AAE4D0_download_task->unkF540), 0x100, 0);
@@ -25,9 +25,9 @@ s32 func_09A8B1D8_download_task(char *src) {
     if (*(u8 *)&D_09AAE4D0_download_task->unkF540[0] == 0) {
         return 0;
     }
-    p = (char *)D_09AAE4D0_download_task->unk20A8[D_09AAE4D0_download_task->unkCC8C].unk0;
+    p = D_09AAE4D0_download_task->unk20A8[D_09AAE4D0_download_task->unkCC8C].unk0;
     if (p != 0) {
-        size = *(u16 *)(p + 0x20);
+        size = p->unk20;
     }
     *(s16 *)&D_09AAE4D0_download_task->unk9D8.unk0.unk4 = func_09A8D0C0_download_task(((u8 *)D_09AAE4D0_download_task->unkF540), size);
     return 0;

@@ -98,7 +98,7 @@ void func_09ADA730_game_task(Unk09AC46B0 *p) {
     f32 d;
     Mtx m;
     Work w;
-    char *c;
+    UnkObj_A *c;
     Unk089CC438 *g = D_089CC438;
 
     if (p->unk29A != g->unk6AF0E) {
@@ -111,7 +111,7 @@ void func_09ADA730_game_task(Unk09AC46B0 *p) {
     prm.b5 = p->unk4BC;
     prm.h2C = -1;
     prm.b6 = 1;
-    c = func_09AB2958_game_task(D_09C121B0_game_task, &prm);
+    c = (UnkObj_A *)func_09AB2958_game_task(D_09C121B0_game_task, &prm);
     if (c == 0) {
         return;
     }
@@ -124,10 +124,10 @@ void func_09ADA730_game_task(Unk09AC46B0 *p) {
     w.f[8] = 0.0f;
     mtx_copy(&m, func_08865F68((UnkObj_A *)p, 0x22));
     vec_xform(&m, &w.v, &w.v);
-    vec_add(&w.v, &m.r[3], (Vec *)(c + 0x200));
+    vec_add(&w.v, &m.r[3], &c->unk200);
     sq = m.r[3].x * m.r[3].x + m.r[3].z * m.r[3].z;
     fsqrt(&sq, &d);
-    *(s32 *)(c + 0x1F0) = 0;
-    *(s32 *)(c + 0x1F4) = p->unk1F4;
-    *(s32 *)(c + 0x1F8) = 0;
+    c->unk1F0 = 0;
+    c->unk1F4 = p->unk1F4;
+    c->unk1F8 = 0;
 }

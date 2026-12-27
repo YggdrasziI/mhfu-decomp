@@ -4,6 +4,8 @@
  * and 0x09D2A948 ({0, 0x20, 0} = C::v6), 12 bytes each, 8-aligned.
  */
 #include "unk_lists.h"
+#include "unk_nodes.h"
+#include "unk_objects.h"
 
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -22,11 +24,11 @@ void Unk089BF044::vfunc_1C() {
     this->unk60 = 0;
     this->unk38 = 0;
     this->unk64 = 0;
-    this->unk62 = *(u16 *)(((char *)this->unkC) + 0x324);
+    this->unk62 = this->unkC->unk324[0];
     p = func_09C336F0(D_09D19760, 1, (this->unk20 & 0xFF000000) >> 24, 0);
     *(Unk09D19760_19BC0 **)&this->unk44 = p;
     if (p != 0) {
-        *(u8 *)((char *)p + 0x20) = 0;
+        p->unk20 = 0;
         this->unk41 = 1;
         func_09C56DF8(this->unk44, (char *)this);
     } else {
@@ -43,7 +45,7 @@ void Unk089BF044::vfunc_1C() {
             this->unk4C = pm;
         }
     }
-    ((Unk09D19760_19030_0 *)(char *)this)->vfunc_20();
+    (this)->vfunc_20();
 }
 
 }

@@ -3,6 +3,7 @@
  */
 #include "unk_lists.h"
 #include "unk_empty.h"
+#include "unk_objects.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -21,13 +22,13 @@ extern char *D_08979448[];
 extern u8 func_0885CCE8(Unk08A62C54 *, char *);
 
 void Unk089BD3A0::func_09B70070_game_task() {
-    char *owner = ((char *)this->unk10);
+    Unk088CE05C *owner = (Unk088CE05C *)this->unk10;
     Unk089BD3A0_F0 *sub = &this->unkF0;
-    char *item = owner + 0x4E8;
+    char *item = (char *)owner + 0x4E8;
 
-    this->unkF0.unk28 = *(f32 *)(owner + 0x380);
-    this->unkF0.unk34 = *(u16 *)(owner + 0x4EC);
-    this->unkF0.unk30 = D_08979448[D_08960B9F[*(u16 *)(owner + 0x4EA) * 0x1C]] + (this->unkF0.unk34 & 0xF) * 0x18;
+    this->unkF0.unk28 = owner->unk380;
+    this->unkF0.unk34 = owner->unk4E8.unk4;
+    this->unkF0.unk30 = D_08979448[D_08960B9F[owner->unk4E8.unk2 * 0x1C]] + (this->unkF0.unk34 & 0xF) * 0x18;
     if (func_0885CCE8(D_08A62C54, item) == 1) {
         sub->unk39 = 0;
     } else {

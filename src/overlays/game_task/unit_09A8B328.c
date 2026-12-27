@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A8B328_game_task.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -9,35 +10,35 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern void func_09A8B9F0_game_task(char *p);
+extern void func_09A8B9F0_game_task(Unk09A652A0 *p);
 
-void func_09A8B328_game_task(char *p, u16 a, u16 b)
+void func_09A8B328_game_task(Unk09A652A0 *p, u16 a, u16 b)
 {
-    if (*(s8 *)(p + 0x67E) == 0) {
-        p[0x1A8] = 0;
-        p[0x1A9] = 0;
+    if (p->unk67E == 0) {
+        p->unk80.unk128[0] = 0;
+        p->unk80.unk128[1] = 0;
     } else {
-        p[0x1A8] = 1;
-        p[0x1A9] = 1;
-        if (*(s8 *)(p + 0x67E) > 0) {
-            *(u16 *)(p + 0x1B8) = a;
-            *(u16 *)(p + 0x1BA) = a + 100;
-            *(u16 *)(p + 0x1B0) = *(s8 *)(p + 0x67E);
-            *(u16 *)(p + 0x1B2) = *(s8 *)(p + 0x67E);
+        p->unk80.unk128[0] = 1;
+        p->unk80.unk128[1] = 1;
+        if (p->unk67E > 0) {
+            p->unk80.unk138[0] = a;
+            p->unk80.unk138[1] = a + 100;
+            p->unk80.unk130[0] = p->unk67E;
+            p->unk80.unk130[1] = p->unk67E;
         } else {
-            *(u16 *)(p + 0x1B8) = b;
-            *(u16 *)(p + 0x1BA) = b + 100;
-            *(u16 *)(p + 0x1B0) = -*(s8 *)(p + 0x67E);
-            *(u16 *)(p + 0x1B2) = -*(s8 *)(p + 0x67E);
+            p->unk80.unk138[0] = b;
+            p->unk80.unk138[1] = b + 100;
+            p->unk80.unk130[0] = -p->unk67E;
+            p->unk80.unk130[1] = -p->unk67E;
         }
-        if (*(u16 *)(p + 0x1B0) > 100) {
-            *(u16 *)(p + 0x1B0) = 100;
+        if (p->unk80.unk130[0] > 100) {
+            p->unk80.unk130[0] = 100;
         }
-        if (*(u16 *)(p + 0x1B2) > 100) {
-            *(u16 *)(p + 0x1B2) = 100;
+        if (p->unk80.unk130[1] > 100) {
+            p->unk80.unk130[1] = 100;
         }
     }
-    if (*(u8 *)(p + 0x1E8) == 1 || *(u8 *)(p + 0x1E8) == 5) {
+    if (p->unk1E8 == 1 || p->unk1E8 == 5) {
         if (a == 0x3ED) {
             func_09A8B9F0_game_task(p);
         }

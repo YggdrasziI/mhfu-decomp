@@ -83,7 +83,7 @@ void func_09C240A0_game_sub(u8 mode, u8 col, u8 lv, s8 sel, s8 kind, u8 flag) {
     Out out;
     char buf[0x30];
     char *str;
-    char *rec;
+    Unk089CC438_696FC *rec;
     char *s;
     u8 idx;
     u8 n;
@@ -137,16 +137,16 @@ void func_09C240A0_game_sub(u8 mode, u8 col, u8 lv, s8 sel, s8 kind, u8 flag) {
     }
     y = out.ty;
     for (i = 0; i < n; i++, y += out.step, idx++) {
-        rec = (char *)&D_089CC438->unk4A0.unk6974C[idx];
+        rec = &D_089CC438->unk4A0.unk6974C[idx];
         if (*(s8 *)rec != 0) {
             if (mode != 1) {
                 func_08890E38(D_08A631A8, 0);
-            } else if (flag == 1 && (*(u32 *)(rec + 0x34) + ((u64)*(u32 *)(rec + 0x38) << 32)) == 0) {
+            } else if (flag == 1 && (*(u32 *)&rec->unk34 + ((u64)*(u32 *)((char *)rec + 0x38) << 32)) == 0) {
                 func_08890E38(D_08A631A8, 9);
             } else {
                 func_08890E38(D_08A631A8, 0);
             }
-            func_08891474(D_08A631A8, out.tx, y, func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)(rec + 1)]));
+            func_08891474(D_08A631A8, out.tx, y, func_09A7B790(D_09B22D70, D_09B05300[rec->unk1]));
             if (mode == 0) {
                 s = func_09A7B790(D_09B22D70, D_09B05D68[D_089CC438->unk4A0.unk69CFD[idx]]);
                 func_08891474(D_08A631A8, (s16)func_08853004(D_089CC438, s, (s16)(out.bx + (out.bw >> 1)), 0xE), y, s);

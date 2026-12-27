@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_camera.h"
+#include "unk_objects.h"
 
 /* func_0888E788: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
@@ -48,7 +49,7 @@ void func_0888E788(char *arg0, Vec *out, s32 *src) {
         break;
     }
     case 0:
-        xform(out, (char *)g + 0x10);
+        xform(out, (char *)g->unk10);
         break;
     case 1:
         func_08897BD8(out, out, &g->unk200);

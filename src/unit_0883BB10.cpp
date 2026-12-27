@@ -153,7 +153,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
                     }
                     }
                     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
-                    (arg0->unk57E)++;
+                    arg0->unk57E++;
                     arg0->unk117A = 0;
                     arg0->unk117B = 0xFF;
                     arg0->unk117C = 0;
@@ -267,7 +267,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
             arg1 = (u16) (arg1 & 0xDFFF);
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         } else {
-            if (func_0881C45C(arg0, (char *)arg0 + 0x117C, arg1, 3) != 0) {
+            if (func_0881C45C(arg0, (char *)&arg0->unk117C, arg1, 3) != 0) {
                 arg0->unk117A = 0;
             }
         }
@@ -326,9 +326,9 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
 
             *(Rec *)&D_089CC438->unk4A0.unk6974C[arg0->unk117E] = b;
             *(Rec *)&D_089CC438->unk4A0.unk6974C[arg0->unk117B] = a;
-            t = *(u8 *)((char *) (s32) arg0->unk117E + (s32) arg0 + 0x117F);
-            *(u8 *)((char *) (s32) arg0->unk117E + (s32) arg0 + 0x117F) = *(u8 *)((char *) (s32) arg0->unk117B + (s32) arg0 + 0x117F);
-            *(u8 *)((char *) (s32) arg0->unk117B + (s32) arg0 + 0x117F) = t;
+            t = *(u8 *)((char *) (s32) arg0->unk117E + (s32) (char *)arg0 + 0x117F);
+            *(u8 *)((char *) (s32) arg0->unk117E + (s32) (char *)arg0 + 0x117F) = *(u8 *)((char *) (s32) arg0->unk117B + (s32) (char *)arg0 + 0x117F);
+            *(u8 *)((char *) (s32) arg0->unk117B + (s32) (char *)arg0 + 0x117F) = t;
             for (k = 0; k < 3; k++) {
                 D_089CC438->unk4A0.unk69CFD[k] = *(u8 *)((char *)arg0 + 0x117F + k);
             }
@@ -354,7 +354,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
             break;
         }
         if ((bool) (D_089CC438->unk6AF14 & 1) == 1) {
-            func_0881C2E4(arg0, (u8 *)((char *)arg0 + 0x587), arg1, 3);
+            func_0881C2E4(arg0, (u8 *)&arg0->unk587, arg1, 3);
         } else if ((u16) arg1 & 0x10) {
             if (--arg0->unk587 < 0) {
                 arg0->unk587 = 3;
@@ -408,7 +408,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
                     func_0889D504(D_09A0B544, p, (Unk089CC438 *)(&D_089CC438->unk4A0.unk6974C[arg0->unk117E].unk60));
                     func_0889D6EC(D_09A0B544);
                 }
-                (arg0->unk57E)++;
+                arg0->unk57E++;
                 arg1 = 0;
             } else {
                 func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);

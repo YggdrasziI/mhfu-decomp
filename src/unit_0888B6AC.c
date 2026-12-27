@@ -4,6 +4,7 @@
  */
 #include "unk_camera.h"
 #include "unk_mtx.h"
+#include "unk_objects.h"
 
 /* func_0888B6AC: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
@@ -61,7 +62,7 @@ void func_0888B6AC(char *arg0, Vec *arg1, char *arg2, Vec *arg3) {
         t.x = *(f32 *)(arg2 + 0x290);
         t.y = *(f32 *)(arg2 + 0x294);
         t.z = *(f32 *)(arg2 + 0x298);
-        vec_tfm_pt(arg1, &t, (Mtx *)((char *)pl + 0x10));
+        vec_tfm_pt(arg1, &t, (Mtx *)pl->unk10);
         break;
     }
     case 2:

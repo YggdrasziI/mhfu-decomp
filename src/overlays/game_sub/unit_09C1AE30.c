@@ -16,15 +16,15 @@ void func_09C1AE30_game_sub(void)
     Unk089CC438_696F4 *p;
 
     p = &D_089CC438->unk4A0.unk69254;
-    *(u8 *)((char *)p + 0x246) = 0;
-    *(u8 *)((char *)p + 0x247) = 0;
-    *(u8 *)((char *)p + 0x248) = 0;
-    *(u16 *)((char *)p + 0x244) = 0;
-    *(u8 *)((char *)p + 0x249) = 0;
-    *(u8 *)((char *)p + 0x24A) = 0;
-    *(u8 *)((char *)p + 0x24B) = 0;
-    *(u8 *)((char *)p + 0x24C) = 0;
-    *(u8 *)((char *)p + 0x24D) = 0;
+    p->unk246 = 0;
+    p->unk247 = 0;
+    p->unk248 = 0;
+    p->unk244 = 0;
+    p->unk249 = 0;
+    p->unk24A = 0;
+    p->unk24B = 0;
+    p->unk24C = 0;
+    p->unk24D = 0;
     p->unk24E[0] = 0;
     D_089CC438->unk30[0].unk79[0] = 0;
     p->unk24E[1] = 0;

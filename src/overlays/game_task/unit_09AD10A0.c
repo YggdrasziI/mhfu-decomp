@@ -13,6 +13,8 @@
  * func_09AB9070_game_task. Names and structures are hypotheses read from the code.
  */
 #include "unk_mtx.h"
+#include "unk_objects.h"
+#include "unk_player.h"
 
 #pragma optimize_for_size off
 
@@ -225,7 +227,7 @@ static inline void ang_to_vec(Vec *dst, IVec *src) {
 extern char D_09BB8B08_game_task[];
 extern char D_09BB8B10_game_task[];
 extern Mgr *D_09C121B0_game_task;
-extern char *D_09A4F0C4;
+extern Unk09A4F0C4 *D_09A4F0C4;
 extern Area D_09CDEF40[];
 
 extern char *func_088DCEBC(void *, s32);
@@ -280,7 +282,7 @@ void func_09AD10A0_game_task(Obj *o, Vec3 *out) {
     Elem *el;
     Rec20 *rec;
     Ent *e;
-    char *p;
+    Unk088CE05C *p;
     s32 i;
     s8 k;
     s32 found;
@@ -503,12 +505,12 @@ void func_09AD10A0_game_task(Obj *o, Vec3 *out) {
         break;
     case 11:
         o->b542 = o->h50C;
-        p = func_088DCEBC(D_09A4F0C4, o->b542);
-        o->p2F4 = p;
+        p = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, o->b542);
+        o->p2F4 = (char *)p;
         if (p == 0) {
             break;
         }
-        cnt = *(u16 *)(p + 0x292);
+        cnt = p->unk292;
         q = func_09AD1BB8_game_task(o, **(char ***)(D_09BB8B08_game_task + o->b1E8 * 0x1D0), o->h29A);
         if (q->count <= cnt) {
             cnt = 0;
@@ -565,14 +567,14 @@ void func_09AD10A0_game_task(Obj *o, Vec3 *out) {
                 break;
             }
             o->b542 = o->h50E;
-            p = get_slot(o->h50E);
+            p = (Unk088CE05C *)get_slot(o->h50E);
             if (p == 0) {
                 o->h50E = 0xFF;
                 o->b542 = 0xFF;
                 o->p2F4 = 0;
                 break;
             }
-            o->p2F4 = p;
+            o->p2F4 = (char *)p;
             func_09AB9FC8_game_task(o, o->b542, out, 0);
             o->b511 = o->h50E;
         }

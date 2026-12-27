@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B9BED0_game_task.
  */
 #include "unk_lists.h"
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef float f32;
@@ -16,7 +17,7 @@ static inline void set_pmf(Unk09C18FD0_502C *o) {
     PMF pm = &Unk09C18FD0_502C::vfunc_24;
 
     if (pm) {
-        *(PMF *)((char *)o + 0x78) = pm;
+        *(PMF *)&o->unk78 = pm;
     }
 }
 

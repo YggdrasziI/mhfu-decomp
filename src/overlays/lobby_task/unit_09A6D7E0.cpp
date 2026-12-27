@@ -125,7 +125,7 @@ void Unk09A0FDC4::func_09A6D7E0_lobby_task() {
             Unk089CC01C *p = D_089CC01C;
 
             if (p->unk1C == 0) {
-                p->unk1C = *(s32 *)((char *)p + 0x30);
+                p->unk1C = p->unk30;
             }
         }
         func_088B97A0(D_089CC434);

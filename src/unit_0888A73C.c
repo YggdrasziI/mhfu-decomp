@@ -4,6 +4,7 @@
  */
 #include "unk_camera.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -44,7 +45,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-u8 func_0888A73C(char *arg0, void *arg1) {
+u8 func_0888A73C(Unk089CBBE4_B0 *arg0, void *arg1) {
     Unk088CE05C *e;
     Pair *t;
     f32 ang;
@@ -54,8 +55,8 @@ u8 func_0888A73C(char *arg0, void *arg1) {
     e = D_089CBBE4->unkA84;
     k = D_089340E4[D_089CC438->unk6AF0E];
     t = &D_08933CA0[k];
-    ang = 9.58738e-05f * (f32)(s32)*(u16 *)((char *)e + 0x320);
-    *(f32 *)(arg0 + 0x88) = D_08934048[k];
+    ang = 9.58738e-05f * (f32)(s32)e->unk320;
+    arg0->unk88 = D_08934048[k];
     v.x = t->a[0];
     v.y = t->a[1];
     v.z = t->a[2];
@@ -65,6 +66,6 @@ u8 func_0888A73C(char *arg0, void *arg1) {
     v.y = t->b[1];
     v.z = t->b[2];
     vec_rot_y(&v, ang);
-    func_08897BD8(arg0 + 0x10, (char *)&e->unk200, &v);
+    func_08897BD8((char *)arg0->unk10, (char *)&e->unk200, &v);
     return 1;
 }

@@ -44,7 +44,7 @@ extern void func_09ABD3B8_lobby_task(Unk089BB034 *, s32, u16);
 
 void func_09AC7EB8_lobby_task(Unk089BB034 *self, s8 kind) {
     s32 *t = &D_09B22D70_lobby_task->unk0;
-    char *p = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk088CE05C *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     switch (self->unk1D5) {
     case 0:
@@ -61,7 +61,7 @@ void func_09AC7EB8_lobby_task(Unk089BB034 *self, s8 kind) {
         break;
     case 1:
         if (*t == 0xF) {
-            if (*(u8 *)((char *)p + 0x299) != 9 && *(u8 *)((char *)p + 0x299) != 10) {
+            if (p->unk299 != 9 && p->unk299 != 10) {
                 func_08865A9C(self, 0x20000);
                 func_09ABD108_lobby_task(self, 0x431, 4, 0, 0);
                 self->unk1D5++;
@@ -70,7 +70,7 @@ void func_09AC7EB8_lobby_task(Unk089BB034 *self, s8 kind) {
             func_08865A9C(self, 0x20000);
             func_09ABD108_lobby_task(self, 0x431, 4, 0, 0);
             self->unk1D5++;
-        } else if (vec_dist((Vec *)((char *)p + 0x200), &self->unk4B0) > 130.0f) {
+        } else if (vec_dist(&p->unk200, &self->unk4B0) > 130.0f) {
             func_08865A9C(self, 0x20000);
             func_09ABD108_lobby_task(self, 0x431, 4, 0, 0);
             self->unk1D5++;

@@ -7,6 +7,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -41,7 +42,7 @@ extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
 
 void func_08845A34(Unk089CBBEC *arg0) {
-    char *s1;
+    Unk088CE05C *s1;
     Pair *p;
     u16 key;
     s16 n;
@@ -50,30 +51,30 @@ void func_08845A34(Unk089CBBEC *arg0) {
     if (arg0->unk1194 & 8) {
         return;
     }
-    s1 = ((char *)arg0->unk530);
-    if ((bool)(*(u32 *)(s1 + 4) & 1) == 0) {
+    s1 = arg0->unk530;
+    if ((bool)((u32)s1->unk4 & 1) == 0) {
         return;
     }
     if (arg0->unk5DB != 0) {
         return;
     }
-    if ((bool)(*(u32 *)(s1 + 0x614) & 1) == 0) {
+    if ((bool)((u32)s1->unk614 & 1) == 0) {
         func_08845C68(arg0);
     } else {
         func_08845EA8(arg0);
     }
     func_08832B98(arg0, 0);
-    if ((u8)func_0882693C(arg0, *(u16 *)(s1 + 0x648)) == 1) {
+    if ((u8)func_0882693C(arg0, s1->unk648) == 1) {
         func_08890DE8(D_08A631A8, 0xE, 0xE);
         func_08890E38(D_08A631A8, 0);
         p = func_08856884(D_089CC438, 0);
-        n = p[*(u16 *)(s1 + 0x648)].val;
-        key = p[*(u16 *)(s1 + 0x648)].key;
+        n = p[s1->unk648].val;
+        key = p[s1->unk648].key;
         if (n > 0 && D_0899D19B[key][0] > 1) {
             if (n >= D_0899D19B[key][0]) {
                 func_08890E38(D_08A631A8, 2);
             }
-            func_08891474(D_08A631A8, D_0893B648, D_0893B64A, D_0893B64C, p[*(u16 *)(s1 + 0x648)].val);
+            func_08891474(D_08A631A8, D_0893B648, D_0893B64A, D_0893B64C, p[s1->unk648].val);
         }
         x = D_0893B644 - ((func_08890E48(D_08A631A8, func_08851528(D_089CC438, key)) * 14) >> 2);
         func_08890E38(D_08A631A8, 0);

@@ -4,6 +4,8 @@
  */
 #include "unk_lists.h"
 #include "unk_draw.h"
+#include "unk_model.h"
+#include "unk_objects.h"
 
 /* func_09C5F860_game_sub (game_sub.ovl, ULES01213)
  *
@@ -185,12 +187,12 @@ void Unk089BDC38::vfunc_10(Unk09D19760_19BC0 *arg) {
     s32 *dl;
     Mtx *c2;
     Mtx *c1;
-    char *q;
+    Unk09A652A0 *q;
     s32 j;
 
     k = 1;
-    base = *(char **)((char *)this->unk34 + 0x110);
-    n = *(s32 *)((char *)this->unk34 + 0x124);
+    base = ((char *)this->unk34->unk110[0]);
+    n = this->unk34->unk124;
     func_09C60B50_game_sub(this, &v, arg->unk20);
     this->func_09C60728_game_sub(&m, arg->unk20);
     vec_xform(&m, &v, &v);
@@ -262,12 +264,12 @@ end:
         a = r;
         break;
     case 5:
-        q = (char *)this->unkC;
+        q = (Unk09A652A0 *)this->unkC;
         k = 2;
-        if (*(s16 *)(q + 0x1140) < 60) {
+        if (q->unk1140 < 60) {
             this->unk3C = 0.0f;
         } else {
-            this->unk3C = (f32)(*(s16 *)(q + 0x1140) - 60) / 60.000004f;
+            this->unk3C = (f32)(q->unk1140 - 60) / 60.000004f;
         }
         if (this->unk3C > 1.0f) {
             this->unk3C = 1.0f;
@@ -276,10 +278,10 @@ end:
         t = (u32)(204.0f * this->unk3C);
         g = 0xFF - t;
         b = g;
-        if (*(s16 *)(q + 0x1140) < 20) {
+        if (q->unk1140 < 20) {
             this->unk3C = 0.0f;
         } else {
-            this->unk3C = (f32)(*(s16 *)(q + 0x1140) - 20) / 20.0f;
+            this->unk3C = (f32)(q->unk1140 - 20) / 20.0f;
         }
         if (this->unk3C > 1.0f) {
             this->unk3C = 1.0f;

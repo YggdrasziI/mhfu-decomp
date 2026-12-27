@@ -5,6 +5,7 @@
 #include "unk_monsters.h"
 #include "unk_sound.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
@@ -23,11 +24,11 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern u16 D_09BB74B0_game_task[];
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline s32 func_test(u16 id) {
@@ -63,7 +64,7 @@ u16 func_09A648F0_game_task(Unk08A62D90 *p) {
     u16 k = D_09CE4808[(u8)idx];
     u16 v;
     s32 i;
-    char *e;
+    Unk09AC46B0 *e;
     s32 j;
     u16 found;
 
@@ -74,7 +75,7 @@ u16 func_09A648F0_game_task(Unk08A62D90 *p) {
             e = get_entry(D_09C121B0_game_task, i);
             if (e != 0) {
                 for (j = 0; j < 15; j++) {
-                    if (D_09CE4E50[j].a == *(u8 *)(e + 0x1E8)) {
+                    if (D_09CE4E50[j].a == e->unk1E8) {
                         v = D_09CE4E50[j].b;
                         if (D_089CC438->unk6AF0E == 0x109) {
                             v = 0x19E9;
@@ -95,7 +96,7 @@ u16 func_09A648F0_game_task(Unk08A62D90 *p) {
         for (i = 0; i < 20; i++) {
             e = get_entry(D_09C121B0_game_task, i);
             if (e != 0) {
-                if ((s32)(*(u8 *)(e + 0x1E8) == 0x37) != 0) {
+                if ((s32)(e->unk1E8 == 0x37) != 0) {
                     found = 1;
                     break;
                 }

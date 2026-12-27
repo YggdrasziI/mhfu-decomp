@@ -26,7 +26,7 @@ s32 func_09A8B000_game_task(Unk09A652A0 *arg0) {
 
     if (arg0->unk484 & 0x4000) {
     if (arg0->unk55A >= 0x4B) {
-    if (*(u32 *)((char *)arg0 + 0x480) & 0xF00000) {
+    if (*(u32 *)&arg0->unk480 & 0xF00000) {
         a = arg0->unk49C + 0x4000;
         if (D_089CC438->unk6ADE4 == 1) {
             a = a - (arg0->unk1F4 - 0x4000 - func_088147C8(D_089CBBE4));
@@ -41,7 +41,7 @@ s32 func_09A8B000_game_task(Unk09A652A0 *arg0) {
     } else {
         arg0->vfunc_6C(0, 0x1C, 4);
     }
-    func_09A8BB90_game_task((Unk09A652A0 *)arg0);
+    func_09A8BB90_game_task(arg0);
     return 1;
     }
     }

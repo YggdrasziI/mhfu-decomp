@@ -45,7 +45,7 @@ static inline void toggle(Unk09A44C5C *arg0, s32 on) {
 
 void func_09A631A8_lobby_task(Unk09A44C5C *arg0) {
     if (D_08A62C74 & 0x10) {
-        s8 *cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
+        s8 *cur = &D_089CC438->unk6AF0A;
 
         if (*cur == 0) {
             *cur = D_09A0B544->unkEE0 / 2 - 1;
@@ -57,7 +57,7 @@ void func_09A631A8_lobby_task(Unk09A44C5C *arg0) {
         func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
     } else if (D_08A62C74 & 0x40) {
         s32 n = D_09A0B544->unkEE0;
-        s8 *cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
+        s8 *cur = &D_089CC438->unk6AF0A;
         s32 c = *cur;
 
         if (c == n / 2 - 1) {
@@ -71,7 +71,7 @@ void func_09A631A8_lobby_task(Unk09A44C5C *arg0) {
     } else if (D_08A62C74 & 0xA0) {
         /* volatile keeps the load of D_09A0B544 first */
         s32 n = *(volatile s8 *)&D_09A0B544->unkEE0;
-        s8 *cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
+        s8 *cur = &D_089CC438->unk6AF0A;
 
         if (*cur < n / 2) {
             *cur += (s8)(n / 2);

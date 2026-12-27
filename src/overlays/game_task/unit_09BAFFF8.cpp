@@ -41,7 +41,7 @@ void func_09BAFFF8_game_task(Unk09A652A0 *p) {
                 p->vfunc_6C(1, 0x25, 0xC);
             }
         } else if ((u8)in_frames(p, 2.0f, 30.0f) && p->unk1D6 == 0 && (s32)((p->unk614 & 1) != 0) == 0) {
-            if (*(u32 *)((char *)p + 0x1120) - 1 < 3) {
+            if ((u32)p->unk1120 - 1 < 3) {
                 p->unk1D6 = 1;
             }
         }

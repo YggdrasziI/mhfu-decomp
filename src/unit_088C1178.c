@@ -12,6 +12,7 @@
 #include "unk_player.h"
 #include "unk_camera.h"
 #include "unk_save.h"
+#include "unk_game.h"
 
 typedef short s16;
 typedef unsigned short u16;

@@ -19,22 +19,22 @@ extern Unk09A4F060 *D_09A4F060;
 extern void func_09AD7C88(Unk09AC46B0 *, s8);
 extern void func_0886CE10(Unk08A62C7C *, s32);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void func_0886D168(Unk08A62C7C *arg0) {
     s32 i;
     s32 j;
-    char *e;
+    Unk09AC46B0 *e;
 
     for (i = 0; i < 20; i++) {
         e = get_entry(D_09C121B0, i);
-        if (e != 0 && *(s8 *)(e + 0x630) != -1) {
-            func_09AD7C88((Unk09AC46B0 *)e, *(s8 *)(e + 0x630));
+        if (e != 0 && e->unk630 != -1) {
+            func_09AD7C88(e, e->unk630);
         }
     }
     for (j = arg0->unk21 - 1; j >= 0; j--) {

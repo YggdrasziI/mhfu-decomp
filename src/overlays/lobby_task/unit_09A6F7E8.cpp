@@ -17,6 +17,7 @@
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_save.h"
+#include "unk_game.h"
 
 /* Leaves the network hall: waits for the loads and the network, then frees the buffers and the
  * other players. */

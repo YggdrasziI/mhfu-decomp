@@ -47,7 +47,7 @@ extern "C" void func_09A85428_lobby_task(Unk09B23698 *arg0) {
     } else {
         r = 0;
     }
-    *(Unk089BAFB8 **)((char *)arg0 + 0x9E0C) = r;
+    *(Unk089BAFB8 * *)&arg0->unk9E0C = r;
     r->vfunc_10();
     func_09A85AE8_lobby_task(arg0, 1);
 }

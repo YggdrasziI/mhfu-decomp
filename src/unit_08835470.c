@@ -123,8 +123,8 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
     do {
         e = func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) continue;
-        if ((s32)((*(s32 *)((char *)e + 4) & 1) != 0) == 0) continue;
-        if ((s32)((*(s32 *)((char *)e + 4) & 4) != 0) == 1) continue;
+        if ((s32)((e->unk4 & 1) != 0) == 0) continue;
+        if ((s32)((e->unk4 & 4) != 0) == 1) continue;
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
             kind = D_089CC438->unk4A0.unk401C;
             name = (char *)&D_089CC438->unk4A0;

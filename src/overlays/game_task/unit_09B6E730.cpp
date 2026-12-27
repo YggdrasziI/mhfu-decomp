@@ -6,6 +6,7 @@
 #include "unk_player.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef short s16;
@@ -116,7 +117,7 @@ static inline void vec_scale(Vec *v, f32 s) {
     static inline void name(char *o) { \
         PMF pm = method; \
         if (pm) { \
-            *(PMF *)(o + 0x78) = pm; \
+            *(PMF *)((char *)o + 0x78) = pm; \
         } \
     }
 
@@ -137,11 +138,11 @@ SET_STATE(set_F58, &Unk09C18FD0_502C::vfunc_28)
 static inline void move_node(Unk09C18FD0_502C *o, char *e, Row *row) {
     if (((char *)o->unk84) != 0) {
         if (row->b1 == 0x62) {
-            vec_copy((Vec *)(e + 0x10), (Vec *)(((char *)o->unk84) + 0x20));
+            vec_copy((Vec *)(e + 0x10), &o->unk84->unk20);
         } else {
-            vec_copy((Vec *)(&o->unk40), (Vec *)(((char *)o->unk84) + 0x20));
+            vec_copy((Vec *)(&o->unk40), &o->unk84->unk20);
         }
-        *(s32 *)(((char *)o->unk84) + 4) &= ~4;
+        o->unk84->unk4 &= ~4;
     }
 }
 
@@ -149,11 +150,11 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline void hit_step(Unk09C18FD0_502C *o, char *e) {
+static inline void hit_step(Unk089BD3A0 *o, char *e) {
     switch (*(u8 *)(e + 0x26)) {
     case 0:
         *(u8 *)(e + 0x26) += 1;
-        if (*(u8 *)((char *)o + 0xE0) == 0 && o->unk18 == cur_id(D_089CC438)) {
+        if (o->unkE0 == 0 && o->unk18 == cur_id(D_089CC438)) {
             func_09C859A8((Vec *)(&o->unk40), (s32 *)(o->unk90), (Vec *)(&o->unk50), 4, 0);
         }
         break;
@@ -163,11 +164,11 @@ static inline void hit_step(Unk09C18FD0_502C *o, char *e) {
     }
 }
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void Unk089BD3A0::vfunc_2C() {

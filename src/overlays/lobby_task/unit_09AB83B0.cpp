@@ -4,6 +4,7 @@
 #include "unk_classes.h"
 #include "unk_pad.h"
 #include "unk_draw.h"
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -99,7 +100,7 @@ void Unk089BB034::vfunc_0C() {
         D_089CC000++;
     }
     func_0884CDE4(D_089CBFFC, this->unk10);
-    for (i = 0; i < *(u16 *)((char *)this->unk50.unk0 + 0x1C); i++) {
+    for (i = 0; i < this->unk50.unk0->unk1C; i++) {
         switch (this->unk1E8) {
         case 0:
         case 4:

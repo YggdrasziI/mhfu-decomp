@@ -23,7 +23,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
@@ -88,60 +87,60 @@ void Unk089BB3DC::vfunc_20() {
 
     vec_set(&scale, 1.0f, 1.0f, 1.0f, 0.0f);
     for (i = 0; i < 10; i++) {
-        if (crossed(this->unk60, *(f32 *)((char *)this->unkC + 0x94), 2.0f + 6.0f * (f32)i) == 1) {
+        if (crossed(this->unk60, this->unkC->unk80.unk10[0].unk4, 2.0f + 6.0f * (f32)i) == 1) {
             func_08865F24(this->unkC, &world, 0x17);
             vec_set(&rot1, 0.0f, 6.2831855f * (360.0f * (f32)this->unkC->unk1F4 / 65536.0f / 360.0f), 0.0f, 0.0f);
             vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (45.0f * func_088526F8(D_089CC438) / 12.0f / 360.0f), 0.0f);
-            func_09CADE18(0x110E, (UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, 0x4A, 0xC, &world, &rot1, &scale,
+            func_09CADE18(0x110E, this->unk2C, this->unk30, 0x4A, 0xC, &world, &rot1, &scale,
                           D_09BB7B80_game_task, &rot2, D_09BB7BB8_game_task, D_09BB7BF0_game_task);
             this->unk3A++;
         }
     }
     for (i = 0; i < 7; i++) {
-        if (crossed(this->unk60, *(f32 *)((char *)this->unkC + 0x94), 8.0f * (f32)i) == 1) {
+        if (crossed(this->unk60, this->unkC->unk80.unk10[0].unk4, 8.0f * (f32)i) == 1) {
             func_08865F24(this->unkC, &world, 0x17);
             vec_set(&rot1, 0.0f, 6.2831855f * (360.0f * (f32)this->unkC->unk1F4 / 65536.0f / 360.0f), 0.0f, 0.0f);
             vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (30.0f * func_088526F8(D_089CC438) / 8.0f / 360.0f), 0.0f);
-            func_09CADE18(0x210E, (UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, 0x4A, 0x8, &world, &rot1, &scale,
+            func_09CADE18(0x210E, this->unk2C, this->unk30, 0x4A, 0x8, &world, &rot1, &scale,
                           D_09BB7C18_game_task, &rot2, D_09BB7C30_game_task, D_09BB7C68_game_task);
             this->unk3A++;
         }
     }
-    if (crossed(this->unk60, *(f32 *)((char *)this->unkC + 0x94), 64.0f) == 1) {
+    if (crossed(this->unk60, this->unkC->unk80.unk10[0].unk4, 64.0f) == 1) {
         func_08865F24(this->unkC, &world, 0x17);
         vec_set(&rot1, 0.0f, 6.2831855f * (360.0f * (f32)this->unkC->unk1F4 / 65536.0f / 360.0f), 0.0f, 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (1.0f / 360.0f), 0.0f);
-        func_09CADE18(0x110E, (UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, 0x4A, 0x18, &world, &rot1, &scale,
+        func_09CADE18(0x110E, this->unk2C, this->unk30, 0x4A, 0x18, &world, &rot1, &scale,
                       D_09BB7C88_game_task, &rot2, D_09BB7CB0_game_task, D_09BB7CE8_game_task);
         this->unk3A++;
     }
-    if (crossed(this->unk60, *(f32 *)((char *)this->unkC + 0x94), 72.0f) == 1) {
+    if (crossed(this->unk60, this->unkC->unk80.unk10[0].unk4, 72.0f) == 1) {
         func_08865F24(this->unkC, &world, 0x17);
         vec_set(&rot1, 0.0f, 6.2831855f * (360.0f * (f32)this->unkC->unk1F4 / 65536.0f / 360.0f), 0.0f, 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (1.0f / 360.0f), 0.0f);
-        func_09CADE18(0x110E, (UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, 0x4A, 0x18, &world, &rot1, &scale,
+        func_09CADE18(0x110E, this->unk2C, this->unk30, 0x4A, 0x18, &world, &rot1, &scale,
                       D_09BB7D08_game_task, &rot2, D_09BB7D30_game_task, D_09BB7D68_game_task);
         this->unk3A++;
     }
     for (i = 0; i < 7; i++) {
-        if (crossed(this->unk60, *(f32 *)((char *)this->unkC + 0x94), 6.0f + 8.0f * (f32)i) == 1) {
+        if (crossed(this->unk60, this->unkC->unk80.unk10[0].unk4, 6.0f + 8.0f * (f32)i) == 1) {
             func_08865F24(this->unkC, &world, 0x17);
             vec_set(&rot1, 0.0f, 6.2831855f * (360.0f * (f32)this->unkC->unk1F4 / 65536.0f / 360.0f), 0.0f, 0.0f);
             vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (45.0f * func_088526F8(D_089CC438) / 12.0f / 360.0f), 0.0f);
-            func_09CADE18(0x210E, (UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, 0x55, 0xC, &world, &rot1, &scale,
+            func_09CADE18(0x210E, this->unk2C, this->unk30, 0x55, 0xC, &world, &rot1, &scale,
                           D_09BB7D88_game_task, &rot2, D_09BB7DC0_game_task, D_09BB7DE8_game_task);
             this->unk3A++;
         }
     }
-    if (crossed(this->unk60, *(f32 *)((char *)this->unkC + 0x94), 78.0f) == 1) {
+    if (crossed(this->unk60, this->unkC->unk80.unk10[0].unk4, 78.0f) == 1) {
         func_08865F24(this->unkC, &world, 0x17);
         vec_set(&rot1, 0.0f, 6.2831855f * (360.0f * (f32)this->unkC->unk1F4 / 65536.0f / 360.0f), 0.0f, 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (18.0f * func_088526B4(D_089CC438) / 20.0f / 360.0f), 0.0f);
-        func_09CADE18(0x210E, (UnkObj_A_50 *)this->unk2C, (UnkObj_A_70 *)this->unk30, 0x55, 0x14, &world, &rot1, &scale,
+        func_09CADE18(0x210E, this->unk2C, this->unk30, 0x55, 0x14, &world, &rot1, &scale,
                       D_09BB7D88_game_task, &rot2, D_09BB7DC0_game_task, D_09BB7DE8_game_task);
         this->unk3A++;
     }
-    this->unk60 += *(f32 *)((char *)this->unkC + 0x94);
+    this->unk60 += this->unkC->unk80.unk10[0].unk4;
     if (this->unk3A >= 27) {
         set_next(this);
     }

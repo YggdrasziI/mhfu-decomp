@@ -32,12 +32,12 @@ void func_09B54628_game_task(Unk09AC46B0 *o, u8 k)
 {
     switch (o->unk1D5) {
     case 0:
-        (o->unk1D5)++;
+        o->unk1D5++;
         func_09AC5228_game_task(o, 0x17, 0, 0);
         break;
     case 1:
         if (func_08864408(8.0f, &o->unk80, 0)) {
-            (o->unk1D5)++;
+            o->unk1D5++;
             o->unk280 = 2;
             func_08865E40(o);
             o->unk240.y = *(f32 *)((char *)D_09BF60B8_game_task + k * 12);
@@ -47,9 +47,9 @@ void func_09B54628_game_task(Unk09AC46B0 *o, u8 k)
         }
         break;
     case 2:
-        func_09AC8DE0_game_task(o, (char *)o + 0x1F0);
+        func_09AC8DE0_game_task(o, (char *)&o->unk1F0);
         if (o->unk200.y <= o->unk2CC) {
-            (o->unk1D5)++;
+            o->unk1D5++;
             o->unk280 = 0;
             o->unk200.y = o->unk2CC;
             func_09AC5228_game_task(o, 0x18, 0, 0);

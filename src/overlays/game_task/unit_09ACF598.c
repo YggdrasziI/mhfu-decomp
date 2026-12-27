@@ -2,17 +2,18 @@
  *
  * Bounds (hypothesis): one function, func_09ACF598_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ACF598_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 
-void func_09ACF598_game_task(char *p, s32 add) {
-    s32 v = *(s32 *)(p + 0x49C) + add;
+void func_09ACF598_game_task(Unk09AC46B0 *p, s32 add) {
+    s32 v = p->unk49C + add;
     s32 max;
 
-    *(s32 *)(p + 0x49C) = v;
-    max = *(s32 *)(p + 0x4A8);
+    p->unk49C = v;
+    max = p->unk4A8;
     if (max < v) {
-        *(s32 *)(p + 0x49C) = max;
+        p->unk49C = max;
     }
 }

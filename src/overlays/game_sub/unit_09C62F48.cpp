@@ -150,7 +150,7 @@ void Unk089BDC60::vfunc_20() {
     u16 durA;
     s16 n;
     u16 *durTbl;
-    char *owner;
+    Unk09A652A0 *owner;
     s16 snd;
     s16 eff;
     s16 cnt;
@@ -172,7 +172,7 @@ void Unk089BDC60::vfunc_20() {
     n = D_09CE8F10_game_sub[this->unk24];
     durA = D_09CE8F30_game_sub[this->unk24];
     durTbl = D_09CE8F50_game_sub[this->unk24];
-    owner = (char *)this->unkC;
+    owner = (Unk09A652A0 *)(this->unkC);
     snd = D_09CE8F88_game_sub[this->unk24];
     cnt = D_09CE8FA8_game_sub[this->unk24];
     eff = D_09CE8FC8_game_sub[this->unk24];
@@ -237,7 +237,7 @@ void Unk089BDC60::vfunc_20() {
             func_08865F24(this->unkC, &this->unk10, this->unk2A);
             prev = this->unk2B;
             this->unk2B = ((Unk088CE05C *)this->unkC)->vfunc_70();
-            if (this->unkC->unk1E8 == 10 && *(s16 *)(owner + 0x672) == 0x5A) {
+            if (this->unkC->unk1E8 == 10 && owner->unk672 == 0x5A) {
                 func_09C6F068_game_sub(this->unkC, 2, 0x23, 0, 0, 1.0f);
             }
             if (this->unk2B > 2) {
@@ -252,8 +252,8 @@ void Unk089BDC60::vfunc_20() {
         if (this->unk2B == 0xFF) return;
         if ((u8)func_08865BAC(this->unkC) == 0) return;
         if (D_089CC438->unk422 == 1) return;
-        if ((s32)((*(s32 *)(owner + 0x111C) & 0x400) != 0) == 1) return;
-        if ((u8)func_088DAC58((UnkObj_A *)owner) == 1) {
+        if ((s32)(((s32)owner->unk111C & 0x400) != 0) == 1) return;
+        if ((u8)func_088DAC58(owner) == 1) {
             func_08865F24(this->unkC, &vB0, this->unk2A);
             func_08865F24(this->unkC, &v90, 5);
             vB0.y = v90.y;
@@ -295,14 +295,14 @@ void Unk089BDC60::vfunc_20() {
                     this->unk2B = 0xFF;
                 }
             } else {
-                char *ow = (char *)this->unkC;
-                if (*(u8 *)(ow + 0x1E8) == 2) {
-                    u16 id = *(u16 *)(ow + 0x324);
+                UnkObj_A *ow = this->unkC;
+                if (ow->unk1E8 == 2) {
+                    u16 id = ow->unk324[0];
                     if (id != 0x3ED && id != 0x3EE && id != 0x3EF) {
                         this->unk2B = 0xFF;
                     }
-                } else if (*(u8 *)(ow + 0x1E8) == 10) {
-                    u16 id = *(u16 *)(ow + 0x324);
+                } else if (ow->unk1E8 == 10) {
+                    u16 id = ow->unk324[0];
                     if (id != 0x57D && id != 0x3F1 && id != 0x3F4 && id != 0x3F5 && id != 0x58A && id != 0x58B && id != 0x58C) {
                         this->unk2B = 0xFF;
                     }

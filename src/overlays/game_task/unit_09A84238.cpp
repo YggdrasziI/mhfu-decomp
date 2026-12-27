@@ -28,11 +28,11 @@ extern Unk08A631A0 *D_08A631A0;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 typedef struct Self {
@@ -58,7 +58,7 @@ void func_09A84238_game_task(Unk089BB330 *self) {
     s32 j4;
 
     for (i = 0; i < 20; i++) {
-        e = get_entry(D_09C121B0_game_task, i);
+        e = (char *)get_entry(D_09C121B0_game_task, i);
         if (e == 0) {
             continue;
         }
@@ -136,7 +136,7 @@ void func_09A84238_game_task(Unk089BB330 *self) {
         }
         f4 = 1;
         for (j6 = 0; j6 < 20; j6++) {
-            e = get_entry(D_09C121B0_game_task, j6);
+            e = (char *)get_entry(D_09C121B0_game_task, j6);
             if (p == e) {
                 if ((s32)(self->unk29A == *(u16 *)(e + 0x29A)) == 1 &&
                     *(u8 *)(e + 0x298) != 5) {

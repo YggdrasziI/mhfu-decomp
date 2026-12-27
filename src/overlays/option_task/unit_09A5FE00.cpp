@@ -52,7 +52,7 @@ void Unk089BAC0C::func_09A5FE00_option_task() {
     s32 sel;
     s32 idx;
 
-    vals = (s8 *)((char *)D_089CC438 + 0x6ADD8);
+    vals = &D_089CC438->unk6ADD8;
     y = 0x38;
     i = 0;
     func_08890E08(D_08A631A8, 0);

@@ -77,14 +77,14 @@ void Unk09B22D70_A888::func_09AEB300_lobby_task(u16 *slots) {
     if (slots[0] == 0xFFFF) {
         return;
     }
-    p = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     sep = func_0885151C(D_089CC438, D_089AC8AA);
     val[0] = p->unk41E;
     val[1] = p->unk62E / 3;
     rate = &D_0893ABBC[func_0885CD18(D_08A62C54, p->unk4E8.unk1, p->unk4E8.unk2)];
     n = (u16)func_088DADD8(p);
     val[2] = n * *rate / 100;
-    val[3] = *(u16 *)((char *)p + 0x422);
+    val[3] = p->unk422;
     x = D_09B0B254_lobby_task;
     x2 = x + 0x38;
     x3 = x2 + 0xE;
@@ -94,11 +94,11 @@ void Unk09B22D70_A888::func_09AEB300_lobby_task(u16 *slots) {
         func_08891474(D_08A631A8, x2, y, sep);
         func_088915B0(D_08A631A8, x3, y, 0, D_09B0B260_lobby_task, *v);
     }
-    val[0] = *(f32 *)((char *)p + 0x39C);
-    val[1] = *(f32 *)((char *)p + 0x3A0);
-    val[2] = *(f32 *)((char *)p + 0x3A4);
-    val[3] = *(f32 *)((char *)p + 0x3AC);
-    val[4] = *(f32 *)((char *)p + 0x3A8);
+    val[0] = p->unk39C;
+    val[1] = p->unk3A0;
+    val[2] = p->unk3A4;
+    val[3] = p->unk3AC;
+    val[4] = p->unk3A8;
     z = D_09B0B256_lobby_task + D_09B0B251_lobby_task * 7;
     for (u = D_089AC8A0, j = 0, w = val; j < 5; j++, w++, u++, z += D_09B0B251_lobby_task) {
         func_088915B0(D_08A631A8, x, z, 5, func_0885151C(D_089CC438, *u));

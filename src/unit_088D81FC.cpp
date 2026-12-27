@@ -43,8 +43,8 @@ extern u16 func_088D7AD8(UnkObj_A *, u16, u8);
 extern void func_088D8000(Unk09A652A0 *);
 extern void func_088D81F0(UnkObj_A *);
 
-static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
+static inline bool is_own(Unk09A652A0 *obj) {
+    return obj->unk1E6 == D_089CC438->unk28;
 }
 
 u16 func_088D81FC(char *arg0, u16 arg1, u8 arg2) {
@@ -53,7 +53,7 @@ u16 func_088D81FC(char *arg0, u16 arg1, u8 arg2) {
     s16 i;
     u16 id;
 
-    if (is_own(arg0) == 0) {
+    if (is_own((Unk09A652A0 *)arg0) == 0) {
         return 0;
     }
     if (arg1 >= 0x18) {
@@ -100,7 +100,7 @@ u16 func_088D81FC(char *arg0, u16 arg1, u8 arg2) {
     return arg1;
 }
 
-s32 func_088D839C(char *arg0, s16 arg1) {
+s32 func_088D839C(Unk09A652A0 *arg0, s16 arg1) {
     u16 id;
     u8 kind;
 
@@ -118,23 +118,23 @@ s32 func_088D839C(char *arg0, s16 arg1) {
     func_08856884(D_089CC438, arg1)->unk0 = 0;
     kind = D_0899D198[id].unk0;
     if (kind == 2) {
-        if ((u8) func_088D7AD8((UnkObj_A *)arg0, *(u16 *)(arg0 + 0x686), 1) == 0xFF) {
-            if (*(u8 *)(arg0 + 0x1E8) != 9 && *(u8 *)(arg0 + 0x1E8) != 0xA) {
-                *(u16 *)(arg0 + 0x686) = 0xFF;
-                *(s16 *)(arg0 + 0x646) = 0;
-                *(u8 *)(arg0 + 0x67D) = 0;
-                *(u8 *)(arg0 + 0x67C) = 0;
+        if ((u8) func_088D7AD8(arg0, arg0->unk686, 1) == 0xFF) {
+            if (arg0->unk1E8 != 9 && arg0->unk1E8 != 0xA) {
+                arg0->unk686 = 0xFF;
+                arg0->unk646 = 0;
+                arg0->unk67D = 0;
+                arg0->unk67C = 0;
             }
-        } else if (arg1 == *(u16 *)(arg0 + 0x686)) {
-            *(s16 *)(arg0 + 0x646) = 0;
-            *(u8 *)(arg0 + 0x67D) = 0;
-            *(u8 *)(arg0 + 0x67C) = 0;
+        } else if (arg1 == arg0->unk686) {
+            arg0->unk646 = 0;
+            arg0->unk67D = 0;
+            arg0->unk67C = 0;
         }
     } else if (kind == 3) {
-        if (arg1 == *(u16 *)(arg0 + 0x686)) {
-            func_088D81F0((UnkObj_A *)arg0);
-            *(u16 *)(arg0 + 0x686) = func_088D7AD8((UnkObj_A *)arg0, 0x18, 2);
-            func_088D8000((Unk09A652A0 *)arg0);
+        if (arg1 == arg0->unk686) {
+            func_088D81F0(arg0);
+            arg0->unk686 = func_088D7AD8(arg0, 0x18, 2);
+            func_088D8000(arg0);
         }
     }
     return 1;

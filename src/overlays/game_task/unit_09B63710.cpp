@@ -39,8 +39,8 @@ static inline Unk089BD3A0 *make(char *mem) {
     return p;
 }
 
-static inline u8 get_kind(UnkObj_A *ent, s32 flags) {
-    return (flags & 0x80) == 0 ? *(u8 *)((char *)ent + 0x55C) : flags & 0x7F;
+static inline u8 get_kind(Unk088CE05C *ent, s32 flags) {
+    return (flags & 0x80) == 0 ? ent->unk55C : flags & 0x7F;
 }
 
 extern "C" void func_09B63710_game_task(Unk09C18FD0 *unused, UnkObj_A *ent, s32 flags, s32 id, float arg5,
@@ -52,13 +52,13 @@ extern "C" void func_09B63710_game_task(Unk09C18FD0 *unused, UnkObj_A *ent, s32 
     char *mem;
     Unk089BD3A0 *p;
 
-    kind = get_kind(ent, flags);
+    kind = get_kind((Unk088CE05C *)ent, flags);
     if ((u8)func_088D27F4(ent) == 1 || mode == 2) {
         scale = 0.5f;
     } else {
         scale = 1.0f;
     }
-    if ((u8)func_08865BAC((UnkObj_A *)(char *)ent) == 1) {
+    if ((u8)func_08865BAC(ent) == 1) {
         switch (kind) {
         default:
             func_09C858D0(ent, id, 0, scale);
@@ -131,9 +131,9 @@ extern "C" void func_09B63710_game_task(Unk09C18FD0 *unused, UnkObj_A *ent, s32 
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
         if (mode == 0) {
-            p->func_09B6D278_game_task((UnkObj_A *)(char *)ent, flags, id, 0, arg5);
+            p->func_09B6D278_game_task(ent, flags, id, 0, arg5);
         } else {
-            p->func_09B6D278_game_task((UnkObj_A *)(char *)ent, flags, id, 1, arg5);
+            p->func_09B6D278_game_task(ent, flags, id, 1, arg5);
         }
     }
 }

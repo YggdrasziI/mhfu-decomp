@@ -28,7 +28,7 @@ extern "C" void func_09B35AE8_game_task(Unk09AC46B0 *o, u8 a1) {
     case 0:
         p->unk1D5 = s + 1;
         p->unk280 = 0;
-        *(u8 *)((char *)p + 0x5F7) = 0;
+        p->unk5F7 = 0;
         switch (a1) {
         case 1:
             func_09ACFC00_game_task(o, (f32 *)&p->unk5D0.x);
@@ -45,7 +45,7 @@ extern "C" void func_09B35AE8_game_task(Unk09AC46B0 *o, u8 a1) {
     case 1:
         if ((u8)func_09AD9DE0_game_task(o, D_09BF460C_game_task) == 1) {
             if (a1 == 1) {
-                (p->unk1D5)++;
+                p->unk1D5++;
                 o->vfunc_88(2, 8, 4);
             } else {
                 func_09B31A10_game_task(o, 0, 0);

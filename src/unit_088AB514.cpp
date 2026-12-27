@@ -101,7 +101,7 @@ void func_088AB514(Unk09A1DAEC *arg0, u8 arg1, void *arg2) {
     case 3:
         size = 8;
         msg.u.a.unk0 = *((u8 *) D_089CC438 + 0x378) + 1;
-        msg.u.a.unk6 = ((s16 *)((char *)arg0 + 0xA))[idx];
+        msg.u.a.unk6 = arg0->unkA[idx];
         arg0->unk8 = 0;
         break;
     case 4:

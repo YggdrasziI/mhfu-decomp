@@ -78,14 +78,14 @@ void func_09AF6878_lobby_task(s32 kind, s32 time, s32 step, Vec *pos, char *keys
     o->unk24 = kind;
     o->unk62 = time;
     o->unk28 = step;
-    o->unkC = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    o->unkC = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     o->unk60 = 0x5E;
     vec_copy(pos, &o->unk10);
     vec_copy(pos, &o->unk70);
     o->unk3C = 80.0f + (f32)((u16)func_088900C4(D_08A631A0, 1) % 30);
     vec_set(&o->unk90, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
     vec_set(&o->unkA0, 1.0f, 1.0f, 1.0f, 0.0f);
-    *(char **)((char *)o + 0xB0) = keys;
+    o->unkB0 = keys;
     g = D_09D19760;
     o->unk8 = 0;
     o->unk4 = 0;

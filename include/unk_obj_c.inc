@@ -14,7 +14,8 @@
     /* 0x480 */ unsigned char unk480;
     /* 0x481 */ unsigned char unk481;
     /* 0x482 */ short unk482[4]; /* one for each player: func_09C43458_game_sub adds to it */
-    char pad48A[0x8];
+    /* 0x48A */ short unk48A;
+    char pad48C[0x6];
     /* 0x492 */ signed char unk492;
     char pad493[0x1];
     /* 0x494 */ int unk494;
@@ -235,15 +236,25 @@
     /* 0x6E2 */ unsigned short unk6E2;
     /* 0x6E4 */ unsigned short unk6E4;
     /* 0x6E6 */ unsigned short unk6E6;
-    char pad6E8[0x2];
+    /* 0x6E8 */ short unk6E8;
     /* 0x6EA */ unsigned char unk6EA;
     char pad6EB[0x2];
     /* 0x6ED */ unsigned char unk6ED;
-    char pad6EE[0x30];
+    /* 0x6EE */ unsigned short unk6EE;
+    /* 0x6F0 */ unsigned short unk6F0;
+    char pad6F2[0x2];
+    /* 0x6F4 */ float unk6F4;
+    /* 0x6F8 */ float unk6F8;
+    /* 0x6FC */ float unk6FC;
+    /* 0x700 */ unsigned short unk700;
+    /* 0x702 */ unsigned short unk702;
+    /* 0x704 */ unsigned short unk704;
+    char pad706[0x18];
     /* 0x71E */ unsigned char unk71E;
     /* 0x71F */ unsigned char unk71F;
     /* 0x720 */ short unk720;
-    char pad722[0x4];
+    /* 0x722 */ unsigned short unk722;
+    char pad724[0x2];
     /* 0x726 */ unsigned char unk726;
     char pad727[0x41];
     /* 0x768 */ unsigned char unk768;

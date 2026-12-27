@@ -21,14 +21,14 @@ extern char *func_09A8F678_lobby_task(Unk09B22D70_A780 *);
 extern void func_09A8F830_lobby_task(Unk09B22D70_A780 *);
 
 u8 func_09A8F870_lobby_task(Unk09B22D70_A780 *arg0) {
-    char *ent = func_09A8F678_lobby_task(arg0);
+    Unk09B22D70_A780_20 *ent = (Unk09B22D70_A780_20 *)func_09A8F678_lobby_task(arg0);
 
     if (ent != 0) {
         sprintf(arg0->unkE4, D_09B04BE0_lobby_task,
-                  func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[*(u8 *)(ent + 0x6)]),
+                  func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[ent->unk6]),
                   func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E1E_lobby_task),
-                  func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[*(u8 *)(ent + 0x7)]));
-        if (*(u8 *)(ent + 0x5) != 0) {
+                  func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[ent->unk7]));
+        if (ent->unk5 != 0) {
             arg0->unk104 = 1;
         } else {
             arg0->unk104 = 0;

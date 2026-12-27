@@ -82,7 +82,7 @@ extern "C" s32 func_09AA6120_game_task(Unk09A652A0 *self) {
         if (func_08865CB8(e, 0, 0x67) == 0) {
             continue;
         }
-        if (*(u8 *)((char *)e + 0x5C9) != self->unk1E6) {
+        if (e->unk5C9 != self->unk1E6) {
             continue;
         }
         dist3(&e->unk200, &self->unk200, &d);

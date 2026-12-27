@@ -7,7 +7,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-u8 func_088D6AC8(UnkObj_A *arg0, s32 arg1) {
+u8 func_088D6AC8(Unk09A652A0 *arg0, s32 arg1) {
     s32 var_a2;
     char *temp_v1;
 

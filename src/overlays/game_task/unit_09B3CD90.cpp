@@ -22,7 +22,7 @@ extern "C" void func_09B3CD90_game_task(Unk09AC46B0 *o) {
     case 0:
         p->unk1D5 += 1;
         p->unk280 = 0;
-        *(u8 *)((char *)p + 0x5F7) = 0;
+        p->unk5F7 = 0;
         func_09ABAEF0_game_task(o);
         func_09AC5228_game_task(o, 0x41, 0, 0);
         func_08865A64(o, 0x20000);

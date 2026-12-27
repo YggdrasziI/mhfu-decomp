@@ -112,7 +112,7 @@ void Unk089BAA80::func_09A5F6E0_edit_task() {
             obj->vfunc_10();
             obj->unk480 = n;
             func_088676D8(D_08A62C5C, obj, n);
-            *(char **)((char *)obj + 0x1AC) = entry(D_09A4F0D0, 7);
+            obj->unk80.unk12C = entry(D_09A4F0D0, 7);
             n = n == 0 ? 1 : 0x32B;
             obj->vfunc_24(n, obj->vfunc_20(n), -1);
             this->unk1C++;

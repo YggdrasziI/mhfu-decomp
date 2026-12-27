@@ -20,7 +20,7 @@ typedef float f32;
 extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 extern s32 func_08865C88(UnkObj_A *, s32);
-void func_09A6E638_game_task(UnkObj_A *o);
+void func_09A6E638_game_task(Unk09A652A0 *o);
 }
 
 static inline f32 sqrt_vfpu(f32 x) {
@@ -35,12 +35,12 @@ static inline f32 sqrt_vfpu(f32 x) {
     return r;
 }
 
-void func_09A6E638_game_task(UnkObj_A *o) {
+void func_09A6E638_game_task(Unk09A652A0 *o) {
     Unk09A4F060_0_10 *e;
     s32 i;
     f32 dx, dz, d;
 
-    *(Unk09A4F060_0_10 **)((char *)o + 0x554) = 0;
+    *(Unk09A4F060_0_10 * *)&o->unk554 = 0;
     e = D_09A4F060->unk0->vfunc_28()->unk10;
     if (e == 0) {
         return;
@@ -56,7 +56,7 @@ void func_09A6E638_game_task(UnkObj_A *o) {
                     d -= 30.0f;
                 }
                 if (d <= e->unk10) {
-                    *(Unk09A4F060_0_10 **)((char *)o + 0x554) = e;
+                    *(Unk09A4F060_0_10 * *)&o->unk554 = e;
                     return;
                 }
             }

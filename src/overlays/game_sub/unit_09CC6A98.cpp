@@ -26,16 +26,16 @@ extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void Unk089BE4B0::func_09CC6A98_game_sub(Unk089BE4B0_34 *arg1) {
-    char *o = (char *)this;
+    Unk089BE4B0 *o = this;
 
-    *(s32 *)(o + 0x4) = 3;
-    *(s32 *)(o + 0x8) = 0;
-    *(s32 *)(o + 0xC) = 0;
+    o->unk4 = 3;
+    o->unk8 = 0;
+    o->unkC = 0;
     PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)(o + 0x1C) = pm;
+        *(PMF *)&o->unk1C = pm;
     }
     this->unk34 = arg1;
-    *(signed char *)(o + 0x38) = (s32)func_088900C4(D_08A631A0, 1) % 2;
+    o->unk38 = (s32)func_088900C4(D_08A631A0, 1) % 2;
 }
 }

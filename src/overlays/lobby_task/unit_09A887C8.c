@@ -143,7 +143,7 @@ u8 func_09A887C8_lobby_task(Unk09B23820 *o, u8 kind, s32 flag) {
         break;
     case 19:
         for (i = 0; i < 5; i++) {
-            if (*(u16 *)((u8 *)p + i * 0xC + 0x4F6) != 0) {
+            if (p->unk4F4[i].unk2 != 0) {
                 return 0;
             }
         }

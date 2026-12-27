@@ -41,11 +41,11 @@ extern Ent3 D_09D61820_em75[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09C18FD0_50A0 *func_09B66C68(Unk09C18FD0 *);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline void vec_zero(Vec *v) {
@@ -103,7 +103,7 @@ static inline void set_step(Unk09C18FD0_502C *o, PMF pm) {
 #define RND() func_088900C4(D_08A631A0, 1)
 
 void Unk089BF43C::vfunc_20() {
-    char *owner;
+    Unk09AC46B0 *owner;
     Ent *e;
     Ent3 *e3;
 
@@ -113,10 +113,10 @@ void Unk089BF43C::vfunc_20() {
         return;
     }
     this->func_09B67638_game_task(0x200);
-    this->func_09B674C0_game_task((UnkObj_A *)owner, this->unkD, D_09D61780_em75);
+    this->func_09B674C0_game_task(owner, this->unkD, D_09D61780_em75);
     this->unk34 = D_09D616F8_em75[this->unk26];
     this->unk38 = 0;
-    this->unk18 = *(u16 *)(owner + 0x29A);
+    this->unk18 = owner->unk29A;
     this->unkC2 = 0;
     this->unkE2 = 0;
     this->unkEC = 1.0f;

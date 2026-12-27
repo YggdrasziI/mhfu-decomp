@@ -13,6 +13,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 /* State machine step (state at +0x1C): fades, waits for the fade, then sets
  * the next step at +0x2C (pointer to member function). C++ for the virtual
@@ -57,12 +58,12 @@ extern void func_08824B14(Unk089CBBEC *, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_09C29B48(Unk09CFBBF0 *);
 extern void func_09C2C0F8(Unk09D19760 *);
-extern void func_09C57BA0(char *, s32);
+extern void func_09C57BA0(UnkObj_A *, s32);
 extern void func_09C94810(char *, char *);
-extern void func_09C9A010(char *);
+extern void func_09C9A010(UnkObj_A *);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
-extern void func_09AB4FD8_lobby_task(char *);
-extern void func_09AB4FF8_lobby_task(char *);
+extern void func_09AB4FD8_lobby_task(Unk089BAF3C *);
+extern void func_09AB4FF8_lobby_task(Unk089BAF3C *);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
 extern void func_09ADC250_lobby_task(Unk09B23A98 *);
@@ -85,7 +86,7 @@ static inline u8 busy(void) {
 }
 
 void Unk09A0FDC4::func_09A75EA0_lobby_task() {
-    Unk088CE05C *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk089BAF3C *obj = (Unk089BAF3C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     Unk089CC438_6A238 *quest = &D_089CC438->unk4A0.unk69D98;
 
     switch (STATE(this)) {
@@ -136,8 +137,8 @@ void Unk09A0FDC4::func_09A75EA0_lobby_task() {
         }
         func_09ABD3B8_lobby_task(r, 0, 0x7F);
         func_09C2C0F8(D_09D19760);
-        func_09AB4FD8_lobby_task((char *)obj);
-        *(s32 *)((char *)obj + 0x2F4) = 0;
+        func_09AB4FD8_lobby_task(obj);
+        *(s32 *)&obj->unk2F4 = 0;
         D_09CFBBF0->unk8 = 0;
         STATE(this) = STATE(this) + 1;
         break;
@@ -152,7 +153,7 @@ void Unk09A0FDC4::func_09A75EA0_lobby_task() {
         }
         break;
     case 0x64:
-        func_09AB4FF8_lobby_task((char *)obj);
+        func_09AB4FF8_lobby_task(obj);
         STATE(this) = STATE(this) + 1;
         break;
     case 0x65:
@@ -222,8 +223,8 @@ void Unk09A0FDC4::func_09A75EA0_lobby_task() {
             for (i = 0; i < list->vfunc_40() && i < n + 1; i++) {
                 func_09C94810(list->vfunc_44() + i * 0x20, list->vfunc_3C(i));
             }
-            func_09C9A010((char *)obj);
-            func_09C57BA0((char *)obj, 1);
+            func_09C9A010(obj);
+            func_09C57BA0(obj, 1);
             if (quest->unk6 & 8) {
                 Vec pos = { 10710.0f, 310.0f, 10576.0f, 0.0f };
 

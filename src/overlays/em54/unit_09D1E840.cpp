@@ -68,7 +68,7 @@ static inline void set_pmf_end(Unk089BEC5C *o) {
 
 void Unk089BEC5C::vfunc_24() {
     Unk089BEC5C_100 *sub = &this->unk100;
-    char *owner;
+    UnkObj_A *owner;
 
     if (((Part *)this->unk84) == 0) {
         set_pmf_none(this);
@@ -84,9 +84,9 @@ void Unk089BEC5C::vfunc_24() {
             sub->unk0 = 1;
             if (sub->unk3 == 0) {
                 if (this->unk18 == cur_id(D_089CC438)) {
-                    owner = ((char *)this->unk10);
-                    func_09ACB3E0((UnkObj_A *)owner, 0x24, D_089AA1C8[*(u8 *)(owner + 0x1E8)],
-                                  func_08866284((UnkObj_A *)owner), 0, &this->unk40, 0xE);
+                    owner = this->unk10;
+                    func_09ACB3E0(owner, 0x24, D_089AA1C8[owner->unk1E8],
+                                  func_08866284(owner), 0, &this->unk40, 0xE);
                 }
                 sub->unk3++;
             }

@@ -17,8 +17,8 @@ extern Unk089CC438 *D_089CC438;
 
 s32 func_09C295E0_game_sub(Unk09CFBBF0 *a0)
 {
-    char *p = (char *)&D_089CC438->unk4A0.unk69D98;
-    s32 n = *(u8 *)(p + 5);
+    Unk089CC438_6A238 *p = &D_089CC438->unk4A0.unk69D98;
+    s32 n = p->unk5;
 
     if (n > 0) {
         if (*(u16 *)((char *)(n * 12) + (s32)p + 0x7C) != 0) {

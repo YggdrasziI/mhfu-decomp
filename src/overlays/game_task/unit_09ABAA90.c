@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABAA90_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ABAA90_game_task (game_task.ovl, ULES01213)
  * The `b` to the next `jr ra` comes from the value kept in a local and
@@ -11,14 +12,14 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-u8 *func_09ABAA90_game_task(char *self) {
+u8 *func_09ABAA90_game_task(Unk09AC46B0 *self) {
     u8 ***tbl;
     u8 *r;
 
-    *(u8 *)(self + 0x520) = 0;
-    tbl = *(u8 ****)(self + 0x4C8);
+    self->unk520 = 0;
+    tbl = *(u8 *** *)&self->unk4C8;
     if (tbl != 0) {
-        r = (*tbl)[*(u16 *)(self + 0x500)];
+        r = (*tbl)[(u16)self->unk500];
     } else {
         return 0;
     }

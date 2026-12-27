@@ -41,7 +41,7 @@ extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088DAE98(UnkObj_A *, s32);
 
-s16 func_088DA740(Unk088CE05C *arg0, u16 arg1, s16 arg2);
+s16 func_088DA740(Unk09A652A0 *arg0, u16 arg1, s16 arg2);
 
 static inline bool is_own(UnkObj_A *obj) {
     return obj->unk1E6 == D_089CC438->unk28;
@@ -169,13 +169,13 @@ s16 func_088DA398(Unk088CE05C *arg0, u8 arg1) {
     }
     if (val > 0) {
         if (flag != 0) {
-            val = func_088DA740(arg0, flag, val);
+            val = func_088DA740((Unk09A652A0 *)arg0, flag, val);
         }
     }
     return val;
 }
 
-s16 func_088DA740(Unk088CE05C *arg0, u16 arg1, s16 arg2) {
+s16 func_088DA740(Unk09A652A0 *arg0, u16 arg1, s16 arg2) {
     if (arg2 > 0) {
         if (arg1 & 7) {
             if ((u8) func_088D6A1C(arg0, 0x43) == 1) {
@@ -191,7 +191,7 @@ s16 func_088DA740(Unk088CE05C *arg0, u16 arg1, s16 arg2) {
             }
             if ((u8) func_088DAE98(arg0, 0x2000) == 1) {
                 if (is_own(arg0) == 1) {
-                    if (*(u8 *)((char *)arg0 + 0x606) == 1) {
+                    if (arg0->unk5F7[15] == 1) {
                         arg2 = 1.15f * arg2;
                     } else {
                         arg2 = 1.2f * arg2;

@@ -29,15 +29,15 @@ static inline u16 map_id(u16 id) {
     return (v != 0xFFFF) ? v : id;
 }
 
-static inline s32 has_id(char *g) {
-    if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
+static inline s32 has_id(Unk09A4F060 *g) {
+    if (D_09CE4808[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
 }
 
 static inline u16 func_id(char *g, u16 id) {
-    s32 f = has_id(g);
+    s32 f = has_id((Unk09A4F060 *)g);
     if (f == D_09CE5008[id]) {
         return id;
     }
@@ -75,7 +75,7 @@ s32 func_09ABD718_game_task(Unk09AC46B0 *self, s32 a1) {
         if (self->unk540 != self->unk29A) {
             break;
         }
-        (self->unk53B)++;
+        self->unk53B++;
         if (self->unk53A <= self->unk53B) {
             if (self->unk53C == 0) {
                 self->unk53B = -1;
@@ -89,6 +89,6 @@ s32 func_09ABD718_game_task(Unk09AC46B0 *self, s32 a1) {
             return a1;
         }
     } while (1);
-    *(s32 *)((char *)self + 0x4F0) = a1;
+    *(s32 *)&self->unk4F0 = a1;
     return func_09ABDAB8_game_task(self, self->unk539);
 }

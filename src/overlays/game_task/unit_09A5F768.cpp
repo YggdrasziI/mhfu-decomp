@@ -114,12 +114,12 @@ static inline bool busy(char *p) {
 }
 
 void Unk09A44C5C::func_09A5F768_game_task() {
-    char *p;
+    Unk089CC438 *p;
     Unk09A1DAEC *share;
     Unk09A4F06C *scene;
     s32 n;
     s32 i;
-    Unk088CE05C *e;
+    Unk09A652A0 *e;
 
     switch (this->unk34) {
     case 0:
@@ -153,7 +153,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         if ((u8)func_08870AEC(D_08A62C7C, n, 0) == 1) {
             func_08869904(D_08A62C7C);
             i = D_089CC438->unk6AF10;
-            p = (char *)D_09A4F060;
+            p = (Unk089CC438 *)D_09A4F060;
             ((Unk09A4F060 *)p)->unk284 = i;
             ((Unk09A4F060 *)p)->unk288 = *(u16 *)D_09CE470C[i * 2];
             D_09A4F060->unk288 = D_089CC438->unk6AF0E;
@@ -161,7 +161,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         }
         break;
     case 3:
-        p = (char *)D_09A4F0D0;
+        p = (Unk089CC438 *)D_09A4F0D0;
         func_088DDBD8((Unk09A4F0D0 *)p, 0xD, 0x17CE, 0);
         func_088DDBD8((Unk09A4F0D0 *)p, 0xE, 0x17CC, 0);
         func_088DDBD8((Unk09A4F0D0 *)p, 0xF, 0x17CD, 0);
@@ -173,8 +173,8 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         this->unk34++;
         break;
     case 4:
-        p = (char *)D_09A4F0D0;
-        if (busy(p)) {
+        p = (Unk089CC438 *)D_09A4F0D0;
+        if (busy((char *)p)) {
             break;
         }
         func_09C34018(D_09D19760, (D_09A4F0D0->unk0[13].unk0 & 2) ? (char *)D_09A4F0D0->unk0[13].unk4 : 0, 0);
@@ -190,9 +190,9 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         }
         break;
     case 6:
-        p = (char *)D_089CC438;
-        if (*(u8 *)(p + 0x480) == 0) {
-            func_088B96D8(D_089CC434, 2, p + 0x428);
+        p = D_089CC438;
+        if (p->unk480 == 0) {
+            func_088B96D8(D_089CC434, 2, (char *)p + 0x428);
         }
         func_088CC828(D_09A4F06C);
         this->unk34++;
@@ -257,7 +257,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
             this->unk24 = r->y;
             this->unk28 = r->z;
             this->unk2C = r->w;
-            e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             e->vfunc_54(3, 0, &this->unk1C, 0);
             func_088DB068(D_09A4F0C4);
             func_088DB338(D_09A4F0C4);
@@ -268,8 +268,8 @@ void Unk09A44C5C::func_09A5F768_game_task() {
     case 13:
         scene = D_09A4F06C;
         if (scene->unk88 != 0 && D_089CC438->unk480 == 0) {
-            char *q = (char *)scene->unk4[0].unk1C;
-            s32 k = q ? *(u8 *)(q + 4) : 0;
+            Unk09A4F06C_Rec *q = scene->unk4[0].unk1C;
+            s32 k = q ? q->unk4 : 0;
             if (k == 0x3B) {
                 D_08A62D90->unk28 = 0x197D;
             } else {
@@ -310,10 +310,10 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         if (j < D_09A0B544->unkBBC.unk1) do {
             if ((s32)((D_09A1DAEC->unk172 & (1 << (u8)j)) != 0) != 0) {
                 cnt++;
-            } else if ((e = func_088DCEBC(D_09A4F0C4, j)) != 0) {
-                if (*(u16 *)((char *)e + 0x1E6) == D_089CC438->unk28) {
+            } else if ((e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, j)) != 0) {
+                if (e->unk1E6 == D_089CC438->unk28) {
                     cnt++;
-                } else if ((s32)((*(u32 *)((char *)e + 0x111C) & 2) != 0) != 0) {
+                } else if ((s32)((e->unk111C & 2) != 0) != 0) {
                     cnt++;
                 }
             }

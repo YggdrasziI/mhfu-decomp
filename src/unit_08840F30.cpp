@@ -6,7 +6,6 @@
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
-
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;
@@ -37,17 +36,17 @@ static inline float cos_vfpu(float x) {
 }
 
 u32 func_08840F30(Unk089CBBEC *arg0, s16 arg1) {
-    Unk088CE05C *p;
+    Unk09A652A0 *p;
     u32 col;
     s16 d;
     u8 k;
     u8 a;
     u8 b;
 
-    p = arg0->unk530;
+    p = (Unk09A652A0 *)arg0->unk530;
     col = 0xFFF0F000;
     d = 0;
-    if (*(u16 *)((char *)p + 0x626) == 0) {
+    if (p->unk626 == 0) {
         k = func_088D6AC8(p, 0x31);
         if (k != 0x7F) {
             if ((u8)func_088DAE98(p, 0x80) == 0) {

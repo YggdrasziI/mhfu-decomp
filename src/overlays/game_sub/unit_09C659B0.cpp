@@ -20,16 +20,16 @@ extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 
 void Unk089BDC88::vfunc_14() {
-    char *obj;
+    Unk09A652A0 *obj;
     Unk09D19760_19BC0 **list;
     s32 i;
     Unk09D19760_19BC0 *e;
 
-    obj = ((char *)this->unkC);
-    if ((u8)func_08865BAC((UnkObj_A *)obj) == 0) {
+    obj = (Unk09A652A0 *)(this->unkC);
+    if ((u8)func_08865BAC(obj) == 0) {
         return;
     }
-    list = (Unk09D19760_19BC0 **)((char *)this + 0x70);
+    list = (Unk09D19760_19BC0 * *)&this->unk70;
     switch (this->unk24) {
     case 0:
         switch (this->unk29) {
@@ -50,13 +50,13 @@ void Unk089BDC88::vfunc_14() {
         }
         break;
     case 1:
-        if ((s32)((*(u32 *)(obj + 0x638) & 0x20) != 0) != 0) {
+        if ((s32)((obj->unk638 & 0x20) != 0) != 0) {
             e = this->unk44;
             func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e, &e->unk10, 0);
         }
         break;
     case 2:
-        if ((s32)((*(u32 *)(obj + 4) & 4) != 0) == 1) {
+        if ((s32)(((u32)obj->unk4 & 4) != 0) == 1) {
             break;
         }
         for (i = 0; i < 3; i++, list++) {
@@ -81,7 +81,7 @@ void Unk089BDC88::vfunc_14() {
         }
         break;
     case 4:
-        if ((s32)(*(s8 *)(((char *)this->unkC) + 0x7E3) != 0) != 0) {
+        if ((s32)(*(s8 *)((char *)this->unkC + 0x7E3) != 0) != 0) {
             break;
         }
         if (this->unkC->unk230 < 0xFF) {

@@ -25,24 +25,24 @@ extern s32 func_09C1B600_game_sub(Unk09CFB898 *);
 
 u16 func_09C1C610_game_sub(Unk09CFB898 *p, s32 idx)
 {
-    char *r;
+    Unk089CC438_696FC *r;
     s32 i;
     Pair09C1C610 *e;
 
     if (idx >= func_09C1B600_game_sub(p)) {
         return 12;
     }
-    r = (char *)&D_089CC438->unk4A0.unk69254.unk8[idx];
+    r = &D_089CC438->unk4A0.unk69254.unk8[idx];
     i = 0;
     e = D_09CCF858_game_sub;
     do {
-        if (*(u16 *)(r + 0x12) == e->a && *(s16 *)(r + 0x14) == e->b) {
+        if (*(u16 *)&r->unk12 == e->a && *(s16 *)((char *)r + 0x14) == e->b) {
             return i + 12;
         }
         i++;
         e++;
     } while (i < 8);
-    *(u16 *)(r + 0x12) = D_09CCF858_game_sub[0].a;
-    *(s16 *)(r + 0x14) = D_09CCF85A_game_sub;
+    *(u16 *)&r->unk12 = D_09CCF858_game_sub[0].a;
+    *(s16 *)((char *)r + 0x14) = D_09CCF85A_game_sub;
     return 12;
 }

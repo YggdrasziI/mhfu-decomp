@@ -65,11 +65,11 @@ extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_088421C4(Unk089CBBEC *, Unk09A652A0 *, u16, u16);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void func_08841AB4(Unk089CBBEC *arg0, Unk089BB330 *arg1, u16 arg2, u16 arg3) {
@@ -120,7 +120,7 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk089BB330 *arg1, u16 arg2, u16 arg3) {
         if (arg1->unk15CF == 1) {
             func_08890E38(D_08A631A8, 10);
         }
-        func_0889134C(D_08A631A8, (char *)D_089CC438 + 0x6A210);
+        func_0889134C(D_08A631A8, (char *)&D_089CC438->unk4A0.unk69D70);
     }
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     found = 0;
@@ -128,7 +128,7 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk089BB330 *arg1, u16 arg2, u16 arg3) {
         found = 1;
     } else if (arg1->unk1E8 != 0xC || arg1->unk15CE == 0) {
         for (i = 0; i < 20; i++) {
-            e = (Unk09AC46B0 *)get_entry(D_09C121B0, i);
+            e = get_entry(D_09C121B0, i);
             if (e == 0) {
                 continue;
             }

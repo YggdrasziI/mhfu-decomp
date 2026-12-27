@@ -152,7 +152,7 @@ extern "C" s32 func_09A60418_lobby_task(Unk09B22D70_12B10 *arg0) {
                     changed = 1;
                 }
                 if (p->unk1C != arg0->unk30) {
-                    *(s32 *)((char *)q + 0x4E4) = p->unk1C = *(volatile s32 *)&arg0->unk30;
+                    *(s32 *)&q->unk4E4[0] = p->unk1C = *(volatile s32 *)&arg0->unk30;
                     changed = 1;
                 }
                 if (changed != 0) {
@@ -166,7 +166,7 @@ extern "C" s32 func_09A60418_lobby_task(Unk09B22D70_12B10 *arg0) {
                 func_08883988(D_08A62D8C, 1, 0x83, 0, 0, 0, 0, 0, 0);
                 break;
             default:
-                func_0881C45C(D_089CBBEC, (u8 *)((char *)arg0 + 0x13), pad, 2);
+                func_0881C45C(D_089CBBEC, &arg0->unk13, pad, 2);
                 break;
             }
             break;

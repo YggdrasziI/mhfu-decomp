@@ -11,7 +11,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
 
-
 void Unk089BD83C::func_09B92B90_game_task(UnkObj_A *o, u8 arg2, u8 arg3) {
     this->func_09B92B20_game_task(o, arg2, arg3);
     *(s16 *)((char *)this + 0xE6) = -1;

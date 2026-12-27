@@ -10,7 +10,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-
 void func_08812DB8(Unk089CBBE4 *arg0, char *arg1);
 void func_08815004(Unk089CBBE4 *arg0, s32 arg1);
 

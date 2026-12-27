@@ -50,7 +50,7 @@ void func_09A871E8_game_task(Unk09A652A0 *self) {
         if (e->unk298 == 5) {
             continue;
         }
-        if ((*(u8 *)((char *)e + 0x503) & mask) == 0) {
+        if ((e->unk503 & mask) == 0) {
             continue;
         }
         if (e->unk4B9 != 1) {

@@ -36,5 +36,5 @@ void func_09A7FF78_lobby_task(Unk09B23698 *o) {
     *(u8 *)(obj + 0x29) = 0;
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     *(char **)obj = (char *)p;
-    *(s32 *)(obj + 4) = *(s32 *)((char *)p + 0x2F4);
+    *(s32 *)(obj + 4) = ((s32)p->unk2F4);
 }

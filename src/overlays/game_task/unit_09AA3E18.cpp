@@ -29,23 +29,23 @@ void func_09AA3E18_game_task(Unk09A652A0 *p) {
 
     p->unk614 |= 8;
     if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
-        func_088268E0(D_089CBBEC, (char *)p + 0x64A);
+        func_088268E0(D_089CBBEC, (char *)&p->unk64A);
     }
     func_09AA9128_game_task(p);
     switch (p->unk1D5) {
     case 0:
-        (p->unk1D5)++;
+        p->unk1D5++;
         func_09A6F4C0_game_task(p, 0, 0, 0);
         func_08865CEC(p, 0);
         if (p->unk324[0] != 1) {
             func_088D5C74(p, 1, 6, 0);
         }
         p->unk5C8 = 0;
-        *(u16 *)((char *)p + 0x5EC) = 0;
+        p->unk5EC = 0;
         break;
     case 1:
     default:
-        n = ++*(u16 *)((char *)p + 0x5EC);
+        n = ++*(u16 *)&p->unk5EC;
         if (n < 0x709) {
             if ((s32)(*(u8 *)((char *)(p->unk5EE * 0x8C) + (s32)(char *)D_089CC438 + 0x30) != 0) != 0) {
                 if (p->unk5C8 == 0) {

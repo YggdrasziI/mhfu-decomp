@@ -14,6 +14,8 @@ typedef float f32;
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 #include "unk_records.h"
+#include "unk_nodes.h"
+#include "unk_objects.h"
 
 extern "C" {
 extern UnkRec1D0_A D_09BB89B0[];
@@ -46,21 +48,21 @@ static inline void set_pmf(Unk09D19760_19030_0 *o) {
 
 #pragma optimize_for_size off
 void Unk089BEB68::vfunc_1C() {
-    Unk09D19760_19030_0 *o = this;
-    char *p;
+    Unk089BEB68 *o = this;
+    UnkObj_A *p;
     f32 s;
 
-    *(s32 *)((char *)o + 0x64) = 0;
+    *(s32 *)&o->unk64 = 0;
     o->unk3A = 0;
-    *(u16 *)((char *)o + 0x60) = *(u16 *)(((char *)o->unkC) + 0x324);
-    p = ((char *)o->unkC);
-    s = *(f32 *)(p + 0x220) / D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[0];
+    o->unk60 = o->unkC->unk324[0];
+    p = o->unkC;
+    s = p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0];
     s = s * (0.8f + func_088526B4(D_089CC438) * 0.3f);
-    vec_set((Vec *)((char *)o + 0x70), s, s, s, 0.0f);
-    *(s32 *)((char *)o + 0x80) = (s32)o->unk2C;
-    *(s32 *)((char *)o + 0x88) = (s32)o->unk30;
-    *(char **)((char *)o + 0x84) = (char *)&D_09D19760->unk19040[0];
-    *(char **)((char *)o + 0x8C) = (char *)&D_09D19760->unk19460[0];
+    vec_set(&o->unk70, s, s, s, 0.0f);
+    o->unk80 = (s32)o->unk2C;
+    o->unk88 = (s32)o->unk30;
+    *(char * *)&o->unk84 = (char *)&D_09D19760->unk19040[0];
+    *(char * *)&o->unk8C = (char *)&D_09D19760->unk19460[0];
     set_pmf(o);
     this->vfunc_20();
 }

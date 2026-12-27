@@ -45,7 +45,7 @@ s32 func_09C55FA0_game_sub(Unk088CE05C *arg0, s32 arg1) {
     char *p;
 
     p = *(char **)((char *)D_089A9448 + arg0->unk4E0 * 20);
-    a = p[*(u16 *)((char *)arg0 + 0x536)];
+    a = p[(u16)arg0->unk536];
     ret = 0;
     d = (*(char **)((char *)D_089A9458 + arg0->unk4E0 * 20))[arg0->unk540];
     c = (*(char **)((char *)D_089A9450 + arg0->unk4E0 * 20))[*(u16 *)((char *)arg0 + 0x53C)];

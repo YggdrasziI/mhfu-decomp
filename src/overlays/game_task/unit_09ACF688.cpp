@@ -13,7 +13,7 @@ void func_09ACF688_game_task(Unk09AC46B0 *p);
 }
 
 void func_09ACF688_game_task(Unk09AC46B0 *p) {
-    *(s32 *)((char *)p + 0x49C) = p->unk4A8;
+    p->unk49C = p->unk4A8;
     p->unk54A = 0;
     p->unk446 = 0;
     p->unk448 = 0;

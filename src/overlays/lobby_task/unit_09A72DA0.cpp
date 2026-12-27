@@ -11,6 +11,7 @@
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 /* Scene state machine step (state at +0x1C): puts the player back in the hall, then sets the next step at +0x2C. */
 
@@ -86,18 +87,18 @@ void Unk09A0FDC4::func_09A72DA0_lobby_task() {
         break;
     case 2:
         if (busy() == 0) {
-            Unk088CE05C *o;
+            Unk089BAF3C *o;
 
             func_08882F04(D_08A62D8C, 0, 0);
             func_08882BB8(D_08A62D8C, 0, 8);
-            o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            o = (Unk089BAF3C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             func_09AAF0B0_lobby_task(o, 0, 0, 0);
             o->unk200.x = 5035.0f;
             o->unk200.y = 0.0f;
             o->unk200.z = 5150.0f;
             o->unk200.w = 0.0f;
-            *(s32 *)((char *)o + 0x554) = 0;
-            o->unk1F4 = *(u16 *)((char *)o + 0x320) = 0;
+            o->unk554 = 0;
+            o->unk1F4 = o->unk320 = 0;
             func_09C1C0F0(D_09CFB898, 0);
             func_09ADC250_lobby_task(D_09B23A98_lobby_task);
             func_09C1AEC0(D_09CFB898);

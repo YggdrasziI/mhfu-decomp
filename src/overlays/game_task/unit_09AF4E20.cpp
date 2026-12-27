@@ -25,7 +25,7 @@ extern void func_09ADA340_game_task(Unk09AC46B0 *p);
 
 /* func_09AF4E20_game_task (game_task.ovl, ULES01213) */
 void func_09AF4E20_game_task(Unk09AC46B0 *o) {
-    UnkObj_A *b = o;
+    Unk089BC368 *b = (Unk089BC368 *)o;
     Unk089BC368_790 *p;
     s16 id;
 
@@ -43,8 +43,8 @@ void func_09AF4E20_game_task(Unk09AC46B0 *o) {
         b->unk35E = 10;
         b->unk2BA = 10;
         if ((bool)(b->unk80.unk10[0].unk2C & 1) == 0) {
-            p = &((Unk089BC368 *)b)->unk790;
-            if (*(u8 *)((char *)b + 0x7EB) == 1) {
+            p = &b->unk790;
+            if (b->unk790.unk5B == 1) {
                 func_09AB3460_game_task(D_09C121B0_game_task, &p->unk20);
                 p->unk5B = 2;
             }

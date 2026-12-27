@@ -18,6 +18,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 /* Leaves the current area: fades, waits for the pending loads, removes the other players, then
  * places the player in the next area. */
@@ -45,7 +46,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09B0FF88_lobby_task;
+extern Unk09B22D70_12C74 *D_09B0FF88_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23690 *D_09B23690_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
@@ -64,7 +65,7 @@ extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DBB5C(Unk09A4F0C4 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);
-extern void func_09A639C0_lobby_task(char *);
+extern void func_09A639C0_lobby_task(Unk09B22D70_12C74 *);
 extern void func_09A79200_lobby_task(Unk08A62D90 *);
 extern void func_09A7B390_lobby_task(Unk09B22D70 *);
 extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
@@ -82,20 +83,20 @@ static inline s32 online(void) {
 }
 
 void Unk09A0FDC4::func_09A71338_lobby_task() {
-    Unk088CE05C *o;
+    Unk089BAF3C *o;
     s32 i;
     s32 off;
 
     if (online() && D_09A1FDDC->unkD != 0) {
         D_09A0B544->unk1AFC = 1;
     }
-    o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    o = (Unk089BAF3C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (STATE(this)) {
     case 0:
         func_088854D0(D_08A62D8C, 1, 10, 0);
         func_088807CC(D_08A62D8C, D_089CC438->unk6AF0E);
         func_08882B58(D_08A62D8C, 0, 4);
-        *(s32 *)((char *)o + 0x10F8) &= ~1;
+        o->unk10F8 &= ~1;
         func_08865ADC(o, 0, 0, 0);
         func_09AAEEA8_lobby_task(o, 0, 0);
         D_09B22D70_lobby_task->unk8 = 1;
@@ -137,7 +138,7 @@ void Unk09A0FDC4::func_09A71338_lobby_task() {
             this->unk48 = *(f32 *)(e + 0xC);
             this->unk4C = *(u16 *)(e + 0x10);
             func_09A639C0_lobby_task(D_09B0FF88_lobby_task);
-            if (this->unk3C != *(u16 *)(D_09B0FF88_lobby_task + 0x2)) {
+            if (this->unk3C != D_09B0FF88_lobby_task->unk2) {
                 func_088C349C(D_09A4F060);
                 func_088C7064(D_09A4F060);
                 func_088C6A90(D_09A4F060);

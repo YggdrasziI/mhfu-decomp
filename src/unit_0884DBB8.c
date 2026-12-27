@@ -32,15 +32,15 @@ extern void func_088BFEF8(Unk09A44C60 *, char *);
 extern void func_088B8A58(Unk089CC434 *);
 
 void func_0884DBB8(Unk089CC434 *arg0) {
-    char *p;
+    Unk089CC438 *p;
     s32 msg;
     s32 sub;
     char *a;
 
     switch (arg0->unk2FBE4) {
     case 0:
-        p = (char *)D_09A44C60;
-        if (*(u8 *)(p + 0x970) == 0 && *(u8 *)(p + 0x971) == 0 &&
+        p = (Unk089CC438 *)D_09A44C60;
+        if (*(u8 *)((char *)p + 0x970) == 0 && *(u8 *)((char *)p + 0x971) == 0 &&
             arg0->unk2FBE0 != 0) {
             D_089CC438->unk6ADDE = 0;
             if (arg0->unk2FBDC != 0) {
@@ -58,15 +58,15 @@ void func_0884DBB8(Unk089CC434 *arg0) {
                 case 11: sub = 0x47; msg = 0x48; break;
                 case 12: sub = 0; msg = 0x48; break;
                 }
-                p = (char *)D_089CC438;
-                if (*(u8 *)(p + 0x480) != 0 && msg == 0x44) {
+                p = D_089CC438;
+                if (p->unk480 != 0 && msg == 0x44) {
                     msg = 0x65;
                 }
                 if (sub != 0) {
                     a = func_08851680(*(Unk089CC438 * volatile *)&D_089CC438, msg);
-                    sprintf(D_089CC020, a, func_08851680((Unk089CC438 *)p, sub));
+                    sprintf(D_089CC020, a, func_08851680(p, sub));
                 } else {
-                    sprintf(D_089CC020, func_08851680((Unk089CC438 *)p, msg), D_0899A170);
+                    sprintf(D_089CC020, func_08851680(p, msg), D_0899A170);
                 }
                 func_088BFEF8(D_09A44C60, D_089CC020);
                 D_08A62C64->unk17 = 1;

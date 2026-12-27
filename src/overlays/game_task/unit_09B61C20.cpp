@@ -10,6 +10,7 @@
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -39,12 +40,12 @@ extern void func_09B62388_game_task(char *);
 
 extern "C" s32 func_09B61C20_game_task(char *p) {
     u8 *e;
-    char *g;
+    Unk088CE05C *g;
 
-    g = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    g = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     e = D_089B54B4 + *(u16 *)(p + 0x470) * 6;
-    g[0x552] = 5;
-    *(s32 *)(g + 0x614) &= ~0x40000;
+    g->unk552 = 5;
+    g->unk614 &= ~0x40000;
     if (*(u16 *)(p + 0x472) < 1000) {
         (*(u16 *)(p + 0x472))++;
     } else {
@@ -52,7 +53,7 @@ extern "C" s32 func_09B61C20_game_task(char *p) {
     }
     if (func_0884FA5C(D_089CC438, 1)) {
         ((char *)D_089CBBEC)[0x5F0] = 0;
-        g[0x552] = 0;
+        g->unk552 = 0;
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         p[0x7F6] = 0;
         return 0;
@@ -65,10 +66,10 @@ extern "C" s32 func_09B61C20_game_task(char *p) {
             if (*(s16 *)(p + 0x7F8) != 0) {
                 (*(s16 *)(p + 0x7F8))--;
             }
-            if ((*(s32 *)(g + 0x484) & 0x6000) && *(u8 *)(p + 0x7F6) == 0 && *(s16 *)(p + 0x7F8) == 0) {
+            if ((g->unk484 & 0x6000) && *(u8 *)(p + 0x7F6) == 0 && *(s16 *)(p + 0x7F8) == 0) {
                 switch (e[0]) {
                 case 0:
-                    g[0x552] = 0;
+                    g->unk552 = 0;
                     func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
                     break;
                 case 3:
@@ -83,24 +84,24 @@ extern "C" s32 func_09B61C20_game_task(char *p) {
                     if (e[1] != 0xFF) {
                         func_09B61A18_game_task(p, e[1]);
                     } else {
-                        g[0x552] = 0;
+                        g->unk552 = 0;
                         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
                     }
                     break;
                 }
             }
         } else {
-            if ((*(s32 *)(g + 0x484) & 0x6000) && *(u16 *)(p + 0x472) > 10) {
+            if ((g->unk484 & 0x6000) && *(u16 *)(p + 0x472) > 10) {
                 *(u16 *)(p + 0x472) = 1000;
             }
         }
         }
         break;
     case 1:
-        *(s32 *)(g + 0x614) |= 0x40000;
+        g->unk614 |= 0x40000;
         if (*(s16 *)(p + 0x7F8) > 0) {
             (*(s16 *)(p + 0x7F8))--;
-        } else if (*(s32 *)(g + 0x484) & 0x4000) {
+        } else if (g->unk484 & 0x4000) {
             func_09B61A18_game_task(p, 6);
             func_0883095C(D_089CBBEC, D_09A44C5C->func_09A63198_game_task(*(u16 *)(e + 4)), 0, 4, 0);
             if (D_089CBBEC->unk528 & 0x400) {
@@ -111,7 +112,7 @@ extern "C" s32 func_09B61C20_game_task(char *p) {
         }
         if (*(u8 *)(p + 0x7FD) > 0) {
             (*(u8 *)(p + 0x7FD))--;
-        } else if (*(s32 *)(g + 0x484) & 0x2000) {
+        } else if (g->unk484 & 0x2000) {
             func_09B61A18_game_task(p, 6);
             func_0883095C(D_089CBBEC, D_09A44C5C->func_09A63198_game_task(*(u16 *)(e + 4)), 0, 4, 0);
             if (D_089CBBEC->unk528 & 0x400) {
@@ -123,7 +124,7 @@ extern "C" s32 func_09B61C20_game_task(char *p) {
         if (*(u8 *)(p + 0x7FB) == 0) {
             (*(u8 *)(p + 0x7FB))++;
             if (func_09B62818_game_task(p) > 10) {
-                func_0881C45C(D_089CBBEC, (u8 *)(p + 0x7FC), *(u16 *)(g + 0x484),
+                func_0881C45C(D_089CBBEC, (u8 *)(p + 0x7FC), *(u16 *)&g->unk484,
                               (func_09B62818_game_task(p) - 1) / 10 + 1);
             }
             func_09B62388_game_task(p);

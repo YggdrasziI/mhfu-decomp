@@ -64,7 +64,7 @@ void func_09AC8848_lobby_task(Unk089BB034 *self) {
         }
         break;
     case 3:
-        if (*(u8 *)((char *)p + 0x299) == 0) {
+        if (p->unk299 == 0) {
             if (self->unk29A == 0x8B) {
                 self->unk4E0 = D_09B09C34_lobby_task;
                 func_09ABD3B8_lobby_task(self, 0, 0x8B);

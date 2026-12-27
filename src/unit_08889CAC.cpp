@@ -91,13 +91,13 @@ void Unk089CBBE4_B0::func_08889CAC() {
     Vec pos;
     Unk089CBBE4 *g;
     char *s;
-    Unk088CE05C *p;
+    Unk09A652A0 *p;
     char *r;
     f32 *v;
     u16 k;
 
     g = D_089CBBE4;
-    p = (Unk088CE05C *)g->unkA84;
+    p = (Unk09A652A0 *)(g->unkA84);
     s = (char *)this + 0xA0;
     this->unk91 = 0;
     if ((s32)((p->unk614 & 0x1000) != 0) == 0) {
@@ -134,7 +134,7 @@ void Unk089CBBE4_B0::func_08889CAC() {
             this->unk88 = 0.785398185f;
             break;
         }
-        (this->unk98)++;
+        this->unk98++;
         break;
     case 1:
         break;
@@ -176,12 +176,12 @@ void Unk089CBBE4_B0::func_08889CAC() {
         this->unk88 = *(f32 *)(s + 0x5C);
         break;
     case 1:
-        func_0888D958((char *)this, s, *(s16 *)((char *)p + 0x680), (s16)(p->unk1F4 + 0x8000), (char *)&p->unk200);
+        func_0888D958((char *)this, s, p->unk680, (s16)(p->unk1F4 + 0x8000), (char *)&p->unk200);
         this->unk88 = *(f32 *)(s + 0x60);
         break;
     case 2:
     case 3:
-        func_0888D958((char *)this, s, *(s16 *)((char *)p + 0x680), (s16)(p->unk1F4 + 0x8000), (char *)&p->unk200);
+        func_0888D958((char *)this, s, p->unk680, (s16)(p->unk1F4 + 0x8000), (char *)&p->unk200);
         break;
     }
 tail:

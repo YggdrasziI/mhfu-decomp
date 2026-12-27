@@ -77,7 +77,7 @@ static inline void set_pm2(Unk09D19760_19030_0 *o) {
 void Unk089BEAFC::vfunc_20() {
     Unk088CE05C *e;
     s32 i;
-    char *q;
+    UnkObj_A *q;
     Vec ang;
     Vec rot;
     Vec scl;
@@ -113,8 +113,8 @@ void Unk089BEAFC::vfunc_20() {
     if (this->unk60 >= 16) {
         this->unk60 = 12;
     }
-    q = (char *)this->unkC;
-    if (*(u16 *)(q + 0x324) != 0x40F || (u8)func_08864408((UnkObj_A_80 *)(q + 0x80), 0, 134.0f) == 1) {
+    q = this->unkC;
+    if (q->unk324[0] != 0x40F || (u8)func_08864408(&q->unk80, 0, 134.0f) == 1) {
         set_pm2(this);
     }
 }

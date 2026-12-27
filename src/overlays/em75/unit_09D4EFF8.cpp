@@ -37,7 +37,7 @@ void Unk089BF480::func_09D4EFF8_em75(UnkObj_A *o, Vec *pos, f32 scale, s32 flag)
     this->unkF = o->unk1E9;
     this->unk10 = o;
     this->unk66 = o->unk1F4;
-    *(f32 *)((char *)this + 0xE0) = scale;
+    this->unkE0 = scale;
     vec_copy(pos, (Vec *)(&this->unk40));
     h = func_09C3DA00(D_09D1A060, (Vec *)(&this->unk40));
     if ((u8)flag == 1) {

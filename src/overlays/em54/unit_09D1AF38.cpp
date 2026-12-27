@@ -160,12 +160,12 @@ static inline u16 cur_id(Unk089CC438 *g) {
 }
 
 static inline void spawn_hit(Unk089BEB90 *o) {
-    char *owner;
+    UnkObj_A *owner;
 
     if (o->unk18 == cur_id(D_089CC438) && o->unkC2 % 5 == 0) {
         func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->unkA0, &o->unk40));
-        owner = ((char *)o->unk10);
-        func_09ACB3E0((UnkObj_A *)owner, 0x3E, D_089AA1C8[*(u8 *)(owner + 0x1E8)], func_08866284((UnkObj_A *)owner), 0, &o->unk40, 0x11);
+        owner = o->unk10;
+        func_09ACB3E0(owner, 0x3E, D_089AA1C8[owner->unk1E8], func_08866284(owner), 0, &o->unk40, 0x11);
     }
 }
 

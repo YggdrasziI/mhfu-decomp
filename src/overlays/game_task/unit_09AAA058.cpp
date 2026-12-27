@@ -58,17 +58,17 @@ void func_09AAA058_game_task(Unk09A652A0 *p, u16 id)
                 if (*(u32 *)&p->unk480 & 0x800000) {
                     p->unk564 = 10;
                     if (D_089CC438->unk6ADDF == 2) {
-                        *(u16 *)((char *)p + 0x320) -= 0xC0;
+                        p->unk320 -= 0xC0;
                     } else {
-                        *(u16 *)((char *)p + 0x320) += 0xC0;
+                        p->unk320 += 0xC0;
                     }
                 }
                 if (*(u32 *)&p->unk480 & 0x200000) {
                     p->unk564 = 10;
                     if (D_089CC438->unk6ADDF == 2) {
-                        *(u16 *)((char *)p + 0x320) += 0xC0;
+                        p->unk320 += 0xC0;
                     } else {
-                        *(u16 *)((char *)p + 0x320) -= 0xC0;
+                        p->unk320 -= 0xC0;
                     }
                 }
             }

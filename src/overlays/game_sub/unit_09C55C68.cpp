@@ -26,14 +26,14 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-s32 func_09C55C68_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2);
+s32 func_09C55C68_game_sub(Unk09A652A0 *arg0, s32 arg1, s32 arg2);
 }
 
 static inline char *row(Unk09D1A060 *table, s32 k) {
     return (char *)table + k * 0x84;
 }
 
-s32 func_09C55C68_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2) {
+s32 func_09C55C68_game_sub(Unk09A652A0 *arg0, s32 arg1, s32 arg2) {
     s32 r;
     s16 v;
     s32 i;
@@ -66,11 +66,11 @@ s32 func_09C55C68_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2) {
                 t = func_08866284(arg0);
                 r = func_08883B54(D_08A62D8C, 6, x, v, t, 0, (char *)&arg0->unk200,
                                   arg0->unk408, arg0->unk40C, 0, 0);
-                *(u8 *)((char *)arg0 + 0x294) = v;
+                arg0->unk294 = v;
             } else {
                 x = (func_088900C4(D_08A631A0, 1) & 1) + arg2 * 2;
                 t = func_08866284(arg0);
-                r = func_08883B54(D_08A62D8C, 6, x, *(u8 *)((char *)arg0 + 0x294), t, 0,
+                r = func_08883B54(D_08A62D8C, 6, x, arg0->unk294, t, 0,
                                   (char *)&arg0->unk200, arg0->unk408, arg0->unk40C, 0, 0);
             }
         }

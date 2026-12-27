@@ -37,7 +37,7 @@ extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern s32 func_09AB9FC8_game_task(UnkObj_A *, u8, Vec *, s32);
 extern s32 func_09AF42F8_game_task(Unk09AC46B0 *);
 extern s32 func_09B52158_game_task(UnkObj_A *);
-extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
+extern void func_09B64140_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern void func_09C6BBE0(Vec *, s32, s32, s32);
 extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, u8);
 extern void func_09C752D0(Vec *, s32, f32);
@@ -187,7 +187,7 @@ void Unk089BD5D8::func_09B87B08_game_task() {
     Vec target;
     Vec fa;
     f32 y;
-    char *e = ((char *)this->unk10);
+    Unk09AC46B0 *e = (Unk09AC46B0 *)(this->unk10);
 
     switch (this->unk89) {
     case 0:
@@ -196,14 +196,14 @@ void Unk089BD5D8::func_09B87B08_game_task() {
             this->unk89++;
             this->unkA0.x = 1.0f;
         }
-        if (func_09B52158_game_task((UnkObj_A *)e) != 1) {
+        if (func_09B52158_game_task(e) != 1) {
             set_pm(this, &Unk09C18FD0_502C::vfunc_28);
             return;
         }
-        this->func_09B87180_game_task((UnkObj_A *)e);
+        this->func_09B87180_game_task(e);
         break;
     case 1:
-        switch (func_09B52158_game_task((UnkObj_A *)e)) {
+        switch (func_09B52158_game_task(e)) {
         case 0:
             this->unk89++;
             switch (this->unkD) {
@@ -227,7 +227,7 @@ void Unk089BD5D8::func_09B87B08_game_task() {
         case 1:
             break;
         }
-        this->func_09B87180_game_task((UnkObj_A *)e);
+        this->func_09B87180_game_task(e);
         break;
     case 2:
         ang.x = 0;
@@ -286,7 +286,7 @@ void Unk089BD5D8::func_09B87B08_game_task() {
         }
         break;
     case 4:
-        func_09AB9FC8_game_task((UnkObj_A *)e, *(u8 *)(e + 0x542), &target, 0);
+        func_09AB9FC8_game_task(e, e->unk542, &target, 0);
         if (vec_dist(&this->unk40, &target) <= 150.0f) {
             if (this->unk18 == cur_id(D_089CC438)) {
                 if (this->unkD == 8) {

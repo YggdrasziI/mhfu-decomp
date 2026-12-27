@@ -36,9 +36,10 @@ typedef struct {
 } Item;
 
 #include "unk_records.h"
+#include "unk_quest.h"
 
 extern Unk09A0B540 *D_09A0B540;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern u32 D_0893162C[];
@@ -70,7 +71,7 @@ void func_08873CC0(char *arg0) {
     u8 rank;
 
     buf = func_08898694(D_09A0B540, 0x19, 0xB4);
-    mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
+    mode = *(s8 *)(D_08A62C7C->unk4C + 0x44);
     if (mode == 1) {
         mode = 0;
     } else if (mode == 2) {

@@ -27,19 +27,19 @@ extern s32 func_09C1B600_game_sub(Unk09CFB898 *a0);
 
 s32 func_09C1C6D0_game_sub(Unk09CFB898 *a0, s32 idx, s32 n)
 {
-    char *p;
+    Unk089CC438_696FC *p;
     s16 lv;
     s16 v;
 
     if (idx >= func_09C1B600_game_sub(a0)) {
         return 0;
     }
-    p = (char *)&D_089CC438->unk4A0.unk69254.unk8[idx];
-    *(s16 *)(p + 4) = *(s16 *)(p + 4) + n;
-    if (*(s16 *)(p + 4) > 9999) {
-        *(s16 *)(p + 4) = 9999;
+    p = &D_089CC438->unk4A0.unk69254.unk8[idx];
+    p->unk4 = p->unk4 + n;
+    if (p->unk4 > 9999) {
+        p->unk4 = 9999;
     }
-    v = *(s16 *)(p + 4);
+    v = p->unk4;
     if (D_09CCF878_game_sub <= v && D_09CCF87A_game_sub > v) {
         lv = 1;
     } else if (D_09CCF87A_game_sub <= v && D_09CCF87C_game_sub > v) {
@@ -59,8 +59,8 @@ s32 func_09C1C6D0_game_sub(Unk09CFB898 *a0, s32 idx, s32 n)
     } else {
         lv = 9;
     }
-    if (*(s8 *)(p + 3) < lv) {
-        *(s8 *)(p + 3) = lv;
+    if (p->unk3 < lv) {
+        p->unk3 = lv;
         return 1;
     }
     return 0;

@@ -17,11 +17,11 @@ extern "C" {
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline void len3(char *a, f32 *pr) {
@@ -34,9 +34,9 @@ static inline void len3(char *a, f32 *pr) {
 }
 
 s32 func_09AA6000_game_task(Unk088CE05C *o) {
-    char *self = (char *)o;
+    Unk088CE05C *self = o;
     s32 i;
-    char *e;
+    Unk09AC46B0 *e;
     f32 d;
     f32 thr;
     f32 dd;
@@ -46,19 +46,19 @@ s32 func_09AA6000_game_task(Unk088CE05C *o) {
         if (e == 0) {
             continue;
         }
-        if (*(u8 *)(self + 0x3F0) == *(u8 *)(e + 0x1E4) && *(u8 *)(e + 0x1E8) == 0x37) {
+        if (self->unk3F0 == e->unk1E4 && e->unk1E8 == 0x37) {
             return 0;
         }
     }
-    len3(self + 0x3E0, &d);
+    len3((char *)&self->unk3E0, &d);
     dd = d;
-    if (*(u8 *)(self + 0x298) == 0 && *(u8 *)(self + 0x299) == 0x16) {
+    if (self->unk298 == 0 && self->unk299 == 0x16) {
         thr = 4.0f;
     } else {
         thr = 7.0f;
     }
     if (dd >= thr) {
-        if (*(u8 *)(self + 0x298) == 0 && *(u8 *)(self + 0x299) == 0x16) {
+        if (self->unk298 == 0 && self->unk299 == 0x16) {
             return 1;
         }
         o->vfunc_6C(0, 0x16, 0);

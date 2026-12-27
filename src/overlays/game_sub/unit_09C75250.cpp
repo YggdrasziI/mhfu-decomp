@@ -14,9 +14,9 @@ extern "C" void func_09AB3B48(Unk09C121B0 *t, void *p);
 extern "C" Unk09C121B0 *D_09C121B0;
 
 Unk089BDDA0::~Unk089BDDA0() {
-    char *self = (char *)this;
+    Unk089BDDA0 *self = this;
 
-    if (*(u8 *)(self + 0x24) == 5) {
-        func_09AB3B48(D_09C121B0, self + 0x220);
+    if (self->unk24 == 5) {
+        func_09AB3B48(D_09C121B0, &self->unk220);
     }
 }

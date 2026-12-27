@@ -140,7 +140,7 @@ extern "C" void func_09B0B1E8_game_task(Unk089BC65C *obj, Unk089BC65C_790 *arg1)
                     }
                 }
                 obj->vfunc_88(7, e->arg, 0);
-            } else if (*(s32 *)((char *)p + 0x5C4) == 0) {
+            } else if (((s32)p->unk5C4) == 0) {
                 obj->vfunc_88(0, 12, 0);
             } else {
                 p->unk4B4 = 5;

@@ -11,18 +11,18 @@ typedef short s16;
 typedef int s32;
 
 extern "C" Unk089CC438 *D_089CC438;
-extern "C" u8 func_088DA150(char *, s16);
+extern "C" u8 func_088DA150(UnkObj_A *, s16);
 
 static inline bool is_cur(UnkObj_A *p) {
     return p->unk1E6 == D_089CC438->unk28;
 }
 
-extern "C" u8 func_09A6A708_game_task(UnkObj_A *p) {
+extern "C" u8 func_09A6A708_game_task(Unk089BB330 *p) {
     if (is_cur(p) == 0) {
         return 0;
     }
-    if (*(s16 *)((char *)p + 0x622) > 0) {
+    if (p->unk622 > 0) {
         return 1;
     }
-    return (u8)func_088DA150((char *)p, 5) == 1;
+    return (u8)func_088DA150(p, 5) == 1;
 }

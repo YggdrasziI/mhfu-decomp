@@ -24,18 +24,18 @@ extern u16 func_09C2ABC8(Unk09CFBBF0 *);
 extern void func_0884FC0C(Unk089CC438 *, s32);
 
 void func_09A94C88_lobby_task(Unk09B22D70_12C5C *arg0) {
-    char *p = (char *)&D_089CC438->unk4A0.unk69EC0;
+    Unk089CC438_6A360 *p = &D_089CC438->unk4A0.unk69EC0;
     s32 pts;
     s8 r;
     s32 i;
 
     *(s8 *)p = arg0->unk2;
-    *(s8 *)(p + 1) = arg0->unk3;
+    p->unk1 = arg0->unk3;
     pts = D_09B04D38_lobby_task[arg0->unk3] / 100;
-    if (0xFFFFFFFF - pts > *(u32 *)(p + 0x1C)) {
-        *(u32 *)(p + 0x1C) += pts;
+    if (0xFFFFFFFF - pts > p->unk1C) {
+        p->unk1C += pts;
     } else {
-        *(u32 *)(p + 0x1C) = 0xFFFFFFFF;
+        p->unk1C = 0xFFFFFFFF;
     }
     {
         s8 rate[6] = { 7, 2, 2, 3, 1, 1 };
@@ -43,12 +43,12 @@ void func_09A94C88_lobby_task(Unk09B22D70_12C5C *arg0) {
         r = func_09C2ABC8(D_09CFBBF0) & 0xF;
         for (i = 0; i < 6; i++) {
             if (r < rate[i]) {
-                *(s8 *)(p + 2) = i;
+                p->unk2 = i;
                 break;
             }
             r -= rate[i];
         }
     }
-    arg0->unk4 = *(u8 *)(p + 2);
+    arg0->unk4 = p->unk2;
     func_0884FC0C(D_089CC438, -D_09B04D38_lobby_task[arg0->unk3]);
 }

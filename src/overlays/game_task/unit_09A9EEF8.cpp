@@ -29,10 +29,10 @@ void func_09A9EEF8_game_task(Unk09A652A0 *obj, s32 arg1) {
     obj->unk2BA = 2;
     if (arg1 == 0) {
         *(s32 *)&obj->unk80.unk10[0].unk4 = 0x3FCCCCCD;
-        *(s32 *)((char *)obj + 0xD4) = 0x3FCCCCCD;
+        *(s32 *)&obj->unk80.unk10[1].unk4 = 0x3FCCCCCD;
     } else {
         *(s32 *)&obj->unk80.unk10[0].unk4 = 0x40266666;
-        *(s32 *)((char *)obj + 0xD4) = 0x40266666;
+        *(s32 *)&obj->unk80.unk10[1].unk4 = 0x40266666;
     }
     if (obj->unk1D5 == 0) {
         obj->unk1D5 = obj->unk1D5 + 1;

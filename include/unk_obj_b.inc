@@ -62,7 +62,8 @@
     /* 0x532 */ unsigned char unk532;
     char pad533[0x1];
     /* 0x534 */ unsigned short unk534;
-    char pad536[0x4];
+    /* 0x536 */ short unk536;
+    char pad538[0x2];
     /* 0x53A */ unsigned short unk53A;
     char pad53C[0x1];
     /* 0x53D */ unsigned char unk53D;
@@ -144,7 +145,8 @@
     /* 0x5CC */ short unk5CC;
     /* 0x5CE */ char unk5CE[2]; /* cleared with the six bytes after it (func_09AAB3B8_lobby_task) */
     /* 0x5D0 */ Vec unk5D0;
-    char pad5E0[0xE];
+    char pad5E0[0xC];
+    /* 0x5EC */ short unk5EC;
     /* 0x5EE */ unsigned char unk5EE;
     /* 0x5EF */ unsigned char unk5EF;
     /* 0x5F0 */ signed char unk5F0;

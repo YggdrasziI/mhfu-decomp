@@ -27,7 +27,7 @@ void Unk089BEB90::func_09D1CE78_em54(Vec *pos) {
     s32 n;
     f32 f;
     Unk089BEB90_E0 *sub;
-    char *o;
+    UnkObj_A *o;
 
     sub = &this->unkE0;
     f = 1.0f;
@@ -77,9 +77,9 @@ void Unk089BEB90::func_09D1CE78_em54(Vec *pos) {
         break;
     }
     if (this->unk18 == D_089CC438->unk6AF0E) {
-        o = ((char *)this->unk10);
-        func_09ACB3E0((UnkObj_A *)o, 0x3C, D_089AA1C8[*(u8 *)(o + 0x1E8)], func_08866284((UnkObj_A *)o), 0, &this->unk40, 3);
-        func_09C9BD10(pos, *(u16 *)&this->unk90[1], n, f, *(u8 *)(((char *)this->unk10) + 0x1E8));
+        o = this->unk10;
+        func_09ACB3E0(o, 0x3C, D_089AA1C8[o->unk1E8], func_08866284(o), 0, &this->unk40, 3);
+        func_09C9BD10(pos, *(u16 *)&this->unk90[1], n, f, this->unk10->unk1E8);
         func_09B64140(D_09C18FD0, (s32)this->unk10, (s32)pos, (u8)kind);
     }
 }

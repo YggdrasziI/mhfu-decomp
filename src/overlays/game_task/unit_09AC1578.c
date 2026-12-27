@@ -44,7 +44,7 @@ u8 *func_09AC1578_game_task(Unk09AC46B0 *self, u8 *p) {
         if (n >= 2) {
             best = buf[0];
             for (i = 1; i < n; i++) {
-                if (self->unk658[best] < *(f32 *)((char *)self + 0x658 + buf[i] * 4)) {
+                if (self->unk658[best] < self->unk658[buf[i]]) {
                     best = buf[i];
                 }
             }
@@ -68,7 +68,7 @@ u8 *func_09AC1578_game_task(Unk09AC46B0 *self, u8 *p) {
         if (n >= 2) {
             best = buf[0];
             for (i = 1; i < n; i++) {
-                if (self->unk658[best] < *(f32 *)((char *)self + 0x658 + buf[i] * 4)) {
+                if (self->unk658[best] < self->unk658[buf[i]]) {
                     best = buf[i];
                 }
             }
@@ -95,7 +95,7 @@ u8 *func_09AC1578_game_task(Unk09AC46B0 *self, u8 *p) {
                     flag = 1;
                 }
                 for (i = 1; i < n; i++) {
-                    if (self->unk554[best] < *(s32 *)((char *)self + 0x554 + buf[i] * 4)) {
+                    if (self->unk554[best] < self->unk554[buf[i]]) {
                         best = buf[i];
                         flag = 0;
                     }

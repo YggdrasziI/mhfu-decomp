@@ -124,14 +124,14 @@ static inline bool test2(Unk089BDE68 *o) {
     return (o->unk48 & 2) != 0;
 }
 
-static inline u8 get_mode(UnkObj_A *ow) {
-    if (*(s8 *)((char *)ow + 0x57A) == 0 && *(s8 *)((char *)ow + 0x512) == 0) {
+static inline u8 get_mode(Unk09AC46B0 *ow) {
+    if (ow->unk57A == 0 && ow->unk512 == 0) {
         return 0;
     }
-    if (*(s8 *)((char *)ow + 0x512) != 0) {
+    if (ow->unk512 != 0) {
         return 2;
     }
-    if (*(s8 *)((char *)ow + 0x57A) != 0) {
+    if (ow->unk57A != 0) {
         return 1;
     }
     return 0;
@@ -184,7 +184,7 @@ void Unk089BDE68::vfunc_20() {
         }
         vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
         if (this->unk2B != 0) {
-            mode = get_mode(ow);
+            mode = get_mode((Unk09AC46B0 *)ow);
             if (mode == 0) {
                 if (++this->unk38 > 60 || this->unk29 == 0) {
                     this->unk38 = 60;

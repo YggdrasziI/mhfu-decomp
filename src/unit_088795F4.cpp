@@ -69,7 +69,7 @@ typedef struct {
 } Pl;
 
 extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
-    Unk088CE05C *p;
+    Unk089BB330 *p;
     char *rec;
     char *ent;
     u32 add;
@@ -92,18 +92,18 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
     u8 flag;
     u8 *cp;
 
-    *(s16 *)((char *)arg0 + 0xA4) = 0;
-    *(s16 *)((char *)arg0 + 0xA6) = 0;
-    *(s16 *)((char *)arg0 + 0xAA) = 0xE10;
-    *(s16 *)((char *)arg0 + 0xA8) = 10;
+    arg0->unkA4 = 0;
+    arg0->unkA6 = 0;
+    arg0->unkAA = 0xE10;
+    arg0->unkA8 = 10;
     if (func_0886A30C(D_08A62C7C, 1) == 1) {
-        *(s32 *)((char *)D_08A62CB4 + 0x14) = *(s32 *)(((char *)D_08A62C7C->unk4C) + 0x3C);
+        *(s32 *)((char *)D_08A62CB4 + 0x14) = *(s32 *)((char *)D_08A62C7C->unk4C + 0x3C);
     } else {
-        *(s32 *)((char *)D_08A62CB4 + 0x14) = *(s32 *)(((char *)D_08A62C7C->unk4C) + 0x40);
+        *(s32 *)((char *)D_08A62CB4 + 0x14) = *(s32 *)((char *)D_08A62C7C->unk4C + 0x40);
     }
     *(s32 *)((char *)D_08A62CB4 + 0x18) = *(s32 *)((char *)D_08A62CB4 + 0x14);
-    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    *(s32 *)((char *)D_08A62CB4 + 0x14) -= *(u8 *)((char *)p + 0x113E) * 10;
+    p = (Unk089BB330 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    *(s32 *)((char *)D_08A62CB4 + 0x14) -= p->unk113E * 10;
     pp = (s32 *)((char *)D_08A62CB4 + 0x14);
     if (*pp < 0) {
         *pp = 0;
@@ -117,7 +117,7 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
             if (flags & 0x10) {
                 add = (*(s32 *)(rec + 0x5B0) + *(s32 *)(rec + 0x5B4)) / 400;
             } else if (flags & 0x1000000) {
-                add = *(u32 *)((char *)arg0 + 0x120) / 200;
+                add = (u32)arg0->unk120 / 200;
             } else if (!id_in_list(D_089CC438->unk6AF12)) {
                 add = *(u32 *)((char *)D_08A62CB4 + 0x14) / 20;
             }
@@ -177,7 +177,7 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
         return;
     }
     rec = func_08857C38(D_089CC438);
-    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    p = (Unk089BB330 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     k = *(u32 *)((char *)D_08A62CB4 + 0x18);
     if (!id_in_list(D_089CC438->unk6AF12)) {
         a = k / 10;

@@ -42,7 +42,7 @@ void Unk089BE8EC::func_09D243E0_em07(UnkObj_A *o, float *v, s32 arg3)
     o->unk33D = 0;
     o->unk3F8 = 0;
     this->unk89 = 1;
-    *(u8 *)((char *)this + 0xE0) = 0;
+    this->unkE0 = 0;
     g = D_09C18FD0;
     n = g->unk502C;
     if (n == 0) {

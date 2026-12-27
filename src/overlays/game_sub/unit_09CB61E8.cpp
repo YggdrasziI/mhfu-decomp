@@ -39,7 +39,7 @@ void Unk089BE0E8::func_09CB61E8_game_sub(Unk089BE0E8_60 *o)
     o->unk44 = 1;
     o->unk40 = 0.8f + 0.7f * func_088526B4(D_089CC438);
     *(s16 *)&o->unk4A = func_088900C4(D_08A631A0, 1);
-    o->unk50 = (s16)(0.5f + 65536.0f * (360.0f * func_088526F8(D_089CC438) / (f32)D_09CF7398_game_sub[*(u8 *)((char *)o + 4)]) / 360.0f);
+    o->unk50 = (s16)(0.5f + 65536.0f * (360.0f * func_088526F8(D_089CC438) / (f32)D_09CF7398_game_sub[o->unk4]) / 360.0f);
 }
 
 }

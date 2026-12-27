@@ -45,7 +45,7 @@ void func_088DC774(Unk09A4F0C4 *arg0) {
     if (g->unk80028[2] == 0) {
         *(Unk089BB330 **)&g->unk80028[2] = o;
     } else {
-        *(Unk089BB330 **)((char *)g->unk80064[2] + 0x1C4) = o;
+        *(Unk089BB330 * *)&g->unk80064[2]->unk1C4 = o;
         o->unk1C8 = (char *)g->unk80064[2];
     }
     o->unk1C0 = 2;

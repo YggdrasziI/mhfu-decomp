@@ -45,7 +45,7 @@ void Unk089BAC94::func_09A5F280_gallery_task() {
     switch (this->unk1C) {
     case 0:
         p = D_089CC01C;
-        *(s32 *)((char *)p + 0x30) = p->unk1C;
+        p->unk30 = p->unk1C;
         p->unk1C = 0;
         D_089CC434->vfunc_34(0x24, (void *)func_08898694(D_09A0B540, 0x12, 0x51500), -1, 0, 0, 1);
         this->unk1C = this->unk1C + 1;
@@ -56,7 +56,7 @@ void Unk089BAC94::func_09A5F280_gallery_task() {
         }
         p = D_089CC01C;
         if (p->unk1C == 0) {
-            p->unk1C = *(s32 *)((char *)p + 0x30);
+            p->unk1C = p->unk30;
         }
         {
             PMF pm = (PMF)&Unk089BAC94::func_09A5F500_gallery_task;

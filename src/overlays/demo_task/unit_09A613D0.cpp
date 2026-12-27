@@ -24,7 +24,7 @@ void Unk089BAB84::func_09A613D0_demo_task() {
     switch (this->unk1C) {
     case 0: {
         Unk089CC01C *p = D_089CC01C;
-        *(s32 *)((char *)p + 0x30) = p->unk1C;
+        p->unk30 = p->unk1C;
         p->unk1C = 0;
         func_088B96D8(D_089CC434, 0, 0);
         this->unk1C = this->unk1C + 1;
@@ -46,7 +46,7 @@ void Unk089BAB84::func_09A613D0_demo_task() {
         {
             Unk089CC01C *q = D_089CC01C;
             if (q->unk1C == 0) {
-                q->unk1C = *(s32 *)((char *)q + 0x30);
+                q->unk1C = q->unk30;
             }
         }
         func_088B97A0(D_089CC434);

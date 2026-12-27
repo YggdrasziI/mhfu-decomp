@@ -92,8 +92,8 @@ void func_08874454(Unk08A62CB4 *obj) {
         }
     }
     p = D_08A62C7C;
-    x = (u16 *)((char *)p + 0x136);
-    y = (u16 *)((char *)p + 0x1EA);
+    x = &p->unk134[1];
+    y = &p->unk1E8[1];
     for (i3 = 1; i3 <= 89; i3++, x++, y++) {
         if ((t = *x) != 0) {
             if (func_0884FFB8(D_089CC438, i3) < t) {

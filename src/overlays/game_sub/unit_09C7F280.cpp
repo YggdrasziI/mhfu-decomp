@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_nodes.h"
+#include "unk_lists.h"
 
 /* func_09C7F280_game_sub */
 typedef signed char s8;
@@ -21,7 +22,7 @@ void func_09C7F280_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3);
 }
 
 void func_09C7F280_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    Unk09D19760_19030_0 *p;
+    Unk089BDE18 *p;
 
     if (arg0 == 0) {
         return;
@@ -29,7 +30,7 @@ void func_09C7F280_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if ((u8)func_08865BAC(arg0) == 0) {
         return;
     }
-    p = func_09C85698_game_sub(arg2, arg1);
+    p = (Unk089BDE18 *)func_09C85698_game_sub(arg2, arg1);
     if (p == 0) {
         return;
     }
@@ -51,7 +52,7 @@ void func_09C7F280_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     case 7:
         func_09C85760_game_sub(p);
-        *(u16 *)((char *)p + 0x1A0) = arg0->unk324[0];
+        p->unk1A0 = arg0->unk324[0];
         p->unk2B = arg0->unk1E8;
         *(s32 *)&p->unk3C = 0x3E99999A;
         return;

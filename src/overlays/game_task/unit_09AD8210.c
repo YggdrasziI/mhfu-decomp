@@ -8,9 +8,10 @@ typedef int s32;
 typedef unsigned char u8;
 
 #include "unk_records.h"
+#include "unk_objects.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-u8 func_09AD8210_game_task(char *self) {
-    return D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk14C[0] != -1;
+u8 func_09AD8210_game_task(Unk09AC46B0 *self) {
+    return D_09BB89B0_game_task[self->unk1E8].unk14C[0] != -1;
 }

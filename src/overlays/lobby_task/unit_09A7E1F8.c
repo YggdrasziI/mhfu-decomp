@@ -5,6 +5,7 @@
 #include "unk_models.h"
 #include "unk_player.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -57,7 +58,7 @@ static inline u16 equip_file(u8 kind, u8 slot, u16 id, u8 alt, u8 sex, u8 mode) 
 }
 
 void func_09A7E1F8_lobby_task(Unk09B23690 *arg0) {
-    char *obj;
+    Unk088CE05C *obj;
     Info *info;
     s32 slot;
     s32 id;
@@ -65,13 +66,13 @@ void func_09A7E1F8_lobby_task(Unk09B23690 *arg0) {
     u16 id2;
     s32 mode;
 
-    obj = (char *)func_088DCEBC(D_09A4F0C4, 0);
+    obj = func_088DCEBC(D_09A4F0C4, 0);
     info = (Info *)((Queue *)arg0)->pad8;
     info = (Info *)((char *)info + 0x2C);
     slot = ((Queue *)arg0)->info.slot;
-    id = func_088516A4(D_089CC438, *(u8 *)(obj + 0x4E0), slot, ((Queue *)arg0)->info.h2, ((Queue *)arg0)->info.h4 != 0);
+    id = func_088516A4(D_089CC438, obj->unk4E0, slot, ((Queue *)arg0)->info.h2, ((Queue *)arg0)->info.h4 != 0);
     if (info->h4 != 0 && id == 0) {
-        id = *(u8 *)(obj + 0x532);
+        id = obj->unk532;
         mode = 0;
     } else {
         mode = info->h4 != 0;
@@ -79,7 +80,7 @@ void func_09A7E1F8_lobby_task(Unk09B23690 *arg0) {
     switch (arg0->unk420) {
     case 0:
         cur = loaded_file(D_08A62C5C, (u16)((u8)slot + 8));
-        id2 = equip_file(*(u8 *)(obj + 0x4E0), slot, id, 0, *(u8 *)(obj + 0x530), mode);
+        id2 = equip_file(obj->unk4E0, slot, id, 0, obj->unk530, mode);
         if (id2 != cur) {
             func_088DB5C0(D_09A4F0C4, 1, slot);
             arg0->unk420++;
@@ -88,7 +89,7 @@ void func_09A7E1F8_lobby_task(Unk09B23690 *arg0) {
             break;
         }
     case 1:
-        if ((u8)func_088DB4C8(D_09A4F0C4, 1, *(u8 *)(obj + 0x4E0), slot, id, 0, *(u8 *)(obj + 0x530), mode) == 1) {
+        if ((u8)func_088DB4C8(D_09A4F0C4, 1, obj->unk4E0, slot, id, 0, obj->unk530, mode) == 1) {
             arg0->unk420++;
         }
         break;

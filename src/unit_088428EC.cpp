@@ -26,11 +26,11 @@ void func_088428EC(Unk089CBBEC *arg0);
 }
 
 void func_088428EC(Unk089CBBEC *arg0) {
-    Unk088CE05C *p = (Unk088CE05C *)arg0->unk530;
+    Unk09A652A0 *p = (Unk09A652A0 *)(arg0->unk530);
 
     if (p->unk646 == 0) {
         if ((s32)((p->unk410 & 8) != 0) == 1) {
-            if (func_088D7AD8(p, *(u8 *)((char *)p + 0x686), 1) != 0xFF) {
+            if (func_088D7AD8(p, *(u8 *)&p->unk686, 1) != 0xFF) {
                 func_088429EC(arg0, 2);
             }
         }
@@ -44,7 +44,7 @@ void func_088428EC(Unk089CBBEC *arg0) {
         func_088429EC(arg0, 1);
         return;
     default:
-        if (*(u8 *)((char *)p + 0x67C) > 0) return;
+        if (p->unk67C > 0) return;
         if ((s32)((p->unk410 & 8) != 0) != 1) return;
         func_088429EC(arg0, 0);
         return;

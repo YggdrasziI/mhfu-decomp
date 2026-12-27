@@ -7,6 +7,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -39,14 +40,14 @@ void func_088D18F0(UnkObj_A *arg0, float *arg1, s32 arg2);
 void func_088D1978(Unk09A652A0 *arg0, u16 arg1);
 
 void func_088D18F0(UnkObj_A *arg0, float *arg1, s32 arg2) {
-    char *a;
+    UnkObj_A_50 *a;
     UnkObj_A_70 *b;
 
-    a = (char *)&D_09D19760->unk19040[0];
+    a = &D_09D19760->unk19040[0];
     b = &D_09D19760->unk19460[0];
-    func_08862354(arg1, a + 0x10);
-    func_088629DC((UnkObj_A_50 *)a, arg2, 0x80, 0x80, 0x80);
-    func_0886171C((UnkObj_A_50 *)a, 0, b, arg2);
+    func_08862354(arg1, (char *)a->unk10);
+    func_088629DC(a, arg2, 0x80, 0x80, 0x80);
+    func_0886171C(a, 0, b, arg2);
 }
 
 void func_088D1978(Unk09A652A0 *arg0, u16 arg1) {
@@ -116,11 +117,11 @@ void func_088D1978(Unk09A652A0 *arg0, u16 arg1) {
     func_088D18F0(arg0, mtx, id);
 }
 
-u8 func_088D1BA8(UnkObj_A *arg0) {
+u8 func_088D1BA8(Unk09A652A0 *arg0) {
     s16 v;
     u8 r;
 
-    v = *(s16 *)(((char *)arg0 + 0x672));
+    v = *(s16 *)&arg0->unk672;
     if ((u8) func_088D6A1C(arg0, 0xD7) == 1) {
         v = 1.25f * v;
     } else if ((u8) func_088D6A1C(arg0, 0xD8) == 1) {
@@ -136,9 +137,9 @@ u8 func_088D1BA8(UnkObj_A *arg0) {
         r = 3;
     }
     if (((arg0->unk1E6 == D_089CC438->unk28) == 1)) {
-        *(u8 *)((char *)arg0 + 0x60E) = r;
+        arg0->unk60E = r;
     } else {
-        r = *(u8 *)((char *)arg0 + 0x60E);
+        r = (u8)arg0->unk60E;
     }
     return r;
 }

@@ -18,7 +18,7 @@ void func_09AD8708_game_task(Unk09AC46B0 *p, int b) {
     func_09AD8778_game_task(p, 2);
     p->unk4B6 = 2;
     if (b == 0) {
-        *(unsigned char *)((char *)p + 0x5F0) = 5;
+        p->unk5F0 = 5;
     } else {
         p->unk5F2 = 5;
     }

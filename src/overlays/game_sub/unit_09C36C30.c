@@ -52,11 +52,11 @@ extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern u8 func_09C35D88_game_sub(void *seg, Vec *b, Vec *out, f32 *outd, f32 r);
 extern f32 func_09C3DA00_game_sub(Unk09D1A060 *a, Vec *p);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline void vec_zero(Vec *dst) {
@@ -115,7 +115,7 @@ void func_09C36C30_game_sub(Unk09D1A060 *arg0, Vec *pos) {
     Rec *rec;
     f32 outd;
     s32 i;
-    char *e;
+    Unk09AC46B0 *e;
 
     vec_zero(&me.c);
     me.r = 30.0f;
@@ -125,14 +125,14 @@ void func_09C36C30_game_sub(Unk09D1A060 *arg0, Vec *pos) {
         if (e == 0) {
             continue;
         }
-        if ((s32)((*(s32 *)(e + 4) & 4) != 0) != 0) {
+        if ((s32)((e->unk4 & 4) != 0) != 0) {
             continue;
         }
         if ((u8)func_08865BAC((UnkObj_A *)e) == 0) {
             continue;
         }
         vec_copy(&cur, pos);
-        rec = (Rec *)D_09BB89B0[*(u8 *)(e + 0x1E8)].unk50;
+        rec = (Rec *)D_09BB89B0[e->unk1E8].unk50;
         while (rec->id != -1) {
             if ((rec->f8 & 4) || (rec->f9 & 2) || (rec->f9 & 8) || (rec->fA & 8) || (rec->fA & 2) || (rec->fB & 2)) {
                 rec++;

@@ -62,7 +62,7 @@ void func_09C29B48_game_sub(void)
     s8 *p;
 
     for (j = 0; j < 32; j++) {
-        *(s16 *)((char *)D_089CC438 + j * 4 + 0x390) = 0;
+        *(s16 *)&D_089CC438->unk390[j].unk0 = 0;
         D_089CC438->unk390[j].unk2 = 0;
     }
     k = ((char *)D_09B23938)[3];
@@ -92,7 +92,7 @@ void func_09C29B48_game_sub(void)
         while (e->id != 0) {
             p = flag == 0 ? e->r : e->r2;
             if (r < p[k]) {
-                *(s16 *)((char *)D_089CC438 + i * 4 + 0x390) = e->id;
+                *(s16 *)&D_089CC438->unk390[i].unk0 = e->id;
                 D_089CC438->unk390[i].unk2 = e->val;
                 break;
             }

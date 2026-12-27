@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_lists.h"
+#include "unk_nodes.h"
 
 #pragma exceptions off
 
@@ -53,7 +54,7 @@ void Unk089BEC5C::func_09D1E0D8_em54(Unk09C18FD0_502C *src, Vec *pos, u8 step) {
     char *mem;
     Unk089BEC5C *p;
 
-    if ((u8)func_08865BAC((UnkObj_A *)((char *)src->unk10)) == 0) {
+    if ((u8)func_08865BAC(src->unk10) == 0) {
         return;
     }
     if (src->unkD >= 5) {

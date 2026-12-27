@@ -5,6 +5,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_equip.h"
 
 /* func_08830078
  *
@@ -34,11 +35,11 @@ extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
-extern u8 func_088303E8(Unk089CBBEC *, char *, s32, char *);
+extern u8 func_088303E8(Unk089CBBEC *, Unk089CC438_4C0 *, s32, Unk089CC438_4C0 *);
 extern void func_08832F20(Unk089CBBEC *, s16, s16, u8, u8, s32);
-extern void func_0881EE84(Unk089CBBEC *, char *, s16, s16, s32, char *, void *, s32);
+extern void func_0881EE84(Unk089CBBEC *, Unk089CC438_4C0 *, s16, s16, s32, Unk089CC438_4C0 *, void *, s32);
 
-s32 func_08830078(Unk089CBBEC *arg0, char *arg1, s16 arg2, s16 arg3, s32 arg4, char *arg5, s32 arg6) {
+s32 func_08830078(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, s16 arg2, s16 arg3, s32 arg4, Unk089CC438_4C0 *arg5, s32 arg6) {
     u16 *pb;
     u16 *pa;
     u8 c;
@@ -49,10 +50,10 @@ s32 func_08830078(Unk089CBBEC *arg0, char *arg1, s16 arg2, s16 arg3, s32 arg4, c
     pb = &D_0893875A[arg6].v;
     pa = &D_08938758[arg6].v;
     func_0882DCA0(arg0, arg2, arg3, *pa, *pb, 0xFF);
-    if (arg1 != 0 && *(u16 *)(arg1 + 2) == 0) {
+    if (arg1 != 0 && arg1->unk2 == 0) {
         arg1 = 0;
     }
-    if (arg5 != 0 && *(u16 *)(arg5 + 2) == 0) {
+    if (arg5 != 0 && arg5->unk2 == 0) {
         arg5 = 0;
     }
     if (!(arg4 & 8)) {
@@ -62,7 +63,7 @@ s32 func_08830078(Unk089CBBEC *arg0, char *arg1, s16 arg2, s16 arg3, s32 arg4, c
         arg5 = 0;
     }
     func_08890DE8(D_08A631A8, 14, 14);
-    if (arg1 != 0 && *(u16 *)(arg1 + 2) > 0x5DC) {
+    if (arg1 != 0 && arg1->unk2 > 0x5DC) {
         func_08890E38(D_08A631A8, c);
         func_08891474(D_08A631A8, (s16)(arg2 + 0x2A), (s16)(arg3 + 8), D_08938478,
                       func_0885151C(D_089CC438, D_089AC8E4));

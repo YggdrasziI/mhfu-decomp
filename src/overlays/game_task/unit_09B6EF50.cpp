@@ -5,6 +5,7 @@
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -96,7 +97,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     static inline void name(char *o) { \
         PMF pm = method; \
         if (pm) { \
-            *(PMF *)(o + 0x78) = pm; \
+            *(PMF *)((char *)o + 0x78) = pm; \
         } \
     }
 
@@ -106,12 +107,12 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline void hit_step(Unk09C18FD0_502C *o, char *e) {
+static inline void hit_step(Unk089BD3A0 *o, char *e) {
     switch (*(u8 *)(e + 0x26)) {
     case 0:
         *(u8 *)(e + 0x26) += 1;
-        if (*(u8 *)((char *)o + 0xE0) == 0 && o->unk18 == cur_id(D_089CC438)) {
-            func_09C859A8((Vec *)((char *)o + 0x40), (s32 *)((char *)o + 0x90), (Vec *)((char *)o + 0x50), 4, 0);
+        if (o->unkE0 == 0 && o->unk18 == cur_id(D_089CC438)) {
+            func_09C859A8(&o->unk40, o->unk90, &o->unk50, 4, 0);
         }
         break;
     case 1:
@@ -128,9 +129,9 @@ static inline void hit_step(Unk09C18FD0_502C *o, char *e) {
 void Unk089BD3A0::vfunc_34() {
     Vec d;
     Vec t;
-    Unk09C18FD0_502C *o = this;
+    Unk089BD3A0 *o = this;
     char *e = (char *)o + 0xF0;
-    char *old;
+    UnkObj_A *old;
     u32 yaw;
     u32 pitch;
 
@@ -141,7 +142,7 @@ void Unk089BD3A0::vfunc_34() {
     if ((u8)o->func_09B68068_game_task(o->unkD0) == 0) {
         o->unk8B = 0xFE;
         o->unk14 = 0;
-        vec_sub_from((Vec *)((char *)o + 0x40), (Vec *)((char *)o + 0x50), &d);
+        vec_sub_from(&o->unk40, &o->unk50, &d);
         yaw = rad_to_ang(func_09B6F610_game_task(d.x, d.z));
         pitch = rad_to_ang(-func_09B6F610_game_task(d.y, func_09B6F5E8_game_task(d.x * d.x + d.z * d.z)));
         pitch = (u16)(pitch + (u16)(-(RND() & 0x7FF) - 0x300));
@@ -152,11 +153,11 @@ void Unk089BD3A0::vfunc_34() {
         o->unkB0.x = 0.0f;
         o->unkB0.y = -1.5f - (f32)(RND() & 0x1F) / 32.0f;
         o->unkB0.z = 0.0f;
-        vec_rot_x((Vec *)((char *)o + 0xA0), ANG(pitch));
-        vec_rot_y((Vec *)((char *)o + 0xA0), ANG(yaw));
+        vec_rot_x(&o->unkA0, ANG(pitch));
+        vec_rot_y(&o->unkA0, ANG(yaw));
     } else {
         o->unk8B = 0xFF;
-        old = ((char *)o->unk10);
+        old = o->unk10;
         o->unk15 = o->unk68->unk1E6;
         o->unkF = o->unk68->unk1E9;
         o->unk10 = o->unk68;
@@ -164,10 +165,10 @@ void Unk089BD3A0::vfunc_34() {
         this->func_09B674C0_game_task(o->unk68, 0x22, D_09BFE6D8_game_task);
         o->unk34 = D_09BFE370_game_task[o->unk26];
         o->unk38 = 0;
-        vec_copy((Vec *)((char *)o + 0x40), (Vec *)(e + 0x10));
-        vec_copy((Vec *)(old + 0x200), &t);
+        vec_copy(&o->unk40, (Vec *)(e + 0x10));
+        vec_copy(&old->unk200, &t);
         t.y += 100.0f;
-        vec_sub(&t, (Vec *)((char *)o + 0x40), &d);
+        vec_sub(&t, &o->unk40, &d);
         yaw = rad_to_ang(func_09B6F610_game_task(d.x, d.z));
         pitch = rad_to_ang(-func_09B6F610_game_task(d.y, func_09B6F5E8_game_task(d.x * d.x + d.z * d.z)));
         o->unk90[0] = pitch;
@@ -176,12 +177,12 @@ void Unk089BD3A0::vfunc_34() {
         o->unkA0.x = 0.0f;
         o->unkA0.y = 0.0f;
         o->unkA0.z = 100.0f;
-        vec_rot_x((Vec *)((char *)o + 0xA0), ANG(o->unk90[0]));
-        vec_rot_y((Vec *)((char *)o + 0xA0), ANG(o->unk90[1]));
+        vec_rot_x(&o->unkA0, ANG(o->unk90[0]));
+        vec_rot_y(&o->unkA0, ANG(o->unk90[1]));
         o->unkB0.x = 0.0f;
         o->unkB0.y = -1.5f;
         o->unkB0.z = 0.0f;
-        vec_copy((Vec *)((char *)o + 0x40), (Vec *)((char *)o + 0x50));
+        vec_copy(&o->unk40, &o->unk50);
         this->func_09B726A0_game_task(2);
     }
     set_F68((char *)o);

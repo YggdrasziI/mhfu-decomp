@@ -13,6 +13,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 /* Scene state machine step (state at +0x1C): talk to an npc under its own
  * camera, then sets the next step at +0x2C (pointer to member). C++ for the
@@ -58,11 +59,11 @@ extern void func_08824B14(Unk089CBBEC *, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_09C29E40(Unk09CFBBF0 *);
 extern void func_09C2C0F8(Unk09D19760 *);
-extern void func_09C57BA0(char *, s32);
+extern void func_09C57BA0(UnkObj_A *, s32);
 extern void func_09C94810(char *, char *);
-extern void func_09C9A010(char *);
+extern void func_09C9A010(UnkObj_A *);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
-extern void func_09AB5018_lobby_task(char *);
+extern void func_09AB5018_lobby_task(Unk089BAF3C *);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
 extern void func_09ADC250_lobby_task(Unk09B23A98 *);
@@ -84,7 +85,7 @@ static inline u8 busy(void) {
 void Unk09A0FDC4::func_09A755A8_lobby_task() {
     f32 fov1;
     f32 fov2;
-    Unk088CE05C *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk089BAF3C *pl = (Unk089BAF3C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     Unk089CC438_6A238 *quest = &D_089CC438->unk4A0.unk69D98;
 
     if (func_088855C4(D_08A62D8C, 6, 0xC0, 0xB) != 0) {
@@ -126,8 +127,8 @@ void Unk09A0FDC4::func_09A755A8_lobby_task() {
         }
         func_09ABD3B8_lobby_task(r, 0, 0x80);
         D_09CFBBF0->unk8 = 0;
-        func_09AB5018_lobby_task((char *)pl);
-        *(s32 *)((char *)pl + 0x2F4) = 0;
+        func_09AB5018_lobby_task(pl);
+        *(s32 *)&pl->unk2F4 = 0;
         func_09C2C0F8(D_09D19760);
         STATE(this)++;
         break;
@@ -220,8 +221,8 @@ void Unk09A0FDC4::func_09A755A8_lobby_task() {
             for (i = 0; i < list->vfunc_40() && i < n + 1; i++) {
                 func_09C94810(list->vfunc_44() + i * 0x20, list->vfunc_3C(i));
             }
-            func_09C9A010((char *)pl);
-            func_09C57BA0((char *)pl, 1);
+            func_09C9A010(pl);
+            func_09C57BA0(pl, 1);
             if (quest->unk6 & 8) {
                 Vec pos = { 10710.0f, 310.0f, 10576.0f, 0.0f };
 

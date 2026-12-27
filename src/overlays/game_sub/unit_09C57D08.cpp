@@ -268,8 +268,8 @@ void Unk089BDB98::vfunc_10(Unk09D19760_19BC0 *arg1) {
     D_089CC000 += 1;
     *D_089CC000 = 0xE7000001;
     D_089CC000 += 1;
-    c = ((Unk088CE05C *)this->unkC)->vfunc_30();
-    ((Unk088CE05C *)this->unkC)->vfunc_34(&sx, &sy);
+    c = (this->unkC)->vfunc_30();
+    (this->unkC)->vfunc_34(&sx, &sy);
     switch (this->unk24) {
     case 0:
     case 3:
@@ -296,37 +296,37 @@ void Unk089BDB98::vfunc_10(Unk09D19760_19BC0 *arg1) {
         scale.m[10] = 1.0f;
         for (i = 0; i < 2; i++) {
             if (i == 0) {
-                p = func_08865F68((UnkObj_A *)this->unkC, 5);
+                p = func_08865F68(this->unkC, 5);
                 pos.x = *(f32 *)(p + 0x30);
                 pos.y = *(f32 *)(p + 0x34);
                 pos.z = *(f32 *)(p + 0x38);
             } else {
-                p = func_08865F68((UnkObj_A *)this->unkC, 8);
+                p = func_08865F68(this->unkC, 8);
                 pos.x = *(f32 *)(p + 0x30);
                 pos.y = *(f32 *)(p + 0x34);
                 pos.z = *(f32 *)(p + 0x38);
             }
-            if (*((u8 *)((Unk088CE05C *)this->unkC) + 0x1E9) == 0) {
-                if ((u8)func_088DAC58((UnkObj_A *)this->unkC) == 1) {
+            if (*((u8 *)(this->unkC) + 0x1E9) == 0) {
+                if ((u8)func_088DAC58(this->unkC) == 1) {
                     pos.y = pos.y - 13.0f;
                     y = func_09C3DA00_game_sub(D_09D1A060_game_sub, &pos);
                     if (y >= pos.y) {
                         y = pos.y;
                     }
                 } else {
-                    y = *(f32 *)((char *)this->unkC + 0x2CC);
+                    y = this->unkC->unk2CC;
                 }
             } else {
                 y = pos.y - 12.0f;
             }
             {
-                char *r = (char *)D_09A4F060->unk0;
-                vec_set(&cam, *(f32 *)(r + 0x3A4), *(f32 *)(r + 0x3A8), *(f32 *)(r + 0x3AC), 0.0f);
+                Unk09A4F060_0 *r = D_09A4F060->unk0;
+                vec_set(&cam, r->unk3A4[0], r->unk3A4[1], r->unk3A4[2], 0.0f);
             }
             d.y = 0.0f;
             d.w = 0.0f;
-            d.x = *(f32 *)((char *)this->unkC + 0x200) - cam.x;
-            d.z = *(f32 *)((char *)this->unkC + 0x208) - cam.z;
+            d.x = this->unkC->unk200.x - cam.x;
+            d.z = this->unkC->unk200.z - cam.z;
             vec_normalize(&d, &d);
             ai = (s32)(0.5f + 65536.0f * atan2_vfpu(-d.z, d.x) / 6.2831855f);
             ang = 6.2831855f * (360.0f * (s32)(u16)(ai + 0x4000) / 65536.0f / 360.0f);

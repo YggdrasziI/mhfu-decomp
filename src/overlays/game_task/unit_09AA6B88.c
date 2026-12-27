@@ -15,11 +15,11 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
@@ -36,7 +36,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
 
 s32 func_09AA6B88_game_task(Unk09A652A0 *self) {
     s32 i;
-    char *e;
+    Unk09AC46B0 *e;
     f32 d;
 
     if (D_089CC438->unk10 != 0) {
@@ -47,13 +47,13 @@ s32 func_09AA6B88_game_task(Unk09A652A0 *self) {
         if (e == 0) {
             continue;
         }
-        if (*(u8 *)(e + 0x1E8) != 10) {
+        if (e->unk1E8 != 10) {
             continue;
         }
-        if (*(u8 *)(e + 0x790) != 1) {
+        if ((u8)e->unk790[0] != 1) {
             continue;
         }
-        dist3((Vec *)(e + 0x200), &self->unk200, &d);
+        dist3(&e->unk200, &self->unk200, &d);
         if (d <= 300.0f) {
             return 1;
         }

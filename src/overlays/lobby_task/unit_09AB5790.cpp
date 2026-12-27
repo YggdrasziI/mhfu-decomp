@@ -6,6 +6,7 @@
 #include "unk_nodes.h"
 #include "unk_classes.h"
 #include "unk_mtx.h"
+#include "unk_model.h"
 
 /* Draws a model in a window: GE state, scissor and vertices by the index at
  * +0x10FE, a camera of its own, the bone matrices (tables by the kind at
@@ -364,7 +365,7 @@ void Unk089BAFB8::vfunc_0C() {
     u8 n;
     u8 *ids;
     Mat *m;
-    char *a;
+    UnkObj_A_50 *a;
     s32 k;
     s32 l;
     u8 n2;
@@ -521,15 +522,15 @@ void Unk089BAFB8::vfunc_0C() {
         }
     }
     if (KIND == 0x11) {
-        a = (char *)&D_09D19760->unk19040[0];
+        a = &D_09D19760->unk19040[0];
         b = (char *)&D_09D19760->unk19460[0];
         mtx_copy(MTX, &world);
         vec_set(&ofs, 0.0f, D_09B08620_lobby_task, D_09B08628_lobby_task, 0.0f);
         vec_rot_y(&ofs, 6.2831855f * (360.0f * (float)this->unk1F4 / 65536.0f / 360.0f) +
                             D_09B07CE4_lobby_task[KIND][0]);
         vec_add((Vec *)&world.m[12], *(Vec *)&world.m[12], ofs);
-        func_08862354(&world, a + 0x10);
-        func_0886171C((UnkObj_A_50 *)a, 0, (UnkObj_A_70 *)b, (u8)(this->unk4E0 + 0x11));
+        func_08862354(&world, (char *)a->unk10);
+        func_0886171C(a, 0, (UnkObj_A_70 *)b, (u8)(this->unk4E0 + 0x11));
     }
     bone2 = mdl->unk110[0];
     if (MODE == 5 && POSE == 7) {

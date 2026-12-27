@@ -17,6 +17,7 @@
 #include "unk_files.h"
 #include "unk_player.h"
 #include "unk_save.h"
+#include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -68,7 +69,7 @@ extern s32 func_0885187C(Unk089CC438 *, s32, s32);
 extern void func_088D2C14(Unk088CE05C *);
 
 s32 func_088C0E58(Unk09A44C60 *arg0) {
-    Unk088CE05C *obj;
+    Unk09A652A0 *obj;
     s16 n;
     Unk089CC438_4A0 *s;
     Slot *d;
@@ -117,15 +118,15 @@ s32 func_088C0E58(Unk09A44C60 *arg0) {
             }
             n = k;
             if ((u8) func_088DBBBC(D_09A4F0C4, n) == 1) {
-                obj = func_088DB608(D_09A4F0C4, n);
-                if (*(u8 *)((char *) obj + 0x4E0) == 0) {
+                obj = (Unk09A652A0 *)func_088DB608(D_09A4F0C4, n);
+                if (obj->unk4E0 == 0) {
                     id = 1;
                 } else {
                     id = 0x32B;
                 }
                 obj->vfunc_24(id, obj->vfunc_20(id), -1);
-                *(s32 *)((char *) obj + 4) |= 4;
-                *(s16 *)((char *) obj + 0x53A) = func_0885187C(D_089CC438, n, 2);
+                obj->unk4 |= 4;
+                obj->unk53A = func_0885187C(D_089CC438, n, 2);
                 func_088D2C14(obj);
                 (arg0->unk998)++;
             }

@@ -142,7 +142,7 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
     s32 j;
     s32 c;
     u8 *ent;
-    char *found;
+    Unk09A0B544_57C *found;
     Elem *e;
     s32 *w;
     Elem *d;
@@ -163,7 +163,7 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
         b = p[1];
         size = 0x2FC;
         memcpy(mp->data.da.hdr, D_089CC438->unk4A0.unk672B8.unk248, 8);
-        memcpy(mp->data.da.body, &((Row *)((char *)&D_089CC438->unk4A0.unk672B8))[a], a != 5 ? 0x2E0 : 0x218);
+        memcpy(mp->data.da.body, &((Row *)&D_089CC438->unk4A0.unk672B8)[a], a != 5 ? 0x2E0 : 0x218);
         m.data.da.a = a;
         m.data.da.b = b;
         break;
@@ -287,7 +287,7 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
         if ((m.data.dl.v = p[0]) == 0) {
             func_088511B4(D_089CC438, (char *)&D_089CC438->unk4A0.unk6974C[*(s32 *)(r + 0x5D8)]);
             for (i = 0; i < arg0->unkEE3; i++) {
-                ent = (u8 *)((char *)&arg0->unk57C[i]);
+                ent = (u8 *)&arg0->unk57C[i];
                 for (j = 0; j < 6; j++) {
                     if ((u8)r[0x5CE + j] < ent[j]) {
                         c = -1;
@@ -301,13 +301,13 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
                 c = 0;
             done:
                 if (c == 0) {
-                    found = (char *)&arg0->unk57C[i];
+                    found = &arg0->unk57C[i];
                     goto end;
                 }
             }
             found = 0;
         end:
-            func_09C278F0(D_09CFBBC8, mp->data.b, found + 8);
+            func_09C278F0(D_09CFBBC8, mp->data.b, (char *)found + 8);
         }
         break;
     }

@@ -30,11 +30,11 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline f32 abs_vfpu(f32 x) {
@@ -49,42 +49,42 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-static inline void set_pmf(char *o) {
+static inline void set_pmf(Unk089BEA4C *o) {
     PMF pm = &Unk09C18FD0_502C::vfunc_24;
 
     if (pm) {
-        *(PMF *)(o + 0x78) = pm;
+        *(PMF *)&o->unk78 = pm;
     }
 }
 
 void Unk089BEA4C::vfunc_20() {
-    char *o = (char *)this;
-    char *e;
+    Unk089BEA4C *o = this;
+    Unk09AC46B0 *e;
     s32 a;
     s32 b;
 
-    e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
+    e = get_entry(D_09C121B0, o->unk15);
     this->func_09B67638_game_task(0x20);
-    this->func_09B674C0_game_task((UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D39588_em20);
-    *(s32 *)(o + 0x34) = D_09D39150_em20[*(u8 *)(o + 0x26)];
-    *(s32 *)(o + 0x38) = 0;
-    *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);
-    if (*(u8 *)(o + 0x1C) != 0) {
-        a = abs_vfpu(*(s16 *)(e + 0x334) % 100);
-        b = abs_vfpu((f32)(u32)*(u16 *)(e + 0x32C));
-        *(u8 *)(o + 0x1C) += (u8)(a - b - 1);
-        if (*(s8 *)(o + 0x1C) < 0) {
-            *(u8 *)(o + 0x1C) = 0;
+    this->func_09B674C0_game_task(e, o->unkD, D_09D39588_em20);
+    o->unk34 = D_09D39150_em20[o->unk26];
+    o->unk38 = 0;
+    o->unk18 = e->unk29A;
+    if (o->unk1C != 0) {
+        a = abs_vfpu(e->unk334[0] % 100);
+        b = abs_vfpu((f32)(u32)e->unk32C[0]);
+        o->unk1C += (u8)(a - b - 1);
+        if ((s8)o->unk1C < 0) {
+            o->unk1C = 0;
         }
     }
     this->func_09B671B8_game_task();
-    if (*(u8 *)(o + 0xD) == 0x16) {
-        vec_copy((Vec *)(o + 0x40), (Vec *)(o + 0xE0));
-        *(f32 *)(o + 0xF0) = 2000.0f;
-        *(u8 *)(o + 0xF4) = 0;
-        *(s16 *)(o + 0xFA) = 5;
-        *(u16 *)(o + 0xF8) = *(u16 *)(o + 0x18);
-        func_09AB37A8(D_09C121B0, (Vec *)(o + 0xE0));
+    if (o->unkD == 0x16) {
+        vec_copy(&o->unk40, (Vec *)((char *)o + 0xE0));
+        *(f32 *)((char *)o + 0xF0) = 2000.0f;
+        *(u8 *)((char *)o + 0xF4) = 0;
+        o->unkFA = 5;
+        *(u16 *)((char *)o + 0xF8) = o->unk18;
+        func_09AB37A8(D_09C121B0, (Vec *)((char *)o + 0xE0));
     }
     set_pmf(o);
 }

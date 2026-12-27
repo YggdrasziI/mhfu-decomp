@@ -37,7 +37,7 @@ void Unk089BE430::func_09CC4190_game_sub(s32 arg1, Vec *arg2, s32 arg3, s32 arg4
     this->unkC = 0;
     PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)((char *)this + 0x1C) = pm;
+        *(PMF *)&this->unk1C = pm;
     }
     this->unk28 = arg1;
     vec_copy(&this->unk40, arg2);

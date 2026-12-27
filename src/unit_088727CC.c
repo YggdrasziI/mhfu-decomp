@@ -7,6 +7,7 @@
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_quest.h"
 #pragma opt_rebuildconditionals off
 typedef int s32;
 typedef short s16;
@@ -20,18 +21,18 @@ extern s16 D_089A818C[][8];
 extern s16 D_089A81DC[][8];
 extern u8 func_0887276C(char *, u8);
 
-static inline s32 rank(char *arg0) {
+static inline s32 rank(Unk08A62C7C *arg0) {
     u16 h = D_089CC438->unk6AF12;
     if (h >= 10000 && h < 20000) {
-        if (*(s8 *)(*(char **)(arg0 + 0x68) + 0x1A) < 7) {
+        if (*(s8 *)(arg0->unk68 + 0x1A) < 7) {
             return 0;
         }
         return 1;
     }
-    if (*(s8 *)(*(char **)(arg0 + 0x68) + 0x1A) < 6) {
+    if (*(s8 *)(arg0->unk68 + 0x1A) < 6) {
         return 2;
     }
-    if (*(s8 *)(*(char **)(arg0 + 0x68) + 0x1A) < 9) {
+    if (*(s8 *)(arg0->unk68 + 0x1A) < 9) {
         return 3;
     }
     return 4;
@@ -47,11 +48,11 @@ void func_088727CC(char *arg0, Unk09AC46B0 *arg1) {
 
     idx = func_0887276C(arg0, arg1->unk1E8);
     g = D_089CC438;
-    k = rank(arg0);
+    k = rank((Unk08A62C7C *)arg0);
     if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
         p = &g->unk4A0.unk6A0AA[k][idx];
     } else {
-        p = (Unk089CC438_6A54A *)((char *)g + 0x388);
+        p = (Unk089CC438_6A54A *)&g->unk388;
     }
     if (p->unk0 == 0) {
         p->unk0 = D_089A818C[k][idx];

@@ -4,6 +4,7 @@
  */
 #include "unk_ui.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 /* func_08842BE4 (ULES01213)
  *
@@ -31,7 +32,7 @@ void func_08842BE4(Unk089CBBEC *arg0, u8 arg1);
 }
 
 void func_08842BE4(Unk089CBBEC *arg0, u8 arg1) {
-    Unk088CE05C *p = arg0->unk530;
+    Unk089BAE28 *p = (Unk089BAE28 *)arg0->unk530;
     u8 r;
     u16 x;
     u16 y;
@@ -48,7 +49,7 @@ void func_08842BE4(Unk089CBBEC *arg0, u8 arg1) {
         y = D_0893B5EE;
         break;
     case 1:
-        x = D_0893B5F0 + (12 - *(u8 *)((char *)p + 0x67D)) * 4;
+        x = D_0893B5F0 + (12 - p->unk67D) * 4;
         y = D_0893B5F2;
         break;
     case 2:
@@ -59,8 +60,8 @@ void func_08842BE4(Unk089CBBEC *arg0, u8 arg1) {
         y = D_0893B5F6;
         break;
     }
-    n = *(u8 *)((char *)p + 0x67D);
-    sel = n - *(u8 *)((char *)p + 0x67C);
+    n = p->unk67D;
+    sel = n - p->unk67C;
     mode = 0x1D;
     if (n > 0) {
         do {

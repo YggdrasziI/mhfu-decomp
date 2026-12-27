@@ -19,6 +19,7 @@
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -77,14 +78,14 @@ extern void func_088912BC(Unk08A631A8 *, s16, s16, void *);
 void func_0887A34C(Unk08A62CB4 *arg0) {
     char text[0x100];
     Unk089CBBEC *g = D_089CBBEC;
-    char *obj;
+    Unk09A652A0 *obj;
     s32 sel;
     s16 x;
 
     ((char *)g)[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8((Unk089CBBEC *)g);
-    obj = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    func_08825DA8(g);
+    obj = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_08879488(arg0);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0x10, 0x10);
@@ -101,11 +102,11 @@ void func_0887A34C(Unk08A62CB4 *arg0) {
         func_0887D02C(0xF4, D_089A88F6, func_09A63198(D_09A44C5C, D_089B53CC), 0x10);
         func_08891474(D_08A631A8, 0xF4, D_089A88F6, &D_089A891C, arg0->unk10.unk4);
     case 3:
-        sprintf(text, func_09A63198(D_09A44C5C, D_089B53CE), -(*(u8 *)(obj + 0x113E) * 10));
+        sprintf(text, func_09A63198(D_09A44C5C, D_089B53CE), -(obj->unk113E * 10));
         func_0887D02C(0xF4, D_089A88F4, text, 0x10);
-        if (*(u8 *)(obj + 0x113E) > 0) {
+        if (obj->unk113E > 0) {
             func_08890DFC(D_08A631A8, D_089A88F8, D_089A88F4);
-            func_08892004(D_08A631A8, func_09A63198(D_09A44C5C, D_089B53D0), *(u8 *)(obj + 0x113E));
+            func_08892004(D_08A631A8, func_09A63198(D_09A44C5C, D_089B53D0), obj->unk113E);
         }
     case 2:
         sprintf(text, func_09A63198(D_09A44C5C, D_089B53D6), D_08A62CB4->unk10.unk8);

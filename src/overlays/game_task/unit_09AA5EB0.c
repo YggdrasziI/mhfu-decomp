@@ -10,7 +10,7 @@ extern Unk089CC438 *D_089CC438;
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 static inline s32 flag8(UnkObj_A *p) { return (p->unk410 & 8) ? 1 : 0; }
 static inline u8 isx(UnkObj_A *p) { u32 w = *(u32 *)&p->unk480; if (flag8(p) == 0 && (w & 0x200)) return 1; return 0; }
-s32 func_09AA5EB0_game_task(UnkObj_A *p) {
+s32 func_09AA5EB0_game_task(Unk09A652A0 *p) {
     s32 r = 0;
     s32 h;
     switch (p->unk1E8) {
@@ -23,8 +23,8 @@ s32 func_09AA5EB0_game_task(UnkObj_A *p) {
     h = p->unk49E;
     if (h >= 120) { r = 3; } else if (h >= 85) { r = 1; } else if (h >= 40) { r = 1; }
     if (p->unk280 == 0) {
-        if (flag8(p) == 0 && isx(p) == 1 && r != 0) {
-            if (func_08865CB8(p, 0, 0x24) == 0 || *(s16 *)((char *)p + 0x630) == 0) return 5;
+        if (flag8((UnkObj_A *)p) == 0 && isx((UnkObj_A *)p) == 1 && r != 0) {
+            if (func_08865CB8((UnkObj_A *)p, 0, 0x24) == 0 || p->unk630 == 0) return 5;
         }
     }
     return r;

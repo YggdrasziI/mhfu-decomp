@@ -219,7 +219,7 @@ void Unk089BEB90::vfunc_10(Unk09C18FD0_50A0 *a1) {
     s16 mode;
     s8 r;
     Part *p;
-    Sub *sub = (Sub *)((char *)this + 0xE0);
+    Sub *sub = (Sub *)&this->unkE0;
 
     k = 1;
     g = D_089CC438;

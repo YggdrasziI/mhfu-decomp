@@ -15,13 +15,13 @@ extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 }
 
 int Unk089BC170::vfunc_DC(unsigned char arg1) {
-    char *other;
+    UnkObj_A *other;
 
     if ((u8)arg1 != 0) {
         return 0;
     }
-    other = ((char *)this->unk5C4);
-    if (other != 0 && this->unk29A == *(u16 *)(other + 0x29A) && (u8)func_08865CB8((UnkObj_A *)other, 0, 6) != 0) {
+    other = (UnkObj_A *)this->unk5C4;
+    if (other != 0 && this->unk29A == other->unk29A && (u8)func_08865CB8(other, 0, 6) != 0) {
         return 1;
     }
     return 0;

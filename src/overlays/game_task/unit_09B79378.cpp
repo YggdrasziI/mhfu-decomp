@@ -55,7 +55,7 @@ extern F3 D_09C01118_game_task[];
 extern void func_08812F64(Unk089CBBE4 *, s32);
 extern void func_08852114(Unk089CC438 *, char *, Vec *, f32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08866284(UnkObj_A *);
@@ -464,7 +464,7 @@ void Unk089BD428::vfunc_24() {
     Vec q;
     Vec z;
     UnkObj_A *own;
-    UnkObj_A *owner;
+    Unk09A652A0 *owner;
     u8 flag;
     Unk089BD428_130 *p;
     Unk089BD428_130 *first;
@@ -482,7 +482,7 @@ void Unk089BD428::vfunc_24() {
     p = this->unk130;
     first = p;
     own = get_entry(D_09C121B0_game_task, this->unk15);
-    owner = this->unk10;
+    owner = (Unk09A652A0 *)this->unk10;
     n = D_09C00D58_game_task[this->unkD];
     end = D_09C00E08_game_task[this->unkD];
     k = D_09C00E60_game_task[this->unkD];
@@ -1713,10 +1713,10 @@ void Unk089BD428::vfunc_24() {
         case 0: {
             f32 rate[3] = {58.0f, 56.0f, 54.0f};
             f = rate[this->unk8B];
-            if (1.0f != *(f32 *)((char *)owner + 0x4B0) && 2.0f == f) {
-                f *= *(f32 *)((char *)owner + 0x4B0);
+            if (1.0f != owner->unk4B0 && 2.0f == f) {
+                f *= owner->unk4B0;
             }
-            if (func_08864348((char *)owner + 0x80, 0, f) || this->unk120 != this->unk10->unk324[0]) {
+            if (func_08864348(&owner->unk80, 0, f) || this->unk120 != this->unk10->unk324[0]) {
                 this->unk112++;
             } else {
                 Mtx m;

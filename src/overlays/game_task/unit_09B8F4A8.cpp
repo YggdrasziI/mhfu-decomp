@@ -3,6 +3,7 @@
  */
 #include "unk_lists.h"
 #include "unk_monsters.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -23,20 +24,20 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void Unk089BD770::vfunc_24() {
-    char *e;
+    Unk09AC46B0 *e;
 
     e = get_entry(D_09C121B0_game_task, this->unk15);
     switch (this->unkD) {
     default:
-        if (*(u16 *)(e + 0x324) == this->unkC2 && this->unk14 != 0) {
+        if (e->unk324[0] == this->unkC2 && this->unk14 != 0) {
             return;
         }
         this->unk14 = 0;
@@ -53,7 +54,7 @@ void Unk089BD770::vfunc_24() {
     case 0x1B:
     case 0x23:
         this->unk1D = 0x63;
-        if (*(u16 *)(e + 0x324) == this->unkC2 && this->unk14 != 0) {
+        if (e->unk324[0] == this->unkC2 && this->unk14 != 0) {
             break;
         }
         this->unk14 = 0;
@@ -68,10 +69,10 @@ void Unk089BD770::vfunc_24() {
         break;
     case 0xB:
     case 0x22:
-        if (*(u16 *)(e + 0x324) == 0x3F9) {
+        if (e->unk324[0] == 0x3F9) {
             this->unk1D = 0x63;
-        } else if (*(u16 *)(e + 0x324) == 0x3F3) {
-            if ((u8)func_08864408((UnkObj_A_80 *)(e + 0x80), 0, 4.0f) != 0) {
+        } else if (e->unk324[0] == 0x3F3) {
+            if ((u8)func_08864408(&e->unk80, 0, 4.0f) != 0) {
                 if (this->unk8A == 0) {
                     this->unk8A += 1;
                     if (this->unkD == 0xB) {
@@ -81,9 +82,9 @@ void Unk089BD770::vfunc_24() {
                     }
                     this->unk34 = D_09C06DF8_game_task[this->unk26];
                     this->unk1D = 8;
-                    this->unkD4 = *(f32 *)(e + 0x220);
-                    vec_copy((Vec *)(e + 0x200), (Vec *)(&this->unk40));
-                    this->unk40.y = *(f32 *)(e + 0x2CC);
+                    this->unkD4 = e->unk220.x;
+                    vec_copy(&e->unk200, (Vec *)(&this->unk40));
+                    this->unk40.y = e->unk2CC;
                 }
             }
         } else {

@@ -43,8 +43,8 @@ void func_088F383C(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
     case 1:
         max = 0;
         for (i = 0; i < 11; i++) {
-            if (max < *(u16 *)((char *)arg2 + 0x628 + i * 2)) {
-                max = *(u16 *)((char *)arg2 + 0x628 + i * 2);
+            if (max < arg2->unk628[i]) {
+                max = arg2->unk628[i];
             }
         }
         arg0->unk1D = 0;

@@ -26,7 +26,7 @@ loop_2:
         temp_a3 = *(char **)(var_t0 + 0x768);
         if ((temp_a3 != 0) && (arg1->unk4AC == *(s16 *)(temp_a3 + 0x2C))) {
             arg1->unk4BC = (s8) *(s8 *)(temp_a3 + 5);
-            func_08872BFC(arg0, ((char *)arg1 + 0x4BC));
+            func_08872BFC(arg0, ((char *)&arg1->unk4BC));
             return;
         }
         var_t1 += 1;

@@ -5,6 +5,7 @@
 #include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
+#include "unk_nodes.h"
 #pragma exceptions off
 
 typedef signed int s32;
@@ -16,12 +17,12 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void Unk089BDA18::vfunc_14(s32 arg1) {
-    char *p = ((char *)this->unk84);
+    UnkObj_A *p = (UnkObj_A *)this->unk84;
 
-    if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)p, p + 0x20, 0);
+    if (p != 0 && (s32)((p->unk4 & 4) != 0) == 0) {
+        func_0884CBD8(D_089CBFFC, 5, p, (char *)&p->unk10[4], 0);
         if ((u8)arg1 == 0) {
-            *(s32 *)(((char *)this->unk84) + 4) |= 4;
+            this->unk84->unk4 |= 4;
         }
     }
     this->func_09B671B0_game_task(arg1);

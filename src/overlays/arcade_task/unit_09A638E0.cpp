@@ -69,7 +69,7 @@ static inline void fade_resume(void) {
     Unk089CC01C *p = D_089CC01C;
 
     if (p->unk1C == 0) {
-        p->unk1C = *(s32 *)((char *)p + 0x30);
+        p->unk1C = p->unk30;
     }
 }
 

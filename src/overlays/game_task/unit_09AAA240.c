@@ -2,20 +2,21 @@
  *
  * Bounds (hypothesis): one function, func_09AAA240_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AAA240_game_task (game_task.ovl, ULES01213) */
 typedef short s16;
 
-void func_09AAA240_game_task(char *p, s16 d)
+void func_09AAA240_game_task(Unk09A652A0 *p, s16 d)
 {
-    *(s16 *)(p + 0x680) += d;
+    p->unk680 += d;
     if (d >= 0) {
-        if (*(s16 *)(p + 0x680) >= 0x2000) {
-            *(s16 *)(p + 0x680) = 0x2000;
+        if (p->unk680 >= 0x2000) {
+            p->unk680 = 0x2000;
         }
     } else {
-        if (*(s16 *)(p + 0x680) <= -0x2000) {
-            *(s16 *)(p + 0x680) = -0x2000;
+        if (p->unk680 <= -0x2000) {
+            p->unk680 = -0x2000;
         }
     }
 }

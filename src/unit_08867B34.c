@@ -55,5 +55,5 @@ void func_08867B34(Unk08A62C5C *a0, char *a1, u8 a2)
     p = func_088B89B0(*slot, 2);
     r = func_08859B44(&a0->unk80000, 0x40, 16);
     func_08862518((UnkObj_A_70 *)(a1 + 0x70), r, p, 0);
-    func_08862518((UnkObj_A_70 *)(a1 + 0x70), r, *(char **)((char *)a0 + 0x80274), 1);
+    func_08862518((UnkObj_A_70 *)(a1 + 0x70), r, ((char *)a0->unk80258[7]), 1);
 }

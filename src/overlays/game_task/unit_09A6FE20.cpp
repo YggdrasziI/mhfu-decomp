@@ -30,13 +30,13 @@ void func_09A6FE20_game_task(Unk09A652A0 *p, u8 a1) {
         p->unk650 = pos[0];
         p->unk654 = pos[1];
         p->unk658 = pos[2];
-        *(u16 *)((char *)p + 0x320) = h;
+        p->unk320 = h;
         func_088D64E0(p, 0x14);
         p->unk322 = b;
         func_09A67778_game_task(p, 0, 0x36, 0x20);
     } else {
         msg[1] = a1;
         func_088AB6D0(D_09A1DAEC, 5, msg);
-        *(u16 *)((char *)p + 0x5EC) = 0;
+        p->unk5EC = 0;
     }
 }

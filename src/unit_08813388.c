@@ -29,8 +29,8 @@ static inline float dist_vfpu(float *a, float *b) {
 }
 
 void func_08813388(Unk089CBBE4 *arg0, s32 arg1) {
-    char *base = (char *)&arg0->unkB0[4];
-    char *p = base + 0xB0;
+    Unk089CBBE4_B0 *base = &arg0->unkB0[4];
+    char *p = (char *)base + 0xB0;
     s32 n;
     char *q;
 
@@ -54,7 +54,7 @@ void func_08813388(Unk089CBBE4 *arg0, s32 arg1) {
             s16 t;
             q = p + n * 16;
             d1 = dist_vfpu((float *)base, (float *)(q + 0x70));
-            d2 = dist_vfpu((float *)(base + 0x10), (float *)(q + 0xA0));
+            d2 = dist_vfpu(base->unk10, (float *)(q + 0xA0));
             t = (s16)(s32)(D_08933A90 * (d1 + d2)) + 1;
             *(s16 *)(p + 0x36) = t;
             *(s16 *)(p + 0x34) = t;

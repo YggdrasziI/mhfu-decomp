@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C386A0_game_sub.
  */
 #include "unk_objects.h"
+#include "unk_nodes.h"
 
 /* func_09C386A0_game_sub: step a record pointer past one 0x28-byte record,
  * or let func_09C38658_game_sub do it when the entry is active. */
@@ -13,11 +14,11 @@ typedef struct Rec {
 
 extern void func_09C38658_game_sub(UnkObj_A *e, Rec **prec);
 
-void func_09C386A0_game_sub(char *p, Rec **prec)
+void func_09C386A0_game_sub(Unk09C18FD0_502C *p, Rec **prec)
 {
-    if (*(u8 *)(p + 0xE) == 0xFF || *(u8 *)(p + 0xF) == 0) {
+    if (p->unkE == 0xFF || p->unkF == 0) {
         *prec = *prec + 1;
     } else {
-        func_09C38658_game_sub((UnkObj_A *)*(char **)(p + 0x10), prec);
+        func_09C38658_game_sub(p->unk10, prec);
     }
 }

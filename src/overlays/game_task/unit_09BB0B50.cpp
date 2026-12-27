@@ -5,6 +5,7 @@
 #include "unk_task.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -26,7 +27,7 @@ extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(Unk089CBBEC *, char *);
 }
 
-extern "C" void func_09BB0B50_game_task(char *o, u8 id) {
+extern "C" void func_09BB0B50_game_task(Unk09A652A0 *o, u8 id) {
     u8 a[4] = {0xE2, 0x99, 0xAA, 0};
     u8 b[4] = {0xEF, 0xBC, 0x9A, 0};
     char buf[256];
@@ -34,8 +35,8 @@ extern "C" void func_09BB0B50_game_task(char *o, u8 id) {
     u8 *p;
     u8 n;
 
-    if ((s32)(*(u16 *)(o + 0x1E6) == D_089CC438->unk28) != 0) {
-        n = *(u8 *)(o + 0x5F1) & 0x3F;
+    if ((s32)(o->unk1E6 == D_089CC438->unk28) != 0) {
+        n = o->unk5F1 & 0x3F;
         sprintf(buf, D_09C0BC10_game_task);
         i = 3;
         p = &D_09C0BC38_game_task[n][3];

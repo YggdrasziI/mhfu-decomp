@@ -3,6 +3,7 @@
  */
 #include "unk_lists.h"
 #include "unk_game.h"
+#include "unk_model.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 typedef int s32;
@@ -110,7 +111,7 @@ static inline u8 is_local(Unk09C18FD0_502C *o) {
 
 void Unk089BD5D8::vfunc_10(Unk09C18FD0_50A0 *pos) {
     f32 m[16] __attribute__((aligned(16)));
-    char *mdl = (char *)&D_09D19760->unk19040[0];
+    UnkObj_A_50 *mdl = &D_09D19760->unk19040[0];
     UnkObj_A_70 *pal = &D_09D19760->unk19460[0];
     s32 id;
     s32 n;
@@ -136,20 +137,20 @@ void Unk089BD5D8::vfunc_10(Unk09C18FD0_50A0 *pos) {
         rot_x(m, 0.0f);
         rot_y(m, ang);
         rot_z(m, 0.0f);
-        func_08862354(m, mdl + 0x10);
+        func_08862354(m, (char *)mdl->unk10);
         id = D_09C03C58_game_task[this->unkD];
         if (id == 0x37) {
             n = func_08862748((UnkObj_A_50_0 *)(*(char **)mdl), id);
             p = func_08862768((UnkObj_A_50_0 *)(*(char **)mdl), id, 0);
             for (i = 0; i < n; i++) {
-                char *c = *(char **)(mdl + 8) + *p * 16;
+                char *c = ((char *)mdl->unk8) + *p * 16;
                 p++;
                 if (i > 0) {
                     *(u8 *)(c + 3) = 0;
                 }
             }
         }
-        func_0886171C((UnkObj_A_50 *)mdl, 0, pal, (u8)id);
+        func_0886171C(mdl, 0, pal, (u8)id);
     }
 }
 

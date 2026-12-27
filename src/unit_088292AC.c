@@ -27,17 +27,17 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Rec *func_08856884(Unk089CC438 *, s32);
-extern s32 func_088295C0(Unk089CBBEC *, char *);
+extern s32 func_088295C0(Unk089CBBEC *, Unk09A652A0 *);
 extern u16 func_088D7AD8(UnkObj_A *, u16, u8);
 extern void func_088D8000(Unk09A652A0 *);
 extern void func_0885C5DC(Rec *, u32);
-extern void func_088D893C(char *);
+extern void func_088D893C(Unk09A652A0 *);
 
 void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
     Rec a;
     Rec b;
     Rec c;
-    char *p;
+    Unk09A652A0 *p;
     Rec *tbl;
     Rec *e;
     volatile Rec *f;
@@ -48,7 +48,7 @@ void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
     u8 s0;
     u8 s1;
 
-    p = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    p = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (arg1 == 0) {
         tbl = func_08856884(D_089CC438, 0);
     } else {
@@ -59,20 +59,20 @@ void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
         if (func_088295C0(arg0, p) < 0) {
             return;
         }
-        *(u16 *)(p + 0x686) = (u8)func_088D7AD8((UnkObj_A *)p, *(u8 *)(p + 0x686), 2);
-        s0 = *(u8 *)(p + 0x67C);
-        s1 = *(u8 *)(p + 0x5F6);
-        func_088D8000((Unk09A652A0 *)p);
-        *(u8 *)(p + 0x67C) = s0;
-        *(u8 *)(p + 0x5F6) = s1;
-        a.key = func_08856884(D_089CC438, *(u16 *)(p + 0x648))->key;
-        if (*(u8 *)(p + 0x686) != 0xFF) {
-            b.key = func_08856884(D_089CC438, *(u8 *)(p + 0x686))->key;
+        p->unk686 = (u8)func_088D7AD8((UnkObj_A *)p, *(u8 *)&p->unk686, 2);
+        s0 = p->unk67C;
+        s1 = p->unk5F6;
+        func_088D8000(p);
+        p->unk67C = s0;
+        p->unk5F6 = s1;
+        a.key = func_08856884(D_089CC438, p->unk648)->key;
+        if (*(u8 *)&p->unk686 != 0xFF) {
+            b.key = func_08856884(D_089CC438, *(u8 *)&p->unk686)->key;
         } else {
             b.key = 0;
         }
-        if (*(u8 *)(p + 0x5F6) != 0xFF) {
-            c.key = func_08856884(D_089CC438, *(u8 *)(p + 0x5F6))->key;
+        if (p->unk5F6 != 0xFF) {
+            c.key = func_08856884(D_089CC438, p->unk5F6)->key;
         }
     }
     j = 0x18;
@@ -108,7 +108,7 @@ void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
             i = 0;
             do {
                     if (e->key == a.key) {
-                        *(u16 *)(p + 0x648) = i;
+                        p->unk648 = i;
                         break;
                     }
                     i++;
@@ -118,18 +118,18 @@ void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
             i = 0;
             do {
                     if (e->key == b.key) {
-                        *(u16 *)(p + 0x686) = (u8)i;
+                        p->unk686 = (u8)i;
                         break;
                     }
                     i++;
                     e++;
             } while (i < 0x18);
-            if (*(u8 *)(p + 0x5F6) != 0xFF) {
+            if (p->unk5F6 != 0xFF) {
                 e = func_08856884(D_089CC438, 0);
                 i = 0;
                 do {
                         if (e->key == c.key) {
-                            *(u8 *)(p + 0x5F6) = i;
+                            p->unk5F6 = i;
                             break;
                         }
                         i++;

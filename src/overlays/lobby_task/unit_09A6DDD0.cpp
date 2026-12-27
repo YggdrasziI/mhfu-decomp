@@ -18,6 +18,7 @@
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 /* Main step of the lobby scene: network check, timers, peers of the session, then
  * the request flags at +0x20 choose the next step at +0x2C (pointer to member).
@@ -68,7 +69,7 @@ extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7C9B8_lobby_task(Unk09B23690 *, s32, char *);
 extern void func_09A7CB38_lobby_task(Unk09B23690 *, s32);
-extern void func_09ABE1C8_lobby_task(char *, s32, char *);
+extern void func_09ABE1C8_lobby_task(Unk089BB034 *, s32, Vec *);
 
 }
 
@@ -187,10 +188,10 @@ void Unk09A0FDC4::func_09A6DDD0_lobby_task() {
     if (D_09B22D70_lobby_task->unk1D > 0) {
         if (--D_09B22D70_lobby_task->unk1D == 0) {
             Unk09B22D70 *q = D_09B22D70_lobby_task;
-            char *npc = ((char *)q->unkC);
+            Unk089BB034 *npc = (Unk089BB034 *)q->unkC;
 
             if (npc != 0) {
-                func_09ABE1C8_lobby_task(npc, q->unk1E, npc + 0x200);
+                func_09ABE1C8_lobby_task(npc, q->unk1E, &npc->unk200);
             }
         }
     }
@@ -224,7 +225,7 @@ void Unk09A0FDC4::func_09A6DDD0_lobby_task() {
     } else if (FLAGS(this) & 4) {
         STATE(this) = 0;
         SET_NEXT(this, func_09A78518_lobby_task);
-        func_08868678(D_08A62C5C, (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+        func_08868678(D_08A62C5C, func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
         func_088DDF50(D_09A4F0D0, 1);
     } else if (FLAGS(this) & 8) {
         {

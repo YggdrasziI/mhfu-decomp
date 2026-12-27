@@ -18,17 +18,17 @@ extern Unk089CC438 *D_089CC438;
 extern u8 *func_0884FC94(Unk089CC438 *, u8);
 extern u8 func_08865BAC(UnkObj_A *);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 s32 func_09AB3B88_game_task(Unk09C121B0 *base, u8 kind, u8 check, u8 alive) {
     u8 *p;
     s32 i;
-    char *e;
+    Unk09AC46B0 *e;
 
     p = func_0884FC94(D_089CC438, kind);
     while (*p != 0xFF) {
@@ -37,13 +37,13 @@ s32 func_09AB3B88_game_task(Unk09C121B0 *base, u8 kind, u8 check, u8 alive) {
             if (e == 0) {
                 continue;
             }
-            if (alive == 1 && *(u8 *)(e + 0x298) == 5) {
+            if (alive == 1 && e->unk298 == 5) {
                 continue;
             }
             if (check == 1 && (u8)func_08865BAC((UnkObj_A *)e) != 1) {
                 continue;
             }
-            if (*(u8 *)(e + 0x1E8) == *p) {
+            if (e->unk1E8 == *p) {
                 return 1;
             }
         }

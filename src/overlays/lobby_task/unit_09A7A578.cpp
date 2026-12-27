@@ -140,13 +140,13 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
     s8 b;
 
     pad = func_0884FB6C(D_089CC438);
-    pl = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_09A7C440_lobby_task(p);
     switch (STATE((char *)p)) {
     case 0:
         if (D_08A62C60->unk74 != 0) {
             STATE((char *)p) = 0x15;
-        } else if (flag((s32 *)((char *)D_08A631A0 + 0xF7A57C), 1) && all_out() && func_09AB1A08_lobby_task(pl) == 0 && func_09AB1A30_lobby_task(pl) == 0) {
+        } else if (flag(&D_08A631A0->unkF7A57C, 1) && all_out() && func_09AB1A08_lobby_task(pl) == 0 && func_09AB1A30_lobby_task(pl) == 0) {
             D_09B22D70_lobby_task->unk0 = 0x28;
             func_088F0020(D_09A5242C);
         } else if ((pad & 8) && D_089CC438->unk10 == 0) {
@@ -199,10 +199,10 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
             D_089CC438->unk10 = 0;
             STATE((char *)p) = 0;
             {
-                Unk088CE05C *me = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+                Unk088CE05C *me = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
                 me->unk484 &= ~0xC000;
-                *(s32 *)((char *)me + 0x2F4) = 0;
+                *(s32 *)&me->unk2F4 = 0;
             }
         }
         break;

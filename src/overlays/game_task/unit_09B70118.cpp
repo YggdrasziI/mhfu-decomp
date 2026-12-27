@@ -21,53 +21,53 @@ extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088DAE98(UnkObj_A *, s32);
 
-static inline u8 is_local(char *owner) {
-    return *(u16 *)(owner + 0x1E6) == D_089CC438->unk28;
+static inline u8 is_local(Unk09A652A0 *owner) {
+    return owner->unk1E6 == D_089CC438->unk28;
 }
 
 void Unk089BD3A0::func_09B70118_game_task() {
-    char *owner = ((char *)this->unk10);
+    Unk09A652A0 *owner = (Unk09A652A0 *)(this->unk10);
     Unk089BD3A0_F0 *sub = &this->unkF0;
 
     this->unkF0.unk36 = 0;
-    if (func_088D6A1C((UnkObj_A *)owner, 0x37) == 1 || func_088D6A1C((UnkObj_A *)owner, 0xD2) == 1) {
+    if (func_088D6A1C(owner, 0x37) == 1 || func_088D6A1C(owner, 0xD2) == 1) {
         sub->unk36 |= 1;
     }
-    if (func_088D6A1C((UnkObj_A *)owner, 0x38) == 1 || func_088D6A1C((UnkObj_A *)owner, 0xD2) == 1) {
+    if (func_088D6A1C(owner, 0x38) == 1 || func_088D6A1C(owner, 0xD2) == 1) {
         sub->unk36 |= 2;
     }
-    if (func_088D6A1C((UnkObj_A *)owner, 0x39) == 1 || func_088D6A1C((UnkObj_A *)owner, 0xD2) == 1) {
+    if (func_088D6A1C(owner, 0x39) == 1 || func_088D6A1C(owner, 0xD2) == 1) {
         sub->unk36 |= 4;
     }
-    if (func_088D6A1C((UnkObj_A *)owner, 0x43) == 1) {
+    if (func_088D6A1C(owner, 0x43) == 1) {
         sub->unk36 |= 8;
     }
-    if (func_088D6A1C((UnkObj_A *)owner, 0xAC) == 1) {
+    if (func_088D6A1C(owner, 0xAC) == 1) {
         sub->unk36 |= 0x10;
-    } else if (func_088D6A1C((UnkObj_A *)owner, 0xAB) == 1) {
-        if (func_088D6A54((UnkObj_A *)owner, 0x24) == 0) {
+    } else if (func_088D6A1C(owner, 0xAB) == 1) {
+        if (func_088D6A54(owner, 0x24) == 0) {
             sub->unk36 |= 0x20;
         }
-    } else if (func_088D6A54((UnkObj_A *)owner, 0x24) == 1) {
+    } else if (func_088D6A54(owner, 0x24) == 1) {
         sub->unk36 |= 0x10;
     }
-    if (func_088D6A54((UnkObj_A *)owner, 0x12)) {
+    if (func_088D6A54(owner, 0x12)) {
         sub->unk36 |= 0x40;
     }
-    if (func_088D6A54((UnkObj_A *)owner, 9)) {
+    if (func_088D6A54(owner, 9)) {
         sub->unk36 |= 0x80;
     }
-    if (func_088D6A1C((UnkObj_A *)owner, 0x44) == 1) {
+    if (func_088D6A1C(owner, 0x44) == 1) {
         sub->unk36 |= 0x100;
     }
-    if ((u8)func_088DAE98((UnkObj_A *)owner, 0x2000) == 1) {
+    if ((u8)func_088DAE98(owner, 0x2000) == 1) {
         if (is_local(owner) == 1) {
-            if (*(u8 *)(owner + 0x606) == 1) {
+            if (owner->unk5F7[15] == 1) {
                 sub->unk36 |= 0x200;
             } else {
                 sub->unk36 |= 0x400;
             }
-        } else if ((s32)((*(s32 *)(owner + 0x614) & 0x80000) != 0) == 0) {
+        } else if ((s32)((owner->unk614 & 0x80000) != 0) == 0) {
             sub->unk36 |= 0x200;
         } else {
             sub->unk36 |= 0x400;

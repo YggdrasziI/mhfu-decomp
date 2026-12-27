@@ -2,6 +2,7 @@
 #include "unk_files.h"
 #include "unk_lists.h"
 #include "unk_objects.h"
+#include "unk_model.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 /* unit_09D4FB08: module em75 (ULES01213)
@@ -152,11 +153,11 @@ static inline void v3_set(f32 *d, f32 x, f32 y, f32 z) {
     d[2] = z;
 }
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline UnkObj_A_50 *get_a(Unk09D19760 *g, u8 i) {
@@ -170,16 +171,16 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, u8 i) {
 void Unk089BF4C4::vfunc_10(Unk09C18FD0_50A0 *arg1) {
     Mtx m;
     Mtx r;
-    char *e;
-    char *mdl;
+    Unk09AC46B0 *e;
+    UnkObj_A_50 *mdl;
     char *tex;
     u32 *dl;
     s8 idx;
     f32 t;
 
     e = get_entry(D_09C121B0, this->unk15);
-    idx = func_088DE060(D_09A4F0D0, *(u8 *)(e + 0x1E8));
-    mdl = (char *)get_a(D_09D19760, idx);
+    idx = func_088DE060(D_09A4F0D0, e->unk1E8);
+    mdl = get_a(D_09D19760, idx);
     tex = (char *)get_b(D_09D19760, idx);
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
@@ -190,18 +191,18 @@ void Unk089BF4C4::vfunc_10(Unk09C18FD0_50A0 *arg1) {
         mtx_scale(&m, sub->unk10.x, sub->unk10.y, sub->unk10.z);
         set_rot_x(&r, -0.08726647f);
         mtx_rot_z(&r, 0.08726647f * (f32)this->unkC2);
-        mul33(&r, &r, func_08865F68((UnkObj_A *)e, 0x1F));
+        mul33(&r, &r, func_08865F68(e, 0x1F));
         mul33(&m, &m, &r);
         v3_set(&m.m[12], this->unk50.x, this->unk50.y, this->unk50.z);
-        func_08862354(&m, mdl + 0x10);
+        func_08862354(&m, (char *)mdl->unk10);
         *D_089CC000 = 0xE7000001;
         dl = D_089CC000;
         D_089CC000 = dl + 1;
         dl[1] = (*(u32 *)&sub->unk8 >> 8) | 0x4B000000;
         D_089CC000++;
-        func_088629DC((UnkObj_A_50 *)mdl, 0, 0xFF, 0xFF, 0xFF);
-        func_08862BB8((UnkObj_A_50 *)mdl, 0, 0xFF);
-        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 0);
+        func_088629DC(mdl, 0, 0xFF, 0xFF, 0xFF);
+        func_08862BB8(mdl, 0, 0xFF);
+        func_0886171C(mdl, 0, (UnkObj_A_70 *)tex, 0);
         *D_089CC000 = 0x4B000000;
         dl = D_089CC000;
         D_089CC000 = dl + 1;
@@ -219,25 +220,25 @@ void Unk089BF4C4::vfunc_10(Unk09C18FD0_50A0 *arg1) {
             mtx_rot_y(&m, sub->unk40.y);
             mtx_rot_z(&m, sub->unk40.z);
             v3_set(&m.m[12], this->unk40.x, this->unk40.y, this->unk40.z);
-            func_08862354(&m, mdl + 0x10);
-            func_088629DC((UnkObj_A_50 *)mdl, 3, 0xFF, 0xFF, 0xFF);
-            func_08862BB8((UnkObj_A_50 *)mdl, 3, sub->unk1);
-            func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 3);
+            func_08862354(&m, (char *)mdl->unk10);
+            func_088629DC(mdl, 3, 0xFF, 0xFF, 0xFF);
+            func_08862BB8(mdl, 3, sub->unk1);
+            func_0886171C(mdl, 0, (UnkObj_A_70 *)tex, 3);
             break;
         case 1:
-            mdl = (char *)&D_09D19760->unk19040[0];
+            mdl = &D_09D19760->unk19040[0];
             tex = (char *)&D_09D19760->unk19460[0];
             t = 5.5f * sub->unkC;
             mtx_scale(&m, t, t, t);
             v3_set(&m.m[12], arg1->unk20.x, arg1->unk20.y, arg1->unk20.z);
-            func_08862354(&m, mdl + 0x10);
-            func_088629DC((UnkObj_A_50 *)mdl, 0x32, 0xFF, 0xFF, 0xFF);
+            func_08862354(&m, (char *)mdl->unk10);
+            func_088629DC(mdl, 0x32, 0xFF, 0xFF, 0xFF);
             t = (this->unk40.y - arg1->unk20.y) / 8000.0f;
             if (t > 0.9f) {
                 t = 0.9f;
             }
-            func_08862BB8((UnkObj_A_50 *)mdl, 0x32, 0xFF - (u8)(255.0f * t));
-            func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 0x32);
+            func_08862BB8(mdl, 0x32, 0xFF - (u8)(255.0f * t));
+            func_0886171C(mdl, 0, (UnkObj_A_70 *)tex, 0x32);
             break;
         }
         break;

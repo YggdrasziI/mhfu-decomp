@@ -42,7 +42,7 @@ void func_09BA0BD8_game_task(Unk09A652A0 *obj, s32 kind) {
     case 0:
         obj->unk614 |= 0x800;
         obj->unk1D7 = 0;
-        *(s16 *)((char *)obj + 0x468) = 0x3C;
+        obj->unk468 = 0x3C;
         switch (kind) {
         case 0:
         default:
@@ -68,14 +68,14 @@ void func_09BA0BD8_game_task(Unk09A652A0 *obj, s32 kind) {
             case 3: {
             s32 a = obj->unk1F4 + 0x2000;
             obj->unk1F4 = a & 0xFFFF;
-            *(s16 *)((char *)obj + 0x320) = a;
+            obj->unk320 = a;
             func_088D5C74(obj, 0x58F, 0, 0);
             break;
         }
             case 4: {
             s32 a = obj->unk1F4 + 0x2000;
             obj->unk1F4 = a & 0xFFFF;
-            *(s16 *)((char *)obj + 0x320) = a;
+            obj->unk320 = a;
             func_088D5C74(obj, 0x593, 0, 0);
             break;
         }
@@ -111,7 +111,7 @@ void func_09BA0BD8_game_task(Unk09A652A0 *obj, s32 kind) {
             break;
         }
         if ((u8)in_range(obj, 72.0f, 98.0f) != 0) {
-            func_09BA2D68_game_task((Unk09A652A0 *)obj, 1);
+            func_09BA2D68_game_task(obj, 1);
         }
         break;
     case 2:
@@ -128,7 +128,7 @@ void func_09BA0BD8_game_task(Unk09A652A0 *obj, s32 kind) {
             break;
         }
         if ((u8)in_range(obj, 78.0f, 104.0f) != 0) {
-            func_09BA2D68_game_task((Unk09A652A0 *)obj, 1);
+            func_09BA2D68_game_task(obj, 1);
         }
         break;
     }

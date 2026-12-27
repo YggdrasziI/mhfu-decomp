@@ -21,17 +21,17 @@ void func_09A91970_game_task(Unk09A652A0 *p)
     b->unk614 &= ~0x200;
     ((u8 *)b)[0x552] = 0;
     if (((u8 *)b)[0x1E8] != 9) {
-        *(u16 *)((u8 *)b + 0x672) = 0;
+        b->unk672 = 0;
     }
     switch (((u8 *)b)[0x299]) {
     case 0:
-        func_09A91A10_game_task((Unk09A652A0 *)(void *)p, 0);
+        func_09A91A10_game_task(p, 0);
         break;
     case 1:
-        func_09A91A10_game_task((Unk09A652A0 *)(void *)p, 1);
+        func_09A91A10_game_task(p, 1);
         break;
     case 2:
-        func_09A91A10_game_task((Unk09A652A0 *)(void *)p, 2);
+        func_09A91A10_game_task(p, 2);
         break;
     }
 }

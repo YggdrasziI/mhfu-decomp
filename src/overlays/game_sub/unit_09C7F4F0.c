@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_vec.h"
+#include "unk_nodes.h"
 
 typedef float f32;
 
@@ -16,13 +17,13 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 }
 
 void func_09C7F4F0_game_sub(Vec *pos, int a1, char a2, int a3, f32 f, char a4) {
-    char *p = (char *)func_09C85698_game_sub(a1, a3);
+    Unk09D19760_19030_0 *p = func_09C85698_game_sub(a1, a3);
 
     if (p != 0) {
-        *(char *)(p + 0x2B) = a2;
-        vec_copy((Vec *)(p + 0x10), pos);
-        *(int *)(p + 0xC) = 0;
-        *(f32 *)(p + 0x3C) = f;
-        *(char *)(p + 0x1A2) = a4;
+        p->unk2B = a2;
+        vec_copy(&p->unk10, pos);
+        *(int *)&p->unkC = 0;
+        p->unk3C = f;
+        *(char *)((char *)p + 0x1A2) = a4;
     }
 }

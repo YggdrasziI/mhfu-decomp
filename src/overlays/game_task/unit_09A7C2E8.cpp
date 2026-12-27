@@ -26,12 +26,12 @@ extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
 extern void func_09A77750_game_task(Unk089BB330 *, u8);
 extern void func_088D8DA4(char *, u8, u8 *, s32, s8);
 
-static inline char *find_entry(Unk09C121B0 *base, s16 id) {
+static inline Unk09AC46B0 *find_entry(Unk09C121B0 *base, s16 id) {
     s32 i;
     for (i = 0; i < 20; i++) {
-        char *e = (char *)base->unk1220[i];
-        if (e != 0 && *(s16 *)(e + 0x4AC) == id) {
-            return (char *)base->unk1220[i];
+        Unk09AC46B0 *e = base->unk1220[i];
+        if (e != 0 && e->unk4AC == id) {
+            return base->unk1220[i];
         }
     }
     return 0;
@@ -66,7 +66,7 @@ void func_09A7C2E8_game_task(Unk089BB330 *self) {
 
     switch (self->unk120C) {
     case 0:
-        e = (UnkObj_A *)find_entry(D_09C121B0_game_task, self->unk1218);
+        e = find_entry(D_09C121B0_game_task, self->unk1218);
         func_09AB1420_game_task(D_09C121B0_game_task, e->unk1E8, 0, buf0);
         vec_copy(&self->unk200, &a0);
         vec_copy(&e->unk200, &b0);
@@ -75,25 +75,25 @@ void func_09A7C2E8_game_task(Unk089BB330 *self) {
         dist3(&b0, &a0, &d0);
         if (d0 - *(f32 *)(buf0 + 0x10) * e->unk220.x > 800.0f) {
             func_09A85200_game_task(self, &e->unk200, 0xFFFF, 0);
-            func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x40E, 0, 0);
+            func_09A75930_game_task(self, 0x40E, 0, 0);
             self->unk15FC = 0x62;
             c0 = 0;
             func_088D8DA4((char *)self, 0x10, &c0, 8, 0);
             self->unk120C = 2;
         } else {
-            func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x3F4, 4, 0);
+            func_09A75930_game_task(self, 0x3F4, 4, 0);
             self->unk15FC = 0x3C;
             self->unk120C = 1;
         }
         break;
     case 1:
-        e = (UnkObj_A *)find_entry(D_09C121B0_game_task, self->unk1218);
+        e = find_entry(D_09C121B0_game_task, self->unk1218);
         if (--self->unk15FC <= 0 || e == 0 ||
             e->unk29A != self->unk29A || e->unk2E4 == 0) {
-            func_09A77750_game_task((Unk089BB330 *)(char *)self, 0x11);
+            func_09A77750_game_task(self, 0x11);
             return;
         }
-        e = (UnkObj_A *)find_entry(D_09C121B0_game_task, self->unk1218);
+        e = find_entry(D_09C121B0_game_task, self->unk1218);
         func_09AB1420_game_task(D_09C121B0_game_task, e->unk1E8, 0, buf1);
         vec_copy(&self->unk200, &a1);
         vec_copy(&e->unk200, &b1);
@@ -101,15 +101,15 @@ void func_09A7C2E8_game_task(Unk089BB330 *self) {
         b1.y = 0.0f;
         dist3(&b1, &a1, &d1);
         if (d1 - *(f32 *)(buf1 + 0x10) * e->unk220.x > 800.0f) {
-            if (func_09A87328_game_task(self, (UnkObj_A *)e) == 1) {
+            if (func_09A87328_game_task(self, e) == 1) {
                 func_09A85200_game_task(self, &e->unk200, 0xFFFF, 0);
-                func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x40E, 0, 0);
+                func_09A75930_game_task(self, 0x40E, 0, 0);
                 self->unk15FC = 0x62;
                 c1 = 0;
                 func_088D8DA4((char *)self, 0x10, &c1, 8, 0);
                 self->unk120C = 2;
             } else {
-                func_09A77750_game_task((Unk089BB330 *)(char *)self, 0x11);
+                func_09A77750_game_task(self, 0x11);
             }
         } else {
             func_09A85200_game_task(self, &e->unk200,
@@ -118,11 +118,11 @@ void func_09A7C2E8_game_task(Unk089BB330 *self) {
         break;
     case 2:
         if (--self->unk15FC <= 0) {
-            func_09A77750_game_task((Unk089BB330 *)(char *)self, 0x11);
+            func_09A77750_game_task(self, 0x11);
         }
         break;
     default:
-        func_09A77750_game_task((Unk089BB330 *)(char *)self, 0x11);
+        func_09A77750_game_task(self, 0x11);
         break;
 }
 }

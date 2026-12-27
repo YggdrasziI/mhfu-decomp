@@ -17,6 +17,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -43,7 +44,7 @@ extern void func_0882AC18(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_08842BE4(Unk089CBBEC *, u8);
 extern void func_088429EC(Unk089CBBEC *, s32);
-extern s32 func_09A6F9A8(char *);
+extern s32 func_09A6F9A8(Unk089BAE28 *);
 extern void func_088415D0(Unk089CBBEC *);
 extern u8 func_088DAB94(UnkObj_A *, s16);
 extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
@@ -63,7 +64,7 @@ static inline float sin_vfpu(float x) {
 }
 
 void func_08841100(Unk089CBBEC *arg0) {
-    Unk088CE05C *p;
+    Unk089BAE28 *p;
     s16 v;
     s16 w;
     u8 alpha;
@@ -73,7 +74,7 @@ void func_08841100(Unk089CBBEC *arg0) {
     if (arg0->unk1194 & 0x10) {
         return;
     }
-    p = (Unk088CE05C *)arg0->unk530;
+    p = (Unk089BAE28 *)(arg0->unk530);
     switch (p->unk1E8) {
     case 10:
         func_08842D3C(arg0);
@@ -108,12 +109,12 @@ void func_08841100(Unk089CBBEC *arg0) {
         break;
     case 9:
         func_08842BE4(arg0, 2);
-        q = (Unk088CE05C *)arg0->unk530;
+        q = arg0->unk530;
         if ((bool) (q->unk410 & 8) == 1) {
-            if (*(u8 *)((char *)q + 0x67C) <= 0) {
+            if (q->unk67C <= 0) {
                 func_088429EC(arg0, 0);
             }
-            if ((u8) func_09A6F9A8((char *)p) == 1) {
+            if ((u8) func_09A6F9A8(p) == 1) {
                 func_088429EC(arg0, 1);
             }
         }

@@ -41,7 +41,7 @@ void Unk089BAD98::func_09A6B4B0_arcade_task() {
         func_09A6C3B0_arcade_task();
         p = D_089CC01C;
         if (p->unk1C == 0) {
-            p->unk1C = *(s32 *)((char *)p + 0x30);
+            p->unk1C = p->unk30;
         }
         func_088B97A0(D_089CC434);
         memcpy(D_089CC438->unk4A0.unk69254.unk24E, this->unkB4, 5);

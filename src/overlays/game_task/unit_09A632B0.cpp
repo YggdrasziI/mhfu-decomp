@@ -31,18 +31,18 @@ static inline char *slot_get(Unk09C121B0 *base, s32 i)
 void Unk09A44C5C::func_09A632B0_game_task() {
     s32 i;
     s32 j;
-    char *p;
+    Unk088CE05C *p;
 
     for (i = 0; i < 4; i++) {
-        p = (char *)func_088DCEBC(D_09A4F0C4, i);
-        if (p != 0 && (s32)((*(s32 *)(p + 0x410) & 0x80) != 0) != 0) {
-            func_09C416E0((UnkObj_A *)p, 1);
+        p = func_088DCEBC(D_09A4F0C4, i);
+        if (p != 0 && (s32)((p->unk410 & 0x80) != 0) != 0) {
+            func_09C416E0(p, 1);
         }
     }
     for (j = 0; j < 20; j++) {
-        p = slot_get(D_09C121B0_game_task, j);
-        if (p != 0 && (s32)((*(s32 *)(p + 0x410) & 0x80) != 0) != 0) {
-            func_09C416E0((UnkObj_A *)p, 1);
+        p = (Unk088CE05C *)slot_get(D_09C121B0_game_task, j);
+        if (p != 0 && (s32)((p->unk410 & 0x80) != 0) != 0) {
+            func_09C416E0(p, 1);
         }
     }
 }

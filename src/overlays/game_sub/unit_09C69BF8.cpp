@@ -180,14 +180,14 @@ void Unk089BDD00::vfunc_1C() {
     Vec src;
     Vec dst;
     Mtx *m;
-    char *owner;
+    UnkObj_A *owner;
     Unk089BDD00_60 *e;
     s16 n;
     s16 i;
     f32 a;
     u8 kind;
 
-    owner = ((char *)this->unkC);
+    owner = this->unkC;
     e = this->unk60;
     this->unk29 = 0;
     this->unk38 = 0;
@@ -195,7 +195,7 @@ void Unk089BDD00::vfunc_1C() {
     n = D_09CE9CA0_game_sub[kind];
     switch (kind) {
     case 0:
-        m = func_08865F68((UnkObj_A *)owner, *(s16 *)(D_09CE9BF0_game_sub + this->unk2B * 32));
+        m = func_08865F68(owner, *(s16 *)(D_09CE9BF0_game_sub + this->unk2B * 32));
         src.w = 1.0f;
         src.z = 1.0f;
         src.y = 0.0f;
@@ -204,7 +204,7 @@ void Unk089BDD00::vfunc_1C() {
         a = atan2_vfpu(-(dst.z - m->m[14]), dst.x - m->m[12]);
         this->unk3A = (u16)(s32)(0.5f + 65536.0f * a / 6.2831855f) + 0x4000;
         this->unk10.x = m->m[12];
-        this->unk10.y = *(f32 *)(owner + 0x2CC);
+        this->unk10.y = owner->unk2CC;
         this->unk10.z = m->m[14];
         break;
     }

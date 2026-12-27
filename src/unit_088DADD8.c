@@ -19,9 +19,9 @@ typedef unsigned int u32;
 extern u8 func_088D6A54(UnkObj_A *, u8);
 
 s32 func_088DADD8(UnkObj_A *arg0) {
-    u32 v = *(u16 *)((char *)arg0 + 0x420);
+    u32 v = arg0->unk420;
 
-    if (func_088D6A54((UnkObj_A *)(char *)arg0, 0x24)) {
+    if (func_088D6A54(arg0, 0x24)) {
         if (arg0->unk5F3 == 1) {
             v = (u16) (u32) (1.05f * (float) v);
         }

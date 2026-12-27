@@ -29,7 +29,7 @@ void Unk089BE250::func_09CBC010_game_sub(s32 arg1, Vec *arg2, s16 arg3, s16 arg4
     this->unkC = 0;
     PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)((char *)this + 0x1C) = pm;
+        *(PMF *)&this->unk1C = pm;
     }
     this->unk28 = arg1;
     this->unk3C = arg2;

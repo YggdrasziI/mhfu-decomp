@@ -11,6 +11,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 #include "unk_records.h"
+#include "unk_objects.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u8 D_09BCCA88_game_task[];
@@ -44,32 +45,32 @@ static inline u16 get_id(u16 id) {
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09AD4C80_game_task(u8 *self) {
+void func_09AD4C80_game_task(Unk09AC46B0 *self) {
     s32 t;
     s16 *list;
 
-    if (self[0x544] == 1) {
-        t = self[0x1E8];
-        if (self[0x545] == D_09BCCA88_game_task[D_09BB89B0_game_task[t].unk152 * 8]) {
+    if (self->unk544 == 1) {
+        t = self->unk1E8;
+        if (self->unk545 == D_09BCCA88_game_task[D_09BB89B0_game_task[t].unk152 * 8]) {
             list = (s16 *)D_09BB89B0_game_task[t].unk1A8[0];
             if (list != 0) {
-                if (self[0x4B9] == 1) {
+                if (self->unk4B9 == 1) {
                     while (*list != -1) {
-                        if (get_id(*list) == get_id(*(u16 *)(self + 0x29A))) {
-                            self[0x546] = 0;
-                            self[0x544] = 0;
-                            self[0x545] = 0;
-                            self[0x53D] = 0;
+                        if (get_id(*list) == get_id(self->unk29A)) {
+                            self->unk546 = 0;
+                            self->unk544 = 0;
+                            self->unk545 = 0;
+                            self->unk53D = 0;
                             return;
                         }
                         list++;
                     }
                 }
             } else {
-                self[0x546] = 0;
-                self[0x544] = 0;
-                self[0x545] = 0;
-                self[0x53D] = 0;
+                self->unk546 = 0;
+                self->unk544 = 0;
+                self->unk545 = 0;
+                self->unk53D = 0;
             }
         }
     }

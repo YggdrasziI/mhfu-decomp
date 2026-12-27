@@ -3,6 +3,7 @@
  */
 #include "unk_lists.h"
 #include "unk_monsters.h"
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -13,24 +14,24 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 extern "C" {
 
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern s32 func_09B50800_game_task(char *);
+extern s32 func_09B50800_game_task(Unk09AC46B0 *);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void Unk089BD8C4::vfunc_24() {
-    char *e;
+    Unk09AC46B0 *e;
 
     e = get_entry(D_09C121B0_game_task, this->unk15);
     switch (this->unkD) {
     case 0:
     case 2:
         this->unk1D = 0x63;
-        if (*(u8 *)(e + 0x298) != 3) {
+        if (e->unk298 != 3) {
             this->unk14 = 0;
         }
         if ((u8)func_09B50800_game_task(e) == 0) {
@@ -43,7 +44,7 @@ void Unk089BD8C4::vfunc_24() {
         this->unk1D = 0x63;
         break;
     case 1:
-        this->unk66 = *(s32 *)(e + 0x1F4);
+        this->unk66 = e->unk1F4;
         if (this->unk1D > 99) {
             this->unk1E = 35;
         } else if (this->unk1D > 50) {
@@ -55,7 +56,7 @@ void Unk089BD8C4::vfunc_24() {
         }
         break;
     }
-    if (*(u16 *)(e + 0x324) == this->unkC2 && this->unk14 != 0 && *(u8 *)(e + 0x1D4) < 2) {
+    if (e->unk324[0] == this->unkC2 && this->unk14 != 0 && e->unk1D4 < 2) {
         return;
     }
     this->unk14 = 0;

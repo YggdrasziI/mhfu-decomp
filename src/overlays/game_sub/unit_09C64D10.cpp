@@ -224,7 +224,7 @@ void Unk089BDC88::vfunc_10(Unk09D19760_19BC0 *arg1) {
     f32 fb;
     Mtx m;
     Vec scale;
-    char *owner;
+    UnkObj_A *owner;
     Mtx *src;
     f32 a;
     u16 ang;
@@ -233,7 +233,7 @@ void Unk089BDC88::vfunc_10(Unk09D19760_19BC0 *arg1) {
     s16 n;
     u16 k;
 
-    owner = ((char *)(((void *)this->unkC)));
+    owner = this->unkC;
     k = 1;
     switch (this->unk24) {
     case 0:
@@ -245,7 +245,7 @@ void Unk089BDC88::vfunc_10(Unk09D19760_19BC0 *arg1) {
         switch (this->unk29) {
         case 1:
             n = 10;
-            src = func_08865F68((UnkObj_A *)owner, 2);
+            src = func_08865F68(owner, 2);
             mtx33_copy(&m, src);
             rot_xyz(&m, ANG(this->unk3A), ANG(this->unk2A << 8), ANG(this->unk2B << 8));
             break;
@@ -255,13 +255,13 @@ void Unk089BDC88::vfunc_10(Unk09D19760_19BC0 *arg1) {
             *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
             D_089CC000 += 1;
             m2 = 8;
-            src = func_08865F68((UnkObj_A *)owner, 2);
+            src = func_08865F68(owner, 2);
             mtx_copy(&m, src);
             func_08862354(&m, (char *)this->unk2C->unk10);
             func_088629DC(this->unk2C, (u16)m2, col.c.b0, col.c.b1, col.c.b2);
             func_0886171C(this->unk2C, 0, this->unk30, (u8)m2);
             mtx_identity(&m);
-            src = func_08865F68((UnkObj_A *)owner, 0x17);
+            src = func_08865F68(owner, 0x17);
             mtx33_copy(&m, src);
             break;
         default:
@@ -327,10 +327,10 @@ void Unk089BDC88::vfunc_10(Unk09D19760_19BC0 *arg1) {
         default:
             return;
         }
-        scale.x *= this->unk3C * *(f32 *)(owner + 0x220);
-        scale.y *= this->unk3C * *(f32 *)(owner + 0x224);
-        scale.z *= this->unk3C * *(f32 *)(owner + 0x228);
-        a = a * (*(u8 *)(owner + 0x230) / 255.0f);
+        scale.x *= this->unk3C * owner->unk220.x;
+        scale.y *= this->unk3C * owner->unk220.y;
+        scale.z *= this->unk3C * owner->unk220.z;
+        a = a * (owner->unk230 / 255.0f);
         a = a * (-1.0f + 2.0f * this->unk3C);
         if (a < 0.0f) {
             a = 0.0f;
@@ -351,14 +351,14 @@ void Unk089BDC88::vfunc_10(Unk09D19760_19BC0 *arg1) {
         rot_y(&m, ANG(this->unk3A));
         mode = this->unk2B - 1;
         col.c.b0 = col.c.b1 = col.c.b2 = 0xFF;
-        col.c.b3 = *(u8 *)(owner + 0x230);
+        col.c.b3 = owner->unk230;
         break;
     case 4:
-        src = func_08865F68((UnkObj_A *)owner, 0xB);
+        src = func_08865F68(owner, 0xB);
         mtx_copy(&m, src);
         mode = this->unk2B - 1;
         col.c.b0 = col.c.b1 = col.c.b2 = 0xFF;
-        col.c.b3 = *(u8 *)(owner + 0x230);
+        col.c.b3 = owner->unk230;
         break;
     case 5:
         k = 2;

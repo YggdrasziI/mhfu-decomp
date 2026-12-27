@@ -170,7 +170,7 @@ void func_09AD3F28_lobby_task(Unk089BB034 *p) {
                 p->unk1D5 += 1;
                 q = (Unk089BB034 *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 1);
                 q->unk1D5 += 1;
-                *(s32 *)((char *)q + 4) &= ~4;
+                q->unk4 &= ~4;
                 p->unk4 |= 4;
             }
             break;

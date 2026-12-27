@@ -27,15 +27,15 @@ char *func_09AC2310_game_task(Unk09AC46B0 *self, char *arg1) {
     s32 n;
     u8 best;
     u8 mask;
-    Unk09AC46B0 *p;
+    Unk088CE05C *p;
 
     if (self->unk503 != 0) {
         mask = 0;
         for (i = 0; i < 4; i++) {
-            p = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, i);
+            p = (Unk088CE05C *)(func_088DCEBC(D_09A4F0C4, i));
             if (p != 0) {
                 if ((self->unk503 & (1 << i)) && self->unk29A == p->unk29A &&
-                    (s32)((*(s32 *)((char *)p + 4) & 1) != 0) != 0) {
+                    (s32)((p->unk4 & 1) != 0) != 0) {
                     mask |= (u8)(1 << i);
                 }
             }
@@ -46,7 +46,7 @@ char *func_09AC2310_game_task(Unk09AC46B0 *self, char *arg1) {
         }
         if (self->unk292 > 0 && self->unk292 <= 3) {
             for (i = 0; i < 4; i++) {
-                p = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, i);
+                p = (Unk088CE05C *)(func_088DCEBC(D_09A4F0C4, i));
                 if (p != 0) {
                     if ((mask & (1 << i)) == 0 || !(p->unk292 > 0 && p->unk292 <= 3)) {
                         mask &= (u8)~(1 << i);
@@ -55,7 +55,7 @@ char *func_09AC2310_game_task(Unk09AC46B0 *self, char *arg1) {
             }
         } else {
             for (i = 0; i < 4; i++) {
-                p = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, i);
+                p = (Unk088CE05C *)(func_088DCEBC(D_09A4F0C4, i));
                 if (p != 0) {
                     if ((mask & (1 << i)) == 0 || !(p->unk292 >= 4 && p->unk292 <= 10)) {
                         mask &= (u8)~(1 << i);

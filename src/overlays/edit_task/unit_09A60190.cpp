@@ -79,7 +79,7 @@ static inline bool busy(void) {
 }
 
 void Unk089BAA80::func_09A60190_edit_task() {
-    char *src = (char *)&D_089CC438->unk4A0;
+    Unk089CC438_4A0 *src = &D_089CC438->unk4A0;
     char *dst = (char *)D_089CC438->unk30;
     s32 i;
 
@@ -120,24 +120,24 @@ void Unk089BAA80::func_09A60190_edit_task() {
             break;
         case 2:
             *(u8 *)dst = 1;
-            *(u8 *)(dst + 0x10) = *(u8 *)(src + 0x13);
-            *(u8 *)(dst + 0x11) = *(u8 *)(src + 0x14);
-            *(u8 *)(dst + 0x12) = *(u8 *)(src + 0x15);
-            *(u8 *)(dst + 0x13) = *(u8 *)(src + 0x16);
-            *(u8 *)(dst + 0x14) = *(u8 *)(src + 0x17);
-            *(s32 *)(dst + 0x2C) = *(s32 *)(src + 0x1C);
-            *(u8 *)(dst + 0x30) = *(u8 *)(src + 0x20);
-            *(u8 *)(dst + 0x31) = *(u8 *)(src + 0x21);
-            *(u16 *)(dst + 0x32) = *(u16 *)(src + 0x22);
-            *(u16 *)(dst + 0x34) = *(u16 *)(src + 0x24);
-            *(S3 *)(dst + 0x36) = *(S3 *)(src + 0x26);
+            *(u8 *)(dst + 0x10) = src->unk13;
+            *(u8 *)(dst + 0x11) = src->unk14;
+            *(u8 *)(dst + 0x12) = src->unk15;
+            *(u8 *)(dst + 0x13) = src->unk16;
+            *(u8 *)(dst + 0x14) = src->unk17;
+            *(s32 *)(dst + 0x2C) = src->unk1C;
+            *(u8 *)(dst + 0x30) = src->unk20[0].unk0;
+            *(u8 *)(dst + 0x31) = src->unk20[0].unk1;
+            *(u16 *)(dst + 0x32) = src->unk20[0].unk2;
+            *(u16 *)(dst + 0x34) = src->unk20[0].unk4;
+            *(S3 *)(dst + 0x36) = *(S3 *)&src->unk20[0].unk6;
             for (i = 0; i < 5; i++) {
-                ((Ent *)(dst + i * 0xC + 0x3C))->b0 = ((Ent *)(src + i * 0xC + 0x2C))->b0;
-                ((Ent *)(dst + i * 0xC + 0x3C))->b1 = ((Ent *)(src + i * 0xC + 0x2C))->b1;
-                ((Ent *)(dst + i * 0xC + 0x3C))->h2 = ((Ent *)(src + i * 0xC + 0x2C))->h2;
-                ((Ent *)(dst + i * 0xC + 0x3C))->h4 = ((Ent *)(src + i * 0xC + 0x2C))->h4;
-                ((Ent *)(dst + i * 0xC + 0x3C))->s6 = ((Ent *)(src + i * 0xC + 0x2C))->s6;
-                *(Name *)(dst + 0x15) = *(Name *)(src + 0x6A79E);
+                ((Ent *)(dst + i * 0xC + 0x3C))->b0 = ((Ent *)((char *)src + i * 0xC + 0x2C))->b0;
+                ((Ent *)(dst + i * 0xC + 0x3C))->b1 = ((Ent *)((char *)src + i * 0xC + 0x2C))->b1;
+                ((Ent *)(dst + i * 0xC + 0x3C))->h2 = ((Ent *)((char *)src + i * 0xC + 0x2C))->h2;
+                ((Ent *)(dst + i * 0xC + 0x3C))->h4 = ((Ent *)((char *)src + i * 0xC + 0x2C))->h4;
+                ((Ent *)(dst + i * 0xC + 0x3C))->s6 = ((Ent *)((char *)src + i * 0xC + 0x2C))->s6;
+                *(Name *)(dst + 0x15) = *(Name *)&src->unk6A79E[0];
             }
             memcpy(src, this->unk7E, 0x12);
             this->unk1C = 4;
@@ -148,7 +148,7 @@ void Unk089BAA80::func_09A60190_edit_task() {
             this->unk24 = 0;
             this->unk28 = 0;
             this->unk1C = 3;
-            this->unk2C = *(s32 *)(src + 0x1C);
+            this->unk2C = src->unk1C;
             SOUND(0x13);
             break;
         case 4:

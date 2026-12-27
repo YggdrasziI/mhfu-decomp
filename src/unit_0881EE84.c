@@ -26,6 +26,7 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_equip.h"
 
 /* func_0881EE84: draws one item description panel by its kind. */
 
@@ -96,7 +97,7 @@ extern u16 D_089AC962;
 extern u16 D_089AC964;
 extern u16 D_089AC974[];
 
-extern char *func_08820DBC(Unk089CBBEC *, u8 *, s32, u8 *);
+extern char *func_08820DBC(Unk089CBBEC *, u8 *, s32, Unk089CC438_4C0 *);
 extern s32 func_0885C83C(Unk08A62C54 *, u8, u16);
 extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
 extern u8 func_088303A0(Unk089CBBEC *, u8);
@@ -112,24 +113,24 @@ extern char *func_088515D0(Unk089CC438 *, u16);
 extern char *func_088515A4(Unk089CC438 *, u16);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
-extern u8 *func_0885CA50(Unk08A62C54 *, u8 *);
-extern s16 func_0885CE38(Unk08A62C54 *, u8 *);
-extern s32 func_0885EAA4(Unk08A62C54 *, u8 *);
+extern u8 *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
+extern s16 func_0885CE38(Unk08A62C54 *, Unk089CC438_4C0 *);
+extern s32 func_0885EAA4(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_08892004(Unk08A631A8 *, char *, ...);
 extern void func_08821080(Unk089CBBEC *, void *, u8 *, s16, s16);
-extern void func_088232A0(Unk089CBBEC *, u8 *, u16, u16, u8 *);
+extern void func_088232A0(Unk089CBBEC *, u8 *, u16, u16, Unk089CC438_4C0 *);
 extern void func_08822210(Unk089CBBEC *, u8 *, u16, u16);
 extern void func_0882217C(Unk089CBBEC *, u8 *, u16, u16);
-extern u16 func_08820B74(Unk089CBBEC *, u8 *, u8 *, u8 *);
+extern u16 func_08820B74(Unk089CBBEC *, Unk089CC438_4C0 *, u8 *, u8 *);
 extern void func_08831274(Unk089CBBEC *, s16, s16, u16 *, s16, s8 *);
 extern void func_08890E40(Unk08A631A8 *, s32);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
-extern void func_088226F0(Unk089CBBEC *, void *, u8 *, u16, u16, u8 *);
+extern void func_088226F0(Unk089CBBEC *, void *, u8 *, u16, u16, Unk089CC438_4C0 *);
 extern void func_088229B8(Unk089CBBEC *, u8 *, u16, u16, u8);
-extern void func_0882148C(Unk089CBBEC *, u8 *, s16, s16, u8 *, u8);
+extern void func_0882148C(Unk089CBBEC *, u8 *, s16, s16, Unk089CC438_4C0 *, u8);
 extern u8 func_08826EF4(Unk089CBBEC *, UnkObj_A *, u8 *);
 extern u8 func_08821B58(Unk089CBBEC *, u8 *, u8 *);
 extern void func_08838894(Unk089CBBEC *, char *, u8 *, s16, s16);
@@ -146,7 +147,7 @@ extern s32 func_088D7F34(char *);
 extern void func_08822594(Unk089CBBEC *, u8 *, u16, u16, s32);
 extern void func_08822C58(Unk089CBBEC *, u8 *, u16, u16, u8, s32);
 
-void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *item2, char *arg6, s32 arg7)
+void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, Unk089CC438_4C0 *item2, char *arg6, s32 arg7)
 {
     Unk089CBBEC *arg0 = a0v;
     s16 sx0;
@@ -182,7 +183,7 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
         rarity = (u8)(cat = 0);
     }
     if (item2 != 0) {
-        cat2 = func_0885CD18(D_08A62C54, item2[1], *(u16 *)(item2 + 2));
+        cat2 = func_0885CD18(D_08A62C54, item2->unk1, item2->unk2);
     } else {
         cat2 = 0;
     }
@@ -222,7 +223,7 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
         case 5: {
             u16 yy;
 
-            rec = func_0885CA50(D_08A62C54, item);
+            rec = func_0885CA50(D_08A62C54, (Unk089CC438_4C0 *)item);
             val = (u16)((*(u16 *)(rec + 0xA) * D_0893ABBC[cat]) / 100);
             col[4] = 0;
             col[3] = 0;
@@ -230,7 +231,7 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
             col[1] = 0;
             col[0] = 0;
             if (item2 != 0) {
-                if (item[1] == item2[1]) {
+                if (item[1] == item2->unk1) {
                     rec2 = func_0885CA50(D_08A62C54, item2);
                     val2 = (u16)((*(u16 *)(rec2 + 0xA) * D_0893ABBC[cat2]) / 100);
                     if (rec2[9] < rec[9]) {
@@ -270,8 +271,8 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
             u8 b0;
             s16 spy;
 
-            val = (u16)((D_0893ABBC[cat] * func_0885CE38(D_08A62C54, item)) / 100);
-            bits = func_08820B74(arg0, item, &b3, &b1);
+            val = (u16)((D_0893ABBC[cat] * func_0885CE38(D_08A62C54, (Unk089CC438_4C0 *)item)) / 100);
+            bits = func_08820B74(arg0, (Unk089CC438_4C0 *)item, &b3, &b1);
             col[7] = 0;
             col[6] = 0;
             col[5] = 0;
@@ -289,7 +290,7 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
                 }
             }
             if (item2 != 0) {
-                if (item[1] == item2[1]) {
+                if (item[1] == item2->unk1) {
                     val2 = (u16)((D_0893ABBC[cat2] * func_0885CE38(D_08A62C54, item2)) / 100);
                     func_08820B74(arg0, item2, &b2, &b0);
                     if (cat2 != 10) {
@@ -298,19 +299,19 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
                         } else if (b3 < b2) {
                             col[1] = 2;
                         }
-                        if ((s8)(*(u16 *)(item2 + 4) & 0xF) < (s8)(*(u16 *)(item + 4) & 0xF)) {
+                        if ((s8)(item2->unk4 & 0xF) < (s8)(*(u16 *)(item + 4) & 0xF)) {
                             col[2] = 4;
-                        } else if ((s8)(*(u16 *)(item + 4) & 0xF) < (s8)(*(u16 *)(item2 + 4) & 0xF)) {
+                        } else if ((s8)(*(u16 *)(item + 4) & 0xF) < (s8)(item2->unk4 & 0xF)) {
                             col[2] = 2;
                         }
-                        if (*(u16 *)(item2 + 4) & 0x40) {
+                        if (item2->unk4 & 0x40) {
                             if (!(*(u16 *)(item + 4) & 0x40)) {
                                 col[3] = 2;
                             }
                         } else if (*(u16 *)(item + 4) & 0x40) {
                             col[3] = 4;
                         }
-                        if (*(u16 *)(item2 + 4) & 0xB0) {
+                        if (item2->unk4 & 0xB0) {
                             if (!(*(u16 *)(item + 4) & 0xB0)) {
                                 col[4] = 2;
                             }
@@ -400,8 +401,8 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
             u16 x2;
             s16 xx;
 
-            rec = func_0885CA50(D_08A62C54, item);
-            dval = (u16)func_0885EAA4(D_08A62C54, item);
+            rec = func_0885CA50(D_08A62C54, (Unk089CC438_4C0 *)item);
+            dval = (u16)func_0885EAA4(D_08A62C54, (Unk089CC438_4C0 *)item);
             col[6] = base;
             col[5] = base;
             col[4] = base;
@@ -409,7 +410,7 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
             col[2] = base;
             col[1] = base;
             col[0] = base;
-            if (item2 != 0 && item[1] == item2[1]) {
+            if (item2 != 0 && item[1] == item2->unk1) {
                 rec2 = func_0885CA50(D_08A62C54, item2);
                 dval2 = (u16)func_0885EAA4(D_08A62C54, item2);
                 if (dval2 < dval) {
@@ -417,9 +418,9 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
                 } else if (dval < dval2) {
                     col[0] = 2;
                 }
-                if (*(u16 *)(item2 + 4) < *(u16 *)(item + 4)) {
+                if (item2->unk4 < *(u16 *)(item + 4)) {
                     col[1] = 4;
-                } else if (*(u16 *)(item + 4) < *(u16 *)(item2 + 4)) {
+                } else if (*(u16 *)(item + 4) < item2->unk4) {
                     col[1] = 2;
                 }
                 if (((s8 *)rec2)[0xD] < ((s8 *)rec)[0xD]) {
@@ -541,7 +542,7 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
                 sub = item[1] - 5;
                 break;
             default:
-                rec = func_0885CA50(D_08A62C54, item);
+                rec = func_0885CA50(D_08A62C54, (Unk089CC438_4C0 *)item);
                 if ((rec[4] & 0xC) == 0xC) {
                     sub = 2;
                 } else if (rec[4] & 4) {
@@ -639,9 +640,9 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
         s32 y3;
         s32 y4;
 
-        func_08821890((Unk089CBBEC *)arg0, arg6);
+        func_08821890(arg0, arg6);
         func_08821A10(arg0, arg6, item);
-        rec = func_0885CA50(D_08A62C54, item);
+        rec = func_0885CA50(D_08A62C54, (Unk089CC438_4C0 *)item);
         mask = *(u32 *)(rec + 0x18);
         add = ~mask & func_088D7DE8(arg6);
         all = mask | add;
@@ -697,7 +698,7 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
     case 7: {
         u8 *rec;
 
-        rec = func_0885CA50(D_08A62C54, item);
+        rec = func_0885CA50(D_08A62C54, (Unk089CC438_4C0 *)item);
         if (kind == 6) {
             func_0882232C(arg0, rec, arg6, item, px, py);
         } else {

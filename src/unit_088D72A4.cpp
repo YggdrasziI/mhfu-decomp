@@ -42,16 +42,16 @@ extern Pair *func_08856884(Unk089CC438 *, s32);
 extern s32 func_088568AC(Unk089CC438 *, u16);
 extern void func_0885ACA0(Unk08A62C50 *, u16);
 extern u8 *func_0885C580(Unk08A62C50 *, u16);
-extern u16 func_088D7AD8(char *, u16, u8);
+extern u16 func_088D7AD8(UnkObj_A *, u16, u8);
 extern void func_088D8000(Unk09A652A0 *);
-extern u16 func_088D81FC(char *, u16, u8);
-extern s32 func_088D839C(char *, s16);
+extern u16 func_088D81FC(Unk09A652A0 *, u16, u8);
+extern s32 func_088D839C(UnkObj_A *, s16);
 
-static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
+static inline bool is_own(Unk09A652A0 *obj) {
+    return obj->unk1E6 == D_089CC438->unk28;
 }
 
-s16 func_088D72A4(char *arg0, u16 arg1, s16 arg2, u8 arg3) {
+s16 func_088D72A4(Unk09A652A0 *arg0, u16 arg1, s16 arg2, u8 arg3) {
     s16 ret;
     s32 off;
     u8 *max;
@@ -86,27 +86,27 @@ s16 func_088D72A4(char *arg0, u16 arg1, s16 arg2, u8 arg3) {
                         func_0885ACA0(D_08A62C50, arg1);
                     }
                     if (D_0899D198[off] == 2) {
-                        if (i == *(u16 *)(arg0 + 0x686)) {
-                            *(u16 *)(arg0 + 0x686) = func_088D7AD8(arg0, i, 2);
-                            func_088D8000((Unk09A652A0 *)arg0);
-                            *(s16 *)(arg0 + 0x642) = *(s16 *)(arg0 + 0x646);
-                            *(u8 *)(arg0 + 0x645) = *(u8 *)(arg0 + 0x67D);
-                            *(u8 *)(arg0 + 0x644) = 0;
-                        } else if (*(u8 *)(arg0 + 0x1E8) == 1 || *(u8 *)(arg0 + 0x1E8) == 5) {
-                            if (*(u16 *)(arg0 + 0x686) == 0xFF) {
-                                *(u16 *)(arg0 + 0x686) = func_088D7AD8(arg0, 0, 2);
-                                func_088D8000((Unk09A652A0 *)arg0);
-                            } else if (func_0885C580(D_08A62C50, *(u16 *)(arg0 + 0x686))[0] != 2) {
-                                *(u16 *)(arg0 + 0x686) = func_088D7AD8(arg0, *(u16 *)(arg0 + 0x686), 0);
-                                func_088D8000((Unk09A652A0 *)arg0);
+                        if (i == arg0->unk686) {
+                            arg0->unk686 = func_088D7AD8(arg0, i, 2);
+                            func_088D8000(arg0);
+                            arg0->unk642 = arg0->unk646;
+                            arg0->unk645 = arg0->unk67D;
+                            arg0->unk644 = 0;
+                        } else if (arg0->unk1E8 == 1 || arg0->unk1E8 == 5) {
+                            if (arg0->unk686 == 0xFF) {
+                                arg0->unk686 = func_088D7AD8(arg0, 0, 2);
+                                func_088D8000(arg0);
+                            } else if (func_0885C580(D_08A62C50, arg0->unk686)[0] != 2) {
+                                arg0->unk686 = func_088D7AD8(arg0, arg0->unk686, 0);
+                                func_088D8000(arg0);
                             }
                         }
                     }
                     ret = 0;
-                    if (func_0885C580(D_08A62C50, *(s16 *)(arg0 + 0x648))[1] == 1) {
+                    if (func_0885C580(D_08A62C50, (s16)arg0->unk648)[1] == 1) {
                         break;
                     }
-                    *(u16 *)(arg0 + 0x648) = func_088D81FC(arg0, *(u16 *)(arg0 + 0x648), 0);
+                    arg0->unk648 = func_088D81FC(arg0, arg0->unk648, 0);
                     break;
                 }
             }
@@ -147,11 +147,11 @@ s16 func_088D72A4(char *arg0, u16 arg1, s16 arg2, u8 arg3) {
                     }
                 }
                 if (D_0899D198[off] == 2) {
-                    if (i == *(u16 *)(arg0 + 0x686)) {
-                        *(s16 *)(arg0 + 0x642) = *(s16 *)(arg0 + 0x646) = func_08856884(D_089CC438, *(u16 *)(arg0 + 0x686))->unk2;
-                        if (*(s16 *)(arg0 + 0x646) < *(u8 *)(arg0 + 0x67C)) {
-                            *(u8 *)(arg0 + 0x67C) = *(s16 *)(arg0 + 0x646);
-                            *(u8 *)(arg0 + 0x644) = *(u8 *)(arg0 + 0x67C);
+                    if (i == arg0->unk686) {
+                        arg0->unk642 = arg0->unk646 = func_08856884(D_089CC438, arg0->unk686)->unk2;
+                        if (arg0->unk646 < arg0->unk67C) {
+                            arg0->unk67C = arg0->unk646;
+                            arg0->unk644 = arg0->unk67C;
                         }
                     }
                 }

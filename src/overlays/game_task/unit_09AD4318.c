@@ -190,7 +190,7 @@ u8 func_09AD4318_game_task(Unk09AC46B0 *self, f32 range, f32 height, u16 ang) {
     f32 z;
     u8 i;
     u8 found;
-    char *e;
+    Unk088CE05C *e;
     f32 dy;
     f32 dist;
     f32 dx;
@@ -209,27 +209,27 @@ u8 func_09AD4318_game_task(Unk09AC46B0 *self, f32 range, f32 height, u16 ang) {
     best = 0.0f;
     found = 0xFF;
     for (i = 0; i < 4; i++) {
-        e = (char *)func_088DCEBC(D_09A4F0C4, i);
+        e = func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) {
             continue;
         }
-        if (self->unk29A != *(u16 *)(e + 0x29A)) {
+        if (self->unk29A != e->unk29A) {
             continue;
         }
-        dy = *(f32 *)(e + 0x204) - y;
+        dy = e->unk200.y - y;
         if (height != 0.0f && vfabs(dy) > height) {
             continue;
         }
-        dx = *(f32 *)(e + 0x200) - x;
-        dz = *(f32 *)(e + 0x208) - z;
+        dx = e->unk200.x - x;
+        dz = e->unk200.z - z;
         dist = vfsqrt(dx * dx + dz * dz);
         if (range != 0.0f && dist > range) {
             continue;
         }
         d3 = vfsqrt(dist * dist + dy * dy);
         {
-            f32 ez = *(f32 *)(e + 0x208);
-            f32 ex = *(f32 *)(e + 0x200);
+            f32 ez = e->unk200.z;
+            f32 ex = e->unk200.x;
 
             vec_set(&v, x - ex, 0.0f, z - ez);
         }
@@ -251,11 +251,11 @@ u8 func_09AD4318_game_task(Unk09AC46B0 *self, f32 range, f32 height, u16 ang) {
         self->unk542 = found;
         self->unk2F4 = (char *)func_088DCEBC(D_09A4F0C4, self->unk542);
         self->unk2C4 = best;
-        e = ((char *)self->unk2F4);
+        e = (Unk088CE05C *)self->unk2F4;
         if (e != 0) {
             {
-                f32 ez = *(f32 *)(e + 0x208);
-                f32 ex = *(f32 *)(e + 0x200);
+                f32 ez = e->unk200.z;
+                f32 ex = e->unk200.x;
 
                 vec_set(&w, x - ex, 0.0f, z - ez);
             }

@@ -13,17 +13,17 @@ extern "C" {
 
 extern Unk09C121B0 *D_09C121B0;
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void Unk089BF3B4::vfunc_24() {
     char *e;
 
-    e = get_entry(D_09C121B0, this->unk15);
+    e = (char *)get_entry(D_09C121B0, this->unk15);
     if (e == 0) {
         this->unk14 = 0;
         {

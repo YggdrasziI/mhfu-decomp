@@ -93,7 +93,7 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32
 
 void Unk089BE0C0::vfunc_20() {
     Vec v;
-    UnkObj_A *own;
+    Unk09A652A0 *own;
 
     if (this->unkC == 0) {
         finish(this);
@@ -137,12 +137,12 @@ void Unk089BE0C0::vfunc_20() {
         }
         break;
     case 2:
-        own = this->unkC;
+        own = (Unk09A652A0 *)this->unkC;
         func_09ACB3E0(own, this->unk88, this->unk8C, func_08866284(own), 0, &this->unk10, this->unk90);
         break;
     case 4:
-        own = this->unkC;
-        func_08884748(D_08A62D8C, *(u8 *)((char *)own + 0x5F6), this->unk8C, func_08866284(own), 1, &this->unk10, this->unk90, 0, 0);
+        own = (Unk09A652A0 *)this->unkC;
+        func_08884748(D_08A62D8C, own->unk5F6, this->unk8C, func_08866284(own), 1, &this->unk10, this->unk90, 0, 0);
         break;
     default:
         func_08883B54(D_08A62D8C, this->unk84, this->unk88, this->unk8C, 0x60, (u8)((this->unk20 & 0xFF000000) >> 24),

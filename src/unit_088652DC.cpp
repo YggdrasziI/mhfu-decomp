@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_mtx.h"
+#include "unk_classes.h"
 
 typedef unsigned short u16;
 typedef int s32;
@@ -48,32 +49,32 @@ static inline void mtx_mul3(Mtx *dst, Mtx &rb) {
     }
 }
 
-void func_088652DC(char *arg0) {
+void func_088652DC(Unk089BB034 *arg0) {
     Mtx s;
     struct { f32 v[4]; } __attribute__((aligned(16))) ang;
     f32 x;
     f32 y;
     f32 z;
 
-    z = *(f32 *)(arg0 + 0x228);
-    y = *(f32 *)(arg0 + 0x224);
-    x = *(f32 *)(arg0 + 0x220);
+    z = arg0->unk220.z;
+    y = arg0->unk220.y;
+    x = arg0->unk220.x;
     mtx_identity(&s);
     s.m[0] = x;
     s.m[5] = y;
     s.m[10] = z;
-    func_088655F8(ang.v, (u16 *)(arg0 + 0x1F0));
-    func_088655E0((Mtx *)(arg0 + 0x10));
-    func_08865530((Mtx *)(arg0 + 0x10), (Mtx *)(arg0 + 0x10), ang.v[1]);
-    func_08865480((Mtx *)(arg0 + 0x10), (Mtx *)(arg0 + 0x10), ang.v[0]);
-    func_088653D0((Mtx *)(arg0 + 0x10), (Mtx *)(arg0 + 0x10), ang.v[2]);
-    z = *(f32 *)(arg0 + 0x208);
-    y = *(f32 *)(arg0 + 0x204);
-    x = *(f32 *)(arg0 + 0x200);
-    ((Mtx *)(arg0 + 0x10))->m[12] = x;
-    ((Mtx *)(arg0 + 0x10))->m[13] = y;
-    ((Mtx *)(arg0 + 0x10))->m[14] = z;
-    mtx_mul3((Mtx *)(arg0 + 0x10), s);
+    func_088655F8(ang.v, (u16 *)&arg0->unk1F0);
+    func_088655E0((Mtx *)arg0->unk10);
+    func_08865530((Mtx *)arg0->unk10, (Mtx *)arg0->unk10, ang.v[1]);
+    func_08865480((Mtx *)arg0->unk10, (Mtx *)arg0->unk10, ang.v[0]);
+    func_088653D0((Mtx *)arg0->unk10, (Mtx *)arg0->unk10, ang.v[2]);
+    z = arg0->unk200.z;
+    y = arg0->unk200.y;
+    x = arg0->unk200.x;
+    ((Mtx *)arg0->unk10)->m[12] = x;
+    ((Mtx *)arg0->unk10)->m[13] = y;
+    ((Mtx *)arg0->unk10)->m[14] = z;
+    mtx_mul3((Mtx *)arg0->unk10, s);
 }
 
 }

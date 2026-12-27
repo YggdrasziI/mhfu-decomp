@@ -49,7 +49,7 @@ static inline s32 bit_of(u32 m) {
 void func_09C23B20_game_sub(Unk09CFBBC8 *arg0, s8 arg1, s8 arg2, u8 arg3) {
     char buf[0x88];
     char *text;
-    char *e;
+    Unk089CC438_696FC *e;
     s32 off;
     char *box;
     s32 bit;
@@ -69,11 +69,11 @@ void func_09C23B20_game_sub(Unk09CFBBC8 *arg0, s8 arg1, s8 arg2, u8 arg3) {
         break;
     case 0x17:
         target = arg0->unk155;
-        e = ((char *)arg0->unk1F4);
+        e = arg0->unk1F4;
         count = 0;
         for (m = 0; m < 0x24; m++) {
             bit = bit_of(m);
-            if ((*(u32 *)(e + 0x34) + ((u64) *(u32 *)(e + 0x38) << 32)) & ((u64) 1 << bit)) {
+            if ((*(u32 *)((char *)e + 0x34) + ((u64) *(u32 *)((char *)e + 0x38) << 32)) & ((u64) 1 << bit)) {
                 if (count == target) {
                     break;
                 }

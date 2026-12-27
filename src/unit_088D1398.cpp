@@ -57,31 +57,31 @@ static inline void vec_set(float *dst, float x, float y, float z) {
     }
 }
 
-void func_088D1398(char *arg0, Key4 *arg1, float *arg2) {
+void func_088D1398(Unk088CE05C *arg0, Key4 *arg1, float *arg2) {
     for (;; arg1++) {
         if (is_end(arg1->t)) {
             vec_set(arg2, arg1->x, arg1->y, arg1->z);
             return;
         }
-        if (func_08864408(arg1->t, (UnkObj_A_80 *)(arg0 + 0x80), 0) && func_08864408(arg1[1].t, (UnkObj_A_80 *)(arg0 + 0x80), 0) == 0) {
-            arg2[0] = arg1->x + (arg1[1].x - arg1->x) * ((*(float *)(arg0 + 0x90) - arg1->t) / (arg1[1].t - arg1->t));
-            arg2[1] = arg1->y + (arg1[1].y - arg1->y) * ((*(float *)(arg0 + 0x90) - arg1->t) / (arg1[1].t - arg1->t));
-            arg2[2] = arg1->z + (arg1[1].z - arg1->z) * ((*(float *)(arg0 + 0x90) - arg1->t) / (arg1[1].t - arg1->t));
+        if (func_08864408(arg1->t, &arg0->unk80, 0) && func_08864408(arg1[1].t, &arg0->unk80, 0) == 0) {
+            arg2[0] = arg1->x + (arg1[1].x - arg1->x) * ((arg0->unk80.unk10[0].unk0 - arg1->t) / (arg1[1].t - arg1->t));
+            arg2[1] = arg1->y + (arg1[1].y - arg1->y) * ((arg0->unk80.unk10[0].unk0 - arg1->t) / (arg1[1].t - arg1->t));
+            arg2[2] = arg1->z + (arg1[1].z - arg1->z) * ((arg0->unk80.unk10[0].unk0 - arg1->t) / (arg1[1].t - arg1->t));
             return;
         }
     }
 }
 
-void func_088D153C(char *arg0, Key3 *arg1, float *arg2, float *arg3) {
+void func_088D153C(Unk088CE05C *arg0, Key3 *arg1, float *arg2, float *arg3) {
     for (;; arg1++) {
         if (is_end(arg1->t)) {
             *arg2 = arg1->a;
             *arg3 = arg1->b;
             return;
         }
-        if (func_08864408(arg1->t, (UnkObj_A_80 *)(arg0 + 0x80), 0) && func_08864408(arg1[1].t, (UnkObj_A_80 *)(arg0 + 0x80), 0) == 0) {
-            *arg2 = arg1->a + (arg1[1].a - arg1->a) * ((*(float *)(arg0 + 0x90) - arg1->t) / (arg1[1].t - arg1->t));
-            *arg3 = arg1->b + (arg1[1].b - arg1->b) * ((*(float *)(arg0 + 0x90) - arg1->t) / (arg1[1].t - arg1->t));
+        if (func_08864408(arg1->t, &arg0->unk80, 0) && func_08864408(arg1[1].t, &arg0->unk80, 0) == 0) {
+            *arg2 = arg1->a + (arg1[1].a - arg1->a) * ((arg0->unk80.unk10[0].unk0 - arg1->t) / (arg1[1].t - arg1->t));
+            *arg3 = arg1->b + (arg1[1].b - arg1->b) * ((arg0->unk80.unk10[0].unk0 - arg1->t) / (arg1[1].t - arg1->t));
             return;
         }
     }
