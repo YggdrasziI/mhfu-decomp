@@ -61,7 +61,7 @@ void func_0883AE3C(Unk089CBBEC *a, Unk09A0B544_57C *b) {
         g->unk62C = 0x5A;
         return;
     }
-    *(s32 *)&g->unk5D0.z = -1;
+    g->unk5D8 = -1;
     free = 0;
     found = 0;
     p = D_089CC438->unk4A0.unk69254.unk8;
@@ -80,8 +80,8 @@ void func_0883AE3C(Unk089CBBEC *a, Unk09A0B544_57C *b) {
             }
         } else if (j >= 3) {
             free = 1;
-            if (*(s32 *)&g->unk5D0.z < 0) {
-                *(s32 *)&g->unk5D0.z = j;
+            if (g->unk5D8 < 0) {
+                g->unk5D8 = j;
             }
         }
     }
@@ -99,7 +99,7 @@ void func_0883AE3C(Unk089CBBEC *a, Unk09A0B544_57C *b) {
     }
     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
     a->unk580 = 0x96;
-    memcpy((char *)&g->unk5D0.w, key, 0x10);
+    memcpy(g->unk5DC, key, 0x10);
     func_0889D8A8(D_09A0B544, b, 0x11, 0);
     func_09AAEE70((char *)g, 0, 6, 0);
     a->unk57E = 1;

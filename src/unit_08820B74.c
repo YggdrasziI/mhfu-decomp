@@ -6,6 +6,7 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_equip.h"
+#include "unk_tables.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -13,7 +14,7 @@ typedef int s32;
 
 extern Unk08A62C54 *D_08A62C54;
 
-extern char *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
+extern UnkRec28 *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern void func_08821890(Unk089CBBEC *, void *);
 extern void func_08821A10(Unk089CBBEC *, void *, Unk089CC438_4C0 *);
 extern u8 func_088D6AC8(UnkObj_A *, s32);
@@ -23,12 +24,12 @@ extern void func_08821924(Unk089CBBEC *, void *);
 u16 func_08820B74(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, u8 *arg2, u8 *arg3) {
     Unk088CE05C *s1 = arg0->unk530;
     u16 r = 0;
-    char *e = func_0885CA50(D_08A62C54, arg1);
+    UnkRec28 *e = func_0885CA50(D_08A62C54, arg1);
     u8 v;
 
     func_08821890((Unk089CBBEC *)arg0, s1);
     func_08821A10(arg0, s1, arg1);
-    *arg2 = *(u8 *)(e + 0x13) + 3;
+    *arg2 = e->unk13 + 3;
     v = func_088D6AC8((UnkObj_A *)s1, 0x14);
     if (v != 0) {
         switch (v) {
@@ -48,7 +49,7 @@ u16 func_08820B74(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, u8 *arg2, u8 *arg3) 
         *arg3 = 1;
         r |= 4;
     } else {
-        *arg3 = *(u8 *)(e + 0xB);
+        *arg3 = e->unkB;
         if (arg1->unk4 & 0x10) {
             *arg3 += 1;
         }

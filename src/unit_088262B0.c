@@ -4,22 +4,16 @@
  */
 #include "unk_empty.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    u8 pad0[2];
-    s16 h2;
-    u8 pad4[3];
-    u8 b7;
-} Entry;
-
 extern Unk08A62C50 *D_08A62C50;
-extern Entry *func_0885C13C(Unk08A62C50 *, u8 *, s32, u16 *, u16 *, s32);
-extern u8 func_0885B718(Unk08A62C50 *, Entry *, s32, s32);
+extern Unk089A47D0 *func_0885C13C(Unk08A62C50 *, u8 *, s32, u16 *, u16 *, s32);
+extern u8 func_0885B718(Unk08A62C50 *, Unk089A47D0 *, s32, s32);
 
 s32 func_088262B0(Unk089CBBEC *arg0) {
     Unk0881C68C_1 *pg;
@@ -31,7 +25,7 @@ s32 func_088262B0(Unk089CBBEC *arg0) {
     s32 count;
     u16 *out;
     s32 j;
-    Entry *e;
+    Unk089A47D0 *e;
     u8 key;
     u16 ab[2];
     s32 n;
@@ -43,7 +37,7 @@ s32 func_088262B0(Unk089CBBEC *arg0) {
     }
     arg0->unk5D8 = 0;
     if (func_0885C13C(D_08A62C50, &arg0->unk5D8, -1, &ab[0], &ab[1], 1) == 0) {
-        *(Entry **)&arg0->unk5A8 = 0;
+        arg0->unk5A8 = 0;
         return 0;
     }
     n = pg->unk6;
@@ -62,14 +56,14 @@ s32 func_088262B0(Unk089CBBEC *arg0) {
         prev = key;
         if (count >= start && count < end) {
             if (pg->unk4 == count) {
-                *(Entry **)&arg0->unk5A8 = e;
+                arg0->unk5A8 = e;
                 arg0->unk5BB = key;
                 arg0->unk5AC[0] = ab[0];
                 arg0->unk5AC[1] = ab[1];
             }
-            *out = e->h2;
+            *out = e->unk2;
             if (func_0885B718(D_08A62C50, e, 1, 0) == 1) {
-                if (e->b7 & 1) {
+                if (e->unk7 & 1) {
                     *out |= 0x8000;
                 }
             } else {

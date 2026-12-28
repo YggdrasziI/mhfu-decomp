@@ -70,20 +70,6 @@ extern u16 D_09B05284;
 extern char D_0893B224[];
 extern char D_0893B22C[];
 
-typedef struct {
-    u16 id;
-    u8 pad2;
-    u8 c;
-} Ent;
-
-typedef struct {
-    char pad0[0x298];
-    u8 a;
-    u8 b;
-    char pad29A[0x554 - 0x29A];
-    char *ent;
-} Rec;
-
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 extern s32 func_0882A864(Unk089CBBEC *, char *);
@@ -124,19 +110,19 @@ extern s32 func_09C29688(Unk09CFBBF0 *);
 
 void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
     s16 n;
-    Rec *p;
-    char *q;
-    Ent *r;
+    Unk088CE05C *p;
+    Unk09AAF308_1 *q;
+    Unk09B03F78 *r;
     s16 w;
     char *s;
     s16 w2;
     s16 y;
     s32 t;
 
-    p = (Rec *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    if ((p->b != 0x10 && (u8)func_08838AB4(arg0, p->a, p->b) == 1) ||
-        p->a != 0 || (u8)func_0882A864(arg0, 0) == 0 ||
-        (p->a == 0 && (p->b == 13 || p->b == 14))) {
+    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    if ((p->unk299 != 0x10 && (u8)func_08838AB4(arg0, p->unk298, p->unk299) == 1) ||
+        p->unk298 != 0 || (u8)func_0882A864(arg0, 0) == 0 ||
+        (p->unk298 == 0 && (p->unk299 == 13 || p->unk299 == 14))) {
         arg0->unk535 = 0x28;
         return;
     }
@@ -166,17 +152,17 @@ void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
     func_08890DE8(D_08A631A8, 14, 14);
     w = 0x78;
     s = 0;
-    if (p->ent != 0) {
+    if (p->unk554 != 0) {
         if (--arg0->unk535 <= 0) {
             arg0->unk535 = 0x28;
         }
         func_08890DFC(D_08A631A8, 0x24, 0x12);
-        q = p->ent;
-        switch (*(u16 *)(q + 2)) {
+        q = p->unk554;
+        switch (q->unk2) {
         case 1:
             n = 0;
-            r = (Ent *)func_09A7B7D0(D_09B22D70, *(u16 *)(q + 0x16));
-            switch (r->id) {
+            r = (Unk09B03F78 *)func_09A7B7D0(D_09B22D70, q->unk16);
+            switch (r->unk0) {
             case 0x42:
                 if (D_089CC438->unk6AF0E == 0xD) {
                     MSG2(D_09B05258);
@@ -229,7 +215,7 @@ void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
             if (s != 0) {
                 w = (func_08890E48(D_08A631A8, s) + 4) * 7 + 0x24;
             }
-            if ((u8)func_09A62E58(D_09B0FF88, r->c) == 1) {
+            if ((u8)func_09A62E58(D_09B0FF88, r->unk3) == 1) {
                 y = (func_08890E48(D_08A631A8, TXT(D_09B05278)) + 4) * 7 + 0x24;
                 if (w < y) {
                     w = y;
@@ -237,13 +223,13 @@ void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
             }
             func_08838B08(arg0, 0, 0x10, w, 0x10, 0x801D3905, 0);
             func_08838E0C(arg0, 0x10, 0x10, 0x35, arg0->unk535, 0x14);
-            if (r->id == 0x55) {
+            if (r->unk0 == 0x55) {
                 n++;
                 t = n * 16 + 0x10;
                 func_08838B08(arg0, 0, t, w, 0x10, 0x801D3905, 0);
                 func_08838E0C(arg0, 0x10, t, 0x32, arg0->unk535, 0x14);
             }
-            if ((u8)func_09A62E58(D_09B0FF88, r->c) == 1) {
+            if ((u8)func_09A62E58(D_09B0FF88, r->unk3) == 1) {
                 n++;
                 func_08890DFC(D_08A631A8, 0x24, n * 16 + 0x12);
                 func_0889134C(D_08A631A8, D_0893B224, TXT(D_09B04DE0), TXT(D_09B05278));
@@ -284,7 +270,7 @@ void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
             MSG(D_09B05244);
             break;
         case 8:
-            if ((u8)func_08838AB4(arg0, p->a, p->b) == 1) {
+            if ((u8)func_08838AB4(arg0, p->unk298, p->unk299) == 1) {
                 MSG(D_09B0523A);
             } else {
                 MSG(D_09B05238);
@@ -317,20 +303,20 @@ void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
             if (*(u16 *)q > func_09C294B8(D_09CFBBF0)) {
                 return;
             }
-            if (*(u16 *)(q + 0x16) % 2 == 0) {
+            if (q->unk16 % 2 == 0) {
                 MSG(D_09B05274);
             } else {
                 MSG(D_09B05276);
             }
             break;
         case 15:
-            if ((u8)func_09C294F8(D_09CFBBF0, *(u16 *)(q + 0x16)) == 0) {
+            if ((u8)func_09C294F8(D_09CFBBF0, q->unk16) == 0) {
                 return;
             }
             MSG(D_09B0526C);
             break;
         case 16:
-            if ((u8)func_09C29548(D_09CFBBF0, *(u16 *)(q + 0x16)) == 0) {
+            if ((u8)func_09C29548(D_09CFBBF0, q->unk16) == 0) {
                 return;
             }
             MSG(D_09B0526E);
@@ -360,7 +346,7 @@ void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
             func_08838B08(arg0, 0, 0x20, w2, 0x10, 0x801D3905, 0);
             return;
         case 20:
-            if ((u8)func_09C29630(D_09CFBBF0, *(u16 *)(q + 0x16)) == 0) {
+            if ((u8)func_09C29630(D_09CFBBF0, q->unk16) == 0) {
                 return;
             }
             MSG(D_09B05264);

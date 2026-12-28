@@ -6,6 +6,7 @@
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* func_0883095C (ULES01213), 0x0883095C-0x08830D3C.
  *
@@ -57,14 +58,14 @@ s32 func_0883095C(Unk089CBBEC *arg0, char *arg1, u32 arg2, s32 arg3, s32 arg4) {
         arg0->unk5F0 = 0x20;
         return 0;
     }
-    if (arg0->unk5F4 > arg2 || *(char **)((char *)arg0 + 0x5EC) != arg1) {
+    if (arg0->unk5F4 > arg2 || arg0->unk5EC != arg1) {
         arg0->unk5F2 = 0;
         arg0->unk5F8 = 0;
     }
     arg0->unk5F4 = arg2;
     arg0->unk5F0 = 1;
     rem = arg2;
-    *(char **)((char *)arg0 + 0x5EC) = arg1;
+    arg0->unk5EC = arg1;
     n = 0;
     i = 0;
     while (1) {

@@ -100,18 +100,13 @@ static inline s32 cmp_id(u8 *a, u8 *b) {
     return 0;
 }
 
-typedef struct {
-    char pad0[0x5CE];
-    u8 id[6];
-} Self;
-
-static inline s32 cmp_self(Self *q, u8 *b) {
+static inline s32 cmp_self(Unk088CE05C *q, u8 *b) {
     s32 i;
     for (i = 0; i < 6; i++) {
-        if (q->id[(unsigned int) i] < b[i]) {
+        if (q->unk5CE[(unsigned int) i] < b[i]) {
             return -1;
         }
-        if (b[i] < q->id[(unsigned int) i]) {
+        if (b[i] < q->unk5CE[(unsigned int) i]) {
             return 1;
         }
     }
@@ -260,7 +255,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         break;
     case 7:
         q = func_088DCEBC(D_09A4F0C4, 0);
-        if (cmp_self((Self *) q, buf.unk0) == 0 &&
+        if (cmp_self(q, buf.unk0) == 0 &&
             *(u16 *)&q->unk5CA == m->unkC.unk0_6.unk0 &&
             *(s16 *)&q->unk5CC == m->unkC.unk0_6.unk2 &&
             func_088568AC(D_089CC438, m->unkC.unk0_6.unk0) >= m->unkC.unk0_6.unk2 &&
@@ -335,8 +330,8 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         break;
     case 17:
         q = func_088DCEBC(D_09A4F0C4, 0);
-        if (cmp_self((Self *) q, buf.unk0) == 0 &&
-            memcmp((char *)&q->unk5D0.w, m->unkC.unk0_b, 0x10) == 0 &&
+        if (cmp_self(q, buf.unk0) == 0 &&
+            memcmp(q->unk5DC, m->unkC.unk0_b, 0x10) == 0 &&
             *(u8 *)&q->unk5C8 == 0) {
             v17 = 0;
             func_0889D8A8(p, (char *)buf.unk0, 0x12, &v17);
@@ -355,7 +350,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         q = func_088DCEBC(D_09A4F0C4, 0);
         if (m->unkC.unk0_18.unk84 == 0) {
             *(u8 *)&q->unk5C8 = 1;
-            idx = *(u8 *)&q->unk5D0.z;
+            idx = (u8) q->unk5D8;
             obj = D_09CFBBC8;
             if (idx < 0xD) {
                 func_0889BCB4(&D_089CC438->unk4A0.unk6974C[idx], &m->unkC.unk0_18.unk0);
@@ -372,7 +367,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
             func_08858840(D_089CC438, 3, m->unkC.unk0_18.unk0.unk1);
             fmt = func_09A7B790(D_09B22D70, D_09B05D0A);
             sprintf(str, fmt,
-                          func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)&D_089CC438->unk4A0.unk6974C[*(s32 *)&q->unk5D0.z].unk1]));
+                          func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)&D_089CC438->unk4A0.unk6974C[q->unk5D8].unk1]));
             func_08830850(D_089CBBEC, str);
             func_09C27B30(D_09CFBBC8, (char *)m->unkC.unk0_b, m->unkC.unk0_18.unk70);
         } else {

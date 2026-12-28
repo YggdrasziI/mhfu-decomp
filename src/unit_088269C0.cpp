@@ -10,6 +10,7 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_lobby.h"
 
 typedef int s32;
 typedef short s16;
@@ -160,11 +161,11 @@ u8 func_088269C0(Unk089CBBEC *arg0, u16 arg1) {
     default:
         if (D_0899D19D[arg1 * 24] == 4) {
             if (func_08865C88(p, 0x80000) == 0) {
-                q = (Unk09AAF308_1 *)((char *)p->unk554);
+                q = p->unk554;
                 if (q == 0) {
                     return 0;
                 }
-                if (*(u16 *)((char *)q + 2) == 0x17) {
+                if (q->unk2 == 0x17) {
                     break;
                 }
                 return 0;

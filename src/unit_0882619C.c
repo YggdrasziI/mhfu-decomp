@@ -21,7 +21,7 @@ extern void func_088264F4(Unk089CBBEC *, u16);
 extern u8 func_0885B718(Unk08A62C50 *, Unk089A47D0 *, s32, s32);
 
 void func_0882619C(Unk089CBBEC *arg0, u16 arg1) {
-    if (((char *)arg0->unk5A8) != 0) {
+    if (arg0->unk5A8 != 0) {
         Unk0881C68C_1 *sub;
         u8 old;
 
@@ -43,8 +43,8 @@ void func_0882619C(Unk089CBBEC *arg0, u16 arg1) {
             }
         }
         if (arg0->unk1208 == 0) {
-            if (func_0885B718(D_08A62C50, (Unk089A47D0 *)((char *)arg0->unk5A8), 1, 0) == 1) {
-                arg0->unk5FC = *(s16 *)(((char *)arg0->unk5A8) + 2) + 0x18;
+            if (func_0885B718(D_08A62C50, arg0->unk5A8, 1, 0) == 1) {
+                arg0->unk5FC = arg0->unk5A8->unk2 + 0x18;
             } else {
                 arg0->unk5FC = 9;
             }

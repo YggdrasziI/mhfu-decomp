@@ -92,7 +92,7 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, s32, u8);
 extern s32 func_0881C45C(Unk089CBBEC *, void *, s32, u8);
 extern void func_0881C520(Unk089CBBEC *, s32, u16);
-extern char *func_0883B3D4(Unk089CBBEC *, s32);
+extern Unk09A0B544_57C *func_0883B3D4(Unk089CBBEC *, s32);
 extern int func_0882A8B8(Unk089CBBEC *, s32);
 extern void func_0889D504(Unk09A0B544 *, Unk09A0B544_57C *, Unk089CC438 *);
 extern void func_0889D6EC(Unk09A0B544 *);
@@ -384,9 +384,9 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
             if ((bool) (D_089CC438->unk6AF14 & 1) == 0) {
                 ok = D_089CC438->unk30[*(u8 *)&arg0->unk587].unk0 != 0;
             } else {
-                char *p = func_0883B3D4(arg0, arg0->unk587);
+                Unk09A0B544_57C *p = func_0883B3D4(arg0, arg0->unk587);
 
-                if (p == 0 || *(u8 *)(p + 0xBF) == 5) {
+                if (p == 0 || p->unk8.unkB7 == 5) {
                     ok = 0;
                 } else {
                     ok = (u8) func_0882A8B8(arg0, arg0->unk587) == 0;
@@ -398,11 +398,11 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
 
                 o->unk5C9 = arg0->unk587;
                 e = arg0->unk117E;
-                *(s32 *)&o->unk5D0.z = e;
-                memcpy(&o->unk5D0.w, (char *)&D_089CC438->unk4A0.unk6974C[e].unk60, 0x10);
+                o->unk5D8 = e;
+                memcpy(o->unk5DC, (char *)&D_089CC438->unk4A0.unk6974C[e].unk60, 0x10);
                 o->unk614 |= 0x40;
                 if ((bool) (D_089CC438->unk6AF14 & 1) != 0) {
-                    char *p = func_0883B3D4(arg0, arg0->unk587);
+                    Unk09A0B544_57C *p = func_0883B3D4(arg0, arg0->unk587);
 
                     *(Id8 *)&o->unk5CE[0] = *(Id8 *)p;
                     func_0889D504(D_09A0B544, (Unk09A0B544_57C *)p, (Unk089CC438 *)(&D_089CC438->unk4A0.unk6974C[arg0->unk117E].unk60));

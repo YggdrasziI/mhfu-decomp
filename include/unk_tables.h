@@ -54,7 +54,9 @@ typedef struct {
     char unkC[0x4];
     unsigned char unk10; /* line of D_08978E38 (func_08828524) */
     unsigned char unk11;
-    char unk12[0x6];
+    char unk12;
+    unsigned char unk13; /* func_08820B74 */
+    char unk14[0x4];
     unsigned int unk18; /* one bit for each kind of ammunition (func_08827BF4) */
 } UnkRec28;
 

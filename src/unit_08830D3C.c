@@ -5,6 +5,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* unit_08830D3C: 0x08830D3C-0x08830F74 (ULES01213)
  *
@@ -63,7 +64,7 @@ void func_08830D3C(Unk089CBBEC *arg0) {
     func_08890E40(D_08A631A8, 0x10);
     func_08890E38(D_08A631A8, 0);
     n = arg0->unk5F2;
-    p = *(char **)((char *)arg0 + 0x5EC);
+    p = arg0->unk5EC;
     y = 0x60;
     if (n > 0) do {
         i = 0;

@@ -154,7 +154,7 @@ typedef struct Unk089CBBEC {
     /* 0x5A3 */ unsigned char unk5A3;
     /* 0x5A4 */ unsigned short unk5A4;
     char pad5A6[0x2];
-    /* 0x5A8 */ char *unk5A8;
+    /* 0x5A8 */ struct Unk089A47D0 *unk5A8; /* the item under the cursor */
     /* 0x5AC */ unsigned short unk5AC[2];
     /* 0x5B0 */ unsigned char unk5B0;
     /* 0x5B1 */ unsigned char unk5B1;
@@ -184,7 +184,7 @@ typedef struct Unk089CBBEC {
     /* 0x5E6 */ unsigned char unk5E6;
     /* 0x5E7 */ unsigned char unk5E7;
     /* 0x5E8 */ int unk5E8;
-    char pad5EC[0x4];
+    /* 0x5EC */ char *unk5EC; /* text that is written */
     /* 0x5F0 */ signed char unk5F0;
     char pad5F1[0x1];
     /* 0x5F2 */ short unk5F2;

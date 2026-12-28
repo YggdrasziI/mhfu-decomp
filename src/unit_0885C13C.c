@@ -5,6 +5,7 @@
  * of the loaded byte.
  */
 #include "unk_empty.h"
+#include "unk_types_boot.h"
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -18,11 +19,11 @@ typedef struct {
 
 extern Pair D_089A5864[];
 
-extern char *func_0885B5B8(Unk08A62C50 *, s16, s16, s32, s32, s32);
+extern Unk089A47D0 *func_0885B5B8(Unk08A62C50 *, s16, s16, s32, s32, s32);
 
-char *func_0885C13C(Unk08A62C50 *arg0, u8 *arg1, s32 step, u16 *out0, u16 *out1, s32 arg5) {
+Unk089A47D0 *func_0885C13C(Unk08A62C50 *arg0, u8 *arg1, s32 step, u16 *out0, u16 *out1, s32 arg5) {
     s32 s;
-    char *r;
+    Unk089A47D0 *r;
     s32 n;
     s32 idx;
     Pair *p;

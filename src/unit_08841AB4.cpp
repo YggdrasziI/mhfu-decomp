@@ -184,8 +184,8 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk089BB330 *arg1, u16 arg2, u16 arg3) {
                 n = 13;
                 do {
                     arg0->unk544[(u16)idx] += 1;
-                    if (*(u8 *)((char *)arg0 + arg1->unk1E6 + 0x544) >= 13) {
-                        *(u8 *)((char *)arg0 + arg1->unk1E6 + 0x544) = 0;
+                    if (arg0->unk544[arg1->unk1E6] >= 13) {
+                        arg0->unk544[arg1->unk1E6] = 0;
                     }
                     idx = arg1->unk1E6;
                     if (m & (1 << arg0->unk544[idx])) {

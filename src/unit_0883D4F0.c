@@ -33,21 +33,21 @@ static inline s32 cmp6(char *a, Unk089CBBEC *b) {
     return 0;
 }
 
-static inline char *find(Unk089CBBEC *key) {
+static inline Unk09A0B544_57C *find(Unk089CBBEC *key) {
     Unk09A0B544 *g = D_09A0B544;
     s32 n = g->unkEE3;
     s32 i;
     for (i = 0; i < n; i++) {
-        if (cmp6((void *)((char *)&g->unk57C[i]), key) == 0) return (char *)&g->unk57C[i];
+        if (cmp6((void *)((char *)&g->unk57C[i]), key) == 0) return &g->unk57C[i];
     }
     return 0;
 }
 
 u8 func_0883D4F0(Unk089CBBEC *arg0, u16 arg1) {
-    char *e;
+    Unk09A0B544_57C *e;
 
     e = find(arg0);
-    if (e == 0 || *(u8 *)(e + 0xBF) == 5) return 1;
+    if (e == 0 || e->unk8.unkB7 == 5) return 1;
     if ((u16)arg1 & 0x2000) {
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         return 1;
@@ -57,7 +57,7 @@ u8 func_0883D4F0(Unk089CBBEC *arg0, u16 arg1) {
         arg0->unk534 = 10;
         func_08890E08(D_08A631A8, 1);
         func_08825DA8((char *)arg0);
-        func_0883A07C((char *)arg0, arg0->unk582, e);
+        func_0883A07C((char *)arg0, arg0->unk582, (char *)e);
     }
     return 0;
 }

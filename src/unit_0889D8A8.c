@@ -13,69 +13,6 @@ typedef signed char s8;
 typedef float f32;
 
 typedef struct {
-    s8 a[18];
-} A18;
-
-typedef struct {
-    s8 a[16];
-} A16;
-
-typedef struct {
-    u8 a;
-    u8 b;
-    u8 c;
-} B3;
-
-typedef struct {
-    s16 a;
-    s16 b;
-} S2;
-
-typedef struct {
-    f32 a;
-    f32 b;
-} F2;
-
-typedef struct {
-    s8 m00;
-    u8 m01;
-    s8 m02;
-    s8 m03;
-    s16 m04;
-    s8 m06;
-    B3 m07;
-    B3 m0A;
-    s8 m0D;
-    s8 m0E;
-    u8 m0F;
-    u16 m10;
-    S2 m12;
-    u8 m16;
-    f32 m18;
-    f32 m1C;
-    u16 m20;
-    u16 m22;
-    u8 m24;
-    u8 m25;
-    u16 m26;
-    u8 m28;
-    s8 m29;
-    s16 m2A;
-    u8 m2C;
-    s32 m30;
-    F2 m34;
-    F2 m3C;
-    B3 m44;
-    B3 m47;
-    u8 m4A;
-    u8 m4B;
-    u8 m4C;
-    u8 m4D;
-    A18 m4E;
-    A16 m60;
-} Elem;
-
-typedef struct {
     f32 f0;
     f32 f4;
     u16 h8;
@@ -93,7 +30,7 @@ typedef struct {
 } DataA;
 
 typedef struct {
-    Elem e;
+    Unk089CC438_696FC e;
     u8 x[0x12];
     s32 v;
 } DataL;
@@ -133,7 +70,7 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
     Msg m;
     Msg *mp;
     u16 size;
-    char *r;
+    Unk088CE05C *r;
     s32 a;
     s32 b;
     u8 k;
@@ -142,9 +79,9 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
     s32 c;
     u8 *ent;
     Unk09A0B544_57C *found;
-    Elem *e;
+    Unk089CC438_696FC *e;
     s32 *w;
-    Elem *d;
+    Unk089CC438_696FC *d;
 
     if ((u8)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
         return;
@@ -185,22 +122,22 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
         memcpy(&mp->data.w[4], (void *)p[1], p[2]);
         break;
     case 6:
-        r = (char *)func_088DCEBC(D_09A4F0C4, 0);
+        r = func_088DCEBC(D_09A4F0C4, 0);
         size = 0x10;
-        m.data.h[0] = *(u16 *)(r + 0x5CA);
-        m.data.h[1] = *(s16 *)(r + 0x5CC);
+        m.data.h[0] = r->unk5CA;
+        m.data.h[1] = r->unk5CC;
         break;
     case 7:
-        r = (char *)func_088DCEBC(D_09A4F0C4, 0);
+        r = func_088DCEBC(D_09A4F0C4, 0);
         size = 0x10;
-        m.data.h[0] = *(u16 *)(r + 0x5CA);
-        m.data.h[1] = *(s16 *)(r + 0x5CC);
+        m.data.h[0] = r->unk5CA;
+        m.data.h[1] = r->unk5CC;
         break;
     case 8:
-        r = (char *)func_088DCEBC(D_09A4F0C4, 0);
+        r = func_088DCEBC(D_09A4F0C4, 0);
         size = 0x14;
-        m.data.h[0] = *(u16 *)(r + 0x5CA);
-        m.data.h[1] = *(s16 *)(r + 0x5CC);
+        m.data.h[0] = r->unk5CA;
+        m.data.h[1] = r->unk5CC;
         m.data.w[1] = p[0];
         break;
     case 9:
@@ -226,73 +163,73 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
         size = 0xD;
         break;
     case 17:
-        r = (char *)func_088DCEBC(D_09A4F0C4, 0);
+        r = func_088DCEBC(D_09A4F0C4, 0);
         size = 0x1C;
-        memcpy(mp->data.b, r + 0x5DC, 0x10);
+        memcpy(mp->data.b, r->unk5DC, 0x10);
         break;
     case 18:
-        r = (char *)func_088DCEBC(D_09A4F0C4, 0);
+        r = func_088DCEBC(D_09A4F0C4, 0);
         size = 0x94;
-        e = (Elem *)&D_089CC438->unk4A0.unk6974C[*(s32 *)(r + 0x5D8)];
+        e = &D_089CC438->unk4A0.unk6974C[r->unk5D8];
         d = &m.data.dl.e;
-        d->m00 = e->m00;
-        d->m01 = e->m01;
-        d->m02 = e->m02;
-        d->m03 = e->m03;
-        d->m04 = e->m04;
-        d->m06 = e->m06;
-        d->m07 = e->m07;
-        d->m0A = e->m0A;
-        d->m0D = e->m0D;
-        d->m0E = e->m0E;
-        d->m0F = e->m0F;
-        d->m10 = e->m10;
-        d->m12 = e->m12;
-        d->m16 = e->m16;
-        d->m18 = e->m18;
-        d->m1C = e->m1C;
-        d->m20 = e->m20;
-        d->m22 = e->m22;
-        d->m24 = e->m24;
-        d->m25 = e->m25;
-        d->m26 = e->m26;
-        d->m28 = e->m28;
-        d->m29 = e->m29;
-        d->m2A = e->m2A;
-        d->m2C = e->m2C;
-        d->m30 = e->m30;
-        d->m34 = e->m34;
-        d->m3C = e->m3C;
-        d->m44 = e->m44;
-        d->m47 = e->m47;
-        d->m4A = e->m4A;
-        d->m4B = e->m4B;
-        d->m4C = e->m4C;
-        d->m4D = e->m4D;
-        mp->data.dl.e.m4E = e->m4E;
-        mp->data.dl.e.m60 = e->m60;
-        d->m22 = 0;
-        d->m22 = 0;
-        d->m2A = 0;
-        d->m00 = 0;
-        d->m12.a = 0;
-        d->m12.b = 0;
-        d->m20 &= 0xFF55;
-        d->m20 |= 0x55;
-        d->m24 = 0;
-        d->m25 = 0;
-        d->m4A = 0;
+        d->unk0 = e->unk0;
+        d->unk1 = e->unk1;
+        d->unk2 = e->unk2;
+        d->unk3 = e->unk3;
+        d->unk4 = e->unk4;
+        d->unk6 = e->unk6;
+        d->unk7 = e->unk7;
+        d->unkA = e->unkA;
+        d->unkD = e->unkD;
+        d->unkE = e->unkE;
+        d->unkF = e->unkF;
+        d->unk10 = e->unk10;
+        d->unk12 = e->unk12;
+        d->unk16 = e->unk16;
+        d->unk18 = e->unk18;
+        d->unk1C = e->unk1C;
+        d->unk20 = e->unk20;
+        d->unk22 = e->unk22;
+        d->unk24 = e->unk24;
+        d->unk25 = e->unk25;
+        d->unk26 = e->unk26;
+        d->unk28 = e->unk28;
+        d->unk29 = e->unk29;
+        d->unk2A = e->unk2A;
+        d->unk2C = e->unk2C;
+        d->unk30 = e->unk30;
+        d->unk34 = e->unk34;
+        d->unk3C = e->unk3C;
+        d->unk44 = e->unk44;
+        d->unk47 = e->unk47;
+        d->unk4A = e->unk4A;
+        d->unk4B = e->unk4B;
+        d->unk4C = e->unk4C;
+        d->unk4D = e->unk4D;
+        mp->data.dl.e.unk4E = e->unk4E;
+        mp->data.dl.e.unk60 = e->unk60;
+        d->unk22 = 0;
+        d->unk22 = 0;
+        d->unk2A = 0;
+        d->unk0 = 0;
+        d->unk12.unk0 = 0;
+        d->unk12.unk2 = 0;
+        d->unk20 &= 0xFF55;
+        d->unk20 |= 0x55;
+        d->unk24 = 0;
+        d->unk25 = 0;
+        d->unk4A = 0;
         memcpy(mp->data.dl.x, (char *)&D_089CC438->unk4A0, 0x12);
         if ((m.data.dl.v = p[0]) == 0) {
-            func_088511B4(D_089CC438, (char *)&D_089CC438->unk4A0.unk6974C[*(s32 *)(r + 0x5D8)]);
+            func_088511B4(D_089CC438, (char *)&D_089CC438->unk4A0.unk6974C[r->unk5D8]);
             for (i = 0; i < arg0->unkEE3; i++) {
                 ent = (u8 *)&arg0->unk57C[i];
                 for (j = 0; j < 6; j++) {
-                    if ((u8)r[0x5CE + j] < ent[j]) {
+                    if (r->unk5CE[j] < ent[j]) {
                         c = -1;
                         goto done;
                     }
-                    if (ent[j] < (u8)r[0x5CE + j]) {
+                    if (ent[j] < r->unk5CE[j]) {
                         c = 1;
                         goto done;
                     }

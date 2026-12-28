@@ -83,7 +83,7 @@ void func_08841100(Unk089CBBEC *arg0) {
         func_088428EC(arg0);
         return;
     case 7:
-        v = *(s16 *)((char *)p + 0x1140);
+        v = ((Unk09A652A0 *) p)->unk1140;
         func_0882A9DC(arg0, 0x3E, 0x2C, 0x1A2);
         func_0882C7B4(arg0, 0xA2, 0x2C, 4, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0x1A2, 1);
         func_0882AC18(arg0, 0x42, 0x2C, 0x60, 6, 0x1A3);
@@ -122,7 +122,7 @@ void func_08841100(Unk089CBBEC *arg0) {
         func_088415D0(arg0);
         break;
     }
-    k = (u8) func_088DAB94(p, *(s16 *)((char *)p + 0x10F2));
+    k = (u8) func_088DAB94(p, ((Unk09A652A0 *) p)->unk10F2);
     func_0882A9DC(arg0, 0x3C, 0x20, D_08938858[k]);
     if (D_08938860[k][0] != 0) {
         u32 phase;

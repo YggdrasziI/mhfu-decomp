@@ -56,9 +56,11 @@
     /* 0x5C9 */ unsigned char unk5C9;
     /* 0x5CA */ unsigned short unk5CA;
     /* 0x5CC */ short unk5CC;
-    /* 0x5CE */ char unk5CE[2]; /* cleared with the six bytes after it (func_09AAB3B8_lobby_task) */
-    /* 0x5D0 */ Vec unk5D0;
-    char pad5E0[0xC];
+    /* 0x5CE */ unsigned char unk5CE[6]; /* address of the console of the player */
+    /* 0x5D4 */ char unk5D4[2]; /* cleared with the six bytes before it (func_09AAB3B8_lobby_task) */
+    char pad5D6[0x2];
+    /* 0x5D8 */ int unk5D8; /* index in unk6974C of the save */
+    /* 0x5DC */ signed char unk5DC[16]; /* name */
     /* 0x5EC */ short unk5EC;
     /* 0x5EE */ unsigned char unk5EE;
     /* 0x5EF */ unsigned char unk5EF;

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 field reset, between unrelated code.
  */
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -18,6 +19,6 @@ void func_08826688(Unk089CBBEC *p) {
     p->unk5AC[1] = 0xFFFF;
     p->unk5AC[0] = 0xFFFF;
     p->unk5B4 = -1;
-    *(int *)&p->unk5A8 = 0;
+    p->unk5A8 = 0;
     p->unk528 &= ~4;
 }

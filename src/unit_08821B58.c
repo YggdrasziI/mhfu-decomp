@@ -19,11 +19,11 @@ u8 func_08821B58(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, Unk089CC438_4C0 *arg2
     if (arg1->unk4 != arg2->unk4) {
         return 0;
     }
-    if (*(u16 *)&arg1->unk6 != *(u16 *)&arg2->unk6) {
+    if ((u16) arg1->unk6.unk0[0] != (u16) arg2->unk6.unk0[0]) {
         return 0;
     }
-    if (*(u16 *)((char *)arg1 + 8) != *(u16 *)((char *)arg2 + 8)) {
+    if ((u16) arg1->unk6.unk0[1] != (u16) arg2->unk6.unk0[1]) {
         return 0;
     }
-    return *(u16 *)((char *)arg1 + 0xA) == *(u16 *)((char *)arg2 + 0xA);
+    return (u16) arg1->unk6.unk0[2] == (u16) arg2->unk6.unk0[2];
 }

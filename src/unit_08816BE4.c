@@ -7,6 +7,7 @@
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -56,7 +57,7 @@ void func_08816BE4(Unk089CBBEC *p) {
     p->unk528 &= ~4;
     p->unk590 = 0;
     p->unk528 &= ~8;
-    *(s32 *)((char *)p + 0x5EC) = 0;
+    p->unk5EC = 0;
     p->unk5F4 = -1;
     p->unk5F0 = 0;
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {

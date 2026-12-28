@@ -13,11 +13,11 @@ typedef int s32;
 
 extern Unk08A62C50 *D_08A62C50;
 extern void func_0881C68C(Unk089CBBEC *, Unk0881C68C_1 *, u16, u8);
-extern char *func_0885C13C(Unk08A62C50 *, u8 *, s32, u16 *, u16 *, s32);
+extern Unk089A47D0 *func_0885C13C(Unk08A62C50 *, u8 *, s32, u16 *, u16 *, s32);
 extern u8 func_0885B718(Unk08A62C50 *, Unk089A47D0 *, s32, s32);
 
 void func_088264F4(Unk089CBBEC *arg0, u16 arg1) {
-    char *rec;
+    Unk089A47D0 *rec;
     s32 i;
     s32 j;
     s32 total;
@@ -40,14 +40,14 @@ void func_088264F4(Unk089CBBEC *arg0, u16 arg1) {
         rec = func_0885C13C(D_08A62C50, &key, 1, &sz.w, &sz.h, 1);
         if (i >= base && i < total) {
             if (hdr->unk4 == i) {
-                *(char **)&arg0->unk5A8 = rec;
+                arg0->unk5A8 = rec;
                 arg0->unk5BB = key;
                 arg0->unk5AC[0] = sz.w;
                 arg0->unk5AC[1] = sz.h;
             }
-            *out = *(s16 *)(rec + 2);
-            if ((u8)func_0885B718(D_08A62C50, (Unk089A47D0 *)rec, 1, 0) == 1) {
-                if (*(u8 *)(rec + 7) & 1) {
+            *out = rec->unk2;
+            if ((u8)func_0885B718(D_08A62C50, rec, 1, 0) == 1) {
+                if (rec->unk7 & 1) {
                     *out |= 0x8000;
                 }
             } else {
