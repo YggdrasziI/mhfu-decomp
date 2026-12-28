@@ -9,6 +9,7 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 #pragma exceptions off
 
@@ -87,7 +88,7 @@ extern s32 func_08837CA4(Unk089CBBEC *, char *);
 extern u8 func_08850C9C(Unk089CC438 *, s32);
 extern s16 func_08850E58(Unk089CC438 *);
 extern char *func_08851528(Unk089CC438 *, u16);
-extern u8 func_0885B160(Unk08A62C50 *, char *, char *, s32);
+extern u8 func_0885B160(Unk08A62C50 *, char *, Unk089A47D0 *, s32);
 extern s32 func_0885C83C(Unk08A62C54 *, u8, u16);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern s32 func_0885DD38(Unk08A62C54 *, char *);

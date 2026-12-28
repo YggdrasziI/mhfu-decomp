@@ -387,7 +387,9 @@ typedef struct Unk0899D1A4 {
 /* D_089A47D0, func_0885B160 (parameter 3) */
 typedef struct Unk089A47D0 {
     /* 0x0 */ short unk0;
-    char pad2[0x4];
+    /* 0x2 */ short unk2;
+    /* 0x4 */ unsigned char unk4;
+    /* 0x5 */ unsigned char unk5;
     /* 0x6 */ unsigned char unk6;
     /* 0x7 */ unsigned char unk7; /* flags */
     char pad8[0x2];

@@ -16,7 +16,7 @@ extern Unk09A0B544 *D_09A0B544;
 extern Unk08A62D8C *D_08A62D8C;
 
 extern char *func_0883B3D4(Unk089CBBEC *, s32);
-extern u8 func_0883AB44(Unk089CBBEC *, char *);
+extern u8 func_0883AB44(Unk089CBBEC *, Unk09A0B544_57C *);
 extern void memcpy(void *, void *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, s32, u8);
@@ -35,7 +35,7 @@ s32 func_0883A8A4(Unk089CBBEC *arg0, s32 arg1) {
     case 0:
         if ((u16)arg1 & 0x4000) {
             rec = func_0883B3D4(arg0, arg0->unk57F);
-            if (func_0883AB44(arg0, rec) == 0) {
+            if (func_0883AB44(arg0, (Unk09A0B544_57C *)rec) == 0) {
                 func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
             } else {
                 (arg0->unk57E)++;
@@ -71,7 +71,7 @@ s32 func_0883A8A4(Unk089CBBEC *arg0, s32 arg1) {
         }
         found = 0;
     done:
-        if (func_0883AB44(arg0, found) == 0) {
+        if (func_0883AB44(arg0, (Unk09A0B544_57C *)found) == 0) {
             (arg0->unk57E)--;
             arg1 = (u16)(arg1 & 0xDFFF);
             arg0->unk5E8 |= 4;

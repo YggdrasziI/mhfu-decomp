@@ -167,14 +167,14 @@ static inline s32 heading(Vec *p, Vec *q) {
 }
 
 extern void func_09A7A0C8_lobby_task(Unk09B22D70 *, UnkObj_A *, UnkObj_A *, u32, u32);
-extern void func_09A7A458_lobby_task(Unk09B22D70 *, char **, UnkObj_A *);
+extern void func_09A7A458_lobby_task(Unk09B22D70 *, UnkObj_A **, UnkObj_A *);
 
-u8 func_09A79DF0_lobby_task(Unk09B22D70 *arg0, UnkObj_A *arg1, UnkObj_A *arg2, char **arg3, f32 range, u32 arg5) {
+u8 func_09A79DF0_lobby_task(Unk09B22D70 *arg0, UnkObj_A *arg1, UnkObj_A *arg2, UnkObj_A **arg3, f32 range, u32 arg5) {
     u8 ret = 0;
     s32 diff;
     f32 dist;
 
-    *(s32 *)&arg2->unk2F4 = 0;
+    arg2->unk2F4 = 0;
     arg2->unk2FE = 0;
     diff = (u16)(heading(&arg2->unk200, &arg1->unk200) - arg1->unk1F4);
     dist = vec_dist(&arg1->unk200, &arg2->unk200);

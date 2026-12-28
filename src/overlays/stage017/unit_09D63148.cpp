@@ -35,23 +35,32 @@ static inline void mtx_identity(float *dst) {
     }
 }
 
+typedef struct Arg {
+    u8 unk0;
+    char pad1[0x1];
+    u8 unk2;
+    char pad3[0x1];
+    u8 unk4[0xC];
+    Vec3 unk10;
+} Arg;
+
 void Unk089C0284::vfunc_98(UnkObj_A_50 *arg1, void *arg2_) {
-    u8 *arg2 = (u8 *)arg2_;
+    Arg *arg2 = (Arg *)arg2_;
     float m[16] __attribute__((aligned(16)));
     f32 x, y, z;
     s32 i;
 
-    { u8 r; if (arg2[0] != 0) i = r; else i = check(); }
-    if (arg2[i + 4] == 1) {
-        z = *(f32 *)(arg2 + 0x18);
-        y = *(f32 *)(arg2 + 0x14);
-        x = *(f32 *)(arg2 + 0x10);
+    { u8 r; if (arg2->unk0 != 0) i = r; else i = check(); }
+    if (arg2->unk4[i] == 1) {
+        z = arg2->unk10.z;
+        y = arg2->unk10.y;
+        x = arg2->unk10.x;
         mtx_identity(m);
         m[12] = x;
         m[13] = y;
         m[14] = z;
         func_08862354(m, arg1->unk10);
-        func_0886171C(arg1, 0, &this->unk70, arg2[2]);
+        func_0886171C(arg1, 0, &this->unk70, arg2->unk2);
         func_08862354(this->unk10, arg1->unk10);
     }
 }

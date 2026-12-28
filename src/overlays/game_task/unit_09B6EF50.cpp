@@ -93,10 +93,10 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 /* One inline per constant {0, -1, function}. */
 #define SET_STATE(name, method) \
-    static inline void name(char *o) { \
+    static inline void name(Unk09C18FD0_502C *o) { \
         PMF pm = method; \
         if (pm) { \
-            *(PMF *)((char *)o + 0x78) = pm; \
+            o->unk78 = pm; \
         } \
     }
 
@@ -184,7 +184,7 @@ void Unk089BD3A0::vfunc_34() {
         vec_copy(&o->unk40, &o->unk50);
         this->func_09B726A0_game_task(2);
     }
-    set_F68((char *)o);
+    set_F68(o);
     this->vfunc_24();
 }
 

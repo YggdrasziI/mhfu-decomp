@@ -31,10 +31,28 @@ typedef struct {
     s32 palCount; /* 0x14 */
 } Out;
 
+/* A part of the file, followed by its data */
+typedef struct {
+    u32 size; /* 0x00 */
+    s32 kind; /* 0x04 */
+    union {
+        s32 type;
+        u32 count;
+    } u; /* 0x08 */
+    union {
+        struct {
+            u16 w;
+            u16 h;
+        } s;
+        u32 count;
+        s16 colours;
+    } v; /* 0x0C */
+} Part;
+
 u8 func_08859848(Unk08A62C40 *arg0, UnkObj_A_50_0 *hdr, s32 i, s32 j, u32 k, Out *out) {
-    char *p;
-    char *q;
-    char *r;
+    Part *p;
+    Part *q;
+    Part *r;
     s32 n;
     s32 m;
     u32 cnt;
@@ -48,34 +66,34 @@ u8 func_08859848(Unk08A62C40 *arg0, UnkObj_A_50_0 *hdr, s32 i, s32 j, u32 k, Out
 
     if (((char *)hdr)[0] != '.' || ((char *)hdr)[1] != 'T' || ((char *)hdr)[2] != 'M' || ((char *)hdr)[3] != 'H') return 0;
     if (i >= hdr->unk8) return 0;
-    p = (char *)hdr + 0x10;
-    for (n = 0; n < i; n++) p += *(s32 *)p;
-    if (*(s32 *)(p + 4) != 0) return 0;
-    if ((u32)j >= *(u32 *)(p + 8)) return 0;
-    q = p + 0x10;
-    for (n = 0; n < j; n++) q += *(s32 *)q;
-    if (*(s32 *)(q + 4) != 1) return 0;
-    data = q + 0x10;
-    type = *(s32 *)(q + 8);
-    w = *(u16 *)(q + 0xC);
-    h = *(u16 *)(q + 0xE);
+    p = (Part *)((char *)hdr + 0x10);
+    for (n = 0; n < i; n++) p = (Part *)((char *)p + p->size);
+    if (p->kind != 0) return 0;
+    if ((u32)j >= p->u.count) return 0;
+    q = p + 1;
+    for (n = 0; n < j; n++) q = (Part *)((char *)q + q->size);
+    if (q->kind != 1) return 0;
+    data = (char *)(q + 1);
+    type = q->u.type;
+    w = q->v.s.w;
+    h = q->v.s.h;
     if (type == 1 || type == 3) {
         pal = 0;
         palType = 0;
         palCount = 0;
     } else {
-        if (k >= *(u32 *)(p + 0xC)) return 0;
-        r = p + 0x10;
-        cnt = *(u32 *)(p + 8) + k;
+        if (k >= p->v.count) return 0;
+        r = p + 1;
+        cnt = p->u.count + k;
         m = 0;
         while (m < cnt) {
-            r += *(s32 *)r;
+            r = (Part *)((char *)r + r->size);
             m++;
         }
-        if (*(s32 *)(r + 4) != 2) return 0;
-        palType = *(s32 *)(r + 8);
-        palCount = *(s16 *)(r + 0xC);
-        pal = r + 0x10;
+        if (r->kind != 2) return 0;
+        palType = r->u.type;
+        palCount = r->v.colours;
+        pal = (char *)(r + 1);
     }
     out->data = data;
     out->type = type;

@@ -128,10 +128,10 @@ static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
 
 /* One inline per constant {0, -1, function}. */
 #define SET_STATE(name, method) \
-    static inline void name(char *o) { \
+    static inline void name(Unk09C18FD0_502C *o) { \
         PMF pm = method; \
         if (pm) { \
-            *(PMF *)(o + 0x78) = pm; \
+            o->unk78 = pm; \
         } \
     }
 
@@ -160,16 +160,16 @@ void Unk089BD72C::func_09B8E808_game_task() {
         switch (def->unk1E) {
         case 1:
             if (this->unkC2 >= def->unk1F) {
-                set_1A0((char *)this);
+                set_1A0(this);
                 return;
             }
             if (this->unk68 == 0 || this->unk68->unk1D4 == 3) {
-                set_1B0((char *)this);
+                set_1B0(this);
                 return;
             }
             if (this->unk6C == 1) {
                 if (get_entry(D_09C121B0_game_task, this->unk6D) == 0) {
-                    set_1C0((char *)this);
+                    set_1C0(this);
                     return;
                 }
             }
@@ -226,7 +226,7 @@ void Unk089BD72C::func_09B8E808_game_task() {
     f = func_09C3FB70(D_09D1A060, (Vec *)(&this->unk40), 0);
     if (this->unk40.y <= f) {
         this->unk1D = 0;
-        set_1D0((char *)this);
+        set_1D0(this);
         return;
     }
     if (this->func_09B8EE50_game_task() != 0) {

@@ -91,7 +91,7 @@
     /* 0x2E8 */ struct UnkObj_A *unk2E8; /* the object that hit it last (func_09C43458_game_sub) */
     /* 0x2EC */ struct Unk09C18FD0_502C *unk2EC; /* the attack of that object */
     /* 0x2F0 */ struct Unk09C18FD0_502C *unk2F0; /* the attack that hit it last */
-    /* 0x2F4 */ char *unk2F4;
+    /* 0x2F4 */ struct UnkObj_A *unk2F4;
     /* 0x2F8 */ float unk2F8;
     /* 0x2FC */ short unk2FC;
     /* 0x2FE */ signed char unk2FE;

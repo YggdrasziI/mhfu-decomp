@@ -229,7 +229,7 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
                 o->unk50E = o->unk504;
             }
             o->unk542 = o->unk504;
-            o->unk2F4 = (char *)func_088DCEBC(D_09A4F0C4, o->unk542);
+            o->unk2F4 = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, o->unk542);
             func_09AB9FC8_game_task(o, o->unk542, out, 0);
         }
         break;
@@ -483,7 +483,7 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
     case 11:
         o->unk542 = o->unk50C;
         p = func_088DCEBC(D_09A4F0C4, o->unk542);
-        o->unk2F4 = (char *)p;
+        o->unk2F4 = (UnkObj_A *)p;
         if (p == 0) {
             break;
         }
@@ -550,7 +550,7 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
                 o->unk2F4 = 0;
                 break;
             }
-            o->unk2F4 = (char *)p;
+            o->unk2F4 = (UnkObj_A *)p;
             func_09AB9FC8_game_task(o, o->unk542, out, 0);
         }
         break;

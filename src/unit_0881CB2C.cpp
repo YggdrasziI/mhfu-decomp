@@ -64,7 +64,7 @@ extern s16 func_08826734(Unk089CBBEC *, s32);
 extern void func_08825E78(Unk089CBBEC *);
 extern s32 func_088D839C(UnkObj_A *, s16);
 extern void func_0882675C(Unk089CBBEC *, u16);
-extern char *func_0883B3D4(Unk089CBBEC *, s32);
+extern Unk09A0B544_57C *func_0883B3D4(Unk089CBBEC *, s32);
 extern s32 func_0882A8B8(Unk089CBBEC *, s32);
 extern void func_0889D3FC(Unk09A0B544 *, void *, u16, s16);
 extern void func_0889D6EC(Unk09A0B544 *);
@@ -281,8 +281,8 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
                     if ((bool)(D_089CC438->unk6AF14 & 1) == 0) {
                         ok = D_089CC438->unk30[*(u8 *)&arg0->unk587].unk0 != 0;
                     } else {
-                        char *e = func_0883B3D4(arg0, arg0->unk587);
-                        if (e == 0 || *(u8 *)(e + 0xBF) == 5) {
+                        Unk09A0B544_57C *e = func_0883B3D4(arg0, arg0->unk587);
+                        if (e == 0 || e->unk8.unkB7 == 5) {
                             ok = 0;
                         } else {
                             ok = (u8)func_0882A8B8(arg0, arg0->unk587) == 0;
@@ -294,7 +294,7 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
                         w->unk5CC = arg0->unk58A;
                         w->unk614 |= 0x40;
                         if ((bool)(D_089CC438->unk6AF14 & 1) != 0) {
-                            char *e = func_0883B3D4(arg0, arg0->unk587);
+                            Unk09A0B544_57C *e = func_0883B3D4(arg0, arg0->unk587);
                             *(Name8 *)&w->unk5CE[0] = *(Name8 *)e;
                             func_0889D3FC(D_09A0B544, e, tbl[arg0->unk586].unk0, arg0->unk58A);
                             func_0889D6EC(D_09A0B544);

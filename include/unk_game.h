@@ -81,10 +81,19 @@ typedef struct Unk089CC438_4A58_ED0_8 {
 
 /* one line of a history: copied with a float register (func_09C278F0_game_sub), but the day, the
  * month and the year are written as bytes at 0x4, 0x5 and 0x6 */
+typedef struct Unk089CC438_4A58_ED0_4 {
+    /* 0x0 */ unsigned char unk0; /* day */
+    /* 0x1 */ unsigned char unk1; /* month */
+    /* 0x2 */ unsigned short unk2; /* year */
+} Unk089CC438_4A58_ED0_4;
+
 typedef struct Unk089CC438_4A58_ED0 {
     /* 0x0 */ unsigned char unk0;
     /* 0x1 */ unsigned char unk1;
-    /* 0x4 */ float unk4;
+    /* 0x4 */ union { /* a date */
+        float unk4;
+        Unk089CC438_4A58_ED0_4 unk4_0;
+    };
     /* 0x8 */ Unk089CC438_4A58_ED0_8 unk8[9];
 } Unk089CC438_4A58_ED0;
 

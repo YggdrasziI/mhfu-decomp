@@ -198,7 +198,7 @@ u8 func_09AD4318_game_task(Unk09AC46B0 *self, f32 range, f32 height, u16 ang) {
     Vec v;
     Vec w;
 
-    *(s32 *)&self->unk2F4 = 0;
+    self->unk2F4 = 0;
     self->unk542 = 0xFF;
     *(s32 *)&self->unk2C4 = 0;
     x = self->unk200.x;
@@ -247,7 +247,7 @@ u8 func_09AD4318_game_task(Unk09AC46B0 *self, f32 range, f32 height, u16 ang) {
     }
     if (found != 0xFF) {
         self->unk542 = found;
-        self->unk2F4 = (char *)func_088DCEBC(D_09A4F0C4, self->unk542);
+        self->unk2F4 = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, self->unk542);
         self->unk2C4 = best;
         e = (Unk088CE05C *)self->unk2F4;
         if (e != 0) {

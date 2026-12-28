@@ -12,10 +12,10 @@ extern "C" {
 
 
 #define SET_PMF(name, method) \
-    static inline void name(char *o) { \
+    static inline void name(Unk09C18FD0_502C *o) { \
         PMF pm = method; \
         if (pm) { \
-            *(PMF *)(o + 0x78) = pm; \
+            o->unk78 = pm; \
         } \
     }
 
@@ -34,34 +34,34 @@ void Unk09C18FD0_502C::func_09B677B8_game_task(u8 kind, u8 b, u8 c, u8 d) {
     if (kind != 0xFF) {
         switch (kind) {
         case 0:
-            set_pmf_700((char *)this);
+            set_pmf_700(this);
             break;
         case 1:
-            set_pmf_710((char *)this);
+            set_pmf_710(this);
             break;
         case 2:
-            set_pmf_720((char *)this);
+            set_pmf_720(this);
             break;
         case 3:
-            set_pmf_730((char *)this);
+            set_pmf_730(this);
             break;
         case 4:
-            set_pmf_740((char *)this);
+            set_pmf_740(this);
             break;
         case 5:
-            set_pmf_750((char *)this);
+            set_pmf_750(this);
             break;
         case 9:
-            set_pmf_760((char *)this);
+            set_pmf_760(this);
             break;
         case 6:
-            set_pmf_770((char *)this);
+            set_pmf_770(this);
             break;
         case 7:
-            set_pmf_780((char *)this);
+            set_pmf_780(this);
             break;
         case 8:
-            set_pmf_790((char *)this);
+            set_pmf_790(this);
             break;
         }
         this->unk88 = kind;

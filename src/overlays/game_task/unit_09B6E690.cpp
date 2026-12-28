@@ -15,10 +15,10 @@ extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 
 /* One inline per constant {0, -1, function}. */
 #define SET_STATE(name, method) \
-    static inline void name(char *o) { \
+    static inline void name(Unk09C18FD0_502C *o) { \
         PMF pm = method; \
         if (pm) { \
-            *(PMF *)(o + 0x78) = pm; \
+            o->unk78 = pm; \
         } \
     }
 
@@ -26,7 +26,7 @@ SET_STATE(set_E88, &Unk09C18FD0_502C::vfunc_38)
 
 void Unk089BD3A0::vfunc_28() {
     this->unk14 = 0;
-    set_E88((char *)this);
+    set_E88(this);
     if (((char *)this->unk84) != 0) {
         func_09B66CF8_game_task(D_09C18FD0_game_task, ((char *)this->unk84));
         this->unk84 = 0;

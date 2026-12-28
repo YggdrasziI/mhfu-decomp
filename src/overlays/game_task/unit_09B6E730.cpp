@@ -103,10 +103,10 @@ static inline void vec_scale(Vec *v, f32 s) {
 
 /* One inline per constant {0, -1, function}. */
 #define SET_STATE(name, method) \
-    static inline void name(char *o) { \
+    static inline void name(Unk09C18FD0_502C *o) { \
         PMF pm = method; \
         if (pm) { \
-            *(PMF *)((char *)o + 0x78) = pm; \
+            o->unk78 = pm; \
         } \
     }
 
@@ -171,7 +171,7 @@ void Unk089BD3A0::vfunc_2C() {
 
     if (this->unk8B == 0xFE) {
         if (this->func_09B72570_game_task() != 0) {
-            set_E98((char *)this);
+            set_E98(this);
             return;
         }
     }
@@ -181,7 +181,7 @@ void Unk089BD3A0::vfunc_2C() {
     hit_step(this, e);
     switch (row->unk22) {
     default:
-        set_EA8((char *)this);
+        set_EA8(this);
         goto draw;
     case 1:
     case 3:
@@ -192,22 +192,22 @@ void Unk089BD3A0::vfunc_2C() {
         this->unk14 = 0;
         e->unk0 += 1;
         if (this->unk68 == 0) {
-            set_EB8((char *)this);
+            set_EB8(this);
             return;
         }
         if (this->unk6C == 0) {
             if (func_088DCEBC(D_09A4F0C4, this->unk6D) == 0) {
-                set_EC8((char *)this);
+                set_EC8(this);
                 return;
             }
         } else if (this->unk6C == 1) {
             if (get_entry(D_09C121B0_game_task, this->unk6D) == 0) {
-                set_ED8((char *)this);
+                set_ED8(this);
                 return;
             }
         }
         if (*(s16 **)&this->unk70 == 0) {
-            set_EE8((char *)this);
+            set_EE8(this);
             return;
         }
         this->unkC4 = **(s16 **)&this->unk70;
@@ -222,7 +222,7 @@ void Unk089BD3A0::vfunc_2C() {
         d.z = mid.z - t.z;
         mtx_inverse(&inv, m);
         vec_xform(&d, &inv, (Vec *)(&this->unkA0));
-        set_EF8((char *)this);
+        set_EF8(this);
         goto draw;
     case 8:
         if (++this->unk8A < row->unk23) {
@@ -230,12 +230,12 @@ void Unk089BD3A0::vfunc_2C() {
         } else {
             this->unk14 = 0;
         }
-        set_F08((char *)this);
+        set_F08(this);
         break;
     case 7:
         this->func_09B72178_game_task(&D_09BFED48_game_task[row->unk23], e->unk2C);
         this->unk14 = 0;
-        set_F18((char *)this);
+        set_F18(this);
         goto draw;
     case 6:
         if (++this->unk8A < row->unk23) {
@@ -243,21 +243,21 @@ void Unk089BD3A0::vfunc_2C() {
         } else {
             this->unk14 = 0;
         }
-        set_F28((char *)this);
+        set_F28(this);
         break;
     case 9:
-        set_F38((char *)this);
+        set_F38(this);
         break;
     case 10:
         func_09C6BA08((char *)this, 1, 1);
         this->unk14 = 0;
-        set_F48((char *)this);
+        set_F48(this);
         goto draw;
     }
     this->unkC2 += 1;
     if (this->unkC2 > 120) {
         this->unk1D = 0;
-        set_F58((char *)this);
+        set_F58(this);
         return;
     }
     this->func_09B70CA8_game_task();

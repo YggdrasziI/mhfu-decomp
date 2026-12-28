@@ -14,14 +14,14 @@ extern Unk09A0B544 *D_09A0B544;
 extern char *func_0889C518(Unk09A0B544 *);
 extern s32 memcmp(void *, void *, s32);
 
-char *func_0883B3D4(Unk089CBBEC *arg0, s32 n) {
+Unk09A0B544_57C *func_0883B3D4(Unk089CBBEC *arg0, s32 n) {
     s32 found;
     s32 i;
-    char *e;
+    Unk09A0B544_57C *e;
 
     found = 0;
     for (i = 0; i < D_09A0B544->unkEE3; i++) {
-        e = (char *)&D_09A0B544->unk57C[(u8)i];
+        e = &D_09A0B544->unk57C[(u8)i];
         if (memcmp(func_0889C518(D_09A0B544), e, 6) != 0) {
             if (found == n) {
                 return e;

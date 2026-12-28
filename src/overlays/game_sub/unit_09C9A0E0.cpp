@@ -78,7 +78,7 @@ void Unk089BDF80::vfunc_10(Unk09D19760_19BC0 *arg1) {
     f32 x, y, z;
 
     c = this->unkC;
-    if (((s32)c->unk2F4) == 0) {
+    if (c->unk2F4 == 0) {
         return;
     }
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {

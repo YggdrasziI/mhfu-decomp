@@ -231,7 +231,7 @@ void func_09D2DC08_em01(Unk089BBE7C *o, u16 id, u8 a2) {
             o->unk76C = 2500.0f;
             break;
         }
-        o->unk2F4 = (char *)t;
+        o->unk2F4 = (UnkObj_A *)t;
         func_09AB9FC8((char *)o, o->unk542, &v0, 0);
         vec_set(&o->unk5D0, v0.x, v0.y, v0.z, 1.0f);
         d = dist_xz(&o->unk200, &o->unk5D0);
@@ -328,9 +328,9 @@ void func_09D2DC08_em01(Unk089BBE7C *o, u16 id, u8 a2) {
                 o->vfunc_88(2, 2, 1);
                 return;
             }
-            o->unk2F4 = (char *)t;
+            o->unk2F4 = (UnkObj_A *)t;
         } else {
-            o->unk2F4 = (char *)t;
+            o->unk2F4 = (UnkObj_A *)t;
         }
         break;
     case 18: case 27:
@@ -363,7 +363,7 @@ void func_09D2DC08_em01(Unk089BBE7C *o, u16 id, u8 a2) {
             o->vfunc_88(0, 1, 1);
             return;
         }
-        o->unk2F4 = (char *)t;
+        o->unk2F4 = (UnkObj_A *)t;
         break;
     case 3: case 5: case 12: case 13: case 14: case 19: case 26: case 30:
     case 33: case 34:

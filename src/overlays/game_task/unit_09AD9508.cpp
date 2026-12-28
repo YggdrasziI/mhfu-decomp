@@ -36,7 +36,7 @@ void func_09AD9508_game_task(Unk09AC46B0 *self) {
         self->unk464 = self->unk322;
         return;
     }
-    *(char **)&self->unk2F4 = (char *)p;
+    self->unk2F4 = (UnkObj_A *)p;
     func_09AB9FC8_game_task(self, self->unk542, &b, 0);
     func_08865C2C(self, &a, p->unk29A, &b);
     self->unk464 = func_09AC8AF0_game_task(self, &self->unk260, &a);

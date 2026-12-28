@@ -83,7 +83,7 @@ void func_09D1E2C8_em15(Unk089BBC84 *p, u16 a1, u8 a2) {
             *(s32 *)&p->unk76C = 0x451C4000; /* 2500.0f */
             break;
         }
-        p->unk2F4 = (char *)func_088DCEBC(D_09A4F0C4, p->unk542);
+        p->unk2F4 = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, p->unk542);
         func_09AB9FC8(p, p->unk542, &v, 0);
         vec_set(&p->unk5D0, v.x, v.y, v.z, 1.0f);
         d = dist_xz(&p->unk200, &p->unk5D0);

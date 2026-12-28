@@ -10,7 +10,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 
-void Unk089BBC84::vfunc_C4(unsigned char *b) {
-    this->unk790.unk50 = b[0x1F];
-    this->unk790.unk51 = ((s8 *)b)[0x1E];
+void Unk089BBC84::vfunc_C4(Unk09ACE878_3 *b) {
+    this->unk790.unk50 = b->unk0_3.unk0.unk1F;
+    this->unk790.unk51 = b->unk0_3.unk0.unk1E;
 }

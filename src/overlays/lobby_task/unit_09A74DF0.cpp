@@ -125,7 +125,7 @@ void Unk09A0FDC4::func_09A74DF0_lobby_task() {
         (&pl->unk200)->z = 7922.37f;
         *(Vec *)&pl->unk210 = *&pl->unk200;
         pl->unk1F4 = pl->unk320 = 0x38E4;
-        *(s32 *)&pl->unk2F4 = 0;
+        pl->unk2F4 = 0;
         D_09CFBBF0->unk8 = 0;
         func_08813388(D_089CBBE4, 1);
         {

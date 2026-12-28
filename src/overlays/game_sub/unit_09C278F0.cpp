@@ -47,9 +47,9 @@ void func_09C278F0_game_sub(Unk09CFBBC8 *a0, u8 *a1, void *a2)
         h->unk0 = a1[1];
         h->unk1 = a1[0x16];
         sceRtcGetCurrentClockLocalTime(&t);
-        *(u16 *)((char *)h + 6) = t.year;
-        *((u8 *)h + 5) = t.month;
-        *((u8 *)h + 4) = t.day;
+        h->unk4_0.unk2 = t.year;
+        h->unk4_0.unk1 = t.month;
+        h->unk4_0.unk0 = t.day;
         memcpy(h->unk8, a2, 0x12);
         n = &D_089CC438->unk4A0.unk672B8.unk1074;
         if (*n < 250) {

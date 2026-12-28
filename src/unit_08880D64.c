@@ -11,14 +11,11 @@ typedef short s16;
 typedef int s32;
 
 void func_08880D64(Unk08A62D8C *arg0, s32 arg1, u16 arg2, u16 arg3, u16 arg4, u8 arg5, s32 arg6) {
-    s32 temp_a7;
-    char *temp_a0;
+    Unk08A62D8C_56243C *p = &arg0->unk56243C;
 
-    temp_a7 = (int) (&arg0->unk56243C);
-    temp_a0 = (char *) (temp_a7 + (arg6 * 2));
-    *(s16 *)temp_a0 = arg2;
-    *(s16 *)(temp_a0 + 8) = arg3;
-    *(s16 *)(temp_a0 + 0x10) = arg4;
-    *(s16 *)(temp_a0 + 0x18) = arg1;
-    *(s8 *)((char *)((arg6 + temp_a7)) + 0x20) = arg5;
+    p->unk0[arg6] = arg2;
+    p->unk8[arg6] = arg3;
+    p->unk10[arg6] = arg4;
+    p->unk18[arg6] = arg1;
+    p->unk20[arg6] = arg5;
 }

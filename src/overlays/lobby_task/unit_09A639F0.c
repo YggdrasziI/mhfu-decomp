@@ -29,7 +29,7 @@ extern void func_09A63B28_lobby_task(Unk09B22D70_DAE0 *);
 void func_09A639F0_lobby_task(Unk09B22D70_DAE0 *arg0) {
     Unk09B22D70_DAE0 *obj = arg0;
     Unk088CE05C *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    s32 w = ((s32)pl->unk2F4);
+    s32 w = (s32)pl->unk2F4;
 
     switch (obj->unk0) {
     case 0:

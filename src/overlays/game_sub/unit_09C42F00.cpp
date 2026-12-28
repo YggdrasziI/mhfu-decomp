@@ -150,7 +150,7 @@ void func_09C42F00_game_sub(Unk09C18FD0_502C *arg0, Unk09A652A0 *arg1, Unk09A652
         arg0->unk28 &= 0xDFFF;
     }
 copy:
-    arg2->unk2F4 = (char *)arg1;
+    arg2->unk2F4 = (UnkObj_A *)arg1;
     vec_copy(&arg2->unk370, arg3);
     arg2->unk285 = 2;
     arg2->unk286 = 0;

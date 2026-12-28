@@ -19,17 +19,17 @@ extern u16 func_088C77D8(Unk09A4F060 *, u8);
 extern void func_09ABAEF0(UnkObj_A *);
 }
 
-void Unk089BE7F0::vfunc_C8(unsigned char *p) {
+void Unk089BE7F0::vfunc_C8(Unk09ACE878_3 *p) {
     Unk089BE7F0_790 *s = &this->unk790;
 
-    if (s->unk0 < *(u8 *)(p + 0x1F)) {
-        s->unk0 = *(u8 *)(p + 0x1F);
+    if (s->unk0 < p->unk0_4.unk0.unk1F) {
+        s->unk0 = p->unk0_4.unk0.unk1F;
     }
-    if (s->unk1 < *(s8 *)(p + 0x1E)) {
-        s->unk1 = *(s8 *)(p + 0x1E);
+    if (s->unk1 < p->unk0_4.unk0.unk1E) {
+        s->unk1 = p->unk0_4.unk0.unk1E;
     }
     D_089CC438->unk38F = s->unk1;
-    if (this->unk29A != func_088C77D8(D_09A4F060, *(u8 *)(p + 0x3C) & 0xF)) {
+    if (this->unk29A != func_088C77D8(D_09A4F060, p->unk0_4.unk3C_0)) {
         s->unk0 = 0;
         func_09ABAEF0(this);
     }

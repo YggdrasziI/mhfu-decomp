@@ -28,7 +28,7 @@ static inline Unk09A0B544_57C *find(Unk09A0B544 *s, u8 *id) {
     return 0;
 }
 
-void func_0889D504(Unk09A0B544 *s, void *arg1, Unk089CC438 *arg2) {
+void func_0889D504(Unk09A0B544 *s, Unk09A0B544_57C *arg1, Unk089CC438 *arg2) {
     Unk09A0B544_57C *e;
     char *d;
 

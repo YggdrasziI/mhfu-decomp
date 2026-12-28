@@ -4,6 +4,7 @@
 #include "unk_player.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
+#include "unk_types_game_sub.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -12,7 +13,7 @@ typedef short s16;
 typedef float f32;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 extern char D_09D355A0_em01[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
@@ -55,7 +56,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 void func_09D20880_em01(Unk09AC46B0 *p) {
     Unk089BBE7C_790 *s;
     Unk088CE05C *t;
-    char *e;
+    Unk09CDEF40 *e;
     u8 st;
     Vec vA0;
     Vec v90;
@@ -63,7 +64,7 @@ void func_09D20880_em01(Unk09AC46B0 *p) {
 
     s = (Unk089BBE7C_790 *)p->unk790;
     t = func_088DCEBC(D_09A4F0C4, p->unk542);
-    e = D_09CDEF40 + (p->unk29A << 5);
+    e = &D_09CDEF40[p->unk29A];
     if (s->unk6A != 0) {
         if (--s->unk6A <= 0) {
             s->unk6A = 0;
@@ -182,7 +183,7 @@ void func_09D20880_em01(Unk09AC46B0 *p) {
         }
         break;
     case 4:
-        if (p->unk200.y <= 1000.0f + *(f32 *)(e + 0x18)) {
+        if (p->unk200.y <= 1000.0f + e->unk18) {
             p->unk1D5 = st + 1;
             p->unk414 = 600;
         }
@@ -271,7 +272,7 @@ void func_09D20880_em01(Unk09AC46B0 *p) {
         s->unk44 = p->unk1F4;
         s->unk48 = 0;
         func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
-        if (1300.0f + *(f32 *)(e + 0x18) <= p->unk200.y) {
+        if (1300.0f + e->unk18 <= p->unk200.y) {
             p->unk1D5 += 1;
             p->unk414 = 300;
         }

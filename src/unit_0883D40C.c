@@ -21,13 +21,13 @@ extern void memcpy(void *, void *, s32);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 u8 func_0883D40C(Unk089CBBEC *arg0) {
-    char *p;
+    UnkObj_A *p;
 
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk2F4;
-    if (p == 0 || func_0883B498(arg0, *(u16 *)(p + 0x1E6)) == -1) {
+    if (p == 0 || func_0883B498(arg0, p->unk1E6) == -1) {
         return 0;
     }
-    arg0->unk57F = func_0883B498(arg0, *(u16 *)(p + 0x1E6));
+    arg0->unk57F = func_0883B498(arg0, p->unk1E6);
     memcpy((char *)arg0 + 0x1172, (char *)&D_09A0B544->unk57C[arg0->unk57F], 8);
     arg0->unk582 = 0;
     func_08883988(D_08A62D8C, 0, 0x11, 0, 0, 0, 0, 0, 0);

@@ -182,7 +182,7 @@ void func_09A686C0_game_task(Unk09A652A0 *self) {
             continue;
         }
         e->unk4BA |= mask;
-        self->unk2F4 = (char *)e;
+        self->unk2F4 = (UnkObj_A *)e;
         v.y = 0.0f;
         v.w = 0.0f;
         v.x = e->unk200.x - self->unk200.x;

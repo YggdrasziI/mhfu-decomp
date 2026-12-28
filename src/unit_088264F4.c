@@ -4,6 +4,7 @@
  */
 #include "unk_empty.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -23,7 +24,7 @@ typedef struct {
 extern Unk08A62C50 *D_08A62C50;
 extern void func_0881C68C(Unk089CBBEC *, Page *, u16, u8);
 extern char *func_0885C13C(Unk08A62C50 *, u8 *, s32, u16 *, u16 *, s32);
-extern u8 func_0885B718(Unk08A62C50 *, char *, s32, s32);
+extern u8 func_0885B718(Unk08A62C50 *, Unk089A47D0 *, s32, s32);
 
 void func_088264F4(Unk089CBBEC *arg0, u16 arg1) {
     char *rec;
@@ -55,7 +56,7 @@ void func_088264F4(Unk089CBBEC *arg0, u16 arg1) {
                 arg0->unk5AC[1] = sz.h;
             }
             *out = *(s16 *)(rec + 2);
-            if ((u8)func_0885B718(D_08A62C50, rec, 1, 0) == 1) {
+            if ((u8)func_0885B718(D_08A62C50, (Unk089A47D0 *)rec, 1, 0) == 1) {
                 if (*(u8 *)(rec + 7) & 1) {
                     *out |= 0x8000;
                 }

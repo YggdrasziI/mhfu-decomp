@@ -200,7 +200,7 @@ void func_09D1DD40_em15(Unk089BBC84 *p, u16 a1, u8 a2) {
                 a1 = 0x22;
                 break;
             }
-            p->unk2F4 = (char *)r;
+            p->unk2F4 = (UnkObj_A *)r;
             func_09AB9FC8(p, p->unk542, &pos, 0);
             if (!(u8)func_09C400D0(D_09D1A060, (char *)&pos, &h, rec)) {
                 a1 = 0x22;

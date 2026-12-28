@@ -24,106 +24,16 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Head {
-    char pad0[4];
-    u8 b4;
-    u8 b5;
-    u16 h6;
-    u16 h8;
-    s16 hA;
-    Vec3 pos;
-    s16 h18;
-    s16 h1A;
-    s16 h1C;
-    char pad1E[2];
-    u8 b20;
-    char pad21;
-    u8 sub[0x12];
-} Head;
-
-typedef struct Msg1 {
-    Head hd;
-    s16 h34;
-    u8 b36;
-    u8 b37;
-    u16 h38;
-    u16 h3A;
-    char pad3C;
-    u8 b3D;
-    u8 a3E : 4;
-    u8 b3E : 4;
-    u8 a3F : 1;
-    u8 b3F : 1;
-    u8 c3F : 4;
-} Msg1;
-
-typedef struct Msg2 {
-    Head hd;
-    u8 b34;
-    u8 b35;
-    u16 h36;
-    u16 h38;
-    u8 a3A : 4;
-    u8 b3A : 4;
-    u8 a3B : 1;
-} Msg2;
-
-typedef struct Msg3 {
-    Head hd;
-    u8 b34;
-    u8 b35;
-    u16 h36;
-    u16 h38;
-    char pad3A;
-    u8 b3B;
-    u8 a3C : 1;
-    u8 b3C : 1;
-    u8 c3C : 4;
-} Msg3;
-
-typedef struct Msg4 {
-    Head hd;
-    u8 b34;
-    char pad35;
-    s16 h36;
-    s16 h38;
-    u8 b3A;
-    u8 b3B;
-    u8 a3C : 4;
-    u8 b3C : 4;
-    u8 a3D : 1;
-    u8 b3D : 1;
-    u8 c3D : 4;
-} Msg4;
-
-typedef struct Msg5 {
-    char pad0[4];
-    u8 b4;
-    char pad5;
-    u16 h6;
-    u8 a8 : 4;
-    char pad9[3];
-    Vec3 pos;
-} Msg5;
-
-typedef union Msg {
-    Msg1 m1;
-    Msg2 m2;
-    Msg3 m3;
-    Msg4 m4;
-    Msg5 m5;
-} Msg;
-
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
 
 extern s32 func_088C7774(Unk09A4F060 *, u16);
-extern void func_088AB4DC(u8, s32, u8, u8, Msg *);
+extern void func_088AB4DC(u8, s32, u8, u8, Unk09ACE878_3 *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern void func_09ACE0D8_game_task(Unk09AC46B0 *, u8 *);
+extern void func_09ACE0D8_game_task(Unk09AC46B0 *, u16 *);
 extern u8 func_09ACD4E8_game_task(UnkObj_A *);
-extern void func_09ACE278_game_task(Unk09AC46B0 *, s32, Msg *);
+extern void func_09ACE278_game_task(Unk09AC46B0 *, s32, Unk09ACE878_3 *);
 extern void func_09ACE750_game_task(UnkObj_A *, u8);
 
 static inline void to_world(Vec *src, Vec *dst, Mtx *mtx) {
@@ -257,7 +167,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 }
 
 void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
-    Msg msg;
+    Unk09ACE878_3 msg;
     u8 size;
     Vec p;
     Vec v;
@@ -271,126 +181,126 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
     case 0:
         break;
     case 1:
-        msg.m1.hd.pos.x = o->unk200.x;
-        msg.m1.hd.pos.y = o->unk200.y;
-        msg.m1.hd.pos.z = o->unk200.z;
-        msg.m1.hd.h18 = o->unk1F0;
-        msg.m1.hd.h1A = o->unk1F4;
-        msg.m1.hd.h1C = o->unk1F8;
-        msg.m1.hd.b5 = o->unk6E1;
-        msg.m1.hd.h8 = o->unk6E2;
-        msg.m1.hd.h6 = o->unk6E4;
-        msg.m1.b36 = o->unk6DF;
-        msg.m1.b37 = o->unk6E0;
+        msg.unk0_1.unk0.unkC.x = o->unk200.x;
+        msg.unk0_1.unk0.unkC.y = o->unk200.y;
+        msg.unk0_1.unk0.unkC.z = o->unk200.z;
+        msg.unk0_1.unk0.unk18 = o->unk1F0;
+        msg.unk0_1.unk0.unk1A = o->unk1F4;
+        msg.unk0_1.unk0.unk1C = o->unk1F8;
+        msg.unk0_1.unk0.unk5 = o->unk6E1;
+        msg.unk0_1.unk0.unk8 = o->unk6E2;
+        msg.unk0_1.unk0.unk6 = o->unk6E4;
+        msg.unk0_1.unk36 = o->unk6DF;
+        msg.unk0_1.unk37 = o->unk6E0;
         size = 0x3C;
-        msg.m1.a3E = func_088C7774(D_09A4F060, o->unk29A);
-        msg.m1.hd.b4 = o->unk1E6;
-        msg.m1.h38 = o->unk414;
-        msg.m1.a3F = o->unk4B9;
-        msg.m1.h3A = o->unk6E6;
-        msg.m1.hd.hA = o->unk2E4;
-        msg.m1.b3D = o->unk774;
-        msg.m1.h34 = o->unk550;
+        msg.unk0_1.unk3E_0 = func_088C7774(D_09A4F060, o->unk29A);
+        msg.unk0_1.unk0.unk4 = o->unk1E6;
+        msg.unk0_1.unk38 = o->unk414;
+        msg.unk0_1.unk3F_0 = o->unk4B9;
+        msg.unk0_1.unk3A = o->unk6E6;
+        msg.unk0_1.unk0.unkA = o->unk2E4;
+        msg.unk0_1.unk3D = o->unk774;
+        msg.unk0_1.unk34 = o->unk550;
         if (o->unk53E == 0xFFFF) {
-            msg.m1.b3E = 0xF;
+            msg.unk0_1.unk3E_4 = 0xF;
         } else {
-            msg.m1.b3E = func_088C7774(D_09A4F060, o->unk53E);
+            msg.unk0_1.unk3E_4 = func_088C7774(D_09A4F060, o->unk53E);
         }
-        func_09ACE0D8_game_task((Unk09AC46B0 *)o, msg.m1.hd.sub);
+        func_09ACE0D8_game_task((Unk09AC46B0 *)o, msg.unk0_1.unk0.unk22);
         if ((s32)((o->unk638 & 0x100) != 0) != 0) {
-            msg.m1.b3F = 1;
+            msg.unk0_1.unk3F_1 = 1;
             o->unk638 &= ~0x100;
         } else {
-            msg.m1.b3F = 0;
+            msg.unk0_1.unk3F_1 = 0;
         }
-        msg.m1.c3F = o->unk4B6;
-        msg.m1.hd.b20 = func_09ACD4E8_game_task(o);
+        msg.unk0_1.unk3F_2 = o->unk4B6;
+        msg.unk0_1.unk0.unk20 = func_09ACD4E8_game_task(o);
         func_09ACE278_game_task((Unk09AC46B0 *)o, type, &msg);
         func_09ACE750_game_task(o, (u8)arg2);
         break;
     case 2:
-        msg.m2.hd.pos.x = o->unk200.x;
-        msg.m2.hd.pos.y = o->unk200.y;
-        msg.m2.hd.pos.z = o->unk200.z;
-        msg.m2.hd.h18 = o->unk1F0;
-        msg.m2.hd.h1A = o->unk1F4;
-        msg.m2.hd.h1C = o->unk1F8;
-        msg.m2.hd.b5 = o->unk6E1;
-        msg.m2.hd.h8 = o->unk6E2;
-        msg.m2.hd.h6 = o->unk6E4;
-        msg.m2.b34 = o->unk298;
-        msg.m2.b35 = o->unk299;
+        msg.unk0_2.unk0.unkC.x = o->unk200.x;
+        msg.unk0_2.unk0.unkC.y = o->unk200.y;
+        msg.unk0_2.unk0.unkC.z = o->unk200.z;
+        msg.unk0_2.unk0.unk18 = o->unk1F0;
+        msg.unk0_2.unk0.unk1A = o->unk1F4;
+        msg.unk0_2.unk0.unk1C = o->unk1F8;
+        msg.unk0_2.unk0.unk5 = o->unk6E1;
+        msg.unk0_2.unk0.unk8 = o->unk6E2;
+        msg.unk0_2.unk0.unk6 = o->unk6E4;
+        msg.unk0_2.unk34 = o->unk298;
+        msg.unk0_2.unk35 = o->unk299;
         size = 0x38;
-        msg.m2.a3A = func_088C7774(D_09A4F060, o->unk29A);
-        msg.m2.hd.b4 = o->unk1E6;
-        msg.m2.h36 = o->unk414;
-        msg.m2.a3B = o->unk4B9;
-        msg.m2.h38 = o->unk6E6;
-        msg.m2.hd.hA = o->unk2E4;
+        msg.unk0_2.unk3A_0 = func_088C7774(D_09A4F060, o->unk29A);
+        msg.unk0_2.unk0.unk4 = o->unk1E6;
+        msg.unk0_2.unk36 = o->unk414;
+        msg.unk0_2.unk3B_0 = o->unk4B9;
+        msg.unk0_2.unk38 = o->unk6E6;
+        msg.unk0_2.unk0.unkA = o->unk2E4;
         if (o->unk53E == 0xFFFF) {
-            msg.m2.b3A = 0xF;
+            msg.unk0_2.unk3A_4 = 0xF;
         } else {
-            msg.m2.b3A = func_088C7774(D_09A4F060, o->unk53E);
+            msg.unk0_2.unk3A_4 = func_088C7774(D_09A4F060, o->unk53E);
         }
-        msg.m2.hd.b20 = func_09ACD4E8_game_task(o);
+        msg.unk0_2.unk0.unk20 = func_09ACD4E8_game_task(o);
         func_09ACE278_game_task((Unk09AC46B0 *)o, type, &msg);
         break;
     case 3:
         size = 0x3C;
-        msg.m3.hd.pos.x = o->unk200.x;
-        msg.m3.hd.pos.y = o->unk200.y;
-        msg.m3.hd.pos.z = o->unk200.z;
-        msg.m3.hd.h18 = o->unk1F0;
-        msg.m3.hd.h1A = o->unk1F4;
-        msg.m3.hd.h1C = o->unk1F8;
-        msg.m3.hd.b5 = o->unk6E1;
-        msg.m3.hd.h8 = o->unk6E2;
-        msg.m3.hd.h6 = o->unk6E4;
-        msg.m3.b34 = o->unk6DF;
-        msg.m3.b35 = o->unk6E0;
-        msg.m3.hd.b4 = o->unk1E6;
-        msg.m3.hd.hA = o->unk2E4;
-        msg.m3.b3B = o->unk774;
-        func_09ACE0D8_game_task((Unk09AC46B0 *)o, msg.m3.hd.sub);
-        msg.m3.h38 = o->unk6E6;
-        msg.m3.h36 = o->unk414;
-        msg.m3.a3C = o->unk4B9;
+        msg.unk0_3.unk0.unkC.x = o->unk200.x;
+        msg.unk0_3.unk0.unkC.y = o->unk200.y;
+        msg.unk0_3.unk0.unkC.z = o->unk200.z;
+        msg.unk0_3.unk0.unk18 = o->unk1F0;
+        msg.unk0_3.unk0.unk1A = o->unk1F4;
+        msg.unk0_3.unk0.unk1C = o->unk1F8;
+        msg.unk0_3.unk0.unk5 = o->unk6E1;
+        msg.unk0_3.unk0.unk8 = o->unk6E2;
+        msg.unk0_3.unk0.unk6 = o->unk6E4;
+        msg.unk0_3.unk34 = o->unk6DF;
+        msg.unk0_3.unk35 = o->unk6E0;
+        msg.unk0_3.unk0.unk4 = o->unk1E6;
+        msg.unk0_3.unk0.unkA = o->unk2E4;
+        msg.unk0_3.unk3B = o->unk774;
+        func_09ACE0D8_game_task((Unk09AC46B0 *)o, msg.unk0_3.unk0.unk22);
+        msg.unk0_3.unk38 = o->unk6E6;
+        msg.unk0_3.unk36 = o->unk414;
+        msg.unk0_3.unk3C_0 = o->unk4B9;
         if ((s32)((o->unk638 & 0x100) != 0) != 0) {
-            msg.m3.b3C = 1;
+            msg.unk0_3.unk3C_1 = 1;
             o->unk638 &= ~0x100;
         } else {
-            msg.m3.b3C = 0;
+            msg.unk0_3.unk3C_1 = 0;
         }
-        msg.m3.c3C = o->unk4B6;
-        msg.m3.hd.b20 = func_09ACD4E8_game_task(o);
+        msg.unk0_3.unk3C_2 = o->unk4B6;
+        msg.unk0_3.unk0.unk20 = func_09ACD4E8_game_task(o);
         func_09ACE278_game_task((Unk09AC46B0 *)o, type, &msg);
         break;
     case 4:
-        msg.m4.hd.b4 = o->unk1E6;
-        msg.m4.hd.pos.x = o->unk200.x;
-        msg.m4.hd.pos.y = o->unk200.y;
-        msg.m4.hd.pos.z = o->unk200.z;
-        msg.m4.hd.h18 = o->unk1F0;
-        msg.m4.hd.h1A = o->unk1F4;
-        msg.m4.hd.h1C = o->unk1F8;
-        msg.m4.hd.b5 = o->unk506;
-        msg.m4.hd.h8 = o->unk508;
-        msg.m4.hd.h6 = o->unk504;
-        msg.m4.hd.hA = o->unk2E4;
-        msg.m4.b3B = *arg3;
+        msg.unk0_4.unk0.unk4 = o->unk1E6;
+        msg.unk0_4.unk0.unkC.x = o->unk200.x;
+        msg.unk0_4.unk0.unkC.y = o->unk200.y;
+        msg.unk0_4.unk0.unkC.z = o->unk200.z;
+        msg.unk0_4.unk0.unk18 = o->unk1F0;
+        msg.unk0_4.unk0.unk1A = o->unk1F4;
+        msg.unk0_4.unk0.unk1C = o->unk1F8;
+        msg.unk0_4.unk0.unk5 = o->unk506;
+        msg.unk0_4.unk0.unk8 = o->unk508;
+        msg.unk0_4.unk0.unk6 = o->unk504;
+        msg.unk0_4.unk0.unkA = o->unk2E4;
+        msg.unk0_4.unk3B = *arg3;
         size = 0x3C;
-        msg.m4.a3C = func_088C7774(D_09A4F060, o->unk29A);
-        msg.m4.b3A = o->unk3D0;
-        msg.m4.h38 = o->unk3D2;
-        msg.m4.h36 = o->unk454;
-        msg.m4.hd.b20 = o->unk774;
+        msg.unk0_4.unk3C_0 = func_088C7774(D_09A4F060, o->unk29A);
+        msg.unk0_4.unk3A = o->unk3D0;
+        msg.unk0_4.unk38 = o->unk3D2;
+        msg.unk0_4.unk36 = o->unk454;
+        msg.unk0_4.unk0.unk20 = o->unk774;
         if (o->unk53E == 0xFFFF) {
-            msg.m4.b3C = 0xF;
+            msg.unk0_4.unk3C_4 = 0xF;
         } else {
-            msg.m4.b3C = func_088C7774(D_09A4F060, o->unk53E);
+            msg.unk0_4.unk3C_4 = func_088C7774(D_09A4F060, o->unk53E);
         }
-        msg.m4.b34 = o->unk6DF;
-        func_09ACE0D8_game_task((Unk09AC46B0 *)o, msg.m4.hd.sub);
+        msg.unk0_4.unk34 = o->unk6DF;
+        func_09ACE0D8_game_task((Unk09AC46B0 *)o, msg.unk0_4.unk0.unk22);
         if (o->unk521 == 1) {
             o->unk522 &= ~8;
             o->unk522 &= ~0x10;
@@ -409,26 +319,26 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
         }
         o->unk285 = 0;
         if ((s32)((o->unk638 & 0x100) != 0) != 0) {
-            msg.m4.b3D = 1;
+            msg.unk0_4.unk3D_1 = 1;
             o->unk638 &= ~0x100;
         } else {
-            msg.m4.b3D = 0;
+            msg.unk0_4.unk3D_1 = 0;
         }
-        msg.m4.c3D = o->unk4B6;
+        msg.unk0_4.unk3D_2 = o->unk4B6;
         func_09ACE278_game_task((Unk09AC46B0 *)o, type, &msg);
         break;
     case 5:
-        msg.m5.b4 = o->unk1E6;
+        msg.unk0_5.unk4 = o->unk1E6;
         size = 0x14;
-        msg.m5.a8 = func_088C7774(D_09A4F060, o->unk29A);
+        msg.unk0_5.unk8_0 = func_088C7774(D_09A4F060, o->unk29A);
         func_08865F24(o, &p, 0x2B);
-        msg.m5.pos.x = p.x;
-        msg.m5.pos.y = p.y;
-        msg.m5.pos.z = p.z;
+        msg.unk0_5.unkC.x = p.x;
+        msg.unk0_5.unkC.y = p.y;
+        msg.unk0_5.unkC.z = p.z;
         m = func_08865F68(o, 0x2B);
         vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);
         to_world(&v, &out, m);
-        msg.m5.h6 = (s32)(0.5f + 65536.0f *
+        msg.unk0_5.unk6 = (s32)(0.5f + 65536.0f *
                           atan2_vfpu(-(out.z - m->m[14]), out.x - m->m[12]) /
                           6.2831855f);
         break;

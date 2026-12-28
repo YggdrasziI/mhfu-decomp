@@ -201,7 +201,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
                 Unk088CE05C *me = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
                 me->unk484 &= ~0xC000;
-                *(s32 *)&me->unk2F4 = 0;
+                me->unk2F4 = 0;
             }
         }
         break;

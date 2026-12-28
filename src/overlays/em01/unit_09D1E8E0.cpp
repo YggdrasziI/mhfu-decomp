@@ -16,10 +16,11 @@ typedef float f32;
 #include "unk_objects.h"
 #include "unk_kinds.h"
 #include "unk_records.h"
+#include "unk_types_game_sub.h"
 
 extern "C" {
 
-extern char D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D355A0_em01[];
 extern Unk089CBBEC *D_089CBBEC;
@@ -73,10 +74,10 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 extern "C" void func_09D1E8E0_em01(Unk089BBE7C *p) {
     Unk089BBE7C_790 *s;
-    char *e;
+    Unk09CDEF40 *e;
 
     s = &p->unk790;
-    e = D_09CDEF40 + p->unk29A * 32;
+    e = &D_09CDEF40[p->unk29A];
     Vec *v;
 
     switch (p->unk1D5) {
@@ -88,11 +89,11 @@ extern "C" void func_09D1E8E0_em01(Unk089BBE7C *p) {
         func_09AC5228(p, 0xF, 0, 0);
         func_08865E40(p);
         p->unk240.z = 80.0f;
-        p->unk5D0.y = *(f32 *)(e + 0x18);
+        p->unk5D0.y = e->unk18;
         v = func_09AD1D08(p, *(s32 *)D_09BB89B0[p->unk1E8].unk158);
         if (v == 0) {
-            p->unk5D0.x = *(f32 *)(e + 0x10) / 2.0f;
-            p->unk5D0.z = *(f32 *)(e + 0x14) / 2.0f;
+            p->unk5D0.x = e->unk10 / 2.0f;
+            p->unk5D0.z = e->unk14 / 2.0f;
         } else {
             p->unk5D0.x = v->x;
             p->unk5D0.z = v->z;

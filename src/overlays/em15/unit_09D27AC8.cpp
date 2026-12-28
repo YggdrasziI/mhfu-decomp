@@ -6,7 +6,7 @@
 
 typedef unsigned char u8;
 
-void Unk089BBC84::vfunc_AC(unsigned char *a1) {
-    a1[0x1F] = this->unk790.unk50;
-    a1[0x1E] = this->unk790.unk51;
+void Unk089BBC84::vfunc_AC(Unk09ACE878_3 *a1) {
+    a1->unk0_1.unk0.unk1F = this->unk790.unk50;
+    a1->unk0_1.unk0.unk1E = this->unk790.unk51;
 }

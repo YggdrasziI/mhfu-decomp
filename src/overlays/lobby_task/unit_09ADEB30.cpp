@@ -8,6 +8,7 @@
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 #pragma exceptions off
 
@@ -31,7 +32,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern void func_08829EF8(Unk089CBBEC *, s32);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
-extern u8 func_0885B718(Unk08A62C50 *, char *, s32, s32);
+extern u8 func_0885B718(Unk08A62C50 *, Unk089A47D0 *, s32, s32);
 extern s16 func_0885B82C(Unk08A62C50 *, u8 *, char *, s16, s16, s32);
 extern s16 func_0885BB00(Unk08A62C50 *, u16, s16, u16);
 extern u16 func_0885BD0C(Unk08A62C50 *, u16);
@@ -230,7 +231,7 @@ u16 Unk09B22D70_A888::func_09ADEB30_lobby_task(u16 pad) {
         if (this->unk9C != 0) {
             this->unk9C--;
         } else if ((pad & 0xF3F0) || ((D_08A62C74 & 0x4000) && this->unk60 == 1)) {
-            if (func_0885B718(D_08A62C50, this->unk90, 0, 1) == 1) {
+            if (func_0885B718(D_08A62C50, (Unk089A47D0 *)this->unk90, 0, 1) == 1) {
                 this->unk98 = 0;
                 D_089CBBEC->unk5FC = this->unk96 + 0x18;
             } else {

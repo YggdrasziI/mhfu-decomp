@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C85A58_game_sub.
  */
 #include "unk_objects.h"
+#include "unk_lists.h"
 #include "unk_nodes.h"
 
 /* func_09C85A58_game_sub (game_sub.ovl, ULES01213) */
@@ -12,11 +13,12 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
+extern "C" {
 extern u8 func_08865BAC(UnkObj_A *);
-extern char *func_09C85C68_game_sub(s32);
+extern Unk089BDE40 *func_09C85C68_game_sub(s32);
 
 void func_09C85A58_game_sub(UnkObj_A *arg0, s16 arg1, s32 arg2, u8 arg3, f32 arg4) {
-    Unk09D19760_19030_0 *p;
+    Unk089BDE40 *p;
 
     if (arg0 == 0) {
         return;
@@ -24,12 +26,13 @@ void func_09C85A58_game_sub(UnkObj_A *arg0, s16 arg1, s32 arg2, u8 arg3, f32 arg
     if ((u8)func_08865BAC((UnkObj_A *)(char *)arg0) == 0) {
         return;
     }
-    p = (Unk09D19760_19030_0 *)func_09C85C68_game_sub(arg2);
+    p = func_09C85C68_game_sub(arg2);
     if (p != 0) {
         p->unk2A = arg0->unk1F4 >> 8;
         p->unk2B = arg3;
         p->unk3A = arg1;
-        *(char * *)&p->unkC = (char *)arg0;
-        *(f32 *)((char *)p + 0x64) = arg4;
+        p->unkC = arg0;
+        p->unk64 = arg4;
     }
+}
 }

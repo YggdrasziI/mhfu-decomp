@@ -136,7 +136,7 @@ void Unk09A0FDC4::func_09A75EA0_lobby_task() {
         func_09ABD3B8_lobby_task(r, 0, 0x7F);
         func_09C2C0F8(D_09D19760);
         func_09AB4FD8_lobby_task(obj);
-        *(s32 *)&obj->unk2F4 = 0;
+        obj->unk2F4 = 0;
         D_09CFBBF0->unk8 = 0;
         STATE(this) = STATE(this) + 1;
         break;

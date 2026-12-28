@@ -58,10 +58,10 @@ s32 func_08867F34(Unk08A62C5C *arg0, char *arg1, u8 arg2, u8 arg3) {
     r = func_088B89B0((char *)*slot, 1);
     a = func_08859B44(&arg0->unk80000, node_count((UnkObj_A_50_0 *)r) * 0x250, 16);
     {
-        char *pos = arg3 == 0 ? arg1 + 0x50 : arg1 + (arg3 - 1) * 0x20 + 0x830;
-        z = *(float *)(pos + 0x18);
-        y = *(float *)(pos + 0x14);
-        x = *(float *)(pos + 0x10);
+        UnkObj_A_50 *pos = (UnkObj_A_50 *)(arg3 == 0 ? arg1 + 0x50 : arg1 + (arg3 - 1) * 0x20 + 0x830);
+        z = pos->unk10[2];
+        y = pos->unk10[1];
+        x = pos->unk10[0];
     }
     model = arg3 == 0 ? arg1 + 0x80 : arg1 + (arg3 - 1) * 0x140 + 0x8D0;
     if (model != 0) {

@@ -94,7 +94,7 @@ extern s32 func_0881C45C(Unk089CBBEC *, void *, s32, u8);
 extern void func_0881C520(Unk089CBBEC *, s32, u16);
 extern char *func_0883B3D4(Unk089CBBEC *, s32);
 extern int func_0882A8B8(Unk089CBBEC *, s32);
-extern void func_0889D504(Unk09A0B544 *, char *, Unk089CC438 *);
+extern void func_0889D504(Unk09A0B544 *, Unk09A0B544_57C *, Unk089CC438 *);
 extern void func_0889D6EC(Unk09A0B544 *);
 extern int func_09C26678(Unk09CFBBC8 *);
 extern void func_088490C8(Unk089CBBEC *arg0);
@@ -405,7 +405,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
                     char *p = func_0883B3D4(arg0, arg0->unk587);
 
                     *(Id8 *)&o->unk5CE[0] = *(Id8 *)p;
-                    func_0889D504(D_09A0B544, p, (Unk089CC438 *)(&D_089CC438->unk4A0.unk6974C[arg0->unk117E].unk60));
+                    func_0889D504(D_09A0B544, (Unk09A0B544_57C *)p, (Unk089CC438 *)(&D_089CC438->unk4A0.unk6974C[arg0->unk117E].unk60));
                     func_0889D6EC(D_09A0B544);
                 }
                 arg0->unk57E++;

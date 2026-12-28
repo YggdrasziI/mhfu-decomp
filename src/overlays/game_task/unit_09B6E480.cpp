@@ -25,10 +25,10 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 /* One inline per constant {0, -1, function}. */
 #define SET_STATE(name, method) \
-    static inline void name(char *o) { \
+    static inline void name(Unk09C18FD0_502C *o) { \
         PMF pm = method; \
         if (pm) { \
-            *(PMF *)((char *)o + 0x78) = pm; \
+            o->unk78 = pm; \
         } \
     }
 
@@ -54,20 +54,20 @@ void Unk089BD3A0::vfunc_24() {
 
     if (this->unk3C != 0) {
         this->unk14 = 0;
-        set_E58((char *)this);
+        set_E58(this);
         return;
     }
     row = &D_09BFE6E0_game_task[this->unkD];
     if (this->unk8B == 0xFE) {
         if (this->func_09B72570_game_task() != 0) {
-            set_E68((char *)this);
+            set_E68(this);
             return;
         }
     } else {
         this->unkC2 += 1;
         if (this->unkC2 > 120) {
             this->unk1D = 0;
-            set_E78((char *)this);
+            set_E78(this);
             return;
         }
         if (this->unk8B != 0xFF) {

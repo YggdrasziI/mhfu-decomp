@@ -8,6 +8,7 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* func_0881DB5C: 0x0881DB5C-0x0881E8F8 (ULES01213)
  *
@@ -56,7 +57,7 @@ extern s16 func_08831FF8(Unk089CBBEC *, UnkObj_A *, s32, s32, u8, s16);
 extern void func_088860A0(Unk08A62D90 *, u16);
 extern void func_08885E3C(Unk08A62D90 *, s32);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
-extern char *func_0885B5B8(Unk08A62C50 *, s32, s32, s32, s32, s32);
+extern Unk089A47D0 *func_0885B5B8(Unk08A62C50 *, s32, s32, s32, s32, s32);
 
 u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
 {

@@ -15,7 +15,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09ABAEF0_game_task(UnkObj_A *p);
 }
 
-void Unk089BCC44::vfunc_C8(unsigned char *arg1) {
+void Unk089BCC44::vfunc_C8(Unk09ACE878_3 *arg1) {
     if (D_089CC438->unk28 == this->unk6DC) {
         if (this->unk4B9 == 1 && this->unk613 != 0) {
             func_09ABAEF0_game_task(this);
