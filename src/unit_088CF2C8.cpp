@@ -30,28 +30,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Item {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    s32 unk4[5];
-} Item;
-
-typedef struct Hdr {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    char pad4[4];
-    Item *unk8;
-} Hdr;
-
-typedef union State {
-    float f[2];
-    u16 h[2];
-    u8 b;
-} State;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -338,8 +316,8 @@ void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
     Vec rot;
     Vec scl;
     UnkObj_A_80_110 *bones;
-    Item *item;
-    State *state;
+    Unk089B07A0_8 *item;
+    Unk088CE05C_7F8 *state;
     s32 i;
     s32 val;
     u8 flags;
@@ -359,9 +337,9 @@ void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
     float amp;
 
     bones = *(UnkObj_A_80_110 **)&arg0->unkF80.unk110[0];
-    item = (((Hdr *)arg0->unk7F4))->unk8;
-    state = (State *)((char *)arg0 + 0x7F8);
-    for (i = 0; i < (((Hdr *)arg0->unk7F4))->unk2; i++, item++, state++) {
+    item = arg0->unk7F4->unk8;
+    state = arg0->unk7F8;
+    for (i = 0; i < arg0->unk7F4->unk2; i++, item++, state++) {
         val = item->unk4[arg1];
         if (item->unk1 == 0xFF) {
             continue;
@@ -431,8 +409,8 @@ void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
         case 5:
             flags = arg2;
             if (flags & 0x10) {
-                if (arg1 != state->b) {
-                    state->b = arg1;
+                if (arg1 != state->b[0]) {
+                    state->b[0] = arg1;
                     state->h[1] = 0;
                 }
                 func_08852618(D_089CC438, val, &state->f[1], (float) state->h[1]);

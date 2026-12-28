@@ -149,8 +149,8 @@
     /* 0x7F0 */ unsigned char unk7F0;
     char pad7F1[0x1];
     /* 0x7F2 */ short unk7F2;
-    /* 0x7F4 */ char *unk7F4;
-    /* 0x7F8 */ char unk7F8[0x30];
+    /* 0x7F4 */ Unk089B07A0 *unk7F4;
+    /* 0x7F8 */ Unk088CE05C_7F8 unk7F8[6];
     char pad828[0x8];
     /* 0x830 */ UnkObj_A_50 unk830[5];
     /* 0x8D0 */ UnkObj_A_80 unk8D0[5];

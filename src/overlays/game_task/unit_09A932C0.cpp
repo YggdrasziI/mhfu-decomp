@@ -25,11 +25,6 @@ typedef struct Part {
     Mat *unk8;
 } Part;
 
-typedef struct Hdr {
-    char pad0[5];
-    u8 unk5;
-} Hdr;
-
 #define DEG_TO_RAD(a) (6.2831855f * ((a) / 360.0f))
 
 extern "C" {
@@ -321,7 +316,7 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
 #define BE (this->unk80.unk10[0].unk2E)
 #define B67C (this->unk67C)
 #define FLAG8 ((s32)((this->unk410 & 8) != 0))
-#define HDR5 (((Hdr *)this->unk7F4)->unk5)
+#define HDR5 (this->unk7F4->unk5)
 #define POS(b) (&(b)->unk150[0].unk0[12])
 #define BONEM(this, i) ((Mtx *)((char *)(this) + (i) * 0x250 + 0x90))
 #define CURVE(k) func_09A96EC0_game_task(this, k)

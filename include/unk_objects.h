@@ -4,6 +4,7 @@
 #include <stddef.h>
 
 #include "unk_base.h"
+#include "unk_anim.h"
 #include "unk_model.h"
 #include "unk_vec.h"
 #include "unk_equip.h"

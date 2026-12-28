@@ -23,29 +23,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Item {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    s32 unk4[5];
-} Item;
-
-typedef struct Hdr {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    char pad4[8];
-    Item *unkC;
-} Hdr;
-
-typedef union State {
-    float f;
-    u32 u;
-    u8 b;
-    char pad[8];
-} State;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -77,10 +54,10 @@ static inline float sin_vfpu(float x) {
 #define TO_RAD(a) (6.2831855f * (360.0f * (a) / 65536.0f / 360.0f))
 
 void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3) {
-    Hdr *hdr;
+    Unk089B07A0 *hdr;
     UnkObj_A_50 *p;
-    Item *item;
-    State *state;
+    Unk089B07A0_8 *item;
+    Unk088CE05C_7F8 *state;
     s32 i;
     s32 val;
     u8 flags;
@@ -95,11 +72,11 @@ void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3) {
     u8 k;
     u32 amp;
 
-    hdr = ((Hdr *)arg0->unk7F4);
+    hdr = arg0->unk7F4;
     item = hdr->unkC;
-    state = (State *)((char *)arg0 + hdr->unk2 * 8 + 0x7F8);
+    state = &arg0->unk7F8[hdr->unk2];
     p = &arg0->unkF60;
-    for (i = 0; i < (((Hdr *)arg0->unk7F4))->unk3; i++, item++, state++) {
+    for (i = 0; i < arg0->unk7F4->unk3; i++, item++, state++) {
         if (item->unk1 != arg2) {
             continue;
         }
@@ -110,11 +87,11 @@ void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3) {
             flags = arg3;
             if (flags & 0x10) {
                 if (val != 0) {
-                    if (!((item->unk2 & 1) & (state->f > 1.0f))) {
-                        state->f = (float) (D_089CC438->unk1C % val) / (float) val;
+                    if (!((item->unk2 & 1) & (state->f[0] > 1.0f))) {
+                        state->f[0] = (float) (D_089CC438->unk1C % val) / (float) val;
                     }
                 } else {
-                    state->f = 0.0f;
+                    state->f[0] = 0.0f;
                 }
             }
             if (flags & 0x20) {
@@ -136,21 +113,21 @@ void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3) {
                 if ((item->unk2 & 0xF00) != 0 && (flags & 3) == 0) {
                     in = 0;
                     t = (float) val / 255.0f;
-                    cur = state->f;
+                    cur = state->f[0];
                     if (t - 0.05f < cur && cur < 0.05f + t) {
                         in = 1;
                     }
                     if (!(u8) in) {
-                        state->f = t - D_089AF984[(item->unk2 & 0xF00) >> 8] * (t - cur);
+                        state->f[0] = t - D_089AF984[(item->unk2 & 0xF00) >> 8] * (t - cur);
                     } else {
-                        state->f = t;
+                        state->f[0] = t;
                     }
                 } else {
-                    state->f = (float) val / 255.0f;
+                    state->f[0] = (float) val / 255.0f;
                 }
             }
             if (flags & 0x20) {
-                c = (u32) (255.0f * state->f);
+                c = (u32) (255.0f * state->f[0]);
                 if (item->unk2 & 2) {
                     *D_089CC000 = c | ((c << 16) | 0xE0000000 | (c << 8));
                     D_089CC000++;
@@ -173,7 +150,7 @@ void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3) {
                 state->u = (u32) ((float) (val & 0xFF) + (float) ((val & 0xFF00) >> 8) * f);
             }
             if (arg3 & 0x20) {
-                c = state->b;
+                c = state->b[0];
                 if (item->unk2 & 2) {
                     *D_089CC000 = c | ((c << 16) | 0xE0000000 | (c << 8));
                     D_089CC000++;
@@ -189,21 +166,21 @@ void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3) {
                 if ((item->unk2 & 0xF00) != 0 && (flags & 3) == 0) {
                     in = 0;
                     t = (float) val / 255.0f;
-                    cur = state->f;
+                    cur = state->f[0];
                     if (t - 0.05f < cur && cur < 0.05f + t) {
                         in = 1;
                     }
                     if (!(u8) in) {
-                        state->f = t - D_089AF984[(item->unk2 & 0xF00) >> 8] * (t - cur);
+                        state->f[0] = t - D_089AF984[(item->unk2 & 0xF00) >> 8] * (t - cur);
                     } else {
-                        state->f = t;
+                        state->f[0] = t;
                     }
                 } else {
-                    state->f = (float) val / 255.0f;
+                    state->f[0] = (float) val / 255.0f;
                 }
             }
             if (flags & 0x20) {
-                func_08862BB8(p, item->unk1, (255.0f * state->f));
+                func_08862BB8(p, item->unk1, (255.0f * state->f[0]));
                 *D_089CC000 = 0x21000001;
                 D_089CC000++;
                 *D_089CC000 = 0xDF000032;
@@ -225,7 +202,7 @@ void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3) {
                 state->u = (u32) ((float) (val & 0xFF) + (float) ((val & 0xFF00) >> 8) * f);
             }
             if (arg3 & 0x20) {
-                func_08862BB8(p, item->unk1, state->b);
+                func_08862BB8(p, item->unk1, state->b[0]);
                 *D_089CC000 = 0x21000001;
                 D_089CC000++;
                 *D_089CC000 = 0xDF000032;

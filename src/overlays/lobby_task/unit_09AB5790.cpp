@@ -33,11 +33,6 @@ typedef struct Part {
     Mat *unk8;
 } Part;
 
-typedef struct Hdr {
-    char pad0[5];
-    u8 unk5;
-} Hdr;
-
 typedef struct Kind {
     Vec unk0;
     Vec rot;    /* 0x10 */
@@ -507,7 +502,7 @@ void Unk089BAFB8::vfunc_0C() {
                 *(s32 *)&m->unk0[4] = this->unk10F8;
             }
         }
-        if (MODE == 5 && POSE == 7 && k > 0 && ((Hdr *)this->unk7F4)->unk5 == 1) {
+        if (MODE == 5 && POSE == 7 && k > 0 && this->unk7F4->unk5 == 1) {
             break;
         }
         func_0886477C((UnkObj_A_50 *)part, mdl, (MODE < 5) ? &this->unk70 : &this->unk10C0, k);
@@ -616,7 +611,7 @@ void Unk089BAFB8::vfunc_0C() {
         func_088640F8(mdl, 0, 1.0f, 1.0f, 1.0f);
         func_088641C0(mdl);
         for (k = 0; k < ((UnkObj_A_50_0 *)part->unk0)->unk1C; k++) {
-            if (k > 0 && ((Hdr *)this->unk7F4)->unk5 != 1) {
+            if (k > 0 && this->unk7F4->unk5 != 1) {
                 break;
             }
             func_088D08D4(this, this->unk612, k, 0x20);

@@ -5,33 +5,10 @@
 #include "unk_objects.h"
 
 /* game_sub.ovl 0x09C56560 */
-#pragma opt_loop_invariants off
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    u8 kind;
-    u8 pad[3];
-    s32 val[5]; /* read through raw offsets for the addu order */
-} Row;
-
-typedef struct {
-    u16 time;
-    u8 pad;
-    u8 done;
-    s32 pad2;
-} Ent;
-
-typedef struct {
-    u8 pad[2];
-    u8 a;
-    u8 b;
-    u8 n;
-    u8 pad2[11];
-    Row *rows;
-} Hdr;
 
 extern "C" {
 extern s32 func_09C556E0_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2, char *arg3, s32 arg4, s32 arg5);
@@ -39,53 +16,53 @@ void func_09C56560_game_sub(Unk09A652A0 *arg0);
 }
 
 void func_09C56560_game_sub(Unk09A652A0 *arg0) {
-    Hdr *h;
-    Row *row;
-    Ent *e;
+    Unk089B07A0 *h;
+    Unk089B07A0_8 *row;
+    Unk088CE05C_7F8 *e;
     s32 i;
     s32 v;
     u8 cur;
     s32 w;
 
-    h = ((Hdr *)arg0->unk7F4);
+    h = arg0->unk7F4;
     i = 0;
-    row = h->rows;
-    e = (Ent *)((char *)arg0 + (h->a + h->b) * 8 + 0x7F8);
-    if (h->n > 0) do {
+    row = h->unk10;
+    e = &arg0->unk7F8[h->unk2 + h->unk3];
+    if (h->unk4 > 0) do {
         cur = arg0->unk612;
-        v = *(s32 *)((char *)row + cur * 4 + 4);
-        switch (row->kind) {
+        v = row->unk4[cur];
+        switch (row->unk0) {
         case 31:
             if (cur != arg0->unk7F0) {
-                e->time = 0;
-                e->done = 0;
+                e->h[0] = 0;
+                e->b[3] = 0;
             }
-            if (v != -1 && e->done == 0) {
-                if (e->time == (v & 0xFFFF00) >> 8) {
+            if (v != -1 && e->b[3] == 0) {
+                if (e->h[0] == (v & 0xFFFF00) >> 8) {
                     func_09C556E0_game_sub(arg0, v & 0xFF, 0, (char *)&arg0->unk200, arg0->unk408, 0);
-                    e->done = 1;
+                    e->b[3] = 1;
                 }
-                e->time += 2;
+                e->h[0] += 2;
             }
             break;
         case 32:
             if (cur != arg0->unk7F0) {
-                e->time = 0;
-                e->done = 0;
-                w = *(s32 *)((char *)row + arg0->unk7F0 * 4 + 4);
+                e->h[0] = 0;
+                e->b[3] = 0;
+                w = row->unk4[arg0->unk7F0];
                 if (w != -1) {
                     func_09C556E0_game_sub(arg0, w & 0xFF, 0, (char *)&arg0->unk200, arg0->unk408, 0);
                 }
             }
-            if (v != -1 && e->done == 0) {
-                if (e->time == (u32)(v & 0xFFFF0000) >> 16) {
+            if (v != -1 && e->b[3] == 0) {
+                if (e->h[0] == (u32)(v & 0xFFFF0000) >> 16) {
                     func_09C556E0_game_sub(arg0, v & 0xFF, 0, (char *)&arg0->unk200, arg0->unk408, 0);
-                    e->done = 1;
+                    e->b[3] = 1;
                 }
-                e->time += 2;
+                e->h[0] += 2;
             }
             break;
         }
         i++, row++, e++;
-    } while (i < (((Hdr *)arg0->unk7F4))->n);
+    } while (i < arg0->unk7F4->unk4);
 }

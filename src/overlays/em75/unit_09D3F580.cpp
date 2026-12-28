@@ -95,14 +95,16 @@ void Unk089BB69C::vfunc_90() {
             func_09AB9FC8((UnkObj_A *)this, i, &t, 1);
             vec_set(&a, this->unk200.x, 0.0f, this->unk200.z, 1.0f);
             vec_set(&b, t.x, 0.0f, t.z, 1.0f);
-            *(f32 *)((char *)this + 0x668 + i * 4) = vec_dist(&a, &b);
+            this->unk668[i] = vec_dist(&a, &b);
+            d = &this->unk668[i];
             this->unk698[i] = func_09AC8AF0((UnkObj_A *)this, &a, &b);
             if (this->unk1E8 == 0x51 && this->unk3CF == 2) {
-                *(f32 *)((char *)this + 0x658 + i * 4) = *(f32 *)((char *)this + 0x668 + i * 4);
+                this->unk658[i] = *d;
+                d = &this->unk658[i];
             } else {
-                *(f32 *)((char *)this + 0x658 + i * 4) = vec_dist(&this->unk200, &t);
+                this->unk658[i] = vec_dist(&this->unk200, &t);
+                d = &this->unk658[i];
             }
-            d = (f32 *)((char *)this + 0x658 + i * 4);
             if (*d <= this->unk644->unk1C) {
                 bit = 1 << i;
                 this->unk6D8 |= (u8)bit;
@@ -132,7 +134,7 @@ void Unk089BB69C::vfunc_90() {
                 }
             } else {
                 this->unk6D8 &= (u8)~(1 << i);
-                *(s32 *)((char *)this + 0x688 + i * 4) = 0;
+                this->unk688[i] = 0;
             }
         } else {
             this->unk6D8 &= (u8)~(1 << i);

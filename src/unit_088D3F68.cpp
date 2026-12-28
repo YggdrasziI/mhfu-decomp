@@ -42,11 +42,6 @@ typedef struct Part {
     Mat *unk8;
 } Part;
 
-typedef struct Hdr {
-    char pad0[5];
-    u8 unk5;
-} Hdr;
-
 #define DEG_TO_RAD(a) (6.2831855f * ((a) / 360.0f))
 
 extern "C" {
@@ -276,13 +271,13 @@ void Unk088CE05C::vfunc_78() {
     }
     switch (KIND) {
     case 6:
-        idx = ((Hdr *)this->unk7F4)->unk5;
+        idx = this->unk7F4->unk5;
         vec_copy(&ofs, &D_089AFB00[idx][5]);
         vec_copy(&rot, &D_089AFB00[idx][6]);
         vec_tfm3(&tmp, (Mtx *)((char *)p + 0x1560), &ofs);
         break;
     case 10:
-        idx = ((Hdr *)this->unk7F4)->unk5;
+        idx = this->unk7F4->unk5;
         vec_copy(&ofs, &D_089AFC50[idx][3]);
         vec_copy(&rot, &D_089AFC50[idx][4]);
         vec_tfm3(&tmp, (Mtx *)((char *)p + 0x17B0), &ofs);
@@ -452,7 +447,7 @@ void Unk088CE05C::vfunc_78() {
             break;
         case 6:
             mtx_copy(&world, (Mtx *)((char *)p + 0x1560));
-            idx = ((Hdr *)this->unk7F4)->unk5;
+            idx = this->unk7F4->unk5;
             vec_copy(&ofs, &D_089AFB00[idx][7]);
             vec_copy(&rot, &D_089AFB00[idx][8]);
             mtx_identity((Mtx *)bones[0].unk150[0].unk0);

@@ -267,7 +267,7 @@ void Unk09A652A0::vfunc_74() {
 
     if (this->unk1E8 == 9 && this->unk672 != 0 && (s32)((this->unk410 & 8) != 0) == 1 &&
         D_089CC438->unk1C % 7 == 0) {
-        vec_copy(&pos, &D_089AFC20[U8(((char *)this->unk7F4), 5)]);
+        vec_copy(&pos, &D_089AFC20[this->unk7F4->unk5]);
         vec_copy(&dir, &pos);
         vec_normalize(&dir);
         vec_scale(&dir, -10.0f - 70.0f * func_088526B4(D_089CC438));
