@@ -4,6 +4,7 @@
  * Its initialised array (0x089B2A24-0x089B2A2A, in .data) is linked from this
  * unit.
  */
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -12,16 +13,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    char pad[0x838];
-    s32 words[1];
-} G1FDE0;
-
-extern u32 D_09A28518;
-extern u8 D_09A20618[];
-extern G1FDE0 D_09A1FDE0;
-extern char D_09A201F0;
-extern char D_09A202C0;
+extern Unk09A1FDE0 D_09A1FDE0;
 
 extern int memcmp(void *, void *, int);
 extern int memcpy(void *, void *, s32);
@@ -36,17 +28,17 @@ u8 *func_088AFC34(void *arg0, s32 arg1, s32 *arg2) {
     u32 len;
     u8 *buf;
 
-    buf = D_09A20618;
-    if (D_09A28518 != 0) {
+    buf = (u8 *)D_09A1FDE0.unk838;
+    if (D_09A1FDE0.unk8738 != 0) {
         len = (u16) (((buf[4] << 8) | buf[5]) + 0x14);
-        if (D_09A28518 < len) {
+        if (D_09A1FDE0.unk8738 < len) {
             *arg2 = -1;
             return 0;
         }
-        D_09A28518 -= len;
-        if (D_09A28518 != 0) {
-            memmove(buf, &D_09A1FDE0.words[len], D_09A28518);
-            if (D_09A28518 < ((buf[4] << 8) | buf[5]) + 0x14) {
+        D_09A1FDE0.unk8738 -= len;
+        if (D_09A1FDE0.unk8738 != 0) {
+            memmove(buf, &D_09A1FDE0.unk838[len], D_09A1FDE0.unk8738);
+            if (D_09A1FDE0.unk8738 < ((buf[4] << 8) | buf[5]) + 0x14) {
                 *arg2 = -1;
                 return 0;
             }
@@ -55,7 +47,7 @@ u8 *func_088AFC34(void *arg0, s32 arg1, s32 *arg2) {
         }
     }
     for (;;) {
-        n = func_088AD87C(arg0, from, &type, &D_09A1FDE0.words[D_09A28518], 0x7F00 - D_09A28518);
+        n = func_088AD87C(arg0, from, &type, &D_09A1FDE0.unk838[D_09A1FDE0.unk8738], 0x7F00 - D_09A1FDE0.unk8738);
         if (n == 0) {
             *arg2 = 0;
             return 0;
@@ -64,23 +56,23 @@ u8 *func_088AFC34(void *arg0, s32 arg1, s32 *arg2) {
             *arg2 = n;
             return 0;
         }
-        if (memcmp(&D_09A201F0, from, 6) == 0) {
+        if (memcmp((char *)&D_09A1FDE0.unk410, from, 6) == 0) {
             continue;
         }
         if (memcmp(buf + 0xA, any, 6) != 0 &&
-            memcmp(&D_09A201F0, buf + 0xA, 6) != 0) {
+            memcmp((char *)&D_09A1FDE0.unk410, buf + 0xA, 6) != 0) {
             continue;
         }
         if (type != arg1) {
             continue;
         }
-        D_09A28518 += n;
-        if (D_09A28518 < ((buf[4] << 8) | buf[5]) + 0x14) {
+        D_09A1FDE0.unk8738 += n;
+        if (D_09A1FDE0.unk8738 < ((buf[4] << 8) | buf[5]) + 0x14) {
             *arg2 = -1;
             return 0;
         }
         *arg2 = 0;
-        memcpy(&D_09A202C0, from, 6);
-        return D_09A20618;
+        memcpy((char *)&D_09A1FDE0.unk4E0, from, 6);
+        return (u8 *)D_09A1FDE0.unk838;
     }
 }

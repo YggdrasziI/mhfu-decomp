@@ -26,8 +26,6 @@ typedef struct {
 } AB;
 
 extern Unk09A2851C D_09A2851C;
-extern AB D_09A28882;
-extern AB D_09A2917A;
 
 extern char *func_088AFE84(void);
 extern void memset(void *, s32, s32);
@@ -91,7 +89,7 @@ void func_088B5568(void) {
         D_09A2851C.unk6E0.unk0.unk7 = own.unk7;
         func_088B6A80(0x10);
         *(Unk09A29174 *) &D_09A2851C.unkC58 = *(Unk09A29174 *) &D_09A2851C.unk360;
-        *(AB *) &D_09A2917A = *(AB *) &D_09A28882;
+        *(AB *) (AB *)&D_09A2851C.unkC58.unk6 = *(AB *) (AB *)&D_09A2851C.unk360.unk0.unk6;
         D_09A2851C.unkC62 = D_09A2851C.unk67C.unk56;
         func_088B6A80(0x11);
     }

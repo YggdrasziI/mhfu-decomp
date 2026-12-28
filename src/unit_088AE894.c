@@ -9,9 +9,6 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern Unk09A1FDE0 D_09A1FDE0;
-extern s32 D_09A1FDE4;
-extern u8 D_09A1FDE9;
-extern s8 D_09A202B4;
 extern int func_088ADBA4(s32);
 extern void func_088AE988(void *);
 extern void func_088AEC3C(void);
@@ -27,7 +24,7 @@ s32 func_088AE894(void) {
     s32 sp1C;
     u8 *temp_v0;
 
-    D_09A202B4 = 0;
+    D_09A1FDE0.unk410.unkC4 = 0;
     func_088ADBA4(D_09A1FDE0.unk4F0);
     if ((D_09A1FDE0.unk4E8 != 0) && (D_09A1FDE0.unk4F0 != 0)) {
 loop_2:
@@ -37,12 +34,12 @@ loop_2:
             goto loop_2;
         }
     }
-    if ((D_09A1FDE4 == 0) && (D_09A1FDE9 == 0)) {
+    if ((D_09A1FDE0.unk4 == 0) && (D_09A1FDE0.unk9 == 0)) {
         func_088AEC3C();
         func_088AF020();
     }
     if (D_09A1FDE0.unk0 != 2) {
-        if (D_09A1FDE4 != 0) {
+        if (D_09A1FDE0.unk4 != 0) {
             func_088B7580();
         }
         func_088B7004();

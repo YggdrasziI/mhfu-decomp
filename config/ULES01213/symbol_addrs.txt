@@ -522,6 +522,8 @@ D_08967674 = 0x08967674; // size:0x41A0
 D_0896B814 = 0x0896B814; // size:0x4038
 D_0896F84C = 0x0896F84C; // size:0x3FE8
 D_08973834 = 0x08973834; // size:0x41A0
-// one record of 0x14 bytes, and the header of 0x14 bytes copied whole by func_088AE988
+// one record of 0x14 bytes
 D_0893B368 = 0x0893B368; // size:0x14
-D_09A20602 = 0x09A20602; // size:0x14
+// the two structures of the network state, cleared whole by func_088B0A58 and func_088B0B14
+D_09A1FDE0 = 0x09A1FDE0; // size:0x873C
+D_09A2851C = 0x09A2851C; // size:0x1C740

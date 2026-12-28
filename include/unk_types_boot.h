@@ -176,7 +176,7 @@ typedef struct Unk088AEF64_0 {
 /* Result that func_088B7078 gives to the function of a task. */
 typedef struct Unk088B7078_4 {
     char pad0[0x8];
-    /* 0x8 */ int unk8; /* unk8 of the task */
+    /* 0x8 */ void *unk8; /* unk8 of the task */
     /* 0xC */ signed char unkC; /* 0: done, -1: failed */
     char padD[0x3];
     /* 0x10 */ unsigned short unk10; /* error code, 0x8001.. */
@@ -188,7 +188,7 @@ typedef struct Unk088B7078_4 {
 typedef struct Unk088B48A4_0 {
     /* 0x0 */ void (*unk0)(void);
     /* 0x4 */ void (*unk4)(Unk088B7078_4 *); /* called at the end */
-    /* 0x8 */ int unk8; /* its argument */
+    /* 0x8 */ void *unk8; /* its argument */
     /* 0xC */ int unkC; /* turns left */
     /* 0x10 */ int unk10;
     /* 0x14 */ int unk14; /* attempts left */
@@ -660,7 +660,7 @@ typedef struct Unk09A2851C_1C60 {
     /* 0x1 */ unsigned char unk1; /* attempts left */
     char pad2[0x2];
     /* 0x4 */ void (*unk4)(Unk088B7078_4 *); /* called with the result */
-    /* 0x8 */ int unk8; /* its argument */
+    /* 0x8 */ void *unk8; /* its argument */
     /* 0xC */ Unk088B21D0_0 unkC; /* identifier of the message */
     /* 0x20 */ int unk20; /* turns left */
     /* 0x24 */ unsigned char unk24[0x318]; /* the message */
@@ -673,9 +673,16 @@ typedef struct Unk09A2851C_1BC18 {
 } Unk09A2851C_1BC18; /* 0xA8 bytes */
 
 /* D_09A2851C: state of the exchanges between consoles, cleared as a whole by func_088B0A58 and func_088B0B14 */
+/* a console found by the scan, func_088B0724 */
+typedef struct Unk09A2851C_434 {
+    /* 0x0 */ char unk0[0xC]; /* address */
+    /* 0xC */ unsigned char unkC;
+    char padD[0x3];
+} Unk09A2851C_434; /* 0x10 bytes */
+
 typedef struct Unk09A2851C {
     /* 0x0 */ signed char unk0[0x18];
-    char pad18[0x32F];
+    /* 0x18 */ char unk18[0x32F]; /* result of sceNetAdhocctlGetScanInfo (func_088B0724) */
     /* 0x347 */ unsigned char unk347;
     char pad348[0x8];
     /* 0x350 */ int unk350;
@@ -687,11 +694,12 @@ typedef struct Unk09A2851C {
     /* 0x35C */ unsigned char unk35C;
     char pad35D[0x3];
     /* 0x360 */ Unk09A2887C unk360; /* this console */
-    char pad428[0x18C];
+    /* 0x428 */ char unk428[0xC]; /* func_088B089C */
+    /* 0x434 */ Unk09A2851C_434 unk434[24];
     /* 0x5B4 */ Unk09A2887C unk5B4;
     /* 0x67C */ Unk088B3A3C_0 unk67C; /* the room */
     /* 0x6E0 */ Unk09A2887C unk6E0;
-    char pad7A8[0x190];
+    /* 0x7A8 */ char unk7A8[0x190]; /* cleared by func_088B4120 */
     /* 0x938 */ Unk09A2887C unk938[4];
     /* 0xC58 */ Unk09A29CD0 unkC58;
     /* 0xC60 */ unsigned short unkC60;
@@ -725,30 +733,50 @@ typedef struct Unk09A2851C {
     /* 0x1828 */ Unk09A29D44 unk1828;
     char pad18CC[0x4];
     /* 0x18D0 */ char unk18D0[0x6C];
-    char pad193C[0x324];
+    /* 0x193C */ char unk193C[0x324]; /* message received by func_088AE610 */
     /* 0x1C60 */ Unk09A2851C_1C60 unk1C60[0x80];
     /* 0x1BA60 */ Unk088B48A4_0 unk1BA60[0xB];
     /* 0x1BC18 */ Unk09A2851C_1BC18 unk1BC18[0x10];
     /* 0x1C698 */ void (*unk1C698[0x15])(Unk088B7078_4 *); /* called for each event */
-    /* 0x1C6EC */ int unk1C6EC[0x15]; /* their arguments */
+    /* 0x1C6EC */ void *unk1C6EC[0x15]; /* their arguments */
 } Unk09A2851C; /* 0x1C740 bytes */
 
 /* D_09A1FDE0: consoles found and messages received (roles: hypotheses), cleared as a whole by func_088B0A58 */
 typedef struct Unk09A1FDE0 {
     /* 0x0 */ unsigned char unk0; /* state */
-    char pad1[0x23];
-    /* 0x24 */ int unk24;
-    char pad28[0x90];
+    char pad1[0x3];
+    /* 0x4 */ int unk4;
+    /* 0x8 */ unsigned char unk8;
+    /* 0x9 */ unsigned char unk9;
+    char padA[0x1A];
+    /* 0x24 */ unsigned int unk24; /* number of entries of unk28 */
+    /* 0x28 */ Unk088AEF64_0 unk28[18]; /* func_088AEC3C */
     /* 0xB8 */ Unk09A2887C unkB8[4]; /* the consoles */
     char pad3D8[0x30];
     /* 0x408 */ int unk408;
-    char pad40C[0x4];
+    /* 0x40C */ int unk40C;
     /* 0x410 */ Unk09A2887C unk410; /* this console */
-    char pad4D8[0x10];
+    /* 0x4D8 */ unsigned char unk4D8[6]; /* address given to the messages (func_088AFE90) */
+    char pad4DE[0x2];
+    /* 0x4E0 */ Unk088AEF64_0 unk4E0; /* address of the sender (func_088AFC34) */
     /* 0x4E8 */ int unk4E8;
     char pad4EC[0x4];
     /* 0x4F0 */ int unk4F0;
-    char pad4F4[0x8248];
+    /* 0x4F4 */ unsigned short unk4F4; /* sequence number of the messages (func_088AFE90) */
+    char pad4F6[0x6];
+    /* 0x4FC */ unsigned short unk4FC; /* fields of the received header, func_088AE988 */
+    /* 0x4FE */ unsigned short unk4FE;
+    /* 0x500 */ unsigned short unk500[2];
+    /* 0x504 */ signed char unk504;
+    char pad505[0x1];
+    /* 0x506 */ unsigned short unk506;
+    /* 0x508 */ unsigned char unk508;
+    char pad509[0x1];
+    /* 0x50A */ Unk088AFE78_r unk50A; /* the message that is built */
+    /* 0x822 */ Unk09A20602 unk822; /* the received header */
+    char pad836[0x2];
+    /* 0x838 */ int unk838[0x1FC0]; /* received bytes, counted in words (func_088AFC34) */
+    /* 0x8738 */ unsigned int unk8738; /* number of bytes received */
 } Unk09A1FDE0; /* 0x873C bytes */
 
 /* func_088AD1EC, func_088AD378 (parameter 1). One block of a memory area. */

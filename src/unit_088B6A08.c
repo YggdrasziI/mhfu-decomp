@@ -32,7 +32,6 @@ typedef struct {
 } ResF;
 
 extern Unk09A2851C D_09A2851C;
-extern ResFn D_09A44BB4[];
 extern void memset(void *, s32, s32);
 extern s32 func_088AEFCC(u8);
 extern s32 func_088AEFE4(s8);
@@ -53,7 +52,7 @@ void func_088B6A08(u16 code, ResFn cb, void *arg) {
             r.unkC = -1;
         }
         r.unk10 = code;
-        r.unk8 = (s32) arg;
+        r.unk8 = arg;
         cb(&r);
     }
 }
@@ -62,12 +61,12 @@ void func_088B6A80(s32 arg0) {
     Unk088B7078_4 r;
 
     if ((u16) arg0 < 0x15) {
-        if (D_09A44BB4[(u16) arg0] != 0) {
+        if (D_09A2851C.unk1C698[(u16) arg0] != 0) {
             memset(&r, 0, sizeof(r));
             r.unkC = 1;
             r.unk8 = D_09A2851C.unk1C6EC[(u16) arg0];
             r.unk10 = arg0;
-            D_09A44BB4[(u16) arg0](&r);
+            D_09A2851C.unk1C698[(u16) arg0](&r);
         }
     }
 }
@@ -126,7 +125,7 @@ Unk09A2851C_1C60 *func_088B6BFC(Unk088B21D0_0 *arg0, ResFn cb, void *arg) {
             s->unk0 = 1;
             s->unk4 = cb;
             s->unkC = id;
-            s->unk8 = (s32) arg;
+            s->unk8 = arg;
             s->unk20 = 0x96;
             return e;
         }

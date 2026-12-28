@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_types_boot.h"
 
 typedef int s32;
 
-extern s32 D_09A28518;
+extern Unk09A1FDE0 D_09A1FDE0;
 
 void func_088AFC28(void) {
-    D_09A28518 = 0;
+    D_09A1FDE0.unk8738 = 0;
 }

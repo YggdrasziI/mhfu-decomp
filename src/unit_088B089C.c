@@ -7,6 +7,7 @@
  * and keeps the 12 bytes arg0 at D_09A28944; when the registration fails,
  * sends event 0x8005 with arg1 / arg2 (func_088B6A08). Returns 0.
  */
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef int s32;
@@ -15,7 +16,7 @@ typedef struct {
     s8 b[12];
 } Bytes12;
 
-extern Bytes12 D_09A28944;
+extern Unk09A2851C D_09A2851C;
 
 extern void func_088AE0D4(void);
 extern s32 func_088B6F64(s32, void (*)(void), s32, s32);
@@ -23,7 +24,7 @@ extern void func_088B6A08(unsigned short, s32, s32);
 
 s32 func_088B089C(Bytes12 *arg0, s32 arg1, s32 arg2) {
     if (!func_088B6F64(2, func_088AE0D4, arg1, arg2)) {
-        D_09A28944 = *arg0;
+        *(Bytes12 *)&D_09A2851C.unk428[0] = *arg0;
         return 0;
     }
     func_088B6A08(0x8005, arg1, arg2);

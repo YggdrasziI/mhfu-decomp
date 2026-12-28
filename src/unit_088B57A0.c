@@ -17,7 +17,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char D_09A29364[];
 extern Unk09A2851C D_09A2851C;
 
 extern void memcpy(void *, void *, s32);
@@ -98,7 +97,7 @@ void func_088B5968(void) {
             } while (i < n);
         }
         if (D_09A2851C.unk35A == 0 && D_09A2851C.unk350 == 2 && func_088B7A10(&own) == 0) {
-            memcpy(D_09A29364, D_09A2851C.unk938, 0x320);
+            memcpy((char *)&D_09A2851C.unkE48[0], D_09A2851C.unk938, 0x320);
         }
     }
     func_088B6B14(0);

@@ -5,13 +5,12 @@
 
 #include "unk_types_boot.h"
 
-extern Unk088AFE78_r D_09A202EA;
-extern char D_09A2062C;
+extern Unk09A1FDE0 D_09A1FDE0;
 
 Unk088AFE78_r *func_088AFE78(void) {
-    return &D_09A202EA;
+    return &D_09A1FDE0.unk50A;
 }
 
 char *func_088AFE84(void) {
-    return &D_09A2062C;
+    return (char *)&D_09A1FDE0.unk838[5];
 }

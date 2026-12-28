@@ -25,7 +25,6 @@ typedef struct {
     char padC6[2];
 } Rec;
 
-extern Rec D_09A29688[];
 extern Unk09A2851C D_09A2851C;
 
 extern void memcpy(void *, void *, s32);
@@ -46,8 +45,8 @@ void func_088B2ED4(Unk088B48A4_0 *arg0) {
     arg0->unkC = 5;
     arg0->unk10 = 0;
     arg0->unk23 = 0;
-    memcpy(old, D_09A29688, sizeof(old));
-    dst = D_09A29688;
+    memcpy(old, (Rec *)&D_09A2851C.unk116C[0], sizeof(old));
+    dst = (Rec *)&D_09A2851C.unk116C[0];
     memset(&D_09A2851C.unk1168, 0, 4);
     memset(dst, 0, sizeof(old));
     n = 0;

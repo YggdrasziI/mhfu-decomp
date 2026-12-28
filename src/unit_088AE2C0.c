@@ -10,8 +10,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern u32 D_09A1FE04;
-extern char D_09A1FE08;
+extern Unk09A1FDE0 D_09A1FDE0;
 extern int memset(char *, s32, s32);
 extern int func_088B0604(char *, u32 *);
 
@@ -22,10 +21,10 @@ void func_088AE2C0(Unk088B48A4_0 *arg0) {
     arg0->unkC = temp_v1;
     if (temp_v1 < 0) {
         arg0->unk22 = (u8) (arg0->unk22 + 1);
-        memset(&D_09A1FE08, 0, 0x90);
-        D_09A1FE04 = 0;
-        func_088B0604(&D_09A1FE08, &D_09A1FE04);
-        if ((u32) D_09A1FE04 >= 4U) {
+        memset((char *)D_09A1FDE0.unk28, 0, 0x90);
+        D_09A1FDE0.unk24 = 0;
+        func_088B0604((char *)D_09A1FDE0.unk28, &D_09A1FDE0.unk24);
+        if ((u32) D_09A1FDE0.unk24 >= 4U) {
             arg0->unk21 = 3;
             arg0->unk22 = 0U;
             arg0->unk26 = 0x8052;

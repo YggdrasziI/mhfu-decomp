@@ -12,6 +12,7 @@
  * `break` before `s = n;` (the original's `beqzl` to the return then `b`
  * back to the top).
  */
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -23,18 +24,7 @@ typedef struct Scan {
     char name[8];
 } Scan;
 
-typedef struct {
-    char unk0[0x440];
-    struct {
-        u8 flag;
-        char unk1[0xF];
-    } tbl[0x18];
-} Net;
-
-extern Net D_09A2851C;
-extern char D_09A28528[];
-extern Scan D_09A28534;
-extern char D_09A28950[];
+extern Unk09A2851C D_09A2851C;
 extern char D_089B2A3C[];
 
 extern s32 sceNetAdhocctlGetScanInfo(u32 *, void *);
@@ -54,11 +44,11 @@ s32 func_088B0724(u8 *arg0, char *arg1) {
 
     len = 0;
     *arg0 = 0x18;
-    memset(D_09A28950, 0, 0x180);
-    p = D_09A28950;
+    memset((char *)&D_09A2851C.unk434[0], 0, 0x180);
+    p = (char *)&D_09A2851C.unk434[0];
     i = 0;
     do {
-        memcpy(p, D_09A28528, 6);
+        memcpy(p, (char *)&D_09A2851C.unk0[0xC], 6);
         sprintf(num, D_089B2A3C, i);
         if (strlen(num) == 1) {
             p[6] = '0';
@@ -70,21 +60,21 @@ s32 func_088B0724(u8 *arg0, char *arg1) {
         i++;
         p += 0x10;
     } while (i < 0x18);
-    memcpy(arg1, D_09A28950, 0x180);
+    memcpy(arg1, (char *)&D_09A2851C.unk434[0], 0x180);
     len = 0x32C;
-    if (sceNetAdhocctlGetScanInfo(&len, &D_09A28534) < 0) {
+    if (sceNetAdhocctlGetScanInfo(&len, (Scan *)&D_09A2851C.unk18[0]) < 0) {
         return 0;
     }
     if (len == 0) {
         return 0;
     }
-    s = &D_09A28534;
+    s = (Scan *)&D_09A2851C.unk18[0];
     while (1) {
-        p = D_09A28950;
+        p = (char *)&D_09A2851C.unk434[0];
         i = 0;
         do {
             if (!memcmp(p, s->name, 8)) {
-                D_09A2851C.tbl[i].flag = 1;
+                D_09A2851C.unk434[i].unkC = 1;
                 break;
             }
             i++;

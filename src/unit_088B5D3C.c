@@ -28,9 +28,6 @@ typedef struct {
     u8 b;
 } AB;
 
-extern Unk09A29174 D_09A28BFC;
-extern AB D_09A28C18;
-extern AB D_09A28CBE;
 extern Unk09A2851C D_09A2851C;
 
 extern void func_088AEF64(Unk088AEF64_0 *);
@@ -58,15 +55,15 @@ void func_088B5D3C(void) {
     func_088B0370(&rec.unk20, src);
     if (func_088B04EC(&rec) != 0) {
         if (func_088B0514((char *) &D_09A2851C.unk67C, &own) == 0) {
-            *(Unk09A29174 *) &D_09A28BFC = *(Unk09A29174 *) &rec;
+            *(Unk09A29174 *) (Unk09A29174 *)&D_09A2851C.unk6E0 = *(Unk09A29174 *) &rec;
             D_09A2851C.unk6E0.unk0.unk6 = rec.unk0.unk6;
             D_09A2851C.unk6E0.unk0.unk7 = rec.unk0.unk7;
             *(B12 *) &D_09A2851C.unk6E0.unk8 = *(B12 *) &rec.unk8;
             D_09A2851C.unk6E0.unk8.unk12 = rec.unk8.unk12;
-            D_09A28C18 = *(AB *) &rec.unk8.unk14;
+            *(AB *)&D_09A2851C.unk6E0.unk8.unk14 = *(AB *) &rec.unk8.unk14;
             *(BA0 *) &D_09A2851C.unk6E0.unk20 = *(BA0 *) &rec.unk20;
             D_09A2851C.unk6E0.unk20.unkA0 = rec.unk20.unkA0;
-            D_09A28CBE = *(AB *) &rec.unk20.unkA2;
+            *(AB *)&D_09A2851C.unk6E0.unk20.unkA2 = *(AB *) &rec.unk20.unkA2;
             D_09A2851C.unk6E0.unkC4 = rec.unkC4;
             D_09A2851C.unk6E0.unkC5 = rec.unkC5;
             D_09A2851C.unk6E0.unkC6 = rec.unkC6;

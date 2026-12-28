@@ -11,9 +11,9 @@
 typedef signed char s8;
 typedef int s32;
 
-extern Unk088AEF64_0 D_09A28AD0;
+extern Unk09A2851C D_09A2851C;
 
 s32 func_088B0EFC(Unk088AEF64_0 *arg0) {
-    *arg0 = D_09A28AD0;
+    *arg0 = *(Unk088AEF64_0 *)&D_09A2851C.unk5B4;
     return 0;
 }

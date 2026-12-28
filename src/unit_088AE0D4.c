@@ -11,7 +11,7 @@
 
 typedef unsigned char u8;
 
-extern char D_09A43FCC[];
+extern Unk09A2851C D_09A2851C;
 
 extern void func_088AE16C(Unk088B48A4_0 *);
 extern void func_088AE274(Unk088B48A4_0 *);
@@ -19,7 +19,7 @@ extern void func_088AE368(Unk088B48A4_0 *);
 extern void func_088AE374(Unk088B48A4_0 *);
 
 void func_088AE0D4(void) {
-    Unk088B48A4_0 *r = (Unk088B48A4_0 *) D_09A43FCC;
+    Unk088B48A4_0 *r = &D_09A2851C.unk1BA60[2];
 
     if (r->unk20) {
         switch (r->unk21) {

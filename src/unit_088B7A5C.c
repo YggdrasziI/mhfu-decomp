@@ -20,10 +20,6 @@ typedef unsigned int u32;
 
 extern Unk09A1FDE0 D_09A1FDE0;
 extern Unk09A2851C D_09A2851C;
-extern char D_09A44134[];
-extern char D_09A4413C[];
-extern u32 D_09A1FE04;
-extern char D_09A1FE08[];
 
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(Unk088AEF64_0 *);
@@ -123,9 +119,9 @@ void func_088B7E74(u16 code) {
     case 0x6205:
         return;
     }
-    t = D_09A1FE04 != 0;
+    t = D_09A1FDE0.unk24 != 0;
     if (t) {
-        t = func_088AEDA0(&own, D_09A1FE08) == 0;
+        t = func_088AEDA0(&own, (char *)D_09A1FDE0.unk28) == 0;
     }
     if (t && func_088AF7E0(&own) == 0) {
         func_088AFAD0(&own);

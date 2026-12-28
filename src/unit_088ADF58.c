@@ -11,14 +11,14 @@
 
 typedef unsigned char u8;
 
-extern char D_09A43FA4[];
+extern Unk09A2851C D_09A2851C;
 
 extern void func_088ADFD4(Unk088B48A4_0 *);
 extern void func_088AE0BC(Unk088B48A4_0 *);
 extern void func_088AE0C8(Unk088B48A4_0 *);
 
 void func_088ADF58(void) {
-    Unk088B48A4_0 *r = (Unk088B48A4_0 *) D_09A43FA4;
+    Unk088B48A4_0 *r = &D_09A2851C.unk1BA60[1];
 
     if (r->unk20) {
         switch (r->unk21) {

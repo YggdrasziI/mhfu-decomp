@@ -9,8 +9,8 @@
 
 typedef signed char s8;
 
-extern Unk09A20602 D_09A20602;
+extern Unk09A1FDE0 D_09A1FDE0;
 
 void func_088AEF98(Unk09A20602 *arg0) {
-    *arg0 = D_09A20602;
+    *arg0 = D_09A1FDE0.unk822;
 }

@@ -26,10 +26,6 @@ typedef struct {
 } Blk;
 
 extern Unk09A2851C D_09A2851C;
-extern char D_09A28E54[];
-extern char D_09A29364[];
-extern Addr8 D_09A29174;
-extern char D_09A44094[];
 
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
@@ -48,11 +44,11 @@ extern void func_088B41EC(Unk088B48A4_0 *);
 s32 func_088B3DE4(char *arg0, void *arg1, char *arg2) {
     Unk088B21D0_0 res;
 
-    memset(D_09A28E54, 0, 0x320);
+    memset((char *)&D_09A2851C.unk938[0], 0, 0x320);
     if (D_09A2851C.unk35A != 0) {
         if (func_088B0514((char *) &D_09A2851C.unk360, arg0) == 0 || func_088B04B4(arg0) == 0) {
             D_09A2851C.unk347 = func_088B68FC();
-            memcpy(D_09A28E54, D_09A29364, 0x320);
+            memcpy((char *)&D_09A2851C.unk938[0], (char *)&D_09A2851C.unkE48[0], 0x320);
             func_088B6A08(0, arg1, arg2);
             return 0;
         }
@@ -94,13 +90,13 @@ s32 func_088B3F60(u8 *arg0, char *arg1) {
 }
 
 s32 func_088B3FFC(Addr8 *arg0, u8 *arg1) {
-    *arg0 = D_09A29174;
+    *arg0 = *(Addr8 *)&D_09A2851C.unkC58;
     *arg1 = D_09A2851C.unkC62;
     return 0;
 }
 
 void func_088B403C(void) {
-    Unk088B48A4_0 *p = (Unk088B48A4_0 *) D_09A44094;
+    Unk088B48A4_0 *p = &D_09A2851C.unk1BA60[7];
 
     if (p->unk20 != 0) {
         switch (p->unk21) {

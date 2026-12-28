@@ -15,11 +15,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char D_09A2851C[];
 extern Unk09A1FDE0 D_09A1FDE0;
-extern u8 D_09A2887C[];
-extern Unk09A291BC D_09A28884;
-extern Unk09A2889C D_09A2889C;
+extern Unk09A2851C D_09A2851C;
 
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
@@ -31,7 +28,7 @@ extern void func_088B7A5C(void);
 s32 func_088B0B14(char *arg0) {
     Unk088AAED0_0 t;
 
-    memset(D_09A2851C, 0, 0x1C740);
+    memset(&D_09A2851C, 0, 0x1C740);
     func_088B0554((u8 *) &D_09A1FDE0.unk410);
     memcpy(&D_09A1FDE0.unk410.unk8, arg0, 0x16);
     memcpy(&D_09A1FDE0.unk410.unk20, arg0 + 0x18, 0xA4);
@@ -52,8 +49,8 @@ s32 func_088B0B14(char *arg0) {
         break;
     }
     D_09A1FDE0.unk4E8 = 1;
-    func_088B0554(D_09A2887C);
-    memcpy(&D_09A28884, arg0, 0x16);
-    memcpy(&D_09A2889C, arg0 + 0x18, 0xA4);
+    func_088B0554((u8 *)&D_09A2851C.unk360);
+    memcpy(&D_09A2851C.unk360.unk8, arg0, 0x16);
+    memcpy(&D_09A2851C.unk360.unk20, arg0 + 0x18, 0xA4);
     return 0;
 }

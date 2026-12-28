@@ -10,7 +10,6 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern Unk09A2851C D_09A2851C;
-extern s8 D_09A299A9;
 extern int memset(void *, s32, s32);
 extern void func_088B2704(void *);
 
@@ -19,7 +18,7 @@ void func_088B2BC0(Unk088B48A4_0 *arg0) {
 
     arg0->unk22 = (u8) (arg0->unk22 + 1);
     arg0->unk14 = 3;
-    D_09A299A9 = 0;
+    D_09A2851C.unk148D = 0;
     memset(&D_09A2851C.unk1168, 0, 4);
     memset(&D_09A2851C.unk116C, 0, 0x320);
     func_088B2704(sp1C);

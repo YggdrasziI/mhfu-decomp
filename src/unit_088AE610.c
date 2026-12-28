@@ -22,7 +22,7 @@ typedef struct {
     char tail[0x4];
 } Msg;
 
-extern char D_09A29E58[];
+extern Unk09A2851C D_09A2851C;
 
 extern char *func_088AFE84(void);
 extern void memset(void *, s32, s32);
@@ -36,8 +36,8 @@ void func_088AE610(void) {
     char *n = func_088AFE84();
     Msg *m;
 
-    memset(D_09A29E58, 0, 0x324);
-    m = (Msg *) D_09A29E58;
+    memset((char *)&D_09A2851C.unk193C[0], 0, 0x324);
+    m = (Msg *) (char *)&D_09A2851C.unk193C[0];
     func_088AEF64((char *) m);
     n = func_088B0324(&m->hdr, n);
     func_088B03CC(m->tail, n);

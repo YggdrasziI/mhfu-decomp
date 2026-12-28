@@ -15,7 +15,6 @@ typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char D_09A1FE08[];
 extern Unk09A1FDE0 D_09A1FDE0;
 
 extern void memset(void *, s32, s32);
@@ -41,10 +40,10 @@ void func_088AEC3C(void) {
     memset(list, 0, sizeof(list));
     count = 0;
     func_088B0604(list, &count);
-    if (func_088AED80(D_09A1FE08, list) == 0) {
+    if (func_088AED80((char *)D_09A1FDE0.unk28, list) == 0) {
         return;
     }
-    e = D_09A1FE08;
+    e = (char *)D_09A1FDE0.unk28;
     if (D_09A1FDE0.unk24 != 0) {
         i = 0;
         do {
@@ -66,8 +65,8 @@ void func_088AEC3C(void) {
     }
     D_09A1FDE0.unk24 = count;
     if (count != 0) {
-        memcpy(D_09A1FE08, list, sizeof(list));
+        memcpy((char *)D_09A1FDE0.unk28, list, sizeof(list));
     } else {
-        memset(D_09A1FE08, 0, sizeof(list));
+        memset((char *)D_09A1FDE0.unk28, 0, sizeof(list));
     }
 }

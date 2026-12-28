@@ -22,7 +22,6 @@ extern s32 func_088B6F64(s32, void *, void *, void *);
 extern void func_088B7A50(s32);
 
 extern Unk09A2851C D_09A2851C;
-extern Unk64 D_09A28B98;
 
 s32 func_088B3BE4(char *arg0, char *arg1) {
     char sp1C[0x14];
@@ -33,7 +32,7 @@ s32 func_088B3BE4(char *arg0, char *arg1) {
             func_088B6A08(0x8031, arg0, arg1);
             return 0;
         case 0:
-            memset(&D_09A28B98, 0, 0x64);
+            memset((Unk64 *)&D_09A2851C.unk67C, 0, 0x64);
             func_088B6A08(0x8021, arg0, arg1);
             return 0;
         case 1:
@@ -44,7 +43,7 @@ s32 func_088B3BE4(char *arg0, char *arg1) {
         default:
             func_088B7A50(0);
             D_09A2851C.unk35A = 0;
-            memset(&D_09A28B98, 0, 0x64);
+            memset((Unk64 *)&D_09A2851C.unk67C, 0, 0x64);
             func_088B4CA4(sp1C);
             func_088B6A08(0, arg0, arg1);
             return 0;
@@ -52,7 +51,7 @@ s32 func_088B3BE4(char *arg0, char *arg1) {
     }
     switch (D_09A2851C.unk350) {
     case 0:
-        memset(&D_09A28B98, 0, 0x64);
+        memset((Unk64 *)&D_09A2851C.unk67C, 0, 0x64);
         func_088B6A08(0x8021, arg0, arg1);
         return 0;
     case 2:
@@ -63,11 +62,11 @@ s32 func_088B3BE4(char *arg0, char *arg1) {
     }
     if (D_09A2851C.unk350 != 2) {
         func_088B7A50(0);
-        memset(&D_09A28B98, 0, 0x64);
+        memset((Unk64 *)&D_09A2851C.unk67C, 0, 0x64);
         func_088B6A08(0, arg0, arg1);
         return 0;
     }
-    if (func_088AFB48(&D_09A28B98) != 0) {
+    if (func_088AFB48((Unk64 *)&D_09A2851C.unk67C) != 0) {
         func_088B6A08(0x8007, arg0, arg1);
         return 0;
     }

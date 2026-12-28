@@ -31,8 +31,7 @@ typedef struct {
     F2 p1;
 } Result;
 
-extern char D_09A440BC[];
-extern char D_09A440E4[];
+extern Unk09A2851C D_09A2851C;
 
 extern void func_088B455C(Unk088B48A4_0 *);
 extern void func_088B45B0(Unk088B48A4_0 *);
@@ -46,7 +45,7 @@ void func_088B45FC(Result *arg0) {
 
     res.p0 = arg0->p0;
     res.p1 = arg0->p1;
-    r = (Unk088B48A4_0 *) D_09A440BC;
+    r = &D_09A2851C.unk1BA60[8];
 
     if (*(s8 *) &res.p1.a == 0) {
         r->unk23 = 1;
@@ -59,7 +58,7 @@ void func_088B45FC(Result *arg0) {
 }
 
 void func_088B4670(void) {
-    Unk088B48A4_0 *p = (Unk088B48A4_0 *) D_09A440E4;
+    Unk088B48A4_0 *p = &D_09A2851C.unk1BA60[9];
 
     if (p->unk20 != 0) {
         switch (p->unk21) {

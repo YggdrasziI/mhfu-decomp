@@ -81,7 +81,7 @@ s32 func_088B6F64(u16 idx, void (*fn)(void), s32 arg2, s32 arg3) {
         e->unk20 = 1;
         e->unk4 = (void (*)(Unk088B7078_4 *))arg2;
         e->unk0 = fn;
-        e->unk8 = arg3;
+        e->unk8 = (void *)arg3;
         return 0;
     }
     return -1;

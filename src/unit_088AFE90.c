@@ -15,21 +15,19 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern u8 D_09A202B8[];
+extern Unk09A1FDE0 D_09A1FDE0;
 extern u8 D_089B295C[];
 extern u8 D_089B2984[];
 extern u8 D_089B29AC[];
 extern u8 D_089B29D4[];
 extern u8 D_089B29FC[];
-extern Unk09A20602 D_09A20602;
-extern u16 D_09A202D4;
 
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
 
 void func_088AFE90(Unk088AFE78_r *m, u16 kind) {
     memset(m->unk18, 0, sizeof(m->unk18));
-    memcpy(m->unk4.unk1.unkA, D_09A202B8, 6);
+    memcpy(m->unk4.unk1.unkA, D_09A1FDE0.unk4D8, 6);
     m->unk4.unk1.unk2[0] = D_089B295C[kind];
     m->unk4.unk1.unk2[1] = D_089B2984[kind];
     m->unk4.unk1.unk1 = D_089B29FC[kind];
@@ -38,12 +36,12 @@ void func_088AFE90(Unk088AFE78_r *m, u16 kind) {
     m->unk4.unk1.unk0 = D_089B29AC[kind];
     m->unk4.unk1.unk10 = D_089B29D4[kind];
     if (m->unk4.unk1.unk1 == 2) {
-        m->unk4.unk1.unk6[0] = D_09A20602.unk0[6];
-        m->unk4.unk1.unk6[1] = D_09A20602.unk0[7];
+        m->unk4.unk1.unk6[0] = D_09A1FDE0.unk822.unk0[6];
+        m->unk4.unk1.unk6[1] = D_09A1FDE0.unk822.unk0[7];
     } else {
-        D_09A202D4++;
-        m->unk4.unk1.unk6[0] = D_09A202D4 >> 8;
-        m->unk4.unk1.unk6[1] = D_09A202D4;
+        D_09A1FDE0.unk4F4++;
+        m->unk4.unk1.unk6[0] = D_09A1FDE0.unk4F4 >> 8;
+        m->unk4.unk1.unk6[1] = D_09A1FDE0.unk4F4;
     }
     m->unk4.unk1.unk8[0] = 0;
     m->unk4.unk1.unk8[1] = 0;

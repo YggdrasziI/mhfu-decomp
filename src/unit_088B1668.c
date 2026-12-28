@@ -19,7 +19,6 @@ typedef struct {
 } Key;
 
 extern Unk09A2851C D_09A2851C;
-extern Key D_09A29D3C;
 
 extern void func_088B6964(Key *, Unk09A29D44 *);
 extern void func_088B6B14(s32);
@@ -28,7 +27,7 @@ void func_088B1668(Key *arg0, Unk09A29D44 *arg1) {
     if (D_09A2851C.unk35A) {
         func_088B6964(arg0, arg1);
     }
-    D_09A29D3C = *arg0;
+    *(Key *)&D_09A2851C.unk1820 = *arg0;
     D_09A2851C.unk1828 = *arg1;
     func_088B6B14(0x12);
 }

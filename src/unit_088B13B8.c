@@ -16,7 +16,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-extern u8 D_09A4403C;
 extern Unk09A2851C D_09A2851C;
 
 extern char *func_088AFE84(void);
@@ -39,7 +38,7 @@ void func_088B13B8(void) {
 
     n = func_088AFE84();
     func_088AFE78();
-    if (D_09A4403C == 0 && func_088AEFE4(0)) {
+    if (D_09A2851C.unk1BA60[4].unk20 == 0 && func_088AEFE4(0)) {
         func_088B14C0(&a);
         func_088B6A80(0x14);
         return;

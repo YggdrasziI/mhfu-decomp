@@ -11,11 +11,11 @@ typedef unsigned short u16;
 typedef int s32;
 
 s32 sceNetAdhocctlScan(void);
-extern s8 D_09A1FDE8;
+extern Unk09A1FDE0 D_09A1FDE0;
 
 void func_088AE020(Unk088B48A4_0 *arg0) {
     arg0->unk22 = (u8) (arg0->unk22 + 1);
-    D_09A1FDE8 = 0;
+    D_09A1FDE0.unk8 = 0;
     if (sceNetAdhocctlScan() < 0) {
         arg0->unk21 = 2;
         arg0->unk22 = 0U;

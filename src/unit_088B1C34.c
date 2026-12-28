@@ -7,6 +7,7 @@
  * at +0xC is clear, else to state 2 with the error code at +0x10
  * (func_088B1C28).
  */
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -36,7 +37,7 @@ typedef struct {
     u16 unk26;
 } Record;
 
-extern char D_09A4410C[];
+extern Unk09A2851C D_09A2851C;
 
 extern void func_088B1BF8(Record *);
 extern void func_088B1C28(Record *);
@@ -47,7 +48,7 @@ void func_088B1C34(Result *arg0) {
 
     res.p0 = arg0->p0;
     res.p1 = arg0->p1;
-    r = (Record *) D_09A4410C;
+    r = (Record *)&D_09A2851C.unk1BA60[10];
 
     if (*(s8 *) &res.p1.a == 0) {
         r->unk23 = 1;

@@ -32,7 +32,7 @@ typedef struct {
     F2 p1;
 } Result;
 
-extern char D_09A440E4[];
+extern Unk09A2851C D_09A2851C;
 
 extern void memset(void *, s32, s32);
 extern Unk088AFE78_r *func_088AFE78(void);
@@ -49,7 +49,7 @@ void func_088B48DC(Result *arg0) {
 
     res.p0 = arg0->p0;
     res.p1 = arg0->p1;
-    r = (Unk088B48A4_0 *) D_09A440E4;
+    r = &D_09A2851C.unk1BA60[9];
 
     if (*(s8 *) &res.p1.a == 0) {
         r->unk23 = 1;

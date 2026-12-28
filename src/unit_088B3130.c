@@ -8,14 +8,14 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern char D_09A4406C[];
+extern Unk09A2851C D_09A2851C;
 
 extern void func_088B31AC(Unk088B48A4_0 *);
 extern void func_088B32A0(Unk088B48A4_0 *);
 extern void func_088B32AC(Unk088B48A4_0 *);
 
 void func_088B3130(void) {
-    Unk088B48A4_0 *p = (Unk088B48A4_0 *) D_09A4406C;
+    Unk088B48A4_0 *p = &D_09A2851C.unk1BA60[6];
 
     if (p->unk20 != 0) {
         switch (p->unk21) {

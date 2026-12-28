@@ -26,8 +26,6 @@ typedef struct {
     u8 b;
 } AB;
 
-extern AB D_09A28B9E;
-extern Unk088AEF64_0 D_09A28BFC;
 extern s32 func_088B04B4(void *);
 extern s32 func_088B04EC(void *);
 extern void func_088B21D0(Unk088B21D0_0 *, u8);
@@ -65,13 +63,13 @@ void func_088B70E8(void) {
                             func_088B5EDC(&b4C, r);
                             func_088B624C(&b38, D_09A2851C.unk67C.unk56);
                             *(Unk09A29174 *) &D_09A2851C.unkC58 = *(Unk09A29174 *) &D_09A2851C.unk67C;
-                            *(AB *) &D_09A2851C.unkC58.unk6 = *(AB *) &D_09A28B9E;
+                            *(AB *) &D_09A2851C.unkC58.unk6 = *(AB *) (AB *)&D_09A2851C.unk67C.unk0.unk6;
                             D_09A2851C.unkC62 = D_09A2851C.unk67C.unk56;
                             func_088B6A80(0x11);
                             D_09A2851C.unk148C = func_088B32B8();
                             func_088B21D0(&b24, D_09A2851C.unk148C);
                             func_088B6A80(3);
-                            D_09A28BFC = r->unk0;
+                            *(Unk088AEF64_0 *)&D_09A2851C.unk6E0 = r->unk0;
                             func_088B6A80(0x10);
                             func_088B7978(r);
                         } else {
