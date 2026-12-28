@@ -11,10 +11,10 @@ typedef int s32;
 
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 
-void func_088C0594(Unk09A44C60 *arg0, char *arg1) {
+void func_088C0594(Unk09A44C60 *arg0, s32 *arg1) {
     ScePspDateTime t;
 
     sceRtcGetCurrentClockLocalTime(&t);
-    ((s32 *) arg1)[0] = (s32) (((u8) t.second << 0x18) + (((u8) t.minute << 0x10) + ((u8) t.day + ((u8) t.hour << 8))));
-    ((s32 *) arg1)[1] = (s32) ((u8) t.year + ((u8) t.month << 8));
+    arg1[0] = (s32) (((u8) t.second << 0x18) + (((u8) t.minute << 0x10) + ((u8) t.day + ((u8) t.hour << 8))));
+    arg1[1] = (s32) ((u8) t.year + ((u8) t.month << 8));
 }

@@ -48,7 +48,7 @@ extern void func_088C30B8(Unk09A44C60 *, u8, s32);
 extern void func_088BF858(Unk09A44C60 *, s32);
 extern void func_088BFE54(Unk09A44C60 *, s32);
 extern void func_088C0940(Unk09A44C60 *, Unk09A44C60_94C *);
-extern void func_088C0594(Unk09A44C60 *, char *);
+extern void func_088C0594(Unk09A44C60 *, s32 *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
@@ -249,7 +249,7 @@ s32 func_088BA870(Unk09A44C60 *p) {
         r = read_choice(p);
         if (r == 2) {
             p->unk9AC = 0;
-            func_088C0594(p, (char *)p->unk94C->unk16A0DC.unk4);
+            func_088C0594(p, p->unk94C->unk16A0DC.unk4);
             memcpy(p->unk988, p->unk94C->unk16A0DC.unk4, 8);
             memcpy(p->unk94C->unk0, (char *)&D_089CC438->unk6ADD8, 0xE);
             D_089CC438->unk6ADE8 |= p->unk94C->unk10;

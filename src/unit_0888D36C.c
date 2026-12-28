@@ -141,7 +141,7 @@ void func_0888D36C(Unk089CBBE4_B0 *p) {
     Vec v;
 
     if (s->unk8B == 0x3C) {
-        if ((s32)(((u8 *)p)[0x133] != 0) == 1) {
+        if ((s32)(p->unkA0.view0.unk93 != 0) == 1) {
             return;
         }
         if (s->unk86 & 0x50) {
@@ -160,7 +160,7 @@ void func_0888D36C(Unk089CBBE4_B0 *p) {
             s->unk8B = 0;
         }
     }
-    if ((s32)(((u8 *)p)[0x133] != 0) != 1) {
+    if ((s32)(p->unkA0.view0.unk93 != 0) != 1) {
         return;
     }
     if (func_0888D2B4(p) != 1) {

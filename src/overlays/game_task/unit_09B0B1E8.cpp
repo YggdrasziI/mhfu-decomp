@@ -92,7 +92,6 @@ extern "C" void func_09B0B1E8_game_task(Unk089BC65C *obj, Unk089BC65C_790 *arg1)
     UnkRec8_E *e;
     s32 i;
     s32 r;
-    char *d;
 
     switch (p->unk1D5) {
     case 0:
@@ -105,20 +104,20 @@ extern "C" void func_09B0B1E8_game_task(Unk089BC65C *obj, Unk089BC65C_790 *arg1)
                 }
                 r = p->unk322 % e->unk6;
                 if (e->unk4 == 0) {
-                    d = (char *)e->unk0 + r * 24;
+                    UnkRec18_E *d = (UnkRec18_E *)e->unk0 + r;
                     if (d != 0) {
                         Vec b;
-                        vec_set(&p->unk200, ((f32 *)d)[0], ((f32 *)d)[1], ((f32 *)d)[2], 1.0f);
+                        vec_set(&p->unk200, d->unk0[0], d->unk0[1], d->unk0[2], 1.0f);
                         vec_copy(&p->unk200, &p->unk210);
-                        vec_set(&b, ((f32 *)d)[3], ((f32 *)d)[4], ((f32 *)d)[5], 1.0f);
+                        vec_set(&b, d->unkC[0], d->unkC[1], d->unkC[2], 1.0f);
                         p->unk1F4 = func_09AC8AF0_game_task(p, &p->unk200, &b);
                     }
                 } else if (e->unk4 == 1) {
-                    d = (char *)e->unk0 + r * 16;
+                    UnkRec10_E *d = (UnkRec10_E *)e->unk0 + r;
                     if (d != 0) {
-                        vec_set(&p->unk200, ((f32 *)d)[0], ((f32 *)d)[1], ((f32 *)d)[2], 1.0f);
+                        vec_set(&p->unk200, d->unk0[0], d->unk0[1], d->unk0[2], 1.0f);
                         vec_copy(&p->unk200, &p->unk210);
-                        p->unk1F4 = *(u16 *)(d + 0xC);
+                        p->unk1F4 = d->unkC;
                     }
                 }
                 obj->vfunc_88(7, e->unk7, 0);

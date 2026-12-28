@@ -28,7 +28,7 @@ extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern f32 D_09CF8678_game_sub[];
 extern f32 func_08897D28(f32);
-extern s32 func_08816060(Unk089CBBE4 *, char *, f32);
+extern s32 func_08816060(Unk089CBBE4 *, f32 *, f32);
 extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
@@ -132,7 +132,7 @@ void Unk089BE2D0::vfunc_0C() {
             pos[2] = b;
             for (k = 0; k < this->unk34->unk8; k++) {
                 if (this->unk34->unk0 & 4) {
-                    if ((u8)func_08816060(D_089CBBE4, (char *)pos, this->unk34->unkC) == 0) {
+                    if ((u8)func_08816060(D_089CBBE4, pos, this->unk34->unkC) == 0) {
                         pos[2] += this->unk34->unk10;
                         continue;
                     }

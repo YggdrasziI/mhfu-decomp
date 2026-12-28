@@ -39,12 +39,12 @@ void func_09ABC9E0_lobby_task(Unk089BB034 *self) {
         self->unk220.z = e->unk8;
         self->unk220.w = 0.0f;
         *(s32 *)&self->unk4E4 = e->unk10;
-        *(f32 * *)&self->unk4E0 = e->unk14;
+        self->unk4E0 = (Unk089BB034_4E0 *) e->unk14;
         func_09ABCB48_lobby_task(self);
-        if (((f32 *)self->unk4E0) != 0) {
-            self->unk200.x = (((f32 *)self->unk4E0))[0];
-            self->unk200.y = (((f32 *)self->unk4E0))[1];
-            self->unk200.z = (((f32 *)self->unk4E0))[2];
+        if (self->unk4E0 != 0) {
+            self->unk200.x = self->unk4E0->x;
+            self->unk200.y = self->unk4E0->y;
+            self->unk200.z = self->unk4E0->z;
             self->unk200.w = 0.0f;
         } else {
             self->unk200.x = 0.0f;

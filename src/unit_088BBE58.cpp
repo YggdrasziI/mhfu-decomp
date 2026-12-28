@@ -45,7 +45,7 @@ extern void func_088BFE54(Unk09A44C60 *, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern s32 func_088C0554(Unk09A44C60 *);
-extern void func_088C0594(Unk09A44C60 *, char *);
+extern void func_088C0594(Unk09A44C60 *, s32 *);
 extern void func_088C3054(Unk09A44C60 *);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 
@@ -164,7 +164,7 @@ s32 func_088BBE58(Unk09A44C60 *arg0) {
                 func_088BFEF8(arg0, func_08851680(D_089CC438, 0x1B));
                 arg0->unkC = 4;
             } else {
-                func_088C0594(arg0, (char *)arg0->unk94C->unk16A0DC.unk4);
+                func_088C0594(arg0, arg0->unk94C->unk16A0DC.unk4);
                 memcpy(arg0->unk988, arg0->unk94C->unk16A0DC.unk4, 8);
                 memcpy(arg0->unk94C->unk0, (char *)D_089CC438 + 0x6ADD8, 0xE);
                 memcpy(&arg0->unk94C->unk10, (char *)D_089CC438 + 0x6ADE8, 0x14);

@@ -10,7 +10,7 @@ typedef unsigned char u8;
 
 s32 func_08813E20(Unk089CBBE4 *arg0) {
     if (arg0->unkB0[5].unk91 != 0) {
-        switch (((u8 *)arg0)[0x9BE]) {
+        switch (arg0->unkB0[5].unkA0.view5.unk4E) {
         case 0x50:
         case 0x51:
         case 0x52:

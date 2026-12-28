@@ -174,7 +174,9 @@
     /* 0x424 */ unsigned short unk424;
     /* 0x426 */ unsigned char unk426;
     /* 0x427 */ unsigned char unk427;
-    char pad428[0x16];
+    char pad428[0x11];
+    /* 0x439 */ unsigned char unk439;
+    char pad43A[0x4];
     /* 0x43E */ unsigned char unk43E;
     char pad43F[0x1];
     /* 0x440 */ short unk440;

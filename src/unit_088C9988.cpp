@@ -25,7 +25,7 @@ typedef struct Vec3W {
 
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
-extern s32 func_08816060(Unk089CBBE4 *, char *, f32);
+extern s32 func_08816060(Unk089CBBE4 *, f32 *, f32);
 extern void func_08862354(char *, float *);
 extern void func_088140C4(Unk089CBBE4 *, Vec3W *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -67,7 +67,7 @@ void Unk09A4F060_0::vfunc_88(UnkObj_A_50 *arg1, Unk09A4F060_0_88 *arg2) {
     mtx.m[5] = one;
     mtx.m[10] = one;
     for (i = 0; i < arg2->unk0; i++, p++) {
-        if ((u8)func_08816060(D_089CBBE4, (char *)p, arg2->unk4) == 1) {
+        if ((u8)func_08816060(D_089CBBE4, &p->v.x, arg2->unk4) == 1) {
             {
                 f32 z = p->v.z;
                 f32 y = p->v.y;

@@ -46,7 +46,7 @@ typedef struct Unk09C121B0 {
     /* 0x20A */ signed char unk20A; /* number of elements of unk188 */
     char pad20B[0x5];
     /* 0x210 */ float unk210[64][16]; /* matrices */
-    /* 0x1210 */ signed char unk1210; /* counter, func_09AB36D0 */
+    /* 0x1210 */ unsigned char unk1210; /* counter, func_09AB36D0 */
     char pad1211[0x3];
 #ifdef __cplusplus
     /* 0x1214 */ void (Unk09C121B0::*unk1214)(); /* set to func_09AB1398 */

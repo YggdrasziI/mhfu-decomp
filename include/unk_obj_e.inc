@@ -39,7 +39,7 @@
     /* 0x1206 */ signed char unk1206;
     /* 0x1207 */ signed char unk1207;
     /* 0x1208 */ signed char unk1208;
-    char pad1209[0x1];
+    /* 0x1209 */ signed char unk1209;
     /* 0x120A */ signed char unk120A;
     char pad120B[0x1];
     /* 0x120C */ unsigned char unk120C;

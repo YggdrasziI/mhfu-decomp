@@ -46,7 +46,7 @@ void func_0889A614(Arg_0889A614 *arg0) {
         func_0889D318((Unk09A0B544 *)p, buf78);
         func_088B3A3C(&buf14);
         func_0889CA88((Unk09A0B544 *)p, &buf14);
-        func_0889D008((Unk09A0B544 *)p, ((u8 *) &buf14.unk5C)[1]);
+        func_0889D008((Unk09A0B544 *)p, (u8) buf14.unk5C.unk0[1]);
         func_0889D6EC((Unk09A0B544 *)p);
     } else if (p->unk1AF8 == 0x8003) {
         p->unk1AFC = 1;

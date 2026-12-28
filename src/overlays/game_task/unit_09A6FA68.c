@@ -38,7 +38,7 @@ void func_09A6FA68_game_task(UnkObj_A *p) {
     case 2:
         t = p->unk427;
         if (t == 0) {
-            if (((u8 *)p)[0x439] != 0) {
+            if (p->unk439 != 0) {
                 func_08865A9C(p, 0x40000);
                 if (p->unk426 == 0) {
                     p->unk43E = 2;

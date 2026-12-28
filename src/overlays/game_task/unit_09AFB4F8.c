@@ -36,7 +36,7 @@ void func_09AFB4F8_game_task(Unk09AC46B0 *o) {
         func_09AC5228_game_task((UnkObj_A *)o, 8, 4, 0);
     case 1:
         func_09AFA0B8_game_task((UnkObj_A *)o);
-        if (((u8 *)w)[0x552] == 0) {
+        if (w->unk552 == 0) {
             func_09AFAAB0_game_task((UnkObj_A *)o, 0, 4, 0);
         }
     }

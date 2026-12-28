@@ -36,7 +36,7 @@ extern "C" void func_09A87F28_game_task(Unk089BB330 *o)
         p->unk1206 = 25;
         p->unk1208 = 4;
         p->unk1207 = 5;
-        ((char *)p)[0x1209] = 2;
+        p->unk1209 = 2;
         p->unk120A = 15;
     } else if (lv == 1) {
         p->unk11F4 = 375;
@@ -59,7 +59,7 @@ extern "C" void func_09A87F28_game_task(Unk089BB330 *o)
         p->unk1206 = 60;
         p->unk1208 = 5;
         p->unk1207 = 8;
-        ((char *)p)[0x1209] = 5;
+        p->unk1209 = 5;
         p->unk120A = 30;
     } else if (lv == 2) {
         p->unk11F4 = 250;
@@ -82,7 +82,7 @@ extern "C" void func_09A87F28_game_task(Unk089BB330 *o)
         p->unk1206 = 85;
         p->unk1208 = 7;
         p->unk1207 = 10;
-        ((char *)p)[0x1209] = 10;
+        p->unk1209 = 10;
         p->unk120A = 60;
     } else if (lv == 3) {
         p->unk11F4 = 125;
@@ -105,7 +105,7 @@ extern "C" void func_09A87F28_game_task(Unk089BB330 *o)
         p->unk1206 = 95;
         p->unk1208 = 8;
         p->unk1207 = 12;
-        ((char *)p)[0x1209] = 15;
+        p->unk1209 = 15;
         p->unk120A = 70;
     } else if (lv == 4 || lv == 5) {
         p->unk11F4 = 0;
@@ -128,7 +128,7 @@ extern "C" void func_09A87F28_game_task(Unk089BB330 *o)
         p->unk1206 = 100;
         p->unk1208 = 9;
         p->unk1207 = 15;
-        ((char *)p)[0x1209] = 20;
+        p->unk1209 = 20;
         p->unk120A = 80;
     }
     o->vfunc_5C();
