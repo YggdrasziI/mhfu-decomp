@@ -7,17 +7,11 @@
  * the width at +0xC and the list table at +0x18 of the grid. */
 
 #include "unk_ground.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 
-typedef struct Grid {
-    char pad0[0xC];
-    s32 width;
-    char pad10[0x8];
-    s32 **lists;
-} Grid;
-
-s32 *func_09C416B8_game_sub(Unk09D1A060 *obj, s32 x, s32 y) {
-    Grid *g = ((Grid *)obj->unk214);
-    return g->lists[y + x * g->width];
+Unk09C3B6F8_1 **func_09C416B8_game_sub(Unk09D1A060 *obj, s32 x, s32 y) {
+    Unk09D1A060_210 *g = obj->unk214;
+    return g->unk18[y + x * g->unkC];
 }

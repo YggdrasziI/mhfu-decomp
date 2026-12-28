@@ -4,6 +4,7 @@
 
 #include "unk_ground.h"
 #include "unk_stage.h"
+#include "unk_types_boot.h"
 
 /* func_09C397D8_game_sub: walks the -1 terminated list of plane records
  * returned by func_09C3B670_game_sub for a point and keeps the height of the
@@ -18,24 +19,18 @@ typedef float f32;
 typedef struct VecXZ { f32 x, z, w; s32 pad; } VecXZ;
 
 typedef struct Mat { u8 lo : 5; u8 b5 : 1; u8 hi : 2; char pad[3]; } Mat;
-typedef struct Plane {
-    u8 id;
-    char pad01[3];
-    f32 f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34;
-} Plane;
-
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 extern u8 func_09C3A360_game_sub(Unk09D1A060 *, f32 *);
-extern Plane **func_09C3B670_game_sub(Unk09D1A060 *, f32 *);
+extern Unk09C3B6F8_1 **func_09C3B670_game_sub(Unk09D1A060 *, f32 *);
 extern f32 func_09C3A220_game_sub(VecXZ *, VecXZ *, VecXZ *);
 extern s32 func_09C39A20_game_sub(f32, VecXZ *, VecXZ *, VecXZ *, f32 *);
 
 s32 func_09C397D8_game_sub(Unk09D1A060 *arg0, f32 *out, f32 *pos) {
     s32 found = 0;
-    Plane **pp;
-    Plane *e;
+    Unk09C3B6F8_1 **pp;
+    Unk09C3B6F8_1 *e;
 
     if (func_09C3A360_game_sub(arg0, pos) == 1) {
         pp = func_09C3B670_game_sub(arg0, pos);
@@ -45,10 +40,10 @@ s32 func_09C397D8_game_sub(Unk09D1A060 *arg0, f32 *out, f32 *pos) {
             e = *pp;
             pt.x = pos[0];
             pt.z = pos[2];
-            a.x = e->f04; a.z = e->f0C; a.w = 0;
-            b.x = e->f10; b.z = e->f18; b.w = 0;
-            c.x = e->f1C; c.z = e->f24; c.w = 0;
-            if (e->f2C > 0.0f) {
+            a.x = e->unk4; a.z = e->unkC; a.w = 0;
+            b.x = e->unk10; b.z = e->unk18; b.w = 0;
+            c.x = e->unk1C; c.z = e->unk24; c.w = 0;
+            if (e->unk2C > 0.0f) {
                 f32 t = func_09C3A220_game_sub(&a, &b, &c);
                 s8 cnt = 0;
                 s32 neg = (s32)t <= 0;
@@ -61,9 +56,9 @@ s32 func_09C397D8_game_sub(Unk09D1A060 *arg0, f32 *out, f32 *pos) {
                     }
                 }
                 if ((s32)(cnt > 0) == 1) {
-                    f32 h = -(e->f28 * pos[0] + e->f30 * pos[2] + e->f34) / e->f2C;
+                    f32 h = -(e->unk28 * pos[0] + e->unk30 * pos[2] + e->unk34) / e->unk2C;
                     Mat *t = (Mat *)D_09A4F060->unk0->vfunc_28()->unkC;
-                    if (t[e->id].b5) {
+                    if (t[e->unk0].b5) {
                         *out = h;
                         found = 1;
                     }

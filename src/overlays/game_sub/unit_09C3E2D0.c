@@ -4,6 +4,7 @@
 #include "unk_ground.h"
 #include "unk_game.h"
 #include "unk_vec.h"
+#include "unk_types_boot.h"
 
 /* func_09C3E2D0_game_sub: segment against the triangles of the grid cells
  * of an area, keeps the last hit point (VFPU code in asm blocks). Names
@@ -16,13 +17,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Ent {
-    u16 unk0;
-    u16 flags;
-    f32 v[3][3];
-    f32 n[3];
-} Ent;
-
 typedef struct Tri {
     Vec v[3];
     Vec n;
@@ -32,11 +26,11 @@ extern Unk089CC438 *D_089CC438;
 
 extern u8 func_09C3A458_game_sub(Unk09D1A060 *o, Vec *pos);
 extern u8 func_09C41458_game_sub(Unk09D1A060 *o, Vec *v, Vec *a, f32 r);
-extern Ent **func_09C41690_game_sub(Unk09D1A060 *o, s32 x, s32 y);
-extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *o, Ent *e);
+extern Unk09C3B6F8_1 **func_09C41690_game_sub(Unk09D1A060 *o, s32 x, s32 y);
+extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *o, Unk09C3B6F8_1 *e);
 extern s32 func_09C3BD98_game_sub(Unk09D1A060 *obj, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out);
 extern s32 func_09C3BEF0_game_sub(Unk09D1A060 *obj, Vec *p, Vec *tri);
-extern void func_09C3B6F8_game_sub(Unk09D1A060 *o, Ent *e);
+extern void func_09C3B6F8_game_sub(Unk09D1A060 *o, Unk09C3B6F8_1 *e);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -60,9 +54,9 @@ s32 func_09C3E2D0_game_sub(Unk09D1A060 *o, Vec *a, Vec *b, Vec *out, u16 flags) 
     s32 found;
     s32 x;
     s32 y;
-    Ent **list;
+    Unk09C3B6F8_1 **list;
     s32 i;
-    Ent *e;
+    Unk09C3B6F8_1 *e;
     Vec hit;
     Tri tri;
 
@@ -86,19 +80,19 @@ s32 func_09C3E2D0_game_sub(Unk09D1A060 *o, Vec *a, Vec *b, Vec *out, u16 flags) 
             list = func_09C41690_game_sub(o, x, y);
             for (i = 0; (u32)list[i] != 0xFFFFFFFF; i++) {
                 e = list[i];
-                if ((e->flags & flags) != 0) {
+                if ((e->unk2 & flags) != 0) {
                     continue;
                 }
                 if (func_09C3B6C0_game_sub(o, e) == 1) {
                     continue;
                 }
-                vec3_load(e->v[0], &tri.v[0]);
+                vec3_load(&e->unk4, &tri.v[0]);
                 tri.v[0].w = 0.0f;
-                vec3_load(e->v[1], &tri.v[1]);
+                vec3_load(&e->unk10, &tri.v[1]);
                 tri.v[1].w = 0.0f;
-                vec3_load(e->v[2], &tri.v[2]);
+                vec3_load(&e->unk1C, &tri.v[2]);
                 tri.v[2].w = 0.0f;
-                vec3_load(e->n, &tri.n);
+                vec3_load(&e->unk28, &tri.n);
                 tri.n.w = 0.0f;
                 if (func_09C3BD98_game_sub(o, out, a, &tri.n, &tri.v[0], &hit) != 0) {
                     if (func_09C3BEF0_game_sub(o, &hit, &tri.v[0]) != 0) {

@@ -7,6 +7,7 @@
 
 #include "unk_empty.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 /* func_0885D300: copies six 12-byte entries (from arg1 + 0x4E8, or from
  * D_089CC438 + 0x4C0 when flags 4/8 of D_089CC438 + 0x6AF14 are clear, the
@@ -65,7 +66,7 @@ extern s16 func_0885DBD0(Unk08A62C54 *, u16, u16, u16);
 
 #define COPY(d, s) ((d)->unk0 = (s)->unk0, (d)->unk1 = (s)->unk1, (d)->unk2 = (s)->unk2, (d)->unk4 = (s)->unk4, (d)->unk6 = (s)->unk6)
 
-s16 func_0885D300(Unk08A62C54 *arg0, char *arg1, u8 arg2, u8 arg3) {
+s16 func_0885D300(Unk08A62C54 *arg0, Unk088CE05C *arg1, u8 arg2, u8 arg3) {
     Unk089CC438_4C0 buf[6];
     s16 val;
     s32 i;
@@ -76,14 +77,14 @@ s16 func_0885D300(Unk08A62C54 *arg0, char *arg1, u8 arg2, u8 arg3) {
     g = D_089CC438;
     if ((s32)((g->unk6AF14 & 4) != 0) == 1
         || (s32)((g->unk6AF14 & 8) != 0) == 1
-        || (s32)(*(u16 *)(arg1 + 0x1E6) == (u8)(char)g->unk28) == 0
+        || (s32)(*(u16 *)((char *)arg1 + 0x1E6) == (u8)(char)g->unk28) == 0
         || arg3 == 1) {
         i = 0;
         dst = buf;
-        COPY(&buf[0], (Unk089CC438_4C0 *)(arg1 + 0x4E8));
+        COPY(&buf[0], (Unk089CC438_4C0 *)((char *)arg1 + 0x4E8));
         for (; i < 5; i++) {
-            COPY(&dst[1], (Unk089CC438_4C0 *)(arg1 + 0x4F4));
-            arg1 += 12;
+            COPY(&dst[1], (Unk089CC438_4C0 *)((char *)arg1 + 0x4F4));
+            (char *)arg1 += 12;
             dst++;
         }
     } else {

@@ -4,19 +4,21 @@
  */
 
 /* func_09B62818_game_task (game_task.ovl, ULES01213) */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned short u16;
 
-s32 func_09B62818_game_task(char *self) {
+s32 func_09B62818_game_task(Unk09AC46B0 *self) {
     s32 n;
     s32 i;
 
     n = 0;
     for (i = 0; i < 24; i++) {
-        if (*(u16 *)(self + 0x796) != 0) {
+        if (*(u16 *)((char *)self + 0x796) != 0) {
             n++;
         }
-        self += 4;
+        (char *)self += 4;
     }
     return n;
 }

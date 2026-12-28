@@ -20,7 +20,7 @@ typedef struct Unk09D1A060_210 {
     /* 0x8 */ unsigned int unk8; /* number of cells */
     /* 0xC */ unsigned int unkC;
     char pad10[0x8];
-    /* 0x18 */ int **unk18;
+    /* 0x18 */ struct Unk09C3B6F8_1 ***unk18; /* the triangles of each cell, ended by -1 */
 } Unk09D1A060_210;
 
 /* a triangle that was met, func_09C3B7D0 */

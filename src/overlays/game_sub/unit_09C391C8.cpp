@@ -38,13 +38,6 @@ typedef struct Info {
     char pad4[0x5C];
 } __attribute__((aligned(16))) Info;
 
-typedef struct Grid {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    u32 unkC;
-} Grid;
-
 typedef struct Part {
     char pad0[0x70];
     f32 unk70;
@@ -206,7 +199,7 @@ static inline float atan2_vfpu(float y, float x) {
 }
 
 extern "C" void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, UnkObj_A *ctx) {
-    Grid *grid = (Grid *)obj->unk210;
+    Unk09D1A060_210 *grid = obj->unk210;
     Unk09C3C1B8_1 q;
     Info info;
     Vec dir;

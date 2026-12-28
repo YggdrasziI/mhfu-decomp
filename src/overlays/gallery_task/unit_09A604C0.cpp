@@ -6,6 +6,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_types_boot.h"
+#include "unk_task.h"
 
 /* func_09A604C0_gallery_task (overlay gallery_task, ULES01213), size 0x928.
  *
@@ -42,6 +43,7 @@ typedef struct {
     u32 w[17];
 } PktS;
 
+extern "C" {
 extern Unk08A62C40 *D_08A62C40;
 extern Unk09A0B540 *D_09A0B540;
 extern Unk08A631A0 *D_08A631A0;
@@ -90,7 +92,7 @@ extern s32 func_09A60438_gallery_task(char *, s8);
 static inline void submitT(Unk08A62C40 *list, PktT *pkt, s32 layer) { SUBMIT_BODY(12) }
 static inline void submitS(Unk08A62C40 *list, PktS *pkt, s32 layer) { SUBMIT_BODY(12) }
 
-void func_09A604C0_gallery_task(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 mode, s32 n) {
+void func_09A604C0_gallery_task(Unk089BAC94 *arg0, s32 x, s32 y, s32 w, s32 h, s32 mode, s32 n) {
     Unk08859848_5 tex;
     PktT pt;
     PktS ps;
@@ -150,8 +152,8 @@ void func_09A604C0_gallery_task(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 mode
     ps.w[2] = (y << 16) | (u16)x;
     submitS(D_08A62C40, &ps, D_089CBBEC->unk534);
 
-    if (func_09A603F8_gallery_task(arg0, ((s8 *)(arg0 + 0x22))[*(s8 *)(arg0 + 0x21)]) != 0 &&
-        func_09A60438_gallery_task(arg0, ((s8 *)(arg0 + 0x22))[*(s8 *)(arg0 + 0x21)]) != 0) {
+    if (func_09A603F8_gallery_task((char *)arg0, arg0->unk22[arg0->unk21]) != 0 &&
+        func_09A60438_gallery_task((char *)arg0, arg0->unk22[arg0->unk21]) != 0) {
         func_08859848(D_08A62C40, (UnkObj_A_50_0 *)func_08898898(D_09A0B540, 6), 3, 0, 0, &tex);
         if (D_08A631A0->unkF7A554 % 24 < 12) {
             x2 = x + 0x46;
@@ -187,4 +189,5 @@ void func_09A604C0_gallery_task(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 mode
         ps.w[7] = 0;
         submitS(D_08A62C40, &ps, D_089CBBEC->unk534);
     }
+}
 }

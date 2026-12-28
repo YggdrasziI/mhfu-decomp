@@ -151,7 +151,7 @@ s32 func_09C3ED98_game_sub(Unk09D1A060 *arg0, Obj *obj, f32 *pos, Id *out, f32 *
     n = 0;
     if (func_09C3A360_game_sub(arg0, pos) == 1) {
         pp = func_09C3B670_game_sub(arg0, pos);
-        for (i = 0; (u32)pp[i] != 0xFFFFFFFF; i++) {
+        for (i = 0; pp[i] != (Plane *)-1; i++) {
             e = pp[i];
             vec_set(&p, pos[0], pos[2], 0.0f, 0.0f);
             vec_set(&a, e->f04, e->f0C, 0.0f, 0.0f);

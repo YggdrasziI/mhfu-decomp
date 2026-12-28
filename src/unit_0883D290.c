@@ -4,6 +4,7 @@
  */
 #include "unk_text.h"
 #include "unk_lobby.h"
+#include "unk_ui.h"
 typedef int s32;
 typedef signed char s8;
 typedef short s16;
@@ -34,18 +35,18 @@ extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
-void func_0883D290(char *arg0) {
+void func_0883D290(Unk089CBBEC *arg0) {
     s32 i;
     Box box = { 8, 0x58, 0xB0, 0xB0, 0xE, 0xE, 5, 0, 0x10, 0x60, 0x10 };
 
-    func_0882FC50(arg0, &box, 0, 0xFF);
-    for (i = 0; i < 5; i++, arg0 += 0x18) {
-        if (*(s32 *)(arg0 + 0x620) != -1) {
+    func_0882FC50((char *)arg0, &box, 0, 0xFF);
+    for (i = 0; i < 5; i++) {
+        if (arg0->unk60C[i].unk14 != -1) {
             func_08890DE8(D_08A631A8, 0x10, 0xE);
-            func_088912BC(D_08A631A8, box.hC, (u16)box.hE + i * box.w10 * 2, arg0 + 0x60C);
+            func_088912BC(D_08A631A8, box.hC, (u16)box.hE + i * box.w10 * 2, (char *)&arg0->unk60C[i]);
             func_08890DE8(D_08A631A8, 0xE, 0xE);
             func_08891474(D_08A631A8, box.hC, (u16)box.hE + i * box.w10 * 2,
-                          func_09A7B790(D_09B22D70, D_09B052C0[*(s32 *)(arg0 + 0x620)]));
+                          func_09A7B790(D_09B22D70, D_09B052C0[arg0->unk60C[i].unk14]));
         }
     }
 }

@@ -7,6 +7,7 @@
  * The base pointers of the asm are set by hand in the loop pre-header (opt_loop_invariants off). The
  * declaration order pt, pd, i sets the loop registers. */
 #include "unk_vec.h"
+#include "unk_camera.h"
 
 #pragma opt_loop_invariants off
 
@@ -25,7 +26,7 @@ static inline void clear(char *q, u32 n) {
     }
 }
 
-s32 func_0888B884(void *arg0, char *obj, Vec *pos) {
+s32 func_0888B884(void *arg0, Unk089CBBE4_A90_20_r *obj, Vec *pos) {
     f32 dist[16];
     f32 r;
     Vec v;
@@ -39,11 +40,11 @@ s32 func_0888B884(void *arg0, char *obj, Vec *pos) {
     Vec *pv;
 
     min = 10000000.0f;
-    pt = (f32 *)(obj + 0x100);
+    pt = (f32 *)((char *)obj + 0x100);
     pd = dist;
     idx = 0;
     i = 0;
-    if (i < (n = *(u8 *)(obj + 0x260))) {
+    if (i < (n = *(u8 *)((char *)obj + 0x260))) {
         pr = &r;
         pv = &v;
         do {
@@ -68,7 +69,7 @@ s32 func_0888B884(void *arg0, char *obj, Vec *pos) {
             pt += 3;
             pd++;
             i++;
-        } while (i < (n = *(u8 *)(obj + 0x260)));
+        } while (i < (n = *(u8 *)((char *)obj + 0x260)));
     }
     if (idx != 0 && idx < n - 1) {
         if (dist[idx - 1] < dist[idx + 1]) {

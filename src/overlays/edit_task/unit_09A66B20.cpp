@@ -1,6 +1,9 @@
 /* unit_09A66B20: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66B20_edit_task.
  */
+#include "unk_classes.h"
+extern "C" {
+
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
@@ -30,10 +33,11 @@ static inline void step_angle(s32 *ang, u16 target, s32 step) {
 }
 
 /* Turns the angle at +0x1F4 towards 0 by steps of 0x1000. */
-void func_09A66B20_edit_task(char *arg0) {
-    s32 t = *(u16 *)(arg0 + 0x320);
+void func_09A66B20_edit_task(Unk089BAEFC *arg0) {
+    s32 t = arg0->unk320;
 
     if (t == 0) {
-        step_angle((s32 *)(arg0 + 0x1F4), t, 0x1000);
+        step_angle(&arg0->unk1F4, t, 0x1000);
     }
+}
 }

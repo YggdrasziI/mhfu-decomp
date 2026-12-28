@@ -12,21 +12,14 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    u32 w;
-    u32 h;
-    u32 nx;
-    u32 ny;
-} Grid;
-
 void func_09C3B4C0_game_sub(Unk09D1A060 *p, f32 *pos)
 {
     s16 x;
     s16 y;
-    Grid *g = ((Grid *)p->unk210);
+    Unk09D1A060_210 *g = p->unk210;
 
     x = (s16)(pos[0] * p->unk218);
-    if (pos[0] < (f32)(x * g->w + (g->w >> 1))) {
+    if (pos[0] < (f32)(x * g->unk0 + (g->unk0 >> 1))) {
         if (x > 0) {
             p->unk8D0 = x - 1;
             p->unk8D2 = x;
@@ -38,12 +31,12 @@ void func_09C3B4C0_game_sub(Unk09D1A060 *p, f32 *pos)
         p->unk8D0 = x;
         p->unk8D2 = x + 1;
     }
-    if (p->unk8D2 >= g->nx - 1) {
-        p->unk8D2 = g->nx - 1;
+    if (p->unk8D2 >= g->unk8 - 1) {
+        p->unk8D2 = g->unk8 - 1;
     }
 
     y = (s16)(pos[2] * p->unk21C);
-    if (pos[2] < (f32)(y * g->h + (g->h >> 1))) {
+    if (pos[2] < (f32)(y * g->unk4 + (g->unk4 >> 1))) {
         if (y > 0) {
             p->unk8D1 = y - 1;
             p->unk8D3 = y;
@@ -55,7 +48,7 @@ void func_09C3B4C0_game_sub(Unk09D1A060 *p, f32 *pos)
         p->unk8D1 = y;
         p->unk8D3 = y + 1;
     }
-    if (p->unk8D3 >= g->ny - 1) {
-        p->unk8D3 = g->ny - 1;
+    if (p->unk8D3 >= g->unkC - 1) {
+        p->unk8D3 = g->unkC - 1;
     }
 }

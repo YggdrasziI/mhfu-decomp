@@ -10,6 +10,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 #include "unk_records.h"
+#include "unk_objects.h"
 
 typedef struct Lim {
     char pad[0x10];
@@ -60,7 +61,7 @@ static inline void step_neg(u32 *f, u32 e, u32 d) {
     }
 }
 
-void func_09AD5BF0_game_task(char *p, u32 a, u16 b) {
+void func_09AD5BF0_game_task(Unk09AC46B0 *p, u32 a, u16 b) {
     u32 d0;
     u32 e3;
     u32 d1;
@@ -74,7 +75,7 @@ void func_09AD5BF0_game_task(char *p, u32 a, u16 b) {
     Lim *l;
     u32 d2;
 
-    l = (Lim *)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk1A8[4];
+    l = (Lim *)D_09BB89B0_game_task[p->unk1E8].unk1A8[4];
     k = a >> 6;
     t = b;
     d0 = (u16)((a >> 1) + k);
@@ -108,14 +109,14 @@ void func_09AD5BF0_game_task(char *p, u32 a, u16 b) {
         e3 = l->lim[3];
     }
     if (b < 0x8000) {
-        step_pos((u32 *)(p + 0x5FC), e0, d0);
-        step_pos((u32 *)(p + 0x600), e1, d1);
-        step_pos((u32 *)(p + 0x604), e2, d2);
-        step_pos((u32 *)(p + 0x608), e3, d3);
+        step_pos(&p->unk5FC[0], e0, d0);
+        step_pos(&p->unk5FC[1], e1, d1);
+        step_pos(&p->unk5FC[2], e2, d2);
+        step_pos(&p->unk5FC[3], e3, d3);
     } else {
-        step_neg((u32 *)(p + 0x5FC), e0, d0);
-        step_neg((u32 *)(p + 0x600), e1, d1);
-        step_neg((u32 *)(p + 0x604), e2, d2);
-        step_neg((u32 *)(p + 0x608), e3, d3);
+        step_neg(&p->unk5FC[0], e0, d0);
+        step_neg(&p->unk5FC[1], e1, d1);
+        step_neg(&p->unk5FC[2], e2, d2);
+        step_neg(&p->unk5FC[3], e3, d3);
     }
 }

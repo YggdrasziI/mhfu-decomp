@@ -16,13 +16,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Grid {
-    s32 nx;
-    s32 nz;
-    s32 sx;
-    s32 sz;
-} Grid;
-
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
         lv.q C000, 0(src)
@@ -59,7 +52,7 @@ static inline void vec_scale(Vec *dst, Vec *src, f32 s) {
 }
 
 s32 func_09C3A550_game_sub(Unk09D1A060 *obj, Vec *out, Vec *pt, Vec *org) {
-    Grid *g;
+    Unk09D1A060_210 *g;
     f32 xmax;
     f32 zmax;
     s32 r;
@@ -69,12 +62,12 @@ s32 func_09C3A550_game_sub(Unk09D1A060 *obj, Vec *out, Vec *pt, Vec *org) {
     if (org->x < 8.0f || org->z < 8.0f) {
         return -1;
     }
-    g = ((Grid *)obj->unk210);
-    xmax = (f32)(u32)(g->nx * g->sx) - 8.0f;
+    g = obj->unk210;
+    xmax = (f32)(u32)(g->unk0 * g->unk8) - 8.0f;
     if (org->x > xmax) {
         return -1;
     }
-    zmax = (f32)(u32)(g->nz * g->sz) - 8.0f;
+    zmax = (f32)(u32)(g->unk4 * g->unkC) - 8.0f;
     if (org->z > zmax) {
         return -1;
     }

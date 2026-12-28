@@ -527,7 +527,7 @@ segments:
       - [0x42020, cpp, overlays/game_sub/unit_09C5B020]
       - [0x421C0, cpp, overlays/game_sub/unit_09C5B1C0]
       - [0x42450, cpp, overlays/game_sub/unit_09C5B450]
-      - [0x424E8, c, overlays/game_sub/unit_09C5B4E8]
+      - [0x424E8, cpp, overlays/game_sub/unit_09C5B4E8]
       - [0x42808, cpp, overlays/game_sub/unit_09C5B808]
       - [0x42880, cpp, overlays/game_sub/unit_09C5B880]
       - [0x428E0, cpp, overlays/game_sub/unit_09C5B8E0]

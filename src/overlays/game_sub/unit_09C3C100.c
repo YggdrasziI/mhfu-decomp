@@ -9,6 +9,7 @@
  * blocks). Names are hypotheses read from the code.
  */
 #include "unk_vec.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -23,14 +24,6 @@ typedef struct Tri {
     f32 f50;
 } Tri;
 
-typedef struct PackedTri {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-    f32 v[3][3];
-    f32 n[3];
-    f32 f34;
-} PackedTri;
 
 static inline void vec3_load(f32 *src, Vec *dst) {
     asm {
@@ -43,17 +36,17 @@ static inline void vec3_load(f32 *src, Vec *dst) {
     }
 }
 
-void func_09C3C100_game_sub(Tri *dst, PackedTri *src) {
-    dst->b0 = src->b0;
-    dst->b1 = src->b1;
-    dst->h2 = src->h2;
-    vec3_load(src->v[0], &dst->v[0]);
+void func_09C3C100_game_sub(Tri *dst, Unk09C3B6F8_1 *src) {
+    dst->b0 = src->unk0;
+    dst->b1 = src->unk1;
+    dst->h2 = src->unk2;
+    vec3_load(&src->unk4, &dst->v[0]);
     dst->v[0].w = 1.0f;
-    vec3_load(src->v[1], &dst->v[1]);
+    vec3_load(&src->unk10, &dst->v[1]);
     dst->v[1].w = 1.0f;
-    vec3_load(src->v[2], &dst->v[2]);
+    vec3_load(&src->unk1C, &dst->v[2]);
     dst->v[2].w = 1.0f;
-    vec3_load(src->n, &dst->n);
+    vec3_load(&src->unk28, &dst->n);
     dst->n.w = 0.0f;
-    dst->f50 = src->f34;
+    dst->f50 = src->unk34;
 }

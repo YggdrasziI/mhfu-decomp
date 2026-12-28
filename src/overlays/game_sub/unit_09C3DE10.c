@@ -3,6 +3,7 @@
  */
 #include "unk_ground.h"
 #include "unk_vec.h"
+#include "unk_types_boot.h"
 
 /* func_09C3DE10_game_sub (game_sub.ovl, ULES01213): walks the grid cells
  * of a range, tests the segment against each unvisited triangle and keeps
@@ -21,18 +22,10 @@ typedef struct TriV {
     Vec n;
 } TriV;
 
-typedef struct PackedTri {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-    f32 v[3][3];
-    f32 n[3];
-} PackedTri;
-
 extern u8 func_09C41460_game_sub(Unk09D1A060 *p, void *v, Vec *w, f32 f);
-extern PackedTri **func_09C416B8_game_sub(Unk09D1A060 *p, s32 x, s32 y);
-extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *o, PackedTri *e);
-extern void func_09C3B6F8_game_sub(Unk09D1A060 *o, PackedTri *e);
+extern Unk09C3B6F8_1 **func_09C416B8_game_sub(Unk09D1A060 *p, s32 x, s32 y);
+extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *o, Unk09C3B6F8_1 *e);
+extern void func_09C3B6F8_game_sub(Unk09D1A060 *o, Unk09C3B6F8_1 *e);
 extern s32 func_09C3BD98_game_sub(Unk09D1A060 *obj, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out);
 extern s32 func_09C3BEF0_game_sub(Unk09D1A060 *obj, Vec *p, Vec *tri);
 
@@ -58,8 +51,8 @@ s32 func_09C3DE10_game_sub(Unk09D1A060 *o, void *seg, Vec *start, Vec *out) {
     s32 x;
     s32 y;
     s32 hit;
-    PackedTri **list;
-    PackedTri *e;
+    Unk09C3B6F8_1 **list;
+    Unk09C3B6F8_1 *e;
     Vec res;
     TriV tri;
 
@@ -76,13 +69,13 @@ s32 func_09C3DE10_game_sub(Unk09D1A060 *o, void *seg, Vec *start, Vec *out) {
                 if (func_09C3B6C0_game_sub(o, e) == 1) {
                     continue;
                 }
-                vec3_load(e->v[0], &tri.v[0]);
+                vec3_load(&e->unk4, &tri.v[0]);
                 tri.v[0].w = 1.0f;
-                vec3_load(e->v[1], &tri.v[1]);
+                vec3_load(&e->unk10, &tri.v[1]);
                 tri.v[1].w = 1.0f;
-                vec3_load(e->v[2], &tri.v[2]);
+                vec3_load(&e->unk1C, &tri.v[2]);
                 tri.v[2].w = 1.0f;
-                vec3_load(e->n, &tri.n);
+                vec3_load(&e->unk28, &tri.n);
                 tri.n.w = 0.0f;
                 if (func_09C3BD98_game_sub(o, out, seg, &tri.n, &tri.v[0], &res)) {
                     if (func_09C3BEF0_game_sub(o, &res, &tri.v[0])) {

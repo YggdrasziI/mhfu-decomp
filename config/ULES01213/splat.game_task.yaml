@@ -1087,7 +1087,7 @@ segments:
       - [0x79578, c, overlays/game_task/unit_09AD8778]
       - [0x79580, cpp, overlays/game_task/unit_09AD8780]
       - [0x795E8, cpp, overlays/game_task/unit_09AD87E8]
-      - [0x79648, c, overlays/game_task/unit_09AD8848]
+      - [0x79648, cpp, overlays/game_task/unit_09AD8848]
       - [0x79680, c, overlays/game_task/unit_09AD8880]
       - [0x7A270, cpp, overlays/game_task/unit_09AD9470]
       - [0x7A308, cpp, overlays/game_task/unit_09AD9508]

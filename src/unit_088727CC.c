@@ -38,7 +38,7 @@ static inline s32 rank(Unk08A62C7C *arg0) {
     return 4;
 }
 
-void func_088727CC(char *arg0, Unk09AC46B0 *arg1) {
+void func_088727CC(Unk08A62C7C *arg0, Unk09AC46B0 *arg1) {
     u8 idx;
     s32 k;
     Unk089CC438 *g;
@@ -46,9 +46,9 @@ void func_088727CC(char *arg0, Unk09AC46B0 *arg1) {
     s16 t;
     s16 a;
 
-    idx = func_0887276C(arg0, arg1->unk1E8);
+    idx = func_0887276C((char *)arg0, arg1->unk1E8);
     g = D_089CC438;
-    k = rank((Unk08A62C7C *)arg0);
+    k = rank(arg0);
     if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
         p = &g->unk4A0.unk6A0AA[k][idx];
     } else {
@@ -66,9 +66,9 @@ void func_088727CC(char *arg0, Unk09AC46B0 *arg1) {
     }
     if (D_089CC438->unk480 == 0) {
         arg1->unk774 = p->unk2;
-        (arg1->unk1E8 + arg0)[0x5C2] = arg1->unk774;
-        (arg1->unk1E8 + arg0)[0x61C] = p->unk3;
-        *(s16 *)(arg0 + 0x114) = arg1->unk2E4;
-        *(u8 *)(arg0 + 0x74A) = arg1->unk1E8;
+        arg0->unk5C2[arg1->unk1E8] = arg1->unk774;
+        arg0->unk61C[arg1->unk1E8] = p->unk3;
+        arg0->unk114 = arg1->unk2E4;
+        arg0->unk74A = arg1->unk1E8;
     }
 }

@@ -10,20 +10,13 @@
  */
 #include "unk_ground.h"
 #include "unk_stage.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct PackedTri {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-    f32 v[3][3];
-    f32 n[3];
-} PackedTri;
 
 typedef struct Flags {
     u8 unk0_0 : 5;
@@ -38,9 +31,9 @@ extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 
 extern u8 func_09C41460_game_sub(Unk09D1A060 *o, Vec *a, Vec *b, f32 r);
-extern PackedTri **func_09C416B8_game_sub(Unk09D1A060 *o, s32 x, s32 y);
-extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *o, PackedTri *e);
-extern void func_09C3B6F8_game_sub(Unk09D1A060 *o, PackedTri *e);
+extern Unk09C3B6F8_1 **func_09C416B8_game_sub(Unk09D1A060 *o, s32 x, s32 y);
+extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *o, Unk09C3B6F8_1 *e);
+extern void func_09C3B6F8_game_sub(Unk09D1A060 *o, Unk09C3B6F8_1 *e);
 extern s32 func_09C3BD98_game_sub(Unk09D1A060 *o, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out);
 extern s32 func_09C3BEF0_game_sub(Unk09D1A060 *o, Vec *p, Vec *tri);
 
@@ -69,8 +62,8 @@ extern "C" u8 func_09C3E040_game_sub(Unk09D1A060 *o, Vec *to, Vec *from, Vec *ou
     s32 x;
     s32 y;
     Flags *flags;
-    PackedTri **list;
-    PackedTri *e;
+    Unk09C3B6F8_1 **list;
+    Unk09C3B6F8_1 *e;
     Vec hit;
     Vec tri[4];
 
@@ -86,19 +79,19 @@ extern "C" u8 func_09C3E040_game_sub(Unk09D1A060 *o, Vec *to, Vec *from, Vec *ou
             list = func_09C416B8_game_sub(o, x, y);
             for (e = *list; (u32)e != 0xFFFFFFFF; e = *++list) {
                 if (func_09C3B6C0_game_sub(o, e) != 1) {
-                    vec3_load(e->v[0], &tri[0]);
+                    vec3_load(&e->unk4, &tri[0]);
                     tri[0].w = 1.0f;
-                    vec3_load(e->v[1], &tri[1]);
+                    vec3_load(&e->unk10, &tri[1]);
                     tri[1].w = 1.0f;
-                    vec3_load(e->v[2], &tri[2]);
+                    vec3_load(&e->unk1C, &tri[2]);
                     tri[2].w = 1.0f;
-                    vec3_load(e->n, &tri[3]);
+                    vec3_load(&e->unk28, &tri[3]);
                     tri[3].w = 0.0f;
                     func_09C3B6F8_game_sub(o, e);
                     if (func_09C3BD98_game_sub(o, out, to, &tri[3], &tri[0], &hit) != 0) {
                         if (func_09C3BEF0_game_sub(o, &hit, tri) != 0) {
-                            u8 b6 = flags[e->b0].unk0_6;
-                            if (!flags[e->b0].unk0_5 && !b6) {
+                            u8 b6 = flags[e->unk0].unk0_6;
+                            if (!flags[e->unk0].unk0_5 && !b6) {
                                 found = 1;
                                 vec_copy(out, &hit);
                             }

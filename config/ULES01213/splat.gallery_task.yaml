@@ -74,8 +74,8 @@ segments:
       - [0x11F8, c, overlays/gallery_task/unit_09A603F8]
       - [0x1238, c, overlays/gallery_task/unit_09A60438]
       - [0x1278, c, overlays/gallery_task/unit_09A60478]
-      - [0x12C0, c, overlays/gallery_task/unit_09A604C0]
-      - [0x1BE8, c, overlays/gallery_task/unit_09A60DE8]
+      - [0x12C0, cpp, overlays/gallery_task/unit_09A604C0]
+      - [0x1BE8, cpp, overlays/gallery_task/unit_09A60DE8]
       - [0x1d54, pad, pad_09A60F54]
       - [0x1D80, .data, overlays/gallery_task/unit_09A60F80]
       - [0x2288, .data, overlays/gallery_task/unit_09A5F280]  # member pointer {0, -1, 0x09A5F500}, 8-aligned

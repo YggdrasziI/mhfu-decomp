@@ -12,6 +12,7 @@
  */
 #include "unk_ground.h"
 #include "unk_stage.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -23,21 +24,6 @@ typedef struct Tri {
     Vec v[3];
     Vec n;
 } Tri;
-
-typedef struct Plane {
-    u8 id;
-    u8 pad01;
-    u16 flags;
-    f32 v0x, v0y, v0z;
-    f32 v1x, v1y, v1z;
-    f32 v2x, v2y, v2z;
-    f32 nx, ny, nz;
-} Plane;
-
-typedef struct Grid {
-    u32 w;
-    u32 h;
-} Grid;
 
 typedef struct Attr {
     u8 lo : 5;
@@ -58,8 +44,8 @@ extern Unk09A4F060 *D_09A4F060;
 
 extern u8 func_09C3A360_game_sub(Unk09D1A060 *, Vec *);
 extern u8 func_09C3A458_game_sub(Unk09D1A060 *, Vec *);
-extern Plane **func_09C3B670_game_sub(Unk09D1A060 *, Vec *);
-extern Plane **func_09C3B620_game_sub(Unk09D1A060 *, Vec *);
+extern Unk09C3B6F8_1 **func_09C3B670_game_sub(Unk09D1A060 *, Vec *);
+extern Unk09C3B6F8_1 **func_09C3B620_game_sub(Unk09D1A060 *, Vec *);
 extern s32 func_09C3BD98_game_sub(Unk09D1A060 *obj, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out);
 extern s32 func_09C3BEF0_game_sub(Unk09D1A060 *obj, Vec *p, Vec *tri);
 
@@ -123,8 +109,8 @@ static inline f32 sqrt_vfpu(f32 x) {
 }
 
 s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *out, u16 mask) {
-    Plane *visited[10];
-    Grid *g;
+    Unk09C3B6F8_1 *visited[10];
+    Unk09D1A060_210 *g;
     s32 found;
     s32 n;
     f32 best;
@@ -142,8 +128,8 @@ s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *ou
     s32 i;
     s32 j;
     s32 k;
-    Plane **list;
-    Plane *e;
+    Unk09C3B6F8_1 **list;
+    Unk09C3B6F8_1 *e;
     Attr *at;
     u8 skip;
     f32 t;
@@ -157,7 +143,7 @@ s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *ou
     Tri tri;
     Tri tri2;
 
-    g = ((Grid *)obj->unk210);
+    g = obj->unk210;
     found = 0;
     best = vec_dist(p, q);
     if (func_09C3A360_game_sub(obj, p) == 0) {
@@ -207,12 +193,12 @@ s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *ou
         D.z = 0.0f;
     }
     n = 0;
-    radius = sqrt_vfpu((f32)g->w * (f32)g->w + (f32)(g->h * g->h));
-    radius = (f32)(g->h / 10) + ((f32)(g->w / 10) + radius);
+    radius = sqrt_vfpu((f32)g->unk0 * (f32)g->unk0 + (f32)(g->unk4 * g->unk4));
+    radius = (f32)(g->unk4 / 10) + ((f32)(g->unk0 / 10) + radius);
     for (i = 0; i < nx; i++) {
         for (j = 0; j < nz; j++) {
-            vec_set(&C, (f32)(g->w >> 1) + (f32)g->w * (f32)(x0 + i * sx), 0.0f,
-                    (f32)(g->h >> 1) + (f32)g->h * (f32)(z0 + j * sz), 0.0f);
+            vec_set(&C, (f32)(g->unk0 >> 1) + (f32)g->unk0 * (f32)(x0 + i * sx), 0.0f,
+                    (f32)(g->unk4 >> 1) + (f32)g->unk4 * (f32)(z0 + j * sz), 0.0f);
             if (D.x == 0.0f && D.z == 0.0f) {
                 t = -D.x * (p->x - C.x) - D.z * (p->z - C.z);
             } else {
@@ -221,10 +207,10 @@ s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *ou
             vec_set(&E, p->x + D.x * t, 0.0f, p->z + D.z * t, 1.0f);
             if (!(vec_dist(&C, &E) > radius)) {
                 list = func_09C3B670_game_sub(obj, &C);
-                if ((s32)list != -1) {
+                if (list != (Unk09C3B6F8_1 **)-1) {
                     for (k = 0; (u32)list[k] != 0xFFFFFFFF; k++) {
                         e = list[k];
-                        at = (Attr *)D_09A4F060->unk0->vfunc_28()->unkC; at += e->id;
+                        at = (Attr *)D_09A4F060->unk0->vfunc_28()->unkC; at += e->unk0;
                         skip = at->b5;
                         if (act->kind == 8 || act->kind == 0x22 || act->kind == 0xE || act->kind == 0x1A) {
                             skip |= at->b7;
@@ -235,10 +221,10 @@ s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *ou
                         if (n != 0 && n > 0 && e == visited[0]) {
                             continue;
                         }
-                        vec_set(&tri.n, e->nx, e->ny, e->nz, 0.0f);
-                        vec_set(&tri.v[0], e->v0x, e->v0y, e->v0z, 0.0f);
-                        vec_set(&tri.v[1], e->v1x, e->v1y, e->v1z, 0.0f);
-                        vec_set(&tri.v[2], e->v2x, e->v2y, e->v2z, 0.0f);
+                        vec_set(&tri.n, e->unk28, e->unk2C, e->unk30, 0.0f);
+                        vec_set(&tri.v[0], e->unk4, e->unk8, e->unkC, 0.0f);
+                        vec_set(&tri.v[1], e->unk10, e->unk14, e->unk18, 0.0f);
+                        vec_set(&tri.v[2], e->unk1C, e->unk20, e->unk24, 0.0f);
                         if (func_09C3BD98_game_sub(obj, &Q, &P, &tri.n, &tri.v[0], &hit)) {
                             if (!func_09C3BEF0_game_sub(obj, &hit, &tri.v[0])) {
                                 continue;
@@ -260,19 +246,19 @@ s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *ou
                     }
                 }
                 list = func_09C3B620_game_sub(obj, &C);
-                if ((s32)list != -1) {
+                if (list != (Unk09C3B6F8_1 **)-1) {
                     for (k = 0; (u32)list[k] != 0xFFFFFFFF; k++) {
                         e = list[k];
-                        if (e->flags & mask) {
+                        if (e->unk2 & mask) {
                             continue;
                         }
                         if (n != 0 && n > 0 && e == visited[0]) {
                             continue;
                         }
-                        vec_set(&tri2.n, e->nx, e->ny, e->nz, 0.0f);
-                        vec_set(&tri2.v[0], e->v0x, e->v0y, e->v0z, 0.0f);
-                        vec_set(&tri2.v[1], e->v1x, e->v1y, e->v1z, 0.0f);
-                        vec_set(&tri2.v[2], e->v2x, e->v2y, e->v2z, 0.0f);
+                        vec_set(&tri2.n, e->unk28, e->unk2C, e->unk30, 0.0f);
+                        vec_set(&tri2.v[0], e->unk4, e->unk8, e->unkC, 0.0f);
+                        vec_set(&tri2.v[1], e->unk10, e->unk14, e->unk18, 0.0f);
+                        vec_set(&tri2.v[2], e->unk1C, e->unk20, e->unk24, 0.0f);
                         if (func_09C3BD98_game_sub(obj, &Q, &P, &tri2.n, &tri2.v[0], &hit)) {
                             if (!func_09C3BEF0_game_sub(obj, &hit, &tri2.v[0])) {
                                 continue;

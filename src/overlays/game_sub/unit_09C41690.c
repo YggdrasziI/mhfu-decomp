@@ -11,14 +11,7 @@
 
 typedef int s32;
 
-typedef struct Grid {
-    char pad0[0xC];
-    s32 width;
-    char pad10[0x8];
-    Unk09C3B6F8_1 ***lists;
-} Grid;
-
 Unk09C3B6F8_1 **func_09C41690_game_sub(Unk09D1A060 *obj, s32 x, s32 y) {
-    Grid *g = ((Grid *)obj->unk210);
-    return g->lists[y + x * g->width];
+    Unk09D1A060_210 *g = obj->unk210;
+    return g->unk18[y + x * g->unkC];
 }

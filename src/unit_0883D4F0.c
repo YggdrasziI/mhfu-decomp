@@ -7,6 +7,7 @@
 #include "unk_text.h"
 #include "unk_sound.h"
 #include "unk_net.h"
+#include "unk_ui.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -23,16 +24,16 @@ extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(char *);
 extern void func_0883A07C(char *, s32, char *);
 
-static inline s32 cmp6(char *a, char *b) {
+static inline s32 cmp6(char *a, Unk089CBBEC *b) {
     s32 j;
     for (j = 0; j < 6; j++) {
-        if ((u8)b[0x1172 + j] < (u8)a[j]) return -1;
-        if ((u8)a[j] < (u8)b[0x1172 + j]) return 1;
+        if (b->unk1172[j] < (u8)a[j]) return -1;
+        if ((u8)a[j] < b->unk1172[j]) return 1;
     }
     return 0;
 }
 
-static inline char *find(char *key) {
+static inline char *find(Unk089CBBEC *key) {
     Unk09A0B544 *g = D_09A0B544;
     s32 n = g->unkEE3;
     s32 i;
@@ -42,7 +43,7 @@ static inline char *find(char *key) {
     return 0;
 }
 
-u8 func_0883D4F0(char *arg0, u16 arg1) {
+u8 func_0883D4F0(Unk089CBBEC *arg0, u16 arg1) {
     char *e;
 
     e = find(arg0);
@@ -51,12 +52,12 @@ u8 func_0883D4F0(char *arg0, u16 arg1) {
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         return 1;
     }
-    func_0881C45C(arg0, arg0 + 0x582, arg1, 2);
+    func_0881C45C((char *)arg0, (char *)&arg0->unk582, arg1, 2);
     if (e != 0) {
-        *(u8 *)(arg0 + 0x534) = 10;
+        arg0->unk534 = 10;
         func_08890E08(D_08A631A8, 1);
-        func_08825DA8(arg0);
-        func_0883A07C(arg0, *(u8 *)(arg0 + 0x582), e);
+        func_08825DA8((char *)arg0);
+        func_0883A07C((char *)arg0, arg0->unk582, e);
     }
     return 0;
 }

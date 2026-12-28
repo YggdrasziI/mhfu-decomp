@@ -10,7 +10,7 @@
 /* func_09C3AAA8_game_sub: walks the grid cells of an area and collects
  * entries (structure and names are hypotheses read from the code).
  *
- * The list end test is written (u32)e != 0xFFFFFFFF so that the -1 is
+ * The list end test is written e != (Unk09C3B6F8_1 *)-1 so that the -1 is
  * hoisted into a saved register after the outer guard.
  */
 

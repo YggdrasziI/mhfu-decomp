@@ -20,6 +20,7 @@
 #include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_types_boot.h"
+#include "unk_task.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -49,6 +50,7 @@ typedef struct {
     u32 w[14];
 } PktD;
 
+extern "C" {
 extern Unk08A62C40 *D_08A62C40;
 extern Unk09A0B540 *D_09A0B540;
 
@@ -93,7 +95,7 @@ static inline void submitA(Unk08A62C40 *list, PktA *pkt, s32 layer) { SUBMIT_BOD
 static inline void submitC(Unk08A62C40 *list, PktC *pkt, s32 layer) { SUBMIT_BODY(10) }
 static inline void submitD(Unk08A62C40 *list, PktD *pkt, s32 layer) { SUBMIT_BODY(12) }
 
-void func_09A609F0_demo_task(char *arg0) {
+void func_09A609F0_demo_task(Unk089BAC80 *arg0) {
     PktA a;
     PktA b;
     Unk08859848_5 tex;
@@ -174,7 +176,7 @@ void func_09A609F0_demo_task(char *arg0) {
     submitD(D_08A62C40, &d, 2);
 
     c.w[1] = 0x90FFFF;
-    k = *(s32 *)(arg0 + 0x2C);
+    k = *(s32 *)((char *)arg0 + 0x2C);
     x = k * 32;
     c.w[0] = x << 16;
     c.w[3] = ((x + 0x1E) << 16) | 0xB8;
@@ -183,4 +185,5 @@ void func_09A609F0_demo_task(char *arg0) {
     c.w[5] = (u16)(y + 0x1E) | 0xF0000000;
     c.w[4] = 0x148FFFF;
     submitC(D_08A62C40, &c, 2);
+}
 }

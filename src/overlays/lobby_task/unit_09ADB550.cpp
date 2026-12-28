@@ -64,7 +64,7 @@ void func_09ADB550_lobby_task(Unk09B23A98 *arg0, UnkObj_A *arg1, u8 arg2) {
     mem = func_08859B44(&D_08A62C5C->unk80000, model_size((UnkObj_A_50_0 *)part), 0x10);
     if (arg2 == 0) {
         tmp = func_08812610(D_089CBBE0, 0x29);
-        if ((s32)tmp == -1) {
+        if (tmp == (char *)-1) {
             size = func_0886271C((UnkObj_A_50_0 *)part);
             tmp = func_08812610(D_089CBBE0, func_08812144(D_089CBBE0, 0x29, size, -1));
             sceKernelDcacheWritebackInvalidateAll();

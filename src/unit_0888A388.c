@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_camera.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
@@ -20,7 +22,7 @@ typedef struct {
     s32 unkC;
 } Entry;
 
-void func_0888A388(char *arg0, Cursor *cur, char *table, s32 target, f32 end) {
+void func_0888A388(char *arg0, Cursor *cur, Unk089CBBE4_A90_20_r *table, s32 target, f32 end) {
     f32 step = 0.5f;
     f32 d;
     Entry *e;
@@ -28,7 +30,7 @@ void func_0888A388(char *arg0, Cursor *cur, char *table, s32 target, f32 end) {
 
     if ((i = cur->idx) < target) {
         do {
-            d = *(f32 *)(table + i * 16 + 0x10C) - cur->pos;
+            d = *(f32 *)((char *)table + i * 16 + 0x10C) - cur->pos;
             if (d <= step) {
                 step -= d;
                 cur->idx++;
@@ -44,7 +46,7 @@ void func_0888A388(char *arg0, Cursor *cur, char *table, s32 target, f32 end) {
             cur->pos = cur->pos + step;
         }
     } else {
-        e = (Entry *)(table + target * 16 + 0x10C);
+        e = (Entry *)((char *)table + target * 16 + 0x10C);
         do {
             if (cur->pos <= step) {
                 step -= cur->pos;

@@ -13,24 +13,17 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    s32 w0;
-    s32 w1;
-    s32 w2;
-    s32 w3;
-} Grid;
-
 u8 func_09C3A458_game_sub(Unk09D1A060 *obj, f32 *pos) {
     f32 x;
     f32 z;
-    Grid *g;
+    Unk09D1A060_210 *g;
 
     x = pos[0];
     if (x < 8.0f || (z = pos[2]) < 8.0f) {
         return 0;
     }
-    g = ((Grid *)obj->unk210);
-    if (x < (f32)(u32)(g->w0 * g->w2) - 8.0f && z < (f32)(u32)(g->w1 * g->w3) - 8.0f) {
+    g = obj->unk210;
+    if (x < (f32)(u32)(g->unk0 * g->unk8) - 8.0f && z < (f32)(u32)(g->unk4 * g->unkC) - 8.0f) {
         return 1;
     }
     return 0;
