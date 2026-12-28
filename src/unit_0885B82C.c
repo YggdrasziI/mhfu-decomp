@@ -5,6 +5,7 @@
 #include "unk_empty.h"
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_types_boot.h"
 
 /* func_0885B82C */
 
@@ -18,14 +19,14 @@ extern Unk08A631A0 *D_08A631A0;
 extern u8 D_089A5B50[];
 extern u8 *D_089A5B34[];
 
-extern char *func_0885B5B8(Unk08A62C50 *, s32, s32, s32, s32, s32);
+extern Unk089A47D0 *func_0885B5B8(Unk08A62C50 *, s32, s32, s32, s32, s32);
 extern s8 func_0885BDAC(Unk08A62C50 *, s32, s32, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 
 s16 func_0885B82C(Unk08A62C50 *arg0, u8 *arg1, UnkObj_A *arg2, s32 arg3, s32 arg4, s32 arg5) {
-    char *e;
+    Unk089A47D0 *e;
     s16 r;
     u8 *p;
     s32 rnd;
@@ -36,11 +37,11 @@ s16 func_0885B82C(Unk08A62C50 *arg0, u8 *arg1, UnkObj_A *arg2, s32 arg3, s32 arg
     }
     r = func_0885BDAC(arg0, arg3, arg4, arg5);
     if (func_088900C4(D_08A631A0, 1) % 100 < r) {
-        r = *(s16 *)(e + 2);
+        r = e->unk2;
         if (func_088D6A1C(arg2, 0x9F) == 1) {
-            *arg1 = D_089A5B50[*(u8 *)(e + 5)];
+            *arg1 = D_089A5B50[e->unk5];
         } else {
-            p = D_089A5B34[*(u8 *)(e + 5)];
+            p = D_089A5B34[e->unk5];
             *arg1 = *p;
             p++;
             rnd = func_088900C4(D_08A631A0, 1) % 100;

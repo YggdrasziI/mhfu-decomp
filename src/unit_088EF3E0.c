@@ -3,30 +3,24 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
-typedef int s32;
+#include <stdio.h>
+#include "jpeg-6b/jpeglib.h"
 
-extern s32 D_09A52184;
-extern s32 D_09A52188;
-extern char *D_09A5218C;
-extern char *D_09A52190;
-extern char *D_09A52194;
-extern char *D_09A52198;
-extern char *D_09A5219C;
-extern s32 D_09A521A0;
-extern s32 D_09A521A4;
-extern char jpeg_resync_to_restart;
-extern char func_088EF378;
-extern char func_088EF380;
-extern char func_088EF3A8;
-extern char func_088EF3D8;
+extern struct jpeg_source_mgr D_09A52184;
+extern const JOCTET *D_09A521A0;
+extern size_t D_09A521A4;
+extern void func_088EF378(j_decompress_ptr);
+extern boolean func_088EF380(j_decompress_ptr);
+extern void func_088EF3A8(j_decompress_ptr, long);
+extern void func_088EF3D8(j_decompress_ptr);
 
-void func_088EF3E0(char *arg0) {
-    *(s32 **)(arg0 + 0x18) = &D_09A52184;
-    D_09A5218C = &func_088EF378;
-    D_09A52190 = &func_088EF380;
-    D_09A52194 = &func_088EF3A8;
-    D_09A52198 = &jpeg_resync_to_restart;
-    D_09A5219C = &func_088EF3D8;
-    D_09A52188 = D_09A521A4;
-    D_09A52184 = D_09A521A0;
+void func_088EF3E0(j_decompress_ptr cinfo) {
+    cinfo->src = &D_09A52184;
+    D_09A52184.init_source = func_088EF378;
+    D_09A52184.fill_input_buffer = func_088EF380;
+    D_09A52184.skip_input_data = func_088EF3A8;
+    D_09A52184.resync_to_restart = jpeg_resync_to_restart;
+    D_09A52184.term_source = func_088EF3D8;
+    D_09A52184.bytes_in_buffer = D_09A521A4;
+    D_09A52184.next_input_byte = D_09A521A0;
 }

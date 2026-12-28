@@ -10,19 +10,15 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct C {
-    void m();
-};
-typedef void (C::*PMF)();
 
 extern "C" {
 
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
-void func_09A63548_lobby_task(char *arg0) {
+void Unk09B22D70_12C74::func_09A63548_lobby_task() {
     D_09B22D70_lobby_task->unk8 = 0;
-    *(s32 *)D_09B22D70_lobby_task = 0;
-    *(PMF *)(arg0 + 4) = 0;
+    D_09B22D70_lobby_task->unk0 = 0;
+    unk4 = 0;
 }
 
 }

@@ -11,6 +11,7 @@
  */
 #include "unk_sound.h"
 #include "unk_save.h"
+#include "unk_import.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -39,11 +40,11 @@ extern void func_088BA54C(s32, s32, u16);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088C0BBC(Unk09A44C60 *);
 
-static inline u8 has_save(char *p) {
+static inline u8 has_save(Unk09A44C60_950 *p) {
     s8 i;
 
     for (i = 0; i < 3; i++) {
-        if (*(u8 *)((s32)(i * 0x15000) + p + 0x1000) == 1) {
+        if (p->unk1000[i].unk0.unk0 == 1) {
             return 1;
         }
     }
@@ -102,15 +103,15 @@ s32 func_088C1828(Unk09A44C60 *arg0) {
                 } else if (err == 0x80110309 || err == 0x80110306 || func_088C0420(arg0) == 0) {
                     func_088BFEF8(arg0, func_08851680(D_089CC438, 0x60));
                     arg0->unkC = 7;
-                } else if (!has_save(arg0->unk950)) {
+                } else if (!has_save(((Unk09A44C60_950 *)arg0->unk950))) {
                     func_088BFEF8(arg0, func_08851680(D_089CC438, 0x61));
                     arg0->unkC = 7;
                 } else {
-                    if (*(s32 *)(arg0->unk950 + 0x20) != 0) {
-                        arg0->unk8 = *(s32 *)(arg0->unk950 + 0x20) - 1;
+                    if (((Unk09A44C60_950 *)arg0->unk950)->unk20 != 0) {
+                        arg0->unk8 = ((Unk09A44C60_950 *)arg0->unk950)->unk20 - 1;
                     } else {
                         for (arg0->unk8 = 0; arg0->unk8 < 3; (arg0->unk8)++) {
-                            if (*(u8 *)(arg0->unk950 + (s8)arg0->unk8 * 0x15000 + 0x1000) == 1) {
+                            if (((Unk09A44C60_950 *)arg0->unk950)->unk1000[(s8)arg0->unk8].unk0.unk0 == 1) {
                                 break;
                             }
                         }
@@ -137,20 +138,20 @@ s32 func_088C1828(Unk09A44C60 *arg0) {
                 if (--arg0->unk8 < 0) {
                     arg0->unk8 = 2;
                 }
-            } while (*(u8 *)(arg0->unk950 + *(s8 *)&arg0->unk8 * 0x15000 + 0x1000) != 1);
+            } while (((Unk09A44C60_950 *)arg0->unk950)->unk1000[*(s8 *)&arg0->unk8].unk0.unk0 != 1);
         } else if (pad & 0x40) {
             do {
                 if (++arg0->unk8 > 2) {
                     arg0->unk8 = 0;
                 }
-            } while (*(u8 *)(arg0->unk950 + *(s8 *)&arg0->unk8 * 0x15000 + 0x1000) != 1);
+            } while (((Unk09A44C60_950 *)arg0->unk950)->unk1000[*(s8 *)&arg0->unk8].unk0.unk0 != 1);
         } else if (pad & 0x2000) {
             arg0->unkC = 8;
             arg0->unk4 = 0;
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         } else if (pad & 0x4000) {
-            *(char **)&arg0->unk954 = arg0->unk950 + old * 0x15000 + 0x1000;
-            *(char **)&arg0->unk95C = arg0->unk950 + 0xC;
+            arg0->unk954 = &((Unk09A44C60_950 *)arg0->unk950)->unk1000[old].unk0;
+            arg0->unk95C = ((Unk09A44C60_950 *)arg0->unk950)->unkC;
             arg0->unk4 = 1;
             arg0->unkC = 4;
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);

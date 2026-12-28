@@ -13,6 +13,7 @@
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef short s16;
@@ -30,10 +31,10 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23690 *D_09B23690_lobby_task;
 
 extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
-extern void func_0881C68C(Unk089CBBEC *, char *, u16, u8);
+extern void func_0881C68C(Unk089CBBEC *, Unk0881C68C_1 *, u16, u8);
 extern u16 func_0884FB6C(Unk089CC438 *);
-extern void func_08859C40(void *, char *);
-extern void func_08868778(Unk08A62C5C *, char *);
+extern void func_08859C40(void *, Unk089BAFB8 *);
+extern void func_08868778(Unk08A62C5C *, Unk089BAFB8 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -45,8 +46,8 @@ extern void func_09A7D290_lobby_task(Unk09B23690 *);
 extern void func_09A7D3C0_lobby_task(Unk09B23690 *);
 }
 
-static inline void destroy(Unk08A62C5C *g, char *p) {
-    delete ((Unk088CE05C *)p);
+static inline void destroy(Unk08A62C5C *g, Unk089BAFB8 *p) {
+    delete p;
     func_08859C40(&g->unk80000, p);
 }
 
@@ -81,10 +82,10 @@ extern "C" s32 func_09A60418_lobby_task(Unk09B22D70_12B10 *arg0) {
         }
         if (pad & 0x2000) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
-            if (((char *)arg0->unk34) != 0) {
-                func_08868778(D_08A62C5C, ((char *)arg0->unk34));
-                destroy(D_08A62C5C, ((char *)arg0->unk34));
-                *(char **)&arg0->unk34 = 0;
+            if (arg0->unk34 != 0) {
+                func_08868778(D_08A62C5C, arg0->unk34);
+                destroy(D_08A62C5C, arg0->unk34);
+                arg0->unk34 = 0;
             }
             func_088DB534(D_09A4F0C4, 1);
             arg0->unk2A = 4;
@@ -97,7 +98,7 @@ extern "C" s32 func_09A60418_lobby_task(Unk09B22D70_12B10 *arg0) {
             arg0->unk12 = 4;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
         } else {
-            func_0881C68C(D_089CBBEC, (char *)arg0 + 0x14, pad, 1);
+            func_0881C68C(D_089CBBEC, &arg0->unk14, pad, 1);
             if (pad & 0xF0) {
                 arg0->unk2E = 0;
                 arg0->unk38 = 0;
@@ -147,8 +148,8 @@ extern "C" s32 func_09A60418_lobby_task(Unk09B22D70_12B10 *arg0) {
                 p = &D_089CC438->unk4A0;
                 q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
                 changed = 0;
-                if (*(u16 *)&arg0->unk18 > 0) {
-                    q->unk532 = p->unk17 = *(u16 *)&arg0->unk18 - 1;
+                if (arg0->unk14.unk4 > 0) {
+                    q->unk532 = p->unk17 = arg0->unk14.unk4 - 1;
                     changed = 1;
                 }
                 if (p->unk1C != arg0->unk30) {

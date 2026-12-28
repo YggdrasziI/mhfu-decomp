@@ -6,6 +6,7 @@
 #include "unk_empty.h"
 #include "unk_models.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef short s16;
@@ -30,9 +31,9 @@ extern u8 func_08851E54(Unk089CC438 *, s32, s32);
 extern u16 func_08851EC8(Unk089CC438 *, u8, u16);
 extern s32 func_08856CA0(Unk089CC438 *, u8);
 extern s32 func_0885CCD0(Unk08A62C54 *, s32);
-extern void func_08867B34(Unk08A62C5C *, char *, s32);
-extern void func_08867D10(Unk08A62C5C *, char *);
-extern void func_08868778(Unk08A62C5C *, char *);
+extern void func_08867B34(Unk08A62C5C *, UnkObj_A *, s32);
+extern void func_08867D10(Unk08A62C5C *, Unk089BAFB8 *);
+extern void func_08868778(Unk08A62C5C *, Unk089BAFB8 *);
 extern s32 func_09A7C9A8_lobby_task(Unk09B23690 *);
 extern void func_09A7D2D8_lobby_task(Unk09B23690 *, u8, u16, u8);
 extern void func_09A7D370_lobby_task(Unk09B23690 *, u8, u16);
@@ -40,12 +41,12 @@ extern void func_09A85AE8_lobby_task(Unk09B23698 *, s32);
 extern s32 func_09AA6520_lobby_task(Unk09B23698 *, u16);
 extern s32 func_09AA6530_lobby_task(Unk09B23698 *, u8, u16);
 extern u8 func_09AA6678_lobby_task(Unk09B23698 *, u8, u16);
-extern void func_09AB53C8_lobby_task(char *, u8, s32, s32, u8, u8, u8, u16);
-extern void func_09AB5558_lobby_task(char *, s32);
-extern void func_09AB5740_lobby_task(char *, s32);
-extern void func_09AB5748_lobby_task(char *, u8);
-extern void func_09AB7178_lobby_task(char *);
-extern void func_09AB7428_lobby_task(char *);
+extern void func_09AB53C8_lobby_task(Unk089BAFB8 *, u8, s32, s32, u8, u8, u8, u16);
+extern void func_09AB5558_lobby_task(Unk089BAFB8 *, s32);
+extern void func_09AB5740_lobby_task(Unk089BAFB8 *, s32);
+extern void func_09AB5748_lobby_task(Unk089BAFB8 *, u8);
+extern void func_09AB7178_lobby_task(Unk089BAFB8 *);
+extern void func_09AB7428_lobby_task(Unk089BAFB8 *);
 }
 
 #define MODEL(p) ((p)->unk9E0C)
@@ -62,7 +63,7 @@ extern "C" void func_09A85510_lobby_task(Unk09B23698 *arg0) {
         if ((obj->unk4C & 0x10) == 0 && obj->unk2B == 0 &&
             (u8)func_09AA6520_lobby_task(obj, id) == 0 &&
             (u8)func_09AA6530_lobby_task(obj, kind, id) == 0) {
-            ((*(UnkObj_A **)&obj->unk9E0C))->vfunc_14();
+            obj->unk9E0C->vfunc_14();
         }
         break;
     case 1:
@@ -131,7 +132,7 @@ extern "C" void func_09A85510_lobby_task(Unk09B23698 *arg0) {
                 }
             }
             func_09AB7428_lobby_task(MODEL(obj));
-            ((*(UnkObj_A **)&obj->unk9E0C))->vfunc_14();
+            obj->unk9E0C->vfunc_14();
         }
         func_09A85AE8_lobby_task(obj, 0);
         break;

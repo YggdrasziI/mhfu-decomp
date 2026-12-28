@@ -15,11 +15,6 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
-typedef struct {
-    u8 pad[8];
-    u8 b8;
-} Sub5BC;
-
 extern Unk08A62C50 *D_08A62C50;
 extern s32 D_08A62C68;
 extern void func_088264F4(Unk089CBBEC *, u16);
@@ -27,14 +22,14 @@ extern u8 func_0885B718(Unk08A62C50 *, Unk089A47D0 *, s32, s32);
 
 void func_0882619C(Unk089CBBEC *arg0, u16 arg1) {
     if (((char *)arg0->unk5A8) != 0) {
-        Sub5BC *sub;
+        Unk0881C68C_1 *sub;
         u8 old;
 
-        sub = (Sub5BC *)((char *)arg0 + 0x5BC);
-        old = arg0->unk5C4;
+        sub = &arg0->unk5BC;
+        old = arg0->unk5BC.unk8;
 
         func_088264F4(arg0, arg1);
-        if (old != sub->b8) {
+        if (old != sub->unk8) {
             arg0->unk1208 = arg1 & 0xA0;
         }
         arg0->unk5E8 |= 4;

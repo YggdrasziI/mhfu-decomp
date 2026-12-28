@@ -72,7 +72,6 @@ extern void func_09C2B9A8(Unk09CFBC28 *, u8);
 extern s32 func_09C2B9B0(Unk09CFBC28 *);
 
 extern void func_09A5F2D0_lobby_task(Unk09B22D70_12B10 *);
-extern void func_09A62EB8_lobby_task(char *);
 extern void func_09A639F0_lobby_task(Unk09B22D70_DAE0 *);
 extern void func_09A68418_lobby_task(Unk09B22D70_DA88 *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
@@ -416,7 +415,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
         STATE((char *)p) = 0x38;
         break;
     case 0x38:
-        func_09A62EB8_lobby_task((char *)&p->unk12C74);
+        p->unk12C74.func_09A62EB8_lobby_task();
         break;
     case 0x3F:
         func_09C1F860(D_09CFBBC8);

@@ -19,7 +19,17 @@ extern s32 func_0889F438(void);
 extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 
-s32 func_088A1554(char *arg0) {
+/* The answer to the request 0x20000001 (mlSifRpc.c) */
+typedef struct Status {
+    s32 unk0; /* result */
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    u8 unk10;
+    u8 unk11;
+} Status;
+
+s32 func_088A1554(Status *arg0) {
     Unk09A0C838 *node;
     s32 temp_a0;
     s32 temp_v1;
@@ -66,10 +76,10 @@ s32 func_088A1554(char *arg0) {
             sceKernelCpuResumeIntr(D_09A0B568);
         }
     }
-    *(s32 *)(arg0 + 0x8) = b;
-    *(s32 *)(arg0 + 0xC) = a;
-    *(u8 *)(arg0 + 0x10) = func_0889F42C();
-    *(u8 *)(arg0 + 0x11) = func_0889F438();
-    *(s32 *)(arg0 + 0x0) = 0;
+    arg0->unk8 = b;
+    arg0->unkC = a;
+    arg0->unk10 = func_0889F42C();
+    arg0->unk11 = func_0889F438();
+    arg0->unk0 = 0;
     return 0;
 }

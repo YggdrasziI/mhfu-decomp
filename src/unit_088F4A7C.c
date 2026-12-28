@@ -75,12 +75,12 @@ extern char *func_09A7B790(Unk09B22D70 *, u16);
 typedef struct {
     char pad0[0xA730];
     char *names[0x60];
-    char *items[0x60];
+    Unk089CC438_687D0 *items[0x60];
     u32 values[0x60];
 } Menu;
 
 #define M ((Menu *) arg0)
-#define ITEMS ((char **) arg0->unkA8B0)
+#define ITEMS arg0->unkA8B0
 #define NAMES ((char **) arg0->unkA730)
 
 void func_088F4A7C(Unk09A5242C *arg0) {
@@ -88,7 +88,7 @@ void func_088F4A7C(Unk09A5242C *arg0) {
     Unk089CBBEC *temp;
     s32 idx;
     char *name;
-    char *item;
+    Unk089CC438_687D0 *item;
     s32 j;
     u16 x;
     s32 w;
@@ -143,11 +143,11 @@ void func_088F4A7C(Unk09A5242C *arg0) {
     for (j = 0; j < 8; j++) {
         if (name != 0) {
             func_08891474(D_08A631A8, D_089B8428, D_089B842A + D_089B842C * j, &D_089B84A4, idx + 1);
-            if (*(s8 *)(item + 0x26) & 0x7F) {
-                if (*(s8 *)(item + 0x26) != 0x18) {
-                    w = func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70, D_09B055F8[*(s8 *)(item + 0x26) - 1]));
+            if (item->unk26 & 0x7F) {
+                if (item->unk26 != 0x18) {
+                    w = func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70, D_09B055F8[item->unk26 - 1]));
                     x = D_089B8428 + 0x54 - ((w * 14) >> 2);
-                    func_08891474(D_08A631A8, x, D_089B842A + D_089B842C * j, &D_089B84A8, func_09A7B790(D_09B22D70, D_09B055F8[*(s8 *)(item + 0x26) - 1]));
+                    func_08891474(D_08A631A8, x, D_089B842A + D_089B842C * j, &D_089B84A8, func_09A7B790(D_09B22D70, D_09B055F8[item->unk26 - 1]));
                 } else {
                     func_0882A9DC(D_089CBBEC, D_089B8428 + 0x4E, D_089B842A + D_089B842C * j, 0x1D3);
                 }
@@ -156,8 +156,8 @@ void func_088F4A7C(Unk09A5242C *arg0) {
             func_088912BC(D_08A631A8, D_089B8428 + 0x9A, D_089B842A + D_089B842C * j, name);
             func_08890DE8(D_08A631A8, 0xE, 0xE);
             func_08891474(D_08A631A8, D_089B8428 + 0xFC, D_089B842A + D_089B842C * j, &D_089B84AC, M->values[idx] / 100, M->values[idx] % 100);
-            if (*(s32 *) item != 0) {
-                func_08891474(D_08A631A8, D_089B8428 + 0x150, D_089B842A + D_089B842C * j, &D_089B84B8, *(u8 *) item, *(u8 *)(item + 1), *(u16 *)(item + 2));
+            if (*(s32 *)&item->unk0 != 0) {
+                func_08891474(D_08A631A8, D_089B8428 + 0x150, D_089B842A + D_089B842C * j, &D_089B84B8, item->unk0_0.unk0, item->unk0_0.unk1, item->unk0_0.unk2);
             } else {
                 func_08891474(D_08A631A8, D_089B8428 + 0x150, D_089B842A + D_089B842C * j, &D_089B84C8);
             }
@@ -206,9 +206,9 @@ void func_088F4A7C(Unk09A5242C *arg0) {
     }
     item = ITEMS[arg0->unk11 + arg0->unk14 * 8];
     if (item != 0) {
-        if (*(u16 *)(item + 4) != 0) {
+        if (*(u16 *)item->unk4 != 0) {
             func_0882DCA0(D_089CBBEC, 0x10, 0xD8, 0xEE, 0x20, 0xFF);
-            func_088912BC(D_08A631A8, 0x18, 0xE2, item + 4);
+            func_088912BC(D_08A631A8, 0x18, 0xE2, item->unk4);
         }
     }
 }

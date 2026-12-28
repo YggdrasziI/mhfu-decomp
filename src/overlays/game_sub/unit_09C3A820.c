@@ -28,7 +28,7 @@ extern Unk09C3B6F8_1 **func_09C41690_game_sub(Unk09D1A060 *o, s32 x, s32 y);
 extern void func_09C3C100_game_sub(void *buf, Unk09C3B6F8_1 *e);
 extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *o, Unk09C3B6F8_1 *e);
 extern u8 func_09C3B728_game_sub(Unk09D1A060 *o, Unk09C3B6F8_1 *e, s32 n);
-extern u8 func_09C3B7D0_game_sub(Unk09D1A060 *o, Unk09C3C1B8_1 *s, void *buf);
+extern u8 func_09C3B7D0_game_sub(Unk09D1A060 *o, Unk09C3C1B8_1 *s, Unk09C3C100_0 *);
 extern void func_09C3B6F8_game_sub(Unk09D1A060 *o, Unk09C3B6F8_1 *e);
 extern s8 func_09C3C1B8_game_sub(Unk09D1A060 *o, Unk09C3C1B8_1 *s, Vec *c, u8 *out);
 
@@ -56,7 +56,7 @@ s8 func_09C3A820_game_sub(Unk09D1A060 *o, Vec *a, Vec *b, Vec *c, f32 r, u16 fla
     Vec v;
     Unk09C3C1B8_1 s;
     f32 d;
-    Vec buf[6];
+    Unk09C3C100_0 buf;
     u8 res;
     s32 x;
     s32 y;
@@ -87,11 +87,11 @@ s8 func_09C3A820_game_sub(Unk09D1A060 *o, Vec *a, Vec *b, Vec *c, f32 r, u16 fla
         for (y = o->unk8D1; y <= o->unk8D3; y++) {
             list = func_09C41690_game_sub(o, x, y);
             for (e = *list; e != (Unk09C3B6F8_1 *)-1; e = *++list) {
-                func_09C3C100_game_sub(buf, e);
+                func_09C3C100_game_sub(&buf, e);
                 if ((e->unk2 & flags) == 0) {
                     if (func_09C3B6C0_game_sub(o, e) != 1) {
                         if (n == 0 || func_09C3B728_game_sub(o, e, n) != 1) {
-                            if (func_09C3B7D0_game_sub(o, &s, buf) == 1) {
+                            if (func_09C3B7D0_game_sub(o, &s, &buf) == 1) {
                                 o->unk258[n] = e;
                                 n++;
                             }

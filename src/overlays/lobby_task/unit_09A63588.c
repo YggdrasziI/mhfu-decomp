@@ -38,11 +38,11 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
-extern s32 func_09A63848_lobby_task(char *, u8);
-extern s32 func_09A63908_lobby_task(char *, u8);
+extern s32 func_09A63848_lobby_task(Unk09B22D70_12C74 *, u8);
+extern s32 func_09A63908_lobby_task(Unk09B22D70_12C74 *, u8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
-void func_09A63588_lobby_task(char *arg0) {
+void func_09A63588_lobby_task(Unk09B22D70_12C74 *arg0) {
     s16 wid[7] = { 0x18, 0x18, 0x1C, 0x1E, 0x18, 0x1E, 0x18 };
     Unk0882F580_1 box;
     s32 lang = D_08A631A0->unkF7A574;
@@ -68,7 +68,7 @@ void func_09A63588_lobby_task(char *arg0) {
     func_0882FA24(&box, &D_09B02DE0_lobby_task, 1, 0, 0);
     title = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05278_lobby_task);
     box.unk24 = box.unk0 + ((box.unk4 - func_08890E48(D_08A631A8, title) * 7) >> 1);
-    func_0882F580(D_089CBBEC, &box, title, *(s8 *)arg0, 0xFF, 0);
+    func_0882F580(D_089CBBEC, &box, title, arg0->unk0, 0xFF, 0);
     y = (u16)box.unkE;
     for (i = 0, ids = D_09B02DF8_lobby_task; i < 6; i++, ids++, y += 0x10) {
         color = 0xA;

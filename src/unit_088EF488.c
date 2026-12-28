@@ -4,7 +4,10 @@
  * addresses in a table (D_09A52100...), so they are default callbacks.
  */
 
-void func_088EF488(void) {}
-void func_088EF490(void) {}
-void func_088EF498(void) {}
-void func_088EF4A0(void) {}
+#include <stdio.h>
+#include "jpeg-6b/jpeglib.h"
+
+void func_088EF488(j_common_ptr cinfo, int msg_level) {}
+void func_088EF490(j_common_ptr cinfo) {}
+void func_088EF498(j_common_ptr cinfo, char *buffer) {}
+void func_088EF4A0(j_common_ptr cinfo) {}

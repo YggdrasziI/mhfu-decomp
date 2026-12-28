@@ -37,10 +37,10 @@ void func_08896484(Unk089CBBEC *arg0) {
     switch (arg0->unk10FC) {
     case 0:
     func_08896D24(arg0, &lay, func_09A63198(D_09A44C5C, D_089B54E8),
-                  (s8) *(u8 *)&arg0->unk1107, *(u8 *)&arg0->unk1108, arg0->unk1109, 0);
+                  (s8) arg0->unk1100.unk7, arg0->unk1100.unk8, arg0->unk1100.unk9, 0);
     y = lay.unkE;
     i = 0;
-    idx = *(u8 *)&arg0->unk1108 * 8;
+    idx = arg0->unk1100.unk8 * 8;
     do {
         if (func_08896C2C(arg0, arg0->unk1111, idx) == 1) {
             color = 0;

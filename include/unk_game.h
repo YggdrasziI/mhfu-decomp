@@ -179,7 +179,10 @@ typedef struct Unk089CC438_4A58 {
 } Unk089CC438_4A58;
 
 typedef struct Unk089CC438_687D0 {
-    /* 0x0 */ float unk0;
+    /* 0x0 */ union { /* a date */
+        float unk0;
+        Unk089CC438_4A58_ED0_4 unk0_0;
+    };
     /* 0x4 */ char unk4[34];
     /* 0x26 */ signed char unk26;
     char pad27[0x1];

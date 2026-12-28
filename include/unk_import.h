@@ -94,7 +94,7 @@ typedef struct Unk09A44C60_954_13748 {
 } Unk09A44C60_954_13748;
 
 typedef struct Unk09A44C60_954 {
-    char pad0[0x1];
+    /* 0x0 */ unsigned char unk0; /* used */
     /* 0x1 */ unsigned char unk1;
     /* 0x2 */ unsigned char unk2;
     /* 0x3 */ unsigned char unk3;
@@ -112,7 +112,8 @@ typedef struct Unk09A44C60_954 {
     /* 0x2630 */ Unk089CC438_390 unk2630[800];
     /* 0x32B0 */ Unk089CC438_390 unk32B0[24];
     /* 0x3310 */ int unk3310[9];
-    char pad3334[0x6];
+    /* 0x3334 */ unsigned int unk3334; /* time of play, in seconds */
+    char pad3338[0x2];
     /* 0x333A */ unsigned char unk333A[64];
     /* 0x337A */ unsigned char unk337A[8];
     char pad3382[0x2];
@@ -154,5 +155,19 @@ typedef struct Unk09A44C60_954 {
     /* 0x13EE4 */ int unk13EE4[3];
     /* 0x13EF0 */ int unk13EF0;
 } Unk09A44C60_954;
+
+typedef struct Unk09A44C60_950_1000 {
+    /* 0x0 */ Unk09A44C60_954 unk0;
+    char pad[0x15000 - sizeof(Unk09A44C60_954)];
+} Unk09A44C60_950_1000;
+
+/* The file of these saves, D_09A44C60->unk950 */
+typedef struct Unk09A44C60_950 {
+    char pad0[0xC];
+    /* 0xC */ unsigned int unkC[5];
+    /* 0x20 */ int unk20; /* number of the last save used, 0: none */
+    char pad24[0xFDC];
+    /* 0x1000 */ Unk09A44C60_950_1000 unk1000[3];
+} Unk09A44C60_950;
 
 #endif

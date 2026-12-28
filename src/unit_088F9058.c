@@ -101,7 +101,7 @@ void func_088F9058(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     Unk089CBBEC *temp;
     s32 *frame;
     u16 i;
-    char *list;
+    Unk089CC438_4A58_ED0 *list;
     u16 count;
     u16 row;
     s32 y;
@@ -147,39 +147,39 @@ void func_088F9058(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     case 1:
         off = a[lang][1];
         count = arg1->unk1074;
-        list = (char *)&arg1->unkED0;
+        list = arg1->unkED0;
         func_08891474(D_08A631A8, b[lang][1] + 0xD8, 0x60, func_09A7B790(D_09B22D70, D_09B055F4));
         func_08891474(D_08A631A8, b[lang][2] + 0xD8, 0x60, func_09A7B790(D_09B22D70, D_09B055E8));
         break;
     case 2:
         off = a[lang][2];
         count = arg1->unk1076;
-        list = (char *)&arg1->unkF5C;
+        list = arg1->unkF5C;
         func_08891474(D_08A631A8, b[lang][1] + 0xD8, 0x60, func_09A7B790(D_09B22D70, D_09B055F4));
         func_08891474(D_08A631A8, b[lang][2] + 0xD8, 0x60, func_09A7B790(D_09B22D70, D_09B055EA));
         break;
     case 0:
         off = a[lang][0];
         count = arg1->unk1077;
-        list = (char *)&arg1->unkFE8;
+        list = arg1->unkFE8;
         func_08891474(D_08A631A8, b[lang][0] + 0xD8, 0x60, func_0885151C(D_089CC438, D_089AD108));
         break;
     }
     func_08890E38(D_08A631A8, 0);
-    for (i = 0; i < 5; i++, list += 0x1C) {
-        if (*(s32 *)(list + 4) != 0) {
+    for (i = 0; i < 5; i++, list++) {
+        if (*(s32 *)&list->unk4 != 0) {
             row = i;
             y = (row + 1) * 0x10 + 0x64;
-            func_08891474(D_08A631A8, 0xE0, y, D_089B84B8, *(u8 *)(list + 4), *(u8 *)(list + 5), *(u16 *)(list + 6) % 100);
-            func_08891474(D_08A631A8, 0x122, y, func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)list]));
+            func_08891474(D_08A631A8, 0xE0, y, D_089B84B8, list->unk4_0.unk0, list->unk4_0.unk1, list->unk4_0.unk2 % 100);
+            func_08891474(D_08A631A8, 0x122, y, func_09A7B790(D_09B22D70, D_09B05300[list->unk0]));
             if (arg0->unk10 == 0) {
-                for (x = 0, j = 0; j < *(u8 *)(list + 1); j++, x += 0x10) {
+                for (x = 0, j = 0; j < list->unk1; j++, x += 0x10) {
                     func_0882A9DC(D_089CBBEC, x + 0x17C, y, 0x1D3);
                 }
             } else {
                 y = (row + 1U) * 0x10 + 0x64;
-                func_08891474(D_08A631A8, 0x174, y, D_089B84A4, *(u8 *)(list + 1) + 1);
-                func_088912BC(D_08A631A8, 0x18C, y, list + 8);
+                func_08891474(D_08A631A8, 0x174, y, D_089B84A4, list->unk1 + 1);
+                func_088912BC(D_08A631A8, 0x18C, y, (char *)list->unk8);
             }
         }
     }

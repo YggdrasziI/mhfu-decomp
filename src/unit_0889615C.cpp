@@ -28,12 +28,12 @@ s32 func_0889615C(Unk089CBBEC *arg0) {
     arg0->unk10FD = 0;
     arg0->unk10FC = 0;
     func_088567C8((Unk089CC438 *)((char *)D_089CC438));
-    arg0->unk1104 = 0;
-    arg0->unk1106 = 8;
-    arg0->unk1107 = 0;
-    arg0->unk1108 = 0;
-    arg0->unk1109 = (u8) ((s32) (arg0->unk1114 + 7) >> 3);
-    arg0->unk110A = (s8) (arg0->unk1114 - ((arg0->unk1109 - 1) * 8));
+    arg0->unk1100.unk4 = 0;
+    arg0->unk1100.unk6 = 8;
+    arg0->unk1100.unk7 = 0;
+    arg0->unk1100.unk8 = 0;
+    arg0->unk1100.unk9 = (u8) ((s32) (arg0->unk1114 + 7) >> 3);
+    arg0->unk1100.unkA = (s8) (arg0->unk1114 - ((arg0->unk1100.unk9 - 1) * 8));
     arg0->unk5E8 = (s32) (arg0->unk5E8 & ~4);
     return 0;
 }

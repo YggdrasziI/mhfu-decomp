@@ -53,13 +53,24 @@ struct Unk09B22D70_12C74;
 extern "C" Unk09B22D70_12C74 *D_09B0FF88_lobby_task;
 struct Unk09B22D70_12C74 : public UnkSingleton<Unk09B22D70_12C74, &D_09B0FF88_lobby_task> {
     Unk09B22D70_12C74() { unk2 = 0xFFFF; } /* func_09A7C718_lobby_task */
+    void func_09A62D78_lobby_task(unsigned char);
+    void func_09A62EB8_lobby_task();
+    void func_09A62EF8_lobby_task();
+    void func_09A62F68_lobby_task();
+    void func_09A631A8_lobby_task();
+    void func_09A63548_lobby_task();
 #else
 typedef struct Unk09B22D70_12C74 {
 #endif
-    char pad0[0x1];
-    /* 0x1 */ unsigned char unk1;
+    /* 0x0 */ signed char unk0; /* cursor */
+    /* 0x1 */ unsigned char unk1; /* kind of the page */
     /* 0x2 */ unsigned short unk2;
-    char pad4[0x10];
+#ifdef __cplusplus
+    /* 0x4 */ void (Unk09B22D70_12C74::*unk4)(); /* called by func_09A62EB8_lobby_task */
+#else
+    /* 0x4 */ int unk4[3];
+#endif
+    char pad10[0x4];
     /* 0x14 */ unsigned short unk14;
     /* 0x16 */ unsigned short unk16;
     /* 0x18 */ char unk18[0x100]; /* text built by func_09A9EE50_lobby_task */

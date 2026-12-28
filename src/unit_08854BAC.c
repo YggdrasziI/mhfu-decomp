@@ -26,7 +26,7 @@ void func_08854BAC(char *arg0, Unk089CC438_687D0 *arg1) {
     ScePspDateTime t;
 
     sceRtcGetCurrentClockLocalTime(&t);
-    *(u16 *)((char *)arg1 + 2) = t.year;
-    *(s8 *)((char *)arg1 + 1) = (s8) t.month;
-    *(s8 *)arg1 = (s8) t.day;
+    arg1->unk0_0.unk2 = t.year;
+    arg1->unk0_0.unk1 = t.month;
+    arg1->unk0_0.unk0 = t.day;
 }

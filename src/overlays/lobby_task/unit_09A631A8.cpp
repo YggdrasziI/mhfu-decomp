@@ -14,11 +14,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct C {
-    void func_09A62F68_lobby_task();
-    void func_09A63548_lobby_task();
-};
-typedef void (C::*PMF)();
 
 extern "C" {
 
@@ -39,11 +34,11 @@ static inline s32 is_on(Unk09B03F78 *r) {
     return (r->unk2 & 1) != 0;
 }
 
-static inline void toggle(Unk09A44C5C *arg0, s32 on) {
-    func_09A7B7F0_lobby_task(D_09B22D70_lobby_task, D_09B02D38_lobby_task[*(s8 *)arg0], on);
+static inline void toggle(Unk09B22D70_12C74 *arg0, s32 on) {
+    func_09A7B7F0_lobby_task(D_09B22D70_lobby_task, D_09B02D38_lobby_task[arg0->unk0], on);
 }
 
-void func_09A631A8_lobby_task(Unk09A44C5C *arg0) {
+void Unk09B22D70_12C74::func_09A631A8_lobby_task() {
     if (D_08A62C74 & 0x10) {
         s8 *cur = &D_089CC438->unk6AF0A;
 
@@ -80,24 +75,24 @@ void func_09A631A8_lobby_task(Unk09A44C5C *arg0) {
         }
         func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
     } else if (D_08A62C6C & 0x4000) {
-        s32 flag = is_on(func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, D_09B02D38_lobby_task[*(s8 *)arg0]));
+        s32 flag = is_on(func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, D_09B02D38_lobby_task[unk0]));
 
-        toggle(arg0, flag);
+        toggle(this, flag);
         D_09A0FDC4->unk75 = 1;
         {
-            PMF pm = &C::func_09A63548_lobby_task;
+            void (Unk09B22D70_12C74::*pm)() = &Unk09B22D70_12C74::func_09A63548_lobby_task;
 
             if (pm) {
-                *(PMF *)&arg0->unk4 = pm;
+                unk4 = pm;
             }
         }
         func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
     } else if (D_08A62C6C & 0x2000) {
         {
-            PMF pm = &C::func_09A62F68_lobby_task;
+            void (Unk09B22D70_12C74::*pm)() = &Unk09B22D70_12C74::func_09A62F68_lobby_task;
 
             if (pm) {
-                *(PMF *)&arg0->unk4 = pm;
+                unk4 = pm;
             }
         }
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);

@@ -8,6 +8,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_save.h"
+#include "unk_import.h"
 
 /* func_088BE550 (ULES01213), piece text_088BE550, size 0x970.
  *
@@ -24,12 +25,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    char pad[0x1000];
-    u8 f;
-    char pad2[0x15000 - 0x1001];
-} Slot;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
@@ -91,7 +86,7 @@ s32 func_088BE550(Unk09A44C60 *arg0) {
     Unk09A44C60_94C *p;
     s8 i;
     u8 found;
-    Slot *sl;
+    Unk09A44C60_950 *sl;
 
     ret = 0;
     g = D_089CBBEC;
@@ -209,9 +204,9 @@ s32 func_088BE550(Unk09A44C60 *arg0) {
             st = arg0->unk18.base.result;
             if (st == 0 || (st == 2 && arg0->unk18.abortStatus == 0)) {
                 if (func_088C0420(arg0) != 0) {
-                    sl = ((Slot *)arg0->unk950);
+                    sl = (Unk09A44C60_950 *)arg0->unk950;
                     for (i = 0; i < 3; i++) {
-                        if (sl[i].f == 1) {
+                        if (sl->unk1000[i].unk0.unk0 == 1) {
                             found = 1;
                             goto done;
                         }

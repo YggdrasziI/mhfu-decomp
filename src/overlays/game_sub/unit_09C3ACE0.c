@@ -16,21 +16,12 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Tri {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-    Vec v[3];
-    Vec n;
-    Vec pad;
-} Tri;
-
 typedef struct Edge {
     Vec a;
     Vec b;
 } Edge;
 
-extern void func_09C3C100_game_sub(Tri *dst, void *src);
+extern void func_09C3C100_game_sub(Unk09C3C100_0 *dst, void *src);
 extern s32 func_09C3BEF0_game_sub(Unk09D1A060 *obj, Vec *p, Vec *tri);
 extern s32 func_09C3B068_game_sub(Unk09D1A060 *obj, Unk09C3ACE0_2 *s, Vec *edge, Vec *out);
 extern s32 func_09C3B330_game_sub(Unk09D1A060 *obj, Unk09C3ACE0_2 *s, Vec *tri, Vec *out);
@@ -107,15 +98,15 @@ s32 func_09C3ACE0_game_sub(Unk09D1A060 *obj, Vec *out, Unk09C3ACE0_2 *seg, void 
     Edge tmp;
     Vec d;
     Vec dir;
-    Tri tri;
+    Unk09C3C100_0 tri;
     Unk09C3ACE0_2 s;
     Edge e;
     Vec res;
     Unk09C3ACE0_2 *ps;
 
     func_09C3C100_game_sub(&tri, src);
-    vec_sub(&tri.v[0], &seg->unk10, &d);
-    if (vec_dot(&d, &tri.n) < 0.0f) {
+    vec_sub(&tri.unk10.unk0[0], &seg->unk10, &d);
+    if (vec_dot(&d, &tri.unk10.unk30) < 0.0f) {
         return 0;
     }
     ps = &s;
@@ -124,17 +115,17 @@ s32 func_09C3ACE0_game_sub(Unk09D1A060 *obj, Vec *out, Unk09C3ACE0_2 *seg, void 
     ps->unk20 = seg->unk20;
     vec_sub(&ps->unk10, &ps->unk0, &dir);
     if (dir.x == 0.0f && dir.y == 0.0f && dir.z == 0.0f) {
-        vec_add(&ps->unk10, &ps->unk0, &tri.n);
+        vec_add(&ps->unk10, &ps->unk0, &tri.unk10.unk30);
         vec_sub(&ps->unk10, &ps->unk0, &dir);
         denom = -1.0f;
     } else {
-        denom = vec_dot(&dir, &tri.n);
+        denom = vec_dot(&dir, &tri.unk10.unk30);
         if (denom >= 0.0f) {
             return 0;
         }
     }
-    vec_sub(&ps->unk10, &tri.v[0], &d);
-    t = vec_dot(&d, &tri.n);
+    vec_sub(&ps->unk10, &tri.unk10.unk0[0], &d);
+    t = vec_dot(&d, &tri.unk10.unk30);
     t = (t + ps->unk20) / denom;
     if (t >= 1.0f) {
         return 0;
@@ -143,31 +134,31 @@ s32 func_09C3ACE0_game_sub(Unk09D1A060 *obj, Vec *out, Unk09C3ACE0_2 *seg, void 
         return 0;
     }
     vec_blend(&d, &ps->unk0, &ps->unk10, t, 1.0f - t);
-    vec_scale(&tmp.a, &tri.n, ps->unk20);
+    vec_scale(&tmp.a, &tri.unk10.unk30, ps->unk20);
     vec_sub(&tmp.a, &d, &tmp.a);
-    if (func_09C3BEF0_game_sub(obj, &tmp.a, &tri.v[0])) {
+    if (func_09C3BEF0_game_sub(obj, &tmp.a, &tri.unk10.unk0[0])) {
         vec_copy(&d, out);
         (obj->unk228)++;
         return 1;
     }
-    if ((u8)func_09C3B068_game_sub(obj, ps, &tri.v[0], &res) == 1) {
+    if ((u8)func_09C3B068_game_sub(obj, ps, &tri.unk10.unk0[0], &res) == 1) {
         vec_copy(&res, out);
         (obj->unk228)++;
         return 1;
     }
-    if ((u8)func_09C3B068_game_sub(obj, ps, &tri.v[1], &res) == 1) {
+    if ((u8)func_09C3B068_game_sub(obj, ps, &tri.unk10.unk0[1], &res) == 1) {
         vec_copy(&res, out);
         (obj->unk228)++;
         return 1;
     }
-    vec_copy(&tri.v[2], &e.a);
-    vec_copy(&tri.v[0], &e.b);
+    vec_copy(&tri.unk10.unk0[2], &e.a);
+    vec_copy(&tri.unk10.unk0[0], &e.b);
     if ((u8)func_09C3B068_game_sub(obj, ps, &e.a, &res) == 1) {
         vec_copy(&res, out);
         (obj->unk228)++;
         return 1;
     }
-    if ((u8)func_09C3B330_game_sub(obj, ps, &tri.v[0], &d) == 1) {
+    if ((u8)func_09C3B330_game_sub(obj, ps, &tri.unk10.unk0[0], &d) == 1) {
         vec_copy(&d, out);
         (obj->unk228)++;
         return 1;

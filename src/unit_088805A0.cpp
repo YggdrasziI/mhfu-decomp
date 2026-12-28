@@ -8,6 +8,7 @@
  */
 
 #include "unk_queue.h"
+#include "unk_sound.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -22,17 +23,17 @@ extern s32 sceKernelDelayThreadCB(u32);
 extern s32 sceKernelExitDeleteThread(s32);
 
 s32 func_088805A0(u32 args, void *argp) {
-    char *p = *(char **)argp;
+    Unk08A62D8C *p = *(Unk08A62D8C **)argp;
 
-    *(s32 *)(p + 0x562428) = sceUtilityLoadModule(0x300);
-    *(s32 *)(p + 0x56242C) = sceUtilityLoadModule(0x301);
-    *(s32 *)(p + 0x562430) = sceUtilityLoadModule(0x302);
-    *(char **)(p + 0x308BC4) = &D_089B918C;
+    p->unk562428 = sceUtilityLoadModule(0x300);
+    p->unk56242C = sceUtilityLoadModule(0x301);
+    p->unk562430 = sceUtilityLoadModule(0x302);
+    p->unk308BC4 = &D_089B918C;
     for (;;) {
         if (!D_089CC434->vfunc_38()) break;
         sceKernelDelayThreadCB(10000);
     }
-    *(u8 *)(p + 0x562421) = 1;
+    p->unk562421 = 1;
     sceKernelExitDeleteThread(0);
     return 0;
 }

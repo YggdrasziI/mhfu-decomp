@@ -85,7 +85,7 @@ extern s16 func_0881A7A4(Unk089CBBEC *, Unk08930BDC *, s32, s32, s16);
 
 void func_08877EF0(Unk08A62CB4 *arg0) {
     char text[0x100];
-    u8 *e;
+    Unk08A62CB4_CC_4 *e;
     Unk08930BDC *r;
     Unk089CBBEC *g;
     u16 *msg;
@@ -95,8 +95,8 @@ void func_08877EF0(Unk08A62CB4 *arg0) {
     u16 v;
     float f;
 
-    e = (u8 *) arg0 + arg0->unk10.unkF * 4 + 0xD0;
-    r = func_0882FD68(D_089CBBEC, e[0]);
+    e = &arg0->unkCC.unk4[arg0->unk10.unkF];
+    r = func_0882FD68(D_089CBBEC, e->unk0);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0x10, 0x10);
     s16 offs[7] = {0, 0, 8, 8, 8, 8, 0};
@@ -109,9 +109,9 @@ void func_08877EF0(Unk08A62CB4 *arg0) {
     func_0882DCA0(D_089CBBEC, 0x18, 0x30, 0x1B0, 0xB0, 0xFF);
     func_0887941C(arg0, D_089A8874, func_09A63198(D_09A44C5C, D_089B53AA));
     g = (Unk089CBBEC *)func_0885151C(D_089CC438, D_089AC63A);
-    sprintf(text, g, func_0885151C(D_089CC438, D_089AC65C[e[0]]));
+    sprintf(text, g, func_0885151C(D_089CC438, D_089AC65C[e->unk0]));
     func_0887941C(arg0, D_089A8876, text);
-    switch (func_0887959C(arg0, r, *(s16 *) (e + 2))) {
+    switch (func_0887959C(arg0, r, e->unk2)) {
     case 1:
         func_08890E38(D_08A631A8, 0xB);
         break;
@@ -122,17 +122,17 @@ void func_08877EF0(Unk08A62CB4 *arg0) {
         func_08890E38(D_08A631A8, 0);
         break;
     }
-    if (e[1] == 0) {
+    if (e->unk1 == 0) {
         n = 6;
-    } else if (e[1] == 1) {
+    } else if (e->unk1 == 1) {
         n = 9;
     } else {
         n = 10;
     }
     msg = &D_089B53A0[n];
     func_0887D02C(D_089A8878[0], D_089A8878[1], func_09A63198(D_09A44C5C, *msg), 0x10);
-    f = func_08850238(D_089CC438, e[0], *(u16 *) (e + 2)) + 0.05f;
-    if (*(u16 *) (e + 2) == 0) {
+    f = func_08850238(D_089CC438, e->unk0, e->unk2) + 0.05f;
+    if (e->unk2 == 0) {
         sprintf((char *)text, (Unk089CBBEC *)(func_09A63198(D_09A44C5C, D_089B53B0)));
     } else {
         a = f;
@@ -140,10 +140,10 @@ void func_08877EF0(Unk08A62CB4 *arg0) {
         sprintf((char *)text, (Unk089CBBEC *)(func_09A63198(D_09A44C5C, D_089B53B6)), a, b);
     }
     func_08891474(D_08A631A8, D_089A8878[0], D_089A8878[1], text);
-    if (e[1] != 2) {
-        v = func_0885028C(D_089CC438, e[0], 0);
+    if (e->unk1 != 2) {
+        v = func_0885028C(D_089CC438, e->unk0, 0);
     } else {
-        v = func_08850338(D_089CC438, e[0], 0);
+        v = func_08850338(D_089CC438, e->unk0, 0);
     }
     switch (func_0887959C(arg0, r, v)) {
     case 1:
@@ -157,10 +157,10 @@ void func_08877EF0(Unk08A62CB4 *arg0) {
         break;
     }
     func_0887D02C(D_089A887C[0], D_089A887C[1], func_09A63198(D_09A44C5C, *msg), 0x10);
-    if (e[1] != 2) {
-        f = func_08850078(D_089CC438, e[0], 1) + 0.05f;
+    if (e->unk1 != 2) {
+        f = func_08850078(D_089CC438, e->unk0, 1) + 0.05f;
     } else {
-        f = func_08850158(D_089CC438, e[0], 1) + 0.05f;
+        f = func_08850158(D_089CC438, e->unk0, 1) + 0.05f;
     }
     a = f;
     b = (s32) (10.0f * f) % 10;
@@ -174,11 +174,11 @@ void func_08877EF0(Unk08A62CB4 *arg0) {
     func_0882AF70(D_089CBBEC, D_089A8888, D_089A888A, 0x50, 0x40, 0xAF);
     func_0882AF70(D_089CBBEC, D_089A8898, D_089A889A, D_089A889C, D_089A889E, 0x9C);
     func_0882FE34(D_089CBBEC, D_089A888C, D_089A888E, r->unk1, r->unk2);
-    func_0881A7A4(D_089CBBEC, r, D_089A8890, D_089A8892, *(s16 *) (e + 2));
-    if (e[1] != 2) {
-        v = func_0885028C(D_089CC438, e[0], 0);
+    func_0881A7A4(D_089CBBEC, r, D_089A8890, D_089A8892, e->unk2);
+    if (e->unk1 != 2) {
+        v = func_0885028C(D_089CC438, e->unk0, 0);
     } else {
-        v = func_08850338(D_089CC438, e[0], 0);
+        v = func_08850338(D_089CC438, e->unk0, 0);
     }
     func_0881A7A4(D_089CBBEC, r, D_089A8894, D_089A8896, (s16) v);
 }

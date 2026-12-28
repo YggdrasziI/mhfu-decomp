@@ -3,6 +3,7 @@
  */
 #include "unk_village.h"
 #include "unk_game.h"
+#include "unk_lobby.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -19,7 +20,7 @@ extern u8 func_0885057C(Unk089CC438 *);
 extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern u8 func_09C1B868(Unk09CFB898 *);
 
-s32 func_09A63908_lobby_task(char *arg0, u8 arg1) {
+s32 func_09A63908_lobby_task(Unk09B22D70_12C74 *arg0, u8 arg1) {
     switch (arg1) {
     case 0:
         return 1;

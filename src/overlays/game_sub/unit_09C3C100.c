@@ -10,19 +10,11 @@
  */
 #include "unk_vec.h"
 #include "unk_types_boot.h"
+#include "unk_ground.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Tri {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-    Vec v[3];
-    Vec n;
-    f32 f50;
-} Tri;
 
 
 static inline void vec3_load(f32 *src, Vec *dst) {
@@ -36,17 +28,17 @@ static inline void vec3_load(f32 *src, Vec *dst) {
     }
 }
 
-void func_09C3C100_game_sub(Tri *dst, Unk09C3B6F8_1 *src) {
-    dst->b0 = src->unk0;
-    dst->b1 = src->unk1;
-    dst->h2 = src->unk2;
-    vec3_load(&src->unk4, &dst->v[0]);
-    dst->v[0].w = 1.0f;
-    vec3_load(&src->unk10, &dst->v[1]);
-    dst->v[1].w = 1.0f;
-    vec3_load(&src->unk1C, &dst->v[2]);
-    dst->v[2].w = 1.0f;
-    vec3_load(&src->unk28, &dst->n);
-    dst->n.w = 0.0f;
-    dst->f50 = src->unk34;
+void func_09C3C100_game_sub(Unk09C3C100_0 *dst, Unk09C3B6F8_1 *src) {
+    dst->unk0 = src->unk0;
+    dst->unk1 = src->unk1;
+    dst->unk2 = src->unk2;
+    vec3_load(&src->unk4, &dst->unk10.unk0[0]);
+    dst->unk10.unk0[0].w = 1.0f;
+    vec3_load(&src->unk10, &dst->unk10.unk0[1]);
+    dst->unk10.unk0[1].w = 1.0f;
+    vec3_load(&src->unk1C, &dst->unk10.unk0[2]);
+    dst->unk10.unk0[2].w = 1.0f;
+    vec3_load(&src->unk28, &dst->unk10.unk30);
+    dst->unk10.unk30.w = 0.0f;
+    dst->unk50 = src->unk34;
 }

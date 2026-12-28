@@ -246,7 +246,7 @@ typedef struct Unk08A62C7C {
     /* 0x767 */ unsigned char unk767;
     /* 0x768 */ Unk08A62C7C_768 unk768[2];
     /* 0x7C0 */ signed char unk7C0;
-    char unk7C1[0xB]; /* a text (func_0886F894) */
+    signed char unk7C1[0xB]; /* a text (func_0886F894) */
     /* 0x7CC */ signed char unk7CC[90];
     char pad826[0x2];
     /* 0x828 */ char *unk828[20];

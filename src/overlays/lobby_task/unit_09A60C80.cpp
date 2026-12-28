@@ -26,15 +26,15 @@ extern Unk09B23690 *D_09B23690_lobby_task;
 extern void memset(void *, s32, s32);
 extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
-extern void func_08867B34(Unk08A62C5C *, char *, u8);
-extern void func_08868778(Unk08A62C5C *, char *);
+extern void func_08867B34(Unk08A62C5C *, UnkObj_A *, u8);
+extern void func_08868778(Unk08A62C5C *, Unk089BAFB8 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09A7C9A8_lobby_task(Unk09B23690 *);
 extern void func_09A7D2D8_lobby_task(Unk09B23690 *, u8, u16, u8);
-extern void func_09AB53C8_lobby_task(char *, u8, u8, u16, u8, u8, u8, u16);
-extern void func_09AB5558_lobby_task(char *, s32);
-extern void func_09AB7428_lobby_task(char *);
+extern void func_09AB53C8_lobby_task(Unk089BAFB8 *, u8, u8, u16, u8, u8, u8, u16);
+extern void func_09AB5558_lobby_task(Unk089BAFB8 *, s32);
+extern void func_09AB7428_lobby_task(Unk089BAFB8 *);
 }
 
 /* An object of the class T made in the heap of D_08A62C5C: the block is freed if there is no object. */
@@ -59,7 +59,7 @@ extern "C" void func_09A60C80_lobby_task(Unk09B22D70_12B10 *arg0, u16 pad) {
             break;
         }
         arg0->unk38 = 1;
-        if (((char *)arg0->unk34) == 0) {
+        if (arg0->unk34 == 0) {
             Unk089BAFB8 *r;
             Unk08A62C5C *g = D_08A62C5C;
             char *mem = func_08859B44(&g->unk80000, sizeof(Unk089BAFB8), 0x10);
@@ -68,10 +68,10 @@ extern "C" void func_09A60C80_lobby_task(Unk09B22D70_12B10 *arg0, u16 pad) {
             } else {
                 r = 0;
             }
-            *(Unk089BAFB8 **)&arg0->unk34 = r;
+            arg0->unk34 = r;
         }
-        (((Unk088CE05C *)arg0->unk34))->vfunc_10();
-        n = *(u16 *)&arg0->unk18;
+        arg0->unk34->vfunc_10();
+        n = arg0->unk14.unk4;
         if (n != 0) {
             func_09A7D2D8_lobby_task(D_09B23690_lobby_task, 1, (u16)n - 1, 0);
         } else {
@@ -87,21 +87,21 @@ extern "C" void func_09A60C80_lobby_task(Unk09B22D70_12B10 *arg0, u16 pad) {
         }
         arg0->unk38 = 2;
         arg0->unk2E = 1;
-        func_08868778(D_08A62C5C, ((char *)arg0->unk34));
-        func_08867B34(D_08A62C5C, ((char *)arg0->unk34), 2);
+        func_08868778(D_08A62C5C, arg0->unk34);
+        func_08867B34(D_08A62C5C, arg0->unk34, 2);
         q = func_088DCEBC(D_09A4F0C4, 0);
-        n = *(u16 *)&arg0->unk18;
+        n = arg0->unk14.unk4;
         if (n != 0) {
-            func_09AB53C8_lobby_task(((char *)arg0->unk34), 1, 2, (u16)n - 1,
+            func_09AB53C8_lobby_task(arg0->unk34, 1, 2, (u16)n - 1,
                                      q->unk4E0, 1, 0, 0);
         } else {
-            func_09AB53C8_lobby_task(((char *)arg0->unk34), 1, 2, (q)->unk532,
+            func_09AB53C8_lobby_task(arg0->unk34, 1, 2, (q)->unk532,
                                      q->unk4E0, 1, 0, 0);
         }
-        func_09AB7428_lobby_task((char *)arg0->unk34);
+        func_09AB7428_lobby_task(arg0->unk34);
     case 2:
-        (((Unk088CE05C *)arg0->unk34))->vfunc_14();
-        func_09AB5558_lobby_task(((char *)arg0->unk34), arg0->unk30);
+        arg0->unk34->vfunc_14();
+        func_09AB5558_lobby_task(arg0->unk34, arg0->unk30);
         if ((pad & 1) != 0 && D_089CC438->unk6ADDE == 0) {
             arg0->unk2E = 0;
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);

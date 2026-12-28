@@ -5,14 +5,18 @@
  * unrelated. Other parameters, if any, are passed through unchanged.
  */
 
+#include <stdio.h>
+#include "jpeg-6b/jpeglib.h"
+#include "jpeg-6b/jmemsys.h"
+
 typedef int s32;
 
 extern char D_09A4F0D4[];
-extern s32 func_088AD378(char *, s32);
-extern void func_088AD46C(char *, s32);
+extern void *func_088AD378(char *, s32);
+extern void func_088AD46C(char *, void *);
 
-void jpeg_get_small(s32 arg0, s32 arg1) { func_088AD378(D_09A4F0D4, arg1); }
-void jpeg_free_small(s32 arg0, s32 arg1, s32 arg2) { func_088AD46C(D_09A4F0D4, arg1); }
-void jpeg_get_large(s32 arg0, s32 arg1) { func_088AD378(D_09A4F0D4, arg1); }
-void jpeg_free_large(s32 arg0, s32 arg1) { func_088AD46C(D_09A4F0D4, arg1); }
-void func_088EF378(void) {}
+void *jpeg_get_small(j_common_ptr cinfo, size_t sizeofobject) { return func_088AD378(D_09A4F0D4, sizeofobject); }
+void jpeg_free_small(j_common_ptr cinfo, void *object, size_t sizeofobject) { func_088AD46C(D_09A4F0D4, object); }
+void *jpeg_get_large(j_common_ptr cinfo, size_t sizeofobject) { return func_088AD378(D_09A4F0D4, sizeofobject); }
+void jpeg_free_large(j_common_ptr cinfo, void *object, size_t sizeofobject) { func_088AD46C(D_09A4F0D4, object); }
+void func_088EF378(j_decompress_ptr cinfo) {}

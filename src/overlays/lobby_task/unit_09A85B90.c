@@ -8,6 +8,7 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -79,7 +80,7 @@ void func_09A85B90_lobby_task(Unk09B23698 *arg0) {
         }
     } else if ((u8)func_09AA6520_lobby_task(arg0, id) == 0 &&
                (u8)func_09AA6530_lobby_task(arg0, kind, id) == 0) {
-        func_0884C9B8(D_089CBFFC, 0x10, (UnkObj_A *)(arg0->unk9E0C), 1);
+        func_0884C9B8(D_089CBFFC, 0x10, (UnkObj_A *)arg0->unk9E0C, 1);
         shown = 1;
     } else {
         func_08890E38(D_08A631A8, 2);
@@ -95,7 +96,7 @@ void func_09A85B90_lobby_task(Unk09B23698 *arg0) {
         func_08891474(D_08A631A8, x + off[1].x, y + off[1].y, D_09B04160_lobby_task,
                       TXT(D_09B04E00_lobby_task));
         func_0882A9DC(D_089CBBEC, x + off[2].x, y + off[2].y, 0x36);
-        if (*(u8 *)(arg0->unk9E0C + 0x10FD) == 1) {
+        if (arg0->unk9E0C->unk10FD == 1) {
             text = TXT(D_09B04E04_lobby_task);
         } else {
             text = TXT(D_09B04E02_lobby_task);

@@ -4,16 +4,24 @@
  */
 #include "unk_nodes.h"
 
+/* What the memory starts with (hypothesis) */
+typedef struct Head {
+    int unk0[4];
+    int unk10;
+    unsigned int unk14; /* number of blocks of 16 bytes */
+    int unk18;
+} Head;
+
 typedef int s32;
 typedef unsigned int u32;
 
 void func_08859AF0(Unk09C18FD0_5000 *arg0) {
-    *(s32 *)((char *)arg0->unk4 + 0) = 0;
-    *(s32 *)((char *)arg0->unk4 + 4) = 0;
-    *(s32 *)((char *)arg0->unk4 + 8) = 0;
-    *(s32 *)((char *)arg0->unk4 + 0xC) = 0;
-    *(s32 *)((char *)arg0->unk4 + 0x18) = 0;
-    *(s32 *)((char *)arg0->unk4 + 0x10) = 2;
-    *(u32 *)((char *)arg0->unk4 + 0x14) = (u32) ((u32) (*(s32 *)arg0 - 0x20) >> 4);
-    *(char * *)&arg0->unk8[2] = (char *)arg0->unk4;
+    ((Head *)arg0->unk4)->unk0[0] = 0;
+    ((Head *)arg0->unk4)->unk0[1] = 0;
+    ((Head *)arg0->unk4)->unk0[2] = 0;
+    ((Head *)arg0->unk4)->unk0[3] = 0;
+    ((Head *)arg0->unk4)->unk18 = 0;
+    ((Head *)arg0->unk4)->unk10 = 2;
+    ((Head *)arg0->unk4)->unk14 = (u32)(arg0->unk0 - 0x20) >> 4;
+    arg0->unk8[2] = (int)arg0->unk4;
 }

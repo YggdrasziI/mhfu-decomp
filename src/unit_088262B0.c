@@ -17,22 +17,12 @@ typedef struct {
     u8 b7;
 } Entry;
 
-typedef struct {
-    u8 pad0[4];
-    u16 f4;
-    u8 n6;
-    u8 b7;
-    u8 b8;
-    u8 b9;
-    u8 bA;
-} Page;
-
 extern Unk08A62C50 *D_08A62C50;
 extern Entry *func_0885C13C(Unk08A62C50 *, u8 *, s32, u16 *, u16 *, s32);
 extern u8 func_0885B718(Unk08A62C50 *, Entry *, s32, s32);
 
 s32 func_088262B0(Unk089CBBEC *arg0) {
-    Page *pg;
+    Unk0881C68C_1 *pg;
     s32 i;
     s32 page;
     s32 start;
@@ -46,9 +36,9 @@ s32 func_088262B0(Unk089CBBEC *arg0) {
     u16 ab[2];
     s32 n;
 
-    pg = (Page *)((char *)arg0 + 0x5BC);
+    pg = &arg0->unk5BC;
     out = arg0->unk5C8;
-    for (i = 0; i < pg->n6; i++) {
+    for (i = 0; i < pg->unk6; i++) {
         out[i] = 0;
     }
     arg0->unk5D8 = 0;
@@ -56,8 +46,8 @@ s32 func_088262B0(Unk089CBBEC *arg0) {
         *(Entry **)&arg0->unk5A8 = 0;
         return 0;
     }
-    n = pg->n6;
-    page = pg->f4 / n;
+    n = pg->unk6;
+    page = pg->unk4 / n;
     prev = -1;
     key = arg0->unk5D8;
     count = 0;
@@ -71,7 +61,7 @@ s32 func_088262B0(Unk089CBBEC *arg0) {
         }
         prev = key;
         if (count >= start && count < end) {
-            if (pg->f4 == count) {
+            if (pg->unk4 == count) {
                 *(Entry **)&arg0->unk5A8 = e;
                 arg0->unk5BB = key;
                 arg0->unk5AC[0] = ab[0];
@@ -88,12 +78,12 @@ s32 func_088262B0(Unk089CBBEC *arg0) {
             out++;
         }
     }
-    if (pg->f4 >= count) {
-        pg->f4 = count - 1;
+    if (pg->unk4 >= count) {
+        pg->unk4 = count - 1;
     }
-    pg->b9 = (count + (pg->n6 - 1)) / pg->n6;
-    pg->bA = count - pg->n6 * (pg->b9 - 1);
-    pg->b8 = page;
-    pg->b7 = pg->f4 % pg->n6;
+    pg->unk9 = (count + (pg->unk6 - 1)) / pg->unk6;
+    pg->unkA = count - pg->unk6 * (pg->unk9 - 1);
+    pg->unk8 = page;
+    pg->unk7 = pg->unk4 % pg->unk6;
     return 1;
 }

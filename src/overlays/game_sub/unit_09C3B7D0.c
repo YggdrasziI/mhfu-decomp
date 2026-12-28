@@ -17,24 +17,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct TriV {
-    Vec v[3];
-    Vec n;
-} TriV;
-
-typedef struct Tri {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-    TriV t;
-    f32 f50;
-} Tri;
-
 typedef struct Rec {
     u8 b0;
     u8 b1;
     u16 h2;
-    TriV t;
+    Unk09C3C100_0_10 t;
     f32 f50;
     Vec p60;
     Vec p70;
@@ -109,27 +96,27 @@ static inline f32 fabs_vfpu(f32 x) {
     return r;
 }
 
-static inline Rec *set_rec(Unk09D1A060 *obj, Tri *tri) {
+static inline Rec *set_rec(Unk09D1A060 *obj, Unk09C3C100_0 *tri) {
     Rec *r = (Rec *)&obj->unk290[obj->unk228];
-    r->b0 = tri->b0;
-    r->b1 = tri->b1;
-    r->h2 = tri->h2;
-    r->t = tri->t;
-    r->f50 = tri->f50;
-    vec_copy(&r->t.n, &r->t.n);
-    if (fabs_vfpu(r->t.n.x) < 0.001f) {
-        r->t.n.x = 0.0f;
+    r->b0 = tri->unk0;
+    r->b1 = tri->unk1;
+    r->h2 = tri->unk2;
+    r->t = tri->unk10;
+    r->f50 = tri->unk50;
+    vec_copy(&r->t.unk30, &r->t.unk30);
+    if (fabs_vfpu(r->t.unk30.x) < 0.001f) {
+        r->t.unk30.x = 0.0f;
     }
-    if (fabs_vfpu(r->t.n.y) < 0.001f) {
-        r->t.n.y = 0.0f;
+    if (fabs_vfpu(r->t.unk30.y) < 0.001f) {
+        r->t.unk30.y = 0.0f;
     }
-    if (fabs_vfpu(r->t.n.z) < 0.001f) {
-        r->t.n.z = 0.0f;
+    if (fabs_vfpu(r->t.unk30.z) < 0.001f) {
+        r->t.unk30.z = 0.0f;
     }
     return r;
 }
 
-u8 func_09C3B7D0_game_sub(Unk09D1A060 *obj, Unk09C3C1B8_1 *seg, Tri *tri) {
+u8 func_09C3B7D0_game_sub(Unk09D1A060 *obj, Unk09C3C1B8_1 *seg, Unk09C3C100_0 *tri) {
     Vec *v;
     s8 flag;
     f32 d0;
@@ -146,7 +133,7 @@ u8 func_09C3B7D0_game_sub(Unk09D1A060 *obj, Unk09C3C1B8_1 *seg, Tri *tri) {
     Vec q;
     Vec start;
 
-    v = &tri->t.v[0];
+    v = &tri->unk10.unk0[0];
     if (obj->unk228 >= 9) {
         return 0;
     }

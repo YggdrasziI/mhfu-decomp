@@ -42,14 +42,14 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s16 func_088701D8(char *);
-extern s32 func_0886F78C(char *);
+extern s16 func_088701D8(Unk08A62C7C *);
+extern s32 func_0886F78C(Unk08A62C7C *);
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
-extern void func_08872444(char *);
-void func_0886F894(char *arg0);
+extern void func_08872444(Unk08A62C7C *);
+void func_0886F894(Unk08A62C7C *arg0);
 }
 
-void func_0886F894(char *arg0) {
+void func_0886F894(Unk08A62C7C *arg0) {
     volatile Unk089CC438_390 *a;
     s32 si;
     volatile Unk089CC438_390 *b;
@@ -89,7 +89,7 @@ void func_0886F894(char *arg0) {
         *(u16 *)&D_089CC438->unk390[i].unk2 = 0;
     }
     cnt = 0;
-    e = *(Ent **)(arg0 + 0x5C);
+    e = (Ent *)arg0->unk5C;
     if (e->id != 0xFFFF) {
         off = 0;
         do {
@@ -116,7 +116,7 @@ void func_0886F894(char *arg0) {
                         }
                     }
                     for (k = 0; k < n; k++) {
-                        arg0[k + 0x7C1] = ' ';
+                        arg0->unk7C1[k] = ' ';
                     }
                     if (func_088D6A1C(obj, 0x90)) {
                         v = 0x1A;
@@ -130,10 +130,10 @@ void func_0886F894(char *arg0) {
                         v = 0x16;
                     }
                     for (; k < 10; k++) {
-                        arg0[k + 0x7C1] = (s8)v;
+                        arg0->unk7C1[k] = (s8)v;
                     }
-                    arg0[k + 0x7C1] = 0;
-                    chances = (s8 *)(arg0 + 0x7C1);
+                    arg0->unk7C1[k] = 0;
+                    chances = arg0->unk7C1;
                     break;
                 case 0x8001:
                     break;
@@ -173,7 +173,7 @@ void func_0886F894(char *arg0) {
                 }
             }
         roll:
-            tbl = (u16 *)(e->off + *(s32 *)(arg0 + 0x50));
+            tbl = (u16 *)(e->off + arg0->unk50);
             for (j = 0;; j++) {
                 c = chances[j];
                 if ((s32)(u16)func_088900C4(D_08A631A0, 0) % 32 >= c) {
@@ -198,8 +198,8 @@ void func_0886F894(char *arg0) {
                 item = p[0];
                 if (item != 0) {
                     cnt++;
-                    *(u16 *)((char *)D_089CC438 + off + 0x390) = item;
-                    *(u16 *)((char *)D_089CC438 + off + 0x392) = p[1];
+                    ((Unk089CC438 *)((char *)D_089CC438 + off))->unk390[0].unk0 = item;
+                    *(u16 *)&((Unk089CC438 *)((char *)D_089CC438 + off))->unk390[0].unk2 = p[1];
                     off += 4;
                 }
                 if (cnt >= 16) {

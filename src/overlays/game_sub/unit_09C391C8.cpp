@@ -32,12 +32,6 @@ typedef float f32;
 #define VPFXD_SAT_Y .word 0xDE000004
 #define VFIM_S010_M1 .word 0xDF81BC00
 
-typedef struct Info {
-    u16 unk0;
-    u16 unk2;
-    char pad4[0x5C];
-} __attribute__((aligned(16))) Info;
-
 typedef struct Part {
     char pad0[0x70];
     f32 unk70;
@@ -60,10 +54,10 @@ extern Unk09A4F060 *D_09A4F060;
 extern u8 func_09C3A458_game_sub(Unk09D1A060 *, Vec *);
 extern void func_09C3B4C0_game_sub(Unk09D1A060 *, Vec *);
 extern Unk09C3B6F8_1 **func_09C41690_game_sub(Unk09D1A060 *, s32, s32);
-extern void func_09C3C100_game_sub(Info *, Unk09C3B6F8_1 *);
+extern void func_09C3C100_game_sub(Unk09C3C100_0 *, Unk09C3B6F8_1 *);
 extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *, Unk09C3B6F8_1 *);
 extern u8 func_09C3B728_game_sub(Unk09D1A060 *, Unk09C3B6F8_1 *, s32);
-extern u8 func_09C3B760_game_sub(Unk09D1A060 *, Unk09C3C1B8_1 *, Info *, Vec *);
+extern u8 func_09C3B760_game_sub(Unk09D1A060 *, Unk09C3C1B8_1 *, Unk09C3C100_0 *, Vec *);
 extern void func_09C3B6F8_game_sub(Unk09D1A060 *, Unk09C3B6F8_1 *);
 extern s8 func_09C3C1B8_game_sub(Unk09D1A060 *, Unk09C3C1B8_1 *, Vec *, u8 *);
 
@@ -201,7 +195,7 @@ static inline float atan2_vfpu(float y, float x) {
 extern "C" void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, UnkObj_A *ctx) {
     Unk09D1A060_210 *grid = obj->unk210;
     Unk09C3C1B8_1 q;
-    Info info;
+    Unk09C3C100_0 info;
     Vec dir;
     f32 len;
     f32 ang;

@@ -25,26 +25,33 @@ static inline u8 func_test(Obj *o, s32 bit) {
     return (o->flags[bit / 32] & (1 << (bit % 32))) != 0;
 }
 
+typedef struct Group {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8; /* 0 at the end of the list */
+    s32 unkC; /* offset of the entries (Unk08A62C7C_768_0) */
+} Group;
+
 void func_0887370C(Obj *arg0, char **arg1, u16 *arg2) {
     Unk08A62C7C_768_0 *q;
-    char *p;
+    Group *p;
 
     while (1) {
-        p = *arg1;
+        p = (Group *)*arg1;
         if (p == 0) {
             return;
         }
         if (D_089CC438->unk6AF12 == 0) {
-            p = *arg1;
+            p = (Group *)*arg1;
         } else {
-            p = *arg1 + arg0->unk50;
+            p = (Group *)(*arg1 + arg0->unk50);
         }
         while (1) {
-            if (*(s32 *)(p + 8) == 0) {
+            if (p->unk8 == 0) {
                 break;
             }
-            if (*(s32 *)(p + 0xC) != 0) {
-                q = (Unk08A62C7C_768_0 *)(*(char **)(p + 0xC) + arg0->unk50);
+            if (p->unkC != 0) {
+                q = (Unk08A62C7C_768_0 *)((char *)p->unkC + arg0->unk50);
                 while (1) {
                     if (q->unk0 == -1) {
                         break;
@@ -56,7 +63,7 @@ void func_0887370C(Obj *arg0, char **arg1, u16 *arg2) {
                     q++;
                 }
             }
-            p += 0x10;
+            p++;
         }
         arg1++;
     }

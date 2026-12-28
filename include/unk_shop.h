@@ -92,7 +92,7 @@ typedef struct Unk09B23698 {
     /* 0x5E */ Unk089CC438_4C0 unk5E;
     /* 0x6C */ Unk09B23698_6C unk6C[0x4ED];
     /* 0x4F3C */ Unk09B23698_6C unk4F3C[0x4ED];
-    /* 0x9E0C */ char *unk9E0C;
+    /* 0x9E0C */ struct Unk089BAFB8 *unk9E0C; /* the character shown */
     /* 0x9E10 */ unsigned short unk9E10[4];
     /* 0x9E18 */ unsigned short unk9E18;
     /* 0x9E1A */ unsigned char unk9E1A;

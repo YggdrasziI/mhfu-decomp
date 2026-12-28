@@ -2,6 +2,7 @@
 #define UNK_UI_H
 
 #include "unk_equip.h"
+#include "unk_grid.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_singleton.h"
@@ -164,13 +165,7 @@ typedef struct Unk089CBBEC {
     /* 0x5B9 */ unsigned char unk5B9;
     /* 0x5BA */ signed char unk5BA;
     /* 0x5BB */ unsigned char unk5BB;
-    char pad5BC[0x4];
-    /* 0x5C0 */ short unk5C0;
-    /* 0x5C2 */ unsigned char unk5C2;
-    /* 0x5C3 */ signed char unk5C3;
-    /* 0x5C4 */ unsigned char unk5C4;
-    /* 0x5C5 */ unsigned char unk5C5;
-    char pad5C6[0x2];
+    /* 0x5BC */ Unk0881C68C_1 unk5BC;
     /* 0x5C8 */ unsigned short unk5C8[8];
     /* 0x5D8 */ unsigned char unk5D8;
     /* 0x5D9 */ signed char unk5D9;
@@ -222,14 +217,7 @@ typedef struct Unk089CBBEC {
     /* 0x10FD */ signed char unk10FD;
     /* 0x10FE */ signed char unk10FE;
     /* 0x10FF */ signed char unk10FF;
-    char pad1100[0x4];
-    /* 0x1104 */ unsigned short unk1104;
-    /* 0x1106 */ signed char unk1106;
-    /* 0x1107 */ signed char unk1107;
-    /* 0x1108 */ signed char unk1108;
-    /* 0x1109 */ unsigned char unk1109;
-    /* 0x110A */ signed char unk110A;
-    char pad110B[0x1];
+    /* 0x1100 */ Unk0881C68C_1 unk1100;
     /* 0x110C */ signed char unk110C;
     /* 0x110D */ signed char unk110D;
     /* 0x110E */ unsigned char unk110E;

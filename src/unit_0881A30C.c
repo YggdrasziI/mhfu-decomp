@@ -74,8 +74,8 @@ void func_0881A30C(Unk089CBBEC *arg0) {
     if (((char *)arg0->unk5A8) == 0) {
         return;
     }
-    func_0882F580(arg0, &b1, text, arg0->unk5C3, 0xFF, 0);
-    func_0882FB38(arg0, &b1, arg0->unk5C4, arg0->unk5C5, 0, 0);
+    func_0882F580(arg0, &b1, text, arg0->unk5BC.unk7, 0xFF, 0);
+    func_0882FB38(arg0, &b1, arg0->unk5BC.unk8, arg0->unk5BC.unk9, 0, 0);
     for (y = (u16)b1.unkE, p = arg0->unk5C8, i = 0; i < 8; i++, y += (u16)b1.unk10, p++) {
         v = *p;
         if (v == 0) {

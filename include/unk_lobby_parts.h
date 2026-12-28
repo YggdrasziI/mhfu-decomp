@@ -2,6 +2,7 @@
 #define UNK_LOBBY_PARTS_H
 
 #include "unk_game.h"
+#include "unk_grid.h"
 #include "unk_singleton.h"
 
 /* The small parts of Unk09B22D70 (unk_lobby.h). Every size is the distance to the next part. The
@@ -237,13 +238,7 @@ typedef struct Unk09B22D70_12B10 {
     /* 0x11 */ unsigned char unk11;
     /* 0x12 */ unsigned char unk12;
     /* 0x13 */ unsigned char unk13;
-    char pad14[0x4];
-    /* 0x18 */ short unk18; /* from 0x14: list given to func_0881C68C */
-    /* 0x1A */ unsigned char unk1A;
-    /* 0x1B */ unsigned char unk1B;
-    /* 0x1C */ unsigned char unk1C;
-    /* 0x1D */ unsigned char unk1D;
-    /* 0x1E */ unsigned char unk1E;
+    /* 0x14 */ Unk0881C68C_1 unk14;
     /* 0x20 */ unsigned short unk20[5];
     /* 0x2A */ signed char unk2A;
     /* 0x2B */ unsigned char unk2B;
@@ -254,7 +249,7 @@ typedef struct Unk09B22D70_12B10 {
         int unk30;
         unsigned char unk30_0[4];
     };
-    /* 0x34 */ char *unk34;
+    /* 0x34 */ struct Unk089BAFB8 *unk34; /* the character shown */
     /* 0x38 */ int unk38;
     /* 0x3C */ signed char unk3C;
     /* 0x3D */ unsigned char unk3D;

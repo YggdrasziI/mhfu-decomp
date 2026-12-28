@@ -1,31 +1,26 @@
+#include "unk_peer.h"
 /* unit_088A9FF8: 0x088A9FF8-0x088AA0BC (ULES01213)
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
 
-typedef signed char s8;
-typedef unsigned char u8;
-typedef int s32;
 
-extern char D_09A1D5D0;
-extern s8 D_09A1D5F1;
-extern u8 D_09A1D5F3;
-extern char D_09A1D638;
-extern void func_088A84B4(void *, s32, u8);
-extern s32 func_088A86F0(void *);
-extern s32 func_088A8720(void *);
+extern Session D_09A1D5D0;
+extern void func_088A84B4(Session *, s32, u8);
+extern s32 func_088A86F0(Session *);
+extern s32 func_088A8720(Session *);
 
 void func_088A9FF8(void) {
-    if (*((u8 *)&D_09A1D638 + D_09A1D5F3) == 4) {
+    if (D_09A1D5D0.unk68[D_09A1D5D0.self] == 4) {
         func_088A86F0(&D_09A1D5D0);
-        func_088A84B4(&D_09A1D5D0, (s32) D_09A1D5F3, 3);
+        func_088A84B4(&D_09A1D5D0, D_09A1D5D0.self, 3);
     }
 }
 
 void func_088AA054(void) {
-    if (*((u8 *)&D_09A1D638 + D_09A1D5F3) == 3) {
+    if (D_09A1D5D0.unk68[D_09A1D5D0.self] == 3) {
         func_088A8720(&D_09A1D5D0);
-        func_088A84B4(&D_09A1D5D0, (s32) D_09A1D5F3, 5);
-        D_09A1D5F1 = 6;
+        func_088A84B4(&D_09A1D5D0, D_09A1D5D0.self, 5);
+        D_09A1D5D0.unk21 = 6;
     }
 }

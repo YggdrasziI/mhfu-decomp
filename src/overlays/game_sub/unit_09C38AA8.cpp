@@ -11,7 +11,7 @@
  * C++: virtual call 0x28 on D_09A4F060->unk0, record copies member by member.
  * VFPU code in asm blocks. Structure and member names are hypotheses read
  * from the code. Optimized for speed (loops tested at the bottom behind a
- * guard). Buf is 16-byte aligned (stack layout); Rec ends with one byte and
+ * guard). Unk09C3C100_0 is 16-byte aligned (stack layout); Rec ends with one byte and
  * a pad (copy order); dist3 takes its second vector first (register order).
  */
 
@@ -22,12 +22,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Buf {
-    u16 unk0;
-    u16 unk2;
-    char pad4[0x5C];
-} __attribute__((aligned(16))) Buf;
 
 typedef struct Rec {
     u16 flags;
@@ -57,10 +51,10 @@ extern u8 func_09C3A458_game_sub(Unk09D1A060 *, Vec *);
 extern u8 func_088DA324(UnkObj_A *, UnkObj_A *);
 extern void func_09C3B4C0_game_sub(Unk09D1A060 *, Vec *);
 extern Unk09C3B6F8_1 **func_09C41690_game_sub(Unk09D1A060 *, s32, s32);
-extern void func_09C3C100_game_sub(Buf *, Unk09C3B6F8_1 *);
+extern void func_09C3C100_game_sub(Unk09C3C100_0 *, Unk09C3B6F8_1 *);
 extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *, Unk09C3B6F8_1 *);
 extern u8 func_09C3B728_game_sub(Unk09D1A060 *, Unk09C3B6F8_1 *, s32);
-extern u8 func_09C3B760_game_sub(Unk09D1A060 *, Unk09C3C1B8_1 *, Buf *, Vec *);
+extern u8 func_09C3B760_game_sub(Unk09D1A060 *, Unk09C3C1B8_1 *, Unk09C3C100_0 *, Vec *);
 extern void func_09C3B6F8_game_sub(Unk09D1A060 *, Unk09C3B6F8_1 *);
 extern s8 func_09C3C1B8_game_sub(Unk09D1A060 *, Unk09C3C1B8_1 *, Vec *, u8 *);
 
@@ -208,7 +202,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 
 void func_09C38AA8_game_sub(Unk09D1A060 *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, UnkObj_A *arg4) {
     Unk09C3C1B8_1 loc;
-    Buf buf;
+    Unk09C3C100_0 buf;
     Vec v;
     Rec tmp;
     u8 flag;

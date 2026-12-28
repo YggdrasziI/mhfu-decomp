@@ -71,13 +71,13 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
     Unk089BB330 *p;
     Unk08A62C7C *quest;
     Unk089CC438_696FC *rec;
-    char *ent;
+    Unk089CC438_4A58 *ent;
     u32 add;
     s32 j;
     s8 n;
-    char *tot;
+    Unk089CC438_4A58 *tot;
     Unk089CC438 *base;
-    char *sub;
+    Unk089CC438_4A0 *sub;
     char *q;
     s32 i;
     s32 *pp;
@@ -122,12 +122,12 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
                 add = *(u32 *)&D_08A62CB4->unk10.unk4 / 20;
             }
             base = D_089CC438;
-            sub = (char *)&base->unk4A0;
-            tot = sub + 0x672B8;
+            sub = &base->unk4A0;
+            tot = &sub->unk672B8;
             if (n > 1) {
-                ent = (char *)base + 0x4A58;
-                for (i = 0; i < 0x60; i++, ent += 0x1078, sub += 4) {
-                    if (*(u16 *)ent == 0) {
+                ent = base->unk4A0.unk45B8;
+                for (i = 0; i < 0x60; ent++, i++) {
+                    if (*(u16 *)ent->unk0 == 0) {
                         continue;
                     }
                     for (j = 0; j < n; j++) {
@@ -135,22 +135,22 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
                         if ((bool)*(u8 *)&D_089CC438->unk30[(u8)j] == 0) {
                             continue;
                         }
-                        if (memcmp(ent + 0x248, q + 0x71, 8) != 0) {
+                        if (memcmp(ent->unk248, q + 0x71, 8) != 0) {
                             continue;
                         }
                         if (memcmp(ent, (char *)&((Pl *)(&D_09A0B544->unkBBC.unk4[0].unk8))[j], 0x10) != 0) {
                             continue;
                         }
-                        *(u32 *)(tot + 0x30) += add;
-                        if (*(u32 *)(tot + 0x30) > 999999) {
-                            *(u32 *)(tot + 0x30) = 999999;
+                        tot->unk30 += add;
+                        if (tot->unk30 > 999999) {
+                            tot->unk30 = 999999;
                         }
-                        old = *(u32 *)(sub + 0x69EE4);
-                        *(u32 *)(sub + 0x69EE4) = old + add;
-                        if (*(u32 *)(sub + 0x69EE4) > 999999) {
-                            *(u32 *)(sub + 0x69EE4) = 999999;
+                        old = *(u32 *)&sub->unk69EE4[i];
+                        *(u32 *)&sub->unk69EE4[i] = old + add;
+                        if (*(u32 *)&sub->unk69EE4[i] > 999999) {
+                            *(u32 *)&sub->unk69EE4[i] = 999999;
                         }
-                        k = *(u32 *)(sub + 0x69EE4) / 1000;
+                        k = *(u32 *)&sub->unk69EE4[i] / 1000;
                         if (old / 1000 == k) {
                             break;
                         }

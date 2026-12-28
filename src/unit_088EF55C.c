@@ -7,22 +7,21 @@
  * Speed setting: func_088EF5EC has its three loops tested at
  * the bottom behind a guard; with the size setting they jump to the test
  * (notes/COMPILER.md, "Speed and space").
- *
- * Offsets into the library's jpeg_decompress_struct (0x1B0 bytes): mem 0x4,
- * output_width 0x5C, output_height 0x60, output_components 0x68,
- * output_scanline 0x78.
  */
+
+#include <stdio.h>
+#include "jpeg-6b/jpeglib.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-/* The source manager of the decoder (0x1C bytes, filled by func_088EF3E0)
- * followed by the request of the decoding thread. */
+/* The source manager of the decoder (filled by func_088EF3E0) followed by the
+ * request of the decoding thread. */
 typedef struct {
-    /* 0x00 */ char src[0x1C];
-    /* 0x1C */ void *data;
+    /* 0x00 */ struct jpeg_source_mgr src;
+    /* 0x1C */ const JOCTET *data;
     /* 0x20 */ s32 size;
     /* 0x24 */ u16 texWidth;
     /* 0x26 */ u16 texHeight;
@@ -36,14 +35,8 @@ extern JpegRequest D_09A52184;
 extern volatile s32 D_09A52180;
 extern char D_089B7E88[];
 
-extern void func_088EF3E0(char *);
-extern void func_088EF4A8(char ***);
-extern void jpeg_CreateDecompress(void *, s32, s32);
-extern s32 jpeg_read_header(void *, s32);
-extern s32 jpeg_start_decompress(void *);
-extern u32 jpeg_read_scanlines(void *, u8 **, u32);
-extern s32 jpeg_finish_decompress(void *);
-extern void jpeg_destroy_decompress(void *);
+extern void func_088EF3E0(j_decompress_ptr);
+extern void func_088EF4A8(j_decompress_ptr);
 extern void func_0890931C(void *);
 extern u8 func_0890A310(void *, s32, s32, s32, s32, s32, void *);
 extern u8 *func_089095FC(void *, s32, s32);
@@ -74,15 +67,15 @@ s32 func_088EF55C(s32 arg0) {
     return arg0;
 }
 
-void func_088EF5EC(char *cinfo, JpegRequest *req, u8 *dst) {
-    u8 **rows;
+void func_088EF5EC(j_decompress_ptr cinfo, JpegRequest *req, u8 *dst) {
+    JSAMPARRAY rows;
     s32 y;
     s32 x;
     s32 offset;
 
-    rows = (*(u8 **(**)(char *, s32, s32, s32))(*(char **)(cinfo + 4) + 8))(cinfo, 1, req->width * 3, 1);
+    rows = cinfo->mem->alloc_sarray((j_common_ptr)cinfo, JPOOL_IMAGE, req->width * 3, 1);
     for (y = 0; y < req->texHeight; y++) {
-        if (*(u32 *)(cinfo + 0x78) < *(u32 *)(cinfo + 0x60)) {
+        if (cinfo->output_scanline < cinfo->output_height) {
             jpeg_read_scanlines(cinfo, rows, 1);
             offset = 0;
             for (x = 0; x < req->texWidth; x++) {
@@ -114,21 +107,21 @@ void func_088EF5EC(char *cinfo, JpegRequest *req, u8 *dst) {
 }
 
 s32 func_088EF75C(s32 args, JpegRequest **argp) {
-    char cinfo[0x1B0];
+    struct jpeg_decompress_struct cinfo;
     JpegRequest *req;
     u8 *pixels;
 
     req = *argp;
-    func_088EF4A8((char ***) cinfo);
-    jpeg_CreateDecompress(cinfo, 62, 0x1B0);
-    func_088EF3E0(cinfo);
-    jpeg_read_header(cinfo, 1);
-    jpeg_start_decompress(cinfo);
-    req->width = *(s32 *)(cinfo + 0x5C);
-    req->height = *(s32 *)(cinfo + 0x60);
-    req->texWidth = func_088EF55C(*(s32 *)(cinfo + 0x5C));
-    req->texHeight = func_088EF55C(*(s32 *)(cinfo + 0x60));
-    if (*(s32 *)(cinfo + 0x68) != 3) {
+    func_088EF4A8(&cinfo);
+    jpeg_create_decompress(&cinfo);
+    func_088EF3E0(&cinfo);
+    jpeg_read_header(&cinfo, TRUE);
+    jpeg_start_decompress(&cinfo);
+    req->width = cinfo.output_width;
+    req->height = cinfo.output_height;
+    req->texWidth = func_088EF55C(cinfo.output_width);
+    req->texHeight = func_088EF55C(cinfo.output_height);
+    if (cinfo.output_components != 3) {
         D_09A52180 = 3;
     } else {
         func_0890931C(req->texture);
@@ -139,12 +132,12 @@ s32 func_088EF75C(s32 args, JpegRequest **argp) {
             if (pixels == 0) {
                 D_09A52180 = 1;
             } else {
-                func_088EF5EC(cinfo, req, pixels);
+                func_088EF5EC(&cinfo, req, pixels);
             }
         }
     }
-    jpeg_finish_decompress(cinfo);
-    jpeg_destroy_decompress(cinfo);
+    jpeg_finish_decompress(&cinfo);
+    jpeg_destroy_decompress(&cinfo);
     sceKernelDcacheWritebackAll();
     sceKernelExitThread(D_09A52180);
     return D_09A52180;

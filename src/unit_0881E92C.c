@@ -42,8 +42,8 @@ u16 func_0881E92C(Unk089CBBEC *arg0, u16 arg1) {
         }
         switch (arg0->unk57F) {
         case 0:
-            arg0->unk5C0 = 0;
-            arg0->unk5C2 = 8;
+            arg0->unk5BC.unk4 = 0;
+            arg0->unk5BC.unk6 = 8;
             func_088262B0(arg0);
             break;
         case 1:

@@ -32,10 +32,10 @@ void func_09A5F280_lobby_task(Unk09B22D70_12B10 *arg0) {
     arg0->unk3 = 0;
     arg0->unk4 = 0;
     arg0->unk6 = 0;
-    arg0->unk18 = 0;
-    arg0->unk1A = 8;
-    arg0->unk1B = 0;
-    arg0->unk1C = 0;
-    arg0->unk1D = 4;
-    arg0->unk1E = 0x1C - (arg0->unk1D - 1) * 8;
+    arg0->unk14.unk4 = 0;
+    arg0->unk14.unk6 = 8;
+    arg0->unk14.unk7 = 0;
+    arg0->unk14.unk8 = 0;
+    arg0->unk14.unk9 = 4;
+    arg0->unk14.unkA = 0x1C - (arg0->unk14.unk9 - 1) * 8;
 }

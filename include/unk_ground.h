@@ -2,6 +2,7 @@
 #define UNK_GROUND_H
 
 #include "unk_singleton.h"
+#include "unk_vec.h"
 
 /* Object of D_09D1A060 of game_sub.ovl, the ground and the walls of the area: finds what a
  * segment or a position meets (role read from the code). Destructor func_09C38A58. */
@@ -22,6 +23,21 @@ typedef struct Unk09D1A060_210 {
     char pad10[0x8];
     /* 0x18 */ struct Unk09C3B6F8_1 ***unk18; /* the triangles of each cell, ended by -1 */
 } Unk09D1A060_210;
+
+/* the corners and the normal of a triangle */
+typedef struct Unk09C3C100_0_10 {
+    /* 0x0 */ Vec unk0[3];
+    /* 0x30 */ Vec unk30;
+} Unk09C3C100_0_10;
+
+/* a triangle with its vectors, func_09C3C100 */
+typedef struct Unk09C3C100_0 {
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ unsigned char unk1;
+    /* 0x2 */ unsigned short unk2;
+    /* 0x10 */ Unk09C3C100_0_10 unk10;
+    /* 0x50 */ float unk50;
+} Unk09C3C100_0;
 
 /* a triangle that was met, func_09C3B7D0 */
 typedef struct Unk09D1A060_290 {

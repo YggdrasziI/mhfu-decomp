@@ -17,11 +17,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Tri {
-    Vec v[3];
-    Vec n;
-} Tri;
-
 extern Unk089CC438 *D_089CC438;
 
 extern u8 func_09C3A458_game_sub(Unk09D1A060 *o, Vec *pos);
@@ -58,7 +53,7 @@ s32 func_09C3E2D0_game_sub(Unk09D1A060 *o, Vec *a, Vec *b, Vec *out, u16 flags) 
     s32 i;
     Unk09C3B6F8_1 *e;
     Vec hit;
-    Tri tri;
+    Unk09C3C100_0_10 tri;
 
     if (func_09C3A458_game_sub(o, a) == 0) {
         vec_copy(out, a);
@@ -86,16 +81,16 @@ s32 func_09C3E2D0_game_sub(Unk09D1A060 *o, Vec *a, Vec *b, Vec *out, u16 flags) 
                 if (func_09C3B6C0_game_sub(o, e) == 1) {
                     continue;
                 }
-                vec3_load(&e->unk4, &tri.v[0]);
-                tri.v[0].w = 0.0f;
-                vec3_load(&e->unk10, &tri.v[1]);
-                tri.v[1].w = 0.0f;
-                vec3_load(&e->unk1C, &tri.v[2]);
-                tri.v[2].w = 0.0f;
-                vec3_load(&e->unk28, &tri.n);
-                tri.n.w = 0.0f;
-                if (func_09C3BD98_game_sub(o, out, a, &tri.n, &tri.v[0], &hit) != 0) {
-                    if (func_09C3BEF0_game_sub(o, &hit, &tri.v[0]) != 0) {
+                vec3_load(&e->unk4, &tri.unk0[0]);
+                tri.unk0[0].w = 0.0f;
+                vec3_load(&e->unk10, &tri.unk0[1]);
+                tri.unk0[1].w = 0.0f;
+                vec3_load(&e->unk1C, &tri.unk0[2]);
+                tri.unk0[2].w = 0.0f;
+                vec3_load(&e->unk28, &tri.unk30);
+                tri.unk30.w = 0.0f;
+                if (func_09C3BD98_game_sub(o, out, a, &tri.unk30, &tri.unk0[0], &hit) != 0) {
+                    if (func_09C3BEF0_game_sub(o, &hit, &tri.unk0[0]) != 0) {
                         found = 1;
                         vec_copy(out, &hit);
                     }

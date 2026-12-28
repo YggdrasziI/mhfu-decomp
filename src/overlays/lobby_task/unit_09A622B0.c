@@ -38,7 +38,7 @@ extern char D_09B02CA8_lobby_task[];
 void func_09A622B0_lobby_task(Unk09B22D70_12B10 *arg0) {
     Unk0882F580_1 box;
     char buf[0x20];
-    char *p = (char *)arg0 + 0x14;
+    Unk0881C68C_1 *p = &arg0->unk14;
     u16 *tbl;
     u8 cur;
     s16 x;
@@ -49,9 +49,9 @@ void func_09A622B0_lobby_task(Unk09B22D70_12B10 *arg0) {
     sprintf(buf, D_09B02CA8_lobby_task,
                   func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, D_09B01B68_lobby_task));
     func_0882FA24(&box, D_09B02C90_lobby_task, buf, 0, 0);
-    func_0882F580(D_089CBBEC, &box, buf, *(s8 *)(p + 0x7), 0xFF, 0);
-    func_0882FB38(D_089CBBEC, &box, *(u8 *)(p + 0x8), *(u8 *)(p + 0x9), 0, 0);
-    idx = *(u8 *)(p + 0x8) * 8;
+    func_0882F580(D_089CBBEC, &box, buf, p->unk7, 0xFF, 0);
+    func_0882FB38(D_089CBBEC, &box, p->unk8, p->unk9, 0, 0);
+    idx = p->unk8 * 8;
     if (D_089CC438->unk4A0.unk13 == 0) {
         tbl = &D_09B01B70_lobby_task[idx];
     } else {

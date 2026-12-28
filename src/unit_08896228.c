@@ -14,7 +14,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 
 extern void func_0885683C(Unk089CC438 *);
-extern void func_0881C68C(Unk089CBBEC *, char *, s32, u8);
+extern void func_0881C68C(Unk089CBBEC *, Unk0881C68C_1 *, s32, u8);
 extern s32 func_08896C2C(Unk089CBBEC *, u8, u8);
 extern u8 func_08896CF8(Unk089CBBEC *, u8, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -29,12 +29,12 @@ s32 func_08896228(Unk089CBBEC *arg0, s32 arg1) {
             func_0885683C(D_089CC438);
             return arg1;
         }
-        if (arg0->unk1109 != 0) {
-            func_0881C68C(arg0, (char *)arg0 + 0x1100, arg1, 0);
+        if (arg0->unk1100.unk9 != 0) {
+            func_0881C68C(arg0, &arg0->unk1100, arg1, 0);
             if (btn & 0x4000) {
-                if ((u8) func_08896C2C(arg0, arg0->unk1111, *(u8 *)&arg0->unk1104) == 1) {
+                if ((u8) func_08896C2C(arg0, arg0->unk1111, *(u8 *)&arg0->unk1100.unk4) == 1) {
                     arg0->unk110E = 0;
-                    arg0->unk1112 = arg0->unk1104;
+                    arg0->unk1112 = arg0->unk1100.unk4;
                     arg0->unk1110 = func_08896CF8(arg0, arg0->unk1111, arg0->unk1112);
                     arg0->unk10FC += 1;
                     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);

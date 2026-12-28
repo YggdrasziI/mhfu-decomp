@@ -7,6 +7,7 @@
 #include "unk_models.h"
 #include "unk_model.h"
 #include "unk_model_size.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -18,12 +19,12 @@ extern void *func_08859B44(void *, s32, s32);
 extern char *func_08862710(UnkObj_A_50_0 *);
 extern s32 func_088623DC(UnkObj_A_50 *, void *, UnkObj_A_50_0 *, char *);
 extern void func_088642FC(UnkObj_A_80 *);
-extern void func_0886789C(char *, UnkObj_A_50_0 *, char *, float, float, float);
+extern void func_0886789C(UnkObj_A_80 *, UnkObj_A_50_0 *, UnkObj_A_80_110 *, float, float, float);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
 extern s32 func_08862518(UnkObj_A_70 *, UnkObj_A_70_4 *, UnkObj_A_50_0 *, u8);
 
-void func_08867D10(Unk08A62C5C *a0, char *a1)
+void func_08867D10(Unk08A62C5C *a0, Unk089BAFB8 *a1)
 {
     UnkObj_A_50_0 *p;
     float x, y, z;
@@ -33,26 +34,26 @@ void func_08867D10(Unk08A62C5C *a0, char *a1)
         char *r;
         p = func_088B89B0(a0->unk80258[14], 0);
         r = func_08859B44(&a0->unk80000, model_size(p), 0x10);
-        func_088623DC((UnkObj_A_50 *)(a1 + 0xF60), r, p, func_08862710(p));
+        func_088623DC(&a1->unkF60, r, p, func_08862710(p));
     }
 
     {
         char *r;
-        char *m;
+        UnkObj_A_80 *m;
         p = func_088B89B0(a0->unk80258[14], 1);
         r = func_08859B44(&a0->unk80000, node_count(p) * 0x250, 0x10);
-        z = *(float *)(a1 + 0xF78);
-        y = *(float *)(a1 + 0xF74);
-        x = *(float *)(a1 + 0xF70);
-        m = a1 + 0xF80;
+        z = a1->unkF60.unk10[2];
+        y = a1->unkF60.unk10[1];
+        x = a1->unkF60.unk10[0];
+        m = &a1->unkF80;
         if (m != 0) {
-            func_088642FC((UnkObj_A_80 *)m);
-            func_0886789C(m, p, r, x, y, z);
-            func_088640F8((UnkObj_A_80 *)m, 0, 1.0f, 1.0f, 1.0f);
-            func_088641C0((UnkObj_A_80 *)m);
+            func_088642FC(m);
+            func_0886789C((UnkObj_A_80 *)m, (UnkObj_A_50_0 *)p, (UnkObj_A_80_110 *)r, x, y, z);
+            func_088640F8(m, 0, 1.0f, 1.0f, 1.0f);
+            func_088641C0(m);
         }
     }
 
     p = func_088B89B0(a0->unk80258[14], 2);
-    func_08862518((UnkObj_A_70 *)(a1 + 0x10C0), func_08859B44(&a0->unk80000, p->unk8 << 5, 0x10), p, 0);
+    func_08862518(&a1->unk10C0, func_08859B44(&a0->unk80000, p->unk8 << 5, 0x10), p, 0);
 }

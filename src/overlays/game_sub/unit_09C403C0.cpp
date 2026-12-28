@@ -20,11 +20,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Tri {
-    Vec v[3];
-    Vec n;
-} Tri;
-
 typedef struct Attr {
     u8 lo : 5;
     u8 b5 : 1;
@@ -140,8 +135,8 @@ s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *ou
     Vec D;
     Vec C;
     Vec E;
-    Tri tri;
-    Tri tri2;
+    Unk09C3C100_0_10 tri;
+    Unk09C3C100_0_10 tri2;
 
     g = obj->unk210;
     found = 0;
@@ -221,12 +216,12 @@ s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *ou
                         if (n != 0 && n > 0 && e == visited[0]) {
                             continue;
                         }
-                        vec_set(&tri.n, e->unk28, e->unk2C, e->unk30, 0.0f);
-                        vec_set(&tri.v[0], e->unk4, e->unk8, e->unkC, 0.0f);
-                        vec_set(&tri.v[1], e->unk10, e->unk14, e->unk18, 0.0f);
-                        vec_set(&tri.v[2], e->unk1C, e->unk20, e->unk24, 0.0f);
-                        if (func_09C3BD98_game_sub(obj, &Q, &P, &tri.n, &tri.v[0], &hit)) {
-                            if (!func_09C3BEF0_game_sub(obj, &hit, &tri.v[0])) {
+                        vec_set(&tri.unk30, e->unk28, e->unk2C, e->unk30, 0.0f);
+                        vec_set(&tri.unk0[0], e->unk4, e->unk8, e->unkC, 0.0f);
+                        vec_set(&tri.unk0[1], e->unk10, e->unk14, e->unk18, 0.0f);
+                        vec_set(&tri.unk0[2], e->unk1C, e->unk20, e->unk24, 0.0f);
+                        if (func_09C3BD98_game_sub(obj, &Q, &P, &tri.unk30, &tri.unk0[0], &hit)) {
+                            if (!func_09C3BEF0_game_sub(obj, &hit, &tri.unk0[0])) {
                                 continue;
                             }
                             found = 1;
@@ -255,12 +250,12 @@ s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *ou
                         if (n != 0 && n > 0 && e == visited[0]) {
                             continue;
                         }
-                        vec_set(&tri2.n, e->unk28, e->unk2C, e->unk30, 0.0f);
-                        vec_set(&tri2.v[0], e->unk4, e->unk8, e->unkC, 0.0f);
-                        vec_set(&tri2.v[1], e->unk10, e->unk14, e->unk18, 0.0f);
-                        vec_set(&tri2.v[2], e->unk1C, e->unk20, e->unk24, 0.0f);
-                        if (func_09C3BD98_game_sub(obj, &Q, &P, &tri2.n, &tri2.v[0], &hit)) {
-                            if (!func_09C3BEF0_game_sub(obj, &hit, &tri2.v[0])) {
+                        vec_set(&tri2.unk30, e->unk28, e->unk2C, e->unk30, 0.0f);
+                        vec_set(&tri2.unk0[0], e->unk4, e->unk8, e->unkC, 0.0f);
+                        vec_set(&tri2.unk0[1], e->unk10, e->unk14, e->unk18, 0.0f);
+                        vec_set(&tri2.unk0[2], e->unk1C, e->unk20, e->unk24, 0.0f);
+                        if (func_09C3BD98_game_sub(obj, &Q, &P, &tri2.unk30, &tri2.unk0[0], &hit)) {
+                            if (!func_09C3BEF0_game_sub(obj, &hit, &tri2.unk0[0])) {
                                 continue;
                             }
                             found = 1;

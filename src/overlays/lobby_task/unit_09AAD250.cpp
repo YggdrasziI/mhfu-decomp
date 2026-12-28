@@ -59,7 +59,6 @@ extern void func_088D64E0(Unk088CE05C *, s32);
 extern s32 func_088D71F0(UnkObj_A *);
 extern void func_088DAA54(Unk088CE05C *);
 extern void func_09A5F280_lobby_task(Unk09B22D70_12B10 *);
-extern void func_09A62D78_lobby_task(Unk09B22D70_12C74 *, u8);
 extern u8 func_09A62E58_lobby_task(Unk09B22D70_12C74 *, u8);
 extern void func_09A683F8_lobby_task(Unk09B22D70_DA88 *);
 extern u8 func_09A7B100_lobby_task(Unk09B22D70 *, s32);
@@ -302,7 +301,7 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
                         func_09A7B100_lobby_task(m, 0);
                         return;
                     }
-                    func_09A62D78_lobby_task(D_09B0FF88_lobby_task, it->unk3);
+                    D_09B0FF88_lobby_task->func_09A62D78_lobby_task(it->unk3);
                 }
             } else {
                 return;
