@@ -38,10 +38,10 @@ SET_STATE(set_E78, &Unk09C18FD0_502C::vfunc_28)
 
 static inline void move_node2(Unk089BD3A0 *o, Unk09BFE6E0 *row) {
     if ((o->unk84) != 0) {
-        char *e = (char *)o + 0xF0;
+        Unk089BD3A0_F0 *e = &o->unkF0;
 
         if (row->unk1 == 0x62) {
-            vec_copy((Vec *)(e + 0x10), &o->unk84->unk20);
+            vec_copy(&e->unk10, &o->unk84->unk20);
         } else {
             vec_copy((Vec *)(&o->unk40), &o->unk84->unk20);
         }

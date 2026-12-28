@@ -18,7 +18,7 @@ extern "C" {
 
 extern Unk08A62C54 *D_08A62C54;
 extern u8 D_08960B9F[];
-extern char *D_08979448[];
+extern Unk08979448_0 *D_08979448[];
 extern u8 func_0885CCE8(Unk08A62C54 *, char *);
 
 void Unk089BD3A0::func_09B70070_game_task() {
@@ -28,7 +28,7 @@ void Unk089BD3A0::func_09B70070_game_task() {
 
     this->unkF0.unk28 = owner->unk380;
     this->unkF0.unk34 = owner->unk4E8.unk4;
-    this->unkF0.unk30 = D_08979448[D_08960B9F[owner->unk4E8.unk2 * 0x1C]] + (this->unkF0.unk34 & 0xF) * 0x18;
+    this->unkF0.unk30 = D_08979448[D_08960B9F[owner->unk4E8.unk2 * 0x1C]] + (this->unkF0.unk34 & 0xF);
     if (func_0885CCE8(D_08A62C54, item) == 1) {
         sub->unk39 = 0;
     } else {

@@ -10,7 +10,7 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-s32 func_09AB3748_game_task(Unk09C121B0 *p, void *v) {
+s32 func_09AB3748_game_task(Unk09C121B0 *p, Unk09AB38F0_1 *v) {
     s32 i;
 
     if (p->unk209 >= 32) {

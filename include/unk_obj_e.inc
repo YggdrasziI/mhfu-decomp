@@ -51,7 +51,7 @@
     /* 0x1214 */ struct Unk089BB330 *unk1214;
     /* 0x1218 */ short unk1218;
     char pad121A[0x2];
-    /* 0x121C */ char *unk121C;
+    /* 0x121C */ UnkRec28_B *unk121C; /* the attack chosen by func_09A84AF0 */
     /* 0x1220 */ char *unk1220;
     /* 0x1224 */ Unk089BB330_1224 unk1224[20];
     /* 0x12C4 */ Unk089BB330_12C4 unk12C4[20];

@@ -1363,19 +1363,19 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
 void Unk089BDFD0::func_09CA2770_game_sub()
 {
-    char *e;
+    Unk089BDFD0_60_2 *e;
     s32 i;
     s32 n;
 
-    e = (char *)this + 0x60;
+    e = this->unk60_2;
     n = D_09CF5BA8_game_sub[this->unk24];
-    for (i = 0; i < n; i++, e += 0x80) {
-        if (*(s32 *)(e + 0x14) != 0) {
-            func_09C33870_game_sub(D_09D19760_game_sub, *(s32 *)(e + 0x14), 1);
+    for (i = 0; i < n; i++, e++) {
+        if (e->unk14 != 0) {
+            func_09C33870_game_sub(D_09D19760_game_sub, e->unk14, 1);
         }
     }
 }
@@ -1402,15 +1402,15 @@ typedef int s32;
 
 void Unk089BDFD0::func_09CA27F0_game_sub()
 {
-    char *e;
+    Unk089BDFD0_60 *e;
     s32 i;
     s32 n;
 
-    e = (char *)this + 0x60;
+    e = this->unk60;
     n = D_09CF5BA8_game_sub[this->unk24];
-    for (i = 0; i < n; i++, e += 0x60) {
-        if (*(s32 *)(e + 0x50) != 0) {
-            func_09C33870_game_sub(D_09D19760_game_sub, *(s32 *)(e + 0x50), 1);
+    for (i = 0; i < n; i++, e++) {
+        if (e->unk50 != 0) {
+            func_09C33870_game_sub(D_09D19760_game_sub, e->unk50, 1);
         }
     }
 }
@@ -2443,14 +2443,14 @@ extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void Unk089BDFD0::func_09CA4D90_game_sub() {
     s32 i;
-    char *p;
+    Unk089BDFD0_60_2 *p;
     s32 n;
     UnkObj_A *o;
 
     n = D_09CF5BA8_game_sub[this->unk24];
-    p = (char *)this + 0x60;
-    for (i = 0; i < n; i++, p += 0x80) {
-        o = (UnkObj_A *)(*(char **)(p + 0x14));
+    p = this->unk60_2;
+    for (i = 0; i < n; i++, p++) {
+        o = (UnkObj_A *)p->unk14;
         if (o != 0 && (s32)((o->unk4 & 4) != 0) == 0) {
             func_0884CBD8(D_089CBFFC, 7, o, (char *)o->unk10, 0);
         }
@@ -2475,14 +2475,14 @@ typedef short s16;
 
 void Unk089BDFD0::func_09CA4E28_game_sub() {
     s32 i;
-    char *p;
+    Unk089BDFD0_60 *p;
     s32 n;
     UnkObj_A *o;
 
     n = D_09CF5BA8_game_sub[this->unk24];
-    p = (char *)this + 0x60;
-    for (i = 0; i < n; i++, p += 0x60) {
-        o = (UnkObj_A *)(*(char **)(p + 0x50));
+    p = this->unk60;
+    for (i = 0; i < n; i++, p++) {
+        o = (UnkObj_A *)p->unk50;
         if (o != 0 && (s32)((o->unk4 & 4) != 0) == 0) {
             func_0884CBD8(D_089CBFFC, 7, o, (char *)o->unk10, 0);
         }

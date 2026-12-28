@@ -25,7 +25,7 @@ extern "C" {
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(Mtx *, float *);
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
@@ -193,7 +193,7 @@ void Unk089BE2F0::vfunc_0C() {
     f32 s;
     f32 x, y, z;
 
-    s = *(f32 *)(this->unk34 + 8);
+    s = this->unk34->unk8;
     mtx_identity(&m);
     m.m[0] = s;
     m.m[5] = s;
@@ -222,7 +222,7 @@ void Unk089BE2F0::vfunc_0C() {
         mtx_mul3(&m, &r, &m);
     }
     func_08862354(&m, this->unk2C->unk10);
-    func_0886171C(this->unk2C, 0, this->unk30, *(u8 *)this->unk34);
+    func_0886171C(this->unk2C, 0, this->unk30, this->unk34->unk0);
 }
 
 /* func_09CBF3C8_game_sub (game_sub.ovl, ULES01213)
@@ -239,7 +239,7 @@ void Unk089BE2F0::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
 
     if ((u8)(this->unk1C == pm) == 1) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, this->unk34 + 0x10, 1);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, &this->unk34->unk10, 1);
     }
 }
 
@@ -253,17 +253,17 @@ void Unk089BE2F0::vfunc_10() {
  * passes. Names are hypotheses read from the code.
  */
 void Unk089BE2F0::vfunc_14() {
-    char *p;
+    Unk089BE2F0_34 *p;
     f32 r;
 
     p = this->unk34;
-    *(f32 *)&this->unk50 = *(f32 *)(p + 0x10) + (f32)(func_088900C4(D_08A631A0, 1) % (u16)*(f32 *)(p + 0x20));
+    this->unk50.x = p->unk10.x + (f32)(func_088900C4(D_08A631A0, 1) % (u16)p->unk20.x);
     p = this->unk34;
-    this->unk50.y = *(f32 *)(p + 0x14) + (f32)(func_088900C4(D_08A631A0, 1) % (u16)*(f32 *)(p + 0x24));
+    this->unk50.y = p->unk10.y + (f32)(func_088900C4(D_08A631A0, 1) % (u16)p->unk20.y);
     p = this->unk34;
-    this->unk50.z = *(f32 *)(p + 0x18) + (f32)(func_088900C4(D_08A631A0, 1) % (u16)*(f32 *)(p + 0x28));
+    this->unk50.z = p->unk10.z + (f32)(func_088900C4(D_08A631A0, 1) % (u16)p->unk20.z);
     p = this->unk34;
-    r = *(f32 *)(p + 0x4) + (f32)(func_088900C4(D_08A631A0, 1) % *(u16 *)(p + 0x2));
+    r = p->unk4 + (f32)(func_088900C4(D_08A631A0, 1) % p->unk2);
     this->unk3C = (s32)(65536.0f * (33.0f / (6.2831855f * r)));
     this->unk3A = func_088900C4(D_08A631A0, 1);
     vec_set(&this->unk60, 0.0f, 0.0f, r, 0.0f);

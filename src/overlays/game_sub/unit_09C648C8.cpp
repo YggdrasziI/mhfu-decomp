@@ -30,7 +30,7 @@ void Unk089BDC60::func_09C648C8_game_sub(Vec *arg1) {
     switch (this->unk24) {
     case 0:
         q = this->unkC;
-        if ((s32)((*(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1) {
+        if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
             if (D_089CC438->unk28 != (func_08866284(q) & 0xF)) {
                 PLAY(0x9B);
             } else {

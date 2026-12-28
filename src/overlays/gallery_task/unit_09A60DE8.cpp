@@ -39,7 +39,7 @@ void func_09A60DE8_gallery_task(Unk089BAC94 *arg0, s32 arg1, s32 arg2, u16 arg3,
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_0882DCA8(D_089CBBEC, arg1, arg2, arg3, arg4, 0xFF);
-    func_08831F3C(D_089CBBEC, arg1 + *(s8 *)((char *)arg0 + 0x60) * 0x38, arg2 + 8, 0x38, 0x10, 0, 0x80, 0);
+    func_08831F3C(D_089CBBEC, arg1 + arg0->unk60 * 0x38, arg2 + 8, 0x38, 0x10, 0, 0x80, 0);
     func_08891474(D_08A631A8, arg1 + 0xE, arg2 + 9, func_0885151C(D_089CC438, D_089ACBF4));
     func_08891474(D_08A631A8, arg1 + 0x3F, arg2 + 9, func_0885151C(D_089CC438, D_089ACBF6));
 }

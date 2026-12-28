@@ -30,7 +30,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk09C121B0 *D_09C121B0;
-extern void func_09AB3AC8(Unk09C121B0 *arg0, char *arg1);
+extern void func_09AB3AC8(Unk09C121B0 *arg0, Unk09AB38F0_1 *arg1);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -42,13 +42,13 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 void Unk089BDD50::func_09C6D7F0_game_sub() {
     this->unk38++;
     this->unk48 |= 0x10;
-    if (this->unk38 >= 0x1519 || this->unk1F7 != 0) {
+    if (this->unk38 >= 0x1519 || this->unk1E0.unk17 != 0) {
         this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
             this->unk4C = pm;
         }
-        func_09AB3AC8(D_09C121B0, (char *)&this->unk1E0);
+        func_09AB3AC8(D_09C121B0, &this->unk1E0);
     } else {
         this->unk29 = 0;
         vec_copy(&this->unk10, &this->unk44->unk10);

@@ -23,7 +23,7 @@ extern s32 func_0885C498(Unk08A62C50 *, u16);
 extern u8 func_09A80000_lobby_task(Unk09B23698 *, u16, s16);
 
 u8 func_09A7F960_lobby_task(Unk09B23698 *self, u16 id, s8 n) {
-    char *g = (char *)&D_089CC438->unk4A0;
+    Unk089CC438_4A0 *g = &D_089CC438->unk4A0;
     s16 room = func_0885AF28(D_08A62C50, id);
     s16 num;
     s32 i;
@@ -57,13 +57,13 @@ u8 func_09A7F960_lobby_task(Unk09B23698 *self, u16 id, s8 n) {
         }
         break;
     case 1:
-        for (i = 0; i < 0x18; i++, g += 4) {
-            if (*(u16 *)(g + 0x3F28) == id) {
-                if (*(s16 *)(g + 0x3F2A) == 0xFF) {
+        for (i = 0; i < 0x18; i++, (char *)g += 4) {
+            if (g->unk3F28[0].unk0 == id) {
+                if (g->unk3F28[0].unk2 == 0xFF) {
                     if (n < 2) {
                         return 1;
                     }
-                } else if (*(s16 *)(g + 0x3F2A) >= n) {
+                } else if (g->unk3F28[0].unk2 >= n) {
                     return 1;
                 }
             }

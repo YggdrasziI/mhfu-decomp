@@ -29,22 +29,22 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
 
 s32 func_09AD4260_game_task(Unk09AC46B0 *self) {
     s32 i;
-    char *e;
+    Unk09AB38F0_1 *e;
     f32 d;
 
     for (i = 0; i < 32; i++) {
-        e = (char *)D_09C121B0_game_task->unk108[i];
+        e = D_09C121B0_game_task->unk108[i];
         if (e == 0) {
             continue;
         }
-        if (*(u16 *)(e + 0x18) != self->unk29A) {
+        if (e->unk18 != self->unk29A) {
             continue;
         }
-        if ((*(u8 *)(e + 0x16) & 1) == 0) {
+        if ((e->unk16 & 1) == 0) {
             continue;
         }
-        dist3(&self->unk200, (Vec *)e, &d);
-        if (d <= *(f32 *)(e + 0x10) && *(s16 *)(e + 0x1A) >= 0x23A) {
+        dist3(&self->unk200, &e->unk0, &d);
+        if (d <= e->unk10 && e->unk1A >= 0x23A) {
             return 1;
         }
     }

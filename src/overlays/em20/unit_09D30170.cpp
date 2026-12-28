@@ -15,7 +15,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 extern "C" {
 
 extern Unk09C121B0 *D_09C121B0;
-extern void func_09AB3B48(Unk09C121B0 *t, void *p);
+extern void func_09AB3B48(Unk09C121B0 *t, Unk09AB38F0_1 *p);
 
 static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -36,7 +36,7 @@ void Unk089BEA4C::vfunc_24() {
         break;
     }
     if (this->unkD == 0x16) {
-        this->unkFA = 5;
+        this->unkE0.unk1A = 5;
     }
     if (e->unk324[0] == this->unkC2 && this->unk14 != 0) {
         return;
@@ -48,7 +48,7 @@ void Unk089BEA4C::vfunc_24() {
         this->unk78 = pm;
     }
     if (this->unkD == 0x16) {
-        func_09AB3B48(D_09C121B0, (char *)this + 0xE0);
+        func_09AB3B48(D_09C121B0, &this->unkE0);
     }
 }
 

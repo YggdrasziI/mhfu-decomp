@@ -269,6 +269,6 @@ void Unk089BE1B0::vfunc_14() {
  */
 /* func_09CBAAF0_game_sub */
 void Unk089BE1B0::vfunc_18() {
-    this->unk38 = (this->unk38 + 1) % *(s16 *)(*(char **)((char *)this + 0x34) + 0x40);
-    this->unk3A = (this->unk3A + 1) % *(s16 *)(*(char **)((char *)this + 0x34) + 0x42);
+    this->unk38 = (this->unk38 + 1) % this->unk34->unk40;
+    this->unk3A = (this->unk3A + 1) % this->unk34->unk42;
 }

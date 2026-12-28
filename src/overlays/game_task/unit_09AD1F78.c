@@ -38,7 +38,7 @@ s32 func_09AD1F78_game_task(Unk09A652A0 *o, s16 bone, Vec3 *out) {
     f32 best;
     f32 none;
     s32 i;
-    Vec *e;
+    Unk09AB38F0_1 *e;
     Vec v;
     f32 d;
 
@@ -53,18 +53,18 @@ s32 func_09AD1F78_game_task(Unk09A652A0 *o, s16 bone, Vec3 *out) {
             continue;
         }
         func_08865F24((UnkObj_A *)o, &v, bone);
-        dist3(e, &v, &d);
+        dist3(&e->unk0, &v, &d);
         if (!(d > *(f32 *)(*(char * *)&o->unk644 + 0x18))) {
             if (none == best) {
                 best = d;
-                out->x = e->x;
-                out->y = e->y;
-                out->z = e->z;
+                out->x = e->unk0.x;
+                out->y = e->unk0.y;
+                out->z = e->unk0.z;
             } else if (d < best) {
                 best = d;
-                out->x = e->x;
-                out->y = e->y;
-                out->z = e->z;
+                out->x = e->unk0.x;
+                out->y = e->unk0.y;
+                out->z = e->unk0.z;
             }
         }
     }

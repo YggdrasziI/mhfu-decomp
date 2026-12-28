@@ -4,7 +4,7 @@
 typedef signed char s8;
 typedef int s32;
 
-s32 func_09AB36E8_game_task(Unk09C121B0 *p, void *e) {
+s32 func_09AB36E8_game_task(Unk09C121B0 *p, Unk09AB38F0_1 *e) {
     s32 i;
 
     if (p->unk208 >= 32) {

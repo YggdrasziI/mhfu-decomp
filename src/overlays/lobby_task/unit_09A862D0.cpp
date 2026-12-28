@@ -512,15 +512,15 @@ void func_09A862D0_lobby_task(Unk09B23820 *o) {
     case 0x17: {
         s32 n = 0;
         s32 i = 0;
-        char *p = (char *)o;
+        Unk09B23820 *p = o;
 
         for (; i < 6; i++) {
             char *e = func_09A88370_lobby_task(o, i);
 
             if (e != 0) {
                 n++;
-                *(u16 *)(p + 0x800) = *(u16 *)(e + 0x18);
-                p += 2;
+                *(u16 *)((char *)p + 0x800) = *(u16 *)(e + 0x18);
+                (char *)p += 2;
             }
         }
         o->unk8BA[12] = n;

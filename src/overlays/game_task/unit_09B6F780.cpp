@@ -212,7 +212,7 @@ void Unk089BD3A0::func_09B6F780_game_task() {
     UnkObj_A *owner;
     Unk089BD3A0_F0 *sub;
     Unk09BFE6E0 *e;
-    char *k;
+    Unk08979448_0 *k;
     f32 base;
     f32 amp;
     f32 amp2;
@@ -238,9 +238,9 @@ void Unk089BD3A0::func_09B6F780_game_task() {
         }
         this->func_09B703C8_game_task();
         k = sub->unk30;
-        base = *(f32 *)(k + 4);
-        amp = *(f32 *)(k + 8);
-        amp2 = *(f32 *)(k + 0xC);
+        base = k->unk4;
+        amp = k->unk8;
+        amp2 = k->unkC;
         if (sub->unk36 & 0x10) {
             amp2 *= 2.0f;
         }

@@ -30,9 +30,9 @@ extern s32 func_08866284(UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08883DE4(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
-static inline s32 play(char *p, s32 v) {
-    return func_08883DE4(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)p), 0, p + 0x200,
-                         *(s32 *)(p + 0x408), *(s32 *)(p + 0x40C), 0, 0);
+static inline s32 play(Unk09A652A0 *p, s32 v) {
+    return func_08883DE4(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)p), 0, (char *)&p->unk200,
+                         p->unk408, p->unk40C, 0, 0);
 }
 
 s32 func_09C56938_game_sub(Unk09A652A0 *p, s32 mode) {
@@ -47,43 +47,43 @@ s32 func_09C56938_game_sub(Unk09A652A0 *p, s32 mode) {
 
     q = D_089A9448[*(u8 *)&p->unk4E0].t[0];
     a = *(s8 *)((s32)q + p->unk536[0]);
-    b = (*(s8 **)((char *)D_089A9458 + *(u8 *)&p->unk4E0 * 20))[p->unk536[5]];
-    c = (*(s8 **)((char *)D_089A9450 + *(u8 *)&p->unk4E0 * 20))[p->unk536[3]];
-    d = (*(s8 **)((char *)D_089A9454 + *(u8 *)&p->unk4E0 * 20))[p->unk536[4]];
+    b = D_089A9458[*(u8 *)&p->unk4E0].t[0][p->unk536[5]];
+    c = D_089A9450[*(u8 *)&p->unk4E0].t[0][p->unk536[3]];
+    d = D_089A9454[*(u8 *)&p->unk4E0].t[0][p->unk536[4]];
     r = 0;
     if ((func_08865BAC((UnkObj_A *)p) & 0xFF) == 1) {
         switch (mode) {
         case 0:
             if (a != c && c != 0) {
                 v = c * 2 + (func_088900C4(D_08A631A0, 1) & 1);
-                r = play((char *)p, v);
+                r = play(p, v);
             }
             if (a != b && c != b && b != 0) {
                 v = b * 2 + (func_088900C4(D_08A631A0, 1) & 1);
-                r = play((char *)p, v);
+                r = play(p, v);
             }
             if (a != 0) {
                 v = a * 2 + (func_088900C4(D_08A631A0, 1) & 1);
-                r = play((char *)p, v);
+                r = play(p, v);
             }
             break;
         case 2:
             if (c != 0 && c != a) {
                 v = c * 2 + (func_088900C4(D_08A631A0, 1) & 1);
-                r = play((char *)p, v);
+                r = play(p, v);
             }
             break;
         case 4:
             if (b != 0 && b != c && b != a) {
                 v = b * 2 + (func_088900C4(D_08A631A0, 1) & 1);
-                r = play((char *)p, v);
+                r = play(p, v);
             }
             break;
         case 3:
             if (d != 0) {
                 x = D_089A9448[*(u8 *)&p->unk4E0].t[mode];
                 v = x[p->unk536[4]] * 2 + (func_088900C4(D_08A631A0, 1) & 1);
-                r = play((char *)p, v);
+                r = play(p, v);
             }
             break;
         }

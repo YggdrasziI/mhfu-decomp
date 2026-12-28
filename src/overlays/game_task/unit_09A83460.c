@@ -18,8 +18,8 @@ typedef float f32;
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
-extern char *func_09A84AF0_game_task(Unk09A652A0 *, Unk09A652A0 *);
-extern void func_09A84CE0_game_task(Unk09A652A0 *, UnkObj_A *, char *, Vec *);
+extern UnkRec28_B *func_09A84AF0_game_task(Unk09A652A0 *, Unk09A652A0 *);
+extern void func_09A84CE0_game_task(Unk09A652A0 *, UnkObj_A *, UnkRec28_B *, Vec *);
 extern u8 func_09A87428_game_task(Unk09A652A0 *, UnkObj_A *);
 
 static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
@@ -62,9 +62,9 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-char *func_09A83460_game_task(Unk089BB330 *self, u32 a0, u32 b, s32 c) {
+Unk09AC46B0 *func_09A83460_game_task(Unk089BB330 *self, u32 a0, u32 b, s32 c) {
     u32 a;
-    char *best;
+    Unk09AC46B0 *best;
     Vec v;
     s32 i;
     s32 m;
@@ -72,7 +72,7 @@ char *func_09A83460_game_task(Unk089BB330 *self, u32 a0, u32 b, s32 c) {
     u8 found;
     Unk09AC46B0 *e;
     s32 j;
-    char *r;
+    UnkRec28_B *r;
     u8 k;
 
     a = a0;
@@ -112,23 +112,23 @@ char *func_09A83460_game_task(Unk089BB330 *self, u32 a0, u32 b, s32 c) {
             continue;
         }
         func_09A84CE0_game_task((Unk09A652A0 *)self, (UnkObj_A *)e, r, &v);
-        d = dist_xz(&self->unk200, &v) - *(f32 *)(r + 0xC) * e->unk220.x;
+        d = dist_xz(&self->unk200, &v) - r->unkC * e->unk220.x;
         k = func_09A87428_game_task((Unk09A652A0 *)self, (UnkObj_A *)e);
         if (k == 1) {
             if (d < (f32)a) {
-                best = (char *)e;
+                best = e;
                 a = (u32)d;
             }
         } else if (e->unk280 == 2) {
             if (d < (f32)b &&
-                v.y - *(f32 *)(r + 0xC) * e->unk220.x < 300.0f + self->unk200.y &&
+                v.y - r->unkC * e->unk220.x < 300.0f + self->unk200.y &&
                 d < (f32)a) {
-                best = (char *)e;
+                best = e;
                 a = (u32)d;
             }
         } else if (e->unk280 != 4) {
             if (d < (f32)a) {
-                best = (char *)e;
+                best = e;
                 a = (u32)d;
             }
         }

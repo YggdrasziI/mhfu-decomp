@@ -20,7 +20,7 @@ typedef int s32;
 typedef void (Unk089BACBC::*PMF)();
 extern "C" {
 
-void Unk089BE2F0::func_09CBEFE0_game_sub(char *arg1) {
+void Unk089BE2F0::func_09CBEFE0_game_sub(Unk089BE2F0_34 *arg1) {
     PMF pm;
     this->unk4 = 3;
     this->unk8 = 0;

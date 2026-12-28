@@ -77,7 +77,7 @@ s16 func_0885D300(Unk08A62C54 *arg0, Unk088CE05C *arg1, u8 arg2, u8 arg3) {
     g = D_089CC438;
     if ((s32)((g->unk6AF14 & 4) != 0) == 1
         || (s32)((g->unk6AF14 & 8) != 0) == 1
-        || (s32)(*(u16 *)((char *)arg1 + 0x1E6) == (u8)(char)g->unk28) == 0
+        || (s32)(arg1->unk1E6 == (u8)(char)g->unk28) == 0
         || arg3 == 1) {
         i = 0;
         dst = buf;

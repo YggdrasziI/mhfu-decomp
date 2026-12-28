@@ -182,6 +182,17 @@ typedef struct Unk089BE4B0_34 {
     /* 0x10 */ Vec unk10[2];
 } Unk089BE4B0_34;
 
+typedef struct Unk089BE2F0_34 {
+    /* 0x0 */ unsigned char unk0;
+    char pad1[0x1];
+    /* 0x2 */ unsigned short unk2; /* range of the random part of unk4 */
+    /* 0x4 */ float unk4; /* radius */
+    /* 0x8 */ float unk8;
+    char padC[0x4];
+    /* 0x10 */ Vec unk10; /* position */
+    /* 0x20 */ Vec unk20; /* range of the random part of unk10 */
+} Unk089BE2F0_34;
+
 typedef struct Unk089BE4D0_34 {
     /* 0x0 */ unsigned short unk0;
     /* 0x2 */ unsigned short unk2;
@@ -539,7 +550,7 @@ struct Unk089BE2D0 : public Unk089BACBC {
 struct Unk089BE2F0 : public Unk089BACBC {
     Unk089BE2F0() { unk18 = 0x9; }
     /* its implicit destructor: func_09CBF7E8_game_sub */
-    /* 0x34 */ char *unk34;
+    /* 0x34 */ Unk089BE2F0_34 *unk34;
     /* 0x38 */ unsigned char unk38;
     char pad39[0x1];
     /* 0x3A */ unsigned short unk3A;
@@ -548,7 +559,7 @@ struct Unk089BE2F0 : public Unk089BACBC {
     /* 0x40 */ Vec unk40;
     /* 0x50 */ Vec unk50;
     /* 0x60 */ Vec unk60;
-    void func_09CBEFE0_game_sub(char *);
+    void func_09CBEFE0_game_sub(Unk089BE2F0_34 *);
     /* func_09CBF070_game_sub */ virtual void vfunc_0C();
     /* func_09CBF3C8_game_sub */ virtual void vfunc_10();
     /* func_09CBF450_game_sub */ virtual void vfunc_14();

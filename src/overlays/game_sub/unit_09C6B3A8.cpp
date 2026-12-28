@@ -16,7 +16,7 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-extern "C" void func_09AB3B08(Unk09C121B0 *tbl, Vec *e);
+extern "C" void func_09AB3B08(Unk09C121B0 *tbl, Unk09AB38F0_1 *e);
 extern "C" Unk089CC438 *D_089CC438;
 extern "C" Unk09C121B0 *D_09C121B0;
 

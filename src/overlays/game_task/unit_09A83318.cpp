@@ -14,12 +14,12 @@ typedef unsigned short u16;
 
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_09A83460_game_task(Unk09A652A0 *, s32, s32, s32);
-extern char *func_09A83870_game_task(Unk09A652A0 *, s32, s32, s32);
+extern Unk09AC46B0 *func_09A83460_game_task(Unk09A652A0 *, s32, s32, s32);
+extern Unk09AC46B0 *func_09A83870_game_task(Unk09A652A0 *, s32, s32, s32);
 
-char *func_09A83318_game_task(Unk089BB330 *self, s32 a, s32 b, s32 c) {
-    char *result;
-    char *e;
+Unk09AC46B0 *func_09A83318_game_task(Unk089BB330 *self, s32 a, s32 b, s32 c) {
+    Unk09AC46B0 *result;
+    Unk09AC46B0 *e;
 
     result = 0;
     self->unk1218 = -1;
@@ -28,18 +28,18 @@ char *func_09A83318_game_task(Unk089BB330 *self, s32 a, s32 b, s32 c) {
     }
     if (func_088900C4(D_08A631A0, 1) % 100 < self->unk11EB) {
         if ((e = func_09A83870_game_task(self, b, c, 0)) != 0) {
-            self->unk1218 = *(s16 *)(e + 0x4AC);
+            self->unk1218 = e->unk4AC;
             result = e;
         } else if ((e = func_09A83460_game_task(self, a, c, 0)) != 0) {
-            self->unk1218 = *(s16 *)(e + 0x4AC);
+            self->unk1218 = e->unk4AC;
             result = e;
         }
     } else {
         if ((e = func_09A83460_game_task(self, a, c, 0)) != 0) {
-            self->unk1218 = *(s16 *)(e + 0x4AC);
+            self->unk1218 = e->unk4AC;
             result = e;
         } else if ((e = func_09A83870_game_task(self, b, c, 0)) != 0) {
-            self->unk1218 = *(s16 *)(e + 0x4AC);
+            self->unk1218 = e->unk4AC;
             result = e;
         }
     }

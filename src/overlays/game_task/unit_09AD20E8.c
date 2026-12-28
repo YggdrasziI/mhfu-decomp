@@ -21,16 +21,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Pt {
-    Vec pos;
-    f32 r;
-    u8 b14;
-    u8 b15;
-    u8 b16;
-    u8 pad17;
-    u16 h18;
-} Pt;
-
 typedef struct Pl {
     char pad0[0x4];
     s32 w4;
@@ -50,7 +40,7 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Unk09BC7E90 D_09BC7E90_game_task[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Pt *, Vec *, u16);
+extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Unk09AB38F0_1 *, Vec *, u16);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -73,7 +63,7 @@ u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
     s32 j;
     Unk09BC7E90 *t;
     Pl *p;
-    Pt *e;
+    Unk09AB38F0_1 *e;
     u8 r;
     f32 d;
     Vec a;
@@ -102,9 +92,9 @@ u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
             found = 0;
             do {
                 e = D_09C121B0_game_task->unk88[(u8)j];
-                if (e != 0 && e->h18 == o->unk29A) {
-                    dist3(&e->pos, &o->unk200, &d);
-                    if (!(d > e->r)) {
+                if (e != 0 && e->unk18 == o->unk29A) {
+                    dist3(&e->unk0, &o->unk200, &d);
+                    if (!(d > e->unk10)) {
                         found = 1;
                         if (best == -1.0f) {
                             best = d;
@@ -136,9 +126,9 @@ u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
         r = func_09C3E2D0(D_09D1A060, &a, e, &hit, o->unk27C);
     }
     if (r == 0) {
-        o->unk54C = e->b14;
-        o->unk54D = e->b15;
-        o->unk574 = e->b16;
+        o->unk54C = e->unk14;
+        o->unk54D = e->unk15;
+        o->unk574 = e->unk16;
         return 1;
     }
     o->unk54C = 0xFF;

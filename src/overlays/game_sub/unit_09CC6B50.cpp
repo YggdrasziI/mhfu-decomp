@@ -316,11 +316,11 @@ void Unk089BE4B0::vfunc_14() {
     v.w = 0.0f;
     {
         u8 k = this->unk38;
-        Unk089BE4B0_34 *t = (Unk089BE4B0_34 *)this->unk34;
-        char *a = (char *)t + k * 16;
-        char *b = (char *)t + (u8)!k * 16;
-        v.x = *(f32 *)(b + 0x10) - *(f32 *)(a + 0x10);
-        v.z = *(f32 *)(b + 0x18) - *(f32 *)(a + 0x18);
+        Unk089BE4B0_34 *t = this->unk34;
+        Vec *a = &t->unk10[k];
+        Vec *b = &t->unk10[(u8)!k];
+        v.x = b->x - a->x;
+        v.z = b->z - a->z;
     }
     vec_normalize(&v);
     this->unk3C = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;

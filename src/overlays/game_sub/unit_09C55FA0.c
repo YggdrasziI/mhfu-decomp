@@ -21,10 +21,14 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089A9448[];
-extern char *D_089A9450[];
-extern char *D_089A9454[];
-extern char *D_089A9458[];
+typedef struct {
+    char *t[5];
+} Tbl;
+
+extern Tbl D_089A9448[];
+extern Tbl D_089A9450[];
+extern Tbl D_089A9454[];
+extern Tbl D_089A9458[];
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
@@ -44,14 +48,14 @@ s32 func_09C55FA0_game_sub(Unk09A652A0 *arg0, s32 arg1) {
     s32 v;
     char *p;
 
-    p = *(char **)((char *)D_089A9448 + arg0->unk4E0 * 20);
+    p = D_089A9448[arg0->unk4E0].t[0];
     a = p[arg0->unk536[0]];
     ret = 0;
-    d = (*(char **)((char *)D_089A9458 + arg0->unk4E0 * 20))[arg0->unk536[5]];
-    c = (*(char **)((char *)D_089A9450 + arg0->unk4E0 * 20))[arg0->unk536[3]];
-    b = (*(char **)((char *)D_089A9454 + arg0->unk4E0 * 20))[arg0->unk536[4]];
+    d = D_089A9458[arg0->unk4E0].t[0][arg0->unk536[5]];
+    c = D_089A9450[arg0->unk4E0].t[0][arg0->unk536[3]];
+    b = D_089A9454[arg0->unk4E0].t[0][arg0->unk536[4]];
     flags = 0;
-    if ((s32)((*(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1 &&
+    if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1 &&
         (s32)(arg0->unk1E6 == D_089CC438->unk28) == 0) {
         if (func_08851CC8(D_089CC438, 0) == 1) {
             flags |= 1;
@@ -108,7 +112,7 @@ s32 func_09C55FA0_game_sub(Unk09A652A0 *arg0, s32 arg1) {
             if (b == 0 || ((flags & 1) && a != 0)) {
                 break;
             }
-            p = *(char **)((char *)D_089A9448 + arg0->unk4E0 * 20 + arg1 * 4);
+            p = D_089A9448[arg0->unk4E0].t[arg1];
             v = p[arg0->unk536[4]] * 2 + (func_088900C4(D_08A631A0, 1) & 1);
             ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, &arg0->unk200,
                                 arg0->unk408, arg0->unk40C, 0, 0);

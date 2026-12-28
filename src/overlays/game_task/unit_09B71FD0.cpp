@@ -24,38 +24,38 @@ static inline u16 cur_id(Unk089CC438 *g) {
 }
 
 void Unk089BD3A0::func_09B71FD0_game_task() {
-    char *e = (char *)this + 0xF0;
+    Unk089BD3A0_F0 *e = &this->unkF0;
     Unk09BFE6E0 *row = &D_09BFE6E0_game_task[this->unkD];
 
-    switch (*(u8 *)(e + 0x26)) {
+    switch (e->unk26) {
     case 0:
         if (this->unkC2 > D_09BFED40_game_task[row->unk3] || this->unk8A > 0) {
-            *(u8 *)(e + 0x26) += 1;
+            e->unk26 += 1;
             if (this->unkE0 == 0 && this->unk18 == cur_id(D_089CC438)) {
                 func_09C859A8(&this->unk40, this->unk90, &this->unk50, 4, 0);
             }
         }
         break;
     case 1:
-        *(u8 *)(e + 0x26) += 1;
+        e->unk26 += 1;
         break;
     }
     if (row->unk6 != 0) {
-        switch (*(u8 *)(e + 0x27)) {
+        switch (e->unk27) {
         case 0:
-            *(u8 *)(e + 0x27) += 1;
+            e->unk27 += 1;
             this->func_09B72898_game_task();
             break;
         case 1:
             if (row->unk22 == 8 || row->unk22 == 6) {
                 if ((this->unk8A < row->unk23) == 0) {
-                    *(u8 *)(e + 0x27) += 1;
+                    e->unk27 += 1;
                 } else {
                     this->func_09B72960_game_task();
                 }
             } else {
                 if (this->unk8A > 0) {
-                    *(u8 *)(e + 0x27) += 1;
+                    e->unk27 += 1;
                 } else {
                     this->func_09B72960_game_task();
                 }

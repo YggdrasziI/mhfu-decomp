@@ -491,4 +491,15 @@ typedef struct {
     unsigned short unkE;
 } UnkRec10_E;
 
+/* Element of the tables of D_08979448, one table by class of weapon (role read from func_0885CE38). */
+typedef struct Unk08979448_0 {
+    /* 0x0 */ short unk0;
+    char pad2[0x2];
+    /* 0x4 */ float unk4;
+    /* 0x8 */ float unk8;
+    /* 0xC */ float unkC;
+    char pad10[0x4];
+    /* 0x14 */ float unk14;
+} Unk08979448_0;
+
 #endif

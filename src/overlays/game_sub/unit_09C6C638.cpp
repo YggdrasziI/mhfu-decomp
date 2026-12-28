@@ -44,7 +44,7 @@ extern Unk09C121B0 *D_09C121B0;
 extern Unk08A631A0 *D_08A631A0;
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
-void func_09AB3748(Unk09C121B0 *p);
+void func_09AB3748(Unk09C121B0 *p, Unk09AB38F0_1 *);
 u16 func_088900C4(Unk08A631A0 *, s32);
 
 void Unk089BDD50::func_09C6C638_game_sub() {
@@ -59,23 +59,23 @@ void Unk089BDD50::func_09C6C638_game_sub() {
     e = this->unk60;
     switch (this->unk2A) {
     case 0:
-        this->unk1F0 = 0x44BB8000;
-        this->unk1F6 = 1;
+        this->unk1E0.unk10 = 1500.0f;
+        this->unk1E0.unk16 = 1;
         break;
     case 1:
-        this->unk1F0 = 0x453B8000;
-        this->unk1F6 = 2;
+        this->unk1E0.unk10 = 3000.0f;
+        this->unk1E0.unk16 = 2;
         break;
     }
-    this->unk1FA = 0x2B2;
-    this->unk1F8 = this->unk200;
+    this->unk1E0.unk1A = 0x2B2;
+    this->unk1E0.unk18 = this->unk200;
     w = 0.0f;
     z = this->unk10.z;
     y = this->unk10.y;
     x = this->unk10.x;
     {
         f32 *px = &x;
-        Vec *dst = &this->unk1E0;
+        Vec *dst = &this->unk1E0.unk0;
         f32 *py = &y;
         f32 *pz = &z;
         f32 *pw = &w;
@@ -87,7 +87,7 @@ void Unk089BDD50::func_09C6C638_game_sub() {
             sv.q C000, 0(dst)
         }
     }
-    func_09AB3748(D_09C121B0);
+    func_09AB3748(D_09C121B0, &this->unk1E0);
     for (i = 0; i < 3; i++, e++) {
         e->unk20 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 12, (this->unk48 & 4) != 0);
         if (e->unk20 != 0) {

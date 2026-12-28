@@ -17,9 +17,9 @@ s32 func_09B62848_game_task(Unk09AC46B0 *arg0) {
     s32 i;
 
     for (i = 0; i < 24; i++) {
-        u16 id = *(u16 *)((char *)arg0 + 0x796);
+        u16 id = *(u16 *)&arg0->unk790[6];
         if (id != 0) {
-            sum += *(s16 *)((char *)arg0 + 0x798) * D_0899D198[id].unkC;
+            sum += *(s16 *)&arg0->unk790[8] * D_0899D198[id].unkC;
         }
         (char *)arg0 += 4;
     }

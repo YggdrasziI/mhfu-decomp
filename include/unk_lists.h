@@ -2,6 +2,7 @@
 #define UNK_LISTS_H
 
 #include "unk_nodes.h"
+#include "unk_places.h"
 #include "unk_mtx.h"
 
 struct Unk09A652A0;
@@ -221,7 +222,7 @@ struct Unk089BD2D4 : public Unk09C18FD0_502C {
     /* func_09B699B8_game_task */ virtual void vfunc_3C();
     /* func_09B699D0_game_task */ virtual void vfunc_40();
     void func_09B69360_game_task(struct Unk09AC46B0 *, int);
-    void func_09B693F0_game_task(char *, int);
+    void func_09B693F0_game_task(Unk09D19760_19030_0 *, int);
     void func_09B694A0_game_task(UnkObj_A *, Vec *, int);
 };
 
@@ -301,7 +302,7 @@ struct Unk089BD3A0_F0 {
     /* 0x27 */ unsigned char unk27;
     /* 0x28 */ float unk28;
     /* 0x2C */ float unk2C;
-    /* 0x30 */ char *unk30;
+    /* 0x30 */ Unk08979448_0 *unk30;
     /* 0x34 */ unsigned char unk34;
     char pad35[0x1];
     /* 0x36 */ unsigned short unk36;
@@ -1346,16 +1347,7 @@ struct Unk089BDD50 : public Unk09D19760_19030_0 {
         Unk089BDD50_60 unk60[6]; /* as many as the space holds: the number is not proven */
         Unk089BDD50_60_2 unk60_2[4];
     };
-    /* 0x1E0 */ Vec unk1E0;
-    /* 0x1F0 */ int unk1F0;
-    /* 0x1F4 */ unsigned char unk1F4;
-    /* 0x1F5 */ unsigned char unk1F5;
-    /* 0x1F6 */ unsigned char unk1F6;
-    /* 0x1F7 */ unsigned char unk1F7;
-    /* 0x1F8 */ short unk1F8;
-    /* 0x1FA */ short unk1FA;
-    /* 0x1FC */ short unk1FC;
-    char pad1FE[0x2];
+    /* 0x1E0 */ Unk09AB38F0_1 unk1E0; /* in the lists of Unk09C121B0 */
     /* 0x200 */ unsigned short unk200;
     char pad202[0x2];
     /* 0x204 */ void (Unk089BDD50::*unk204)(Unk09D19760_19BC0 *); /* called by the function of slot 0x10 */
@@ -1438,13 +1430,7 @@ struct Unk089BDDA0_60 {
 struct Unk089BDDA0 : public Unk09D19760_19030_0 {
     /* func_09C75250_game_sub */ virtual ~Unk089BDDA0();
     /* 0x60 */ Unk089BDDA0_60 unk60[7]; /* as many as the size of the class holds: the number is not proven */
-    /* 0x220 */ Vec unk220;
-    /* 0x230 */ float unk230;
-    /* 0x234 */ unsigned char unk234;
-    char pad235[0x3];
-    /* 0x238 */ unsigned short unk238;
-    /* 0x23A */ short unk23A;
-    char pad23C[0x4];
+    /* 0x220 */ Unk09AB38F0_1 unk220; /* in the list unk188 of Unk09C121B0 */
     /* func_09C75A78_game_sub */ virtual void vfunc_10(Unk09D19760_19BC0 *);
     /* func_09C766E0_game_sub */ virtual void vfunc_14();
     /* func_09C76838_game_sub */ virtual void vfunc_1C();
@@ -2392,9 +2378,7 @@ struct Unk089BEA24 : public Unk09D19760_19030_0 {
 /* table D_089BEA4C */
 struct Unk089BEA4C : public Unk09C18FD0_502C {
     /* func_09D30358_em20 */ virtual ~Unk089BEA4C();
-    char padE0[0x1A];
-    /* 0xFA */ short unkFA;
-    char padFC[0x4];
+    /* 0xE0 */ Unk09AB38F0_1 unkE0; /* in the list unk188 of Unk09C121B0 */
     /* func_09D2FF70_em20 */ virtual void vfunc_20();
     /* func_09D30170_em20 */ virtual void vfunc_24();
     /* func_09D30298_em20 */ virtual void vfunc_28();

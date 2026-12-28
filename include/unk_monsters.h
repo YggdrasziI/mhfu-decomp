@@ -2,14 +2,8 @@
 #define UNK_MONSTERS_H
 
 #include "unk_objects.h"
+#include "unk_places.h"
 #include "unk_singleton.h"
-
-/* func_09AB38F0_game_task (parameter 1) */
-typedef struct Unk09AB38F0_1 {
-    /* 0x0 */ Vec unk0;
-    /* 0x10 */ float unk10; /* radius */
-    /* 0x14 */ unsigned char unk14; /* character */
-} Unk09AB38F0_1;
 
 /* Element of the first list of Unk09C121B0, held by the part of some kinds (unk_kinds.h). func_09AC76C8_game_task looks for
  * one in the area of a monster, made by another monster of the same family (role read from the code). */
@@ -44,9 +38,9 @@ typedef struct Unk09C121B0 {
     /* 0x80 */ signed char unk80; /* number of elements of unk0 */
     char pad81[0x3];
     /* 0x84 */ int unk84;
-    /* 0x88 */ void *unk88[32]; /* added by func_09AB36E8, removed by func_09AB3AC8 */
-    /* 0x108 */ void *unk108[32]; /* added by func_09AB3748, removed by func_09AB3B08; time left at 0x1A */
-    /* 0x188 */ void *unk188[32]; /* added by func_09AB37A8, removed by func_09AB3B48; time left at 0x1A */
+    /* 0x88 */ Unk09AB38F0_1 *unk88[32]; /* added by func_09AB36E8, removed by func_09AB3AC8 */
+    /* 0x108 */ Unk09AB38F0_1 *unk108[32]; /* added by func_09AB3748, removed by func_09AB3B08; time left at 0x1A */
+    /* 0x188 */ Unk09AB38F0_1 *unk188[32]; /* added by func_09AB37A8, removed by func_09AB3B48; time left at 0x1A */
     /* 0x208 */ signed char unk208; /* number of elements of unk88 */
     /* 0x209 */ signed char unk209; /* number of elements of unk108 */
     /* 0x20A */ signed char unk20A; /* number of elements of unk188 */

@@ -30,9 +30,9 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void Unk089BE0E8::func_09CB6040_game_sub(Unk089BE0E8_60 *rec, Mtx *pos, s16 flag)
 {
-    rec->unk10.x = *(f32 *)((char *)pos + 0x30);
-    rec->unk10.y = *(f32 *)((char *)pos + 0x34);
-    rec->unk10.z = *(f32 *)((char *)pos + 0x38);
+    rec->unk10.x = pos->m[12];
+    rec->unk10.y = pos->m[13];
+    rec->unk10.z = pos->m[14];
     rec->unk6 = 1;
     rec->unk40 = this->unk3C;
     rec->unk7 = 1;

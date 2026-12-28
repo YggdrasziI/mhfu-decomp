@@ -10,17 +10,17 @@ typedef int s32;
 typedef unsigned char u8;
 
 u8 func_09C3B6C0_game_sub(Unk09D1A060 *arg0, Unk09C3B6F8_1 *id) {
-    char *p = (char *)arg0;
+    Unk09D1A060 *p = arg0;
     s32 n = arg0->unk254;
     s32 i = 0;
 
     if (n > 0) {
         do {
-            if (id == *(Unk09C3B6F8_1 **)(p + 0x22C)) {
+            if (id == p->unk22C[0]) {
                 return 1;
             }
             i++;
-            p += 4;
+            (char *)p += 4;
         } while (i < n);
     }
     return 0;

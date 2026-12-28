@@ -13,10 +13,10 @@ typedef float f32;
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-extern void func_09A84CE0_game_task(Unk09A652A0 *, UnkObj_A *, char *, Vec *);
+extern void func_09A84CE0_game_task(Unk09A652A0 *, UnkObj_A *, UnkRec28_B *, Vec *);
 extern u8 func_09A87428_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
-extern char *func_09A84AF0_game_task(Unk09A652A0 *, Unk09A652A0 *);
+extern UnkRec28_B *func_09A84AF0_game_task(Unk09A652A0 *, Unk09A652A0 *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -56,14 +56,14 @@ static inline f32 xz_dist(Vec *p, Vec *q) {
     return d;
 }
 
-char *func_09A83870_game_task(Unk089BB330 *self, u32 best0, u32 lim, s32 flag) {
+Unk09AC46B0 *func_09A83870_game_task(Unk089BB330 *self, u32 best0, u32 lim, s32 flag) {
     u32 best;
-    char *res;
+    Unk09AC46B0 *res;
     s32 i;
     Unk09AC46B0 *e;
     s32 j;
     s32 k;
-    char *r;
+    UnkRec28_B *r;
     f32 d;
     Vec v;
 
@@ -103,22 +103,22 @@ char *func_09A83870_game_task(Unk089BB330 *self, u32 best0, u32 lim, s32 flag) {
             continue;
         }
         func_09A84CE0_game_task((Unk09A652A0 *)self, (UnkObj_A *)e, r, &v);
-        d = xz_dist(&self->unk200, &v) - *(f32 *)(r + 0xC) * e->unk220.x;
+        d = xz_dist(&self->unk200, &v) - r->unkC * e->unk220.x;
         if (func_09A87428_game_task((Unk09A652A0 *)self, (UnkObj_A *)e) == 1) {
             if (d < (f32)best) {
-                res = (char *)e;
+                res = e;
                 best = (u32)d;
             }
         } else if (e->unk280 == 2) {
             if (d < (f32)lim &&
-                v.y - *(f32 *)(r + 0xC) * e->unk220.x < 300.0f + self->unk200.y &&
+                v.y - r->unkC * e->unk220.x < 300.0f + self->unk200.y &&
                 d < (f32)best) {
-                res = (char *)e;
+                res = e;
                 best = (u32)d;
             }
         } else if (e->unk280 != 4) {
             if (d < (f32)best) {
-                res = (char *)e;
+                res = e;
                 best = (u32)d;
             }
         }

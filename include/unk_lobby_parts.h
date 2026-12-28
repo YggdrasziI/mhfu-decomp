@@ -250,7 +250,10 @@ typedef struct Unk09B22D70_12B10 {
     /* 0x2C */ unsigned char unk2C;
     /* 0x2D */ unsigned char unk2D;
     /* 0x2E */ unsigned char unk2E;
-    /* 0x30 */ int unk30; /* a colour */
+    /* 0x30 */ union { /* a colour */
+        int unk30;
+        unsigned char unk30_0[4];
+    };
     /* 0x34 */ char *unk34;
     /* 0x38 */ int unk38;
     /* 0x3C */ signed char unk3C;

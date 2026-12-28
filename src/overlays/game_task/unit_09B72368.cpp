@@ -20,7 +20,7 @@ extern f32 D_0897946C;
 extern f32 D_08979484;
 
 s32 Unk089BD3A0::func_09B72368_game_task() {
-    char *e = (char *)this + 0xF0;
+    Unk089BD3A0_F0 *e = &this->unkF0;
     Unk09BFE6E0 *row = &D_09BFE6E0_game_task[this->unkD];
     s32 ret = 0;
     s16 *t;
@@ -31,29 +31,29 @@ s32 Unk089BD3A0::func_09B72368_game_task() {
         return ret;
     }
     t = D_09BFECF0_game_task[row->unk4];
-    k = *(f32 *)(*(char **)(e + 0x30) + 0x14);
-    if (*(u8 *)(e + 0x34) & 0x10) {
+    k = e->unk30->unk14;
+    if (e->unk34 & 0x10) {
         k += D_089CC018;
     }
-    if (*(u8 *)(e + 0x34) & 0x20) {
-        if (*(u8 *)(e + 0x39) == 0) {
+    if (e->unk34 & 0x20) {
+        if (e->unk39 == 0) {
             k += D_08979484;
         } else {
             k += D_0897946C;
         }
     }
-    while (*(u8 *)(e + 1) != 0xFF) {
-        lim = k * (f32)t[*(u8 *)(e + 1)];
+    while (e->unk1 != 0xFF) {
+        lim = k * (f32)t[e->unk1];
         if (!((f32)this->unkC2 > lim)) {
             break;
         }
         ret = 1;
         if (lim < 0.0f) {
-            *(u8 *)(e + 1) = 0xFF;
+            e->unk1 = 0xFF;
             this->unk14 = 0;
             break;
         }
-        *(u8 *)(e + 1) += 1;
+        e->unk1 += 1;
     }
     return ret;
 }

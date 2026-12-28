@@ -161,8 +161,8 @@ extern u8 func_088DAE98(Obj *, s32);
 extern s32 func_088D852C(Obj *, u16, f32, f32);
 extern Obj *func_09A83318_game_task(Obj *, s32, s32, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_09A83460_game_task(Obj *, s32, s32, s32);
-extern char *func_09A83870_game_task(Obj *, s32, s32, s32);
+extern Unk09AC46B0 *func_09A83460_game_task(Obj *, s32, s32, s32);
+extern Unk09AC46B0 *func_09A83870_game_task(Obj *, s32, s32, s32);
 extern Pair *func_08856884(Unk089CC438 *, s32);
 extern u8 func_09A84A10_game_task(Obj *);
 extern u8 func_09A6F278_game_task(Obj *, u8);
@@ -179,8 +179,8 @@ void func_09A75A80_game_task(Obj *p);
 
 void func_09A75A80_game_task(Obj *p) {
     Obj *s;
-    char *r1;
-    char *r2;
+    Unk09AC46B0 *r1;
+    Unk09AC46B0 *r2;
     u8 found;
     s16 i;
     u8 ok;

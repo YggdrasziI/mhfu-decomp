@@ -43,14 +43,14 @@ extern s32 D_09B02D30_lobby_task;
 extern u16 D_09B01BE0_lobby_task[];
 
 void func_09A62B88_lobby_task(Unk09B22D70_12B10 *arg0) {
-    char *obj = (char *)arg0;
+    Unk09B22D70_12B10 *obj = arg0;
     Unk09CD0610 st;
     Unk0882F580_1 box;
     char buf[0x20];
     s16 y;
     s32 i;
 
-    if (*(s8 *)(obj + 0x2) != 0) {
+    if (obj->unk2 != 0) {
         st.unk0 = D_09B02D20_lobby_task;
         st.unk2 = D_09B02D22_lobby_task;
         st.unk4 = D_09B02D24_lobby_task;
@@ -61,15 +61,15 @@ void func_09A62B88_lobby_task(Unk09B22D70_12B10 *arg0) {
         st.unkC = D_09B02D2C_lobby_task;
         st.unk10 = D_09B02D30_lobby_task;
         st.unkA = D_09B02D2A_lobby_task;
-        st.unkA = *(u8 *)(obj + 0xA);
+        st.unkA = obj->unkA;
         sprintf(buf, D_09B02C48_lobby_task,
                       func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, D_09B01B04_lobby_task));
         func_0882FA24(&box, (char *)&st, buf, 0, 0);
         box.unk24 = func_08853004(D_089CC438, buf, box.unk0 + (box.unk4 / 2), 0xE);
-        func_0882F580(D_089CBBEC, &box, buf, *(u8 *)(obj + 0x9), 0xFF, 5);
+        func_0882F580(D_089CBBEC, &box, buf, obj->unk9, 0xFF, 5);
         y = box.unkE;
-        for (i = 0; i < *(u8 *)(obj + 0xA); i++) {
-            u8 *p = (u8 *)(obj + i + 0x40);
+        for (i = 0; i < obj->unkA; i++) {
+            u8 *p = &obj->unk40[i];
 
             func_08890E38(D_08A631A8, *p == D_089CC438->unk4A0.unk6A14B ? 5 : 0);
             func_08891474(D_08A631A8, (s16)box.unkC, y,

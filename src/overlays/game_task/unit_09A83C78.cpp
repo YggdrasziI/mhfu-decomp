@@ -11,11 +11,11 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-extern u8 func_09A87428_game_task(char *, UnkObj_A *);
-u8 func_09A83C78_game_task(char *self, Unk09AC46B0 *e);
+extern u8 func_09A87428_game_task(Unk089BB330 *, UnkObj_A *);
+u8 func_09A83C78_game_task(Unk089BB330 *self, Unk09AC46B0 *e);
 }
 
-u8 func_09A83C78_game_task(char *self, Unk09AC46B0 *e)
+u8 func_09A83C78_game_task(Unk089BB330 *self, Unk09AC46B0 *e)
 {
     u8 r = 0;
     s32 i;
@@ -24,7 +24,7 @@ u8 func_09A83C78_game_task(char *self, Unk09AC46B0 *e)
 
     if (e != 0) {
         if ((s32)((e->unk638 & 4) != 0) == 0) {
-        if ((s32)(*(u16 *)(self + 0x29A) == e->unk29A) == 0 || e->unk298 == 5) {
+        if ((s32)(self->unk29A == e->unk29A) == 0 || e->unk298 == 5) {
             r = 1;
         }
         if (func_09A87428_game_task(self, e) == 0) {
@@ -33,10 +33,9 @@ u8 func_09A83C78_game_task(char *self, Unk09AC46B0 *e)
             }
             if (e->unk3CF == 2) {
                 for (i = 0; i < 20; i++) {
-                    if (*(char **)(self + 0x1224) == (char *)e && *(u8 *)(self + 0x1229) == 0) {
+                    if (self->unk1224[i].unk0 == e && self->unk1224[i].unk5 == 0) {
                         r = 1;
                     }
-                    self += 8;
                 }
             }
             k = e->unk1E8;

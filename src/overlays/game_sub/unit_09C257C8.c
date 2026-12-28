@@ -67,7 +67,7 @@ void func_09C257C8_game_sub(Unk09CFBBC8 *arg0) {
     s8 len;
     s8 v;
 
-    k = *(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A8C);
+    k = D_08A631A0->unkF7A574;
     v = arg0->unk1F9;
     if (v == -1) {
         return;

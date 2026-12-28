@@ -10,7 +10,7 @@
 typedef signed short s16;
 typedef unsigned char u8;
 
-extern "C" void func_09AB3B48(Unk09C121B0 *t, void *p);
+extern "C" void func_09AB3B48(Unk09C121B0 *t, Unk09AB38F0_1 *p);
 extern "C" Unk09C121B0 *D_09C121B0;
 
 Unk089BDDA0::~Unk089BDDA0() {

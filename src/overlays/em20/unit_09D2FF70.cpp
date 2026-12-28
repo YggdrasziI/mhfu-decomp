@@ -21,7 +21,7 @@ extern "C" {
 extern Unk09C121B0 *D_09C121B0;
 extern char D_09D39588_em20[];
 extern UnkRec28_B *D_09D39150_em20[];
-extern void func_09AB37A8(Unk09C121B0 *, Vec *);
+extern void func_09AB37A8(Unk09C121B0 *, Unk09AB38F0_1 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -79,12 +79,12 @@ void Unk089BEA4C::vfunc_20() {
     }
     this->func_09B671B8_game_task();
     if (o->unkD == 0x16) {
-        vec_copy(&o->unk40, (Vec *)((char *)o + 0xE0));
-        *(f32 *)((char *)o + 0xF0) = 2000.0f;
-        *(u8 *)((char *)o + 0xF4) = 0;
-        o->unkFA = 5;
-        *(u16 *)((char *)o + 0xF8) = o->unk18;
-        func_09AB37A8(D_09C121B0, (Vec *)((char *)o + 0xE0));
+        vec_copy(&o->unk40, &o->unkE0.unk0);
+        o->unkE0.unk10 = 2000.0f;
+        o->unkE0.unk14 = 0;
+        o->unkE0.unk1A = 5;
+        o->unkE0.unk18 = o->unk18;
+        func_09AB37A8(D_09C121B0, &o->unkE0);
     }
     set_pmf(o);
 }

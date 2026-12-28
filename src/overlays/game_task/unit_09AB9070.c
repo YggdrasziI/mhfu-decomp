@@ -40,13 +40,6 @@ typedef struct Elem {
     char pad8[0x10];
 } Elem;
 
-typedef struct Ent {
-    Vec3 p;
-    char padC[8];
-    u8 b14;
-    u8 b15;
-} Ent;
-
 static inline void mtx_identity(Mtx *dst) {
     asm {
         vmidt.q E000
@@ -207,7 +200,7 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
     Unk09AD1BB8_r *q;
     Elem *el;
     Rec20 *rec;
-    Ent *e;
+    Unk09AB38F0_1 *e;
     Unk09C121B0 *g;
     Unk088CE05C *p;
     s32 i;
@@ -413,11 +406,11 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
         if (g->unk208 != 0) {
             for (k = 0; k < 32; k++) {
                 e = g->unk88[k];
-                if (e != 0 && e->b14 == o->unk50C && e->b15 == o->unk50E) {
+                if (e != 0 && e->unk14 == o->unk50C && e->unk15 == o->unk50E) {
                     found = 1;
-                    out->x = e->p.x;
-                    out->y = e->p.y;
-                    out->z = e->p.z;
+                    out->x = e->unk0.x;
+                    out->y = e->unk0.y;
+                    out->z = e->unk0.z;
                     break;
                 }
             }

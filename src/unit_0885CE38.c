@@ -7,6 +7,7 @@
  */
 #include "unk_equip.h"
 #include "unk_empty.h"
+#include "unk_records.h"
 
 typedef int s32;
 typedef short s16;
@@ -15,7 +16,7 @@ typedef unsigned short u16;
 
 extern u8 D_08960B9F[];
 extern s16 D_08960BA4[];
-extern char *D_08979448[];
+extern Unk08979448_0 *D_08979448[];
 extern s16 D_089CC004;
 
 extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
@@ -32,7 +33,7 @@ s16 func_0885CE38(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
     val = base;
     kind = func_0885CD18(arg0, arg1->unk1, arg1->unk2);
     if (kind != 0xA) {
-        val += *(s16 *)(D_08979448[D_08960B9F[arg1->unk2 * 0x1C]] + (arg1->unk4 & 0xF) * 0x18);
+        val += D_08979448[D_08960B9F[arg1->unk2 * 0x1C]][arg1->unk4 & 0xF].unk0;
         if (arg1->unk4 & 0x10) {
             val += D_089CC004;
         }

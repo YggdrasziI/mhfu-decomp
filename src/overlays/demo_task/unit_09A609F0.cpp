@@ -176,7 +176,7 @@ void func_09A609F0_demo_task(Unk089BAC80 *arg0) {
     submitD(D_08A62C40, &d, 2);
 
     c.w[1] = 0x90FFFF;
-    k = *(s32 *)((char *)arg0 + 0x2C);
+    k = arg0->unk2C;
     x = k * 32;
     c.w[0] = x << 16;
     c.w[3] = ((x + 0x1E) << 16) | 0xB8;

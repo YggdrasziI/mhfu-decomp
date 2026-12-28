@@ -20,7 +20,7 @@ void func_08871B34(Unk08A62C7C *arg0, UnkObj_A *arg1) {
     u8 flag;
 
     j = 0;
-    if (*(u8 *)((char *)arg1 + 0x1E8) != 0x12) {
+    if (arg1->unk1E8 != 0x12) {
         return;
     }
     for (i = 0; i < 4; i++, j++) {

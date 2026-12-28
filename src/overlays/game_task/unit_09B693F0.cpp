@@ -17,9 +17,9 @@ typedef float f32;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
-void Unk089BD2D4::func_09B693F0_game_task(char *a, s32 arg2)
+void Unk089BD2D4::func_09B693F0_game_task(Unk09D19760_19030_0 *a, s32 arg2)
 {
-    UnkObj_A *o = (UnkObj_A *)(*(char **)(a + 0xC));
+    UnkObj_A *o = a->unkC;
     Unk09C18FD0 *g;
     Unk09C18FD0_502C *n;
 
@@ -33,9 +33,9 @@ void Unk089BD2D4::func_09B693F0_game_task(char *a, s32 arg2)
     this->unk90[0] = o->unk1F0;
     this->unk90[1] = o->unk1F4;
     this->unk90[2] = o->unk1F8;
-    this->unk40.x = *(f32 *)(a + 0x10);
-    this->unk40.y = *(f32 *)(a + 0x14);
-    this->unk40.z = *(f32 *)(a + 0x18);
+    this->unk40.x = a->unk10.x;
+    this->unk40.y = a->unk10.y;
+    this->unk40.z = a->unk10.z;
     o->unk33D = 0;
     o->unk3F8 = 0;
     this->unk89 = 1;

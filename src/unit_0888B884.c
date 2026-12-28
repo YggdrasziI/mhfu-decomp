@@ -44,7 +44,7 @@ s32 func_0888B884(void *arg0, Unk089CBBE4_A90_20_r *obj, Vec *pos) {
     pd = dist;
     idx = 0;
     i = 0;
-    if (i < (n = *(u8 *)((char *)obj + 0x260))) {
+    if (i < (n = obj->unk260)) {
         pr = &r;
         pv = &v;
         do {
@@ -69,7 +69,7 @@ s32 func_0888B884(void *arg0, Unk089CBBE4_A90_20_r *obj, Vec *pos) {
             pt += 3;
             pd++;
             i++;
-        } while (i < (n = *(u8 *)((char *)obj + 0x260)));
+        } while (i < (n = obj->unk260));
     }
     if (idx != 0 && idx < n - 1) {
         if (dist[idx - 1] < dist[idx + 1]) {

@@ -26,7 +26,7 @@ void func_09C85A58_game_sub(UnkObj_A *arg0, s16 arg1, s32 arg2, u8 arg3, f32 arg
     }
     p = (Unk09D19760_19030_0 *)func_09C85C68_game_sub(arg2);
     if (p != 0) {
-        p->unk2A = *(s32 *)((char *)arg0 + 0x1F4) >> 8;
+        p->unk2A = arg0->unk1F4 >> 8;
         p->unk2B = arg3;
         p->unk3A = arg1;
         *(char * *)&p->unkC = (char *)arg0;

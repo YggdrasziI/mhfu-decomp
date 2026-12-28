@@ -22,7 +22,7 @@ static inline Unk089BD2D4 *make(char *mem) {
     return p;
 }
 
-extern "C" void func_09B62FD0_game_task(Unk09C18FD0 *arg0, char *arg1, s32 arg2) {
+extern "C" void func_09B62FD0_game_task(Unk09C18FD0 *arg0, Unk09D19760_19030_0 *arg1, s32 arg2) {
     char *mem;
     Unk089BD2D4 *p;
 

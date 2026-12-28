@@ -17,7 +17,7 @@ void func_088C3F18(Unk09A4F060 *arg0, char *arg1) {
     Unk09A4F060_0 *a = arg0->unk0;
     o->unk2C = &a->unk1D0;
     o->unk30 = &a->unk70;
-    o->func_09CBEFE0_game_sub(arg1);
+    o->func_09CBEFE0_game_sub((Unk089BE2F0_34 *)arg1);
 }
 
 void func_088C4010(Unk09A4F060 *arg0, Unk089BE310_34 *arg1) {

@@ -15,7 +15,7 @@ s32 func_09B62818_game_task(Unk09AC46B0 *self) {
 
     n = 0;
     for (i = 0; i < 24; i++) {
-        if (*(u16 *)((char *)self + 0x796) != 0) {
+        if (*(u16 *)&self->unk790[6] != 0) {
             n++;
         }
         (char *)self += 4;

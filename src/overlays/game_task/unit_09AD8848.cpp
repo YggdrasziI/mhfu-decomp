@@ -11,7 +11,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 s32 func_09AD8848_game_task(Unk089BCC44 *p, u8 a) {
-    if ((s32)((*(u32 *)((char *)p + 0x638) & 2) != 0) == 0 || a != 0 || *(u8 *)((char *)p + 0x6DB) == 0) {
+    if ((s32)((p->unk638 & 2) != 0) == 0 || a != 0 || p->unk6DB == 0) {
         return 1;
     }
     return 0;

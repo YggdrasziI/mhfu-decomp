@@ -5,13 +5,14 @@
 
 /* func_09AB35F0_game_task (game_task.ovl, ULES01213) */
 #include "unk_monsters.h"
+#include "unk_places.h"
 
 typedef int s32;
 typedef signed char s8;
 
 extern void func_09AB3500_game_task(Unk09C121B0 *p);
 
-static inline void clear32(void **a) {
+static inline void clear32(Unk09AB38F0_1 **a) {
     s32 i;
     for (i = 0; i < 32; i++) {
         a[i] = 0;

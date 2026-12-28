@@ -14,7 +14,7 @@
  * 0x09CEBB28 and 0x09CEBB38).
  * Speed setting. Matching notes: one stop_N helper per pointer-to-member
  * store (constants in definition order, slots among the inline
- * temporaries); func_09AB37A8 takes &o->unk220 (left in a1 by the copy);
+ * temporaries); func_09AB37A8 takes &o->unk220.unk0 (left in a1 by the copy);
  * the spawn flag is a u8 so that the constant 1 is not propagated from it.
  */
 #include "unk_lists.h"
@@ -153,7 +153,7 @@ extern s32 func_09CADE18_game_sub(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, V
 extern s32 func_09CAD4A8_game_sub(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09C1C108_game_sub(Unk09CFB898 *);
 extern s32 func_09B57060(UnkObj_A *);
-extern void func_09AB37A8(Unk09C121B0 *, Vec *);
+extern void func_09AB37A8(Unk09C121B0 *, Unk09AB38F0_1 *);
 extern void func_09C75620_game_sub(UnkObj_A *, u8, Vec *, f32);
 extern void func_09C79090_game_sub(Unk089BDDA0 *, Unk089BDDA0_60 *);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
@@ -210,11 +210,11 @@ void Unk089BDDA0::func_09C771A8_game_sub() {
                 break;
             }
             if (this->unkC != 0 && is_clear(this) == 1 && this->unkC->unk1E9 == 0) {
-                vec_copy(&this->unk10, &this->unk220);
-                this->unk230 = 2500.0f;
-                this->unk234 = this->unkC->unk1E6;
-                this->unk23A = 5;
-                this->unk238 = D_089CC438->unk6AF0E;
+                vec_copy(&this->unk10, &this->unk220.unk0);
+                this->unk220.unk10 = 2500.0f;
+                this->unk220.unk14 = this->unkC->unk1E6;
+                this->unk220.unk1A = 5;
+                this->unk220.unk18 = D_089CC438->unk6AF0E;
                 func_09AB37A8(D_09C121B0, &this->unk220);
             }
             this->unk29++;
@@ -230,7 +230,7 @@ void Unk089BDDA0::func_09C771A8_game_sub() {
             break;
         case 1:
         default:
-            this->unk23A = 5;
+            this->unk220.unk1A = 5;
             break;
         }
         break;

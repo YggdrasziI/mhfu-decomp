@@ -46,7 +46,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 void func_09AD3DF8_game_task(Unk09AC46B0 *self, Arg *arg) {
     s32 i;
     s32 k;
-    Vec *e;
+    Unk09AB38F0_1 *e;
 
     if (self->unk35E > 0 || self->unk4C0 > 0 ||
         self->unk6DB == 0) {
@@ -73,10 +73,10 @@ void func_09AD3DF8_game_task(Unk09AC46B0 *self, Arg *arg) {
     }
     i = 0;
     do {
-        e = (Vec *)D_09C121B0_game_task->unk188[i];
-        if (e != 0 && *(u16 *)((char *)e + 0x18) == self->unk29A) {
-            if (vec_dist(e, arg->pos) <= *(f32 *)((char *)e + 0x10)) {
-                u16 v = func_09AC8AF0_game_task(self, arg->pos, e);
+        e = D_09C121B0_game_task->unk188[i];
+        if (e != 0 && e->unk18 == self->unk29A) {
+            if (vec_dist(&e->unk0, arg->pos) <= e->unk10) {
+                u16 v = func_09AC8AF0_game_task(self, arg->pos, &e->unk0);
                 if ((u16)((v + arg->range - arg->base) & 0xFFFF) <=
                     arg->range * 2) {
                     self->unk638 |= 0x1000;
