@@ -1,9 +1,18 @@
-/* unit_09ADB7E0: module lobby_task (ULES01213)
- * Bounds (hypothesis): one function, func_09ADB7E0_lobby_task.
+/* unit_09ADB7E0: 0x09ADB7E0-0x09ADBB50, overlay lobby_task.ovl (ULES01213)
+ *
+ * func_09ADB7E0_lobby_task: same code as func_088DC40C (BOOT.BIN).
+ *
+ * Bounds (hypothesis): this function, then the inline functions that it calls. The compiler makes a
+ * copy of each of these after it, in the reverse order of the calls; the constructor of a node is one of
+ * them.
+ *
+ * dont_inline: hypothesis, see "Copies of the inline functions" in notes/COMPILER.md.
  */
-/* Same code as func_09AB3FE8_game_task (overlay game_task) with other helpers. */
+
 #include "unk_model.h"
 #include "unk_objects.h"
+#include "unk_model_size.h"
+#include "unk_model_new.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
@@ -23,15 +32,47 @@ extern void func_0886053C(UnkObj_A_80_110 *, float *);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
 extern void func_088642FC(UnkObj_A_80 *);
-extern Unk0886005C_1 *func_09ADBAC0_lobby_task(UnkObj_A_80_110 *, Unk0886005C_1 *);
-extern void func_09ADBAD0_lobby_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
-extern void func_09ADBAD8_lobby_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
-extern void func_09ADBAE0_lobby_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
-extern Unk0886005C_1 *func_09ADBAE8_lobby_task(UnkObj_A_80_110 *, Header *);
-extern Header *func_09ADBAF8_lobby_task(UnkObj_A_80_110 *, char *);
-extern s32 func_09ADBB28_lobby_task(char *);
-extern void func_09ADBAA8_lobby_task(float *m);
 
+static inline void func_09ADBAA8_lobby_task(float *m) {
+    asm {
+        vmidt.q E000
+        sv.q C000, 0(m)
+        sv.q C010, 0x10(m)
+        sv.q C020, 0x20(m)
+        sv.q C030, 0x30(m)
+    }
+}
+
+inline Unk0886005C_1 *func_09ADBAC0_lobby_task(UnkObj_A_80_110 *a, Unk0886005C_1 *b) {
+    return (Unk0886005C_1 *)((char *)b + b->unk8);
+}
+
+inline void func_09ADBAD0_lobby_task(UnkObj_A_80_110 *self, UnkObj_A_80_110 *value) {
+    self->unk148 = value;
+}
+
+inline void func_09ADBAD8_lobby_task(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
+    obj->unk14C = value;
+}
+
+inline void func_09ADBAE0_lobby_task(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
+    obj->unk144 = value;
+}
+
+inline Unk0886005C_1 *func_09ADBAE8_lobby_task(UnkObj_A_80_110 *a, Header *b) {
+    return (Unk0886005C_1 *)((char *)b + b->unk8);
+}
+
+inline Header *func_09ADBAF8_lobby_task(UnkObj_A_80_110 *obj, char *p) {
+    return (Header *)(p + 0xC);
+}
+
+inline s32 func_09ADBB28_lobby_task(char *arg0) {
+    s32 var_v0;
+    return node_count((UnkObj_A_50_0 *)arg0);
+}
+
+#pragma dont_inline on
 s32 func_09ADB7E0_lobby_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
@@ -87,5 +128,6 @@ s32 func_09ADB7E0_lobby_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg
     }
     return 0;
 }
+#pragma dont_inline off
 
 }

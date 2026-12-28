@@ -2838,10 +2838,8 @@ bounds are hypotheses until neighbours are split.
 | `unit_088DBEE0` | 0x088DBEE0-0x088DC1C8 | 3 functions (C++: two drivers stepping a per-slot sequence over four slots; the two-step sequence sending pairs of 16-bit values to func_08880A70) | 100 % |
 | `unit_088DC1C8` | 0x088DC1C8-0x088DC1F0 | 2 small functions | 100 % |
 | `unit_088DC1F0` | 0x088DC1F0-0x088DC40C | 1 function (C++, speed); sets up an object from the four parts of a resource | 100 % |
-| `unit_088DC40C` | 0x088DC40C-0x088DC6E8 | 2 functions (C++, speed: tree of 0x250-byte nodes built from resource data; identity matrix, VFPU) | 100 % |
-| `unit_088DC6E8` | 0x088DC6E8-0x088DC720 | 6 accessors | 100 % |
-| `unit_088DC720` | 0x088DC720-0x088DC748 | 1 small function | 100 % |
-| `unit_088DC748` | 0x088DC748-0x088DC774 | 2 small functions | 100 % |
+| `unit_088DC40C` | 0x088DC40C-0x088DC76C | 10 functions (C++, speed: tree of 0x250-byte nodes built from resource data; identity matrix, VFPU) | 100 % |
+| `unit_088DC76C` | 0x088DC76C-0x088DC774 | 1 empty function | 100 % |
 | `unit_088DC774` | 0x088DC774-0x088DC8DC | 1 function (C++, virtual call) | 100 % |
 | `unit_088DC8DC` | 0x088DC8DC-0x088DCD94 | 3 functions (C++, speed: removal of the object of slot 1; a two-step sequence sending pairs of 16-bit values; colour blended from two entries of the table at 0x089B657C) | 100 % |
 | `unit_088DCD94` | 0x088DCD94-0x088DCDEC | 1 small function | 100 % |
