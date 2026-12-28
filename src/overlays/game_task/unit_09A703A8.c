@@ -5,7 +5,9 @@
 
 /* unit_09A703A8: overlay game_task.ovl (ULES01213) */
 
-void func_09A703A8_game_task(unsigned char *a0) {
-    *(short *)(a0 + 0x388) = 0;
-    *(unsigned int *)(a0 + 0x111C) &= ~0x8000;
+#include "unk_objects.h"
+
+void func_09A703A8_game_task(Unk09A652A0 *a0) {
+    a0->unk388 = 0;
+    a0->unk111C &= ~0x8000;
 }

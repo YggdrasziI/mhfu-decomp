@@ -12,12 +12,12 @@ typedef unsigned char u8;
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-static inline char *slot_get(Unk09C121B0 *base, s32 i)
+static inline Unk09AC46B0 *slot_get(Unk09C121B0 *base, s32 i)
 {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)((char *)base + (s32)(i * 4) + 0x1220);
+    return *(Unk09AC46B0 **)((char *)base + (s32)(i * 4) + 0x1220);
 }
 
 s32 func_09AC88F0_game_task(void)
@@ -28,7 +28,7 @@ s32 func_09AC88F0_game_task(void)
 
     base = D_09C121B0_game_task;
     for (i = 0; i < 20; i++) {
-        p = (Unk09AC46B0 *)slot_get(base, i);
+        p = slot_get(base, i);
         if (p != 0 && (s32)((p->unk4 & 1) != 0) != 0) {
             switch (p->unk1E8) {
             case 7:

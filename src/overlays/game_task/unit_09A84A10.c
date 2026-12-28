@@ -14,25 +14,25 @@ typedef int s32;
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-static inline char *get_entry(s32 base, s32 i) {
+static inline Unk09AC46B0 *get_entry(s32 base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(i * 4 + base + 0x1220);
+    return *(Unk09AC46B0 **)(i * 4 + base + 0x1220);
 }
 
-u8 func_09A84A10_game_task(char *p) {
+u8 func_09A84A10_game_task(UnkObj_A *p) {
     u8 r;
     s32 i;
     UnkObj_A *e;
 
     r = 0;
     for (i = 0; i < 20; i++) {
-        e = (UnkObj_A *)get_entry((s32)D_09C121B0_game_task, i);
+        e = (UnkObj_A *) get_entry((s32)D_09C121B0_game_task, i);
         if (e == 0) {
             continue;
         }
-        if ((s32)(*(u16 *)(p + 0x29A) == e->unk29A) == 1 && e->unk298 != 5 &&
+        if ((s32)((u16) p->unk29A == e->unk29A) == 1 && e->unk298 != 5 &&
             e->unk280 != 2 && e->unk280 != 4 &&
             D_09BB89B0_game_task[e->unk1E8].unk14C[0] != -1) {
             r = 1;

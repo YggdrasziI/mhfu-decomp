@@ -13,12 +13,12 @@ typedef unsigned char u8;
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i)
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i)
 {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)((char *)base + (s32)((char *)(i * 4)) + 0x1220);
+    return *(Unk09AC46B0 **)((char *)base + (s32)((char *)(i * 4)) + 0x1220);
 }
 
 u8 func_09AAD138_game_task(UnkObj_A *arg0)

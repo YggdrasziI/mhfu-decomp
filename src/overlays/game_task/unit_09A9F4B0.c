@@ -6,6 +6,7 @@
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -13,7 +14,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern u8 *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09A1DAEC *D_09A1DAEC;
@@ -21,7 +22,7 @@ extern Unk09A1DAEC *D_09A1DAEC;
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AAD280_game_task(UnkObj_A *);
-extern u8 func_0884FA5C(u8 *, s32);
+extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_08872E2C(Unk08A62C7C *, s32);
 extern void func_088AB6D0(Unk09A1DAEC *, u8, void *);
 extern s32 func_09A70068_game_task(Unk09A652A0 *);
@@ -41,7 +42,7 @@ void func_09A9F4B0_game_task(Unk09A652A0 *p) {
         func_088D5C74((UnkObj_A *)p, 0x19A, 0, 0x3C);
         func_09AAD280_game_task((UnkObj_A *)p);
         p->unk5EC = 0;
-        if ((s32)(p->unk1E6 == *(u8 *)(D_089CC438 + 0x28)) != 1) {
+        if ((s32)(p->unk1E6 == D_089CC438->unk28) != 1) {
             return;
         }
         if (p->unk694 == 0x4EC) {
@@ -54,7 +55,7 @@ void func_09A9F4B0_game_task(Unk09A652A0 *p) {
                 }
                 func_088AB6D0(D_09A1DAEC, 7, msg);
                 p->unk5EC = 0x708;
-                p->unk5EE = *(u8 *)(D_089CC438 + 0x420);
+                p->unk5EE = D_089CC438->unk420;
             } else if ((u8)func_09A70068_game_task(p) == 1) {
                 func_08872DF4(D_08A62C7C, 0, 0x7F);
             }
@@ -71,7 +72,7 @@ void func_09A9F4B0_game_task(Unk09A652A0 *p) {
         }
         p->unk1D5++;
         if (FLAG() && p->unk694 == 0x4EC) {
-            if (p->unk5EC > 0 && (s32)((p->unk5EE * 140 + D_089CC438)[0x30] != 0) != 0) {
+            if (p->unk5EC > 0 && (s32)(D_089CC438->unk30[p->unk5EE].unk0 != 0) != 0) {
                 break;
             }
             p->unk1D5++;
@@ -82,7 +83,7 @@ void func_09A9F4B0_game_task(Unk09A652A0 *p) {
         }
         break;
     case 2:
-        if ((p->unk5EC = (u16)p->unk5EC - 1) > 0 && (s32)((p->unk5EE * 140 + D_089CC438)[0x30] != 0) != 0) {
+        if ((p->unk5EC = (u16)p->unk5EC - 1) > 0 && (s32)(D_089CC438->unk30[p->unk5EE].unk0 != 0) != 0) {
             break;
         }
         p->unk1D5++;

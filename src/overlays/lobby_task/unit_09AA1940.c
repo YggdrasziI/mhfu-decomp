@@ -6,6 +6,7 @@
 #include "unk_empty.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#include "unk_tables.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -18,7 +19,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
-extern char *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
+extern UnkRec40 *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 
 static inline u8 flag(s32 m) {
@@ -27,15 +28,15 @@ static inline u8 flag(s32 m) {
 
 /* One-time messages 0x11 and 0x12 for the first record of value 2 and 3. */
 void func_09AA1940_lobby_task(Unk09B23698 *arg0, Unk089CC438_4C0 *arg1) {
-    char *p;
+    UnkRec40 *p;
 
     if (arg1->unk1 < 5) {
         p = func_0885CA50(D_08A62C54, arg1);
-        if (flag(1) == 0 && *(u8 *)(p + 0x13) == 2) {
+        if (flag(1) == 0 && p->unk13 == 2) {
             D_089CC438->unk4A0.unk6A79D |= 1;
             func_09A7B178_lobby_task(D_09B22D70_lobby_task, 0x11);
         }
-        if (flag(4) == 0 && *(u8 *)(p + 0x13) == 3) {
+        if (flag(4) == 0 && p->unk13 == 3) {
             D_089CC438->unk4A0.unk6A79D |= 4;
             func_09A7B178_lobby_task(D_09B22D70_lobby_task, 0x12);
         }

@@ -42,8 +42,8 @@ void func_09AEBA60_lobby_task(Unk09B22D70_A888 *self, UnkObj_A *p, s32 x, s16 y,
 
     sep = func_0885151C(D_089CC438, D_089AC8AA);
     v[0] = p->unk41E;
-    v[1] = *(s16 *)((char *)p + 0x62E) / 3;
-    v[2] = D_0893ABBC[func_0885CD18(D_08A62C54, *(u8 *)((char *)p + 0x4E9), *(u16 *)((char *)p + 0x4EA))] * (u16)func_088DADD8(p) / 100;
+    v[1] = ((Unk088CE05C *) p)->unk62E / 3;
+    v[2] = D_0893ABBC[func_0885CD18(D_08A62C54, ((Unk088CE05C *) p)->unk4E8.unk1, ((Unk088CE05C *) p)->unk4E8.unk2)] * (u16)func_088DADD8(p) / 100;
     x1 = x;
     v[3] = p->unk422;
     x2 = x1 + 0x38;
