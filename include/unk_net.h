@@ -9,6 +9,20 @@
  * the sign of the 8 and 16-bit fields is the most frequent one, not proven. */
 
 /* what a player announces: a name, then a block of data */
+/* Unk09A0B544_20 from 0x18: the data of a player, copied by blocks of 0xA4 bytes (func_0889A3D8, func_0889C2F0) */
+typedef struct Unk09A0B544_20_18 {
+    char pad0[0x21];
+    /* 0x21 */ unsigned char unk21;
+    /* 0x22 */ short unk22;
+    char pad24[0x58];
+    /* 0x7C */ char unk7C[0x10];
+    /* 0x8C */ unsigned char unk8C;
+    /* 0x8D */ unsigned char unk8D[6]; /* an address */
+    /* 0x94 */ unsigned short unk94;
+    /* 0x96 */ short unk96;
+    /* 0x98 */ unsigned char unk98[0xC];
+} Unk09A0B544_20_18;
+
 typedef struct Unk09A0B544_20 {
     /* 0x0 */ char unk0[0x12];
     /* 0x12 */ short unk12; /* size of unk0 */

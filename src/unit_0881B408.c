@@ -75,9 +75,9 @@ void func_0881B408(Unk089CBBEC *arg0, Unk088CE05C *arg1, s32 arg2) {
     py = &pos->y;
     for (; i < 5; idx += 4) {
         e = (char *)arg1 + *idx * 12;
-        c = (u16 *)(e + 0x4F6);
+        c = &((Unk088CE05C *)e)->unk4F4[0].unk2;
         func_08831338(arg0, *idx, *c, pos->x, (u16)y, sz->w, sz->h, 0xFF, 0);
-        func_088920A8(D_08A631A8, *py, ty, func_0885151C(D_089CC438, D_089AC8E2), func_0885C968(D_08A62C54, *(u8 *)(e + 0x4F5), *c));
+        func_088920A8(D_08A631A8, *py, ty, func_0885151C(D_089CC438, D_089AC8E2), func_0885C968(D_08A62C54, ((Unk088CE05C *)e)->unk4F4[0].unk1, *c));
         y += 0x1A;
         i++;
         ty += 0x1A;

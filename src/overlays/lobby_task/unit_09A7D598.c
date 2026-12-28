@@ -5,6 +5,7 @@
 #include "unk_shop.h"
 #include "unk_objects.h"
 #include "unk_player.h"
+#include "unk_classes.h"
 #include "unk_net.h"
 
 typedef signed char s8;
@@ -96,8 +97,8 @@ void func_09A7D598_lobby_task(Unk09B23690 *arg0) {
         obj = func_088DCEBC(D_09A4F0C4, arg0->unk0[0].unk4);
         obj->unk230 = 0;
         obj->unk4 |= 4;
-        *(s32 *)((char *)obj + 0x10F0) = -1;
-        *(s32 *)((char *)obj + 0x10F4) = 0x12C;
+        ((Unk089BAF3C *)obj)->unk10F0 = -1;
+        ((Unk089BAF3C *)obj)->unk10F4 = 0x12C;
         func_0889D8A8(D_09A0B544, 0, 0xE, 0);
         func_09A7D420_lobby_task(arg0);
         break;

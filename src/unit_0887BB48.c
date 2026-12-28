@@ -188,9 +188,7 @@ u64 func_0887BB48(Unk08A62CB4 *arg0) {
         mask |= BIT(0x27);
     }
     if (func_08855278(D_089CC438, 0x29) == 0) {
-        s32 b = *(s32 *)((char *)D_089CC438 + 0x677F8);
-        s32 a = ((s32 *)&D_089CC438->unk4A0.unk672B8.unkA0)[1];
-        if (a == 7 && b == -1) {
+        if (D_089CC438->unk4A0.unk672B8.unkA0 == 0x7FFFFFFFFULL) {
             u32 tbl[7] = { 30000, 35000, 35000, 40000, 40000, 45000, 50000 };
             n = 0;
             for (i = 0; i < 7; i++) {

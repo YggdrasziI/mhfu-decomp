@@ -86,8 +86,8 @@ static inline s32 net_error(char *p) {
     return (*(s32 *)p & 0x8000) != 0;
 }
 
-static inline s32 pl_flag(char *p) {
-    return (*(s32 *)(p + 4) & 4) != 0;
+static inline s32 pl_flag(Unk089BAF3C *p) {
+    return (p->unk4 & 4) != 0;
 }
 
 static inline int cmp_id(Addr6 *a, Addr6 *b) {
@@ -171,11 +171,11 @@ void Unk09A0FDC4::func_09A6DDD0_lobby_task() {
             } else if (joined & (1 << i)) {
                 func_09A7C9B8_lobby_task(D_09B23690_lobby_task, i, peer_data(&e->id));
             } else {
-                char *pl = (char *)func_088DCEBC(D_09A4F0C4, i);
+                Unk089BAF3C *pl = (Unk089BAF3C *)func_088DCEBC(D_09A4F0C4, i);
 
                 if (pl != 0 && pl_flag(pl)) {
-                    if (--*(s32 *)(pl + 0x10F4) <= 0) {
-                        *(s32 *)(pl + 0x10F4) = 300;
+                    if (--pl->unk10F4 <= 0) {
+                        pl->unk10F4 = 300;
                         func_0889D8A8(D_09A0B544, (char *)&e->id, 0xE, 0);
                     }
                 }

@@ -7,13 +7,14 @@
  */
 #include "unk_vec.h"
 #include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
 typedef float f32;
 
-extern char *func_09C85698_game_sub(s32 a0, s16 a1);
+extern "C" char *func_09C85698_game_sub(s32 a0, s16 a1);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -22,14 +23,14 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C7F420_game_sub(Vec *pos, f32 f, s32 id, s32 owner, s32 flag) {
-    Unk09D19760_19030_0 *e;
+extern "C" void func_09C7F420_game_sub(Vec *pos, f32 f, s32 id, s32 owner, s32 flag) {
+    Unk089BDE18 *e;
 
-    e = (Unk09D19760_19030_0 *)func_09C85698_game_sub(owner, id);
+    e = (Unk089BDE18 *)func_09C85698_game_sub(owner, id);
     if (e != 0) {
         e->unk3C = f;
         *(s32 *)&e->unkC = 0;
-        *(s8 *)((char *)e + 0x1A2) = flag;
+        e->unk1A2 = flag;
         vec_copy(&e->unk10, pos);
     }
 }

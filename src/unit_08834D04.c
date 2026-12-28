@@ -14,10 +14,10 @@ extern Unk089CC438 *D_089CC438;
 extern s32 func_0884FB6C(Unk089CC438 *arg0);
 
 s32 func_08834D04(Unk089CBBEC *arg0) {
-    u8 *p = (u8 *)&arg0->unk1118;
+    Unk089CBBEC_1118 *p = (Unk089CBBEC_1118 *)&arg0->unk1118;
 
-    if (p[5] == 0) {
+    if (p->unk5 == 0) {
         return func_0884FB6C(D_089CC438);
     }
-    return *(u16 *)(p + 6);
+    return p->unk6;
 }

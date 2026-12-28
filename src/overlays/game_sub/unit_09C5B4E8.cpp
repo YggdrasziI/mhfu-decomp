@@ -131,10 +131,10 @@ void func_09C5B4E8_game_sub(Unk09D19760_19030_0 *arg0, Mtx *arg1, Unk089BDBE8_60
         break;
     case 1:
         if (arg2->unk20 == 0) {
-            vec_copy(&scale, (Vec *)((char *)&D_09CE5620_game_sub[*(s16 *)((char *)arg0 + 0xC0) * 4] + 0x10));
+            vec_copy(&scale, (Vec *)((char *)&D_09CE5620_game_sub[((Unk089BDBE8 *)arg0)->unkC0 * 4] + 0x10));
             mtx_copy(arg1, func_08865F68((UnkObj_A *)arg0->unkC, 0xE));
         } else {
-            vec_copy(&scale, (Vec *)((char *)&D_09CE5620_game_sub[*(s16 *)((char *)arg0 + 0xC0) * 4] + 0x30));
+            vec_copy(&scale, (Vec *)((char *)&D_09CE5620_game_sub[((Unk089BDBE8 *)arg0)->unkC0 * 4] + 0x30));
             mtx_copy(arg1, func_08865F68((UnkObj_A *)arg0->unkC, 0x12));
             mtx_identity(&mz);
             rot_z(&mz, 3.1415927f);

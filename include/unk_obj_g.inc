@@ -1,6 +1,6 @@
 /* The fields of the players of the lobby (Unk089BAF3C, unk_classes.h) after those of Unk088CE05C. */
     /* 0x10F0 */ int unk10F0;
-    char pad10F4[0x4];
+    /* 0x10F4 */ int unk10F4; /* time before the next sending, 300 (func_09A6DDD0 and func_09A7D598) */
     /* 0x10F8 */ int unk10F8;
     char pad10FC[0x4];
     /* 0x1100 */ Vec unk1100;

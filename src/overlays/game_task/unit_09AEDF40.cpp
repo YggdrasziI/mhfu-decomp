@@ -15,8 +15,8 @@ extern void func_09AE93A8_game_task(Unk09AC46B0 *);
 void func_09AEDF40_game_task(Unk09AC46B0 *p);
 }
 
-static inline s32 is_set(char *e) {
-    return *(u16 *)(e + 0xBC) & 1;
+static inline s32 is_set(UnkObj_A_80 *o, s32 k) {
+    return o->unk10[k].unk2C & 1;
 }
 
 void func_09AEDF40_game_task(Unk09AC46B0 *p) {
@@ -28,15 +28,15 @@ void func_09AEDF40_game_task(Unk09AC46B0 *p) {
         func_09AC5228_game_task(p, 0x3C, 0, 0);
         break;
     case 1:
-        if ((s32)(is_set((char *)(p->unk1D7 * 0x40) + (s32)p) != 0) == 0) {
+        if ((s32)(is_set(&p->unk80, p->unk1D7) != 0) == 0) {
             p->unk1D5++;
             func_09AE93A8_game_task(p);
             break;
         }
-        if ((s32)(is_set((char *)&p->unk10[12]) != 0) == 0) {
+        if ((s32)(is_set(&p->unk80, 1) != 0) == 0) {
             func_09AC5228_game_task(p, 1, 0, 0);
         }
-        if ((s32)(is_set((char *)&p->unk80) != 0) == 0) {
+        if ((s32)(is_set(&p->unk80, 2) != 0) == 0) {
             func_09AC5228_game_task(p, 1, 0, 0);
         }
         break;

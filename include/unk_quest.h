@@ -207,7 +207,7 @@ typedef struct Unk08A62C7C {
     /* 0x350 */ unsigned short unk350[90];
     /* 0x404 */ unsigned short unk404[90];
     /* 0x4B8 */ unsigned short unk4B8[90];
-    char pad56C[0x40];
+    /* 0x56C */ unsigned int unk56C[16]; /* one bit for each entry (func_08873614); the number is that of the free bytes */
     /* 0x5AC */ signed char unk5AC;
     char pad5AD[0x3];
     /* 0x5B0 */ int unk5B0[2];

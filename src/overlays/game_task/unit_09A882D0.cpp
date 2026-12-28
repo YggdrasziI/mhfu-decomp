@@ -9,10 +9,10 @@
 typedef signed char s8;
 typedef unsigned long long u64;
 
-extern "C" s8 func_09A882D0_game_task(Unk088CE05C *p) {
+extern "C" s8 func_09A882D0_game_task(Unk089BB330 *p) {
     s8 r = 0;
-    if ((bool)(*(u64 *)((char *)p + 0x11E0) & 0x1000000) == 1) {
-        r = *(s8 *)((char *)p + 0x1209);
+    if ((bool)(p->unk11E0 & 0x1000000) == 1) {
+        r = p->unk1209;
     }
     return r;
 }

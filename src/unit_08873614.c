@@ -7,6 +7,8 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
+#include "unk_quest.h"
+
 typedef int s32;
 typedef unsigned int u32;
 
@@ -26,15 +28,15 @@ typedef struct {
     s32 offset;
 } Group;
 
-static inline u8 test_flag(u8 *arg0, s32 bit) {
-    return (*(u32 *)(arg0 + 0x56C + (bit / 32) * 4) & (1 << (bit % 32))) != 0;
+static inline u8 test_flag(Unk08A62C7C *arg0, s32 bit) {
+    return (*(arg0->unk56C + bit / 32) & (1 << (bit % 32))) != 0;
 }
 
-static inline void set_flag(u8 *arg0, s32 bit) {
-    *(u32 *)(arg0 + 0x56C + (bit / 32) * 4) |= 1 << (bit % 32);
+static inline void set_flag(Unk08A62C7C *arg0, s32 bit) {
+    *(arg0->unk56C + bit / 32) |= 1 << (bit % 32);
 }
 
-void func_08873614(u8 *arg0, Group *arg1, u16 *arg2) {
+void func_08873614(Unk08A62C7C *arg0, Group *arg1, u16 *arg2) {
     Entry *e;
 
     for (;; arg1++) {
@@ -44,7 +46,7 @@ void func_08873614(u8 *arg0, Group *arg1, u16 *arg2) {
         if (arg1->offset == 0) {
             continue;
         }
-        for (e = (Entry *)(arg1->offset + *(s32 *)(arg0 + 0x50));; e++) {
+        for (e = (Entry *)(arg1->offset + arg0->unk50);; e++) {
             if (e->id == -1) {
                 break;
             }

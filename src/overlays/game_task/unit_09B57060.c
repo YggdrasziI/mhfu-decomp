@@ -8,6 +8,8 @@
  * is set. */
 #include "unk_monsters.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
+#include "unk_kinds.h"
 
 typedef signed char s8;
 typedef int s32;
@@ -16,10 +18,10 @@ typedef unsigned int u32;
 s32 func_09B57060_game_task(Unk09AC46B0 *self) {
     s32 r = 0;
 
-    if ((s32)(((s8 *)self)[0x7E3] != 0) == 0) {
+    if ((s32)((s8)((Unk089BCE3C_790 *)self->unk790)->unk53 != 0) == 0) {
         if ((s32)((self->unk638 & 0x20) != 0) != 0) {
             r = 1;
-        } else if (((s8 *)self)[0x7E2] != 0) {
+        } else if ((s8)((Unk089BCE3C_790 *)self->unk790)->unk52 != 0) {
             r = 1;
         }
     }

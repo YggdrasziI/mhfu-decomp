@@ -31,13 +31,13 @@ static inline Unk09A0B544_57C *find(Unk09A0B544 *s, u8 *id) {
 
 void func_0889D3FC(Unk09A0B544 *arg0, void *arg1, u16 arg2, s16 arg3) {
     Unk09A0B544_57C *e;
-    char *p;
+    Unk09A0B544_20_18 *p;
 
     e = find(arg0, func_0889C518(arg0));
     if (e != 0) {
-        p = (char *)e + 0x20;
-        memcpy(p + 0x8D, arg1, 6);
-        *(s16 *)(p + 0x94) = arg2;
-        *(s16 *)(p + 0x96) = arg3;
+        p = (Unk09A0B544_20_18 *)e->unk8.unk18;
+        memcpy(p->unk8D, arg1, 6);
+        p->unk94 = arg2;
+        p->unk96 = arg3;
     }
 }

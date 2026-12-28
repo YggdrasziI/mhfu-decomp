@@ -26,7 +26,7 @@ void func_09C339D8_game_sub(Unk09D19760 *p, char *src, s32 arg) {
     UnkObj_A_50_0 *e;
     UnkObj_A_80_110 *res;
     UnkObj_A_80 *m;
-    char *slot;
+    Unk09D19760 *slot;
     f32 x, y, z;
 
     idx = (u8)arg;
@@ -44,10 +44,10 @@ void func_09C339D8_game_sub(Unk09D19760 *p, char *src, s32 arg) {
     e = func_088B89B0(src, 4);
     if (e != 0) {
         res = func_08859B44(&p->unk19004, node_count(e) * 0x250, 0x10);
-        slot = (char *)(idx * 32) + (s32)p;
-        z = *(f32 *)(slot + 0x194B8);
-        y = *(f32 *)(slot + 0x194B4);
-        x = *(f32 *)(slot + 0x194B0);
+        slot = (Unk09D19760 *)((char *)(idx * 32) + (s32)p);
+        z = slot->unk194A0[0].unk10[2];
+        y = slot->unk194A0[0].unk10[1];
+        x = slot->unk194A0[0].unk10[0];
         m = &p->unk19520[idx];
         if (m != 0) {
             func_088642FC(m);

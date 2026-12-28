@@ -104,9 +104,9 @@ void Unk089BAD98::func_09A6A880_arcade_task(s32 show) {
                         kind = find_entry(D_09A0B544, (u8 *)&id)->unk8.unkB7;
                         if (kind == 4 || kind == 5) {
                             Unk09A0B544_57C *e = find_entry(D_09A0B544, (u8 *)&id);
-                            u8 *q = e != 0 ? (u8 *)e->unk8.unk18 : 0;
+                            Unk09A0B544_20_18 *q = e != 0 ? (Unk09A0B544_20_18 *)e->unk8.unk18 : 0;
 
-                            func_08831418(D_089CBBEC, q[0x21], *(s16 *)&q[0x22], 0x124, y - 2, &color.r);
+                            func_08831418(D_089CBBEC, q->unk21, q->unk22, 0x124, y - 2, &color.r);
                         }
                         func_088912BC(D_08A631A8, 0x134, y, D_09A0B544->unk25C[(u8)i].unk8.unk0);
                         func_08891474(D_08A631A8, 0x15E, y + 0x10,

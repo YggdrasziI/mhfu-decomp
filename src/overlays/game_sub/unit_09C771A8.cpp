@@ -19,6 +19,7 @@
  */
 #include "unk_lists.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_model.h"
 #include "unk_village.h"
 #include "unk_monsters.h"
@@ -258,7 +259,7 @@ void Unk089BDDA0::func_09C771A8_game_sub() {
         }
         if (ow->unk230 > 0x80) {
             spawn = 1;
-            if ((s32)(*(s8 *)((char *)ow + 0x7E3) != 0) == 0) {
+            if ((s32)((s8)((Unk089BCE3C *)ow)->unk790.unk53 != 0) == 0) {
                 if (is_f20(pl) == 1) {
                     Vec pos;
                     Vec ang;

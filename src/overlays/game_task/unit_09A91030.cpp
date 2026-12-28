@@ -8,6 +8,7 @@
 #include "unk_camera.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09A91030_game_task (game_task.ovl, ULES01213) */
 
@@ -59,7 +60,7 @@ void func_09A91030_game_task(Unk09A652A0 *p) {
             prm.unk30 = 100;
             c = (Unk09AC46B0 *)(func_09AB2958_game_task(D_09C121B0_game_task, &prm));
             if (c != 0) {
-                *(s32 *)((char *)c + 0x7B4) = p->unk1E6;
+                ((Unk089BC758 *)c)->unk790.unk24 = p->unk1E6;
                 c->unk4AE = 0xFF;
                 p->unk560 = (char *)c;
                 r = c->unk1E8;

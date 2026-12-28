@@ -6,6 +6,7 @@
 #include "unk_lists.h"
 #include "unk_draw.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -81,7 +82,7 @@ void Unk089BDC88::vfunc_14() {
         }
         break;
     case 4:
-        if ((s32)(*(s8 *)((char *)this->unkC + 0x7E3) != 0) != 0) {
+        if ((s32)((s8)((Unk089BCE3C *)this->unkC)->unk790.unk53 != 0) != 0) {
             break;
         }
         if (this->unkC->unk230 < 0xFF) {

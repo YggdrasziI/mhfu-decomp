@@ -67,6 +67,15 @@ typedef struct Unk089CBBEC_E28 {
     /* 0x20 */ char *unk20;
 } Unk089CBBEC_E28;
 
+/* Unk089CBBEC from 0x1118: a small menu (func_08834B0C) */
+typedef struct Unk089CBBEC_1118 {
+    /* 0x0 */ unsigned char unk0; /* step */
+    /* 0x1 */ unsigned char unk1[3];
+    /* 0x4 */ unsigned char unk4; /* line */
+    /* 0x5 */ unsigned char unk5; /* 0: not shown */
+    /* 0x6 */ unsigned short unk6; /* keys */
+} Unk089CBBEC_1118;
+
 /* The object of D_089CBBEC, 0x1220 bytes: constructor func_08816A60, which clears it whole and
  * builds the twenty elements at 0xE28. The fields are those read by the functions that always
  * receive this object, and by the units that name it (2026-12-24). The sign of the 8 and 16-bit

@@ -38,7 +38,7 @@ void Unk089BDA18::vfunc_20() {
         this->func_09B672F8_game_task();
         return;
     }
-    if ((bool)(*(u64 *)((char *)this->unk10 + 0x11E0) & 0x2000000) == 1) {
+    if ((bool)(((Unk089BB330 *)this->unk10)->unk11E0 & 0x2000000) == 1) {
         this->unkE0 = 1;
     }
     this->func_09B671B8_game_task();

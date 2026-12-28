@@ -47,13 +47,13 @@ static inline char *find(Unk09A0B544 *p, u8 *key) {
 
 void func_0889D608(Unk09A0B544 *arg0) {
     char *e;
-    char *q;
+    Unk09A0B544_20_18 *q;
 
     e = find(arg0, func_0889C518(arg0));
     if (e != 0) {
-        q = e + 0x20;
-        memset(q + 0x8D, 0, 6);
-        *(u16 *)(q + 0x94) = 0;
-        *(u16 *)(q + 0x96) = 0;
+        q = (Unk09A0B544_20_18 *)((Unk09A0B544_57C *)e)->unk8.unk18;
+        memset(q->unk8D, 0, 6);
+        q->unk94 = 0;
+        q->unk96 = 0;
     }
 }
