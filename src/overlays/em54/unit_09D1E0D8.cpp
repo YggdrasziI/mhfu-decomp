@@ -75,8 +75,8 @@ void Unk089BEC5C::func_09D1E0D8_em54(Unk09C18FD0_502C *src, Vec *pos, u8 step) {
         p->unkD0 = src->unkD0;
         p->unk66 = src->unk66;
         *(u16 *)&p->unkC2 = 0;
-        p->unkE0 = *(u8 *)((char *)src + 0xE0);
-        vec_copy((Vec *)((char *)src + 0xF0), &p->unkF0);
+        p->unkE0 = ((Unk089BEC5C *)src)->unkE0;
+        vec_copy((Vec *)&((Unk089BEC5C *)src)->unkF0, &p->unkF0);
         link(p);
     }
 }

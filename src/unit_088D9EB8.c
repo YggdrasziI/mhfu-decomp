@@ -36,6 +36,6 @@ void func_088D9F3C(Unk088CE05C *arg0) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        (&arg0->unk39C)[i] += *(s8 *)((char *)D_089CC438 + 0x6993D + i);
+        (&arg0->unk39C)[i] += (&D_089CC438->unk4A0.unk69254.unk249)[i];
     }
 }

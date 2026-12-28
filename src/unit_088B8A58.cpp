@@ -262,7 +262,7 @@ void Unk089BAC20::func_088B8A58() {
     if ((s32)((unk29308 & 1) != 0) != 0) {
         Pt pos = *(Pt *)&D_089B2B30;
         s = (Unk08A631A0 *)D_089CBBEC;
-        *(u8 *)((char *)s + 0x534) = 9;
+        ((Unk089CBBEC *)s)->unk534 = 9;
         func_08890E08(D_08A631A8, 0);
         func_08825DA8((Unk089CBBEC *)s);
         func_08832B98(D_089CBBEC, 1);

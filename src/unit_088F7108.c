@@ -54,7 +54,7 @@ extern char D_089B8588[];
 /* "%4d", then the constants of two initialised local arrays, eleven colours
  * and four scales, named by the symbols of the 8-byte pieces they are read
  * from; copied word by word through float members. */
-extern char D_089B85A0[];
+extern Color D_089B85A0[];
 extern Color2 D_089B85A8;
 extern Color2 D_089B85B0;
 extern Color2 D_089B85B8;
@@ -92,7 +92,7 @@ void func_088F7108(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     u16 h;
     u16 ty;
 
-    col[0].f = (*(Color *) (D_089B85A0 + 4)).f;
+    col[0].f = D_089B85A0[1].f;
     col[1].f = D_089B85A8.a.f;
     col[2].f = D_089B85A8.b.f;
     col[3].f = D_089B85B0.a.f;
@@ -126,13 +126,13 @@ void func_088F7108(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_0882DCB0(D_089CBBEC, 0x10, 0x4C, 0x1C0, 0xA8, 0xFF, D_089B81F8[arg2]);
     func_08890DE8(D_08A631A8, 0xC, 0xC);
     func_0882D6F0(D_089CBBEC, 0x32, 0x63, 0x19A, 1, 0xFF, 0, 0);
-    func_08891474(D_08A631A8, 0x14, 0x5F, D_089B85A0, max);
+    func_08891474(D_08A631A8, 0x14, 0x5F, (char *)D_089B85A0, max);
     if (arg0->unk10) {
         for (i = 0; i < arg0->unk10; i++) {
             y = 0xEF - (u16) (scale[i].u * 0x8C / max);
             if (y < 0xE5) {
                 func_0882D6F0(D_089CBBEC, 0x32, y, 0x19A, 1, 0xFF, 0, 0);
-                func_08891474(D_08A631A8, 0x14, y - 4, D_089B85A0, scale[i].u);
+                func_08891474(D_08A631A8, 0x14, y - 4, (char *)D_089B85A0, scale[i].u);
             }
         }
     }
@@ -153,8 +153,8 @@ void func_088F7108(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
         func_0882BE60(D_089CBBEC, x + 4, 0xF6, 0x10, 0x10, c->b[2], c->b[1], c->b[0],
                       D_089B83B8[i].icon);
         func_08890E38(D_08A631A8, 1);
-        func_08891474(D_08A631A8, x + 1, ty + 1, D_089B85A0, *val);
+        func_08891474(D_08A631A8, x + 1, ty + 1, (char *)D_089B85A0, *val);
         func_08890E38(D_08A631A8, 0);
-        func_08891474(D_08A631A8, x, ty, D_089B85A0, *val);
+        func_08891474(D_08A631A8, x, ty, (char *)D_089B85A0, *val);
     }
 }

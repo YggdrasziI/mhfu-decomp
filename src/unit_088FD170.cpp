@@ -454,10 +454,10 @@ void func_088FD170(Unk09A5242C *arg0) {
     if (D_089CC438->unk4A0.unk6A909 >= 0xA) SET(0x17F);
     if (D_089CC438->unk4A0.unk6A909 >= 0x32) SET(0x180);
     if (D_089CC438->unk4A0.unk6A909 >= 0x64) SET(0x181);
-    p = (char *)D_089CC438 + 0x696FF;
+    p = (char *)&D_089CC438->unk4A0.unk69254.unk8[0].unk3;
     sum = 0;
     for (i = 0; i < 5; i++) {
-        sum += *(s8 *)(p + i * 0x70);
+        sum += D_089CC438->unk4A0.unk69254.unk8[i].unk3;
     }
     if (sum >= 15) SET(0xE6);
     if (sum >= 25) SET(0xE7);

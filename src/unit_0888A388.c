@@ -30,7 +30,7 @@ void func_0888A388(char *arg0, Cursor *cur, Unk089CBBE4_A90_20_r *table, s32 tar
 
     if ((i = cur->idx) < target) {
         do {
-            d = *(f32 *)((char *)table + i * 16 + 0x10C) - cur->pos;
+            d = table->unk100[i].unkC - cur->pos;
             if (d <= step) {
                 step -= d;
                 cur->idx++;

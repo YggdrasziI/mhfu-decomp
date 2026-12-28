@@ -30,7 +30,7 @@ void func_088572E8(Unk089CC438 *arg0) {
     arg0->unk6AF27 = arg0->unk6ADE3;
     arg0->unk6AF28 = arg0->unk6ADE4;
     arg0->unk6AF29 = arg0->unk6ADE5;
-    *(Vec2 *)((char *)arg0 + 0x6AF2C) = *(Vec2 *)&arg0->unk6ADE8;
-    *(Vec2 *)((char *)arg0 + 0x6AF34) = *(Vec2 *)&arg0->unk6ADF0;
+    *(Vec2 *)(&arg0->unk6AF2C) = *(Vec2 *)&arg0->unk6ADE8;
+    *(Vec2 *)(&arg0->unk6AF34) = *(Vec2 *)&arg0->unk6ADF0;
     arg0->unk6AF3C = arg0->unk6ADF8;
 }

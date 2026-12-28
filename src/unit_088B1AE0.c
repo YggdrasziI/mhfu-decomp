@@ -20,6 +20,13 @@ typedef struct {
     s16 unk0[0x18C];
 } Blk318;
 
+typedef struct {
+    char pad0[0x1];
+    /* 0x1 */ u8 unk1;
+    char pad2[0x22];
+    /* 0x24 */ Blk318 unk24;
+} Msg;
+
 extern Unk09A2851C D_09A2851C;
 
 extern Unk088AFE78_r *func_088AFE78(void);
@@ -31,16 +38,16 @@ extern void func_088B1C34(s32);
 void func_088B1AE0(Unk088B48A4_0 *arg0) {
     Unk088B21D0_0 res;
     Unk088AFE78_r *src;
-    char *dst;
+    Msg *dst;
 
     src = func_088AFE78();
     arg0->unk22++;
     if (func_088B6BC4() != 0) {
         func_088B1CA8(&res, (char *) &D_09A2851C.unk67C, D_09A2851C.unk67C.unk58, D_09A2851C.unk35C);
         if ((u8)res.unk0[2] != 0) {
-            dst = func_088B6BFC(&res, func_088B1C34, 0);
-            dst[1] = 1;
-            *(Blk318 *) (dst + 0x24) = *(Blk318 *) src;
+            dst = (Msg *) func_088B6BFC(&res, func_088B1C34, 0);
+            dst->unk1 = 1;
+            dst->unk24 = *(Blk318 *) src;
         } else {
             *(u16 *) &arg0->unk26 = 0x8003;
             arg0->unk21 = 2;

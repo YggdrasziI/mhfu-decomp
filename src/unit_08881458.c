@@ -53,7 +53,7 @@ s32 func_08881458(Unk08A62D8C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
             }
         }
     }
-    *(u8 *)((char *)out + 0xC) = arg5;
+    *(u8 *)&out[6] = arg5;
     if (arg0->unk8B94 == 0) {
         arg0->unk8B94 = 6;
         if (arg1 == 0x12) {

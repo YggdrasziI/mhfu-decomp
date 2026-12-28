@@ -402,7 +402,8 @@ typedef struct Unk089CC438_4A0 {
     /* 0x6A874 */ char unk6A874[0x62];
     /* 0x6A8D6 */ unsigned short unk6A8D6;
     /* 0x6A8D8 */ unsigned int unk6A8D8;
-    char pad6A8DC[0x2D];
+    /* 0x6A8DC */ unsigned int unk6A8DC[11]; /* uses of each kind of weapon (func_08858E48) */
+    char pad6A908[0x1];
     /* 0x6A909 */ unsigned char unk6A909;
     char pad6A90A[0x26];
     /* 0x6A930 */ unsigned char unk6A930;
@@ -542,7 +543,11 @@ typedef struct Unk089CC438 {
     /* 0x6AF27 */ signed char unk6AF27;
     /* 0x6AF28 */ signed char unk6AF28;
     /* 0x6AF29 */ signed char unk6AF29;
-    char pad6AF2A[0x12];
+    char pad6AF2A[0x2];
+    /* 0x6AF2C */ int unk6AF2C; /* copies of unk6ADE8 to unk6ADF4 (func_088572E8) */
+    /* 0x6AF30 */ int unk6AF30;
+    /* 0x6AF34 */ int unk6AF34;
+    /* 0x6AF38 */ int unk6AF38;
     /* 0x6AF3C */ int unk6AF3C;
 #ifdef __cplusplus
 };

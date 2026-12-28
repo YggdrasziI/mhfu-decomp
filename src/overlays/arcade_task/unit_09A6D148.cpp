@@ -102,7 +102,7 @@ void Unk089BAD98::func_09A6D148_arcade_task() {
             tx = x + 0x12C;
             func_0889198C(D_08A631A8, tx, i * 0x24 + 0x21, 1, D_09A6E9A8_arcade_task[info[1]], text, 2, 2);
             func_0889198C(D_08A631A8, tx, i * 0x24 + 0x31, 1, color,
-                          func_09A6E348_arcade_task(*(u16 *)((char *)D_089B812C[info[0]] + 0x2A)), 2, 2);
+                          func_09A6E348_arcade_task(D_089B812C[info[0] + 10][1]), 2, 2);
             func_08890DE8(D_08A631A8, 0x10, 0x10);
             num = func_09A6E348_arcade_task(D_089B8180[r->num]);
             sep = func_09A6E348_arcade_task(D_089B8196);

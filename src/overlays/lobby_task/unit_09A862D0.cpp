@@ -520,7 +520,7 @@ void func_09A862D0_lobby_task(Unk09B23820 *o) {
 
             if (e != 0) {
                 n++;
-                *(u16 *)((char *)p + 0x800) = ((Unk09A87D08_r *) e)->unk18;
+                p->unk80[12][0] = ((Unk09A87D08_r *) e)->unk18;
                 (char *)p += 2;
             }
         }

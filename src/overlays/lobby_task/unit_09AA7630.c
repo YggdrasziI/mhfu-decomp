@@ -25,6 +25,11 @@ extern void *memset(void *, int, unsigned int);
 extern s32 func_0885E748(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern s32 func_0885C6F0(Unk08A62C50 *, u16);
 extern s32 func_09AA48F8_lobby_task(Unk09B23698 *, u16, s32);
+typedef struct {
+    char pad0[0x4];
+    /* 0x4 */ s32 unk4; /* price */
+} Rec0885E834;
+
 extern u8 *func_0885E834(Unk08A62C54 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_0885E878(Unk08A62C54 *, Unk089CC438_4C0 *, u16);
@@ -47,7 +52,7 @@ void func_09AA7630_lobby_task(Unk09B23698 *o) {
         if ((u8)func_0885C6F0(D_08A62C50, i) == 1 && (u8)func_09AA48F8_lobby_task(o, i, 1) == 1) {
             p = func_0885E834(D_08A62C54, i);
             e->unk4 = func_08851528(D_089CC438, i);
-            e->unk0 = *(s32 *)(p + 4);
+            e->unk0 = ((Rec0885E834 *)p)->unk4;
             e->unkA = 0;
             e->unkC = i;
             e->unk8 = 0;
