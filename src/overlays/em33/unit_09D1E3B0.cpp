@@ -54,36 +54,36 @@ static inline void rot_x(f32 *m, f32 ang) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-static inline void copy3x3(f32 *dst, Mtx *src) {
-    *(Vec3 *)(dst + 0) = *(Vec3 *)&src->m[0];
-    *(Vec3 *)(dst + 4) = *(Vec3 *)&src->m[4];
-    *(Vec3 *)(dst + 8) = *(Vec3 *)&src->m[8];
+static inline void copy3x3(Mtx *dst, Mtx *src) {
+    *(Vec3 *)&dst->m[0] = *(Vec3 *)&src->m[0];
+    *(Vec3 *)&dst->m[4] = *(Vec3 *)&src->m[4];
+    *(Vec3 *)&dst->m[8] = *(Vec3 *)&src->m[8];
 }
 
 void Unk089BB894::vfunc_84() {
     Mtx tmp;
     UnkObj_A_80_110 *p;
-    f32 *dst;
+    Mtx *dst;
 
     mtx_identity(tmp.m);
     p = func_0886421C(&this->unk80, 0x18);
-    dst = (f32 *)p->unk150[0].unk0;
+    dst = (Mtx *)p->unk150[0].unk0;
     tmp.m[12] = p->unk150[0].unk0[12];
     tmp.m[13] = p->unk150[0].unk0[13];
     tmp.m[14] = p->unk150[0].unk0[14];
     if (this->unk298 != 5) {
         rot_x(tmp.m, ANG(-((D_089CC438->unk1C & 0xF) << 12)));
     }
-    copy3x3(dst, &tmp);
+    copy3x3((Mtx *)dst, &tmp);
 
     mtx_identity(tmp.m);
     p = func_0886421C(&this->unk80, 0x19);
-    dst = (f32 *)p->unk150[0].unk0;
+    dst = (Mtx *)p->unk150[0].unk0;
     tmp.m[12] = p->unk150[0].unk0[12];
     tmp.m[13] = p->unk150[0].unk0[13];
     tmp.m[14] = p->unk150[0].unk0[14];
     if (this->unk298 != 5) {
         rot_x(tmp.m, ANG(-(((D_089CC438->unk1C & 0xF) - 5) << 12)));
     }
-    copy3x3(dst, &tmp);
+    copy3x3((Mtx *)dst, &tmp);
 }

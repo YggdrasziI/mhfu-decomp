@@ -24,7 +24,7 @@ typedef void (Unk089BAB98::*PMF)();
 
 extern "C" {
 extern u16 D_09A60F86_gallery_task[][6];
-extern u8 D_09A61260_gallery_task[];
+extern s16 D_09A61260_gallery_task[][2];
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
@@ -70,7 +70,7 @@ void Unk089BAC94::func_09A5F280_gallery_task() {
             this->unk21 = D_089CC438->unk482;
             if (D_089CC438->unk423 != 0) {
                 func_0884FAFC(D_089CC438,
-                    *(s16 *)(D_09A61260_gallery_task + D_09A60F86_gallery_task[this->unk22[this->unk21]][0] * 4));
+                    D_09A61260_gallery_task[D_09A60F86_gallery_task[this->unk22[this->unk21]][0]][0]);
             }
             func_0888571C(D_08A62D8C, 1, 1);
             func_088807CC(D_08A62D8C, 0);

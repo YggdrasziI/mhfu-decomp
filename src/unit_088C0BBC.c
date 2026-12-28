@@ -12,8 +12,9 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_save.h"
+#include "unk_import.h"
 
-#define REC (arg0->unk950 + i * 0x15000)
+#define REC ((Unk09A44C60_950 *)(arg0->unk950 + i * 0x15000))
 
 typedef int s32;
 typedef unsigned int u32;
@@ -44,28 +45,28 @@ void func_088C0BBC(Unk09A44C60 *arg0) {
     char *unit;
     u32 t;
     s16 *e;
-    char *p;
+    Unk09A44C60_950 *p;
 
     for (i = 0; i < 3; i++) {
-        if (*(u8 *)(REC + 0x1000) != 0) {
-            if (*(u8 *)(REC + 0x1001) == 0) {
+        if (REC->unk1000[0].unk0.unk0 != 0) {
+            if (REC->unk1000[0].unk0.unk1 == 0) {
                 name = func_08851680(D_089CC438, 0x10);
             } else {
                 name = func_08851680(D_089CC438, 0x11);
             }
             p = REC;
-            t = *(u32 *)(p + 0x4334) / 60;
+            t = p->unk1000[0].unk0.unk3334 / 60;
             unit = func_08851680(D_089CC438, 0xF);
-            sprintf(text, &D_089B4E3C, i + 1, unit, t / 60, t % 60, name, func_08851680(D_089CC438, 0x12), *(s32 *)(p + 0x106C));
+            sprintf(text, &D_089B4E3C, i + 1, unit, t / 60, t % 60, name, func_08851680(D_089CC438, 0x12), p->unk1000[0].unk0.unk6C);
         } else {
             sprintf(text, &D_089B4E58, i + 1, func_08851680(D_089CC438, 0x13));
         }
         e = D_089B2DF0[i + 2];
         func_088BA5BC(e[0], e[1], e[2], e[3]);
         func_08891474(D_08A631A8, e[6], e[7], text);
-        if (*(u8 *)(REC + 0x1000) != 0) {
+        if (REC->unk1000[0].unk0.unk0 != 0) {
             func_08890DE8(D_08A631A8, 0x10, 0xE);
-            func_088912BC(D_08A631A8, (u16) D_089B2DF0[i][0x1A] + 0xE, D_089B2DF0[i][0x1B], REC + 0x1054);
+            func_088912BC(D_08A631A8, (u16) D_089B2DF0[i][0x1A] + 0xE, D_089B2DF0[i][0x1B], (char *)REC->unk1000[0].unk0.unk54);
             func_08890DE8(D_08A631A8, 0xE, 0xE);
         }
     }

@@ -3,13 +3,14 @@
  * Bounds (hypothesis): one function between unrelated code.
  */
 
-extern int D_09A1D590;
-extern int D_09A1D578;
+#include "unk_peer.h"
 
-int func_088A8028(char *o, int a, int b) {
-    *(int *)(o + 0x120) = a;
-    *(int *)(o + 0x12C) = b;
-    D_09A1D590 = 0;
-    D_09A1D578 = 0;
+extern Store D_09A1D578;
+
+int func_088A8028(Session *o, int a, int b) {
+    o->unk120 = a;
+    o->unk12C = b;
+    D_09A1D590.pos = 0;
+    D_09A1D578.pos = 0;
     return -a;
 }

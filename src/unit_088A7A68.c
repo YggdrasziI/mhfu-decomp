@@ -25,27 +25,27 @@ s32 func_088A7A68(Session *arg0, u8 *arg1) {
     return n;
 }
 
-s32 func_088A7AF0(Session *arg0, u8 *arg1) {
+s32 func_088A7AF0(Session *arg0, Header *arg1) {
     u8 idx;
     u16 v;
 
-    idx = arg1[2];
+    idx = arg1->from;
     if (arg0->count <= idx) {
         return 0;
     }
     if (arg0->self == idx) {
         return 0;
     }
-    if (arg1[3] != arg0->unk114[idx]) {
+    if (arg1->seq != arg0->unk114[idx]) {
         return -1;
     }
-    v = func_088AD0F0(*(u16 *) (arg1 + 4));
+    v = func_088AD0F0(arg1->n);
     if (v <= arg0->unk118[idx]) {
         return -1;
     }
     if (arg0->unkBC[idx] < 0xFFFEFFFFU) {
         arg0->unkAC[idx] += 1;
     }
-    arg0->unk118[arg1[2]] = func_088AD0F0(*(u16 *) (arg1 + 4));
+    arg0->unk118[arg1->from] = func_088AD0F0(arg1->n);
     return 0;
 }

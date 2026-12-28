@@ -38,14 +38,14 @@ s32 Unk089BAA80::func_09A654F8_edit_task() {
 
     if (D_08A62C6C & 0x4000) {
         if (this->unk24 == 3) {
-            *(s32 *) (p + 0x1C) = D_09A66D80_edit_task[this->unk25];
+            ((Unk089CC438_4A0 *)p)->unk1C = D_09A66D80_edit_task[this->unk25];
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
         } else if (this->unk24 == 4) {
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             return 1;
         }
     } else if (D_08A62C6C & 0x2000) {
-        *(s32 *) (p + 0x1C) = this->unk2C;
+        ((Unk089CC438_4A0 *)p)->unk1C = this->unk2C;
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         return 1;
     } else if (func_0881C2E4(D_089CBBEC, &this->unk24, (u16) D_08A62C74, 5) == 0) {

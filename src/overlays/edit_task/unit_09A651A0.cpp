@@ -9,6 +9,12 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
+/* An entry of the three lists given by func_09A63568_edit_task, ended by 0xFF */
+typedef struct Entry {
+    u8 unk0[0x18];
+    u16 unk18; /* number of a half-byte of the table, 0xFFFF for none */
+} Entry; /* 0x1A bytes */
+
 static inline u8 getNibble(u8 *table, u16 index) {
     if (index & 1) {
         return table[(u32) index >> 1] >> 4;
@@ -28,11 +34,12 @@ static inline void orNibble(u8 *table, u16 index, u8 value) {
 
 void Unk089BAA80::func_09A651A0_edit_task(u8 *arg1, u8 *arg2, u8 *arg3) {
     u16 i;
+    Entry *e = (Entry *)arg1;
 
-    for (i = 0; *arg1 != 0xFF; i++) {
-        if (*(u16 *) (arg1 + 0x18) != 0xFFFF) {
-            orNibble(arg2, i, getNibble(arg3, *(u16 *) (arg1 + 0x18)));
+    for (i = 0; e->unk0[0] != 0xFF; i++) {
+        if (e->unk18 != 0xFFFF) {
+            orNibble(arg2, i, getNibble(arg3, e->unk18));
         }
-        arg1 += 0x1A;
+        e++;
     }
 }

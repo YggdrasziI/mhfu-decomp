@@ -101,7 +101,7 @@ void Unk089BD3A0::func_09B72AB8_game_task(Unk09C18FD0_50A0 *part) {
             idx = part->unk10;
             mdl = &D_09D19760->unk19040[0];
             pal = &D_09D19760->unk19460[0];
-            side = *(s16 *)((char *)sub + idx * 12 + 0x42) & 1;
+            side = ((s16 *)&sub->ent[idx])[0] & 1;
             i = 0;
             do {
                 if (i == 0) {
