@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AE4800_lobby_task.
  */
 #include "unk_box.h"
+#include "unk_types_boot.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -30,8 +31,7 @@ extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_0885C33C(Unk08A62C50 *, u16);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
-typedef struct { u8 limit; u8 pad[23]; } Item;
-extern Item D_0899D19B[];
+extern Unk0899D198 D_0899D198[];
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 
 static inline s8 textColor(u16 count, u8 flag) {
@@ -58,7 +58,7 @@ void Unk09B22D70_A888::func_09AE4800_lobby_task(s16 x, s16 y, u16 count, u16 id,
         color = 0;
     }
     n = func_0885C33C(D_08A62C50, id);
-    switch (D_0899D19B[id].limit) {
+    switch (D_0899D198[id].unk3) {
     case 0xFF:
         func_088915B0(D_08A631A8, x + 0x70, y, color, D_09B0AE20_lobby_task, TXT(D_09B04DD6_lobby_task));
         break;

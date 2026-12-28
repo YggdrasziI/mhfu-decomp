@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  *
- * Draws entry idx of the table D_0899D19C (24 bytes per entry) with its
+ * Draws entry idx of the table D_0899D198 (24 bytes per entry) with its
  * colour from D_0893AA5C through func_0882BE60 or func_0882C3D0, then an
  * optional marker. The table bytes are read into locals before the if/else
  * between the two calls, as the original loads them once.
  */
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -16,9 +17,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern u8 D_0899D19C[];
-extern u8 D_0899D19D[];
-extern u8 D_0899D19E[];
+extern Unk0899D198 D_0899D198[];
 extern u8 D_0893AA5C[];
 extern u8 D_0893AA5D[];
 extern u8 D_0893AA5E[];
@@ -35,18 +34,18 @@ void func_0882E0D0(Unk089CBBEC *arg0, u16 idx, u16 x, u16 y, u16 w, u16 h, s8 mo
     s32 v;
     u8 r, g, b;
 
-    if (D_0899D19D[idx * 24] != 0xFF) {
+    if (D_0899D198[idx].unk5 != 0xFF) {
         state = 0;
         if (func_088269C0(arg0, idx) == 0) {
             col = 10;
             state = -1;
         } else {
-            col = D_0899D19E[idx * 24];
-            if (D_0899D19C[idx * 24] & 1) {
+            col = D_0899D198[idx].unk6;
+            if (D_0899D198[idx].unk4 & 1) {
                 state = 1;
             }
         }
-        v = func_088303B8(arg0, D_0899D19D[idx * 24], w < 21);
+        v = func_088303B8(arg0, D_0899D198[idx].unk5, w < 21);
         r = D_0893AA5C[col * 4];
         g = D_0893AA5D[col * 4];
         b = D_0893AA5E[col * 4];

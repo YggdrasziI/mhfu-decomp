@@ -5,6 +5,7 @@
  * C++: virtual call.
  */
 #include "unk_player.h"
+#include "unk_types_boot.h"
 #include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -23,7 +24,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62C7C *D_08A62C7C;
-extern u8 D_0899D19D[];
+extern Unk0899D198 D_0899D198[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09A6FA00(Unk09A652A0 *, u16);
 extern u8 func_09A6E5A8(Unk09A652A0 *);
@@ -159,7 +160,7 @@ u8 func_088269C0(Unk089CBBEC *arg0, u16 arg1) {
     case 0x4EC:
         return func_09A6FDC8(p);
     default:
-        if (D_0899D19D[arg1 * 24] == 4) {
+        if (D_0899D198[arg1].unk5 == 4) {
             if (func_08865C88(p, 0x80000) == 0) {
                 q = p->unk554;
                 if (q == 0) {

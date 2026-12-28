@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A7F960_lobby_task.
  */
 #include "unk_shop.h"
+#include "unk_types_boot.h"
 #include "unk_empty.h"
 #include "unk_game.h"
 
@@ -14,7 +15,7 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C50 *D_08A62C50;
-extern u8 D_0899D19B[][24];
+extern Unk0899D198 D_0899D198[];
 
 extern s32 func_0885AF28(Unk08A62C50 *, u16);
 extern s32 func_0885AED0(Unk08A62C50 *, u16);
@@ -42,7 +43,7 @@ u8 func_09A7F960_lobby_task(Unk09B23698 *self, u16 id, s8 n) {
         }
         break;
     case 2:
-        if (D_0899D19B[id][0] == 0xFF) {
+        if (D_0899D198[id].unk3 == 0xFF) {
             if (n == 1 && func_0885C290(D_08A62C50, id) == 0 && func_0885C498(D_08A62C50, id) != 0 && func_09A80000_lobby_task(self, id, n) == 1) {
                 return 1;
             }

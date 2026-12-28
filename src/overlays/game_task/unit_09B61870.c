@@ -6,6 +6,7 @@
  * bounds are a hypothesis.
  */
 #include "unk_player.h"
+#include "unk_types_boot.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -16,14 +17,14 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern u8 D_0899D198[][0x18];
+extern Unk0899D198 D_0899D198[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 u8 func_09B61870_game_task(Unk09AC46B0 *arg0) {
     s32 i;
     u8 r;
     u16 id;
-    u8 *rec;
+    Unk0899D198 *rec;
     Unk088CE05C *o;
 
     o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
@@ -35,9 +36,9 @@ u8 func_09B61870_game_task(Unk09AC46B0 *arg0) {
                 continue;
             }
             if (D_089CC438->unk6AEA6[i].unk2 > 0) {
-                rec = D_0899D198[id];
-                if (rec[4] & 0x10) {
-                    if (rec[2] >= 6) {
+                rec = &D_0899D198[id];
+                if (rec->unk4 & 0x10) {
+                    if (rec->unk2 >= 6) {
                         r = 2;
                     } else if (r < 2) {
                         r = 1;

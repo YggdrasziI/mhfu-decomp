@@ -73,7 +73,7 @@ extern u16 D_0893B164;
 extern u16 D_0893B166;
 extern s32 D_0893B168;
 extern s8 D_0893AF2C[];
-extern u8 D_0899D19B[][24];
+extern Unk0899D198 D_0899D198[];
 
 extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
@@ -251,7 +251,7 @@ void func_088172D8(Unk089CBBEC *arg0) {
                 i++;
                 p++;
             } while (i < 24);
-            func_08891474(D_08A631A8, y, D_089384B2 + D_089384B4 * 4, &D_08938540, (u16) func_088568AC(D_089CC438, *(u16 *)&arg0->unk5B4), D_0899D19B[arg0->unk5B4][0]);
+            func_08891474(D_08A631A8, y, D_089384B2 + D_089384B4 * 4, &D_08938540, (u16) func_088568AC(D_089CC438, *(u16 *)&arg0->unk5B4), D_0899D198[arg0->unk5B4].unk3);
             func_08890E38(D_08A631A8, 0);
         } else {
             func_08890E38(D_08A631A8, 10);
@@ -276,7 +276,7 @@ void func_088172D8(Unk089CBBEC *arg0) {
             }
             func_0882FC50(arg0, &D_089384A4, func_0885151C(D_089CC438, D_089AC834[k]), 0xFF);
             n = (u16) func_088568AC(D_089CC438, *(u16 *)&arg0->unk5B6);
-            cnt = D_0899D19B[arg0->unk5B6][0];
+            cnt = D_0899D198[arg0->unk5B6].unk3;
             func_08890E38(D_08A631A8, 0);
             func_08891474(D_08A631A8, D_089384B0, D_089384B2 + D_089384B4, &D_08938478, func_08851528(D_089CC438, *(u16 *)&arg0->unk5B6));
             func_08891474(D_08A631A8, y, D_089384B2 + D_089384B4 * 3, &D_08938548, (u16) val);

@@ -6,6 +6,7 @@
  * pays the price of the sold item or equipment.
  */
 #include "unk_box.h"
+#include "unk_types_boot.h"
 #include "unk_empty.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
@@ -25,8 +26,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62C54 *D_08A62C54;
-extern u8 D_0899D19B[][24];
-extern s32 D_0899D1A8[][6];
+extern Unk0899D198 D_0899D198[];
 
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_0884FBA4(Unk089CC438 *, u32);
@@ -109,7 +109,7 @@ u16 Unk09B22D70_A888::func_09AE2FF0_lobby_task(u16 arg1) {
                             D_089CBBEC->unk5FC = 0x19;
                             this->unk3A = 2;
                             this->unk47 = 0;
-                            this->unk48 = D_0899D1A8[rec->unk2F88[this->unk40[0]].unk0][0];
+                            this->unk48 = D_0899D198[rec->unk2F88[this->unk40[0]].unk0].unk10;
                         } else {
                             this->unk58 = 1;
                             D_089CBBEC->unk5FC = 0x18;
@@ -156,7 +156,7 @@ u16 Unk09B22D70_A888::func_09AE2FF0_lobby_task(u16 arg1) {
                 break;
             }
             arg1 = 0;
-            this->unk48 = this->unk58 * D_0899D1A8[rec->unk2F88[this->unk40[this->unk37]].unk0][0];
+            this->unk48 = this->unk58 * D_0899D198[rec->unk2F88[this->unk40[this->unk37]].unk0].unk10;
             this->unk3A++;
             this->unk47 = 0;
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -187,7 +187,7 @@ u16 Unk09B22D70_A888::func_09AE2FF0_lobby_task(u16 arg1) {
                     func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
                 } else {
                     if (this->unk37 == 0) {
-                        if (D_0899D19B[rec->unk2F88[this->unk40[this->unk37]].unk0][0] == 0xFF) {
+                        if (D_0899D198[rec->unk2F88[this->unk40[this->unk37]].unk0].unk3 == 0xFF) {
                             rec->unk2F88[this->unk40[this->unk37]].unk0 = 0;
                             rec->unk2F88[this->unk40[this->unk37]].unk2 = 0;
                         } else {

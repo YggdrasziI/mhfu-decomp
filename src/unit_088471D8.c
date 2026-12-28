@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_equip.h"
+#include "unk_types_boot.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -21,7 +22,7 @@ typedef struct {
 extern Rect D_08939370;
 extern Rect D_08939388;
 extern char D_0893AA5C[];
-extern u8 D_0899D19E[];
+extern Unk0899D198 D_0899D198[];
 extern Unk089CC438 *D_089CC438;
 
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
@@ -37,7 +38,7 @@ void func_088471D8(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u8 idx) {
     if (idx == 0xFF) {
         color = 0xFF808080;
     } else {
-        color = *(u32 *) &D_0893AA5C[D_0899D19E[func_08856884(D_089CC438, idx)->unk0 * 0x18] * 4];
+        color = *(u32 *) &D_0893AA5C[D_0899D198[func_08856884(D_089CC438, idx)->unk0].unk6 * 4];
     }
     func_0882AF70(arg0, x + l->unk4, y, w - l->unk4 - r->unk4, h, 0x27);
     func_0882AF70(arg0, x + w - r->unk4, y, r->unk4, h, 0x28);

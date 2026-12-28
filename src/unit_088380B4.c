@@ -7,6 +7,7 @@
  * parentheses).
  */
 #include "unk_empty.h"
+#include "unk_types_boot.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -23,7 +24,7 @@ extern Unk089CC438 *D_089CC438;
 extern u16 D_0893B2A0;
 extern u16 D_0893B2A2;
 extern s16 D_0893B2A4;
-extern u8 D_0899D19B[][24];
+extern Unk0899D198 D_0899D198[];
 extern char D_0893B2A8[];
 extern char D_0893B2B0[];
 extern char D_0893B2D0[];
@@ -58,7 +59,7 @@ void func_088380B4(Unk089CBBEC *arg0, s16 x, s16 y, s16 id, s16 max) {
     func_08890E38(D_08A631A8, 0);
     func_08890DFC(D_08A631A8, x + D_0893B2A4, y);
     if (!(max > n + m)) {
-        if (n >= D_0899D19B[id][0]) {
+        if (n >= D_0899D198[id].unk3) {
             func_08892004(D_08A631A8, D_0893B2A8, func_08851528(D_089CC438, id));
             func_08890DFC(D_08A631A8, x + D_0893B2A4 + 0x70, y);
             if (func_0885C3DC(D_08A62C50, id) == 0) {

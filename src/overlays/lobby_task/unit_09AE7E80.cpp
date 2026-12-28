@@ -15,7 +15,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern Unk0899D19B D_0899D19B[];
+extern Unk0899D198 D_0899D198[];
 
 extern "C" u8 func_09AE7F08_lobby_task(Unk09B22D70_A888 *, Unk089CC438_390 *);
 
@@ -28,5 +28,5 @@ extern "C" bool func_09AE7E80_lobby_task(Unk09B22D70_A888 *self) {
         return 0;
     }
     e = (Unk089CC438_390 *)(g + 0x3F28) + self->unk46;
-    return D_0899D19B[(e)->unk0].unk0 - (e)->unk2 >= 2;
+    return D_0899D198[(e)->unk0].unk3 - (e)->unk2 >= 2;
 }

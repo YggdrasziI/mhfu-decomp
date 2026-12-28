@@ -5,6 +5,7 @@
  * C++: `(bool) (x & 1) == 0` keeps the `sltu` before the flag tests.
  */
 #include "unk_text.h"
+#include "unk_types_boot.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -22,7 +23,7 @@ extern "C" {
 
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
-extern u8 D_0899D19B[][24];
+extern Unk0899D198 D_0899D198[];
 extern u16 D_0893B644;
 extern u16 D_0893B646;
 extern u16 D_0893B648;
@@ -70,8 +71,8 @@ void func_08845A34(Unk089CBBEC *arg0) {
         p = func_08856884(D_089CC438, 0);
         n = p[s1->unk648].val;
         key = p[s1->unk648].key;
-        if (n > 0 && D_0899D19B[key][0] > 1) {
-            if (n >= D_0899D19B[key][0]) {
+        if (n > 0 && D_0899D198[key].unk3 > 1) {
+            if (n >= D_0899D198[key].unk3) {
                 func_08890E38(D_08A631A8, 2);
             }
             func_08891474(D_08A631A8, D_0893B648, D_0893B64A, D_0893B64C, p[s1->unk648].val);

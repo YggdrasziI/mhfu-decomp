@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_types_boot.h"
 
 /* func_0886C008 */
 
@@ -23,7 +24,7 @@ typedef struct {
     s8 next;
 } Box;
 
-extern char D_0899D19B[];
+extern Unk0899D198 D_0899D198[];
 extern s32 func_0886BFBC(Box *, s32);
 
 u16 func_0886C008(Box *arg0, s32 arg1, s16 arg2) {
@@ -52,7 +53,7 @@ u16 func_0886C008(Box *arg0, s32 arg1, s16 arg2) {
     } else {
         for (i = 0; i < 5; i++) {
             if (arg0->slot[i].id == (u16)arg1) {
-                max = D_0899D19B[(arg1 & 0xFFFF) * 24];
+                max = D_0899D198[arg1 & 0xFFFF].unk3;
                 if (arg2 > 0 && arg0->slot[i].count >= max) {
                     arg0->slot[i].count = max;
                     ret = 3;

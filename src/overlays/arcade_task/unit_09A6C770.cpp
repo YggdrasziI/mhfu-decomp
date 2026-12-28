@@ -46,7 +46,7 @@ extern u32 D_09A6E990_arcade_task;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
-extern u8 D_0899D198[][0x18];
+extern Unk0899D198 D_0899D198[];
 extern u16 D_089AC864;
 extern u16 *D_0893AF34[];
 
@@ -65,7 +65,7 @@ void Unk089BAD98::func_09A6C770_arcade_task(s16 kind, s16 id) {
         Pos pos[3] = { { 0xE2, 0xD0 }, { 0x20, 0x20 }, { 0xE0, 0xF2 } };
         Unk0893B0F4 box;
         s32 item;
-        u8 *rec;
+        Unk0899D198 *rec;
 
         item = id - 0x18;
         box.unk0 = D_09A6E968_arcade_task;
@@ -80,11 +80,11 @@ void Unk089BAD98::func_09A6C770_arcade_task(s16 kind, s16 id) {
         box.unkE = D_09A6E976_arcade_task;
         box.unk10 = D_09A6E978_arcade_task;
         func_0882FC50(D_089CBBEC, &box, func_08851534(D_089CC438, item), 0xFF);
-        rec = D_0899D198[item];
+        rec = &D_0899D198[item];
         func_0882E2C0(D_089CBBEC, item, pos[0].x, pos[0].y, pos[1].x, pos[1].y, 1, 0xFF);
-        func_08890E38(D_08A631A8, func_088303A0(D_089CBBEC, rec[2]));
+        func_08890E38(D_08A631A8, func_088303A0(D_089CBBEC, rec->unk2));
         func_08890DE8(D_08A631A8, 0xC, 0xC);
-        func_088920A8(D_08A631A8, pos[2].x, pos[2].y, func_0885151C(D_089CC438, D_089AC864), rec[2] + 1);
+        func_088920A8(D_08A631A8, pos[2].x, pos[2].y, func_0885151C(D_089CC438, D_089AC864), rec->unk2 + 1);
     } else {
         Unk0893B0F4 box;
 

@@ -496,3 +496,8 @@ rom:0x18B8F0 reloc:MIPS_NONE symbol:none
 rom:0x18CCB8 reloc:MIPS_NONE symbol:none
 rom:0x18DDE0 reloc:MIPS_NONE symbol:none
 rom:0x1912B8 reloc:MIPS_NONE symbol:none
+// Three words that fall inside D_0899D198 since it has a size: two runs of halfwords 0x0899, 0x089A, 0x089B...
+// (D_089B18D4, D_089B1B40) and a word of data without structure (0x08999158).
+rom:0x19770C reloc:MIPS_NONE symbol:none
+rom:0x1AFE88 reloc:MIPS_NONE symbol:none
+rom:0x1B00F4 reloc:MIPS_NONE symbol:none

@@ -26,7 +26,7 @@ extern u16 D_089AC870[];
 extern u16 D_089AC876;
 extern u16 D_089AC878;
 extern s16 D_08938554[];
-extern u8 D_0899D198[][24];
+extern Unk0899D198 D_0899D198[];
 extern char D_0893854C;
 extern char D_08938478;
 extern char D_0893855C;
@@ -123,12 +123,12 @@ void func_088198E4(Unk089CBBEC *arg0, Unk089CC438_390 *list, s32 pos, s32 sel, s
             func_0889134C(D_08A631A8, &D_08938478, func_0885151C(D_089CC438, D_089AC876));
         } else {
             func_0889134C(D_08A631A8, &D_08938478, func_08851528(D_089CC438, e->unk0));
-            if (D_0899D198[e->unk0][3] > 1) {
+            if (D_0899D198[e->unk0].unk3 > 1) {
                 func_08890DFC(D_08A631A8, box.unkC + 0x72, y);
-                if (D_0899D198[e->unk0][3] == 0xFF) {
+                if (D_0899D198[e->unk0].unk3 == 0xFF) {
                     func_0889134C(D_08A631A8, &D_08938478, func_0885151C(D_089CC438, D_089AC878));
                 } else {
-                    if (e->unk2 >= D_0899D198[e->unk0][3]) {
+                    if (e->unk2 >= D_0899D198[e->unk0].unk3) {
                         func_08890E38(D_08A631A8, alt);
                     }
                     func_0889134C(D_08A631A8, &D_0893855C, e->unk2);

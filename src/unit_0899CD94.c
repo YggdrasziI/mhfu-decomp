@@ -12,12 +12,6 @@ typedef unsigned int u32;
 /* D_0899D14E (0x0899D14E) is inside the global before it */
 /* D_0899D14F (0x0899D14F) is inside the global before it */
 /* D_0899D152 (0x0899D152) is inside the global before it */
-/* D_0899D19A (0x0899D19A) is inside the global before it */
-/* D_0899D19B (0x0899D19B) is inside the global before it */
-/* D_0899D19D (0x0899D19D) is inside the global before it */
-/* D_0899D19E (0x0899D19E) is inside the global before it */
-/* D_0899D1A2 (0x0899D1A2) is inside the global before it */
-/* D_0899D1AE (0x0899D1AE) is inside the global before it */
 /* D_089A5597 (0x089A5597) is inside the global before it */
 
 u32 D_0899CD94[221] = {

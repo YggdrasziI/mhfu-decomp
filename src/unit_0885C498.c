@@ -3,12 +3,13 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_empty.h"
+#include "unk_types_boot.h"
 #include "unk_game.h"
 
 /* func_0885C498: for item arg1 (low 16 bits; -1 for item 0), walks the
  * func_08850EC4() slots at D_089CC438 + 0x4A0 + 0x2F88 (u16 id, s16 count)
  * and returns the cap minus the room left: the cap is 99 unless the
- * D_0899D19B[id * 24] byte is 0xFF (then that byte, and no deduction).
+ * D_0899D198[id].unk3 byte is 0xFF (then that byte, and no deduction).
  * Stops at the first empty slot or once the room reaches 0 (returns the cap).
  *
  * Speed setting (pointer stepped, loop guarded and tested at the bottom).
@@ -24,7 +25,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern u8 D_0899D19B[];
+extern Unk0899D198 D_0899D198[];
 
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 
@@ -40,7 +41,7 @@ s32 func_0885C498(Unk08A62C50 *arg0, s32 arg1) {
         return -1;
     }
     n = func_08850EC4(D_089CC438);
-    max = D_0899D19B[(u16)arg1 * 24];
+    max = D_0899D198[(u16)arg1].unk3;
     r = max;
     if (max != 0xFF) {
         r = max = 99;

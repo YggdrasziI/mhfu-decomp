@@ -49,7 +49,7 @@ extern char D_0893B218;
 extern char D_0893B220;
 extern char D_0893B44C;
 extern char D_0893B458;
-extern u8 D_0899D198[][24];
+extern Unk0899D198 D_0899D198[];
 
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Unk0882F580_1 *, Style *, char *, s16, s16);
@@ -130,7 +130,7 @@ void func_0883DF88(Unk089CBBEC *arg0, s32 arg1, s32 arg2, s32 arg3, Unk09C2B008_
         } else {
             func_0889134C(D_08A631A8, &D_0893B220, func_08851528(D_089CC438, rec->unk0));
             func_08890DFC(D_08A631A8, box.unkC + 0x72, yy);
-            func_08892004(D_08A631A8, &D_0893B44C, rec->unk2 < D_0899D198[rec->unk0][3] ? a : b, rec->unk2);
+            func_08892004(D_08A631A8, &D_0893B44C, rec->unk2 < D_0899D198[rec->unk0].unk3 ? a : b, rec->unk2);
             func_08890DFC(D_08A631A8, box.unkC + 0x80, yy);
             n = rec->unk4 < 999 ? rec->unk4 : 999;
             if (func_0885C498(D_08A62C50, rec->unk0) > 0) {

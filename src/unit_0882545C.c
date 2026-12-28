@@ -4,6 +4,7 @@
  * cursor and its caption) between code still in assembly.
  */
 #include "unk_task.h"
+#include "unk_types_boot.h"
 #include "unk_result.h"
 #include "unk_text.h"
 #include "unk_objects.h"
@@ -29,9 +30,7 @@ extern u16 D_089AD056;
 extern u16 D_089AC85A;
 extern u16 D_089AC85C;
 extern u16 D_089AC85E;
-extern u8 D_0899D198[][24];
-extern u8 D_0899D19B[][24];
-extern s32 D_0899D1A8[][6];
+extern Unk0899D198 D_0899D198[];
 extern u8 D_0893AA5C[][4];
 extern char D_08938668[];
 
@@ -63,7 +62,7 @@ void func_0882545C(Unk089CBBEC *arg0, s16 sel, u8 dark, s8 hint) {
     s32 x;
     s32 y;
     s32 rows;
-    u8 *e;
+    Unk0899D198 *e;
     s16 yy2;
     s32 flag;
     s32 r;
@@ -123,11 +122,11 @@ void func_0882545C(Unk089CBBEC *arg0, s16 sel, u8 dark, s8 hint) {
         for (c2 = 0; c2 < cols; c2++, xx += 0x1C) {
             id = D_089CC438->unk390[n].unk0;
             if (id != 0) {
-                e = D_0899D198[id];
-                if (e[5] != 0xFF) {
-                    col = D_0893AA5C[e[6]];
+                e = &D_0899D198[id];
+                if (e->unk5 != 0xFF) {
+                    col = D_0893AA5C[e->unk6];
                     func_0882C11C(arg0, xx, yy2, 0x16, 0x16, col[0], col[1], col[2], alpha,
-                                  func_088303B8(arg0, e[5], 1));
+                                  func_088303B8(arg0, e->unk5, 1));
                 }
             }
             n++;
@@ -148,10 +147,10 @@ void func_0882545C(Unk089CBBEC *arg0, s16 sel, u8 dark, s8 hint) {
             sprintf(buf, func_08851528(D_089CC438, 0));
         } else {
             s = func_0885151C(D_089CC438, D_089AD054);
-            sprintf(buf, D_08938668, a, s, b, slot->unk2 * D_0899D1A8[id][0]);
+            sprintf(buf, D_08938668, a, s, b, slot->unk2 * D_0899D198[id].unk10);
             func_0887D02C(0x1C8, 0xA4, buf, 0xE);
             id2 = slot->unk0;
-            switch (D_0899D19B[id2][0]) {
+            switch (D_0899D198[id2].unk3) {
             case 1:
                 sprintf(buf, func_08851528(D_089CC438, id2));
                 break;

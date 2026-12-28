@@ -28,9 +28,6 @@ typedef struct { u8 kind; u8 type; u16 id; u8 unk4[8]; } Equip;
 typedef struct { u8 unk0[0xA8]; Equip equip[1000]; Item item[1000]; } Save;
 typedef struct { u16 x, y, w, h; u8 cw, ch, unkA, unkB; u16 tx, ty; s32 unk10; } Box;
 typedef struct { s16 x, y, w, h, dx, dy, tx, ty, px, py, unk14, rim; } Grid;
-typedef struct { s32 v; u8 unk4[0x14]; } Price;
-typedef struct { u8 v; u8 unk1[0x17]; } Max;
-
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
@@ -40,8 +37,7 @@ extern Unk08A62C54 *D_08A62C54;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Max D_0899D19B[];
-extern Price D_0899D1A8[];
+extern Unk0899D198 D_0899D198[];
 extern Box D_09B0B290_lobby_task[];
 extern const Grid D_09B0B2E0_lobby_task[];
 extern s16 D_09B0B2E2_lobby_task[][12];
@@ -340,7 +336,7 @@ void func_09AEC6A0_lobby_task(Unk09B22D70_A888 *arg0, s16 idx, s32 flags, s32 la
                     sprintf(buf, D_09B0AE20_lobby_task, func_08851528(D_089CC438, 0));
                     price = -1;
                 } else {
-                    switch (D_0899D19B[id].v) {
+                    switch (D_0899D198[id].unk3) {
                     case 0xFF:
                         sprintf(buf, D_09B0B380_lobby_task, func_08851528(D_089CC438, id), TXT(D_09B04DD6_lobby_task));
                         break;
@@ -356,7 +352,7 @@ void func_09AEC6A0_lobby_task(Unk09B22D70_A888 *arg0, s16 idx, s32 flags, s32 la
                         break;
                     }
                     }
-                    price = D_0899D1A8[it->id].v;
+                    price = D_0899D198[it->id].unk10;
                 }
             }
         } else {

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_empty.h"
+#include "unk_types_boot.h"
 #include "unk_game.h"
 
 typedef short s16;
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern u8 D_0899D19B[];
+extern Unk0899D198 D_0899D198[];
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 
 s16 func_0885C290(Unk08A62C50 *arg0, s32 arg1) {
@@ -21,7 +22,7 @@ s16 func_0885C290(Unk08A62C50 *arg0, s32 arg1) {
 
     for (i = 0; i < n; i++) {
         if (p->unk2F88[i].unk0 == (u16)arg1) {
-            if (D_0899D19B[(arg1 & 0xFFFF) * 24] == 0xFF) {
+            if (D_0899D198[(arg1 & 0xFFFF)].unk3 == 0xFF) {
                 return 999;
             }
             return p->unk2F88[i].unk2;

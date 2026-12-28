@@ -3,22 +3,18 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 #include "unk_sound.h"
+#include "unk_types_boot.h"
 
 typedef unsigned short u16;
 typedef int s32;
 typedef short s16;
 
-typedef struct {
-    u16 unk0;
-    u16 pad[11];
-} Entry;
-
-extern Entry D_0899D1A2[];
+extern Unk0899D198 D_0899D198[];
 
 extern void func_08885E3C(Unk08A62D90 *arg0, s32 arg1);
 
 void func_088860A0(Unk08A62D90 *arg0, u16 arg1) {
-    switch (D_0899D1A2[arg1].unk0) {
+    switch (D_0899D198[arg1].unkA) {
     case 0:
         func_08885E3C(arg0, 0x18F6);
         break;

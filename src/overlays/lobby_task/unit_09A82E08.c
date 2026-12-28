@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A82E08_lobby_task.
  */
 #include "unk_shop.h"
+#include "unk_types_boot.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -16,14 +17,13 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct { s16 x, y; } Pt;
-typedef struct { u8 unk0[2]; u8 rare; u8 cap; u8 unk4[0x12]; u16 kind; } Item;
 typedef struct { u8 rank; u8 unk1[15]; } Rec;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk089CC438 *D_089CC438;
-extern Item D_0899D198[];
+extern Unk0899D198 D_0899D198[];
 extern Rec D_089779D4[];
 extern u16 D_089AC87C;
 extern u16 D_089AC864;
@@ -77,7 +77,7 @@ void func_09A82E08_lobby_task(Unk09B23698 *p) {
     char rp[4] = "\xEF\xBC\x89";
     Pt pos[9] = { { 0x100, 0xB4 }, { 0xD0, 3 }, { 0x118, 0xC0 }, { 0x1A0, 0xEC }, { -16, -1 },
                   { 0xFE, 0xC4 }, { 0x100, 0xEE }, { 0x116, 0xBA }, { 0x154, 0x170 } };
-    Item *item;
+    Unk0899D198 *item;
     Rec *rec;
     s32 mode;
     s16 x;
@@ -108,12 +108,12 @@ void func_09A82E08_lobby_task(Unk09B23698 *p) {
     item = &D_0899D198[id];
     switch ((s8)mode) {
     case 0:
-        rec = &D_089779D4[item->kind];
+        rec = &D_089779D4[item->unk16];
         x = pos[2].x;
         y = pos[2].y;
         tx = x;
         ty = y;
-        func_08890E38(D_08A631A8, func_088303A0(D_089CBBEC, item->rare));
+        func_08890E38(D_08A631A8, func_088303A0(D_089CBBEC, item->unk2));
         func_08891474(D_08A631A8, tx, ty, e->unk4);
         if ((u8)func_0885C6F0(D_08A62C50, id) == 1) {
             ty = y + 0x10;
@@ -148,7 +148,7 @@ void func_09A82E08_lobby_task(Unk09B23698 *p) {
                 total = 999;
             }
         }
-        if (item->cap == 0xFF) {
+        if (item->unk3 == 0xFF) {
             tx = x + 0x38;
             line = by;
             if ((s16)cnt == 0) {
@@ -181,7 +181,7 @@ void func_09A82E08_lobby_task(Unk09B23698 *p) {
         } else {
             tx = x + 0x38;
             line = by;
-            if ((s16)cnt >= item->cap) {
+            if ((s16)cnt >= item->unk3) {
                 if (func_0885C3DC(D_08A62C50, id) == 0) {
                     func_088920A8(D_08A631A8, tx, line, D_09B04398_lobby_task, (s16)cnt, lp, total, rp);
                 } else {
@@ -242,7 +242,7 @@ void func_09A82E08_lobby_task(Unk09B23698 *p) {
         break;
     }
     func_0882E2C0(D_089CBBEC, id, pos[5].x, pos[5].y, 0x18, 0x18, 1, 0xFF);
-    func_08890E38(D_08A631A8, func_088303A0(D_089CBBEC, item->rare));
+    func_08890E38(D_08A631A8, func_088303A0(D_089CBBEC, item->unk2));
     func_08890DE8(D_08A631A8, 12, 12);
-    func_088920A8(D_08A631A8, pos[6].x, pos[6].y, func_0885151C(D_089CC438, D_089AC864), item->rare + 1);
+    func_088920A8(D_08A631A8, pos[6].x, pos[6].y, func_0885151C(D_089CC438, D_089AC864), item->unk2 + 1);
 }

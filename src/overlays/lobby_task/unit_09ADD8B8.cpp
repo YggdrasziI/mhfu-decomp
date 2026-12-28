@@ -24,7 +24,6 @@ extern Unk08A62C50 *D_08A62C50;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk0899D198 D_0899D198[];
-extern u8 D_0899D19B[][24];
 
 extern void func_0881C098(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_088292AC(Unk089CBBEC *, u8);
@@ -78,7 +77,7 @@ u16 Unk09B22D70_A888::func_09ADD8B8_lobby_task(u16 pad) {
             }
         }
         if (this->unk46 < 24) {
-            if (!(D_0899D19B[box->unk3F28[this->unk46].unk0][0] != 0xFF && D_0899D19B[box->unk3F28[this->unk46].unk0][0] > box->unk3F28[this->unk46].unk2)) {
+            if (!(D_0899D198[box->unk3F28[this->unk46].unk0].unk3 != 0xFF && D_0899D198[box->unk3F28[this->unk46].unk0].unk3 > box->unk3F28[this->unk46].unk2)) {
                 D_089CBBEC->unk5FC = this->unk5C = 6;
                 this->unk39 = 4;
                 func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
@@ -184,7 +183,7 @@ u16 Unk09B22D70_A888::func_09ADD8B8_lobby_task(u16 pad) {
         D_089CBBEC->unk5FC = 4;
         func_0881C098(D_089CBBEC, &this->unk46, pad, 24);
         if (box->unk3F28[this->unk46].unk0 != 0) {
-            if (D_0899D19B[box->unk3F28[this->unk46].unk0][0] == 0xFF) {
+            if (D_0899D198[box->unk3F28[this->unk46].unk0].unk3 == 0xFF) {
                 if (func_0885C498(D_08A62C50, box->unk3F28[this->unk46].unk0) == 0) {
                     D_089CBBEC->unk5FC = 2;
                 }
@@ -201,7 +200,7 @@ u16 Unk09B22D70_A888::func_09ADD8B8_lobby_task(u16 pad) {
             func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
             break;
         }
-        if (func_09AE7F08_lobby_task(this, 0) == 0 || D_0899D19B[box->unk2F88[this->unk40[0]].unk0][0] == 1) {
+        if (func_09AE7F08_lobby_task(this, 0) == 0 || D_0899D198[box->unk2F88[this->unk40[0]].unk0].unk3 == 1) {
             if (box->unk3F28[this->unk46].unk0 != 0) {
                 this->unk58 = 1;
                 D_089CBBEC->unk5FC = 8;
@@ -209,7 +208,7 @@ u16 Unk09B22D70_A888::func_09ADD8B8_lobby_task(u16 pad) {
                 this->unk47 = 0;
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             } else {
-                if (D_0899D19B[box->unk2F88[this->unk40[0]].unk0][0] == 1) {
+                if (D_0899D198[box->unk2F88[this->unk40[0]].unk0].unk3 == 1) {
                     box->unk3F28[this->unk46].unk0 = box->unk2F88[this->unk40[0]].unk0;
                     box->unk3F28[this->unk46].unk2 = 1;
                     box->unk2F88[this->unk40[0]].unk2--;
@@ -295,7 +294,7 @@ u16 Unk09B22D70_A888::func_09ADD8B8_lobby_task(u16 pad) {
                 break;
             }
             Unk089CC438_390 old = box->unk3F28[this->unk46];
-            if (this->unk58 < box->unk2F88[this->unk40[0]].unk2 && D_0899D19B[box->unk2F88[this->unk40[0]].unk0][0] != 0xFF) {
+            if (this->unk58 < box->unk2F88[this->unk40[0]].unk2 && D_0899D198[box->unk2F88[this->unk40[0]].unk0].unk3 != 0xFF) {
                 box->unk3F28[this->unk46] = box->unk2F88[this->unk40[0]];
                 box->unk3F28[this->unk46].unk2 = this->unk58;
                 box->unk2F88[this->unk40[0]].unk2 -= this->unk58;

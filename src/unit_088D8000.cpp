@@ -23,18 +23,13 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Info {
-    s16 unk0;
-    char pad2[0x16];
-} Info;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk08960BAC D_08960BAC[];
 extern u8 D_089786F8[][0x20];
-extern Info D_0899D1A0[];
+extern Unk0899D198 D_0899D198[];
 
 extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern char *func_0885C580(Unk08A62C50 *, s32);
@@ -76,7 +71,7 @@ void func_088D8000(Unk09A652A0 *arg0) {
                 func_088D81F0(arg0);
             } else {
                 func_088D81E4(arg0);
-                arg0->unk55C = D_0899D1A0[D_089CC438->unk6AEA6[arg0->unk5F6].unk0].unk0;
+                arg0->unk55C = D_0899D198[D_089CC438->unk6AEA6[arg0->unk5F6].unk0].unk8;
             }
         } else {
             func_088D81F0(arg0);

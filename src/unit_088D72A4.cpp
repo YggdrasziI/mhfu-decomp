@@ -15,6 +15,7 @@
  * func_0885C580 (as `u16` its load comes after the load of D_08A62C50).
  */
 #include "unk_equip.h"
+#include "unk_types_boot.h"
 #include "unk_objects.h"
 #include "unk_empty.h"
 #include "unk_game.h"
@@ -30,8 +31,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C50 *D_08A62C50;
-extern u8 D_0899D198[];
-extern u8 D_0899D19B[];
+extern Unk0899D198 D_0899D198[];
 
 extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_088568AC(Unk089CC438 *, u16);
@@ -48,8 +48,6 @@ static inline bool is_own(Unk09A652A0 *obj) {
 
 s16 func_088D72A4(Unk09A652A0 *arg0, u16 arg1, s16 arg2, u8 arg3) {
     s16 ret;
-    s32 off;
-    u8 *max;
 
     if (is_own(arg0) == 0) {
         return 0;
@@ -60,9 +58,7 @@ s16 func_088D72A4(Unk09A652A0 *arg0, u16 arg1, s16 arg2, u8 arg3) {
     if (arg1 == 0x80) {
         return 0;
     }
-    off = arg1 * 0x18;
-    max = &D_0899D19B[off];
-    if (*max == 0xFF) {
+    if (D_0899D198[arg1].unk3 == 0xFF) {
         arg2 = 0xFF;
     }
     if ((s16) func_088568AC(D_089CC438, arg1) == 0) {
@@ -71,7 +67,7 @@ s16 func_088D72A4(Unk09A652A0 *arg0, u16 arg1, s16 arg2, u8 arg3) {
         do {
             if (func_08856884(D_089CC438, i)->unk0 == 0) {
                 if (arg2 > 0) {
-                    ret = *max;
+                    ret = D_0899D198[arg1].unk3;
                     func_08856884(D_089CC438, i)->unk0 = arg1;
                     if (ret < arg2) {
                         arg2 = ret;
@@ -80,7 +76,7 @@ s16 func_088D72A4(Unk09A652A0 *arg0, u16 arg1, s16 arg2, u8 arg3) {
                     if (arg3 == 0) {
                         func_0885ACA0(D_08A62C50, arg1);
                     }
-                    if (D_0899D198[off] == 2) {
+                    if (D_0899D198[arg1].unk0 == 2) {
                         if (i == arg0->unk686) {
                             arg0->unk686 = func_088D7AD8(arg0, i, 2);
                             func_088D8000(arg0);
@@ -111,7 +107,7 @@ s16 func_088D72A4(Unk09A652A0 *arg0, u16 arg1, s16 arg2, u8 arg3) {
         s32 i = 0;
         do {
             if (arg1 == func_08856884(D_089CC438, i)->unk0) {
-                ret = *max;
+                ret = D_0899D198[arg1].unk3;
                 if (arg2 > 0 && func_08856884(D_089CC438, i)->unk2 >= ret) {
                     func_08856884(D_089CC438, i)->unk2 = ret;
                     if (arg3 == 0) {
@@ -119,7 +115,7 @@ s16 func_088D72A4(Unk09A652A0 *arg0, u16 arg1, s16 arg2, u8 arg3) {
                     }
                     ret = 3;
                 } else {
-                    if (arg2 < 0 && *max == 0xFF) {
+                    if (arg2 < 0 && D_0899D198[arg1].unk3 == 0xFF) {
                         ret = 1;
                         break;
                     }
@@ -141,7 +137,7 @@ s16 func_088D72A4(Unk09A652A0 *arg0, u16 arg1, s16 arg2, u8 arg3) {
                         }
                     }
                 }
-                if (D_0899D198[off] == 2) {
+                if (D_0899D198[arg1].unk0 == 2) {
                     if (i == arg0->unk686) {
                         arg0->unk642 = arg0->unk646 = func_08856884(D_089CC438, arg0->unk686)->unk2;
                         if (arg0->unk646 < arg0->unk67C) {

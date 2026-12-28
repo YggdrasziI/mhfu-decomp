@@ -12,7 +12,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern Unk0899D19B D_0899D19B[];
+extern Unk0899D198 D_0899D198[];
 
 u16 func_09AE7660_lobby_task(Unk09B22D70_A888 *self, Unk089CC438_390 *slots, u16 id, u16 num, u32 count) {
     u32 max;
@@ -21,7 +21,7 @@ u16 func_09AE7660_lobby_task(Unk09B22D70_A888 *self, Unk089CC438_390 *slots, u16
     s32 have;
     Unk089CC438_390 *p = slots;
 
-    if (D_0899D19B[id].unk0 == 0xFF) {
+    if (D_0899D198[id].unk3 == 0xFF) {
         max = 0xFF;
     } else {
         max = 0x63;

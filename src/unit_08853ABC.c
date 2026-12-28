@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_empty.h"
+#include "unk_types_boot.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -11,7 +12,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern u8 D_0899D19B[];
+extern Unk0899D198 D_0899D198[];
 extern Unk08A62C50 *D_08A62C50;
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 extern void func_0885ACA0(Unk08A62C50 *, s32);
@@ -27,7 +28,7 @@ u16 func_08853ABC(Unk089CC438 *arg0, s32 id, u16 count, u16 slot) {
 
     base = &arg0->unk4A0;
     n = func_08850EC4(arg0);
-    max = D_0899D19B[(id & 0xFFFF) * 24];
+    max = D_0899D198[(id & 0xFFFF)].unk3;
     if (max != 0xFF) {
         max = 99;
     }

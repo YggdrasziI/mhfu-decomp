@@ -3,11 +3,12 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_empty.h"
+#include "unk_types_boot.h"
 #include "unk_game.h"
 
 /* func_0885ACA8: adds arg2 to the count of item arg1 in the 24 (id, count)
  * slots at D_089CC438 + 0x4A0 + 0x3F28, capped by the table byte
- * D_0899D19B[arg1 * 24] (a 0xFF byte sets the amount to 0xFF).
+ * D_0899D198[arg1].unk3 (a 0xFF byte sets the amount to 0xFF).
  * Not held: takes a free slot (returns 0) or returns 5 if none. Held:
  * returns 3 (already at the cap), 1 (negative with 0xFF cap, or added),
  * 4 (count dropped to 0, slot freed through func_0885AFF8), 2 (capped);
@@ -22,7 +23,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
-extern u8 D_0899D19B[][24];
+extern Unk0899D198 D_0899D198[];
 
 extern s32 func_0885AED0(Unk08A62C50 *, u16);
 extern void func_0885ACA0(Unk08A62C50 *, u16);
@@ -31,22 +32,20 @@ extern s32 func_0885AFF8(Unk08A62C50 *, s16);
 u16 func_0885ACA8(Unk08A62C50 *arg0, u16 arg1, s16 arg2) {
     s16 j;
     s32 r;
-    u8 *ent;
     Unk089CC438_4A0 *inv;
     s16 i;
     u8 max;
     s16 m;
 
     inv = &D_089CC438->unk4A0;
-    ent = D_0899D19B[arg1];
-    if (*ent == 0xFF) {
+    if (D_0899D198[arg1].unk3 == 0xFF) {
         arg2 = 0xFF;
     }
     if ((s16)func_0885AED0(arg0, arg1) == 0) {
         r = 5;
         for (i = 0; i < 24; i++) {
             if (inv->unk3F28[i].unk0 == 0 && arg2 > 0) {
-                m = *ent;
+                m = D_0899D198[arg1].unk3;
                 inv->unk3F28[i].unk0 = arg1;
                 if (m < arg2) {
                     arg2 = m;
@@ -60,7 +59,7 @@ u16 func_0885ACA8(Unk08A62C50 *arg0, u16 arg1, s16 arg2) {
     } else {
         for (j = 0; j < 24; j++) {
             if (inv->unk3F28[j].unk0 == arg1) {
-                max = *ent;
+                max = D_0899D198[arg1].unk3;
                 m = max;
                 if (arg2 > 0 && inv->unk3F28[j].unk2 >= m) {
                     inv->unk3F28[j].unk2 = m;

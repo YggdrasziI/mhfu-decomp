@@ -6,7 +6,7 @@
 #include "unk_types_boot.h"
 
 /* func_0885E834: returns the 16-byte D_089779D4 record selected by the u16
- * field of the 24-byte D_0899D1AE entry arg1, or 0 when it is zero.
+ * field of the 24-byte D_0899D198 entry arg1, or 0 when it is zero.
  */
 
 typedef unsigned char u8;
@@ -17,11 +17,11 @@ typedef struct {
     u8 b[16];
 } Entry16;
 
-extern Unk0899D1AE D_0899D1AE[];
+extern Unk0899D198 D_0899D198[];
 extern Entry16 D_089779D4[];
 
 u8 *func_0885E834(Unk08A62C54 *arg0, u16 arg1) {
-    u16 v = D_0899D1AE[arg1].unk0;
+    u16 v = D_0899D198[arg1].unk16;
 
     if (v == 0) {
         return 0;

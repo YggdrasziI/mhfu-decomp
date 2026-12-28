@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A7F500_lobby_task.
  */
 #include "unk_shop.h"
+#include "unk_types_boot.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
 
@@ -22,7 +23,7 @@ typedef struct Ent {
 } Ent; /* 0x10 */
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_0899D1A8[][6];
+extern Unk0899D198 D_0899D198[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B0520C_lobby_task[];
 extern u16 D_09B05218_lobby_task;
@@ -46,7 +47,7 @@ s32 func_09A7F500_lobby_task(Unk09B23698 *self) {
         } else {
             obj->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B0520C_lobby_task[obj->unk24]);
         }
-        if (obj->unk24 == 1 && D_0899D1A8[id][0] == 0) {
+        if (obj->unk24 == 1 && D_0899D198[id].unk10 == 0) {
             obj->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05218_lobby_task);
         }
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);

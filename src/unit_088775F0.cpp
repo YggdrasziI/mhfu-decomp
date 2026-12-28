@@ -13,6 +13,7 @@
  * the halfwords loaded last, so the D_089CBBEC load comes after them.
  */
 #include "unk_task.h"
+#include "unk_types_boot.h"
 #include "unk_result.h"
 #include "unk_text.h"
 #include "unk_objects.h"
@@ -38,7 +39,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62CB4 *D_08A62CB4;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A44C5C *D_09A44C5C;
-extern char D_0899D198;
+extern Unk0899D198 D_0899D198[];
 extern s16 D_089A8808;
 extern s16 D_089A880A;
 extern s16 D_089A880C;
@@ -133,7 +134,7 @@ void func_088775F0(Unk08A62CB4 *arg0) {
                 if (p[0] != 0) {
                     func_0882E2C0(D_089CBBEC, p[0], D_089A8820 + D_089A8828 * row, D_089A8822 + D_089A882A * col, D_089A882C, D_089A882E, 1, 0xFF);
                     func_08891474(D_08A631A8, (s16) (D_089A8824 + D_089A8828 * row), D_089A8826 + D_089A882A * col, func_08851528(D_089CC438, p[0]));
-                    func_08891474(D_08A631A8, (s16) (D_089A8838 + D_089A8828 * row), D_089A883A + D_089A882A * col, func_09A63198(D_09A44C5C, D_089B5412), *(s32 *)(&D_0899D198 + p[0] * 0x18 + 0x10), (s16) p[1]);
+                    func_08891474(D_08A631A8, (s16) (D_089A8838 + D_089A8828 * row), D_089A883A + D_089A882A * col, func_09A63198(D_09A44C5C, D_089B5412), D_0899D198[p[0]].unk10, (s16) p[1]);
                 }
             }
         }

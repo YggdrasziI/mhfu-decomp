@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_objects.h"
+#include "unk_types_boot.h"
 #include "unk_text.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -36,10 +37,7 @@ extern char D_0893B6FC[];
 extern char D_0893B650[];
 extern u8 D_0893B704;
 extern u8 D_0893AA5C[];
-extern u8 D_0899D198[][24];
-extern u8 D_0899D19B[][24];
-extern u8 D_0899D19D[][24];
-extern u8 D_0899D19E[][24];
+extern Unk0899D198 D_0899D198[];
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
@@ -93,10 +91,10 @@ void func_08847CB0(Unk089CBBEC *arg0) {
             if ((mask & (1 << (i & 0x1F))) == 0) {
                 u16 id = *(u16 *)((s32)(char *)(off) + (char *)g + 0x390);
                 if (id != 0) {
-                    u8 *rec = D_0899D198[id];
-                    if (rec[5] != 0xFF) {
-                        u8 *col = &D_0893AA5C[rec[6] * 4];
-                        s32 r = func_088303B8(arg0, rec[5], 1);
+                    Unk0899D198 *rec = &D_0899D198[id];
+                    if (rec->unk5 != 0xFF) {
+                        u8 *col = &D_0893AA5C[rec->unk6 * 4];
+                        s32 r = func_088303B8(arg0, rec->unk5, 1);
                         func_0882BE60(arg0, (i & 7) * 28 + 0xE8, (i >> 3) * 24 + 0x38, 0x16, 0x16,
                                       col[0], col[1], col[2], r);
                     }
@@ -121,8 +119,8 @@ void func_08847CB0(Unk089CBBEC *arg0) {
                     v = 255.0f;
                 }
                 k = arg0->unk5A4;
-                c5 = D_0899D19D[k][0];
-                col = &D_0893AA5C[D_0899D19E[k][0] * 4];
+                c5 = D_0899D198[k].unk5;
+                col = &D_0893AA5C[D_0899D198[k].unk6 * 4];
                 alpha = (u8)(u32)v;
                 r = func_088303B8(arg0, c5, 1);
                 func_0882C11C(arg0, x, y, 0x16, 0x16, col[0], col[1], col[2], alpha, r);
@@ -166,7 +164,7 @@ void func_08847CB0(Unk089CBBEC *arg0) {
                     func_088915B0(D_08A631A8, 0xE8, 0xB2, 2, D_0893B650,
                                   func_0885151C(D_089CC438, D_089AC854[st]));
                 }
-                switch (D_0899D19B[id][0]) {
+                switch (D_0899D198[id].unk3) {
                 case 1:
                     sprintf(buf, func_08851528(D_089CC438, id));
                     break;

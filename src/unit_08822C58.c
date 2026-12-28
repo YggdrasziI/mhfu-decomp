@@ -6,6 +6,7 @@
  * directly. The order of the local declarations sets the saved registers.
  */
 #include "unk_empty.h"
+#include "unk_types_boot.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -30,7 +31,7 @@ extern u16 D_089AC992;
 extern u16 D_089AC994;
 extern u16 D_089ACC70[];
 extern u8 D_0893AC8C[];
-extern u8 D_0899D19E[][24];
+extern Unk0899D198 D_0899D198[];
 extern u8 D_0893AA88[];
 extern char D_08938478[];
 extern char D_08938548[];
@@ -93,12 +94,12 @@ void func_08822C58(Unk089CBBEC *arg0, Rec *arg1, u16 x, u16 y, u8 arg4, s32 flag
         case 2:
             recs[1] = func_0885E834(D_08A62C54, arg1->ids[1]);
             names[1] = func_08851528(D_089CC438, arg1->ids[1]);
-            colors[1] = D_0893AA88[D_0899D19E[arg1->ids[1]][0]];
+            colors[1] = D_0893AA88[D_0899D198[arg1->ids[1]].unk6];
             /* fall through */
         case 1:
             recs[0] = func_0885E834(D_08A62C54, arg1->ids[0]);
             names[0] = func_08851528(D_089CC438, arg1->ids[0]);
-            colors[0] = D_0893AA88[D_0899D19E[arg1->ids[0]][0]];
+            colors[0] = D_0893AA88[D_0899D198[arg1->ids[0]].unk6];
             break;
         }
     } else {
@@ -107,7 +108,7 @@ void func_08822C58(Unk089CBBEC *arg0, Rec *arg1, u16 x, u16 y, u8 arg4, s32 flag
             id = arg1->ids[k];
             recs[0] = func_0885E834(D_08A62C54, id);
             names[0] = func_08851528(D_089CC438, id);
-            colors[0] = D_0893AA88[D_0899D19E[id][0]];
+            colors[0] = D_0893AA88[D_0899D198[id].unk6];
         }
     }
     if (f8) {

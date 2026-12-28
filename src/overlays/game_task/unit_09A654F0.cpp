@@ -28,7 +28,7 @@ extern Unk09A44C5C *D_09A44C5C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09CE10A0 D_09CE10A0[];
 extern Unk09CE10A0 D_09CE42B0[];
-extern s16 D_0899D1A0[][12];
+extern Unk0899D198 D_0899D198[];
 extern Unk09D1A060 *D_09D1A060;
 
 extern void func_088DA940(Unk09A652A0 *, Unk09CE10A0 *);
@@ -194,7 +194,7 @@ void Unk09A652A0::vfunc_40() {
                     func_088D81F0(this);
                 } else {
                     func_088D81E4(this);
-                    this->unk55C = D_0899D1A0[D_089CC438->unk6AEA6[this->unk5F6].unk0][0];
+                    this->unk55C = D_0899D198[D_089CC438->unk6AEA6[this->unk5F6].unk0].unk8;
                 }
             } else {
                 func_088D81F0(this);

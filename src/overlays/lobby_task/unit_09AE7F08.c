@@ -14,14 +14,14 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern Unk0899D19B D_0899D19B[];
+extern Unk0899D198 D_0899D198[];
 
 /* 1 when the stack (by default the one under the cursor) can be split. */
 u8 func_09AE7F08_lobby_task(Unk09B22D70_A888 *self, Unk089CC438_390 *e) {
     if (e == 0) {
         e = (Unk089CC438_390 *)D_089CC438->unk4A0.unk2F88 + self->unk40[0];
     }
-    if (D_0899D19B[e->unk0].unk0 == 0xFF) {
+    if (D_0899D198[e->unk0].unk3 == 0xFF) {
         return 0;
     }
     return e->unk2 != 1;

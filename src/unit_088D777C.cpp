@@ -15,6 +15,7 @@
  * one. The id is an `int` masked where it is used, as in unit_088D773C.
  */
 #include "unk_quest.h"
+#include "unk_types_boot.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -30,7 +31,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern u8 D_0899D19B[];
+extern Unk0899D198 D_0899D198[];
 
 extern s32 func_088568AC(Unk089CC438 *, s32);
 extern s16 func_0886C768(Unk08A62C7C *, s32, s32);
@@ -40,7 +41,7 @@ extern s16 func_088D72A4(UnkObj_A *, s32, s16, u8);
 extern s16 func_088D773C(Unk09A652A0 *, s32);
 
 static inline u8 get_max(u16 id) {
-    return D_0899D19B[id * 0x18];
+    return D_0899D198[id].unk3;
 }
 
 static inline bool is_own(Unk09A652A0 *obj) {

@@ -22,7 +22,7 @@ typedef struct {
 extern Unk09A0B540 *D_09A0B540;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern u8 D_0899D198[][24];
+extern Unk0899D198 D_0899D198[];
 extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_08898748(Unk09A0B540 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -53,7 +53,7 @@ void func_08873A0C(Unk08A62C7C *arg0) {
     p = buf;
     while ((obj = q->unk828[0]) != 0 && i < 20) {
         id = func_08870AC4(arg0, obj->unk10 & 0x7FFF);
-        if (id != 0 && !(D_0899D198[id][4] & 6)) {
+        if (id != 0 && !(D_0899D198[id].unk4 & 6)) {
             *p++ = id;
             count++;
         }

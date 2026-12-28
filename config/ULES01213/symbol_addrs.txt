@@ -512,3 +512,5 @@ D_0899CBFC = 0x0899CBFC; // size:0xC
 // two constants of four floats, copied whole on the stack by func_08812A08
 D_08933A70 = 0x08933A70; // size:0x10
 D_08933A80 = 0x08933A80; // size:0x10
+// the 1261 items, 0x18 bytes each. One symbol, so that the field at 3 is D_0899D198 + 3.
+D_0899D198 = 0x0899D198; // size:0x7638

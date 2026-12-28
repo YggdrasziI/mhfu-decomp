@@ -13,7 +13,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern Unk08A62C50 *D_08A62C50;
-extern u8 D_0899D19B[][24];
+extern Unk0899D198 D_0899D198[];
 
 extern u8 func_0885B718(Unk08A62C50 *, Unk089A47D0 *, s32, s32);
 extern u8 func_0885C124(Unk08A62C50 *, Unk089A47D0 *);
@@ -29,7 +29,7 @@ s32 func_08828F3C(Unk089CBBEC *arg0, Unk089CC438_390 *arg1) {
         if (func_0885B718(D_08A62C50, e, 0, 0) == 0) {
             return -1;
         }
-        n = D_0899D19B[arg1->unk0][0] - arg1->unk2;
+        n = D_0899D198[arg1->unk0].unk3 - arg1->unk2;
         if (n <= 0) {
             return 0;
         }

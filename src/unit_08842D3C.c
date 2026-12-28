@@ -5,6 +5,7 @@
  * Optimized for speed: divisions by a constant are multiplications.
  */
 #include "unk_equip.h"
+#include "unk_types_boot.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -16,7 +17,7 @@ typedef unsigned short u16;
 
 extern char D_0893AA5C[];
 extern char D_0893B5F8;
-extern u8 D_0899D19E[];
+extern Unk0899D198 D_0899D198[];
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 
@@ -32,7 +33,7 @@ void func_08842D3C(Unk089CBBEC *arg0) {
 
     if (p->unk5F6 != 0xFF) {
         Unk089CC438_390 *slot = func_08856884(D_089CC438, 0) + p->unk5F6;
-        u8 *color = (u8 *) &D_0893AA5C[D_0899D19E[slot->unk0 * 0x18] * 4];
+        u8 *color = (u8 *) &D_0893AA5C[D_0899D198[slot->unk0].unk6 * 4];
         u8 tens = (u8)slot->unk2 / 10;
         u8 ones = (u8)slot->unk2 % 10;
         u16 x;

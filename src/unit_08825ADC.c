@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_text.h"
+#include "unk_types_boot.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -19,7 +20,7 @@ extern u16 D_08938680;
 extern u16 D_08938682;
 extern u16 D_08938688;
 extern u16 D_0893868A;
-extern u8 D_0899D198[][24];
+extern Unk0899D198 D_0899D198[];
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC864;
@@ -38,7 +39,7 @@ extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_0882FC50(Unk089CBBEC *, u16 *, char *, s32);
 
 void func_08825ADC(Unk089CBBEC *arg0, s32 kind, u16 id, s32 arg3) {
-    u8 *rec;
+    Unk0899D198 *rec;
     char *s;
     u8 k;
     s32 i;
@@ -50,12 +51,12 @@ void func_08825ADC(Unk089CBBEC *arg0, s32 kind, u16 id, s32 arg3) {
             func_0882DCA0(arg0, D_0893867C, D_0893867E, D_08938680, D_08938682, 0xFF);
             j = i - 0x18;
             func_08819450(arg0, j, (s16)(D_08938688 + 0x30), D_0893868A, arg3);
-            rec = D_0899D198[j];
+            rec = &D_0899D198[j];
             func_0882E2C0(arg0, j, D_0893867C + 0x10, D_0893867E + 8, 0x20, 0x20, 1, 0xFF);
-            func_08890E38(D_08A631A8, func_088303A0(arg0, rec[2]));
+            func_08890E38(D_08A631A8, func_088303A0(arg0, rec->unk2));
             func_08890DE8(D_08A631A8, 0xC, 0xC);
             s = func_0885151C(D_089CC438, D_089AC864);
-            func_088920A8(D_08A631A8, D_0893867C + 0xE, D_0893867E + 0x28, s, rec[2] + 1);
+            func_088920A8(D_08A631A8, D_0893867C + 0xE, D_0893867E + 0x28, s, rec->unk2 + 1);
             func_08890E38(D_08A631A8, 0);
         } else {
             switch (k) {

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_equip.h"
+#include "unk_types_boot.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -18,7 +19,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
-extern u8 D_0899D198[][24];
+extern Unk0899D198 D_0899D198[];
 extern char D_0893B650[];
 extern char D_0893B6F4[];
 extern u16 D_0893B6F2;
@@ -35,7 +36,7 @@ extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 s32 func_088474DC(Unk089CBBEC *arg0, u8 arg1, s16 arg2) {
     char buf[0x20];
     Unk088CE05C *obj;
-    u8 *ent;
+    Unk0899D198 *ent;
     u8 cnt;
     u8 key;
     u16 id;
@@ -50,8 +51,8 @@ s32 func_088474DC(Unk089CBBEC *arg0, u8 arg1, s16 arg2) {
         return 0;
     }
     id = func_08856884(D_089CC438, key)->unk0;
-    ent = D_0899D198[id];
-    if (!(ent[1] & 6)) {
+    ent = &D_0899D198[id];
+    if (!(ent->unk1 & 6)) {
         return 0;
     }
     cnt = *(u8 *)&func_08856884(D_089CC438, key)->unk2;
@@ -59,7 +60,7 @@ s32 func_088474DC(Unk089CBBEC *arg0, u8 arg1, s16 arg2) {
         return 0;
     }
     if (obj->unk1E8 != 10) {
-        if (ent[8] != obj->unk689) {
+        if ((u8)ent->unk8 != obj->unk689) {
             v = 5;
         } else {
             v = 0;
@@ -75,7 +76,7 @@ s32 func_088474DC(Unk089CBBEC *arg0, u8 arg1, s16 arg2) {
     if (id == 0x80) {
         sprintf(buf, D_0893B650, func_08851528(D_089CC438, id));
         ofs = 4;
-    } else if (ent[3] == 0xFF) {
+    } else if (ent->unk3 == 0xFF) {
         char *fmt = func_0885151C(D_089CC438, D_089AC848);
         sprintf(buf, fmt, func_08851528(D_089CC438, id));
     } else {

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A7FD08_lobby_task.
  */
 #include "unk_shop.h"
+#include "unk_types_boot.h"
 #include "unk_empty.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -25,7 +26,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk089CBBEC *D_089CBBEC;
-extern u8 D_0899D19B[][24];
+extern Unk0899D198 D_0899D198[];
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern u8 func_09A7B100_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
@@ -69,7 +70,7 @@ void func_09A7FD08_lobby_task(Unk09B23698 *o) {
         break;
     case 1:
         func_0884FBA4(D_089CC438, obj->unk44 * ((*(Entry **)&obj->unk10))[obj->unk40].cost);
-        if (D_0899D19B[id & 0xFFFF][0] == 0xFF) {
+        if (D_0899D198[id & 0xFFFF].unk3 == 0xFF) {
             func_0885AFF8(D_08A62C50, obj->unk40);
         } else {
             func_0885ACA8(D_08A62C50, id, -obj->unk44);

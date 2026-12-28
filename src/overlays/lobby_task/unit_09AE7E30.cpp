@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AE7E30_lobby_task.
  */
 #include "unk_box.h"
+#include "unk_types_boot.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -20,7 +21,7 @@ typedef struct {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern ItemByte D_0899D19D[];
+extern Unk0899D198 D_0899D198[];
 
 /* 1 when the item of the cell can be used here. */
 u8 Unk09B22D70_A888::func_09AE7E30_lobby_task(u16 cell) {
@@ -29,7 +30,7 @@ u8 Unk09B22D70_A888::func_09AE7E30_lobby_task(u16 cell) {
     if (id == 0) {
         return 0;
     }
-    return D_0899D19D[id].v != 0xFF;
+    return D_0899D198[id].unk5 != 0xFF;
 }
 
 }

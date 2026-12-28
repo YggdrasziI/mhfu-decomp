@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_equip.h"
+#include "unk_types_boot.h"
 #include "unk_objects.h"
 #include "unk_empty.h"
 #include "unk_sound.h"
@@ -47,7 +48,7 @@ extern Unk08A62D90 *D_08A62D90;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk09A0B544 *D_09A0B544;
-extern u8 D_0899D19B[][24];
+extern Unk0899D198 D_0899D198[];
 
 extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 extern void func_088862A8(Unk08A62D90 *, s32);
@@ -243,7 +244,7 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
             case 1:
                 if (pad & 0x2000) {
                     pad &= ~0x2000;
-                    if (tbl[arg0->unk586].unk2 != 1 && D_0899D19B[tbl[arg0->unk586].unk0][0] != 0xFF) {
+                    if (tbl[arg0->unk586].unk2 != 1 && D_0899D198[tbl[arg0->unk586].unk0].unk3 != 0xFF) {
                         arg0->unk589 = 0;
                         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
                     } else {

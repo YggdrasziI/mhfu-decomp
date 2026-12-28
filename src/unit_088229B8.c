@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_empty.h"
+#include "unk_types_boot.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -22,7 +23,7 @@ extern u16 D_089AC8F0;
 extern u16 D_089AC98C;
 extern u16 D_089AC98E;
 extern u16 D_089AC990;
-extern u8 D_0899D198[][24];
+extern Unk0899D198 D_0899D198[];
 extern s8 D_0893AA88[];
 
 extern u8 func_0885EB34(Unk08A62C54 *arg0, Rec *arg1);
@@ -46,7 +47,7 @@ void func_088229B8(Unk089CBBEC *arg0, Rec *arg1, u16 x, u16 y, u8 arg4) {
     x += (u16)((func_08890E48(D_08A631A8, func_0885151C(D_089CC438, D_089AC8F0)) + 1) * 7);
     for (i = 0; i < cnt; i++) {
         if (arg4 == 0) {
-            func_08890E38(D_08A631A8, D_0893AA88[D_0899D198[ids[i]][6]]);
+            func_08890E38(D_08A631A8, D_0893AA88[D_0899D198[ids[i]].unk6]);
         }
         func_08891474(D_08A631A8, (s16)x, (s16)y, func_0885151C(D_089CC438, D_089AC98C));
         x += 14;

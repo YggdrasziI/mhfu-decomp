@@ -37,7 +37,7 @@ typedef struct Pos {
     s16 y;
 } Pos;
 
-extern Unk0899D1AE D_0899D1AE[];
+extern Unk0899D198 D_0899D198[];
 extern Unk089779D4 D_089779D4[];
 
 /* Draws the (up to four) entries of a record, name and signed value, then its first byte. */
@@ -54,7 +54,7 @@ void func_09A82170_lobby_task(Unk09B23698 *self, u16 id, s16 x, s16 y, s32 flag)
 
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
-    rec = &D_089779D4[D_0899D1AE[id].unk0];
+    rec = &D_089779D4[D_0899D198[id].unk16];
     for (i = 0, m = rec->unk8, pa = a, pb = b; i < 4; i++, pa++, pb++, m++) {
         if (flag == 0) {
             px = x + (u16)pa->x;

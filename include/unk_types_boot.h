@@ -333,24 +333,12 @@ typedef struct Unk0899D198 {
     /* 0x6 */ unsigned char unk6;
     char pad7[0x1];
     /* 0x8 */ short unk8;
-    char padA[0x2];
+    /* 0xA */ unsigned short unkA;
     /* 0xC */ unsigned int unkC; /* price to buy */
     /* 0x10 */ unsigned int unk10; /* price to sell */
     /* 0x14 */ short unk14;
     /* 0x16 */ unsigned short unk16;
 } Unk0899D198; /* 0x18 bytes */
-
-/* D_0899D19B */
-typedef struct Unk0899D19B {
-    /* 0x0 */ unsigned char unk0;
-    /* 0x1 */ unsigned char unk1[23];
-} Unk0899D19B; /* 0x18 bytes */
-
-/* D_0899D1A4 */
-typedef struct Unk0899D1A4 {
-    /* 0x0 */ unsigned int unk0; /* price */
-    char pad4[0x14];
-} Unk0899D1A4; /* 0x18 bytes */
 
 /* D_089A47D0, func_0885B160 (parameter 3) */
 typedef struct Unk089A47D0 {
@@ -527,12 +515,6 @@ typedef struct Unk08960B9C {
     /* 0x0 */ unsigned short unk0;
     char pad2[0x1A];
 } Unk08960B9C; /* 0x1C bytes */
-
-/* D_0899D1AE */
-typedef struct Unk0899D1AE {
-    /* 0x0 */ unsigned short unk0; /* recipe */
-    /* 0x2 */ unsigned short unk2[11];
-} Unk0899D1AE; /* 0x18 bytes */
 
 /* D_089A4E88 */
 typedef struct Unk089A4E88 {
