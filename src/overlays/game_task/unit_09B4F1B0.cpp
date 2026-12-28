@@ -6,6 +6,7 @@
  * settles (names are hypotheses). Built for speed (constants as lui/ori).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_vec.h"
 
 typedef unsigned char u8;
@@ -49,7 +50,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 void func_09B4F1B0_game_task(Unk09AC46B0 *o) {
     s32 t;
 
-    ((char *)o)[0x7CA] = 1;
+    ((Unk089BCD40 *)o)->unk790.unk3A = 1;
     switch (o->unk1D5) {
     case 0:
         o->unk280 = 2;

@@ -8,12 +8,14 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
 typedef unsigned short u16;
+#include "unk_equip.h"
+
 typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *func_08857D6C(Unk089CC438 *, s32);
+extern Unk0899C8C8 *func_08857D6C(Unk089CC438 *, s32);
 extern void func_08858238(Unk089CC438 *, Unk089CC438_696FC *, s32);
 }
 
@@ -29,8 +31,8 @@ void Unk089BAA80::func_09A64D90_edit_task(Unk089CC438_696FC *arg1, Unk09A44C60_9
     arg1->unk6 = arg2->unk6;
     for (i = 0; i < 3; i++) {
         id = arg2->unk7;
-        arg1->unk7.unk0[i] = ((u8 *) func_08857D6C(D_089CC438, id))[i];
-        arg1->unkA.unk0[i] = ((s8 *) func_08857D6C(D_089CC438, id) + 3)[i];
+        arg1->unk7.unk0[i] = func_08857D6C(D_089CC438, id)->unk0[i];
+        arg1->unkA.unk0[i] = func_08857D6C(D_089CC438, id)->unk3[i];
     }
     arg1->unkD = arg2->unk8;
     arg1->unkE = arg2->unk9;

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B53BB0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B53BB0_game_task (game_task.ovl, ULES01213): C++ for the virtual
  * call at vtable +0x88. */
@@ -36,7 +37,7 @@ void func_09B53BB0_game_task(Unk09AC46B0 *self) {
         break;
     case 1:
         if (func_08864348(&self->unk80, 0, 220.0f)) {
-            ((char *)self)[0x7E3] = 1;
+            ((Unk089BCE3C *)self)->unk790.unk53 = 1;
             self->unk230 = 0;
         }
         if ((bool)(self->unk80.unk10[0].unk2C & 1) == 0) {

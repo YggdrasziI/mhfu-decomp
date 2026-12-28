@@ -43,7 +43,7 @@ s32 func_09C1F498_game_sub(void)
             }
             r -= row[j];
         }
-        ((u8 *)p)[0x23D + j]++;
+        p->unk23D[j]++;
     }
     D_089CC438->unk4A0.unk69254.unk238 = 2;
     return 1;

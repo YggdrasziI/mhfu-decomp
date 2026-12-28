@@ -197,7 +197,7 @@ void Unk089BDD50::func_09C6C878_game_sub() {
         }
     } else {
         u8 *q = (u8 *)p + 1;
-        if (((u8 *)p)[1] < a) {
+        if (((Unk09D19760 *)p)->unk1 < a) {
             *q = a;
         }
     }

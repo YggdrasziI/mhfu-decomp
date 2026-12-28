@@ -1362,13 +1362,19 @@ struct Unk089BC950 : public Unk09AC46B0 {
 };
 #endif
 
+/* An item and its count (func_09B62818 to func_09B62848) */
+typedef struct Unk089BD130_790_6 {
+    /* 0x0 */ unsigned short unk0;
+    /* 0x2 */ short unk2;
+} Unk089BD130_790_6;
+
 /* game_task: kind 74; table D_089BD130, object of 0x810 bytes */
 typedef struct Unk089BD130_790 {
     /* 0x0 */ signed char unk0;
     char pad1[0x1];
     /* 0x2 */ short unk2;
     /* 0x4 */ short unk4;
-    char pad6[0x60];
+    /* 0x6 */ Unk089BD130_790_6 unk6[24];
     /* 0x66 */ unsigned char unk66;
     char pad67[0x1];
     /* 0x68 */ short unk68;

@@ -30,4 +30,11 @@ typedef struct Unk089BAD98_DF80 {
     /* 0x4A */ Unk089CC438_390 unk4A[20]; /* items */
 } Unk089BAD98_DF80;
 
+/* The entries of the table D_0899C8C8 (func_08857D6C): the two groups of three bytes put in unk7 and unkA of
+ * Unk089CC438_696FC */
+typedef struct Unk0899C8C8 {
+    /* 0x0 */ unsigned char unk0[3];
+    /* 0x3 */ signed char unk3[3];
+} Unk0899C8C8;
+
 #endif

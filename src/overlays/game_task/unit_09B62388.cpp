@@ -12,6 +12,7 @@
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #include "unk_types_boot.h"
 
@@ -102,7 +103,7 @@ extern "C" void func_09B62388_game_task(Unk09AC46B0 *p) {
         func_0882E6F0(D_089CBBEC, D_09BFB680_game_task[0] + D_09BFB6A8_game_task, D_09BFB680_game_task[1] + D_09BFB6AA_game_task,
                       D_09BFB684_game_task + D_09BFB6AC_game_task, 0xF0);
     }
-    e = (Entry *)((char *)p + ((u8 *)p)[0x7FC] * 0x28 + 0x796);
+    e = (Entry *)&((Unk089BD130 *)p)->unk790.unk6[((Unk089BD130 *)p)->unk790.unk6C * 10];
     i = 0;
     do {
         if (e->id == 0) {
