@@ -8,7 +8,7 @@
  * 1 / (arg3, arg4, arg5) (VFPU asm block). Optimized for speed. The count
  * stored after the root loop is read as `s32` so that it is reloaded.
  */
-#include "unk_model.h"
+#include "unk_model_new.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;

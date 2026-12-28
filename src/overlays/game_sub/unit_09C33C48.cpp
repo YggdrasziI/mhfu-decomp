@@ -9,7 +9,7 @@
  * records the root nodes and applies an identity matrix scaled by
  * 1 / (arg3, arg4, arg5) (VFPU asm block). Optimized for speed.
  */
-#include "unk_model.h"
+#include "unk_model_new.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;

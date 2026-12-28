@@ -6,3 +6,5 @@ __dt__11Unk089BAB34Fv func_09AF82F0_lobby_task extern unit_09AF7EB0
 __dt__11Unk089BACBCFv func_09AF8310_lobby_task extern unit_09AF7EB0
 vfunc_10__11Unk089BACBCFv func_09AF8340_lobby_task extern unit_09AF7EB0
 vfunc_1C__11Unk089BACBCFv func_09AF82B0_lobby_task extern unit_09AF7EB0
+# Its copy of the constructor of a node (include/unk_model.h).
+__ct__15UnkObj_A_80_110Fv func_09ADBB00_lobby_task

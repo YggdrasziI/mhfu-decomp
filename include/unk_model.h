@@ -98,13 +98,7 @@ typedef struct UnkObj_A_80_110 {
     /* func_08860328 */ virtual void vfunc_0C(float *, float *, float, float, float); /* makes unk90 and unkD0, then the same for the child and the next */
     static void operator delete(void *); /* func_08860760 */
     static void *operator new(size_t, void *); /* func_08860758 */
-    UnkObj_A_80_110() { /* func_088DC720 */
-        unk150[0].unk64 = 0;
-        unk150[1].unk64 = 0;
-        unk14C = 0;
-        unk148 = 0;
-        unk144 = 0;
-    }
+    UnkObj_A_80_110(); /* func_088DC720; inline: unk_model_new.h */
 #else
     /* 0x0 */ void *unk0; /* table of virtual functions, D_089BAB08 */
 #endif
