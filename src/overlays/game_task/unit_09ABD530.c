@@ -24,11 +24,11 @@ typedef unsigned int u32;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern void func_09AB73D0_game_task(Unk09AC46B0 *self, u8 *p);
-extern Unk09AD1BB8_r *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s16);
+extern Unk09AD1BB8_r *func_09AD1BB8_game_task(Unk09AC46B0 *, void *, s16);
 extern u8 *func_09ABDA28_game_task(Unk09AC46B0 *, u8);
 
 u8 *func_09ABD530_game_task(Unk09AC46B0 *o, u8 *cmd) {
-    char **tbl;
+    void **tbl;
     Unk09AD1BB8_r *h;
     u8 n;
 

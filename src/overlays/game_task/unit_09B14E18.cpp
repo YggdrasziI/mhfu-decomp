@@ -22,7 +22,7 @@ extern Unk089CC438 *D_089CC438;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern Vec3 *func_09AD1D08_game_task(UnkObj_A *, char *);
+extern Vec3 *func_09AD1D08_game_task(UnkObj_A *, void *);
 extern s32 func_09AC9640_game_task(UnkObj_A *, u8);
 void func_09B14E18_game_task(Unk09AC46B0 *self);
 }

@@ -26,8 +26,8 @@ typedef float f32;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern Unk09AD1BB8_r *func_09AD1BB8_game_task(UnkObj_A *, char *, s16);
-extern Vec3 *func_09AD1D08_game_task(UnkObj_A *, char *);
+extern Unk09AD1BB8_r *func_09AD1BB8_game_task(UnkObj_A *, void *, s16);
+extern Vec3 *func_09AD1D08_game_task(UnkObj_A *, void *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -75,7 +75,7 @@ static inline f32 vec_dist_xz(Vec *a, Vec *b) {
 }
 
 u8 func_09AE8A90_game_task(Unk09AC46B0 *o, Vec3 *out) {
-    char **tbl;
+    void **tbl;
     Unk09AD1BB8_r *hdr;
     Vec3 *pts;
     u8 sel;

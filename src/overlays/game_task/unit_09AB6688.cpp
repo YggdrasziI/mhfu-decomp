@@ -66,7 +66,7 @@ extern u8 *func_09AC32F8_game_task(Unk09AC46B0 *, u8);
 extern void func_09AC7378_game_task(UnkObj_A *, s32);
 extern s32 func_09AC92B0_game_task(Unk09AC46B0 *, u8, s16);
 extern void func_09AC9AC8_game_task(Unk09AC46B0 *, u8);
-extern Hdr *func_09AD1BB8_game_task(UnkObj_A *, char *, s16);
+extern Hdr *func_09AD1BB8_game_task(UnkObj_A *, void *, s16);
 extern void func_09C3ED98(Unk09D1A060 *, UnkObj_A *, char *, char *, char *, char *);
 
 u8 *func_09AB6688_game_task(Unk09AC46B0 *o, u8 *cmd);

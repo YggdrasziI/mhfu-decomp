@@ -17,7 +17,7 @@ s32 func_08816060(Unk089CBBE4 *arg0, char *arg1, f32 fparg0) {
     if (arg0->unkAAA == 0) {
         return 1;
     }
-    temp_f2 = arg0->unkB80[14] + ((arg0->unkB80[10] * *(f32 *)(arg1 + 8)) + ((arg0->unkB80[2] * *(f32 *)arg1) + (arg0->unkB80[6] * *(f32 *)(arg1 + 4))));
+    temp_f2 = arg0->unkB80[14] + ((arg0->unkB80[10] * ((f32 *) arg1)[2]) + ((arg0->unkB80[2] * ((f32 *) arg1)[0]) + (arg0->unkB80[6] * ((f32 *) arg1)[1])));
     if ((temp_f2 - fparg0) > arg0->unkD90) {
         return 0;
     }

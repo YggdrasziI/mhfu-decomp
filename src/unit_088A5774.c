@@ -59,10 +59,10 @@ s32 func_088A5774(Out *out, s8 **src, u8 arg2, s32 arg3) {
     out->unk2 = out->unk2 + (s16)(src[2][9] + src[2][8] * 100);
     out->unk2 = out->unk2 + (s16)((arg2 - ((u8 *)src[2])[5]) * 100);
 
-    out->unk4 = *(u16 *)(src[1] + 4);
-    out->unk6 = *(u16 *)(src[1] + 6);
-    out->unk8 = *(u16 *)(src[2] + 0);
-    out->unkA = *(u16 *)(src[2] + 2);
+    out->unk4 = ((u16 *) src[1])[2];
+    out->unk6 = ((u16 *) src[1])[3];
+    out->unk8 = ((u16 *) src[2])[0];
+    out->unkA = ((u16 *) src[2])[1];
     out->unk10 = arg3 + ((Src3 *)src[3])->unk0;
     out->unkC = ((Src3 *)src[3])->unkC;
     out->unk14 = ((Src3 *)src[3])->unk4;

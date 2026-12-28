@@ -30,7 +30,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern Vec3 *func_09AD1D08_game_task(UnkObj_A *, char *);
+extern Vec3 *func_09AD1D08_game_task(UnkObj_A *, void *);
 void func_09B14C70_game_task(Unk09AC46B0 *o);
 }
 

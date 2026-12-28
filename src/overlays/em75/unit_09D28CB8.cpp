@@ -1404,7 +1404,7 @@ void func_09D2B2A8_em75(Unk09AC46B0 *o)
 
 extern Unk09CDEF40 D_09CDEF40[];
 extern UnkRec1D0_A D_09BB89B0[];
-extern Vec * func_09AD1D08(UnkObj_A *, char *);
+extern Vec * func_09AD1D08(UnkObj_A *, void *);
 
 void func_09D2B550_em75(Unk09AC46B0 *p) {
     Unk089BB69C_790 *s;

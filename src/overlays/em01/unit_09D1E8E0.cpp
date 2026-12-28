@@ -27,7 +27,7 @@ extern Unk089CBBEC *D_089CBBEC;
 
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 void func_08865E40(UnkObj_A *p);
-Vec *func_09AD1D08(UnkObj_A *p, char *id);
+Vec *func_09AD1D08(UnkObj_A *p, void *id);
 u16 func_09AC8AF0(UnkObj_A *p, Vec *a, Vec *b);
 void func_09AD8880(Unk09AC46B0 *p, s32 id, char *tbl);
 void func_09AC8CF8(UnkObj_A *p, char *q);

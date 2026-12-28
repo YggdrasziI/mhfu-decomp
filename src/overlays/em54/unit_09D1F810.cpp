@@ -3133,7 +3133,7 @@ void func_09D24D88_em54(Unk089BECA0 *o) {
 /* Placeholder class; only the virtual method at vtable +0x88 is used. */
 extern Unk09CDEF40 D_09CDEF40[];
 extern UnkRec1D0_A D_09BB89B0[];
-extern Vec *func_09AD1D08(UnkObj_A *p, char *id);
+extern Vec *func_09AD1D08(UnkObj_A *p, void *id);
 extern "C" void func_09D25068_em54(Unk089BECA0 *p) {
     Unk089BECA0_790 *s;
     Unk09CDEF40 *e;

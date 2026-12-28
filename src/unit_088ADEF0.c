@@ -9,14 +9,21 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
+typedef struct {
+    /* 0x0 */ s32 unk0;
+    /* 0x4 */ s32 unk4;
+    char pad8[0x5];
+    /* 0xD */ s8 unkD;
+} Event;
+
 s32 func_088ADEF0(s32 arg0, s32 arg1, char *arg2) {
-    *(s32 *)arg2 = arg1;
-    *(s32 *)(arg2 + 4) = arg0;
+    ((Event *) arg2)->unk0 = arg1;
+    ((Event *) arg2)->unk4 = arg0;
     if (arg1 == 2) {
-        *(s8 *)(arg2 + 0xD) = 1;
+        ((Event *) arg2)->unkD = 1;
     }
     if (arg1 == 4) {
-        *(s8 *)(arg2 + 0xD) = 0;
+        ((Event *) arg2)->unkD = 0;
     }
     return 0;
 }

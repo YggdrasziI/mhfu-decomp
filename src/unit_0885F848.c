@@ -32,7 +32,7 @@ top:
             q = &n->unk150[1];
         }
         q->unk64 = p;
-        p += *(s32 *)(p + 8);
+        p += ((UnkObj_A_50_0 *) p)->unk8;
         if (n->unk14C != 0) {
             n = n->unk14C;
             goto top;

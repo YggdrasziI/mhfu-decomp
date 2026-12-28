@@ -12,9 +12,15 @@ typedef int s32;
 s32 func_088568AC(Unk089CC438 *, u16);
 extern Unk089CC438 *D_089CC438;
 
+typedef struct {
+    char pad0[0x2];
+    /* 0x2 */ u16 unk2; /* item */
+    /* 0x4 */ s16 unk4; /* count */
+} Need;
+
 s32 func_0887019C(Unk08A62C7C *arg0, char *arg1) {
     s16 temp_s0;
 
-    temp_s0 = *(s16 *)(arg1 + 4);
-    return func_088568AC(D_089CC438, *(u16 *)(arg1 + 2)) >= temp_s0;
+    temp_s0 = ((Need *) arg1)->unk4;
+    return func_088568AC(D_089CC438, ((Need *) arg1)->unk2) >= temp_s0;
 }

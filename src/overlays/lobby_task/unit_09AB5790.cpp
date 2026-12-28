@@ -615,7 +615,7 @@ void Unk089BAFB8::vfunc_0C() {
         func_088CF2C8(this, this->unk612, 0x20);
         func_088640F8(mdl, 0, 1.0f, 1.0f, 1.0f);
         func_088641C0(mdl);
-        for (k = 0; k < *(u16 *)(part->unk0 + 0x1C); k++) {
+        for (k = 0; k < ((UnkObj_A_50_0 *)part->unk0)->unk1C; k++) {
             if (k > 0 && ((Hdr *)this->unk7F4)->unk5 != 1) {
                 break;
             }

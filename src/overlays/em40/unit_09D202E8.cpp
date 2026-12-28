@@ -37,7 +37,7 @@ extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D38D40_em40[];
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);
-f32 *func_09AD1D08(Unk09AC46B0 *o, char *e);
+f32 *func_09AD1D08(Unk09AC46B0 *o, void *e);
 u16 func_09AC8AF0(Unk09AC46B0 *o, Vec *a, Vec *b);
 void func_09AD8880(Unk09AC46B0 *o, s32 flags, char *p);
 void func_09AC8CF8(Unk09AC46B0 *o, s32 *q);
@@ -70,7 +70,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 }
 
 void func_09D202E8_em40(Unk089BB798 *o) {
-    char **e;
+    void **e;
     Unk089BB798_790 *s;
     Ent *t;
     f32 *r;

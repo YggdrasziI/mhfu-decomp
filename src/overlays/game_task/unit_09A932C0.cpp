@@ -991,7 +991,7 @@ void Unk09A652A0::vfunc_78() {
         func_08860648(bones);
     }
     func_0884CDE4(D_089CBFFC, this->unk10);
-    for (i = 0; i < *(u16 *)(part->unk0 + 0x1C); i++) {
+    for (i = 0; i < ((UnkObj_A_50_0 *)part->unk0)->unk1C; i++) {
         n = (u8) func_08862748((UnkObj_A_50_0 *)part->unk0, i);
         ids = func_08862768((UnkObj_A_50_0 *)part->unk0, i, 0);
         for (j = 0; j < n; j++) {
@@ -1090,7 +1090,7 @@ void Unk09A652A0::vfunc_78() {
         RST_ofs(3);
         bones->vfunc_0C(this->unk10, (float *)&world, 1.0f, 1.0f, 1.0f);
         func_08860648(bones);
-        for (i = 0; i < *(u16 *)(part->unk0 + 0x1C); i++) {
+        for (i = 0; i < ((UnkObj_A_50_0 *)part->unk0)->unk1C; i++) {
             if (i > 0 && HDR5 != 1) {
                 break;
             }

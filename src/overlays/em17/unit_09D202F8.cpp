@@ -27,7 +27,7 @@ extern u16 D_09CE5220[];
 
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern Ent *func_09AD1BB8(Unk09AC46B0 *, char *, s32);
+extern Ent *func_09AD1BB8(Unk09AC46B0 *, void *, s32);
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -116,7 +116,7 @@ static inline s32 first_point(u16 id) {
 }
 
 extern "C" void func_09D202F8_em17(Unk09AC46B0 *obj) {
-    char **tbl = D_09BB89B0[obj->unk1E8].unk158;
+    void **tbl = D_09BB89B0[obj->unk1E8].unk158;
     Vec3 *pts;
     s32 side;
     s32 base;

@@ -24,22 +24,22 @@ extern Unk089CC438 *D_089CC438;
 s32 func_09C1EA80_game_sub(Unk09CFB898 *a0, u8 id)
 {
     s32 i;
-    char *base;
-    char *r;
+    Unk089CC438 *base;
+    Unk089CC438_696FC *r;
 
-    base = (char *)D_089CC438;
+    base = D_089CC438;
     for (i = 0; i < 5; i++) {
-        r = base + i * 0x70 + 0x696FC;
-        if (*(s8 *)r != 0 && *(u8 *)(r + 1) == id) {
+        r = &base->unk4A0.unk69254.unk8[i];
+        if (r->unk0 != 0 && r->unk1 == id) {
             return 1;
         }
     }
     for (i = 0; i < 13; i++) {
-        r = base + 0x69BEC;
-        if (*(s8 *)r != 0 && *(u8 *)(r + 1) == id) {
+        r = base->unk4A0.unk6974C;
+        if (r->unk0 != 0 && r->unk1 == id) {
             return 1;
         }
-        base += 0x70;
+        (char *)base += 0x70;
     }
     return 0;
 }

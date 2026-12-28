@@ -21,7 +21,7 @@ typedef float f32;
 extern "C" {
 extern UnkRec1D0_A D_09BB89B0[];
 
-Vec3 *func_09AD1D08(UnkObj_A *p, char *id);
+Vec3 *func_09AD1D08(UnkObj_A *p, void *id);
 s32 func_09D1E738_em15(Unk089BBC84 *p, Vec3 *out);
 }
 

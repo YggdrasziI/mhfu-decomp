@@ -46,7 +46,7 @@ extern u16 D_09CE5220[];
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern u8 *func_09AC32C8_game_task(Unk09AC46B0 *, u8);
-extern Unk09AD1BB8_r *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s16);
+extern Unk09AD1BB8_r *func_09AD1BB8_game_task(Unk09AC46B0 *, void *, s16);
 extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Vec *, Vec *, u16);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -181,7 +181,7 @@ static inline u8 get_b568(Unk09AC46B0 *o) {
 }
 
 u8 *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
-    char **tbl;
+    void **tbl;
     u16 id;
     f32 h;
     Unk09AD1BB8_r *hdr;

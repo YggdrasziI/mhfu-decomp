@@ -215,8 +215,8 @@ extern Unk09CDEF40 D_09CDEF40[];
 
 extern char *func_088DCEBC(void *, s32);
 extern s32 func_09AB9FC8_game_task(Obj *, u8, Vec3 *, s32);
-extern Vec3 *func_09AD1D08_game_task(Obj *, char *);
-extern Unk09AD1BB8_r *func_09AD1BB8_game_task(Obj *, char *, s16);
+extern Vec3 *func_09AD1D08_game_task(Obj *, void *);
+extern Unk09AD1BB8_r *func_09AD1BB8_game_task(Obj *, void *, s16);
 extern u16 func_09AC8AF0_game_task(Obj *, Vec *, Vec3 *);
 extern void func_09AB9F78_game_task(Vec *, IVec *);
 /* Copy of the function of unit_09AC8CF8.c, not in the image twice: the build removes it
@@ -257,7 +257,7 @@ void func_09AD10A0_game_task(Obj *o, Vec3 *out) {
     Mtx m11;
     Vec fa6;
     Vec fa11;
-    char **tbl;
+    void **tbl;
     Vec3 *r;
     Vec3 *t;
     Unk09CDEF40 *a;
@@ -494,7 +494,7 @@ void func_09AD10A0_game_task(Obj *o, Vec3 *out) {
             break;
         }
         cnt = p->unk292;
-        q = func_09AD1BB8_game_task(o, *(char **)D_09BB89B0_game_task[o->b1E8].unk158, o->h29A);
+        q = func_09AD1BB8_game_task(o, D_09BB89B0_game_task[o->b1E8].unk158[0], o->h29A);
         if (q->unk2 <= cnt) {
             cnt = 0;
         }

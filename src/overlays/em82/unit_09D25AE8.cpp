@@ -24,7 +24,7 @@ extern "C" {
 
 extern UnkRec1D0_A D_09BB89B0[];
 
-Vec3 *func_09AD1D08(UnkObj_A *p, char *id);
+Vec3 *func_09AD1D08(UnkObj_A *p, void *id);
 s32 func_09AB9FC8(UnkObj_A *p, u8 id, Vec *out, s32 flag);
 
 }
@@ -77,7 +77,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 extern "C" void func_09D25AE8_em82(Unk089BB5A0 *p) {
-    char **tbl;
+    void **tbl;
     Vec3 *v;
     Vec target;
     Vec pt;
