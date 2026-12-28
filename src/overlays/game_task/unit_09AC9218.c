@@ -29,7 +29,7 @@ f32 func_09AC9218_game_task(Unk09AC46B0 *p) {
 
     e += p->unk4BC;
     if ((s32)(k == 0x59) == 1) {
-        return e->v * *(f32 *)((char *)D_09BB89B0_game_task[89].unk1A8[1] + 0x48);
+        return e->v * (((Ent *)D_09BB89B0_game_task[89].unk1A8[1]) + 4)->v;
     }
     return e->v;
 }

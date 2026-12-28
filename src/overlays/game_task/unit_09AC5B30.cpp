@@ -30,7 +30,10 @@ typedef float f32;
 #include "unk_game.h"
 #include "unk_records.h"
 
-#define F(o, x) (*(f32 *)((char *)(o) + (x)))
+
+typedef struct {
+    /* 0x0 */ f32 unk0[4];
+} Rec09BC7E80;
 
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
@@ -255,7 +258,7 @@ void func_09AC5B30_game_task(Unk09AC46B0 *o) {
             func_09AD87E8_game_task(o);
         }
     } else if ((o->unk1E8 == 0x59) == 1) {
-        o->unk4B0 = F(D_09BB89B0_game_task[89].unk1A8[1], 0x40);
+        o->unk4B0 = ((Rec09BC7E80 *)D_09BB89B0_game_task[89].unk1A8[1] + 4)->unk0[0];
     }
     idx = D_089CC438->unk6AF10;
     sel = D_09CE4808[idx];

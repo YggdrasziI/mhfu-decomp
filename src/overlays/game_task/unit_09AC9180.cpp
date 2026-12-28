@@ -33,7 +33,7 @@ extern "C" f32 func_09AC9180_game_task(Unk09AC46B0 *p) {
     q = D_09BC7E80_game_task[D_09BB89B0_game_task[id].unk14C[3]][D_08A62C7C->unk116];
     q += i;
     if (f == 1) {
-        return q->f4 * *(f32 *)((char *)D_09BB89B0_game_task[89].unk1A8[1] + 0x44);
+        return q->f4 * (((Ent *)D_09BB89B0_game_task[89].unk1A8[1]) + 4)->f4;
     }
     return q->f4;
 }
