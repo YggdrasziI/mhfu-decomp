@@ -12,7 +12,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern "C" {
-extern Unk09A29CD0 D_09A29CD0;
+extern Unk09A2851C D_09A2851C;
 
 extern void func_088AEF64(char *);
 extern s32 func_088B66D0(char *);
@@ -25,7 +25,7 @@ void func_088B27C8(void) {
     func_088AEF64((char *) &addr);
     if (func_088B7A10((char *) &addr) != 0) {
         if (func_088B66D0((char *) &addr) != 0) {
-            D_09A29CD0 = addr;
+            D_09A2851C.unk17B4 = addr;
             func_088B6B14(0xD);
         }
     }

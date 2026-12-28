@@ -1,3 +1,4 @@
+#include "unk_types_boot.h"
 /* unit_088B0E2C: 0x088B0E2C-0x088B0EC8 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between unit_088B0E04 and unit_088B0EC8.
@@ -15,7 +16,7 @@ typedef struct {
     char unk4[0xC4];
 } Rec;
 
-extern char D_09A1FDE0[];
+extern Unk09A1FDE0 D_09A1FDE0;
 
 extern u8 func_088AFBC0(void);
 extern s32 func_088B04B4(char *);
@@ -26,7 +27,7 @@ s32 func_088B0E2C(u8 *arg0, Rec *arg1) {
 
     *arg0 = func_088AFBC0();
     i = 0;
-    b = D_09A1FDE0;
+    b = (char *) &D_09A1FDE0.unk0;
     do {
         if (func_088B04B4(b + 0xB8)) {
             *arg1 = *(Rec *) (b + 0xB8);

@@ -14,7 +14,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern Unk09A291BC D_09A28884;
+extern Unk09A2851C D_09A2851C;
 extern Unk088AFE78_r *func_088AFE78(void);
 extern void memset(void *, s32, s32);
 extern void func_088AFE90(Unk088AFE78_r *, u16);
@@ -32,7 +32,7 @@ void func_088AE718(Unk088B21D0_0 *arg0, char *arg1, char *arg2) {
     memset(&id, 0, sizeof(id));
     func_088B01BC(1, arg1);
     func_088AFE90(h, 0xC);
-    func_088B0284(h, &D_09A28884);
+    func_088B0284(h, &D_09A2851C.unk360.unk8);
     func_088B00DC(h, arg2, *(u16 *) (arg2 + 0x300));
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {

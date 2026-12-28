@@ -12,7 +12,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern u8 D_09A1FDE0;
+extern Unk09A1FDE0 D_09A1FDE0;
 
 extern char *func_088AFE84(void);
 extern void memset(void *, s32, s32);
@@ -33,7 +33,7 @@ void func_088AF75C(void) {
     func_088B0370(&body, n);
     if (func_088AF7E0(key) == 0) {
         func_088AFA2C(key, &body);
-        if (D_09A1FDE0 != 2) {
+        if (D_09A1FDE0.unk0 != 2) {
             func_088B1668(key, &body);
         }
     }

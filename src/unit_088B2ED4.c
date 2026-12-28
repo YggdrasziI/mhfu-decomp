@@ -3,9 +3,9 @@
  * Bounds (hypothesis): 1 function between unit_088B2D74 and unit_088B2FFC.
  *
  * Starts the next phase of the record arg0 (+0x14 = 3, timer +0xC = 5),
- * then rebuilds the record list at D_09A29684: of the four records it held,
+ * then rebuilds the record list at D_09A2851C.unk1168: of the four records it held,
  * keeps those accepted by func_088B04B4 whose byte at +0xC5 is set
- * (renumbered at +0xC4, count in D_09A29685) and replies with
+ * (renumbered at +0xC4, count in D_09A2851C.unk1169) and replies with
  * func_088B25B4 to the others.
  */
 
@@ -25,10 +25,8 @@ typedef struct {
     char padC6[2];
 } Rec;
 
-extern u8 D_09A29684;
-extern u8 D_09A29685;
 extern Rec D_09A29688[];
-extern u16 D_09A28BF0;
+extern Unk09A2851C D_09A2851C;
 
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
@@ -44,13 +42,13 @@ void func_088B2ED4(Unk088B48A4_0 *arg0) {
     Rec *src;
 
     arg0->unk22++;
-    *(s32 *) &arg0->unk14 = 3;
-    *(s32 *) &arg0->unkC = 5;
+    arg0->unk14 = 3;
+    arg0->unkC = 5;
     *(s32 *) ((char *)arg0 + 0x10) = 0;
     arg0->unk23 = 0;
     memcpy(old, D_09A29688, sizeof(old));
     dst = D_09A29688;
-    memset(&D_09A29684, 0, 4);
+    memset(&D_09A2851C.unk1168, 0, 4);
     memset(dst, 0, sizeof(old));
     n = 0;
     i = 0;
@@ -63,11 +61,11 @@ void func_088B2ED4(Unk088B48A4_0 *arg0) {
                 dst++;
                 n++;
             } else {
-                func_088B25B4(&a, src, D_09A28BF0);
+                func_088B25B4(&a, src, D_09A2851C.unk67C.unk58);
             }
         }
         i++;
         src++;
     } while (i < 4);
-    D_09A29685 = n;
+    D_09A2851C.unk1169 = n;
 }

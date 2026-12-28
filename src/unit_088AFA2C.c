@@ -13,24 +13,19 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern char D_09A1FDE0[];
+extern Unk09A1FDE0 D_09A1FDE0;
 
 extern s32 func_088B0514(Unk09A2887C *, char *);
 
 void func_088AFA2C(char *arg0, Unk09A2889C *arg1) {
     s32 i;
-    char *b;
     Unk09A2887C *r;
 
-    i = 0;
-    b = D_09A1FDE0;
-    do {
-        r = (Unk09A2887C *) (b + 0xB8);
+    for (i = 0; i < 4; i++) {
+        r = &D_09A1FDE0.unkB8[i];
         if (!func_088B0514(r, arg0)) {
             r->unk20 = *arg1;
             return;
         }
-        i++;
-        b += 0xC8;
-    } while (i < 4);
+    }
 }

@@ -45,13 +45,8 @@ typedef struct {
 
 extern "C" {
 extern u32 D_09A2886C;
-extern s32 D_09A28870;
-extern u8 D_09A28876;
-extern u8 D_09A28877;
-extern Unk09A2887C D_09A2887C;
+extern Unk09A2851C D_09A2851C;
 extern Rec64 D_09A28B98;
-extern Unk09A291BC D_09A291BC;
-extern char D_09A29364;
 
 extern void func_088B6A08(u16, void *, void *);
 extern void func_088B7A50(s32);
@@ -80,14 +75,14 @@ s32 func_088B3778(char *arg0, char *arg1, char *arg2) {
         break;
     }
     func_088B7A50(2);
-    D_09A28876 = 1;
-    memset(&D_09A29364, 0, 0x320);
-    D_09A28870 = 0;
-    D_09A28877 = 0;
+    D_09A2851C.unk35A = 1;
+    memset(&D_09A2851C.unkE48, 0, 0x320);
+    D_09A2851C.unk354 = 0;
+    D_09A2851C.unk35B = 0;
     memset(&D_09A28B98, 0, 0x64);
-    *(B8 *) g = *(B8 *) &D_09A2887C;
+    *(B8 *) g = *(B8 *) &D_09A2851C.unk360;
     g->unk58 = func_088B650C();
-    *(H11 *) &D_09A291BC = *(H11 *) arg0;
+    *(H11 *) &D_09A2851C.unkCA0 = *(H11 *) arg0;
     if (arg0[0] != 0) {
         g->unk54 = 1;
     }
@@ -97,10 +92,10 @@ s32 func_088B3778(char *arg0, char *arg1, char *arg2) {
     g->unk56 = 1;
     memcpy(g->unk5C, arg0 + 0x68, 8);
     memset(&rec, 0, 0xC8);
-    (Unk09A2887C_0 &) rec = D_09A2887C;
+    (Unk09A2887C_0 &) rec = D_09A2851C.unk360;
     func_088B67D0(&rec);
     func_088B4B94(&res);
-    func_088B7860(&D_09A2887C);
+    func_088B7860(&D_09A2851C.unk360);
     func_088B6A08(0, arg1, arg2);
     return 0;
 }

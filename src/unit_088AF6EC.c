@@ -12,7 +12,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern u8 D_09A1FDE0;
+extern Unk09A1FDE0 D_09A1FDE0;
 
 extern char *func_088AFE84(void);
 extern Unk088AFE78_r *func_088AFE78(void);
@@ -31,7 +31,7 @@ void func_088AF6EC(void) {
     func_088AEF64(key);
     if (func_088AF7E0(key) == 0) {
         func_088AF978(key);
-        if (D_09A1FDE0 != 2) {
+        if (D_09A1FDE0.unk0 != 2) {
             func_088B1584(key);
         }
     }

@@ -5,9 +5,9 @@
  *
  * Message builders on the buffer of func_088AFE78 (kinds 0x12 and 0x13),
  * as func_088B4950. func_088B5968 reads the record list of a message from
- * func_088AFE84 into D_09A28E54 (count at D_09A28863) and, while not
+ * func_088AFE84 into D_09A2851C.unk938 (count at D_09A2851C.unk347) and, while not
  * hosting in state 2, copies it to D_09A29364 for an unknown sender.
- * func_088B5A70 answers with error 0x8014 unless D_09A28876 is set.
+ * func_088B5A70 answers with error 0x8014 unless D_09A2851C.unk35A is set.
  */
 
 #include "unk_types_boot.h"
@@ -17,11 +17,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern Unk09A2887C D_09A28E54[];
 extern char D_09A29364[];
-extern u8 D_09A28863;
-extern u8 D_09A28876;
-extern s32 D_09A2886C;
+extern Unk09A2851C D_09A2851C;
 
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
@@ -87,8 +84,8 @@ void func_088B5968(void) {
     if (func_088AEFE4(0) == 0) {
         func_088AEF64(&own);
         src = func_088B03BC(&n, src);
-        D_09A28863 = n;
-        p = D_09A28E54;
+        D_09A2851C.unk347 = n;
+        p = D_09A2851C.unk938;
         i = 0;
         if (n > 0) {
             do {
@@ -100,8 +97,8 @@ void func_088B5968(void) {
                 p++;
             } while (i < n);
         }
-        if (D_09A28876 == 0 && D_09A2886C == 2 && func_088B7A10(&own) == 0) {
-            memcpy(D_09A29364, D_09A28E54, 0x320);
+        if (D_09A2851C.unk35A == 0 && D_09A2851C.unk350 == 2 && func_088B7A10(&own) == 0) {
+            memcpy(D_09A29364, D_09A2851C.unk938, 0x320);
         }
     }
     func_088B6B14(0);
@@ -114,7 +111,7 @@ void func_088B5A70(void) {
 
     err = 0;
     func_088AFE84();
-    if (D_09A28876 == 0) {
+    if (D_09A2851C.unk35A == 0) {
         err = 0x8014;
     }
     func_088AEF64(&own);

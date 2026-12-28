@@ -4,7 +4,7 @@
  *
  * In state 2, reads the sender address and a 16-bit value of the current
  * message; when func_088B7A10 and func_088B7A38 reject them and
- * D_09A28870 is set, replies with func_088B24E4 and calls
+ * D_09A2851C.unk354 is set, replies with func_088B24E4 and calls
  * func_088B6A80(1), else calls func_088B7A50(4) and func_088B6A80(0xE).
  */
 
@@ -15,8 +15,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_09A2886C;
-extern s32 D_09A28870;
+extern Unk09A2851C D_09A2851C;
 
 extern char *func_088AFE84(void);
 extern void func_088AEF64(Unk088AEF64_0 *);
@@ -37,11 +36,11 @@ void func_088B2424(void) {
     src = func_088AFE84();
     func_088AEF64(&own);
     func_088B03CC(&port, src);
-    if (D_09A2886C == 2) {
+    if (D_09A2851C.unk350 == 2) {
         bad = 0;
         if (func_088B7A10(&own) != 0 || func_088B7A38(port) != 0) {
             bad = 1;
-        } else if (D_09A28870 == 0) {
+        } else if (D_09A2851C.unk354 == 0) {
             bad = 1;
         }
         if (bad == 0) {

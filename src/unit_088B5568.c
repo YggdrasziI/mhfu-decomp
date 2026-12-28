@@ -25,17 +25,9 @@ typedef struct {
     u8 b;
 } AB;
 
-extern s32 D_09A2886C;
-extern u8 D_09A28876;
-extern Unk09A29174 D_09A2887C;
+extern Unk09A2851C D_09A2851C;
 extern AB D_09A28882;
-extern u8 D_09A28BEE;
-extern Unk09A29174 D_09A28BFC;
-extern u8 D_09A28C02;
-extern u8 D_09A28C03;
-extern Unk09A29174 D_09A29174;
 extern AB D_09A2917A;
-extern u8 D_09A2917E;
 
 extern char *func_088AFE84(void);
 extern void memset(void *, s32, s32);
@@ -80,7 +72,7 @@ void func_088B5568(void) {
     if (info.unk11 != 0 && func_088B7C7C(1, &own, &info) != 0) {
         ok = 1;
     }
-    if (D_09A28876 != 0 && D_09A2886C == 5 && func_088B3424(&own)) {
+    if (D_09A2851C.unk35A != 0 && D_09A2851C.unk350 == 5 && func_088B3424(&own)) {
         err = 0x8031;
     }
     if (err == 0 && ok != 0) {
@@ -89,18 +81,18 @@ void func_088B5568(void) {
             return;
         }
     }
-    if (err == 0 && D_09A28876 != 0 && func_088B6864(&own) != 0) {
+    if (err == 0 && D_09A2851C.unk35A != 0 && func_088B6864(&own) != 0) {
         func_088B7978(&own);
-        D_09A28BEE = func_088B68FC();
+        D_09A2851C.unk67C.unk56 = func_088B68FC();
         func_088B5EDC(&b38, &own);
-        func_088B624C(&b24, D_09A28BEE);
-        *(Unk09A29174 *) &D_09A28BFC = *(Unk09A29174 *) &own;
-        D_09A28C02 = own.unk6;
-        D_09A28C03 = own.unk7;
+        func_088B624C(&b24, D_09A2851C.unk67C.unk56);
+        *(Unk09A29174 *) &D_09A2851C.unk6E0 = *(Unk09A29174 *) &own;
+        D_09A2851C.unk6E0.unk0.unk6 = own.unk6;
+        D_09A2851C.unk6E0.unk0.unk7 = own.unk7;
         func_088B6A80(0x10);
-        *(Unk09A29174 *) &D_09A29174 = *(Unk09A29174 *) &D_09A2887C;
+        *(Unk09A29174 *) &D_09A2851C.unkC58 = *(Unk09A29174 *) &D_09A2851C.unk360;
         *(AB *) &D_09A2917A = *(AB *) &D_09A28882;
-        D_09A2917E = D_09A28BEE;
+        D_09A2851C.unkC62 = D_09A2851C.unk67C.unk56;
         func_088B6A80(0x11);
     }
     func_088B57A0(&b10, &own, err);

@@ -1,3 +1,4 @@
+#include "unk_types_boot.h"
 /* unit_088B3A68: 0x088B3A68-0x088B3BE4 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between two functions still in assembly.
@@ -22,13 +23,12 @@ extern s32 func_088AFB48(Unk64 *);
 extern s32 func_088B6F64(s32, void *, void *, void *);
 extern void func_088B41F8(void);
 
-extern s32 D_09A2886C;
-extern u8 D_09A28876;
+extern Unk09A2851C D_09A2851C;
 extern Unk64 D_09A28B98;
 extern Unk16 D_09A291BC;
 
 s32 func_088B3A68(Unk64 *arg0, Unk16 *arg1, char *arg2, char *arg3) {
-    switch (D_09A2886C) {
+    switch (D_09A2851C.unk350) {
     case 1:
     case 2:
     case 3:
@@ -40,7 +40,7 @@ s32 func_088B3A68(Unk64 *arg0, Unk16 *arg1, char *arg2, char *arg3) {
     case 0:
         break;
     }
-    if (D_09A28876 != 0) {
+    if (D_09A2851C.unk35A != 0) {
         func_088B6A08(0x8013, arg2, arg3);
         return 0;
     }

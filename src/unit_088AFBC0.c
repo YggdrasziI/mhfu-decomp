@@ -1,3 +1,4 @@
+#include "unk_types_boot.h"
 /* unit_088AFBC0: 0x088AFBC0-0x088AFC28 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between unit_088AFB48 and unit_088AFC28.
@@ -9,24 +10,19 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern char D_09A1FDE0[];
+extern Unk09A1FDE0 D_09A1FDE0;
 
-extern s32 func_088B04B4(char *);
+extern s32 func_088B04B4(Unk09A2887C *);
 
 u8 func_088AFBC0(void) {
     s32 i;
     u8 n;
-    char *b;
 
     n = 0;
-    i = 0;
-    b = D_09A1FDE0;
-    do {
-        if (func_088B04B4(b + 0xB8)) {
+    for (i = 0; i < 4; i++) {
+        if (func_088B04B4(&D_09A1FDE0.unkB8[i])) {
             n++;
         }
-        i++;
-        b += 0xC8;
-    } while (i < 4);
+    }
     return n;
 }

@@ -18,8 +18,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char D_09A1FDE0[];
-extern char D_09A2851C[];
+extern Unk09A1FDE0 D_09A1FDE0;
+extern Unk09A2851C D_09A2851C;
 extern char D_09A44134[];
 extern char D_09A4413C[];
 extern u32 D_09A1FE04;
@@ -35,63 +35,42 @@ extern s32 func_088B0514(void *, void *);
 
 void func_088B7A5C(void) {
     s32 i;
-    char *p;
-    char *q;
+    s32 n;
 
-    i = 0;
-    p = D_09A1FDE0;
-    q = D_09A2851C;
-    do {
-        if (func_088B04B4(p + 0xB8)) {
-            *(Unk088AEF64_0 *) (q + 0x1BC18) = *(Unk088AEF64_0 *) (p + 0xB8);
-            q += 0xA8;
+    n = 0;
+    for (i = 0; i < 4; i++) {
+        if (func_088B04B4(&D_09A1FDE0.unkB8[i])) {
+            D_09A2851C.unk1BC18[n].unk0 = *(Unk088AEF64_0 *) &D_09A1FDE0.unkB8[i];
+            n++;
         }
-        i++;
-        p += 0xC8;
-    } while (i < 4);
+    }
 }
 
 void func_088B7AF4(Unk088AEF64_0 *arg0) {
     s32 i;
-    char *p;
-    char *q;
-    s32 j;
 
-    i = 0;
-    p = D_09A2851C;
-    do {
-        if (func_088B0514(p + 0x1BC18, arg0) == 0) {
+    for (i = 0; i < 4; i++) {
+        if (func_088B0514(&D_09A2851C.unk1BC18[i], arg0) == 0) {
             return;
         }
-        i++;
-        p += 0xA8;
-    } while (i < 4);
-    j = 0;
-    q = D_09A2851C;
-    do {
-        if (func_088B04B4(q + 0x1BC18) == 0) {
-            *(Unk088AEF64_0 *) (D_09A44134 + j * 0xA8) = *arg0;
+    }
+    for (i = 0; i < 4; i++) {
+        if (func_088B04B4(&D_09A2851C.unk1BC18[i]) == 0) {
+            D_09A2851C.unk1BC18[i].unk0 = *arg0;
             return;
         }
-        j++;
-        q += 0xA8;
-    } while (j < 4);
+    }
 }
 
 void func_088B7BD8(Unk088AEF64_0 *arg0) {
     s32 i;
-    char *p;
 
-    i = 0;
-    p = D_09A2851C;
-    do {
-        if (func_088B0514(p + 0x1BC18, arg0) == 0) {
-            memset(D_09A2851C + i * 0xA8 + 0x1BC18, 0, 0xA8);
+    for (i = 0; i < 4; i++) {
+        if (func_088B0514(&D_09A2851C.unk1BC18[i], arg0) == 0) {
+            memset(&D_09A2851C.unk1BC18[i], 0, 0xA8);
             return;
         }
-        i++;
-        p += 0xA8;
-    } while (i < 4);
+    }
 }
 
 s32 func_088B7C7C(u16 idx, Unk088AEF64_0 *arg1, Unk09A20602 *arg2) {
@@ -99,44 +78,32 @@ s32 func_088B7C7C(u16 idx, Unk088AEF64_0 *arg1, Unk09A20602 *arg2) {
     u8 k6;
     u8 k7;
     s32 i;
-    char *p;
     char *q;
 
     info = *arg2;
     k6 = info.unk0[6];
     k7 = info.unk0[7];
-    i = 0;
-    p = D_09A2851C;
-    q = D_09A2851C + idx * 0x14;
-    do {
-        if (func_088B0514(p + 0x1BC18, arg1) == 0) {
-            if (*(u8 *) (q + 0x1BC26) == k6 && *(u8 *) (q + 0x1BC27) == k7) {
+    for (i = 0; i < 0x10; i++) {
+        if (func_088B0514(&D_09A2851C.unk1BC18[i], arg1) == 0) {
+            if ((u8) D_09A2851C.unk1BC18[i].unk8[idx].unk0[6] == k6 && (u8) D_09A2851C.unk1BC18[i].unk8[idx].unk0[7] == k7) {
                 return 1;
             }
         }
-        i++;
-        p += 0xA8;
-        q += 0xA8;
-    } while (i < 0x10);
+    }
     return 0;
 }
 
 void func_088B7D78(u16 idx, Unk088AEF64_0 *arg1, Unk088B21D0_0 *arg2) {
     Unk088B21D0_0 id;
     s32 i;
-    char *p;
 
     id = *arg2;
-    i = 0;
-    p = D_09A2851C;
-    do {
-        if (func_088B0514(p + 0x1BC18, arg1) == 0) {
-            *(Unk088B21D0_0 *) (D_09A4413C + i * 0xA8 + idx * 0x14) = id;
+    for (i = 0; i < 0x10; i++) {
+        if (func_088B0514(&D_09A2851C.unk1BC18[i], arg1) == 0) {
+            D_09A2851C.unk1BC18[i].unk8[idx] = id;
             return;
         }
-        i++;
-        p += 0xA8;
-    } while (i < 0x10);
+    }
 }
 
 void func_088B7E74(u16 code) {

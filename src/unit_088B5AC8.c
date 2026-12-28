@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between unit_088B57A0 and unit_088B5C30.
  *
  * Message builder (kind 0x14) to the address arg1 with the status arg2;
- * on success it lists the accepted 0xC8-byte records at D_09A29364.
+ * on success it lists the accepted 0xC8-byte records at D_09A2851C.unkE48.
  */
 
 #include "unk_types_boot.h"
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern Unk09A2887C D_09A29364[];
+extern Unk09A2851C D_09A2851C;
 
 extern void memset(void *, s32, s32);
 extern Unk088AFE78_r *func_088AFE78(void);
@@ -42,7 +42,7 @@ void func_088B5AC8(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1, u16 arg2) {
     func_088AFFBC(h, arg2);
     if (arg2 == 0) {
         func_088AFFE8(h, (u8) func_088B68FC());
-        p = D_09A29364;
+        p = D_09A2851C.unkE48;
         i = 0;
         do {
             if (func_088B04B4((char *)p)) {

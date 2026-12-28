@@ -3,10 +3,10 @@
  * Bounds (hypothesis): 1 function between unit_088B1CA8 and unit_088B1F2C.
  *
  * Reads the sender address and a byte from the message of func_088AFE84;
- * error 0x8000 when D_09A28876 is clear, 0x8021 when func_088B6768 accepts
+ * error 0x8000 when D_09A2851C.unk35A is clear, 0x8021 when func_088B6768 accepts
  * the address, 0x8031 in state 5; otherwise the error comes from
  * func_088B33BC, and when it is 0 the address is added (func_088B3328) and
- * D_09A299A8 refreshed (func_088B32B8, func_088B21D0, func_088B6A80(3)).
+ * D_09A2851C.unk148C refreshed (func_088B32B8, func_088B21D0, func_088B6A80(3)).
  * Replies with func_088B1F2C (as func_088B5568).
  */
 
@@ -17,9 +17,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_09A2886C;
-extern u8 D_09A28876;
-extern u8 D_09A299A8;
+extern Unk09A2851C D_09A2851C;
 
 extern char *func_088AFE84(void);
 extern void memset(void *, s32, s32);
@@ -58,11 +56,11 @@ void func_088B1DB0(void) {
     if (info.unk11 != 0 && func_088B7C7C(2, &own, &info) != 0) {
         ok = 1;
     }
-    if (D_09A28876 == 0) {
+    if (D_09A2851C.unk35A == 0) {
         err = 0x8000;
     } else if (func_088B6768(&own) != 0) {
         err = 0x8021;
-    } else if (D_09A2886C == 5) {
+    } else if (D_09A2851C.unk350 == 5) {
         err = 0x8031;
     }
     if (err == 0) {
@@ -74,8 +72,8 @@ void func_088B1DB0(void) {
     }
     if (err == 0) {
         func_088B3328(&own, c);
-        D_09A299A8 = func_088B32B8();
-        func_088B21D0(&a, D_09A299A8);
+        D_09A2851C.unk148C = func_088B32B8();
+        func_088B21D0(&a, D_09A2851C.unk148C);
         func_088B6A80(3);
     }
     func_088B1F2C(&b, &own, err);

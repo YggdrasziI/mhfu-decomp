@@ -648,6 +648,127 @@ typedef struct Unk09A2887C {
 } Unk09A2887C; /* 0xC8 bytes */
 #endif
 
+/* One of the texts and values of a room (roles: hypotheses): four of them at 0xCB8 of D_09A2851C, the own one at 0x67C */
+typedef struct Unk09A2851C_CB8 {
+    /* 0x0 */ Unk088AEF64_0 unk0; /* address */
+    /* 0x8 */ char unk8[0x42]; /* text */
+    /* 0x4A */ unsigned short unk4A; /* its length */
+    char pad4C[0x4];
+    /* 0x50 */ int unk50;
+    /* 0x54 */ unsigned char unk54;
+    /* 0x55 */ unsigned char unk55;
+    /* 0x56 */ unsigned char unk56;
+    char pad57[0x1];
+    /* 0x58 */ unsigned short unk58;
+    char pad5A[0x2];
+    /* 0x5C */ unsigned char unk5C[8];
+} Unk09A2851C_CB8; /* 0x64 bytes */
+
+/* A console that answers, or not */
+typedef struct Unk09A2851C_C6C {
+    /* 0x0 */ Unk088AEF64_0 unk0; /* address */
+    /* 0x8 */ short unk8; /* turns left */
+    /* 0xA */ unsigned char unkA; /* attempts */
+    /* 0xB */ unsigned char unkB;
+} Unk09A2851C_C6C; /* 0xC bytes */
+
+/* A message that waits for its answer */
+typedef struct Unk09A2851C_1C60 {
+    /* 0x0 */ unsigned char unk0; /* used */
+    /* 0x1 */ unsigned char unk1; /* attempts left */
+    char pad2[0x2];
+    /* 0x4 */ void (*unk4)(Unk088B7078_4 *); /* called with the result */
+    /* 0x8 */ int unk8; /* its argument */
+    /* 0xC */ Unk088B21D0_0 unkC; /* identifier of the message */
+    /* 0x20 */ int unk20; /* turns left */
+    /* 0x24 */ unsigned char unk24[0x318]; /* the message */
+} Unk09A2851C_1C60; /* 0x33C bytes */
+
+/* Identifiers of the last messages of a console */
+typedef struct Unk09A2851C_1BC18 {
+    /* 0x0 */ Unk088AEF64_0 unk0; /* address */
+    /* 0x8 */ Unk088B21D0_0 unk8[8];
+} Unk09A2851C_1BC18; /* 0xA8 bytes */
+
+/* D_09A2851C: state of the exchanges between consoles, cleared as a whole by func_088B0A58 and func_088B0B14 */
+typedef struct Unk09A2851C {
+    /* 0x0 */ signed char unk0[0x18];
+    char pad18[0x32F];
+    /* 0x347 */ unsigned char unk347;
+    char pad348[0x8];
+    /* 0x350 */ int unk350;
+    /* 0x354 */ int unk354;
+    char pad358[0x1];
+    /* 0x359 */ unsigned char unk359;
+    /* 0x35A */ unsigned char unk35A; /* 1: this console holds the room */
+    /* 0x35B */ unsigned char unk35B;
+    /* 0x35C */ unsigned char unk35C;
+    char pad35D[0x3];
+    /* 0x360 */ Unk09A2887C unk360; /* this console */
+    char pad428[0x18C];
+    /* 0x5B4 */ Unk09A2887C unk5B4;
+    /* 0x67C */ Unk09A2851C_CB8 unk67C; /* the room */
+    /* 0x6E0 */ Unk09A2887C unk6E0;
+    char pad7A8[0x190];
+    /* 0x938 */ Unk09A2887C unk938[4];
+    /* 0xC58 */ Unk09A29CD0 unkC58;
+    /* 0xC60 */ unsigned short unkC60;
+    /* 0xC62 */ unsigned char unkC62;
+    char padC63[0x3];
+    /* 0xC66 */ short unkC66;
+    char padC68[0x2];
+    /* 0xC6A */ unsigned char unkC6A;
+    char padC6B[0x1];
+    /* 0xC6C */ Unk09A2851C_C6C unkC6C[4];
+    /* 0xC9C */ unsigned char unkC9C;
+    char padC9D[0x3];
+    /* 0xCA0 */ Unk09A291BC unkCA0;
+    char padCB6[0x2];
+    /* 0xCB8 */ Unk09A2851C_CB8 unkCB8[4];
+    /* 0xE48 */ Unk09A2887C unkE48[4];
+    /* 0x1168 */ unsigned char unk1168;
+    /* 0x1169 */ unsigned char unk1169;
+    char pad116A[0x2];
+    /* 0x116C */ Unk09A2887C unk116C[4];
+    /* 0x148C */ unsigned char unk148C;
+    /* 0x148D */ unsigned char unk148D;
+    char pad148E[0x2];
+    /* 0x1490 */ unsigned char unk1490;
+    /* 0x1491 */ unsigned char unk1491;
+    char pad1492[0x2];
+    /* 0x1494 */ Unk09A2887C unk1494[4];
+    /* 0x17B4 */ Unk09A29CD0 unk17B4;
+    /* 0x17BC */ Unk09A2851C_CB8 unk17BC;
+    /* 0x1820 */ Unk09A29CD0 unk1820;
+    /* 0x1828 */ Unk09A29D44 unk1828;
+    char pad18CC[0x4];
+    /* 0x18D0 */ char unk18D0[0x6C];
+    char pad193C[0x324];
+    /* 0x1C60 */ Unk09A2851C_1C60 unk1C60[0x80];
+    /* 0x1BA60 */ Unk088B48A4_0 unk1BA60[0xB];
+    /* 0x1BC18 */ Unk09A2851C_1BC18 unk1BC18[0x10];
+    /* 0x1C698 */ void (*unk1C698[0x15])(Unk088B7078_4 *); /* called for each event */
+    /* 0x1C6EC */ int unk1C6EC[0x15]; /* their arguments */
+} Unk09A2851C; /* 0x1C740 bytes */
+
+/* D_09A1FDE0: consoles found and messages received (roles: hypotheses), cleared as a whole by func_088B0A58 */
+typedef struct Unk09A1FDE0 {
+    /* 0x0 */ unsigned char unk0; /* state */
+    char pad1[0x23];
+    /* 0x24 */ int unk24;
+    char pad28[0x90];
+    /* 0xB8 */ Unk09A2887C unkB8[4]; /* the consoles */
+    char pad3D8[0x30];
+    /* 0x408 */ int unk408;
+    char pad40C[0x4];
+    /* 0x410 */ Unk09A2887C unk410; /* this console */
+    char pad4D8[0x10];
+    /* 0x4E8 */ int unk4E8;
+    char pad4EC[0x4];
+    /* 0x4F0 */ int unk4F0;
+    char pad4F4[0x8248];
+} Unk09A1FDE0; /* 0x873C bytes */
+
 /* func_088AD1EC, func_088AD378 (parameter 1). One block of a memory area. */
 typedef struct Unk088AD1EC_0_C {
     /* 0x0 */ int unk0; /* size, 0: free entry */

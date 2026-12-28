@@ -13,7 +13,7 @@
 typedef signed char s8;
 typedef int s32;
 
-extern s32 D_09A1FE04;
+extern Unk09A1FDE0 D_09A1FDE0;
 extern char D_09A1FE08[];
 
 extern void memset(void *, s32, s32);
@@ -30,7 +30,7 @@ void func_088AF1D4(void) {
 
     memset(key, 0, sizeof(key));
     func_088AEF64(key);
-    lost = D_09A1FE04 != 0 && func_088AEDA0(key, D_09A1FE08) == 0;
+    lost = D_09A1FDE0.unk24 != 0 && func_088AEDA0(key, D_09A1FE08) == 0;
     if (lost) {
         if (func_088AF7E0(key) == 0) {
             func_088AFAD0(key);

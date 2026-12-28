@@ -3,10 +3,10 @@
  * Bounds (hypothesis): 1 function between unit_088B2BC0 and unit_088B2D74.
  *
  * Starts phase 1 of the record arg0 (timer +0xC = 0x3C), then for each of
- * the four 0xC8-byte records of D_09A29364 that func_088B04B4 accepts:
+ * the four 0xC8-byte records of D_09A2851C.unkE48 that func_088B04B4 accepts:
  * when its byte at +0xC5 is set and func_088B34AC finds a slot, copies its
  * two parts there and either replies with func_088B2300 or calls
- * func_088B3594, counting them in D_09A299A9; when the byte is clear,
+ * func_088B3594, counting them in D_09A2851C.unk148D; when the byte is clear,
  * replies with func_088B25B4 if func_088B04EC accepts it.
  * When func_088B34AC finds no slot the loop goes on without advancing to
  * the next record (as in the original code).
@@ -20,10 +20,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-
-extern Unk09A2887C D_09A29364[];
-extern u16 D_09A28BF0;
-extern u8 D_09A299A9;
+extern Unk09A2851C D_09A2851C;
 
 extern s32 func_088B04B4(Unk09A2887C *);
 extern s32 func_088B04EC(Unk09A2887C *);
@@ -43,9 +40,9 @@ void func_088B2C20(Unk088B48A4_0 *arg0) {
     arg0->unk22++;
     *(s32 *) ((char *)arg0 + 0x10) = 0;
     arg0->unk23 = 0;
-    *(s32 *) &arg0->unkC = 0x3C;
+    arg0->unkC = 0x3C;
     n = 0;
-    rec = D_09A29364;
+    rec = D_09A2851C.unkE48;
     for (i = 0; i < 4; i++) {
         if (func_088B04B4(rec)) {
             if (rec->unkC5 != 0) {
@@ -56,16 +53,16 @@ void func_088B2C20(Unk088B48A4_0 *arg0) {
                 slot->unk8 = rec->unk8;
                 slot->unk20 = rec->unk20;
                 if (func_088B04EC(rec)) {
-                    func_088B2300(&a, rec, D_09A28BF0);
+                    func_088B2300(&a, rec, D_09A2851C.unk67C.unk58);
                 } else {
                     func_088B3594(rec);
                 }
                 n++;
             } else if (func_088B04EC(rec)) {
-                func_088B25B4(&b, rec, D_09A28BF0);
+                func_088B25B4(&b, rec, D_09A2851C.unk67C.unk58);
             }
         }
         rec++;
     }
-    D_09A299A9 = n;
+    D_09A2851C.unk148D = n;
 }

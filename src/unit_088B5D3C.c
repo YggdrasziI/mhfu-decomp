@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between unit_088B5C30 and unit_088B5EDC.
  *
  * func_088B5D3C reads a peer record from the message of func_088AFE84 and,
- * when it is accepted and does not come from the host address D_09A28B98,
+ * when it is accepted and does not come from the host address D_09A2851C.unk67C,
  * stores it at D_09A28BFC (as func_088B4FAC) and calls func_088B6B14(0xF).
  */
 
@@ -29,19 +29,9 @@ typedef struct {
 } AB;
 
 extern Unk09A29174 D_09A28BFC;
-extern u8 D_09A28C02;
-extern u8 D_09A28C03;
-extern B12 D_09A28C04;
-extern u16 D_09A28C16;
 extern AB D_09A28C18;
-extern BA0 D_09A28C1C;
-extern u16 D_09A28CBC;
 extern AB D_09A28CBE;
-extern u8 D_09A28CC0;
-extern u8 D_09A28CC1;
-extern u8 D_09A28CC2;
-extern u8 D_09A28CC3;
-extern char D_09A28B98[];
+extern Unk09A2851C D_09A2851C;
 
 extern void func_088AEF64(Unk088AEF64_0 *);
 extern char *func_088AFE84(void);
@@ -67,20 +57,20 @@ void func_088B5D3C(void) {
     src = func_088B0324(&rec.unk8, src);
     func_088B0370(&rec.unk20, src);
     if (func_088B04EC(&rec) != 0) {
-        if (func_088B0514(D_09A28B98, &own) == 0) {
+        if (func_088B0514((char *) &D_09A2851C.unk67C, &own) == 0) {
             *(Unk09A29174 *) &D_09A28BFC = *(Unk09A29174 *) &rec;
-            D_09A28C02 = rec.unk0.unk6;
-            D_09A28C03 = rec.unk0.unk7;
-            *(B12 *) &D_09A28C04 = *(B12 *) &rec.unk8;
-            D_09A28C16 = rec.unk8.unk12;
+            D_09A2851C.unk6E0.unk0.unk6 = rec.unk0.unk6;
+            D_09A2851C.unk6E0.unk0.unk7 = rec.unk0.unk7;
+            *(B12 *) &D_09A2851C.unk6E0.unk8 = *(B12 *) &rec.unk8;
+            D_09A2851C.unk6E0.unk8.unk12 = rec.unk8.unk12;
             D_09A28C18 = *(AB *) &rec.unk8.unk14;
-            *(BA0 *) &D_09A28C1C = *(BA0 *) &rec.unk20;
-            D_09A28CBC = rec.unk20.unkA0;
+            *(BA0 *) &D_09A2851C.unk6E0.unk20 = *(BA0 *) &rec.unk20;
+            D_09A2851C.unk6E0.unk20.unkA0 = rec.unk20.unkA0;
             D_09A28CBE = *(AB *) &rec.unk20.unkA2;
-            D_09A28CC0 = rec.unkC4;
-            D_09A28CC1 = rec.unkC5;
-            D_09A28CC2 = rec.unkC6;
-            D_09A28CC3 = rec.unkC7;
+            D_09A2851C.unk6E0.unkC4 = rec.unkC4;
+            D_09A2851C.unk6E0.unkC5 = rec.unkC5;
+            D_09A2851C.unk6E0.unkC6 = rec.unkC6;
+            D_09A2851C.unk6E0.unkC7 = rec.unkC7;
             func_088B6B14(0xF);
         }
     }

@@ -14,7 +14,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 D_09A202D0;
+extern Unk09A1FDE0 D_09A1FDE0;
 
 extern void memcpy(void *dst, const void *src, int size);
 /* Prototype of src/unit_088ADA44.c: the u16 last parameter puts the loads of
@@ -27,7 +27,7 @@ s32 func_088B012C(Unk088AFE78_r *arg0) {
     s32 ret;
 
     memcpy(addr, any, 6);
-    ret = func_088ADA44(D_09A202D0, addr, 0x2710, &arg0->unk4, arg0->unk0 + 0x14, arg0->unk4.unk1.unk10);
+    ret = func_088ADA44(D_09A1FDE0.unk4F0, addr, 0x2710, &arg0->unk4, arg0->unk0 + 0x14, arg0->unk4.unk1.unk10);
     if (ret < 0) {
         return ret;
     }

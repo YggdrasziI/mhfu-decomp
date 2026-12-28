@@ -3,8 +3,8 @@
  * Bounds (hypothesis): 1 function between unit_088B1A94 and unit_088B1BC4.
  *
  * Counts an attempt in arg0[0x22]; when func_088B6BC4 is ready, builds a
- * 0x14-byte result with func_088B1CA8 from D_09A28B98, D_09A28BF0 and
- * D_09A28878 and, when it is valid, queues it with func_088B1C34 and copies
+ * 0x14-byte result with func_088B1CA8 from D_09A2851C.unk67C, D_09A2851C.unk67C.unk58 and
+ * D_09A2851C.unk35C and, when it is valid, queues it with func_088B1C34 and copies
  * the 0x318-byte buffer of func_088AFE78 behind it (as func_088B42C0).
  * Otherwise stores error 0x8002 / 0x8003 in arg0 and moves it to phase 2.
  */
@@ -20,9 +20,7 @@ typedef struct {
     s16 unk0[0x18C];
 } Blk318;
 
-extern char D_09A28B98[];
-extern u16 D_09A28BF0;
-extern u8 D_09A28878;
+extern Unk09A2851C D_09A2851C;
 
 extern Unk088AFE78_r *func_088AFE78(void);
 extern s32 func_088B6BC4(void);
@@ -38,7 +36,7 @@ void func_088B1AE0(Unk088B48A4_0 *arg0) {
     src = func_088AFE78();
     arg0->unk22++;
     if (func_088B6BC4() != 0) {
-        func_088B1CA8(&res, D_09A28B98, D_09A28BF0, D_09A28878);
+        func_088B1CA8(&res, (char *) &D_09A2851C.unk67C, D_09A2851C.unk67C.unk58, D_09A2851C.unk35C);
         if ((u8)res.unk0[2] != 0) {
             dst = func_088B6BFC(&res, func_088B1C34, 0);
             dst[1] = 1;

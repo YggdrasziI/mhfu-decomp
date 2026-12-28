@@ -30,30 +30,9 @@ typedef struct {
     s8 b[0xA0];
 } BA0;
 
-extern s32 D_09A2886C;
-extern u8 D_09A28876;
-extern Unk09A29174 D_09A2887C;
+extern Unk09A2851C D_09A2851C;
 extern AB D_09A28882;
-extern char D_09A291BC[];
-extern u8 D_09A28BED;
-extern u8 D_09A28BEE;
-extern u16 D_09A28BF0;
 extern Unk09A29174 D_09A28BFC;
-extern u8 D_09A28C02;
-extern u8 D_09A28C03;
-extern B12 D_09A28C04;
-extern u16 D_09A28C16;
-extern AB D_09A28C18;
-extern BA0 D_09A28C1C;
-extern u16 D_09A28CBC;
-extern AB D_09A28CBE;
-extern u8 D_09A28CC0;
-extern u8 D_09A28CC1;
-extern u8 D_09A28CC2;
-extern u8 D_09A28CC3;
-extern Unk09A29174 D_09A29174;
-extern AB D_09A2917A;
-extern u8 D_09A2917E;
 
 extern s32 memcmp(void *, void *, s32);
 extern void memset(void *, s32, s32);
@@ -107,20 +86,20 @@ void func_088B4FAC(void) {
     if (info.unk11 != 0 && func_088B7C7C(0, &rec, &info) != 0) {
         ok = 1;
     }
-    if (D_09A28876 == 0) {
+    if (D_09A2851C.unk35A == 0) {
         err = 0x8014;
-    } else if (D_09A2886C == 5) {
+    } else if (D_09A2851C.unk350 == 5) {
         err = 0x8031;
-    } else if (D_09A28BF0 != port) {
+    } else if (D_09A2851C.unk67C.unk58 != port) {
         err = 0x8014;
-    } else if (memcmp(key, D_09A291BC, 0x12) != 0) {
+    } else if (memcmp(key, (char *) &D_09A2851C.unkCA0, 0x12) != 0) {
         err = 0x8012;
     }
     if (err == 0) {
         if (ok == 0) {
             if (func_088B6768(&rec) == 0) {
                 err = 0x8013;
-            } else if (D_09A28BED <= D_09A28BEE) {
+            } else if (D_09A2851C.unk67C.unk55 <= D_09A2851C.unk67C.unk56) {
                 err = 0x8011;
             }
         } else if (ok != 0) {
@@ -128,7 +107,7 @@ void func_088B4FAC(void) {
                 func_088B5380(&b58, &rec, err);
                 return;
             }
-            if (D_09A28BED <= D_09A28BEE) {
+            if (D_09A2851C.unk67C.unk55 <= D_09A2851C.unk67C.unk56) {
                 err = 0x8011;
             }
         }
@@ -136,26 +115,26 @@ void func_088B4FAC(void) {
     if (err == 0) {
         func_088B67D0(&rec);
         func_088B7860(&rec);
-        D_09A28BEE = func_088B68FC();
+        D_09A2851C.unk67C.unk56 = func_088B68FC();
         func_088B5C30(&b44, &rec, &rec.unk8, &rec.unk20);
-        func_088B624C(&b30, D_09A28BEE);
+        func_088B624C(&b30, D_09A2851C.unk67C.unk56);
         *(Unk09A29174 *) &D_09A28BFC = *(Unk09A29174 *) &rec;
-        D_09A28C02 = rec.unk0.unk6;
-        D_09A28C03 = rec.unk0.unk7;
-        *(B12 *) &D_09A28C04 = *(B12 *) &rec.unk8;
-        D_09A28C16 = rec.unk8.unk12;
-        *(AB *) &D_09A28C18 = *(AB *) &rec.unk8.unk14;
-        *(BA0 *) &D_09A28C1C = *(BA0 *) &rec.unk20;
-        D_09A28CBC = rec.unk20.unkA0;
-        *(AB *) &D_09A28CBE = *(AB *) &rec.unk20.unkA2;
-        D_09A28CC0 = rec.unkC4;
-        D_09A28CC1 = rec.unkC5;
-        D_09A28CC2 = rec.unkC6;
-        D_09A28CC3 = rec.unkC7;
+        D_09A2851C.unk6E0.unk0.unk6 = rec.unk0.unk6;
+        D_09A2851C.unk6E0.unk0.unk7 = rec.unk0.unk7;
+        *(B12 *) &D_09A2851C.unk6E0.unk8 = *(B12 *) &rec.unk8;
+        D_09A2851C.unk6E0.unk8.unk12 = rec.unk8.unk12;
+        *(AB *) &D_09A2851C.unk6E0.unk8.unk14 = *(AB *) &rec.unk8.unk14;
+        *(BA0 *) &D_09A2851C.unk6E0.unk20 = *(BA0 *) &rec.unk20;
+        D_09A2851C.unk6E0.unk20.unkA0 = rec.unk20.unkA0;
+        *(AB *) &D_09A2851C.unk6E0.unk20.unkA2 = *(AB *) &rec.unk20.unkA2;
+        D_09A2851C.unk6E0.unkC4 = rec.unkC4;
+        D_09A2851C.unk6E0.unkC5 = rec.unkC5;
+        D_09A2851C.unk6E0.unkC6 = rec.unkC6;
+        D_09A2851C.unk6E0.unkC7 = rec.unkC7;
         func_088B6A80(0xF);
-        *(Unk09A29174 *) &D_09A29174 = *(Unk09A29174 *) &D_09A2887C;
-        *(AB *) &D_09A2917A = *(AB *) &D_09A28882;
-        D_09A2917E = D_09A28BEE;
+        *(Unk09A29174 *) &D_09A2851C.unkC58 = *(Unk09A29174 *) &D_09A2851C.unk360;
+        *(AB *) &D_09A2851C.unkC58.unk6 = *(AB *) &D_09A28882;
+        D_09A2851C.unkC62 = D_09A2851C.unk67C.unk56;
         func_088B6A80(0x11);
     }
     func_088B5380(&b1C, &rec, err);

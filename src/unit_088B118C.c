@@ -11,13 +11,13 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern s8 D_09A1FDE0;
-extern u8 D_09A28875;
+extern Unk09A2851C D_09A2851C;
 extern void func_088B7078(Unk088B48A4_0 *, s32, u16);
 
 void func_088B118C(Unk088B48A4_0 *arg0) {
     s32 temp_v1;
 
-    if (D_09A28875 != 0) {
+    if (D_09A2851C.unk359 != 0) {
         arg0->unk21 = 2;
         arg0->unk22 = 0;
         arg0->unk26 = 0x8072;

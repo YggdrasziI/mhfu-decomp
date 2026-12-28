@@ -4,7 +4,7 @@
  *
  * Message builder (kind 0xF) to the address arg1: the 16-bit value arg3,
  * the data arg2 with its length at +0x12 (a zero word when it is empty),
- * then D_09A28884 and D_09A2889C; as func_088B4950.
+ * then D_09A2851C.unk360.unk8 and D_09A2851C.unk360.unk20; as func_088B4950.
  */
 
 #include "unk_types_boot.h"
@@ -14,8 +14,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern Unk09A291BC D_09A28884;
-extern Unk09A2889C D_09A2889C;
+extern Unk09A2851C D_09A2851C;
 
 extern void memset(void *, s32, s32);
 extern Unk088AFE78_r *func_088AFE78(void);
@@ -44,8 +43,8 @@ void func_088B4E54(Unk088B21D0_0 *arg0, char *arg1, char *arg2, s32 arg3) {
     } else {
         func_088B00DC(h, arg2, *(u16 *) (arg2 + 0x12));
     }
-    func_088B0284(h, &D_09A28884);
-    func_088B02C8(h, &D_09A2889C);
+    func_088B0284(h, &D_09A2851C.unk360.unk8);
+    func_088B02C8(h, &D_09A2851C.unk360.unk20);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
         id = h->unk4.unk0;

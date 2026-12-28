@@ -3,7 +3,7 @@
  *
  * Bounds (hypothesis): 1 function between unit_088AE610 and unit_088AE718.
  *
- * Clears the 0x6C-byte message at D_09A29DEC, fills its header
+ * Clears the 0x6C-byte message at D_09A2851C.unk18D0, fills its header
  * (func_088AEF64, func_088B0324), its trailer at +0x62
  * (func_088B03CC) and its 0x42-byte body at +0x20 (func_088B040C),
  * then hands it over as message 10 (func_088B6B14). The symbol is a byte
@@ -22,7 +22,7 @@ typedef struct {
     char tail[0xA];
 } Msg;
 
-extern char D_09A29DEC[];
+extern Unk09A2851C D_09A2851C;
 
 extern char *func_088AFE84(void);
 extern void memset(void *, s32, s32);
@@ -36,8 +36,8 @@ void func_088AE694(void) {
     char *n = func_088AFE84();
     Msg *m;
 
-    memset(D_09A29DEC, 0, 0x6C);
-    m = (Msg *) D_09A29DEC;
+    memset(D_09A2851C.unk18D0, 0, 0x6C);
+    m = (Msg *) D_09A2851C.unk18D0;
     func_088AEF64((char *) m);
     n = func_088B0324(&m->hdr, n);
     func_088B03CC(m->tail, n);

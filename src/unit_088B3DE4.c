@@ -25,16 +25,10 @@ typedef struct {
     s32 w[0x32];
 } Blk;
 
-
-
-extern char D_09A2851C[];
+extern Unk09A2851C D_09A2851C;
 extern char D_09A28E54[];
 extern char D_09A29364[];
-extern u8 D_09A28876;
-extern u8 D_09A28863;
-extern char D_09A2887C[];
 extern Addr8 D_09A29174;
-extern u8 D_09A2917E;
 extern char D_09A44094[];
 
 extern void memset(void *, s32, s32);
@@ -55,9 +49,9 @@ s32 func_088B3DE4(char *arg0, void *arg1, char *arg2) {
     Unk088B21D0_0 res;
 
     memset(D_09A28E54, 0, 0x320);
-    if (D_09A28876 != 0) {
-        if (func_088B0514(D_09A2887C, arg0) == 0 || func_088B04B4(arg0) == 0) {
-            D_09A28863 = func_088B68FC();
+    if (D_09A2851C.unk35A != 0) {
+        if (func_088B0514((char *) &D_09A2851C.unk360, arg0) == 0 || func_088B04B4(arg0) == 0) {
+            D_09A2851C.unk347 = func_088B68FC();
             memcpy(D_09A28E54, D_09A29364, 0x320);
             func_088B6A08(0, arg1, arg2);
             return 0;
@@ -86,27 +80,22 @@ s32 func_088B3DE4(char *arg0, void *arg1, char *arg2) {
 
 s32 func_088B3F60(u8 *arg0, char *arg1) {
     s32 i;
-    char *p;
-    Blk *dst;
+    s32 n;
 
-    *arg0 = D_09A28863;
-    dst = (Blk *) arg1;
-    i = 0;
-    p = D_09A2851C;
-    do {
-        if (func_088B04B4(p + 0x938)) {
-            *dst = *(Blk *) (p + 0x938);
-            dst++;
+    *arg0 = D_09A2851C.unk347;
+    n = 0;
+    for (i = 0; i < 4; i++) {
+        if (func_088B04B4(&D_09A2851C.unk938[i])) {
+            ((Blk *) arg1)[n] = *(Blk *) &D_09A2851C.unk938[i];
+            n++;
         }
-        i++;
-        p += 0xC8;
-    } while (i < 4);
+    }
     return 0;
 }
 
 s32 func_088B3FFC(Addr8 *arg0, u8 *arg1) {
     *arg0 = D_09A29174;
-    *arg1 = D_09A2917E;
+    *arg1 = D_09A2851C.unkC62;
     return 0;
 }
 

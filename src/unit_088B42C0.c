@@ -46,9 +46,8 @@ typedef struct {
     s16 unk0[0x18C];
 } Blk318;
 
-extern u8 D_09A28876;
+extern Unk09A2851C D_09A2851C;
 extern Rec64 D_09A28B98;
-extern Unk09A291BC D_09A291BC;
 
 extern Unk088AFE78_r *func_088AFE78(void);
 extern s32 func_088B6BC4(void);
@@ -93,11 +92,11 @@ void func_088B42C0(Unk088B48A4_0 *arg0) {
     src = func_088AFE78();
     arg0->unk22++;
     copy_rec(&rec, &D_09A28B98);
-    copy_key(&key, &D_09A291BC);
+    copy_key(&key, &D_09A2851C.unkCA0);
     if (func_088B6BC4() != 0) {
         func_088B4E54(&res, &rec, &key, rec.unk58);
         if ((u8)res.unk0[2] != 0) {
-            D_09A28876 = 0;
+            D_09A2851C.unk35A = 0;
             func_088B7A50(1);
             dst = func_088B6BFC(&res, func_088B45FC, 0);
             dst[1] = 1;

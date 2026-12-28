@@ -16,14 +16,6 @@ typedef unsigned short u16;
 typedef int s32;
 
 typedef struct {
-    s8 b[6];
-} B6;
-
-typedef struct {
-    s8 b[8];
-} Addr8;
-
-typedef struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
@@ -36,16 +28,7 @@ typedef void (*ResFn)(Unk088B7078_4 *);
 
 typedef float f32;
 
-typedef struct {
-    f32 a, b, c, d;
-} F4;
-
 /* The same result copied one member at a time through float registers. */
-typedef struct {
-    F4 p0;
-    f32 p1;
-} ResF;
-
 typedef struct {
     u8 used;
     u8 retries;
@@ -57,54 +40,42 @@ typedef struct {
     u8 handle[0x318];
 } Slot;
 
-typedef struct {
-    Addr8 addr;
-    s16 timer;
-    u8 retries;
-    u8 padB;
-} Peer;
-
-extern char D_09A2851C[];
+extern Unk09A2851C D_09A2851C;
 extern void memset(void *, s32, s32);
 extern s32 func_088B012C(void *);
 
 void func_088B6E8C(void) {
     Unk088B7078_4 r;
     s32 i;
-    char *p;
 
-    i = 0;
-    p = D_09A2851C;
-    do {
-        if (*(u8 *) (p + 0x1C60) != 0) {
-            if (--*(s32 *) (p + 0x1C80) < 0) {
-                *(s32 *) (p + 0x1C80) = 0x96;
-                if (*(u8 *) (p + 0x1C61) != 0) {
-                    (*(u8 *) (p + 0x1C61))--;
-                    *(u8 *) (p + 0x1C99) = 1;
-                    func_088B012C(p + 0x1C84);
+    for (i = 0; i < 0x80; i++) {
+        if (D_09A2851C.unk1C60[i].unk0 != 0) {
+            if (--D_09A2851C.unk1C60[i].unk20 < 0) {
+                D_09A2851C.unk1C60[i].unk20 = 0x96;
+                if (D_09A2851C.unk1C60[i].unk1 != 0) {
+                    (D_09A2851C.unk1C60[i].unk1)--;
+                    D_09A2851C.unk1C60[i].unk24[0x15] = 1;
+                    func_088B012C(D_09A2851C.unk1C60[i].unk24);
                 } else {
                     memset(&r, 0, sizeof(r));
-                    *(u8 *) (p + 0x1C60) = 0;
+                    D_09A2851C.unk1C60[i].unk0 = 0;
                     r.unkC = -1;
                     r.unk10 = 0x8001;
-                    if (*(ResFn *) (p + 0x1C64) != 0) {
-                        r.unk8 = *(s32 *) (p + 0x1C68);
-                        (*(ResFn *) (p + 0x1C64))(&r);
+                    if (D_09A2851C.unk1C60[i].unk4 != 0) {
+                        r.unk8 = D_09A2851C.unk1C60[i].unk8;
+                        (D_09A2851C.unk1C60[i].unk4)(&r);
                     }
-                    memset(p + 0x1C60, 0, sizeof(Slot));
+                    memset(&D_09A2851C.unk1C60[i], 0, sizeof(Slot));
                 }
             }
         }
-        i++;
-        p += sizeof(Slot);
-    } while (i < 0x80);
+    }
 }
 
 s32 func_088B6F64(u16 idx, void (*fn)(void), s32 arg2, s32 arg3) {
     Unk088B48A4_0 *e;
 
-    e = (Unk088B48A4_0 *) (D_09A2851C + idx * sizeof(Unk088B48A4_0) + 0x1BA60);
+    e = &D_09A2851C.unk1BA60[idx];
     if (e->unk20 == 0) {
         memset(e, 0, sizeof(Unk088B48A4_0));
         e->unk20 = 1;
@@ -118,19 +89,14 @@ s32 func_088B6F64(u16 idx, void (*fn)(void), s32 arg2, s32 arg3) {
 
 void func_088B7004(void) {
     s32 i;
-    char *p;
 
-    i = 0;
-    p = D_09A2851C;
-    do {
-        if (((Unk088B48A4_0 *) (p + 0x1BA60))->unk20 == 1) {
-            if (((Unk088B48A4_0 *) (p + 0x1BA60))->unk0 != 0) {
-                ((Unk088B48A4_0 *) (p + 0x1BA60))->unk0();
+    for (i = 0; i < 0xB; i++) {
+        if (D_09A2851C.unk1BA60[i].unk20 == 1) {
+            if (D_09A2851C.unk1BA60[i].unk0 != 0) {
+                D_09A2851C.unk1BA60[i].unk0();
             }
         }
-        i++;
-        p += sizeof(Unk088B48A4_0);
-    } while (i < 0xB);
+    }
 }
 
 void func_088B7078(Unk088B48A4_0 *arg0, s32 arg1, u16 arg2) {

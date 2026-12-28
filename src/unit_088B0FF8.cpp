@@ -22,9 +22,8 @@ typedef struct {
 
 extern "C" {
 
-extern u8 D_09A1FDE0;
-extern char D_09A1FE98;
-extern u8 D_09A28875;
+extern Unk09A1FDE0 D_09A1FDE0;
+extern Unk09A2851C D_09A2851C;
 extern Unk09A2887C_0 D_09A2887C;
 
 extern void memset(void *p, int v, int n);
@@ -36,9 +35,9 @@ void func_088B0FF8(Unk088B48A4_0 *arg0) {
     Unk09A2887C copy;
 
     (arg0->unk22)++;
-    D_09A28875 = 0;
-    if (D_09A1FDE0 == 1) {
-        memset(&D_09A1FE98, 0, 0x320);
+    D_09A2851C.unk359 = 0;
+    if (D_09A1FDE0.unk0 == 1) {
+        memset(&D_09A1FDE0.unkB8, 0, 0x320);
         (Unk09A2887C_0 &) copy = D_09A2887C;
         func_088AF848(&copy);
         arg0->unkC = 0x5A;
@@ -51,7 +50,7 @@ void func_088B0FF8(Unk088B48A4_0 *arg0) {
     } else {
         arg0->unk21 = 1;
         arg0->unk22 = 0;
-        D_09A1FDE0 = 1;
+        D_09A1FDE0.unk0 = 1;
     }
 }
 

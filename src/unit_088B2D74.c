@@ -4,7 +4,7 @@
  *
  * Collects the 8-byte addresses of the accepted records at D_09A2851C +
  * 0x116C whose byte at +0xC5 is clear and counts the others. When the
- * count equals D_09A299A9 the record arg0 moves to its next phase; else
+ * count equals D_09A2851C.unk148D the record arg0 moves to its next phase; else
  * its timer +0xC runs down and, when it expires, either moves to the next
  * phase (no retries left at +0x14) or restarts the timer and replies with
  * func_088B2300 to each collected address.
@@ -18,70 +18,50 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    Unk088AEF64_0 addr;
-    char unk8[0xBD];
-    u8 unkC5;
-    char padC6[2];
-} Rec;
-
-extern char D_09A2851C[];
-extern u16 D_09A28BF0;
-extern u8 D_09A299A9;
+extern Unk09A2851C D_09A2851C;
 
 extern void memset(void *, s32, s32);
 extern s32 func_088B04B4(void *);
 extern void func_088B2300(Unk088B21D0_0 *, Unk088AEF64_0 *, s32);
 
 void func_088B2D74(Unk088B48A4_0 *arg0) {
-    Unk088AEF64_0 *q;
-    s32 j;
     Unk088AEF64_0 buf[4];
     Unk088B21D0_0 a;
     s32 i;
     s32 n;
-    char *p;
-    Unk088AEF64_0 *dst;
+    s32 k;
 
     memset(buf, 0, sizeof(buf));
     n = 0;
-    i = 0;
-    p = D_09A2851C;
-    dst = buf;
-    do {
-        if (func_088B04B4(p + 0x116C)) {
-            if (((Rec *) (p + 0x116C))->unkC5 != 0) {
+    k = 0;
+    for (i = 0; i < 4; i++) {
+        if (func_088B04B4(&D_09A2851C.unk116C[i])) {
+            if (D_09A2851C.unk116C[i].unkC5 != 0) {
                 n++;
             } else {
-                *dst = ((Rec *) (p + 0x116C))->addr;
-                dst++;
+                buf[k] = *(Unk088AEF64_0 *) &D_09A2851C.unk116C[i].unk0;
+                k++;
             }
         }
-        i++;
-        p += sizeof(Rec);
-    } while (i < 4);
-    if (n == D_09A299A9) {
+    }
+    if (n == D_09A2851C.unk148D) {
         arg0->unk22++;
         arg0->unk23 = 0;
         return;
     }
-    if (--*(s32 *) &arg0->unkC >= 0) {
+    if (--arg0->unkC >= 0) {
         return;
     }
-    if (*(s32 *) &arg0->unk14 <= 0) {
+    if (arg0->unk14 <= 0) {
         arg0->unk22++;
         arg0->unk23 = 0;
     } else {
-        *(s32 *) &arg0->unkC = 0x3C;
-        --*(s32 *) &arg0->unk14;
-        j = 0;
-        q = buf;
-        do {
-            if (func_088B04B4(q)) {
-                func_088B2300(&a, q, D_09A28BF0);
+        arg0->unkC = 0x3C;
+        --arg0->unk14;
+        for (i = 0; i < 4; i++) {
+            if (func_088B04B4(&buf[i])) {
+                func_088B2300(&a, &buf[i], D_09A2851C.unk67C.unk58);
             }
-            j++;
-            q++;
-        } while (j < 4);
+        }
     }
 }

@@ -3,11 +3,11 @@
  *
  * Bounds (hypothesis): 1 function between unit_088B2854 and unit_088B2AAC.
  *
- * Reads from the current message two bytes into D_09A299AC, then for each
- * of the D_09A299AC[1] entries an index and the three parts of the
- * 0xC8-byte record at that index in D_09A299B0 (func_088B0318,
+ * Reads from the current message two bytes into D_09A2851C.unk1490, then for each
+ * of the D_09A2851C.unk1490[1] entries an index and the three parts of the
+ * 0xC8-byte record at that index in D_09A2851C.unk1494 (func_088B0318,
  * func_088B0324, func_088B0370), storing the index at +0xC4. Sets
- * D_09A28877.
+ * D_09A2851C.unk35B.
  */
 
 typedef unsigned char u8;
@@ -18,9 +18,7 @@ typedef struct {
     u8 count;
 } Hdr;
 
-extern char D_09A299AC[];
-extern Unk09A2887C D_09A299B0[];
-extern u8 D_09A28877;
+extern Unk09A2851C D_09A2851C;
 
 extern char *func_088AFE84(void);
 extern char *func_088B03BC(u8 *, char *);
@@ -36,8 +34,8 @@ void func_088B29A4(void) {
     u8 idx;
 
     src = func_088AFE84();
-    hdr = (Hdr *) D_09A299AC;
-    recs = D_09A299B0;
+    hdr = (Hdr *) ((char *) &D_09A2851C.unk1490);
+    recs = D_09A2851C.unk1494;
     src = func_088B03BC(&hdr->unk0, src);
     src = func_088B03BC(&hdr->count, src);
     i = 0;
@@ -49,5 +47,5 @@ void func_088B29A4(void) {
         src = func_088B0370(&recs[idx].unk20, src);
         i++;
     } while (i < hdr->count);
-    D_09A28877 = 1;
+    D_09A2851C.unk35B = 1;
 }

@@ -12,26 +12,20 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-extern char D_09A2851C[];
-extern u8 D_09A28876;
+extern Unk09A2851C D_09A2851C;
 
 extern void memset(void *, s32, s32);
 extern s32 func_088B0514(void *, void *);
 
 void func_088B7978(Unk088AEF64_0 *arg0) {
     s32 i;
-    char *p;
 
-    if (D_09A28876 != 0) {
-        i = 0;
-        p = D_09A2851C;
-        do {
-            if (func_088B0514(p + 0xC6C, arg0) == 0) {
-                memset(D_09A2851C + i * 0xC + 0xC6C, 0, 0xC);
+    if (D_09A2851C.unk35A != 0) {
+        for (i = 0; i < 4; i++) {
+            if (func_088B0514(&D_09A2851C.unkC6C[i], arg0) == 0) {
+                memset(&D_09A2851C.unkC6C[i], 0, 0xC);
                 return;
             }
-            i++;
-            p += 0xC;
-        } while (i < 4);
+        }
     }
 }

@@ -1,3 +1,4 @@
+#include "unk_types_boot.h"
 /* unit_088AE988: 0x088AE988-0x088AEB80 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between unit_088AE894 and unit_088AEB80.
@@ -26,7 +27,7 @@ extern u16 D_09A202DC;
 extern u16 D_09A202E6;
 extern s8 D_09A202E4;
 extern u16 D_09A202E0[2];
-extern u8 D_09A1FDE0;
+extern Unk09A1FDE0 D_09A1FDE0;
 
 extern void memcpy(void *, void *, s32);
 extern s32 func_088AEB80(u16, u8);
@@ -54,7 +55,7 @@ void func_088AE988(void *arg0) {
     D_09A202E0[0] |= hdr[7];
     D_09A202E0[1] = hdr[4] << 8;
     D_09A202E0[1] |= hdr[5];
-    if (D_09A1FDE0 == 2) {
+    if (D_09A1FDE0.unk0 == 2) {
         if (hdr[0] == 2) {
             if (hdr[1] == 0x10) {
                 if (func_088AEB80(code, hdr[1])) {

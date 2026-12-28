@@ -8,10 +8,10 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern u8 D_09A28876;
+extern Unk09A2851C D_09A2851C;
 
 void func_088B31F8(Unk088B48A4_0 *arg0) {
-    if (D_09A28876 != 0) {
+    if (D_09A2851C.unk35A != 0) {
         arg0->unk21 = (u8) (arg0->unk21 + 1);
         arg0->unk22 = 0U;
         return;
