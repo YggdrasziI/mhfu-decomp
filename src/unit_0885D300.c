@@ -30,7 +30,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern u8 D_08959FD6[];
+extern s16 D_08959FD6[];
 extern u8 D_08959FD8[];
 extern u8 D_08960BA6[];
 extern s8 D_08963261[];
@@ -102,7 +102,7 @@ s16 func_0885D300(Unk08A62C54 *arg0, Unk088CE05C *arg1, u8 arg2, u8 arg3) {
         if (buf[0].unk1 == 6) {
             val = func_0885CE38(arg0, &buf[0]);
         } else {
-            val = *(s16 *)(D_08959FD6 + buf[0].unk2 * 24);
+            val = D_08959FD6[buf[0].unk2 * 12];
         }
         break;
     case 1:

@@ -33,7 +33,7 @@ void Unk089BD290::func_09B681F0_game_task(UnkObj_A *o, s32 arg2, s32 arg3)
     this->unkF = o->unk1E9;
     this->unk66 = o->unk1F4;
     this->unkD0 = o->unk322;
-    this->unk8A = *(u8 *)((char *)o + 0x55C);
+    this->unk8A = ((Unk088CE05C *)o)->unk55C;
     this->unk8B = arg3;
     this->unk90[0] = o->unk1F0;
     this->unk90[1] = o->unk1F4;

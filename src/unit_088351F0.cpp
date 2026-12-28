@@ -38,7 +38,7 @@ void func_088351F0(Unk089CBBEC *arg0) {
         }
         break;
     case 0:
-        *(u8 *)(st + 2) = 0;
+        D_09B22D70->unk8 = 0;
     case 0x16:
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 1 && (D_08A62C6C & 0x100)) {
             if (arg0->unk528 & 0x2000) {

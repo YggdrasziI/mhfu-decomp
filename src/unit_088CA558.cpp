@@ -40,19 +40,19 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s3
 /* func_088CA558 */
 void Unk09A4F060_0::vfunc_20() {
     s32 j;
-    char *p;
+    Unk09A4F060_0_10 *p;
     s32 found;
     Unk09A4F060_0_34 *rec;
     s32 i;
 
     if ((bool) (D_089CC438->unk6AF14 & 1) != 1) {
-        p = (char *)D_09A4F060->unk0->vfunc_28()->unk10;
+        p = D_09A4F060->unk0->vfunc_28()->unk10;
         j = 0;
         if (D_09A4F060->unk0->vfunc_28()->unk3E > 0) {
         loop:
             found = 0;
-            if (*(u16 *)(p + 2) == 0x17 && *(u16 *)(p + 0x16) == 0) {
-                p = this->vfunc_44();
+            if (p->unk2 == 0x17 && p->unk16 == 0) {
+                p = (Unk09A4F060_0_10 *)this->vfunc_44();
                 if (p == 0) {
                     goto done;
                 }
@@ -70,12 +70,12 @@ void Unk09A4F060_0::vfunc_20() {
                     }
                 }
                 if (found == 0) {
-                    func_088C6BCC(D_09A4F060, 6, 0x11, 0, 0xC0, 0, p, 9);
+                    func_088C6BCC(D_09A4F060, 6, 0x11, 0, 0xC0, 0, (char *)p, 9);
                 }
                 goto done;
             }
             j++;
-            p += 0x18;
+            p++;
             if (j < D_09A4F060->unk0->vfunc_28()->unk3E) {
                 goto loop;
             }

@@ -26,11 +26,11 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 extern s32 func_09AD6E28_game_task(void *, Vec *, Vec *, Vec *, Vec *);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
@@ -109,7 +109,7 @@ s32 func_09AD7188_game_task(UnkObj_A *arg0, Vec *pos, char **out, s16 *node, Vec
     Mtx inv;
     Vec tri[3];
     f32 *p;
-    char *e;
+    Unk09AC46B0 *e;
     s32 i;
     s32 j;
     s16 n;
@@ -120,18 +120,18 @@ s32 func_09AD7188_game_task(UnkObj_A *arg0, Vec *pos, char **out, s16 *node, Vec
         if (e == 0) {
             continue;
         }
-        k = *(u8 *)(e + 0x1E8);
+        k = e->unk1E8;
         if ((k == 7 || k == 0x32 || k == 0x37 || k == 0x3A || k == 0x48) && (u8)func_08865BAC((UnkObj_A *)e) != 0) {
             hi.y = pos->y + 200.0f;
             lo.y = pos->y - 200.0f;
             hi.x = lo.x = pos->x;
             hi.z = lo.z = pos->z;
-            p = D_09BCFA38_game_task[*(u8 *)(e + 0x1E8)];
+            p = D_09BCFA38_game_task[e->unk1E8];
             while (*p != -1.0f) {
                 n = *p;
                 p++;
                 *node = n;
-                mtx_copy(&m, (Mtx *)func_0886421C((UnkObj_A_80 *)(e + 0x80), n)->unkD0);
+                mtx_copy(&m, (Mtx *)func_0886421C(&e->unk80, n)->unkD0);
                 for (j = 0; j < 4; j++) {
                     t.x = p[0];
                     t.y = p[1];
@@ -151,7 +151,7 @@ s32 func_09AD7188_game_task(UnkObj_A *arg0, Vec *pos, char **out, s16 *node, Vec
                     hit->z -= m.r[3].z;
                     mtx_inverse(&m, &inv);
                     vec_xform(hit, &inv, hit);
-                    *out = e;
+                    *out = (char *)e;
                     return 1;
                 }
                 vec_copy(&pts[1], &tri[0]);
@@ -163,7 +163,7 @@ s32 func_09AD7188_game_task(UnkObj_A *arg0, Vec *pos, char **out, s16 *node, Vec
                     hit->z -= m.r[3].z;
                     mtx_inverse(&m, &inv);
                     vec_xform(hit, &inv, hit);
-                    *out = e;
+                    *out = (char *)e;
                     return 1;
                 }
             }

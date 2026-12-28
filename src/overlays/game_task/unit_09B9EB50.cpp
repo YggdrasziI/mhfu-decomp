@@ -48,7 +48,7 @@ void Unk089BDAB0::vfunc_20() {
 
     w = this->unk10;
     this->unk128 = 1.0f;
-    if ((s32)((*(s32 *)((char *)w + 0x638) & 0x20) != 0) != 0) {
+    if ((s32)((((Unk09AC46B0 *)w)->unk638 & 0x20) != 0) != 0) {
         this->unk128 *= 2.0f;
     }
     this->unk14 = 0;

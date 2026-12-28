@@ -64,7 +64,7 @@ void func_088FAB0C(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     shown = 0;
     first = arg0->unk10 * 9;
     for (i = 0, entry = arg1; i < 0x1F; i++, (char *)entry += 8) {
-        if (!(*(u8 *)&entry->unk150[0] & 1) && (*(u16 *)((char *)entry + 0x152) & 0x3FFF) <= 0) {
+        if (!(entry->unk150[0].unk0_0) && entry->unk150[0].unk2 <= 0) {
             continue;
         }
         if (shown >= first) {

@@ -52,7 +52,7 @@ void Unk089BD72C::func_09B8E1C0_game_task() {
             this->unk2A = v;
         }
     } else {
-        flags = D_08960BB4[*(u16 *)((char *)this->unk10 + 0x4EA)].unk0;
+        flags = D_08960BB4[((Unk088CE05C *)this->unk10)->unk4E8.unk2].unk0;
         if (this->unk28 == 4) {
             k = D_09C06010_game_task[e->unkD];
             if (flags & 0x100) {

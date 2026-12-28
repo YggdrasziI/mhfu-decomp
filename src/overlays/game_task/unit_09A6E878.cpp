@@ -23,7 +23,7 @@ extern "C" void func_09A6E878_game_task(Unk09A652A0 *o) {
     if (v != 0) {
         Unk09A4F060_0_28 *r = v->vfunc_28();
         if (r != 0) {
-            o->unk1E1 = *(u8 *)((char *)r->unkC + o->unk290 * 4 + 1) & 3;
+            o->unk1E1 = ((u8 *)&r->unkC[o->unk290])[1] & 3;
         }
     }
 }

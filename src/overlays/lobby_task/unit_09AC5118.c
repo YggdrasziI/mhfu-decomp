@@ -416,9 +416,9 @@ void func_09AC5118_lobby_task(Unk089BB034 *p) {
         break;
     case 7:
         if (AT(77.0f)) {
-            char *q = ((char *)p->unk50.unk8) + 0x70;
+            UnkObj_A_50_8 *q = &p->unk50.unk8[7];
             if (q != 0) {
-                *(u8 *)(q + 3) = 0xFF;
+                q->unk0[3] = 0xFF;
             }
         }
         if (!PLAYING) {

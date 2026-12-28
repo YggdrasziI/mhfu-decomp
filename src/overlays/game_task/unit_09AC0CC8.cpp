@@ -17,8 +17,8 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-static inline s32 flag_bit0(char *o) {
-    return (u8)((*(s32 *)(o + 4) & 1) != 0) != 0;
+static inline s32 flag_bit0(Unk088CE05C *o) {
+    return (u8)((o->unk4 & 1) != 0) != 0;
 }
 
 extern "C" {

@@ -26,14 +26,14 @@ extern void func_0886BD84(Unk08A62C7C *, u16);
 void func_088707D4(Unk08A62C7C *arg0, Unk088AB514_2 *arg1);
 }
 
-inline char *get(Unk09C121B0 *b, s32 i) {
+inline Unk09AC46B0 *get(Unk09C121B0 *b, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)b->unk1220[i];
+    return b->unk1220[i];
 }
 
-inline u8 test(char *p) { return (*(u32 *) (p + 4) & 1) != 0; }
+inline u8 test(Unk09AC46B0 *p) { return ((u32)p->unk4 & 1) != 0; }
 
 void func_088707D4(Unk08A62C7C *arg0, Unk088AB514_2 *arg1) {
     Unk08A62C7C_768_0 *s;
@@ -54,7 +54,7 @@ void func_088707D4(Unk08A62C7C *arg0, Unk088AB514_2 *arg1) {
         return;
     }
     for (i = 0; i < 20; i++) {
-        p = (Unk09AC46B0 *)get(D_09C121B0, i);
+        p = get(D_09C121B0, i);
         if (p == 0) {
             continue;
         }
@@ -67,7 +67,7 @@ void func_088707D4(Unk08A62C7C *arg0, Unk088AB514_2 *arg1) {
         if (p->unk1E8 != s->unk0) {
             return;
         }
-        if (!test((char *)p)) {
+        if (!test((Unk09AC46B0 *)p)) {
             return;
         }
         if (!(flags & 4)) {

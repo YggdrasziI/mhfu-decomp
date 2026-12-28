@@ -5,6 +5,7 @@
 #include "unk_model.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
+#include "unk_types_game_sub.h"
 
 /* func_09A97138_game_task (0x09A97138, size 0xE38)
  *
@@ -35,7 +36,7 @@ extern void func_088D1978(Unk09A652A0 *arg0, u16 arg1);
 extern void func_09A97F70_game_task(Unk09A652A0 *, float *, u8, s16);
 extern void func_09A981D8_game_task(Unk09A652A0 *, u16);
 extern void func_09A98A10_game_task(Unk09A652A0 *, s32);
-extern char *func_09C34360(Unk09D19760 *, u16);
+extern Unk09CD3438 *func_09C34360(Unk09D19760 *, u16);
 
 struct VecC {
     float x;
@@ -111,8 +112,8 @@ void Unk09A652A0::vfunc_50() {
         case 0x4CB:
             s = this->unk694;
             {
-                char *r = func_09C34360(D_09D19760, s);
-                scale.set(*(float *)(r + 8), *(float *)(r + 8), *(float *)(r + 8), 0.0f);
+                Unk09CD3438 *r = func_09C34360(D_09D19760, s);
+                scale.set(r->unk8, r->unk8, r->unk8, 0.0f);
             }
             rot.set(-1.2217306f, 0.08726647f, -0.38397244f, 0.0f);
             switch (this->unk694) {

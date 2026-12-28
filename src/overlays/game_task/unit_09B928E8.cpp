@@ -12,5 +12,5 @@ extern "C" {
 
 void Unk089BD83C::func_09B928E8_game_task(Unk09AC46B0 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     this->func_09B92780_game_task(arg1, arg2, arg3, arg4, arg5);
-    *(u16 *)((char *)this + 0xE6) = arg6;
+    this->unkE0_2.unk6 = arg6;
 }

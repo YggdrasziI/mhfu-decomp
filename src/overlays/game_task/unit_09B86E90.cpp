@@ -142,10 +142,10 @@ void Unk089BD5D8::vfunc_10(Unk09C18FD0_50A0 *pos) {
             n = func_08862748((UnkObj_A_50_0 *)(*(char **)mdl), id);
             p = func_08862768((UnkObj_A_50_0 *)(*(char **)mdl), id, 0);
             for (i = 0; i < n; i++) {
-                char *c = ((char *)mdl->unk8) + *p * 16;
+                UnkObj_A_50_8 *c = &mdl->unk8[*p];
                 p++;
                 if (i > 0) {
-                    *(u8 *)(c + 3) = 0;
+                    c->unk0[3] = 0;
                 }
             }
         }

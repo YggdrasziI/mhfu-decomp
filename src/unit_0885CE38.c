@@ -29,7 +29,7 @@ s16 func_0885CE38(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
     if (arg1->unk1 != 6) {
         return -1;
     }
-    base = *(s16 *)((char *) D_08960BA4 + arg1->unk2 * 0x1C);
+    base = D_08960BA4[arg1->unk2 * 14];
     val = base;
     kind = func_0885CD18(arg0, arg1->unk1, arg1->unk2);
     if (kind != 0xA) {

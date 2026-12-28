@@ -19,8 +19,8 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0;
 extern UnkRec1D0_A D_09BB89B0[];
-extern char D_09D2DB80_em17[];
-extern char D_09D2DB82_em17[];
+extern u16 D_09D2DB80_em17[];
+extern u16 D_09D2DB82_em17[];
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
@@ -85,8 +85,8 @@ void func_09D22C00_em17(Unk09AC46B0 *p, s32 idx) {
         }
         break;
     case 3:
-        if (p->unk1E8 == 0x16 && frame_scaled(p, (f32)(u32)*(u16 *)(D_09D2DB80_em17 + idx * 4))) {
-            func_09B63D30(D_09C18FD0, p, 0x22, 0xD, 0, *(u16 *)(D_09D2DB82_em17 + idx * 4), 0);
+        if (p->unk1E8 == 0x16 && frame_scaled(p, (f32)(u32)D_09D2DB80_em17[idx * 2])) {
+            func_09B63D30(D_09C18FD0, p, 0x22, 0xD, 0, D_09D2DB82_em17[idx * 2], 0);
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;

@@ -41,7 +41,7 @@ s32 func_09A646F8_game_task(Unk08A62D90 *arg0) {
                 if (g->unk480 != 0) {
                     flag = 0;
                 } else {
-                    flag = *(s8 *)(*(char **)((char *)flag + 0x4C) + 0x45);
+                    flag = ((Unk08A62C7C *)flag)->unk4C->unk45;
                 }
                 if (flag != 0) {
                     arg0->unk14 |= 0x80;

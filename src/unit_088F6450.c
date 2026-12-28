@@ -75,7 +75,7 @@ void func_088F6450(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, u32 arg2) {
     if (arg0->unkA72C == 0) {
         arg0->unk1F = 0;
         for (i = 0; i < 0x1F; i++) {
-            if ((*(u8 *)((char *)arg1 + 0x150 + i * 8) & 1) || (*(u16 *)((char *)arg1 + 0x152 + i * 8) & 0x3FFF) > 0) {
+            if ((arg1->unk150[i].unk0_0) || arg1->unk150[i].unk2 > 0) {
                 (arg0->unk1F)++;
             }
         }

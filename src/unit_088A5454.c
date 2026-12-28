@@ -11,6 +11,14 @@ typedef struct {
     s32 unk10[1];
 } T;
 
+/* header of a file: the tag, then the offsets of its parts */
+typedef struct {
+    /* 0x0 */ char tag[4];
+    char pad4[0xC];
+    /* 0x10 */ s32 unk10;
+    /* 0x14 */ s32 unk14;
+} Head;
+
 extern char D_089B269C[];
 extern char D_089B26A4[];
 extern char D_089B26AC[];
@@ -29,7 +37,7 @@ s32 func_088A5454(char *arg0, u8 arg1) {
         printf(D_089B26AC);
         return 0x80000006;
     }
-    p = (T *) (arg0 + *(s32 *) (arg0 + 0x14));
+    p = (T *) (arg0 + ((Head *)arg0)->unk14);
     if (func_088A53D0(p) != 1) {
         printf(D_089B269C);
         printf(D_089B26A4);

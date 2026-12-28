@@ -20,7 +20,8 @@ typedef struct {
     char unk12;
     unsigned char unk13;
     unsigned char unk14[7]; /* highest level for each rank (func_0885F068) */
-    char pad1B[3];
+    char pad1B[1];
+    unsigned short unk1C; /* in the sort key of the item box (func_09AE8A88) */
     struct {
         unsigned char unk0;
         signed char unk1;
@@ -51,7 +52,8 @@ typedef struct {
     char unk8[0x2];
     unsigned char unkA;
     unsigned char unkB;
-    char unkC[0x4];
+    char unkC[0x2];
+    unsigned short unkE; /* in the sort key of the item box (func_09AE8A88) */
     unsigned char unk10; /* line of D_08978E38 (func_08828524) */
     unsigned char unk11;
     char unk12;

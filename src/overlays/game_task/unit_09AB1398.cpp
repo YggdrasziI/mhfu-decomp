@@ -20,11 +20,11 @@ void Unk09C121B0::func_09AB1398_game_task() {
 
     func_088666B4(D_08A62C5C, 3);
     for (i = 0; i < 20; i++) {
-        char *e = *(char * *)&unk1220[i];
+        Unk09AC46B0 *e = unk1220[i];
         if (e == 0) {
             continue;
         }
-        if ((s32)((*(u32 *)(e + 4) & 1) != 0) != 0) {
+        if ((s32)(((u32)e->unk4 & 1) != 0) != 0) {
             continue;
         }
         func_09AB2E68_game_task(this, i);

@@ -394,7 +394,7 @@ void Unk089BD428::vfunc_20() {
         switch (this->unk8B) {
         case 12:
         case 13:
-            t = func_088DCEBC(D_09A4F0C4, *(u8 *)((char *)this->unk10 + 0x542));
+            t = func_088DCEBC(D_09A4F0C4, ((Unk09AC46B0 *)this->unk10)->unk542);
             if (t == 0) {
                 this->unk14 = 0;
                 this->unk1D = 0;

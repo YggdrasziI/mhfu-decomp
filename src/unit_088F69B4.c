@@ -125,10 +125,10 @@ void func_088F69B4(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_08891474(D_08A631A8, 0xC8, 0x95, func_0885161C(D_089CC438, arg1->unk16[4]));
     func_08891474(D_08A631A8, 0xC8, 0xAF, func_08851648(D_089CC438, arg1->unk16[0]));
     for (k = 0; k < 0x30; k++) {
-        if (*(u16 *)((char *)arg1 + 0x34 + k * 2) == 0) {
+        if (*(u16 *)&arg1->unk34[k * 2] == 0) {
             break;
         }
-        glyph[0] = *(u16 *)((char *)arg1 + 0x34 + k * 2);
+        glyph[0] = *(u16 *)&arg1->unk34[k * 2];
         glyph[1] = 0;
         func_088912BC(D_08A631A8, 0x16 + (k % 0x18 + 4) * 7, 0xD6 + (k / 0x18) * 0x10, (char *) glyph);
     }

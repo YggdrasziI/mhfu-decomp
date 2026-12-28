@@ -1,6 +1,7 @@
 /* unit_09AE8A88: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE8A88_lobby_task.
  */
+#include "unk_tables.h"
 #include "unk_equip.h"
 #include "unk_box.h"
 #include "unk_empty.h"
@@ -32,13 +33,13 @@ u32 func_09AE8A88_lobby_task(Unk09B22D70_A888 *self, Unk089CC438_4C0 *e) {
         } else {
             d = func_0885CA50(D_08A62C54, e);
             key += (e->unk4 & 7) << 2;
-            key += *(u16 *)(d + 0xE) << 15;
+            key += ((UnkRec28 *)d)->unkE << 15;
         }
         key += D_09B0B0F8_lobby_task[func_0885CD18(D_08A62C54, e->unk1, e->unk2)];
     } else {
         d = func_0885CA50(D_08A62C54, e);
         key += (e->unk4 & 7) << 2;
-        key += *(u16 *)(d + 0x1C) << 15;
+        key += ((UnkRec40 *)d)->unk1C << 15;
     }
     key += func_0885E718(D_08A62C54, (u16 *)e);
     return key + (e->unk2 << 5);

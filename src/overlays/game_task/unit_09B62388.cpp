@@ -13,6 +13,7 @@
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef short s16;
@@ -36,7 +37,7 @@ extern u16 D_089B5598;
 extern u16 D_089B559A;
 extern u16 D_089B559C;
 extern u16 D_089B559E;
-extern u8 D_0899D198[][24];
+extern Unk0899D198 D_0899D198[];
 extern s16 D_09BFB680_game_task[];
 extern s16 D_09BFB684_game_task;
 extern s16 D_09BFB686_game_task;
@@ -118,7 +119,7 @@ extern "C" void func_09B62388_game_task(Unk09AC46B0 *p) {
             x = D_09BFB680_game_task[0] + D_09BFB69C_game_task + D_09BFB6A0_game_task * i;
             y = D_09BFB680_game_task[1] + D_09BFB69E_game_task + D_09BFB6A2_game_task * j;
             func_08891474(D_08A631A8, x, y, func_08851528(D_089CC438, e->id));
-            func_08891474(D_08A631A8, x + 0x77, y, D_09BFB6B0_game_task, *(char **)(D_0899D198[e->id] + 0xC));
+            func_08891474(D_08A631A8, x + 0x77, y, D_09BFB6B0_game_task, (char *)D_0899D198[e->id].unkC);
             func_08891474(D_08A631A8, x + 0x9A, y, D_09A44C5C->func_09A63198_game_task(D_089B559E));
             func_08891474(D_08A631A8, x + 0xA8, y, D_09BFB6B8_game_task, e->n);
             j++;

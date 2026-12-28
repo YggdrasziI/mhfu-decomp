@@ -21,8 +21,8 @@ Unk089BF4C4::~Unk089BF4C4() {
     switch (o->unkD) {
     case 2:
     case 3:
-        if (*(char **)((char *)o + 0x104) != 0) {
-            func_09B66CF8(D_09C18FD0, *(char **)((char *)o + 0x104));
+        if (o->unkF0_2.unk14 != 0) {
+            func_09B66CF8(D_09C18FD0, (char *)o->unkF0_2.unk14);
         }
         break;
     }

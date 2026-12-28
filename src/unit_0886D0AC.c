@@ -18,7 +18,7 @@ void func_0886D0AC(Unk08A62C7C *arg0, s8 arg1) {
         var_a1 = &D_08A62C9C + var_a2;
         do {
             var_a2 += 1;
-            *(s8 *)var_a1 = (s8) *(s8 *)(var_a1 + 1);
+            *(s8 *)var_a1 = ((s8 *)var_a1)[1];
             var_a1 += 1;
         } while (var_a2 < (arg0->unk21 - 1));
     }

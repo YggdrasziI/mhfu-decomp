@@ -50,7 +50,7 @@ static inline u16 get_id(UnkObj_A *o) {
 }
 
 void func_09AE8CA0_game_task(Unk09AC46B0 *o, u8 dir) {
-    char *rec = (char *)D_09BB89B0_game_task[o->unk1E8].unk158;
+    Unk09AD1BB8_r **rec = (Unk09AD1BB8_r **)D_09BB89B0_game_task[o->unk1E8].unk158;
     Unk09AD1BB8_r *h;
 
     if (o->unk1E8 == 0x22) {
@@ -124,7 +124,7 @@ void func_09AE8CA0_game_task(Unk09AC46B0 *o, u8 dir) {
     } else {
         o->unk50E -= 1;
     }
-    h = func_09AD1BB8_game_task(o, *(char **)(rec + 8), *(s16 *)&o->unk29A);
+    h = func_09AD1BB8_game_task(o, rec[2], *(s16 *)&o->unk29A);
     if (h != 0) {
         if (o->unk50E >= h->unk2) {
             do {

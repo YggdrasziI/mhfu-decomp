@@ -76,7 +76,7 @@ void func_09A9CB58_game_task(UnkObj_A *p, s32 mode) {
                             kind = 2;
                         }
                     }
-                    func_09B63210_game_task(D_09C18FD0_game_task, p, *(s16 *)((char *)D_09BB778A_game_task + i * 4), kind);
+                    func_09B63210_game_task(D_09C18FD0_game_task, p, D_09BB778A_game_task[i * 2], kind);
                     break;
                 }
                 e += 2;
