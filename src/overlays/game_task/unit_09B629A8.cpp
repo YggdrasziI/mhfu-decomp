@@ -1,5 +1,6 @@
 /* unit_09B629A8: module game_task (ULES01213)
- * Bounds (hypothesis): one function, func_09B629A8_game_task.
+ * Bounds (hypothesis): the constructor, then func_09B629F0_game_task, the copy that the compiler writes
+ * of the inline destructor of its base class.
  */
 #pragma exceptions off /* also for the base class of the header */
 #include "unk_nodes.h"

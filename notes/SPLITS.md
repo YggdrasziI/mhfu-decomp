@@ -941,8 +941,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_0884AB78` | 0x0884AB78-0x0884AC20 | 1 small function (scaled sprite, tail call) | 100 % |
 | `unit_0884AC20` | 0x0884AC20-0x0884AE14 | 1 function (two rotated sprites) | 100 % |
 | `unit_0884AE14` | 0x0884AE14-0x0884AF84 | 1 function (mirrored sprite rows) | 100 % |
-| `unit_0884AF84` | 0x0884AF84-0x0884B010 | 1 small function | 100 % |
-| `unit_0884B010` | 0x0884B010-0x0884B058 | 1 function (stores a table address in the object, then a call when the flag is positive) | 100 % |
+| `unit_0884AF84` | 0x0884AF84-0x0884B058 | 2 functions (C++: a constructor, the copy of an inline destructor) | 100 % |
 | `unit_0884B058` | 0x0884B058-0x0884B0B4 | 1 small function | 100 % |
 | `unit_0884B0B4` | 0x0884B0B4-0x0884B19C | 1 small function | 100 % |
 | `unit_0884B19C` | 0x0884B19C-0x0884B234 | 1 small function | 100 % |
@@ -1303,11 +1302,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_0885FFBC` | 0x0885FFBC-0x0886005C | 1 function (VFPU vector difference) | 100 % |
 | `unit_0886005C` | 0x0886005C-0x0886025C | 1 function (VFPU scale and rotation matrix) | 100 % |
 | `unit_0886025C` | 0x0886025C-0x08860328 | 1 function, speed (maximum over two nested walks of variable-size records) | 100 % |
-| `unit_08860328` | 0x08860328-0x0886053C | 1 function (C++; VFPU matrix products, virtual calls) | 100 % |
-| `unit_0886053C` | 0x0886053C-0x08860648 | 1 function (VFPU matrix product, tree walk) | 100 % |
-| `unit_08860648` | 0x08860648-0x088606D0 | 1 function (VFPU matrix product, tree walk) | 100 % |
-| `unit_088606D0` | 0x088606D0-0x08860710 | 3 small functions | 100 % |
-| `unit_08860710` | 0x08860710-0x08860758 | 1 function with the shape of func_0884B010 | 100 % |
+| `unit_08860328` | 0x08860328-0x08860758 | 7 functions (C++; the nodes of a skeleton: VFPU matrix products, tree walks, the copy of the inline destructor) | 100 % |
 | `unit_08860758` | 0x08860758-0x08860760 | 1 small function | 100 % |
 | `unit_08860760` | 0x08860760-0x08860768 | 1 small function | 100 % |
 | `unit_08860768` | 0x08860768-0x088607A8 | 1 small function | 100 % |

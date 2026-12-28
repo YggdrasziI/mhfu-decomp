@@ -1,6 +1,7 @@
-/* unit_0884AF84: 0x0884AF84-0x0884B010 (ULES01213)
+/* unit_0884AF84: 0x0884AF84-0x0884B058 (ULES01213)
  *
- * Bounds (hypothesis): 1 small function between code still in assembly.
+ * Bounds (hypothesis): the constructor, then func_0884B010, the copy that the compiler writes of the
+ * inline destructor of its base class.
  */
 #include "unk_task_new.h"
 
