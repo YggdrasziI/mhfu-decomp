@@ -72,9 +72,9 @@ void Unk089BDB98::vfunc_20() {
             (s32)(((Unk09AC46B0 *) this->unkC)->unk564 != 0) != 1) {
             switch (this->unk24) {
             case 1:
-                this->unk10.x = *(f32 *)(func_08865F68(this->unkC, 10) + 0x30);
+                this->unk10.x = ((Mtx *)func_08865F68(this->unkC, 10))->m[12];
                 this->unk10.y = this->unkC->unk2CC;
-                this->unk10.z = *(f32 *)(func_08865F68(this->unkC, 10) + 0x38);
+                this->unk10.z = ((Mtx *)func_08865F68(this->unkC, 10))->m[14];
                 break;
             case 2:
                 for (j = 0; j < this->unk41; j++) {

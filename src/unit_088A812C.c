@@ -91,7 +91,7 @@ s32 func_088A812C(Session *arg0, Store *g, s32 arg2) {
         return 0;
     }
     pkt[3] = ++arg0->unk114[arg0->self];
-    *(u16 *) (pkt + 4) = func_088AD0D4(0);
+    ((Packet *) pkt)->n = func_088AD0D4(0);
     arg0->unk118[arg0->self] = 0;
     pkt[0] = len;
     len = pkt[0];

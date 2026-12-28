@@ -87,7 +87,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09D1A060 *D_09D1A060;
 
 extern void func_08865F24(Task *, Vec *, s16);
-extern char *func_0886421C(char *, int);
+extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, int);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AD3DF8_game_task(Task *, Arg *);
 extern s32 func_09ADA6B0_game_task(Task *, Ent *);
@@ -242,19 +242,19 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-static inline f32 yaw_of(Vec *out, char *m) {
-    return atan2_vfpu(-(out->z - *(f32 *)(m + 0x108)), out->x - *(f32 *)(m + 0x100));
+static inline f32 yaw_of(Vec *out, UnkObj_A_80_110 *m) {
+    return atan2_vfpu(-(out->z - m->unkD0[14]), out->x - m->unkD0[12]);
 }
 
 #define BONE_ANG(P, K)                                                            \
     {                                                                          \
         Vec v;                                                                 \
         Vec out;                                                               \
-        char *m;                                                               \
+        UnkObj_A_80_110 *m;                                                    \
         func_08865F24(o, P, K);                                             \
-        m = func_0886421C((char *)o + 0x80, K);                                \
+        m = func_0886421C((UnkObj_A_80 *)((char *)o + 0x80), K);                                \
         vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);                                   \
-        to_world(&v, &out, m + 0xD0);                                          \
+        to_world(&v, &out, (char *)m->unkD0);                                          \
         ang = (u16)((u16)(s32)(0.5f + 65536.0f * yaw_of(&out, m) / 6.2831855f) + 0x4000); \
     }
 

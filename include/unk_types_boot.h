@@ -815,4 +815,13 @@ typedef struct Unk088AD1EC_0 {
     /* 0x24 */ int unk24;
 } Unk088AD1EC_0; /* 0x28 bytes */
 
+/* D_089B5440, D_089B54B4: the lines said by two kinds of monsters */
+typedef struct Unk089B5440 {
+    /* 0x0 */ unsigned char unk0; /* kind: 1, 4 and 5 give 30 to unk28 (func_09AF9E78) */
+    /* 0x1 */ unsigned char unk1; /* next line, 0xFF for none */
+    /* 0x2 */ unsigned char unk2;
+    /* 0x3 */ unsigned char unk3;
+    /* 0x4 */ unsigned short unk4; /* text */
+} Unk089B5440; /* 6 bytes */
+
 #endif

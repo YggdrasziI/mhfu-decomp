@@ -72,7 +72,7 @@ s32 func_088A7860(Session *arg0) {
     pkt[3] = arg0->unk114[arg0->self];
     v = func_088AD0D4(++arg0->unk118[arg0->self]);
     pkt[0] = len;
-    *(u16 *) (pkt + 4) = v;
+    ((Packet *) pkt)->n = v;
     n = pkt[0];
     if (flag == 1) {
         func_088AAFA4(arg0->unk18, &D_09A0FDC8, 0x4E21, (Packet *) pkt, (s16) n);

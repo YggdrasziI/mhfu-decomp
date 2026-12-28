@@ -23,18 +23,18 @@ extern s32 func_088B04B4(char *);
 
 s32 func_088B0E2C(u8 *arg0, Rec *arg1) {
     s32 i;
-    char *b;
+    Unk09A1FDE0 *b;
 
     *arg0 = func_088AFBC0();
     i = 0;
-    b = (char *) &D_09A1FDE0.unk0;
+    b = (Unk09A1FDE0 *) &D_09A1FDE0.unk0;
     do {
-        if (func_088B04B4(b + 0xB8)) {
-            *arg1 = *(Rec *) (b + 0xB8);
+        if (func_088B04B4((char *)&b->unkB8[0])) {
+            *arg1 = *(Rec *) &b->unkB8[0];
             arg1++;
         }
         i++;
-        b += 0xC8;
+        b = (Unk09A1FDE0 *)((char *)b + 0xC8);
     } while (i < 4);
     return 0;
 }

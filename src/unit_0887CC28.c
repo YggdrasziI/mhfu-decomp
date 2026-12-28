@@ -16,21 +16,21 @@ extern u16 func_0884FF38(Unk089CC438 *, s32);
 
 u8 func_0887CC28(Unk08A62CB4 *unused) {
     char sp18[0x58];
-    char *var_a2;
-    char *var_a1;
+    s16 *var_a2;
+    s16 *var_a1;
     char *var_s0;
     s16 temp_v1;
     s32 var_a0;
 
-    var_a2 = &D_089A898C;
-    var_a1 = sp18;
+    var_a2 = (s16 *)&D_089A898C;
+    var_a1 = (s16 *)sp18;
     var_a0 = 0x16;
     do {
         var_a0 -= 1;
-        *(s16 *)var_a1 = *(s16 *)var_a2;
-        *(s16 *)(var_a1 + 2) = (s16) *(s16 *)(var_a2 + 2);
-        var_a2 += 4;
-        var_a1 += 4;
+        var_a1[0] = var_a2[0];
+        var_a1[1] = var_a2[1];
+        var_a2 += 2;
+        var_a1 += 2;
     } while (var_a0 > 0);
     var_s0 = sp18;
 loop_3:

@@ -139,8 +139,8 @@ void func_088F9EF4(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
         for (line = 0, name = D_089B8678, y = 0x34; line < 7; name++, y += 0x10, line++) {
             func_08827918(D_089CBBEC, 0x110 - widths2[lang], y, func_09A7B790(D_09B22D70, D_09B056D0[*name]), 0xE, 0x10);
             func_08891474(D_08A631A8, 0x138, y, D_089B84A8, func_09A7B790(D_09B22D70, D_09B04DE0));
-            if (*(s8 *)((char *)arg1 + 0xC4 + line * 0x12) != 0) {
-                func_088912BC(D_08A631A8, 0x13E, y, (char *)arg1 + 0xC4 + line * 0x12);
+            if (arg1->unkC4[line][0] != 0) {
+                func_088912BC(D_08A631A8, 0x13E, y, (char *)arg1->unkC4[line]);
             }
             part = 0;
             func_0882C11C(D_089CBBEC, 0x18B, line * 0x10 + 0x33, 0x10, 0xE, 0xFF, 0xFF, 0xFF, 0x66, 0x159);

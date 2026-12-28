@@ -29,11 +29,22 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+/* D_09CD3630: drawing of a model, chosen by the third byte of an entry (func_09C343B0) */
+typedef struct {
+    /* 0x0 */ s16 unk0; /* group of the model */
+    char pad2[0x2];
+    /* 0x4 */ u32 unk4; /* float, copied into the command 0x4B of the display list */
+    char pad8[0x8];
+    /* 0x10 */ Vec unk10;
+    /* 0x20 */ Vec unk20;
+    /* 0x30 */ Vec unk30;
+} Rec09CD3630;
+
 extern "C" {
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
-extern char D_09CD3630[];
+extern Rec09CD3630 D_09CD3630[];
 extern f32 D_09CD35F8[];
 
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
@@ -67,7 +78,7 @@ typedef struct F2 { f32 pad; f32 v; } F2;
 void func_09A98A10_game_task(Unk09A652A0 *a0, s32 a1) {
     float mtx[16] __attribute__((aligned(16)));
     u8 *e;
-    char *rec;
+    Rec09CD3630 *rec;
     UnkObj_A_50 *mdl;
     UnkObj_A_70 *tex;
     u8 n;
@@ -79,29 +90,29 @@ void func_09A98A10_game_task(Unk09A652A0 *a0, s32 a1) {
         return;
     }
     e = func_09C343B0(D_09D19760, a1);
-    rec = D_09CD3630 + e[2] * 64;
+    rec = &D_09CD3630[e[2]];
     mdl = &D_09D19760->unk19040[0];
     tex = &D_09D19760->unk19460[0];
-    func_08865044((char *)a0, mtx, 0xE, rec + 0x20, rec + 0x30, rec + 0x10);
+    func_08865044((char *)a0, mtx, 0xE, (char *)&rec->unk20, (char *)&rec->unk30, (char *)&rec->unk10);
     func_08862354(mtx, mdl->unk10);
-    *D_089CC000 = (*(u32 *)(rec + 4) >> 8) | 0x4B000000;
+    *D_089CC000 = (rec->unk4 >> 8) | 0x4B000000;
     D_089CC000++;
     f.v = D_09CD35F8[e[3]];
-    n = func_08862748((UnkObj_A_50_0 *)(*(char **)mdl), *(s16 *)rec);
-    p = func_08862768((UnkObj_A_50_0 *)(*(char **)mdl), *(s16 *)rec, 0);
+    n = func_08862748((UnkObj_A_50_0 *)(*(char **)mdl), rec->unk0);
+    p = func_08862768((UnkObj_A_50_0 *)(*(char **)mdl), rec->unk0, 0);
     for (i = 0; i < n; i++) {
         if (i == 0) {
             *(s32 *)&mdl->unk8[p[i]].unk0[0] = *(s32 *)&f.v;
         }
     }
     if (*(u16 *)(e + 4) & 2) {
-        func_08862BB8(mdl, *(u16 *)rec,
+        func_08862BB8(mdl, (u16)rec->unk0,
             (255.0f * (0.875f + 0.075f * sin_vfpu(6.2831855f * (360.0f * (f32)(D_089CC438->unk1C << 9) / 65536.0f / 360.0f)))));
     } else {
-        func_08862BB8(mdl, *(u16 *)rec, 0xFF);
+        func_08862BB8(mdl, (u16)rec->unk0, 0xFF);
     }
-    func_088629DC(mdl, *(u16 *)rec, 0x80, 0x80, 0x80);
-    func_0886171C(mdl, 0, tex, *(u8 *)rec);
+    func_088629DC(mdl, (u16)rec->unk0, 0x80, 0x80, 0x80);
+    func_0886171C(mdl, 0, tex, (u8)rec->unk0);
     *D_089CC000 = 0x4B000000;
     D_089CC000++;
 }

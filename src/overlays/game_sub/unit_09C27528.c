@@ -20,17 +20,14 @@ extern Unk089CC438 *D_089CC438;
 u8 func_09C27528_game_sub(Unk09CFBBC8 *arg0) {
     s32 n;
     s32 i;
-    char *p;
     Unk089CC438 *b;
 
     b = D_089CC438;
     n = 0;
-    p = (char *)b + 0x150;
     for (i = 3; i < 13; i++) {
-        if (*(s8 *)(p + 0x69BEC) == 0) {
+        if (b->unk4A0.unk6974C[i].unk0 == 0) {
             n++;
         }
-        p += 0x70;
     }
     if (n == 0) {
         return 1;
