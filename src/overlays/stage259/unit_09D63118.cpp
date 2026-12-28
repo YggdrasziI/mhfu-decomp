@@ -5,7 +5,6 @@
 #include "unk_vec.h"
 #include "unk_effects.h"
 #pragma exceptions off
-#pragma opt_loop_invariants off
 
 typedef int s32;
 typedef float f32;

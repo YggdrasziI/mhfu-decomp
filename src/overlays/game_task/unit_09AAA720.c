@@ -1,8 +1,6 @@
 /* unit_09AAA720: 0x09AAA720-0x09AAAA40, overlay game_task.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09AAA720_game_task.
- * `#pragma opt_propagation off`: without it the early `return ret` is
- * folded to the constant -1 and two saved registers swap (98.97 %).
  */
 #include "unk_empty.h"
 #include "unk_sound.h"
@@ -39,7 +37,6 @@ extern u16 *func_08856884(Unk089CC438 *, s32);
 extern u8 *func_0885C580(Unk08A62C50 *, s32);
 extern u16 func_088D81FC(Unk09A652A0 *, u16, u8);
 
-#pragma opt_propagation off
 s32 func_09AAA720_game_task(Unk09A652A0 *self, u16 arg1) {
     s32 ret;
     u16 k;

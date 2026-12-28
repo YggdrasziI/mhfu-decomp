@@ -7,7 +7,6 @@
 #include "unk_quest.h"
 #include "unk_game.h"
 #pragma exceptions off
-#pragma opt_rebuildconditionals off
 
 typedef signed char s8;
 typedef unsigned char u8;

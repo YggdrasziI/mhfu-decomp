@@ -4,7 +4,6 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
-#pragma opt_rebuildconditionals off
 
 typedef int s32;
 typedef unsigned int u32;

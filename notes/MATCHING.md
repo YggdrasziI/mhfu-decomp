@@ -3026,7 +3026,7 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
 - A value loaded once and used in two blocks, in the wrong temporary: drop
   its local and write the load at each use (still loaded once). Saved
   registers swapped between two loops: a separate counter for the second
-  loop (func_088415D0, with `opt_rebuildconditionals off`, 89.85 % -> 100 %).
+  loop (func_088415D0, 89.85 % -> 100 %).
 - Saved registers rotated in a large call-heavy function: pass call results
   inline instead of through a local that lives across the next call, drop
   no-op casts on arguments, reuse locals across cases, block-scoped
@@ -3442,7 +3442,8 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   func_088BC7F0). A `u8` inline predicate tested `== 0` adds `andi 0xFF`:
   `!pred(...)`. A `for` whose bound is a call under the speed setting
   hoists `self + K` into an extra saved register: `#pragma
-  opt_loop_invariants off` (func_088C7914, func_088C7CDC). `/ 100` as a
+  opt_loop_invariants off` (func_088C7914, func_088C7CDC; not needed
+  any more with their present source). `/ 100` as a
   `div` where the original multiplies: speed setting (func_08874C58). Two
   word ORs (`lw` x4, `or`, `sw`, `or`, `sw`): one `u64` compound `|=`
   (func_08874C58).

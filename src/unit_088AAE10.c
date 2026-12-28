@@ -9,7 +9,6 @@
 
 /* Same file as unit_088AAC80: conditional rebuilding off
  * (notes/MATCHING.md). */
-#pragma opt_rebuildconditionals off
 
 #include "unk_types_boot.h"
 

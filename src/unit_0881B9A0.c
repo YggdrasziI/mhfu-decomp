@@ -9,15 +9,13 @@
 
 /* func_0881B9A0 (ULES01213)
  *
- * Speed setting (the 2*pi/65536 constant is built with lui/ori) and
- * opt_strength_reduction off (the 6-byte inner loops recompute e + i).
+ * Speed setting (the 2*pi/65536 constant is built with lui/ori).
  * The sine is VFPU code in an asm block (static inline helper). Register
  * allocation: one s16 local (x) reused for the first row x, the row y of the
  * entry loop and the column x of the grid; the 5-entry loop counter reused
  * for the first inner loop; declaration order from a scripted search.
  */
 
-#pragma opt_strength_reduction off
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;

@@ -12,11 +12,9 @@
  * for each, emits GE commands and dispatches on the entry kind (switch
  * through a jump table, 20 entries).
  *
- * Speed setting, and loop invariants off (otherwise arg0 + 0x70 is hoisted
- * into a saved register).
+ * Speed setting.
  */
 
-#pragma opt_loop_invariants off
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;

@@ -4,7 +4,6 @@
 #include "unk_areas.h"
 #include "unk_effects.h"
 #pragma exceptions off
-#pragma opt_loop_invariants off
 
 typedef int s32;
 

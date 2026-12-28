@@ -8,8 +8,7 @@
 /* func_0885E270: returns 0xFF when func_0885E244 refuses entry arg1, else
  * whether the u16 flags of 12-byte entry arg1 (table at D_089CC438 + 0x54C)
  * share a bit with arg2.
- * Needs #pragma opt_rebuildconditionals off (bnezl into the body, b to the
- * shared 0xFF); the loaded flags go in their own local first (and order).
+ * The loaded flags go in their own local first (and order).
  */
 
 typedef unsigned char u8;
@@ -20,8 +19,6 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 
 extern u8 func_0885E244(Unk08A62C54 *arg0, s16 arg1);
-
-#pragma opt_rebuildconditionals off
 
 s32 func_0885E270(Unk08A62C54 *arg0, s16 arg1, s32 arg2) {
     Unk089CC438_4A0 *p = &D_089CC438->unk4A0;

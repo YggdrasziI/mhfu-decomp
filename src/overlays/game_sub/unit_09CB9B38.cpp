@@ -6,14 +6,12 @@
  * func_09C336F0_game_sub, random draws from func_088900C4), then stores a
  * pointer to a VIRTUAL member (seventh slot) at +0x4C. C, v0..v6, Ent and
  * Obj field names are placeholders.
- * Matching notes: speed setting; opt_propagation off keeps the count 10 in a
- * saved register (n / 2 computed with sra); the quad copy is an inline asm
+ * Matching notes: speed setting; the quad copy is an inline asm
  * helper (lv.q / sv.q); 70.0f in a local set first so that the hoisted float
  * constants take their saved registers in the original order.
  */
 #include "unk_main.h"
 #include "unk_lists.h"
-#pragma opt_propagation off
 
 typedef int s32;
 typedef short s16;

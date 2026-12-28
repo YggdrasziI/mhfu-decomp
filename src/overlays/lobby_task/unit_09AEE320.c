@@ -2,7 +2,6 @@
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_game.h"
-#pragma opt_rebuildconditionals off
 /* unit_09AEE320: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEE320_lobby_task.
  */

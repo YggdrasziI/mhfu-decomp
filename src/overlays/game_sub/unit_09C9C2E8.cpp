@@ -8,7 +8,6 @@
 #include "unk_lists.h"
 
 extern "C" {
-#pragma opt_loop_invariants off
 
 /* func_09C9C2E8_game_sub: initialises the D_09CF5BA8_game_sub[o->b24]
  * elements of the array at o + 0x60 (0x80 bytes each); for kind 0 each one

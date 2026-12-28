@@ -3,15 +3,11 @@
  * Bounds (hypothesis): 1 function between code still in assembly
  * (unit_08841520 and text_08841908).
  *
- * Optimized for speed: the divisions by 7 are multiplications. Built with
- * `opt_rebuildconditionals off` (notes/COMPILER.md): with the option on,
- * the colour pointer and the counter take other registers.
+ * Optimized for speed: the divisions by 7 are multiplications.
  *
  * splat named D_0893ACD0 + 2 on its own (D_0893ACD2): the first loop's
  * pointer starts from that name so the relocation names the same symbol.
  */
-
-#pragma opt_rebuildconditionals off
 
 #include "unk_ui.h"
 
