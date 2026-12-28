@@ -115,7 +115,7 @@ void Unk089BE160::vfunc_20() {
                                &pos, &rot, &one, D_09CF8178_game_sub, D_09CF81A0_game_sub);
         func_08897BD8(&pos, &this->unk10, &D_09D1A110_game_sub);
         this->unk60 = func_088900C4(D_08A631A0, 1);
-        vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)this->unk60 / 65536.0f / 360.0f), 0.0f);
+        vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)this->unk60 / 65536.0f / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
         far = &base->unk19460[0];
         func_09CAE3D0_game_sub(0x210D, &base->unk19040[0], far, 0x1C, 2,
@@ -152,7 +152,7 @@ void Unk089BE160::vfunc_20() {
     }
     if (this->unk38 == 2) {
         func_08897BD8(&pos, &this->unk10, &D_09D1A120_game_sub);
-        vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)this->unk60 / 65536.0f / 360.0f), 0.0f);
+        vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)this->unk60 / 65536.0f / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
         far = &base->unk19460[0];
         func_09CAE3D0_game_sub(0x210D, &base->unk19040[0], far, 0x1D, 2,
@@ -160,7 +160,7 @@ void Unk089BE160::vfunc_20() {
     }
     if (this->unk38 == 4) {
         func_08897BD8(&pos, &this->unk10, &D_09D1A130_game_sub);
-        vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)this->unk60 / 65536.0f / 360.0f), 0.0f);
+        vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)this->unk60 / 65536.0f / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
         far = &base->unk19460[0];
         func_09CAE3D0_game_sub(0x210D, &base->unk19040[0], far, 0x1E, 2,
@@ -168,7 +168,7 @@ void Unk089BE160::vfunc_20() {
     }
     if (this->unk38 == 6) {
         func_08897BD8(&pos, &this->unk10, &D_09D1A140_game_sub);
-        vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)this->unk60 / 65536.0f / 360.0f), 0.0f);
+        vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)this->unk60 / 65536.0f / 360.0f), 0.0f);
         func_09CAE3D0_game_sub(0x210D, &D_09D19760_game_sub->unk19040[0], &D_09D19760_game_sub->unk19460[0], 0x1F, 2,
                                &pos, &rot, &scale, D_09CF82B0_game_sub, D_09CF82E8_game_sub);
         set_pm(this);

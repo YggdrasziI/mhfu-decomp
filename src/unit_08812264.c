@@ -9,7 +9,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern void func_0881246C(Unk089CBBE0 *arg0, s32 arg1);
+extern void func_0881246C(Unk089CBBE0 *arg0, char *arg1);
 extern void func_0881253C(Unk089CBBE0 *arg0, u32 arg1, s32 arg2);
 
 void func_08812264(Unk089CBBE0 *arg0, u8 arg1) {

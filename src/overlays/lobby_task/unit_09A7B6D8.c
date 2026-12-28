@@ -8,7 +8,7 @@
 typedef int s32;
 
 extern Unk09A0B540 *D_09A0B540;
-extern s32 func_08898898(Unk09A0B540 *, s32);
+extern char *func_08898898(Unk09A0B540 *, s32);
 
 /* Returns the address of entry arg1 of an offset table (offsets from the
  * block start, table at +8) in the block returned by func_08898898. */

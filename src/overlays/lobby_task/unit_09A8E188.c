@@ -56,7 +56,7 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088DA1B0(char *);
-extern s32 func_08898898(Unk09A0B540 *, s32);
+extern char *func_08898898(Unk09A0B540 *, s32);
 extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern char *func_08899E80(Unk09A0B544 *, u8);
 extern char *func_08899D9C(Unk09A0B544 *, u8, char *);

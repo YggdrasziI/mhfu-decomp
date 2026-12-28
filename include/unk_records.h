@@ -361,11 +361,11 @@ typedef struct {
  * -1 ends the list, 0x7D/0x7E/0x7F), func_09C37798_game_sub (lh 0/2, lwc1
  * 0xC-0x24), func_09C37950_game_sub. Defined alike in: unit_09C037B0,
  * unit_09C05168, unit_09C086A0, unit_09C0AC90. */
-typedef struct {
+typedef struct UnkRec28_B {
     signed short unk0;
     signed short unk2;
-    unsigned short unk4;
-    unsigned short unk6;
+    signed short unk4;
+    signed short unk6;
     unsigned char unk8;
     unsigned char unk9;
     unsigned char unkA;

@@ -2,8 +2,8 @@
 
 typedef int s32;
 
-extern s32 D_09A0B560;
-extern s32 func_0889F9A0(s32, s32, s32, char *);
+extern char *D_09A0B560;
+extern s32 func_0889F9A0(char *, s32, s32, char *);
 extern s32 func_0889F018(void);
 extern s32 func_0889F764(s32, char *, char *);
 extern s32 func_0889F8F4(s32, char *, char *);

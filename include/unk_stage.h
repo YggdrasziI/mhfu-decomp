@@ -435,7 +435,7 @@ typedef struct Unk09A4F060 {
     /* 0xA28C */ Unk09C18FD0_5000 unkA28C; /* heap of the effects and of the model */
     /* 0xA2B4 */ int unkA2B4;
     /* 0xA2B8 */ int unkA2B8;
-    /* 0xA2BC */ int unkA2BC; /* second memory block, filled from its start */
+    /* 0xA2BC */ char *unkA2BC; /* second memory block, filled from its start */
     /* 0xA2C0 */ int unkA2C0; /* bytes used in it */
     char padA2C4[0x4];
     /* 0xA2C8 */ unsigned char unkA2C8;

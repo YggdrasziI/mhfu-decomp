@@ -38,7 +38,7 @@ static inline bool is_own(Unk088CE05C *obj) {
 }
 
 static inline bool slot_used(Unk088CE05C *obj) {
-    return *(u8 *)((char *)(obj->unk5EE * 0x8C) + (s32)D_089CC438 + 0x30) != 0;
+    return D_089CC438->unk30[obj->unk5EE].unk0 != 0;
 }
 
 static inline bool locked(Unk088CE05C *obj) {
@@ -117,7 +117,7 @@ void func_088476F4(Unk089CBBEC *arg0, Unk088CE05C *arg1) {
         c = arg1->unk55D;
         g = D_089CC438;
         {
-            u32 w = *(u32 *)((char *)(((u32)c >> 5) * 4) + (s32)g + 0x410);
+            u32 w = g->unk410[((u32)c >> 5)];
             if (w & (1 << (c % 32))) {
                 return;
             }
@@ -125,7 +125,7 @@ void func_088476F4(Unk089CBBEC *arg0, Unk088CE05C *arg1) {
         if (!(pad & 0x4000)) {
             return;
         }
-        if (*(u16 *)((char *)(c * 4) + (s32)g + 0x390) == 0) {
+        if (g->unk390[c].unk0 == 0) {
             return;
         }
         if (arg1->unk55E != 0) {

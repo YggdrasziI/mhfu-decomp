@@ -15,7 +15,7 @@ extern char *func_09A668A8_download_task(void);
 extern char *func_09A94688_download_task(char *, char *);
 extern s32 func_09A69D28_download_task(void);
 extern char *func_09A69C48_download_task(void);
-extern void func_09A67820_download_task(char *, char *, s32, s32, char *, s32, char *, s32);
+extern void func_09A67820_download_task(char *, char *, char *, s32, char *, s32, char *, s32);
 extern s32 func_09A94A60_download_task(char *);
 extern s32 func_09A69CD8_download_task(void);
 extern Unk09AA8F18 *func_09A670C0_download_task(char *, s32, Unk09A65AC8_2 *);
@@ -61,7 +61,7 @@ void func_09A67A40_download_task(Unk09AA8F18 *e) {
         e->unk104 = 3;
         job = func_09A69C48_download_task();
         e->unk118 = job;
-        func_09A67820_download_task(job, c->unk4, D_09AA9470_download_task[*(s8 *)(job + 0x13A)], 0x4000, e->unk110.unk0, 0, 0, 0);
+        func_09A67820_download_task(job, c->unk4, (char *)D_09AA9470_download_task[*(s8 *)(job + 0x13A)], 0x4000, e->unk110.unk0, 0, 0, 0);
         break;
     case 6:
         break;

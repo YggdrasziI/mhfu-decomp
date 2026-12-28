@@ -14,7 +14,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk09A0B540 *D_09A0B540;
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_08898748(Unk09A0B540 *, s32);
 extern void memcpy(void *, void *, u32);
 

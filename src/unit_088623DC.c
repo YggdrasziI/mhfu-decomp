@@ -27,7 +27,7 @@ static inline void vec_set(char *dst, float x, float y, float z, float w) {
     }
 }
 
-s32 func_088623DC(UnkObj_A_50 *arg0, void *arg1, void *arg2, s32 arg3) {
+s32 func_088623DC(UnkObj_A_50 *arg0, void *arg1, void *arg2, char *arg3) {
     s32 i;
     s32 j;
     UnkObj_A_50_0_20 *e;

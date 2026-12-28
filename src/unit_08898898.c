@@ -7,7 +7,7 @@
 
 typedef int s32;
 
-s32 func_08898898(Unk09A0B540 *arg0, s32 arg1) {
+char *func_08898898(Unk09A0B540 *arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 0x200; i++) {

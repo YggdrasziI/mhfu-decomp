@@ -136,7 +136,7 @@ void func_0886477C(UnkObj_A_50 *arg0, UnkObj_A_80 *arg1, UnkObj_A_70 *arg2, s32 
             *D_089CC000 = (*(u32 *)&b->unk50[14] >> 8) | 0x2B000000;
             D_089CC000++;
         }
-        addr = arg0->unk4 + sub->unk4;
+        addr = (u32)arg0->unk4 + sub->unk4;
         *D_089CC000 = ((addr & 0xFF000000) >> 8) | 0x10000000;
         call = (addr & 0xFFFFFF) | 0x0A000000;
         D_089CC000++;

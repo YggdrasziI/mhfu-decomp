@@ -31,8 +31,8 @@ typedef struct {
 extern Unk09A0B540 *D_09A0B540;
 extern Unk08A62C40 *D_08A62C40;
 extern Unk089CBBE0 *D_089CBBE0;
-extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
+extern char *func_08898898(Unk09A0B540 *, s32);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
 extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
@@ -83,7 +83,7 @@ void func_088314A0(Unk089CBBEC *arg0, s32 arg1, s32 arg2) {
     *(u32 *)((char *)&c + 0x30) = 0x10000000;
     *(u32 *)((char *)&c + 0x34) = 0x08000000;
     if (arg1 & 0x8000) {
-        func_08859848(D_08A62C40, func_08898898(D_09A0B540, arg2), arg1 & 0xFFF, 0, 0, &tex);
+        func_08859848(D_08A62C40, (UnkObj_A_50_0 *)func_08898898(D_09A0B540, arg2), arg1 & 0xFFF, 0, 0, &tex);
         *(u32 *)((char *)&c + 0x8) = 0xC2000001;
         *(u32 *)((char *)&c + 0xC) = tex.unk4 | 0xC3000000;
         t = tex.unk0;

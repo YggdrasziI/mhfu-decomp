@@ -11,7 +11,7 @@ typedef unsigned int u32;
 typedef struct {
     s8 b0;     /* 0x00 */
     char *name; /* 0x04 */
-    s32 buf;   /* 0x08 */
+    char *buf;   /* 0x08 */
     s32 size;  /* 0x0C */
     char *w10; /* 0x10 */
     s8 kind;   /* 0x14 */
@@ -22,7 +22,7 @@ typedef struct {
 
 extern s32 func_09A94A60_download_task(char *);
 
-void func_09A67820_download_task(Job *job, char *name, s32 buf, s32 size, char *ref, s32 post, char *data, s32 flag) {
+void func_09A67820_download_task(Job *job, char *name, char *buf, s32 size, char *ref, s32 post, char *data, s32 flag) {
     job->b0 = 1;
     job->name = name;
     job->buf = buf;

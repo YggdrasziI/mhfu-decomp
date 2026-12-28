@@ -66,7 +66,7 @@ static inline void submitC(Unk08A62C40 *list, PacketC *pkt, s32 layer) {
 
 void func_08825148(Unk089CBBEC *arg0) {
     PacketC pktc;
-    s32 t;
+    char *t;
     u32 *p;
     u32 hi;
 

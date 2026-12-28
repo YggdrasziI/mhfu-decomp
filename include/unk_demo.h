@@ -64,18 +64,18 @@ typedef struct Unk09C1C0C8 {
     /* 0x83C */ int unk83C; /* sceMpeg */
     /* 0x840 */ char unk840[0x80]; /* ring buffer */
     /* 0x8C0 */ int unk8C0; /* size and address of the data of the ring buffer */
-    /* 0x8C4 */ int unk8C4;
+    /* 0x8C4 */ char *unk8C4;
     /* 0x8C8 */ int unk8C8; /* size and address of the memory of sceMpeg */
-    /* 0x8CC */ int unk8CC;
+    /* 0x8CC */ char *unk8CC;
     char pad8D0[0x4];
-    /* 0x8D4 */ int unk8D4; /* buffers */
-    /* 0x8D8 */ int unk8D8;
-    /* 0x8DC */ int unk8DC;
-    /* 0x8E0 */ int unk8E0;
+    /* 0x8D4 */ char *unk8D4; /* buffers */
+    /* 0x8D8 */ char *unk8D8;
+    /* 0x8DC */ char *unk8DC;
+    /* 0x8E0 */ char *unk8E0;
     char pad8E4[0x4];
     /* 0x8E8 */ int unk8E8; /* video stream */
     /* 0x8EC */ int unk8EC; /* sound stream */
-    /* 0x8F0 */ int unk8F0;
+    /* 0x8F0 */ void *unk8F0;
     char pad8F4[0x4];
     /* 0x8F8 */ Unk09C1C0C8_8F8 unk8F8; /* video */
     /* 0x938 */ Unk09C1C0C8_8F8 unk938; /* sound */

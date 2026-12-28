@@ -23,8 +23,8 @@ typedef unsigned short u16;
 extern Unk08A62C40 *D_08A62C40;
 extern Unk09A0B540 *D_09A0B540;
 extern u32 *func_088597FC(Unk08A62C40 *);
-extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
+extern char *func_08898898(Unk09A0B540 *, s32);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_0885980C(Unk08A62C40 *, u32 *);
@@ -35,7 +35,7 @@ void func_09C19838_demo_sub(Unk09C1B720 *arg0) {
     u32 off;
     u32 hi;
 
-    func_08859848(D_08A62C40, func_08898898(D_09A0B540, 6), 3, 0, 0, &tex);
+    func_08859848(D_08A62C40, (UnkObj_A_50_0 *)func_08898898(D_09A0B540, 6), 3, 0, 0, &tex);
     p = func_088597FC(D_08A62C40);
     p[0] = 0x23000000;
     p[1] = 0xDE000000;

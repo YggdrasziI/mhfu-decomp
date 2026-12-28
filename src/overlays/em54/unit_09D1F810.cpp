@@ -979,12 +979,12 @@ void Unk089BECA0::vfunc_48() {
 
 /* ---- unit_09D20C60 ---- */
 extern void func_09C898E0(Unk09AC46B0 *, s32, s32);
-extern void func_09C57BA0(char *, s32);
+extern void func_09C57BA0(UnkObj_A *, s32);
 extern void func_09C9BAF0(char *p, s32 b, f32 f);
 /* func_09D20C60_em54 */
 void Unk089BECA0::vfunc_40() {
     func_09C898E0(this, 0x22, 0);
-    func_09C57BA0((char *)this, 0);
+    func_09C57BA0(this, 0);
     if (this->unk1E8 == 0x36 || this->unk1E8 == 0x3C) {
         func_09C9BAF0((char *)this, 0xC, this->unk220.x);
     } else if ((u32)(this->unk1E8 - 0x40) < 2) {

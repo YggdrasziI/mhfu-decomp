@@ -42,7 +42,7 @@ u8 *func_09ABA7F8_game_task(Unk09AC46B0 *self, u8 *p) {
         if (k == 0xFF) {
             d = -1.0f;
         } else if (self->unk50A == 0xD) {
-            e = *(char **)((char *)((k & 0xF) * 4) + (s32)D_09C121B0_game_task + 0x1220);
+            e = (char *)D_09C121B0_game_task->unk1220[(k & 0xF)];
             if (e == 0) {
                 d = -1.0f;
             } else {
@@ -50,7 +50,7 @@ u8 *func_09ABA7F8_game_task(Unk09AC46B0 *self, u8 *p) {
                 d = tmp;
             }
         } else {
-            d = *(f32 *)((char *)((k & 0xF) * 4) + (s32)self + 0x658);
+            d = (f32)self->unk658[(k & 0xF)];
         }
         n = *p++;
         if (d == -1.0f) {

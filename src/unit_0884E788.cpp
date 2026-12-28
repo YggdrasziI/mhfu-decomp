@@ -16,7 +16,7 @@ extern s32 sceKernelDcacheWritebackAll(void);
 
 void Unk089BAAA8::func_0884E788(Unk089CC434_4 *arg1) {
     if (func_0884E7FC(arg1)) {
-        memcpy((char *)arg1->unk4 + arg1->unkC, unk9300,
+        memcpy(arg1->unk4 + arg1->unkC, unk9300,
                arg1->unk8);
         sceKernelDcacheWritebackAll();
     } else if (arg1->unk14 != 0) {

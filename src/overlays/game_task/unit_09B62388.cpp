@@ -130,6 +130,6 @@ extern "C" void func_09B62388_game_task(Unk09AC46B0 *p) {
     sprintf(buf, s, func_09B62848_game_task(p));
     func_08827918(D_089CBBEC, D_09BFB680_game_task[0] + (D_09BFB684_game_task >> 1), D_09BFB680_game_task[1] + D_09BFB692_game_task, buf, 0xE, 0x10);
     s = D_09A44C5C->func_09A63198_game_task(D_089B559A);
-    sprintf(buf, s, *(s32 *)((char *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk1E6 * 4) + (s32)D_08A62C7C + 0x5B0));
+    sprintf(buf, s, D_08A62C7C->unk5B0[func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk1E6]);
     func_08827918(D_089CBBEC, 0xF0, D_09BFB68A_game_task + D_09BFB696_game_task, buf, 0xE, 0x10);
 }

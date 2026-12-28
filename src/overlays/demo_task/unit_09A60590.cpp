@@ -28,7 +28,7 @@ extern void func_0888051C(Unk08A62D8C *);
 extern void func_08880660(Unk08A62D8C *);
 extern s32 func_088808DC(Unk08A62D8C *, s32, s32, s32, s32);
 extern u8 func_08881970(Unk08A62D8C *);
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08898748(Unk09A0B540 *, s32);
@@ -46,7 +46,7 @@ static inline s32 busy(void) {
 }
 
 void Unk089BAC80::func_09A60590_demo_task() {
-    s32 p;
+    char *p;
     s32 v;
     Unk08A631A0 *q;
 

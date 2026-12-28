@@ -15,7 +15,7 @@ extern "C" {
 extern Unk09A0B540 *D_09A0B540;
 extern char D_08A5C440[];
 
-extern s32 func_08898898(Unk09A0B540 *, s32);
+extern char *func_08898898(Unk09A0B540 *, s32);
 }
 
 /* Returns the base of the file that holds record `id`: file 0x10, or an extra one (ids from 60000). */

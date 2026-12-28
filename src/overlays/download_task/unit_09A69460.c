@@ -35,7 +35,7 @@ typedef struct {
     void *buffer;      /* 0x14 */
 } GlyphImage;
 
-extern void func_09A69140_download_task(s32);
+extern void func_09A69140_download_task(char *);
 extern s32 func_09A68B68_download_task(s32, s32);
 extern s32 func_09A68B18_download_task(s32);
 extern u16 func_09A68C98_download_task(u16);
@@ -97,7 +97,7 @@ void func_09A69460_download_task(const u8 *str, u32 color, s32 arg2, s32 utf8, f
     hw = 22.0f * D_09AA96F8_download_task;
     cy = y;
     cx = x;
-    func_09A69140_download_task((s32) str);
+    func_09A69140_download_task((char *)str);
     n = 0;
     p = D_09AA9710_download_task;
     while (!isEnd(kind = *str) && n < 0x1FE) {

@@ -24,14 +24,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Part {
-    char pad0[4];
-    s16 f4;
-    s16 f6;
-    char pad8[3];
-    u8 fB;
-} Part;
-
 typedef struct Arg3 {
     char pad0[4];
     s16 f4;
@@ -65,7 +57,7 @@ extern s16 D_09CF97C4_game_sub;
 extern s16 D_09CF9828_game_sub[];
 extern s16 D_09CF982A_game_sub[];
 
-extern u8 func_09C45040_game_sub(Unk09AC46B0 *, Part *);
+extern u8 func_09C45040_game_sub(Unk09AC46B0 *, UnkRec28_B *);
 extern void func_09C44E70_game_sub(Unk09C18FD0_502C *);
 extern s32 func_08866284(Unk09AC46B0 *);
 extern void func_09ACB3E0(Unk09AC46B0 *, s32, s32, s32, s32, void *, s32);
@@ -83,7 +75,7 @@ extern void func_08865A64(Unk09AC46B0 *, u32);
 extern void func_08865A9C(Unk09AC46B0 *, u32);
 extern void func_09AD87E8(Unk09AC46B0 *);
 
-void func_09C43458_game_sub(Unk09C18FD0_502C *rec, Unk09A652A0 *atk, Unk09AC46B0 *obj, Arg3 *a3, Part *part, char *arg5)
+void func_09C43458_game_sub(Unk09C18FD0_502C *rec, Unk09A652A0 *atk, Unk09AC46B0 *obj, Arg3 *a3, UnkRec28_B *part, char *arg5)
 {
     u8 flagA;
     u8 flagB;
@@ -137,7 +129,7 @@ void func_09C43458_game_sub(Unk09C18FD0_502C *rec, Unk09A652A0 *atk, Unk09AC46B0
     f22 = 0.0f;
     f21 = 0.0f;
     ent = D_09BB8ABC[obj->unk1E8].p[(s8)obj->unk481];
-    ent += part->f4;
+    ent += part->unk4;
     f20 = 0.0f;
     v1A = rec->unk1A;
     if ((rec->unk2E & 0xF) == 0) {
@@ -170,10 +162,10 @@ void func_09C43458_game_sub(Unk09C18FD0_502C *rec, Unk09A652A0 *atk, Unk09AC46B0
     rec->unk68 = (UnkObj_A *)obj;
     rec->unk6C = obj->unk1E9;
     rec->unk6D = obj->unk1E4;
-    rec->unk70 = (s32)part;
+    rec->unk70 = part;
     if (rec->unkE != 0xFF && atk != 0) {
         atk->unk364 = &rec->unk1C;
-        atk->unk33D = part->f4 + 1;
+        atk->unk33D = part->unk4 + 1;
         if (rec->func_09B67628_game_task(0x20) != 0) {
             atk->unk396 = rec->unk2C;
             atk->unk2E8 = obj;
@@ -445,7 +437,7 @@ void func_09C43458_game_sub(Unk09C18FD0_502C *rec, Unk09A652A0 *atk, Unk09AC46B0
         if (rec->unkF == 0) {
             v = (s16)(rec->unk30 * (ent->b[9] / 100.0f));
             if (v > 0) {
-                if (part->fB & 8) {
+                if (part->unkB & 8) {
                     rec->unk28 |= 0x2000;
                 } else {
                     rec->unk28 &= ~0x2000;
@@ -493,30 +485,30 @@ void func_09C43458_game_sub(Unk09C18FD0_502C *rec, Unk09A652A0 *atk, Unk09AC46B0
         sum *= 10;
     }
     if (flagA != 0) {
-        obj->unk3B0[part->f6 & 7] |= 1;
+        obj->unk3B0[part->unk6 & 7] |= 1;
     }
     if ((rec->unk25 & 2) && flagB != 0) {
-        obj->unk3B0[part->f6 & 7] |= 2;
+        obj->unk3B0[part->unk6 & 7] |= 2;
     }
     if (rec->unk25 & 8) {
-        obj->unk3B0[part->f6 & 7] |= 8;
+        obj->unk3B0[part->unk6 & 7] |= 8;
     }
     if (rec->unk28 & 0x10) {
-        obj->unk3B0[part->f6 & 7] |= 4;
+        obj->unk3B0[part->unk6 & 7] |= 4;
     }
     if (rec->unk28 & 0x20) {
-        obj->unk3B0[part->f6 & 7] |= 0x10;
+        obj->unk3B0[part->unk6 & 7] |= 0x10;
     }
     if (rec->unk28 & 0x80) {
-        obj->unk3B0[part->f6 & 7] |= 0x80;
+        obj->unk3B0[part->unk6 & 7] |= 0x80;
     }
     if (rec->unk28 & 0x40) {
-        obj->unk3B0[part->f6 & 7] |= 0x40;
+        obj->unk3B0[part->unk6 & 7] |= 0x40;
     }
     if (rec->unk28 & 0x100) {
-        obj->unk3B0[part->f6 & 7] |= 0x20;
+        obj->unk3B0[part->unk6 & 7] |= 0x20;
     }
-    obj->unk3B8[part->f6 & 7] += sum;
+    obj->unk3B8[part->unk6 & 7] += sum;
     func_09C44F08_game_sub(obj, rec);
     if (rec->unkF == 0) {
         v = (s16)(rec->unk30 * (ent->b[9] / 100.0f));
@@ -525,7 +517,7 @@ void func_09C43458_game_sub(Unk09C18FD0_502C *rec, Unk09A652A0 *atk, Unk09AC46B0
                 v = (s16)(v * 1.1f);
             }
             obj->unk394 += v;
-            if (part->fB & 8) {
+            if (part->unkB & 8) {
                 rec->unk28 |= 0x2000;
             } else {
                 rec->unk28 &= ~0x2000;
@@ -537,7 +529,7 @@ void func_09C43458_game_sub(Unk09C18FD0_502C *rec, Unk09A652A0 *atk, Unk09AC46B0
     }
     obj->unk396 = rec->unk2C;
     obj->unk285 = 2;
-    obj->unk286 = part->f6;
+    obj->unk286 = part->unk6;
     if (rec->func_09B67628_game_task(0x20) == 0) {
         func_08865A64(obj, 0x80000001);
     } else {

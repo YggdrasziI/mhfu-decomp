@@ -8,10 +8,10 @@
 typedef int s32;
 
 extern s32 func_0889EA5C(s32);
-extern void func_0889EA64(s32, s32);
-extern int func_0889EA6C(s32, s32);
+extern void func_0889EA64(s32, char *);
+extern int func_0889EA6C(s32, char *);
 
-void func_0887FC40(Unk08A62D84 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_0887FC40(Unk08A62D84 *arg0, s32 arg1, char *arg2, char *arg3) {
     Unk08A62D84_18 *e = &arg0->unk18[arg1];
 
     e->unk0 = arg2;

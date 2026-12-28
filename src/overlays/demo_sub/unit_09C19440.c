@@ -48,8 +48,8 @@ typedef struct {
 extern Unk08A62C40 *D_08A62C40;
 extern Unk09A0B540 *D_09A0B540;
 
-extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
+extern char *func_08898898(Unk09A0B540 *, s32);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 
@@ -92,13 +92,13 @@ void func_09C19440_demo_sub(Unk09C1B720 *arg0, s32 arg1) {
     Unk08859848_5 tex;
     PktD d;
     PktC c;
-    s32 id;
+    char *id;
     u32 hi;
     u32 tw;
 
     if (arg1 < 5) {
         id = func_08898898(D_09A0B540, 6);
-        func_08859848(D_08A62C40, id, arg1, 0, 0, &tex);
+        func_08859848(D_08A62C40, (UnkObj_A_50_0 *)id, arg1, 0, 0, &tex);
         d.nVtx = 0;
         d.nCmd = 0xC;
         d.w[9] = 0xCB000000;

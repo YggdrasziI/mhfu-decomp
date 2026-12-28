@@ -9,7 +9,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-u8 func_0884CDBC(Unk089CBFFC *arg0, s32 arg1, u8 arg2) {
+u8 func_0884CDBC(Unk089CBFFC *arg0, char *arg1, u8 arg2) {
     if (arg0->unk214 == 0) {
         arg0->unk215 = arg2;
         arg0->unk218 = arg1;

@@ -24,7 +24,7 @@ void func_09BB6358_game_task(Unk09A652A0 *p);
 }
 
 static inline u16 item(s32 i) {
-    return *(u16 *)((char *)(i * 4) + (s32)D_089CC438 + 0x6AEA6);
+    return D_089CC438->unk6AEA6[i].unk0;
 }
 
 void func_09BB6358_game_task(Unk09A652A0 *p) {

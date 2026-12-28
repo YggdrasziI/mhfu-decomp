@@ -21,10 +21,10 @@ extern void func_0883A07C(Unk089CBBEC *, s32, u8 *);
 static inline s32 cmp6(u8 *a, Unk089CBBEC *obj) {
     s32 k;
     for (k = 0; k < 6; k++) {
-        if (*(u8 *)((char *)((s32)obj + k) + 0x1172) < a[k]) {
+        if (*(u8 *)(&obj->unk0[k] + 0x1172) < a[k]) {
             return -1;
         }
-        if (a[k] < *(u8 *)((char *)((s32)obj + k) + 0x1172)) {
+        if (a[k] < *(u8 *)(&obj->unk0[k] + 0x1172)) {
             return 1;
         }
     }

@@ -16,14 +16,14 @@ extern char D_089B26A4[];
 extern char D_089B26AC[];
 extern char D_089B26C0[];
 extern int printf(char *, ...);
-extern s32 func_088A53A4(s32);
+extern s32 func_088A53A4(char *);
 extern s32 func_088A53D0(T *);
 
 s32 func_088A5454(char *arg0, u8 arg1) {
     T *p;
     s32 off;
 
-    if (func_088A53A4((s32) arg0) != 1) {
+    if (func_088A53A4(arg0) != 1) {
         printf(D_089B269C);
         printf(D_089B26A4);
         printf(D_089B26AC);

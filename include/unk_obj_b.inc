@@ -38,7 +38,7 @@
     /* 0x542 */ Unk089CC438_390 unk542[4]; /* small pouch (func_088D7904) */
     /* 0x552 */ unsigned char unk552;
     /* 0x553 */ unsigned char unk553;
-    /* 0x554 */ int unk554;
+    /* 0x554 */ struct Unk09AAF308_1 *unk554;
     /* 0x558 */ unsigned char unk558;
     char pad559[0x1];
     /* 0x55A */ short unk55A;

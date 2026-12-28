@@ -8,8 +8,8 @@
 
 typedef int s32;
 
-extern s32 func_08862518(UnkObj_A_70 *, void *, char *, unsigned char);
+extern s32 func_08862518(UnkObj_A_70 *, UnkObj_A_70_4 *, UnkObj_A_50_0 *, unsigned char);
 
-void func_088626D0(UnkObj_A *arg0, Unk08A62C5C *arg1, char *arg2) {
-    func_08862518(&arg0->unk70, arg1, arg2, 0);
+void func_088626D0(UnkObj_A *arg0, Unk08A62C5C *arg1, UnkObj_A_50_0 *arg2) {
+    func_08862518(&arg0->unk70, (UnkObj_A_70_4 *)arg1, arg2, 0);
 }

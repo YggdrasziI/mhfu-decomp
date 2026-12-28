@@ -48,7 +48,7 @@ void func_09A87268_lobby_task(Unk09B23820 *arg0) {
             strcpy(D_09B23828_lobby_task, box->unk4);
             p = strrchr(D_09B23828_lobby_task, 0x24);
             if (p != 0) {
-                sprintf(p, D_09B049D0_lobby_task, ((char *)arg0->unk6C));
+                sprintf(p, D_09B049D0_lobby_task, (arg0->unk6C));
                 strcat(D_09B23828_lobby_task, strrchr(box->unk4, 0x24) + 1);
             }
             box->unkE = func_0883095C(D_089CBBEC, D_09B23828_lobby_task, box->unk8, n, box->unkC);

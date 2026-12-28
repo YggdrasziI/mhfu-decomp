@@ -40,7 +40,7 @@ typedef struct Unk09A5242C {
 #endif
     /* 0x0 */ signed char unk0;
     /* 0x4 */ int unk4;
-    /* 0x8 */ int unk8;
+    /* 0x8 */ char *unk8;
     /* 0xC */ unsigned char unkC;
     /* 0xD */ signed char unkD; /* step */
     /* 0xE */ signed char unkE;

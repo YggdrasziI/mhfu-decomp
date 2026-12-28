@@ -32,12 +32,12 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09A0B540 *D_09A0B540;
 
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_088DD7C4(Unk09A4F0D0_0 *);
 extern s32 func_088DE4BC(Unk09A4F0D0 *);
 extern void func_088DE520(Unk09A4F0D0 *);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
-extern s32 sceDmacMemcpy(s32, s32, s32);
+extern s32 sceDmacMemcpy(void *, void *, s32);
 
 void func_088DDCF4(Unk09A4F0D0 *arg0, s32 arg1, s32 arg2);
 
@@ -107,7 +107,7 @@ void func_088DDA44(Unk09A4F0D0 *arg0) {
     }
 }
 
-static inline u32 table_take(Unk09A4F0D0 *t, u32 size) {
+static inline char *table_take(Unk09A4F0D0 *t, u32 size) {
     if (t->unk210 >= size) {
         t->unk210 -= size;
         t->unk20C += size;
@@ -154,7 +154,7 @@ void func_088DDCF4(Unk09A4F0D0 *arg0, s32 arg1, s32 arg2) {
     dst->unk2 = src->unk2;
 }
 
-s32 func_088DDD9C(Unk09A4F0D0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_088DDD9C(Unk09A4F0D0 *arg0, char *arg1, s32 arg2, s32 arg3) {
     Unk09A4F0D0_0 *e = &arg0->unk0[arg2];
 
     if (arg3 == -1) {

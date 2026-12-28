@@ -14,7 +14,7 @@
 typedef struct Unk089CC434_4 {
     /* 0x0 */ unsigned short unk0; /* 0: free */
     /* 0x2 */ unsigned short unk2; /* file */
-    /* 0x4 */ int unk4; /* destination */
+    /* 0x4 */ char *unk4; /* destination */
     /* 0x8 */ int unk8; /* bytes of this request */
     /* 0xC */ int unkC; /* position in the file */
     /* 0x10 */ int unk10; /* bytes of the file */
@@ -86,8 +86,8 @@ struct Unk089BAC20 {
     /* 0x2AC0 */ int unk2AC0[0x1A02]; /* first sector of each file */
     char pad92C8[0x38];
     /* 0x9300 */ char unk9300[0x20000]; /* what is read */
-    /* 0x29300 */ int unk29300; /* video memory: start */
-    /* 0x29304 */ int unk29304; /* video memory: end */
+    /* 0x29300 */ char *unk29300; /* video memory: start */
+    /* 0x29304 */ char *unk29304; /* video memory: end */
     /* 0x29308 */ int unk29308; /* flags of the loading screen, func_088B96D8 */
     /* 0x2930C */ unsigned char unk2930C; /* loading screen shown */
     char pad2930D[0x3];
@@ -121,7 +121,7 @@ struct Unk089BAAA8 : public Unk089BAC20 {
     int func_0884E72C(int, Unk089CC434_4 *);
     void func_0884E788(Unk089CC434_4 *);
     bool func_0884E7FC(Unk089CC434_4 *);
-    bool func_0884E858(unsigned int, int);
+    bool func_0884E858(char *, int);
     void func_0884E884(Unk089CC434_4 *);
     void func_0884E998(Unk089CC434_4 *);
     void func_0884EA1C(char *, int, unsigned int);

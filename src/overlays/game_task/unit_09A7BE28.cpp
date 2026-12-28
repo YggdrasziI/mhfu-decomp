@@ -112,7 +112,7 @@ void func_09A7BE28_game_task(Unk089BB330 *self) {
             Unk09A652A0 *r;
             for (i = 0; i < 20; i++) {
                 if (((Self *)self)->list[i] == 0) {
-                    *(char **)((char *)(i * 4) + (s32)self + 0x1364) = e;
+                    (char *)self->unk1364[i] = e;
                     break;
                 }
             }

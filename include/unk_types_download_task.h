@@ -13,7 +13,7 @@ typedef struct Unk09A65AC8_2 {
 
 /* func_09A68228, func_09A67E20 (parameter 3) */
 typedef struct Unk09A68228_r {
-    /* 0x0 */ int unk0; /* data */
+    /* 0x0 */ char *unk0; /* data */
     /* 0x4 */ signed char unk4; /* result */
     char pad5[0x1];
     /* 0x6 */ short unk6;
@@ -113,7 +113,7 @@ typedef struct Unk09AA8F18 {
             signed char unk0; /* operation */
             signed char unk1; /* kind */
         } unk0_b;
-        int unk0;
+        char *unk0;
     } unk10C;
     /* 0x110 */ union {
         char *unk0; /* the text given to func_09A67820, in a request */
@@ -121,7 +121,7 @@ typedef struct Unk09AA8F18 {
     } unk110;
     /* 0x114 */ struct Unk09AA8F18 *unk114; /* cache */
     /* 0x118 */ char *unk118; /* job */
-    /* 0x11C */ int unk11C; /* buffer */
+    /* 0x11C */ char *unk11C; /* buffer */
     /* 0x120 */ char *unk120; /* url */
     /* 0x124 */ int unk124; /* size */
     /* 0x128 */ signed char unk128; /* result */

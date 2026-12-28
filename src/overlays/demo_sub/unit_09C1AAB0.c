@@ -19,17 +19,17 @@ extern char D_09C1B5E0_demo_sub[];
 extern void func_09C1A6B8_demo_sub(s32, Unk09C1C0C8 **);
 extern void func_09C1A958_demo_sub(s32, Unk09C1C0C8 **);
 extern Unk09C1C0C8 *D_09C1C0C8_demo_sub;
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern s32 func_09C1A510_demo_sub();
 extern void func_09C1A550_demo_sub(s32, Unk09C1C0C8 **);
 extern s32 sceMpegInit(void);
 extern s32 sceMpegRingbufferQueryMemSize(s32);
-extern s32 sceMpegRingbufferConstruct(void *, s32, s32, s32, void *, s32);
+extern s32 sceMpegRingbufferConstruct(void *, s32, void *, s32, void *, s32);
 extern s32 sceMpegQueryMemSize(s32);
-extern s32 sceMpegCreate(void *, s32, s32, void *, s32, s32, s32);
+extern s32 sceMpegCreate(void *, void *, s32, void *, s32, s32, s32);
 extern s32 sceMpegRegistStream(void *, s32, s32);
-extern s32 sceMpegMallocAvcEsBuf(void *);
-extern s32 sceMpegInitAu(void *, s32, void *);
+extern void *sceMpegMallocAvcEsBuf(void *);
+extern s32 sceMpegInitAu(void *, void *, void *);
 extern s32 sceMpegQueryAtracEsSize(void *, void *, void *);
 extern s32 sceKernelGetThreadCurrentPriority(void);
 extern s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
@@ -37,8 +37,8 @@ extern s32 sceKernelStartThread(s32, s32, void *);
 
 void func_09C1AAB0_demo_sub(Unk09C1C0C8 *p)
 {
-    s32 ring;
-    s32 v;
+    char *ring;
+    char *v;
     s32 pri;
 
     ring = func_08898694(D_09A0B540, 0x13, 0x348A00);
@@ -46,13 +46,13 @@ void func_09C1AAB0_demo_sub(Unk09C1C0C8 *p)
     p->unk8D8 = func_08898694(D_09A0B540, 0x13, 0x112000);
     v = func_08898694(D_09A0B540, 0x13, 0x880);
     p->unk8DC = v;
-    if (v & 0x3F) {
-        p->unk8DC = v + (0x40 - (v & 0x3F));
+    if ((u32)v & 0x3F) {
+        p->unk8DC = v + (0x40 - ((u32)v & 0x3F));
     }
     v = func_08898694(D_09A0B540, 0x13, 0x4040);
     p->unk8E0 = v;
-    if (v & 0x3F) {
-        p->unk8E0 = v + (0x40 - (v & 0x3F));
+    if ((u32)v & 0x3F) {
+        p->unk8E0 = v + (0x40 - ((u32)v & 0x3F));
     }
     sceMpegInit();
     p->unk8C0 = sceMpegRingbufferQueryMemSize(0x640);

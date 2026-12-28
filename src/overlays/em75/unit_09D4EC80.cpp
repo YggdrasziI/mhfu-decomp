@@ -21,7 +21,7 @@ void Unk089BF43C::vfunc_28() {
     }
     if (this->unk84 != 0) {
         func_09B66CF8(D_09C18FD0, this->unk84);
-        *(char * *)&this->unk84 = 0;
+        this->unk84 = 0;
     }
 }
 

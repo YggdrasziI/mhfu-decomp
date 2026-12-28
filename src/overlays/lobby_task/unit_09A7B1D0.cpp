@@ -18,9 +18,9 @@ extern "C" {
 extern Unk089CC434 *D_089CC434;
 extern Unk09A0B540 *D_09A0B540;
 
-extern s32 func_08898898(Unk09A0B540 *, s32);
+extern char *func_08898898(Unk09A0B540 *, s32);
 extern void func_08898748(Unk09A0B540 *, s32);
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
@@ -30,7 +30,7 @@ extern u16 func_088C722C(Unk09A4F060 *, s32, u16);
 
 s32 func_09A7B1D0_lobby_task(Unk09B22D70 *p, u16 arg1) {
     s32 r;
-    s32 buf;
+    char *buf;
     s32 n;
     u16 id;
 
@@ -45,7 +45,7 @@ s32 func_09A7B1D0_lobby_task(Unk09B22D70 *p, u16 arg1) {
                     func_08898748(D_09A0B540, 5);
                 }
                 buf = func_08898694(D_09A0B540, 5, D_089CC434->vfunc_18(id));
-                D_089CC434->vfunc_34(id, (void *)buf, -1, 0, 0, 1);
+                D_089CC434->vfunc_34(id, buf, -1, 0, 0, 1);
                 p->unk12D8C = buf;
                 p->unk12D94 = id;
                 p->unk12D92++;

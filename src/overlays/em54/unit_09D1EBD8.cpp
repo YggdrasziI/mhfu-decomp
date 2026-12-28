@@ -18,7 +18,7 @@ void Unk089BEC5C::vfunc_28() {
     this->unk14 = 0;
     if (this->unk84 != 0) {
         func_09B66CF8(D_09C18FD0, this->unk84);
-        *(char * *)&this->unk84 = 0;
+        this->unk84 = 0;
     }
     PMF pm = &Unk09C18FD0_502C::vfunc_38;
 

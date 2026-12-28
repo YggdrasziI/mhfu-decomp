@@ -23,7 +23,7 @@ extern Unk089CC438 *D_089CC438;
 
 extern u16 func_0885ACA8(Unk08A62C50 *, u16, s16);
 extern s16 func_0885B9E0(Unk08A62C50 *, u16, s16);
-extern void func_088D893C(s32);
+extern void func_088D893C(Unk088CE05C *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09A93A50_lobby_task(Unk09B22D70_12B94 *arg0) {
@@ -32,9 +32,9 @@ void func_09A93A50_lobby_task(Unk09B22D70_12B94 *arg0) {
 
     if (arg0->unkC.unk2 > 0) {
         func_0885ACA8(D_08A62C50, id, -1);
-        func_088D893C((s32)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+        func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
     } else {
         func_0885B9E0(D_08A62C50, id, 1);
     }
-    func_088D893C((s32)player);
+    func_088D893C(player);
 }

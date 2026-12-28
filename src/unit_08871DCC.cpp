@@ -27,7 +27,7 @@ extern s32 *func_08869774(Unk08A62C7C *, s32);
 extern void func_08880CF8(Unk08A62D8C *, s32);
 extern void func_08880D64(Unk08A62D8C *, s32, u16, u16, u16, u8, s32);
 extern u8 func_08880D94(Unk08A62D8C *, u16 *, s8);
-extern void func_08880E50(Unk08A62D8C *, s16 (*)[2], u16 *, u16 *, u16 *, u8 *, s32, s32, s32);
+extern void func_08880E50(Unk08A62D8C *, s16 (*)[2], u16 *, u16 *, u16 *, u8 *, s32, s32, u32 *);
 
 void func_08871DCC(Unk08A62C7C *arg0) {
     u16 a[4];
@@ -86,7 +86,7 @@ void func_08871DCC(Unk08A62C7C *arg0) {
             vals[k] = 0;
         }
     }
-    func_08880E50(D_08A62D8C, D_089A8278, a, b, c, ids, count, 0, (s32) vals);
+    func_08880E50(D_08A62D8C, D_089A8278, a, b, c, ids, count, 0, vals);
     arg0->unk5C0 = count;
 }
 

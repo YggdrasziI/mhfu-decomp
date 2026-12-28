@@ -18,8 +18,8 @@ extern "C" {
 
 extern Unk089CC434 *D_089CC434;
 
-extern s32 func_08866B5C(Unk08A62C5C *, s32);
-extern s32 func_08866BD4(Unk08A62C5C *, s32);
+extern char *func_08866B5C(Unk08A62C5C *, s32);
+extern char *func_08866BD4(Unk08A62C5C *, s32);
 
 s32 func_088673CC(Unk08A62C5C *arg0, u16 arg1, u16 arg2) {
     s32 size;

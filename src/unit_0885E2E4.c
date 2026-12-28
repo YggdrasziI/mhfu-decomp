@@ -19,5 +19,5 @@ s32 func_0885E2E4(Unk08A62C54 *arg0, s16 arg1) {
     if (func_0885E244(arg0, arg1) == 0) {
         return 0;
     }
-    return *(u16 *)((char *)(arg1 * 12) + (s32)p + 0xAC) & 0xF;
+    return p->unkA8[arg1].unk4 & 0xF;
 }

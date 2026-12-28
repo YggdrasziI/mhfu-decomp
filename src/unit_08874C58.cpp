@@ -242,7 +242,7 @@ s32 func_08874C58(Unk08A62CB4 *arg0) {
             if (*cnt < 9999) {
                 *cnt += 1;
                 n = s2->unk1E8;
-                val = *(u16 *)((char *)(n * 2) + (s32)(char *)D_089CC438 + 0x67D80);
+                val = D_089CC438->unk4A0.unk672B8.unk628[n];
                 if (val % 100 == 0) {
                     func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 0x10, n, val / 100);
                 }

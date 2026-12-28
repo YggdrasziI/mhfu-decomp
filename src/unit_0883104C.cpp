@@ -23,7 +23,7 @@ extern u16 D_0893B208[];
 extern Unk089CC434 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B540 *D_09A0B540;
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
 
 s32 func_0883104C(Unk089CBBEC *arg0) {
     u16 id;

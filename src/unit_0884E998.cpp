@@ -13,7 +13,7 @@ typedef unsigned int u32;
 
 void Unk089BAAA8::func_0884E998(Unk089CC434_4 *arg1) {
     s32 temp_a3;
-    s32 temp_s0;
+    char *temp_s0;
     u32 temp_s3;
 
     temp_a3 = arg1->unkC;
@@ -22,5 +22,5 @@ void Unk089BAAA8::func_0884E998(Unk089CC434_4 *arg1) {
     if (arg1->unk19 != 0) {
         func_0884EC3C(temp_s3 >> 0xB);
     }
-    func_0884EA1C((char *)temp_s0, arg1->unk8, temp_s3);
+    func_0884EA1C(temp_s0, arg1->unk8, temp_s3);
 }

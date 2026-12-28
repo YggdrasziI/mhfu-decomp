@@ -11,7 +11,7 @@ typedef int s32;
 
 extern Unk089CBBE0 *D_089CBBE0;
 extern u8 func_08812144(Unk089CBBE0 *, u8, s32, s32);
-extern s32 func_08812610(Unk089CBBE0 *, s32);
+extern char *func_08812610(Unk089CBBE0 *, s32);
 extern void func_08859AE4(void *, void *, s32);
 
 void func_088C31D0(Unk09A4F060 *arg0) {

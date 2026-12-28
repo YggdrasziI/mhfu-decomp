@@ -156,7 +156,7 @@ void Unk089BD35C::func_09B6B8D8_game_task() {
         }
         this->unk14 = 0;
         func_09B66CF8_game_task(D_09C18FD0_game_task, ((Part *)this->unk84));
-        *(Part **)&this->unk84 = 0;
+        this->unk84 = 0;
         set_step3(this);
     }
 }

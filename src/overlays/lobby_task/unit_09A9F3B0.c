@@ -24,12 +24,12 @@ char *func_09A9F3B0_lobby_task(Unk09B22D70 *p, u16 idx) {
     Entry e;
 
     if (p->unk2C.unk0 != 0) {
-        char *t;
+        s32 t;
 
         memcpy(&e, p->unk2C.unk0, 8);
-        t = (char *)e.off;
+        t = e.off;
         t += idx * 8;
-        return t + p->unk12D8C;
+        return (char *)t + (s32)p->unk12D8C;
     }
     return D_09B063B8_lobby_task;
 }

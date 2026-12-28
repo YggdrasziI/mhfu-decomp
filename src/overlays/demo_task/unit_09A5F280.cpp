@@ -21,13 +21,13 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B540 *D_09A0B540;
 extern u16 D_09C1AE80[];
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
-extern s32 func_08898898(Unk09A0B540 *, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
+extern char *func_08898898(Unk09A0B540 *, s32);
 extern s32 func_0883104C(Unk089CBBEC *);
 }
 
 void Unk089BAC80::func_09A5F280_demo_task() {
-    s32 buf;
+    char *buf;
 
     switch (this->unk1C) {
     case 0:

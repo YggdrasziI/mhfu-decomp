@@ -45,7 +45,7 @@ u16 func_09AE10C8_lobby_task(Unk09B22D70_A888 *arg0, u16 arg1) {
     switch (arg0->unk3A) {
     case 0:
         if (arg1 & 0x4000) {
-            if (*(u16 *)((char *)(arg0->unk7F * 0x20) + (s32)D_089CC438 + 0x47D4) != 0xFFFF) {
+            if (D_089CC438->unk4A0.unk4334[arg0->unk7F].unk0 != 0xFFFF) {
                 arg0->unk3A++;
                 arg0->unk47 = 0;
                 arg0->unk54 = 0;

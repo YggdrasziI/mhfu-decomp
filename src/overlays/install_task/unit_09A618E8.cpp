@@ -37,7 +37,7 @@ extern "C" {
 extern Unk08A62C40 *D_08A62C40;
 extern Unk089CBBEC *D_089CBBEC;
 
-extern u8 func_08859848(Unk08A62C40 *, char *, s32, s32, s32, Unk08859848_5 *);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 }
@@ -101,7 +101,7 @@ void Unk089BAEB4::func_09A618E8_install_task(s32 x, s32 y, s32 n) {
     ps.w[14] = 0x04060002;
     ps.w[9] = 0xC9000100;
     pt.nVtx = 0;
-    func_08859848(D_08A62C40, this->unk1990, 0, 0, 0, &tex);
+    func_08859848(D_08A62C40, (UnkObj_A_50_0 *)this->unk1990, 0, 0, 0, &tex);
     pt.w[0] = 0xC2000001;
     pt.w[1] = tex.unk4 | 0xC3000000;
     pt.w[2] = (tex.unk0 & 0xFFFFFF) | 0xA0000000;

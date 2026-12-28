@@ -90,7 +90,7 @@ u8 *func_09AC1578_game_task(Unk09AC46B0 *self, u8 *p) {
             } else if (n != 0) {
                 best = buf[0];
                 flag = 0;
-                if (*(s32 *)((char *)(best * 4) + (s32)self + 0x554) == 0) {
+                if (self->unk554[best] == 0) {
                     flag = 1;
                 }
                 for (i = 1; i < n; i++) {

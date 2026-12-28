@@ -170,7 +170,7 @@ typedef struct Unk09C18FD0_502C {
     /* 0x6C */ unsigned char unk6C;
     /* 0x6D */ unsigned char unk6D;
     char pad6E[0x2];
-    /* 0x70 */ int unk70;
+    /* 0x70 */ struct UnkRec28_B *unk70; /* the part that was hit */
     /* 0x74 */ unsigned char unk74;
     /* 0x75 */ unsigned char unk75;
     /* 0x76 */ unsigned char unk76;
@@ -387,10 +387,7 @@ typedef struct Unk09D19760 {
     /* 0x19040 */ UnkObj_A_50 unk19040[3];
     /* 0x190A0 */ UnkObj_A_80 unk190A0[3];
     /* 0x19460 */ UnkObj_A_70 unk19460[3];
-    /* 0x19490 */ unsigned char unk19490;
-    /* 0x19491 */ unsigned char unk19491;
-    /* 0x19492 */ unsigned char unk19492;
-    /* 0x19493 */ unsigned char unk19493;
+    /* 0x19490 */ unsigned char unk19490[4]; /* uses of each slot, func_09C339D8 */
     char pad19494[0xC];
     /* 0x194A0 */ UnkObj_A_50 unk194A0[4];
     /* 0x19520 */ UnkObj_A_80 unk19520[4];

@@ -4,9 +4,9 @@
  * unit around it is not known yet.
  */
 
-extern int D_09A0FD84[];
+extern char *D_09A0FD84[];
 
-int func_088A6024(int i, int v) {
+int func_088A6024(int i, char *v) {
     D_09A0FD84[i] = v;
     return 0;
 }

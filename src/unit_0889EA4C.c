@@ -16,9 +16,9 @@ extern s32 func_0889ECB8(int a, int b, void *);
 extern void func_0889EC78(s32);
 extern void func_0889EC80(s32);
 extern s32 func_0889EC88(s32);
-extern void func_0889EC90(s32, s32);
+extern void func_0889EC90(s32, char *);
 extern void func_0889EC98(s32);
-extern int func_0889ECA0(int i, int v);
+extern int func_0889ECA0(int i, char *v);
 extern s32 func_0889ECA8(void *);
 extern s32 func_0889ECB0(void *, void *, s32);
 extern void func_0889EE48(s32, s32, s32);
@@ -44,11 +44,11 @@ s32 func_0889EA5C(s32 arg0) {
     return func_0889EC88(arg0);
 }
 
-void func_0889EA64(s32 arg0, s32 arg1) {
+void func_0889EA64(s32 arg0, char *arg1) {
     func_0889EC90(arg0, arg1);
 }
 
-int func_0889EA6C(int i, int v) {
+int func_0889EA6C(int i, char *v) {
     return func_0889ECA0(i, v);
 }
 

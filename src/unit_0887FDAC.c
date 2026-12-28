@@ -10,19 +10,19 @@
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-int func_0887FDAC(Unk08A62D84 *t, int i) {
+char *func_0887FDAC(Unk08A62D84 *t, int i) {
     Unk08A62D84_18 *e = &t->unk18[i];
 
     return e->unk0;
 }
 
-int func_0887FDC4(Unk08A62D84 *t, int i) {
+char *func_0887FDC4(Unk08A62D84 *t, int i) {
     Unk08A62D84_18 *e = &t->unk18[i];
 
     return e->unk4;
 }
 
-int func_0887FDDC(Unk08A62D84 *t, int i) {
+char *func_0887FDDC(Unk08A62D84 *t, int i) {
     Unk08A62D84_18 *e = &t->unk18[i];
 
     return e->unk8;

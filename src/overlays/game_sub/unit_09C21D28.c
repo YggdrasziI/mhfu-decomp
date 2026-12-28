@@ -73,7 +73,7 @@ s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
         }
         if (btn & 0x4000) {
             if (a0->unk160 == 0) {
-                if (*(u8 *)((char *)obj->unk155 + (s32)obj + 0x168) == 0) {
+                if (obj->unk168[obj->unk155] == 0) {
                     obj->unk167 = D_09CD0258_game_sub[obj->unk165][obj->unk155];
                     a0->unk156 = 0x15;
                     func_09A7BA50(D_09B22D70, 0);

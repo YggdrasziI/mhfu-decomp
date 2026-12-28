@@ -17,8 +17,8 @@ extern s32 sceKernelCreateSema(char *, s32, s32, s32, s32);
 }
 
 void Unk089BAC20::vfunc_0C() {
-    unk29300 = (s32) sceGeEdramGetAddr();
-    unk29304 = (s32) (unk29300 + sceGeEdramGetSize());
+    unk29300 = (char *)sceGeEdramGetAddr();
+    unk29304 = unk29300 + sceGeEdramGetSize();
     unk29308 = 0;
     unk2931C = sceKernelCreateSema(&D_089B2A58, 0x100, 1, 1, 0);
 }

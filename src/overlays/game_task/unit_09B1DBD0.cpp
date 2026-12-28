@@ -10,14 +10,14 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern "C" {
-extern void func_09C57BA0(char *, s32);
+extern void func_09C57BA0(UnkObj_A *, s32);
 extern void func_09CA8260(Unk09AC46B0 *);
 }
 
 void Unk089BCB48::vfunc_40() {
     u8 k;
 
-    func_09C57BA0((char *)this, 0);
+    func_09C57BA0(this, 0);
     k = this->unk1E8;
     if (k == 0x30 || k == 0x56 || k == 0x43 || k == 0x57) {
         func_09CA8260(this);

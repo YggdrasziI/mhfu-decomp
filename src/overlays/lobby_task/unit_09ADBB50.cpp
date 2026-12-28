@@ -53,7 +53,7 @@ extern u16 func_088C722C(Unk09A4F060 *, s32, u16);
 extern s32 func_09C1B318(Unk09CFB898 *);
 extern u8 func_09C1B3A0(Unk09CFB898 *);
 extern u8 func_09C1B3E8(Unk09CFB898 *, s32);
-extern u16 func_09C1B480(s32, s32);
+extern u16 func_09C1B480(Unk09CFB898 *, s32);
 extern void func_09ABE4E0_lobby_task(UnkObj_A *, s32);
 extern void func_09ADB350_lobby_task(Unk09B23A98 *, UnkObj_A *);
 extern u8 func_09ADC478_lobby_task(Unk09B23A98 *, s32, u16);
@@ -106,7 +106,7 @@ extern "C" void func_09ADBB50_lobby_task(Unk09B23A98 *arg0, u16 arg1) {
             if (obj != 0) {
                 append(D_08A62C5C, obj, 7);
                 func_09ADB350_lobby_task(arg0, obj);
-                obj->unk1E6 = func_09C1B480((s32)D_09CFB898, i);
+                obj->unk1E6 = func_09C1B480(D_09CFB898, i);
                 obj->unk481 = func_09C1B3E8(D_09CFB898, i);
                 obj->unk29A = arg1;
                 obj->vfunc_10();

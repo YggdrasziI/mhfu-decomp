@@ -121,12 +121,12 @@ static inline u8 frame_scaled(UnkObj_A *p, f32 t) {
     return func_08864348(&p->unk80, 0, t);
 }
 
-static inline s32 get_mdl(Unk09D19760 *g) {
-    return (s32)((char *)&g->unk19040[0]);
+static inline UnkObj_A_50 *get_mdl(Unk09D19760 *g) {
+    return &g->unk19040[0];
 }
 
-static inline s32 get_pal(Unk09D19760 *g) {
-    return (s32)((char *)&g->unk19460[0]);
+static inline UnkObj_A_70 *get_pal(Unk09D19760 *g) {
+    return &g->unk19460[0];
 }
 
 static inline void set_pm(Unk089BF24C *o) {
@@ -243,7 +243,7 @@ void Unk089BF24C::vfunc_20() {
             vec_add3(&tmp, &this->unkA0, &this->unkA0);
         }
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
-        func_09CAD6A8(0x1028, (UnkObj_A_50 *)get_mdl(D_09D19760), (UnkObj_A_70 *)get_pal(D_09D19760), 0x8B, 0xF, &this->unkA0, &ang,
+        func_09CAD6A8(0x1028, get_mdl(D_09D19760), get_pal(D_09D19760), 0x8B, 0xF, &this->unkA0, &ang,
                       &scl, D_09D52720_em75, D_09D52758_em75, D_09D52780_em75);
     }
     if (frame_scaled(p, D_09D527A0_em75[this->unk24]) == 1) {

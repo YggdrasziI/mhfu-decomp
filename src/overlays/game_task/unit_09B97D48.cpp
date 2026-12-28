@@ -21,7 +21,7 @@ extern void func_08884CD4(Unk08A62D8C *);
 void Unk089BD83C::vfunc_28() {
     if (this->unk84 != 0) {
         func_09B66CF8_game_task(D_09C18FD0_game_task, this->unk84);
-        *(char * *)&this->unk84 = 0;
+        this->unk84 = 0;
     }
     switch (this->unkD) {
     case 15:

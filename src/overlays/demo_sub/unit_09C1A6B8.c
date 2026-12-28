@@ -31,7 +31,7 @@ extern s32 sceMpegAvcDecode(char *, char *, s32, s32 *, s32 *);
 extern s32 sceMpegAvcDecodeStop(char *, s32, s32 *, s32 *);
 extern s32 sceMpegGetAtracAu(char *, s32, char *, s32);
 extern s32 sceMpegAtracDecode(char *, char *, s32, s32);
-extern int sceDisplaySetFrameBuf(s32, s32, s32, s32);
+extern int sceDisplaySetFrameBuf(void *, s32, s32, s32);
 extern s32 func_08897AE0(s32, s32, s32, void *);
 
 #define EVF(s) ((s)->unk830)
@@ -73,7 +73,7 @@ void func_09C1A6B8_demo_sub(s32 args, Unk09C1C0C8 **argp) {
         if (r != 0) {
             goto retry;
         }
-        fb = ((s->unk8D8 + 0x1FFF) & ~0x1FFF) + base;
+        fb = (((s32)s->unk8D8 + 0x1FFF) & ~0x1FFF) + base;
         sceMpegAvcDecode((char *)&s->unk83C, (char *)&s->unk8F8, 0, &fb, &done);
         v = s->unk8F8.unk4;
         if (v != -1) {
@@ -87,7 +87,7 @@ void func_09C1A6B8_demo_sub(s32 args, Unk09C1C0C8 **argp) {
             }
             s->unk980 = buf;
             D_08A62C40->unk801A0 = 1;
-            sceDisplaySetFrameBuf(((s->unk8D8 + 0x1FFF) & ~0x1FFF) + s->unk980 * 0x88000, 0x200, 3, 1);
+            sceDisplaySetFrameBuf((void *)((((s32)s->unk8D8 + 0x1FFF) & ~0x1FFF) + s->unk980 * 0x88000), 0x200, 3, 1);
             buf ^= 1;
         }
         if (mode != 1) {
@@ -97,7 +97,7 @@ void func_09C1A6B8_demo_sub(s32 args, Unk09C1C0C8 **argp) {
 retry:
     if (r == 0x80618001) {
         if (sceKernelPollEventFlag(EVF(s), 4, 0, 0) != NOT_MATCH) {
-            fb = ((s->unk8D8 + 0x1FFF) & ~0x1FFF) + base;
+            fb = (((s32)s->unk8D8 + 0x1FFF) & ~0x1FFF) + base;
             sceMpegAvcDecodeStop((char *)&s->unk83C, 0, &fb, &done);
             if (done != 0) {
                 s->unk980 = buf;

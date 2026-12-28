@@ -47,7 +47,7 @@ void func_09AA3E18_game_task(Unk09A652A0 *p) {
     default:
         n = ++*(u16 *)&p->unk5EC;
         if (n < 0x709) {
-            if ((s32)(*(u8 *)((char *)(p->unk5EE * 0x8C) + (s32)(char *)D_089CC438 + 0x30) != 0) != 0) {
+            if ((s32)(D_089CC438->unk30[p->unk5EE].unk0 != 0) != 0) {
                 if (p->unk5C8 == 0) {
                     return;
                 }

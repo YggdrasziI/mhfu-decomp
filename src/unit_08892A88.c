@@ -16,8 +16,8 @@ typedef unsigned char u8;
 extern Unk09A0B540 *D_09A0B540;
 extern Unk08A62C40 *D_08A62C40;
 extern u8 D_08931BFC[];
-extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
+extern char *func_08898898(Unk09A0B540 *, s32);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern u32 *func_088597FC(Unk08A62C40 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
@@ -31,7 +31,7 @@ void func_08892A88(Unk08A631A8 *arg0, Unk08A631A8_22B18 *arg1, u8 arg2, s32 arg3
     u8 t0, t1, t2, t3;
     u32 col;
 
-    func_08859848(D_08A62C40, func_08898898(D_09A0B540, 0), 1, 0, 0, &tex);
+    func_08859848(D_08A62C40, (UnkObj_A_50_0 *)func_08898898(D_09A0B540, 0), 1, 0, 0, &tex);
     p = func_088597FC(D_08A62C40);
     p[0] = 0x23000000;
     p[1] = 0xDE000000;

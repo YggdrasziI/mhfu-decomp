@@ -101,7 +101,7 @@ u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
             j = 0;
             found = 0;
             do {
-                e = (Pt *)D_09C121B0_game_task->unk88[(u8)j];
+                e = D_09C121B0_game_task->unk88[(u8)j];
                 if (e != 0 && e->h18 == o->unk29A) {
                     dist3(&e->pos, &o->unk200, &d);
                     if (!(d > e->r)) {
@@ -125,7 +125,7 @@ u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
         o->unk574 = 0xFF;
         return 0;
     }
-    e = (Pt *)D_09C121B0_game_task->unk88[sel];
+    e = D_09C121B0_game_task->unk88[sel];
     a.x = o->unk200.x;
     a.y = o->unk200.y;
     a.z = o->unk200.z;

@@ -8,6 +8,6 @@ typedef int s32;
 
 extern char D_089A6060;
 
-s32 func_08866B8C(Unk08A62C5C *arg0, s32 arg1, s32 arg2) {
+char *func_08866B8C(Unk08A62C5C *arg0, s32 arg1, s32 arg2) {
     return arg0->unk80228[0].unk14 + (arg1 * 0x1A800) + ((s32 *)&D_089A6060)[arg2];
 }

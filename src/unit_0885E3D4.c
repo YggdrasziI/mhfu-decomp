@@ -23,10 +23,10 @@ void func_0885E3D4(Unk08A62C54 *arg0, s16 arg1, s32 arg2) {
 
     if (func_0885E244(arg0, arg1) != 0) {
         if (arg2 == 0) {
-            *(u16 *)((char *)(arg1 * 12) + (s32)base + 0xAC) |= 0x10;
-            *(u16 *)((char *)(arg1 * 12) + (s32)base + 0xAC) &= ~0x20;
+            base->unkA8[arg1].unk4 |= 0x10;
+            base->unkA8[arg1].unk4 &= ~0x20;
         } else {
-            *(u16 *)((char *)(arg1 * 12) + (s32)base + 0xAC) &= ~0x10;
+            base->unkA8[arg1].unk4 &= ~0x10;
         }
     }
 }

@@ -17,7 +17,7 @@ s32 func_09C29598_game_sub(void)
 {
     Unk089CC438_6A238 *p = &D_089CC438->unk4A0.unk69D98;
     u8 n = (char)p->unk4;
-    if (n > 0 && *(u16 *)((char *)(n * 16) + (s32)p + 0x48) != 0) {
+    if (n > 0 && p->unk58[n - 1][0] != 0) {
         return 1;
     }
     return 0;

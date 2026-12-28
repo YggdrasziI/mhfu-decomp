@@ -68,7 +68,7 @@ typedef struct Unk08A62D8C_8B34 {
     /* 0x10 */ unsigned short unk10;
     /* 0x12 */ short unk12;
     /* 0x14 */ int unk14; /* number of elements of unk0 and unk8 */
-    /* 0x18 */ int unk18[2];
+    /* 0x18 */ char *unk18[2];
 } Unk08A62D8C_8B34;
 
 typedef struct Unk08A62D8C_8B54 {
@@ -113,7 +113,7 @@ typedef struct Unk08A62D94_0 {
 
 /* a file in memory; 0x10 bytes */
 typedef struct Unk08A62D94_30 {
-    /* 0x0 */ int unk0; /* address */
+    /* 0x0 */ char *unk0; /* address */
     /* 0x4 */ int unk4; /* size of the place */
     /* 0x8 */ int unk8; /* size of the file */
     /* 0xC */ unsigned short unkC; /* file, 0xFFFF for none */
@@ -141,9 +141,9 @@ typedef struct Unk08A62D94 {
 
 /* a bank of sounds; 0x14 bytes */
 typedef struct Unk08A62D84_18 {
-    /* 0x00 */ int unk0; /* addresses of its three files */
-    /* 0x04 */ int unk4;
-    /* 0x08 */ int unk8;
+    /* 0x00 */ char *unk0; /* addresses of its three files */
+    /* 0x04 */ char *unk4;
+    /* 0x08 */ char *unk8;
     /* 0x0C */ unsigned short unkC; /* the three files, 0xFFFF for none */
     /* 0x0E */ unsigned short unkE;
     /* 0x10 */ unsigned short unk10;
@@ -161,7 +161,7 @@ struct Unk08A62D84 : public UnkSingleton<Unk08A62D84, &D_08A62D84> {
 #else
 typedef struct Unk08A62D84 {
 #endif
-    /* 0x0 */ int unk0; /* memory: address */
+    /* 0x0 */ char *unk0; /* memory: address */
     /* 0x4 */ int unk4; /* size */
     /* 0x8 */ int unk8; /* line of D_089AC454, -1 for none */
     char padC[0x4];

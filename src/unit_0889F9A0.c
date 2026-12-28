@@ -5,10 +5,10 @@
 
 typedef int s32;
 
-extern s32 D_09A0D138;
-extern void func_088A0BEC(s32, s32, s32, void *);
+extern char *D_09A0D138;
+extern void func_088A0BEC(char *, s32, s32, void *);
 
-s32 func_0889F9A0(s32 arg0, s32 arg1, s32 arg2, char *arg3) {
+s32 func_0889F9A0(char *arg0, s32 arg1, s32 arg2, char *arg3) {
     D_09A0D138 = arg0;
     func_088A0BEC(arg0, arg1, arg2, arg3);
     return 0;

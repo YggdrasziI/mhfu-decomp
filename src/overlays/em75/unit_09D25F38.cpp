@@ -13,7 +13,7 @@ typedef float f32;
 
 extern "C" {
 extern void func_09C898E0(Unk09AC46B0 *, s32, s32);
-extern void func_09C57BA0(char *, s32);
+extern void func_09C57BA0(UnkObj_A *, s32);
 extern void func_09D21CA8_em75(Unk089BB69C *);
 }
 
@@ -29,5 +29,5 @@ void Unk089BB69C::vfunc_40() {
         func_09C898E0(this, 0x20, 0);
         break;
     }
-    func_09C57BA0((char *)this, 0);
+    func_09C57BA0(this, 0);
 }

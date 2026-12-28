@@ -37,7 +37,7 @@ SET_STATE(set_E68, &Unk09C18FD0_502C::vfunc_28)
 SET_STATE(set_E78, &Unk09C18FD0_502C::vfunc_28)
 
 static inline void move_node2(Unk089BD3A0 *o, Unk09BFE6E0 *row) {
-    if (((char *)o->unk84) != 0) {
+    if ((o->unk84) != 0) {
         char *e = (char *)o + 0xF0;
 
         if (row->unk1 == 0x62) {

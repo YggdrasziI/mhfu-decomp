@@ -10,7 +10,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern s32 func_08812308(Unk089CBBE0 *arg0);
-extern s32 func_088123C8(Unk089CBBE0 *arg0);
+extern char *func_088123C8(Unk089CBBE0 *arg0);
 extern s32 func_08812338(Unk089CBBE0 *arg0, s32 arg1);
 extern void func_088124D8(Unk089CBBE0 *arg0, u32 arg1, s32 arg2);
 
@@ -51,7 +51,7 @@ s32 func_08811E18(Unk089CBBE0 *arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4, u16
         s->unk0 = ((u16)arg2 + 31) / 32 * 32;
         s->unk2 = ((u16)arg3 + 7) / 8 * 8;
         arg2 = s->unk0 * s->unk2 / 2 / 128;
-        if ((s->unkC = func_088123C8(arg0)) == -1) {
+        if ((s->unkC = func_088123C8(arg0)) == (char *)-1) {
             return 0xFF;
         }
         break;
@@ -59,7 +59,7 @@ s32 func_08811E18(Unk089CBBE0 *arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4, u16
         s->unk0 = ((u16)arg2 + 15) / 16 * 16;
         s->unk2 = ((u16)arg3 + 7) / 8 * 8;
         arg2 = s->unk0 * s->unk2 / 128;
-        if ((s->unkC = func_088123C8(arg0)) == -1) {
+        if ((s->unkC = func_088123C8(arg0)) == (char *)-1) {
             return 0xFF;
         }
         break;
@@ -79,7 +79,7 @@ s32 func_08811E18(Unk089CBBE0 *arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4, u16
         s->unk4 = arg0->unk450 + (r << 7);
     } else {
         r = (u32)arg6 >> 7;
-        s->unk4 = arg6 + arg0->unk450;
+        s->unk4 = (char *)arg6 + (s32)arg0->unk450;
     }
     func_088124D8(arg0, r, arg2);
     e->unk2 = arg2;

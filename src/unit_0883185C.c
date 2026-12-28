@@ -45,8 +45,8 @@ extern Unk08A62C40 *D_08A62C40;
 extern Unk09A0B540 *D_09A0B540;
 extern Unk089CBBE0 *D_089CBBE0;
 extern u32 *func_088597FC(Unk08A62C40 *);
-extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
+extern char *func_08898898(Unk09A0B540 *, s32);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
 extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
@@ -67,7 +67,7 @@ void func_0883185C(Unk089CBBEC *arg0, Sprite *arg1) {
     n = 0;
     p = func_088597FC(D_08A62C40);
     if (arg1->u.flags & 0x8000) {
-        func_08859848(D_08A62C40, func_08898898(D_09A0B540, arg1->id),
+        func_08859848(D_08A62C40, (UnkObj_A_50_0 *)func_08898898(D_09A0B540, arg1->id),
                       arg1->u.b.idx, 0, 0, &tex);
         p[0] = 0xC2000001;
         p[1] = tex.unk4 | 0xC3000000;

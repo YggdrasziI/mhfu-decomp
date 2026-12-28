@@ -38,7 +38,7 @@ void func_09AA8FB0_lobby_task(Unk09B23698 *o) {
         o->unk2A = 1;
     } else {
         *(char **)&o->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC0_lobby_task);
-        k = *(u8 *)((char *)(o->unk1C * 12) + (s32)(char *)D_089CC438 + 0x549);
+        k = D_089CC438->unk4A0.unkA8[o->unk1C].unk1;
         func_09AA16F8_lobby_task(o, k);
         if ((k == 5 || k == 6) && D_089CC438->unk4A0.unk20[0].unk1 != k) {
             *(char **)&o->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC4_lobby_task);

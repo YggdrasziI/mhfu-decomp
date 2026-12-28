@@ -118,7 +118,7 @@ void Unk089BF044::vfunc_10(Unk09D19760_19BC0 *pos) {
     mtx_identity(&m2);
     rot_y4(&m2, ang);
     mul33(&m, &m2, &m);
-    ang = 1.5707964f * (f32)(u32)this->unk64;
+    ang = 1.5707964f * (f32)this->unk64;
     mtx_identity(&m3);
     rot_z4(&m3, ang);
     mul33(&m, &m3, &m);

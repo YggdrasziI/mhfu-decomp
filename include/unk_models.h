@@ -15,10 +15,10 @@ typedef struct Unk08A62C5C_800A8 {
 typedef struct Unk08A62C5C_80228 {
     /* 0x0 */ int unk0; /* size, used and address of a block of the heap D_09A0B540 */
     /* 0x4 */ int unk4;
-    /* 0x8 */ int unk8;
+    /* 0x8 */ char *unk8;
     /* 0xC */ int unkC; /* the same for a block of D_089CBBE0 */
     /* 0x10 */ int unk10;
-    /* 0x14 */ int unk14;
+    /* 0x14 */ char *unk14;
 } Unk08A62C5C_80228;
 
 /* Object of D_08A62C5C: the objects in play, in 15 lists, and the parts of the models of the
@@ -41,7 +41,7 @@ typedef struct Unk08A62C5C {
     /* 0x800A4 */ unsigned char unk800A4;
     /* 0x800A8 */ Unk08A62C5C_800A8 unk800A8[48]; /* the parts, 8 for each character */
     /* 0x80228 */ Unk08A62C5C_80228 unk80228[2];
-    /* 0x80258 */ int unk80258[48]; /* address of each part */
+    /* 0x80258 */ char *unk80258[48]; /* address of each part */
     /* 0x80318 */ int unk80318[48]; /* its size */
     /* 0x803D8 */ unsigned char unk803D8[48]; /* its state */
     /* 0x80408 */ unsigned short unk80408[48]; /* its file, 0xFFFF for none */

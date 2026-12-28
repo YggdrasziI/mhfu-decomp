@@ -10,14 +10,14 @@
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 func_08812610(Unk089CBBE0 *, s32);
+extern char *func_08812610(Unk089CBBE0 *, s32);
 
-void func_0881246C(Unk089CBBE0 *arg0, u32 arg1) {
-    s32 base;
+void func_0881246C(Unk089CBBE0 *arg0, char *arg1) {
+    char *base;
     u32 off;
 
     base = func_08812610(arg0, 0x2D);
-    if (base != -1) {
+    if (base != (char *)-1) {
         off = arg1 - base;
         ((u32 *)((char *)arg0 + 0xC58))[off >> 15] &= ~(1 << ((off >> 10) & 0x1F));
     }

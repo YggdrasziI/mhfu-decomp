@@ -74,7 +74,7 @@ extern void func_088DB49C(Unk09A4F0C4 *, s32);
         var = r; \
     }
 
-static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
+static inline char *entry_value(Unk09A4F0D0 *tbl, s32 i) {
     if (tbl->unk0[i].unk0 & 2) {
         return tbl->unk0[i].unk4;
     }
@@ -84,7 +84,7 @@ static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
 Unk088CE05C *func_088DB608(Unk09A4F0C4 *arg0, s32 arg1) {
     Unk088CE05C *obj;
     s32 flags;
-    s32 v;
+    char *v;
     Unk08A62C5C *g;
     s32 r;
 
@@ -119,7 +119,7 @@ Unk088CE05C *func_088DB608(Unk09A4F0C4 *arg0, s32 arg1) {
         r = arg1 + 1;
         v = entry_value(D_09A4F0D0, r);
         if (v != 0) {
-            *(s32 *)&obj->unk80.unk12C = v;
+            obj->unk80.unk12C = v;
         }
         obj->unk1E6 = arg1;
         obj->vfunc_10();

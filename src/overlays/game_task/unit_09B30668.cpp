@@ -14,16 +14,16 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern "C" void func_09C57BA0(char *, s32);
+extern "C" void func_09C57BA0(UnkObj_A *, s32);
 extern "C" void func_09AAEBA0_game_task(Unk09AC46B0 *arg0);
 
 void Unk089BCC44::vfunc_40() {
     Unk09AC46B0 *p = this;
 
     if (this->vfunc_54() == 0) {
-        func_09C57BA0((char *)p, 3);
+        func_09C57BA0(p, 3);
     } else {
-        func_09C57BA0((char *)p, 0);
+        func_09C57BA0(p, 0);
     }
     if (p->unk1E8 == 0x59) {
         func_09AAEBA0_game_task(p);

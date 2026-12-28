@@ -92,7 +92,7 @@ s8 func_09C3A820_game_sub(Unk09D1A060 *o, Vec *a, Vec *b, Vec *c, f32 r, u16 fla
                     if (func_09C3B6C0_game_sub(o, e) != 1) {
                         if (n == 0 || func_09C3B728_game_sub(o, e, n) != 1) {
                             if (func_09C3B7D0_game_sub(o, &s, buf) == 1) {
-                                o->unk258[n] = (s32)e;
+                                o->unk258[n] = e;
                                 n++;
                             }
                             func_09C3B6F8_game_sub(o, e);

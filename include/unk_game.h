@@ -462,7 +462,7 @@ typedef struct Unk089CC438 {
     char pad421[0x1];
     /* 0x422 */ unsigned char unk422;
     /* 0x423 */ unsigned char unk423;
-    /* 0x424 */ int unk424;
+    /* 0x424 */ char *unk424;
     char pad428[0x54];
     /* 0x47C */ int unk47C;
     /* 0x480 */ unsigned char unk480;

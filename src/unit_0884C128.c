@@ -30,8 +30,8 @@ void func_0884C128(Unk089CBFFC *arg0) {
     cmd[0] = 0xCC000000;
     cmd[1] = (surf.unk8 & 0xFFFFFF) | 0xB2000000;
     cmd[2] = ((surf.unk8 & 0xFF000000) >> 8) | 0xB3000100;
-    cmd[3] = (arg0->unk218 & 0xFFFFFF) | 0xB4000000;
-    cmd[4] = ((arg0->unk218 & 0xFF000000) >> 8) | 0xB5000100;
+    cmd[3] = ((u32)arg0->unk218 & 0xFFFFFF) | 0xB4000000;
+    cmd[4] = (((u32)arg0->unk218 & 0xFF000000) >> 8) | 0xB5000100;
     cmd[5] = 0xEB000000;
     cmd[6] = 0xEC000000;
     cmd[7] = 0xEE043CFF;

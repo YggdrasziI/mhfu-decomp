@@ -107,7 +107,7 @@ void func_08844FC8(Unk089CBBEC *arg0, u16 a, f32 x, f32 y, f32 z, s32 idx) {
     h = (idx == D_089CC438->unk28) ? 0x92 : 0x97;
     k = (idx & 3) * 4;
     func_0882CC9C(arg0, pts, D_0893ABAC[k], D_0893ABAD[k], D_0893ABAE[k], h);
-    if (*(s16 *)((char *)(idx * 2) + (s32)arg0 + 0x56C) >= 0) {
-        func_08845270(arg0, (s32)x, (s32)y, *(s16 *)((char *)(idx * 2) + (s32)arg0 + 0x56C), *(s32 *)&D_0893ABAC[k]);
+    if (arg0->unk56C[idx] >= 0) {
+        func_08845270(arg0, (s32)x, (s32)y, arg0->unk56C[idx], *(s32 *)&D_0893ABAC[k]);
     }
 }

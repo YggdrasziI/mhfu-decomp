@@ -17,9 +17,9 @@ extern char D_089B1F44[];
 extern char D_089B1F4C[];
 extern char D_089B1F54[];
 extern char D_089B1F88[];
-extern s32 D_09A0B560;
+extern char *D_09A0B560;
 
-void func_0889E848(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_0889E848(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
     printf(D_089B1F44);
     printf(D_089B1F4C);
     printf(D_089B1F54, D_089B1F88, 1, 8);

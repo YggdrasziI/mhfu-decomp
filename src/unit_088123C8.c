@@ -6,16 +6,16 @@
 
 typedef int s32;
 
-extern s32 func_08812610(Unk089CBBE0 *, s32);
+extern char *func_08812610(Unk089CBBE0 *, s32);
 
-s32 func_088123C8(Unk089CBBE0 *arg0) {
-    s32 base;
+char *func_088123C8(Unk089CBBE0 *arg0) {
+    char *base;
     s32 i;
     s32 bit;
     s32 *p;
 
     base = func_08812610(arg0, 0x2D);
-    if (base != -1) {
+    if (base != (char *)-1) {
         i = 0;
         do {
             bit = 1 << (i % 32);
@@ -27,5 +27,5 @@ s32 func_088123C8(Unk089CBBE0 *arg0) {
             i++;
         } while (i < 32);
     }
-    return -1;
+    return (char *)-1;
 }

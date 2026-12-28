@@ -6,12 +6,12 @@
 typedef int s32;
 typedef unsigned int u32;
 
-extern char D_09A0FD84;
+extern char *D_09A0FD84[16];
 
 char *func_088A6040(s32 arg0, u32 arg1) {
     char *temp_v1;
 
-    temp_v1 = (char *) (((s32 *)&D_09A0FD84)[arg0]);
+    temp_v1 = D_09A0FD84[arg0];
     if (temp_v1 == 0) {
         return 0;
     }

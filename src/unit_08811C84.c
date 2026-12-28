@@ -21,7 +21,7 @@ extern s32 func_08811E18(Unk089CBBE0 *, s32, s32, u16, u16, u16, s32);
 void func_08811C84(Unk089CBBE0 *m) {
     s32 i;
 
-    m->unk450 = (s32)sceGeEdramGetAddr();
+    m->unk450 = sceGeEdramGetAddr();
     m->unk454 = (s32)sceGeEdramGetSize();
     for (i = 0; i < 0x2E; i++) {
         m->unk0[i].unk0 = i;

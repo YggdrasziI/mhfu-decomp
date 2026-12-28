@@ -23,7 +23,7 @@ extern Unk089CC434 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09A0B540 *D_09A0B540;
-extern s32 func_08898898(Unk09A0B540 *, s32);
+extern char *func_08898898(Unk09A0B540 *, s32);
 extern u8 func_08831188(Unk089CBBEC *);
 
 u8 func_09C1A130_demo_sub(Unk09C1B720 *arg0) {

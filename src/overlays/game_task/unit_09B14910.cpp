@@ -12,11 +12,11 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern "C" void func_09C57BA0(char *, s32);
+extern "C" void func_09C57BA0(UnkObj_A *, s32);
 extern "C" void func_09AB0BC8_game_task(Unk09AC46B0 *);
 
 void Unk089BC854::vfunc_40() {
-    func_09C57BA0((char *)this, 0);
+    func_09C57BA0(this, 0);
     if ((bool)(this->unk1E8 == 0x50) == 1) {
         func_09AB0BC8_game_task(this);
     }

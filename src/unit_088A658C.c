@@ -28,9 +28,9 @@ typedef struct {
 
 extern s32 func_088A5B50(s32, void *, s32);
 extern s32 *func_088A5ECC(s32, void *, s32);
-extern s32 func_088A4C54(u32);
-extern s32 func_088A5454(s32, u8);
-extern s32 func_088A5548(char *, s32, u8, u8, u8);
+extern char *func_088A4C54(u32);
+extern s32 func_088A5454(char *, u8);
+extern s32 func_088A5548(char *, char *, u8, u8, u8);
 extern s32 func_088A4BE8(s32);
 extern s32 func_088A5774(R *, char *, u8, s32);
 extern s32 func_088A6F30(R *, R *);
@@ -63,7 +63,7 @@ void func_088A6628(s32 a, s32 b, s32 c) {
 s32 func_088A6690(R *arg0, u16 arg1) {
     char buf[0x10] = { 0 };
     R r;
-    s32 h;
+    char *h;
     s32 n;
     s32 i;
     s32 ret;

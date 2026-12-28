@@ -76,7 +76,7 @@ extern "C" void func_09CA7BC8_game_sub(Unk089BE020 *o)
     {
         vec_copy(&o->unk10, (Vec *)&o->unk80);
         o->unk64 += 0x1B4;
-        a = 6.2831855f * (360.0f * (f32)(u32)o->unk64 / 65536.0f / 360.0f);
+        a = 6.2831855f * (360.0f * (f32)o->unk64 / 65536.0f / 360.0f);
         o->unk10.x = o->unk70.x + 35.0f * sin_vfpu(8.0f * a);
         o->unk10.y = o->unk70.y + 15.0f * sin_vfpu(4.0f * a);
         o->unk10.z = o->unk70.z + 20.0f * sin_vfpu(5.0f * a);

@@ -62,9 +62,9 @@ typedef struct Unk09D1A060 {
     /* 0x228 */ signed char unk228; /* number of elements of unk290 */
     /* 0x229 */ signed char unk229;
     char pad22A[0x2];
-    /* 0x22C */ int unk22C[10]; /* triangles already seen, func_09C3B6F8 */
+    /* 0x22C */ struct Unk09C3B6F8_1 *unk22C[10]; /* triangles already seen, func_09C3B6F8 */
     /* 0x254 */ int unk254; /* number of elements of unk22C */
-    /* 0x258 */ int unk258[10]; /* triangles met, func_09C3B728 */
+    /* 0x258 */ struct Unk09C3B6F8_1 *unk258[10]; /* triangles met, func_09C3B728 */
     /* 0x280 */ signed char unk280[0x10];
     /* 0x290 */ Unk09D1A060_290 unk290[10];
     /* 0x8D0 */ unsigned char unk8D0; /* cells to look at: first and last, func_09C3B4C0 */

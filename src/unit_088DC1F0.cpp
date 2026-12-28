@@ -38,20 +38,20 @@ extern "C" {
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk08A62C5C *D_08A62C5C;
 
-extern s32 func_08859B44(void *, s32, s32);
-extern void func_08862510(UnkObj_A *, s32, UnkObj_A_50_0 *, s32);
+extern char *func_08859B44(void *, s32, s32);
+extern void func_08862510(UnkObj_A *, void *, UnkObj_A_50_0 *, char *);
 extern void func_088626D0(UnkObj_A *, Unk08A62C5C *, UnkObj_A_50_0 *);
-extern s32 func_08862710(UnkObj_A_50_0 *);
+extern char *func_08862710(UnkObj_A_50_0 *);
 extern s32 func_0886271C(UnkObj_A_50_0 *);
 extern s32 func_088627AC(UnkObj_A_50_0 *);
-extern s32 func_08866B8C(Unk08A62C5C *, s32, s32);
-extern char *func_088B89B0(s32, s32);
-extern s32 func_088B8A0C(s32, s32);
+extern char *func_08866B8C(Unk08A62C5C *, s32, s32);
+extern char *func_088B89B0(char *, s32);
+extern s32 func_088B8A0C(char *, s32);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
-extern s32 sceDmacMemcpy(s32, s32, s32);
+extern s32 sceDmacMemcpy(void *, void *, s32);
 extern s32 func_088DC40C(UnkObj_A_80 *, UnkObj_A_80_110 *, void *, float, float, float);
 
-static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
+static inline char *entry_value(Unk09A4F0D0 *tbl, s32 i) {
     if (tbl->unk0[i].unk0 & 2) {
         return tbl->unk0[i].unk4;
     }
@@ -61,19 +61,20 @@ static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
 void func_088DC1F0(Unk09A4F0C4 *arg0, Unk09A652A0 *arg1) {
     UnkObj_A_50_0 *part;
     UnkObj_A_50_0 *part2;
-    s32 dst;
-    s32 res2;
+    char *dst;
+    char *res2;
     s32 size;
     s32 n;
     s32 idx = 8;
     s32 size2;
-    s32 res;
+    char *res;
+    char *mem;
 
     res = entry_value(D_09A4F0D0, idx);
     part = (UnkObj_A_50_0 *)func_088B89B0(res, 1);
     n = part->unk1C;
     size = func_088627AC(part) * 16;
-    n = func_08859B44((char *)&D_08A62C5C->unk80000, size + n * 8, 0x10);
+    mem = func_08859B44((char *)&D_08A62C5C->unk80000, size + n * 8, 0x10);
     res2 = entry_value(D_09A4F0D0, idx);
     func_088B8A0C(res2, 1);
     part2 = (UnkObj_A_50_0 *)func_088B89B0(res2, 1);
@@ -81,7 +82,7 @@ void func_088DC1F0(Unk09A4F0C4 *arg0, Unk09A652A0 *arg1) {
     size2 = func_0886271C(part2);
     sceKernelDcacheWritebackInvalidateAll();
     sceDmacMemcpy(dst, func_08862710(part2), size2);
-    func_08862510(arg1, n, part, dst);
+    func_08862510(arg1, mem, part, dst);
 
     part2 = (UnkObj_A_50_0 *)func_088B89B0(res, 0);
     n = *(s32 *)((char *)part2 + 4);

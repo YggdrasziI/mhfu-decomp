@@ -73,8 +73,8 @@ extern s16 D_089B2AF0[];
 extern f32 D_089B2B00[];
 extern s16 D_089B2B30;
 
-extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
+extern char *func_08898898(Unk09A0B540 *, s32);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_08890E08(Unk08A631A8 *, s8);
@@ -185,7 +185,7 @@ void Unk089BAC20::func_088B8A58() {
     b.w[1] = 0xDE000000;
     submitA(D_08A62C40, &b, 2);
 
-    func_08859848(D_08A62C40, func_08898898(D_09A0B540, 0), 0, 0, 0, &tex);
+    func_08859848(D_08A62C40, (UnkObj_A_50_0 *)func_08898898(D_09A0B540, 0), 0, 0, 0, &tex);
     d.w[0] = 0xC2000001;
     d.w[1] = tex.unk4 | 0xC3000000;
     d.w[2] = (tex.unk0 & 0xFFFFFF) | 0xA0000000;

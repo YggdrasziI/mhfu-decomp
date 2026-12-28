@@ -28,35 +28,35 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CBBE0 *D_089CBBE0;
 extern Unk09D19760 *D_09D19760;
 extern u32 D_09BB8830_game_task[];
-s32 func_088DDF94(Unk09A4F0D0 *, s32);
-char *func_088B89B0(s32, s32);
+char *func_088DDF94(Unk09A4F0D0 *, s32);
+char *func_088B89B0(char *, s32);
 s32 func_088627AC(UnkObj_A_50_0 *);
 UnkObj_A_80_110 *func_08859B44(void *, s32, s32);
 s8 func_088DE060(Unk09A4F0D0 *, s32);
-s32 func_08812610(Unk089CBBE0 *, s32);
+char *func_08812610(Unk089CBBE0 *, s32);
 u32 func_0886271C(UnkObj_A_50_0 *);
 void func_09AB4658_game_task(Unk09C121B0 *, s32, u32);
 void sceKernelDcacheWritebackInvalidateAll(void);
 char *func_08862710(UnkObj_A_50_0 *);
-s32 sceDmacMemcpy(s32, char *, u32);
-void func_08862510(char *, void *, char *, s32);
+s32 sceDmacMemcpy(void *, void *, u32);
+void func_08862510(char *, void *, UnkObj_A_50_0 *, char *);
 s32 func_09AB4368_game_task(void *, void *, char *, f32, f32, f32);
 s32 func_09AB3FE8_game_task(void *, void *, char *, f32, f32, f32);
-void func_088626D0(char *, Unk08A62C5C *, char *);
-void func_09C339D8(Unk09D19760 *, s32, s32);
+void func_088626D0(char *, Unk08A62C5C *, UnkObj_A_50_0 *);
+void func_09C339D8(Unk09D19760 *, char *, s32);
 void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id);
 }
 
 void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id)
 {
     char *pos;
-    s32 res;
+    char *res;
     UnkObj_A_50_0 *hdr;
     void *buf;
     s32 w;
     s8 kind;
     u8 slot;
-    s32 dst;
+    char *dst;
     u32 size;
     char *e;
     s32 n;
@@ -74,7 +74,7 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id)
     kind = func_088DE060(D_09A4F0D0, id);
     slot = kind + 0x25;
     dst = func_08812610(D_089CBBE0, slot);
-    if (dst == -1) {
+    if (dst == (char *)-1) {
         size = func_0886271C(hdr);
         if (kind < 2) {
             e = (char *)(kind * 0x2C) + (s32)D_08A62C7C;
@@ -100,7 +100,7 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id)
         sceKernelDcacheWritebackInvalidateAll();
         sceDmacMemcpy(dst, func_08862710(hdr), size);
     }
-    func_08862510((char *)obj, buf, (char *)hdr, dst);
+    func_08862510((char *)obj, buf, (UnkObj_A_50_0 *)hdr, dst);
 
     p = (UnkObj_A_50_0 *)func_088B89B0(res, 0);
     cnt = *(s32 *)((char *)p + 4);
@@ -117,7 +117,7 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id)
     }
 
     p = (UnkObj_A_50_0 *)func_088B89B0(res, 2);
-    func_088626D0((char *)obj, (Unk08A62C5C *)(func_08859B44(&D_08A62C5C->unk80000, p->unk8 << 5, 0x10)), (char *)p);
+    func_088626D0((char *)obj, (Unk08A62C5C *)(func_08859B44(&D_08A62C5C->unk80000, p->unk8 << 5, 0x10)), (UnkObj_A_50_0 *)p);
     obj->unk80.unk12C = func_088B89B0(res, 3);
     obj->vfunc_24(0, obj->vfunc_20(0), -1);
     func_09C339D8(D_09D19760, res, (u8)func_088DE060(D_09A4F0D0, id));

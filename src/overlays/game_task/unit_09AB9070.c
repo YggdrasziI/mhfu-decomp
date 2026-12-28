@@ -412,7 +412,7 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
         found = 0;
         if (g->unk208 != 0) {
             for (k = 0; k < 32; k++) {
-                e = (Ent *)g->unk88[k];
+                e = g->unk88[k];
                 if (e != 0 && e->b14 == o->unk50C && e->b15 == o->unk50E) {
                     found = 1;
                     out->x = e->p.x;

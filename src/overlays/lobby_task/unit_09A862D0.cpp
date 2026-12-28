@@ -39,8 +39,8 @@ extern u16 D_09B052F8_lobby_task;
 extern void *memset(void *, int, u32);
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
-extern s32 func_08898898(Unk09A0B540 *, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
+extern char *func_08898898(Unk09A0B540 *, s32);
 extern void func_0889A008(Unk09A0B544 *);
 extern void func_088BA760(Unk09A44C60 *, s32, char *);
 extern s32 func_088BEEC0(Unk09A44C60 *);
@@ -114,11 +114,11 @@ void func_09A862D0_lobby_task(Unk09B23820 *o) {
         func_09A87428_lobby_task(o);
         memset((char *)o->unk8CC, 0, 0x12);
         memset((char *)o->unk8DE, 0, 0x42);
-        if (*(s32 *)&o->unk70 == 0) {
-            *(s32 *)&o->unk70 = func_08898898(D_09A0B540, 0x19);
-            *(s32 *)&o->unk70 = func_08898694(D_09A0B540, 0x19, 0x20000);
+        if (*(char **)&o->unk70 == 0) {
+            *(char **)&o->unk70 = func_08898898(D_09A0B540, 0x19);
+            *(char **)&o->unk70 = func_08898694(D_09A0B540, 0x19, 0x20000);
         }
-        *(s32 *)&o->unk74 = *(s32 *)&o->unk70;
+        *(char **)&o->unk74 = *(char **)&o->unk70;
         if (func_09A8E150_lobby_task(o) != 1 && o->unk69 != 5) {
             func_088BA760(D_09A44C60, 0, 0);
         }

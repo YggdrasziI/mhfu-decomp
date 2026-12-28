@@ -19,7 +19,7 @@ extern "C" {
 extern Unk08A62C5C *D_08A62C5C;
 extern int memset(void *, s32, s32);
 extern void *func_08859B44(void *, s32, s32);
-extern void func_08859C40(void *, void *);
+extern void func_08859C40(void *, char *);
 extern void func_088DC1F0(Unk09A4F0C4 *, Unk09A652A0 *);
 extern void func_088DB488(Unk09A4F0C4 *, Unk088CE05C *, s32);
 
@@ -35,7 +35,7 @@ void func_088DC774(Unk09A4F0C4 *arg0) {
         memset((char *) tmp, 0, sizeof(Unk089BB330));
         v = new (tmp) Unk089BB330;
         if (v == 0) {
-            func_08859C40(&g->unk80000, tmp);
+            func_08859C40(&g->unk80000, (char *)tmp);
         }
         o = v;
     } else {

@@ -29,16 +29,16 @@ extern s32 sceMpegGetAvcAu(char *, s32, char *, s32);
 extern s32 sceMpegAvcDecode(char *, char *, s32, s32 *, s32 *);
 extern s32 sceMpegAvcDecodeStop(char *, s32, s32 *, s32 *);
 extern s32 sceMpegGetAtracAu(char *, s32, char *, s32);
-extern s32 sceMpegAtracDecode(char *, char *, s32, s32);
-extern int sceDisplaySetFrameBuf(s32, s32, s32, s32);
-extern s32 func_08897AE0(s32, s32, s32, s32);
+extern s32 sceMpegAtracDecode(char *, char *, char *, s32);
+extern int sceDisplaySetFrameBuf(void *, s32, s32, s32);
+extern s32 func_08897AE0(s32, s32, s32, void *);
 
 #define EVF(s) ((s)->unk830)
 #define NOT_MATCH 0x800201AF
 
 void func_09C1A958_demo_sub(s32 args, Unk09C1C0C8 **argp) {
     Unk09C1C0C8 *s;
-    s32 out;
+    char *out;
     u8 buf;
     s32 first;
     s32 r;

@@ -48,12 +48,12 @@ void func_09A68038_download_task(Unk09AA8F18 *e, Unk09AA8F18 *c, Unk09A68228_r *
             strncpy(D_09AB6928_download_task, func_09A93D80_download_task(2, 6), 0x200);
             break;
         }
-        out->unk0 = (s32)D_09AB6928_download_task;
+        out->unk0 = D_09AB6928_download_task;
         break;
     case 7:
         func_09A65AC8_download_task(&D_09AA9140_download_task, e->unk10C.unk0_b.unk0, &e->unk108, 0);
         strncpy(D_09AB6928_download_task, func_09A93D80_download_task(2, 0), 0x200);
-        out->unk0 = (s32)D_09AB6928_download_task;
+        out->unk0 = D_09AB6928_download_task;
         break;
     }
     out->unk4 = e->unk128;

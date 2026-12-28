@@ -244,7 +244,7 @@ extern "C" s32 func_09C224C0_game_sub(Unk09CFBBC8 *p)
                                 D_089CC438->unk4A0.unk6974C[idx].unk0 = 4;
                             }
                             D_089CC438->unk4A0.unk6974C[idx].unk10 = 0;
-                            *(u8 *)((char *)idx + (s32)(char *)D_089CC438 + 0x6A19D) = 0;
+                            D_089CC438->unk4A0.unk69CFD[idx] = 0;
                             func_09C267D0_game_sub((char *)p, &p->unk280.unk0);
                             func_09C26678_game_sub(p);
                         }

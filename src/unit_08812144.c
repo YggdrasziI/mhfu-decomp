@@ -18,7 +18,7 @@ u8 func_08812144(Unk089CBBE0 *arg0, u8 arg1, s32 arg2, s32 arg3) {
     u32 n;
     s32 r;
     u32 blk;
-    s32 *p;
+    Unk089CBBE0_0_4 *p;
 
     if (arg1 == 0xFF) {
         arg1 = func_08812308(arg0);
@@ -31,16 +31,16 @@ u8 func_08812144(Unk089CBBE0 *arg0, u8 arg1, s32 arg2, s32 arg3) {
         return 0xFF;
     }
     n = (u32)(arg2 + 0x7F) >> 7;
-    p = (s32 *)&e->unk4;
+    p = &e->unk4;
     if (arg3 == -1) {
         r = func_08812338(arg0, n);
         if (r == -1) {
             return 0xFF;
         }
-        p[1] = arg0->unk450 + (r << 7);
+        p->unk4 = arg0->unk450 + (r << 7);
         blk = r;
     } else {
-        p[1] = arg3 + arg0->unk450;
+        p->unk4 = (char *)arg3 + (s32)arg0->unk450;
         blk = (u32)arg3 >> 7;
     }
     func_088124D8(arg0, blk, n);

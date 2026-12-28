@@ -145,7 +145,7 @@ void Unk089BF044::vfunc_20() {
     vec_copy(&D_09D2A8A0_em58, &off);
     vec_rot_y(&off, ANG(this->unkC->unk1F4));
     vec_add3(&off, &this->unk10, &this->unk44->unk10);
-    func_08852114(D_089CC438, D_09D2A8B0_em58, &this->unk70, (f32)(u32)this->unk64);
+    func_08852114(D_089CC438, D_09D2A8B0_em58, &this->unk70, (f32)this->unk64);
     func_088522CC(D_089CC438, D_09D2A8F8_em58, this->unk64, &this->unk68);
     this->unk38++;
     this->unk64++;

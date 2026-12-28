@@ -7,9 +7,9 @@
 /* func_08866B5C: returns the base plus the current offset, then advances the offset by n. */
 typedef int s32;
 
-s32 func_08866B5C(Unk08A62C5C *p, s32 n)
+char *func_08866B5C(Unk08A62C5C *p, s32 n)
 {
-    s32 ret = p->unk80228[0].unk8 + p->unk80228[0].unk4;
+    char *ret = p->unk80228[0].unk8 + p->unk80228[0].unk4;
     p->unk80228[0].unk4 += n;
     return ret;
 }

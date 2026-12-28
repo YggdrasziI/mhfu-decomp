@@ -92,12 +92,9 @@ typedef struct Unk089CBBEC {
     /* 0x535 */ signed char unk535;
     /* 0x536 */ signed char unk536;
     /* 0x537 */ unsigned char unk537;
-    /* 0x538 */ int unk538;
-    /* 0x53C */ short unk53C;
-    /* 0x53E */ short unk53E;
-    /* 0x540 */ short unk540;
-    /* 0x542 */ short unk542;
-    char pad544[0x4];
+    /* 0x538 */ char *unk538;
+    /* 0x53C */ short unk53C[4];
+    /* 0x544 */ unsigned char unk544[4];
     /* 0x548 */ short unk548;
     /* 0x54A */ short unk54A;
     /* 0x54C */ short unk54C;
@@ -260,7 +257,8 @@ typedef struct Unk089CBBEC {
     /* 0x117C */ unsigned char unk117C;
     /* 0x117D */ unsigned char unk117D;
     /* 0x117E */ unsigned char unk117E;
-    char pad117F[0xD];
+    /* 0x117F */ unsigned char unk117F[3];
+    char pad1182[0xA];
     /* 0x118C */ struct Unk089CC438_696FC *unk118C;
     /* 0x1190 */ unsigned char unk1190;
     char pad1191[0x3];

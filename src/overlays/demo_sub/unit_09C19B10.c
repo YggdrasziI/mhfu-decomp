@@ -45,8 +45,8 @@ extern Unk09A0B540 *D_09A0B540;
 extern Unk08A631A0 *D_08A631A0;
 extern u8 ** const D_09C1B588_demo_sub[];
 
-extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
+extern char *func_08898898(Unk09A0B540 *, s32);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 
@@ -95,7 +95,7 @@ void func_09C19B10_demo_sub(Unk09C1B720 *arg0, s32 arg1) {
     s32 n;
     s32 y;
     s32 yy;
-    s32 id;
+    char *id;
     u32 hi;
     u32 tw;
     u8 u;
@@ -111,7 +111,7 @@ void func_09C19B10_demo_sub(Unk09C1B720 *arg0, s32 arg1) {
     y = (0x1E0 - n * 24) / 2;
 
     id = func_08898898(D_09A0B540, 6);
-    func_08859848(D_08A62C40, id, 3, 0, 0, &tex);
+    func_08859848(D_08A62C40, (UnkObj_A_50_0 *)id, 3, 0, 0, &tex);
     d.nCmd = 0xC;
     d.w[9] = 0xCB000000;
     d.w[10] = 0x10000000;

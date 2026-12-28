@@ -144,10 +144,10 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
                         arg0->unk117D = 2;
                         arg0->unk5FC = 0xE;
                         for (k = 0; k < 3; k++) {
-                            *(u8 *)((char *)arg0 + 0x117F + k) = D_089CC438->unk4A0.unk69CFD[k];
+                            arg0->unk117F[k] = D_089CC438->unk4A0.unk69CFD[k];
                         }
                         for (; k < 13; k++) {
-                            ((char *)arg0 + 0x117F)[k] = 0;
+                            arg0->unk117F[k] = 0;
                         }
                         break;
                     }
@@ -210,7 +210,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
         if ((u16) arg1 & 0x4000) {
             switch (arg0->unk57F) {
             case 0:
-                if (*(s8 *)((char *) (arg0->unk117E * 0x70) + (s32) (char *)D_089CC438 + 0x69BEC) != 0) {
+                if (D_089CC438->unk4A0.unk6974C[arg0->unk117E].unk0 != 0) {
                     arg0->unk57E = 10;
                     arg0->unk5FC = 0x28;
                     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -243,7 +243,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
                 break;
             case 2:
-                if (*(s8 *)((char *) (arg0->unk117E * 0x70) + (s32) (char *)D_089CC438 + 0x69BEC) != 0) {
+                if (D_089CC438->unk4A0.unk6974C[arg0->unk117E].unk0 != 0) {
                     arg0->unk5FC = 0x1F;
                     arg0->unk57E = 3;
                     arg0->unk537 = 1;
@@ -294,8 +294,8 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
         if ((u16) arg1 & 0x4000) {
             if (arg0->unk537 == 0) {
                 if (arg0->unk57F == 1) {
-                    *(s8 *)((char *) (arg0->unk117E * 0x70) + (s32) (char *)D_089CC438 + 0x69BEC) &= ~2;
-                    *(s8 *)((char *) (arg0->unk117B * 0x70) + (s32) (char *)D_089CC438 + 0x69BEC) &= ~2;
+                    D_089CC438->unk4A0.unk6974C[arg0->unk117E].unk0 &= ~2;
+                    D_089CC438->unk4A0.unk6974C[arg0->unk117B].unk0 &= ~2;
                 }
                 arg0->unk57E = 4;
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -326,11 +326,11 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
 
             *(Rec *)&D_089CC438->unk4A0.unk6974C[arg0->unk117E] = b;
             *(Rec *)&D_089CC438->unk4A0.unk6974C[arg0->unk117B] = a;
-            t = *(u8 *)((char *) (s32) arg0->unk117E + (s32) (char *)arg0 + 0x117F);
-            *(u8 *)((char *) (s32) arg0->unk117E + (s32) (char *)arg0 + 0x117F) = *(u8 *)((char *) (s32) arg0->unk117B + (s32) (char *)arg0 + 0x117F);
-            *(u8 *)((char *) (s32) arg0->unk117B + (s32) (char *)arg0 + 0x117F) = t;
+            t = arg0->unk117F[arg0->unk117E];
+            arg0->unk117F[arg0->unk117E] = arg0->unk117F[arg0->unk117B];
+            arg0->unk117F[arg0->unk117B] = t;
             for (k = 0; k < 3; k++) {
-                D_089CC438->unk4A0.unk69CFD[k] = *(u8 *)((char *)arg0 + 0x117F + k);
+                D_089CC438->unk4A0.unk69CFD[k] = arg0->unk117F[k];
             }
             arg0->unk57E = 1;
             arg0->unk117B = 0xFF;
@@ -382,7 +382,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
             u8 ok;
 
             if ((bool) (D_089CC438->unk6AF14 & 1) == 0) {
-                ok = *(u8 *)((char *) (*(u8 *)&arg0->unk587 * 0x8C) + (s32) (char *)D_089CC438 + 0x30) != 0;
+                ok = D_089CC438->unk30[*(u8 *)&arg0->unk587].unk0 != 0;
             } else {
                 char *p = func_0883B3D4(arg0, arg0->unk587);
 

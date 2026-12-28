@@ -23,7 +23,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 s32 Unk089BAAA8::vfunc_34(u16 arg1, void *arg2, s32 arg3, u8 arg4, s32 *arg5, u8 arg6) {
     s32 state;
-    s32 d = (s32)arg2;
+    char *d = (char *)arg2;
     s32 total;
     s32 offset;
     u8 first;

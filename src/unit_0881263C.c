@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_model.h"
 #include "unk_draw.h"
 #include "unk_types_boot.h"
 
@@ -11,7 +12,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern Unk08A62C40 *D_08A62C40;
-extern u8 func_08859848(Unk08A62C40 *, char *, s32, s32, s32, Unk08859848_5 *);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_08811E18(Unk089CBBE0 *, s32, u16, u16, u16, u16, s32);
 extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
 extern void func_08812264(Unk089CBBE0 *, u8);
@@ -27,7 +28,7 @@ u8 func_0881263C(Unk089CBBE0 *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s3
     u32 h;
     u8 r;
 
-    if (func_08859848(D_08A62C40, arg2, arg3, arg4, arg5, &tex) == 0) {
+    if (func_08859848(D_08A62C40, (UnkObj_A_50_0 *)arg2, arg3, arg4, arg5, &tex) == 0) {
         return 0xFF;
     }
     r = func_08811E18(arg0, arg1, tex.unk8, tex.unkA, tex.unk4, tex.unk10, -1);

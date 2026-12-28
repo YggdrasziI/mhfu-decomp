@@ -102,7 +102,7 @@ void func_0886171C(UnkObj_A_50 *arg0, UnkObj_A_80 *arg1, UnkObj_A_70 *arg2, s32 
                 prev = mat->unk8;
             }
         }
-        addr = arg0->unk4 + p->unk4;
+        addr = (u32)arg0->unk4 + p->unk4;
         *D_089CC000 = ((addr & 0xFF000000) >> 8) | 0x10000000;
         D_089CC000++;
         *D_089CC000 = 0x13000000;

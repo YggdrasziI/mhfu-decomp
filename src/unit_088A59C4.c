@@ -5,7 +5,7 @@
 
 typedef int s32;
 
-extern s32 func_088A53A4(void *);
+extern s32 func_088A53A4(char *);
 
 s32 func_088A59C4(char *arg0) {
     if (func_088A53A4(arg0) != 1) {

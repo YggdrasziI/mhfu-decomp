@@ -10,7 +10,7 @@
 
 extern "C" {
 
-extern void func_08859C40(void *, void *);
+extern void func_08859C40(void *, char *);
 
 void func_088C349C(Unk09A4F060 *arg0) {
     Unk089BACBC *o = arg0->unkA2E0;
@@ -20,7 +20,7 @@ void func_088C349C(Unk09A4F060 *arg0) {
         do {
             next = o->unk14;
             delete o;
-            func_08859C40(&arg0->unkA28C, o);
+            func_08859C40(&arg0->unkA28C, (char *)o);
             o = next;
         } while (next != 0);
     }

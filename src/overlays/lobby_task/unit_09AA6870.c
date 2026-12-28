@@ -42,9 +42,9 @@ extern Unk09A0B540 *D_09A0B540;
 extern void *memcpy(void *, const void *, u32);
 extern s32 func_0885E718(Unk08A62C54 *, u16 *);
 extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_08898748(Unk09A0B540 *, s32);
-extern s32 func_08898898(Unk09A0B540 *, s32);
+extern char *func_08898898(Unk09A0B540 *, s32);
 extern u8 func_09AA6678_lobby_task(Unk09B23698 *, u8, u16);
 
 u8 func_09AA6870_lobby_task(Unk09B23698 *arg0) {

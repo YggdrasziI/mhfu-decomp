@@ -12,13 +12,13 @@ extern "C" {
 
 extern Unk08A62D84 *D_08A62D84;
 extern Unk089CC434 *D_089CC434;
-extern s32 func_0887FDAC(Unk08A62D84 *, s32);
-extern s32 func_0887FDC4(Unk08A62D84 *, s32);
-extern s32 func_0887FDDC(Unk08A62D84 *, s32);
+extern char *func_0887FDAC(Unk08A62D84 *, s32);
+extern char *func_0887FDC4(Unk08A62D84 *, s32);
+extern char *func_0887FDDC(Unk08A62D84 *, s32);
 extern void func_0887FCBC(Unk08A62D84 *, s32, u16);
 extern void func_0887FCD4(Unk08A62D84 *, s32, u16);
 extern void func_0887FCEC(Unk08A62D84 *, s32, u16);
-extern s32 func_0887FFE0(Unk08A62D84 *, s32);
+extern s32 func_0887FFE0(Unk08A62D84 *, void *);
 extern void func_08881824(Unk08A62D8C *);
 
 void func_088823B0(Unk08A62D8C *arg0) {

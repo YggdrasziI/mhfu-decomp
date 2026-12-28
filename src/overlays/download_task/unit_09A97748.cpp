@@ -19,7 +19,7 @@ typedef unsigned int u32;
 /* Arguments of the services; their meaning depends on the service. */
 struct AllocArg {
     s32 size;
-    s32 ptr;
+    char *ptr;
 };
 
 struct FileArg {
@@ -43,7 +43,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B540 *D_09A0B540;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
-extern s32 D_09BA4CF0_download_task;
+extern char *D_09BA4CF0_download_task;
 extern s32 D_09BA4CF8_download_task[];
 extern u8 D_09BA4D00_download_task;
 
@@ -54,8 +54,8 @@ extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882D20(Unk08A62D8C *, s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
-extern void func_088987D4(Unk09A0B540 *, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
+extern void func_088987D4(Unk09A0B540 *, char *);
 extern void func_088BF858(Unk09A44C60 *, s32);
 extern void func_088BFE54(Unk09A44C60 *, s32);
 extern void func_088BFEF8(Unk09A44C60 *, char *);
@@ -94,7 +94,7 @@ void func_09A97748_download_task(s32 service, void *arg) {
         ((AllocArg *)arg)->ptr = func_08898694(D_09A0B540, 0x19, ((AllocArg *)arg)->size);
         break;
     case 3:
-        func_088987D4(D_09A0B540, (s32)arg);
+        func_088987D4(D_09A0B540, (char *)arg);
         break;
     case 0x4:
         func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -160,7 +160,7 @@ void func_09A97748_download_task(s32 service, void *arg) {
         func_08883988(D_08A62D8C, 7, 0x8, 0, 0, 0, 0, 0, 0);
         break;
     case 7:
-        *(s32 *)arg = D_09BA4CF0_download_task;
+        *(char **)arg = D_09BA4CF0_download_task;
         break;
     case 8:
         ((s32 *)arg)[1] = D_09BA4CF8_download_task[*(s32 *)arg];

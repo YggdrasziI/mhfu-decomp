@@ -143,7 +143,7 @@ void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
         for (j = 0; j < obj->unk4; j++, y2 += box.unk10) {
             func_08891474(D_08A631A8, (s16)box.unkC, y2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[D_089CC438->unk4A0.unk69254.unk8[obj->unkC[j]].unk1]));
         }
-        func_09A6BC48_lobby_task(obj, (Unk089CC438 *)(&D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(obj->unk8 + (s32)obj + 0xC)]));
+        func_09A6BC48_lobby_task(obj, (Unk089CC438 *)(&D_089CC438->unk4A0.unk69254.unk8[obj->unkC[obj->unk8]]));
         func_09A6BC60_lobby_task(obj);
         if (obj->unkB & 4) {
             if (obj->unk9 == 0) {

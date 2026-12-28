@@ -34,7 +34,7 @@ void func_09AC6EF8_game_task(Unk09AC46B0 *p) {
     if ((s32)((p->unk638 & 2) != 0) != 0) {
         if (p->unk6DB == 0) {
             Unk089CC438 *d = D_089CC438;
-            if ((s32)(*(u8 *)((char *)(p->unk6DC * 0x8C) + (s32)d + 0x30) != 0) == 0) {
+            if ((s32)(d->unk30[p->unk6DC].unk0 != 0) == 0) {
                 for (i = 0; i < 4; i++) {
                     if ((s32)(d->unk30[(u8)i].unk0 != 0) != 0) {
                         if (d->unk28 == i) {

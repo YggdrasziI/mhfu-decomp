@@ -17,7 +17,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk0893843C D_0893843C[];
 extern u16 D_0893843E[];
-extern char *func_088B89B0(s32, s32);
+extern char *func_088B89B0(char *, s32);
 extern u8 func_0888CC10(Unk089CBBE4_B0 *);
 
 s32 func_0888C9F8(Unk089CBBE4_B0 *arg0) {
@@ -26,7 +26,7 @@ s32 func_0888C9F8(Unk089CBBE4_B0 *arg0) {
     s32 ret;
     s32 i;
     Unk0893843C *e = 0;
-    s32 p;
+    char *p;
     Unk09A4F0D0 *r;
 
     if (arg0->unkA0.view5.unk9A != 0 && (g->unkA72 & 1) &&

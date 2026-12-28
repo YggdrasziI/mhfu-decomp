@@ -15,12 +15,12 @@ extern char *func_09A668A8_download_task(void);
 extern char *func_09A94688_download_task(char *, char *);
 extern s32 func_09A69D28_download_task(void);
 extern char *func_09A69C48_download_task(void);
-extern void func_09A67820_download_task(char *, char *, s32, s32, char *, s32, char *, s32);
+extern void func_09A67820_download_task(char *, char *, char *, s32, char *, s32, char *, s32);
 extern void memset(void *, s32, s32);
 extern Unk09AA8F18 D_09AA94A8_download_task;
 extern char D_09AA94AC_download_task[];
 extern s32 D_09AA95AC_download_task;
-extern s32 D_09AA95B4_download_task;
+extern char *D_09AA95B4_download_task;
 extern s32 D_09AA95B8_download_task;
 extern char D_09ACED40_download_task[];
 
@@ -46,5 +46,5 @@ void func_09A67B98_download_task(Unk09AA8F18 *e) {
     e->unk114 = &D_09AA94A8_download_task;
     e->unk104 = 3;
     e->unk118 = func_09A69C48_download_task();
-    func_09A67820_download_task(e->unk118, D_09AA94AC_download_task, D_09AA95B4_download_task, D_09AA95B8_download_task, e->unk110.unk0, e->unk10C.unk0_b.unk0 == 3, D_09ACED40_download_task, 0);
+    func_09A67820_download_task(e->unk118, D_09AA94AC_download_task, (char *)D_09AA95B4_download_task, D_09AA95B8_download_task, e->unk110.unk0, e->unk10C.unk0_b.unk0 == 3, D_09ACED40_download_task, 0);
 }

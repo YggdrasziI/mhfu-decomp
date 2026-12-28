@@ -44,7 +44,7 @@ extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
 extern u8 func_08881970(Unk08A62D8C *);
 extern void func_08882D20(Unk08A62D8C *, s32, s32);
 extern void func_088865B0(Unk08A62D94 *, s32);
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern Unk088CE05C *func_088DB608(Unk09A4F0C4 *, s32);
 extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
@@ -52,7 +52,7 @@ extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 }
 
-static inline s32 loaded(Unk09A4F0D0 *p) {
+static inline char *loaded(Unk09A4F0D0 *p) {
     if (p->unk0[7].unk0 & 2) {
         return p->unk0[7].unk4;
     }
@@ -75,7 +75,7 @@ void Unk089BAD98::func_09A5F6C0_arcade_task() {
         if (func_088DDF10(D_09A4F0D0, 7) != 0) {
             break;
         }
-        *(s32 *)&D_09A4F0C4->unk40 = loaded(D_09A4F0D0);
+        D_09A4F0C4->unk40 = loaded(D_09A4F0D0);
         this->unk8C++;
         break;
     case 2:

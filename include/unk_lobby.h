@@ -113,7 +113,7 @@ typedef struct Unk09B22D70 {
     /* 0x12C5C */ Unk09B22D70_12C5C unk12C5C; /* D_09B239D8 */
     /* 0x12C64 */ Unk09B22D70_12C64 unk12C64; /* D_09B239D0 */
     /* 0x12C74 */ Unk09B22D70_12C74 unk12C74; /* D_09B0FF88 */
-    /* 0x12D8C */ int unk12D8C;
+    /* 0x12D8C */ char *unk12D8C;
     /* 0x12D90 */ unsigned char unk12D90;
     /* 0x12D91 */ unsigned char unk12D91;
     /* 0x12D92 */ unsigned char unk12D92;

@@ -21,7 +21,7 @@ s32 func_09C295E0_game_sub(Unk09CFBBF0 *a0)
     s32 n = p->unk5;
 
     if (n > 0) {
-        if (*(u16 *)((char *)(n * 12) + (s32)p + 0x7C) != 0) {
+        if (p->unk88[n - 1][0] != 0) {
             return 1;
         }
     }

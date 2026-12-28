@@ -24,7 +24,7 @@ typedef struct {
 typedef struct {
     s8 active;
     char pad1[3];
-    s32 value;
+    char *value;
     char pad8[0x18 - 8];
     Six p;
     UPair u;
@@ -33,7 +33,7 @@ typedef struct {
 
 extern void func_0889E440(char *);
 
-void func_0889E47C(Rec *arg0, Id *arg1, s32 arg2) {
+void func_0889E47C(Rec *arg0, Id *arg1, char *arg2) {
     func_0889E440((char *)arg0);
     arg0->active = 1;
     arg0->value = arg2;

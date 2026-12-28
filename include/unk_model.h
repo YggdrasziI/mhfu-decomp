@@ -59,7 +59,7 @@ typedef struct UnkObj_A_50_C {
 /* A model; 0x20 bytes (filled by func_088623DC) */
 typedef struct UnkObj_A_50 {
     /* 0x0 */ UnkObj_A_50_0 *unk0; /* its file */
-    /* 0x4 */ int unk4; /* address of the display lists */
+    /* 0x4 */ char *unk4; /* address of the display lists */
     /* 0x8 */ UnkObj_A_50_8 *unk8; /* its own copy of the materials */
     /* 0xC */ UnkObj_A_50_C *unkC; /* one for each group */
     /* 0x10 */ float unk10[4]; /* scale, given to func_08862354 */

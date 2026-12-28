@@ -510,7 +510,7 @@ struct Unk089BACA8 : public Unk089BAB98 {
     /* 0x2C */ int unk2C; /* thread that loads or unloads them */
     /* 0x30 */ unsigned char unk30; /* 1: it has finished */
     /* 0x34 */ int unk34; /* 0: it loads, else it unloads */
-    /* 0x38 */ int unk38; /* display list */
+    /* 0x38 */ char *unk38; /* display list */
     /* 0x3C */ short unk3C; /* opacity of the black cover */
     /* 0x40 */ int unk40; /* step of func_09A96FC0 */
     /* 0x44 */ int unk44[8]; /* items received, by kind */

@@ -125,8 +125,8 @@ static inline s32 frame_scaled(UnkObj_A *p, f32 t) {
     return func_08864348(&p->unk80, 0, t);
 }
 
-static inline s32 res_a(Unk09D19760 *g) { return (s32)((char *)&g->unk19040[0]); }
-static inline s32 res_b(Unk09D19760 *g) { return (s32)((char *)&g->unk19460[0]); }
+static inline UnkObj_A_50 *res_a(Unk09D19760 *g) { return &g->unk19040[0]; }
+static inline UnkObj_A_70 *res_b(Unk09D19760 *g) { return &g->unk19460[0]; }
 
 static inline void set_pm(Unk089BF274 *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -208,7 +208,7 @@ void Unk089BF274::vfunc_20() {
             vec_rot_y(&pos, this->unkA0.y);
             vec_add(&pos, &this->unk90, &pos);
             vec_set(&ang, 0.0f, ANG(RND()), 0.0f, 0.0f);
-            func_09CAD6A8(0x1028, (UnkObj_A_50 *)res_a(D_09D19760), (UnkObj_A_70 *)res_b(D_09D19760), 0x8B, 0xD,
+            func_09CAD6A8(0x1028, res_a(D_09D19760), res_b(D_09D19760), 0x8B, 0xD,
                           &pos, &ang, &scl, D_09D53198_em75, D_09D531D0_em75, D_09D531F8_em75);
         }
         /* fall through */

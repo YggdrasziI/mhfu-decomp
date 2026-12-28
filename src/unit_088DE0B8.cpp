@@ -30,7 +30,7 @@ extern u16 D_09BC8402[];
 extern u16 D_09BC8404[];
 
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
-extern s32 func_088DDF94(Unk09A4F0D0 *, u8);
+extern char *func_088DDF94(Unk09A4F0D0 *, u8);
 
 void func_088DE2D8(Unk09A4F0D0 *arg0, u8 arg1);
 

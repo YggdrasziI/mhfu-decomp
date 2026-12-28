@@ -10,7 +10,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern s32 func_08866BD4(Unk08A62C5C *, s32);
+extern char *func_08866BD4(Unk08A62C5C *, s32);
 
 void func_0886691C(Unk08A62C5C *arg0, Unk08A62C5C_800A8 *arg1) {
     s32 i;
@@ -23,7 +23,7 @@ void func_0886691C(Unk08A62C5C *arg0, Unk08A62C5C_800A8 *arg1) {
             break;
         case 2:
             if (arg1->unk4 != -1) {
-                *(s32 *)(p4 + 0x80258) = func_08866BD4(arg0, arg1->unk4);
+                *(char **)(p4 + 0x80258) = func_08866BD4(arg0, arg1->unk4);
                 *(s32 *)(p4 + 0x80318) = arg1->unk4;
             }
             *(u8 *)(p8 + 0x800A8) = arg1->unk0;

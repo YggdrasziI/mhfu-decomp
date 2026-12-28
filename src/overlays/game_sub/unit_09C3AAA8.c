@@ -84,7 +84,7 @@ s32 func_09C3AAA8_game_sub(Unk09D1A060 *p, Vec *v, void *arg2, Vec *hit, f32 f, 
                 }
                 if (func_09C3ACE0_game_sub(p, hit, &q, e) != 0) {
                     vec_copy(&q.unk0, hit);
-                    p->unk258[n] = (s32)e;
+                    p->unk258[n] = e;
                     n++;
                 }
                 func_09C3B6F8_game_sub(p, e);

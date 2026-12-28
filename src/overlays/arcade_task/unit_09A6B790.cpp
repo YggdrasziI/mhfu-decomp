@@ -46,8 +46,8 @@ extern "C" {
 extern Unk08A62C40 *D_08A62C40;
 extern char *D_09A0B540;
 
-extern s32 func_08898898(void *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
+extern char *func_08898898(void *, s32);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 }
@@ -94,7 +94,7 @@ void Unk089BAD98::func_09A6B790_arcade_task(u8 arg1) {
     PktC c;
     PktA a;
     PktA b;
-    s32 id;
+    char *id;
     u32 hi;
     u32 tw;
 
@@ -130,7 +130,7 @@ void Unk089BAD98::func_09A6B790_arcade_task(u8 arg1) {
     b.w[1] = 0xDE000000;
     submitA(D_08A62C40, &b, 2);
 
-    func_08859848(D_08A62C40, id, arg1, 0, 0, &tex);
+    func_08859848(D_08A62C40, (UnkObj_A_50_0 *)id, arg1, 0, 0, &tex);
     d.w[0] = 0xC2000001;
     d.w[1] = tex.unk4 | 0xC3000000;
     d.w[2] = (tex.unk0 & 0xFFFFFF) | 0xA0000000;

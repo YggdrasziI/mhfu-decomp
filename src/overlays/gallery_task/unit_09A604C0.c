@@ -47,8 +47,8 @@ extern Unk09A0B540 *D_09A0B540;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 
-extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
+extern char *func_08898898(Unk09A0B540 *, s32);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern s32 func_09A603F8_gallery_task(char *, s8);
@@ -97,7 +97,7 @@ void func_09A604C0_gallery_task(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 mode
     u32 hi;
     u16 u;
     u16 v;
-    s32 t;
+    char *t;
     s32 x2;
     s32 y2;
     s32 w2;
@@ -124,7 +124,7 @@ void func_09A604C0_gallery_task(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 mode
     ps.w[14] = 0x04060002;
     ps.w[9] = 0xC9000100;
     pt.nVtx = 0;
-    func_08859848(D_08A62C40, t, mode, 0, 0, &tex);
+    func_08859848(D_08A62C40, (UnkObj_A_50_0 *)t, mode, 0, 0, &tex);
     pt.w[0] = 0xC2000001;
     pt.w[1] = tex.unk4 | 0xC3000000;
     pt.w[2] = (tex.unk0 & 0xFFFFFF) | 0xA0000000;
@@ -152,7 +152,7 @@ void func_09A604C0_gallery_task(char *arg0, s32 x, s32 y, s32 w, s32 h, s32 mode
 
     if (func_09A603F8_gallery_task(arg0, ((s8 *)(arg0 + 0x22))[*(s8 *)(arg0 + 0x21)]) != 0 &&
         func_09A60438_gallery_task(arg0, ((s8 *)(arg0 + 0x22))[*(s8 *)(arg0 + 0x21)]) != 0) {
-        func_08859848(D_08A62C40, func_08898898(D_09A0B540, 6), 3, 0, 0, &tex);
+        func_08859848(D_08A62C40, (UnkObj_A_50_0 *)func_08898898(D_09A0B540, 6), 3, 0, 0, &tex);
         if (D_08A631A0->unkF7A554 % 24 < 12) {
             x2 = x + 0x46;
             y2 = y + 2;

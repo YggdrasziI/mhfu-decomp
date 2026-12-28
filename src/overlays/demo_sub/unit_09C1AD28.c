@@ -13,7 +13,7 @@ extern Unk09A0B540 *D_09A0B540;
 extern s32 sceKernelTerminateDeleteThread(s32);
 extern s32 sceKernelDeleteEventFlag(s32);
 extern s32 sceMpegFlushAllStream(void *);
-extern s32 sceMpegFreeAvcEsBuf(void *, s32);
+extern s32 sceMpegFreeAvcEsBuf(void *, void *);
 extern s32 sceMpegUnRegistStream(void *, s32);
 extern s32 sceMpegDelete(void *);
 extern s32 sceMpegRingbufferDestruct(void *);

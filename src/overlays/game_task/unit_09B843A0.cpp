@@ -22,7 +22,7 @@ void Unk089BD4B0::vfunc_28() {
     }
     if (this->unk84 != 0) {
         func_09B66CF8_game_task(D_09C18FD0_game_task, this->unk84);
-        *(char * *)&this->unk84 = 0;
+        this->unk84 = 0;
     }
     if (this->unkD == 4) {
         this->func_09B84448_game_task();

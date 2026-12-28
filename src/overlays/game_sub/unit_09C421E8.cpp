@@ -41,7 +41,7 @@ static inline UnkObj_A *get_entry1(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(UnkObj_A **)((char *)(i * 4) + (s32)base + 0x1220);
+    return base->unk1220[i];
 }
 
 static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {

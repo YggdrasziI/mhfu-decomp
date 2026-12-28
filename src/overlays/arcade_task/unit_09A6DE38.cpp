@@ -16,7 +16,7 @@ extern "C" {
 extern Unk09A0B540 *D_09A0B540;
 extern s32 D_08A5C440[];
 
-extern s32 func_08898898(Unk09A0B540 *, s32);
+extern char *func_08898898(Unk09A0B540 *, s32);
 }
 
 /* Finds the record `id`: in file 0x10, or in the extra records (ids from 60000). */

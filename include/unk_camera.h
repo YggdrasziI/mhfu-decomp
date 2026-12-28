@@ -193,7 +193,7 @@ typedef struct Unk089CBBE4_B0_A0_3 {
 typedef struct Unk089CBBE4_B0_A0_4_4 {
     /* 0x0 */ unsigned char unk0;
     /* 0x4 */ int unk4;
-    /* 0x8 */ int unk8;
+    /* 0x8 */ struct Unk09AAF308_1 *unk8;
 } Unk089CBBE4_B0_A0_4_4;
 
 typedef struct Unk089CBBE4_B0_A0_4_10 {
@@ -254,7 +254,7 @@ typedef struct Unk089CBBE4_B0_A0_5 {
     /* 0x4D */ unsigned char unk4D;
     /* 0x4E */ unsigned char unk4E;
     /* 0x4F */ signed char unk4F;
-    /* 0x50 */ int unk50; /* the target, an object (func_0888E218) */
+    /* 0x50 */ UnkObj_A *unk50; /* the target, an object (func_0888E218) */
     /* 0x54 */ float unk54;
     /* 0x58 */ float unk58;
     /* 0x5C */ short unk5C[2];
@@ -378,7 +378,7 @@ typedef struct Unk089CBBE4 {
     /* 0xA78 */ unsigned short unkA78;
     /* 0xA7A */ unsigned char unkA7A;
     char padA7B[0x1];
-    /* 0xA7C */ int unkA7C;
+    /* 0xA7C */ UnkObj_A *unkA7C;
     /* 0xA80 */ unsigned char unkA80;
     /* 0xA81 */ unsigned char unkA81;
     char padA82[0x2];

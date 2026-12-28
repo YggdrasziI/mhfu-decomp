@@ -80,7 +80,7 @@ void func_08824B14(Unk089CBBEC *p, s32 flag) {
             if (p->unk120E & 1) {
                 v = p->unk120A;
                 if (v == 1 || v == 2) {
-                    func_08825ADC(p, 1, *(u16 *)((char *)(p->unk120C * 4) + (s32)D_089CC438 + 0x390) + 0x18, -1);
+                    func_08825ADC(p, 1, D_089CC438->unk390[p->unk120C].unk0 + 0x18, -1);
                 } else if (v != 6 && v != 5) {
                     func_08825ADC(p, 1, *func_08856884(D_089CC438, p->unk586) + 0x18, -1);
                 }

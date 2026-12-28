@@ -20,10 +20,10 @@ extern Unk089CC434 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B540 *D_09A0B540;
 extern u16 D_09C1AE90_demo_sub[];
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
 
 s32 func_09C190F0_demo_sub(Unk09C1B720 *arg0) {
-    s32 buf;
+    char *buf;
 
     if (arg0->unk0 & 1) {
         return 1;

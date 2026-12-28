@@ -18,13 +18,13 @@ extern char *func_08866B8C(Unk08A62C5C *, s32, s32);
 extern s32 func_0886271C(UnkObj_A_50_0 *);
 extern char *func_08862710(UnkObj_A_50_0 *);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
-extern s32 sceDmacMemcpy(char *, char *, s32);
+extern s32 sceDmacMemcpy(void *, void *, s32);
 extern s32 func_088623DC(UnkObj_A_50 *, UnkObj_A_80_110 *, UnkObj_A_50_0 *, char *);
 extern void func_088642FC(UnkObj_A_80 *);
 extern void func_0886789C(UnkObj_A_80 *, char *, UnkObj_A_80_110 *, f32, f32, f32);
 extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);
 extern void func_088641C0(UnkObj_A_80 *);
-extern s32 func_08862518(UnkObj_A_70 *, UnkObj_A_80_110 *, char *, u8);
+extern s32 func_08862518(UnkObj_A_70 *, UnkObj_A_80_110 *, UnkObj_A_50_0 *, u8);
 
 s32 func_08868234(Unk08A62C5C *arg0, Unk088CE05C *arg1, u8 arg2) {
     u8 idx = arg2;
@@ -82,6 +82,6 @@ s32 func_08868234(Unk08A62C5C *arg0, Unk088CE05C *arg1, u8 arg2) {
         return 0;
     }
     buf = func_08859B44(&arg0->unk80000, hdr[2] << 5, 0x10);
-    func_08862518(&arg1->unk10C0, buf, (char *)hdr, 0);
+    func_08862518(&arg1->unk10C0, buf, (UnkObj_A_50_0 *)hdr, 0);
     return 1;
 }

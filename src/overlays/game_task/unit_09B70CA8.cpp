@@ -4,6 +4,7 @@
  * member-pointer constants {0, 0x28, 0} at 0x09BFEF78-0x09BFF038 (16 bytes
  * apart). C++ for the pointers to member; class names are placeholders.
  */
+#include "unk_records.h"
 #include "unk_ground.h"
 #include "unk_monsters.h"
 #include "unk_player.h"
@@ -33,14 +34,6 @@ struct Def {
     s16 h20; /* 0x20 */
     u8 b22;  /* 0x22 */
     u8 b23;  /* 0x23 */
-};
-
-struct Hit {
-    s16 h0;
-    s16 h2;
-    char pad04[0xC];
-    f32 a[3]; /* 0x10 */
-    f32 b[3]; /* 0x1C */
 };
 
 struct Par {
@@ -457,20 +450,20 @@ void Unk089BD3A0::func_09B70CA8_game_task() {
                     this->func_09B71FD0_game_task();
                     return;
                 }
-                switch (((Hit *)this->unk70)->h2) {
+                switch (this->unk70->unk2) {
                 case 0:
                 default:
-                    p.x = ((Hit *)this->unk70)->a[0];
-                    p.y = ((Hit *)this->unk70)->a[1];
-                    p.z = ((Hit *)this->unk70)->a[2];
+                    p.x = this->unk70->unk10;
+                    p.y = this->unk70->unk14;
+                    p.z = this->unk70->unk18;
                     break;
                 case 1:
-                    p.x = 0.5f * (((Hit *)this->unk70)->a[0] + ((Hit *)this->unk70)->b[0]);
-                    p.y = 0.5f * (((Hit *)this->unk70)->a[1] + ((Hit *)this->unk70)->b[1]);
-                    p.z = 0.5f * (((Hit *)this->unk70)->a[2] + ((Hit *)this->unk70)->b[2]);
+                    p.x = 0.5f * (this->unk70->unk10 + this->unk70->unk1C);
+                    p.y = 0.5f * (this->unk70->unk14 + this->unk70->unk20);
+                    p.z = 0.5f * (this->unk70->unk18 + this->unk70->unk24);
                     break;
                 }
-                m = func_08865F68(this->unk68, ((Hit *)this->unk70)->h0);
+                m = func_08865F68(this->unk68, this->unk70->unk0);
                 vec_xform(&p, m, &p);
                 tr6.x = m->r[3].x;
                 tr6.y = m->r[3].y;

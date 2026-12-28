@@ -333,7 +333,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
     if (a0->unk157 & 0x20) {
         if (a0->unk160 == 0) {
             sel = a0->unk155;
-            if (*(u8 *)((char *)sel + (s32)a0 + 0x168) == 2) {
+            if (a0->unk168[sel] == 2) {
                 s = 0;
             } else {
                 s = func_09A7B790(D_09B22D70, D_09B05D98[D_09CD0258_game_sub[a0->unk165][sel]]);

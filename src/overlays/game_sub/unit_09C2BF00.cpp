@@ -62,10 +62,10 @@ void func_09C2BF00_game_sub(Unk09D19760 *p) {
     for (i = 0; i < 0x100; i++) func_09C56DA8_game_sub((char *)&p->unk1AB20[i]);
     func_08859AE4(&p->unk19004, p->unk4, 0x19000);
     p->unk1902C = 0;
-    p->unk19490 = 0;
-    p->unk19491 = 0;
-    p->unk19492 = 0;
-    p->unk19493 = 0;
+    p->unk19490[0] = 0;
+    p->unk19490[1] = 0;
+    p->unk19490[2] = 0;
+    p->unk19490[3] = 0;
     p->unk0 = 0;
     p->unk1 = 0;
 }

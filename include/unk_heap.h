@@ -7,7 +7,7 @@
 /* a block of the heap; 0xC bytes */
 typedef struct Unk09A0B540_83C030 {
     /* 0x0 */ int unk0; /* number given by the caller, -1: free */
-    /* 0x4 */ int unk4; /* address */
+    /* 0x4 */ char *unk4; /* address */
     /* 0x8 */ int unk8; /* size */
 } Unk09A0B540_83C030;
 

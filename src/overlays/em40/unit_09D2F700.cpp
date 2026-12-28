@@ -51,17 +51,17 @@ void Unk089BEB68::vfunc_1C() {
     UnkObj_A *p;
     f32 s;
 
-    *(s32 *)&o->unk64 = 0;
+    o->unk64 = 0;
     o->unk3A = 0;
     o->unk60 = o->unkC->unk324[0];
     p = o->unkC;
     s = p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0];
     s = s * (0.8f + func_088526B4(D_089CC438) * 0.3f);
     vec_set(&o->unk70, s, s, s, 0.0f);
-    o->unk80 = (s32)o->unk2C;
-    o->unk88 = (s32)o->unk30;
-    *(char * *)&o->unk84 = (char *)&D_09D19760->unk19040[0];
-    *(char * *)&o->unk8C = (char *)&D_09D19760->unk19460[0];
+    o->unk80 = (UnkObj_A_50 *)o->unk2C;
+    o->unk88 = (UnkObj_A_70 *)o->unk30;
+    o->unk84 = &D_09D19760->unk19040[0];
+    o->unk8C = &D_09D19760->unk19460[0];
     set_pmf(o);
     this->vfunc_20();
 }

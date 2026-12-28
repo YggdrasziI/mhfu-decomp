@@ -18,7 +18,7 @@ typedef struct Unk08A62C60_40 {
     /* 0x1C */ void *unk1C;
     /* 0x20 */ void *unk20; /* text before */
     /* 0x24 */ int unk24; /* characters in the text typed */
-    /* 0x28 */ int unk28; /* text typed */
+    /* 0x28 */ unsigned short *unk28; /* text typed */
     /* 0x2C */ int unk2C; /* result: 1 cancelled, 2 changed (hypothesis) */
     /* 0x30 */ int unk30;
 } Unk08A62C60_40;

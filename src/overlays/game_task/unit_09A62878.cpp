@@ -69,7 +69,7 @@ s32 Unk09A44C5C::func_09A62878_game_task() {
         if (func_088DDF10(D_09A4F0D0, 7) != 0) {
             goto fail;
         }
-        *(s32 *)&D_09A4F0C4->unk40 = (D_09A4F0D0->unk0[7].unk0 & 2) ? D_09A4F0D0->unk0[7].unk4 : 0;
+        D_09A4F0C4->unk40 = (D_09A4F0D0->unk0[7].unk0 & 2) ? D_09A4F0D0->unk0[7].unk4 : 0;
         (this->unk44)++;
     case 2:
         if ((u8)func_088DBEE0(D_09A4F0C4) == 0) {

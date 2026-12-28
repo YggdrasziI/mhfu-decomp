@@ -29,7 +29,7 @@ void func_09A67F18_download_task(Unk09AA8F18 *e, Unk09AA8F18 *c, Unk09A68228_r *
         c->unk108 = e->unk108;
     }
     c->unk104 = 5;
-    out->unk0 = (s32)&c->unk114;
+    out->unk0 = (char *)&c->unk114;
     out->unk4 = e->unk128;
     out->unk6 = ((u16 *)&c->unk118)[0];
     out->unk8 = ((u16 *)&c->unk118)[1];

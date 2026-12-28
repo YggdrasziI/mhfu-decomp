@@ -17,7 +17,7 @@ typedef float f32;
 extern "C" {
 
 void func_09C64BD0(Unk09AC46B0 *obj, s32 arg);
-void func_09C57BA0(void *obj, s32 arg);
+void func_09C57BA0(UnkObj_A *obj, s32 arg);
 
 void func_09D1E330_em33(Unk089BB894 *obj) {
     obj->unk4B0 = 1.0f;
@@ -30,6 +30,6 @@ void func_09D1E330_em33(Unk089BB894 *obj) {
 void Unk089BB894::vfunc_40() {
     func_09C64BD0(this, 0);
     func_09C64BD0(this, 1);
-    func_09C57BA0((void *)this, 4);
+    func_09C57BA0(this, 4);
 }
 }

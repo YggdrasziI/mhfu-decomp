@@ -22,7 +22,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 /* Unk09A0C838 of the list walked with func_0889F4BC / func_0889F4F0. */
-extern s32 D_09A0D138;
+extern char *D_09A0D138;
 extern s32 D_09A0D13C;
 extern Unk09A0D140 D_09A0D140[16];
 extern Unk09A0D140 D_09A0D240;
@@ -402,7 +402,7 @@ s16 func_088A0AFC(s32 arg0) {
 /* Three forwarders and a flag setter. Parameters of the forwarders other
  * than the first are not known. */
 s16 func_088A0BE4(s32 arg0) { return func_088A0AFC(arg0 + 0x100); }
-void func_088A0BEC(s32 arg0, s32 arg1, s32 arg2, void *arg3) { func_088A1200(); }
+void func_088A0BEC(char *arg0, s32 arg1, s32 arg2, void *arg3) { func_088A1200(); }
 void func_088A0BF4(void) { func_088A1200(); }
 void func_088A0BFC(Unk09A0B5D0 *m) { D_09A0D13C = m->unk8.b.unk0 & 1; }
 
@@ -472,8 +472,7 @@ void func_088A0DB8(Unk09A0B5D0 *a) {
     s32 v;
 
     for (o = func_0889F4BC(); o != 0; o = func_0889F4F0()) {
-        v = D_09A0D138 + a->unk24.a.unk10;
-        if (v == (s32)o->unk10->unk24 && o->unkC > 0) {
+        if (D_09A0D138 + a->unk24.a.unk10 == o->unk10->unk24 && o->unkC > 0) {
             return;
         }
     }
@@ -528,7 +527,7 @@ void func_088A0DB8(Unk09A0B5D0 *a) {
     o->unk10->unk28 = a->unk24.a.unk14;
     o->unk10->unk16 = a->unk24.a.unk8;
     o->unk10->unk18 = a->unk24.a.unkA;
-    o->unk10->unk24 = (char *)(D_09A0D138 + a->unk24.a.unk10);
+    o->unk10->unk24 = D_09A0D138 + a->unk24.a.unk10;
     o->unk10->unkC |= 0x900;
     if (o->unk14.unk4 & 0xC) {
         o->unk32 = a->unk8.a.unk11 << 4;

@@ -10,10 +10,10 @@ typedef int s32;
 
 extern "C" {
 extern void func_09C64BD0(Unk09AC46B0 *, s32);
-extern void func_09C57BA0(char *, s32);
+extern void func_09C57BA0(UnkObj_A *, s32);
 }
 
 void Unk089BCD40::vfunc_40() {
     func_09C64BD0(this, 2);
-    func_09C57BA0((char *)this, 0);
+    func_09C57BA0(this, 0);
 }

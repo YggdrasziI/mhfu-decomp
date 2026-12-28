@@ -14,17 +14,17 @@ typedef unsigned int u32;
 extern Unk09CFB798 *D_09CFB798;
 extern s32 D_09B078A8_lobby_task[];
 
-extern u8 func_09C19080(s32, u16);
+extern u8 func_09C19080(Unk09CFB798 *, u16);
 
 /* Table word of the progress rank 0-3. */
 s32 func_09AA17F0_lobby_task(Unk09B23698 *arg0) {
     s32 r;
 
-    if (func_09C19080((s32)D_09CFB798, 6) == 1) {
+    if (func_09C19080(D_09CFB798, 6) == 1) {
         r = 3;
-    } else if (func_09C19080((s32)D_09CFB798, 4) == 1) {
+    } else if (func_09C19080(D_09CFB798, 4) == 1) {
         r = 2;
-    } else if (func_09C19080((s32)D_09CFB798, 2) == 1) {
+    } else if (func_09C19080(D_09CFB798, 2) == 1) {
         r = 1;
     } else {
         r = 0;

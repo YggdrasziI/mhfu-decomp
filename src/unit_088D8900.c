@@ -15,7 +15,7 @@ void func_088D8900(UnkObj_A *arg0) {
     memcpy((s32)D_089CC438 + 0x43C8, func_08856884(D_089CC438, 0), 0x60);
 }
 
-void func_088D893C(s32 arg0) {
+void func_088D893C(Unk088CE05C *arg0) {
     s32 temp_s0;
 
     temp_s0 = (s32)D_089CC438;

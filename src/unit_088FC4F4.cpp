@@ -26,17 +26,17 @@ extern Unk089CC434 *D_089CC434;
 extern Unk089CBBE0 *D_089CBBE0;
 extern Unk09A0B540 *D_09A0B540;
 
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
-extern u8 func_0881263C(Unk089CBBE0 *, s32, s32, s32, s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
+extern u8 func_0881263C(Unk089CBBE0 *, s32, char *, s32, s32, s32);
 
 s32 func_088FC4F4(Unk09A5242C *arg0) {
-    s32 buf;
+    char *buf;
 
     switch (arg0->unk4) {
     case 0:
         buf = func_08898694(D_09A0B540, 0xD, D_089CC434->vfunc_18(0x4F));
         arg0->unk8 = buf;
-        D_089CC434->vfunc_34(0x4F, (void *)buf, -1, 0, 0, 1);
+        D_089CC434->vfunc_34(0x4F, buf, -1, 0, 0, 1);
         arg0->unk4++;
         break;
     case 1:

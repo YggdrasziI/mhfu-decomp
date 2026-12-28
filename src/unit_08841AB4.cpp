@@ -172,24 +172,24 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk089BB330 *arg1, u16 arg2, u16 arg3) {
         if (v < 0) {
             for (j = 0; j < 13; j++) {
                 if (m & (1 << j)) {
-                    *(u8 *)((char *)idx + (s32)arg0 + 0x544) = j;
-                    *(s16 *)((char *)(arg1->unk1E6 * 2) + (s32)arg0 + 0x53C) = 20;
+                    arg0->unk544[idx] = j;
+                    arg0->unk53C[arg1->unk1E6] = 20;
                     break;
                 }
             }
         } else {
-            if ((m & (1 << *(u8 *)((char *)idx + (s32)arg0 + 0x544))) && v > 0) {
+            if ((m & (1 << arg0->unk544[idx])) && v > 0) {
                 *t = v - 1;
             } else {
                 n = 13;
                 do {
-                    *(u8 *)((char *)arg0 + (u16)idx + 0x544) += 1;
+                    arg0->unk544[(u16)idx] += 1;
                     if (*(u8 *)((char *)arg0 + arg1->unk1E6 + 0x544) >= 13) {
                         *(u8 *)((char *)arg0 + arg1->unk1E6 + 0x544) = 0;
                     }
                     idx = arg1->unk1E6;
-                    if (m & (1 << *(u8 *)((char *)arg0 + idx + 0x544))) {
-                        *(s16 *)((char *)(idx * 2) + (s32)arg0 + 0x53C) = 20;
+                    if (m & (1 << arg0->unk544[idx])) {
+                        arg0->unk53C[idx] = 20;
                         break;
                     }
                 } while (--n > 0);
@@ -198,7 +198,7 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk089BB330 *arg1, u16 arg2, u16 arg3) {
         func_0882A9DC(arg0, arg2 + D_0893B5A8, arg3 + D_0893B5A6,
                       D_0893ABEC[*(u8 *)((char *)arg1->unk1E6 + (s32)arg0 + 0x544)]);
     } else {
-        *(s16 *)((char *)(arg1->unk1E6 * 2) + (s32)arg0 + 0x53C) = -1;
+        arg0->unk53C[arg1->unk1E6] = -1;
     }
     func_088421C4(arg0, arg1, arg2, arg3);
 }

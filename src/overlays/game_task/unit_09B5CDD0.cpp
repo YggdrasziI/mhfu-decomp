@@ -9,9 +9,9 @@
 typedef int s32;
 
 extern "C" {
-extern void func_09C57BA0(void *, s32);
+extern void func_09C57BA0(UnkObj_A *, s32);
 }
 
 void Unk089BD034::vfunc_40() {
-    func_09C57BA0((void *)this, 0);
+    func_09C57BA0(this, 0);
 }

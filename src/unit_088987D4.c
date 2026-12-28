@@ -5,9 +5,9 @@
 
 typedef int s32;
 
-extern void func_08859C40(void *, s32);
+extern void func_08859C40(void *, char *);
 
-void func_088987D4(Unk09A0B540 *arg0, s32 arg1) {
+void func_088987D4(Unk09A0B540 *arg0, char *arg1) {
     s32 i;
 
     for (i = 0; i < 0x200; i++) {

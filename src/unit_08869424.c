@@ -21,7 +21,7 @@ typedef struct {
 void func_08869424(Unk08A62C7C *arg0) {
     s32 idx;
 
-    switch (((Sub *)arg0->unk68)->unk1C) {
+    switch (arg0->unk68->unk1C) {
     case 2:
     case 16:
         idx = 0;

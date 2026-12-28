@@ -84,7 +84,7 @@ s32 func_088C0E58(Unk09A44C60 *arg0) {
         if (func_088DDF10(D_09A4F0D0, 7) != 0) {
             return 0;
         }
-        *(s32 *)&D_09A4F0C4->unk40 = (D_09A4F0D0->unk0[7].unk0 & 2) ? D_09A4F0D0->unk0[7].unk4 : 0;
+        D_09A4F0C4->unk40 = (D_09A4F0D0->unk0[7].unk0 & 2) ? D_09A4F0D0->unk0[7].unk4 : 0;
         (arg0->unk998)++;
     } else {
         k = (s16) (arg0->unk998 - 2);

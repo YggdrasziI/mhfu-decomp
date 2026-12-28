@@ -13,7 +13,7 @@ extern UnkObj_A_50_0 *func_088B89B0(char *, s32);
 extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern UnkObj_A_80_110 *func_08859B44(void *, s32, s32);
 extern char *func_08862710(UnkObj_A_50_0 *);
-extern s32 func_088623DC(UnkObj_A_50 *, UnkObj_A_80_110 *, UnkObj_A_50_0 *, void *);
+extern s32 func_088623DC(UnkObj_A_50 *, UnkObj_A_80_110 *, UnkObj_A_50_0 *, char *);
 extern void func_088642FC(UnkObj_A_80 *);
 extern void func_09C33C48_game_sub(UnkObj_A_80 *, UnkObj_A_50_0 *, UnkObj_A_80_110 *, f32, f32, f32);
 extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);

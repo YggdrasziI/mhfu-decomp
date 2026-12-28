@@ -8,7 +8,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-void func_08886618(Unk08A62D94 *t, int i, int a, int b) {
+void func_08886618(Unk08A62D94 *t, int i, char *a, int b) {
     Unk08A62D94_30 *e = &t->unk30[i];
 
     e->unk0 = a;

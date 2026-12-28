@@ -23,8 +23,8 @@ extern Unk08A62C40 *D_08A62C40;
 extern Unk09A0B540 *D_09A0B540;
 
 extern void func_0884CDE4(Unk089CBFFC *, char *);
-extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
+extern char *func_08898898(Unk09A0B540 *, s32);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 
 #define GE(v) (*D_089CC000 = (v), D_089CC000++)
@@ -58,7 +58,7 @@ void Unk089BB074::vfunc_10(Unk09D19760_19BC0 *arg1) {
     GE(0xC7000101);
     mtx_identity(&m);
     func_0884CDE4(D_089CBFFC, (char *)&m);
-    func_08859848(D_08A62C40, func_08898898(D_09A0B540, 0), 1, 0, 0, &tex);
+    func_08859848(D_08A62C40, (UnkObj_A_50_0 *)func_08898898(D_09A0B540, 0), 1, 0, 0, &tex);
     GE(0xC2000001);
     GE(tex.unk4 | 0xC3000000);
     GE((tex.unk0 & 0xFFFFFF) | 0xA0000000);

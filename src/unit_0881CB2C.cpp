@@ -279,7 +279,7 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
                 }
                 if (pad & 0x4000) {
                     if ((bool)(D_089CC438->unk6AF14 & 1) == 0) {
-                        ok = *(u8 *)((char *)(*(u8 *)&arg0->unk587 * 0x8C) + (s32)(char *)D_089CC438 + 0x30) != 0;
+                        ok = D_089CC438->unk30[*(u8 *)&arg0->unk587].unk0 != 0;
                     } else {
                         char *e = func_0883B3D4(arg0, arg0->unk587);
                         if (e == 0 || *(u8 *)(e + 0xBF) == 5) {

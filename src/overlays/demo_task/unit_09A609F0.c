@@ -52,8 +52,8 @@ typedef struct {
 extern Unk08A62C40 *D_08A62C40;
 extern Unk09A0B540 *D_09A0B540;
 
-extern s32 func_08898898(Unk09A0B540 *, s32);
-extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Unk08859848_5 *);
+extern char *func_08898898(Unk09A0B540 *, s32);
+extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 
@@ -99,7 +99,7 @@ void func_09A609F0_demo_task(char *arg0) {
     Unk08859848_5 tex;
     PktD d;
     PktC c;
-    s32 id;
+    char *id;
     u32 hi;
     u32 tw;
     s32 k;
@@ -123,7 +123,7 @@ void func_09A609F0_demo_task(char *arg0) {
     submitA(D_08A62C40, &b, 2);
 
     id = func_08898898(D_09A0B540, 0x19);
-    func_08859848(D_08A62C40, id, 1, 0, 0, &tex);
+    func_08859848(D_08A62C40, (UnkObj_A_50_0 *)id, 1, 0, 0, &tex);
     d.nVtx = 0;
     d.nCmd = 0xC;
     d.w[9] = 0xCB000000;
@@ -159,7 +159,7 @@ void func_09A609F0_demo_task(char *arg0) {
     c.w[0] = 0;
     submitC(D_08A62C40, &c, 2);
 
-    func_08859848(D_08A62C40, id, 0, 0, 0, &tex);
+    func_08859848(D_08A62C40, (UnkObj_A_50_0 *)id, 0, 0, 0, &tex);
     d.w[0] = 0xC2000001;
     d.w[1] = tex.unk4 | 0xC3000000;
     d.w[2] = (tex.unk0 & 0xFFFFFF) | 0xA0000000;

@@ -17,9 +17,9 @@ extern "C" {
 extern Unk089CC434 *D_089CC434;
 extern Unk09A0B540 *D_09A0B540;
 
-extern s32 func_08898898(Unk09A0B540 *, s32);
+extern char *func_08898898(Unk09A0B540 *, s32);
 extern void func_08898748(Unk09A0B540 *, s32);
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
 
 u8 func_09A7B5A0_lobby_task(Unk09B22D70 *p) {
     u8 r;

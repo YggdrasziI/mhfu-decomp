@@ -16,7 +16,7 @@ extern Pair D_089AC454[][16];
 
 extern s32 func_0887FF1C(Unk08A62D84 *);
 extern void func_0887FBC4(Unk08A62D84 *, s32);
-extern void func_0887FC40(Unk08A62D84 *, s32, s32, s32);
+extern void func_0887FC40(Unk08A62D84 *, s32, char *, char *);
 
 void func_0888307C(Unk08A62D8C *arg0, s32 arg1, s32 arg2) {
     s32 sum;
@@ -43,6 +43,6 @@ void func_0888307C(Unk08A62D8C *arg0, s32 arg1, s32 arg2) {
         old = sum;
         mid = sum + D_089AC454[idx][n].a;
         sum = mid + D_089AC454[idx][n].b;
-        func_0887FC40(D_08A62D84, n, old, mid);
+        func_0887FC40(D_08A62D84, n, (char *)old, (char *)mid);
     }
 }

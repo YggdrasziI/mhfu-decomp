@@ -73,10 +73,10 @@ void func_08816BE4(Unk089CBBEC *p) {
         p->unk568 *= 1.0f / D_08938880[k];
         p->unk576 = 0;
         p->unk577 = 0;
-        p->unk548 = p->unk53C = p->unk56C[0] = -1;
-        p->unk54A = p->unk53E = p->unk56C[1] = -1;
-        p->unk54C = p->unk540 = p->unk56C[2] = -1;
-        p->unk54E = p->unk542 = p->unk56C[3] = -1;
+        p->unk548 = p->unk53C[0] = p->unk56C[0] = -1;
+        p->unk54A = p->unk53C[1] = p->unk56C[1] = -1;
+        p->unk54C = p->unk53C[2] = p->unk56C[2] = -1;
+        p->unk54E = p->unk53C[3] = p->unk56C[3] = -1;
         p->unk579 = 4;
         p->unk57A = 0;
         p->unk528 &= ~1;

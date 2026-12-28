@@ -12,10 +12,10 @@
 
 typedef int s32;
 
-extern s32 func_08859B44(void *, s32, s32);
+extern char *func_08859B44(void *, s32, s32);
 extern s32 func_0889885C(void *);
 
-s32 func_08898694(Unk09A0B540 *arg0, s32 arg1, s32 arg2) {
+char *func_08898694(Unk09A0B540 *arg0, s32 arg1, s32 arg2) {
     s32 i;
 
     i = func_0889885C(arg0);

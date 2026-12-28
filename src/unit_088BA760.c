@@ -9,20 +9,20 @@ typedef signed char s8;
 typedef int s32;
 
 extern Unk09A0B540 *D_09A0B540;
-extern int memset(s32, s32, s32);
-extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern int memset(void *, s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
 
 void func_088BA760(Unk09A44C60 *arg0, s32 arg1, char *arg2) {
     s32 temp_s0;
-    s32 temp_v0;
+    Unk09A44C60_94C *temp_v0;
 
     arg0->unk970 = 0;
     arg0->unk971 = 0;
     temp_s0 = arg1 & 0x80;
     arg0->unk94C = 0;
     if (temp_s0 == 0) {
-        temp_v0 = func_08898694(D_09A0B540, 0x19, 0x16A100);
-        arg0->unk94C = (void *)temp_v0;
+        temp_v0 = (Unk09A44C60_94C *)func_08898694(D_09A0B540, 0x19, 0x16A100);
+        arg0->unk94C = temp_v0;
         memset(temp_v0, 0, 0x16A100);
     }
     if (arg2 != 0) {

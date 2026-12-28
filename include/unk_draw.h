@@ -31,9 +31,9 @@ typedef struct Unk08A62C40 {
 typedef struct Unk089CBBE0_0_4 {
     /* 0x0 */ unsigned short unk0; /* width (raw block: unk0 and unk2 are the size in bytes) */
     /* 0x2 */ unsigned short unk2; /* height */
-    /* 0x4 */ int unk4; /* address */
+    /* 0x4 */ char *unk4; /* address */
     /* 0x8 */ unsigned short unk8; /* format of the pixels */
-    /* 0xC */ int unkC; /* address of the palette */
+    /* 0xC */ char *unkC; /* address of the palette */
 } Unk089CBBE0_0_4;
 
 /* a block of the video memory; 0x18 bytes */
@@ -55,7 +55,7 @@ struct Unk089CBBE0 : public UnkSingleton<Unk089CBBE0, &D_089CBBE0> {
 typedef struct Unk089CBBE0 {
 #endif
     /* 0x0 */ Unk089CBBE0_0 unk0[46];
-    /* 0x450 */ int unk450; /* sceGeEdramGetAddr */
+    /* 0x450 */ char *unk450; /* sceGeEdramGetAddr */
     /* 0x454 */ int unk454; /* sceGeEdramGetSize */
     /* 0x458 */ int unk458[0x200]; /* a bit for each unit of 0x80 bytes in use */
     /* 0xC58 */ int unkC58; /* a bit for each palette of 0x400 bytes in use, in the block 45 */
@@ -84,7 +84,7 @@ typedef struct Unk089CBFFC {
     /* 0x210 */ unsigned int *unk210; /* their start */
     /* 0x214 */ unsigned char unk214; /* the frame must be copied, func_0884C128 */
     /* 0x215 */ unsigned char unk215; /* layer of the copy */
-    /* 0x218 */ unsigned int unk218; /* address of the copy */
+    /* 0x218 */ char *unk218; /* address of the copy */
     char pad21C[0xC];
 #ifdef __cplusplus
 };

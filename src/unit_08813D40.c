@@ -10,7 +10,7 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-extern void func_08813574(Unk089CBBE4 *o, s32 a, s32 b);
+extern void func_08813574(Unk089CBBE4 *o, s32 a, UnkObj_A *b);
 
 void func_08813D40(Unk089CBBE4 *arg0) {
     s32 n;

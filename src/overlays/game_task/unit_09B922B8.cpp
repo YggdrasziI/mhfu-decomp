@@ -34,7 +34,7 @@ void Unk089BD7F8::vfunc_28() {
     set_pm(this, (PMF)&Unk09C18FD0_502C::vfunc_38);
     if (((char *)this->unk84) != 0) {
         func_09B66CF8_game_task(D_09C18FD0_game_task, ((char *)this->unk84));
-        *(char **)&this->unk84 = 0;
+        this->unk84 = 0;
     }
 }
 

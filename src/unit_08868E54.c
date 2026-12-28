@@ -32,7 +32,7 @@ void func_08868E54(Unk08A62C60 *arg0) {
     case 1:
         n = p->unk24;
         src = (u16 *)p->unk20;
-        dst = (u16 *)p->unk28;
+        dst = p->unk28;
         while (n != 0) {
             *dst = *src;
             if (*src == 0) {

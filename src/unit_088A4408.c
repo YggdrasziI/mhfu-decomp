@@ -9,7 +9,7 @@ typedef unsigned short u16;
 extern s32 func_08897470(s32, s32, s32, s32, s32);
 extern s32 func_088974D4(s32, s32);
 extern s32 func_08897580(s32, s32, s32);
-extern s32 func_08897524(s32, s32, s32, s32);
+extern s32 func_08897524(s32, void *, s32, s32);
 extern s32 func_088973F8(s32);
 extern s32 func_08897434(s32);
 
@@ -31,7 +31,7 @@ void func_088A4408(Unk09A0E3CC *arg0) {
             func_08897580(arg0->unk6, arg0->unk16, arg0->unk18);
             break;
         case 0x4000:
-            func_08897524(arg0->unk6, (s32)arg0->unk24, arg0->unk28, 1);
+            func_08897524(arg0->unk6, arg0->unk24, arg0->unk28, 1);
             func_088973F8(arg0->unk6);
             break;
         case 0x8000:

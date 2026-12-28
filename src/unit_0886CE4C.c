@@ -12,10 +12,7 @@ typedef float f32;
 extern Unk09A4F060 *D_09A4F060;
 
 void func_0886CE4C(Unk08A62C7C *arg0, s32 arg1, Vec *arg2) {
-    s32 temp_a3;
-
-    temp_a3 = arg1 << 5;
-    *(f32 *)((char *)((temp_a3 + (s32)D_09A4F060)) + 4) = *(f32 *)arg2;
-    *(f32 *)((char *)((temp_a3 + (s32)D_09A4F060)) + 8) = arg2->y;
-    *(f32 *)((char *)((temp_a3 + (s32)D_09A4F060)) + 0xC) = arg2->z;
+    D_09A4F060->unk4[arg1].unk0 = arg2->x;
+    D_09A4F060->unk4[arg1].unk4 = arg2->y;
+    D_09A4F060->unk4[arg1].unk8 = arg2->z;
 }

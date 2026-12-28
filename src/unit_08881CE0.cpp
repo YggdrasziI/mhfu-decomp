@@ -20,21 +20,21 @@ extern Unk08A62D84 *D_08A62D84;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk089CC434 *D_089CC434;
 
-extern s32 func_0887FDDC(Unk08A62D84 *, s32);
+extern char *func_0887FDDC(Unk08A62D84 *, s32);
 extern s32 func_088DE014(Unk09A4F0D0 *, u16);
-extern s32 func_088DDD9C(Unk09A4F0D0 *, s32, s32, s32);
-extern s32 func_0887FF74(Unk08A62D84 *, s32, s32 *, u32);
+extern s32 func_088DDD9C(Unk09A4F0D0 *, char *, s32, s32);
+extern s32 func_0887FF74(Unk08A62D84 *, s32, char **, u32);
 extern void func_0887FCBC(Unk08A62D84 *, s32, u16);
-extern s32 func_0887FFE0(Unk08A62D84 *, s32);
+extern s32 func_0887FFE0(Unk08A62D84 *, void *);
 extern void func_0887FCEC(Unk08A62D84 *, s32, u16);
-extern s32 func_0887FDC4(Unk08A62D84 *, s32);
+extern char *func_0887FDC4(Unk08A62D84 *, s32);
 extern void func_0887FCD4(Unk08A62D84 *, s32, u16);
 extern void func_08881824(Unk08A62D8C *);
 
 void func_08881CE0(Unk08A62D8C *arg0) {
     Unk08A62D8C_8B34 *base;
     s32 i;
-    s32 pos;
+    char *pos;
     s32 size;
     s32 v;
 
@@ -45,7 +45,7 @@ void func_08881CE0(Unk08A62D8C *arg0) {
         for (i = 0; i < base->unk14; i++) {
             v = func_088DE014(D_09A4F0D0, base->unk0[i]);
             if (v == -1) {
-                D_089CC434->vfunc_34(base->unk0[i], (void *)pos, -1, 0, 0, 1);
+                D_089CC434->vfunc_34(base->unk0[i], pos, -1, 0, 0, 1);
                 base->unk18[i] = pos;
                 pos += D_089CC434->vfunc_18(base->unk0[i]);
             } else {
@@ -63,7 +63,7 @@ void func_08881CE0(Unk08A62D8C *arg0) {
             size = func_0887FFE0(D_08A62D84, base->unk18[i]);
             v = func_088DE014(D_09A4F0D0, base->unk8[i]);
             if (v == -1) {
-                D_089CC434->vfunc_34(base->unk8[i], (void *)pos, size, 0, 0, 1);
+                D_089CC434->vfunc_34(base->unk8[i], pos, size, 0, 0, 1);
                 pos += size;
             } else {
                 pos += func_088DDD9C(D_09A4F0D0, pos, v, -1);

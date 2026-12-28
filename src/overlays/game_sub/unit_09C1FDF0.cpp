@@ -206,7 +206,7 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
     case 2:
         if (func_0881C2E4(D_089CBBEC, &arg0->unk160, btn, arg0->unk161) == 0) {
             if (btn & 0x4000) {
-                if (*(u8 *)((char *)arg0->unk160 + (s32)arg0 + 0x162) == 0) {
+                if (arg0->unk162[arg0->unk160] == 0) {
                     func_09A7BA50(D_09B22D70, 7);
                     break;
                 }

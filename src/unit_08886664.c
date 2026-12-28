@@ -6,7 +6,7 @@
 
 typedef int s32;
 
-s32 func_08886664(Unk08A62D94 *arg0, s32 arg1) {
+char *func_08886664(Unk08A62D94 *arg0, s32 arg1) {
     Unk08A62D94_30 *e = &arg0->unk30[arg1];
 
     return e->unk0;

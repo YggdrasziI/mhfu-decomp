@@ -60,7 +60,7 @@ extern void func_09A6FB80_game_task(Unk09A652A0 *);
 extern void func_09A8BB90_game_task(Unk09A652A0 *);
 
 static inline bool isA(Unk09A652A0 *p) {
-    return (s32)(*(u8 *)((char *)((u8)p->unk1E6 * 0x8C) + (s32)(char *)D_089CC438 + 0x30) != 0) != 0;
+    return (s32)(D_089CC438->unk30[(u8)p->unk1E6].unk0 != 0) != 0;
 }
 
 static inline void setA(u16 v) {
@@ -189,12 +189,12 @@ void Unk09A652A0::vfunc_40() {
         func_088D8000(this);
         if (this->unk1E8 == 10) {
             if ((u8)func_088D6A1C(this, 0xD9) == 1) {
-                k = *(u16 *)((char *)(this->unk686 * 4) + (s32)(char *)D_089CC438 + 0x6AEA6);
+                k = D_089CC438->unk6AEA6[this->unk686].unk0;
                 if (k == 0x80 || k == 0) {
                     func_088D81F0(this);
                 } else {
                     func_088D81E4(this);
-                    this->unk55C = *(s16 *)(D_0899D1A0 + *(u16 *)((char *)(this->unk5F6 * 4) + (s32)(char *)D_089CC438 + 0x6AEA6) * 0x18);
+                    this->unk55C = *(s16 *)(D_0899D1A0 + D_089CC438->unk6AEA6[this->unk5F6].unk0 * 0x18);
                 }
             } else {
                 func_088D81F0(this);

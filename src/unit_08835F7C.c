@@ -105,13 +105,13 @@ extern u8 func_09C1B888(Unk09CFB898 *);
 extern s32 func_09A62E58(s32, u8);
 extern s32 func_09A7BFA8(Unk09B22D70 *);
 extern u8 func_0885057C(Unk089CC438 *);
-extern s32 func_09C294B8(s32);
+extern s32 func_09C294B8(Unk09CFBBF0 *);
 extern s32 func_09C294F8(Unk09CFBBF0 *, u16);
 extern s32 func_09C29548(Unk09CFBBF0 *, u16);
-extern s32 func_09C29598(s32);
+extern s32 func_09C29598(Unk09CFBBF0 *);
 extern s32 func_09C295E0(Unk09CFBBF0 *);
 extern s32 func_09C29630(Unk09CFBBF0 *, u16);
-extern s32 func_09C29688(s32);
+extern s32 func_09C29688(Unk09CFBBF0 *);
 
 #define TXT(id) func_09A7B790(D_09B22D70, id)
 #define FLAG() ((s32)((D_08A631A0->unkF7A57C & 1) != 0))
@@ -314,7 +314,7 @@ void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
             MSG(D_09B05248);
             break;
         case 14:
-            if (*(u16 *)q > func_09C294B8((s32)D_09CFBBF0)) {
+            if (*(u16 *)q > func_09C294B8(D_09CFBBF0)) {
                 return;
             }
             if (*(u16 *)(q + 0x16) % 2 == 0) {
@@ -336,7 +336,7 @@ void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
             MSG(D_09B0526E);
             break;
         case 17:
-            if ((u8)func_09C29598((s32)D_09CFBBF0) == 0) {
+            if ((u8)func_09C29598(D_09CFBBF0) == 0) {
                 return;
             }
             MSG(D_09B05270);
@@ -348,7 +348,7 @@ void func_08835F7C(Unk089CBBEC *arg0, u32 arg1) {
             MSG(D_09B05272);
             break;
         case 19:
-            if ((u8)func_09C29688((s32)D_09CFBBF0) == 0) {
+            if ((u8)func_09C29688(D_09CFBBF0) == 0) {
                 return;
             }
             func_08891474(D_08A631A8, 0x24, 0x12, D_0893B224, TXT(D_09B04DE0), TXT(D_09B05266));

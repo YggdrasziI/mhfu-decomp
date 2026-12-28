@@ -14,7 +14,7 @@ typedef int s32;
 extern void memset(void *, s32, s32);
 extern char D_08931628[];
 
-void func_08868CE8(Unk08A62C60 *p, u8 mode, void *a2, void *a3, s32 a4, s32 a5, s32 a6) {
+void func_08868CE8(Unk08A62C60 *p, u8 mode, void *a2, void *a3, unsigned short *a4, s32 a5, s32 a6) {
     Unk08A62C60_40 *s;
 
     memset(p, 0, 0x40);

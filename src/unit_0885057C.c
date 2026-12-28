@@ -10,8 +10,8 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern Unk09CFB798 *D_09CFB798;
-extern u8 func_09C19080(s32, u16);
+extern u8 func_09C19080(Unk09CFB798 *, u16);
 
 u8 func_0885057C(Unk089CC438 *arg0) {
-    return func_09C19080((s32)D_09CFB798, 1);
+    return func_09C19080(D_09CFB798, 1);
 }

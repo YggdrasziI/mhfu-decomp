@@ -270,7 +270,7 @@ extern "C" void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f3
                     if ((u8)func_09C3B6C0_game_sub(obj, e) != 1) {
                         if (count == 0 || (u8)func_09C3B728_game_sub(obj, e, count) != 1) {
                             if (func_09C3B760_game_sub(obj, &q, &info, center)) {
-                                obj->unk258[count] = (s32)e;
+                                obj->unk258[count] = e;
                                 count++;
                             }
                             func_09C3B6F8_game_sub(obj, e);
@@ -285,7 +285,7 @@ extern "C" void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f3
     for (k = 0; k < obj->unk229; k++) {
         s8 b = obj->unk280[k];
         part = (Part *)&obj->unk290[b];
-        e = (Unk09C3B6F8_1 *)obj->unk258[b];
+        e = obj->unk258[b];
         func_09C3C100_game_sub(&info, e);
         {
             f32 cz = center->z;

@@ -33,7 +33,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A92408_lobby_task(Unk09B22D70_12BB0 *, s32);
 extern u16 func_0885ACA8(Unk08A62C50 *, u16, s16);
-extern void func_088D893C(char *);
+extern void func_088D893C(Unk088CE05C *);
 extern s16 func_0885B9E0(Unk08A62C50 *, u16, s16);
 extern void func_09A92CF8_lobby_task(Unk09B22D70_12BB0 *, u16, u16, u16);
 
@@ -93,7 +93,7 @@ void func_09A92118_lobby_task(Unk09B22D70_12BB0 *o) {
             n = 0;
         }
         func_0885ACA8(D_08A62C50, id, -bag);
-        func_088D893C((char *)pl);
+        func_088D893C(pl);
         fromBag = bag;
     }
     if (n > 0) {

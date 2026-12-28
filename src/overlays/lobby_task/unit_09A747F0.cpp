@@ -49,7 +49,7 @@ extern void func_088C6D2C(Unk09A4F060 *);
 extern void func_09C1AEC0(Unk09CFB898 *);
 extern void func_09C1C0F0(Unk09CFB898 *, s32);
 extern void func_09C2C0F8(Unk09D19760 *);
-extern void func_09C57BA0(char *, s32);
+extern void func_09C57BA0(UnkObj_A *, s32);
 extern void func_09C9A010(char *);
 extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
 extern void func_09ADC250_lobby_task(Unk09B23A98 *);
@@ -94,7 +94,7 @@ void Unk09A0FDC4::func_09A747F0_lobby_task() {
         } else {
             func_08882BB8(D_08A62D8C, 0, 8);
         }
-        func_09C57BA0((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 1);
+        func_09C57BA0(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 1);
         D_09CFB898->unk0 = 1;
         func_0884D790(D_089CC01C, 8, 0);
         STATE(this)++;
@@ -128,7 +128,7 @@ void Unk09A0FDC4::func_09A747F0_lobby_task() {
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         func_08882E24(D_08A62D8C, 0, func_08886048(D_08A62D90), func_08886064(D_08A62D90));
         func_08886074(D_08A62D90, func_08886048(D_08A62D90));
-        func_09C57BA0((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 1);
+        func_09C57BA0(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 1);
         if (STATE(this) == 10) {
             func_0884D790(D_089CC01C, 8, 0);
         } else {

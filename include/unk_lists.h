@@ -2481,10 +2481,10 @@ struct Unk089BEB68 : public Unk09D19760_19030_0 {
     /* 0x64 */ float unk64;
     char pad68[0x8];
     /* 0x70 */ Vec unk70;
-    /* 0x80 */ int unk80;
-    /* 0x84 */ int unk84;
-    /* 0x88 */ int unk88;
-    /* 0x8C */ int unk8C;
+    /* 0x80 */ UnkObj_A_50 *unk80;
+    /* 0x84 */ UnkObj_A_50 *unk84;
+    /* 0x88 */ UnkObj_A_70 *unk88;
+    /* 0x8C */ UnkObj_A_70 *unk8C;
     /* func_09D2F6F0_em40 */ virtual void vfunc_10(Unk09D19760_19BC0 *arg1);
     /* func_09D2F6F8_em40 */ virtual void vfunc_14();
     /* func_09D2F700_em40 */ virtual void vfunc_1C();
@@ -3069,10 +3069,10 @@ struct Unk089BF574 : public Unk09C18FD0_502C {
 struct Unk089BF5B8 : public Unk09D19760_19030_0 {
     Unk089BF5B8(); /* func_09D2B5A0_em83 */
     /* func_09D2B5D8_em83 */ virtual ~Unk089BF5B8();
-    /* 0x60 */ int unk60;
-    /* 0x64 */ int unk64;
-    /* 0x68 */ int unk68;
-    /* 0x6C */ int unk6C;
+    /* 0x60 */ UnkObj_A_50 *unk60;
+    /* 0x64 */ UnkObj_A_50 *unk64;
+    /* 0x68 */ UnkObj_A_70 *unk68;
+    /* 0x6C */ UnkObj_A_70 *unk6C;
     /* func_09D2B710_em83 */ virtual void vfunc_10(Unk09D19760_19BC0 *arg1);
     /* func_09D2B718_em83 */ virtual void vfunc_14();
     /* func_09D2B720_em83 */ virtual void vfunc_1C();

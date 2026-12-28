@@ -36,7 +36,7 @@ extern s16 func_08850EC4(Unk089CC438 *);
 extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern s32 func_0885C498(Unk08A62C50 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_088D893C(char *);
+extern void func_088D893C(Unk088CE05C *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09AE7F08_lobby_task(Unk09B22D70_A888 *, Unk089CC438_390 *);
 
@@ -65,7 +65,7 @@ u16 Unk09B22D70_A888::func_09ADD070_lobby_task(u16 pad) {
                     if (pad & 0x4000) {
                         if (this->unk47 == 0) {
                             func_088292AC(D_089CBBEC, 1);
-                            func_088D893C((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+                            func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                             SOUND(0, 0x13);
                             this->unk46 = this->unk46 % 8;
                         } else {
@@ -178,7 +178,7 @@ u16 Unk09B22D70_A888::func_09ADD070_lobby_task(u16 pad) {
                     this->unk5C = 2;
                     SOUND(0, 0x15);
                 }
-                func_088D893C((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+                func_088D893C(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                 HELP = this->unk5C;
                 this->unk5D = 0;
                 this->unk30 |= 1;
