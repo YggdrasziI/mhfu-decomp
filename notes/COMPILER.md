@@ -549,6 +549,19 @@ regression (1970 functions, no NonMatching unit changed). The choice of
 `bottomup` over `level=3` is not proven; a function whose inline chain is
 deeper than the level would tell them apart.
 
+### Copies of the inline functions, and `dont_inline` (2026-12-28)
+
+The compiler makes a copy of an inline function that is called and not put in line, after the first function that calls it;
+the copies follow the reverse order of the calls. `func_09AB3FE8_game_task` is followed in this way by the nine small functions
+that it calls, and `func_09AB4368_game_task` by `func_09AB4630_game_task`, the only one that it does not share. With the small
+functions `inline` and `#pragma dont_inline on` around the two large ones, the 12 functions have the same code and the same
+order. Without the pragma, no form tried gives `func_09AB4308_game_task` (a constructor with the one of its base inside) and
+the call of the same base constructor in `func_09AB4368_game_task`. That the original had this pragma, rather than a setting
+with the same effect, is a hypothesis. It is the only inlining pragma of the units, accepted for this case.
+
+`func_088DC40C` (`BOOT.BIN`) and `func_09ADB7E0_lobby_task` have the same functions after them, in the same order; written in
+the same way on a copy, their 10 functions each have the same code too.
+
 ### No RTTI (2026-12-25)
 
 The first word of the virtual tables of the monsters and of their base classes (`D_089BAB44`, `D_089BBF78`, the 35 tables of
