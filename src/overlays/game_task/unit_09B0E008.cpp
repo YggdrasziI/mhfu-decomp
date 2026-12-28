@@ -23,14 +23,14 @@ void func_09B0E008_game_task(Unk09AC46B0 *p, u16 id, u8 arg2) {
     case 1:
         if (p->unk4B9 == 1 && p->unk50A == 1 && p->unk50C == 0 &&
             (i = p->unk50E) != 0xFF && (s32)p->unk322 % 2 == 0 &&
-            ((f32 *)((char *)p + 0x658))[i] > p->unk650) {
+            p->unk658[i] > p->unk648[2]) {
             id = 5;
         }
         break;
     case 0xD:
         if (p->unk4B9 == 1 && p->unk50A == 1 && p->unk50C == 0 &&
             (i = p->unk50E) != 0xFF && (s32)p->unk322 % 2 == 0 &&
-            ((f32 *)((char *)p + 0x658))[i] > p->unk650) {
+            p->unk658[i] > p->unk648[2]) {
             id = 5;
         }
         break;

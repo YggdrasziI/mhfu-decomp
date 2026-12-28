@@ -18,7 +18,7 @@ extern u8 func_09ADA1B8_game_task(Unk09AC46B0 *self, u16 id, f32 range, s32 mode
 int Unk089BC65C::vfunc_DC(unsigned char flag) {
     switch (flag) {
     case 1:
-        if (func_09ADA1B8_game_task(this, 1, this->unk650, 1) == 1) {
+        if (func_09ADA1B8_game_task(this, 1, this->unk648[2], 1) == 1) {
             return 1;
         }
         break;

@@ -103,7 +103,7 @@ void Unk089BB69C::vfunc_90() {
                 *(f32 *)((char *)this + 0x658 + i * 4) = vec_dist(&this->unk200, &t);
             }
             d = (f32 *)((char *)this + 0x658 + i * 4);
-            if (*d <= *(f32 *)(this->unk644 + 0x1C)) {
+            if (*d <= this->unk644->unk1C) {
                 bit = 1 << i;
                 this->unk6D8 |= (u8)bit;
                 k = func_09ACCFA0(this, i);

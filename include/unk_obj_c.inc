@@ -193,12 +193,8 @@
     /* 0x63C */ unsigned short unk63C;
     char pad63E[0x2];
     /* 0x640 */ Unk09AC46B0_640 *unk640;
-    /* 0x644 */ char *unk644;
-    char pad648[0x2];
-    /* 0x64A */ short unk64A;
-    char pad64C[0x4];
-    /* 0x650 */ float unk650;
-    /* 0x654 */ float unk654;
+    /* 0x644 */ struct UnkRec1D0_A_60 *unk644; /* row of the record of its kind (func_09AC7378) */
+    /* 0x648 */ float unk648[4]; /* limits of the distance, less than 0 for none (func_09ABA7F8) */
     /* 0x658 */ float unk658[4]; /* distance to each character */
     /* 0x668 */ float unk668[4]; /* the same without the height */
     /* 0x678 */ float unk678[4]; /* limits of the distance, for the values 3 to 6 of func_09AD2B18_game_task */

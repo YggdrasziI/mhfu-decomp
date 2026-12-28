@@ -17,10 +17,10 @@ typedef float f32;
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0[];
-extern char *func_09AD1D08(UnkObj_A *p, void *a1);
+extern Vec *func_09AD1D08(UnkObj_A *p, void *a1);
 
 void func_09D216F8_em58(UnkObj_A *p, s8 mode, s32 frames, f32 f) {
-    char *rec;
+    Vec *rec;
     f32 y;
     Unk089BEF04_790 *sub = (Unk089BEF04_790 *)p->unk790;
 
@@ -28,7 +28,7 @@ void func_09D216F8_em58(UnkObj_A *p, s8 mode, s32 frames, f32 f) {
     if (rec == 0) {
         y = p->unk200.y;
     } else {
-        y = *(f32 *)(rec + 4);
+        y = rec->y;
     }
     switch (mode) {
     case 0:

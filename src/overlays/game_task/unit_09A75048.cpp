@@ -71,9 +71,9 @@ void func_09A75048_game_task(Unk089BB330 *a0) {
     p = func_08862768(a0->unk50.unk0, id, 0);
     e = ((u8 *)a0->unk50.unk8) + p[1] * 16;
     func_0885821C((float *)&f0, D_089CC438, sel);
-    *(s32 *)(e + 0) = f0;
+    *(s32 *)&((UnkObj_A_50_8 *)e)->unk0[0] = f0;
     func_0885821C((float *)&f1, D_089CC438, sel);
-    *(s32 *)(e + 4) = f1;
+    *(s32 *)&((UnkObj_A_50_8 *)e)->unk4[0] = f1;
     k = func_08857C38(D_089CC438)->unk2;
 
     n = (u8)func_08862748(a0->unk50.unk0, 0);

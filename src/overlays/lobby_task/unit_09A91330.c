@@ -52,12 +52,12 @@ void func_09A91330_lobby_task(Unk09B22D70_A780 *self) {
     n = cnt;
     for (i = 0; i < n; i++) {
         s32 ofs = (u8)i * 200;
-        char *ent = (char *)D_09A0B544 + ofs;
+        Unk09A0B544_20_18 *ent = (Unk09A0B544_20_18 *)((Unk09A0B544 *)((char *)D_09A0B544 + ofs))->unk25C[0].unk8.unk18;
         char *name;
 
         x = t[11].unk0;
         y = t[11].unk2 + t[11].unk8 * i;
-        func_08831338(D_089CBBEC, *(u8 *)(ent + 0x29D), *(s16 *)(ent + 0x29E), x, y, 0x18, 0x18, 0xFF, 0);
+        func_08831338(D_089CBBEC, ent->unk21, ent->unk22, x, y, 0x18, 0x18, 0xFF, 0);
         str = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04DDE_lobby_task);
         x = t[12].unk0;
         y = t[12].unk2 + t[12].unk8 * i;

@@ -98,7 +98,7 @@ void Unk09AC46B0::vfunc_90() {
             this->unk668[i] = vec_dist(&a, &b);
             this->unk698[i] = func_09AC8AF0_game_task((UnkObj_A *)this, &a, &b);
             d = &this->unk658[i];
-            if (*d <= *(f32 *)(this->unk644 + 0x1C)) {
+            if (*d <= this->unk644->unk1C) {
                 bit = 1 << i;
                 this->unk6D8 |= (u8)bit;
                 k = (s8)func_09ACCFA0_game_task(this, i);

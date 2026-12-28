@@ -52,7 +52,7 @@
     /* 0x1218 */ short unk1218;
     char pad121A[0x2];
     /* 0x121C */ UnkRec28_B *unk121C; /* the attack chosen by func_09A84AF0 */
-    /* 0x1220 */ char *unk1220;
+    /* 0x1220 */ struct Unk08869570_r *unk1220; /* point where it gathers, put in unk828 of Unk08A62C7C (func_09A78D38) */
     /* 0x1224 */ Unk089BB330_1224 unk1224[20];
     /* 0x12C4 */ Unk089BB330_12C4 unk12C4[20];
     /* 0x1364 */ Unk09AC46B0 *unk1364[20];

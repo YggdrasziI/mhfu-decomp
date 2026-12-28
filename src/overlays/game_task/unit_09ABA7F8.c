@@ -58,8 +58,8 @@ u8 *func_09ABA7F8_game_task(Unk09AC46B0 *self, u8 *p) {
         } else {
             self->unk2C4 = d;
             for (i = 0; i < n; i++) {
-                if (self->unk2C4 <= *(f32 *)((char *)self + i * 4 + 0x648) &&
-                    *(f32 *)((char *)self + i * 4 + 0x648) >= 0.0f) {
+                if (self->unk2C4 <= self->unk648[i] &&
+                    self->unk648[i] >= 0.0f) {
                     break;
                 }
             }

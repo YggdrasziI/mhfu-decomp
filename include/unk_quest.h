@@ -250,7 +250,7 @@ typedef struct Unk08A62C7C {
     signed char unk7C1[0xB]; /* a text (func_0886F894) */
     /* 0x7CC */ signed char unk7CC[90];
     char pad826[0x2];
-    /* 0x828 */ char *unk828[20];
+    /* 0x828 */ struct Unk08869570_r *unk828[20]; /* points used (func_088738D4) */
     /* 0x878 */ unsigned short unk878[20]; /* how many of each unk828 */
     /* 0x8A0 */ unsigned int unk8A0;
     /* 0x8A4 */ unsigned char unk8A4;

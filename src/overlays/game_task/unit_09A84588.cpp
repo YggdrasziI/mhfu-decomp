@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_monsters.h"
 #include "unk_main.h"
+#include "unk_records.h"
 
 /* func_09A84588_game_task (game_task.ovl, ULES01213) */
 
@@ -78,7 +79,7 @@ void func_09A84588_game_task(Unk089BB330 *s) {
     s32 j;
     s32 k;
     Unk09AC46B0 *o;
-    char *p;
+    UnkRec28_B *p;
     Slot *slots;
     u8 t;
 
@@ -100,14 +101,14 @@ void func_09A84588_game_task(Unk089BB330 *s) {
                 }
                 continue;
             }
-            p = func_09A84AF0_game_task(s, (Unk09A652A0 *)o);
+            p = (UnkRec28_B *)func_09A84AF0_game_task(s, (Unk09A652A0 *)o);
             if (p == 0) {
                 continue;
             }
             {
             Vec out;
-            func_09A84CE0_game_task((char *)s, o, p, &out);
-            if (dist_xz(&s->unk200, &out) - *(f32 *)(p + 0xC) * o->unk220.x < 1000.0f) {
+            func_09A84CE0_game_task((char *)s, o, (char *)p, &out);
+            if (dist_xz(&s->unk200, &out) - p->unkC * o->unk220.x < 1000.0f) {
                 t = o->unk1E8;
                 if ((t == 12 && o->unk544 != 1) ||
                     (t == 3 && o->unk4B9 == 0) ||
@@ -143,14 +144,14 @@ void func_09A84588_game_task(Unk089BB330 *s) {
                 }
                 continue;
             }
-            p = func_09A84AF0_game_task(s, (Unk09A652A0 *)o);
+            p = (UnkRec28_B *)func_09A84AF0_game_task(s, (Unk09A652A0 *)o);
             if (p == 0) {
                 continue;
             }
             {
             Vec out;
-            func_09A84CE0_game_task((char *)s, o, p, &out);
-            if (dist_xz(&s->unk200, &out) - *(f32 *)(p + 0xC) * o->unk220.x < 200000.0f &&
+            func_09A84CE0_game_task((char *)s, o, (char *)p, &out);
+            if (dist_xz(&s->unk200, &out) - p->unkC * o->unk220.x < 200000.0f &&
                 o->unk503 == 0 && o->unk4B9 != 1) {
                 if (j == 20) {
                     for (k = 0; k < 20; k++) {

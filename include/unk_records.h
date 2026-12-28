@@ -124,6 +124,13 @@ typedef struct {
     signed char unk1;
 } UnkRec2_A;
 
+/* A row of unk60 of UnkRec1D0_A (func_09AC7378); only two of its fields are read through unk644 */
+typedef struct UnkRec1D0_A_60 {
+    char pad0[0x18];
+    /* 0x18 */ float unk18; /* distance, func_09AD1F78 */
+    /* 0x1C */ float unk1C; /* distance, func_09ACCAF8 */
+} UnkRec1D0_A_60; /* 0x20 bytes */
+
 /* 0x1D0-byte monster record, 90 of them at 0x09BB89B0 (one per monster kind, as
  * D_09BB8830[90]). Fields from the code that reads table[i].field through the
  * labels of record 0 (linker aliases of game_task):

@@ -6,6 +6,7 @@
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -38,7 +39,7 @@ void func_08873A0C(Unk08A62C7C *arg0) {
     s32 b;
     u16 t;
     u16 id;
-    char *obj;
+    Unk08869570_r *obj;
     Entry *out;
     s32 k;
 
@@ -51,7 +52,7 @@ void func_08873A0C(Unk08A62C7C *arg0) {
     q = arg0;
     p = buf;
     while ((obj = q->unk828[0]) != 0 && i < 20) {
-        id = func_08870AC4(arg0, *(u16 *)(obj + 0x10) & 0x7FFF);
+        id = func_08870AC4(arg0, obj->unk10 & 0x7FFF);
         if (id != 0 && !(D_0899D198[id][4] & 6)) {
             *p++ = id;
             count++;

@@ -7,6 +7,7 @@
 #include "unk_quest.h"
 #include "unk_game.h"
 #include "unk_mtx.h"
+#include "unk_types_boot.h"
 
 /* func_09A78D38_game_task: state machine on the byte at +0x120C (11 states,
  * jump table) driving an object towards the record at +0x1220. Names and
@@ -29,14 +30,6 @@ typedef float f32;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-struct Q {
-    f32 x;
-    f32 y;
-    f32 z;
-    char padC[0x6];
-    u16 h12;
-};
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -160,10 +153,10 @@ extern Unk09D1A060 *D_09D1A060;
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
 extern void func_09A77750_game_task(Unk089BB330 *, u8);
-extern s8 func_09A850C0_game_task(Unk089BB330 *, Q *);
+extern s8 func_09A850C0_game_task(Unk089BB330 *, Unk08869570_r *);
 extern u8 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
-extern void func_088695F4(Unk08A62C7C *, f32 *, Q *);
-extern void func_088738D4(Unk08A62C7C *, Q *);
+extern void func_088695F4(Unk08A62C7C *, f32 *, Unk08869570_r *);
+extern void func_088738D4(Unk08A62C7C *, Unk08869570_r *);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern s32 func_09C3E598(Unk09D1A060 *, Unk09A652A0 *, char *, char *, f32 *, char *, s32);
 
@@ -178,13 +171,13 @@ void func_09A78D38_game_task(Unk089BB330 *p) {
     Vec a;
     Vec b;
 
-    if (func_0884FA5C(D_089CC438, 1) == 1 || ((Q *)p->unk1220) == 0) {
+    if (func_0884FA5C(D_089CC438, 1) == 1 || p->unk1220 == 0) {
         func_09A77750_game_task(p, 0x11);
         return;
     }
     switch (p->unk120C) {
     case 0:
-        if (func_09A850C0_game_task(p, ((Q *)p->unk1220)) == 2) {
+        if (func_09A850C0_game_task(p, p->unk1220) == 2) {
             func_09A75930_game_task(p, 0x455, 4, 0);
             p->unk120C = 9;
         } else {
@@ -193,16 +186,16 @@ void func_09A78D38_game_task(Unk089BB330 *p) {
         }
         break;
     case 1:
-        vec_set(&v, ((Q *)p->unk1220)->x, ((Q *)p->unk1220)->y, ((Q *)p->unk1220)->z, 1.0f);
+        vec_set(&v, p->unk1220->unk0, p->unk1220->unk4, p->unk1220->unk8, 1.0f);
         func_09A85200_game_task(p, &v, (s32)(2048.0f * p->unk11D0), 0);
-        if (((Q *)p->unk1220)->h12 <= 0) {
+        if (p->unk1220->unk12 <= 0) {
             func_09A77750_game_task(p, 0x11);
         } else if (p->unk13B4 == 0x5A) {
             func_09A75930_game_task(p, 0x3F9, 4, 0);
             p->unk35E = 30000;
             p->unk2BA = 30000;
             p->unk120C = 2;
-        } else if (func_09A850C0_game_task(p, ((Q *)p->unk1220)) != 0) {
+        } else if (func_09A850C0_game_task(p, p->unk1220) != 0) {
             func_09A75930_game_task(p, 0x455, 4, 0);
             p->unk120C = 9;
         }
@@ -217,7 +210,7 @@ void func_09A78D38_game_task(Unk089BB330 *p) {
         p->unk120C = 3;
         break;
     case 3:
-        vec_set(&v, ((Q *)p->unk1220)->x, ((Q *)p->unk1220)->y, ((Q *)p->unk1220)->z, 1.0f);
+        vec_set(&v, p->unk1220->unk0, p->unk1220->unk4, p->unk1220->unk8, 1.0f);
         func_09A85200_game_task(p, &v, (s32)(4096.0f * p->unk11D0), 0);
         ang.x = 0;
         ang.y = p->unk1F4;
@@ -239,7 +232,7 @@ void func_09A78D38_game_task(Unk089BB330 *p) {
         a.y = 0.0f;
         b.y = 0.0f;
         if (dist3(&b, &a) <= 200.0f) {
-            func_088695F4(D_08A62C7C, w, ((Q *)p->unk1220));
+            func_088695F4(D_08A62C7C, w, p->unk1220);
             p->unk200.x = w[0];
             p->unk200.y = w[1];
             p->unk200.z = w[2];
@@ -292,7 +285,7 @@ void func_09A78D38_game_task(Unk089BB330 *p) {
     case 8:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         p->unk35E = 0;
-        if (((Q *)p->unk1220)->h12 <= 0) {
+        if (p->unk1220->unk12 <= 0) {
             func_09A77750_game_task(p, 0x11);
         } else {
             func_09A75930_game_task(p, 0x455, 4, 0);
@@ -309,8 +302,8 @@ void func_09A78D38_game_task(Unk089BB330 *p) {
         p->unk2BA = 2;
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         p->unk13B6[8] = 300;
-        if (((Q *)p->unk1220)->h12 > 0) {
-            func_088738D4(D_08A62C7C, ((Q *)p->unk1220));
+        if (p->unk1220->unk12 > 0) {
+            func_088738D4(D_08A62C7C, p->unk1220);
         }
         func_09A77750_game_task(p, 0x11);
         break;

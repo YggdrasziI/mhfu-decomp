@@ -9,7 +9,7 @@ typedef unsigned int u32;
 
 #include "unk_quest.h"
 
-void func_088738D4(Unk08A62C7C *arg0, char *arg1) {
+void func_088738D4(Unk08A62C7C *arg0, struct Unk08869570_r *arg1) {
     s32 i;
     s32 j;
 

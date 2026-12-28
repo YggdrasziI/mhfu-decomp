@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 
 /* func_09C5F6E0_game_sub: picks a flag from the kind byte (kind 5 becomes 6
  * when the owner halfword at 0x1140 is 100; kind 2 returns when bit 0x8000
@@ -20,14 +21,14 @@ typedef short s16;
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C2DB98_game_sub(Unk09D19760 *);
+extern Unk089BDC38 *func_09C2DB98_game_sub(Unk09D19760 *);
 void func_09C5F6E0_game_sub(Unk09A652A0 *owner, s16 a, u8 kind, s16 b);
 }
 
 void func_09C5F6E0_game_sub(Unk09A652A0 *owner, s16 a, u8 kind, s16 b)
 {
     s16 flag;
-    Unk09D19760_19030_0 *o;
+    Unk089BDC38 *o;
     Unk09D19760 *s;
 
     flag = 0;
@@ -67,7 +68,7 @@ void func_09C5F6E0_game_sub(Unk09A652A0 *owner, s16 a, u8 kind, s16 b)
             if (flag == 1) {
                 o->unk48 |= 4;
             }
-            *(s16 *)((char *)o + 0x62) = b;
+            o->unk62 = b;
         }
     }
 }
