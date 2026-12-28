@@ -68,7 +68,8 @@ s32 func_09C3F640_game_sub(Unk09D1A060 *arg0, UnkObj_A *ent, Vec *pos, f32 *out)
     s32 i;
 
     if ((u8)func_08865BAC(ent) == 0) {
-        *out = *(f32 *)((char *)D_09CDEF40_game_sub + ent->unk29A * 32 + 0x18);
+        Unk09CDEF40 *r = &D_09CDEF40_game_sub[ent->unk29A];
+        *out = r->unk18;
         return -1;
     }
     h[0] = pos->y;
@@ -108,7 +109,8 @@ s32 func_09C3F640_game_sub(Unk09D1A060 *arg0, UnkObj_A *ent, Vec *pos, f32 *out)
         }
     }
     } else {
-        *out = *(f32 *)((char *)D_09CDEF40_game_sub + D_089CC438->unk6AF0E * 32 + 0x1C);
+        Unk09CDEF40 *r = &D_09CDEF40_game_sub[D_089CC438->unk6AF0E];
+        *out = r->unk1C;
         return 0;
     }
     if (n != 1) {

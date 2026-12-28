@@ -35,7 +35,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern s8 D_089A7F64[];
 extern s8 D_089A7F68[];
 extern s8 D_089A7F84[];
-extern char D_089A7D1C[];
+extern s32 D_089A7D1C[][14];
 extern s32 D_089A822C[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -148,7 +148,7 @@ void func_0886F894(Unk08A62C7C *arg0) {
                 case 0x114: case 0x115: case 0x116: case 0x117:
                 case 0x118: case 0x119:
                     w = D_089CC438->unk6AF12;
-                    if (func_0886F78C(arg0) < *(s32 *)(D_089A7D1C + w * 56 + e->id * 4 - 0x36F68)) {
+                    if (func_0886F78C(arg0) < D_089A7D1C[w - 4001][e->id - 0x10C]) {
                         goto next;
                     }
                     chances = D_089A7F64;

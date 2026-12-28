@@ -46,7 +46,8 @@ s32 func_09C56938_game_sub(Unk09A652A0 *p, s32 mode) {
     s8 *q;
 
     q = D_089A9448[p->unk4E0].t[0];
-    a = *(s8 *)((s32)q + p->unk536[0]);
+    q += p->unk536[0];
+    a = *q;
     b = D_089A9458[p->unk4E0].t[0][p->unk536[5]];
     c = D_089A9450[p->unk4E0].t[0][p->unk536[3]];
     d = D_089A9454[p->unk4E0].t[0][p->unk536[4]];

@@ -17,7 +17,7 @@ typedef signed char s8;
 typedef float f32;
 
 extern "C" {
-extern char D_09BB89B0_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Unk089CC438 *D_089CC438;
 void func_09AC7668_game_task(UnkObj_A *arg0);
 void func_09AB2CC8_game_task(Unk09C121B0 *arg0, UnkObj_A *obj, Unk08A62C7C_768_0 *arg2);
@@ -25,10 +25,12 @@ void func_09AB2CC8_game_task(Unk09C121B0 *arg0, UnkObj_A *obj, Unk08A62C7C_768_0
 
 void func_09AB2CC8_game_task(Unk09C121B0 *arg0, UnkObj_A *obj, Unk08A62C7C_768_0 *arg2) {
     Unk09AC46B0 *o = (Unk09AC46B0 *)obj;
+    UnkRec1D0_A *r;
 
     o->unk4AE = arg2->unk2;
     o->unk4AC = arg2->unk2C;
-    if (*(u8 *)(D_09BB89B0_game_task + o->unk1E8 * 0x1D0 + 0x5C) & 1) {
+    r = &D_09BB89B0_game_task[o->unk1E8];
+    if (r->unk5C[0] & 1) {
         o->unk29A = arg2->unk8;
     } else {
         o->unk29A = D_089CC438->unk6AF0E;
