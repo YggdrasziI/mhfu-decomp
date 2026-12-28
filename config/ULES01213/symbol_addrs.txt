@@ -514,3 +514,14 @@ D_08933A70 = 0x08933A70; // size:0x10
 D_08933A80 = 0x08933A80; // size:0x10
 // the 1261 items, 0x18 bytes each. One symbol, so that the field at 3 is D_0899D198 + 3.
 D_0899D198 = 0x0899D198; // size:0x7638
+// the seven tables of equipment, chosen by kind in func_0885CA50: 24, 28 and five times 40 bytes a record
+D_08959FCC = 0x08959FCC; // size:0x6BD0
+D_08960B9C = 0x08960B9C; // size:0x26B8
+D_08963254 = 0x08963254; // size:0x4420
+D_08967674 = 0x08967674; // size:0x41A0
+D_0896B814 = 0x0896B814; // size:0x4038
+D_0896F84C = 0x0896F84C; // size:0x3FE8
+D_08973834 = 0x08973834; // size:0x41A0
+// one record of 0x14 bytes, and the header of 0x14 bytes copied whole by func_088AE988
+D_0893B368 = 0x0893B368; // size:0x14
+D_09A20602 = 0x09A20602; // size:0x14

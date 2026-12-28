@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_empty.h"
+#include "unk_tables.h"
 #include "unk_equip.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -20,8 +21,6 @@ typedef struct {
 } E24;
 
 extern Unk08A62C54 *D_08A62C54;
-extern E28 D_08960BA0[];
-extern E24 D_08959FD0[];
 
 extern u8 func_0885CD18(Unk08A62C54 *arg0, u8 arg1, u16 arg2);
 extern s32 func_0885E664(Unk08A62C54 *arg0, u8 arg1, u16 arg2, s32 arg3);
@@ -38,7 +37,7 @@ s32 func_0885ECF4(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
     }
     t = func_0885CD18(D_08A62C54, arg1->unk1, arg1->unk2);
     if (t == 1 || t == 5) {
-        v = D_08960BA0[arg1->unk2].w0;
+        v = D_08960B9C[arg1->unk2].unk4;
         n = arg1->unk4 & 0xF;
         if (n) {
             s32 m = n;
@@ -49,10 +48,10 @@ s32 func_0885ECF4(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
     } else {
         switch (arg1->unk1) {
         case 5:
-            v = D_08959FD0[arg1->unk2].w0;
+            v = D_08959FCC[arg1->unk2].unk4;
             break;
         case 6:
-            v = D_08960BA0[arg1->unk2].w0;
+            v = D_08960B9C[arg1->unk2].unk4;
             break;
         default:
             v = 0;

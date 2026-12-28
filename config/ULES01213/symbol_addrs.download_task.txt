@@ -30,3 +30,5 @@ inflate_flush = 0x09A62B28; // type:func size:0x1A0
 z_error = 0x09A62CC8; // type:func size:0x40
 inflate_mask = 0x09A99A80; // size:0x44
 z_verbose = 0x09AA8980; // size:0x4
+// 16 entries of 8 bytes, cleared together by func_09A6AFF8
+D_09B8C628_download_task = 0x09B8C628; // size:0x80

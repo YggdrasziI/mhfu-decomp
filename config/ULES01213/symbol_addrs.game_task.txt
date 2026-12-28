@@ -131,3 +131,6 @@ D_09BBB3A0_game_task = 0x09BBB3A0; // type:u32
 D_09BCC4C0_game_task = 0x09BCC4C0;
 // 45 records {key, list}: one symbol, so that the field at 4 is D_09BDA768 + 4
 D_09BDA768_game_task = 0x09BDA768; // type:u32 size:0x168
+// tables of {x, y, z}, one symbol each: 42 and 24 records
+D_09C01110_game_task = 0x09C01110; // size:0x1F8
+D_09C014C8_game_task = 0x09C014C8; // size:0x120

@@ -9,6 +9,7 @@
  * Both build their bits from func_088D6A1C tests (ids 0xC3-0xC7, 0x3A-0x42).
  */
 #include "unk_objects.h"
+#include "unk_tables.h"
 #include "unk_types_boot.h"
 
 typedef signed char s8;
@@ -20,7 +21,6 @@ typedef unsigned int u32;
 
 extern "C" {
 
-extern Unk08960BB4 D_08960BB4[];
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 s32 func_088D7DE8(UnkObj_A *arg0);
@@ -32,7 +32,7 @@ s32 func_088D7D6C(Unk088CE05C *arg0) {
     if (arg0->unk5F3 != 1) {
         return 0;
     }
-    mask = D_08960BB4[arg0->unk4E8.unk2].unk0;
+    mask = D_08960B9C[arg0->unk4E8.unk2].unk18;
     if (arg0->unk1E8 == 0xA) {
         return mask | func_088D7F34(arg0);
     }

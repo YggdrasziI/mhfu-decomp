@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B8E1C0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_tables.h"
 #include "unk_lists.h"
 #include "unk_types_boot.h"
 #pragma exceptions off
@@ -16,7 +17,6 @@ typedef float f32;
 
 extern "C" {
 
-extern Unk08960BB4 D_08960BB4[];
 extern f32 D_09C05FE8_game_task[];
 extern f32 D_09C06000_game_task[];
 extern f32 D_09C06010_game_task[];
@@ -52,7 +52,7 @@ void Unk089BD72C::func_09B8E1C0_game_task() {
             this->unk2A = v;
         }
     } else {
-        flags = D_08960BB4[((Unk088CE05C *)this->unk10)->unk4E8.unk2].unk0;
+        flags = D_08960B9C[((Unk088CE05C *)this->unk10)->unk4E8.unk2].unk18;
         if (this->unk28 == 4) {
             k = D_09C06010_game_task[e->unkD];
             if (flags & 0x100) {

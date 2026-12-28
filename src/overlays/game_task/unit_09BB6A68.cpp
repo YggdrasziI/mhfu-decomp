@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BB6A68_game_task.
  */
 #include "unk_objects.h"
+#include "unk_tables.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -14,7 +15,6 @@ typedef unsigned short u16;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern u8 D_08960BA7[][28];
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
 static inline bool is_self(Unk09A652A0 *p) {
@@ -22,7 +22,7 @@ static inline bool is_self(Unk09A652A0 *p) {
 }
 
 static inline u8 limit(Unk09A652A0 *p) {
-    u8 t = D_08960BA7[p->unk4E8.unk2][0];
+    u8 t = D_08960B9C[p->unk4E8.unk2].unkB;
 
     if (t == 4) {
         return 3;

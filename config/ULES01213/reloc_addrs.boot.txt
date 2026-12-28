@@ -501,3 +501,6 @@ rom:0x1912B8 reloc:MIPS_NONE symbol:none
 rom:0x19770C reloc:MIPS_NONE symbol:none
 rom:0x1AFE88 reloc:MIPS_NONE symbol:none
 rom:0x1B00F4 reloc:MIPS_NONE symbol:none
+// Two words of data without structure that fall inside the tables of equipment D_08963254 and D_0896F84C.
+rom:0x180D94 reloc:MIPS_NONE symbol:none
+rom:0x1849A8 reloc:MIPS_NONE symbol:none

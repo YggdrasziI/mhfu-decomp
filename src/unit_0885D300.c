@@ -6,6 +6,7 @@
 #pragma opt_unroll_loops off
 
 #include "unk_empty.h"
+#include "unk_tables.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -30,34 +31,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern s16 D_08959FD6[];
-extern u8 D_08959FD8[];
-extern u8 D_08960BA6[];
-extern s8 D_08963261[];
-extern s8 D_08963262[];
-extern s8 D_08963263[];
-extern s8 D_08963264[];
-extern s8 D_08963265[];
-extern s8 D_08967681[];
-extern s8 D_08967682[];
-extern s8 D_08967683[];
-extern s8 D_08967684[];
-extern s8 D_08967685[];
-extern s8 D_0896B821[];
-extern s8 D_0896B822[];
-extern s8 D_0896B823[];
-extern s8 D_0896B824[];
-extern s8 D_0896B825[];
-extern s8 D_0896F859[];
-extern s8 D_0896F85A[];
-extern s8 D_0896F85B[];
-extern s8 D_0896F85C[];
-extern s8 D_0896F85D[];
-extern s8 D_08973841[];
-extern s8 D_08973842[];
-extern s8 D_08973843[];
-extern s8 D_08973844[];
-extern s8 D_08973845[];
 
 extern s16 func_0885CE38(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern s32 func_0885EAA4(Unk08A62C54 *, Unk089CC438_4C0 *);
@@ -102,7 +75,7 @@ s16 func_0885D300(Unk08A62C54 *arg0, Unk088CE05C *arg1, u8 arg2, u8 arg3) {
         if (buf[0].unk1 == 6) {
             val = func_0885CE38(arg0, &buf[0]);
         } else {
-            val = D_08959FD6[buf[0].unk2 * 12];
+            val = D_08959FCC[buf[0].unk2].unkA;
         }
         break;
     case 1:
@@ -112,38 +85,38 @@ s16 func_0885D300(Unk08A62C54 *arg0, Unk088CE05C *arg1, u8 arg2, u8 arg3) {
         val += (s16)func_0885EAA4(arg0, &buf[5]);
         val += (s16)func_0885EAA4(arg0, &buf[1]);
         if (buf[0].unk1 == 6) {
-            val += D_08960BA6[buf[0].unk2 * 28];
+            val += D_08960B9C[buf[0].unk2].unkA;
         } else {
-            val += D_08959FD8[buf[0].unk2 * 24];
+            val += D_08959FCC[buf[0].unk2].unkC;
         }
         break;
     case 2:
-        val += D_08963261[buf[2].unk2 * 40];
-        val += D_08967681[buf[3].unk2 * 40];
-        val += D_0896B821[buf[4].unk2 * 40];
-        val += D_0896F859[buf[5].unk2 * 40];
-        val += D_08973841[buf[1].unk2 * 40];
+        val += D_08963254[buf[2].unk2].unkD;
+        val += D_08967674[buf[3].unk2].unkD;
+        val += D_0896B814[buf[4].unk2].unkD;
+        val += D_0896F84C[buf[5].unk2].unkD;
+        val += D_08973834[buf[1].unk2].unkD;
         break;
     case 3:
-        val += D_08963262[buf[2].unk2 * 40];
-        val += D_08967682[buf[3].unk2 * 40];
-        val += D_0896B822[buf[4].unk2 * 40];
-        val += D_0896F85A[buf[5].unk2 * 40];
-        val += D_08973842[buf[1].unk2 * 40];
+        val += D_08963254[buf[2].unk2].unkE;
+        val += D_08967674[buf[3].unk2].unkE;
+        val += D_0896B814[buf[4].unk2].unkE;
+        val += D_0896F84C[buf[5].unk2].unkE;
+        val += D_08973834[buf[1].unk2].unkE;
         break;
     case 4:
-        val += D_08963263[buf[2].unk2 * 40];
-        val += D_08967683[buf[3].unk2 * 40];
-        val += D_0896B823[buf[4].unk2 * 40];
-        val += D_0896F85B[buf[5].unk2 * 40];
-        val += D_08973843[buf[1].unk2 * 40];
+        val += D_08963254[buf[2].unk2].unkF;
+        val += D_08967674[buf[3].unk2].unkF;
+        val += D_0896B814[buf[4].unk2].unkF;
+        val += D_0896F84C[buf[5].unk2].unkF;
+        val += D_08973834[buf[1].unk2].unkF;
         break;
     case 5:
-        val += D_08963264[buf[2].unk2 * 40];
-        val += D_08967684[buf[3].unk2 * 40];
-        val += D_0896B824[buf[4].unk2 * 40];
-        val += D_0896F85C[buf[5].unk2 * 40];
-        val += D_08973844[buf[1].unk2 * 40];
+        val += D_08963254[buf[2].unk2].unk10;
+        val += D_08967674[buf[3].unk2].unk10;
+        val += D_0896B814[buf[4].unk2].unk10;
+        val += D_0896F84C[buf[5].unk2].unk10;
+        val += D_08973834[buf[1].unk2].unk10;
         break;
     case 6:
         val = func_0885DB70(arg0, buf[0].unk1, buf[0].unk2, 1);
@@ -167,11 +140,11 @@ s16 func_0885D300(Unk08A62C54 *arg0, Unk088CE05C *arg1, u8 arg2, u8 arg3) {
         val = func_0885DBD0(arg0, buf[0].unk1, buf[0].unk2, 3);
         break;
     case 13:
-        val += D_08963265[buf[2].unk2 * 40];
-        val += D_08967685[buf[3].unk2 * 40];
-        val += D_0896B825[buf[4].unk2 * 40];
-        val += D_0896F85D[buf[5].unk2 * 40];
-        val += D_08973845[buf[1].unk2 * 40];
+        val += D_08963254[buf[2].unk2].unk11;
+        val += D_08967674[buf[3].unk2].unk11;
+        val += D_0896B814[buf[4].unk2].unk11;
+        val += D_0896F84C[buf[5].unk2].unk11;
+        val += D_08973834[buf[1].unk2].unk11;
         break;
     }
     return val;

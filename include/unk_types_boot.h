@@ -292,24 +292,6 @@ typedef struct Unk0894E628 {
     char pad18[0x2];
 } Unk0894E628; /* 0x1A bytes */
 
-/* D_08960BAC */
-typedef struct Unk08960BAC {
-    /* 0x0 */ unsigned char unk0; /* kind */
-    char pad1[0x1B];
-} Unk08960BAC; /* 0x1C bytes */
-
-/* D_08960BB4 */
-typedef struct Unk08960BB4 {
-    /* 0x0 */ int unk0; /* flags */
-    char pad4[0x18];
-} Unk08960BB4; /* 0x1C bytes */
-
-/* D_08963258, D_0896F850 */
-typedef struct Unk08963258 {
-    /* 0x0 */ unsigned char unk0;
-    char pad1[0x27];
-} Unk08963258; /* 0x28 bytes */
-
 typedef struct Unk089779D4_8 {
     /* 0x0 */ unsigned char unk0; /* kind */
     /* 0x1 */ signed char unk1; /* count */
@@ -509,12 +491,6 @@ typedef struct Unk088AAED0_0 {
     /* 0x0 */ char unk0[18]; /* addr */
     /* 0x12 */ unsigned short unk12; /* local port */
 } Unk088AAED0_0; /* 0x14 bytes */
-
-/* D_08960B9C */
-typedef struct Unk08960B9C {
-    /* 0x0 */ unsigned short unk0;
-    char pad2[0x1A];
-} Unk08960B9C; /* 0x1C bytes */
 
 /* D_089A4E88 */
 typedef struct Unk089A4E88 {

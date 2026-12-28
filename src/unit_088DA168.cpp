@@ -12,6 +12,7 @@
  * for speed (loop over the pairs through a stepped pointer).
  */
 #include "unk_objects.h"
+#include "unk_tables.h"
 #include "unk_game.h"
 #include "unk_types_boot.h"
 
@@ -26,7 +27,6 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk0899D198 D_0899D198[];
-extern Unk08960B9C D_08960B9C[];
 extern u8 D_08978488[];
 
 extern s32 func_088568AC(Unk089CC438 *, u16);

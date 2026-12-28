@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B67BF8_game_task.
  */
 #include "unk_objects.h"
+#include "unk_tables.h"
 #include "unk_nodes.h"
 #pragma exceptions off
 
@@ -15,7 +16,6 @@ typedef struct { s32 flags; char pad04[0x18]; } Rec1C;
 
 extern "C" {
 
-extern Rec1C D_08960BB4[];
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern void func_09B67F60_game_task(Unk09C18FD0_502C *, char *, u16 *, u8 *);
@@ -76,7 +76,7 @@ void Unk09C18FD0_502C::func_09B67BF8_game_task(u8 kind, u8 on) {
         case 4:
         case 1:
             scale = 1.0f;
-            flags = D_08960BB4[((Unk088CE05C *)this->unk10)->unk4E8.unk2].flags;
+            flags = D_08960B9C[((Unk088CE05C *)this->unk10)->unk4E8.unk2].unk18;
             if (this->unk28 == 4) {
                 if (flags & 0x100) {
                     scale *= 1.5f;

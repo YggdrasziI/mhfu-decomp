@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AA03E0_lobby_task.
  */
 #include "unk_shop.h"
+#include "unk_tables.h"
 #include "unk_empty.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
@@ -70,12 +71,6 @@ typedef struct {
     u16 id;
 } Src;
 
-typedef struct {
-    u16 unk0;
-    char pad2[0x16];
-} UnkRec24;
-
-extern UnkRec24 D_08959FCC[];
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 extern u16 D_09B04E60_lobby_task[];

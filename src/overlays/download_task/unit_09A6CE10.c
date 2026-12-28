@@ -11,19 +11,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u8 v;
-    char pad1[7];
-} SlotByte;
-
-typedef struct {
-    s32 v;
-    char pad4[4];
-} SlotWord;
-
 extern Unk09B8C628 D_09B8C628_download_task[];
-extern SlotByte D_09B8C629_download_task[];
-extern SlotWord D_09B8C62C_download_task[];
 
 extern void func_09A95CB0_download_task(s32, s32, s32, s32, s32);
 
@@ -51,8 +39,8 @@ u8 func_09A6CE10_download_task(s32 color, u8 kind, u8 mode) {
     for (i = 2; i < 0x10; i++) {
         if (D_09B8C628_download_task[i].unk0 == 0) {
             D_09B8C628_download_task[i].unk0 = 1;
-            D_09B8C62C_download_task[i].v = color;
-            D_09B8C629_download_task[i].v = kind;
+            D_09B8C628_download_task[i].unk4 = color;
+            D_09B8C628_download_task[i].unk1 = kind;
             if ((s32)kind) {
                 func_09A95CB0_download_task(i + 0xD, 0, color, color, color);
             } else {

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BA4158_game_task.
  */
 #include "unk_objects.h"
+#include "unk_tables.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -17,13 +18,12 @@ typedef struct { u8 v; char pad; } Row2;
 typedef struct { u8 v; char pad[27]; } Row28;
 extern Mod D_09C0BAB0_game_task[];
 extern Row2 D_089786B5[];
-extern Row28 D_08960BAF[];
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
 s32 func_09BA4158_game_task(char *p, s32 idx) {
     s32 i;
-    s16 n = D_089786B5[(u8)idx].v - D_08960BAF[((Unk088CE05C *)p)->unk4E8.unk2].v;
+    s16 n = D_089786B5[(u8)idx].v - D_08960B9C[((Unk088CE05C *)p)->unk4E8.unk2].unk13;
 
     for (i = 0; D_09C0BAB0_game_task[i].u.id != 0; i++) {
         if ((u8)func_088D6A1C((UnkObj_A *)p, D_09C0BAB0_game_task[i].u.b) == 1) {

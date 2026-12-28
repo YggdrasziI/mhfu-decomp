@@ -19,3 +19,6 @@ D_09CE4848_game_sub = 0x09CE4848;
 D_09CE4C78_game_sub = 0x09CE4C78;
 D_09CE4E50_game_sub = 0x09CE4E50;
 D_09CE4F10_game_sub = 0x09CE4F10;
+// tables of records, one symbol each: 267 of 0x20 bytes, 20 of 6 bytes
+D_09CE2150_game_sub = 0x09CE2150; // size:0x2160
+D_09CD01E0_game_sub = 0x09CD01E0; // size:0x78

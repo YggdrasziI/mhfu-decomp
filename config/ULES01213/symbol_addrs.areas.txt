@@ -1,3 +1,6 @@
 // Seen from outside the module game_sub, which names it D_09CE4708_game_sub: a table of
 // 32 records {count, areas}. One symbol, so that the field at 4 is D_09CE4708 + 4.
 D_09CE4708 = 0x09CE4708; // size:0x100
+// The same for two tables of records of game_sub: 267 of 0x20 bytes, 20 of 6 bytes.
+D_09CE2150 = 0x09CE2150; // size:0x2160
+D_09CD01E0 = 0x09CD01E0; // size:0x78

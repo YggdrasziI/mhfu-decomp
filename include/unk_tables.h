@@ -6,7 +6,8 @@
  * read by matched code are named. */
 
 typedef struct {
-    int unk0;
+    unsigned short unk0;
+    unsigned short unk2;
     unsigned char unk4;
     unsigned char unk5;
     char unk6[2];
@@ -17,7 +18,7 @@ typedef struct {
     signed char unkF;
     signed char unk10;
     signed char unk11;
-    char unk12;
+    unsigned char unk12;
     unsigned char unk13;
     unsigned char unk14[7]; /* highest level for each rank (func_0885F068) */
     char pad1B[1];
@@ -37,26 +38,30 @@ typedef struct {
     unsigned char unk9;
     unsigned short unkA; /* attack: drawn after a factor in hundredths (func_0881EE84) */
     unsigned char unkC;
-    char unkD;
+    signed char unkD;
     unsigned char unkE;
-    char unkF;
+    unsigned char unkF;
     unsigned char unk10;
-    char unk11[0x7];
+    unsigned char unk11;
+    unsigned char unk12;
+    signed char unk13;
+    char pad14[0x4];
 } UnkRec24;
 
 typedef struct {
     unsigned short unk0;
     unsigned char unk2;
-    char unk3;
+    unsigned char unk3;
     int unk4;
-    char unk8[0x2];
+    short unk8;
     unsigned char unkA;
     unsigned char unkB;
-    char unkC[0x2];
+    unsigned char unkC;
+    signed char unkD;
     unsigned short unkE; /* in the sort key of the item box (func_09AE8A88) */
     unsigned char unk10; /* line of D_08978E38 (func_08828524) */
     unsigned char unk11;
-    char unk12;
+    unsigned char unk12;
     unsigned char unk13; /* func_08820B74 */
     char unk14[0x4];
     unsigned int unk18; /* one bit for each kind of ammunition (func_08827BF4) */

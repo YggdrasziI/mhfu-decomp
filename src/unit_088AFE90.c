@@ -5,7 +5,7 @@
  * Starts a message of kind arg1: clears its 0x300-byte payload, copies the
  * 6-byte address D_09A202B8, fills the header bytes from five tables
  * indexed by the kind, and the 16-bit sequence number (+0xA, big-endian):
- * the one of the received header (D_09A20608) for a message of class 2,
+ * the one of the received header (D_09A20602.unk0[6]) for a message of class 2,
  * otherwise the next value of the counter D_09A202D4.
  */
 
@@ -21,8 +21,7 @@ extern u8 D_089B2984[];
 extern u8 D_089B29AC[];
 extern u8 D_089B29D4[];
 extern u8 D_089B29FC[];
-extern u8 D_09A20608;
-extern u8 D_09A20609;
+extern Unk09A20602 D_09A20602;
 extern u16 D_09A202D4;
 
 extern void memset(void *, s32, s32);
@@ -39,8 +38,8 @@ void func_088AFE90(Unk088AFE78_r *m, u16 kind) {
     m->unk4.unk1.unk0 = D_089B29AC[kind];
     m->unk4.unk1.unk10 = D_089B29D4[kind];
     if (m->unk4.unk1.unk1 == 2) {
-        m->unk4.unk1.unk6[0] = D_09A20608;
-        m->unk4.unk1.unk6[1] = D_09A20609;
+        m->unk4.unk1.unk6[0] = D_09A20602.unk0[6];
+        m->unk4.unk1.unk6[1] = D_09A20602.unk0[7];
     } else {
         D_09A202D4++;
         m->unk4.unk1.unk6[0] = D_09A202D4 >> 8;

@@ -4,12 +4,12 @@
  */
 #include "unk_empty.h"
 #include "unk_equip.h"
+#include "unk_tables.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char D_08959FDF;
 
 u8 func_0885CDB8(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
     u16 temp_a0;
@@ -19,7 +19,7 @@ u8 func_0885CDB8(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
         return 0U;
     }
     if (arg1->unk1 == 5) {
-        return *(&D_08959FDF + (temp_a0 * 0x18));
+        return D_08959FCC[temp_a0].unk13;
     }
     return 0U;
 }

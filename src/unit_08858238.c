@@ -15,11 +15,6 @@ typedef int s32;
 typedef float f32;
 
 typedef struct {
-    u8 val;
-    u8 pad[5];
-} Tbl8;
-
-typedef struct {
     char unk0[1];
     u8 unk1;
     s8 unk2;
@@ -67,10 +62,6 @@ extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern Unk09CD01E0 D_09CD01E0[];
-extern Tbl8 D_09CD01E2[];
-extern Tbl8 D_09CD01E3[];
-extern Tbl8 D_09CD01E4[];
-extern Tbl8 D_09CD01E5[];
 
 void func_08858238(Unk089CC438 *arg0, Rec *arg1, s32 arg2) {
     u8 mac[8];
@@ -104,10 +95,10 @@ void func_08858238(Unk089CC438 *arg0, Rec *arg1, s32 arg2) {
             arg1->unk26 = 0;
         }
         arg1->unk2A = 3500;
-        arg1->unk18 = (u16)(D_09CD01E2[arg1->unk16].val + 10);
-        arg1->unk1C = (u16)(D_09CD01E3[arg1->unk16].val + 10);
-        arg1->unk29 = (u16)(D_09CD01E5[arg1->unk16].val + 11);
-        arg1->unk28 = (u16)(D_09CD01E4[arg1->unk16].val + 100);
+        arg1->unk18 = (u16)(D_09CD01E0[arg1->unk16].unk2 + 10);
+        arg1->unk1C = (u16)(D_09CD01E0[arg1->unk16].unk3 + 10);
+        arg1->unk29 = (u16)(D_09CD01E0[arg1->unk16].unk5 + 11);
+        arg1->unk28 = (u16)(D_09CD01E0[arg1->unk16].unk4 + 100);
         arg1->unk4B = func_088900C4(D_08A631A0, 1) % 16;
         if (func_088900C4(D_08A631A0, 1) & 1) {
             arg1->unk2C = 0;

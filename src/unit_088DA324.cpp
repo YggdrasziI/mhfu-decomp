@@ -12,6 +12,7 @@
  * global one. Optimized for speed (float constants as immediates).
  */
 #include "unk_objects.h"
+#include "unk_tables.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -27,14 +28,6 @@ extern Unk089CC438 *D_089CC438;
 
 /* Fields of the 0x18-byte records at 0x08959FD8 and of the 0x1C-byte
  * records at 0x08960B9C (one symbol per field in the original code). */
-extern s8 D_08959FD9[];
-extern u8 D_08959FDA[];
-extern u8 D_08959FDB[];
-extern u8 D_08959FDC[];
-extern u8 D_08959FDD[];
-extern s8 D_08960BA9[];
-extern u8 D_08960BAD[];
-extern u8 D_08960BAE[];
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
@@ -68,18 +61,18 @@ s16 func_088DA398(Unk088CE05C *arg0, u8 arg1) {
     val = 0;
     flag = 0;
     if (kind == 5) {
-        type = D_08959FDA[arg0->unk4E8.unk2 * 0x18];
-        elem = D_08959FDC[arg0->unk4E8.unk2 * 0x18];
-        power = D_08959FDB[arg0->unk4E8.unk2 * 0x18];
-        elem_val = D_08959FDD[arg0->unk4E8.unk2 * 0x18];
-        base = D_08959FD9[arg0->unk4E8.unk2 * 0x18];
+        type = D_08959FCC[arg0->unk4E8.unk2].unkE;
+        elem = D_08959FCC[arg0->unk4E8.unk2].unk10;
+        power = D_08959FCC[arg0->unk4E8.unk2].unkF;
+        elem_val = D_08959FCC[arg0->unk4E8.unk2].unk11;
+        base = D_08959FCC[arg0->unk4E8.unk2].unkD;
     } else {
 
-        type = D_08960BAD[arg0->unk4E8.unk2 * 0x1C];
+        type = D_08960B9C[arg0->unk4E8.unk2].unk11;
         elem = 0;
-        power = D_08960BAE[arg0->unk4E8.unk2 * 0x1C];
+        power = D_08960B9C[arg0->unk4E8.unk2].unk12;
         elem_val = 0;
-        base = D_08960BA9[arg0->unk4E8.unk2 * 0x1C];
+        base = D_08960B9C[arg0->unk4E8.unk2].unkD;
 
     }
     switch (arg1) {

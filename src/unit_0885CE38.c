@@ -6,6 +6,7 @@
  * Optimized for speed: divisions by a constant are multiplications.
  */
 #include "unk_equip.h"
+#include "unk_tables.h"
 #include "unk_empty.h"
 #include "unk_records.h"
 
@@ -14,8 +15,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern u8 D_08960B9F[];
-extern s16 D_08960BA4[];
 extern Unk08979448_0 *D_08979448[];
 extern s16 D_089CC004;
 
@@ -29,11 +28,11 @@ s16 func_0885CE38(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
     if (arg1->unk1 != 6) {
         return -1;
     }
-    base = D_08960BA4[arg1->unk2 * 14];
+    base = D_08960B9C[arg1->unk2].unk8;
     val = base;
     kind = func_0885CD18(arg0, arg1->unk1, arg1->unk2);
     if (kind != 0xA) {
-        val += D_08979448[D_08960B9F[arg1->unk2 * 0x1C]][arg1->unk4 & 0xF].unk0;
+        val += D_08979448[D_08960B9C[arg1->unk2].unk3][arg1->unk4 & 0xF].unk0;
         if (arg1->unk4 & 0x10) {
             val += D_089CC004;
         }

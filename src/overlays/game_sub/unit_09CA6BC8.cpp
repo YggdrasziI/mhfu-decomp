@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09CA6BC8_game_sub.
  */
 #include "unk_vec.h"
+#include "unk_types_game_sub.h"
 #include "unk_lists.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
@@ -14,7 +15,7 @@
  * Draws a model: matrix from a uniform scale (+0x3C), a Y angle (+0x38)
  * and the second argument's position (func_08861E9C), node 0x96 flags set
  * per entry (byte 3 = 0xFF for entry (b40 >> 1) + 1, else 0), node colour
- * from the 32-byte records at D_09CE2151/D_09CE2154_game_sub selected by
+ * from the 32-byte records at D_09CE2150_game_sub selected by
  * the halfword at +0x288 of D_09A4F060; then, when +0x29 is set and +0x2A
  * clear, a second pass placed 400 units toward the camera position
  * (D_089CBBE4 + 0xC80 matrix, row 3), keyed scale/colour by +0x29, drawn
@@ -23,8 +24,8 @@
  * (store in the jal slot); the scale float goes through a one-member
  * struct local `sc` (a struct local takes a 4-byte stack slot even in a
  * register: it sets the inline argument slots 4 bytes lower); camera row
- * through the `cam_sub` helper (separate `+ 0x30` add); colour record
- * copied whole through a union with an f32 member (lwc1/swc1); `u16 h`
+ * through the `cam_sub` helper (separate `+ 0x30` add); colour
+ * copied through the f32 member of its union (lwc1/swc1); `u16 h`
  * copy of the node id; `(u32)` before `>> 1` of the byte.
  */
 typedef unsigned char u8;
@@ -37,11 +38,6 @@ typedef float f32;
 typedef struct B4 {
     u8 b0, b1, b2, b3;
 } B4;
-
-typedef union U4 {
-    f32 f;
-    B4 c;
-} U4;
 
 typedef union Col {
     u32 w;
@@ -62,8 +58,7 @@ extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern u8 D_09CE2151_game_sub[];
-extern char D_09CE2154_game_sub[];
+extern Unk09CE2150 D_09CE2150_game_sub[];
 extern char D_09CF5F58_game_sub[];
 extern char D_09CF5F78_game_sub[];
 
@@ -164,7 +159,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 void Unk089BDFF8::vfunc_10(Unk09D19760_19BC0 *t) {
-    U4 c;
+    Unk09CE2150_4 c;
     Col col;
     F1 sc;
     Mtx m;
@@ -196,8 +191,8 @@ void Unk089BDFF8::vfunc_10(Unk09D19760_19BC0 *t) {
         }
     }
     h = k;
-    func_08862E00(this->unk2C, h, D_09CE2151_game_sub[D_09A4F060->unk288 * 32]);
-    c = *(U4 *)(D_09CE2154_game_sub + D_09A4F060->unk288 * 32);
+    func_08862E00(this->unk2C, h, D_09CE2150_game_sub[D_09A4F060->unk288].unk1);
+    c.f = D_09CE2150_game_sub[D_09A4F060->unk288].unk4.f;
     func_088629DC(this->unk2C, h, c.c.b0, c.c.b1, c.c.b2);
     func_08862800(this->unk2C, h, c.c.b0, c.c.b1, c.c.b2);
     func_0886171C(this->unk2C, 0, this->unk30, k & 0xFF);

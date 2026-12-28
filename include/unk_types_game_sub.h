@@ -106,9 +106,19 @@ typedef struct Unk09CDEF40 {
 } Unk09CDEF40; /* 0x20 bytes */
 
 /* D_09CE2150 */
+typedef union Unk09CE2150_4 {
+    float f;
+    struct {
+        unsigned char b0, b1, b2, b3;
+    } c;
+} Unk09CE2150_4;
+
 typedef struct Unk09CE2150 {
     /* 0x0 */ unsigned char unk0;
-    char pad1[0xF];
+    /* 0x1 */ unsigned char unk1;
+    char pad2[0x2];
+    /* 0x4 */ Unk09CE2150_4 unk4; /* color, func_09CA6BC8 */
+    char pad8[0x8];
     /* 0x10 */ Vec unk10;
 } Unk09CE2150; /* 0x20 bytes */
 

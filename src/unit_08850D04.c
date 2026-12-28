@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_game.h"
+#include "unk_tables.h"
 #include "unk_types_boot.h"
 
 typedef int s32;
@@ -10,11 +11,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern Unk08963258 D_08963258[];
-extern Unk08963258 D_08967678[];
-extern Unk08963258 D_0896F850[];
-extern Unk08963258 D_0896B818[];
-extern Unk08963258 D_08973838[];
 
 void func_08850D04(Unk089CC438 *arg0) {
     Unk089CC438_4A0 *p = &arg0->unk4A0;
@@ -32,19 +28,19 @@ void func_08850D04(Unk089CC438 *arg0) {
         mask |= 4;
     }
     m = mask;
-    if ((m & D_08963258[p->unk20[2].unk2].unk0) != m) {
+    if ((m & D_08963254[p->unk20[2].unk2].unk4) != m) {
         p->unk4020[2] = 0xFFFF;
     }
-    if ((m & D_08967678[p->unk20[3].unk2].unk0) != m) {
+    if ((m & D_08967674[p->unk20[3].unk2].unk4) != m) {
         p->unk4020[3] = 0xFFFF;
     }
-    if ((m & D_0896F850[p->unk20[5].unk2].unk0) != m) {
+    if ((m & D_0896F84C[p->unk20[5].unk2].unk4) != m) {
         p->unk4020[5] = 0xFFFF;
     }
-    if ((m & D_0896B818[p->unk20[4].unk2].unk0) != m) {
+    if ((m & D_0896B814[p->unk20[4].unk2].unk4) != m) {
         p->unk4020[4] = 0xFFFF;
     }
-    if ((m & D_08973838[p->unk20[1].unk2].unk0) != m) {
+    if ((m & D_08973834[p->unk20[1].unk2].unk4) != m) {
         p->unk4020[1] = 0xFFFF;
     }
 }

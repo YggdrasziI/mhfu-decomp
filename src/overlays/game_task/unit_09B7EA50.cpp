@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B7EA50_game_task.
  */
 #include "unk_lists.h"
+#include "unk_types_game_task.h"
 #include "unk_objects.h"
 #pragma exceptions off
 
@@ -18,9 +19,7 @@ typedef float f32;
 
 extern "C" {
 
-extern f32 D_09C01110_game_task[][3];
-extern f32 D_09C01114_game_task[][3];
-extern f32 D_09C01118_game_task[][3];
+extern Unk09C01110 D_09C01110_game_task[];
 extern Mtx *func_08865F68(UnkObj_A *, s16);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -183,9 +182,9 @@ void Unk089BD428::func_09B7EA50_game_task() {
     Vec v;
 
     mtx_copy(&m, (char *)func_08865F68(this->unk10, this->unk118));
-    v.x = D_09C01110_game_task[this->unkD][0];
-    v.y = D_09C01114_game_task[this->unkD][0];
-    v.z = D_09C01118_game_task[this->unkD][0];
+    v.x = D_09C01110_game_task[this->unkD].unk0;
+    v.y = D_09C01110_game_task[this->unkD].unk4;
+    v.z = D_09C01110_game_task[this->unkD].unk8;
     vec_xform(&m, &v, &v);
     this->unk40.x = m.m[12] + v.x;
     this->unk40.y = m.m[13] + v.y;

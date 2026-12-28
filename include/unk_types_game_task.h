@@ -42,11 +42,12 @@ typedef struct Unk09BFE6E0 {
     /* 0x23 */ unsigned char unk23;
 } Unk09BFE6E0; /* 0x24 bytes */
 
-/* D_09C01118, D_09C01114 */
-typedef struct Unk09C01118 {
+/* D_09C01110, D_09C01114 */
+typedef struct Unk09C01110 {
     /* 0x0 */ float unk0;
-    char pad4[0x8];
-} Unk09C01118; /* 0xC bytes */
+    /* 0x4 */ float unk4;
+    /* 0x8 */ float unk8;
+} Unk09C01110; /* 0xC bytes */
 
 /* D_09C0BD40 */
 typedef struct Unk09C0BD40 {

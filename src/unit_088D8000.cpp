@@ -11,6 +11,7 @@
  * one.
  */
 #include "unk_equip.h"
+#include "unk_tables.h"
 #include "unk_empty.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -27,7 +28,6 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C50 *D_08A62C50;
-extern Unk08960BAC D_08960BAC[];
 extern u8 D_089786F8[][0x20];
 extern Unk0899D198 D_0899D198[];
 
@@ -59,7 +59,7 @@ void func_088D8000(Unk09A652A0 *arg0) {
     } else {
         arg0->unk646 = func_08856884(D_089CC438, arg0->unk686)->unk2;
     }
-    arg0->unk67D = D_089786F8[D_08960BAC[arg0->unk4E8.unk2].unk0][arg0->unk55C];
+    arg0->unk67D = D_089786F8[D_08960B9C[arg0->unk4E8.unk2].unk10][arg0->unk55C];
     if (func_088D6A1C(arg0, 0xAA) == 1) {
         arg0->unk67D += 1;
     }

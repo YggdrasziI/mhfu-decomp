@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_empty.h"
+#include "unk_tables.h"
 
 /* func_0885EB34: returns a byte of the record selected by arg1: kinds 5 and 6
  * index D_08959FDE (24-byte entries) and D_08960BA8 (28-byte entries);
@@ -22,15 +23,6 @@ typedef struct {
     u16 id;
 } Item;
 
-typedef struct {
-    char pad[0x12];
-    u8 f12;
-    char pad2[0x15];
-} E40;
-
-extern u8 D_08959FDE[];
-extern u8 D_08960BA8[];
-extern E40 *D_08978474[];
 
 u8 func_0885EB34(Unk08A62C54 *arg0, Item *arg1) {
     u8 k = arg1->kind;
@@ -38,12 +30,14 @@ u8 func_0885EB34(Unk08A62C54 *arg0, Item *arg1) {
 
     if ((u32)(k - 5) < 2) {
         if (k == 5) {
-            r = D_08959FDE[arg1->id * 24];
+            r = D_08959FCC[arg1->id].unk12;
         } else {
-            r = D_08960BA8[arg1->id * 28];
+            r = D_08960B9C[arg1->id].unkC;
         }
     } else {
-        r = ((E40 *)((s32)D_08978474[k] + (s32)(arg1->id * 40)))->f12;
+        UnkRec40 *e = D_08978474[k];
+        e += arg1->id;
+        r = e->unk12;
     }
     return r;
 }

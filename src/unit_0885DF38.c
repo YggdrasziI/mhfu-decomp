@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_empty.h"
+#include "unk_tables.h"
 #include "unk_equip.h"
 #include "unk_types_boot.h"
 
@@ -20,12 +21,10 @@ typedef struct {
     u8 pad[22];
 } Ent24;
 
-extern Ent24 D_08959FCC[];
-extern Unk08960B9C D_08960B9C[];
 
 u16 func_0885DF38(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
     if (arg1->unk1 == 5) {
-        return D_08959FCC[arg1->unk2].v;
+        return D_08959FCC[arg1->unk2].unk0;
     } else if (arg1->unk1 == 6) {
         return D_08960B9C[arg1->unk2].unk0;
     } else {
