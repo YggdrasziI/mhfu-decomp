@@ -32,7 +32,7 @@ extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
 extern char *func_088B03CC(char *, char *);
 extern void func_088AEF98(Unk09A20602 *);
-extern s32 func_088B7C7C(u16, Addr8 *, Unk09A20602 *);
+extern s32 func_088B7C7C(u16, Addr8 *, Unk09A20602);
 extern u8 func_088B3424(Addr8 *);
 extern s32 func_088B6768(Addr8 *);
 extern void func_088B5380(Unk088B21D0_0 *, Addr8 *, u16);
@@ -67,7 +67,7 @@ void func_088B5568(void) {
     func_088AEF64((char *) &own);
     func_088B03CC((char *) &port, src);
     func_088AEF98(&info);
-    if (info.unk11 != 0 && func_088B7C7C(1, &own, &info) != 0) {
+    if (info.unk11 != 0 && func_088B7C7C(1, &own, info) != 0) {
         ok = 1;
     }
     if (D_09A2851C.unk35A != 0 && D_09A2851C.unk350 == 5 && func_088B3424(&own)) {

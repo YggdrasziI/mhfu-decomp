@@ -14,9 +14,9 @@ typedef int s32;
 
 extern s32 func_088B04B4(char *);
 extern void func_088AE718(Unk088B21D0_0 *, char *, char *);
-extern void func_088B6A08(unsigned short, s32, void *);
+extern void func_088B6A08(unsigned short, Unk088B7078_Fn, void *);
 
-s32 func_088B09D0(char *arg0, char *arg1, s32 arg2, char *arg3) {
+s32 func_088B09D0(char *arg0, char *arg1, Unk088B7078_Fn arg2, void *arg3) {
     Unk088B21D0_0 id;
 
     if (!func_088B04B4(arg0)) {

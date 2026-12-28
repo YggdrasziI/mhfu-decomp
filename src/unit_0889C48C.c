@@ -8,28 +8,15 @@
  * record's third word (same record as func_0889A138). */
 
 #include "unk_net.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    f32 a, b, c;
-} F3;
-typedef struct {
-    f32 a, b;
-} F2;
-typedef struct {
-    F3 a;
-    F2 b;
-} Arg;
-
-void func_0889C48C(Arg *arg) {
-    Arg copy;
+void func_0889C48C(Unk088B7078_4 arg) {
     Unk09A0B544 *p;
 
-    copy.a = arg->a;
-    copy.b = arg->b;
-    p = *(Unk09A0B544 **)&copy.a.c;
+    p = (Unk09A0B544 *)arg.unk8;
     p->unk12C4 |= 0x8000;
 }

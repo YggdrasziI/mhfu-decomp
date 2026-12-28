@@ -12,7 +12,7 @@ typedef int s32;
 
 extern Unk09A2851C D_09A2851C;
 
-void func_088B0C3C(u16 arg0, void (*arg1)(Unk088B7078_4 *), char *arg2) {
+void func_088B0C3C(u16 arg0, Unk088B7078_Fn arg1, void *arg2) {
     D_09A2851C.unk1C698[arg0] = arg1;
     D_09A2851C.unk1C6EC[arg0] = arg2;
 }

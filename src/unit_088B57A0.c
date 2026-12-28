@@ -36,7 +36,7 @@ extern char *func_088B0370(Unk09A2889C *, char *);
 extern char *func_088B03BC(u8 *, char *);
 extern void func_088B6B14(s32);
 extern s32 func_088B7A10(Unk088AEF64_0 *);
-extern void func_088B7D78(u16, Unk088AEF64_0 *, Unk088B21D0_0 *);
+extern void func_088B7D78(u16, Unk088AEF64_0 *, Unk088B21D0_0);
 
 void func_088B5AC8(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1, u16 arg2);
 
@@ -52,7 +52,7 @@ void func_088B57A0(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1, u16 arg2) {
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
         id = h->unk4.unk0;
-        func_088B7D78(1, arg1, &id);
+        func_088B7D78(1, arg1, id);
     }
     *arg0 = id;
 }

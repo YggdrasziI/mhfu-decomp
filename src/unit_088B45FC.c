@@ -16,21 +16,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    f32 a, b, c;
-} F3;
-
-typedef struct {
-    f32 a, b;
-} F2;
-
 /* Copied one member at a time through float registers: +0xC is a byte,
  * +0x10 a 16-bit error code. */
-typedef struct {
-    F3 p0;
-    F2 p1;
-} Result;
-
 extern Unk09A2851C D_09A2851C;
 
 extern void func_088B455C(Unk088B48A4_0 *);
@@ -39,20 +26,17 @@ extern void func_088B46EC(Unk088B48A4_0 *);
 extern void func_088B4858(Unk088B48A4_0 *);
 extern void func_088B48A4(Unk088B48A4_0 *);
 
-void func_088B45FC(Result *arg0) {
-    Result res;
+void func_088B45FC(Unk088B7078_4 arg0) {
     Unk088B48A4_0 *r;
 
-    res.p0 = arg0->p0;
-    res.p1 = arg0->p1;
     r = &D_09A2851C.unk1BA60[8];
 
-    if (*(s8 *) &res.p1.a == 0) {
+    if (arg0.unkC == 0) {
         r->unk23 = 1;
         func_088B455C(r);
     } else {
         r->unk23 = 2;
-        r->unk26 = *(u16 *) &res.p1.b;
+        r->unk26 = arg0.unk10;
         func_088B45B0(r);
     }
 }

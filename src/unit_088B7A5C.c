@@ -69,16 +69,14 @@ void func_088B7BD8(Unk088AEF64_0 *arg0) {
     }
 }
 
-s32 func_088B7C7C(u16 idx, Unk088AEF64_0 *arg1, Unk09A20602 *arg2) {
-    Unk09A20602 info;
+s32 func_088B7C7C(u16 idx, Unk088AEF64_0 *arg1, Unk09A20602 arg2) {
     u8 k6;
     u8 k7;
     s32 i;
     char *q;
 
-    info = *arg2;
-    k6 = info.unk0[6];
-    k7 = info.unk0[7];
+    k6 = arg2.unk0[6];
+    k7 = arg2.unk0[7];
     for (i = 0; i < 0x10; i++) {
         if (func_088B0514(&D_09A2851C.unk1BC18[i], arg1) == 0) {
             if ((u8) D_09A2851C.unk1BC18[i].unk8[idx].unk0[6] == k6 && (u8) D_09A2851C.unk1BC18[i].unk8[idx].unk0[7] == k7) {
@@ -89,14 +87,12 @@ s32 func_088B7C7C(u16 idx, Unk088AEF64_0 *arg1, Unk09A20602 *arg2) {
     return 0;
 }
 
-void func_088B7D78(u16 idx, Unk088AEF64_0 *arg1, Unk088B21D0_0 *arg2) {
-    Unk088B21D0_0 id;
+void func_088B7D78(u16 idx, Unk088AEF64_0 *arg1, Unk088B21D0_0 arg2) {
     s32 i;
 
-    id = *arg2;
     for (i = 0; i < 0x10; i++) {
         if (func_088B0514(&D_09A2851C.unk1BC18[i], arg1) == 0) {
-            D_09A2851C.unk1BC18[i].unk8[idx] = id;
+            D_09A2851C.unk1BC18[i].unk8[idx] = arg2;
             return;
         }
     }

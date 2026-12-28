@@ -21,8 +21,8 @@ typedef int s32;
 extern Unk09A2851C D_09A2851C;
 
 extern void func_088B1A18(void);
-extern void func_088B6A08(u16, s32, s32);
-extern s32 func_088B6F64(s32, void (*)(void), s32, s32);
+extern void func_088B6A08(u16, Unk088B7078_Fn, void *);
+extern s32 func_088B6F64(s32, void (*)(void), Unk088B7078_Fn, void *);
 extern void func_088B6A80(s32);
 extern u16 func_088B33BC(char *, u8);
 extern s32 func_088B3328(char *, u8);
@@ -30,7 +30,7 @@ extern u8 func_088B32B8(void);
 extern void func_088B21D0(Unk088B21D0_0 *, u8);
 extern s32 func_088AFB48(char *);
 
-s32 func_088B1708(u8 arg0, s32 arg1, s32 arg2) {
+s32 func_088B1708(u8 arg0, Unk088B7078_Fn arg1, void *arg2) {
     Unk088B21D0_0 id;
 
     switch (D_09A2851C.unk350) {

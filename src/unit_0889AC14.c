@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
 #include "unk_net.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -10,17 +11,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct {
-    f32 a, b, c;
-} F3;
-typedef struct {
-    f32 a, b;
-} F2;
-typedef struct {
-    F3 a;
-    F2 b;
-} Arg;
 
 typedef struct {
     u8 b[6];
@@ -63,8 +53,7 @@ static inline char *find(Unk09A0B544 *p, u8 *key) {
     return 0;
 }
 
-void func_0889AC14(Arg *arg) {
-    Arg copy;
+void func_0889AC14(Unk088B7078_4 arg) {
     Unk09A0B544 *p;
     char *e;
     char *src;
@@ -72,12 +61,10 @@ void func_0889AC14(Arg *arg) {
     u32 i;
     u32 n;
 
-    copy.a = arg->a;
-    copy.b = arg->b;
-    p = *(Unk09A0B544 **)&copy.a.c;
+    p = (Unk09A0B544 *)arg.unk8;
     p->unk12C0 &= ~0x4000;
-    p->unk1AF4 = *(s8 *)&copy.b.a == 0;
-    p->unk1AF8 = *(u16 *)&copy.b.b;
+    p->unk1AF4 = arg.unkC == 0;
+    p->unk1AF8 = arg.unk10;
     if (p->unk1AF4) {
         if (p->unk12D5 == 4) {
             memset(&p->unkBBC, 0, 0x324);

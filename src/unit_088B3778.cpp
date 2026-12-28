@@ -33,7 +33,7 @@ typedef struct {
 extern "C" {
 extern Unk09A2851C D_09A2851C;
 
-extern void func_088B6A08(u16, void *, void *);
+extern void func_088B6A08(u16, Unk088B7078_Fn, void *);
 extern void func_088B7A50(s32);
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
@@ -42,7 +42,7 @@ extern s32 func_088B67D0(Unk09A2887C *);
 extern void func_088B4B94(Res14 *);
 extern void func_088B7860(Unk09A2887C *);
 
-s32 func_088B3778(Unk088B3778_0 *arg0, char *arg1, char *arg2) {
+s32 func_088B3778(Unk088B3778_0 *arg0, Unk088B7078_Fn arg1, void *arg2) {
     Unk09A2887C rec;
     Res14 res;
     Unk088B3A3C_0 *g = &D_09A2851C.unk67C;

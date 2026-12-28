@@ -15,22 +15,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-/* The 0x14-byte result given to callbacks: +0x8 an argument, +0xC a
- * status byte, +0x10 a 16-bit code. */
-typedef void (*ResFn)(Unk088B7078_4 *);
-
-typedef float f32;
-
-typedef struct {
-    f32 a, b, c, d;
-} F4;
-
-/* The same result copied one member at a time through float registers. */
-typedef struct {
-    F4 p0;
-    f32 p1;
-} ResF;
-
 extern Unk09A2851C D_09A2851C;
 extern void memset(void *, s32, s32);
 extern s32 func_088AEFCC(u8);
@@ -39,9 +23,9 @@ extern u16 func_088AEFFC(void);
 extern s32 func_088AF008(u16);
 
 void func_088B6A80(s32 arg0);
-s32 func_088B6D10(Unk088B7078_4 *arg0);
+s32 func_088B6D10(Unk088B7078_4 arg0);
 
-void func_088B6A08(u16 code, ResFn cb, void *arg) {
+void func_088B6A08(u16 code, Unk088B7078_Fn cb, void *arg) {
     Unk088B7078_4 r;
 
     if (cb != 0) {
@@ -53,7 +37,7 @@ void func_088B6A08(u16 code, ResFn cb, void *arg) {
         }
         r.unk10 = code;
         r.unk8 = arg;
-        cb(&r);
+        cb(r);
     }
 }
 
@@ -66,7 +50,7 @@ void func_088B6A80(s32 arg0) {
             r.unkC = 1;
             r.unk8 = D_09A2851C.unk1C6EC[(u16) arg0];
             r.unk10 = arg0;
-            D_09A2851C.unk1C698[(u16) arg0](&r);
+            D_09A2851C.unk1C698[(u16) arg0](r);
         }
     }
 }
@@ -91,7 +75,7 @@ void func_088B6B14(s32 ev) {
         r.unkC = -1;
         r.unk10 = func_088AEFFC();
     }
-    func_088B6D10(&r);
+    func_088B6D10(r);
 }
 
 s32 func_088B6BC4(void) {
@@ -107,14 +91,12 @@ s32 func_088B6BC4(void) {
     return n;
 }
 
-Unk09A2851C_1C60 *func_088B6BFC(Unk088B21D0_0 *arg0, ResFn cb, void *arg) {
-    Unk088B21D0_0 id;
+Unk09A2851C_1C60 *func_088B6BFC(Unk088B21D0_0 arg0, Unk088B7078_Fn cb, void *arg) {
     s32 i;
     Unk09A2851C_1C60 *s;
     Unk09A2851C_1C60 *e;
 
-    id = *arg0;
-    if ((u8)id.unk0[2] == 0) {
+    if ((u8)arg0.unk0[2] == 0) {
         return 0;
     }
     for (i = 0; i < 0x80; i++) {
@@ -124,7 +106,7 @@ Unk09A2851C_1C60 *func_088B6BFC(Unk088B21D0_0 *arg0, ResFn cb, void *arg) {
             memset(e, 0, sizeof(Unk09A2851C_1C60));
             s->unk0 = 1;
             s->unk4 = cb;
-            s->unkC = id;
+            s->unkC = arg0;
             s->unk8 = arg;
             s->unk20 = 0x96;
             return e;
@@ -133,18 +115,15 @@ Unk09A2851C_1C60 *func_088B6BFC(Unk088B21D0_0 *arg0, ResFn cb, void *arg) {
     return 0;
 }
 
-s32 func_088B6D10(Unk088B7078_4 *arg0) {
-    ResF r;
+s32 func_088B6D10(Unk088B7078_4 arg0) {
     s32 i;
 
-    r.p0 = ((ResF *) arg0)->p0;
-    r.p1 = ((ResF *) arg0)->p1;
     for (i = 0; i < 0x80; i++) {
         if (func_088AF008((u16) ((u16) ((u8) D_09A2851C.unk1C60[i].unkC.unk0[6] << 8) | (u8) D_09A2851C.unk1C60[i].unkC.unk0[7])) == 0) {
             D_09A2851C.unk1C60[i].unk0 = 0;
             if (D_09A2851C.unk1C60[i].unk4 != 0) {
-                ((Unk088B7078_4 *) &r)->unk8 = D_09A2851C.unk1C60[i].unk8;
-                D_09A2851C.unk1C60[i].unk4((Unk088B7078_4 *) &r);
+                arg0.unk8 = D_09A2851C.unk1C60[i].unk8;
+                D_09A2851C.unk1C60[i].unk4(arg0);
             } else {
                 memset(&D_09A2851C.unk1C60[i], 0, sizeof(Unk09A2851C_1C60));
             }

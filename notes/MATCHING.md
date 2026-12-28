@@ -7688,3 +7688,13 @@ of the original in the three modules. An explicit `D::~D() {}` in a unit of its 
   field then matches (func_09AC88F0, func_09ACD2B0 and func_09AAD138 of game_task, func_088476F4).
 - The address of an element kept in a pointer: the original may take it again in each branch, right after the store
   (`p->unk658[i] = x; d = &p->unk658[i];`), and not once after the `if` (func_09D3F580 of em75).
+- A structure copied to the stack piece by piece through float registers at the start of a function (`t.a = arg0->a; t.b =
+  arg0->b;` with members of 3 and 2 floats, then `*(T **)&t.a.v[2]`): a parameter passed **by value**. `void f(Rec arg)`
+  gives the same code without the copy, and `cb(r)` the same call as `cb(&r)` (the 30 callbacks of the network code,
+  `Unk088B7078_4`, from func_0889AEB0 to func_088B6D10).
+- An address that ends inside a record of a table (`D_0899D19B[i * 24]`) is the field of the record: `D_0899D198[i].unk3`
+  gives the address of the symbol plus 3. The table then needs its `size:` in the symbol files.
+- A field read as a scalar folds its offset into the address of the table, the copy of a structure or union does not: `c.f =
+  D[i].unk4.f` and not `c = D[i].unk4` (func_09CA6BC8 of game_sub).
+- The record of a table reached by a pointer (`Rec *r = &D[i]; r->unk18`), or by a pointer that moves (`q += i; a = *q;`),
+  where the index alone gives another code (func_09C3F640 of game_sub, func_08896CF8).

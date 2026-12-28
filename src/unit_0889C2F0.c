@@ -1,5 +1,6 @@
 /* unit_0889C2F0: 0x0889C2F0-0x0889C48C (ULES01213) */
 #include "unk_vec.h"
+#include "unk_types_boot.h"
 #include "unk_net.h"
 #include "unk_ui.h"
 
@@ -7,22 +8,12 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
-typedef struct {
-    float x, y;
-} Vec2;
-
-typedef struct {
-    Vec3 a;
-    Vec2 b;
-} Msg;
-
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 func_088B0D2C(void *);
 extern void func_0883D184(Unk089CBBEC *, char *, s32);
 extern void memcpy(void *, void *, s32);
 
-void func_0889C2F0(Msg *arg0) {
-    Msg m;
+void func_0889C2F0(Unk088B7078_4 arg0) {
     Unk09A0B544 *base;
     u8 buf[0xAC];
     s32 i;
@@ -32,9 +23,7 @@ void func_0889C2F0(Msg *arg0) {
     u8 c;
     u8 e;
 
-    m.a = arg0->a;
-    m.b = arg0->b;
-    base = *(Unk09A0B544 **) &m.a.z;
+    base = (Unk09A0B544 *)arg0.unk8;
     func_088B0D2C(buf);
     for (i = 0; i < base->unkEE3; i++) {
         for (j = 0; j < 6; j++) {

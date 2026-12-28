@@ -12,15 +12,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    char *unk8;
-    s8 unkC;
-    u8 padD[3];
-    u16 unk10;
-} Arg_0889A700;
-
 extern void func_0889CF34(Unk09A0B544 *, u8);
 extern void func_0889D244(Unk09A0B544 *, u8);
 extern s32 func_088B3A3C(Unk088B3A3C_0 *);
@@ -28,7 +19,7 @@ extern void func_0889D318(Unk09A0B544 *, Unk088B3A3C_0 *);
 extern void func_0889D008(Unk09A0B544 *, u8);
 extern void func_0889D6EC(Unk09A0B544 *);
 
-void func_0889A700(Arg_0889A700 arg) {
+void func_0889A700(Unk088B7078_4 arg) {
     Unk09A0B544 *p;
     Unk088B3A3C_0 buf;
 

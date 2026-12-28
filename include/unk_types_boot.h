@@ -183,11 +183,14 @@ typedef struct Unk088B7078_4 {
     char pad12[0x2];
 } Unk088B7078_4; /* 0x14 bytes */
 
+/* function called with a result: the result is passed by value */
+typedef void (*Unk088B7078_Fn)(Unk088B7078_4);
+
 /* A task of the network code (roles: hypotheses): 11 of them from D_09A43F7C, func_088B6F64 starts one, func_088B7004 runs
  * them all at each turn, func_088B7078 ends one. unk21 and unk22 are the state and the step in the state. */
 typedef struct Unk088B48A4_0 {
     /* 0x0 */ void (*unk0)(void);
-    /* 0x4 */ void (*unk4)(Unk088B7078_4 *); /* called at the end */
+    /* 0x4 */ Unk088B7078_Fn unk4; /* called at the end */
     /* 0x8 */ void *unk8; /* its argument */
     /* 0xC */ int unkC; /* turns left */
     /* 0x10 */ int unk10;
@@ -659,7 +662,7 @@ typedef struct Unk09A2851C_1C60 {
     /* 0x0 */ unsigned char unk0; /* used */
     /* 0x1 */ unsigned char unk1; /* attempts left */
     char pad2[0x2];
-    /* 0x4 */ void (*unk4)(Unk088B7078_4 *); /* called with the result */
+    /* 0x4 */ Unk088B7078_Fn unk4; /* called with the result */
     /* 0x8 */ void *unk8; /* its argument */
     /* 0xC */ Unk088B21D0_0 unkC; /* identifier of the message */
     /* 0x20 */ int unk20; /* turns left */
@@ -737,7 +740,7 @@ typedef struct Unk09A2851C {
     /* 0x1C60 */ Unk09A2851C_1C60 unk1C60[0x80];
     /* 0x1BA60 */ Unk088B48A4_0 unk1BA60[0xB];
     /* 0x1BC18 */ Unk09A2851C_1BC18 unk1BC18[0x10];
-    /* 0x1C698 */ void (*unk1C698[0x15])(Unk088B7078_4 *); /* called for each event */
+    /* 0x1C698 */ Unk088B7078_Fn unk1C698[0x15]; /* called for each event */
     /* 0x1C6EC */ void *unk1C6EC[0x15]; /* their arguments */
 } Unk09A2851C; /* 0x1C740 bytes */
 

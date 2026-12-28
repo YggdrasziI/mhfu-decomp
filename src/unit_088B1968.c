@@ -5,14 +5,15 @@
  * Registers func_088B3130 as handler 6 with arg0 / arg1; when that fails,
  * sends event 0x8005 with the same arguments (as func_088B06C0). Returns 0.
  */
+#include "unk_types_boot.h"
 
 typedef int s32;
 
 extern void func_088B3130(void);
-extern s32 func_088B6F64(s32, void (*)(void), s32, s32);
-extern void func_088B6A08(unsigned short, s32, s32);
+extern s32 func_088B6F64(s32, void (*)(void), Unk088B7078_Fn, void *);
+extern void func_088B6A08(unsigned short, Unk088B7078_Fn, void *);
 
-s32 func_088B1968(s32 arg0, s32 arg1) {
+s32 func_088B1968(Unk088B7078_Fn arg0, void *arg1) {
     if (!func_088B6F64(6, func_088B3130, arg0, arg1)) {
         return 0;
     }

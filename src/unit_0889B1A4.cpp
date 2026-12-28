@@ -14,6 +14,7 @@
  * (the byte argument is read before the global).
  */
 #include "unk_game.h"
+#include "unk_types_boot.h"
 #include "unk_cards.h"
 #include "unk_task.h"
 #include "unk_village.h"
@@ -33,10 +34,6 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern "C" {
-
-typedef struct { f32 v[3]; } F3;
-typedef struct { f32 v[2]; } F2;
-typedef struct { F3 a; F2 b; } Rec;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A5242C *D_09A5242C;
@@ -127,8 +124,7 @@ static inline char *find_peer(u8 *id) {
     return 0;
 }
 
-extern "C" void func_0889B1A4(Rec *arg0) {
-    Rec t;
+extern "C" void func_0889B1A4(Unk088B7078_4 arg0) {
     Unk088B09A4_0 buf;
     s32 v0[3];
     s32 v1[2];
@@ -149,13 +145,11 @@ extern "C" void func_0889B1A4(Rec *arg0) {
     u8 mode;
     s16 neg;
 
-    t.a = arg0->a;
-    t.b = arg0->b;
     flags = D_089CC438->unk6AF14;
     if ((bool) (flags & 1) == 0 && (bool) (flags & 0x80) == 0) {
         return;
     }
-    p = *(Unk09A0B544 **) &t.a.v[2];
+    p = (Unk09A0B544 *)arg0.unk8;
     func_088B09A4(&buf);
     m = &buf.unk20;
     if (memcmp(m->unk4, func_0889C518(p), 6) != 0 &&

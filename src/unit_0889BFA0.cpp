@@ -3,20 +3,13 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_queue.h"
+#include "unk_types_boot.h"
 #include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_game.h"
 
 typedef int s32;
 typedef unsigned char u8;
-
-typedef struct {
-    float unk0;
-    float unk4;
-    float unk8;
-    float unkC;
-    float unk10;
-} Arg;
 
 extern "C" {
 extern Unk089CC434 *D_089CC434;
@@ -26,17 +19,15 @@ extern s32 func_088B3744(u8 *);
 extern void func_0889CD24(Unk09A0B544 *, u8 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void memset(void *, s32, s32);
-void func_0889BFA0(Arg *arg0);
 }
 
-void func_0889BFA0(Arg *arg0) {
+extern "C" void func_0889BFA0(Unk088B7078_4 arg0) {
     Unk09A0B544 *p;
     s32 i;
     s32 r;
 
-    Arg copy = *arg0;
     u8 buf[8];
-    p = *(Unk09A0B544 **)&copy.unk8;
+    p = (Unk09A0B544 *)arg0.unk8;
     func_088B3744(buf);
     func_0889CD24((Unk09A0B544 *)p, buf);
     for (i = 0; i < 6; i++) {

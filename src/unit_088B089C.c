@@ -19,10 +19,10 @@ typedef struct {
 extern Unk09A2851C D_09A2851C;
 
 extern void func_088AE0D4(void);
-extern s32 func_088B6F64(s32, void (*)(void), s32, s32);
-extern void func_088B6A08(unsigned short, s32, s32);
+extern s32 func_088B6F64(s32, void (*)(void), Unk088B7078_Fn, void *);
+extern void func_088B6A08(unsigned short, Unk088B7078_Fn, void *);
 
-s32 func_088B089C(Bytes12 *arg0, s32 arg1, s32 arg2) {
+s32 func_088B089C(Bytes12 *arg0, Unk088B7078_Fn arg1, void *arg2) {
     if (!func_088B6F64(2, func_088AE0D4, arg1, arg2)) {
         *(Bytes12 *)&D_09A2851C.unk428[0] = *arg0;
         return 0;

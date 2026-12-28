@@ -15,31 +15,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 pad[0x11];
-} Id;
-
-/* The 0x14-byte result given to callbacks: +0x8 an argument, +0xC a
- * status byte, +0x10 a 16-bit code. */
-typedef void (*ResFn)(Unk088B7078_4 *);
-
-typedef float f32;
-
-/* The same result copied one member at a time through float registers. */
-typedef struct {
-    u8 used;
-    u8 retries;
-    u8 pad2[2];
-    ResFn cb;
-    s32 arg;
-    Id id;
-    s32 timer;
-    u8 handle[0x318];
-} Slot;
-
 extern Unk09A2851C D_09A2851C;
 extern void memset(void *, s32, s32);
 extern s32 func_088B012C(void *);
@@ -63,25 +38,25 @@ void func_088B6E8C(void) {
                     r.unk10 = 0x8001;
                     if (D_09A2851C.unk1C60[i].unk4 != 0) {
                         r.unk8 = D_09A2851C.unk1C60[i].unk8;
-                        (D_09A2851C.unk1C60[i].unk4)(&r);
+                        (D_09A2851C.unk1C60[i].unk4)(r);
                     }
-                    memset(&D_09A2851C.unk1C60[i], 0, sizeof(Slot));
+                    memset(&D_09A2851C.unk1C60[i], 0, sizeof(Unk09A2851C_1C60));
                 }
             }
         }
     }
 }
 
-s32 func_088B6F64(u16 idx, void (*fn)(void), s32 arg2, s32 arg3) {
+s32 func_088B6F64(u16 idx, void (*fn)(void), Unk088B7078_Fn arg2, void *arg3) {
     Unk088B48A4_0 *e;
 
     e = &D_09A2851C.unk1BA60[idx];
     if (e->unk20 == 0) {
         memset(e, 0, sizeof(Unk088B48A4_0));
         e->unk20 = 1;
-        e->unk4 = (void (*)(Unk088B7078_4 *))arg2;
+        e->unk4 = arg2;
         e->unk0 = fn;
-        e->unk8 = (void *)arg3;
+        e->unk8 = arg3;
         return 0;
     }
     return -1;
@@ -109,5 +84,5 @@ void func_088B7078(Unk088B48A4_0 *arg0, s32 arg1, u16 arg2) {
     r.unkC = arg1;
     r.unk10 = arg2;
     r.unk8 = arg0->unk8;
-    arg0->unk4(&r);
+    arg0->unk4(r);
 }

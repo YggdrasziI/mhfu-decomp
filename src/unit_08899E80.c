@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -32,8 +33,8 @@ typedef struct {
     Entry e[1];
 } Obj;
 
-extern s32 func_088B3DE4(Entry *, void *, Obj *);
-extern void func_0889A828(void *);
+extern s32 func_088B3DE4(Entry *, Unk088B7078_Fn, void *);
+extern void func_0889A828(Unk088B7078_4);
 
 Six *func_08899E80(Obj *arg0, u8 arg1) {
     arg0->flags |= 0x200;

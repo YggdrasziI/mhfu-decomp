@@ -32,8 +32,8 @@ extern Unk09A2851C D_09A2851C;
 extern Unk088AFE78_r *func_088AFE78(void);
 extern s32 func_088B6BC4(void);
 extern void func_088B1CA8(Unk088B21D0_0 *, char *, s32, u8);
-extern char *func_088B6BFC(Unk088B21D0_0 *, void (*)(s32), s32);
-extern void func_088B1C34(s32);
+extern char *func_088B6BFC(Unk088B21D0_0, Unk088B7078_Fn, void *);
+extern void func_088B1C34(Unk088B7078_4);
 
 void func_088B1AE0(Unk088B48A4_0 *arg0) {
     Unk088B21D0_0 res;
@@ -45,7 +45,7 @@ void func_088B1AE0(Unk088B48A4_0 *arg0) {
     if (func_088B6BC4() != 0) {
         func_088B1CA8(&res, (char *) &D_09A2851C.unk67C, D_09A2851C.unk67C.unk58, D_09A2851C.unk35C);
         if ((u8)res.unk0[2] != 0) {
-            dst = (Msg *) func_088B6BFC(&res, func_088B1C34, 0);
+            dst = (Msg *) func_088B6BFC(res, func_088B1C34, 0);
             dst->unk1 = 1;
             dst->unk24 = *(Blk318 *) src;
         } else {

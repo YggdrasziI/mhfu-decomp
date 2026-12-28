@@ -60,7 +60,7 @@ extern void func_08852200(Unk089CC438 *, f32, char *, Vec *);
 extern void func_088522CC(Unk089CC438 *, char *, s32, Vec *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
-extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
+extern f32 func_088575C0(Unk089CC438 *, Vec, Vec);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
@@ -389,7 +389,7 @@ void Unk089BD83C::vfunc_24() {
     case 2:
         this->func_09B67BB8_game_task();
         if (SAME() && this->unkC2 % 5 == 0) {
-            func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &this->unkA0, &this->unk40));
+            func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, this->unkA0, this->unk40));
             play(owner, 0xE, 0, &this->unk40, 0x11);
         }
         break;
@@ -410,7 +410,7 @@ void Unk089BD83C::vfunc_24() {
                 func_09C9BE08(&this->unk40, this->unk90[0], this->unk90[1], 0x1B, 1.0f, this->unk10->unk1E8);
             }
             if (SAME() && this->unkC2 % 5 == 0 && (u8)func_08865BAC(owner) == 1) {
-                func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &this->unkA0, &this->unk40));
+                func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, this->unkA0, this->unk40));
                 play(owner, 0x38, 0, &this->unk40, 0x11);
             }
         }
@@ -562,7 +562,7 @@ void Unk089BD83C::vfunc_24() {
     case 0xD:
         this->func_09B67BB8_game_task();
         if (SAME() && this->unkC2 % 5 == 0) {
-            func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &this->unkA0, &this->unk40));
+            func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, this->unkA0, this->unk40));
             play(owner, 0x38, 0, &this->unk40, 0x11);
         }
         break;
@@ -1078,7 +1078,7 @@ void Unk089BD83C::vfunc_24() {
                         hit.x = this->unk50.x + v.x * f;
                         hit.y = st->unk8;
                         hit.z = this->unk50.z + v.z * f;
-                        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &this->unkA0, &hit));
+                        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, this->unkA0, hit));
                         play(owner, 0x3B, 0, &hit, 0x11);
                         func_09C9BB28(&hit, 0x23, 1.0f, this->unk10->unk1E8);
                     }

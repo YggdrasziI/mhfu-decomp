@@ -45,7 +45,7 @@ extern s16 D_09C09E68_game_task[];
 extern Vec3 D_09C0AAC8_game_task[];
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
+extern f32 func_088575C0(Unk089CC438 *, Vec, Vec);
 extern void func_08884C9C(Unk08A62D8C *, f32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
@@ -147,7 +147,7 @@ void Unk089BD83C::func_09B92C20_game_task() {
         sub->unk4 = this->unk90[1] - e->unk1F4;
         sub->unk0 = e->unk324[0];
         sub->unk8 = e->unk2CC;
-        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &this->unkA0, &this->unk50));
+        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, this->unkA0, this->unk50));
         sound(e, 0x3A, &this->unk50, 0x11);
         break;
     case 0xC:

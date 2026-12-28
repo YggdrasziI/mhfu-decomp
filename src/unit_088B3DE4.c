@@ -34,14 +34,14 @@ extern s32 func_088B04B4(void *);
 extern s32 func_088B0514(void *, void *);
 extern void func_088B5898(Unk088B21D0_0 *, char *);
 extern u8 func_088B68FC(void);
-extern void func_088B6A08(unsigned short, void *, void *);
+extern void func_088B6A08(unsigned short, Unk088B7078_Fn, void *);
 extern s32 func_088B6BC4(void);
-extern void *func_088B6BFC(Unk088B21D0_0 *, void *, void *);
+extern void *func_088B6BFC(Unk088B21D0_0, Unk088B7078_Fn, void *);
 extern void func_088B40B8(Unk088B48A4_0 *);
 extern void func_088B41E0(Unk088B48A4_0 *);
 extern void func_088B41EC(Unk088B48A4_0 *);
 
-s32 func_088B3DE4(char *arg0, void *arg1, char *arg2) {
+s32 func_088B3DE4(char *arg0, Unk088B7078_Fn arg1, void *arg2) {
     Unk088B21D0_0 res;
 
     memset((char *)&D_09A2851C.unk938[0], 0, 0x320);
@@ -64,7 +64,7 @@ s32 func_088B3DE4(char *arg0, void *arg1, char *arg2) {
     if (func_088B6BC4() != 0) {
         func_088B5898(&res, arg0);
         if ((u8)res.unk0[2] != 0) {
-            func_088B6BFC(&res, arg1, arg2);
+            func_088B6BFC(res, arg1, arg2);
             return 0;
         }
         func_088B6A08(0x8003, arg1, arg2);

@@ -24,7 +24,7 @@ extern void func_088AFFD0(Unk088AFE78_r *);
 extern void func_088B0010(Unk088AFE78_r *, s32);
 extern s32 func_088B012C(Unk088AFE78_r *);
 extern void func_088B01BC(u8, Unk088AEF64_0 *);
-extern void func_088B7D78(u16, Unk088AEF64_0 *, Unk088B21D0_0 *);
+extern void func_088B7D78(u16, Unk088AEF64_0 *, Unk088B21D0_0);
 
 void func_088B5380(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1, u16 arg2) {
     Unk088AFE78_r *h;
@@ -38,7 +38,7 @@ void func_088B5380(Unk088B21D0_0 *arg0, Unk088AEF64_0 *arg1, u16 arg2) {
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
         id = h->unk4.unk0;
-        func_088B7D78(0, arg1, &id);
+        func_088B7D78(0, arg1, id);
     }
     *arg0 = id;
 }

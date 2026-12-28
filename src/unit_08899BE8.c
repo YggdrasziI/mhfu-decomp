@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 #include "unk_net.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -11,8 +12,8 @@ typedef int s32;
 
 extern int memcpy(void *, void *, s32);
 extern int memset(void *, s32, s32);
-extern char func_0889A614;
-extern int func_088B3778(char *, char *, char *);
+extern void func_0889A614(Unk088B7078_4);
+extern int func_088B3778(char *, Unk088B7078_Fn, void *);
 
 void func_08899BE8(Unk09A0B544 *arg0, char *arg1, char *arg2, s32 arg3, u8 arg4, char *arg5, s32 arg6) {
     arg0->unk12C0 = (s32) (arg0->unk12C0 | 0x80);
@@ -35,6 +36,6 @@ void func_08899BE8(Unk09A0B544 *arg0, char *arg1, char *arg2, s32 arg3, u8 arg4,
     }
     arg0->unkF48 = arg3;
     arg0->unkF4C = arg4;
-    func_088B3778(arg0->unkEE8, &func_0889A614, (char *)arg0);
+    func_088B3778(arg0->unkEE8, func_0889A614, arg0);
     arg0->unk146C = 0;
 }

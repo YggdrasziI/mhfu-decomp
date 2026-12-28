@@ -31,7 +31,7 @@ extern void func_09AB0668_game_task(UnkObj_A *, Vec *);
 extern void func_08812F18(Unk089CBBE4 *, s32, Vec *);
 extern void func_09B64140_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern void func_09B63C58_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
-extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
+extern f32 func_088575C0(Unk089CC438 *, Vec, Vec);
 extern void func_08884C9C(Unk08A62D8C *, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
@@ -61,7 +61,7 @@ void Unk089BD83C::func_09B99608_game_task(s32 mode, Vec *v)
             func_09B64140_game_task(D_09C18FD0_game_task, this->unk10, v, 0x27);
             break;
         case 3:
-            func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &this->unkA0, POS));
+            func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, this->unkA0, *POS));
         case 8:
             if ((u8)func_08865BAC(p) == 1) {
                 EFFECT(0x39, POS, 0x11);

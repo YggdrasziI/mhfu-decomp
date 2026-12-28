@@ -3,30 +3,21 @@
  * Bounds (hypothesis): 1 function. func_0889A32C: takes a 20-byte record by pointer, copies it, and updates
  * the object it points to. */
 #include "unk_net.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    Unk09A0B544 *obj;
-    signed char unkC;
-    char padD[3];
-    u16 unk10;
-} Rec_0889A32C;
-
 extern void func_0889CF34(Unk09A0B544 *obj, u8 arg1);
 extern void func_0889D6EC(Unk09A0B544 *obj);
 
-void func_0889A32C(Rec_0889A32C *arg0) {
-    Rec_0889A32C rec = *arg0;
-    Unk09A0B544 *obj = (Unk09A0B544 *)rec.obj;
+void func_0889A32C(Unk088B7078_4 arg0) {
+    Unk09A0B544 *obj = (Unk09A0B544 *)arg0.unk8;
 
     obj->unk12C0 &= ~0x10;
-    obj->unk1AF4 = rec.unkC == 0;
-    obj->unk1AF8 = rec.unk10;
+    obj->unk1AF4 = arg0.unkC == 0;
+    obj->unk1AF8 = arg0.unk10;
     if (obj->unk1AF4) {
         func_0889CF34((Unk09A0B544 *)obj, 1);
         func_0889D6EC((Unk09A0B544 *)obj);

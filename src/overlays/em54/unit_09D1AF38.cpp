@@ -43,7 +43,7 @@ extern s16 D_09D350A8_em54[];
 extern f32 D_09D350B0_em54[];
 
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
-extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
+extern f32 func_088575C0(Unk089CC438 *, Vec, Vec);
 extern void func_08884C9C(Unk08A62D8C *, f32);
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
@@ -162,7 +162,7 @@ static inline void spawn_hit(Unk089BEB90 *o) {
     UnkObj_A *owner;
 
     if (o->unk18 == cur_id(D_089CC438) && o->unkC2 % 5 == 0) {
-        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->unkA0, &o->unk40));
+        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, o->unkA0, o->unk40));
         owner = o->unk10;
         func_09ACB3E0(owner, 0x3E, D_089AA1C8[owner->unk1E8], func_08866284(owner), 0, &o->unk40, 0x11);
     }

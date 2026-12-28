@@ -49,19 +49,15 @@ static inline float vec_dot(Vec *a, Vec *b) {
     return r;
 }
 
-float func_088575C0(Unk089CC438 *arg0, Vec *arg1, Vec *arg2) {
-    Vec a;
-    Vec b;
+float func_088575C0(Unk089CC438 *arg0, Vec arg1, Vec arg2) {
     Vec dir;
     Vec na;
     Vec diff;
     Unk088CE05C *obj;
 
-    a = *arg1;
-    b = *arg2;
     obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    vec_sub3(&b, &obj->unk200, &diff);
+    vec_sub3(&arg2, &obj->unk200, &diff);
     vec_normalize(&dir, &diff);
-    vec_normalize(&na, &a);
+    vec_normalize(&na, &arg1);
     return vec_dot(&dir, &na);
 }

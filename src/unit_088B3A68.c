@@ -9,15 +9,15 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern void func_088B6A08(unsigned short, void *, void *);
+extern void func_088B6A08(unsigned short, Unk088B7078_Fn, void *);
 extern s32 func_088B04B4(char *arg0);
 extern s32 func_088AFB48(Unk088B3A3C_0 *);
-extern s32 func_088B6F64(s32, void *, void *, void *);
+extern s32 func_088B6F64(s32, void *, Unk088B7078_Fn, void *);
 extern void func_088B41F8(void);
 
 extern Unk09A2851C D_09A2851C;
 
-s32 func_088B3A68(Unk088B3A3C_0 *arg0, Unk09A291BC *arg1, char *arg2, char *arg3) {
+s32 func_088B3A68(Unk088B3A3C_0 *arg0, Unk09A291BC *arg1, Unk088B7078_Fn arg2, void *arg3) {
     switch (D_09A2851C.unk350) {
     case 1:
     case 2:

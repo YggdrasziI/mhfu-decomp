@@ -84,7 +84,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 func_08866284(UnkObj_A *);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern void func_08884CD4(Unk08A62D8C *);
-extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
+extern f32 func_088575C0(Unk089CC438 *, Vec, Vec);
 extern void func_08884C9C(Unk08A62D8C *, f32);
 extern s32 func_09C556E0_game_sub(UnkObj_A *, s32, s32, Vec *, s32, s32);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
@@ -126,7 +126,7 @@ void Unk089BE0C0::vfunc_20() {
         return;
     }
     if (this->unk60 & 0x10) {
-        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &v, &this->unk10));
+        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, v, this->unk10));
     }
     switch (this->unk60 & 0xF) {
     case 1:

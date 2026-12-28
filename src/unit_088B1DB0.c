@@ -25,7 +25,7 @@ extern void func_088AEF64(char *);
 extern char *func_088B03CC(u16 *, char *);
 extern void * func_088B03BC(u8 *, char *);
 extern void func_088AEF98(Unk09A20602 *);
-extern s32 func_088B7C7C(u16, Unk088AEF64_0 *, Unk09A20602 *);
+extern s32 func_088B7C7C(u16, Unk088AEF64_0 *, Unk09A20602);
 extern s32 func_088B6768(Unk088AEF64_0 *);
 extern u16 func_088B33BC(Unk088AEF64_0 *, u8);
 extern s32 func_088B3328(Unk088AEF64_0 *, u8);
@@ -53,7 +53,7 @@ void func_088B1DB0(void) {
     src = func_088B03CC(&port, src);
     func_088B03BC(&c, src);
     func_088AEF98(&info);
-    if (info.unk11 != 0 && func_088B7C7C(2, &own, &info) != 0) {
+    if (info.unk11 != 0 && func_088B7C7C(2, &own, info) != 0) {
         ok = 1;
     }
     if (D_09A2851C.unk35A == 0) {

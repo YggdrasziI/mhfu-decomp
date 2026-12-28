@@ -4,20 +4,14 @@
  */
 
 #include "unk_net.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
-typedef struct { F3 p0; F2 p1; } C3_2;
-
 extern s32 func_088B1A04(void *);
 
-void func_0889AEF4(char *arg0) {
-    C3_2 cp1C;
+void func_0889AEF4(Unk088B7078_4 arg0) {
 
-    cp1C.p0 = ((C3_2 *)arg0)->p0;
-    cp1C.p1 = ((C3_2 *)arg0)->p1;
-    (*(Unk09A0B544 **)&cp1C.p0.c)->unk12C4 = (s32) ((*(Unk09A0B544 **)&cp1C.p0.c)->unk12C4 | 2);
-    func_088B1A04(&(*(Unk09A0B544 **)&cp1C.p0.c)->unk146C);
+    ((Unk09A0B544 *)arg0.unk8)->unk12C4 = (s32) (((Unk09A0B544 *)arg0.unk8)->unk12C4 | 2);
+    func_088B1A04(&((Unk09A0B544 *)arg0.unk8)->unk146C);
 }

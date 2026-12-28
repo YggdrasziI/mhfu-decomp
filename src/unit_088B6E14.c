@@ -15,22 +15,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-/* The 0x14-byte result given to callbacks: +0x8 an argument, +0xC a
- * status byte, +0x10 a 16-bit code. */
-typedef struct {
-    u8 pad0[8];
-    s32 unk8;
-    s8 unkC;
-    u8 padD[3];
-    u16 unk10;
-    u8 pad12[2];
-} Res;
-
-typedef void (*ResFn)(Res *);
-
-typedef float f32;
-
-/* The same result copied one member at a time through float registers. */
 extern Unk09A2851C D_09A2851C;
 
 s32 func_088B6E14(u16 a, u16 b) {

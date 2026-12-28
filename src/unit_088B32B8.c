@@ -20,8 +20,8 @@ extern s32 func_088B04B4(void *);
 extern s32 func_088B0514(void *, void *);
 extern u8 func_088B652C(void);
 extern void func_088B403C(void);
-extern s32 func_088B6F64(s32, void (*)(void), s32, s32);
-extern void func_088B6A08(u16, s32, s32);
+extern s32 func_088B6F64(s32, void (*)(void), Unk088B7078_Fn, void *);
+extern void func_088B6A08(u16, Unk088B7078_Fn, void *);
 
 u8 func_088B32B8(void) {
     s32 i;
@@ -101,7 +101,7 @@ s32 func_088B3594(void *arg0) {
     return 0;
 }
 
-s32 func_088B3620(s32 arg0, s32 arg1) {
+s32 func_088B3620(Unk088B7078_Fn arg0, void *arg1) {
     if (func_088B6F64(7, func_088B403C, arg0, arg1) == 0) {
         return 0;
     }

@@ -3,16 +3,13 @@
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
 #include "unk_net.h"
+#include "unk_types_boot.h"
 #include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 typedef float f32;
-
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
-typedef struct { F3 p0; F2 p1; } C3_2;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 func_088B0EFC(void *);
@@ -38,14 +35,11 @@ static inline Unk09A0B544_57C *find(Unk09A0B544 *s, u8 *id) {
     return 0;
 }
 
-void func_0889AFAC(char *arg0) {
-    C3_2 cp1C;
+void func_0889AFAC(Unk088B7078_4 arg0) {
     u8 key[8];
     Unk09A0B544 *s;
 
-    cp1C.p0 = ((C3_2 *)arg0)->p0;
-    cp1C.p1 = ((C3_2 *)arg0)->p1;
-    s = *(Unk09A0B544 **)&cp1C.p0.c;
+    s = (Unk09A0B544 *)arg0.unk8;
     func_088B0EFC(key);
     if (find(s, key) != 0) {
         func_0883D184(D_089CBBEC, &find(s, key)->unk8.unk0[0], 3);

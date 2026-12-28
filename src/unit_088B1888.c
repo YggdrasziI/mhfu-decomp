@@ -16,12 +16,12 @@ typedef int s32;
 extern Unk09A2851C D_09A2851C;
 
 extern void func_088B2AAC(void);
-extern void func_088B6A08(u16, s32, s32);
-extern s32 func_088B6F64(s32, void (*)(void), s32, s32);
+extern void func_088B6A08(u16, Unk088B7078_Fn, void *);
+extern s32 func_088B6F64(s32, void (*)(void), Unk088B7078_Fn, void *);
 extern u8 func_088B3424(char *);
 extern void func_088B7A50(s32);
 
-s32 func_088B1888(s32 arg0, s32 arg1) {
+s32 func_088B1888(Unk088B7078_Fn arg0, void *arg1) {
     if (D_09A2851C.unk35A == 0) {
         func_088B6A08(0x8004, arg0, arg1);
         return 0;

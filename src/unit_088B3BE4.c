@@ -17,13 +17,13 @@ extern int memset(void *, s32, s32);
 extern s32 func_088AFB48(Unk64 *);
 extern void func_088B4670(void);
 extern void func_088B4CA4(char *);
-extern void func_088B6A08(unsigned short, void *, void *);
-extern s32 func_088B6F64(s32, void *, void *, void *);
+extern void func_088B6A08(unsigned short, Unk088B7078_Fn, void *);
+extern s32 func_088B6F64(s32, void *, Unk088B7078_Fn, void *);
 extern void func_088B7A50(s32);
 
 extern Unk09A2851C D_09A2851C;
 
-s32 func_088B3BE4(char *arg0, char *arg1) {
+s32 func_088B3BE4(Unk088B7078_Fn arg0, void *arg1) {
     char sp1C[0x14];
 
     if (D_09A2851C.unk35A != 0) {
