@@ -13,10 +13,9 @@
  *
  * Speed setting (float constant 0x3E37EA27 built with lui/ori). Square roots
  * are VFPU code in an `asm { }` block (sqrt_vfpu, as in unit_08814268.c).
- * The width argument is written `w, w = s`: a local used twice is not
- * forward-substituted, so with `w, w` the trunc.w.s lands before the two
- * unsigned conversions; the assignment in the last-evaluated argument puts it
- * after them, as in the original.
+ * The width and the height of func_0882C11C are declared s16, as in its
+ * definition: with s32 the same float passed twice is converted before the two
+ * unsigned conversions of the position, not after them as in the original.
  */
 
 typedef int s32;
@@ -46,7 +45,7 @@ extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_08832B98(Unk089CBBEC *, s32);
 extern s32 func_088303B8(Unk089CBBEC *, s32, s32);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
-extern void func_0882C11C(Unk089CBBEC *, u16, u16, s32, s32, s32, u8, u8, s32, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, s32, s32);
 extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern s16 func_088569F8(Unk089CC438 *, u16);
@@ -137,9 +136,8 @@ void func_08847CB0(Unk089CBBEC *arg0) {
             f32 s = 32.0f * (1.0f + 0.17960416f * sqrt_vfpu(31.0f - h));
             u8 n = p->unk55D;
             f32 o = 2.0f + (0.5f * s - 16.0f);
-            s32 w; /* arguments are evaluated right to left: w = s in arg 5 keeps the trunc after the conversions */
             func_0882C11C(arg0, ((f32)((n & 7) * 28 + 0xE6) - o),
-                          ((f32)((n >> 3) * 24 + 0x36) - o), w, w = s, 0xFF, 0xFF, 0xFF, c, 0x49);
+                          ((f32)((n >> 3) * 24 + 0x36) - o), s, s, 0xFF, 0xFF, 0xFF, c, 0x49);
         }
         {
             u8 idx = p->unk55D;

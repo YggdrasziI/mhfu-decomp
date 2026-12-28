@@ -3577,8 +3577,10 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   `*++p = v` evaluate the value first: `p = D; D = p + 1; p[1] = v;`
   (func_0884CDE4). An integer parameter moved after the float ones: put it
   after them in the definition (func_08844FC8, func_0885FC9C). A width
-  passed twice whose conversion comes too early: `f(.., w, w = s, ..)`,
-  arguments are evaluated right to left (func_08847CB0). Float values
+  passed twice whose conversion comes too early: declare the parameters with
+  the types of the definition (`s16`) and pass the float itself, `f(.., s,
+  s, ..)` (func_08847CB0). Never `f(.., w, w = s, ..)`: it depends on the
+  order in which the arguments are evaluated. Float values
   stored after an asm block: read them into locals before it; the register
   order follows the assignment order (func_0886005C).
 - VFPU batch 4 (2026-11-27, 0x08860EC0-0x08865648, 20 of 20). A float
