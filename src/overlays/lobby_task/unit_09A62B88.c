@@ -30,16 +30,7 @@ extern char *func_09A7B7C0_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_08853004(Unk089CC438 *, char *, s16, s16);
 
 extern u16 D_09B01B04_lobby_task;
-extern u16 D_09B02D20_lobby_task;
-extern u16 D_09B02D22_lobby_task;
-extern u8 D_09B02D24_lobby_task;
-extern u8 D_09B02D25_lobby_task;
-extern u8 D_09B02D26_lobby_task;
-extern u8 D_09B02D27_lobby_task;
-extern u16 D_09B02D28_lobby_task;
-extern u16 D_09B02D2A_lobby_task;
-extern s32 D_09B02D2C_lobby_task;
-extern s32 D_09B02D30_lobby_task;
+extern Unk09CD0610 D_09B02D20_lobby_task;
 extern u16 D_09B01BE0_lobby_task[];
 
 void func_09A62B88_lobby_task(Unk09B22D70_12B10 *arg0) {
@@ -51,16 +42,16 @@ void func_09A62B88_lobby_task(Unk09B22D70_12B10 *arg0) {
     s32 i;
 
     if (obj->unk2 != 0) {
-        st.unk0 = D_09B02D20_lobby_task;
-        st.unk2 = D_09B02D22_lobby_task;
-        st.unk4 = D_09B02D24_lobby_task;
-        st.unk5 = D_09B02D25_lobby_task;
-        st.unk6 = D_09B02D26_lobby_task;
-        st.unk7 = D_09B02D27_lobby_task;
-        st.unk8 = D_09B02D28_lobby_task;
-        st.unkC = D_09B02D2C_lobby_task;
-        st.unk10 = D_09B02D30_lobby_task;
-        st.unkA = D_09B02D2A_lobby_task;
+        st.unk0 = D_09B02D20_lobby_task.unk0;
+        st.unk2 = D_09B02D20_lobby_task.unk2;
+        st.unk4 = D_09B02D20_lobby_task.unk4;
+        st.unk5 = D_09B02D20_lobby_task.unk5;
+        st.unk6 = D_09B02D20_lobby_task.unk6;
+        st.unk7 = D_09B02D20_lobby_task.unk7;
+        st.unk8 = D_09B02D20_lobby_task.unk8;
+        st.unkC = D_09B02D20_lobby_task.unkC;
+        st.unk10 = D_09B02D20_lobby_task.unk10;
+        st.unkA = D_09B02D20_lobby_task.unkA;
         st.unkA = obj->unkA;
         sprintf(buf, D_09B02C48_lobby_task,
                       func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, D_09B01B04_lobby_task));

@@ -23,3 +23,5 @@ D_09CE4F10_game_sub = 0x09CE4F10;
 D_09CE2150_game_sub = 0x09CE2150; // size:0x2160
 D_09CD01E0_game_sub = 0x09CD01E0; // size:0x78
 D_09CCFA30_game_sub = 0x09CCFA30; // size:0x348
+D_09CD0598_game_sub = 0x09CD0598; // size:0x14
+D_09CD06F8_game_sub = 0x09CD06F8; // size:0x14

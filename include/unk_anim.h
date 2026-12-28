@@ -25,6 +25,18 @@ typedef struct Unk089B07A0 {
     /* 0x10 */ Unk089B07A0_8 *unk10;
 } Unk089B07A0; /* 0x14 bytes */
 
+/* D_089AF9D0: indexed by unk5 of Unk089B07A0 (func_09A932C0) */
+typedef struct Unk089AF9D0 {
+    /* 0x0 */ char *unk0; /* curves given to func_088D1398 */
+    /* 0x4 */ char *unk4;
+    /* 0x8 */ int unk8;
+    /* 0xC */ int unkC;
+    /* 0x10 */ float unk10; /* angles */
+    /* 0x14 */ float unk14;
+    /* 0x18 */ float unk18;
+    /* 0x1C */ float unk1C;
+} Unk089AF9D0; /* 0x20 bytes */
+
 /* The state of one record: what it holds depends on the kind of the record */
 typedef union Unk088CE05C_7F8 {
     float f[2];

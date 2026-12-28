@@ -35,16 +35,7 @@ typedef struct Box {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
-extern const u16 D_09B030F8_lobby_task;
-extern const u16 D_09B030FA_lobby_task;
-extern const u8 D_09B030FC_lobby_task;
-extern const u8 D_09B030FD_lobby_task;
-extern const u8 D_09B030FE_lobby_task;
-extern const u8 D_09B030FF_lobby_task;
-extern const u16 D_09B03100_lobby_task;
-extern const u16 D_09B03102_lobby_task;
-extern const s32 D_09B03104_lobby_task;
-extern const s32 D_09B03108_lobby_task;
+extern const Unk09CD0610 D_09B030F8_lobby_task;
 extern u16 D_09B05300_lobby_task[];
 extern u16 D_09B05518_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -67,16 +58,16 @@ void func_09A6AEB0_lobby_task(Unk09B22D70_DA88 *self) {
     s16 y;
     s32 i;
 
-    st.unk0 = D_09B030F8_lobby_task;
-    st.unk2 = D_09B030FA_lobby_task;
-    st.unk4 = D_09B030FC_lobby_task;
-    st.unk5 = D_09B030FD_lobby_task;
-    st.unk6 = D_09B030FE_lobby_task;
-    st.unk7 = D_09B030FF_lobby_task;
-    st.unk8 = D_09B03100_lobby_task;
-    st.unkC = D_09B03104_lobby_task;
-    st.unk10 = D_09B03108_lobby_task;
-    st.unkA = D_09B03102_lobby_task;
+    st.unk0 = D_09B030F8_lobby_task.unk0;
+    st.unk2 = D_09B030F8_lobby_task.unk2;
+    st.unk4 = D_09B030F8_lobby_task.unk4;
+    st.unk5 = D_09B030F8_lobby_task.unk5;
+    st.unk6 = D_09B030F8_lobby_task.unk6;
+    st.unk7 = D_09B030F8_lobby_task.unk7;
+    st.unk8 = D_09B030F8_lobby_task.unk8;
+    st.unkC = D_09B030F8_lobby_task.unkC;
+    st.unk10 = D_09B030F8_lobby_task.unk10;
+    st.unkA = D_09B030F8_lobby_task.unkA;
     st.unkA = obj->unk4;
     if (obj->unk4 < 2) {
         st.unk10 = 0x80808080;

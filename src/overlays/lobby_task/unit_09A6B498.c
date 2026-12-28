@@ -23,16 +23,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern char D_09B03130_lobby_task[];
 extern char D_09B03138_lobby_task[];
-extern const u16 D_09B03150_lobby_task;
-extern const u16 D_09B03152_lobby_task;
-extern const u8 D_09B03154_lobby_task;
-extern const u8 D_09B03155_lobby_task;
-extern const u8 D_09B03156_lobby_task;
-extern const u8 D_09B03157_lobby_task;
-extern const u16 D_09B03158_lobby_task;
-extern const u16 D_09B0315A_lobby_task;
-extern const s32 D_09B0315C_lobby_task;
-extern const s32 D_09B03160_lobby_task;
+extern const Unk09CD0610 D_09B03150_lobby_task;
 extern char D_09B03168_lobby_task[];
 extern u16 D_09B03174_lobby_task;
 extern u16 D_09B03176_lobby_task;
@@ -120,16 +111,16 @@ void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
         }
         func_088920A8(D_08A631A8, (s16)(D_09B03174_lobby_task + 0xA8), (s16)(D_09B03176_lobby_task + 0x30), D_09B03130_lobby_task, func_0885151C(D_089CC438, D_089AC588[obj->unkA]));
     } else if (obj->unk2 != 10) {
-        st.unk0 = D_09B03150_lobby_task;
-        st.unk2 = D_09B03152_lobby_task;
-        st.unk4 = D_09B03154_lobby_task;
-        st.unk5 = D_09B03155_lobby_task;
-        st.unk6 = D_09B03156_lobby_task;
-        st.unk7 = D_09B03157_lobby_task;
-        st.unk8 = D_09B03158_lobby_task;
-        st.unkC = D_09B0315C_lobby_task;
-        st.unk10 = D_09B03160_lobby_task;
-        st.unkA = D_09B0315A_lobby_task;
+        st.unk0 = D_09B03150_lobby_task.unk0;
+        st.unk2 = D_09B03150_lobby_task.unk2;
+        st.unk4 = D_09B03150_lobby_task.unk4;
+        st.unk5 = D_09B03150_lobby_task.unk5;
+        st.unk6 = D_09B03150_lobby_task.unk6;
+        st.unk7 = D_09B03150_lobby_task.unk7;
+        st.unk8 = D_09B03150_lobby_task.unk8;
+        st.unkC = D_09B03150_lobby_task.unkC;
+        st.unk10 = D_09B03150_lobby_task.unk10;
+        st.unkA = D_09B03150_lobby_task.unkA;
         st.unkA = obj->unk4;
         if (obj->unk2 > 1 || (obj->unkB & 4)) {
             st.unk10 = 0x80808080;

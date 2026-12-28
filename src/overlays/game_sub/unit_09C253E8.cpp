@@ -47,16 +47,7 @@ extern u16 D_09B05300[];
 extern const F2 D_09CD06E0_game_sub;
 extern const F2 D_09CD06E8_game_sub;
 extern const f32 D_09CD06F0_game_sub;
-extern u16 D_09CD06F8_game_sub;
-extern u16 D_09CD06FA_game_sub;
-extern u8 D_09CD06FC_game_sub;
-extern u8 D_09CD06FD_game_sub;
-extern u8 D_09CD06FE_game_sub;
-extern u8 D_09CD06FF_game_sub;
-extern u16 D_09CD0700_game_sub;
-extern u16 D_09CD0702_game_sub;
-extern s32 D_09CD0704_game_sub;
-extern s32 D_09CD0708_game_sub;
+extern Unk09CD0610 D_09CD06F8_game_sub;
 extern char D_09CD0710_game_sub[];
 extern char D_09CD0718_game_sub[];
 
@@ -108,16 +99,16 @@ void func_09C253E8_game_sub(Unk09CFBBC8 *arg0)
     } else {
         func_08891474(D_08A631A8, (s16)box.unkC, box.unkE, func_09A7B790(D_09B22D70, D_09B05300[(u8)p[1]]));
     }
-    u.s.unk0 = D_09CD06F8_game_sub;
-    u.s.unk2 = D_09CD06FA_game_sub;
-    u.s.unk4 = D_09CD06FC_game_sub;
-    u.s.unk5 = D_09CD06FD_game_sub;
-    u.s.unk6 = D_09CD06FE_game_sub;
-    u.s.unk7 = D_09CD06FF_game_sub;
-    u.s.unk8 = D_09CD0700_game_sub;
-    u.s.unkA = D_09CD0702_game_sub;
-    u.s.unkC = D_09CD0704_game_sub;
-    u.s.unk10 = D_09CD0708_game_sub;
+    u.s.unk0 = D_09CD06F8_game_sub.unk0;
+    u.s.unk2 = D_09CD06F8_game_sub.unk2;
+    u.s.unk4 = D_09CD06F8_game_sub.unk4;
+    u.s.unk5 = D_09CD06F8_game_sub.unk5;
+    u.s.unk6 = D_09CD06F8_game_sub.unk6;
+    u.s.unk7 = D_09CD06F8_game_sub.unk7;
+    u.s.unk8 = D_09CD06F8_game_sub.unk8;
+    u.s.unkA = D_09CD06F8_game_sub.unkA;
+    u.s.unkC = D_09CD06F8_game_sub.unkC;
+    u.s.unk10 = D_09CD06F8_game_sub.unk10;
     func_0882FA24(&box, &u.s, 0, 0, 0);
     func_0882F580(D_089CBBEC, &box, 0, arg0->unk154, 0xFF, 0);
     y = box.unkE;

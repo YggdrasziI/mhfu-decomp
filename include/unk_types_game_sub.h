@@ -148,7 +148,7 @@ typedef struct Unk09CD0610 {
     /* 0x7 */ unsigned char unk7;
     /* 0x8 */ unsigned short unk8;
     /* 0xA */ unsigned short unkA;
-    /* 0xC */ int unkC;
+    /* 0xC */ void *unkC;
     /* 0x10 */ int unk10; /* color */
 } Unk09CD0610; /* 0x14 bytes */
 

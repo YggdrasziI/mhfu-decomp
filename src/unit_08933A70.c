@@ -13,6 +13,7 @@ typedef float f32;
 typedef double f64;
 typedef signed char s8;
 #include "unk_records.h"
+#include "unk_types_game_sub.h"
 #include "unk_types_boot.h"
 #include "unk_camera.h"
 
@@ -1565,13 +1566,9 @@ s32 D_089384B4[1] = {
     16,
 };
 
-s16 D_089384B8[4] = {
-    248, 200, 3598, 256,
-};
+extern char D_089AC604[];
 
-s16 D_089384C0[6] = {
-    9, 2, -14844, 2202, -16320, -32768,
-};
+Unk09CD0610 D_089384B8 = { 248, 200, 0x0E, 0x0E, 0, 1, 9, 2, D_089AC604, 0x8000C040 };
 
 UnkRecC_B D_089384CC = {
     0x00A8, 0x0028, 0x00A0, 0x0030, 0x0E, 0x0E, 5, 0x01,

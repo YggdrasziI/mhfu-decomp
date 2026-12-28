@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09A932C0_game_task.
  */
 #include "unk_model.h"
+#include "unk_anim.h"
 #include "unk_draw.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -40,11 +41,7 @@ extern Vec D_089AFB00[][9];
 extern u16 D_089AFB02[][72];
 extern Vec D_089AFC50[][5];
 extern float D_089AFC54[][20];
-extern char *D_089AF9D0[][8];
-extern char *D_089AF9D4[][8];
-extern float D_089AF9E0[][8];
-extern float D_089AF9E4[][8];
-extern float D_089AF9E8[][8];
+extern Unk089AF9D0 D_089AF9D0[];
 extern char D_089AD838[];
 extern char D_089AD878[];
 extern char D_089AD8B8[];
@@ -823,7 +820,7 @@ void Unk09A652A0::vfunc_78() {
             LD_ofs(3);
         } else {
             LD_ofs(3);
-            mtx_euler((Mtx *)bones[2].unk150[0].unk0, D_089AF9E0[HDR5][0], D_089AF9E4[HDR5][0], D_089AF9E8[HDR5][0]);
+            mtx_euler((Mtx *)bones[2].unk150[0].unk0, D_089AF9D0[HDR5].unk10, D_089AF9D0[HDR5].unk14, D_089AF9D0[HDR5].unk18);
         }
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         if (BE == 0) {
@@ -877,7 +874,7 @@ void Unk09A652A0::vfunc_78() {
             case 0x58E:
             case 0x58F:
                 if (KIND == 1) {
-                    func_088D1398(this, D_089AF9D0[HDR5][0], &rot.x);
+                    func_088D1398(this, D_089AF9D0[HDR5].unk0, &rot.x);
                     mtx_euler((Mtx *)bones[2].unk150[0].unk0, rot.x, rot.y, rot.z);
                     scl.z = CURVE(D_089ADC68);
                     scl.x = CURVE(D_089ADCA0);
@@ -885,14 +882,14 @@ void Unk09A652A0::vfunc_78() {
                 break;
             case 0x3EB:
                 if (KIND == 1) {
-                    func_088D1398(this, D_089AF9D4[HDR5][0], &rot.x);
+                    func_088D1398(this, D_089AF9D0[HDR5].unk4, &rot.x);
                     mtx_euler((Mtx *)bones[2].unk150[0].unk0, rot.x, rot.y, rot.z);
                     scl.x = CURVE(D_089ADD68);
                 }
                 break;
             case 0x3F1:
                 if (KIND == 1) {
-                    func_088D1398(this, D_089AF9D4[HDR5][0], &rot.x);
+                    func_088D1398(this, D_089AF9D0[HDR5].unk4, &rot.x);
                     mtx_euler((Mtx *)bones[2].unk150[0].unk0, rot.x, rot.y, rot.z);
                     scl.z = CURVE(D_089ADD40);
                     scl.x = CURVE(D_089ADD68);

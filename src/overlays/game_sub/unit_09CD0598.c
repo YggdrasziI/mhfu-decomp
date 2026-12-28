@@ -2,6 +2,7 @@
  * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
  * one global per label.
  */
+#include "unk_types_game_sub.h"
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -9,45 +10,9 @@ typedef signed short s16;
 typedef signed int s32;
 typedef unsigned short u16;
 
-u16 D_09CD0598_game_sub[1] = {
-    0x0158,
-};
+Unk09CD0610 D_09CD0598_game_sub = { 344, 32, 0x0E, 0x0E, 5, 3, 16, 6, 0, 0x8000C040 };
 
-u16 D_09CD059A_game_sub[1] __attribute__((aligned(2))) = {
-    0x0020,
-};
-
-u8 D_09CD059C_game_sub[1] = {
-    0x0E,
-};
-
-u8 D_09CD059D_game_sub[1] __attribute__((aligned(1))) = {
-    0x0E,
-};
-
-u8 D_09CD059E_game_sub[1] __attribute__((aligned(1))) = {
-    0x05,
-};
-
-u8 D_09CD059F_game_sub[1] __attribute__((aligned(1))) = {
-    0x03,
-};
-
-u16 D_09CD05A0_game_sub[1] = {
-    0x0010,
-};
-
-u16 D_09CD05A2_game_sub[1] __attribute__((aligned(2))) = {
-    0x0006,
-};
-
-s32 D_09CD05A4_game_sub[1] = {
-    0,
-};
-
-s32 D_09CD05A8_game_sub[2] = {
-    -2147434432, 0,
-};
+u32 D_09CD05AC_game_sub[1] = { 0 }; /* alignment */
 
 char D_09CD05B0_game_sub[8] = " %s~C00";
 

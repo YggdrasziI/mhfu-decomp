@@ -2,6 +2,7 @@
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere.
  */
+#include "unk_types_game_sub.h"
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -32,45 +33,9 @@ u32 D_09CD06F0_game_sub[2] = {
     0x8000C040, 0x00000000,
 };
 
-u16 D_09CD06F8_game_sub[1] = {
-    0x0158,
-};
+Unk09CD0610 D_09CD06F8_game_sub = { 344, 102, 0x0E, 0x0E, 0, 3, 16, 4, 0, 0x8000C040 };
 
-u16 D_09CD06FA_game_sub[1] __attribute__((aligned(2))) = {
-    0x0066,
-};
-
-u8 D_09CD06FC_game_sub[1] = {
-    0x0E,
-};
-
-u8 D_09CD06FD_game_sub[1] __attribute__((aligned(1))) = {
-    0x0E,
-};
-
-u8 D_09CD06FE_game_sub[1] __attribute__((aligned(1))) = {
-    0x00,
-};
-
-u8 D_09CD06FF_game_sub[1] __attribute__((aligned(1))) = {
-    0x03,
-};
-
-u16 D_09CD0700_game_sub[1] = {
-    0x0010,
-};
-
-u16 D_09CD0702_game_sub[1] __attribute__((aligned(2))) = {
-    0x0004,
-};
-
-s32 D_09CD0704_game_sub[1] = {
-    0,
-};
-
-s32 D_09CD0708_game_sub[2] = {
-    -2147434432, 0,
-};
+u32 D_09CD070C_game_sub[1] = { 0 }; /* alignment */
 
 char D_09CD0710_game_sub[8] = "    %s";
 

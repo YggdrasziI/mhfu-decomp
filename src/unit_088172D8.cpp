@@ -12,6 +12,7 @@
  * coordinates read from u16 globals: lh when passed, lhu when summed.
  */
 #include "unk_types_boot.h"
+#include "unk_types_game_sub.h"
 #include "unk_equip.h"
 #include "unk_empty.h"
 #include "unk_text.h"
@@ -47,8 +48,7 @@ extern u8 D_089384AC;
 extern u16 D_089384B0;
 extern u16 D_089384B2;
 extern s32 D_089384B4;
-extern s16 D_089384B8;
-extern s16 D_089384C0;
+extern Unk09CD0610 D_089384B8;
 extern u16 D_089384D8;
 extern u16 D_089384DA;
 extern u16 D_089384EC;
@@ -212,8 +212,8 @@ void func_088172D8(Unk089CBBEC *arg0) {
             s32 k;
 
             k = D_08A631A0->unkF7A574;
-            D_089384B8 = 0xF8 - w[k];
-            D_089384C0 = h[k] + 9;
+            D_089384B8.unk0 = 0xF8 - w[k];
+            D_089384B8.unk8 = h[k] + 9;
             func_0882FA24(&box, &D_089384B8, 0, 0, 0);
             func_0882F580(arg0, &box, 0, arg0->unk5B9, 0xFF, 0);
             val = arg0->unk5BA == 0 ? 0 : 10;

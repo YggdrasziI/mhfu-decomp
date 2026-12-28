@@ -7,6 +7,7 @@
 #include "unk_objects.h"
 #include "unk_mtx.h"
 #include "unk_classes.h"
+#include "unk_anim.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -88,9 +89,7 @@ static inline UnkObj_A_80 *model(Unk089BAFB8 *o) {
 
 extern "C" {
 
-extern f32 D_089AF9E0[][8];
-extern f32 D_089AF9E4[][8];
-extern f32 D_089AF9E8[][8];
+extern Unk089AF9D0 D_089AF9D0[];
 extern f32 D_089AFC50[][20];
 extern Vec D_09B08420_lobby_task[];
 extern Vec D_09B08480_lobby_task[];
@@ -209,7 +208,7 @@ void func_09AB7428_lobby_task(Unk089BAFB8 *o) {
             break;
         case 1:
             e = ((u8 *)o->unk7F4);
-            mtx_euler((Mtx *)n[2].unk150[0].unk0, D_089AF9E0[e[5]][0], D_089AF9E4[e[5]][0], D_089AF9E8[e[5]][0]);
+            mtx_euler((Mtx *)n[2].unk150[0].unk0, D_089AF9D0[e[5]].unk10, D_089AF9D0[e[5]].unk14, D_089AF9D0[e[5]].unk18);
             break;
         case 5:
             break;

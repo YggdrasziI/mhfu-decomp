@@ -27,16 +27,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B05CF4;
 extern u16 D_09B05CE8[];
-extern u16 D_09CD0598_game_sub;
-extern u16 D_09CD059A_game_sub;
-extern u8 D_09CD059C_game_sub;
-extern u8 D_09CD059D_game_sub;
-extern u8 D_09CD059E_game_sub;
-extern u8 D_09CD059F_game_sub;
-extern u16 D_09CD05A0_game_sub;
-extern u16 D_09CD05A2_game_sub;
-extern s32 D_09CD05A4_game_sub;
-extern s32 D_09CD05A8_game_sub;
+extern Unk09CD0610 D_09CD0598_game_sub;
 extern char D_09CD05B0_game_sub;
 
 extern void func_08890E08(Unk08A631A8 *, s8);
@@ -66,8 +57,8 @@ void func_09C235F0_game_sub(Unk09CFBBC8 *arg0)
 
     v = D_08A631A0->unkF7A574;
     if (v == 3 || (u32)(v - 4) < 2) {
-        D_09CD0598_game_sub = 0x14F;
-        D_09CD05A0_game_sub = 0x11;
+        D_09CD0598_game_sub.unk0 = 0x14F;
+        D_09CD0598_game_sub.unk8 = 0x11;
     }
     p = D_089CBBEC;
     p->unk534 = 10;
@@ -90,16 +81,16 @@ void func_09C235F0_game_sub(Unk09CFBBC8 *arg0)
         } else if (r != 2) {
             col[5] = 9;
         }
-        st.unk0 = D_09CD0598_game_sub;
-        st.unk2 = D_09CD059A_game_sub;
-        st.unk4 = D_09CD059C_game_sub;
-        st.unk5 = D_09CD059D_game_sub;
-        st.unk6 = D_09CD059E_game_sub;
-        st.unk7 = D_09CD059F_game_sub;
-        st.unk8 = D_09CD05A0_game_sub;
-        st.unkA = D_09CD05A2_game_sub;
-        st.unkC = D_09CD05A4_game_sub;
-        st.unk10 = D_09CD05A8_game_sub;
+        st.unk0 = D_09CD0598_game_sub.unk0;
+        st.unk2 = D_09CD0598_game_sub.unk2;
+        st.unk4 = D_09CD0598_game_sub.unk4;
+        st.unk5 = D_09CD0598_game_sub.unk5;
+        st.unk6 = D_09CD0598_game_sub.unk6;
+        st.unk7 = D_09CD0598_game_sub.unk7;
+        st.unk8 = D_09CD0598_game_sub.unk8;
+        st.unkA = D_09CD0598_game_sub.unkA;
+        st.unkC = D_09CD0598_game_sub.unkC;
+        st.unk10 = D_09CD0598_game_sub.unk10;
         if (arg0->unk151 > 1) {
             st.unk10 = 0x80808080;
         }

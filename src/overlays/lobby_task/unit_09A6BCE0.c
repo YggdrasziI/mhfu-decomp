@@ -23,16 +23,7 @@ typedef struct {
     /* 0x03 */ s8 b3;
 } Item;
 
-extern const u16 D_09B031C0_lobby_task;
-extern const u16 D_09B031C2_lobby_task;
-extern const u8 D_09B031C4_lobby_task;
-extern const u8 D_09B031C5_lobby_task;
-extern const u8 D_09B031C6_lobby_task;
-extern const u8 D_09B031C7_lobby_task;
-extern const u16 D_09B031C8_lobby_task;
-extern const u16 D_09B031CA_lobby_task;
-extern const s32 D_09B031CC_lobby_task;
-extern const s32 D_09B031D0_lobby_task;
+extern const Unk09CD0610 D_09B031C0_lobby_task;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
@@ -58,16 +49,16 @@ void func_09A6BCE0_lobby_task(Unk09B22D70_DA88 *arg0, u8 arg1, u8 arg2) {
     u16 price;
     char *s;
 
-    st.unk0 = D_09B031C0_lobby_task;
-    st.unk2 = D_09B031C2_lobby_task;
-    st.unk4 = D_09B031C4_lobby_task;
-    st.unk5 = D_09B031C5_lobby_task;
-    st.unk6 = D_09B031C6_lobby_task;
-    st.unk7 = D_09B031C7_lobby_task;
-    st.unk8 = D_09B031C8_lobby_task;
-    st.unkC = D_09B031CC_lobby_task;
-    st.unk10 = D_09B031D0_lobby_task;
-    st.unkA = D_09B031CA_lobby_task;
+    st.unk0 = D_09B031C0_lobby_task.unk0;
+    st.unk2 = D_09B031C0_lobby_task.unk2;
+    st.unk4 = D_09B031C0_lobby_task.unk4;
+    st.unk5 = D_09B031C0_lobby_task.unk5;
+    st.unk6 = D_09B031C0_lobby_task.unk6;
+    st.unk7 = D_09B031C0_lobby_task.unk7;
+    st.unk8 = D_09B031C0_lobby_task.unk8;
+    st.unkC = D_09B031C0_lobby_task.unkC;
+    st.unk10 = D_09B031C0_lobby_task.unk10;
+    st.unkA = D_09B031C0_lobby_task.unkA;
     st.unkA = arg0->unk4;
     func_0882FA24(&box, &st, 0, 0, 0);
     if (arg2 != 0) {

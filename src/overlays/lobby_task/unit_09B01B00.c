@@ -5,6 +5,7 @@
  * 0x09B02C80 positions from func_09A61F40_lobby_task.
  */
 #include "unk_types_lobby_task.h"
+#include "unk_types_game_sub.h"
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -1279,45 +1280,9 @@ u8 D_09B02D00_lobby_task[32] = {
     0x87, 0x82, 0xCD, 0xFF, 0xBE, 0xF0, 0xA0, 0xFF,
 };
 
-u16 D_09B02D20_lobby_task[1] = {
-    0x0138,
-};
+Unk09CD0610 D_09B02D20_lobby_task = { 312, 40, 0x0E, 0x0E, 5, 3, 20, 7, 0, 0x8000C040 };
 
-u16 D_09B02D22_lobby_task[1] __attribute__((aligned(2))) = {
-    0x0028,
-};
-
-u8 D_09B02D24_lobby_task[1] = {
-    0x0E,
-};
-
-u8 D_09B02D25_lobby_task[1] __attribute__((aligned(1))) = {
-    0x0E,
-};
-
-u8 D_09B02D26_lobby_task[1] __attribute__((aligned(1))) = {
-    0x05,
-};
-
-u8 D_09B02D27_lobby_task[1] __attribute__((aligned(1))) = {
-    0x03,
-};
-
-u16 D_09B02D28_lobby_task[1] = {
-    0x0014,
-};
-
-u16 D_09B02D2A_lobby_task[1] __attribute__((aligned(2))) = {
-    0x0007,
-};
-
-s32 D_09B02D2C_lobby_task[1] = {
-    0,
-};
-
-s32 D_09B02D30_lobby_task[2] = {
-    -2147434432, 0,
-};
+u32 D_09B02D34_lobby_task[1] = { 0 }; /* alignment */
 
 u8 D_09B02D38_lobby_task[8] = {
     0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0xFF, 0x00, 0x00,
