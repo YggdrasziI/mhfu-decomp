@@ -50,7 +50,7 @@ u8 func_088269C0(Unk089CBBEC *arg0, u16 arg1) {
     u8 r;
     s16 kind;
     char buf[0x1E];
-    char *q;
+    Unk09AAF308_1 *q;
 
     p = (Unk09A652A0 *)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
     r = func_09A6FA00(p, arg1);
@@ -160,11 +160,11 @@ u8 func_088269C0(Unk089CBBEC *arg0, u16 arg1) {
     default:
         if (D_0899D19D[arg1 * 24] == 4) {
             if (func_08865C88(p, 0x80000) == 0) {
-                q = ((char *)p->unk554);
+                q = (Unk09AAF308_1 *)((char *)p->unk554);
                 if (q == 0) {
                     return 0;
                 }
-                if (*(u16 *)(q + 2) == 0x17) {
+                if (*(u16 *)((char *)q + 2) == 0x17) {
                     break;
                 }
                 return 0;

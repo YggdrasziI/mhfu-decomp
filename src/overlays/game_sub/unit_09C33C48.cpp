@@ -32,10 +32,8 @@ struct File {
 
 extern "C" {
 
-extern UnkObj_A_80_110 *func_08860758(s32, UnkObj_A_80_110 *);
 extern void func_0886005C(UnkObj_A_80_110 *, Unk0886005C_1 *);
 extern void func_0886053C(UnkObj_A_80_110 *, float *);
-extern char D_089BAB08;
 
 static inline void mtx_identity(float *m) {
     asm {
@@ -50,7 +48,6 @@ static inline void mtx_identity(float *m) {
 void func_09C33C48_game_sub(UnkObj_A_80 *arg0, File *arg1, UnkObj_A_80_110 *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
-    UnkObj_A_80_110 *p;
     Unk0886005C_1 *blk;
     Header *hdr;
     s32 k;
@@ -65,15 +62,7 @@ void func_09C33C48_game_sub(UnkObj_A_80 *arg0, File *arg1, UnkObj_A_80_110 *arg2
     }
     arg0->unk124 = n;
     for (i = 0; i < n; i++) {
-        p = func_08860758(sizeof(UnkObj_A_80_110), (UnkObj_A_80_110 *)((char *) arg2 + i * sizeof(UnkObj_A_80_110)));
-        if (p != 0) {
-            *(char **)p = &D_089BAB08;
-            (p)->unk150[0].unk64 = 0;
-            (p)->unk150[1].unk64 = 0;
-            (p)->unk14C = 0;
-            (p)->unk148 = 0;
-            (p)->unk144 = 0;
-        }
+        new ((char *)arg2 + i * sizeof(UnkObj_A_80_110)) UnkObj_A_80_110;
     }
     hdr = &arg1->hdr;
     blk = (Unk0886005C_1 *)((char *)hdr + hdr->unk8);

@@ -34,7 +34,7 @@ struct Header {
 
 extern "C" {
 
-extern char *func_08860758(s32, UnkObj_A_80_110 *);
+extern UnkObj_A_80_110 *func_08860758(s32, UnkObj_A_80_110 *);
 extern void func_0886005C(UnkObj_A_80_110 *, Unk0886005C_1 *);
 extern void func_0886053C(UnkObj_A_80_110 *, float *);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
@@ -46,8 +46,8 @@ extern void func_09AB42E0_game_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
 extern void func_09AB42E8_game_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
 extern Unk0886005C_1 *func_09AB42F0_game_task(UnkObj_A_80_110 *, Header *);
 extern Header *func_09AB4300_game_task(UnkObj_A_80_110 *, char *);
-extern char *func_09AB4308_game_task(char *);
-extern char *func_09AB4630_game_task(char *);
+extern UnkObj_A_80_110 *func_09AB4308_game_task(UnkObj_A_80_110 *);
+extern UnkObj_A_80_110 *func_09AB4630_game_task(UnkObj_A_80_110 *);
 extern s32 func_09AB4340_game_task(char *);
 
 static void func_09AB42B0_game_task(float *m);
@@ -55,7 +55,7 @@ static void func_09AB42B0_game_task(float *m);
 s32 func_09AB3FE8_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
-    char *p;
+    UnkObj_A_80_110 *p;
     Unk0886005C_1 *blk;
     Header *hdr;
     s32 k;
@@ -149,13 +149,13 @@ Header *func_09AB4300_game_task(UnkObj_A_80_110 *obj, char *p) {
 extern char D_089BAB08;
 extern char D_089BAEA4;
 
-char *func_09AB4308_game_task(char *arg0) {
+UnkObj_A_80_110 *func_09AB4308_game_task(UnkObj_A_80_110 *arg0) {
     *(char **)arg0 = &D_089BAB08;
-    *(s32 *)(arg0 + 0x1B4) = 0;
-    *(s32 *)(arg0 + 0x234) = 0;
-    *(s32 *)(arg0 + 0x14C) = 0;
-    *(s32 *)(arg0 + 0x148) = 0;
-    *(s32 *)(arg0 + 0x144) = 0;
+    arg0->unk150[0].unk64 = 0;
+    arg0->unk150[1].unk64 = 0;
+    arg0->unk14C = 0;
+    arg0->unk148 = 0;
+    arg0->unk144 = 0;
     *(char **)arg0 = &D_089BAEA4;
     return arg0;
 }
@@ -168,7 +168,7 @@ s32 func_09AB4340_game_task(char *arg0) {
 s32 func_09AB4368_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
-    char *p;
+    UnkObj_A_80_110 *p;
     Unk0886005C_1 *blk;
     Header *hdr;
     s32 k;

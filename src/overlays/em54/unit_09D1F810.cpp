@@ -1055,8 +1055,8 @@ extern u16 D_09CE52A2;
 extern u16 D_09CE5302;
 extern u16 D_09CE5318;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-static inline s32 cur_flag(char *g) {
-    if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
+static inline s32 cur_flag(Unk09A4F060 *g) {
+    if (D_09CE4808[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -1070,7 +1070,7 @@ static inline s32 cur_flag(char *g) {
         v = alt;                             \
         return (v != 0xFFFF) ? v : id;       \
     }                                        \
-    static inline u16 base_##id(char *g) {   \
+    static inline u16 base_##id(Unk09A4F060 *g) {   \
         s32 f = cur_flag(g);                 \
         if (f == flag) {                     \
             return id;                       \
@@ -1087,7 +1087,7 @@ void Unk089BECA0::vfunc_74() {
         switch (D_089CC438->unk6AF12) {
         case 0x284E:
             if ((u8)func_0884FB38(D_089CC438, 0x148) == 0) {
-                this->unk29A = base_0x71((char *)D_09A4F060);
+                this->unk29A = base_0x71(D_09A4F060);
                 *(s32 *)&this->unk200.x = 0x45DF5000;
                 *(s32 *)&this->unk200.y = 0x43480000;
                 *(s32 *)&this->unk200.z = 0x462C6800;
@@ -1099,7 +1099,7 @@ void Unk089BECA0::vfunc_74() {
         switch (D_089CC438->unk6AF12) {
         case 0x28AE:
             if ((u8)func_0884FB38(D_089CC438, 0x152) == 0) {
-                this->unk29A = base_0x7C((char *)D_09A4F060);
+                this->unk29A = base_0x7C(D_09A4F060);
                 *(s32 *)&this->unk200.x = 0x46354000;
                 *(s32 *)&this->unk200.y = 0xC1A00000;
                 *(s32 *)&this->unk200.z = 0x464B2000;
@@ -1108,7 +1108,7 @@ void Unk089BECA0::vfunc_74() {
             break;
         case 0x290A:
             if ((u8)func_0884FB38(D_089CC438, 0x150) == 0) {
-                this->unk29A = base_0x41((char *)D_09A4F060);
+                this->unk29A = base_0x41(D_09A4F060);
                 *(s32 *)&this->unk200.x = 0x4611C400;
                 *(s32 *)&this->unk200.y = 0x453B8000;
                 *(s32 *)&this->unk200.z = 0x461BD400;

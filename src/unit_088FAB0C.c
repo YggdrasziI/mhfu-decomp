@@ -45,7 +45,7 @@ void func_088FAB0C(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     s32 shown;
     s32 i;
     s32 first;
-    char *entry;
+    Unk089CC438_4A58 *entry;
 
     temp = D_089CBBEC;
     temp->unk534 = 0xD;
@@ -63,8 +63,8 @@ void func_088FAB0C(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_08827918(D_089CBBEC, 0x192, 0x30, func_09A7B790(D_09B22D70, D_09B05586), 0xE, 0x10);
     shown = 0;
     first = arg0->unk10 * 9;
-    for (i = 0, entry = (char *)arg1; i < 0x1F; i++, entry += 8) {
-        if (!(*(u8 *)(entry + 0x150) & 1) && (*(u16 *)(entry + 0x152) & 0x3FFF) <= 0) {
+    for (i = 0, entry = arg1; i < 0x1F; i++, (char *)entry += 8) {
+        if (!(*(u8 *)&entry->unk150[0] & 1) && (*(u16 *)((char *)entry + 0x152) & 0x3FFF) <= 0) {
             continue;
         }
         if (shown >= first) {

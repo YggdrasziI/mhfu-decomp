@@ -43,7 +43,7 @@ extern void func_08838E0C(Unk089CBBEC *, u16, u16, s32, s32, s32);
 
 void func_088375C8(Unk089CBBEC *arg0, u32 arg1) {
     Unk088CE05C *p;
-    char *q;
+    Unk09AAF308_1 *q;
 
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (p->unk299 != 0x10 && (u8)func_08838AB4(arg0, p->unk298, p->unk299) == 1) {
@@ -74,8 +74,8 @@ void func_088375C8(Unk089CBBEC *arg0, u32 arg1) {
     func_08825DA8(arg0);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 14, 14);
-    q = ((char *)p->unk554);
-    if (q != 0 && *(u16 *)(q + 2) == 2) {
+    q = (Unk09AAF308_1 *)((char *)p->unk554);
+    if (q != 0 && q->unk2 == 2) {
         if (--arg0->unk535 <= 0) {
             arg0->unk535 = 0x28;
         }

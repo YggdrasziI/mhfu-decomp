@@ -59,11 +59,11 @@ extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 
-static inline UnkObj_A *get_entry(char *base, s32 i) {
+static inline UnkObj_A *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((UnkObj_A **)(base + 0x1220))[i];
+    return (UnkObj_A *)base->unk1220[i];
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -194,7 +194,7 @@ void Unk089BD428::vfunc_20() {
     UnkObj_A *own2;
 
     p = this->unk130;
-    own = get_entry((char *)D_09C121B0_game_task, this->unk15);
+    own = get_entry(D_09C121B0_game_task, this->unk15);
     this->func_09B67638_game_task(0x200);
     this->unk3C = 0;
     this->unk18 = own->unk29A;

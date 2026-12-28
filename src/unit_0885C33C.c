@@ -14,20 +14,20 @@ extern u8 D_0899D198[][24];
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 
 s32 func_0885C33C(Unk08A62C50 *arg0, u16 id) {
-    char *p;
+    Unk089CC438_4A0 *p;
     s32 n;
     s32 sum;
     s32 i;
 
-    p = (char *)&D_089CC438->unk4A0;
+    p = &D_089CC438->unk4A0;
     n = func_08850EC4(D_089CC438);
     sum = 0;
-    for (i = 0; i < n; i++, p += 4) {
-        if (*(u16 *)(p + 0x2F88) == id) {
+    for (i = 0; i < n; i++, (char *)p += 4) {
+        if (p->unk2F88[0].unk0 == id) {
             if (D_0899D198[id][3] == 0xFF) {
                 return 999;
             }
-            sum += *(s16 *)(p + 0x2F8A);
+            sum += p->unk2F88[0].unk2;
         }
     }
     return sum;

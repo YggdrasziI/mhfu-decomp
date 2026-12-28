@@ -29,7 +29,7 @@ static inline s32 cmp6(u8 *a, u8 *b) {
 
 void func_09AB0FD0_lobby_task(Unk088CE05C *o, u8 *id, Unk088B099C_0 *m) {
     Vec pos;
-    char *p;
+    Unk09AAF308_1 *p;
     u16 angle;
 
     if (m->unkC.unk0_11.unk1 == 0) {
@@ -43,13 +43,13 @@ void func_09AB0FD0_lobby_task(Unk088CE05C *o, u8 *id, Unk088B099C_0 *m) {
     } else {
         if (cmp6(id, func_0889C518(D_09A0B544)) != 0) {
             if (D_09B22D70_lobby_task->unk0 == 20) {
-                p = ((char *)o->unk554);
+                p = (Unk09AAF308_1 *)((char *)o->unk554);
                 if (p != 0) {
-                    pos.x = *(f32 *)(p + 4);
-                    pos.y = *(f32 *)(p + 8);
-                    pos.z = *(f32 *)(p + 0xC);
+                    pos.x = p->unk4;
+                    pos.y = p->unk8;
+                    pos.z = p->unkC;
                     pos.w = 0.0f;
-                    angle = *(u16 *)(p + 0x14);
+                    angle = p->unk14;
                     D_09B22D70_lobby_task->unk0 = 0;
                     D_09B22D70_lobby_task->unk8 = 0;
                     D_09B22D70_lobby_task->unk28 = 0;

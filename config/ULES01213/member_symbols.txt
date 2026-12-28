@@ -1561,6 +1561,8 @@ __vt__11Unk089BAEC8 D_089BAEC8 extern unit_08906744
 __dt__15UnkObj_A_80_110Fv func_08860710 extern
 __vt__15UnkObj_A_80_110 D_089BAB08 extern unit_08860328
 __dl__15UnkObj_A_80_110FPv func_08860760
+__nw__15UnkObj_A_80_110FUiPv func_08860758
+__ct__15UnkObj_A_80_110Fv func_088DC720
 __dt__11Unk089BAEA4Fv func_088EFF1C
 __vt__11Unk089BAEA4 D_089BAEA4 extern unit_088EFF1C
 __dt__11Unk089BAC20Fv func_08898460 extern unit_08897ED8

@@ -18,18 +18,18 @@ extern Unk09CE4C78 D_09CE4C78[];
 
 void func_09A65018_game_task(Unk08A62D90 *arg0, u16 arg1) {
     Unk09CE4C78 *p;
-    char *d;
+    Unk08A62D90 *d;
     s32 flag;
 
     arg0->unk1C[1] = 0xFFFF;
     arg0->unk1C[0] = 0xFFFF;
     p = (Unk09CE4C78 *)D_09CE4C78;
     if (p->area != 0xFFFF) {
-        d = (char *)arg0;
+        d = arg0;
         do {
             if (p->area == arg1) {
-                *(u16 *)(d + 0x1C) = p->unk4;
-                d += 2;
+                d->unk1C[0] = p->unk4;
+                (char *)d += 2;
             }
             p++;
         } while (p->area != 0xFFFF);

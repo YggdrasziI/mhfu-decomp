@@ -20,15 +20,15 @@ s32 func_09C1BFA0_game_sub(Unk09CFB898 *arg0)
 {
     s32 n;
     s32 i;
-    char *p;
+    Unk089CC438_696F4 *p;
 
-    p = (char *)&D_089CC438->unk4A0.unk69254;
+    p = &D_089CC438->unk4A0.unk69254;
     n = 0;
     for (i = 0; i < 5; i++) {
-        if (*(s8 *)(p + 8) == 3) {
+        if (p->unk8[0].unk0 == 3) {
             n++;
         }
-        p += 0x70;
+        (char *)p += 0x70;
     }
     return n;
 }

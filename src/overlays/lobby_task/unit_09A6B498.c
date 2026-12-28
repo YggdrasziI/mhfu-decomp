@@ -59,11 +59,11 @@ extern void func_09A6BC48_lobby_task(Unk09B22D70_DA88 *, Unk089CC438 *);
 extern void func_09A6BC60_lobby_task(Unk09B22D70_DA88 *);
 extern void func_09C23B20(Unk09CFBBC8 *, s8, s8, u8);
 
-static inline s8 find_free2(char *t) {
+static inline s8 find_free2(Unk089CC438_696FC *t) {
     u8 i;
 
     for (i = 0; i < 13; i++) {
-        if (*(s8 *)(t + i * 0x70) == 0) {
+        if (t[i].unk0 == 0) {
             return i;
         }
     }
@@ -100,7 +100,7 @@ void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
         y = box.unkE;
         ids = D_09B05D90_lobby_task;
         for (i = 0; i < 2; i++, y += box.unk10, ids++) {
-            if (i == 0 && find_free2((char *)&D_089CC438->unk4A0.unk6974C) == -1) {
+            if (i == 0 && find_free2(D_089CC438->unk4A0.unk6974C) == -1) {
                 col = 9;
             } else {
                 col = 0;

@@ -22,8 +22,8 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08856CA0(Unk089CC438 *, u8);
 extern u8 func_08851DBC(Unk089CC438 *, s32, s32);
 
-static inline u8 is_kind(char *pl, u8 idx, u8 kind) {
-    if (kind == func_08851DBC(D_089CC438, *(u16 *)(pl + 0x1E6), (u8)func_08856CA0(D_089CC438, idx))) {
+static inline u8 is_kind(UnkObj_A *pl, u8 idx, u8 kind) {
+    if (kind == func_08851DBC(D_089CC438, pl->unk1E6, (u8)func_08856CA0(D_089CC438, idx))) {
         return 1;
     }
     return 0;

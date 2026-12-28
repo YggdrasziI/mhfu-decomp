@@ -18,7 +18,7 @@ struct Header {
 
 extern "C" {
 
-extern char *func_08860758(s32, UnkObj_A_80_110 *);
+extern UnkObj_A_80_110 *func_08860758(s32, UnkObj_A_80_110 *);
 extern void func_0886005C(UnkObj_A_80_110 *, Unk0886005C_1 *);
 extern void func_0886053C(UnkObj_A_80_110 *, float *);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
@@ -30,14 +30,14 @@ extern void func_09ADBAD8_lobby_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
 extern void func_09ADBAE0_lobby_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
 extern Unk0886005C_1 *func_09ADBAE8_lobby_task(UnkObj_A_80_110 *, Header *);
 extern Header *func_09ADBAF8_lobby_task(UnkObj_A_80_110 *, char *);
-extern char *func_09ADBB00_lobby_task(char *);
+extern UnkObj_A_80_110 *func_09ADBB00_lobby_task(UnkObj_A_80_110 *);
 extern s32 func_09ADBB28_lobby_task(char *);
 extern void func_09ADBAA8_lobby_task(float *m);
 
 s32 func_09ADB7E0_lobby_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
-    char *p;
+    UnkObj_A_80_110 *p;
     Unk0886005C_1 *blk;
     Header *hdr;
     s32 k;
@@ -51,7 +51,7 @@ s32 func_09ADB7E0_lobby_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg
         n = func_09ADBB28_lobby_task(arg2);
         arg0->unk124 = n;
         for (i = 0; i < n; i++) {
-            p = func_08860758(sizeof(UnkObj_A_80_110), (UnkObj_A_80_110 *)((char *) arg1 + i * sizeof(UnkObj_A_80_110)));
+            p = func_08860758(sizeof(UnkObj_A_80_110), (UnkObj_A_80_110 *)((char *)arg1 + i * sizeof(UnkObj_A_80_110)));
             if (p != 0) {
                 func_09ADBB00_lobby_task(p);
             }

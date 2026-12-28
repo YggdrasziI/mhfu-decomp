@@ -49,7 +49,7 @@ void func_09C1E448_game_sub(Unk09CFB898 *arg0)
     s32 n;
     s32 cnt;
     s32 i;
-    char *e;
+    Unk089CC438_696F4 *e;
     Unk089CC438_696F4 *rec;
     char (*p)[0x80];
 
@@ -58,24 +58,24 @@ void func_09C1E448_game_sub(Unk09CFB898 *arg0)
     cnt = 0;
     i = 0;
     p = line;
-    e = (char *)rec;
+    e = rec;
     do {
-        if (*(s8 *)(e + 8) == 3) {
+        if (e->unk8[0].unk0 == 3) {
             if ((u8)func_09C1C6D0_game_sub(arg0, i, 10) == 1) {
-                sprintf(*p, func_09A7B790(D_09B22D70, D_09B04F48), func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)(e + 9)]), func_09A7B790(D_09B22D70, D_09B04E08[*(s8 *)(e + 0xB)]));
+                sprintf(*p, func_09A7B790(D_09B22D70, D_09B04F48), func_09A7B790(D_09B22D70, D_09B05300[e->unk8[0].unk1]), func_09A7B790(D_09B22D70, D_09B04E08[e->unk8[0].unk3]));
                 p++;
                 n++;
             }
-            if (*(s16 *)(e + 0x32) < 5000) {
-                *(s16 *)(e + 0x32) += 5;
-                if (*(s16 *)(e + 0x32) > 5000) {
-                    *(s16 *)(e + 0x32) = 5000;
+            if (e->unk8[0].unk2A < 5000) {
+                e->unk8[0].unk2A += 5;
+                if (e->unk8[0].unk2A > 5000) {
+                    e->unk8[0].unk2A = 5000;
                 }
             }
             cnt++;
         }
         i++;
-        e += 0x70;
+        (char *)e += 0x70;
     } while (i < 5);
     if (n > 0) {
         switch (n) {

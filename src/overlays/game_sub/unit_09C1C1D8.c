@@ -18,15 +18,15 @@ extern u8 func_09C1E2C0_game_sub(Unk09CFB898 *, s32);
 void func_09C1C1D8_game_sub(Unk09CFB898 *a0)
 {
     s32 i;
-    char *p;
+    Unk089CC438_696F4 *p;
 
-    p = (char *)&D_089CC438->unk4A0.unk69254;
-    for (i = 0; i < 5; i++, p += 0x70) {
+    p = &D_089CC438->unk4A0.unk69254;
+    for (i = 0; i < 5; i++, (char *)p += 0x70) {
         if (func_09C1E2C0_game_sub(a0, i) == 1) {
-            if (*(s8 *)(p + 8) == 2) {
-                *(u8 *)(p + 0x15) = 1;
+            if (p->unk8[0].unk0 == 2) {
+                p->unk8[0].unkD = 1;
             } else {
-                *(u8 *)(p + 0x15) = 0;
+                p->unk8[0].unkD = 0;
             }
         }
     }

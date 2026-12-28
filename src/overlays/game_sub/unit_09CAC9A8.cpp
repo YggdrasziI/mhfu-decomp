@@ -16,16 +16,16 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
 
 void Unk089BE048::vfunc_24() {
-    char *b;
+    Unk089BE048_60 *b;
     char *e;
     char *p;
     u8 i;
 
-    b = (char *)this + 0x60;
-    e = b + 0x50;
+    b = &this->unk60;
+    e = (char *)b + 0x50;
     switch (this->unk24) {
     case 0:
-        for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
+        for (i = 0; i < b->unk263; i++, e += 0x30) {
             p = *(char **)(e + 0x10);
             if (p != 0) {
                 func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
@@ -33,7 +33,7 @@ void Unk089BE048::vfunc_24() {
         }
         break;
     case 1:
-        for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
+        for (i = 0; i < b->unk263; i++, e += 0x30) {
             p = *(char **)(e + 0x10);
             if (p != 0) {
                 func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
@@ -44,7 +44,7 @@ void Unk089BE048::vfunc_24() {
         break;
     case 3:
         for (i = 0; i < 3; i++) {
-            p = *(char **)(b + 0x280 + i * 4);
+            p = *(char **)((char *)b + 0x280 + i * 4);
             if (p != 0) {
                 func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
             }
@@ -53,7 +53,7 @@ void Unk089BE048::vfunc_24() {
     case 4:
     case 5:
     case 6:
-        for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
+        for (i = 0; i < b->unk263; i++, e += 0x30) {
             p = *(char **)(e + 0x10);
             if (p != 0) {
                 func_09C33870_game_sub(D_09D19760_game_sub, p, 1);

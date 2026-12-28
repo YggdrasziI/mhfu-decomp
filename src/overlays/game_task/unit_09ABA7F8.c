@@ -33,7 +33,7 @@ u8 *func_09ABA7F8_game_task(Unk09AC46B0 *self, u8 *p) {
     u8 k;
     f32 d;
     f32 tmp;
-    char *e;
+    Unk09AC46B0 *e;
     u8 *r;
 
     switch (*p++) {
@@ -42,11 +42,11 @@ u8 *func_09ABA7F8_game_task(Unk09AC46B0 *self, u8 *p) {
         if (k == 0xFF) {
             d = -1.0f;
         } else if (self->unk50A == 0xD) {
-            e = (char *)D_09C121B0_game_task->unk1220[(k & 0xF)];
+            e = D_09C121B0_game_task->unk1220[(k & 0xF)];
             if (e == 0) {
                 d = -1.0f;
             } else {
-                dist3((Vec *)(e + 0x200), &self->unk200, &tmp);
+                dist3((Vec *)((char *)e + 0x200), &self->unk200, &tmp);
                 d = tmp;
             }
         } else {

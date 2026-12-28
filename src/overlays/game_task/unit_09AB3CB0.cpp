@@ -49,7 +49,7 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id);
 
 void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id)
 {
-    char *pos;
+    UnkObj_A_50 *pos;
     char *res;
     UnkObj_A_50_0 *hdr;
     void *buf;
@@ -64,7 +64,7 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id)
     UnkObj_A_50_0 *p;
     UnkObj_A_80_110 *mem;
 
-    pos = (char *)obj + 0x50;
+    pos = &obj->unk50;
     res = func_088DDF94(D_09A4F0D0, id);
     hdr = (UnkObj_A_50_0 *)func_088B89B0(res, 1);
     buf = func_08859B44(&D_08A62C5C->unk80000, model_size(hdr), 0x10);
@@ -103,10 +103,10 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id)
     mem = func_08859B44(&D_08A62C5C->unk80000, node_count(p) * 0x250, 0x10);
     if ((u8)id != 0x3B) {
         func_09AB4368_game_task(&obj->unk80, mem, (char *)p,
-                                *(f32 *)(pos + 0x10), *(f32 *)(pos + 0x14), *(f32 *)(pos + 0x18));
+                                pos->unk10[0], pos->unk10[1], pos->unk10[2]);
     } else {
         func_09AB3FE8_game_task(&obj->unk80, mem, (char *)p,
-                                *(f32 *)(pos + 0x10), *(f32 *)(pos + 0x14), *(f32 *)(pos + 0x18));
+                                pos->unk10[0], pos->unk10[1], pos->unk10[2]);
     }
 
     p = (UnkObj_A_50_0 *)func_088B89B0(res, 2);

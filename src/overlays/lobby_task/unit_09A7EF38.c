@@ -37,7 +37,7 @@ extern u8 func_09A7F960_lobby_task(Unk09B23698 *, u16, s8);
 extern s32 func_0885C498(Unk08A62C50 *, s32);
 
 void func_09A7EF38_lobby_task(Unk09B23698 *o) {
-    char *slot;
+    Unk089CC438_4A0 *slot;
     s32 pages;
     s32 i;
     s32 n;
@@ -46,7 +46,7 @@ void func_09A7EF38_lobby_task(Unk09B23698 *o) {
     Unk09B23698_6C *e;
     s32 k;
 
-    slot = (char *)&D_089CC438->unk4A0;
+    slot = &D_089CC438->unk4A0;
     e = o->unk6C;
     memset(e, 0, sizeof(o->unk6C));
     switch (o->unk24) {
@@ -112,11 +112,11 @@ void func_09A7EF38_lobby_task(Unk09B23698 *o) {
         break;
     case 1:
         o->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05216_lobby_task);
-        for (i = 0; i < 0x18; i++, e++, slot += 4) {
-            if (*(s16 *)(slot + 0x3F2A) <= 0) {
+        for (i = 0; i < 0x18; i++, e++, (char *)slot += 4) {
+            if (slot->unk3F28[0].unk2 <= 0) {
                 e->unk8 = 2;
             } else {
-                id = *(u16 *)(slot + 0x3F28);
+                id = slot->unk3F28[0].unk0;
                 e->unk4 = func_08851528(D_089CC438, id);
                 e->unk0 = D_0899D198[id].unk10;
                 e->unk8 = 0;

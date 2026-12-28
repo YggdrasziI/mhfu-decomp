@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09AAAB88_lobby_task.
  */
 
+#include "unk_net.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef signed char s8;
@@ -26,12 +28,12 @@ static inline s32 id_compare(u8 *a, u8 *b) {
     return 0;
 }
 
-u8 *func_09AAAB88_lobby_task(u8 *o, u8 *id) {
+u8 *func_09AAAB88_lobby_task(Unk09A0B544 *o, u8 *id) {
     s32 i;
 
-    for (i = 0; i < *(s8 *)(o + 0xEE3); i++) {
-        if (id_compare(id, o + i * 0xC8 + 0x57C) == 0) {
-            return o + i * 0xC8 + 0x57C;
+    for (i = 0; i < o->unkEE3; i++) {
+        if (id_compare(id, o->unk57C[i].unk0) == 0) {
+            return o->unk57C[i].unk0;
         }
     }
     return 0;

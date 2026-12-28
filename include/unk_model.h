@@ -1,6 +1,8 @@
 #ifndef UNK_MODEL_H
 #define UNK_MODEL_H
 
+#include <stddef.h>
+
 /* The model of an object, the state of its animations and its textures. An object of the game (UnkObj_A) holds one of each, at 0x50,
  * 0x80 and 0x70: func_088614DC clears these three parts with their sizes. func_08861694 and func_088646F0 draw with the three. */
 
@@ -95,6 +97,14 @@ typedef struct UnkObj_A_80_110 {
     /* func_08860710 */ virtual ~UnkObj_A_80_110() {}
     /* func_08860328 */ virtual void vfunc_0C(float *, float *, float, float, float); /* makes unk90 and unkD0, then the same for the child and the next */
     static void operator delete(void *); /* func_08860760 */
+    static void *operator new(size_t, void *); /* func_08860758 */
+    UnkObj_A_80_110() { /* func_088DC720 */
+        unk150[0].unk64 = 0;
+        unk150[1].unk64 = 0;
+        unk14C = 0;
+        unk148 = 0;
+        unk144 = 0;
+    }
 #else
     /* 0x0 */ void *unk0; /* table of virtual functions, D_089BAB08 */
 #endif
