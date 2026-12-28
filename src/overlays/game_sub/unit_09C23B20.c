@@ -26,10 +26,10 @@ extern u16 D_09B054D2;
 extern u16 D_09B054D8;
 extern u8 D_09CD0258_game_sub[][6];
 extern u8 D_09CD0110_game_sub[];
-extern char D_09CD05B8_game_sub[];
-extern char D_09CD05BA_game_sub[];
-extern char D_09CD05BC_game_sub[];
-extern char D_09CD05BE_game_sub[];
+extern u16 D_09CD05B8_game_sub[][10];
+extern u16 D_09CD05BA_game_sub[][10];
+extern u16 D_09CD05BC_game_sub[][10];
+extern u16 D_09CD05BE_game_sub[][10];
 extern char D_09CD05E0_game_sub[];
 
 extern char *func_09A7B790(Unk09B22D70 *, u16);
@@ -93,12 +93,12 @@ void func_09C23B20_game_sub(Unk09CFBBC8 *arg0, s8 arg1, s8 arg2, u8 arg3) {
         break;
     }
     flags = arg1;
-    off = ((flags & 8) != 0) * 20;
-    box = D_09CD05B8_game_sub + off;
+    off = (flags & 8) != 0;
+    box = (char *)D_09CD05B8_game_sub[off];
     func_0882FC50(D_089CBBEC, box, text, 0xFF);
     if (flags & 0x10) {
-        func_088920A8(D_08A631A8, (s16)(u16)(*(u16 *)box + *(u16 *)(D_09CD05BC_game_sub + off) - 0x94),
-                      (s16)(u16)(*(u16 *)(D_09CD05BA_game_sub + off) + *(u16 *)(D_09CD05BE_game_sub + off) - 0x16),
+        func_088920A8(D_08A631A8, (s16)(u16)(*(u16 *)box + D_09CD05BC_game_sub[off][0] - 0x94),
+                      (s16)(u16)(D_09CD05BA_game_sub[off][0] + D_09CD05BE_game_sub[off][0] - 0x16),
                       D_09CD05E0_game_sub, func_0885151C(D_089CC438, D_089AC588[arg3]));
     }
 }

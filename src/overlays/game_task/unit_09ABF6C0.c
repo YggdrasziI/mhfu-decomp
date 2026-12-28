@@ -12,7 +12,7 @@ u8 *func_09ABF6C0_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
         self->unk54B = *p++;
-        *(u8 **)((char *)self + 0x4F8) = p;
+        self->unk4F8 = p;
         if (self->unk54B > 0) {
             break;
         }
@@ -30,7 +30,7 @@ u8 *func_09ABF6C0_game_task(Unk09AC46B0 *self, u8 *p) {
         break;
     case 1:
         if (--self->unk54B > 0) {
-            p = *(u8 **)((char *)self + 0x4F8);
+            p = self->unk4F8;
         }
         break;
     }

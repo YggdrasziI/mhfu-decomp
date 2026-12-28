@@ -358,7 +358,7 @@ void Unk089BDF08::func_09C95D18_game_sub() {
     Vec b;
     Vec c;
     Vec r;
-    Unk09D19760_19030_0 *tgt;
+    Unk089BDEE0 *tgt;
     Unk09CD3438 *rec;
     Unk089BDF08_60 *sub;
     Unk088CE05C *e;
@@ -369,7 +369,7 @@ void Unk089BDF08::func_09C95D18_game_sub() {
     u16 k;
 
     sub = &this->unk60;
-    tgt = this->unk60.unk0;
+    tgt = (Unk089BDEE0 *)this->unk60.unk0;
     rec = &D_09CD3438_game_sub[this->unk60.unk60];
     n = D_09D19760_game_sub->unk19030.unk4;
 
@@ -464,7 +464,7 @@ void Unk089BDF08::func_09C95D18_game_sub() {
             }
         } else {
             p.x = tgt->unk10.x;
-            p.y = 10.0f + *(f32 *)((char *)tgt + 0x90);
+            p.y = 10.0f + tgt->unk90;
             p.z = tgt->unk10.z;
             func_09C670A8_game_sub(&p, 7, 0, 0.5f, 0);
         }

@@ -111,7 +111,7 @@ Unk08869570_r *func_09A84DD8_game_task(UnkObj_A *self) {
     s32 i;
     UnkObj_A *e;
     Vec pos;
-    char buf[0x20] __attribute__((aligned(16)));
+    struct { Vec unk0; f32 unk10; } buf __attribute__((aligned(16)));
     Vec t;
     Vec a, b;
     f32 dd;
@@ -137,11 +137,11 @@ Unk08869570_r *func_09A84DD8_game_task(UnkObj_A *self) {
                             if (e != 0) {
                                 if ((s32)(e->unk1E8 == 0x1D) == 1 &&
                                     (s32)(self->unk29A == e->unk29A) == 1) {
-                                    func_09AB1420_game_task(D_09C121B0_game_task, e->unk1E8, 1, buf);
-                                    vec_mul(&e->unk220, (Vec *)buf, &t);
+                                    func_09AB1420_game_task(D_09C121B0_game_task, e->unk1E8, 1, (char *)&buf);
+                                    vec_mul(&e->unk220, &buf.unk0, &t);
                                     vec_add(&t, &e->unk200, &t);
                                     {
-                                        f32 rad = *(f32 *)(buf + 0x10) * e->unk220.x;
+                                        f32 rad = buf.unk10 * e->unk220.x;
                                         if (dist3r(&pos, &t) <= rad) {
                                             hit = 1;
                                         }

@@ -55,9 +55,7 @@
     /* 0x4EC */ unsigned char *unk4EC;
     /* 0x4F0 */ unsigned char *unk4F0;
     /* 0x4F4 */ unsigned char *unk4F4;
-    char pad4F8[0x2];
-    /* 0x4FA */ unsigned char unk4FA;
-    /* 0x4FB */ unsigned char unk4FB;
+    /* 0x4F8 */ unsigned char *unk4F8; /* func_09ABF6C0 */
     /* 0x4FC */ unsigned char *unk4FC;
     /* 0x500 */ short unk500;
     /* 0x502 */ unsigned char unk502;

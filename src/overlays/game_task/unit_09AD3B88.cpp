@@ -27,6 +27,6 @@ void func_09AD3B88_game_task(Unk09AC46B0 *e, s32 i, s32 v) {
     if (func_09AD8338_game_task(e) == 1 || (e->unk572 & (1 << i)) != 0) {
         char **t = D_09BC7E80_game_task[D_09BB89B0_game_task[e->unk1E8].unk14C[3]];
         e->unk57C[i].unk4 =
-            v * *(float *)(t[D_08A62C7C->unk116] + e->unk4BC * 0x10 + 0xC);
+            v * ((Vec *)t[D_08A62C7C->unk116] + e->unk4BC)->w;
     }
 }

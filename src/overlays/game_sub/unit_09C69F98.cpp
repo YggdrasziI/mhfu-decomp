@@ -48,7 +48,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Ofs { Vec a; Vec b; };
+struct Ofs { s16 a; char pad2[0xE]; Vec b; };
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;

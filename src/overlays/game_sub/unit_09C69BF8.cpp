@@ -37,7 +37,8 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CE9CA0_game_sub[];
-extern char D_09CE9BF0_game_sub[];
+struct Ofs { s16 a; char pad2[0xE]; Vec b; };
+extern Ofs D_09CE9BF0_game_sub[];
 extern F2 D_09CE9CC0_game_sub;
 
 extern Mtx *func_08865F68(UnkObj_A *, s32);
@@ -194,7 +195,7 @@ void Unk089BDD00::vfunc_1C() {
     n = D_09CE9CA0_game_sub[kind];
     switch (kind) {
     case 0:
-        m = func_08865F68(owner, *(s16 *)(D_09CE9BF0_game_sub + this->unk2B * 32));
+        m = func_08865F68(owner, D_09CE9BF0_game_sub[this->unk2B].a);
         src.w = 1.0f;
         src.z = 1.0f;
         src.y = 0.0f;
