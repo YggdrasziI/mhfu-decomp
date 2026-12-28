@@ -12,8 +12,8 @@
  * at D_089CC438 + 0x696FC or of the thirteen at D_089CC438 + 0x69BEC has a
  * non-zero first byte and its second byte equal to id; returns 0 otherwise.
  * The first parameter is unused.
- * Needs the speed setting; the first loop indexes, the second steps the
- * base; the counter must be declared before the base pointer. */
+ * Needs the speed setting; the counter must be declared before the base
+ * pointer. */
 
 typedef int s32;
 typedef signed char s8;
@@ -35,11 +35,10 @@ s32 func_09C1EA80_game_sub(Unk09CFB898 *a0, u8 id)
         }
     }
     for (i = 0; i < 13; i++) {
-        r = base->unk4A0.unk6974C;
+        r = &base->unk4A0.unk6974C[i];
         if (r->unk0 != 0 && r->unk1 == id) {
             return 1;
         }
-        (char *)base += 0x70;
     }
     return 0;
 }

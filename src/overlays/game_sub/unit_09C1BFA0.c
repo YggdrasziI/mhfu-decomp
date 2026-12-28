@@ -25,10 +25,9 @@ s32 func_09C1BFA0_game_sub(Unk09CFB898 *arg0)
     p = &D_089CC438->unk4A0.unk69254;
     n = 0;
     for (i = 0; i < 5; i++) {
-        if (p->unk8[0].unk0 == 3) {
+        if (p->unk8[i].unk0 == 3) {
             n++;
         }
-        (char *)p += 0x70;
     }
     return n;
 }

@@ -16,7 +16,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk0893843C D_0893843C[];
-extern u16 D_0893843E[];
+extern Unk0893843C D_0893843C[];
 extern char *func_088B89B0(char *, s32);
 extern u8 func_0888CC10(Unk089CBBE4_B0 *);
 
@@ -46,7 +46,7 @@ s32 func_0888C9F8(Unk089CBBE4_B0 *arg0) {
                     p = 0;
                 }
                 if (p != 0) {
-                    s->unk40 = (Unk089CBBE4_B0_A0_5_40 *)func_088B89B0(p, D_0893843E[i * 3] + 6);
+                    s->unk40 = (Unk089CBBE4_B0_A0_5_40 *)func_088B89B0(p, D_0893843C[i].unk2 + 6);
                     s->unk9C = i;
                     e = &D_0893843C[s->unk9C];
                     break;

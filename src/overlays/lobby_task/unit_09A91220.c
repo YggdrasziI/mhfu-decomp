@@ -15,14 +15,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk09B04AB0 D_09B04AB0_lobby_task[];
-extern u16 D_09B04ABC_lobby_task;
-extern s16 D_09B04ABE_lobby_task;
-extern u16 D_09B04AC0_lobby_task;
-extern u16 D_09B04AC2_lobby_task;
-extern u16 D_09B04B1C_lobby_task;
-extern u16 D_09B04B1E_lobby_task;
-extern u16 D_09B04B20_lobby_task;
-extern u16 D_09B04B22_lobby_task;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09B23820 *D_09B23820_lobby_task;
@@ -42,13 +34,13 @@ void func_09A91220_lobby_task(Unk09B22D70_A780 *self, Unk09A87D08_r *rec) {
     s32 w;
     s32 h;
 
-    func_0882AF70(D_089CBBEC, D_09B04ABC_lobby_task, D_09B04ABE_lobby_task, D_09B04AC0_lobby_task, D_09B04AC2_lobby_task, 0xB0);
+    func_0882AF70(D_089CBBEC, (u16)D_09B04AB0_lobby_task[1].unk0, D_09B04AB0_lobby_task[1].unk2, (u16)D_09B04AB0_lobby_task[1].unk4, (u16)D_09B04AB0_lobby_task[1].unk6, 0xB0);
     func_09A8DA10_lobby_task(D_09B23820_lobby_task, func_09A884C8_lobby_task(D_09B23820_lobby_task, rec));
     func_09A8DB58_lobby_task(D_09B23820_lobby_task, rec->unk1C);
-    x = D_09B04B1C_lobby_task;
-    y = D_09B04B1E_lobby_task;
-    w = D_09B04B20_lobby_task;
-    h = D_09B04B22_lobby_task;
+    x = (u16)D_09B04AB0_lobby_task[9].unk0;
+    y = (u16)D_09B04AB0_lobby_task[9].unk2;
+    w = (u16)D_09B04AB0_lobby_task[9].unk4;
+    h = (u16)D_09B04AB0_lobby_task[9].unk6;
     func_0882D8DC(D_089CBBEC, x, y, w, h, 0, 0, 0, 0x80);
     if (D_08A631A0->unkF7A554 & 0x10) {
         x = (u16)t[2].unk0;

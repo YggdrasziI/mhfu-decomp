@@ -19,12 +19,6 @@ typedef unsigned int u32;
 
 extern Unk09B04AB0 D_09B04AB0_lobby_task[];
 extern Unk09B04AB0 D_09B04B58_lobby_task[];
-extern s16 D_09B04ABC_lobby_task;
-extern s16 D_09B04AC0_lobby_task;
-extern u16 D_09B04B1C_lobby_task;
-extern u16 D_09B04B1E_lobby_task;
-extern s16 D_09B04B5A_lobby_task;
-extern s16 D_09B04B66_lobby_task;
 extern u16 D_09B04BF0_lobby_task;
 extern u16 D_09B04BF2_lobby_task;
 extern u16 D_09B04BF4_lobby_task;
@@ -98,17 +92,17 @@ void func_09A90858_lobby_task(Unk09B22D70_A780 *self) {
     func_09A91220_lobby_task(self, rec);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     str = TXT(D_09B05228_lobby_task[kind]);
-    x = D_09B04ABC_lobby_task;
-    x = func_08853004(D_089CC438, str, (s16)(x + D_09B04AC0_lobby_task / 2), 0xE);
-    y = D_09B04B5A_lobby_task;
+    x = D_09B04AB0_lobby_task[1].unk0;
+    x = func_08853004(D_089CC438, str, (s16)(x + D_09B04AB0_lobby_task[1].unk4 / 2), 0xE);
+    y = D_09B04B58_lobby_task[0].unk2;
     DRAW(x, y, D_09B03EB8_lobby_task[kind], str);
     str = func_09A8F9C8_lobby_task(self, 0);
-    x = D_09B04ABC_lobby_task;
-    x = func_08853004(D_089CC438, str, (s16)(x + D_09B04AC0_lobby_task / 2), 0xE);
-    y = D_09B04B66_lobby_task;
+    x = D_09B04AB0_lobby_task[1].unk0;
+    x = func_08853004(D_089CC438, str, (s16)(x + D_09B04AB0_lobby_task[1].unk4 / 2), 0xE);
+    y = D_09B04B58_lobby_task[1].unk2;
     DRAW(x, y, 0, str);
-    x = D_09B04B1C_lobby_task;
-    y = D_09B04B1E_lobby_task;
+    x = D_09B04AB0_lobby_task[9].unk0;
+    y = D_09B04AB0_lobby_task[9].unk2;
     DRAW(x, y, 6, TXT(D_09B05172_lobby_task));
     switch (self->unk7) {
     case 0:

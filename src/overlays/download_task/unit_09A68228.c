@@ -13,7 +13,6 @@ typedef unsigned int u32;
 
 extern Unk09AA8F18 D_09AA8F18_download_task;
 extern Unk09A68228_r D_09AA8F00_download_task;
-extern s8 D_09AA8F04_download_task;
 extern s32 func_09A940F0_download_task(char *, char *);
 extern void func_09A67E20_download_task(Unk09AA8F18 *, Unk09AA8F18 *, Unk09A68228_r *);
 extern void func_09A67F18_download_task(Unk09AA8F18 *, Unk09AA8F18 *, Unk09A68228_r *);
@@ -64,14 +63,14 @@ Unk09A68228_r *func_09A68228_download_task(char **arg0) {
                 break;
             case 2:
                 D_09AA8F00_download_task.unk0 = 0;
-                D_09AA8F04_download_task = e->unk128;
+                D_09AA8F00_download_task.unk4 = e->unk128;
                 if (e->unk114 != 0) {
                     func_09A65E50_download_task(e->unk114);
                 }
                 break;
             case 3:
                 D_09AA8F00_download_task.unk0 = 0;
-                D_09AA8F04_download_task = e->unk128;
+                D_09AA8F00_download_task.unk4 = e->unk128;
                 break;
             }
             if (e->unk118 != 0) {

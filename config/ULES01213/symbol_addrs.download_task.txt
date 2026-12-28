@@ -32,3 +32,6 @@ inflate_mask = 0x09A99A80; // size:0x44
 z_verbose = 0x09AA8980; // size:0x4
 // 16 entries of 8 bytes, cleared together by func_09A6AFF8
 D_09B8C628_download_task = 0x09B8C628; // size:0x80
+D_09AA8E68_download_task = 0x09AA8E68; // size:0x50
+D_09AA8F00_download_task = 0x09AA8F00; // size:0x10
+D_09AA94A8_download_task = 0x09AA94A8; // size:0x114

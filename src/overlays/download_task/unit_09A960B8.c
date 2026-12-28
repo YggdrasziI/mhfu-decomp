@@ -22,8 +22,6 @@ typedef struct {
 } PadOut;
 
 extern Unk09AA8E68 D_09AA8E68_download_task[];
-extern s16 D_09AA8E74_download_task;
-extern s16 D_09AA8E76_download_task;
 extern PadOut D_09B895C0_download_task[];
 extern s8 D_09B895CA_download_task;
 extern s8 D_09B895CB_download_task;
@@ -32,8 +30,8 @@ void func_09A960B8_download_task(void) {
     s32 i = 0;
     Unk09AA8E68 *in = D_09AA8E68_download_task;
     PadOut *out = D_09B895C0_download_task;
-    s16 x = D_09AA8E74_download_task;
-    s16 y = D_09AA8E76_download_task;
+    s16 x = D_09AA8E68_download_task[0].unkC;
+    s16 y = D_09AA8E68_download_task[0].unkE;
 
     for (; i < 2; i++, in++, out++) {
         out->unk0 = in->unk0;

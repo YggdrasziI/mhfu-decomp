@@ -13,6 +13,7 @@
  * argument in a saved register and sign-extends it again there. The size
  * word is read through its own symbol D_09A1FC48 (as in unit_088AD63C).
  */
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -39,7 +40,7 @@ typedef struct {
 } Queue;
 
 extern Queue D_09A1FC44;
-extern u32 D_09A1FC6C;
+extern Unk09A1FC5C D_09A1FC5C[];
 
 extern u32 func_088AD0F8(u32);
 extern void memcpy(void *, const void *, s32);
@@ -66,8 +67,8 @@ s32 func_088ADA44(s32 id, u8 *mac, u16 port, void *data, s32 len, u16 count) {
     if (count == 0) {
         seq = func_088AD0F8(0);
     } else {
-        seq = func_088AD0F8(D_09A1FC6C);
-        D_09A1FC6C += n;
+        seq = func_088AD0F8(D_09A1FC5C[0].unk10);
+        D_09A1FC5C[0].unk10 += n;
     }
     memcpy(q->data + q->len, &hdr, 0x20);
     q->len += 0x20;

@@ -54,11 +54,9 @@ s16 func_0885D300(Unk08A62C54 *arg0, Unk088CE05C *arg1, u8 arg2, u8 arg3) {
         || arg3 == 1) {
         i = 0;
         dst = buf;
-        COPY(&buf[0], (Unk089CC438_4C0 *)((char *)arg1 + 0x4E8));
+        COPY(&buf[0], &arg1->unk4E8);
         for (; i < 5; i++) {
-            COPY(&dst[1], (Unk089CC438_4C0 *)((char *)arg1 + 0x4F4));
-            (char *)arg1 += 12;
-            dst++;
+            COPY(&buf[i + 1], &arg1->unk4F4[i]);
         }
     } else {
         src = (Unk089CC438_4C0 *)g->unk4A0.unk20;

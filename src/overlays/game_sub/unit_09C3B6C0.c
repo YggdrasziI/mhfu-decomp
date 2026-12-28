@@ -16,11 +16,10 @@ u8 func_09C3B6C0_game_sub(Unk09D1A060 *arg0, Unk09C3B6F8_1 *id) {
 
     if (n > 0) {
         do {
-            if (id == p->unk22C[0]) {
+            if (id == p->unk22C[i]) {
                 return 1;
             }
             i++;
-            (char *)p += 4;
         } while (i < n);
     }
     return 0;

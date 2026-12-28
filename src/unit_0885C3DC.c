@@ -31,10 +31,10 @@ s32 func_0885C3DC(Unk08A62C50 *arg0, u16 arg1) {
     }
     n = func_08850EC4(D_089CC438);
     sum = 0;
-    for (i = 0; i < n; i++, (char *)p += 4) {
-        u16 id = p->unk2F88[0].unk0;
+    for (i = 0; i < n; i++) {
+        u16 id = p->unk2F88[i].unk0;
         if (id == arg1) {
-            sum += 99 - p->unk2F88[0].unk2;
+            sum += 99 - p->unk2F88[i].unk2;
         } else if (id == 0) {
             sum += 99;
         }

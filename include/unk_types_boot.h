@@ -333,7 +333,8 @@ typedef struct Unk089A47D0 {
     /* 0x5 */ unsigned char unk5;
     /* 0x6 */ unsigned char unk6;
     /* 0x7 */ unsigned char unk7; /* flags */
-    char pad8[0x2];
+    /* 0x8 */ unsigned char unk8;
+    char pad9[0x1];
 } Unk089A47D0; /* 0xA bytes */
 
 /* D_089A8624, D_089A857C */

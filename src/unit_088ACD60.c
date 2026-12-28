@@ -19,7 +19,6 @@ typedef struct {
 } Handler;
 
 extern Unk09A1DB60 D_09A1DB60;
-extern s32 D_09A1DB74;
 extern Handler D_09A1DB78[8];
 extern s32 D_09A1DBB8;
 extern u8 D_09A1DBBC;
@@ -35,7 +34,7 @@ extern void memcpy(void *, const void *, s32);
 s32 func_088ACD60(void) {
     Unk09A1DB60 *s = &D_09A1DB60;
 
-    if (D_09A1DB74 != 0) {
+    if (D_09A1DB60.unk14 != 0) {
         return s->unk14;
     }
     return 0;

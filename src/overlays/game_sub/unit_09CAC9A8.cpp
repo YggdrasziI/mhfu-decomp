@@ -25,7 +25,7 @@ void Unk089BE048::vfunc_24() {
     e = &b->unk50[0];
     switch (this->unk24) {
     case 0:
-        for (i = 0; i < b->unk263; i++, (char *)e += 0x30) {
+        for (i = 0; i < b->unk263; i++, e++) {
             p = e->unk10;
             if (p != 0) {
                 func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
@@ -33,7 +33,7 @@ void Unk089BE048::vfunc_24() {
         }
         break;
     case 1:
-        for (i = 0; i < b->unk263; i++, (char *)e += 0x30) {
+        for (i = 0; i < b->unk263; i++, e++) {
             p = e->unk10;
             if (p != 0) {
                 func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
@@ -53,7 +53,7 @@ void Unk089BE048::vfunc_24() {
     case 4:
     case 5:
     case 6:
-        for (i = 0; i < b->unk263; i++, (char *)e += 0x30) {
+        for (i = 0; i < b->unk263; i++, e++) {
             p = e->unk10;
             if (p != 0) {
                 func_09C33870_game_sub(D_09D19760_game_sub, p, 1);

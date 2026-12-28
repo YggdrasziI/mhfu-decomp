@@ -74,7 +74,7 @@ static inline s32 count_used(void) {
     s32 n = 0;
     s32 i;
 
-    for (i = 0; i < 0x60; i++, (char *)p += 0x1078) {
+    for (i = 0; i < 0x60; i++, p++) {
         if (*(u16 *)p != 0) {
             n++;
         }

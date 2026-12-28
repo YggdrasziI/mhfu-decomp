@@ -95,7 +95,7 @@ void func_088F56B8(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_08891474(D_08A631A8, D_089B84D4 + rects[2].x + 1, D_089B84D6 + rects[2].y + 2, func_09A7B790(D_09B22D70, D_09B056D0[arg1->unk9A.unk4]));
     y = D_089B84D6 + rects[3].y + 2;
     x = D_089B84D4 + rects[3].x + 1;
-    for (j = 0; j < 0x30; j++, (char *)arg1 += 2) {
+    for (j = 0; j < 0x30; j++, arg1 = (Unk089CC438_4A58 *)((char *)arg1 + 2)) {
         u16 str[2];
 
         if (*(u16 *)&arg1->unk34[0] == 0) {

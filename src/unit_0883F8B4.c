@@ -19,17 +19,16 @@ void func_0883F8B4(Unk089CBBEC *arg0) {
     Unk089CBBEC *p = arg0;
 
     do {
-        s16 v = p->unk56C[0];
+        s16 v = p->unk56C[i];
 
         if (v >= 0) {
             if (v < 100 && v % 20 == 0) {
                 func_08883988(D_08A62D8C, 1, v / 20 + 0x7B, 0, 0, 0, 0, 0, 0);
             }
-            if (++p->unk56C[0] > 0x69) {
-                p->unk56C[0] = -1;
+            if (++p->unk56C[i] > 0x69) {
+                p->unk56C[i] = -1;
             }
         }
         i++;
-        (char *)p += 2;
     } while (i < 4);
 }

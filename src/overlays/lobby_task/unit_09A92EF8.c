@@ -21,9 +21,9 @@ s32 func_09A92EF8_lobby_task(Unk09B22D70_12BB0 *arg0) {
     s32 i;
     Unk089CC438_6A238 *rec = &D_089CC438->unk4A0.unk69D98;
 
-    for (i = 0; i < 3; i++, (char *)rec += 0x28) {
+    for (i = 0; i < 3; i++) {
         if (func_09A91D10_lobby_task(arg0, i) == 1) {
-            if (rec->unkB0[0].unk0 == 0) {
+            if (rec->unkB0[i].unk0 == 0) {
                 return 1;
             }
         }

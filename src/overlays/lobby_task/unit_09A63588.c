@@ -23,7 +23,6 @@ extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089AC578;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09CD0610 D_09B02DE0_lobby_task;
-extern s16 D_09B02DE8_lobby_task;
 extern u8 D_09B02DF8_lobby_task[];
 extern char D_09B02E00_lobby_task[];
 extern u16 D_09B05238_lobby_task[];
@@ -58,7 +57,7 @@ void func_09A63588_lobby_task(Unk09B22D70_12C74 *arg0) {
     s16 y2;
 
     if (D_09B0FF90_lobby_task == 0) {
-        D_09B02DE8_lobby_task = wid[lang];
+        D_09B02DE0_lobby_task.unk8 = wid[lang];
         D_09B0FF90_lobby_task = 1;
     }
     font = D_089CBBEC;

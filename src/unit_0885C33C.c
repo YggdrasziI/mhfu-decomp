@@ -23,12 +23,12 @@ s32 func_0885C33C(Unk08A62C50 *arg0, u16 id) {
     p = &D_089CC438->unk4A0;
     n = func_08850EC4(D_089CC438);
     sum = 0;
-    for (i = 0; i < n; i++, (char *)p += 4) {
-        if (p->unk2F88[0].unk0 == id) {
+    for (i = 0; i < n; i++) {
+        if (p->unk2F88[i].unk0 == id) {
             if (D_0899D198[id].unk3 == 0xFF) {
                 return 999;
             }
-            sum += p->unk2F88[0].unk2;
+            sum += p->unk2F88[i].unk2;
         }
     }
     return sum;

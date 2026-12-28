@@ -2,6 +2,7 @@
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere.
  */
+#include "unk_types_lobby_task.h"
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -24,68 +25,38 @@ u32 D_09B04A40_lobby_task[28] = {
     0x00080118, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u16 D_09B04AB0_lobby_task[6] = {
-    0x0100, 0x0008, 0x0000, 0x0000, 0x0000, 0x0000,
+Unk09B04AB0 D_09B04AB0_lobby_task[14] = {
+    { 256, 8, 0, 0, 0 },
+    { 232, 32, 240, 238, 0 },
+    { 394, 250, 0, 0, 0 },
+    { 410, 250, 0, 0, 0 },
+    { 244, 82, 0, 0, 0 },
+    { 244, 98, 0, 0, 0 },
+    { 244, 116, 0, 0, 0 },
+    { 244, 132, 0, 0, 0 },
+    { 244, 200, 0, 0, 0 },
+    { 244, 250, 214, 14, 0 },
+    { 292, 148, 0, 0, 0 },
+    { 280, 112, 0, 0, 28 },
+    { 312, 117, 0, 0, 28 },
+    { 244, 150, 0, 0, 0 },
 };
 
-u16 D_09B04ABC_lobby_task[1] = {
-    0x00E8,
+Unk09B04AB0 D_09B04B58_lobby_task[11] = {
+    { 0, 42, 0, 0, 0 },
+    { 0, 62, 0, 0, 0 },
+    { 410, 82, 0, 0, 0 },
+    { 410, 98, 0, 0, 0 },
+    { 410, 132, 0, 0, 0 },
+    { 328, 82, 0, 0, 0 },
+    { 328, 98, 0, 0, 0 },
+    { 328, 116, 0, 0, 0 },
+    { 328, 132, 0, 0, 0 },
+    { 244, 166, 0, 0, 0 },
+    { 244, 216, 0, 0, 0 },
 };
 
-u16 D_09B04ABE_lobby_task[1] __attribute__((aligned(2))) = {
-    0x0020,
-};
-
-u16 D_09B04AC0_lobby_task[1] = {
-    0x00F0,
-};
-
-u16 D_09B04AC2_lobby_task[45] __attribute__((aligned(2))) = {
-    0x00EE, 0x0000, 0x0000, 0x018A, 0x00FA, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x019A, 0x00FA, 0x0000, 0x0000, 0x0000, 0x0000, 0x00F4,
-    0x0052, 0x0000, 0x0000, 0x0000, 0x0000, 0x00F4, 0x0062, 0x0000,
-    0x0000, 0x0000, 0x0000, 0x00F4, 0x0074, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x00F4, 0x0084, 0x0000, 0x0000, 0x0000, 0x0000, 0x00F4,
-    0x00C8, 0x0000, 0x0000, 0x0000, 0x0000,
-};
-
-u16 D_09B04B1C_lobby_task[1] = {
-    0x00F4,
-};
-
-u16 D_09B04B1E_lobby_task[1] __attribute__((aligned(2))) = {
-    0x00FA,
-};
-
-u16 D_09B04B20_lobby_task[1] = {
-    0x00D6,
-};
-
-u16 D_09B04B22_lobby_task[27] __attribute__((aligned(2))) = {
-    0x000E, 0x0000, 0x0000, 0x0124, 0x0094, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0118, 0x0070, 0x0000, 0x0000, 0x001C, 0x0000, 0x0138,
-    0x0075, 0x0000, 0x0000, 0x001C, 0x0000, 0x00F4, 0x0096, 0x0000,
-    0x0000, 0x0000, 0x0000,
-};
-
-u16 D_09B04B58_lobby_task[1] = {
-    0x0000,
-};
-
-s16 D_09B04B5A_lobby_task[6] __attribute__((aligned(2))) = {
-    42, 0, 0, 0, 0, 0,
-};
-
-s16 D_09B04B66_lobby_task[61] __attribute__((aligned(2))) = {
-    62, 0, 0, 0, 0, 410, 82, 0,
-    0, 0, 0, 410, 98, 0, 0, 0,
-    0, 410, 132, 0, 0, 0, 0, 328,
-    82, 0, 0, 0, 0, 328, 98, 0,
-    0, 0, 0, 328, 116, 0, 0, 0,
-    0, 328, 132, 0, 0, 0, 0, 244,
-    166, 0, 0, 0, 0, 244, 216, 0,
-    0, 0, 0, 0, 0,
-};
+u32 D_09B04BDC_lobby_task[1] = { 0 }; /* alignment */
 
 char D_09B04BE0_lobby_task[8] = "%s%s%s";
 

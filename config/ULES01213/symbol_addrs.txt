@@ -527,3 +527,7 @@ D_0893B368 = 0x0893B368; // size:0x14
 // the two structures of the network state, cleared whole by func_088B0A58 and func_088B0B14
 D_09A1FDE0 = 0x09A1FDE0; // size:0x873C
 D_09A2851C = 0x09A2851C; // size:0x1C740
+D_089A47D0 = 0x089A47D0; // size:0x6B8
+D_0893843C = 0x0893843C; // size:0x3C
+D_09A1DB60 = 0x09A1DB60; // size:0x18
+D_09A1FC5C = 0x09A1FC5C; // size:0x180

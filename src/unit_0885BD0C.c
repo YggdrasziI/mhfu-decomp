@@ -20,8 +20,8 @@ u16 func_0885BD0C(Unk08A62C50 *arg0, u16 arg1) {
     s32 i;
 
     if (arg1 != 0xFFFF) {
-        for (i = 0; i < func_08850EC4(D_089CC438); (char *)p += 4, i++) {
-            if (p->unk2F88[0].unk0 == arg1 && p->unk2F88[0].unk2 > 0) {
+        for (i = 0; i < func_08850EC4(D_089CC438); i++) {
+            if (p->unk2F88[i].unk0 == arg1 && p->unk2F88[i].unk2 > 0) {
                 return i;
             }
         }

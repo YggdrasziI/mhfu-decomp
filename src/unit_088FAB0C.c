@@ -63,8 +63,8 @@ void func_088FAB0C(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_08827918(D_089CBBEC, 0x192, 0x30, func_09A7B790(D_09B22D70, D_09B05586), 0xE, 0x10);
     shown = 0;
     first = arg0->unk10 * 9;
-    for (i = 0, entry = arg1; i < 0x1F; i++, (char *)entry += 8) {
-        if (!(entry->unk150[0].unk0_0) && entry->unk150[0].unk2 <= 0) {
+    for (i = 0, entry = arg1; i < 0x1F; i++) {
+        if (!(entry->unk150[i].unk0_0) && entry->unk150[i].unk2 <= 0) {
             continue;
         }
         if (shown >= first) {

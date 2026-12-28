@@ -58,13 +58,13 @@ u8 func_09A7F960_lobby_task(Unk09B23698 *self, u16 id, s8 n) {
         }
         break;
     case 1:
-        for (i = 0; i < 0x18; i++, (char *)g += 4) {
-            if (g->unk3F28[0].unk0 == id) {
-                if (g->unk3F28[0].unk2 == 0xFF) {
+        for (i = 0; i < 0x18; i++) {
+            if (g->unk3F28[i].unk0 == id) {
+                if (g->unk3F28[i].unk2 == 0xFF) {
                     if (n < 2) {
                         return 1;
                     }
-                } else if (g->unk3F28[0].unk2 >= n) {
+                } else if (g->unk3F28[i].unk2 >= n) {
                     return 1;
                 }
             }

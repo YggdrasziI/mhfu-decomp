@@ -28,11 +28,11 @@ s32 func_09AB14E8_game_task(Unk09C121B0 *self, UnkObj_A *e) {
 
     i = 0;
     do {
-        if (*(char * *)&self->unk1220[i] == 0) {
+        if (self->unk1220[i] == 0) {
             if ((i < func_0886A73C((char *)D_08A62C7C) &&
                  ((Flags *)D_09BB89B0_game_task[e->unk1E8].unk5C)->f2) ||
                 i >= func_0886A73C((char *)D_08A62C7C)) {
-                (char *)self->unk1220[i] = (char *)e;
+                self->unk1220[i] = (Unk09AC46B0 *)e;
                 e->unk1E4 = i;
                 self->unk1270++;
                 return i;

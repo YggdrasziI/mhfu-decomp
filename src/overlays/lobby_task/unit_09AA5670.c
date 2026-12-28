@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AA5670_lobby_task.
  */
 #include "unk_shop.h"
+#include "unk_types_boot.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -13,13 +14,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct { u8 group; char pad[25]; } Rec;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23690 *D_09B23690_lobby_task;
-extern Rec D_0894932D[];
+extern Unk0894E628 D_0894932C[];
 
 extern void memset(void *, s32, s32);
 extern void func_0884FBA4(Unk089CC438 *, s32);
@@ -73,7 +72,7 @@ void func_09AA5670_lobby_task(Unk09B23698 *o) {
         eq.unk2 = e->unkC;
         func_09AA1940_lobby_task(o, &eq);
         price = e->unk0;
-        if (o->unk24 == 0 && !func_08855278(D_089CC438, 0x2D) && D_0894932D[e->unkE].group == 2) {
+        if (o->unk24 == 0 && !func_08855278(D_089CC438, 0x2D) && D_0894932C[e->unkE].unk1 == 2) {
             s16 a[209] = {
                 679, 680, 681, 682, 683, 684, 685, 686, 687, 688, 689, 690, 700, 701,
                 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 713, 714, 715, 716,

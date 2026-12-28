@@ -13,7 +13,6 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09B02BD0 D_09B02BD0_lobby_task[];
-extern u8 D_09B02BD4_lobby_task[][8];
 
 extern void func_0884FAC4(Unk089CC438 *, s32);
 extern s32 func_09A5F7A0_lobby_task(Unk09B22D70_12B10 *);
@@ -27,7 +26,7 @@ s32 func_09A5F618_lobby_task(Unk09B22D70_12B10 *arg0) {
         case 0:
             arg0->unk9 = 0;
             arg0->unkB = 0;
-            arg0->unkA = D_09B02BD4_lobby_task[arg0->unk8][0];
+            arg0->unkA = D_09B02BD0_lobby_task[arg0->unk8].unk4;
             arg0->unkC = 0;
             arg0->unkD = (arg0->unkA + 7) / 8;
             arg0->unk2++;

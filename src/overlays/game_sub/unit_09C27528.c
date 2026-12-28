@@ -34,10 +34,9 @@ u8 func_09C27528_game_sub(Unk09CFBBC8 *arg0) {
     }
     if (n == 10) {
         for (i = 0; i < 3; i++) {
-            if (b->unk4A0.unk6974C[0].unk0 == 0) {
+            if (b->unk4A0.unk6974C[i].unk0 == 0) {
                 n++;
             }
-            (char *)b += 0x70;
         }
         if (n == 13) {
             return 0;

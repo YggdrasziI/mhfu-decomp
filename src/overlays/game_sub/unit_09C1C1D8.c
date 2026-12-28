@@ -21,12 +21,12 @@ void func_09C1C1D8_game_sub(Unk09CFB898 *a0)
     Unk089CC438_696F4 *p;
 
     p = &D_089CC438->unk4A0.unk69254;
-    for (i = 0; i < 5; i++, (char *)p += 0x70) {
+    for (i = 0; i < 5; i++) {
         if (func_09C1E2C0_game_sub(a0, i) == 1) {
-            if (p->unk8[0].unk0 == 2) {
-                p->unk8[0].unkD = 1;
+            if (p->unk8[i].unk0 == 2) {
+                p->unk8[i].unkD = 1;
             } else {
-                p->unk8[0].unkD = 0;
+                p->unk8[i].unkD = 0;
             }
         }
     }
