@@ -5,6 +5,8 @@
  * double arithmetic in its file (hypothesis).
  */
 #include "unk_vec.h"
+#include "unk_main.h"
+#include "unk_game.h"
 #include "unk_mtx.h"
 
 typedef unsigned char u8;
@@ -69,7 +71,7 @@ typedef struct Obj2 {
 } Obj2;
 
 extern u32 *D_089CC000;
-extern char *D_089CBBE4;
+extern Unk089CBBE4 *D_089CBBE4;
 extern char *D_09D19760;
 extern char *D_09A4F0D0;
 extern u16 *D_09C0A948_game_task[];
@@ -77,7 +79,7 @@ extern u16 *D_09C0A948_game_task[];
 extern s8 func_088DE060(char *, s32);
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern u16 D_09C09E58_game_task[];
 extern u16 D_09C09E60_game_task[];
 extern void func_08852740(void *, Mtx *, Vec3 *);
@@ -443,7 +445,7 @@ void func_09B98878_game_task(Obj *o, Obj2 *a1) {
     case 0:
         break;
     case 1:
-        mul33(&m, &m, (Mtx *)(D_089CBBE4 + 0xC80));
+        mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         break;
     case 3:
         func_08852740(D_089CC438, &m, &a1->pos);

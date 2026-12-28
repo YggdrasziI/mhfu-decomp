@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C1E2C0_game_sub.
  */
 #include "unk_village.h"
+#include "unk_game.h"
 
 /* func_09C1E2C0_game_sub (overlay game_sub, ULES01213)
  *
@@ -13,9 +14,9 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 u8 func_09C1E2C0_game_sub(Unk09CFB898 *a0, s32 i)
 {
-    return (s8)D_089CC438[i * 0x70 + 0x696FC] != 0;
+    return D_089CC438->unk4A0.unk69254.unk8[i].unk0 != 0;
 }

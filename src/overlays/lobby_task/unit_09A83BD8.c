@@ -3,6 +3,8 @@
  *
  * NonMatching: other instructions (the order of a few copies between registers).
  */
+#include "unk_game.h"
+#include "unk_ui.h"
 
 /* Draws the selected weapon of a list: either its materials window (flag 0x20 of +0x4C),
  * or the lower window, page 0 (name, price, owned), 1 or 2.
@@ -41,10 +43,10 @@ typedef struct {
     char unk5E[1];
 } Obj;
 
-extern char *D_089CBBEC;
+extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A631A8;
 extern char *D_08A62C54;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Rec26 D_0894932C[];
 extern Rec26 D_0893B818[];
 extern Rec28 D_0894F9C4[];
@@ -63,17 +65,17 @@ extern char D_09B04430_lobby_task[];
 extern char D_09B04488_lobby_task[];
 extern char D_09B04490_lobby_task[];
 
-extern void func_08825EE8(char *, char *, char *, s16, s16, s32, s32);
-extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882D8DC(char *, u16, u16, u16, u16, u8, u8, u8, u8);
-extern void func_0882DCA0(char *, u16, u16, u16, u16, s32);
-extern u8 func_088303A0(char *, u8);
-extern void func_08831338(char *, s16, s16, u16, u16, s32, s32, u8, u8);
-extern void func_088380B4(char *, s16, s16, s16, s16);
-extern void func_08838458(char *, u16, u16, u16, u16);
-extern void func_08838640(char *, s32, s16, s16, s32);
-extern u16 func_088506A4(char *);
-extern char *func_0885151C(char *, u16);
+extern void func_08825EE8(Unk089CBBEC *, char *, char *, s16, s16, s32, s32);
+extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
+extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
+extern void func_0882DCA0(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern u8 func_088303A0(Unk089CBBEC *, u8);
+extern void func_08831338(Unk089CBBEC *, s16, s16, u16, u16, s32, s32, u8, u8);
+extern void func_088380B4(Unk089CBBEC *, s16, s16, s16, s16);
+extern void func_08838458(Unk089CBBEC *, u16, u16, u16, u16);
+extern void func_08838640(Unk089CBBEC *, s32, s16, s16, s32);
+extern u16 func_088506A4(Unk089CC438 *);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern s32 func_0885C83C(char *, u8, u16);
 extern void func_08890DE8(char *, s8, u8);
 extern void func_08890E38(char *, s8);

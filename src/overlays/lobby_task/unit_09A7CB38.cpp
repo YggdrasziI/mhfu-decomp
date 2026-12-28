@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A7CB38_lobby_task.
  */
 #include "unk_objects.h"
+#include "unk_game.h"
 #include "unk_player.h"
 
 typedef unsigned char u8;
@@ -19,7 +20,7 @@ typedef struct Entry {
 extern "C" {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DBA0C(Unk09A4F0C4 *, s32);
@@ -78,7 +79,7 @@ void func_09A7CB38_lobby_task(Entry *arg0, s32 arg1) {
         } else {
             func_088DB534(D_09A4F0C4, arg1);
             func_088DBA0C(D_09A4F0C4, arg1);
-            *(D_089CC438 + arg1 * 0x8C + 0x30) = 0;
+            D_089CC438->unk30[arg1].unk0 = 0;
         }
     }
 }

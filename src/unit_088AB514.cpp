@@ -6,6 +6,8 @@
  * C++: bool test, structures copied member by member.
  */
 #include "unk_parts.h"
+#include "unk_game.h"
+#include "unk_main.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -53,27 +55,10 @@ typedef struct {
     } u;
 } Msg;
 
-typedef struct {
-    char unk0[0x39];
-    u8 unk39;
-    s8 unk3A;
-    char unk3B[5];
-    u8 unk40;
-    char unk41[0x20];
-    u8 unk61;
-    u16 unk62;
-    u16 unk64;
-    char unk66[0x26];
-} Rec8C;
-
-typedef struct {
-    Rec8C unk0[8];
-} Unk089CC438;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A0;
+extern Unk08A631A0 *D_08A631A0;
 extern void func_088AB4DC(u8, u8, u8, u8, Msg *);
 
 void func_088AB514(Unk09A1DAEC *arg0, u8 arg1, void *arg2) {
@@ -81,7 +66,7 @@ void func_088AB514(Unk09A1DAEC *arg0, u8 arg1, void *arg2) {
     u8 size;
     u8 idx;
 
-    if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {
+    if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
         return;
     }
     switch ((u8) arg1) {
@@ -90,17 +75,17 @@ void func_088AB514(Unk09A1DAEC *arg0, u8 arg1, void *arg2) {
         msg.u.a.unk0 = 4;
         break;
     case 2:
-        idx = *((u8 *) D_089CC438 + 0x28);
-        msg.u.a.unk0 = D_089CC438->unk0[idx].unk39;
-        msg.u.a.unk1 = D_089CC438->unk0[idx].unk61;
-        msg.u.a.unk4 = D_089CC438->unk0[idx].unk62;
-        msg.u.a.unk2 = D_089CC438->unk0[idx].unk64;
-        msg.u.a.unk8 = D_089CC438->unk0[idx].unk40;
-        msg.u.a.unk9 = D_089CC438->unk0[idx].unk3A;
+        idx = D_089CC438->unk28;
+        msg.u.a.unk0 = D_089CC438->unk30[idx].unk9;
+        msg.u.a.unk1 = D_089CC438->unk30[idx].unk30[0].unk1;
+        msg.u.a.unk4 = D_089CC438->unk30[idx].unk30[0].unk2;
+        msg.u.a.unk2 = D_089CC438->unk30[idx].unk30[0].unk4;
+        msg.u.a.unk8 = D_089CC438->unk30[idx].unk10[0];
+        msg.u.a.unk9 = D_089CC438->unk30[idx].unkA;
         msg.u.a.unk12 = *(Bytes8 *)&arg0->unk12[0];
     case 3:
         size = 8;
-        msg.u.a.unk0 = *((u8 *) D_089CC438 + 0x378) + 1;
+        msg.u.a.unk0 = D_089CC438->unk378 + 1;
         msg.u.a.unk6 = arg0->unkA[idx];
         arg0->unk8 = 0;
         break;
