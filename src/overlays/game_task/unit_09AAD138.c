@@ -18,20 +18,18 @@ static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i)
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(Unk09AC46B0 **)((char *)base + (s32)((char *)(i * 4)) + 0x1220);
+    return base->unk1220[i];
 }
 
 u8 func_09AAD138_game_task(UnkObj_A *arg0)
 {
-    Unk09C121B0 *base;
     Unk09AC46B0 *e;
     s32 i;
     u8 k;
 
     if (arg0->unk29C != 0) {
-        base = D_09C121B0_game_task;
         for (i = 0; i < 20; i++) {
-            e = (Unk09AC46B0 *)get_entry(base, i);
+            e = get_entry(D_09C121B0_game_task, i);
             if (e != 0 && arg0->unk3F0 == e->unk1E4) {
                 k = e->unk1E8;
                 if (k == 7 || k == 0x32 || k == 0x37 || k == 0x3A || k == 0x48) {

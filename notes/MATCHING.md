@@ -7683,3 +7683,8 @@ of the original in the three modules. An explicit `D::~D() {}` in a unit of its 
   not the same code as `!f()` or `(u8)f() == 0`. The `vfunc_54`, `vfunc_58`, `vfunc_5C` and `vfunc_60` of the monsters return one.
 - A mask on a value passed to a function (`(u16)id`) means that the parameter is wider than the value: a parameter of the
   masked type would give the mask to every caller (tried on all the callers of `UnkObj_A::vfunc_20`).
+- A local copy of a global pointer (`base = D_x; ... base->field[i]`) that only gives the original code with an address
+  written by hand (`*(T **)((char *)base + i * 4 + 0x1220)`): take the copy out and use the global at each place, the named
+  field then matches (func_09AC88F0, func_09ACD2B0 and func_09AAD138 of game_task, func_088476F4).
+- The address of an element kept in a pointer: the original may take it again in each branch, right after the store
+  (`p->unk658[i] = x; d = &p->unk658[i];`), and not once after the `if` (func_09D3F580 of em75).

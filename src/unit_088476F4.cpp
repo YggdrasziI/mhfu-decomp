@@ -50,9 +50,7 @@ extern "C" {
 void func_088476F4(Unk089CBBEC *arg0, Unk088CE05C *arg1) {
     s16 pad;
     s16 btn;
-    Unk089CC438 *g;
     s32 c;
-    s32 r;
 
     if (is_own(arg1) != 0) {
         pad = D_08A62C6C;
@@ -115,23 +113,19 @@ void func_088476F4(Unk089CBBEC *arg0, Unk088CE05C *arg1) {
             return;
         }
         c = arg1->unk55D;
-        g = D_089CC438;
-        {
-            u32 w = g->unk410[((u32)c >> 5)];
-            if (w & (1 << (c % 32))) {
-                return;
-            }
+        if (D_089CC438->unk410[(u32)c >> 5] & (1 << (c % 32))) {
+            return;
         }
         if (!(pad & 0x4000)) {
             return;
         }
-        if (g->unk390[c].unk0 == 0) {
+        if (D_089CC438->unk390[c].unk0 == 0) {
             return;
         }
         if (arg1->unk55E != 0) {
             return;
         }
-        if (func_088568AC(g, g->unk390[c].unk0) == 0) {
+        if (func_088568AC(D_089CC438, D_089CC438->unk390[c].unk0) == 0) {
             if ((u8)func_088D722C(arg1) == 0) {
                 return;
             }
@@ -139,13 +133,10 @@ void func_088476F4(Unk089CBBEC *arg0, Unk088CE05C *arg1) {
             func_08847B74(arg0, arg1);
             return;
         }
-        c = arg1->unk55D * 4;
-        g = D_089CC438;
-        r = func_08856920(g, *(u16 *)((char *)c + (s32)g + 0x390));
-        if (r < *(s16 *)((char *)c + (s32)g + 0x392)) {
+        if (func_08856920(D_089CC438, D_089CC438->unk390[arg1->unk55D].unk0) < D_089CC438->unk390[arg1->unk55D].unk2) {
             return;
         }
-        if (D_0899D19B[*(u16 *)((char *)g + c + 0x390)][0] == 0xFF) {
+        if (D_0899D19B[D_089CC438->unk390[arg1->unk55D].unk0][0] == 0xFF) {
             return;
         }
         func_08883988(D_08A62D8C, 0, 0x19, 0, 0, 0, 0, 0, 0);

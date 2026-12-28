@@ -21,13 +21,12 @@ static inline Unk09AC46B0 *slot_get(Unk09C121B0 *base, s32 i)
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(Unk09AC46B0 **)((char *)base + (s32)(i * 4) + 0x1220);
+    return base->unk1220[i];
 }
 
 void func_09ACD2B0_game_task(Unk09AC46B0 *self)
 {
     u8 k;
-    Unk09C121B0 *base;
     s8 i;
     Unk09AC46B0 *p;
 
@@ -54,9 +53,8 @@ void func_09ACD2B0_game_task(Unk09AC46B0 *self)
     default:
         return;
     }
-    base = D_09C121B0_game_task;
     for (i = 0; i < 20; i++) {
-        p = slot_get(base, i);
+        p = slot_get(D_09C121B0_game_task, i);
         if (p != 0 && k == p->unk1E8 &&
             (s32)((p->unk4 & 1) != 0) != 0) {
             self->unk5C4 = p;
