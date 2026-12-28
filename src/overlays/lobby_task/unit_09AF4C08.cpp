@@ -1,5 +1,6 @@
 /* unit_09AF4C08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF4C08_lobby_task.
+ * After it, the two copies of the inline functions of unk_atan2.h.
  */
 #include "unk_model.h"
 #include "unk_mtx.h"
@@ -152,3 +153,7 @@ void Unk089BB0C4::func_09AF4C08_lobby_task() {
 }
 
 }
+
+#define VFPU_SQRT func_09AF4F18_lobby_task
+#define VFPU_ATAN2 func_09AF4F40_lobby_task
+#include "unk_atan2.h"

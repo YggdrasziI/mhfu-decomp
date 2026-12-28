@@ -1,6 +1,7 @@
-/* unit_09CB1ED8: 0x09CB1ED8-0x09CB2150, overlay game_sub.ovl (ULES01213)
+/* unit_09CB1ED8: 0x09CB1ED8-0x09CB22E8, overlay game_sub.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09CB1ED8_game_sub.
+ * After it, the two copies of the inline functions of unk_atan2.h.
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
@@ -113,3 +114,7 @@ void func_09CB1ED8_game_sub(UnkObj_A *owner, u8 kind, u8 b2A, f32 f3C, u8 b360) 
 }
 
 }
+
+#define VFPU_SQRT func_09CB2150_game_sub
+#define VFPU_ATAN2 func_09CB2178_game_sub
+#include "unk_atan2.h"

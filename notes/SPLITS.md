@@ -1378,12 +1378,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_0886477C` | 0x0886477C-0x08865044 | 1 function, speed (GE commands of one model group) | 100 % |
 | `unit_08865044` | 0x08865044-0x08865254 | 1 function (VFPU transform, scale, rotation) | 100 % |
 | `unit_08865254` | 0x08865254-0x088652DC | 1 function (record lookup by id % 1000); optimized for speed | 100 % |
-| `unit_088652DC` | 0x088652DC-0x088653D0 | 1 function (C++; VFPU scale and matrix product) | 100 % |
-| `unit_088653D0` | 0x088653D0-0x08865480 | 1 function (VFPU Z rotation) | 100 % |
-| `unit_08865480` | 0x08865480-0x08865530 | 1 function (VFPU X rotation) | 100 % |
-| `unit_08865530` | 0x08865530-0x088655E0 | 1 function (VFPU Y rotation) | 100 % |
-| `unit_088655E0` | 0x088655E0-0x088655F8 | 1 small function (VFPU identity) | 100 % |
-| `unit_088655F8` | 0x088655F8-0x08865648 | 1 small function, speed (three angles to floats) | 100 % |
+| `unit_088652DC` | 0x088652DC-0x08865648 | 1 function (C++; VFPU scale and matrix product), then the 5 copies of the inline functions of `unk_mtx_rotate.h` | 100 % |
 | `unit_08865648` | 0x08865648-0x0886574C | 1 function (C++, speed; VFPU vector add, virtual call) | 100 % |
 | `unit_0886574C` | 0x0886574C-0x08865810 | 1 function, C++, speed (slots of each part through a virtual call) | 100 % |
 | `unit_08865810` | 0x08865810-0x08865934 | 1 function, C++, speed (starts the animation of each part) | 100 % |

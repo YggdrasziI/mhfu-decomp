@@ -1,4 +1,6 @@
-/* func_09D21560_em21 (em21.ovl, ULES01213) */
+/* func_09D21560_em21 (em21.ovl, ULES01213)
+ * After it, the five copies of the inline functions of unk_mtx_rotate.h.
+ */
 #include "unk_player.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
@@ -25,11 +27,11 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09D1E418_em21(Unk089BB990 *);
 extern void func_09D1E460_em21(Unk089BB990 *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D21AF8_em21(f32 *, u16 *);
-extern void func_09D21AE0_em21(f32 *);
-extern void func_09D21A30_em21(f32 *, f32 *, f32);
-extern void func_09D21980_em21(f32 *, f32 *, f32);
-extern void func_09D218D0_em21(f32 *, f32 *, f32);
+extern void func_09D21AF8_em21(Vec *, s32 *);
+extern void func_09D21AE0_em21(Mtx *);
+extern void func_09D21A30_em21(Mtx *, Mtx *, f32);
+extern void func_09D21980_em21(Mtx *, Mtx *, f32);
+extern void func_09D218D0_em21(Mtx *, Mtx *, f32);
 extern void func_08865E40(UnkObj_A *);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
@@ -105,11 +107,11 @@ void func_09D21560_em21(Unk089BB990 *p) {
         off.x = 0.0f;
         off.y = 0.0f;
         ang.a[2] = 0;
-        func_09D21AF8_em21(&rad.x, (u16 *)ang.a);
-        func_09D21AE0_em21(m.m);
-        func_09D21A30_em21(m.m, m.m, rad.y);
-        func_09D21980_em21(m.m, m.m, rad.x);
-        func_09D218D0_em21(m.m, m.m, rad.z);
+        func_09D21AF8_em21(&rad, ang.a);
+        func_09D21AE0_em21(&m);
+        func_09D21A30_em21(&m, &m, rad.y);
+        func_09D21980_em21(&m, &m, rad.x);
+        func_09D218D0_em21(&m, &m, rad.z);
         vec_xform(&m, &off, &res);
         p->unk5D0.x = t->unk200.x + res.x;
         p->unk5D0.y = t->unk200.y + res.y;
@@ -150,3 +152,10 @@ void func_09D21560_em21(Unk089BB990 *p) {
         break;
     }
 }
+
+#define MTX_ROTATE_Z func_09D218D0_em21
+#define MTX_ROTATE_X func_09D21980_em21
+#define MTX_ROTATE_Y func_09D21A30_em21
+#define MTX_IDENTITY func_09D21AE0_em21
+#define MTX_ANGLES func_09D21AF8_em21
+#include "unk_mtx_rotate.h"

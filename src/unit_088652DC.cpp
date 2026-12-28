@@ -1,6 +1,7 @@
-/* unit_088652DC: 0x088652DC-0x088653D0 (ULES01213)
+/* unit_088652DC: 0x088652DC-0x08865648 (ULES01213)
  *
- * Bounds (hypothesis): 1 function between code still in assembly.
+ * Bounds (hypothesis): one function.
+ * After it, the five copies of the inline functions of unk_mtx_rotate.h.
  */
 #include "unk_mtx.h"
 #include "unk_classes.h"
@@ -11,7 +12,7 @@ typedef float f32;
 
 extern "C" {
 
-extern void func_088655F8(f32 *arg0, u16 *arg1);
+extern void func_088655F8(Vec *, s32 *);
 extern void func_088655E0(Mtx *);
 extern void func_08865530(Mtx *, Mtx *, f32);
 extern void func_08865480(Mtx *, Mtx *, f32);
@@ -63,7 +64,7 @@ void func_088652DC(Unk089BB034 *arg0) {
     s.m[0] = x;
     s.m[5] = y;
     s.m[10] = z;
-    func_088655F8(ang.v, (u16 *)&arg0->unk1F0);
+    func_088655F8((Vec *)&ang, &arg0->unk1F0);
     func_088655E0((Mtx *)arg0->unk10);
     func_08865530((Mtx *)arg0->unk10, (Mtx *)arg0->unk10, ang.v[1]);
     func_08865480((Mtx *)arg0->unk10, (Mtx *)arg0->unk10, ang.v[0]);
@@ -78,3 +79,10 @@ void func_088652DC(Unk089BB034 *arg0) {
 }
 
 }
+
+#define MTX_ROTATE_Z func_088653D0
+#define MTX_ROTATE_X func_08865480
+#define MTX_ROTATE_Y func_08865530
+#define MTX_IDENTITY func_088655E0
+#define MTX_ANGLES func_088655F8
+#include "unk_mtx_rotate.h"

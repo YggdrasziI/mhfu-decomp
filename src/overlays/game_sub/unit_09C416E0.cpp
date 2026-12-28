@@ -1,10 +1,13 @@
-/* unit_09C416E0: 0x09C416E0-0x09C41B00, overlay game_sub.ovl (ULES01213)
+/* unit_09C416E0: 0x09C416E0-0x09C41D78, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C416E0_game_sub.
+ * After it, the five copies of the inline functions of unk_mtx_rotate.h.
  */
 #include "unk_ground.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_mtx.h"
+
+extern "C" {
 
 /* func_09C416E0_game_sub: places the collision sphere of an object and
  * registers it in the grid (VFPU code in asm blocks). Structure and member
@@ -31,11 +34,11 @@ extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C38988_game_sub(UnkObj_A *o, s32 k, Sphere *out);
-extern void func_09C41D28_game_sub(Vec *out, Ang *a);
-extern void func_09C41D10_game_sub(Mtx *m);
-extern void func_09C41C60_game_sub(Mtx *dst, Mtx *src, f32 a);
-extern void func_09C41BB0_game_sub(Mtx *dst, Mtx *src, f32 a);
-extern void func_09C41B00_game_sub(Mtx *dst, Mtx *src, f32 a);
+extern void func_09C41D28_game_sub(Vec *, s32 *);
+extern void func_09C41D10_game_sub(Mtx *);
+extern void func_09C41C60_game_sub(Mtx *, Mtx *, f32);
+extern void func_09C41BB0_game_sub(Mtx *, Mtx *, f32);
+extern void func_09C41B00_game_sub(Mtx *, Mtx *, f32);
 extern void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, UnkObj_A *ctx);
 extern void func_09C38AA8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, UnkObj_A *ctx);
 
@@ -135,7 +138,7 @@ void func_09C416E0_game_sub(UnkObj_A *o, s32 keep) {
         ang.x = 0;
         ang.y = o->unk1F4;
         ang.z = 0;
-        func_09C41D28_game_sub(&rot, &ang);
+        func_09C41D28_game_sub(&rot, (s32 *)&ang);
         func_09C41D10_game_sub(&m);
         func_09C41C60_game_sub(&m, &m, rot.y);
         func_09C41BB0_game_sub(&m, &m, rot.x);
@@ -179,3 +182,12 @@ void func_09C416E0_game_sub(UnkObj_A *o, s32 keep) {
         func_09C38AA8_game_sub(D_09D1A060_game_sub, &from, &pos, r, mask, o);
     }
 }
+
+}
+
+#define MTX_ROTATE_Z func_09C41B00_game_sub
+#define MTX_ROTATE_X func_09C41BB0_game_sub
+#define MTX_ROTATE_Y func_09C41C60_game_sub
+#define MTX_IDENTITY func_09C41D10_game_sub
+#define MTX_ANGLES func_09C41D28_game_sub
+#include "unk_mtx_rotate.h"

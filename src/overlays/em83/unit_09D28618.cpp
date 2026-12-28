@@ -1,9 +1,12 @@
 /* unit_09D28618: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D28618_em83.
+ * After it, the five copies of the inline functions of unk_mtx_rotate.h.
  */
 #include "unk_game.h"
 #include "unk_objects.h"
 #include "unk_mtx.h"
+
+extern "C" {
 
 /* func_09D28618_em83: every fourth frame, effect 0x21 at the object's position
  * (height from +0x2A0 and +0x2A8), moved by an offset turned by the object's
@@ -19,11 +22,11 @@ extern Vec D_09D2D180_em83;
 
 extern void func_09C7F568(Vec *pos, u8 kind, u8 a, f32 f, u8 b);
 extern void func_09D28420_em83(UnkObj_A *, s32, s32);
-extern void func_09D28800_em83(f32 *, f32 *, f32);
-extern void func_09D288B0_em83(f32 *, f32 *, f32);
-extern void func_09D28960_em83(f32 *, f32 *, f32);
-extern void func_09D28A10_em83(f32 *);
-extern void func_09D28A28_em83(f32 *, u16 *);
+extern void func_09D28800_em83(Mtx *, Mtx *, f32);
+extern void func_09D288B0_em83(Mtx *, Mtx *, f32);
+extern void func_09D28960_em83(Mtx *, Mtx *, f32);
+extern void func_09D28A10_em83(Mtx *);
+extern void func_09D28A28_em83(Vec *, s32 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -91,13 +94,22 @@ void func_09D28618_em83(Unk09AC46B0 *p, s32 kind) {
     } else {
         vec_set(&off, 0.0f, 0.0f, -600.0f, 0.0f);
     }
-    func_09D28A28_em83((f32 *)&ang, (u16 *)&p->unk1F0);
-    func_09D28A10_em83(m.m);
-    func_09D28960_em83(m.m, m.m, ang.y);
-    func_09D288B0_em83(m.m, m.m, ang.x);
-    func_09D28800_em83(m.m, m.m, ang.z);
+    func_09D28A28_em83(&ang, &p->unk1F0);
+    func_09D28A10_em83(&m);
+    func_09D28960_em83(&m, &m, ang.y);
+    func_09D288B0_em83(&m, &m, ang.x);
+    func_09D28800_em83(&m, &m, ang.z);
     vec_xform(&m, &off, &r);
     vec_add(&pos, &r);
     func_09C7F568(&pos, 0x21, p->unk1E8, 1.0f, 0);
     func_09D28420_em83((UnkObj_A *)p, 0x1B, 6);
 }
+
+}
+
+#define MTX_ROTATE_Z func_09D28800_em83
+#define MTX_ROTATE_X func_09D288B0_em83
+#define MTX_ROTATE_Y func_09D28960_em83
+#define MTX_IDENTITY func_09D28A10_em83
+#define MTX_ANGLES func_09D28A28_em83
+#include "unk_mtx_rotate.h"

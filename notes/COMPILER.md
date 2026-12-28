@@ -551,16 +551,28 @@ deeper than the level would tell them apart.
 
 ### Copies of the inline functions, and `dont_inline` (2026-12-28)
 
-The compiler makes a copy of an inline function that is called and not put in line, after the first function that calls it;
-the copies follow the reverse order of the calls. `func_09AB3FE8_game_task` is followed in this way by the nine small functions
-that it calls, and `func_09AB4368_game_task` by `func_09AB4630_game_task`, the only one that it does not share. With the small
-functions `inline` and `#pragma dont_inline on` around the two large ones, the 12 functions have the same code and the same
-order. Without the pragma, no form tried gives `func_09AB4308_game_task` (a constructor with the one of its base inside) and
-the call of the same base constructor in `func_09AB4368_game_task`. That the original had this pragma, rather than a setting
-with the same effect, is a hypothesis.
+The compiler makes a copy of an inline function that is called and not put in line, after the functions that call it. Two
+forms give a call:
 
-`func_088DC40C` (`BOOT.BIN`) and `func_09ADB7E0_lobby_task` have the same functions after them, in the same order; written in
-the same way, their 10 functions each have the same code too. These three units are the only ones with an inlining pragma.
+- the inline function is declared before its caller and defined after it: the call stays, and the copies follow the order of
+  the definitions, after the last function of the unit;
+- `#pragma dont_inline on` around the caller: each copy comes after the first function that calls it, in the reverse order
+  of the calls.
+
+Search over all the modules for runs of small functions after their caller, called by no function before it. Two
+groups have the same code everywhere: five rotations of a matrix (44, 44, 44, 6 and 20 instructions; 10 places) and a square
+root with an arc tangent (10 and 91; 11 places). Of the 13 places that had one unit for each function, 11 are now written with the
+first form and one common header for each group (`unk_mtx_rotate.h`, `unk_atan2.h`): same code, 37 units fewer. The two
+others (`func_09AB9070_game_task`, `func_09B948F0_game_task`) give the same code too, but objdiff does not compare the jump
+tables of their unit any more once it has several functions: left as they were. The other 8 places are inside units with
+more functions after them, and keep their own definitions. Short runs alone prove nothing: runs
+in the order of the calls are more frequent than in the reverse one.
+
+`func_088DC40C` (`BOOT.BIN`), `func_09ADB7E0_lobby_task` and `func_09AB3FE8_game_task` build the nodes of a skeleton, and are
+followed by the small functions that they call; the first two use the first form. `func_09AB3FE8_game_task` shares them with
+`func_09AB4368_game_task`, and its copies lie between the two: only the pragma gives that order, with
+`func_09AB4308_game_task` (a constructor with the one of its base inside). It is the only unit with an inlining pragma. Which
+of the two forms the original had is not known.
 
 ### No RTTI (2026-12-25)
 

@@ -1,8 +1,11 @@
 /* unit_09D1F648: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1F648_em59.
+ * After it, the five copies of the inline functions of unk_mtx_rotate.h.
  */
 #include "unk_objects.h"
 #include "unk_mtx.h"
+
+extern "C" {
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
@@ -16,11 +19,11 @@ typedef struct IVec {
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1DFA8_em59(Unk09AC46B0 *p);
-extern void func_09D1F810_em59(f32 *dst, f32 *src, f32 ang);
-extern void func_09D1F8C0_em59(f32 *dst, f32 *src, f32 ang);
-extern void func_09D1F970_em59(f32 *dst, f32 *src, f32 ang);
-extern void func_09D1FA20_em59(f32 *dst);
-extern void func_09D1FA38_em59(f32 *arg0, u16 *arg1);
+extern void func_09D1F810_em59(Mtx *, Mtx *, f32);
+extern void func_09D1F8C0_em59(Mtx *, Mtx *, f32);
+extern void func_09D1F970_em59(Mtx *, Mtx *, f32);
+extern void func_09D1FA20_em59(Mtx *);
+extern void func_09D1FA38_em59(Vec *, s32 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -70,11 +73,11 @@ void func_09D1F648_em59(Unk09AC46B0 *p) {
             rot.y = p->unk1F4;
             rot.z = 0;
             vec_set(&v, 0.0f, 0.0f, -139.46705f, 1.0f);
-            func_09D1FA38_em59(&ang.x, (u16 *)&rot);
-            func_09D1FA20_em59(m.m);
-            func_09D1F970_em59(m.m, m.m, ang.y);
-            func_09D1F8C0_em59(m.m, m.m, ang.x);
-            func_09D1F810_em59(m.m, m.m, ang.z);
+            func_09D1FA38_em59(&ang, (s32 *)&rot);
+            func_09D1FA20_em59(&m);
+            func_09D1F970_em59(&m, &m, ang.y);
+            func_09D1F8C0_em59(&m, &m, ang.x);
+            func_09D1F810_em59(&m, &m, ang.z);
             vec_xform(&m, &v, &out);
             p->unk200.x += out.x;
             p->unk200.z += out.z;
@@ -89,3 +92,12 @@ void func_09D1F648_em59(Unk09AC46B0 *p) {
         break;
     }
 }
+
+}
+
+#define MTX_ROTATE_Z func_09D1F810_em59
+#define MTX_ROTATE_X func_09D1F8C0_em59
+#define MTX_ROTATE_Y func_09D1F970_em59
+#define MTX_IDENTITY func_09D1FA20_em59
+#define MTX_ANGLES func_09D1FA38_em59
+#include "unk_mtx_rotate.h"

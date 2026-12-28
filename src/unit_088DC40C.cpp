@@ -7,16 +7,13 @@
  * 1 / (arg3, arg4, arg5) to the roots.
  *
  * Bounds (hypothesis): this function, then the inline functions that it calls. The compiler makes a
- * copy of each of these after it, in the reverse order of the calls; the constructor of a node is one of
- * them.
- *
- * dont_inline: hypothesis, see "Copies of the inline functions" in notes/COMPILER.md.
+ * copy of each of these after it, in the order of their definitions; the constructor of a node is one
+ * of them.
  */
 
 #include "unk_model.h"
 #include "unk_objects.h"
 #include "unk_model_size.h"
-#include "unk_model_new.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -38,46 +35,15 @@ extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
 extern void func_088642FC(UnkObj_A_80 *);
 
-static inline void func_088DC6D0(float *m) {
-    asm {
-        vmidt.q E000
-        sv.q C000, 0(m)
-        sv.q C010, 0x10(m)
-        sv.q C020, 0x20(m)
-        sv.q C030, 0x30(m)
-    }
-}
+static inline void func_088DC6D0(float *m);
+inline Unk0886005C_1 *func_088DC6E8(UnkObj_A_80_110 *a, Unk0886005C_1 *b);
+inline void func_088DC6F4(UnkObj_A_80_110 *self, UnkObj_A_80_110 *value);
+inline void func_088DC6FC(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value);
+inline void func_088DC704(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value);
+inline Unk0886005C_1 *func_088DC70C(UnkObj_A_80_110 *a, Header *b);
+inline Header *func_088DC718(UnkObj_A_80_110 *obj, char *p);
+inline s32 func_088DC748(char *arg0);
 
-inline Unk0886005C_1 *func_088DC6E8(UnkObj_A_80_110 *a, Unk0886005C_1 *b) {
-    return (Unk0886005C_1 *)((char *)b + b->unk8);
-}
-
-inline void func_088DC6F4(UnkObj_A_80_110 *self, UnkObj_A_80_110 *value) {
-    self->unk148 = value;
-}
-
-inline void func_088DC6FC(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
-    obj->unk14C = value;
-}
-
-inline void func_088DC704(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
-    obj->unk144 = value;
-}
-
-inline Unk0886005C_1 *func_088DC70C(UnkObj_A_80_110 *a, Header *b) {
-    return (Unk0886005C_1 *)((char *)b + b->unk8);
-}
-
-inline Header *func_088DC718(UnkObj_A_80_110 *obj, char *p) {
-    return (Header *)(p + 0xC);
-}
-
-inline s32 func_088DC748(char *arg0) {
-    s32 var_v0;
-    return node_count((UnkObj_A_50_0 *)arg0);
-}
-
-#pragma dont_inline on
 s32 func_088DC40C(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
@@ -133,6 +99,51 @@ s32 func_088DC40C(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float ar
     }
     return 0;
 }
-#pragma dont_inline off
+
+/* The inline functions: after the function that calls them, which would have them inside otherwise. */
+static inline void func_088DC6D0(float *m) {
+    asm {
+        vmidt.q E000
+        sv.q C000, 0(m)
+        sv.q C010, 0x10(m)
+        sv.q C020, 0x20(m)
+        sv.q C030, 0x30(m)
+    }
+}
+
+inline Unk0886005C_1 *func_088DC6E8(UnkObj_A_80_110 *a, Unk0886005C_1 *b) {
+    return (Unk0886005C_1 *)((char *)b + b->unk8);
+}
+
+inline void func_088DC6F4(UnkObj_A_80_110 *self, UnkObj_A_80_110 *value) {
+    self->unk148 = value;
+}
+
+inline void func_088DC6FC(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
+    obj->unk14C = value;
+}
+
+inline void func_088DC704(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
+    obj->unk144 = value;
+}
+
+inline Unk0886005C_1 *func_088DC70C(UnkObj_A_80_110 *a, Header *b) {
+    return (Unk0886005C_1 *)((char *)b + b->unk8);
+}
+
+inline Header *func_088DC718(UnkObj_A_80_110 *obj, char *p) {
+    return (Header *)(p + 0xC);
+}
+
+}
+
+#include "unk_model_new.h"
+
+extern "C" {
+
+inline s32 func_088DC748(char *arg0) {
+    s32 var_v0;
+    return node_count((UnkObj_A_50_0 *)arg0);
+}
 
 }

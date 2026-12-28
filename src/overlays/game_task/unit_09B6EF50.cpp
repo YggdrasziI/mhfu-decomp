@@ -1,5 +1,6 @@
 /* unit_09B6EF50: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6EF50_game_task.
+ * After it, the two copies of the inline functions of unk_atan2.h.
  */
 #include "unk_lists.h"
 #include "unk_main.h"
@@ -189,3 +190,7 @@ void Unk089BD3A0::vfunc_34() {
 }
 
 }
+
+#define VFPU_SQRT func_09B6F5E8_game_task
+#define VFPU_ATAN2 func_09B6F610_game_task
+#include "unk_atan2.h"

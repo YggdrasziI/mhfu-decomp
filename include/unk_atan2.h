@@ -1,16 +1,7 @@
-/* unit_09CB8B68: 0x09CB8B68-0x09CB8CD8, overlay game_sub.ovl (ULES01213)
- *
- * Bounds (hypothesis): one function, func_09CB8B68_game_sub.
- */
-
-/* func_09CB8B68_game_sub (game_sub.ovl, ULES01213)
- *
- * atan2(y, x) on the VFPU (same asm block as func_09CB2178_game_sub,
- * func_09CA2598_game_sub and the atan2 helper of unit_09C42CA0, here as a
- * function of its own).
- */
-
-typedef float f32;
+/* Square root and arc tangent on the VFPU: two inline functions of which the compiler makes a copy after the function that
+ * calls them. The same copies are in three overlays. Not an ordinary header: a unit includes it at its end, after the
+ * caller (which would have them inside otherwise), with the names of its copies in VFPU_SQRT and VFPU_ATAN2. That the
+ * original had one common definition is a hypothesis. */
 
 /* The compiler's assembler has no syntax for these prefixes and constant. */
 #define VPFXS_ABS .word 0xDC000FE4
@@ -21,11 +12,29 @@ typedef float f32;
 #define VPFXD_SAT_Y .word 0xDE000004
 #define VFIM_S010_M1 .word 0xDF81BC00
 
-f32 func_09CB8B68_game_sub(f32 y, f32 x) {
-    f32 r;
-    f32 *pr = &r;
-    f32 *py = &y;
-    f32 *px = &x;
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+inline float VFPU_SQRT(float x) {
+    float r;
+    float *pr = &r;
+    float *px = &x;
+
+    asm {
+        lv.s S000, 0(px)
+        vsqrt.s S000, S000
+        sv.s S000, 0(pr)
+    }
+    return r;
+}
+
+/* The angle of (x, y) */
+inline float VFPU_ATAN2(float y, float x) {
+    float r;
+    float *pr = &r;
+    float *py = &y;
+    float *px = &x;
     asm {
         .set noreorder
         lv.s S000, 0(py)
@@ -120,3 +129,7 @@ f32 func_09CB8B68_game_sub(f32 y, f32 x) {
     }
     return r;
 }
+
+#ifdef __cplusplus
+}
+#endif
