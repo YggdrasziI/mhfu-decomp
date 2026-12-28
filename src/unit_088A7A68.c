@@ -7,11 +7,11 @@
 #include "unk_peer.h"
 
 extern int memcpy(void *, void *, s32);
-extern s32 func_088A8018(char *, s32, s32);
+extern s32 func_088A8018(Session *, s32, s32);
 extern s32 D_09A11EE8;
 extern s32 func_088AD0F0(s32);
 
-s32 func_088A7A68(char *arg0, u8 *arg1) {
+s32 func_088A7A68(Session *arg0, u8 *arg1) {
     SendBuf *g;
     s32 n;
 

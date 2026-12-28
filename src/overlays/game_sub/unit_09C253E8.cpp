@@ -124,12 +124,12 @@ void func_09C253E8_game_sub(Unk09CFBBC8 *arg0)
     sel = (u8)i;
     for (j = 0; j < 3; j = (u8)(j + 1), y += box.unk10) {
         func_08890E38(D_08A631A8, 0);
-        if (((char *)D_089CC438)[(u8)j * 0x70 + 0x69BEC] != 0) {
+        if (D_089CC438->unk4A0.unk6974C[(u8)j].unk0 != 0) {
             if (sel == (u8)j) {
                 func_08890E38(D_08A631A8, 5);
             }
             func_08891474(D_08A631A8, (s16)box.unkC, (s16)y,
-                          func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)((char *)D_089CC438 + (u8)j * 0x70 + 0x69BED)]));
+                          func_09A7B790(D_09B22D70, D_09B05300[D_089CC438->unk4A0.unk6974C[(u8)j].unk1]));
         } else {
             func_08891474(D_08A631A8, (s16)box.unkC, (s16)y, func_0885151C(D_089CC438, D_089AC876));
         }

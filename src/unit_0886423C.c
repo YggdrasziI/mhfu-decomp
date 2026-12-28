@@ -23,9 +23,9 @@ void func_0886423C(UnkObj_A_80 *arg0, char *arg1, s32 arg2, f32 arg3) {
     arg0->unk10[arg2].unk2C |= 1;
     arg0->unk10[arg2].unk0 = arg3;
     arg0->unk10[arg2].unk4 = 2.0f;
-    arg0->unk10[arg2].unk8 = *(f32 *)(arg1 + 0x10);
+    arg0->unk10[arg2].unk8 = ((UnkObj_A_50_0 *) arg1)->unk10[0];
     arg0->unk10[arg2].unkC = func_0886025C((arg0->unk110[0]), arg1);
-    if (*(s32 *)(arg1 + 0xC) != 0) {
+    if (((UnkObj_A_50_0 *) arg1)->unkC != 0) {
         arg0->unk10[arg2].unk2C |= 2;
     } else {
         arg0->unk10[arg2].unk2C &= ~2;

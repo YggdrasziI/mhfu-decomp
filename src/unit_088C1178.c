@@ -33,15 +33,13 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_088C1178(Unk09A44C60 *arg0, s16 sel) {
     s32 i;
-    s32 off;
     Unk088CE05C *o;
     s16 a;
     s32 v;
 
     i = 0;
-    off = 0;
     do {
-        if (*(u8 *) ((char *)D_089CC438 + off + 0x30) != 0) {
+        if (D_089CC438->unk30[i].unk0 != 0) {
             o = func_088DCEBC(D_09A4F0C4, i);
             if (i == sel) {
                 o->unk4 &= ~4;
@@ -65,7 +63,6 @@ void func_088C1178(Unk09A44C60 *arg0, s16 sel) {
             }
         }
         i++;
-        off += 0x8C;
     } while (i < 3);
     func_088DB068(D_09A4F0C4);
     func_088DB338(D_09A4F0C4);

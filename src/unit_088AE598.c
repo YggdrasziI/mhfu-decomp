@@ -4,6 +4,7 @@
  */
 
 #include "unk_types_boot.h"
+#include "unk_net.h"
 
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -25,7 +26,7 @@ void func_088AE598(char *arg0) {
     func_088B01BC(0, 0);
     func_088AFE90(temp_s0, 0xA);
     func_088B0284(temp_s0, &D_09A2851C.unk360.unk8);
-    func_088B00DC(temp_s0, arg0, *(u16 *)(arg0 + 0x300));
+    func_088B00DC(temp_s0, arg0, ((Unk088B099C_0 *) arg0)->unk300);
     func_088AFFD0(temp_s0);
     func_088B012C(temp_s0);
 }

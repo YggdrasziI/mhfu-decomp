@@ -35,9 +35,7 @@ extern "C" void func_09AA16F8_lobby_task(Unk09B23698 *arg0, u8 arg1) {
     case 2:
     case 3:
     case 4: {
-        s32 off = arg1 * 0xC;
-
-        *(Unk089CC438_4C0 *)&arg0->unk52 = *(Unk089CC438_4C0 *)((char *)D_089CC438 + off + 0x4CC);
+        *(Unk089CC438_4C0 *)&arg0->unk52 = (&D_089CC438->unk4A0.unk20[1])[arg1];
         break;
     }
     }

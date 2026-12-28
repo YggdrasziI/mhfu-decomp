@@ -7,6 +7,7 @@
 #include "unk_lobby.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef short s16;
@@ -62,7 +63,7 @@ s32 func_09A612E0_lobby_task(Unk09B22D70_12B10 *arg0) {
     arg0->unkA = n;
     npc = (Unk09A652A0 *)func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1D);
     if (npc != 0) {
-        *(s16 *)((char *)npc + 0x4F2) = 0;
+        ((Unk089BB034 *) npc)->unk4F2 = 0;
         if (func_08865CB8((UnkObj_A *)npc, 0, 0x90) == 1) {
             arg0->unk12 = 8;
             arg0->unk2 = 1;

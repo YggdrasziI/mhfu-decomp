@@ -38,7 +38,7 @@ void func_088B2C20(Unk088B48A4_0 *arg0) {
     Unk09A2887C *rec;
 
     arg0->unk22++;
-    *(s32 *) ((char *)arg0 + 0x10) = 0;
+    arg0->unk10 = 0;
     arg0->unk23 = 0;
     arg0->unkC = 0x3C;
     n = 0;

@@ -23,8 +23,8 @@ void func_0886691C(Unk08A62C5C *arg0, Unk08A62C5C_800A8 *arg1) {
             break;
         case 2:
             if (arg1->unk4 != -1) {
-                *(char **)(p4 + 0x80258) = func_08866BD4(arg0, arg1->unk4);
-                *(s32 *)(p4 + 0x80318) = arg1->unk4;
+                ((Unk08A62C5C *) p4)->unk80258[0] = func_08866BD4(arg0, arg1->unk4);
+                ((Unk08A62C5C *) p4)->unk80318[0] = arg1->unk4;
             }
             p8->unk800A8[0].unk0 = arg1->unk0;
             p8->unk800A8[0].unk4 = arg1->unk4;

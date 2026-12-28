@@ -175,7 +175,7 @@ void func_0888A8C0(Unk089CBBE4_B0 *arg0, Unk089CBBE4_B0_A0_4_10 *arg1) {
     switch (arg1->unk31[i]) {
     case 0:
         p = arg1->unk4[i];
-        if (*(u8 *)(p + 0x1E8) == 4) {
+        if (((Unk09AC46B0 *) p)->unk1E8 == 4) {
             vec_blend_mid(&base->unk200, &arg1->unk20, (Vec *)(p + 0x200), 0.5f, 0.5f);
             arg1->unk20.y += 64.0f;
         } else {

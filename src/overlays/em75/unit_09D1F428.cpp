@@ -119,8 +119,8 @@ static inline void vec_rot_y(Vec *v, f32 ang) {
 }
 
 static inline s32 frame_scaled(UnkObj_A *p, f32 t) {
-    if (*(f32 *)((char *)p + 0x4B0) != 1.0f && t == 2.0f) {
-        t *= *(f32 *)((char *)p + 0x4B0);
+    if (((Unk09AC46B0 *) p)->unk4B0 != 1.0f && t == 2.0f) {
+        t *= ((Unk09AC46B0 *) p)->unk4B0;
     }
     return func_08864348(&p->unk80, 0, t);
 }

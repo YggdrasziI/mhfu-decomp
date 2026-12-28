@@ -17,5 +17,5 @@ char *func_08869880(Unk08A62C7C *arg0) {
     if (D_089CC438->unk6AF12 == 0) {
         return 0;
     }
-    return *(char **)((char *)p + 8) + arg0->unk50;
+    return (char *) p->unk8 + arg0->unk50;
 }

@@ -157,7 +157,7 @@ void func_09C72700_game_sub(Unk09D19760_19030_0 *o, char *ent, s32 c, s32 kind) 
     Vec out;
 
     o->unk24 = kind;
-    o->unk3A = *(s32 *)(ent + 0x1F4);
+    o->unk3A = ((Unk088CE05C *) ent)->unk1F4;
     switch (o->unk24) {
     case 0:
     case 3:
@@ -184,7 +184,7 @@ void func_09C72700_game_sub(Unk09D19760_19030_0 *o, char *ent, s32 c, s32 kind) 
         o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - m->m[14]), out.x - m->m[12]) / 6.2831855f) + 0x4000;
         break;
     case 0x1A:
-        o->unk40 = *(u8 *)(ent + 0x5C9);
+        o->unk40 = ((Unk088CE05C *) ent)->unk5C9;
         break;
     }
     *(char **)&o->unkC = ent;

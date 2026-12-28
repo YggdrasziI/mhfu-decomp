@@ -258,7 +258,7 @@ s32 func_088BA870(Unk09A44C60 *p) {
             D_089CC438->unk6ADF4 |= p->unk94C->unk1C;
             D_089CC438->unk6ADF8 |= p->unk94C->unk20;
             q = (char *)D_089CC438;
-            if (!func_0884FB38((Unk089CC438 *)q, 0xCA) && (*(s32 *)(q + 0x6ADF8) & 0x1000000)) {
+            if (!func_0884FB38((Unk089CC438 *)q, 0xCA) && (((Unk089CC438 *)q)->unk6ADF8 & 0x1000000)) {
                 func_0884FC0C((Unk089CC438 *)q, 0xBB8);
                 func_0884FAC4((Unk089CC438 *)q, 0xCA);
             }

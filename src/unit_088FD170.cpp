@@ -469,7 +469,7 @@ void func_088FD170(Unk09A5242C *arg0) {
         e = &D_089CC438->unk4A0.unk6974C[i];
         if (*(s8 *)e != 0) {
             sum += func_088581C0(D_089CC438, (u16)e->unk2A);
-            if (((u64)*(u32 *)&e->unk3C + ((u64)*(u32 *)((char *)e + 0x40) << 32)) == 0xFFFFFFFFFULL
+            if (((u64)e->unk3C.unk0[0] + ((u64)e->unk3C.unk0[1] << 32)) == 0xFFFFFFFFFULL
                 && memcmp((char *)&D_089CC438->unk4A0.unk672B8, &e->unk4E, 0x12) == 0) {
                 found = 1;
             }

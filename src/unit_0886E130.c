@@ -6,6 +6,7 @@
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_types_boot.h"
+#include "unk_objects.h"
 
 /* func_0886E130: flags an entry, plays a sound by kind, sends message 0x14. */
 
@@ -47,7 +48,7 @@ void func_0886E130(Unk08A62C7C *arg0, s32 arg1, s32 arg2) {
     m.unk0 = 0x14;
     p = arg0->unk24;
     if (p != 0) {
-        m.unkA = *(s16 *)(p + 0x4AC);
+        m.unkA = ((Unk09AC46B0 *) p)->unk4AC;
     } else {
         m.unkA = -1;
     }

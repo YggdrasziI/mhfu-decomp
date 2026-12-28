@@ -120,8 +120,8 @@ static inline bool loading(Unk09A4F0D0 *t) {
     return func_088DDF10(t, 0xD) != 0 || func_088DDF10(t, 0xE) != 0 || func_088DDF10(t, 0xF) != 0;
 }
 
-static inline s32 net_flag(Unk089CC01C *p, s32 k) {
-    return (*(s32 *)((char *)p + 0x12C0) & k) != 0;
+static inline s32 net_flag(Unk09A0B544 *p, s32 k) {
+    return (p->unk12C0 & k) != 0;
 }
 
 void Unk09A0FDC4::func_09A6C668_lobby_task() {
@@ -219,7 +219,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
     case 11: {
         char *p = (char *)D_09A0B544;
 
-        if (net_flag((Unk089CC01C *)p, 8)) {
+        if (net_flag((Unk09A0B544 *)p, 8)) {
             break;
         }
         func_08899BB0((Unk09A0B544 *)p);
@@ -227,7 +227,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
         break;
     }
     case 12:
-        if (net_flag((Unk089CC01C *)D_09A0B544, 0x20)) {
+        if (net_flag(D_09A0B544, 0x20)) {
             break;
         }
         STATE(this)++;

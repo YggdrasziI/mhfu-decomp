@@ -89,7 +89,8 @@ typedef struct Unk08A62C7C_768 {
 /* the head of the file of the quest, D_08A5C440: 0x6800 bytes (func_09A8E188_lobby_task); the first fields are offsets in it */
 typedef struct Unk08A62C7C_4C {
     /* 0x0 */ int unk0; /* Unk08A62C7C_68 */
-    char pad4[0x8];
+    char pad4[0x4];
+    /* 0x8 */ int unk8; /* offset in the file (func_08869880) */
     /* 0xC */ int unkC;
     /* 0x10 */ int unk10;
     /* 0x14 */ int unk14; /* Unk08A62C7C_71C */

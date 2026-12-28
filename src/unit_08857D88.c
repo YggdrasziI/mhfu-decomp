@@ -12,7 +12,7 @@ typedef unsigned long long u64;
  * high; not 8-byte aligned). Rebuilding it with a 64-bit add keeps the
  * `addu v1, v0, zero` of the low word; the high-word load is dead. */
 s32 func_08857D88(Unk089CC438 *arg0, Unk089CC438_696FC *arg1) {
-    u64 v = *(u32 *)&arg1->unk34 + ((u64)*(u32 *)((char *)arg1 + 0x38) << 32);
+    u64 v = arg1->unk34.unk0[0] + ((u64) arg1->unk34.unk0[1] << 32);
 
     if (v & 0x400) return 1;
     if (v & 0x800) return 2;

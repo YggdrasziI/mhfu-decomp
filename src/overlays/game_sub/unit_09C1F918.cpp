@@ -44,7 +44,7 @@ void Unk09CFBBC8::func_09C1F918_game_sub() {
             do {
                 e = &D_089CC438->unk4A0.unk6974C[i];
                 if (*(s8 *)e != 0
-                    && *(u32 *)&e->unk3C + ((u64)*(u32 *)((char *)e + 0x40) << 32) == 0xFFFFFFFFFULL
+                    && e->unk3C.unk0[0] + ((u64) e->unk3C.unk0[1] << 32) == 0xFFFFFFFFFULL
                     && memcmp((char *)&D_089CC438->unk4A0.unk672B8, &e->unk4E, 0x12) == 0) {
                     func_088551F0(D_089CC438, 0x2B);
                     func_08830728(D_089CBBEC, 7, 0x2B, 0);

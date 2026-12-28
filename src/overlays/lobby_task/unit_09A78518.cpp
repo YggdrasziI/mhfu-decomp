@@ -86,7 +86,7 @@ static inline s32 online(void) {
 }
 
 static inline s32 pending(char *p) {
-    return *(s32 *)(p + 0x12C0) != 0;
+    return ((Unk09A0B544 *) p)->unk12C0 != 0;
 }
 
 void Unk09A0FDC4::func_09A78518_lobby_task() {

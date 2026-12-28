@@ -31,7 +31,7 @@ void func_0886CADC(Unk08A62C7C *arg0) {
 
     for (i = 0; i < arg0->unk21; i++) {
         e = (Ent *)&D_09A4F060->unk4[D_08A62C9C[i]];
-        if (*(u16 *)((char *)e + 0x10) == 0xFFFF) {
+        if (((Unk09A4F060_4 *) e)->unk10 == 0xFFFF) {
             continue;
         }
         if (e->timer == 0) {

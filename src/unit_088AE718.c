@@ -8,6 +8,7 @@
  */
 
 #include "unk_types_boot.h"
+#include "unk_net.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -33,7 +34,7 @@ void func_088AE718(Unk088B21D0_0 *arg0, char *arg1, char *arg2) {
     func_088B01BC(1, arg1);
     func_088AFE90(h, 0xC);
     func_088B0284(h, &D_09A2851C.unk360.unk8);
-    func_088B00DC(h, arg2, *(u16 *) (arg2 + 0x300));
+    func_088B00DC(h, arg2, ((Unk088B099C_0 *) arg2)->unk300);
     func_088AFFD0(h);
     if (func_088B012C(h) == 0) {
         id = h->unk4.unk0;

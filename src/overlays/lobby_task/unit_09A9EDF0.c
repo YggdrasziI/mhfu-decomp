@@ -5,6 +5,7 @@
 #include "unk_shop.h"
 #include "unk_lobby.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -19,15 +20,15 @@ extern char *func_09ADC408_lobby_task(Unk09B23A98 *, s32);
 
 void func_09A9EDF0_lobby_task(Unk09B22D70 *p) {
     s32 i;
-    UnkObj_A *e;
+    Unk089BB034 *e;
 
     for (i = 0; i < 20; i++) {
-        e = (UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, i);
+        e = (Unk089BB034 *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, i);
         if (e == 0) {
             break;
         }
         if (e->unk4 & 1) {
-            *(s8 *)((char *)e + 0x483) = 0;
+            e->unk483 = 0;
         }
     }
 }

@@ -33,7 +33,7 @@ typedef struct UnkObj_A_50_0 {
     /* 0x0 */ int unk0; /* highest bit: one node less, in a skeleton */
     /* 0x4 */ int unk4; /* number of nodes, in a skeleton */
     /* 0x8 */ int unk8; /* size */
-    char padC[0x4];
+    /* 0xC */ int unkC; /* not 0: the motion loops (func_08863E70) */
     /* 0x10 */ float unk10[3];
     /* 0x1C */ unsigned short unk1C; /* number of groups */
     /* 0x1E */ unsigned short unk1E; /* number of materials */

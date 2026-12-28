@@ -116,8 +116,8 @@ void Unk09A0FDC4::func_09A6FB20_lobby_task() {
             }
         }
         func_09A7B7F0_lobby_task(D_09B22D70_lobby_task, 0xD, 0);
-        for (i = 1, off = 0x8C; i < 6; i++, off += 0x8C) {
-            *(u8 *)((char *)D_089CC438 + off + 0x30) = 0;
+        for (i = 1; i < 6; i++) {
+            D_089CC438->unk30[i].unk0 = 0;
             func_088DB534(D_09A4F0C4, i);
             func_088DBE70(D_09A4F0C4, i);
             if (func_088DCEBC(D_09A4F0C4, i) != 0) {

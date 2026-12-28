@@ -118,15 +118,12 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
             if ((bool) (q->unk614 & 4) == 1) {
                 s32 count;
                 u32 i;
-                char *rec;
 
                 count = 0;
-                rec = (char *)D_089CC438;
                 for (i = 0; i < 13; i++) {
-                    if (*(s8 *)(rec + 0x69BEC) != 0) {
+                    if (D_089CC438->unk4A0.unk6974C[i].unk0 != 0) {
                         count++;
                     }
-                    rec += 0x70;
                 }
                 if ((u8) count != 0) {
                     switch (arg0->unk57F) {
@@ -167,16 +164,13 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
         } else {
             s32 count;
             u32 i;
-            char *rec;
 
             func_0881C2E4(arg0, &arg0->unk57F, arg1, 3);
             count = 0;
-            rec = (char *)D_089CC438;
             for (i = 0; i < 13; i++) {
-                if (*(s8 *)(rec + 0x69BEC) != 0) {
+                if (D_089CC438->unk4A0.unk6974C[i].unk0 != 0) {
                     count++;
                 }
-                rec += 0x70;
             }
             if ((u8) count != 0) {
                 arg0->unk5FC = arg0->unk57F + 0x12;

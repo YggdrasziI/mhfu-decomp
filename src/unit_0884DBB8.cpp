@@ -41,7 +41,7 @@ void Unk089BAAA8::vfunc_14() {
     switch (unk2FBE4) {
     case 0:
         p = (Unk089CC438 *)D_09A44C60;
-        if (*(u8 *)((char *)p + 0x970) == 0 && *(u8 *)((char *)p + 0x971) == 0 &&
+        if (((Unk09A44C60 *)p)->unk970 == 0 && ((Unk09A44C60 *)p)->unk971 == 0 &&
             unk2FBE0 != 0) {
             D_089CC438->unk6ADDE = 0;
             if (unk2FBDC != 0) {

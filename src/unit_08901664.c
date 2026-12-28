@@ -35,7 +35,7 @@ s32 func_08901664(Unk09A5242C *arg0, s8 arg1, s8 arg2)
     s32 n;
     u8 key;
     u8 count;
-    u8 *p;
+    Unk089CC438_4C0 *p;
     s32 i;
     s32 found;
     u16 *list;
@@ -44,13 +44,13 @@ s32 func_08901664(Unk09A5242C *arg0, s8 arg1, s8 arg2)
     n = func_08850E58(D_089CC438) * 100;
     key = D_089B9140[arg1];
     count = 0;
-    p = (u8 *)D_089CC438->unk4A0.unkA8;
+    p = D_089CC438->unk4A0.unkA8;
     for (i = 0; i < n; i++) {
         list = D_089B9100[arg1];
         found = 0;
         if (list != 0) {
             for (j = 0; j < D_089B9150[arg1]; j++) {
-                if (p[1] == key && *(u16 *) (p + 2) == *list) {
+                if (p->unk1 == key && p->unk2 == *list) {
                     found = 1;
                     break;
                 }
@@ -62,17 +62,17 @@ s32 func_08901664(Unk09A5242C *arg0, s8 arg1, s8 arg2)
                     return 1;
                 }
             }
-            p += 0xC;
+            p++;
         } else {
-            if (key == p[1]) {
-                if ((u8) func_0885C83C(D_08A62C54, p[1], *(u16 *) (p + 2)) >= 8) {
+            if (key == p->unk1) {
+                if ((u8) func_0885C83C(D_08A62C54, p->unk1, p->unk2) >= 8) {
                     count++;
                     if (count >= arg2) {
                         return 1;
                     }
                 }
             }
-            p += 0xC;
+            p++;
         }
     }
     return 0;

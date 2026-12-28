@@ -59,12 +59,12 @@ void func_08863E70(UnkObj_A_80 *arg0, char *arg1, s32 arg2, s32 arg3, s32 arg4) 
         n = arg3 + 1;
         func_0885F9A0((arg0->unk110[0]), arg1, arg4, 0);
         e->unkC = func_0886025C((arg0->unk110[arg4]), arg1);
-        if (*(s32 *)(arg1 + 0xC) != 0) {
+        if (((UnkObj_A_50_0 *) arg1)->unkC != 0) {
             e->unk2C |= 2;
         } else {
             e->unk2C &= ~2;
         }
-        e->unk8 = *(f32 *)(arg1 + 0x10);
+        e->unk8 = ((UnkObj_A_50_0 *) arg1)->unk10[0];
         e->unk0 = (f32)arg2;
         e->unk28 = arg1;
         e->unk20 = n;
@@ -73,12 +73,12 @@ void func_08863E70(UnkObj_A_80 *arg0, char *arg1, s32 arg2, s32 arg3, s32 arg4) 
         func_0885F9A0((arg0->unk110[0]), arg1, arg4, 0);
 
         e->unkC = func_0886025C((arg0->unk110[arg4]), arg1);
-        if (*(s32 *)(arg1 + 0xC) != 0) {
+        if (((UnkObj_A_50_0 *) arg1)->unkC != 0) {
             e->unk2C |= 2;
         } else {
             e->unk2C &= ~2;
         }
-        e->unk8 = *(f32 *)(arg1 + 0x10);
+        e->unk8 = ((UnkObj_A_50_0 *) arg1)->unk10[0];
         e->unk0 = (f32)arg2;
         e->unk28 = arg1;
         e->unk20 = 0;

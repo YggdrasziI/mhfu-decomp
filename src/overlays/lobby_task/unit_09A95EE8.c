@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_village.h"
 #include "unk_lobby.h"
+#include "unk_classes.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -54,7 +55,7 @@ void func_09A95EE8_lobby_task(Unk09B22D70 *p, UnkObj_A *a1) {
                 l++;
             } while (i < 100);
             if (i != 100) {
-                if (*(s8 *)((char *)a1 + 0x483) == 0) {
+                if (((s8) ((Unk089BB034 *) a1)->unk483) == 0) {
                     p->unk2C.unk10 = l->id;
                 } else {
                     p->unk2C.unk10 = l->again;

@@ -100,7 +100,7 @@ static inline bool is_clear(Unk089BDDA0 *o) {
 }
 
 static inline bool is_f20(UnkObj_A *p) {
-    return (*(u32 *)((char *)p + 0x638) & 0x20) != 0;
+    return (((Unk09AC46B0 *) p)->unk638 & 0x20) != 0;
 }
 
 /* One helper per use: each owns its pointer-to-member constant, created in

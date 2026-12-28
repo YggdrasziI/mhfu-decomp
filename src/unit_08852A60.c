@@ -90,15 +90,15 @@ void func_08852A60(Unk089CC438 *arg0) {
         dst->unk3C[i].unk2 = src->unk2C[i].unk2;
         dst->unk3C[i].unk4 = src->unk2C[i].unk4;
         dst->unk3C[i].unk6 = src->unk2C[i].unk6;
-        dst->unk15[i][0] = ((u8 *)src + 0x6A79E)[i * 4 + 0];
-        dst->unk15[i][1] = ((u8 *)src + 0x6A79E)[i * 4 + 1];
-        dst->unk15[i][2] = ((u8 *)src + 0x6A79E)[i * 4 + 2];
-        dst->unk15[i][3] = ((u8 *)src + 0x6A79E)[i * 4 + 3];
+        dst->unk15[i][0] = ((Unk089CC438_4A0 *)src)->unk6A79E_0[i][0];
+        dst->unk15[i][1] = ((Unk089CC438_4A0 *)src)->unk6A79E_0[i][1];
+        dst->unk15[i][2] = ((Unk089CC438_4A0 *)src)->unk6A79E_0[i][2];
+        dst->unk15[i][3] = ((Unk089CC438_4A0 *)src)->unk6A79E_0[i][3];
     }
-    dst->unk78 = *((u8 *)src + 0x401C);
-    dst->unk7E = *(u16 *)((u8 *)src + 0x67352);
-    dst->unk7F = *(u16 *)((u8 *)src + 0x67354);
-    dst->unk80 = *(u16 *)((u8 *)src + 0x67356);
+    dst->unk78 = ((Unk089CC438_4A0 *)src)->unk401C;
+    dst->unk7E = ((Unk089CC438_4A0 *)src)->unk672B8.unk9A.unk0;
+    dst->unk7F = ((Unk089CC438_4A0 *)src)->unk672B8.unk9A.unk2;
+    dst->unk80 = ((Unk089CC438_4A0 *)src)->unk672B8.unk9A.unk4;
     dst->unk79[0] = arg0->unk4A0.unk69254.unk24E[0];
     dst->unk79[1] = arg0->unk4A0.unk69254.unk24E[1];
     dst->unk79[2] = arg0->unk4A0.unk69254.unk24E[2];

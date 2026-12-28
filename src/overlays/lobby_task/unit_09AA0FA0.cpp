@@ -86,9 +86,7 @@ extern "C" void func_09AA0FA0_lobby_task(Unk09B23698 *arg0) {
             }
         }
     } else {
-        s32 off = idx * 0xC;
-
-        arg0->unk5E = *(Unk089CC438_4C0 *)((char *)D_089CC438 + off + 0x548);
+        arg0->unk5E = D_089CC438->unk4A0.unkA8[idx];
         switch (arg0->unk22) {
         case 0:
             arg0->unk36 = 0;

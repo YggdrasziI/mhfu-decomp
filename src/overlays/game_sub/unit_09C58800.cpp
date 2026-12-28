@@ -69,7 +69,7 @@ void Unk089BDB98::vfunc_20() {
     case 0:
         if (this->unkC->unk1E9 != 0 ||
             (s32)(this->unkC->unk1E6 == D_089CC438->unk28) != 1 ||
-            (s32)(*(u8 *)((char *)this->unkC + 0x564) != 0) != 1) {
+            (s32)(((Unk09AC46B0 *) this->unkC)->unk564 != 0) != 1) {
             switch (this->unk24) {
             case 1:
                 this->unk10.x = *(f32 *)(func_08865F68(this->unkC, 10) + 0x30);

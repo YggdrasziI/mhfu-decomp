@@ -186,8 +186,8 @@ static inline u16 quest_id(void) {
     return (k != 0xFFFF) ? k : idx;
 }
 
-static inline u16 stage_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 stage_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline UnkObj_A_50 *get_a(Unk09D19760 *g, s32 i) {

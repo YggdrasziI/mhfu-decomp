@@ -137,7 +137,7 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, Unk088AB514_2 *arg2) {
             *(char **)&arg0->unk24 = 0;
             for (j = 0; j < 20; j++) {
                 f = (char *)get_entry(D_09C121B0, j);
-                if (f != 0 && *(s16 *)(f + 0x4AC) == arg2->unkA) {
+                if (f != 0 && ((Unk09AC46B0 *) f)->unk4AC == arg2->unkA) {
                     *(char **)&arg0->unk24 = f;
                     break;
                 }

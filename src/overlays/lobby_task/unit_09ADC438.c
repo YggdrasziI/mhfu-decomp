@@ -14,7 +14,7 @@ UnkObj_A *func_09ADC438_lobby_task(Unk09B23A98 *arg0, u8 arg1) {
 
     for (i = 0; i < arg0->unk5C; i++) {
         p = arg0->unkC[i];
-        if (*(u8 *)((char *)p + 0x480) == arg1) {
+        if (p->unk480 == arg1) {
             return p;
         }
     }

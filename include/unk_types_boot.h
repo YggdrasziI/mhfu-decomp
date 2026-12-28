@@ -190,7 +190,7 @@ typedef struct Unk088B48A4_0 {
     /* 0x4 */ void (*unk4)(Unk088B7078_4 *); /* called at the end */
     /* 0x8 */ int unk8; /* its argument */
     /* 0xC */ int unkC; /* turns left */
-    char pad10[0x4];
+    /* 0x10 */ int unk10;
     /* 0x14 */ int unk14; /* attempts left */
     char pad18[0x8];
     /* 0x20 */ unsigned char unk20; /* used */

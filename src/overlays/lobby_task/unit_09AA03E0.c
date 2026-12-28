@@ -147,7 +147,7 @@ void func_09AA03E0_lobby_task(Unk09B23698 *arg0) {
                 continue;
             }
         }
-        if ((1 << *(u8 *)(obj->unk0 + 0x4E0)) & (u8)func_0885DC30(D_08A62C54, &rec)) {
+        if ((1 << ((Unk088CE05C *) obj->unk0)->unk4E0) & (u8)func_0885DC30(D_08A62C54, &rec)) {
             e->text = func_0885C968(D_08A62C54, rec.kind, rec.id);
             e->name = func_0885CB98(D_08A62C54, rec.kind, rec.id);
             e->state = 0;

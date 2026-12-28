@@ -80,7 +80,7 @@ void func_088C05FC(Unk09A44C60 *arg0, Unk089CC438_4A0 *arg1, s32 arg2) {
         ps = &l->step;
         py = &l->y;
         for (; i < 5; i++) {
-            func_08831338(D_089CBBEC, ids[i], *(s16 *)((char *)arg1 + ids[i] * 12 + 0x2E), l->x, *py + (i + 1) * *ps, 0x12, 0x12, 0xFF, 0);
+            func_08831338(D_089CBBEC, ids[i], (s16) arg1->unk20[ids[i] + 1].unk2, l->x, *py + (i + 1) * *ps, 0x12, 0x12, 0xFF, 0);
         }
     }
     func_088920A8(D_08A631A8, D_089B4E16[arg2].tx, D_089B4E16[arg2].ty, func_0885151C(D_089CC438, D_089AC8E0), func_0885C968(D_08A62C54, arg1->unk20[0].unk1, arg1->unk20[0].unk2));

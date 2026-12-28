@@ -115,7 +115,7 @@ void func_09C240A0_game_sub(u8 mode, u8 col, u8 lv, s8 sel, s8 kind, u8 flag) {
         if (*(s8 *)rec != 0) {
             if (mode != 1) {
                 func_08890E38(D_08A631A8, 0);
-            } else if (flag == 1 && (*(u32 *)&rec->unk34 + ((u64)*(u32 *)((char *)rec + 0x38) << 32)) == 0) {
+            } else if (flag == 1 && (rec->unk34.unk0[0] + ((u64) rec->unk34.unk0[1] << 32)) == 0) {
                 func_08890E38(D_08A631A8, 9);
             } else {
                 func_08890E38(D_08A631A8, 0);

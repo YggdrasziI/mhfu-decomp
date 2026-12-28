@@ -98,8 +98,8 @@ void func_0887EBFC(Unk08A62CB4 *arg0) {
             func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 0x16, sum / 100, 0);
         }
         r = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-        if ((*(u16 *)((char *)r + 0x4F6) | (*(u16 *)&r->unk526 | ((u16)r->unk514[3] |
-             (*(u16 *)&r->unk502 | r->unk50E)))) == 0) {
+        if ((((Unk088CE05C *) r)->unk4F4[0].unk2 | (((Unk088CE05C *) r)->unk4F4[4].unk2 | (((Unk088CE05C *) r)->unk4F4[3].unk2 |
+             (((Unk088CE05C *) r)->unk4F4[1].unk2 | ((Unk088CE05C *) r)->unk4F4[2].unk2)))) == 0) {
             func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 4, 0, 0);
         }
         for (s1 = 0x1D6, s0 = 0; s1 < 0x1DF; s1++, s0++) {
@@ -125,7 +125,7 @@ void func_0887EBFC(Unk08A62CB4 *arg0) {
         break;
     }
     if (D_08A62C7C->unk684.unk4 != 0) {
-        c = *(u8 *) ((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x113E);
+        c = ((Unk09A652A0 *) func_088DCEBC(D_09A4F0C4, D_089CC438->unk28))->unk113E;
         if (c != 0) {
             switch (c) {
             case 1:
@@ -162,7 +162,7 @@ void func_0887EBFC(Unk08A62CB4 *arg0) {
             }
             memcpy((char *)D_08A62C7C + k * 18 + 0x6A8, D_09A0B544->unkBBC.unk4[(u8) r->unk1E6].unk8.unk0, 0x12);
             k++;
-            c = *(u8 *)((char *)r + 0x113E);
+            c = ((Unk09A652A0 *) r)->unk113E;
             if (c != 0) {
                 switch (c) {
                 case 1:

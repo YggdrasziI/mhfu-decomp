@@ -8,7 +8,7 @@
 extern Session D_09A1D5D0;
 s32 func_088A9CFC(void);
 
-void func_088A9DF4(char *arg0) {
-    *(s32 *)arg0 = func_088A9CFC();
-    *(s32 *)(arg0 + 4) = D_09A1D5D0.unk12C;
+void func_088A9DF4(s32 *arg0) {
+    arg0[0] = func_088A9CFC();
+    arg0[1] = D_09A1D5D0.unk12C;
 }

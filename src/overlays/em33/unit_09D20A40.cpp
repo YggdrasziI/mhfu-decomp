@@ -81,7 +81,7 @@ void Unk089BEAFC::vfunc_20() {
     Vec rot;
     Vec scl;
 
-    e = func_088DCEBC(D_09A4F0C4, *(u8 *)((char *)this->unkC + 0x542));
+    e = func_088DCEBC(D_09A4F0C4, ((Unk09AC46B0 *) this->unkC)->unk542);
     if (e == 0) {
         set_pm1(this);
         return;

@@ -291,7 +291,7 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
             arg0->unk1F4 = r;
             if (*(s8 *)r != 0) {
             if (arg0->unk153 != 1 || arg0->unk160 == 0
-                || *(u32 *)((char *)r + 0x34) + ((u64)*(u32 *)((char *)r + 0x38) << 32) != 0) {
+                || r->unk34.unk0[0] + ((u64) r->unk34.unk0[1] << 32) != 0) {
                 arg0->unk155 = 0;
                 arg0->unk151 = 4;
                 arg0->unk152 = 0;

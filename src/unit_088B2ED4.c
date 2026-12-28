@@ -44,7 +44,7 @@ void func_088B2ED4(Unk088B48A4_0 *arg0) {
     arg0->unk22++;
     arg0->unk14 = 3;
     arg0->unkC = 5;
-    *(s32 *) ((char *)arg0 + 0x10) = 0;
+    arg0->unk10 = 0;
     arg0->unk23 = 0;
     memcpy(old, D_09A29688, sizeof(old));
     dst = D_09A29688;
