@@ -1404,7 +1404,7 @@ void func_09D2B2A8_em75(Unk09AC46B0 *o)
 
 extern Unk09CDEF40 D_09CDEF40[];
 extern UnkRec1D0_A D_09BB89B0[];
-extern Vec * func_09AD1D08(UnkObj_A *, s32);
+extern Vec * func_09AD1D08(UnkObj_A *, char *);
 
 void func_09D2B550_em75(Unk09AC46B0 *p) {
     Unk089BB69C_790 *s;
@@ -1423,7 +1423,7 @@ void func_09D2B550_em75(Unk09AC46B0 *p) {
         func_08865E40(p);
         p->unk240.z = 80.0f;
         p->unk5D0.y = e->unk18;
-        v = func_09AD1D08(p, *(s32 *)D_09BB89B0[p->unk1E8].unk158);
+        v = func_09AD1D08(p, D_09BB89B0[p->unk1E8].unk158[0]);
         if (v == 0) {
             p->unk5D0.x = e->unk10 / 2.0f;
             p->unk5D0.z = e->unk14 / 2.0f;

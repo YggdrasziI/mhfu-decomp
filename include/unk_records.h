@@ -168,7 +168,7 @@ typedef struct {
     signed char unk153;
     signed short unk154;
     unsigned short unk156;
-    void *unk158;
+    char **unk158; /* lists, one pointer for each kind of point (func_09AD1D08, func_09AD1BB8) */
     void *unk15C;
     void *unk160;
     void *unk164[17];

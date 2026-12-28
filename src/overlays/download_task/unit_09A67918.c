@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A67918_download_task.
  */
 #include "unk_types_download_task.h"
+#include "unk_download.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -14,8 +15,8 @@ extern void func_09A940F8_download_task(char *, char *);
 extern char *func_09A668A8_download_task(void);
 extern char *func_09A94688_download_task(char *, char *);
 extern s32 func_09A69D28_download_task(void);
-extern char *func_09A69C48_download_task(void);
-extern void func_09A67820_download_task(char *, char *, char *, s32, char *, s32, char *, s32);
+extern Unk09AACBE0 *func_09A69C48_download_task(void);
+extern void func_09A67820_download_task(Unk09AACBE0 *, char *, char *, s32, char *, s32, char *, s32);
 extern Unk09AA8F18 *func_09A66F80_download_task(char *, s32, Unk09A65AC8_2 *);
 extern char D_09ACED40_download_task[];
 

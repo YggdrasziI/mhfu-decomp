@@ -78,7 +78,7 @@ void func_09ADB550_lobby_task(Unk09B23A98 *arg0, UnkObj_A *arg1, u8 arg2) {
     func_09ADB7E0_lobby_task(&arg1->unk80, func_08859B44(&D_08A62C5C->unk80000, node_count(nodes) * 0x250, 0x10), (char *)nodes,
                              xf->x, xf->y, xf->z);
     part2 = (char *)func_088B89B0(res, 2);
-    func_088626D0(arg1, (Unk08A62C5C *)(func_08859B44(&D_08A62C5C->unk80000, *(s32 *)(part2 + 8) << 5, 0x10)), (UnkObj_A_50_0 *)part2);
+    func_088626D0(arg1, (Unk08A62C5C *)(func_08859B44(&D_08A62C5C->unk80000, ((UnkObj_A_50_0 *) part2)->unk8 << 5, 0x10)), (UnkObj_A_50_0 *)part2);
     part3 = func_088B89B0(res, 3);
     if (part3 != 0) {
         arg1->unk80.unk12C = part3;

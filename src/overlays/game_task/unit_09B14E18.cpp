@@ -63,7 +63,7 @@ void func_09B14E18_game_task(Unk09AC46B0 *self) {
         return;
     }
     r = func_09AD1D08_game_task(self,
-        *(char **)D_09BB89B0_game_task[self->unk1E8].unk158);
+        D_09BB89B0_game_task[self->unk1E8].unk158[0]);
     if (r == 0) {
         return;
     }

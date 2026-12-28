@@ -57,8 +57,8 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
 
 void func_09A7C2E8_game_task(Unk089BB330 *self) {
     UnkObj_A *e;
-    char buf0[0x20] __attribute__((aligned(16)));
-    char buf1[0x20] __attribute__((aligned(16)));
+    f32 buf0[8] __attribute__((aligned(16)));
+    f32 buf1[8] __attribute__((aligned(16)));
     Vec a0, b0, a1, b1;
     f32 d0, d1;
     u8 c0, c1;
@@ -66,13 +66,13 @@ void func_09A7C2E8_game_task(Unk089BB330 *self) {
     switch (self->unk120C) {
     case 0:
         e = find_entry(D_09C121B0_game_task, self->unk1218);
-        func_09AB1420_game_task(D_09C121B0_game_task, e->unk1E8, 0, buf0);
+        func_09AB1420_game_task(D_09C121B0_game_task, e->unk1E8, 0, (char *) buf0);
         vec_copy(&self->unk200, &a0);
         vec_copy(&e->unk200, &b0);
         a0.y = 0.0f;
         b0.y = 0.0f;
         dist3(&b0, &a0, &d0);
-        if (d0 - *(f32 *)(buf0 + 0x10) * e->unk220.x > 800.0f) {
+        if (d0 - buf0[4] * e->unk220.x > 800.0f) {
             func_09A85200_game_task(self, &e->unk200, 0xFFFF, 0);
             func_09A75930_game_task(self, 0x40E, 0, 0);
             self->unk15FC = 0x62;
@@ -93,13 +93,13 @@ void func_09A7C2E8_game_task(Unk089BB330 *self) {
             return;
         }
         e = find_entry(D_09C121B0_game_task, self->unk1218);
-        func_09AB1420_game_task(D_09C121B0_game_task, e->unk1E8, 0, buf1);
+        func_09AB1420_game_task(D_09C121B0_game_task, e->unk1E8, 0, (char *) buf1);
         vec_copy(&self->unk200, &a1);
         vec_copy(&e->unk200, &b1);
         a1.y = 0.0f;
         b1.y = 0.0f;
         dist3(&b1, &a1, &d1);
-        if (d1 - *(f32 *)(buf1 + 0x10) * e->unk220.x > 800.0f) {
+        if (d1 - buf1[4] * e->unk220.x > 800.0f) {
             if (func_09A87328_game_task(self, e) == 1) {
                 func_09A85200_game_task(self, &e->unk200, 0xFFFF, 0);
                 func_09A75930_game_task(self, 0x40E, 0, 0);

@@ -26,7 +26,7 @@ void func_09D1A950_em58(Unk089BEF04 *p, u16 a1, u8 a2);
 
 void func_09D1A950_em58(Unk089BEF04 *p, u16 a1, u8 a2) {
     Unk089BEF04_790 *q;
-    char *r;
+    s16 *r;
 
     p->unk4B0 = 1.0f;
     q = &p->unk790;
@@ -63,15 +63,15 @@ void func_09D1A950_em58(Unk089BEF04 *p, u16 a1, u8 a2) {
         q->unk0 = 3;
         func_09AD0B88(p);
         p->unk414 = 600;
-        r = (char *)&D_09BB89B0[p->unk1E8].unk110[15];
+        r = &D_09BB89B0[p->unk1E8].unk110[15];
         if (func_09AD8338(p) == 1) {
             if (p->unk527 < 6) {
                 p->unk527 += 1;
-                p->unk44A += *(s16 *)(r + 8);
+                p->unk44A += r[4];
             }
         } else if (p->unk527 < 4) {
             p->unk527 += 1;
-            p->unk44A += *(s16 *)(r + 8);
+            p->unk44A += r[4];
         }
         /* fallthrough */
     case 15:

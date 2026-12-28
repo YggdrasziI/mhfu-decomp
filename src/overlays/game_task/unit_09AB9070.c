@@ -211,7 +211,7 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
     u16 ang;
     f32 scale;
 
-    tbl = (char **)D_09BB89B0_game_task[o->unk1E8].unk158;
+    tbl = D_09BB89B0_game_task[o->unk1E8].unk158;
     o->unk50A = o->unk506;
     o->unk50C = o->unk508;
     o->unk50E = o->unk504;

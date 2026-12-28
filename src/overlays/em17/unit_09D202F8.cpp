@@ -116,7 +116,7 @@ static inline s32 first_point(u16 id) {
 }
 
 extern "C" void func_09D202F8_em17(Unk09AC46B0 *obj) {
-    char *tbl = (char *)D_09BB89B0[obj->unk1E8].unk158;
+    char **tbl = D_09BB89B0[obj->unk1E8].unk158;
     Vec3 *pts;
     s32 side;
     s32 base;
@@ -147,7 +147,7 @@ extern "C" void func_09D202F8_em17(Unk09AC46B0 *obj) {
         if (--obj->unk414 <= 0) {
             obj->unk53E = obj->unk29A;
             obj->unk29A = obj->unk2E0;
-            pts = func_09AD1BB8(obj, *(char **)(tbl + 4), (s16)obj->unk29A)->pts;
+            pts = func_09AD1BB8(obj, tbl[1], (s16)obj->unk29A)->pts;
             if (pts == 0) {
                 Vec *v = &D_09CE10A0[D_09A4F060->unk288];
                 obj->unk200.x = v->x;

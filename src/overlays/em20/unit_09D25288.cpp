@@ -24,7 +24,7 @@ extern "C" {
 
 extern UnkRec1D0_A D_09BB89B0[];
 
-Vec3 *func_09AD1D08(UnkObj_A *p, s32 id);
+Vec3 *func_09AD1D08(UnkObj_A *p, char *id);
 s32 func_09AB9FC8(UnkObj_A *p, u8 id, Vec *out, s32 flag);
 
 }
@@ -77,7 +77,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 extern "C" void func_09D25288_em20(Unk089BBA8C *p) {
-    char *tbl;
+    char **tbl;
     Vec3 *v;
     Vec target;
     Vec pt;
@@ -88,12 +88,12 @@ extern "C" void func_09D25288_em20(Unk089BBA8C *p) {
     u8 idx;
     Vec3 *e;
 
-    tbl = (char *)D_09BB89B0[p->unk1E8].unk158;
+    tbl = D_09BB89B0[p->unk1E8].unk158;
     if (p->unk542 == 0xFF) {
         (p)->vfunc_88(2, 6, 1);
         return;
     }
-    v = func_09AD1D08(p, *(s32 *)(tbl + 8));
+    v = func_09AD1D08(p, tbl[2]);
     if (v == 0) {
         p->unk5D0.x = 1000.0f;
         p->unk5D0.y = 0.0f;

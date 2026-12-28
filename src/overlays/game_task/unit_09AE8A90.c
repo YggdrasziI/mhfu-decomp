@@ -75,7 +75,7 @@ static inline f32 vec_dist_xz(Vec *a, Vec *b) {
 }
 
 u8 func_09AE8A90_game_task(Unk09AC46B0 *o, Vec3 *out) {
-    char *tbl;
+    char **tbl;
     Unk09AD1BB8_r *hdr;
     Vec3 *pts;
     u8 sel;
@@ -85,10 +85,10 @@ u8 func_09AE8A90_game_task(Unk09AC46B0 *o, Vec3 *out) {
     f32 d;
     Vec v;
 
-    tbl = (char *)D_09BB89B0_game_task[o->unk1E8].unk158;
+    tbl = D_09BB89B0_game_task[o->unk1E8].unk158;
     sel = 0;
-    hdr = func_09AD1BB8_game_task((UnkObj_A *)o, *(char **)(tbl + 8), (s16)o->unk29A);
-    pts = func_09AD1D08_game_task((UnkObj_A *)o, *(char **)(tbl + 8));
+    hdr = func_09AD1BB8_game_task((UnkObj_A *)o, tbl[2], (s16)o->unk29A);
+    pts = func_09AD1D08_game_task((UnkObj_A *)o, tbl[2]);
     if (hdr == 0 || hdr->unk4 == 0) {
         sel = 0;
         out->x = 1000.0f;

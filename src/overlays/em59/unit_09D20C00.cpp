@@ -93,7 +93,7 @@ void func_09D20C00_em59(Unk089BF0D8 *o) {
         func_08865E40(o);
         o->unk240.z = 80.0f;
         o->unk5D0.y = e->f18;
-        v = func_09AD1D08(o, *(char **)D_09BB89B0[o->unk1E8].unk158);
+        v = func_09AD1D08(o, D_09BB89B0[o->unk1E8].unk158[0]);
         if (v == 0) {
             o->unk5D0.x = e->f10 / 2.0f;
             o->unk5D0.z = e->f14 / 2.0f;

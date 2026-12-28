@@ -7,6 +7,7 @@
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
+#include "unk_net.h"
 
 /* func_09C224C0_game_sub (game_sub.ovl, ULES01213), 0x09C224C0-0x09C23428.
  * State machine (state byte at +0x152) driven by the button word returned
@@ -215,7 +216,7 @@ extern "C" s32 func_09C224C0_game_sub(Unk09CFBBC8 *p)
         if (p->unk1F8 != 0) {
             break;
         }
-        st = *(s32 *)(D_09B23B10 + 0x5C);
+        st = ((Unk09B23B10 *) D_09B23B10)->unk5C;
         if (st == 0) {
             if (p->unk305 == 0) {
                 func_088511B4(D_089CC438, p->unk1F4);

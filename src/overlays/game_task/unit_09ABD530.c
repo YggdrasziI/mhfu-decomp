@@ -28,11 +28,11 @@ extern Unk09AD1BB8_r *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s16);
 extern u8 *func_09ABDA28_game_task(Unk09AC46B0 *, u8);
 
 u8 *func_09ABD530_game_task(Unk09AC46B0 *o, u8 *cmd) {
-    char *tbl;
+    char **tbl;
     Unk09AD1BB8_r *h;
     u8 n;
 
-    tbl = (char *)D_09BB89B0_game_task[o->unk1E8].unk158;
+    tbl = D_09BB89B0_game_task[o->unk1E8].unk158;
     o->unk533 = 0;
     o->unk534 = -1;
     o->unk531 = cmd[0];
@@ -46,7 +46,7 @@ u8 *func_09ABD530_game_task(Unk09AC46B0 *o, u8 *cmd) {
     case 0:
     case 1:
     case 2:
-        h = func_09AD1BB8_game_task(o, *(char **)(tbl + 4), *(s16 *)&o->unk29A);
+        h = func_09AD1BB8_game_task(o, tbl[1], *(s16 *)&o->unk29A);
         if (h == 0) {
             o->unk4C1 &= ~1;
             return cmd + 5;

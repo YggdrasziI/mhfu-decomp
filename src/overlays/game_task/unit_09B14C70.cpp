@@ -64,7 +64,7 @@ void func_09B14C70_game_task(Unk09AC46B0 *o) {
             return;
         }
     }
-    p = func_09AD1D08_game_task(o, *(char **)D_09BB89B0_game_task[o->unk1E8].unk158);
+    p = func_09AD1D08_game_task(o, D_09BB89B0_game_task[o->unk1E8].unk158[0]);
     if (p != 0) {
         if (o->unk200.y > p->y + 500.0f && o->unk200.y > o->unk210.y) {
             o->unk200.y = o->unk210.y;

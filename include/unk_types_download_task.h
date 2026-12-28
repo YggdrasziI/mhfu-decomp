@@ -120,7 +120,7 @@ typedef struct Unk09AA8F18 {
         int unk0_i; /* the size of the data, in an entry of the cache */
     } unk110;
     /* 0x114 */ struct Unk09AA8F18 *unk114; /* cache */
-    /* 0x118 */ char *unk118; /* job */
+    /* 0x118 */ struct Unk09AACBE0 *unk118; /* job */
     /* 0x11C */ char *unk11C; /* buffer */
     /* 0x120 */ char *unk120; /* url */
     /* 0x124 */ int unk124; /* size */

@@ -89,7 +89,7 @@ void func_09B32C08_game_task(Unk09AC46B0 *o) {
 
     o->unk53E = o->unk29A;
     o->unk29A = o->unk2E0;
-    h = func_09AD1BB8_game_task(o, *(char **)((char *)D_09BB89B0_game_task[o->unk1E8].unk158 + 4), (s16)o->unk29A);
+    h = func_09AD1BB8_game_task(o, D_09BB89B0_game_task[o->unk1E8].unk158[1], (s16)o->unk29A);
     pts = h->pts;
     if (pts == 0) {
         Vec *p = &D_09CE10A0[D_09A4F060->unk288];

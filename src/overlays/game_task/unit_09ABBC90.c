@@ -181,7 +181,7 @@ static inline u8 get_b568(Unk09AC46B0 *o) {
 }
 
 u8 *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
-    char *tbl;
+    char **tbl;
     u16 id;
     f32 h;
     Unk09AD1BB8_r *hdr;
@@ -199,7 +199,7 @@ u8 *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
     Vec b;
     Vec a;
 
-    tbl = (char *)D_09BB89B0_game_task[o->unk1E8].unk158;
+    tbl = D_09BB89B0_game_task[o->unk1E8].unk158;
     found = 0;
     o->unk56A = 0;
     id = (u16)(cmd[0] << 8) | cmd[1];
@@ -210,7 +210,7 @@ u8 *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
     if (o->unk29A == conv_id(wide, id)) {
         return cmd;
     }
-    hdr = func_09AD1BB8_game_task(o, *(char **)(tbl + 0x18), (s16)o->unk29A);
+    hdr = func_09AD1BB8_game_task(o, tbl[6], (s16)o->unk29A);
     recs = hdr->unk4;
     if (recs == 0) {
         return cmd;

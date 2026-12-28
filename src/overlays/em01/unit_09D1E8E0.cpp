@@ -27,7 +27,7 @@ extern Unk089CBBEC *D_089CBBEC;
 
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 void func_08865E40(UnkObj_A *p);
-Vec *func_09AD1D08(UnkObj_A *p, s32 id);
+Vec *func_09AD1D08(UnkObj_A *p, char *id);
 u16 func_09AC8AF0(UnkObj_A *p, Vec *a, Vec *b);
 void func_09AD8880(Unk09AC46B0 *p, s32 id, char *tbl);
 void func_09AC8CF8(UnkObj_A *p, char *q);
@@ -90,7 +90,7 @@ extern "C" void func_09D1E8E0_em01(Unk089BBE7C *p) {
         func_08865E40(p);
         p->unk240.z = 80.0f;
         p->unk5D0.y = e->unk18;
-        v = func_09AD1D08(p, *(s32 *)D_09BB89B0[p->unk1E8].unk158);
+        v = func_09AD1D08(p, D_09BB89B0[p->unk1E8].unk158[0]);
         if (v == 0) {
             p->unk5D0.x = e->unk10 / 2.0f;
             p->unk5D0.z = e->unk14 / 2.0f;

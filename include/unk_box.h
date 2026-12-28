@@ -74,7 +74,7 @@ typedef struct Unk09B22D70_A888 {
     /* 0x8A */ unsigned short unk8A;
     /* 0x8C */ unsigned short unk8C;
     /* 0x8E */ unsigned short unk8E;
-    /* 0x90 */ char *unk90;
+    /* 0x90 */ struct Unk089A47D0 *unk90; /* the recipe (func_09ADF5B8_lobby_task) */
     /* 0x94 */ unsigned char unk94;
     /* 0x96 */ short unk96;
     /* 0x98 */ unsigned char unk98;

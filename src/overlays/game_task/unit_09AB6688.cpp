@@ -188,7 +188,7 @@ u8 *func_09AB6688_game_task(Unk09AC46B0 *o, u8 *cmd) {
         break;
     case 4:
     case 5:
-        h = func_09AD1BB8_game_task(o, *(char **)((char *)D_09BB89B0_game_task[o->unk1E8].unk158 + 0x18), (s16)o->unk29A);
+        h = func_09AD1BB8_game_task(o, D_09BB89B0_game_task[o->unk1E8].unk158[6], (s16)o->unk29A);
         recs = h->recs;
         if (recs == 0) {
             r = o->unk4FC;

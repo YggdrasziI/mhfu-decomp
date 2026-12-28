@@ -146,7 +146,7 @@ void Unk089BAD98::func_09A638E0_arcade_task() {
                 char *e = func_09A6E1B8_arcade_task(i);
 
                 if (e != 0) {
-                    this->unk178[this->unk1A0] = *(u16 *)(e + 0x18);
+                    this->unk178[this->unk1A0] = ((Unk09A87D08_r *) e)->unk18;
                     this->unk1DC[this->unk1A0] =
                         (char *)&D_09A44C60->unk94C->unk142300[i];
                     this->unk1A4[this->unk1A0] = e;

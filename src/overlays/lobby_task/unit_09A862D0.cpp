@@ -12,6 +12,7 @@
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_save.h"
+#include "unk_types_lobby_task.h"
 
 /* State machine of a menu window: step at +0x66, kind of menu at +0x69, cursor at +0x62. */
 
@@ -519,7 +520,7 @@ void func_09A862D0_lobby_task(Unk09B23820 *o) {
 
             if (e != 0) {
                 n++;
-                *(u16 *)((char *)p + 0x800) = *(u16 *)(e + 0x18);
+                *(u16 *)((char *)p + 0x800) = ((Unk09A87D08_r *) e)->unk18;
                 (char *)p += 2;
             }
         }

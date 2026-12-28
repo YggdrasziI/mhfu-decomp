@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A67CA8_download_task.
  */
 #include "unk_types_download_task.h"
+#include "unk_download.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -10,12 +11,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef void (*JobFunc)(char *);
 
 extern Unk09AA8F18 D_09AA8F18_download_task;
 extern void func_09A65E08_download_task(Unk09AA8F18 *);
 extern void func_09A65E50_download_task(Unk09AA8F18 *);
-extern s32 func_09A69D68_download_task(char *);
+extern s32 func_09A69D68_download_task(Unk09AACBE0 *);
 extern void func_09A658F0_download_task(Unk09AA8F18 *);
 extern void func_09A67618_download_task(Unk09AA8F18 *);
 extern void func_09A67918_download_task(Unk09AA8F18 *);
@@ -55,7 +55,7 @@ void func_09A67CA8_download_task(void) {
             func_09A658F0_download_task(e);
             break;
         case 3:
-            (*(JobFunc *)(e->unk118 + 0x158))(e->unk118);
+            e->unk118->unk158(e->unk118);
             func_09A67618_download_task(e);
             break;
         case 4:

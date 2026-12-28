@@ -8,6 +8,7 @@
 #include "unk_net.h"
 #include "unk_main.h"
 #include "unk_game.h"
+#include "unk_types_lobby_task.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -29,7 +30,7 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08899BE8(Unk09A0B544 *, char *, char *, s32, u8, char *, s32);
 extern void func_09C2B998(Unk09CFBC28 *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
-extern char *func_09A87D08_lobby_task(Unk09B23820 *, u16);
+extern Unk09A87D08_r *func_09A87D08_lobby_task(Unk09B23820 *, u16);
 extern s8 func_09A884C8_lobby_task(Unk09B23820 *, char *);
 extern void func_09A8BD30_lobby_task(Unk09B23820 *);
 
@@ -45,7 +46,7 @@ s32 func_09A8A4E8_lobby_task(Unk09B23820 *o) {
     u8 rec[8];
     u16 pad;
     s32 i;
-    char *e;
+    Unk09A87D08_r *e;
     char *s1;
     char *s2;
     s16 a;
@@ -65,8 +66,8 @@ s32 func_09A8A4E8_lobby_task(Unk09B23820 *o) {
         o->unk5C = (o->unk5C & 0xFFFF0000) | o->unk58;
         o->unk5C = *(u16 *)&o->unk5C | (a << 16);
         e = func_09A87D08_lobby_task(o, o->unk58);
-        rec[0] = *(s8 *)(e + 0x1A);
-        rec[1] = func_09A884C8_lobby_task(o, e);
+        rec[0] = e->unk1A;
+        rec[1] = func_09A884C8_lobby_task(o, (char *) e);
         rec[2] = rnd();
         rec[3] = rnd();
         rec[4] = rnd();

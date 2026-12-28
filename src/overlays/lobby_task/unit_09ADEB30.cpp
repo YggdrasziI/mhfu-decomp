@@ -36,7 +36,7 @@ extern u8 func_0885B718(Unk08A62C50 *, Unk089A47D0 *, s32, s32);
 extern s16 func_0885B82C(Unk08A62C50 *, u8 *, char *, s16, s16, s32);
 extern s16 func_0885BB00(Unk08A62C50 *, u16, s16, u16);
 extern u16 func_0885BD0C(Unk08A62C50 *, u16);
-extern void func_0885C0F0(Unk08A62C50 *, char *);
+extern void func_0885C0F0(Unk08A62C50 *, Unk089A47D0 *);
 extern s32 func_0885C498(Unk08A62C50 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08885E3C(Unk08A62D90 *, s32);
@@ -109,7 +109,7 @@ u16 Unk09B22D70_A888::func_09ADEB30_lobby_task(u16 pad) {
                 } else {
                     D_089CBBEC->unk5FC = this->unk96 + 0x18;
                 }
-                if (func_0885C498(D_08A62C50, *(u16 *)(this->unk90 + 2)) <= 0) {
+                if (func_0885C498(D_08A62C50, (u16) this->unk90->unk2) <= 0) {
                     D_089CBBEC->unk5FC = 2;
                     this->unk9F = 2;
                 } else {
@@ -136,7 +136,7 @@ u16 Unk09B22D70_A888::func_09ADEB30_lobby_task(u16 pad) {
             D_089CBBEC->unk5FC = 0xB;
             this->unk9F = 1;
         }
-        if (func_0885C498(D_08A62C50, *(u16 *)(this->unk90 + 2)) <= 0) {
+        if (func_0885C498(D_08A62C50, (u16) this->unk90->unk2) <= 0) {
             D_089CBBEC->unk5FC = 2;
             this->unk9F = 2;
         }
@@ -231,7 +231,7 @@ u16 Unk09B22D70_A888::func_09ADEB30_lobby_task(u16 pad) {
         if (this->unk9C != 0) {
             this->unk9C--;
         } else if ((pad & 0xF3F0) || ((D_08A62C74 & 0x4000) && this->unk60 == 1)) {
-            if (func_0885B718(D_08A62C50, (Unk089A47D0 *)this->unk90, 0, 1) == 1) {
+            if (func_0885B718(D_08A62C50, this->unk90, 0, 1) == 1) {
                 this->unk98 = 0;
                 D_089CBBEC->unk5FC = this->unk96 + 0x18;
             } else {

@@ -20,7 +20,7 @@ typedef float f32;
 extern "C" {
 extern UnkRec1D0_A D_09BB89B0[];
 
-Vec3 *func_09AD1D08(UnkObj_A *p, s32 id);
+Vec3 *func_09AD1D08(UnkObj_A *p, char *id);
 u8 func_09D1DE90_em21(Unk089BB990 *p, Vec3 *out);
 }
 
@@ -81,7 +81,7 @@ u8 func_09D1DE90_em21(Unk089BB990 *p, Vec3 *out) {
     u8 idx;
     Vec3 *e;
 
-    v = func_09AD1D08(p, *(s32 *)((char *)D_09BB89B0[p->unk1E8].unk158 + 8));
+    v = func_09AD1D08(p, D_09BB89B0[p->unk1E8].unk158[2]);
     if (v == 0) {
         k = 0;
         out->x = 1000.0f;

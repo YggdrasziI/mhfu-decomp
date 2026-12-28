@@ -76,7 +76,7 @@ void func_09D202E8_em40(Unk089BB798 *o) {
     f32 *r;
 
     s = &o->unk790;
-    e = (char **)D_09BB89B0[o->unk1E8].unk158;
+    e = D_09BB89B0[o->unk1E8].unk158;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
