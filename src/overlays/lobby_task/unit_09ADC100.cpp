@@ -20,8 +20,8 @@ extern void func_08868968(Unk08A62C5C *, UnkObj_A *);
 extern void func_09ADB388_lobby_task(Unk09B23A98 *, UnkObj_A *);
 
 static inline void unlink(Unk08A62C5C *g, UnkObj_A *obj) {
-    UnkObj_A *next = ((UnkObj_A *)obj->unk1C4);
-    UnkObj_A *prev = ((UnkObj_A *)obj->unk1C8);
+    UnkObj_A *next = obj->unk1C4;
+    UnkObj_A *prev = obj->unk1C8;
 
     if (next == 0 && prev == 0) {
         if (((void **)&g->unk80028)[obj->unk1C0] != obj) {
@@ -31,7 +31,7 @@ static inline void unlink(Unk08A62C5C *g, UnkObj_A *obj) {
     }
     if (next != 0) {
         if (prev != 0) {
-            *(UnkObj_A * *)&next->unk1C8 = prev;
+            next->unk1C8 = prev;
         } else {
             ((void **)&g->unk80028)[obj->unk1C0] = next;
             next->unk1C8 = 0;
@@ -39,7 +39,7 @@ static inline void unlink(Unk08A62C5C *g, UnkObj_A *obj) {
     }
     if (prev != 0) {
         if (next != 0) {
-            *(UnkObj_A * *)&prev->unk1C4 = next;
+            prev->unk1C4 = next;
         } else {
             prev->unk1C4 = 0;
             ((void **)&g->unk80064)[obj->unk1C0] = prev;

@@ -5,21 +5,23 @@
  * optional hook D_09A0FD80, then func_088A6690.
  */
 
+#include "unk_sound.h"
+
 typedef unsigned short u16;
 typedef int s32;
 
-typedef void (*Hook)(u16 *, void *);
+typedef void (*Hook)(Unk088A6088_1 *, Unk088A6088_0 *);
 
 extern Hook D_09A0FD80;
-extern s32 func_088A6690(u16 *arg0, u16 arg1);
+extern s32 func_088A6690(Unk088A6088_1 *arg0, u16 arg1);
 
-s32 func_088A6088(void *arg0, u16 *arg1, s32 arg2) {
-    u16 v = *(u16 *)((char *)arg0 + 4);
+s32 func_088A6088(Unk088A6088_0 *arg0, Unk088A6088_1 *arg1, s32 arg2) {
+    u16 v = arg0->unk4;
 
     if (v & 2) {
-        *arg1 = v & ~4;
+        arg1->unk0 = v & ~4;
     } else {
-        *arg1 = v | 4;
+        arg1->unk0 = v | 4;
     }
     if (D_09A0FD80 != 0) {
         D_09A0FD80(arg1, arg0);

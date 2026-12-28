@@ -37,11 +37,11 @@ extern s32 func_09C36138_game_sub(void *cap, Vec *p, Vec *out, f32 r);
 extern s32 func_09C358C8_game_sub(Vec *p, void *c, Vec *out, f32 r);
 extern s32 func_09C34618_game_sub(Vec *a, Vec *b, Vec *out, f32 r1, f32 r2);
 
-static inline char *get_entry1(Unk09C121B0 *base, s32 i) {
+static inline UnkObj_A *get_entry1(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)((char *)(i * 4) + (s32)base + 0x1220);
+    return *(UnkObj_A **)((char *)(i * 4) + (s32)base + 0x1220);
 }
 
 static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
@@ -60,8 +60,8 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
     Unk09C37798_2 hit1;
     Unk09C37798_2 hit2;
     Unk09C18FD0_502C *b;
-    char *e1;
-    char *e2;
+    UnkObj_A *e1;
+    UnkObj_A *e2;
     u8 r;
 
     switch (a->unk1F) {
@@ -77,7 +77,7 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
         return;
     }
     if (a->unkF == 0) {
-        e1 = (char *)func_088DCEBC(D_09A4F0C4, a->unk15);
+        e1 = func_088DCEBC(D_09A4F0C4, a->unk15);
     } else {
         e1 = get_entry1(D_09C121B0, a->unk15);
     }
@@ -103,9 +103,9 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
             }
         }
         if (b->unkF == 0) {
-            e2 = (char *)func_088DCEBC(D_09A4F0C4, b->unk15);
+            e2 = func_088DCEBC(D_09A4F0C4, b->unk15);
         } else {
-            e2 = (char *)get_entry(D_09C121B0, b->unk15);
+            e2 = get_entry(D_09C121B0, b->unk15);
         }
         rec1 = a->unk34;
         if (rec1->unk0 != -1) do {
@@ -120,7 +120,7 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
                 func_09C386A0_game_sub(a, &rec1);
                 continue;
             default:
-                func_09C37798_game_sub((UnkObj_A *)e1, rec1, &hit1);
+                func_09C37798_game_sub(e1, rec1, &hit1);
                 break;
             }
             if (hit1.unk0 == 0) {
@@ -139,7 +139,7 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
                     func_09C386A0_game_sub(b, &rec2);
                     continue;
                 default:
-                    func_09C37798_game_sub((UnkObj_A *)e2, rec2, &hit2);
+                    func_09C37798_game_sub(e2, rec2, &hit2);
                     break;
                 }
                 if (hit2.unk0 == 0) {
@@ -163,7 +163,7 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
                     if (a->unkE == 0xFF) {
                         b->unk60 = 0;
                     } else {
-                        b->unk60 = e2;
+                        b->unk60 = (char *)e2;
                     }
                     goto next;
                 }

@@ -39,14 +39,14 @@ UnkObj_A *func_09AB2958_game_task(Unk09C121B0 *arg0, Unk08A62C7C_768_0 *arg1) {
     }
     self = (Unk09AC46B0 *)o;
     base = D_08A62C5C;
-    if (((char *)base->unk80028[3]) == 0) {
-        *(char **)&base->unk80028[3] = (char *)self;
+    if (base->unk80028[3] == 0) {
+        base->unk80028[3] = self;
     } else {
-        *(char **)(((char *)base->unk80064[3]) + 0x1C4) = (char *)self;
-        self->unk1C8 = ((char *)base->unk80064[3]);
+        base->unk80064[3]->unk1C4 = self;
+        self->unk1C8 = base->unk80064[3];
     }
     self->unk1C0 = 3;
-    *(char **)&base->unk80064[3] = (char *)self;
+    base->unk80064[3] = self;
     base->unk800A0 += 1;
     self->unk1E8 = arg1->unk0;
     func_09AB2C08_game_task(arg0, o);

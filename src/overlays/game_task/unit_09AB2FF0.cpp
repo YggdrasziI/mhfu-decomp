@@ -31,8 +31,8 @@ extern void func_08859C40(void *, UnkObj_A *);
 extern void func_08812264(Unk089CBBE0 *, u8);
 
 static inline void unlink(UnkObj_A *obj, Unk08A62C5C *g) {
-    UnkObj_A *next = ((UnkObj_A *)obj->unk1C4);
-    UnkObj_A *prev = ((UnkObj_A *)obj->unk1C8);
+    UnkObj_A *next = obj->unk1C4;
+    UnkObj_A *prev = obj->unk1C8;
 
     if (next == 0 && prev == 0) {
         if (HEAD(g, obj->unk1C0) != obj) {
@@ -42,7 +42,7 @@ static inline void unlink(UnkObj_A *obj, Unk08A62C5C *g) {
     }
     if (next != 0) {
         if (prev != 0) {
-            *(UnkObj_A * *)&next->unk1C8 = prev;
+            next->unk1C8 = prev;
         } else {
             HEAD(g, obj->unk1C0) = next;
             next->unk1C8 = 0;
@@ -50,7 +50,7 @@ static inline void unlink(UnkObj_A *obj, Unk08A62C5C *g) {
     }
     if (prev != 0) {
         if (next != 0) {
-            *(UnkObj_A * *)&prev->unk1C4 = next;
+            prev->unk1C4 = next;
         } else {
             prev->unk1C4 = 0;
             TAIL(g, obj->unk1C0) = prev;

@@ -1,6 +1,7 @@
 /* unit_09A69D38: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A69D38_arcade_task.
  */
+#include "unk_types_lobby_task.h"
 #include "unk_task.h"
 #include "unk_text.h"
 #include "unk_net.h"
@@ -66,7 +67,7 @@ static inline Unk09A0B544_57C *find_entry(Unk09A0B544 *g, Unk089BAD98 *a) {
 
 void Unk089BAD98::func_09A69D38_arcade_task() {
     Unk09A0B544_57C *e;
-    char *rec;
+    Unk09A87D08_r *rec;
     Unk089BAD98_DF80 *m;
     s32 i;
     s32 x;
@@ -82,9 +83,9 @@ void Unk089BAD98::func_09A69D38_arcade_task() {
     func_08827918(D_089CBBEC, 0x16C, 0x20, func_09A6DFE0_arcade_task(this->unk9E, 0), 0xE, 0x10);
     rec = func_09A6DE38_arcade_task(this->unk9E);
     func_08891474(D_08A631A8, 0x12C, 0x30, D_09A6E8B8_arcade_task, func_09A6E348_arcade_task(D_089B7E9E),
-                  func_0885151C(D_089CC438, D_089ACC04[*(s8 *)(rec + 0x1C)]));
+                  func_0885151C(D_089CC438, D_089ACC04[rec->unk1C]));
     func_0882FDA4(D_089CBBEC, 0x140, 0x42,
-                  func_0884FC74(D_089CC438, *(u8 *)(func_09A6DE38_arcade_task(this->unk9E) + 0x24)));
+                  func_0884FC74(D_089CC438, *(u8 *)&func_09A6DE38_arcade_task(this->unk9E)->unk24));
     m = func_09A6DF80_arcade_task(this->unk9E);
     {
         u8 color[4] = {0xFF, 0xFF, 0xFF, 0xFF};
@@ -96,6 +97,6 @@ void Unk089BAD98::func_09A69D38_arcade_task() {
         }
     }
     func_08891474(D_08A631A8, 0x12C, 0x9C, D_09A6E8B8_arcade_task, func_09A6E348_arcade_task(D_089B7EA0),
-                  func_09A6E348_arcade_task(D_089B80C2[*(s8 *)(rec + 0x1A)]));
-    func_08827918(D_089CBBEC, 0x16C, 0xAC, func_09A6E348_arcade_task(D_089B81C8[*(u8 *)(rec + 0x1D)]), 0xE, 0x10);
+                  func_09A6E348_arcade_task(D_089B80C2[rec->unk1A]));
+    func_08827918(D_089CBBEC, 0x16C, 0xAC, func_09A6E348_arcade_task(D_089B81C8[rec->unk1D]), 0xE, 0x10);
 }

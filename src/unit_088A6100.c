@@ -5,27 +5,8 @@
  * (cases 0-12) uses a jump table, the original's jtbl_08931F68.
  */
 
+#include "unk_sound.h"
 #include "unk_msg.h"
-
-typedef struct {
-    u8 type;
-    char pad1[3];
-    u16 unk4;
-    u8 unk6;
-    u8 unk7;
-    u8 unk8;
-    u8 unk9;
-    u8 unkA;
-    u8 unkB;
-    u8 unkC;
-    u8 unkD;
-    s16 unkE;
-    s32 unk10;
-    u8 unk14;
-    char pad15;
-    u16 next;
-    u16 unk18;
-} Rec;
 
 typedef struct {
     u32 flags;
@@ -45,34 +26,14 @@ typedef struct {
     s32 v38;
 } Ovr;
 
-typedef struct {
-    u16 unk0;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6;
-    u8 unk7;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    u8 unk10;
-    u8 unk11;
-    u8 unk12;
-    u8 unk13;
-    s32 unk14;
-    s32 unk18;
-} Buf;
-
-extern Rec *func_088A6040(s32, u32);
-extern s32 func_088A6088(Rec *, Buf *, s32);
-extern s32 func_088A678C(Buf *);
-extern s32 func_088A6780(Buf *);
+extern Unk088A6088_0 *func_088A6040(s32, u32);
+extern s32 func_088A6088(Unk088A6088_0 *, Unk088A6088_1 *, s32);
+extern s32 func_088A678C(Unk088A6088_1 *);
+extern s32 func_088A6780(Unk088A6088_1 *);
 
 s32 func_088A6100(u16 arg0, u16 arg1, Ovr *arg2) {
-    Buf b = { 0 };
-    Rec *rec;
+    Unk088A6088_1 b = { 0 };
+    Unk088A6088_0 *rec;
     s32 ret;
     s32 t;
     u32 mask;
@@ -171,7 +132,7 @@ s32 func_088A6100(u16 arg0, u16 arg1, Ovr *arg2) {
             mask &= ~bit;
             bit <<= 1;
         } while (mask != 0);
-        switch (rec->type) {
+        switch (rec->unk0) {
         case 1:
             ret = func_088A6088(rec, &b, rec->unk6 + arg2->unk4);
             break;
@@ -193,13 +154,13 @@ s32 func_088A6100(u16 arg0, u16 arg1, Ovr *arg2) {
         case 12:
             break;
         }
-        if (rec->next == 0xFFFF) {
+        if (rec->unk16 == 0xFFFF) {
             break;
         }
-        if (rec->next == arg1) {
+        if (rec->unk16 == arg1) {
             break;
         }
-        arg1 = rec->next;
+        arg1 = rec->unk16;
     }
     return ret;
 }

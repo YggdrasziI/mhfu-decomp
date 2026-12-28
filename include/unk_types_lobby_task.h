@@ -36,7 +36,8 @@ typedef struct Unk09A87D08_r {
     /* 0x28 */ int unk28;
     /* 0x2C */ unsigned short unk2C;
     /* 0x2E */ short unk2E;
-} Unk09A87D08_r; /* 0x30 bytes */
+    /* 0x30 */ int unk30; /* offset of the record that func_09A6DFD0_arcade_task gives */
+} Unk09A87D08_r;
 
 /* D_09B02E0A */
 typedef struct Unk09B02E0A {

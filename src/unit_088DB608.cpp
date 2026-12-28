@@ -31,7 +31,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-#define NEXT(o) (*(Unk088CE05C **)((char *) (o) + 0x1C4))
+#define NEXT(o) ((o)->unk1C4)
 #define HEAD(g, k) (*(Unk088CE05C **) &(g)->unk80028[k])
 #define TAIL(g, k) (*(Unk088CE05C **) &(g)->unk80064[k])
 #define COUNT(g) ((g)->unk800A0)
@@ -109,7 +109,7 @@ Unk088CE05C *func_088DB608(Unk09A4F0C4 *arg0, s32 arg1) {
             HEAD(g, 2) = obj;
         } else {
             NEXT(TAIL(g, 2)) = obj;
-            *(Unk088CE05C * *)&obj->unk1C8 = TAIL(g, 2);
+            obj->unk1C8 = TAIL(g, 2);
         }
         obj->unk1C0 = 2;
         TAIL(g, 2) = obj;

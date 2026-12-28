@@ -1,6 +1,7 @@
 /* unit_09A693F8: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A693F8_arcade_task.
  */
+#include "unk_types_lobby_task.h"
 #include "unk_task.h"
 #include "unk_text.h"
 #include "unk_ui.h"
@@ -43,7 +44,7 @@ static inline void draw_icon(s32 kind, s32 size, s32 x, s32 y, u8 *col) {
 }
 
 void Unk089BAD98::func_09A693F8_arcade_task(s8 arg1) {
-    char *rec;
+    Unk09A87D08_r *rec;
     Unk089BAD98_DF80 *mon;
     s32 i;
     s32 x;
@@ -62,8 +63,8 @@ void Unk089BAD98::func_09A693F8_arcade_task(s8 arg1) {
     rec = func_09A6DE38_arcade_task(this->unkD0[arg1]);
     func_08891474(D_08A631A8, 0x12C, 0x30, D_09A6E8B8_arcade_task,
                   func_09A6E348_arcade_task(D_089B7E9E),
-                  func_0885151C(D_089CC438, D_089ACC04[*(s8 *)(rec + 0x1C)]));
-    k = *(u8 *)(func_09A6DE38_arcade_task(this->unkD0[arg1]) + 0x24);
+                  func_0885151C(D_089CC438, D_089ACC04[rec->unk1C]));
+    k = *(u8 *)&func_09A6DE38_arcade_task(this->unkD0[arg1])->unk24;
     func_0882FDA4(D_089CBBEC, 0x140, 0x4A, func_0884FC74(D_089CC438, k));
     mon = func_09A6DF80_arcade_task(this->unkD0[arg1]);
     {
@@ -78,5 +79,5 @@ void Unk089BAD98::func_09A693F8_arcade_task(s8 arg1) {
     }
     func_08891474(D_08A631A8, 0x12C, 0xAC, D_09A6E8B8_arcade_task,
                   func_09A6E348_arcade_task(D_089B7EA0),
-                  func_09A6E348_arcade_task(D_089B80C2[*(s8 *)(rec + 0x1A)]));
+                  func_09A6E348_arcade_task(D_089B80C2[rec->unk1A]));
 }

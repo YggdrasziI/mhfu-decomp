@@ -20,7 +20,7 @@ typedef int s32;
  * that func_09ADC478_lobby_task accepts. Each one is appended to list 7 of
  * D_08A62C5C and to the group. */
 
-#define NEXT(o) (*(UnkObj_A **)((char *)(o) + 0x1C4))
+#define NEXT(o) ((o)->unk1C4)
 #define HEAD(g, k) ((g)->head[k])
 #define TAIL(g, k) ((g)->tail[k])
 
@@ -84,7 +84,7 @@ static inline void append(Heap *g, UnkObj_A *obj, s32 k) {
         HEAD(g, k) = obj;
     } else {
         NEXT(TAIL(g, k)) = obj;
-        *(UnkObj_A * *)&obj->unk1C8 = TAIL(g, k);
+        obj->unk1C8 = TAIL(g, k);
     }
     obj->unk1C0 = k;
     TAIL(g, k) = obj;

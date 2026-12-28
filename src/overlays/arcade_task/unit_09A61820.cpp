@@ -1,6 +1,7 @@
 /* unit_09A61820: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61820_arcade_task.
  */
+#include "unk_types_lobby_task.h"
 #include "unk_village.h"
 #include "unk_queue.h"
 #include "unk_task.h"
@@ -328,7 +329,7 @@ void Unk089BAD98::func_09A61820_arcade_task() {
                     SOUND(0, 0x17);
                 }
             } else if ((pad & 0x4000) && this->unk9D != 0) {
-                if (rank_too_low(U8(func_09A6DE38_arcade_task(this->unk9E), 0x1D)) == 0) {
+                if (rank_too_low(func_09A6DE38_arcade_task(this->unk9E)->unk1D) == 0) {
                     if (U8(e, 0x54) == 0) {
                         connect(this, 0);
                     } else {

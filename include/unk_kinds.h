@@ -414,7 +414,8 @@ typedef struct Unk089BB990_790 {
     char padC[0x3];
     /* 0xF */ unsigned char unkF;
     /* 0x10 */ short unk10;
-    char pad12[0x2];
+    char pad12[0x1];
+    /* 0x13 */ unsigned char unk13;
     /* 0x14 */ int unk14;
     /* 0x18 */ int unk18;
     char pad1C[0x4];

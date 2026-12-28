@@ -19,7 +19,7 @@ extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern char D_08A62DA0[];
 
-extern void func_0888D0A8(Unk089CBBE4_B0 *, Vec *, char *);
+extern void func_0888D0A8(Unk089CBBE4_B0 *, Vec *, Unk089CBBE4_A90 *);
 extern s32 func_0888A330(Unk089CBBE4_B0 *, Vec *, u8);
 extern void func_0888B600(Unk089CBBE4_B0 *, Vec *, char *, float);
 extern void func_0888B6AC(Unk089CBBE4_B0 *, Vec *, char *, Vec *);
@@ -284,7 +284,7 @@ void Unk089CBBE4_B0::func_08888B98() {
             c->unk0.y = s2->unk20.kind1.unk20[1];
             c->unk0.z = s2->unk20.kind1.unk20[2];
             c->unk0.w = 1.0f;
-            func_0888D0A8(arg0, &c->unk10, (char *)(char *)(char *)(char *)s2);
+            func_0888D0A8(arg0, &c->unk10, s2);
             c->unk40 = g->unkC;
             break;
         case 3:
@@ -292,7 +292,7 @@ void Unk089CBBE4_B0::func_08888B98() {
             c->unk0.y = w->unk200.y + s2->unk20.kind1.unk20[1];
             c->unk0.z = w->unk200.z + s2->unk20.kind1.unk20[2];
             c->unk0.w = 1.0f;
-            func_0888D0A8(arg0, &c->unk10, (char *)(char *)(char *)(char *)s2);
+            func_0888D0A8(arg0, &c->unk10, s2);
             c->unk40 = g->unkC;
             break;
         case 2:
@@ -327,7 +327,7 @@ void Unk089CBBE4_B0::func_08888B98() {
             c->unk0.x = s2->unk20.kind1.unk20[0];
             c->unk0.y = s2->unk20.kind1.unk20[1];
             c->unk0.z = s2->unk20.kind1.unk20[2];
-            func_0888D0A8(arg0, &c->unk10, (char *)(char *)(char *)(char *)s2);
+            func_0888D0A8(arg0, &c->unk10, s2);
             scale = s2->unk20.kind1.unk50;
             c->unk44 = s2->unk20.kind1.unk54;
             break;
@@ -335,7 +335,7 @@ void Unk089CBBE4_B0::func_08888B98() {
             c->unk0.x = w->unk200.x + s2->unk20.kind1.unk20[0];
             c->unk0.y = w->unk200.y + s2->unk20.kind1.unk20[1];
             c->unk0.z = w->unk200.z + s2->unk20.kind1.unk20[2];
-            func_0888D0A8(arg0, &c->unk10, (char *)(char *)(char *)(char *)s2);
+            func_0888D0A8(arg0, &c->unk10, s2);
             scale = s2->unk20.kind1.unk50;
             c->unk44 = s2->unk20.kind1.unk54;
             break;

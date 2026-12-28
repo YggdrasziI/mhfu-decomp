@@ -22,10 +22,10 @@ extern s32 func_09AFA0B8_game_task(UnkObj_A *o);
 extern void func_09AFAAB0_game_task(UnkObj_A *o, u8 a1, u16 a2, u16 a3);
 
 void func_09AFB4F8_game_task(Unk09AC46B0 *o) {
-    char *w;
+    Unk088CE05C *w;
     u8 st;
 
-    w = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    w = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     ((Unk089BC464_790 *)o->unk790)->unk10.unk26 = 0;
     st = o->unk1D5;
     switch (st) {

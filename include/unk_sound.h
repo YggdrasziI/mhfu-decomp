@@ -9,6 +9,51 @@
  * the part at 0xC4A80 of Unk08A631A0, which gives its size. Constructor func_088803FC, destructor
  * func_08880498. The sign of the 8 and 16-bit fields is the most frequent one, not proven. */
 
+/* func_088A6088 (parameter 0): a sound of a bank. The hook D_09A0FD80 of the game reads the end */
+typedef struct Unk088A6088_0 {
+    /* 0x0 */ unsigned char unk0;
+    char pad1[3];
+    /* 0x4 */ unsigned short unk4; /* flags */
+    /* 0x6 */ unsigned char unk6;
+    /* 0x7 */ unsigned char unk7;
+    /* 0x8 */ unsigned char unk8;
+    /* 0x9 */ unsigned char unk9;
+    /* 0xA */ unsigned char unkA;
+    /* 0xB */ unsigned char unkB;
+    /* 0xC */ unsigned char unkC;
+    /* 0xD */ unsigned char unkD;
+    /* 0xE */ short unkE;
+    /* 0x10 */ int unk10;
+    /* 0x14 */ unsigned char unk14;
+    char pad15[0x1];
+    /* 0x16 */ unsigned short unk16; /* next */
+    /* 0x18 */ unsigned short unk18;
+    /* 0x1A */ unsigned short unk1A; /* range of the change of unkC of the voice, in steps of 8 (func_0887F934) */
+    /* 0x1C */ unsigned short unk1C; /* range of the change of unk8 */
+    /* 0x1E */ short unk1E; /* added to unk11 */
+} Unk088A6088_0;
+
+/* func_088A6088 (parameter 1), func_0887F934 (parameter 0): the voice to start */
+typedef struct Unk088A6088_1 {
+    /* 0x0 */ unsigned short unk0; /* flags */
+    /* 0x2 */ unsigned char unk2;
+    /* 0x3 */ unsigned char unk3;
+    /* 0x4 */ unsigned char unk4;
+    /* 0x5 */ unsigned char unk5;
+    /* 0x6 */ unsigned char unk6;
+    /* 0x7 */ unsigned char unk7;
+    /* 0x8 */ short unk8;
+    /* 0xA */ short unkA;
+    /* 0xC */ short unkC;
+    /* 0xE */ short unkE;
+    /* 0x10 */ unsigned char unk10;
+    /* 0x11 */ unsigned char unk11;
+    /* 0x12 */ unsigned char unk12;
+    /* 0x13 */ unsigned char unk13;
+    /* 0x14 */ int unk14;
+    /* 0x18 */ int unk18;
+} Unk088A6088_1; /* 0x1C bytes */
+
 /* loading requests, one for each value of unk8B94 */
 typedef struct Unk08A62D8C_8B2C {
     /* 0x0 */ unsigned short unk0;

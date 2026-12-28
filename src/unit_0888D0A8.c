@@ -11,6 +11,7 @@
  * The transform is a VFPU `asm` block (notes/COMPILER.md, "VFPU in asm
  * blocks").
  */
+#include "unk_objects.h"
 #include "unk_camera.h"
 
 typedef unsigned char u8;
@@ -19,8 +20,6 @@ typedef float f32;
 
 extern Unk089CBBE4 *D_089CBBE4;
 
-#define F32(p, o) (*(f32 *)((char *)(p) + (o)))
-#define U8(p, o) (*(u8 *)((char *)(p) + (o)))
 
 static inline void vec_tfm(Vec *src, char *mtx, Vec *dst) {
     asm {
@@ -36,37 +35,37 @@ static inline void vec_tfm(Vec *src, char *mtx, Vec *dst) {
     }
 }
 
-void func_0888D0A8(char *arg0, Vec *out, char *rec) {
+void func_0888D0A8(Unk089CBBE4_B0 *arg0, Vec *out, Unk089CBBE4_A90 *rec) {
     Vec v;
-    char *g = ((char *)D_089CBBE4->unkA84);
+    Unk088CE05C *g = D_089CBBE4->unkA84;
 
-    switch (U8(rec, 4)) {
+    switch (rec->unk4) {
     case 0:
-        out->x = F32(rec, 0x2C);
-        out->y = F32(rec, 0x30);
-        out->z = F32(rec, 0x34);
+        out->x = rec->unk20.kind1.unk2C[0];
+        out->y = rec->unk20.kind1.unk2C[1];
+        out->z = rec->unk20.kind1.unk2C[2];
         break;
     case 1:
-        v.x = F32(rec, 0x38);
-        v.y = F32(rec, 0x3C);
-        v.z = F32(rec, 0x40);
+        v.x = rec->unk20.kind1.unk38[0];
+        v.y = rec->unk20.kind1.unk38[1];
+        v.z = rec->unk20.kind1.unk38[2];
         v.w = 1.0f;
-        vec_tfm(&v, g + 0x10, out);
+        vec_tfm(&v, (char *)g->unk10, out);
         break;
     case 2:
-        out->x = F32(g, 0x200) + F32(rec, 0x44);
-        out->y = F32(g, 0x204) + F32(rec, 0x48);
-        out->z = F32(g, 0x208) + F32(rec, 0x4C);
+        out->x = g->unk200.x + rec->unk20.kind1.unk44[0];
+        out->y = g->unk200.y + rec->unk20.kind1.unk44[1];
+        out->z = g->unk200.z + rec->unk20.kind1.unk44[2];
         out->w = 1.0f;
         break;
     }
-    switch (U8(rec, 3)) {
+    switch (rec->unk3) {
     case 0:
-        out->y = F32(rec, 0x30);
+        out->y = rec->unk20.kind1.unk2C[1];
         break;
     case 1:
-        out->x = F32(rec, 0x2C);
-        out->z = F32(rec, 0x34);
+        out->x = rec->unk20.kind1.unk2C[0];
+        out->z = rec->unk20.kind1.unk2C[2];
         break;
     }
 }

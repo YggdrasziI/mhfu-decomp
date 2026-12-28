@@ -32,7 +32,6 @@ extern void func_08865A64(UnkObj_A *, s32);
 extern void func_09A9A208_game_task(Unk09A652A0 *, s32);
 extern u8 func_09A9A870_game_task(Unk09A652A0 *);
 
-#define H(o, k) (*(s16 *)((o) + (k)))
 
 void func_09A98FE0_game_task(UnkObj_A *o) {
     Vec in;
@@ -43,7 +42,7 @@ void func_09A98FE0_game_task(UnkObj_A *o) {
     case 0:
         o->unk1D5++;
         o->unk414 = 0x14;
-        H((char *)o, 0x630) = 0x1E;
+        ((Unk09A652A0 *)o)->unk630 = 0x1E;
         func_088D5C74(o, 0x34, 4, 0);
         func_08865CEC(o, 0);
         func_09A6F4C0_game_task(o, 0, 0, 0);

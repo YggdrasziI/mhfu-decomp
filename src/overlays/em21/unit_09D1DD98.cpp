@@ -8,7 +8,6 @@ typedef unsigned short u16;
 typedef float f32;
 
 /* VObj: placeholder class; the method at vtable offset 0x88 is called. */
-#define B(o, k) (*(u8 *)((char *)(o) + (k)))
 
 extern "C" {
 extern u8 func_09D288F0_em21(Unk089BB990 *, u8);
@@ -37,7 +36,7 @@ void func_09D1DD98_em21(Unk089BB990 *o, u16 a1, u8 a2)
         break;
     case 1:
     case 10:
-        B((char *)q, 0x13) = 1;
+        q->unk13 = 1;
         break;
     case 11:
         func_09AD9860(o, 1000.0f, -500.0f, 0);

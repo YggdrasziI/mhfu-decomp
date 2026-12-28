@@ -12,7 +12,6 @@ typedef float f32;
 
 typedef void (Unk089BD7B4::*PMF)();
 
-#define U16(p, k) (*(u16 *)((char *)(p) + (k)))
 #define F32(p, k) (*(f32 *)((char *)(p) + (k)))
 
 extern "C" {
@@ -57,7 +56,7 @@ void Unk089BD7B4::vfunc_24() {
         this->unk1D = 0x63;
         break;
     case 0x1F:
-        if (U16(e, 0x324) == 0x411) {
+        if (((Unk09AC46B0 *)e)->unk324[0] == 0x411) {
             if (AT(214.0f) != 0) {
                 this->unk14 = 0;
             } else if (AT(176.0f) != 0) {
@@ -80,16 +79,16 @@ void Unk089BD7B4::vfunc_24() {
         break;
     case 0x21:
     case 0x2B:
-        if (U16(e, 0x324) == this->unkC2) {
+        if (((Unk09AC46B0 *)e)->unk324[0] == this->unkC2) {
             this->unk1D = 0x14;
-        } else if (U16(e, 0x324) != 0x419 || this->unk14 == 0) {
+        } else if (((Unk09AC46B0 *)e)->unk324[0] != 0x419 || this->unk14 == 0) {
             this->unk14 = 0;
             set_pm(this, &Unk089BD7B4::vfunc_28);
         }
         return;
     case 0x24:
         this->unk1D = 0x63;
-        if (U16(e, 0x324) == 0x413) {
+        if (((Unk09AC46B0 *)e)->unk324[0] == 0x413) {
             if (AT(34.0f) == 0 || (u8)between(e, 54.0f, 86.0f)) {
                 this->unk26 = 2;
             } else {
@@ -99,23 +98,23 @@ void Unk089BD7B4::vfunc_24() {
         this->unk34 = D_09C080F0_game_task[this->unk26];
         break;
     case 0x27:
-        if (U16(e, 0x324) == this->unkC2) {
+        if (((Unk09AC46B0 *)e)->unk324[0] == this->unkC2) {
             this->unk1D = 0x1A;
-        } else if (U16(e, 0x324) != 0x442 || this->unk14 == 0) {
+        } else if (((Unk09AC46B0 *)e)->unk324[0] != 0x442 || this->unk14 == 0) {
             this->unk14 = 0;
             set_pm(this, &Unk089BD7B4::vfunc_28);
         }
         return;
     case 0x2A:
         this->unk1D = 0xA;
-        if (F32(e, 0x204) <= F32(e, 0x2CC) || U16(e, 0x324) != this->unkC2 || this->unk14 == 0) {
+        if (F32(e, 0x204) <= F32(e, 0x2CC) || ((Unk09AC46B0 *)e)->unk324[0] != this->unkC2 || this->unk14 == 0) {
             this->unk14 = 0;
             set_pm(this, &Unk089BD7B4::vfunc_28);
         }
         return;
     case 0x31:
         this->unk1D = 0x63;
-        if (U16(e, 0x324) == 0x413) {
+        if (((Unk09AC46B0 *)e)->unk324[0] == 0x413) {
             if (AT(34.0f) == 0 || (u8)between(e, 54.0f, 86.0f)) {
                 this->unk26 = 0x1F;
             } else {
@@ -125,7 +124,7 @@ void Unk089BD7B4::vfunc_24() {
         this->unk34 = D_09C080F0_game_task[this->unk26];
         break;
     }
-    if (U16(e, 0x324) != this->unkC2 || this->unk14 == 0) {
+    if (((Unk09AC46B0 *)e)->unk324[0] != this->unkC2 || this->unk14 == 0) {
         this->unk14 = 0;
         set_pm(this, &Unk089BD7B4::vfunc_28);
     }

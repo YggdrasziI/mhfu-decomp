@@ -95,7 +95,7 @@ void func_09D1DD40_em15(Unk089BBC84 *p, u16 a1, u8 a2) {
     f32 h;
     Vec pt;
     Vec pos;
-    char *r;
+    Unk088CE05C *r;
     f32 dist;
     u16 d;
 
@@ -194,13 +194,13 @@ void func_09D1DD40_em15(Unk089BBC84 *p, u16 a1, u8 a2) {
         break;
     case 0x21:
         if (p->unk6DB) {
-            r = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            r = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             p->unk637 = 0;
             if (p->unk542 == 0xFF) {
                 a1 = 0x22;
                 break;
             }
-            p->unk2F4 = r;
+            p->unk2F4 = (char *)r;
             func_09AB9FC8(p, p->unk542, &pos, 0);
             if (!(u8)func_09C400D0(D_09D1A060, (char *)&pos, &h, rec)) {
                 a1 = 0x22;

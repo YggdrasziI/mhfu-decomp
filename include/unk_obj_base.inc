@@ -1,7 +1,7 @@
 /* The fields of the common base of the monsters and of the characters (unk_objects.h), from 0x1C0 up to 0x460. */
     /* 0x1C0 */ int unk1C0;
-    /* 0x1C4 */ char *unk1C4;
-    /* 0x1C8 */ char *unk1C8;
+    /* 0x1C4 */ struct UnkObj_A *unk1C4; /* next of its list */
+    /* 0x1C8 */ struct UnkObj_A *unk1C8; /* previous */
     /* 0x1CC */ char *unk1CC;
     /* 0x1D0 */ char *unk1D0;
     /* 0x1D4 */ unsigned char unk1D4;

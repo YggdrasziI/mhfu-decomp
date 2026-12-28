@@ -1,6 +1,7 @@
 /* unit_09A64558: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A64558_arcade_task.
  */
+#include "unk_types_lobby_task.h"
 #include "unk_village.h"
 #include "unk_queue.h"
 #include "unk_task.h"
@@ -180,19 +181,19 @@ void Unk089BAD98::func_09A64558_arcade_task() {
                 break;
             case 3:
                 if (D_08A62C6C & 0x4000) {
-                    char *e;
+                    Unk09A87D08_r *e;
                     char *pass;
                     s32 id;
 
                     func_09C2B730(D_09CFBC28, 1, func_09A6E348_arcade_task(D_089B7EDE), 0x12);
                     e = func_09A6DE38_arcade_task((this->unkD0)[this->unk9C]);
-                    prm.unk0 = *(s8 *)(e + 0x1A);
+                    prm.unk0 = e->unk1A;
                     prm.unk1 = 0;
                     prm.unk2 = rnd();
                     prm.unk3 = rnd();
                     prm.unk4 = rnd();
                     prm.unk5 = rnd();
-                    id = *(u16 *)(e + 0x18);
+                    id = e->unk18;
                     if (this->unkF4 != 0) {
                         pass = this->unkF5;
                     } else {

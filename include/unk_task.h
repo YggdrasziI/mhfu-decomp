@@ -662,12 +662,12 @@ struct Unk089BAD98 : public Unk089BAB98, public Unk089BAD98_1C {
     void func_09A6DA80_arcade_task();
     void func_09A6DC80_arcade_task(int, int, int, int, int, unsigned short *);
     void func_09A6DDD8_arcade_task();
-    char *func_09A6DE38_arcade_task(unsigned short);
+    struct Unk09A87D08_r *func_09A6DE38_arcade_task(unsigned short);
     char *func_09A6DF00_arcade_task(unsigned short);
     Unk089BAD98_DF80 * func_09A6DF80_arcade_task(unsigned short);
-    char *func_09A6DFD0_arcade_task(char *, char *);
+    char *func_09A6DFD0_arcade_task(char *, struct Unk09A87D08_r *);
     char *func_09A6DFE0_arcade_task(unsigned short, int);
-    char *func_09A6E040_arcade_task(char *, char *, int);
+    char *func_09A6E040_arcade_task(char *, struct Unk09A87D08_r *, int);
     char *func_09A6E080_arcade_task(unsigned short);
     char *func_09A6E118_arcade_task(unsigned short, int);
     char *func_09A6E1B8_arcade_task(unsigned char);
