@@ -22,7 +22,7 @@ extern s32 func_088903BC(Unk08A631A0 *);
 extern int sceUtilitySavedataInitStart(char *);
 
 void func_088C14C8(Unk09A44C60 *arg0, s32 arg1) {
-    s32 temp_a1;
+    char *temp_a1;
 
     if (arg1 != 0) {
         memset(&arg0->unk18, 0, 0x600);
@@ -52,7 +52,7 @@ void func_088C14C8(Unk09A44C60 *arg0, s32 arg1) {
     arg0->unk18.icon1FileData.buf = 0;
     arg0->unk18.icon1FileData.bufSize = 0;
     arg0->unk18.icon1FileData.size = 0;
-    temp_a1 = (s32)arg0->unk14;
+    temp_a1 = (char *)arg0->unk14;
     arg0->unk18.pic1FileData.buf = (void *)temp_a1;
     arg0->unk18.pic1FileData.bufSize = 0x34000;
     arg0->unk18.pic1FileData.size = 0x34000;
@@ -83,7 +83,7 @@ void func_088C14C8(Unk09A44C60 *arg0, s32 arg1) {
 }
 
 void func_088C1694(Unk09A44C60 *arg0, s32 arg1) {
-    s32 temp_a1;
+    char *temp_a1;
 
     memset(&arg0->unk18, 0, 0x600);
     arg0->unk18.base.size = 0x600;
@@ -105,7 +105,7 @@ void func_088C1694(Unk09A44C60 *arg0, s32 arg1) {
     arg0->unk18.icon1FileData.buf = 0;
     arg0->unk18.icon1FileData.bufSize = 0;
     arg0->unk18.icon1FileData.size = 0;
-    temp_a1 = (s32)arg0->unk14;
+    temp_a1 = (char *)arg0->unk14;
     arg0->unk18.pic1FileData.buf = (void *)temp_a1;
     arg0->unk18.pic1FileData.bufSize = 0x3E800;
     arg0->unk18.pic1FileData.size = 0x3E800;

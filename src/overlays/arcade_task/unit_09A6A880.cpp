@@ -88,7 +88,7 @@ void Unk089BAD98::func_09A6A880_arcade_task(s32 show) {
     if (show != 0) {
         idx = func_0889CEB0(D_09A0B544, (u8 *)this->unkA5.unk0);
         if (idx != -1) {
-            if (D_09A0B544->unkEE1 != *(u8 *)((char *)D_09A0B544 + idx * 0x64 + 0x1332) && (s32)(D_09A0B544->unk12C0 != 0) == 0 && D_09A0B544->unk12D5 != 5) {
+            if (D_09A0B544->unkEE1 != *(u8 *)&D_09A0B544->unk12DC[idx].unk56 && (s32)(D_09A0B544->unk12C0 != 0) == 0 && D_09A0B544->unk12D5 != 5) {
                 func_08899E80(D_09A0B544, idx);
             }
             {

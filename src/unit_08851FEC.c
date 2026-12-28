@@ -13,5 +13,5 @@ extern u8 *D_089B65DC[];
 s32 func_08851FEC(Unk089CC438 *arg0, s32 arg1) {
     u8 r = func_0885187C(arg0, arg1, 1);
 
-    return D_089B65DC[*(u8 *)((char *)arg0 + arg1 * 140 + 0x40)][r];
+    return D_089B65DC[*(u8 *)&arg0->unk30[arg1].unk10[0]][r];
 }

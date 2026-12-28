@@ -58,7 +58,7 @@ extern "C" void func_08841908(Unk089CBBEC *p) {
     y = 0x40;
     for (; n > 0; n--) {
         idx = *(u16 *)(*lp + 0x1E6);
-        v = *(s16 *)((char *)p + 0x56C + idx * 2);
+        v = p->unk56C[idx];
         if (v >= 0) {
             func_08845270(p, 0xE, y, v, D_0893ABAC[idx & 3]);
         }

@@ -118,7 +118,7 @@ u8 func_09C3CF18_game_sub(Unk09D1A060 *obj, Unk09C3C1B8_1 *p, Vec *out, s8 idx, 
     s8 flat;
     Entry *e;
 
-    e = (Entry *)((char *)obj + 0x290 + idx * 0xA0);
+    e = (Entry *)&obj->unk290[idx].unk0;
     if (e->b91 == 1) {
         if (e->b90 == 0) {
             vec_sub(&e->v70, &e->v60, &b);

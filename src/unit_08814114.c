@@ -21,7 +21,7 @@ s32 func_08814114(Unk089CBBE4 *arg0, u8 *arg1, Unk089BB330 *arg2) {
 
     for (i = 0; i < 3; i++) {
         float *pd = &d;
-        float *e = (float *)((char *)base + D_08933A94[i] * 0x250 + 0x100);
+        float *e = &base[D_08933A94[i]].unkD0[12];
         float *p = arg0->unkB40;
         asm {
             lv.q C000, 0(e)

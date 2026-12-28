@@ -10,5 +10,5 @@ typedef int s32;
 extern void func_09D1D148_em82(Unk09AC46B0 *, u8);
 
 void func_09D20A08_em82(Unk09AC46B0 *arg0) {
-    func_09D1D148_em82((Unk09AC46B0 *)((s32)arg0), 1);
+    func_09D1D148_em82((Unk09AC46B0 *)arg0, 1);
 }

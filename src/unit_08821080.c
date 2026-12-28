@@ -109,7 +109,7 @@ void func_08821080(Unk089CBBEC *arg0, Unk088CE05C *arg1, Unk089CC438_4C0 *arg2, 
             func_0882D6F0(arg0, x + w, y, 90 - w, 6, 0, 0, 0);
         }
         yy = arg4;
-        t = (s16 *)(s32)D_08939A54;
+        t = (s16 *)D_08939A54;
         cg = col.c.g;
         cb = col.c.b;
         func_0882B624((Unk089CBBEC *)arg0, arg3, yy, cb, cg, col.c.r, 0xB7, 0);

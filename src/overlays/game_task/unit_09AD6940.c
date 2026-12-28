@@ -69,7 +69,7 @@ void func_09AD6940_game_task(char *self, char *obj, s16 idx, Vec *out) {
     Vec d;
     Vec t;
 
-    m = (Mtx *)((char *)D_09C121B0_game_task + idx * 0x40 + 0x210);
+    m = (Mtx *)&D_09C121B0_game_task->unk210[idx][0];
     mtx_inverse(&inv, m);
     t.x = m->r[3].x;
     t.y = m->r[3].y;

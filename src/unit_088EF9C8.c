@@ -62,7 +62,7 @@ s32 func_088EF9C8(void *arg0, u8 arg1, u16 arg2, void *arg3) {
     params->unk0[8] = 0;
     params->unk0[9] = 0;
     memset(&D_09A521B4, 0, 0x34);
-    data = (OskData *) (s32) &D_09A521B4;
+    data = (OskData *) &D_09A521B4;
     data->w[12] = arg2;
     data->w[0] = 1;
     data->w[5] = 1;

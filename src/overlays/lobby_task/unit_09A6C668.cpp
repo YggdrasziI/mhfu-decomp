@@ -158,7 +158,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
                 Pos *p;
 
                 this->unk3C = 0x42;
-                p = (Pos *)(s32)D_09CE14C0;
+                p = (Pos *)D_09CE14C0;
                 this->unk40 = p->x;
                 this->unk44 = p->y;
                 this->unk48 = p->z;
@@ -167,7 +167,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
                 Pos *p;
 
                 this->unk3C = 0x8B;
-                p = (Pos *)(s32)D_09CE1950;
+                p = (Pos *)D_09CE1950;
                 this->unk40 = p->x;
                 this->unk44 = p->y;
                 this->unk48 = p->z;

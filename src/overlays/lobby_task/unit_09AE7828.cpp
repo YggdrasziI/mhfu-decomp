@@ -56,7 +56,7 @@ void Unk09B22D70_A888::func_09AE7828_lobby_task(s32 arg1) {
         k = 0;
         if (D_09B0ADD0_lobby_task[this->func_09AEE2D0_lobby_task()][this->unk37] == 2) {
             if (this->unk3A == 0) {
-                if (*(u16 *)((char *)D_089CC438 + this->unk7F * 0x20 + 0x47D4) != 0xFFFF) {
+                if (*(u16 *)&D_089CC438->unk4A0.unk4334[this->unk7F].unk0 != 0xFFFF) {
                     s16 pos1[7] = {0x80, 0x80, 0x76, 0x80, 0x76, 0x5A, 0x80};
                     s16 pos2[7] = {0x1E, 0x1E, 0xA, 0xA, 0xA, 0xA, 0x1E};
 

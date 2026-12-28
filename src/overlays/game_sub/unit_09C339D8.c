@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_model.h"
+#include "unk_model_size.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -10,7 +11,6 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern UnkObj_A_50_0 *func_088B89B0(char *, s32);
-extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern UnkObj_A_80_110 *func_08859B44(void *, s32, s32);
 extern char *func_08862710(UnkObj_A_50_0 *);
 extern s32 func_088623DC(UnkObj_A_50 *, UnkObj_A_80_110 *, UnkObj_A_50_0 *, char *);
@@ -26,7 +26,6 @@ void func_09C339D8_game_sub(Unk09D19760 *p, char *src, s32 arg) {
     UnkObj_A_50_0 *e;
     UnkObj_A_80_110 *res;
     UnkObj_A_80 *m;
-    s32 n;
     char *slot;
     f32 x, y, z;
 
@@ -38,18 +37,13 @@ void func_09C339D8_game_sub(Unk09D19760 *p, char *src, s32 arg) {
     }
     e = func_088B89B0(src, 5);
     if (e != 0) {
-        n = e->unk1C;
-        res = func_08859B44(&p->unk19004, (s32)((char *)(func_088627AC(e) * 16) + n * 8), 0x10);
+        res = func_08859B44(&p->unk19004, model_size(e), 0x10);
         func_088623DC(&p->unk194A0[idx], res, e, func_08862710(e));
         *flag = 1;
     }
     e = func_088B89B0(src, 4);
     if (e != 0) {
-        n = *(s32 *)((char *)e + 4);
-        if (*(s32 *)e & 0x80000000) {
-            n--;
-        }
-        res = func_08859B44(&p->unk19004, n * 0x250, 0x10);
+        res = func_08859B44(&p->unk19004, node_count(e) * 0x250, 0x10);
         slot = (char *)(idx * 32) + (s32)p;
         z = *(f32 *)(slot + 0x194B8);
         y = *(f32 *)(slot + 0x194B4);

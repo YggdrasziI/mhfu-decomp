@@ -79,7 +79,7 @@ extern "C" bool func_09AB38F0_game_task(Unk09C121B0 *self, Unk09AB38F0_1 *arg) {
             if (o != 0 && e->unk29A == o->unk29A &&
                 o->unk298 != 3) {
                 e->unk503 |= (u8)(1 << arg->unk14);
-                *(s16 *)((char *)e + 0x514 + arg->unk14 * 2) =
+                e->unk514[arg->unk14] =
                     D_09BB89B0_game_task[e->unk1E8].unk146;
                 r = func_09AD2B18_game_task(e, 7, arg->unk14);
                 func_09AD29F8_game_task(e, r[0], r[1], arg->unk14);

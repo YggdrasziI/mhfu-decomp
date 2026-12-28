@@ -45,7 +45,7 @@ void func_08882014(Unk08A62D8C *arg0) {
     switch (arg0->unk8B98) {
     case 0:
         for (; i < blk->unk24; i++) {
-            e = (u16 *)((char *)blk + i * 2);
+            e = &blk->unk0[i];
             if (e[0] != 0xFFFF) {
                 r = func_088DE014(D_09A4F0D0, e[0]);
                 if (r == -1) {
@@ -67,7 +67,7 @@ void func_08882014(Unk08A62D8C *arg0) {
         break;
     case 1:
         for (; i < blk->unk24; i++) {
-            e = (u16 *)((char *)blk + i * 2);
+            e = &blk->unk0[i];
             if (e[0] != 0xFFFF) {
                 func_0887FCBC(D_08A62D84, e[0xC], e[0]);
             }
@@ -88,7 +88,7 @@ void func_08882014(Unk08A62D8C *arg0) {
         break;
     case 2:
         for (; i < blk->unk24; i++) {
-            e = (u16 *)((char *)blk + i * 2);
+            e = &blk->unk0[i];
             if (e[4] != 0xFFFF) {
                 func_0887FCEC(D_08A62D84, e[0xC], e[4]);
             }

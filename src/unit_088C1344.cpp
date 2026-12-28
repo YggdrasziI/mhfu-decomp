@@ -32,7 +32,7 @@ extern s16 func_08852954(Unk089CC438 *, u8, u8);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s16);
 
 static inline s16 lookup(s16 i) {
-    return func_08852954(D_089CC438, *(u8 *) ((char *)D_089CC438 + i * 0x8C + 0x40), *(u8 *) ((char *)D_089CC438 + i * 0x8C + 0x41));
+    return func_08852954(D_089CC438, *(u8 *)&D_089CC438->unk30[i].unk10[0], *(u8 *)&D_089CC438->unk30[i].unk10[1]);
 }
 
 void func_088C1344(Unk09A44C60 *arg0, s32 k) {

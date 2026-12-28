@@ -14,7 +14,7 @@ int func_088345B8(Unk089CBBEC *p, s32 arg1) {
     int r = func_0883E928(p, arg1);
 
     if (r != 0) {
-        func_088D8900((UnkObj_A *)(int)p->unk530);
+        func_088D8900((UnkObj_A *)p->unk530);
     }
     return r;
 }

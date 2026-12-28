@@ -5,6 +5,7 @@
 #include "unk_models.h"
 #include "unk_model.h"
 #include "unk_objects.h"
+#include "unk_model_size.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -12,7 +13,6 @@ typedef int s32;
 typedef float f32;
 
 extern UnkObj_A_50_0 *func_088B89B0(char *, s32);
-extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern UnkObj_A_80_110 *func_08859B44(void *, s32, s32);
 extern char *func_08866B8C(Unk08A62C5C *, s32, s32);
 extern s32 func_0886271C(UnkObj_A_50_0 *);
@@ -34,19 +34,15 @@ s32 func_08868234(Unk08A62C5C *arg0, Unk088CE05C *arg1, u8 arg2) {
     UnkObj_A_80_110 *buf;
     char *dst;
     s32 size;
-    s32 n;
     f32 x, y, z;
     UnkObj_A_80 *model;
     s32 *hdr;
-    s32 cnt;
 
     res = func_088B89B0(*ent, 0);
     if (res == 0) {
         return 0;
     }
-    cnt = res->unk1C;
-    size = func_088627AC(res);
-    buf = func_08859B44(&arg0->unk80000, size * 16 + cnt * 8, 0x10);
+    buf = func_08859B44(&arg0->unk80000, model_size(res), 0x10);
     if (*((u8 (*)[8])(&arg0->unk800A8))[(u8)slot] == 1) {
         dst = func_08866B8C(arg0, idx, 6);
         size = func_0886271C(res);
@@ -61,11 +57,7 @@ s32 func_08868234(Unk08A62C5C *arg0, Unk088CE05C *arg1, u8 arg2) {
     if (hdr == 0) {
         return 0;
     }
-    n = hdr[1];
-    if (hdr[0] & 0x80000000) {
-        n--;
-    }
-    buf = func_08859B44(&arg0->unk80000, n * 0x250, 0x10);
+    buf = func_08859B44(&arg0->unk80000, node_count((UnkObj_A_50_0 *)hdr) * 0x250, 0x10);
     z = arg1->unkF60.unk10[2];
     y = arg1->unkF60.unk10[1];
     x = arg1->unkF60.unk10[0];

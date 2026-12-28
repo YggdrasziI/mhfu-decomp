@@ -10,5 +10,5 @@ typedef short s16;
 extern void func_09D1A350_em01(Unk09AC46B0 *, s16, s32);
 
 void func_09D1C9B0_em01(Unk09AC46B0 *arg0) {
-    func_09D1A350_em01((Unk09AC46B0 *)(s32)arg0, 0, 0);
+    func_09D1A350_em01((Unk09AC46B0 *)arg0, 0, 0);
 }

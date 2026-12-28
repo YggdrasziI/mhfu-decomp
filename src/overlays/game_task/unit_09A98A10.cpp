@@ -91,7 +91,7 @@ void func_09A98A10_game_task(Unk09A652A0 *a0, s32 a1) {
     p = func_08862768((UnkObj_A_50_0 *)(*(char **)mdl), *(s16 *)rec, 0);
     for (i = 0; i < n; i++) {
         if (i == 0) {
-            *(s32 *)((char *)mdl->unk8 + p[i] * 16) = *(s32 *)&f.v;
+            *(s32 *)&mdl->unk8[p[i]].unk0[0] = *(s32 *)&f.v;
         }
     }
     if (*(u16 *)(e + 4) & 2) {

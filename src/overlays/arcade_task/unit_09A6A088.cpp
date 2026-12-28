@@ -68,7 +68,7 @@ void Unk089BAD98::func_09A6A088_arcade_task() {
             x += 0xE;
         }
         if (this->unk8C == 3) {
-            s16 *sz = (s16 *)(s32)D_08939904;
+            s16 *sz = (s16 *)D_08939904;
             func_0882C7B4(D_089CBBEC, this->unkF0 * 0xE + 0x17A, 0x61, sz[2], sz[3], 0, 0xC0, 0x40, 0xFF, 0x9D, 0);
             func_0882C7B4(D_089CBBEC, this->unkF0 * 0xE + 0x17A, 0x81, sz[2], sz[3], 0, 0xC0, 0x40, 0xFF, 0x9D, 4);
         }

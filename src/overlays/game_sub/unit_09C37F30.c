@@ -152,13 +152,13 @@ void func_09C37F30_game_sub(Unk09A652A0 *a, UnkObj_A *b) {
         func_09C37798_game_sub(b, rec, &hit);
         for (i = 0; i < 2; i++) {
             if (hit.unk0 == 1) {
-                r = (u8)func_09C346C8_game_sub((Vec *)((char *)a + i * 0x20 + 0x4A0), &hit.unk10, &out[n], &outd[n],
+                r = (u8)func_09C346C8_game_sub(&a->unk4A0[i].unk0, &hit.unk10, &out[n], &outd[n],
                                            *(f32 *)((char *)a + i * 0x20 + 0x4B0), hit.unk20.x);
             } else {
                 Vec *o;
                 func_09C344D8_game_sub(&hit.unk10, seg);
                 o = (Vec *)((char *)out + n * 16);
-                r = (u8)func_09C35D88_game_sub(seg, (Vec *)((char *)a + i * 0x20 + 0x4A0), o, &outd[n],
+                r = (u8)func_09C35D88_game_sub(seg, &a->unk4A0[i].unk0, o, &outd[n],
                                            *(f32 *)((char *)a + i * 0x20 + 0x4B0));
                 vec_scale((Vec *)((char *)out + n * 16), &out[n], -1.0f);
             }

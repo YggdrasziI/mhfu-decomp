@@ -168,7 +168,7 @@ static inline s32 heading(Vec *p, Vec *q) {
 
 /* Waypoint selected by the index at +0x4D6. */
 static inline void waypoint(Unk089BB034 *self, Vec *out) {
-    f32 *p = (f32 *)((char *)self->unk4E0 + self->unk4D6 * 20);
+    f32 *p = (f32 *)&self->unk4E0[self->unk4D6];
 
     out->x = p[0];
     out->y = p[1];

@@ -104,7 +104,7 @@ void func_09A81968_lobby_task(Unk09B23698 *self) {
                 char num[12];
 
                 func_09A7BF18_lobby_task(D_09B22D70_lobby_task,
-                                         *(u16 *)((char *)D_089CC438 + self->unk1C * 0xC + 0x54C) + 1, num);
+                                         *(u16 *)&D_089CC438->unk4A0.unkA8[self->unk1C].unk4 + 1, num);
                 {
                     Pos pos[7] = {{0x72, 0x31}, {0x72, 0x31}, {0x78, 0x31}, {0x72, 0x31},
                                   {0x6C, 0x31}, {0x81, 0x41}, {0x72, 0x31}};

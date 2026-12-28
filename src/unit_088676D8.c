@@ -4,6 +4,7 @@
  */
 #include "unk_models.h"
 #include "unk_model.h"
+#include "unk_model_size.h"
 
 /* func_088676D8 */
 
@@ -13,7 +14,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern UnkObj_A_50_0 *func_088B89B0(char *, s32);
-extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern char *func_08859B44(void *, s32, s32);
 extern char *func_08862710(UnkObj_A_50_0 *);
 extern s32 func_088623DC(UnkObj_A_50 *, void *, UnkObj_A_50_0 *, char *);
@@ -27,21 +27,15 @@ s32 func_088676D8(Unk08A62C5C *arg0, UnkObj_A *arg1, s32 arg2) {
     char **ent;
     UnkObj_A_50_0 *p;
     char *a;
-    s32 n;
     float x, y, z;
 
     ent = &((char **)(arg0->unk80258))[(u8)((u8)arg2 << 3)];
     p = func_088B89B0(*ent, 0);
-    n = p->unk1C;
-    a = func_08859B44(&arg0->unk80000, (s32)((char *)(func_088627AC(p) << 4) + (n << 3)), 0x10);
+    a = func_08859B44(&arg0->unk80000, model_size(p), 0x10);
     func_088623DC(&arg1->unk50, a, p, func_08862710(p));
 
     p = func_088B89B0(*ent, 1);
-    n = *(s32 *)((char *)p + 4);
-    if (*(s32 *)p & 0x80000000) {
-        n--;
-    }
-    a = func_08859B44(&arg0->unk80000, n * 0x250, 0x10);
+    a = func_08859B44(&arg0->unk80000, node_count(p) * 0x250, 0x10);
     z = arg1->unk50.unk10[2];
     y = arg1->unk50.unk10[1];
     x = arg1->unk50.unk10[0];

@@ -28,7 +28,7 @@ void func_09A6E800_game_task(UnkObj_A *o) {
     if (v != 0) {
         r = v->vfunc_28();
         if (r != 0) {
-            if (((Flags *)((char *)r->unkC + o->unk290 * 4))->f3) {
+            if (((Flags *)&r->unkC[o->unk290])->f3) {
                 o->unk1E0 = 1;
             } else {
                 o->unk1E0 = 0;

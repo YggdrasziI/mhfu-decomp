@@ -109,7 +109,7 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
         *(s8 *)&obj->unk156 = -1;
         arg0->unk306 = 0;
         for (i = 0; i < 3; i++) {
-            *(Rec *)&arg0->unk0[i] = *(Rec *)((char *)D_089CC438 + i * 0x70 + 0x69BEC);
+            *(Rec *)&arg0->unk0[i] = *(Rec *)&D_089CC438->unk4A0.unk6974C[i].unk0;
             arg0->unk1E4[i] = arg0->unk1E0[i] = D_089CC438->unk4A0.unk69CFD[i];
         }
         for (; i < 13; i++) {

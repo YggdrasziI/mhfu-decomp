@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 u16 func_0884FF4C(Unk089CC438 *arg0, u8 arg1) {
-    u16 n = *(u16 *)((char *)(arg1 * 2) + (int)arg0 + 0x46E8) + *(u16 *)((char *)(arg1 * 2) + (int)arg0 + 0x44CC);
+    u16 n = arg0->unk4A0.unk4248[arg1] + arg0->unk4A0.unk402C[arg1];
     if (n > 9999) {
         n = 9999;
     }

@@ -43,5 +43,5 @@ s32 func_088A5454(char *arg0, u8 arg1) {
     if (off == -1) {
         return 0x8000000E;
     }
-    return *(u8 *) ((s32) p + off);
+    return *(u8 *) ((char *)p + off);
 }

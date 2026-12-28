@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_model.h"
+#include "unk_model_size.h"
 
 /* func_09C34018_game_sub: reads parts 1, 0 and 2 of a resource
  * (func_088B89B0), allocates from the block at +0x19004 and sets up the
@@ -14,7 +15,6 @@ typedef int s32;
 typedef float f32;
 
 extern UnkObj_A_50_0 *func_088B89B0(char *, s32);
-extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern char *func_08859B44(void *, s32, s32);
 extern char *func_08862710(UnkObj_A_50_0 *);
 extern s32 func_088623DC(UnkObj_A_50 *, void *, UnkObj_A_50_0 *, char *);
@@ -27,26 +27,19 @@ extern s32 func_08862518(UnkObj_A_70 *, UnkObj_A_70_4 *, UnkObj_A_50_0 *, u8);
 void func_09C34018_game_sub(Unk09D19760 *arg0, char *arg1, s32 arg2) {
     UnkObj_A_50_0 *res;
     char *buf;
-    s32 cnt;
-    s32 n;
     f32 x, y, z;
     UnkObj_A_80 *obj;
     s32 *hdr;
 
     res = func_088B89B0(arg1, 1);
     if (res != 0) {
-        cnt = res->unk1C;
-        buf = func_08859B44(&arg0->unk19004, (s32)((char *)(func_088627AC(res) << 4) + (cnt << 3)), 0x10);
+        buf = func_08859B44(&arg0->unk19004, model_size(res), 0x10);
         func_088623DC((UnkObj_A_50 *)(&arg0->unk19040[(u8)arg2]), buf, res, func_08862710(res));
     }
 
     hdr = (s32 *)func_088B89B0(arg1, 0);
     if (hdr != 0) {
-        n = hdr[1];
-        if (hdr[0] & 0x80000000) {
-            n--;
-        }
-        buf = func_08859B44(&arg0->unk19004, n * 0x250, 0x10);
+        buf = func_08859B44(&arg0->unk19004, node_count((UnkObj_A_50_0 *)hdr) * 0x250, 0x10);
         z = arg0->unk19040[(u8)arg2].unk10[2];
         y = arg0->unk19040[(u8)arg2].unk10[1];
         x = arg0->unk19040[(u8)arg2].unk10[0];

@@ -34,7 +34,7 @@ void func_09A7E498_lobby_task(Unk09B23690 *arg0) {
     s32 id;
     u16 cur;
 
-    (s32)func_088DCEBC(D_09A4F0C4, 0);
+    func_088DCEBC(D_09A4F0C4, 0);
     switch (arg0->unk420) {
     case 0:
         if (D_08A62C5C->unk803D8[14] == 3) {

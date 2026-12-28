@@ -124,7 +124,7 @@ static inline char *find_peer(u8 *id) {
 
     if (id != 0) {
         for (i = 0; i < 4; i++) {
-            if (cmp_id(id, (u8 *) ((char *)tbl + i * 8 + 0x50)) == 0) {
+            if (cmp_id(id, &tbl->unk50[i].unk0[0]) == 0) {
                 return (char *)func_088DCEBC(D_09A4F0C4, i);
             }
         }

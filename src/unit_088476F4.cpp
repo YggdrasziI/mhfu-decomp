@@ -145,7 +145,7 @@ void func_088476F4(Unk089CBBEC *arg0, Unk088CE05C *arg1) {
         if (r < *(s16 *)((char *)c + (s32)g + 0x392)) {
             return;
         }
-        if (D_0899D19B[*(u16 *)((char *)c + (s32)g + 0x390)][0] == 0xFF) {
+        if (D_0899D19B[*(u16 *)((char *)g + c + 0x390)][0] == 0xFF) {
             return;
         }
         func_08883988(D_08A62D8C, 0, 0x19, 0, 0, 0, 0, 0, 0);

@@ -103,7 +103,7 @@ void func_088F69B4(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_08891474(D_08A631A8, 0x126, 0x12, arg0->unk88);
     for (j = 0, y = 0x4A, p = D_089B8590; j < 7; j++, y += 0x10, p++) {
         func_08891474(D_08A631A8, 0x6C, y, func_09A7B790(D_09B22D70, D_09B05576));
-        func_08891474(D_08A631A8, 0x73, y, D_089B85A0, *(u16 *)((char *)arg1 + 0x20 + *p * 2));
+        func_08891474(D_08A631A8, 0x73, y, D_089B85A0, arg1->unk20[*p]);
     }
     func_08891474(D_08A631A8, 0x16, 0x4A, func_09A7B790(D_09B22D70, D_09B0556E));
     func_08891474(D_08A631A8, 0x16, 0x5A, func_09A7B790(D_09B22D70, D_09B055DA));

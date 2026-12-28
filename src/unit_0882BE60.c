@@ -44,7 +44,7 @@ static inline s32 push(Unk08A62C40 *l, Cmd *c, s32 id) {
     }
     start = l->unk80198;
     pre = c->n0;
-    if ((u32)((start - (u32 *)((char *)l + (l->unk4 << 18) + 0x198)) + (*(volatile s32 *)&c->n0 + c->n1)) >= 0x10000) {
+    if ((u32)((start - &l->unk198[l->unk4][0]) + (*(volatile s32 *)&c->n0 + c->n1)) >= 0x10000) {
         return 0;
     }
     if (pre > 0) {

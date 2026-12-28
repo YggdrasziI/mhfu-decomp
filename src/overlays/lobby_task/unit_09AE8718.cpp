@@ -20,7 +20,7 @@ extern Unk089CC438 *D_089CC438;
 s32 Unk09B22D70_A888::func_09AE8718_lobby_task(u16 cell) {
     Unk089CC438_4A0 *g = &D_089CC438->unk4A0;
 
-    if (*(u8 *)((char *)g + cell * 0xC + 0xA8) == 0) {
+    if (*(u8 *)&g->unkA8[cell].unk0 == 0) {
         return -1;
     }
     if (cell == g->unk4020[1] || cell == g->unk4020[2] || cell == g->unk4020[3] ||

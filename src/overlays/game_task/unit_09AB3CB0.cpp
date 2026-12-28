@@ -10,6 +10,7 @@
 #include "unk_quest.h"
 #include "unk_nodes.h"
 #include "unk_model.h"
+#include "unk_model_size.h"
 
 /* func_09AB3CB0_game_task (game_task.ovl, ULES01213): C++ for the virtual
  * calls at vtable +0x20 and +0x24. */
@@ -30,7 +31,6 @@ extern Unk09D19760 *D_09D19760;
 extern u32 D_09BB8830_game_task[];
 char *func_088DDF94(Unk09A4F0D0 *, s32);
 char *func_088B89B0(char *, s32);
-s32 func_088627AC(UnkObj_A_50_0 *);
 UnkObj_A_80_110 *func_08859B44(void *, s32, s32);
 s8 func_088DE060(Unk09A4F0D0 *, s32);
 char *func_08812610(Unk089CBBE0 *, s32);
@@ -53,7 +53,6 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id)
     char *res;
     UnkObj_A_50_0 *hdr;
     void *buf;
-    s32 w;
     s8 kind;
     u8 slot;
     char *dst;
@@ -63,14 +62,12 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id)
     s32 i;
     u32 v;
     UnkObj_A_50_0 *p;
-    s32 cnt;
     UnkObj_A_80_110 *mem;
 
     pos = (char *)obj + 0x50;
     res = func_088DDF94(D_09A4F0D0, id);
     hdr = (UnkObj_A_50_0 *)func_088B89B0(res, 1);
-    w = hdr->unk1C;
-    buf = func_08859B44(&D_08A62C5C->unk80000, (s32)((char *)(func_088627AC(hdr) << 4) + w * 8), 0x10);
+    buf = func_08859B44(&D_08A62C5C->unk80000, model_size(hdr), 0x10);
     kind = func_088DE060(D_09A4F0D0, id);
     slot = kind + 0x25;
     dst = func_08812610(D_089CBBE0, slot);
@@ -103,11 +100,7 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id)
     func_08862510((char *)obj, buf, (UnkObj_A_50_0 *)hdr, dst);
 
     p = (UnkObj_A_50_0 *)func_088B89B0(res, 0);
-    cnt = *(s32 *)((char *)p + 4);
-    if (*(u32 *)p & 0x80000000) {
-        cnt--;
-    }
-    mem = func_08859B44(&D_08A62C5C->unk80000, cnt * 0x250, 0x10);
+    mem = func_08859B44(&D_08A62C5C->unk80000, node_count(p) * 0x250, 0x10);
     if ((u8)id != 0x3B) {
         func_09AB4368_game_task(&obj->unk80, mem, (char *)p,
                                 *(f32 *)(pos + 0x10), *(f32 *)(pos + 0x14), *(f32 *)(pos + 0x18));

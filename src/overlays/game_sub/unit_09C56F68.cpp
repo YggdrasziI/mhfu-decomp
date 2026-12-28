@@ -20,7 +20,7 @@ void Unk09D19760_19030_0::func_09C56F68_game_sub()
 {
     this->unk48 &= ~1;
     if (this->unk41 != 0) {
-        if ((s32)this->unk44 != 0) {
+        if (this->unk44 != 0) {
             func_09C33870_game_sub(D_09D19760_game_sub, this->unk44, this->unk41);
         }
     }

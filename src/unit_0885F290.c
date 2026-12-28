@@ -24,15 +24,15 @@ void func_0885F290(Unk08A62C54 *arg0, u8 arg1, u16 arg2, u8 arg3) {
 
     switch (arg1) {
     case 0:
-        p = (u8 *)(s32)(p + 0x6A598);
+        p = (u8 *)(p + 0x6A598);
         n = 0x33E;
         break;
     case 1:
-        p = (u8 *)(s32)(p + 0x6A14C);
+        p = (u8 *)(p + 0x6A14C);
         n = 0x898;
         break;
     case 2:
-        p = (u8 *)(s32)(p + 0x6A737);
+        p = (u8 *)(p + 0x6A737);
         n = 0xC8;
         break;
     default:

@@ -56,7 +56,7 @@ void Unk09B22D70_A888::func_09AE8F50_lobby_task(s32 idx) {
         if (set[i + 1] == 0xFFFF) {
             memset(&tmp.unk4F4[i], 0, 0xC);
         } else {
-            equip_copy(&tmp.unk4F4[i], (Unk089CC438_4C0 *)((char *)g + set[i + 1] * 0xC + 0xA8));
+            equip_copy(&tmp.unk4F4[i], (Unk089CC438_4C0 *)&g->unkA8[set[i + 1]].unk0);
         }
     }
     func_088D897C(&tmp);

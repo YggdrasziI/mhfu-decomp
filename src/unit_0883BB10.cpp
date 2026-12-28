@@ -228,7 +228,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
                     if (b != a) {
                         Unk089CC438_696FC *r = D_089CC438->unk4A0.unk6974C;
 
-                        if (((*(s8 *)((char *)r + a * 0x70) & 2) || (*(s8 *)((char *)r + b * 0x70) & 2)) && (a >= 3 || b >= 3)) {
+                        if (((r[a].unk0 & 2) || (r[b].unk0 & 2)) && (a >= 3 || b >= 3)) {
                             arg0->unk57E = 3;
                             arg0->unk537 = 1;
                             arg0->unk5FC = 0xF;

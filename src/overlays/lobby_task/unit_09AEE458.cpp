@@ -42,7 +42,7 @@ extern "C" u8 func_09AEE458_lobby_task(Unk09B22D70_A888 *arg0) {
 
     for (i = 0; i < 5; i++) {
         if (func_09AEE320_lobby_task(arg0, 3, i) == 1) {
-            Dye t = *(Dye *)((char *)D_089CC438 + (u8)i * 4 + 0x6AC3E);
+            Dye t = *(Dye *)&D_089CC438->unk4A0.unk6A79E[(u8)i];
             cur.mode = t.mode;
             cur.r = t.r;
             cur.g = t.g;

@@ -9,5 +9,5 @@ typedef int s32;
 typedef unsigned int u32;
 
 s32 func_08872E2C(Unk08A62C7C *arg0, s32 arg1) {
-    return ((u32) (*(u8 *)((char *)(((s32)arg0 + arg1)) + 0x75C) << 0x18) >> 0x1F) == 1;
+    return ((u32) (*(u8 *)((char *)(((char *)arg0 + arg1)) + 0x75C) << 0x18) >> 0x1F) == 1;
 }

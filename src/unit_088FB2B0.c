@@ -133,7 +133,7 @@ void func_088FB2B0(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     arg0->unk21 = 0;
     mask = 0;
     for (y2 = 0; y2 < 20; y2++) {
-        if (*(u32 *)((char *)arg1 + 0x2AC + y2 * 0x14) >> 15) {
+        if (*(u32 *)&arg1->unk2AC[y2][0] >> 15) {
             mask |= 1 << y2;
             (arg0->unk21)++;
         }
@@ -202,8 +202,8 @@ void func_088FB2B0(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
         }
         return;
     }
-    a = (u32 *)((char *)arg1 + sel * 0x14 + 0x2AC);
-    b = (u32 *)((char *)arg1 + sel * 0x14 + 0x498);
+    a = (u32 *)&arg1->unk2AC[sel][0];
+    b = (u32 *)&arg1->unk498[sel][0];
     for (row = 0; row < 5; row++) {
         if (*a >> 15) {
             draw_digits(a, 0x11F, row * 0x24 + 0x46);

@@ -30,7 +30,7 @@ void func_088DAD58(Unk088CE05C *arg0, u16 arg1) {
 
     *(Entry **)&arg0->unk7F4 = &D_089B07A0;
     memset(arg0->unk7F8, 0, 0x30);
-    for (e = (Entry *)(s32)D_089B07B4; e->key != 0xFFFF; e++) {
+    for (e = (Entry *)D_089B07B4; e->key != 0xFFFF; e++) {
         if (e->key == arg1) {
             *(Entry **)&arg0->unk7F4 = e;
         }

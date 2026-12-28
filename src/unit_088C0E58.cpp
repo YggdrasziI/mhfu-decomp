@@ -130,7 +130,7 @@ s32 func_088C0E58(Unk09A44C60 *arg0) {
                 (arg0->unk998)++;
             }
         } else {
-            ((Slot *)((char *)D_089CC438 + k * 0x8C + 0x30))->used = 0;
+            ((Slot *)&D_089CC438->unk30[k].unk0)->used = 0;
             (arg0->unk998)++;
         }
     }

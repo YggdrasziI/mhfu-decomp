@@ -196,7 +196,7 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk089BB330 *arg1, u16 arg2, u16 arg3) {
             }
         }
         func_0882A9DC(arg0, arg2 + D_0893B5A8, arg3 + D_0893B5A6,
-                      D_0893ABEC[*(u8 *)((char *)arg1->unk1E6 + (s32)arg0 + 0x544)]);
+                      D_0893ABEC[arg0->unk544[arg1->unk1E6]]);
     } else {
         arg0->unk53C[arg1->unk1E6] = -1;
     }

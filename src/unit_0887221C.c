@@ -47,7 +47,7 @@ void func_0887221C(Unk08A62C7C *arg0) {
     }
     for (i = arg0->unk5C0; i < 4; i++) {
         func_08880CF8(D_08A62D8C, i);
-        rec = (Unk09A4F0D0 *)((char *)D_09A4F0D0 + i * 12);
+        rec = (Unk09A4F0D0 *)&D_09A4F0D0->unk0[i].unk0;
         if (rec->unk0[9].unk0 & 3) {
             id = rec->unk0[9].unk2;
         } else {

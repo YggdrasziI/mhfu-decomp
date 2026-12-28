@@ -11,6 +11,7 @@
 #include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
+#include "unk_model_size.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -21,7 +22,6 @@ extern Unk09D1A060 *D_09D1A060;
 extern void func_08859AE4(void *, void *, s32);
 extern char *func_08859B44(void *, s32, s32);
 extern char *func_088B89B0(char *, s32);
-extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern s32 func_0886271C(UnkObj_A_50_0 *);
 extern char *func_08862710(UnkObj_A_50_0 *);
 extern char *func_088C70D8(Unk09A4F060 *, s32);
@@ -38,24 +38,21 @@ extern s32 sceDmacMemcpy(void *, void *, s32);
  * the `* 16` term in `size` before it holds the size. */
 void func_088C6DF8(Unk09A4F060 *arg0, char *arg1, u8 arg2) {
     UnkObj_A_50_0 *r;
+    char *a;
+    char *dst;
     s32 size;
-    s32 a;
-    s32 b;
-    s32 dst;
 
     func_08859AE4(&arg0->unkA28C, arg0->unk28C, 0xA000);
     arg0->unkA2C0 = 0;
     arg0->unkA2E4 = arg1;
 
     r = (UnkObj_A_50_0 *)func_088B89B0(arg1, 0);
-    b = r->unk1C;
-    size = func_088627AC(r) * 16;
-    a = (s32)func_08859B44(&arg0->unkA28C, size + b * 8, 0x10);
+    a = func_08859B44(&arg0->unkA28C, model_size(r), 0x10);
     size = func_0886271C(r);
-    dst = (s32)func_088C70D8(arg0, size);
+    dst = (char *)func_088C70D8(arg0, size);
     sceKernelDcacheWritebackInvalidateAll();
     sceDmacMemcpy((void *)dst, (void *)func_08862710(r), size);
-    func_088623DC(&arg0->unk0->unk50, (void *)a, r, (char *)dst);
+    func_088623DC(&arg0->unk0->unk50, a, r, (char *)dst);
 
     r = (UnkObj_A_50_0 *)func_088B89B0(arg1, 1);
     if (r != 0) {
@@ -69,14 +66,12 @@ void func_088C6DF8(Unk09A4F060 *arg0, char *arg1, u8 arg2) {
 
     r = (UnkObj_A_50_0 *)func_088B89B0(arg1, 2);
     if (r != 0) {
-        a = r->unk1C;
-        b = func_088627AC(r) * 16;
-        b = (s32)func_08859B44(&arg0->unkA28C, b + a * 8, 0x10);
+        a = func_08859B44(&arg0->unkA28C, model_size(r), 0x10);
         size = func_0886271C(r);
-        dst = (s32)func_088C70D8(arg0, size);
+        dst = (char *)func_088C70D8(arg0, size);
         sceKernelDcacheWritebackInvalidateAll();
         sceDmacMemcpy((void *)dst, (void *)func_08862710(r), size);
-        func_088623DC(&arg0->unk0->unk1D0, (void *)b, r, (char *)dst);
+        func_088623DC(&arg0->unk0->unk1D0, a, r, (char *)dst);
     }
 
     if (arg2 == 1) {

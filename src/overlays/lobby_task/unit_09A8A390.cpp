@@ -40,7 +40,7 @@ extern "C" void func_09A8A390_lobby_task(Unk09B23820 *o) {
         return;
     }
     if (o->unk7C != id) {
-        D_089CC434->vfunc_34(id, (void *)((s32)o->unk70), -1, 0, 0, 1);
+        D_089CC434->vfunc_34(id, (void *)(o->unk70), -1, 0, 0, 1);
         o->unk7C = id;
     }
 }

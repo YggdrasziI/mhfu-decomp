@@ -49,7 +49,7 @@ void func_08879198(Unk08A62CB4 *arg0) {
         if (*(u8 *)(func_0885C580(D_08A62C50, i) + 4) & 4) {
             u16 *slot = func_08856884(D_089CC438, i);
 
-            func_088D72A4((UnkObj_A *)(s32 )obj, slot[0], (s16) -((s16 *) func_08856884(D_089CC438, i))[1], 0);
+            func_088D72A4((UnkObj_A *)obj, slot[0], (s16) -((s16 *) func_08856884(D_089CC438, i))[1], 0);
         }
     }
     for (j = 0; j <= 0x59; j++) {

@@ -36,7 +36,7 @@ s32 func_08877100(Unk08A62CB4 *arg0) {
     s32 old;
     s32 n;
 
-    (s32)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (arg0->unkAA > 0) {
         (arg0->unkAA)--;
     }

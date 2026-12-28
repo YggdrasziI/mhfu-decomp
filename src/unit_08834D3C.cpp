@@ -43,22 +43,22 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         ret = func_0881C884(arg0);
         break;
     case 1:
-        func_088D897C((UnkObj_A *)((s32 )obj));
+        func_088D897C((UnkObj_A *)obj);
         ret = func_0881C944(arg0);
         break;
     case 9:
-        func_088D897C((UnkObj_A *)((s32 )obj));
+        func_088D897C((UnkObj_A *)obj);
         ret = func_0881E8F8(arg0);
         break;
     case 2:
         ret = func_0881CA34(arg0);
         break;
     case 7:
-        func_088277DC(arg0, (UnkObj_A *)((s32 )obj));
+        func_088277DC(arg0, (UnkObj_A *)obj);
         ret = func_0881CAC8(arg0);
         break;
     case 8:
-        func_088D897C((UnkObj_A *)((s32 )obj));
+        func_088D897C((UnkObj_A *)obj);
         ret = func_0881CB0C(arg0);
         break;
     case 5:

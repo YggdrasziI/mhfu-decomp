@@ -33,7 +33,7 @@ void func_08828884(Unk089CBBEC *arg0) {
             var_s2 += 1;
         } while (var_s2 < 2);
         if ((bool) (D_089CC438->unk6AF14 & 1) == 1) {
-            func_088D8900((UnkObj_A *)(s32)arg0->unk530);
+            func_088D8900((UnkObj_A *)arg0->unk530);
         }
         arg0->unk528 = (s32) (arg0->unk528 & ~8);
     }

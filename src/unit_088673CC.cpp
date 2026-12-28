@@ -29,7 +29,7 @@ s32 func_088673CC(Unk08A62C5C *arg0, u16 arg1, u16 arg2) {
     if (arg1 == 0xFFFF) {
         return 1;
     }
-    ent = (Ent *)((char *)arg0 + arg2 * 8 + 0x800A8);
+    ent = (Ent *)&arg0->unk800A8[arg2].unk0;
     st = &((u8 *)(arg0->unk803D8))[arg2];
     switch (*st) {
     case 0:

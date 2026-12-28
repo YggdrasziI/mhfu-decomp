@@ -26,7 +26,7 @@ extern void func_088854A0(Unk08A62D8C *, s32, s32);
 extern u16 func_0884FB6C(Unk089CC438 *p);
 
 s32 func_0887DDD0(Unk08A62CB4 *arg0) {
-    (s32)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (arg0->unkAA > 0) {
         arg0->unkAA -= 1;
     }

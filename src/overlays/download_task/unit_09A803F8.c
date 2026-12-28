@@ -21,7 +21,7 @@ void func_09A803F8_download_task(Unk09B950F0 *p) {
 
     func_09A7A790_download_task(p->unk24, p->unk28, p->unk24 + p->unk30, p->unk28 + p->unk34);
     func_09A7B628_download_task(13, -1, 0, 17, (char **)func_09A93D80_download_task(7, 25), 0.0f, p->unk28);
-    s = (char *)(s32)D_09A9DE10_download_task;
+    s = (char *)D_09A9DE10_download_task;
     func_09A7B568_download_task(13, -1, 1, 17, s, (480 - func_09A95A00_download_task(s) * 17 / 2) / 2,
                                 51.0f + p->unk28);
     func_09A7E430_download_task(p);

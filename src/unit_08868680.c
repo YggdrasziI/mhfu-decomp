@@ -18,7 +18,7 @@ void func_08868680(Unk08A62C5C *arg0, Unk09A652A0 *arg1) {
     char *temp_a1;
     char *temp_a1_2;
 
-    if (((s32)arg1->unkF60.unk8) != 0) {
+    if ((arg1->unkF60.unk8) != 0) {
         if (*(u8 *)((E8 *)(&arg0->unk800A8))[(arg1->unk1E6 * 8) + 6].b == 1) {
             arg0->unk80228[0].unk10 = (s32) (arg0->unk80228[0].unk10 - 0x3800);
         }

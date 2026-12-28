@@ -28,7 +28,8 @@ typedef struct UnkObj_A_50_0_24 {
 
 /* The file of a model: the start of it; the tables are given by their offset */
 typedef struct UnkObj_A_50_0 {
-    char pad0[0x8];
+    /* 0x0 */ int unk0; /* highest bit: one node less, in a skeleton */
+    /* 0x4 */ int unk4; /* number of nodes, in a skeleton */
     /* 0x8 */ int unk8; /* size */
     char padC[0x4];
     /* 0x10 */ float unk10[3];

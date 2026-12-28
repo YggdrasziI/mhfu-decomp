@@ -42,7 +42,7 @@ void Unk089BCC44::vfunc_6C(short mode) {
     list = func_08862768(this->unk50.unk0, (s16)mode, 0);
     r = func_09B32228_game_task(this);
     for (i = 0; i < n; i++, list++) {
-        e = (u8 *)((char *)this->unk50.unk8 + *list * 16);
+        e = (u8 *)&this->unk50.unk8[*list];
         e[3] = this->unk230;
         switch (this->unk1E8) {
         case 0x33:

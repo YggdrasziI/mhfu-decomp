@@ -85,7 +85,7 @@ void func_088F6450(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, u32 arg2) {
         }
         arg0->unk20 = 0;
         for (i = 0; i < 0x17; i++) {
-            if (*(u32 *)((char *)arg1 + 0x250 + i * 4) >> 15) {
+            if (*(u32 *)&arg1->unk250[i] >> 15) {
                 (arg0->unk20)++;
             }
         }
@@ -96,7 +96,7 @@ void func_088F6450(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, u32 arg2) {
         arg0->unk21 = 0;
         arg0->unkA72A = 0;
         for (i = 0; i < 0x14; i++) {
-            if (*(u32 *)((char *)arg1 + 0x2AC + i * 0x14) >> 15) {
+            if (*(u32 *)&arg1->unk2AC[i][0] >> 15) {
                 if (arg0->unk21 == 0) {
                     arg0->unkA72A = i;
                 }
@@ -105,7 +105,7 @@ void func_088F6450(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, u32 arg2) {
         }
         arg0->unk22 = 0;
         for (i = 0; i < 0xD; i++) {
-            if (*(s8 *)((char *)arg1 + 0xB90 + i * 0x40) != 0) {
+            if (*(s8 *)&arg1->unkB90[i].unk0 != 0) {
                 (arg0->unk22)++;
             }
         }
@@ -115,7 +115,7 @@ void func_088F6450(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, u32 arg2) {
     if (arg2 == 8 && arg0->unkA72B != arg2) {
         arg0->unkA72A = 0;
         for (i = 0; i < 0x14; i++) {
-            if ((*(u32 *)((char *)arg1 + 0x2AC + i * 0x14) >> 15) != 0) {
+            if ((*(u32 *)&arg1->unk2AC[i][0] >> 15) != 0) {
                 arg0->unkA72A = i;
                 break;
             }

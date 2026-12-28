@@ -203,7 +203,7 @@ void func_088F383C(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
                     cur = arg0->unkA72A;
                     for (j = 1; j < 20; j++) {
                         idx = (cur - j + 20) % 20;
-                        if (*(u32 *)((char *)arg2 + idx * 20 + 0x2AC) >> 15 != 0) {
+                        if (*(u32 *)&arg2->unk2AC[idx][0] >> 15 != 0) {
                             arg0->unkA72A = idx;
                             break;
                         }
@@ -220,7 +220,7 @@ void func_088F383C(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
                     cur = arg0->unkA72A + 1;
                     for (k = 1; k < 20; k++, cur++) {
                         idx = cur % 20;
-                        if (*(u32 *)((char *)arg2 + idx * 20 + 0x2AC) >> 15 != 0) {
+                        if (*(u32 *)&arg2->unk2AC[idx][0] >> 15 != 0) {
                             arg0->unkA72A = idx;
                             break;
                         }

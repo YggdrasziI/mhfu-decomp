@@ -42,7 +42,7 @@ typedef struct Item {
 void func_09A81D10_lobby_task(Unk09B23698 *self) {
     u16 id = ((*(Item **)&self->unk10))[self->unk40].id;
     Pos pos[3] = {{0xDD, 0x40}, {0xDE, 0x30}, {0xDE, 0x50}};
-    s16 *uv = (s16 *)(s32)D_08939904;
+    s16 *uv = (s16 *)D_08939904;
 
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_088915B0(D_08A631A8, pos[0].x, pos[0].y, 0, D_09B04228_lobby_task,

@@ -79,7 +79,7 @@ template <class T> static inline T *alloc_make() {
 }
 
 static inline char *entry(Unk09A4F0D0 *t, s32 i) {
-    return (*(u16 *)((char *)t + i * 0xC) & 2) ? *(char **)((char *)t + i * 0xC + 4) : 0;
+    return (t->unk0[i].unk0 & 2) ? t->unk0[i].unk4 : 0;
 }
 
 void Unk089BAA80::func_09A5F6E0_edit_task() {

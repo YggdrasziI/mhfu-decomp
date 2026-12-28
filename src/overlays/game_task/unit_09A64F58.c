@@ -23,9 +23,9 @@ void func_09A64F58_game_task(Unk08A62D90 *p) {
     e = D_09CE4C78;
     k = D_089CC438->unk6AF0E;
     p->unk1C[2] = p->unkC;
-    t = (Unk09CE4848 *)(s32)D_09CE4848;
+    t = (Unk09CE4848 *)D_09CE4848;
     p->unkC = t[D_09A4F060->unk288].unk0;
-    p->unk10 = ((Unk09CE4848 *)((s32)t + D_09A4F060->unk288 * 4))->unk2;
+    p->unk10 = ((Unk09CE4848 *)((char *)t + D_09A4F060->unk288 * 4))->unk2;
     if (p->unk19 != 0 && e->area != 0xFFFF) {
         do {
             if (e->area == k && e->unk2 == p->unk19) {

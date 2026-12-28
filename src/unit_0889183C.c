@@ -38,7 +38,7 @@ void func_0889183C(Unk08A631A8 *arg0, s16 arg1, s16 arg2, s8 arg3, const char *f
         rec->unk5 = arg0->unk12D;
         rec->unk7 = arg0->unk15F;
         rec->unk6 = arg0->unk12E;
-        rec->unk8 = (unsigned short *) ((u8 *)arg0 + arg0->unk160 + 0x22CF8);
+        rec->unk8 = (unsigned short *)&arg0->unk22CF8[arg0->unk160];
         memset(buf, 0, 0x300);
         va_start(ap, fmt);
         func_08893C6C(arg0, buf, 0x300, fmt, ap, 0);

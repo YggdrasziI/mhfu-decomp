@@ -24,6 +24,7 @@
 #include "unk_files.h"
 #include "unk_player.h"
 #include "unk_objects.h"
+#include "unk_model_size.h"
 #pragma opt_propagation off
 
 typedef unsigned char u8;
@@ -43,7 +44,6 @@ extern void func_08862510(UnkObj_A *, void *, UnkObj_A_50_0 *, char *);
 extern void func_088626D0(UnkObj_A *, Unk08A62C5C *, UnkObj_A_50_0 *);
 extern char *func_08862710(UnkObj_A_50_0 *);
 extern s32 func_0886271C(UnkObj_A_50_0 *);
-extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern char *func_08866B8C(Unk08A62C5C *, s32, s32);
 extern char *func_088B89B0(char *, s32);
 extern s32 func_088B8A0C(char *, s32);
@@ -63,8 +63,6 @@ void func_088DC1F0(Unk09A4F0C4 *arg0, Unk09A652A0 *arg1) {
     UnkObj_A_50_0 *part2;
     char *dst;
     char *res2;
-    s32 size;
-    s32 n;
     s32 idx = 8;
     s32 size2;
     char *res;
@@ -72,9 +70,7 @@ void func_088DC1F0(Unk09A4F0C4 *arg0, Unk09A652A0 *arg1) {
 
     res = entry_value(D_09A4F0D0, idx);
     part = (UnkObj_A_50_0 *)func_088B89B0(res, 1);
-    n = part->unk1C;
-    size = func_088627AC(part) * 16;
-    mem = func_08859B44((char *)&D_08A62C5C->unk80000, size + n * 8, 0x10);
+    mem = func_08859B44((char *)&D_08A62C5C->unk80000, model_size(part), 0x10);
     res2 = entry_value(D_09A4F0D0, idx);
     func_088B8A0C(res2, 1);
     part2 = (UnkObj_A_50_0 *)func_088B89B0(res2, 1);
@@ -85,11 +81,7 @@ void func_088DC1F0(Unk09A4F0C4 *arg0, Unk09A652A0 *arg1) {
     func_08862510(arg1, mem, part, dst);
 
     part2 = (UnkObj_A_50_0 *)func_088B89B0(res, 0);
-    n = *(s32 *)((char *)part2 + 4);
-    if (*(s32 *) part2 & 0x80000000) {
-        n--;
-    }
-    func_088DC40C(&arg1->unk80, (UnkObj_A_80_110 *) func_08859B44((char *)&D_08A62C5C->unk80000, n * 0x250, 0x10), part2,
+    func_088DC40C(&arg1->unk80, (UnkObj_A_80_110 *) func_08859B44((char *)&D_08A62C5C->unk80000, node_count(part2) * 0x250, 0x10), part2,
                   arg1->unk50.unk10[0], arg1->unk50.unk10[1], arg1->unk50.unk10[2]);
 
     part = (UnkObj_A_50_0 *)func_088B89B0(res, 2);

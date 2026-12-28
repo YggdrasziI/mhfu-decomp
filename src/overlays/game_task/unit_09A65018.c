@@ -23,7 +23,7 @@ void func_09A65018_game_task(Unk08A62D90 *arg0, u16 arg1) {
 
     arg0->unk1C[1] = 0xFFFF;
     arg0->unk1C[0] = 0xFFFF;
-    p = (Unk09CE4C78 *)(s32)D_09CE4C78;
+    p = (Unk09CE4C78 *)D_09CE4C78;
     if (p->area != 0xFFFF) {
         d = (char *)arg0;
         do {

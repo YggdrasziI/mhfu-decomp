@@ -50,9 +50,9 @@ static inline void put_color_at(u8 i, Unk089CC438_6AC3E *c) {
     s32 off = i * 4;
 
     *(u8 *)&((Unk089CC438 *)((char *)off + (s32)g))->unk4A0.unk6A79E[0] = *(u8 *)c;
-    ((Unk089CC438 *)((char *)off + (s32)g))->unk4A0.unk6A79E[0].unk1 = c->unk1;
-    ((Unk089CC438 *)((char *)off + (s32)g))->unk4A0.unk6A79E[0].unk2 = c->unk2;
-    ((Unk089CC438 *)((char *)off + (s32)g))->unk4A0.unk6A79E[0].unk3 = c->unk3;
+    ((Unk089CC438 *)((char *)g + off))->unk4A0.unk6A79E[0].unk1 = c->unk1;
+    ((Unk089CC438 *)((char *)g + off))->unk4A0.unk6A79E[0].unk2 = c->unk2;
+    ((Unk089CC438 *)((char *)g + off))->unk4A0.unk6A79E[0].unk3 = c->unk3;
 }
 
 u16 func_09AE18D8_lobby_task(Unk09B22D70_A888 *arg0, u16 arg1) {

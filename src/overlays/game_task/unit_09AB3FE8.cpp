@@ -19,6 +19,7 @@
 
 #include "unk_model.h"
 #include "unk_objects.h"
+#include "unk_model_size.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
@@ -161,11 +162,7 @@ char *func_09AB4308_game_task(char *arg0) {
 
 s32 func_09AB4340_game_task(char *arg0) {
     s32 var_v0;
-    var_v0 = *(s32 *)(arg0 + 4);
-    if (*(s32 *)arg0 & 0x80000000) {
-        var_v0 -= 1;
-    }
-    return var_v0;
+    return node_count((UnkObj_A_50_0 *)arg0);
 }
 
 s32 func_09AB4368_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {

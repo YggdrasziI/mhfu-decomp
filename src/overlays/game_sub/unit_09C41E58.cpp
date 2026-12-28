@@ -98,7 +98,7 @@ void func_09C41E58_game_sub(void) {
             if (e->unk285 != 0) {
                 continue;
             }
-            if (((s32)e->unk2F0) != 0) {
+            if (e->unk2F0 != 0) {
                 continue;
             }
             switch (o->unk1F) {

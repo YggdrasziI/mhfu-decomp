@@ -67,7 +67,7 @@ static inline Skin get_skin(u8 idx) {
 }
 
 static inline Skin get_skin2(u8 idx) {
-    Skin t = *(Skin *)((char *)D_089CC438 + idx * 4 + 0x6AC3E);
+    Skin t = *(Skin *)&D_089CC438->unk4A0.unk6A79E[idx];
 
     return t;
 }
