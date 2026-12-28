@@ -1,12 +1,13 @@
-/* unit_09AB3FE8: 0x09AB3FE8-0x09AB462C, overlay game_task.ovl (ULES01213)
+/* unit_09AB3FE8: 0x09AB3FE8-0x09AB4658, overlay game_task.ovl (ULES01213)
  *
- * Bounds (hypothesis): func_09AB3FE8_game_task, the helpers
- * func_09AB42B0_game_task to func_09AB4340_game_task and
- * func_09AB4368_game_task, in address order. One unit because
- * func_09AB4368_game_task puts a store in the delay slot of its call to
- * func_09AB42B0_game_task only when that callee is static and defined
- * earlier in the same file; func_09AB3FE8_game_task, before it, calls it
- * through a forward static declaration with unchanged code.
+ * Bounds (hypothesis): func_09AB3FE8_game_task, func_09AB4368_game_task and the inline functions that they
+ * call. The compiler makes a copy of each of these after the first function that calls it, in the reverse
+ * order of the calls: func_09AB42B0_game_task to func_09AB4340_game_task (with func_09AB4308_game_task, the
+ * constructor of Unk089BAEA4, which has the one of its base inside), then func_09AB4630_game_task, the
+ * constructor of the base, called only by func_09AB4368_game_task.
+ *
+ * dont_inline: the two functions call them, also the ones of one instruction, while the constructor has its
+ * base inside. That the original had this directive is a hypothesis; the order of the copies is the same.
  */
 
 /* func_09AB3FE8_game_task and func_09AB4368_game_task: same code as
@@ -20,6 +21,8 @@
 #include "unk_model.h"
 #include "unk_objects.h"
 #include "unk_model_size.h"
+#include "unk_model_new.h"
+#include "unk_classes.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
@@ -32,29 +35,59 @@ struct Header {
     s32 index[1];
 };
 
+inline Unk089BAEA4::Unk089BAEA4() {}
+
 extern "C" {
 
-extern UnkObj_A_80_110 *func_08860758(s32, UnkObj_A_80_110 *);
 extern void func_0886005C(UnkObj_A_80_110 *, Unk0886005C_1 *);
 extern void func_0886053C(UnkObj_A_80_110 *, float *);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
 extern void func_088642FC(UnkObj_A_80 *);
-extern Unk0886005C_1 *func_09AB42C8_game_task(UnkObj_A_80_110 *, Unk0886005C_1 *);
-extern void func_09AB42D8_game_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
-extern void func_09AB42E0_game_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
-extern void func_09AB42E8_game_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
-extern Unk0886005C_1 *func_09AB42F0_game_task(UnkObj_A_80_110 *, Header *);
-extern Header *func_09AB4300_game_task(UnkObj_A_80_110 *, char *);
-extern UnkObj_A_80_110 *func_09AB4308_game_task(UnkObj_A_80_110 *);
-extern s32 func_09AB4340_game_task(char *);
 
-static void func_09AB42B0_game_task(float *m);
+static inline void func_09AB42B0_game_task(float *m) {
+    asm {
+        vmidt.q E000
+        sv.q C000, 0(m)
+        sv.q C010, 0x10(m)
+        sv.q C020, 0x20(m)
+        sv.q C030, 0x30(m)
+    }
+}
 
+inline Unk0886005C_1 *func_09AB42C8_game_task(UnkObj_A_80_110 *a, Unk0886005C_1 *b) {
+    return (Unk0886005C_1 *)((char *)b + b->unk8);
+}
+
+inline void func_09AB42D8_game_task(UnkObj_A_80_110 *self, UnkObj_A_80_110 *value) {
+    self->unk148 = value;
+}
+
+inline void func_09AB42E0_game_task(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
+    obj->unk14C = value;
+}
+
+inline void func_09AB42E8_game_task(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
+    obj->unk144 = value;
+}
+
+inline Unk0886005C_1 *func_09AB42F0_game_task(UnkObj_A_80_110 *a, Header *b) {
+    return (Unk0886005C_1 *)((char *)b + b->unk8);
+}
+
+inline Header *func_09AB4300_game_task(UnkObj_A_80_110 *obj, char *p) {
+    return (Header *)(p + 0xC);
+}
+
+inline s32 func_09AB4340_game_task(char *arg0) {
+    s32 var_v0;
+    return node_count((UnkObj_A_50_0 *)arg0);
+}
+
+#pragma dont_inline on
 s32 func_09AB3FE8_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
-    UnkObj_A_80_110 *p;
     Unk0886005C_1 *blk;
     Header *hdr;
     s32 k;
@@ -68,10 +101,7 @@ s32 func_09AB3FE8_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2
         n = func_09AB4340_game_task(arg2);
         arg0->unk124 = n;
         for (i = 0; i < n; i++) {
-            p = func_08860758(sizeof(UnkObj_A_80_110), (UnkObj_A_80_110 *)((char *) arg1 + i * sizeof(UnkObj_A_80_110)));
-            if (p != 0) {
-                func_09AB4308_game_task(p);
-            }
+            new ((char *) arg1 + i * sizeof(UnkObj_A_80_110)) Unk089BAEA4;
         }
         hdr = func_09AB4300_game_task(arg1, arg2);
         blk = func_09AB42F0_game_task(arg1, hdr);
@@ -109,59 +139,6 @@ s32 func_09AB3FE8_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2
         return 1;
     }
     return 0;
-}
-
-static void func_09AB42B0_game_task(float *m) {
-    asm {
-        vmidt.q E000
-        sv.q C000, 0(m)
-        sv.q C010, 0x10(m)
-        sv.q C020, 0x20(m)
-        sv.q C030, 0x30(m)
-    }
-}
-
-Unk0886005C_1 *func_09AB42C8_game_task(UnkObj_A_80_110 *a, Unk0886005C_1 *b) {
-    return (Unk0886005C_1 *)((char *)b + b->unk8);
-}
-
-void func_09AB42D8_game_task(UnkObj_A_80_110 *self, UnkObj_A_80_110 *value) {
-    self->unk148 = value;
-}
-
-void func_09AB42E0_game_task(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
-    obj->unk14C = value;
-}
-
-void func_09AB42E8_game_task(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
-    obj->unk144 = value;
-}
-
-Unk0886005C_1 *func_09AB42F0_game_task(UnkObj_A_80_110 *a, Header *b) {
-    return (Unk0886005C_1 *)((char *)b + b->unk8);
-}
-
-Header *func_09AB4300_game_task(UnkObj_A_80_110 *obj, char *p) {
-    return (Header *)(p + 0xC);
-}
-
-extern char D_089BAB08;
-extern char D_089BAEA4;
-
-UnkObj_A_80_110 *func_09AB4308_game_task(UnkObj_A_80_110 *arg0) {
-    *(char **)arg0 = &D_089BAB08;
-    arg0->unk150[0].unk64 = 0;
-    arg0->unk150[1].unk64 = 0;
-    arg0->unk14C = 0;
-    arg0->unk148 = 0;
-    arg0->unk144 = 0;
-    *(char **)arg0 = &D_089BAEA4;
-    return arg0;
-}
-
-s32 func_09AB4340_game_task(char *arg0) {
-    s32 var_v0;
-    return node_count((UnkObj_A_50_0 *)arg0);
 }
 
 s32 func_09AB4368_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
@@ -219,5 +196,6 @@ s32 func_09AB4368_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2
     }
     return 0;
 }
+#pragma dont_inline off
 
 }

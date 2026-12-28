@@ -1,3 +1,4 @@
 # The copy that game_task has of the constructor of a node (include/unk_model.h); it replaces the line of member_symbols.txt
 # for its sources.
 __ct__15UnkObj_A_80_110Fv func_09AB4630_game_task
+__ct__11Unk089BAEA4Fv func_09AB4308_game_task

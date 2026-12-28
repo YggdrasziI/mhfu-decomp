@@ -652,7 +652,6 @@ segments:
       - [0x54988, c, overlays/game_task/unit_09AB3B88]
       - [0x54AB0, cpp, overlays/game_task/unit_09AB3CB0]
       - [0x54DE8, cpp, overlays/game_task/unit_09AB3FE8]
-      - [0x55430, cpp, overlays/game_task/unit_09AB4630]
       - [0x55458, c, overlays/game_task/unit_09AB4658]
       - [0x554A8, c, overlays/game_task/unit_09AB46A8]
       - [0x554F0, cpp, overlays/game_task/unit_09AB46F0]

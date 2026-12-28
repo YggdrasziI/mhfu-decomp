@@ -89,6 +89,7 @@ struct Unk089BB034 : public UnkObj_A {
 
 /* table D_089BAEA4; the nodes of the monsters (func_09AB4308_game_task) */
 struct Unk089BAEA4 : public UnkObj_A_80_110 {
+    Unk089BAEA4(); /* func_09AB4308_game_task */
     /* func_088EFF1C */ virtual ~Unk089BAEA4();
     /* func_088EFC14 */ virtual void vfunc_0C(float *arg1, float *arg2, float, float, float);
 };
