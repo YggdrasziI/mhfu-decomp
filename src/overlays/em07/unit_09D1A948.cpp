@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_model.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -12,6 +13,7 @@ typedef float f32;
 
 #include "unk_records.h"
 
+extern "C" {
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 extern UnkRec1D0_A D_09BB89B0[];
 
@@ -37,20 +39,21 @@ static inline void rot_y(float *d, float *m, float ang) {
         sv.q C230, 0x30(d)
     }
 }
+}
 
-void func_09D1A948_em07(Unk09AC46B0 *p) {
+void Unk089BE7F0::vfunc_84() {
     s8 *t = (s8 *)D_09BB89B0[0].unk1A8[4];
 
-    rot_y((float *)func_0886421C(&p->unk80, t[9])->unk150[0].unk0,
-          (float *)func_0886421C(&p->unk80, t[9])->unk150[0].unk0,
-          6.2831855f * ((360.0f * (f32)p->unk5FC[3] / 65536.0f) / 360.0f));
-    rot_y((float *)func_0886421C(&p->unk80, t[8])->unk150[0].unk0,
-          (float *)func_0886421C(&p->unk80, t[8])->unk150[0].unk0,
-          6.2831855f * ((360.0f * (f32)p->unk5FC[2] / 65536.0f) / 360.0f));
-    rot_y((float *)func_0886421C(&p->unk80, t[7])->unk150[0].unk0,
-          (float *)func_0886421C(&p->unk80, t[7])->unk150[0].unk0,
-          6.2831855f * ((360.0f * (f32)p->unk5FC[1] / 65536.0f) / 360.0f));
-    rot_y((float *)func_0886421C(&p->unk80, t[6])->unk150[0].unk0,
-          (float *)func_0886421C(&p->unk80, t[6])->unk150[0].unk0,
-          6.2831855f * ((360.0f * (f32)p->unk5FC[0] / 65536.0f) / 360.0f));
+    rot_y((float *)func_0886421C(&this->unk80, t[9])->unk150[0].unk0,
+          (float *)func_0886421C(&this->unk80, t[9])->unk150[0].unk0,
+          6.2831855f * ((360.0f * (f32)this->unk5FC[3] / 65536.0f) / 360.0f));
+    rot_y((float *)func_0886421C(&this->unk80, t[8])->unk150[0].unk0,
+          (float *)func_0886421C(&this->unk80, t[8])->unk150[0].unk0,
+          6.2831855f * ((360.0f * (f32)this->unk5FC[2] / 65536.0f) / 360.0f));
+    rot_y((float *)func_0886421C(&this->unk80, t[7])->unk150[0].unk0,
+          (float *)func_0886421C(&this->unk80, t[7])->unk150[0].unk0,
+          6.2831855f * ((360.0f * (f32)this->unk5FC[1] / 65536.0f) / 360.0f));
+    rot_y((float *)func_0886421C(&this->unk80, t[6])->unk150[0].unk0,
+          (float *)func_0886421C(&this->unk80, t[6])->unk150[0].unk0,
+          6.2831855f * ((360.0f * (f32)this->unk5FC[0] / 65536.0f) / 360.0f));
 }

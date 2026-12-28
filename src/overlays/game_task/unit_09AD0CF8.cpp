@@ -4,6 +4,7 @@
  */
 #include "unk_stage.h"
 #include "unk_objects.h"
+#include "unk_records.h"
 
 /* func_09AD0CF8_game_task (game_task.ovl, ULES01213)
  *
@@ -19,16 +20,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 typedef struct {
-    s16 *list;
-    char pad4[0x1CC];
-} Rec;
-
-typedef struct {
-    s8 v;
-    char pad1[0x1CF];
-} Idx;
-
-typedef struct {
     u8 v[8];
 } Row;
 
@@ -37,8 +28,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern Rec D_09BB8B58_game_task[];
-extern Idx D_09BB8B02_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Row D_09BCCA88_game_task[];
 
 extern s32 func_09AC9640_game_task(UnkObj_A *self, u8 flag);
@@ -86,7 +76,7 @@ void func_09AD0CF8_game_task(Unk09AC46B0 *self) {
     s16 *list;
     Row *r;
 
-    list = D_09BB8B58_game_task[self->unk1E8].list;
+    list = (s16 *)D_09BB89B0_game_task[self->unk1E8].unk1A8[0];
     if (self->unk53D >= 0x80) {
         return;
     }
@@ -100,7 +90,7 @@ void func_09AD0CF8_game_task(Unk09AC46B0 *self) {
             }
         }
     }
-    r = &D_09BCCA88_game_task[D_09BB8B02_game_task[self->unk1E8].v];
+    r = &D_09BCCA88_game_task[D_09BB89B0_game_task[self->unk1E8].unk152];
     if (self->unk546 != 0) {
         self->unk53D = 0x80;
         func_09AD0F70_game_task(self, r->v[0], 0x80);

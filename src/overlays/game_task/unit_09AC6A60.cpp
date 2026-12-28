@@ -222,7 +222,7 @@ void func_09AC6A60_game_task(Unk09AC46B0 *p) {
     p->unk380 = func_09AC9180_game_task(p);
     p->unk384 = func_09AC9218_game_task(p);
     p->unk410 |= 1;
-    *(s32 *)&p->unk5C4 = 0;
+    p->unk5C4 = 0;
     p->unk576 = 0;
     p->unk638 &= ~0x800;
     p->unk481 = 0;

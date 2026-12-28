@@ -27,28 +27,26 @@ void func_09C26530_game_sub(Unk09CFBBC8 *arg0)
 {
     u32 i;
     u32 j;
-    char *r;
+    Unk089CC438_696FC *r;
     s8 *e;
     u64 bit;
     u64 v;
-    s32 off;
 
     for (i = 0; i < 13; i++) {
-        r = (char *)&D_089CC438->unk4A0.unk6974C[i];
-        if (*(s8 *)r != 0) {
+        r = &D_089CC438->unk4A0.unk6974C[i];
+        if (r->unk0 != 0) {
             j = 0;
-            off = (s32)(i * 8) + 0x6A1A8;
             for (; j < 3; j++) {
-                e = (s8 *)(r + j + 0x44);
+                e = (s8 *)&r->unk44.unk0[j];
                 if (*e != -1) {
-                    (*(u8 *)(r + j + 0x47))--;
-                    if (*(u8 *)(r + j + 0x47) == 0) {
+                    (r->unk47.unk0[j])--;
+                    if (r->unk47.unk0[j] == 0) {
                         bit = (u64)1 << (s64)*e;
-                        v = *(u32 *)(r + 0x34) + ((u64)*(u32 *)(r + 0x38) << 32);
+                        v = r->unk34.unk0[0] + ((u64)r->unk34.unk0[1] << 32);
                         v |= bit;
-                        *(u64 *)(r + 0x34) = v;
+                        *(u64 *)&r->unk34 = v;
                         *e = -1;
-                        *(u64 *)((char *)off + (s32)D_089CC438) |= bit;
+                        D_089CC438->unk4A0.unk69D08[i] |= bit;
                     }
                 }
             }

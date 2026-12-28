@@ -18,6 +18,7 @@
 #include "unk_player.h"
 #include "unk_types_game_sub.h"
 #include "unk_types_game_task.h"
+#include "unk_records.h"
 
 typedef int s32;
 typedef short s16;
@@ -207,8 +208,7 @@ static inline void ang_to_vec(Vec *dst, IVec *src) {
     dst->w = 0.0f;
 }
 
-extern char D_09BB8B08_game_task[];
-extern char D_09BB8B10_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Mgr *D_09C121B0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09CDEF40 D_09CDEF40[];
@@ -273,7 +273,7 @@ void func_09AD10A0_game_task(Obj *o, Vec3 *out) {
     u16 ang;
     f32 scale;
 
-    tbl = *(char ***)(D_09BB8B08_game_task + o->b1E8 * 0x1D0);
+    tbl = D_09BB89B0_game_task[o->b1E8].unk158;
     o->h506 = o->h50A;
     o->h508 = o->h50C;
     o->h504 = o->h50E;
@@ -370,7 +370,7 @@ void func_09AD10A0_game_task(Obj *o, Vec3 *out) {
         o->h2E0 = o->h50E;
         break;
     case 5:
-        t = *(Vec3 **)(D_09BB8B10_game_task + o->b1E8 * 0x1D0);
+        t = D_09BB89B0_game_task[o->b1E8].unk160;
         out->x = t[o->h50E].x;
         out->y = t[o->h50E].y;
         out->z = t[o->h50E].z;
@@ -494,7 +494,7 @@ void func_09AD10A0_game_task(Obj *o, Vec3 *out) {
             break;
         }
         cnt = p->unk292;
-        q = func_09AD1BB8_game_task(o, **(char ***)(D_09BB8B08_game_task + o->b1E8 * 0x1D0), o->h29A);
+        q = func_09AD1BB8_game_task(o, *(char **)D_09BB89B0_game_task[o->b1E8].unk158, o->h29A);
         if (q->unk2 <= cnt) {
             cnt = 0;
         }

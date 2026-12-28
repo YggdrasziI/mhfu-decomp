@@ -4,6 +4,7 @@
  */
 #include "unk_stage.h"
 #include "unk_objects.h"
+#include "unk_records.h"
 
 /* func_09AD0A38_game_task (game_task.ovl, ULES01213)
  *
@@ -23,16 +24,11 @@ typedef struct {
     s16 val;
 } Ent;
 
-typedef struct {
-    Ent *tbl;
-    char pad4[0x1CC];
-} Rec;
-
 extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern Rec D_09BB8B6C_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 /* An enumeration, not an integer: its conversion to s32 in base_id decides the register
  * of the flag. The third value only makes it 32 bits wide (names and values unknown). */
@@ -73,7 +69,7 @@ static inline u16 conv_id(u16 id) {
 void func_09AD0A38_game_task(Unk09AC46B0 *self) {
     Ent *e;
 
-    for (e = D_09BB8B6C_game_task[self->unk1E8].tbl; e->id != -1; e++) {
+    for (e = D_09BB89B0_game_task[self->unk1E8].unk1A8[5]; e->id != -1; e++) {
         if (self->unk29A == conv_id(e->id)) {
             self->unk54E = e->val;
             return;

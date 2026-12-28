@@ -2,7 +2,10 @@
  * Bounds (hypothesis): one function, func_09B867E0_game_task.
  */
 #include "unk_game.h"
+#include "unk_lists.h"
+#include "unk_objects.h"
 
+extern "C" {
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -12,12 +15,13 @@ extern Unk089CC438 *D_089CC438;
 static inline u8 is_cur(Unk089CC438 *g, u16 id) {
     return id == g->unk28;
 }
+}
 
-void func_09B867E0_game_task(char *o, char *owner) {
+void Unk089BD548::vfunc_44(UnkObj_A *owner) {
     Unk089CC438 *g = D_089CC438;
 
-    if (is_cur(g, *(u16 *)(owner + 0x1E6)) == 1) {
+    if (is_cur(g, owner->unk1E6) == 1) {
         g->unk38E++;
-        *(u8 *)(o + 0x8B) = 1;
+        this->unk8B = 1;
     }
 }

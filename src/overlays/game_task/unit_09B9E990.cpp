@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B9E990_game_task.
  */
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -11,7 +12,8 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-void func_09B9E990_game_task(char *p, Unk089BB330 *o) {
+void Unk089BDA5C::vfunc_4C(UnkObj_A *a1) {
+    Unk089BB330 *o = (Unk089BB330 *)a1;
     o->unk13CC += 1;
-    *(u8 *)(p + 0x8B) = 2;
+    this->unk8B = 2;
 }

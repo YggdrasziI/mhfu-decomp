@@ -80,7 +80,7 @@ segments:
       - [0x10E8, cpp, overlays/em14/unit_09D1B268]
       - [0x1270, c, overlays/em14/unit_09D1B3F0]
       - [0x14B0, cpp, overlays/em14/unit_09D1B630]
-      - [0x1508, c, overlays/em14/unit_09D1B688]
+      - [0x1508, cpp, overlays/em14/unit_09D1B688]
       - [0x4220, cpp, overlays/em14/unit_09D1E3A0]
       - [0x42E8, cpp, overlays/em14/unit_09D1E468]
       - [0x4838, cpp, overlays/em14/unit_09D1E9B8]

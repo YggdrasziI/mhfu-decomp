@@ -18,10 +18,10 @@ static inline u8 match(Unk09A652A0 *o, u8 c, u8 k) {
     if (c == 0) {
         r = 1;
     } else if (c & 0x80) {
-        if ((c & 0x7F) != *(u8 *)((char *)o + k + 0x1103)) {
+        if ((c & 0x7F) != (&o->unk1103)[k]) {
             r = 1;
         }
-    } else if ((c & 0x7F) == *(u8 *)((char *)o + k + 0x1103)) {
+    } else if ((c & 0x7F) == (&o->unk1103)[k]) {
         r = 1;
     }
     return r;

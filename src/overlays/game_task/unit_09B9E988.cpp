@@ -2,5 +2,7 @@
  * Bounds (hypothesis): one function, func_09B9E988_game_task.
  * Same code as func_0884DE34 (src/unit_0884DE34.c) with other symbols.
  */
-void func_09B9E988_game_task(void) {
+#include "unk_classes.h"
+
+void Unk089BDA5C::vfunc_48(UnkObj_A *) {
 }

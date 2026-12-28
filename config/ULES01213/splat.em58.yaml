@@ -152,7 +152,7 @@ segments:
       - [0x63D8, cpp, overlays/em58/unit_09D20558]
       - [0x63E0, cpp, overlays/em58/unit_09D20560]
       - [0x6AF8, cpp, overlays/em58/unit_09D20C78]
-      - [0x6BA8, c, overlays/em58/unit_09D20D28]
+      - [0x6BA8, cpp, overlays/em58/unit_09D20D28]
       - [0x6D80, cpp, overlays/em58/unit_09D20F00]
       - [0x6E40, cpp, overlays/em58/unit_09D20FC0]
       - [0x6E68, cpp, overlays/em58/unit_09D20FE8]

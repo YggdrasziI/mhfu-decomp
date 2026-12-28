@@ -145,7 +145,7 @@
     /* 0x57A */ signed char unk57A;
     /* 0x57B */ unsigned char unk57B;
     /* 0x57C */ Unk09AC46B0_57C unk57C[9]; /* parts of the body */
-    /* 0x5C4 */ char *unk5C4;
+    /* 0x5C4 */ struct Unk09AC46B0 *unk5C4; /* another monster, func_09ACD2B0 */
     /* 0x5C8 */ unsigned char unk5C8;
     char pad5C9[0x1];
     /* 0x5CA */ unsigned short unk5CA;

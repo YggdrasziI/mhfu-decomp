@@ -78,7 +78,7 @@ segments:
       - [0xEE0, cpp, overlays/em02/unit_09D1B060]
       - [0x1078, cpp, overlays/em02/unit_09D1B1F8]
       - [0x1558, cpp, overlays/em02/unit_09D1B6D8]
-      - [0x1A40, c, overlays/em02/unit_09D1BBC0]
+      - [0x1A40, cpp, overlays/em02/unit_09D1BBC0]
       - [0x4430, cpp, overlays/em02/unit_09D1E5B0]
       - [0x44F8, cpp, overlays/em02/unit_09D1E678]
       - [0x46C8, cpp, overlays/em02/unit_09D1E848]

@@ -19,17 +19,17 @@ extern u8 *func_09AB7758_game_task(Unk09AC46B0 *, u8 *);
 extern u8 *func_09AB8938_game_task(Unk09AC46B0 *, u8 *, s32);
 
 u8 *func_09ABC3D0_game_task(Unk09AC46B0 *self, u8 *p) {
-    char *q;
+    Unk09AC46B0 *q;
     u8 flag;
 
     switch (*p++) {
     case 0:
-        q = ((char *)self->unk5C4);
+        q = self->unk5C4;
         if (q == 0) {
             flag = 1;
         } else {
-            if (*(u8 *)(q + 0x4B9) == 1) {
-                if (*(u16 *)(q + 0x29A) == self->unk29A) {
+            if (q->unk4B9 == 1) {
+                if (q->unk29A == self->unk29A) {
                     break;
                 }
             }

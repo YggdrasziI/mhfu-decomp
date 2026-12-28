@@ -223,7 +223,7 @@ segments:
       - [0x15418, cpp, overlays/em01/unit_09D2F598]
       - [0x15530, cpp, overlays/em01/unit_09D2F6B0]
       - [0x156C8, cpp, overlays/em01/unit_09D2F848]
-      - [0x15840, c, overlays/em01/unit_09D2F9C0]
+      - [0x15840, cpp, overlays/em01/unit_09D2F9C0]
       - [0x15B68, cpp, overlays/em01/unit_09D2FCE8]
       - [0x1893c, pad, pad_09D32ABC]
       - [0x18980, .data, overlays/em01/unit_09D32B00]

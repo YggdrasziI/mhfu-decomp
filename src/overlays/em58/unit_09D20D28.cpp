@@ -3,6 +3,9 @@
  */
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_kinds.h"
+
+extern "C" {
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -32,8 +35,10 @@ static inline void ge_tex_offset_u(float u) {
 static inline s32 is_flag20(Unk09AC46B0 *p) {
     return (p->unk638 & 0x20) ? 1 : 0;
 }
+}
 
-void func_09D20D28_em58(Unk09AC46B0 *a0, s16 a1) {
+void Unk089BEF04::vfunc_6C(short a1) {
+    Unk09AC46B0 *a0 = this;
     s32 n;
     u8 *p;
     s32 i;

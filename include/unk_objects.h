@@ -83,10 +83,13 @@ typedef struct UnkObj_A {
 
 /* A part of the body of a monster; 8 bytes */
 typedef struct Unk09AC46B0_57C {
-    char pad0[0x4];
+    /* 0x0 */ unsigned char unk0; /* 1 when the part exists */
+    /* 0x1 */ unsigned char unk1; /* its number */
+    /* 0x2 */ unsigned char unk2;
+    /* 0x3 */ unsigned char unk3;
     /* 0x4 */ short unk4;
     /* 0x6 */ unsigned char unk6;
-    char pad7[0x1];
+    /* 0x7 */ unsigned char unk7;
 } Unk09AC46B0_57C;
 
 /* A chain of nodes of the model of a character that hangs and swings (func_088D2E18), 0x12 bytes: the table D_089B73DC */

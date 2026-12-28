@@ -172,7 +172,7 @@
     char pad5BB[0x5];
     /* 0x5C0 */ short unk5C0;
     char pad5C2[0x2];
-    /* 0x5C4 */ char *unk5C4;
+    /* 0x5C4 */ struct Unk09AC46B0 *unk5C4; /* another monster, func_09ACD2B0 */
     /* 0x5C8 */ unsigned char unk5C8;
     char pad5C9[0x1];
     /* 0x5CA */ unsigned short unk5CA;

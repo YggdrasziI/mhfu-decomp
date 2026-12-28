@@ -40,8 +40,7 @@ static inline s32 roll(u16 s)
 void func_09C1DBA0_game_sub(Unk09CFB898 *p)
 {
     s32 i;
-    s32 off;
-    char *e;
+    Unk089CC438_696FC *e;
     s32 a;
     s32 b;
     s32 v;
@@ -53,19 +52,19 @@ void func_09C1DBA0_game_sub(Unk09CFB898 *p)
     p->unkD8[2] = 0;
     p->unkD8[3] = 0;
     p->unkD8[4] = 0;
-    for (i = 0, off = 0; i < 5; i++, off += 0x70) {
+    for (i = 0; i < 5; i++) {
         if (func_09C1E2C0_game_sub(p, i) == 1) {
-            e = (char *)D_089CC438 + off + 0x696FC;
-            if (*(s8 *)e == 3) {
+            e = &D_089CC438->unk4A0.unk69254.unk8[i];
+            if (e->unk0 == 3) {
                 a = D_09CCF9D0_game_sub[p->unk80][p->unk74[0]];
                 b = D_09CCF9D0_game_sub[p->unk80][p->unk74[1]];
-                v = D_09CCF418_game_sub[*(s8 *)(e + 6)][a];
+                v = D_09CCF418_game_sub[e->unk6][a];
                 if (a != b) {
-                    v += D_09CCF418_game_sub[*(s8 *)(e + 6)][b];
+                    v += D_09CCF418_game_sub[e->unk6][b];
                 }
                 if (v >= 0 && v < 7) {
                     m = D_09CCFFE8_game_sub[v];
-                    n = *(s8 *)(e + 3);
+                    n = e->unk3;
                     if (n > 0 && n < 10) {
                         if (roll(m * D_09CCFFF8_game_sub[n - 1])) {
                             p->unkD8[i] = 1;

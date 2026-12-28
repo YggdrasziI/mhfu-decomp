@@ -72,7 +72,7 @@ void func_09C23B20_game_sub(Unk09CFBBC8 *arg0, s8 arg1, s8 arg2, u8 arg3) {
         count = 0;
         for (m = 0; m < 0x24; m++) {
             bit = bit_of(m);
-            if ((*(u32 *)((char *)e + 0x34) + ((u64) *(u32 *)((char *)e + 0x38) << 32)) & ((u64) 1 << bit)) {
+            if ((e->unk34.unk0[0] + ((u64)e->unk34.unk0[1] << 32)) & ((u64) 1 << bit)) {
                 if (count == target) {
                     break;
                 }

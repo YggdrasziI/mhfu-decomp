@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C56F58_game_sub.
  */
+#include "unk_nodes.h"
 
-void func_09C56F58_game_sub(void) {
+void Unk09D19760_19030_0::vfunc_1C() {
 }

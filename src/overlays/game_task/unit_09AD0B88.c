@@ -4,6 +4,7 @@
  */
 #include "unk_stage.h"
 #include "unk_objects.h"
+#include "unk_records.h"
 
 /* func_09AD0B88_game_task (game_task.ovl, ULES01213)
  *
@@ -23,16 +24,11 @@ typedef struct {
     s16 val;
 } Ent;
 
-typedef struct {
-    Ent *tbl;
-    char pad4[0x1CC];
-} Rec;
-
 extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern Rec D_09BB8B70_game_task[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern void func_09AD0B48_game_task(Unk09AC46B0 *p);
 
@@ -78,7 +74,7 @@ void func_09AD0B88_game_task(Unk09AC46B0 *self) {
     s16 id;
 
     skip = 0;
-    for (e = D_09BB8B70_game_task[self->unk1E8].tbl; e->id != -1; e++) {
+    for (e = D_09BB89B0_game_task[self->unk1E8].unk1A8[6]; e->id != -1; e++) {
         id = e->id;
         if (e->id > 1000) {
             skip = 1;

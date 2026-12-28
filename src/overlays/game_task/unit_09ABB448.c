@@ -19,15 +19,15 @@ extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
 u8 *func_09ABB448_game_task(Unk09AC46B0 *self, u8 *p) {
-    char *o;
+    Unk09AC46B0 *o;
     u8 flag;
 
     switch (*p++) {
     case 0:
-        o = ((char *)self->unk5C4);
+        o = self->unk5C4;
         if (o == 0) {
             flag = 1;
-        } else if (self->unk29A != *(u16 *)(o + 0x29A)) {
+        } else if (self->unk29A != o->unk29A) {
             flag = 1;
         } else {
             break;
