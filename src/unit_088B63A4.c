@@ -21,39 +21,39 @@ extern s32 func_088B03CC(u16 *, s32);
 extern s32 func_088B03E4(char *, void *);
 extern u8 *func_088B040C(char *, u16, s32);
 
-void func_088B63A4(char *arg0) {
+void func_088B63A4(Unk088B3A3C_0 *arg0) {
     Unk088AFE78_r *temp_v0;
     s32 var_s0;
 
     temp_v0 = func_088AFE78();
-    func_088B0240(temp_v0, arg0);
-    func_088B00DC(temp_v0, arg0 + 8, *(u16 *)(arg0 + 0x4A));
-    func_088B0044(temp_v0, *(s32 *)(arg0 + 0x50));
-    func_088AFFE8(temp_v0, *(u8 *)(arg0 + 0x54));
-    func_088AFFE8(temp_v0, *(u8 *)(arg0 + 0x56));
-    func_088AFFE8(temp_v0, *(u8 *)(arg0 + 0x55));
-    func_088B0010(temp_v0, *(u16 *)(arg0 + 0x58));
+    func_088B0240(temp_v0, (char *) arg0);
+    func_088B00DC(temp_v0, (char *) &arg0->unk8, arg0->unk8.unk42);
+    func_088B0044(temp_v0, arg0->unk50);
+    func_088AFFE8(temp_v0, arg0->unk54);
+    func_088AFFE8(temp_v0, arg0->unk56);
+    func_088AFFE8(temp_v0, arg0->unk55);
+    func_088B0010(temp_v0, arg0->unk58);
     var_s0 = 0;
     do {
-        func_088AFFE8(temp_v0, *(u8 *)((char *)((arg0 + var_s0)) + 0x5C));
+        func_088AFFE8(temp_v0, (u8) arg0->unk5C.unk0[var_s0]);
         var_s0 += 1;
     } while (var_s0 < 8);
 }
 
-void func_088B6458(char *arg0, char *arg1) {
+void func_088B6458(Unk088B3A3C_0 *arg0, char *arg1) {
     u16 sp1E;
     s32 temp_v0;
     s32 temp_v0_2;
     s32 var_a1;
     s32 var_s0;
 
-    temp_v0 = func_088B0318(arg0, arg1);
+    temp_v0 = func_088B0318((char *) arg0, arg1);
     func_088B03CC(&sp1E, temp_v0);
-    *(u16 *)(arg0 + 0x4A) = sp1E;
-    var_a1 = func_088B03CC((unsigned short *) (arg0 + 0x58), func_088B03BC(arg0 + 0x55, func_088B03BC(arg0 + 0x56, func_088B03BC(arg0 + 0x54, func_088B03E4(arg0 + 0x50, func_088B040C((arg0 + 8), 0x42, temp_v0))))));
+    arg0->unk8.unk42 = sp1E;
+    var_a1 = func_088B03CC(&arg0->unk58, func_088B03BC((char *) &arg0->unk55, func_088B03BC((char *) &arg0->unk56, func_088B03BC((char *) &arg0->unk54, func_088B03E4((char *) &arg0->unk50, func_088B040C(((char *) &arg0->unk8), 0x42, temp_v0))))));
     var_s0 = 0;
     do {
-        temp_v0_2 = func_088B03BC(arg0 + var_s0 + 0x5C, var_a1);
+        temp_v0_2 = func_088B03BC((char *) &arg0->unk5C.unk0[var_s0], var_a1);
         var_s0 += 1;
         var_a1 = temp_v0_2;
     } while (var_s0 < 8);

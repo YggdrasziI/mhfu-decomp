@@ -173,38 +173,6 @@ typedef struct Unk088AEF64_0 {
     /* 0x0 */ signed char unk0[8];
 } Unk088AEF64_0; /* 0x8 bytes */
 
-typedef struct Unk088B3A3C_0_0 {
-    /* 0x0 */ signed char unk0[8];
-} Unk088B3A3C_0_0; /* 0x8 bytes */
-
-typedef struct Unk088B3A3C_0_8 {
-    /* 0x0 */ short unk0[35];
-} Unk088B3A3C_0_8; /* 0x46 bytes */
-
-typedef struct Unk088B3A3C_0_5A {
-    /* 0x0 */ unsigned char unk0;
-    /* 0x1 */ unsigned char unk1;
-} Unk088B3A3C_0_5A; /* 0x2 bytes */
-
-typedef struct Unk088B3A3C_0_5C {
-    /* 0x0 */ signed char unk0[8];
-} Unk088B3A3C_0_5C; /* 0x8 bytes */
-
-/* func_088B3A3C (parameter 1), func_0889CA88 (parameter 2) */
-typedef struct Unk088B3A3C_0 {
-    /* 0x0 */ Unk088B3A3C_0_0 unk0; /* addr */
-    /* 0x8 */ Unk088B3A3C_0_8 unk8; /* data */
-    char pad4E[0x2];
-    /* 0x50 */ unsigned int unk50;
-    /* 0x54 */ unsigned char unk54;
-    /* 0x55 */ unsigned char unk55;
-    /* 0x56 */ unsigned char unk56;
-    /* 0x57 */ unsigned char unk57;
-    /* 0x58 */ unsigned short unk58;
-    /* 0x5A */ Unk088B3A3C_0_5A unk5A;
-    /* 0x5C */ Unk088B3A3C_0_5C unk5C; /* tail */
-} Unk088B3A3C_0; /* 0x64 bytes */
-
 /* Result that func_088B7078 gives to the function of a task. */
 typedef struct Unk088B7078_4 {
     char pad0[0x8];
@@ -648,21 +616,77 @@ typedef struct Unk09A2887C {
 } Unk09A2887C; /* 0xC8 bytes */
 #endif
 
-/* One of the texts and values of a room (roles: hypotheses): four of them at 0xCB8 of D_09A2851C, the own one at 0x67C */
-typedef struct Unk09A2851C_CB8 {
-    /* 0x0 */ Unk088AEF64_0 unk0; /* address */
-    /* 0x8 */ char unk8[0x42]; /* text */
-    /* 0x4A */ unsigned short unk4A; /* its length */
-    char pad4C[0x4];
-    /* 0x50 */ int unk50;
+typedef struct Unk088B3A3C_0_8_0 {
+    /* 0x0 */ signed char unk0[66];
+} Unk088B3A3C_0_8_0; /* 0x42 bytes */
+
+typedef struct Unk088B3A3C_0_8 {
+    /* 0x0 */ Unk088B3A3C_0_8_0 unk0;
+    /* 0x42 */ unsigned short unk42; /* length */
+    /* 0x44 */ unsigned char unk44;
+    /* 0x45 */ unsigned char unk45;
+#ifdef __cplusplus
+    Unk088B3A3C_0_8 &operator=(const Unk088B3A3C_0_8 &o) {
+        unk0 = o.unk0;
+        unk42 = o.unk42;
+        unk44 = o.unk44;
+        unk45 = o.unk45;
+        return *this;
+    }
+#endif
+} Unk088B3A3C_0_8; /* 0x46 bytes */
+
+typedef struct Unk088B3A3C_0_5A {
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ unsigned char unk1;
+} Unk088B3A3C_0_5A; /* 0x2 bytes */
+
+typedef struct Unk088B3A3C_0_5C {
+    /* 0x0 */ signed char unk0[8];
+} Unk088B3A3C_0_5C; /* 0x8 bytes */
+
+/* A room (roles: hypotheses), func_088B3A3C (parameter 1): four of them at 0xCB8 of D_09A2851C, the own one at 0x67C */
+typedef struct Unk088B3A3C_0 {
+    /* 0x0 */ Unk09A29CD0 unk0; /* address */
+    /* 0x8 */ Unk088B3A3C_0_8 unk8; /* text */
+    char pad4E[0x2];
+    /* 0x50 */ unsigned int unk50;
     /* 0x54 */ unsigned char unk54;
     /* 0x55 */ unsigned char unk55;
     /* 0x56 */ unsigned char unk56;
-    char pad57[0x1];
+    /* 0x57 */ unsigned char unk57;
     /* 0x58 */ unsigned short unk58;
-    char pad5A[0x2];
-    /* 0x5C */ unsigned char unk5C[8];
-} Unk09A2851C_CB8; /* 0x64 bytes */
+    /* 0x5A */ Unk088B3A3C_0_5A unk5A;
+    /* 0x5C */ Unk088B3A3C_0_5C unk5C;
+#ifdef __cplusplus
+    Unk088B3A3C_0 &operator=(const Unk088B3A3C_0 &o) {
+        unk0 = o.unk0;
+        unk8 = o.unk8;
+        unk50 = o.unk50;
+        unk54 = o.unk54;
+        unk55 = o.unk55;
+        unk56 = o.unk56;
+        unk57 = o.unk57;
+        unk58 = o.unk58;
+        unk5A.unk0 = o.unk5A.unk0;
+        unk5A.unk1 = o.unk5A.unk1;
+        unk5C = o.unk5C;
+        return *this;
+    }
+#endif
+} Unk088B3A3C_0; /* 0x64 bytes */
+
+/* func_088B3778 (parameter 1): the texts and values of the room to open */
+typedef struct Unk088B3778_0 {
+    /* 0x0 */ Unk09A291BC unk0;
+    char pad16[0x2];
+    /* 0x18 */ Unk088B3A3C_0_8 unk18;
+    char pad5E[0x2];
+    /* 0x60 */ int unk60;
+    /* 0x64 */ unsigned char unk64;
+    char pad65[0x3];
+    /* 0x68 */ signed char unk68[8];
+} Unk088B3778_0; /* 0x70 bytes */
 
 /* A console that answers, or not */
 typedef struct Unk09A2851C_C6C {
@@ -707,7 +731,7 @@ typedef struct Unk09A2851C {
     /* 0x360 */ Unk09A2887C unk360; /* this console */
     char pad428[0x18C];
     /* 0x5B4 */ Unk09A2887C unk5B4;
-    /* 0x67C */ Unk09A2851C_CB8 unk67C; /* the room */
+    /* 0x67C */ Unk088B3A3C_0 unk67C; /* the room */
     /* 0x6E0 */ Unk09A2887C unk6E0;
     char pad7A8[0x190];
     /* 0x938 */ Unk09A2887C unk938[4];
@@ -724,7 +748,7 @@ typedef struct Unk09A2851C {
     char padC9D[0x3];
     /* 0xCA0 */ Unk09A291BC unkCA0;
     char padCB6[0x2];
-    /* 0xCB8 */ Unk09A2851C_CB8 unkCB8[4];
+    /* 0xCB8 */ Unk088B3A3C_0 unkCB8[4];
     /* 0xE48 */ Unk09A2887C unkE48[4];
     /* 0x1168 */ unsigned char unk1168;
     /* 0x1169 */ unsigned char unk1169;
@@ -738,7 +762,7 @@ typedef struct Unk09A2851C {
     char pad1492[0x2];
     /* 0x1494 */ Unk09A2887C unk1494[4];
     /* 0x17B4 */ Unk09A29CD0 unk17B4;
-    /* 0x17BC */ Unk09A2851C_CB8 unk17BC;
+    /* 0x17BC */ Unk088B3A3C_0 unk17BC;
     /* 0x1820 */ Unk09A29CD0 unk1820;
     /* 0x1828 */ Unk09A29D44 unk1828;
     char pad18CC[0x4];

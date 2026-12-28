@@ -8,19 +8,7 @@ typedef int s32;
 
 extern Unk09A2851C D_09A2851C;
 
-s32 func_088B3A3C(s32 *arg0) {
-    char *var_a0;
-    char *var_a1;
-    s32 var_v1;
-
-    var_a0 = (char *) (arg0);
-    var_a1 = (char *) (&D_09A2851C.unk67C);
-    var_v1 = 0x19;
-    do {
-        var_v1 -= 1;
-        *(s32 *)var_a0 = *(s32 *)var_a1;
-        var_a1 += 4;
-        var_a0 += 4;
-    } while (var_v1 > 0);
+s32 func_088B3A3C(Unk088B3A3C_0 *arg0) {
+    *arg0 = D_09A2851C.unk67C;
     return 0;
 }

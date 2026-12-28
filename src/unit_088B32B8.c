@@ -115,7 +115,7 @@ s32 func_088B3684(u8 *arg0, char *arg1) {
     *arg0 = func_088B652C();
     for (i = 0; i < 4; i++) {
         if (func_088B04B4(&D_09A2851C.unkCB8[i])) {
-            *(Unk09A2851C_CB8 *) arg1 = D_09A2851C.unkCB8[i];
+            *(Unk088B3A3C_0 *) arg1 = D_09A2851C.unkCB8[i];
             arg1 += 0x64;
         }
     }

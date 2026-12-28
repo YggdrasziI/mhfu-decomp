@@ -22,7 +22,7 @@ void func_0889CA88(Unk09A0B544 *obj, Unk088B3A3C_0 *e) {
     for (i = 0; i < n; i++) {
         for (j = 0; j < 6; j++) {
             u8 x = obj->unk12DC[i].unk0[j];
-            u8 y = e->unk0.unk0[j];
+            u8 y = e->unk0.unk0.unk0[j];
             if (y < x) {
                 res = -1;
                 goto done;

@@ -9,25 +9,15 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-typedef struct {
-    s32 unk0[25];
-} Unk64;
-
-typedef struct {
-    s16 unk0[11];
-} Unk16;
-
 extern void func_088B6A08(unsigned short, void *, void *);
 extern s32 func_088B04B4(char *arg0);
-extern s32 func_088AFB48(Unk64 *);
+extern s32 func_088AFB48(Unk088B3A3C_0 *);
 extern s32 func_088B6F64(s32, void *, void *, void *);
 extern void func_088B41F8(void);
 
 extern Unk09A2851C D_09A2851C;
-extern Unk64 D_09A28B98;
-extern Unk16 D_09A291BC;
 
-s32 func_088B3A68(Unk64 *arg0, Unk16 *arg1, char *arg2, char *arg3) {
+s32 func_088B3A68(Unk088B3A3C_0 *arg0, Unk09A291BC *arg1, char *arg2, char *arg3) {
     switch (D_09A2851C.unk350) {
     case 1:
     case 2:
@@ -52,8 +42,8 @@ s32 func_088B3A68(Unk64 *arg0, Unk16 *arg1, char *arg2, char *arg3) {
         func_088B6A08(0x8007, arg2, arg3);
         return 0;
     }
-    D_09A28B98 = *arg0;
-    D_09A291BC = *arg1;
+    D_09A2851C.unk67C = *arg0;
+    D_09A2851C.unkCA0 = *arg1;
     if (func_088B6F64(8, func_088B41F8, arg2, arg3) == 0) {
         return 0;
     }

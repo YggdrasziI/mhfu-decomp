@@ -27,7 +27,7 @@ extern void func_088B01BC(u8, char *);
 extern void func_088B0284(Unk088AFE78_r *, Unk09A291BC *);
 extern void func_088B02C8(Unk088AFE78_r *, Unk09A2889C *);
 
-void func_088B4E54(Unk088B21D0_0 *arg0, char *arg1, char *arg2, s32 arg3) {
+void func_088B4E54(Unk088B21D0_0 *arg0, char *arg1, Unk09A291BC *arg2, s32 arg3) {
     Unk088AFE78_r *h;
     Unk088B21D0_0 id;
     char zero[4];
@@ -37,11 +37,11 @@ void func_088B4E54(Unk088B21D0_0 *arg0, char *arg1, char *arg2, s32 arg3) {
     func_088B01BC(1, arg1);
     func_088AFE90(h, 0xF);
     func_088B0010(h, arg3);
-    if (*(u16 *) (arg2 + 0x12) == 0) {
+    if (arg2->unk12 == 0) {
         memset(zero, 0, sizeof(zero));
         func_088B00DC(h, zero, 0);
     } else {
-        func_088B00DC(h, arg2, *(u16 *) (arg2 + 0x12));
+        func_088B00DC(h, (char *) arg2, arg2->unk12);
     }
     func_088B0284(h, &D_09A2851C.unk360.unk8);
     func_088B02C8(h, &D_09A2851C.unk360.unk20);

@@ -16,10 +16,6 @@ typedef short s16;
 typedef int s32;
 
 typedef struct {
-    s32 w[0x19];
-} Blk64;
-
-typedef struct {
     s32 w[0x32];
 } BlkC8;
 
@@ -53,7 +49,7 @@ s32 func_088B6594(void *arg0) {
     return 1;
 }
 
-s32 func_088B65FC(Blk64 *arg0) {
+s32 func_088B65FC(Unk088B3A3C_0 *arg0) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -63,7 +59,7 @@ s32 func_088B65FC(Blk64 *arg0) {
     }
     for (i = 0; i < 4; i++) {
         if (func_088B04B4(&D_09A2851C.unkCB8[i]) == 0) {
-            D_09A2851C.unkCB8[i] = *(Unk09A2851C_CB8 *) arg0;
+            D_09A2851C.unkCB8[i] = *arg0;
             return 0;
         }
     }
