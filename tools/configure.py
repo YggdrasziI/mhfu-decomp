@@ -485,7 +485,8 @@ def write_target_asm(module: str, unit: str) -> Path | None:
                 return f"{m.group(1)}{name} + 0x{addr - start:X}"
         return m.group(0)
 
-    text = re.sub(r"(\.word\s+)\.L([0-9A-F]{8})\b", entry, text)
+    # (the labels of an overlay end with the name of the module: `.L09CBCC74_game_sub`)
+    text = re.sub(r"(\.word\s+)\.L([0-9A-F]{8})(?:_\w+)?\b", entry, text)
     write_if_changed(ROOT / out, text)
     return out
 
