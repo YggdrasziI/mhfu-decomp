@@ -65,9 +65,6 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 
-#define REC(i) (*(Record *) ((char *)D_089CC438 + (i) * 0x1078 + 0x4A58))
-#define HDR(i) (*(Header *) ((char *)D_089CC438 + (i) * 0x28 + 0x687D0))
-#define WORD(i) (((s32 *) (D_089CC438->unk4A0.unk69EE4))[i])
 
 void func_08901FDC(Unk09A5242C *arg0, u32 from, u32 to) {
     Record rec;
@@ -77,26 +74,26 @@ void func_08901FDC(Unk09A5242C *arg0, u32 from, u32 to) {
     if (from == to) {
         return;
     }
-    rec = REC(from);
-    hdr = HDR(from);
-    word = WORD(from);
+    rec = *(Record *) &D_089CC438->unk4A0.unk45B8[from];
+    hdr = *(Header *) &D_089CC438->unk4A0.unk68330[from];
+    word = D_089CC438->unk4A0.unk69EE4[from];
     if (to < from) {
         for (; from != to; from--) {
-            REC(from) = REC(from - 1);
-            HDR(from) = HDR(from - 1);
-            WORD(from) = D_089CC438->unk4A0.unk69EE4[from - 1];
+            *(Record *) &D_089CC438->unk4A0.unk45B8[from] = *(Record *) &D_089CC438->unk4A0.unk45B8[from - 1];
+            *(Header *) &D_089CC438->unk4A0.unk68330[from] = *(Header *) &D_089CC438->unk4A0.unk68330[from - 1];
+            D_089CC438->unk4A0.unk69EE4[from] = D_089CC438->unk4A0.unk69EE4[from - 1];
         }
     } else {
         to--;
         for (; from != to; from++) {
-            REC(from) = REC(from + 1);
-            HDR(from) = HDR(from + 1);
-            WORD(from) = D_089CC438->unk4A0.unk69EE4[from + 1];
+            *(Record *) &D_089CC438->unk4A0.unk45B8[from] = *(Record *) &D_089CC438->unk4A0.unk45B8[from + 1];
+            *(Header *) &D_089CC438->unk4A0.unk68330[from] = *(Header *) &D_089CC438->unk4A0.unk68330[from + 1];
+            D_089CC438->unk4A0.unk69EE4[from] = D_089CC438->unk4A0.unk69EE4[from + 1];
         }
     }
-    REC(to) = rec;
-    HDR(to) = hdr;
-    WORD(to) = word;
+    *(Record *) &D_089CC438->unk4A0.unk45B8[to] = rec;
+    *(Header *) &D_089CC438->unk4A0.unk68330[to] = hdr;
+    D_089CC438->unk4A0.unk69EE4[to] = word;
 }
 
 }

@@ -25,6 +25,9 @@ UnkRec10 D_089BAEDC = {
     },
 };
 
-u32 D_089BAEEC[4] = {
-    0x089332A8, 0x00000000, (u32)&func_0890CB64, (u32)&func_0890D950,
+UnkRec10 D_089BAEEC = {
+    0x089332A8, 0x00000000,
+    {
+        func_0890CB64, func_0890D950,
+    },
 };

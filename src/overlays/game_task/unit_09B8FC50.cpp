@@ -12,7 +12,6 @@ typedef float f32;
 
 typedef void (Unk089BD7B4::*PMF)();
 
-#define F32(p, k) (*(f32 *)((char *)(p) + (k)))
 
 extern "C" {
 
@@ -107,7 +106,7 @@ void Unk089BD7B4::vfunc_24() {
         return;
     case 0x2A:
         this->unk1D = 0xA;
-        if (F32(e, 0x204) <= F32(e, 0x2CC) || ((Unk09AC46B0 *)e)->unk324[0] != this->unkC2 || this->unk14 == 0) {
+        if (((Unk09AC46B0 *)e)->unk200.y <= ((Unk09AC46B0 *)e)->unk2CC || ((Unk09AC46B0 *)e)->unk324[0] != this->unkC2 || this->unk14 == 0) {
             this->unk14 = 0;
             set_pm(this, &Unk089BD7B4::vfunc_28);
         }

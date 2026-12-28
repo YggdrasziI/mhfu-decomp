@@ -7,32 +7,33 @@
  *
  * Reset step (meaning is a hypothesis): clears and sets a run of fields,
  * calls func_09AC8630_game_task and func_09AC5228_game_task, copies the
- * vector at +0x200 to +0x2D0, then calls virtual slot 0xF4. VObj is a
- * placeholder class; fields are reached by raw offsets.
+ * vector at +0x200 to +0x2D0, then calls virtual slot 0xF4.
  */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 typedef float f32;
 
-#define F(T, o) (*(T *)((char *)p + (o)))
 
 extern "C" {
 extern void func_09AC8630_game_task(Unk09AC46B0 *p, unsigned short a, unsigned short b);
 extern void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 }
 
-extern "C" void func_09B60EF0_game_task(Unk09AC46B0 *p) {
+void Unk089BD130::vfunc_74() {
+    Unk089BD130 *p = this;
+
     p->unk35E = 0x63;
     p->unk2BA = 0x63;
     p->unk46C = 0;
-    F(s16, 0x792) = 0;
-    F(s16, 0x794) = 0;
-    F(u8, 0x7F6) = 0;
-    F(u8, 0x790) = 1;
+    p->unk790.unk2 = 0;
+    p->unk790.unk4 = 0;
+    p->unk790.unk66 = 0;
+    p->unk790.unk0 = 1;
     func_09AC8630_game_task(p, 0, 0);
     func_09AC5228_game_task(p, 1, 0, 0);
     p->unk2D0 = p->unk200.x;
@@ -48,6 +49,6 @@ extern "C" void func_09B60EF0_game_task(Unk09AC46B0 *p) {
     p->unk220.z = 1.0f;
     p->unk4B5 = 0;
     p->unk4B6 = 1;
-    F(s32, 0x800) = 0;
+    p->unk790.unk70 = 0;
     p->vfunc_F4();
 }

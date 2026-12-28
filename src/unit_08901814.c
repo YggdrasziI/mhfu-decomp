@@ -58,18 +58,18 @@ static inline char *find_data(u8 *id) {
 }
 
 void func_08901814(Unk09A5242C *arg0) {
-    char *p = (char *)&arg0->unk188;
+    Unk09A5242C_188 *p = arg0->unk188;
     s32 i;
-    for (i = 0; i < 10; i++, p += 0x1090) {
-        u16 f = *(u16 *) (p + 0x10) & 0x3F;
+    for (i = 0; i < 10; i++, p++) {
+        u16 f = p->unk10 & 0x3F;
         if (f == 0) {
             continue;
         }
         if (f == 0x3F) {
             continue;
         }
-        if (--*(s16 *) (p + 0xE) < 0 || find_data((u8 *) p) == 0) {
-            *(u16 *) (p + 0x10) = 0;
+        if (--*(s16 *) &p->unkE < 0 || find_data((u8 *) p) == 0) {
+            p->unk10 = 0;
         }
     }
 }

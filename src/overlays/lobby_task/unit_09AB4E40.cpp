@@ -35,10 +35,9 @@ extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 void func_09AB4E40_lobby_task(Unk088CE05C *p);
 }
 
-#define UH(o, k) (*(u16 *)((o) + (k)))
 
 void func_09AB4E40_lobby_task(Unk088CE05C *p) {
-    char *q = (char *)&D_089CC438->unk4A0.unk69D98;
+    Unk089CC438_6A238 *q = &D_089CC438->unk4A0.unk69D98;
 
     switch (p->unk1D5) {
     case 0:
@@ -49,10 +48,10 @@ void func_09AB4E40_lobby_task(Unk088CE05C *p) {
     case 1:
     default:
         if (func_08864348(90.0f, &p->unk80, 0)) {
-            if (UH(q, 0xAC) != 0) {
-                func_08831FF8(D_089CBBEC, p, UH(q, 0xAC), p->unk64A, 3, 1);
+            if ((u16)q->unkAC != 0) {
+                func_08831FF8(D_089CBBEC, p, (u16)q->unkAC, p->unk64A, 3, 1);
                 func_088D8900(p);
-                UH(q, 0xAC) = 0;
+                q->unkAC = 0;
             } else {
                 func_08885E3C(D_08A62D90, 0x18F9);
                 func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA0C[0]));

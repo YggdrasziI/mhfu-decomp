@@ -44,8 +44,8 @@ static inline s32 get_entry(u32 i)
     return D_09CD0258_game_sub[(u8)(i / 6)][(u8)(i % 6)];
 }
 
-#define VFLAGS(r) (*(volatile u32 *)((r) + 0x34) + ((u64)*(volatile u32 *)((r) + 0x38) << 32))
-#define FLAGS(r) (*(u32 *)((r) + 0x34) + ((u64)*(u32 *)((r) + 0x38) << 32))
+#define VFLAGS(r) (*(volatile u32 *)&(r)->unk34.unk0[0] + ((u64)*(volatile u32 *)&(r)->unk34.unk0[1] << 32))
+#define FLAGS(r) ((r)->unk34.unk0[0] + ((u64)(r)->unk34.unk0[1] << 32))
 
 s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
 {
@@ -53,7 +53,7 @@ s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
     u16 btn;
     u8 i;
     u8 sel;
-    char *rec;
+    Unk089CC438_696FC *rec;
     u32 k;
     u32 cnt;
     s32 e;
@@ -66,7 +66,7 @@ s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
         *(s8 *)&obj->unk156 = -1;
         cnt = 6;
         if (a0->unk160 != 0) {
-            cnt = func_09C25E70_game_sub(obj, FLAGS(((char *)obj->unk1F4)));
+            cnt = func_09C25E70_game_sub(obj, FLAGS(obj->unk1F4));
         }
         if (func_0881C2E4(D_089CBBEC, &a0->unk155, btn, cnt) != 0) {
             break;
@@ -110,16 +110,16 @@ s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
                 if (a0->unk160 == 0) {
                     func_08883988(D_08A62D8C, 3, 0x3C, 0, 0, 0, 0, 0, 0);
                     for (i = 0; i < 3; i++) {
-                        if (*(s8 *)(((char *)obj->unk1F4) + i + 0x44) < 0) {
-                            *(u8 *)(((char *)obj->unk1F4) + i + 0x44) = obj->unk167;
+                        if ((s8)obj->unk1F4->unk44.unk0[i] < 0) {
+                            obj->unk1F4->unk44.unk0[i] = obj->unk167;
                             a0->unk1F4->unk30 -= D_09CD0110_game_sub[a0->unk167];
                             k = D_09CD0110_game_sub[a0->unk167];
                             if ((s32)k < 50) {
-                                *(u8 *)((char *)(u32)i + (s32)((char *)a0->unk1F4) + 0x47) = 1;
+                                a0->unk1F4->unk47.unk0[i] = 1;
                             } else if ((s32)k < 100) {
-                                *(u8 *)((char *)(u32)i + (s32)((char *)a0->unk1F4) + 0x47) = 2;
+                                a0->unk1F4->unk47.unk0[i] = 2;
                             } else {
-                                *(u8 *)((char *)(u32)i + (s32)((char *)a0->unk1F4) + 0x47) = 3;
+                                a0->unk1F4->unk47.unk0[i] = 3;
                             }
                             break;
                         }
@@ -130,7 +130,7 @@ s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
                 }
                 func_08883988(D_08A62D8C, 3, 0x3D, 0, 0, 0, 0, 0, 0);
                 sel = a0->unk155;
-                rec = ((char *)a0->unk1F4);
+                rec = a0->unk1F4;
                 cnt = 0;
                 k = 0;
                 do {
@@ -144,17 +144,17 @@ s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
                     }
                     k++;
                 } while (k < 36);
-                *(u32 *)(rec + 0x30) += (u16)(D_09CD0110_game_sub[e] >> 1);
-                if (*(u32 *)(rec + 0x30) > 9999) {
-                    *(u32 *)(rec + 0x30) = 9999;
+                rec->unk30 += (u16)(D_09CD0110_game_sub[e] >> 1);
+                if (rec->unk30 > 9999) {
+                    rec->unk30 = 9999;
                 }
                 {
                     u64 m = (u64)1 << e;
                     Unk089CC438_696FC *q = a0->unk1F4;
-                    f = FLAGS((char *)q);
+                    f = FLAGS(q);
                     f &= ~m;
-                    *(u32 *)&q->unk34 = f;
-                    *(u32 *)((char *)q + 0x38) = f >> 32;
+                    q->unk34.unk0[0] = f;
+                    q->unk34.unk0[1] = f >> 32;
                     if ((m & 0x3FC00) != 0) {
                         a0->unk306 = 1;
                     }

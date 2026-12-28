@@ -76,14 +76,12 @@ extern void func_08899BCC(Unk09A0B544 *);
 extern s32 func_08899D00(Unk09A0B544 *, char *, char *);
 extern void func_08899F30(Unk09A0B544 *, char *);
 extern void func_08899FBC(Unk09A0B544 *, char *, char *);
-extern char *func_0889CE10(Unk09A0B544 *, char *);
+extern Unk09A0B544_12DC *func_0889CE10(Unk09A0B544 *, char *);
 extern void func_09C2B278(Unk09CFBC28 *);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 extern void func_09C2B998(Unk09CFBC28 *);
 }
 
-#define U8(p, k) (*(u8 *)((p) + (k)))
-#define S32(p, k) (*(s32 *)((p) + (k)))
 
 #define SOUND(a, b) func_08883988(D_08A62D8C, a, b, 0, 0, 0, 0, 0, 0)
 #define MESSAGE(flags, id) \
@@ -226,14 +224,14 @@ void Unk089BAD98::func_09A61820_arcade_task() {
             *(Mac *)this->unkA5.unk0 = *(Mac *)&m;
             *(Pair *)this->unkA5.unk6 = *(Pair *)&m.b[6];
             if (mac_set((s8 *)this->unkA5.unk0)) {
-                char *e = func_0889CE10(D_09A0B544, this->unkA5.unk0);
+                Unk09A0B544_12DC *e = func_0889CE10(D_09A0B544, this->unkA5.unk0);
 
-                if (U8(e, 0x56) < U8(e, 0x55)) {
+                if (e->unk56 < e->unk55) {
                     this->unk1A0 = 0;
                     func_08898694(D_09A0B540, 0x11, 0x6800);
                     this->unk9D = 1;
                     this->unk8D = 5;
-                    this->unk9E = S32(func_0889CE10(D_09A0B544, this->unkA5.unk0), 0x50);
+                    this->unk9E = func_0889CE10(D_09A0B544, this->unkA5.unk0)->unk50;
                     if (this->unk9E < 60000) {
                         func_08899F30(D_09A0B544, this->unkA5.unk0);
                     } else {
@@ -291,10 +289,10 @@ void Unk089BAD98::func_09A61820_arcade_task() {
         break;
     case 9: {
         char *buf = (char *)func_08898898(D_09A0B540, 0x11);
-        char *e = func_0889CE10(D_09A0B544, this->unkA5.unk0);
+        Unk09A0B544_12DC *e = func_0889CE10(D_09A0B544, this->unkA5.unk0);
 
         if (e != 0) {
-            if (func_08870AEC(D_08A62C7C, S32(e, 0x50), buf)) {
+            if (func_08870AEC(D_08A62C7C, e->unk50, buf)) {
                 this->unk8D = 7;
                 func_09C2B998(D_09CFBC28);
             }
@@ -308,7 +306,7 @@ void Unk089BAD98::func_09A61820_arcade_task() {
         break;
     }
     case 7: {
-        char *e = func_0889CE10(D_09A0B544, this->unkA5.unk0);
+        Unk09A0B544_12DC *e = func_0889CE10(D_09A0B544, this->unkA5.unk0);
 
         if (e == 0) {
             MESSAGE(2, D_089B7F28);
@@ -330,7 +328,7 @@ void Unk089BAD98::func_09A61820_arcade_task() {
                 }
             } else if ((pad & 0x4000) && this->unk9D != 0) {
                 if (rank_too_low(func_09A6DE38_arcade_task(this->unk9E)->unk1D) == 0) {
-                    if (U8(e, 0x54) == 0) {
+                    if (e->unk54 == 0) {
                         connect(this, 0);
                     } else {
                         this->unk8D = 8;
@@ -439,7 +437,7 @@ void Unk089BAD98::func_09A61820_arcade_task() {
         }
         break;
     case 12: {
-        char *e = func_0889CE10(D_09A0B544, this->unkA5.unk0);
+        Unk09A0B544_12DC *e = func_0889CE10(D_09A0B544, this->unkA5.unk0);
 
         if (net_flag200() != 0 && e == 0) {
             this->unkE4 = 0x8014;
@@ -456,7 +454,7 @@ void Unk089BAD98::func_09A61820_arcade_task() {
         break;
     }
     case 13: {
-        char *e = func_0889CE10(D_09A0B544, this->unkA5.unk0);
+        Unk09A0B544_12DC *e = func_0889CE10(D_09A0B544, this->unkA5.unk0);
 
         if (net_flag200() != 0 && e == 0) {
             this->unkE4 = 0x8014;

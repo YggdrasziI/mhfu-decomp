@@ -13,7 +13,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-#define PTR(p, o) (*(char **)((char *)(p) + (o)))
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -156,7 +155,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 
 void func_09AC8E48_lobby_task(Unk089BB034 *self) {
-    f32 *e = (f32 *)PTR(D_09A4F060->unk0->vfunc_28(), 0x10);
+    f32 *e = (f32 *)D_09A4F060->unk0->vfunc_28()->unk10;
     Vec to;
 
     switch (self->unk1D5) {

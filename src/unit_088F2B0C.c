@@ -21,10 +21,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-#define SLOT_SIZE 0x1090
-#define CUR(a) ((a)->unkA729)
-#define SLOT(a, i) ((char *)&(a)->unk188[i])
-#define SLOT_FULL(a, i) ((*(u16 *)(SLOT(a, i) + 0x10) & 0x3F) == 0x3F)
+#define SLOT_FULL(a, i) ((*(u16 *)&(a)->unk188[i].unk10 & 0x3F) == 0x3F)
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
@@ -60,12 +57,12 @@ extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void memset(void *, s32, s32);
 
 static inline s32 count_full(Unk09A5242C *arg0) {
-    char *slot = (char *)arg0->unk188;
+    Unk09A5242C_188 *slot = arg0->unk188;
     s32 n = 0;
     s32 i;
 
-    for (i = 0; i < 10; i++, slot += SLOT_SIZE) {
-        if ((*(u16 *)(slot + 0x10) & 0x3F) == 0x3F) {
+    for (i = 0; i < 10; i++, slot++) {
+        if ((slot->unk10 & 0x3F) == 0x3F) {
             n++;
         }
     }
@@ -91,20 +88,20 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
 
     switch (arg0->unkD) {
     case 0:
-        CUR(arg0) = 0;
-        while (!SLOT_FULL(arg0, CUR(arg0))) {
-            CUR(arg0)++;
+        arg0->unkA729 = 0;
+        while (!SLOT_FULL(arg0, arg0->unkA729)) {
+            arg0->unkA729++;
         }
         func_08883988(D_08A62D8C, 3, 0x1B, 0, 0, 0, 0, 0, 0);
         arg0->unkD = 1;
         arg0->unk0 = 1;
     case 1:
         if (arg1 & 0x4000) {
-            if (func_088542EC(D_089CC438, SLOT(arg0, CUR(arg0)) + 0x18) != 0) {
-                memset(SLOT(arg0, CUR(arg0)), 0, SLOT_SIZE);
+            if (func_088542EC(D_089CC438, (char *)&arg0->unk188[arg0->unkA729].unk18) != 0) {
+                memset(&arg0->unk188[arg0->unkA729], 0, sizeof(Unk09A5242C_188));
                 if (count_full(arg0) > 0) {
-                    while (!SLOT_FULL(arg0, CUR(arg0))) {
-                        CUR(arg0)++;
+                    while (!SLOT_FULL(arg0, arg0->unkA729)) {
+                        arg0->unkA729++;
                     }
                 } else {
                     D_09B22D70->unk0 = 0;
@@ -152,7 +149,7 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
             arg0->unkD = 1;
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         } else {
-            func_088F383C((Unk09A5242C *)arg0, arg1, (Unk089CC438_4A58 *)(SLOT(arg0, CUR(arg0)) + 0x18));
+            func_088F383C((Unk09A5242C *)arg0, arg1, &arg0->unk188[arg0->unkA729].unk18);
         }
         break;
     case 3:
@@ -168,7 +165,7 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
             arg0->unk25 = 0;
         } else if ((arg1 & 0x4000) && arg0->unk25 != 0) {
             arg0->unkD = 4;
-            memset(SLOT(arg0, CUR(arg0)), 0, SLOT_SIZE);
+            memset(&arg0->unk188[arg0->unkA729], 0, sizeof(Unk09A5242C_188));
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
         } else if (((arg1 & 0x4000) && arg0->unk25 == 0) || (arg1 & 0x2000)) {
             arg0->unkD = 1;
@@ -180,8 +177,8 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
             arg0->unkD = 1;
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             if (count_full(arg0) > 0) {
-                while (!SLOT_FULL(arg0, CUR(arg0))) {
-                    CUR(arg0)++;
+                while (!SLOT_FULL(arg0, arg0->unkA729)) {
+                    arg0->unkA729++;
                 }
             } else {
                 D_09B22D70->unk0 = 0;
@@ -202,7 +199,7 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
     case 1:
         func_0882DCA0(D_089CBBEC, 0x78, 0x4C, 0xF0, 0x80, 0xFF);
         func_08890DE8(D_08A631A8, 0x10, 0xE);
-        func_088912BC(D_08A631A8, 0xD4, 0x68, SLOT(arg0, CUR(arg0)) + 0x18);
+        func_088912BC(D_08A631A8, 0xD4, 0x68, (char *)arg0->unk188[arg0->unkA729].unk18.unk0);
         func_08890DE8(D_08A631A8, 0xE, 0xE);
         func_08827918(D_089CBBEC, 0xF0, 0x58, func_09A7B790(D_09B22D70, D_09B055AE), 0xE, 0x10);
         str = func_09A7B790(D_09B22D70, D_09B055B6);
@@ -219,7 +216,7 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
         func_08891474(D_08A631A8, 0x12F, 0xAA, func_09A7B790(D_09B22D70, D_09B0559C));
         break;
     case 2:
-        func_088F6450((Unk09A5242C *)arg0, (Unk089CC438_4A58 *)(SLOT(arg0, CUR(arg0)) + 0x18), arg0->unkE);
+        func_088F6450((Unk09A5242C *)arg0, &arg0->unk188[arg0->unkA729].unk18, arg0->unkE);
         break;
     case 3:
         func_0882DCA0(D_089CBBEC, 0x78, 0x4C, 0xF0, 0x80, 0xFF);

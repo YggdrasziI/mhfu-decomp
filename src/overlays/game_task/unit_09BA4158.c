@@ -11,7 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define U16(p, o) (*(u16 *)((p) + (o)))
 
 typedef struct { union { s16 id; u8 b; } u; s16 v; } Mod;
 typedef struct { u8 v; char pad; } Row2;
@@ -24,7 +23,7 @@ extern u8 func_088D6A1C(UnkObj_A *, u8);
 
 s32 func_09BA4158_game_task(char *p, s32 idx) {
     s32 i;
-    s16 n = D_089786B5[(u8)idx].v - D_08960BAF[U16(p, 0x4EA)].v;
+    s16 n = D_089786B5[(u8)idx].v - D_08960BAF[((Unk088CE05C *)p)->unk4E8.unk2].v;
 
     for (i = 0; D_09C0BAB0_game_task[i].u.id != 0; i++) {
         if ((u8)func_088D6A1C((UnkObj_A *)p, D_09C0BAB0_game_task[i].u.b) == 1) {

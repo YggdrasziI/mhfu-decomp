@@ -171,7 +171,6 @@ static inline s32 heading(Vec *p, Vec *q) {
     return ((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) & 0xFFFF;
 }
 
-#define U16(p, o) (*(u16 *)((p) + (o)))
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 extern Unk089CC438 *D_089CC438;
@@ -264,7 +263,7 @@ static inline u8 at_frame(Unk089BB034 *p, f32 t) {
 
 static inline void next_anim(Unk089BB034 *p) {
     if (p->unk4E0 != 0) {
-        func_09ABD3B8_lobby_task(p, 0, U16((char *)p->unk4E0 + p->unk4D6 * 20, 0xC));
+        func_09ABD3B8_lobby_task(p, 0, *(u16 *)&p->unk4E0[p->unk4D6].unkC);
     } else {
         func_09ABD3B8_lobby_task(p, 0, 0x75);
     }

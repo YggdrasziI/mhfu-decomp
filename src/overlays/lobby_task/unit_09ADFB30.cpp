@@ -7,6 +7,7 @@
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_tables.h"
 
 #pragma exceptions off
 
@@ -16,7 +17,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-#define U8(p, o) (*(u8 *)((char *)(p) + (o)))
 #define SOUND(a, n) func_08883988(D_08A62D8C, a, n, 0, 0, 0, 0, 0, 0)
 #define HELP(n) (D_089CBBEC->unk5FC = (n))
 
@@ -30,7 +30,7 @@ extern Unk09B23690 *D_09B23690_lobby_task;
 extern Unk09B23698 *D_09B23698_lobby_task;
 
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
+extern UnkRec40 *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern u8 func_088303E8(Unk089CBBEC *, Unk089CC438_4C0 *, s32, Unk089CC438_4C0 *);
 extern s32 func_08850868(Unk089CC438 *, u16);
 extern s32 func_09A7C9A8_lobby_task(Unk09B23690 *);
@@ -46,7 +46,7 @@ u16 Unk09B22D70_A888::func_09ADFB30_lobby_task(u16 pad) {
     u16 id;
     u8 flag;
     u8 mask;
-    char *cls;
+    UnkRec40 *cls;
     s32 r;
 
     switch (this->unk3A) {
@@ -106,12 +106,12 @@ u16 Unk09B22D70_A888::func_09ADFB30_lobby_task(u16 pad) {
                 } else {
                     mask = 2;
                 }
-                if ((U8(cls, 4) & mask) == 0) {
+                if ((cls->unk4 & mask) == 0) {
                     HELP(14);
                     ok = 0;
                     this->unk5A = this->unk40[1];
                     this->unk61 = 0;
-                } else if ((U8(cls, 4) & (u8)(g->unkA8[g->unk4020[0]].unk1 == 5 ? 4 : 8)) == 0) {
+                } else if ((cls->unk4 & (u8)(g->unkA8[g->unk4020[0]].unk1 == 5 ? 4 : 8)) == 0) {
                     HELP(13);
                     ok = 0;
                     this->unk5A = this->unk40[1];

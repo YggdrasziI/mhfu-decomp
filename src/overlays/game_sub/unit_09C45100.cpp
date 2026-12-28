@@ -34,7 +34,6 @@ typedef float f32;
 
 /* Byte and halfword fields of the global game state. */
 #define U8(p, off) (*(u8 *)((char *)(p) + (off)))
-#define U16(p, off) (*(u16 *)((char *)(p) + (off)))
 
 /* Two 8-byte constants (0.0, 15.0) and (0.0, 35.0) copied into one 16-byte
  * local passed to func_09C60CA0_game_sub. */
@@ -69,7 +68,11 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088D2674(Unk09A652A0 *, float, s32, s32);
 extern u8 func_088D6A1C(Unk09A652A0 *, u8);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern char *func_09C343B0_game_sub(Unk09D19760 *, u16);
+typedef struct {
+    char pad0[0x4];
+    /* 0x4 */ u16 unk4; /* flags */
+} Rec09C343B0;
+extern Rec09C343B0 *func_09C343B0_game_sub(Unk09D19760 *, u16);
 extern void func_09C59258_game_sub(Vec *, u8, s32);
 extern void func_09C5F6E0_game_sub(Unk09A652A0 *, s16, u8, s16);
 extern void func_09C60CA0_game_sub(Unk09A652A0 *, u8, s32, s16, void *, float);
@@ -322,7 +325,7 @@ void Unk09A652A0::vfunc_74() {
             func_088D2674(this, 2.0f, 5, 1);
             break;
         }
-        if (this->unk1138 != 0 && (U16(func_09C343B0_game_sub(D_09D19760_game_sub, this->unk113A), 4) & 1) &&
+        if (this->unk1138 != 0 && (func_09C343B0_game_sub(D_09D19760_game_sub, this->unk113A)->unk4 & 1) &&
             (D_089CC438->unk1C & 0x1F) == 0) {
             col.a = D_09CD3870_game_sub;
             col.b = D_09CD3878_game_sub;

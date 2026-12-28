@@ -4,6 +4,7 @@
  * Starts the system's on-screen keyboard (unit_088EFB18 follows its state).
  */
 
+#include <stddef.h>
 #include "unk_types_boot.h"
 
 typedef signed char s8;
@@ -38,7 +39,7 @@ s32 func_088EF9C8(void *arg0, u8 arg1, u16 arg2, void *arg3) {
     OskData *data;
     s32 type;
 
-    params = (Unk09A521E8 *)(s32)&D_09A521E8;
+    params = (Unk09A521E8 *)(size_t)&D_09A521E8;
     memset(D_09A52228, 0, 0x202);
     func_088DD638(D_09A52228, 0x202, arg3);
     switch (arg1) {
@@ -49,7 +50,7 @@ s32 func_088EF9C8(void *arg0, u8 arg1, u16 arg2, void *arg3) {
         type = 0xD;
         break;
     }
-    memset((Unk09A521E8 *)(s32)&D_09A521E8, 0, 0x40);
+    memset((Unk09A521E8 *)(size_t)&D_09A521E8, 0, 0x40);
     params->unk0[0] = 0x40;
     params->unk0[1] = 1;
     params->unk0[2] = 1;

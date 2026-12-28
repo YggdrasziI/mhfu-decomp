@@ -1365,7 +1365,10 @@ struct Unk089BC950 : public Unk09AC46B0 {
 /* game_task: kind 74; table D_089BD130, object of 0x810 bytes */
 typedef struct Unk089BD130_790 {
     /* 0x0 */ signed char unk0;
-    char pad1[0x65];
+    char pad1[0x1];
+    /* 0x2 */ short unk2;
+    /* 0x4 */ short unk4;
+    char pad6[0x60];
     /* 0x66 */ unsigned char unk66;
     char pad67[0x1];
     /* 0x68 */ short unk68;

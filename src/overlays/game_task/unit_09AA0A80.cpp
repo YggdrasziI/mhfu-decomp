@@ -41,11 +41,10 @@ extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 void func_09AA0A80_game_task(Unk09A652A0 *o);
 }
 
-#define W(o, k) (*(s32 *)((o) + (k)))
 
 static inline u8 flag_check(UnkObj_A *o)
 {
-    u32 f = W((char *)o, 0x480);
+    u32 f = *(s32 *)&((Unk09AC46B0 *)o)->unk480;
     if ((s32)((o->unk410 & 8) != 0) == 0) {
         if (f & 0x200) return 1;
         return 0;
