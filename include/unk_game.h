@@ -405,7 +405,8 @@ typedef struct Unk089CC438_4A0 {
     /* 0x6A8DC */ unsigned int unk6A8DC[11]; /* uses of each kind of weapon (func_08858E48) */
     char pad6A908[0x1];
     /* 0x6A909 */ unsigned char unk6A909;
-    char pad6A90A[0x26];
+    char pad6A90A[0x2];
+    /* 0x6A90C */ unsigned int unk6A90C[9]; /* bits set by func_09AA5670_lobby_task: its second list from the word 7 */
     /* 0x6A930 */ unsigned char unk6A930;
     char pad6A931[0x7];
 } Unk089CC438_4A0;

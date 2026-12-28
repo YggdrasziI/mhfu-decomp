@@ -2705,7 +2705,7 @@ segments:
       - [0x12D1D0, c, overlays/game_task/unit_09B8C3D0]
       - [0x12D268, cpp, overlays/game_task/unit_09B8C468]
       - [0x12D3F8, cpp, overlays/game_task/unit_09B8C5F8]
-      - [0x12D5B0, c, overlays/game_task/unit_09B8C7B0]
+      - [0x12D5B0, cpp, overlays/game_task/unit_09B8C7B0]
       - [0x12D5D8, cpp, overlays/game_task/unit_09B8C7D8]
       - [0x12D7F8, cpp, overlays/game_task/unit_09B8C9F8]
       - [0x12EFC0, cpp, overlays/game_task/unit_09B8E1C0]

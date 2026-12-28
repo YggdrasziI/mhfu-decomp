@@ -103,10 +103,10 @@ void func_09AA5670_lobby_task(Unk09B23698 *o) {
             u8 i;
 
             if (e->unkA == 5) {
-                bits = (u32 *)((char *)D_089CC438 + 0x6ADAC);
+                bits = D_089CC438->unk4A0.unk6A90C;
                 p = a;
             } else {
-                bits = (u32 *)((char *)D_089CC438 + 0x6ADC8);
+                bits = &D_089CC438->unk4A0.unk6A90C[7];
                 p = b;
             }
             i = 0;
@@ -122,7 +122,7 @@ void func_09AA5670_lobby_task(Unk09B23698 *o) {
                 p++;
             }
             n = 0;
-            bits = (u32 *)((char *)D_089CC438 + 0x6ADAC);
+            bits = D_089CC438->unk4A0.unk6A90C;
             for (i = 0; i < 9; i++, bits++) {
                 n += popcount(*bits);
             }

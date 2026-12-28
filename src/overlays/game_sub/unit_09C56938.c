@@ -45,11 +45,11 @@ s32 func_09C56938_game_sub(Unk09A652A0 *p, s32 mode) {
     s8 *x;
     s8 *q;
 
-    q = D_089A9448[*(u8 *)&p->unk4E0].t[0];
+    q = D_089A9448[p->unk4E0].t[0];
     a = *(s8 *)((s32)q + p->unk536[0]);
-    b = D_089A9458[*(u8 *)&p->unk4E0].t[0][p->unk536[5]];
-    c = D_089A9450[*(u8 *)&p->unk4E0].t[0][p->unk536[3]];
-    d = D_089A9454[*(u8 *)&p->unk4E0].t[0][p->unk536[4]];
+    b = D_089A9458[p->unk4E0].t[0][p->unk536[5]];
+    c = D_089A9450[p->unk4E0].t[0][p->unk536[3]];
+    d = D_089A9454[p->unk4E0].t[0][p->unk536[4]];
     r = 0;
     if ((func_08865BAC((UnkObj_A *)p) & 0xFF) == 1) {
         switch (mode) {
@@ -81,7 +81,7 @@ s32 func_09C56938_game_sub(Unk09A652A0 *p, s32 mode) {
             break;
         case 3:
             if (d != 0) {
-                x = D_089A9448[*(u8 *)&p->unk4E0].t[mode];
+                x = D_089A9448[p->unk4E0].t[mode];
                 v = x[p->unk536[4]] * 2 + (func_088900C4(D_08A631A0, 1) & 1);
                 r = play(p, v);
             }
