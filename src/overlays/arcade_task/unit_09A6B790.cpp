@@ -7,6 +7,7 @@
  */
 
 #include "unk_task.h"
+#include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_types_boot.h"
 
@@ -44,9 +45,9 @@ typedef struct {
 
 extern "C" {
 extern Unk08A62C40 *D_08A62C40;
-extern char *D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 
-extern char *func_08898898(void *, s32);
+extern char *func_08898898(Unk09A0B540 *, s32);
 extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, u32 *, s32, s32);

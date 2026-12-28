@@ -7,11 +7,12 @@
  * one for this console, whose 6-byte address is copied from the argument)
  * and the two buffer descriptors at 0x09A1FC44 and 0x09A1FC50.
  */
+#include "unk_types_boot.h"
 
 typedef unsigned short u16;
 typedef int s32;
 
-extern char D_09A1FC5C[];
+extern Unk09A1FC5C D_09A1FC5C[];
 extern char D_09A1FC50[];
 extern char D_09A1FC44[];
 extern s32 D_09A1FC6C;

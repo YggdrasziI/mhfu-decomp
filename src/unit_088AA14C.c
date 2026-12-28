@@ -7,12 +7,13 @@
  * func_088AA370) to a small negative code; other values pass through.
  * The case values are copied from the code; their meaning is not checked.
  */
+#include "unk_types_boot.h"
 
 typedef int s32;
 
 extern void memset(void *, s32, s32);
 extern s32 D_09A1D728;
-extern char D_09A1D72C[];
+extern Unk09A1D72C D_09A1D72C[];
 extern char D_09A1D8AC[];
 
 s32 func_088AA14C(s32 err) {

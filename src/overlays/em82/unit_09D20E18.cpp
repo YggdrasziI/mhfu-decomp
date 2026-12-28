@@ -3,6 +3,7 @@
  * Same code as func_09D20C80_em20 (src/overlays/em20/unit_09D20C80.cpp) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_types_game_sub.h"
 #include "unk_kinds.h"
 #include "unk_ui.h"
 
@@ -19,19 +20,11 @@ typedef float f32;
 
 #include "unk_records.h"
 
-struct Ent {
-    char pad00[0x10];
-    f32 f10;
-    f32 f14;
-    f32 f18;
-    char pad1C[0x20 - 0x1C];
-};
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
-extern Ent D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D329B8_em82[];
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
@@ -70,7 +63,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 
 void func_09D20E18_em82(Unk089BB5A0 *o) {
     Unk089BB5A0_790 *s;
-    Ent *t;
+    Unk09CDEF40 *t;
     f32 *r;
 
     s = &o->unk790;
@@ -84,11 +77,11 @@ void func_09D20E18_em82(Unk089BB5A0 *o) {
         func_08865E40(o);
         o->unk240.z = 80.0f;
         t = &D_09CDEF40[o->unk29A];
-        o->unk5D0.y = t->f18;
+        o->unk5D0.y = t->unk18;
         r = func_09AD1D08(o, D_09BB89B0[o->unk1E8].unk158[0]);
         if (r == 0) {
-            o->unk5D0.x = t->f10 / 2.0f;
-            o->unk5D0.z = t->f14 / 2.0f;
+            o->unk5D0.x = t->unk10 / 2.0f;
+            o->unk5D0.z = t->unk14 / 2.0f;
         } else {
             o->unk5D0.x = r[0];
             o->unk5D0.z = r[2];

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20C00_em59.
  */
 #include "unk_objects.h"
+#include "unk_types_game_sub.h"
 #include "unk_kinds.h"
 #include "unk_ui.h"
 #pragma exceptions off
@@ -15,14 +16,6 @@ typedef unsigned int u32;
 typedef float f32;
 
 #include "unk_records.h"
-
-struct Ent {
-    char pad00[0x10];
-    f32 f10;
-    f32 f14;
-    f32 f18;
-    char pad1C[0x20 - 0x1C];
-};
 
 /* Placeholder class; field names are their offsets. */
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -61,7 +54,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
-extern Ent D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D296F0_em59[];
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
@@ -77,7 +70,7 @@ void func_09AB9070(Unk09AC46B0 *o, Vec *v);
 void func_08844390(Unk089CBBEC *a, Unk09AC46B0 *o);
 
 void func_09D20C00_em59(Unk089BF0D8 *o) {
-    Ent *e;
+    Unk09CDEF40 *e;
     Unk089BF0D8_790 *s;
     f32 *v;
 
@@ -92,11 +85,11 @@ void func_09D20C00_em59(Unk089BF0D8 *o) {
         func_09AC5228(o, 0x12, 0, 0);
         func_08865E40(o);
         o->unk240.z = 80.0f;
-        o->unk5D0.y = e->f18;
+        o->unk5D0.y = e->unk18;
         v = func_09AD1D08(o, D_09BB89B0[o->unk1E8].unk158[0]);
         if (v == 0) {
-            o->unk5D0.x = e->f10 / 2.0f;
-            o->unk5D0.z = e->f14 / 2.0f;
+            o->unk5D0.x = e->unk10 / 2.0f;
+            o->unk5D0.z = e->unk14 / 2.0f;
         } else {
             o->unk5D0.x = v[0];
             o->unk5D0.z = v[2];

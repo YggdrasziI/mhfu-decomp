@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D230B8_em20.
  */
 #include "unk_player.h"
+#include "unk_types_game_sub.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
 
@@ -13,7 +14,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 extern char D_09D32618_em20[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
@@ -61,7 +62,7 @@ void func_09D230B8_em20(Unk09AC46B0 *p) {
     Vec v70;
 
     s = (Unk089BBA8C_790 *)p->unk790;
-    t = (Unk088CE05C *)(D_09CDEF40 + (p->unk29A << 5));
+    t = (Unk088CE05C *)&D_09CDEF40[p->unk29A];
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D22000_em15.
  */
 #include "unk_objects.h"
+#include "unk_types_game_sub.h"
 #include "unk_kinds.h"
 #include "unk_ui.h"
 
@@ -16,19 +17,11 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct Ent {
-    char pad00[0x10];
-    f32 f10;
-    f32 f14;
-    f32 f18;
-    char pad1C[0x20 - 0x1C];
-};
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
-extern Ent D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);
 u8 func_09AD9B50(Unk09AC46B0 *o, u16 a1, s32 a2);
@@ -65,7 +58,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 
 void func_09D22000_em15(Unk089BBC84 *o) {
     Unk089BBC84_790 *s;
-    Ent *t;
+    Unk09CDEF40 *t;
 
     s = &o->unk790;
     switch (o->unk1D5) {
@@ -78,9 +71,9 @@ void func_09D22000_em15(Unk089BBC84 *o) {
         func_08865E40(o);
         o->unk240.z = 40.0f;
         t = &D_09CDEF40[o->unk29A];
-        o->unk5D0.x = t->f10 / 2.0f;
-        o->unk5D0.y = t->f18;
-        o->unk5D0.z = t->f14 / 2.0f;
+        o->unk5D0.x = t->unk10 / 2.0f;
+        o->unk5D0.y = t->unk18;
+        o->unk5D0.z = t->unk14 / 2.0f;
         s->unk14 = func_09AC8AF0(o, &o->unk200, &o->unk5D0);
         o->unk1F4 = s->unk14;
         break;

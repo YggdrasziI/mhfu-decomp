@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1FF88_em40.
  */
 #include "unk_objects.h"
+#include "unk_types_game_sub.h"
 #include "unk_kinds.h"
 #include "unk_ui.h"
 
@@ -16,19 +17,11 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct Ent {
-    char pad00[0x10];
-    f32 f10;
-    f32 f14;
-    f32 f18;
-    char pad1C[0x20 - 0x1C];
-};
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
-extern Ent D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40[];
 extern char D_09D38D40_em40[];
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);
