@@ -561,11 +561,9 @@ forms give a call:
 
 Search over all the modules for runs of small functions after their caller, called by no function before it. Two
 groups have the same code everywhere: five rotations of a matrix (44, 44, 44, 6 and 20 instructions; 10 places) and a square
-root with an arc tangent (10 and 91; 11 places). Of the 13 places that had one unit for each function, 11 are now written with the
-first form and one common header for each group (`unk_mtx_rotate.h`, `unk_atan2.h`): same code, 37 units fewer. The two
-others (`func_09AB9070_game_task`, `func_09B948F0_game_task`) give the same code too, but objdiff does not compare the jump
-tables of their unit any more once it has several functions: left as they were. The other 8 places are inside units with
-more functions after them, and keep their own definitions. Short runs alone prove nothing: runs
+root with an arc tangent (10 and 91; 11 places). The 13 places that had one unit for each function are now written with the
+first form and one common header for each group (`unk_mtx_rotate.h`, `unk_atan2.h`): same code, 44 units fewer. The other 8
+places are inside units with more functions after them, and keep their own definitions. Short runs alone prove nothing: runs
 in the order of the calls are more frequent than in the reverse one.
 
 `func_088DC40C` (`BOOT.BIN`), `func_09ADB7E0_lobby_task` and `func_09AB3FE8_game_task` build the nodes of a skeleton, and are

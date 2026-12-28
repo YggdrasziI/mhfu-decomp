@@ -7,6 +7,7 @@
  * and the pointers to a virtual member from 0x09C0ABE0 to 0x09C0AC8F (12 bytes
  * each, 8-aligned).
  * Names are hypotheses read from the code.
+ * After it, the two copies of the inline functions of unk_atan2.h.
  */
 #include "unk_ground.h"
 #include "unk_files.h"
@@ -1118,3 +1119,7 @@ void Unk089BD83C::vfunc_24() {
 }
 
 }
+
+#define VFPU_SQRT func_09B97AB0_game_task
+#define VFPU_ATAN2 func_09B97AD8_game_task
+#include "unk_atan2.h"

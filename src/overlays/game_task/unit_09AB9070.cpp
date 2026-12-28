@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB9070_game_task, with its three
  * jump tables (jtbl_09C0CE60/90/A8_game_task in .data).
+ * After it, the five copies of the inline functions of unk_mtx_rotate.h.
  */
 #include "unk_vec.h"
 #include "unk_objects.h"
@@ -153,6 +154,8 @@ static inline void ang_to_vec(Vec *dst, IVec *src) {
 #include "unk_types_game_sub.h"
 #include "unk_types_game_task.h"
 
+extern "C" {
+
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -164,7 +167,7 @@ extern Vec3 *func_09AD1D08_game_task(Unk09AC46B0 *, void *);
 extern Unk09AD1BB8_r *func_09AD1BB8_game_task(Unk09AC46B0 *, void *, s32);
 extern void func_09ACFFD0_game_task(Unk09AC46B0 *);
 extern u16 func_09AC8AF0_game_task(Unk09AC46B0 *, Vec *, Vec3 *);
-extern void func_09AB9F78_game_task(Vec *, IVec *);
+extern void func_09AB9F78_game_task(Vec *, s32 *);
 extern void func_09AB9F60_game_task(Mtx *);
 extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9E00_game_task(Mtx *, Mtx *, f32);
@@ -431,7 +434,7 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
             r = func_09AD1D08_game_task(o, tbl[0]);
             goto L0;
         }
-        el = q->unk4;
+        el = (Elem *)q->unk4;
         if (el == 0) {
             r = func_09AD1D08_game_task(o, tbl[0]);
             goto L0;
@@ -520,7 +523,7 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
             in11.z = 600.0f;
             break;
         }
-        func_09AB9F78_game_task(&fa11, &ia11);
+        func_09AB9F78_game_task(&fa11, (s32 *)&ia11);
         func_09AB9F60_game_task(&m11);
         func_09AB9EB0_game_task(&m11, &m11, fa11.y);
         func_09AB9E00_game_task(&m11, &m11, fa11.x);
@@ -559,3 +562,12 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
     o->unk50C = o->unk508;
     o->unk50E = o->unk504;
 }
+
+}
+
+#define MTX_ROTATE_Z func_09AB9D50_game_task
+#define MTX_ROTATE_X func_09AB9E00_game_task
+#define MTX_ROTATE_Y func_09AB9EB0_game_task
+#define MTX_IDENTITY func_09AB9F60_game_task
+#define MTX_ANGLES func_09AB9F78_game_task
+#include "unk_mtx_rotate.h"
