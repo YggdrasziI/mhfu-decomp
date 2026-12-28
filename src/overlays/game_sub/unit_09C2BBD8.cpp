@@ -1,5 +1,6 @@
-/* unit_09C2BBD8: 0x09C2BBD8-0x09C2BD08, overlay game_sub.ovl (ULES01213)
- * Bounds (hypothesis): one function, func_09C2BBD8_game_sub.
+/* unit_09C2BBD8: 0x09C2BBD8-0x09C2BE28, overlay game_sub.ovl (ULES01213)
+ * Bounds (hypothesis): one function, func_09C2BBD8_game_sub, then the copies that the compiler writes of the inline
+ * destructors and constructors of the elements of its arrays (func_09C2BD08 to func_09C2BDC8).
  */
 #pragma exceptions off /* also for the base class of the header */
 #include "unk_nodes.h"

@@ -1573,8 +1573,6 @@ __dt__11Unk089CC434Fv func_08897E5C
 __vt__11Unk089CC434 D_089BABAC extern unit_08897E5C
 __dt__11Unk089BDA5CFv func_09B9E9B8_game_task
 __vt__11Unk089BDA5C D_089BDA5C extern unit_09B9E9B8
-__dt__11Unk089BDB1CFv func_09C2BD80_game_sub
-__vt__11Unk089BDB1C D_089BDB1C extern unit_09C2BD80
 # the effects of the areas: tables in BOOT.BIN, the overlays have copies of those of the base classes (member_symbols.<module>.txt)
 __vt__11Unk089BACBC D_089BACBC extern unit_088C349C
 __dt__11Unk089BACBCFv func_088C351C extern unit_088C349C

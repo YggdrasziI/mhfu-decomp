@@ -103,10 +103,6 @@ struct Unk089BDA5C : public Unk089BD4B0 {
     /* func_09B9E9A8_game_task */ virtual void vfunc_50(struct UnkObj_A *);
 };
 
-/* table D_089BDB1C */
-struct Unk089BDB1C {
-    /* func_09C2BD80_game_sub */ virtual ~Unk089BDB1C();
-};
 #endif
 
 #ifndef __cplusplus
