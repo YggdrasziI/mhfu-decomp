@@ -43,12 +43,12 @@ void func_09C1E8C8_game_sub(Unk09CFB898 *a0, Unk089CC438_696FC *rec, s32 k)
     rec->unkF = k;
     if ((func_088900C4(D_08A631A0, 1) & 3) == 0) {
         t = func_08857D6C(D_089CC438, func_09C1EEE0_game_sub(a0, k));
-        *(u8 *)&rec->unk7 = t[0];
-        *(u8 *)&rec->unkA = ((s8 *)t)[3];
-        ((u8 *)rec)[8] = t[1];
-        ((u8 *)rec)[0xB] = ((s8 *)t)[4];
-        ((u8 *)rec)[9] = t[2];
-        ((u8 *)rec)[0xC] = ((s8 *)t)[5];
+        rec->unk7.unk0[0] = t[0];
+        rec->unkA.unk0[0] = ((s8 *)t)[3];
+        rec->unk7.unk0[1] = t[1];
+        rec->unkA.unk0[1] = ((s8 *)t)[4];
+        rec->unk7.unk0[2] = t[2];
+        rec->unkA.unk0[2] = ((s8 *)t)[5];
     } else {
         func_09C1F158_game_sub(a0, rec, func_09C1F008_game_sub(a0, k));
     }

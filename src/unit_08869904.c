@@ -119,10 +119,10 @@ void func_08869904(Unk08A62C7C *arg0) {
     arg0->unk5AC = 0;
     arg0->unk5B8 = 0;
     arg0->unk84[D_089CC438->unk28][1] = func_0884FCB0(D_089CC438);
-    ((char *)D_089CC438)[0x24] = 0;
-    ((char *)D_089CC438)[0x25] = 0;
-    ((char *)D_089CC438)[0x26] = 0;
-    ((char *)D_089CC438)[0x27] = 0;
+    D_089CC438->unk24[0] = 0;
+    D_089CC438->unk24[1] = 0;
+    D_089CC438->unk24[2] = 0;
+    D_089CC438->unk24[3] = 0;
     for (i = 0; i < 5; i++) {
         arg0->unk6C[i].unk0 = 0;
         arg0->unk6C[i].unk2 = 0;

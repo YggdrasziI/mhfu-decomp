@@ -12,6 +12,33 @@
  * reads it; its name is its offset. Plain C types only (and the virtual tables, for the C++ units): the units define their own
  * u8/s16/f32 typedefs and vectors. */
 
+/* Unk09A652A0.unk4A0: a sphere of the body */
+typedef struct Unk09A652A0_4A0 {
+    /* 0x0 */ Vec unk0;
+    /* 0x10 */ float unk10; /* radius */
+    char pad14[0xC];
+} Unk09A652A0_4A0; /* 0x20 bytes */
+
+/* Unk09AC46B0.unk4C8: the scripts of a monster, tables of the places where they start */
+typedef struct Unk09AC46B0_4C8 {
+    /* 0x0 */ unsigned char **unk0; /* index unk500 */
+    /* 0x4 */ unsigned char **unk4; /* index unk51C */
+    /* 0x8 */ unsigned char **unk8; /* index unk52F, unk530 */
+    /* 0xC */ unsigned char **unkC;
+    /* 0x10 */ unsigned char **unk10;
+    /* 0x14 */ unsigned short **unk14; /* index unk538 */
+    /* 0x18 */ unsigned char **unk18; /* index unk539 */
+    /* 0x1C */ char **unk1C; /* given to func_09ABD9A8_game_task */
+    /* 0x20 */ unsigned char **unk20;
+    /* 0x24 */ unsigned char **unk24; /* index unk537 */
+    /* 0x28 */ unsigned char **unk28;
+    /* 0x2C */ unsigned char **unk2C;
+    /* 0x30 */ unsigned char **unk30;
+    /* 0x34 */ unsigned char **unk34;
+    /* 0x38 */ unsigned char **unk38;
+    /* 0x3C */ unsigned char **unk3C[1]; /* index unk51E */
+} Unk09AC46B0_4C8;
+
 /* The object handled by the em overlays, game_task, game_sub, lobby_task and BOOT.BIN
  * (2026-12-22: 1912 variables in 21 modules). A field is listed when one of these holds:
  *  - at least 6 modules read it, at least 20 times, most of them with the type given here;

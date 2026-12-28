@@ -7,8 +7,8 @@
 /* func_09AD4F18_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-void func_09AD4F18_game_task(UnkObj_A *p) {
-    ((u8 *)p)[0x549] = 0;
-    ((u8 *)p)[0x52B] = 0;
+void func_09AD4F18_game_task(Unk09AC46B0 *p) {
+    p->unk549 = 0;
+    p->unk52B = 0;
     p->unk3CF = 0;
 }

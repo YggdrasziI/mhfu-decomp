@@ -15,8 +15,6 @@ typedef float f32;
 
 typedef void (Unk089BD7B4::*PMF)();
 
-#define U16(p, k) (*(u16 *)((char *)(p) + (k)))
-#define S16(p, k) (*(s16 *)((char *)(p) + (k)))
 
 extern "C" {
 
@@ -31,11 +29,11 @@ static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
     }
 }
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return (Unk09AC46B0 *)base->unk1220[i];
 }
 
 extern char D_09C08648_game_task[];
@@ -53,26 +51,26 @@ static inline f32 abs_vfpu(f32 x) {
 }
 
 void Unk089BD7B4::vfunc_20() {
-    char *e;
+    Unk09AC46B0 *e;
     s32 a;
     s32 b;
 
     e = get_entry(D_09C121B0_game_task, this->unk15);
     this->func_09B67638_game_task(0x20);
-    this->func_09B674C0_game_task((UnkObj_A *)e, this->unkD, D_09C08648_game_task);
-    if (((Unk09AC46B0 *)e)->vfunc_54() == 1) {
+    this->func_09B674C0_game_task(e, this->unkD, D_09C08648_game_task);
+    if (e->vfunc_54() == 1) {
         this->unk1E >>= 1;
     }
     this->unk34 = D_09C080F0_game_task[this->unk26];
     this->unk38 = 0;
-    this->unk18 = U16(e, 0x29A);
+    this->unk18 = e->unk29A;
     if (this->unk1C != 0) {
         if (this->unkD == 3) {
-            a = abs_vfpu(S16(e, 0x336) % 100);
-            b = abs_vfpu((f32)(u32)U16(e, 0x32E));
+            a = abs_vfpu(e->unk334[1] % 100);
+            b = abs_vfpu((f32)(u32)e->unk32C[1]);
         } else {
-            a = abs_vfpu(S16(e, 0x334) % 100);
-            b = abs_vfpu((f32)(u32)U16(e, 0x32C));
+            a = abs_vfpu(e->unk334[0] % 100);
+            b = abs_vfpu((f32)(u32)e->unk32C[0]);
         }
         this->unk1C += (u8)(a - b - 1);
         if ((s8)this->unk1C < 0) {

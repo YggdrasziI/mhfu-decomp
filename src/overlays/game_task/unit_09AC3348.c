@@ -5,10 +5,10 @@
 #include "unk_objects.h"
 
 /* func_09AC3348_game_task (game_task.ovl, ULES01213) */
-typedef int s32;
+typedef unsigned char u8;
 
-s32 func_09AC3348_game_task(Unk09AC46B0 *a0) {
-    s32 *p = *(s32 **)(*(char **)&a0->unk4C8 + 0x38);
+u8 *func_09AC3348_game_task(Unk09AC46B0 *a0) {
+    u8 **p = a0->unk4C8->unk38;
     if (p == 0) {
         return 0;
     }

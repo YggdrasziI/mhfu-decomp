@@ -430,7 +430,8 @@ typedef struct Unk089CC438 {
     /* 0x1C */ unsigned short unk1C;
     char pad1E[0x2];
     /* 0x20 */ unsigned short unk20;
-    char pad22[0x6];
+    char pad22[0x2];
+    /* 0x24 */ signed char unk24[4];
     /* 0x28 */ unsigned char unk28;
     char pad29[0x1];
     /* 0x2A */ unsigned char unk2A;

@@ -68,9 +68,9 @@ void Unk089BCC44::vfunc_6C(short mode) {
             case 0:
                 switch (i) {
                 case 0:
-                    e[0] = s->unk57;
-                    e[1] = s->unk58;
-                    e[2] = s->unk59;
+                    e[0] = s->unk57[0];
+                    e[1] = s->unk57[1];
+                    e[2] = s->unk57[2];
                     break;
                 case 1:
                     if (!(u8)func_test(this->unk29A) && this->unk298 != 5) {
@@ -197,15 +197,15 @@ void Unk089BCC44::vfunc_6C(short mode) {
                             e[4] = 0x2D;
                             e[6] = e[5] = 0x46;
                         } else {
-                            e[0] = s->unk57;
-                            e[1] = s->unk58;
-                            e[2] = s->unk59;
+                            e[0] = s->unk57[0];
+                            e[1] = s->unk57[1];
+                            e[2] = s->unk57[2];
                             e[6] = e[5] = e[4] = 0x80;
                         }
                     } else {
-                        e[0] = s->unk57;
-                        e[1] = s->unk58;
-                        e[2] = s->unk59;
+                        e[0] = s->unk57[0];
+                        e[1] = s->unk57[1];
+                        e[2] = s->unk57[2];
                     }
                     e[3] = 0xFF;
                     break;

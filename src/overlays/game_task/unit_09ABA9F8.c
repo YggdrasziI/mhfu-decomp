@@ -12,8 +12,8 @@ typedef unsigned short u16;
 u8 *func_09ABA9F8_game_task(Unk09AC46B0 *self, u8 *data) {
     self->unk51C = data[0];
     if (self->unk520 == 0) {
-        self->unk4E8 = (char *)data + 1;
+        self->unk4E8 = data + 1;
     }
     self->unk520 = 1;
-    return ((void ***)(*(char **)&self->unk4C8))[1][self->unk51C];
+    return self->unk4C8->unk4[self->unk51C];
 }

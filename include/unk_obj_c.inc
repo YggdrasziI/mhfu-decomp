@@ -43,24 +43,22 @@
     char pad4C3[0x1];
     /* 0x4C4 */ short unk4C4;
     char pad4C6[0x2];
-    /* 0x4C8 */ float unk4C8;
-    /* 0x4CC */ int unk4CC;
-    /* 0x4D0 */ short unk4D0;
-    /* 0x4D2 */ short unk4D2;
-    /* 0x4D4 */ short unk4D4;
-    /* 0x4D6 */ short unk4D6;
-    /* 0x4D8 */ float unk4D8;
-    /* 0x4DC */ int unk4DC;
-    /* 0x4E0 */ int unk4E0;
-    /* 0x4E4 */ int unk4E4;
-    /* 0x4E8 */ char *unk4E8;
-    /* 0x4EC */ char *unk4EC;
-    /* 0x4F0 */ char *unk4F0;
-    /* 0x4F4 */ char *unk4F4;
+    /* 0x4C8 */ Unk09AC46B0_4C8 *unk4C8; /* the scripts of the kind for this quest (func_09ABAAC0_game_task) */
+    /* 0x4CC */ unsigned char *unk4CC; /* places in the scripts: the main one, then those that unk4C1 chooses (func_09AB73D0_game_task) */
+    /* 0x4D0 */ unsigned char *unk4D0;
+    /* 0x4D4 */ unsigned char *unk4D4;
+    /* 0x4D8 */ unsigned char *unk4D8;
+    /* 0x4DC */ unsigned char *unk4DC;
+    /* 0x4E0 */ unsigned char *unk4E0;
+    /* 0x4E4 */ unsigned char *unk4E4;
+    /* 0x4E8 */ unsigned char *unk4E8;
+    /* 0x4EC */ unsigned char *unk4EC;
+    /* 0x4F0 */ unsigned char *unk4F0;
+    /* 0x4F4 */ unsigned char *unk4F4;
     char pad4F8[0x2];
     /* 0x4FA */ unsigned char unk4FA;
     /* 0x4FB */ unsigned char unk4FB;
-    /* 0x4FC */ char *unk4FC;
+    /* 0x4FC */ unsigned char *unk4FC;
     /* 0x500 */ short unk500;
     /* 0x502 */ unsigned char unk502;
     /* 0x503 */ unsigned char unk503; /* characters it knows about, a bit for each */

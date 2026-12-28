@@ -277,10 +277,11 @@ typedef struct Unk089CBBEC {
     /* 0x11AC */ unsigned char unk11AC;
     /* 0x11AD */ unsigned char unk11AD;
     /* 0x11AE */ signed char unk11AE;
-    char pad11AF[0x1];
+    /* 0x11AF */ signed char unk11AF;
     /* 0x11B0 */ unsigned char unk11B0;
     /* 0x11B1 */ unsigned char unk11B1;
-    char pad11B2[0x6];
+    /* 0x11B2 */ signed char unk11B2;
+    char pad11B3[0x5];
     /* 0x11B8 */ short unk11B8;
     /* 0x11BA */ short unk11BA;
     /* 0x11BC */ short unk11BC;

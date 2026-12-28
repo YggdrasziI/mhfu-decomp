@@ -10,18 +10,18 @@ typedef unsigned char u8;
 
 extern "C" {
 extern s32 func_09AC9640_game_task(UnkObj_A *self, u8 flag);
-extern s32 func_09AC3348_game_task(Unk09AC46B0 *self);
-extern s32 func_09AC3328_game_task(Unk09AC46B0 *self);
-extern s32 func_09ABDA88_game_task(Unk09AC46B0 *self, u8 arg1);
-extern void *func_09ABDA58_game_task(Unk09AC46B0 *self, u8 arg1);
-extern s32 func_09AC3368_game_task(Unk09AC46B0 *self, u8 arg1);
-extern s32 func_09AC3398_game_task(Unk09AC46B0 *self, u8 arg1);
-extern s32 func_09AC33C8_game_task(Unk09AC46B0 *self, u8 arg1);
-s32 func_09AB7130_game_task(Unk09AC46B0 *self);
+extern u8 *func_09AC3348_game_task(Unk09AC46B0 *self);
+extern u8 *func_09AC3328_game_task(Unk09AC46B0 *self);
+extern u8 *func_09ABDA88_game_task(Unk09AC46B0 *self, u8 arg1);
+extern u8 *func_09ABDA58_game_task(Unk09AC46B0 *self, u8 arg1);
+extern u8 *func_09AC3368_game_task(Unk09AC46B0 *self, u8 arg1);
+extern u8 *func_09AC3398_game_task(Unk09AC46B0 *self, u8 arg1);
+extern u8 *func_09AC33C8_game_task(Unk09AC46B0 *self, u8 arg1);
+u8 *func_09AB7130_game_task(Unk09AC46B0 *self);
 }
 
-s32 func_09AB7130_game_task(Unk09AC46B0 *self) {
-    s32 ret;
+u8 *func_09AB7130_game_task(Unk09AC46B0 *self) {
+    u8 *ret;
     s32 f;
 
     f = self->unk4BB;
@@ -45,9 +45,9 @@ s32 func_09AB7130_game_task(Unk09AC46B0 *self) {
     }
     if (self->unk4BB & 0x20) {
         if (func_09AC9640_game_task(self, 0x20) == 0) {
-            *(s32 *)&self->unk4D0 = func_09ABDA88_game_task(self, 0);
+            self->unk4D0 = func_09ABDA88_game_task(self, 0);
             if (ret == 0) {
-                ret = *(s32 *)&self->unk4D0;
+                ret = self->unk4D0;
             }
             self->unk4BB &= 0xCE;
             self->unk4C1 |= 0x20;
@@ -55,9 +55,9 @@ s32 func_09AB7130_game_task(Unk09AC46B0 *self) {
     }
     if (self->unk4BB & 0x10) {
         if (func_09AC9640_game_task(self, 0x10) == 0) {
-            *(void **)&self->unk4D4 = func_09ABDA58_game_task(self, 0);
+            self->unk4D4 = func_09ABDA58_game_task(self, 0);
             if (ret == 0) {
-                ret = *(s32 *)&self->unk4D4;
+                ret = self->unk4D4;
             }
             self->unk4BB &= 0xEF;
             self->unk4C1 |= 0x10;

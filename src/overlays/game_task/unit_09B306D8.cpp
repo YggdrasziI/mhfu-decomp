@@ -75,26 +75,26 @@ extern "C" void func_09B306D8_game_task(Unk089BCC44 *p) {
     switch (p->unk1E8) {
     case 0x33:
     case 0x54:
-        sub->unk57 = 0x73;
-        sub->unk58 = 0xEB;
-        sub->unk59 = 0xFF;
+        sub->unk57[0] = 0x73;
+        sub->unk57[1] = 0xEB;
+        sub->unk57[2] = 0xFF;
         break;
     case 0x3D:
-        sub->unk57 = 0xCD;
-        sub->unk58 = 0x91;
-        sub->unk59 = 0xC3;
+        sub->unk57[0] = 0xCD;
+        sub->unk57[1] = 0x91;
+        sub->unk57[2] = 0xC3;
         break;
     case 0x34:
     case 0x55:
     case 0x3E:
-        sub->unk57 = 0x99;
-        sub->unk58 = 0x80;
-        sub->unk59 = 0x73;
+        sub->unk57[0] = 0x99;
+        sub->unk57[1] = 0x80;
+        sub->unk57[2] = 0x73;
         break;
     default:
-        sub->unk57 = 0xFF;
-        sub->unk58 = 0xFF;
-        sub->unk59 = 0xFF;
+        sub->unk57[0] = 0xFF;
+        sub->unk57[1] = 0xFF;
+        sub->unk57[2] = 0xFF;
         break;
     }
     sub->unk5B = 0;

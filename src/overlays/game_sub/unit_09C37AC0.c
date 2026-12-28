@@ -6,6 +6,7 @@
  * and the radius of a shape description (VFPU code in asm blocks). Structure
  * and member names are hypotheses read from the code.
  */
+#include "unk_records.h"
 #include "unk_types_game_sub.h"
 #include "unk_vec.h"
 
@@ -26,7 +27,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-s32 func_09C37AC0_game_sub(f32 *a, f32 *b, Unk09C38658_1 *d, Unk09C37798_2 *out) {
+s32 func_09C37AC0_game_sub(f32 *a, f32 *b, UnkRec28_B *d, Unk09C37798_2 *out) {
     Vec *v;
 
     out->unk30 = d->unkC;

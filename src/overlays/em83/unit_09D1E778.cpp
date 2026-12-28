@@ -24,7 +24,7 @@ s32 func_09D1E778_em83(Unk089BB4A4 *p)
     Unk089BB4A4_790 *s = &p->unk790;
     s32 r = 0;
 
-    if (((u8 *)p)[0x7D8]) {
+    if (*(u8 *)&p->unk790.unk48) {
         r = (u8)func_09D1E558_em83(p);
     }
     if (*(u8 *)&s->unk49) {

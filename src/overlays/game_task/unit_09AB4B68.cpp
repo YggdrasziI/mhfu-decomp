@@ -16,7 +16,7 @@ extern void func_09AB6678_game_task(Unk09AC46B0 *self, u8 *p);
 extern u8 *func_09AB7130_game_task(Unk09AC46B0 *self);
 extern u8 *func_09AB7390_game_task(Unk09AC46B0 *self);
 extern void func_09AB73D0_game_task(Unk09AC46B0 *self, u8 *p);
-extern u8 *func_09ABAA90_game_task(char *self);
+extern u8 *func_09ABAA90_game_task(Unk09AC46B0 *self);
 extern void func_09ABAEF0_game_task(UnkObj_A *self);
 extern void func_09AC4418_game_task(Unk09AC46B0 *self);
 extern void func_09AC89F0_game_task(Unk09AC46B0 *self, u16 a, u16 b, u8 c);
@@ -199,7 +199,7 @@ void func_09AB4B68_game_task(Unk09AC46B0 *self) {
         case 4:
             func_09AB6678_game_task(self, p);
             self->unk500 = 0;
-            p = func_09ABAA90_game_task((char *)self);
+            p = func_09ABAA90_game_task(self);
             break;
         case 5:
             a1 = p[1];

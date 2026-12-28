@@ -101,7 +101,7 @@ extern void func_09A75930_game_task(Unk089BB330 *p, s32 a, s32 b, s32 c);
 extern void func_09A77750_game_task(Unk089BB330 *p, u8 a);
 extern u8 func_09A85200_game_task(Unk09A652A0 *p, Vec *pos, s32 r, u8 f);
 
-#define HP(o) ((*(s16 *)((o) + 0x41E) * (100 - *(s8 *)((o) + 0x11EA))) / 100)
+#define HP(o) (((o)->unk41E * (100 - (o)->unk11EA)) / 100)
 
 void func_09A7B818_game_task(Unk089BB330 *o)
 {
@@ -115,7 +115,7 @@ void func_09A7B818_game_task(Unk089BB330 *o)
 
     switch (o->unk120C) {
     case 0:
-        if (o->unk2E4 <= HP((char *)o)) {
+        if (o->unk2E4 <= HP(o)) {
             func_09A77750_game_task(o, 0x11);
             break;
         }
@@ -134,7 +134,7 @@ void func_09A7B818_game_task(Unk089BB330 *o)
             break;
         }
     case 1:
-        if (o->unk2E4 <= HP((char *)o)) {
+        if (o->unk2E4 <= HP(o)) {
             func_09A77750_game_task(o, 0x11);
             break;
         }
@@ -176,7 +176,7 @@ void func_09A7B818_game_task(Unk089BB330 *o)
             func_09A85200_game_task(o, &pos, (s32)(1536.0f * o->unk11D0), 0);
         }
         if (!(o->unk80.unk10[0].unk0 >= 46.0f)) break;
-        if (o->unk2E4 <= HP((char *)o)) {
+        if (o->unk2E4 <= HP(o)) {
             func_09A75930_game_task(o, 0x40A, 4, 0);
             o->unk280 = 0;
             o->unk120C = 4;

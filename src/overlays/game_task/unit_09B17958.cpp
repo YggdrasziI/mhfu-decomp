@@ -19,8 +19,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-#define H(p, o) (*(s16 *)((char *)(p) + (o)))
-#define F(p, o) (*(f32 *)((char *)(p) + (o)))
 
 extern "C" {
 extern void func_09AC5228_game_task(Unk09AC46B0 *, s32, s32, s32);
@@ -71,18 +69,18 @@ extern "C" void func_09B17958_game_task(Unk089BC950 *s) {
         s->unk280 = 0;
         s->unk410 &= ~2;
         func_09AC5228_game_task(s, 2, 0, 0);
-        F((char *)p, 0x5C) = s->unk200.x;
-        F((char *)p, 0x60) = s->unk200.z;
-        H((char *)p, 0x64) = 0;
+        p->unk5C = s->unk200.x;
+        p->unk60 = s->unk200.z;
+        p->unk64 = 0;
         break;
     case 1:
-        H((char *)p, 0x64) += 1;
+        p->unk64 += 1;
         if (func_09AD9A10_game_task(s, 0x40, 0) == 1) {
             if (s->unk6DB != 0) {
-                v.x = F((char *)p, 0x5C);
+                v.x = p->unk5C;
                 v.y = s->unk200.y;
-                v.z = F((char *)p, 0x60);
-                if (dist_xz(&s->unk200, &v) < 100.0f && H((char *)p, 0x64) > 0x3C) {
+                v.z = p->unk60;
+                if (dist_xz(&s->unk200, &v) < 100.0f && p->unk64 > 0x3C) {
                     s->vfunc_88(2, 0, 4);
                 } else {
                     func_09B16F60_game_task(s, 0, 0);

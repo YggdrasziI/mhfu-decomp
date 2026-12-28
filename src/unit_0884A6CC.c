@@ -22,10 +22,10 @@ void func_0884A6CC(Unk089CBBEC *arg0, u8 arg1) {
         break;
     }
     arg0->unk11AE = 1;
-    ((char *)arg0)[0x11B2] = 0;
+    arg0->unk11B2 = 0;
     arg0->unk11B1 = 0;
     arg0->unk11B0 = 0;
-    ((char *)arg0)[0x11AF] = 0;
+    arg0->unk11AF = 0;
     arg0->unk11BA = 0;
     arg0->unk11BC = 0;
 }

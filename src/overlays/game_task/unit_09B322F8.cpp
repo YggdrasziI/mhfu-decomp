@@ -91,14 +91,14 @@ void func_09B322F8_game_task(Unk089BCC44 *o) {
             col[2] = 0xC3;
         }
         for (i = 0; i < 3; i++) {
-            u8 old = (u8)((u8 *)p)[0x57 + i];
+            u8 old = p->unk57[i];
             d = col[i] - old;
             if (vfabs((f32)d) <= 12.0f) {
-                ((u8 *)p)[0x57 + i] = col[i];
+                p->unk57[i] = col[i];
             } else if (d < 0) {
-                ((u8 *)p)[0x57 + i] = old - 12;
+                p->unk57[i] = old - 12;
             } else {
-                ((u8 *)p)[0x57 + i] = old + 12;
+                p->unk57[i] = old + 12;
             }
         }
         break;
@@ -117,21 +117,21 @@ void func_09B322F8_game_task(Unk089BCC44 *o) {
         }
         for (i = 0; i < 3; i++) {
             if ((u8)func_09B32788_game_task(o) == 1) {
-                ((u8 *)p)[0x57 + i] = col[i];
+                p->unk57[i] = col[i];
                 continue;
             }
-            d = col[i] - (u8)((u8 *)p)[0x57 + i];
+            d = col[i] - p->unk57[i];
             if ((s32)((o->unk638 & 0x20) != 0) != 0) {
                 step = 12;
             } else {
                 step = 6;
             }
             if (vfabs((f32)d) <= (f32)step) {
-                ((u8 *)p)[0x57 + i] = col[i];
+                p->unk57[i] = col[i];
             } else if (d < 0) {
-                ((u8 *)p)[0x57 + i] = ((u8 *)p)[0x57 + i] - step;
+                p->unk57[i] = p->unk57[i] - step;
             } else {
-                ((u8 *)p)[0x57 + i] = ((u8 *)p)[0x57 + i] - -step;
+                p->unk57[i] = p->unk57[i] - -step;
             }
         }
         break;

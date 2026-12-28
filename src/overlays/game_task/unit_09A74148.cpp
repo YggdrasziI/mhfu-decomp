@@ -232,8 +232,8 @@ void Unk089BB330::vfunc_10() {
     this->unk200.x = p->unk200.x + out.x;
     this->unk200.y = this->unk1214->unk200.y;
     this->unk200.z = this->unk1214->unk200.z + out.z;
-    this->unk4B0 = 30.0f;
-    (*(f32 *)&this->unk4D0) = 30.0f;
+    this->unk4A0[0].unk10 = 30.0f;
+    this->unk4A0[1].unk10 = 30.0f;
     for (i = 0; i < 32; i++) {
         this->unk2FF[i] = 1;
     }

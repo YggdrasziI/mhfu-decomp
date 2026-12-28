@@ -162,7 +162,7 @@ extern s32 func_09B61C20_game_task(Unk09AC46B0 *);
 void func_09B61268_game_task(Unk089BD130 *self);
 }
 
-#define FLAG_BC(o) ((s32)((*(u16 *)((o) + 0xBC) & 1) != 0))
+#define FLAG_BC(o) ((s32)(((o)->unk80.unk10[0].unk2C & 1) != 0))
 
 void func_09B61268_game_task(Unk089BD130 *self) {
     Unk09A652A0 *p = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
@@ -203,12 +203,12 @@ void func_09B61268_game_task(Unk089BD130 *self) {
             } else {
                 func_09B61758_game_task(self, 4, 0);
             }
-        } else if (FLAG_BC((char *)self) == 0) {
+        } else if (FLAG_BC(self) == 0) {
             func_09AC8630_game_task(self, 0, 2);
         }
         break;
     case 2:
-        if (FLAG_BC((char *)self) == 0) {
+        if (FLAG_BC(self) == 0) {
             func_09B61758_game_task(self, 4, 0);
         }
         break;

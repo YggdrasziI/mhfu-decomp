@@ -373,7 +373,8 @@ typedef struct Unk089BBA8C_790 {
     /* 0x4B */ unsigned char unk4B;
     /* 0x4C */ int unk4C;
     /* 0x50 */ int unk50;
-    char pad54[0x5];
+    char pad54[0x4];
+    /* 0x58 */ signed char unk58;
     /* 0x59 */ unsigned char unk59;
     /* 0x5A */ unsigned char unk5A;
     /* 0x5B */ unsigned char unk5B;
@@ -428,7 +429,8 @@ typedef struct Unk089BB990_790 {
     /* 0x44 */ unsigned char unk44;
     /* 0x45 */ unsigned char unk45;
     /* 0x46 */ unsigned char unk46;
-    char pad47[0x2];
+    char pad47[0x1];
+    /* 0x48 */ signed char unk48;
     /* 0x49 */ signed char unk49;
     /* 0x4A */ signed char unk4A;
     /* 0x4B */ unsigned char unk4B;
@@ -879,7 +881,8 @@ typedef struct Unk089BB5A0_790 {
     /* 0x4B */ unsigned char unk4B;
     /* 0x4C */ int unk4C;
     /* 0x50 */ int unk50;
-    char pad54[0x5];
+    char pad54[0x4];
+    /* 0x58 */ signed char unk58;
     /* 0x59 */ unsigned char unk59;
     /* 0x5A */ unsigned char unk5A;
     /* 0x5B */ unsigned char unk5B;
@@ -935,7 +938,8 @@ typedef struct Unk089BB4A4_790 {
     /* 0x44 */ unsigned char unk44;
     /* 0x45 */ unsigned char unk45;
     /* 0x46 */ unsigned char unk46;
-    char pad47[0x2];
+    char pad47[0x1];
+    /* 0x48 */ signed char unk48;
     /* 0x49 */ signed char unk49;
     /* 0x4A */ signed char unk4A;
     /* 0x4B */ unsigned char unk4B;
@@ -1060,7 +1064,8 @@ typedef struct Unk089BC26C_790 {
     /* 0x44 */ unsigned char unk44;
     /* 0x45 */ unsigned char unk45;
     /* 0x46 */ unsigned char unk46;
-    char pad47[0x2];
+    char pad47[0x1];
+    /* 0x48 */ signed char unk48;
     /* 0x49 */ signed char unk49;
     /* 0x4A */ signed char unk4A;
     /* 0x4B */ unsigned char unk4B;
@@ -1195,7 +1200,8 @@ typedef struct Unk089BC65C_790 {
     /* 0x38 */ int unk38;
     char pad3C[0x4];
     /* 0x40 */ Unk09C121B0_0 unk40;
-    char pad5C[0xD];
+    char pad5C[0xC];
+    /* 0x68 */ signed char unk68;
     /* 0x69 */ signed char unk69;
     /* 0x6A */ signed char unk6A;
     /* 0x6B */ unsigned char unk6B;
@@ -1203,7 +1209,9 @@ typedef struct Unk089BC65C_790 {
     /* 0x6E */ unsigned char unk6E;
     char pad6F[0x5];
     /* 0x74 */ int unk74;
-    char pad78[0xA];
+    /* 0x78 */ float unk78;
+    /* 0x7C */ float unk7C;
+    /* 0x80 */ short unk80; /* counter */
     /* 0x82 */ unsigned char unk82;
     char pad83[0xD];
 } Unk089BC65C_790;
@@ -1326,7 +1334,9 @@ typedef struct Unk089BC950_790 {
     /* 0x59 */ unsigned char unk59;
     /* 0x5A */ unsigned char unk5A;
     /* 0x5B */ unsigned char unk5B;
-    char pad5C[0xA];
+    /* 0x5C */ float unk5C;
+    /* 0x60 */ float unk60;
+    /* 0x64 */ short unk64; /* counter */
     /* 0x66 */ unsigned char unk66;
     /* 0x67 */ unsigned char unk67;
     char pad68[0x8];
@@ -1510,9 +1520,7 @@ typedef struct Unk089BCC44_790 {
     /* 0x54 */ unsigned char unk54;
     /* 0x55 */ unsigned char unk55;
     /* 0x56 */ unsigned char unk56;
-    /* 0x57 */ unsigned char unk57;
-    /* 0x58 */ unsigned char unk58;
-    /* 0x59 */ unsigned char unk59;
+    /* 0x57 */ unsigned char unk57[3]; /* a color */
     /* 0x5A */ unsigned char unk5A;
     /* 0x5B */ unsigned char unk5B;
     /* 0x5C */ unsigned short unk5C;
@@ -1645,7 +1653,8 @@ typedef struct Unk089BCF38_790 {
     /* 0x20 */ float unk20;
     /* 0x24 */ float unk24;
     /* 0x28 */ float unk28;
-    char pad2C[0x5];
+    char pad2C[0x4];
+    /* 0x30 */ signed char unk30;
     /* 0x31 */ unsigned char unk31;
     /* 0x32 */ unsigned char unk32;
     /* 0x33 */ unsigned char unk33;

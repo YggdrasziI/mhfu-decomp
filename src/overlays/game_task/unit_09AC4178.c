@@ -44,7 +44,7 @@ u8 *func_09AC4178_game_task(Unk09AC46B0 *self, u8 *p) {
 
     switch (*p++) {
     case 0:
-        k = ((char *)self)[0x511];
+        k = *(char *)&self->unk511;
         if (k == 0xFF) {
             d = -1.0f;
         } else if (self->unk50A == 0xD) {

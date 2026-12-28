@@ -131,8 +131,8 @@ void func_09C374D8_game_sub(Unk09A652A0 *arg0, f32 r) {
     vec_xform(&m, &dir, &t);
     vec_add(&a, &t, &a);
     vec_sub(&b, &b, &t);
-    vec_copy((Vec *)&arg0->unk4A0, &a);
-    arg0->unk4B0 = r;
-    vec_copy((Vec *)&arg0->unk4C0, &b);
-    *(f32 *)&arg0->unk4D0 = r;
+    vec_copy(&arg0->unk4A0[0].unk0, &a);
+    arg0->unk4A0[0].unk10 = r;
+    vec_copy(&arg0->unk4A0[1].unk0, &b);
+    arg0->unk4A0[1].unk10 = r;
 }

@@ -26,7 +26,7 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern f32 func_09AC9180_game_task(UnkObj_A *p);
 extern f32 func_09AC9218_game_task(UnkObj_A *p);
-extern s32 func_09AC3368_game_task(Unk09AC46B0 *self, u8 arg1);
+extern u8 *func_09AC3368_game_task(Unk09AC46B0 *self, u8 arg1);
 void func_09AD23D0_game_task(Unk09AC46B0 *p);
 }
 

@@ -193,7 +193,7 @@ void Unk089BDD50::func_09C6C878_game_sub() {
             l->unk10.z = cam->unkC80[14];
             vec_add(&v, &e->unk20->unk10, &e->unk20->unk10);
             e->unk20->unk4 &= ~4;
-            ((s8 *)D_09D19760_game_sub)[0] = 1;
+            D_09D19760_game_sub->unk0 = 1;
         }
     } else {
         u8 *q = (u8 *)p + 1;

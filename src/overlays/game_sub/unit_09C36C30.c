@@ -27,8 +27,8 @@ typedef struct Sphere {
 extern Unk09C121B0 *D_09C121B0;
 extern UnkRec1D0_A D_09BB89B0[];
 extern u8 func_08865BAC(UnkObj_A *);
-extern void func_09C38658_game_sub(UnkObj_A *e, Unk09C38658_1 **prec);
-extern void func_09C37798_game_sub(UnkObj_A *e, Unk09C38658_1 *rec, Unk09C37798_2 *hit);
+extern void func_09C38658_game_sub(UnkObj_A *e, UnkRec28_B **prec);
+extern void func_09C37798_game_sub(UnkObj_A *e, UnkRec28_B *rec, Unk09C37798_2 *hit);
 extern s32 func_09C346C8_game_sub(Vec *a, Vec *b, Vec *out, f32 *outd, f32 r1, f32 r2);
 extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern u8 func_09C35D88_game_sub(void *seg, Vec *b, Vec *out, f32 *outd, f32 r);
@@ -94,7 +94,7 @@ void func_09C36C30_game_sub(Unk09D1A060 *arg0, Vec *pos) {
     Unk09C37798_2 hit;
     Vec out;
     Vec seg[6];
-    Unk09C38658_1 *rec;
+    UnkRec28_B *rec;
     f32 outd;
     s32 i;
     Unk09AC46B0 *e;
@@ -114,7 +114,7 @@ void func_09C36C30_game_sub(Unk09D1A060 *arg0, Vec *pos) {
             continue;
         }
         vec_copy(&cur, pos);
-        rec = (Unk09C38658_1 *)D_09BB89B0[e->unk1E8].unk50;
+        rec = (UnkRec28_B *)D_09BB89B0[e->unk1E8].unk50;
         while (rec->unk0 != -1) {
             if ((rec->unk8 & 4) || (rec->unk9 & 2) || (rec->unk9 & 8) || (rec->unkA & 8) || (rec->unkA & 2) || (rec->unkB & 2)) {
                 rec++;

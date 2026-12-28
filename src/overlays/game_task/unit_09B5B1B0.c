@@ -14,10 +14,10 @@ extern void func_08865E40(UnkObj_A *);
 void func_09B5B1B0_game_task(Unk09AC46B0 *self, u8 arg1) {
     Unk089BCF38_790 *p;
 
-    ((char *)self)[0x7C0] = 0;
-    ((char *)self)[0x7C1] = 0;
-    ((char *)self)[0x7C2] = 0;
-    ((char *)self)[0x7C3] = arg1;
+    ((Unk089BCF38_790 *)self->unk790)->unk30 = 0;
+    ((Unk089BCF38_790 *)self->unk790)->unk31 = 0;
+    ((Unk089BCF38_790 *)self->unk790)->unk32 = 0;
+    ((Unk089BCF38_790 *)self->unk790)->unk33 = arg1;
     p = (Unk089BCF38_790 *)self->unk790;
     switch (((Unk089BCF38_790 *)self->unk790)->unk33) {
     case 0:

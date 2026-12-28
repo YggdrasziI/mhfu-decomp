@@ -24,7 +24,7 @@ s32 func_09AE92D0_game_task(Unk089BC26C *p)
     Unk089BC26C_790 *s = &p->unk790;
     s32 r = 0;
 
-    if (((u8 *)p)[0x7D8]) {
+    if (*(u8 *)&p->unk790.unk48) {
         r = (u8)func_09AE90B0_game_task(p);
     }
     if (*(u8 *)&s->unk49) {

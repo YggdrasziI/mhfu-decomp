@@ -181,7 +181,7 @@ void Unk089BE5B0::vfunc_0C() {
     D_089CC000++;
     *D_089CC000 = (*(u32 *)&proj.m[15] >> 8) | 0x3F000000;
     D_089CC000++;
-    fb = (f32)(u32)this->unk38 / (f32)(u32)((u16 *)this->unk34)[1];
+    fb = (f32)(u32)this->unk38 / (f32)(u32)this->unk34->unk2;
     *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4A000000;
     D_089CC000++;
     func_08862800(this->unk2C, *(u16 *)this->unk34, 0xFF, 0xFF, 0xFF);

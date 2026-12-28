@@ -27,25 +27,25 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_09C411A8(Unk09D1A060 *, Vec *);
-extern void func_09ACB940(Unk089BB330 *, s32, s32, s32);
+extern void func_09ACB940(Unk09AC46B0 *, s32, s32, s32);
 extern void func_09ACD390(UnkObj_A *, s32, Vec *, f32);
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern void func_09B63E40(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
-extern void func_09B64140(Unk09C18FD0 *, Unk089BB330 *, Vec *, s32);
+extern void func_09B64140(Unk09C18FD0 *, Unk09AC46B0 *, Vec *, s32);
 extern void func_09B658B8(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
-extern void func_09C6F068(f32, Unk089BB330 *, s32, s32, s32, s32);
-extern void func_09C6F370(Unk089BB330 *, s32, s32, f32);
-extern void func_09C79370(f32, Unk089BB330 *, u8, u8);
+extern void func_09C6F068(f32, Unk09AC46B0 *, s32, s32, s32, s32);
+extern void func_09C6F370(Unk09AC46B0 *, s32, s32, f32);
+extern void func_09C79370(f32, Unk09AC46B0 *, u8, u8);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09C8ABE8(UnkObj_A *, s32, s32, s32, f32, Vec *);
-extern void func_09C9BAF0(f32, Unk089BB330 *, s32);
+extern void func_09C9BAF0(f32, Unk09AC46B0 *, s32);
 extern void func_09C9BD10(Vec *pos, s32 a, s32 b, f32 f, s32 c);
-extern void func_09D2C5E8_em54(f32, Unk089BB330 *, s32, u8);
-extern void func_09D2C668_em54(f32, Unk089BB330 *, s32, u8, s32);
-extern void func_09D2C750_em54(f32, Unk089BB330 *, u8, u8, s32);
-extern void func_09D2C838_em54(Unk089BB330 *, s16);
-extern void func_09D2E2E0_em54(Unk089BB330 *, s32);
-extern void func_09D341A8_em54(Unk089BB330 *, s16, s16);
+extern void func_09D2C5E8_em54(f32, Unk09AC46B0 *, s32, u8);
+extern void func_09D2C668_em54(f32, Unk09AC46B0 *, s32, u8, s32);
+extern void func_09D2C750_em54(f32, Unk09AC46B0 *, u8, u8, s32);
+extern void func_09D2C838_em54(Unk09AC46B0 *, s16);
+extern void func_09D2E2E0_em54(Unk09AC46B0 *, s32);
+extern void func_09D341A8_em54(Unk09AC46B0 *, s16, s16);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -80,7 +80,7 @@ static inline void rot_yp(f32 *pa, Vec *v) {
     }
 }
 
-static inline u8 frame_scaled(Unk089BB330 *p, f32 t) {
+static inline u8 frame_scaled(Unk09AC46B0 *p, f32 t) {
     if (p->unk4B0 != 1.0f) {
         t *= p->unk4B0;
     }
@@ -91,7 +91,7 @@ static inline u8 frame_scaled(Unk089BB330 *p, f32 t) {
 #define SCALE(p) ((p)->unk220.x)
 #define NEAR(p) ((p)->unk200.y <= 1000.0f + (p)->unk2CC)
 
-void func_09D2C970_em54(Unk089BB330 *p) {
+void func_09D2C970_em54(Unk09AC46B0 *p) {
     Unk089BECA0_790 *s = &((Unk089BECA0 *)p)->unk790;
     Vec w;
     Vec v;

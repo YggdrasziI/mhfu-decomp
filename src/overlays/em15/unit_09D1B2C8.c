@@ -56,7 +56,7 @@ static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
     return r;
 }
 
-#define NEAR(p) (*(f32 *)((p) + 0x204) <= *(f32 *)((p) + 0x2CC) + 1000.0f)
+#define NEAR(p) ((p)->unk200.y <= (p)->unk2CC + 1000.0f)
 
 void func_09D1B2C8_em15(Unk09AC46B0 *p) {
     Unk089BBC84_790 *s = (Unk089BBC84_790 *)p->unk790;
@@ -160,12 +160,12 @@ void func_09D1B2C8_em15(Unk09AC46B0 *p) {
         }
         break;
     case 0x3f3:
-        if ((func_08864348(&p->unk80, 0, 52.0f) || func_08864348(&p->unk80, 0, 104.0f) || func_08864348(&p->unk80, 0, 162.0f)) && NEAR((char *)p)) {
+        if ((func_08864348(&p->unk80, 0, 52.0f) || func_08864348(&p->unk80, 0, 104.0f) || func_08864348(&p->unk80, 0, 162.0f)) && NEAR(p)) {
             func_09C6F370(5.0f, (UnkObj_A *)p, 0x2, 0x7);
         }
         break;
     case 0x3f7:
-        if ((func_08864348(&p->unk80, 0, 8.0f) || func_08864348(&p->unk80, 0, 86.0f) || func_08864348(&p->unk80, 0, 160.0f)) && NEAR((char *)p)) {
+        if ((func_08864348(&p->unk80, 0, 8.0f) || func_08864348(&p->unk80, 0, 86.0f) || func_08864348(&p->unk80, 0, 160.0f)) && NEAR(p)) {
             func_09C8A430((UnkObj_A *)p, 0x1, 0x0, 1.0f);
         }
         if (flag20(p) && (window(p, 70.0f, 84.0f) || window(p, 146.0f, 156.0f) || window(p, 220.0f, 234.0f)) && ((D_089CC438->unk1C & 3) == 0)) {
@@ -173,7 +173,7 @@ void func_09D1B2C8_em15(Unk09AC46B0 *p) {
         }
         break;
     case 0x3fa:
-        if ((func_08864348(&p->unk80, 0, 42.0f) || func_08864348(&p->unk80, 0, 102.0f) || func_08864348(&p->unk80, 0, 156.0f)) && NEAR((char *)p)) {
+        if ((func_08864348(&p->unk80, 0, 42.0f) || func_08864348(&p->unk80, 0, 102.0f) || func_08864348(&p->unk80, 0, 156.0f)) && NEAR(p)) {
             func_09C8A430((UnkObj_A *)p, 0x1, 0x0, 1.0f);
         }
         if (flag20(p) && func_08864348(&p->unk80, 0, 38.0f)) {
@@ -303,11 +303,11 @@ void func_09D1B2C8_em15(Unk09AC46B0 *p) {
         }
         break;
     case 0x442:
-        if (func_08864348(&p->unk80, 0, 50.0f) && NEAR((char *)p)) {
+        if (func_08864348(&p->unk80, 0, 50.0f) && NEAR(p)) {
             func_09C8A430((UnkObj_A *)p, 0x9, 0x0, 1.0f);
             func_09C8A430((UnkObj_A *)p, 0xe, 0x0, 1.0f);
         }
-        if (func_08864348(&p->unk80, 0, 102.0f) && NEAR((char *)p)) {
+        if (func_08864348(&p->unk80, 0, 102.0f) && NEAR(p)) {
             func_09C8A430((UnkObj_A *)p, 0x9, 0x0, 1.0f);
             func_09C8A430((UnkObj_A *)p, 0xe, 0x0, 1.0f);
         }

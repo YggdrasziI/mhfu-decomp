@@ -1709,8 +1709,8 @@ void Unk089BD428::vfunc_24() {
         case 0: {
             f32 rate[3] = {58.0f, 56.0f, 54.0f};
             f = rate[this->unk8B];
-            if (1.0f != owner->unk4B0 && 2.0f == f) {
-                f *= owner->unk4B0;
+            if (1.0f != ((Unk09AC46B0 *)owner)->unk4B0 && 2.0f == f) {
+                f *= ((Unk09AC46B0 *)owner)->unk4B0;
             }
             if (func_08864348(&owner->unk80, 0, f) || this->unk120 != this->unk10->unk324[0]) {
                 this->unk112++;

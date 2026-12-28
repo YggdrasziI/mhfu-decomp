@@ -6,6 +6,7 @@
  * placed at a position (VFPU code in asm blocks). Structure and member names
  * are hypotheses read from the code.
  */
+#include "unk_records.h"
 #include "unk_vec.h"
 #include "unk_types_game_sub.h"
 
@@ -42,20 +43,20 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-s32 func_09C37950_game_sub(f32 *pos, Unk09C38658_1 *d, Shape *out) {
+s32 func_09C37950_game_sub(f32 *pos, UnkRec28_B *d, Shape *out) {
     Vec *v;
 
     switch (d->unk2) {
     case 0:
         out->u.sphere.radius = d->unkC;
-        vec_set(&out->p0, pos[0] + d->unk10[0], pos[1] + d->unk10[1], pos[2] + d->unk10[2], 1.0f);
+        vec_set(&out->p0, pos[0] + d->unk10, pos[1] + d->unk14, pos[2] + d->unk18, 1.0f);
         out->type = 1;
         return 0;
     case 1:
         out->u.capsule.radius = d->unkC;
         v = &out->p0;
-        vec_set(v, pos[0] + d->unk10[0], pos[1] + d->unk10[1], pos[2] + d->unk10[2], 1.0f);
-        vec_set(v + 1, pos[0] + d->unk1C[0], pos[1] + d->unk1C[1], pos[2] + d->unk1C[2], 1.0f);
+        vec_set(v, pos[0] + d->unk10, pos[1] + d->unk14, pos[2] + d->unk18, 1.0f);
+        vec_set(v + 1, pos[0] + d->unk1C, pos[1] + d->unk20, pos[2] + d->unk24, 1.0f);
         out->type = 0;
         return 1;
     }

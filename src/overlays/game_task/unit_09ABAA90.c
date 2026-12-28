@@ -12,13 +12,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 u8 *func_09ABAA90_game_task(Unk09AC46B0 *self) {
-    u8 ***tbl;
+    Unk09AC46B0_4C8 *tbl;
     u8 *r;
 
     self->unk520 = 0;
-    tbl = *(u8 *** *)&self->unk4C8;
+    tbl = self->unk4C8;
     if (tbl != 0) {
-        r = (*tbl)[(u16)self->unk500];
+        r = tbl->unk0[(u16)self->unk500];
     } else {
         return 0;
     }

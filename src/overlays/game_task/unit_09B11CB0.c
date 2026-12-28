@@ -14,10 +14,10 @@ void func_09B11CB0_game_task(Unk09AC46B0 *p, u8 kind)
 {
     Unk089BC854_790 *s;
 
-    ((char *)p)[0x7D0] = 0;
-    ((char *)p)[0x7D1] = 0;
-    ((char *)p)[0x7D2] = 0;
-    ((char *)p)[0x7D3] = kind;
+    ((Unk089BC854_790 *)p->unk790)->unk40 = 0;
+    ((Unk089BC854_790 *)p->unk790)->unk41 = 0;
+    ((Unk089BC854_790 *)p->unk790)->unk42 = 0;
+    ((Unk089BC854_790 *)p->unk790)->unk43 = kind;
     s = (Unk089BC854_790 *)p->unk790;
     switch (s->unk43) {
     case 0:

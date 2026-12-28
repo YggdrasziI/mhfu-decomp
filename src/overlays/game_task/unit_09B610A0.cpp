@@ -32,7 +32,7 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 void func_09B610A0_game_task(Unk089BD130 *p);
 }
 
-#define FLAG(p) ((s32)((*(u16 *)((p) + 0xBC) & 1) != 0))
+#define FLAG(p) ((s32)(((p)->unk80.unk10[0].unk2C & 1) != 0))
 
 void func_09B610A0_game_task(Unk089BD130 *p) {
     Unk09A652A0 *r = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
@@ -65,7 +65,7 @@ void func_09B610A0_game_task(Unk089BD130 *p) {
         }
         break;
     case 2:
-        if (FLAG((char *)p) == 0) {
+        if (FLAG(p) == 0) {
             p->unk1D5 = 0;
         }
         break;

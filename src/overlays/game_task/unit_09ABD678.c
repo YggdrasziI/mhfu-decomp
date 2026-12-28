@@ -7,10 +7,10 @@
 /* func_09ABD678_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-int func_09ABD690_game_task(Unk09AC46B0 *self, u8 c);
+u8 *func_09ABD690_game_task(Unk09AC46B0 *self, u8 c);
 
-int func_09ABD678_game_task(Unk09AC46B0 *self, u8 *p) {
+u8 *func_09ABD678_game_task(Unk09AC46B0 *self, u8 *p) {
     self->unk537 = *p;
-    *(u8 **)&self->unk4EC = p + 1;
+    self->unk4EC = p + 1;
     return func_09ABD690_game_task(self, self->unk537);
 }

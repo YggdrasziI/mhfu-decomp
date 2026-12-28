@@ -74,7 +74,7 @@ void Unk089BE098::vfunc_1C() {
         this->unk41 = 10;
         break;
     case 1:
-        if (((u8 *)(this->unkC))[0x1E9] == 0) {
+        if (this->unkC->unk1E9 == 0) {
             this->unk64 = 0.25f;
         } else {
             this->unk64 = 1.0f;

@@ -30,7 +30,7 @@ extern void func_09D1CDC8_em40(Unk089BB798 *);
 void func_09D21D60_em40(Unk089BB798 *self, u8 dir);
 }
 
-#define ANGLE(self) ((u16)(s32)(0.5f + 65536.0f * (f32)((*(u16 *)((self) + 0x322) & 1) * 2) / 360.0f))
+#define ANGLE(self) ((u16)(s32)(0.5f + 65536.0f * (f32)(((self)->unk322 & 1) * 2) / 360.0f))
 
 void func_09D21D60_em40(Unk089BB798 *self, u8 dir) {
     u8 s;
@@ -59,7 +59,7 @@ void func_09D21D60_em40(Unk089BB798 *self, u8 dir) {
             func_09C7F280(self, 0x24, 2, 0);
             switch (dir) {
             case 0: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x5B0, 0); break;
-            case 1: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANGLE((char *)self), 0); break;
+            case 1: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANGLE(self), 0); break;
             case 2: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0, 0); break;
             case 3: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xB6, 0); break;
             case 4: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x16C, 0); break;
@@ -71,7 +71,7 @@ void func_09D21D60_em40(Unk089BB798 *self, u8 dir) {
             func_09C7F280(self, 0x24, 2, 0);
             switch (dir) {
             case 0: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x4FA, 0xF1C8); break;
-            case 1: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANGLE((char *)self), 0xF1C8); break;
+            case 1: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANGLE(self), 0xF1C8); break;
             case 2: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFF4B, 0xF1C8); break;
             case 3: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0, 0xF334); break;
             case 4: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x16C, 0xF334); break;
@@ -83,7 +83,7 @@ void func_09D21D60_em40(Unk089BB798 *self, u8 dir) {
             func_09C7F280(self, 0x24, 2, 0);
             switch (dir) {
             case 0: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x444, 0x9F5); break;
-            case 1: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANGLE((char *)self), 0x9F5); break;
+            case 1: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANGLE(self), 0x9F5); break;
             case 2: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFF4B, 0x9F5); break;
             case 3: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0, 0x889); break;
             case 4: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x16C, 0x889); break;

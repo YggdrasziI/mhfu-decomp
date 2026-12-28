@@ -17,7 +17,7 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern s32 func_09ABAA90_game_task(u8 *p);
+extern u8 *func_09ABAA90_game_task(Unk09AC46B0 *);
 
 void func_09ABAAC0_game_task(Unk09AC46B0 *p) {
     p->unk500 = 0;
@@ -29,34 +29,34 @@ void func_09ABAAC0_game_task(Unk09AC46B0 *p) {
     switch (D_089CC438->unk6AF10) {
     case 0:
     case 1:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[0];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[0];
         break;
     case 2:
     case 16:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[1];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[1];
         break;
     case 3:
     case 17:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[2];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[2];
         break;
     case 4:
     case 18:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[3];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[3];
         break;
     case 5:
     case 19:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[4];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[4];
         break;
     case 6:
     case 20:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[5];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[5];
         break;
     case 7:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[6];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[6];
         break;
     case 8:
     case 23:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[7];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[7];
         break;
     case 9:
     case 10:
@@ -64,40 +64,40 @@ void func_09ABAAC0_game_task(Unk09AC46B0 *p) {
     case 22:
     case 24:
     case 25:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[8];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[8];
         break;
     case 11:
     case 21:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[9];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[9];
         break;
     case 12:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[10];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[10];
         break;
     case 14:
     case 15:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[11];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[11];
         break;
     case 26:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[12];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[12];
         break;
     case 27:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[13];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[13];
         break;
     case 28:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[14];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[14];
         break;
     case 29:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[15];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[15];
         break;
     case 30:
     case 31:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[16];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[16];
         break;
     default:
-        *(s32 *)&p->unk4C8 = (s32)D_09BB89B0_game_task[p->unk1E8].unk164[8];
+        p->unk4C8 = (Unk09AC46B0_4C8 *)D_09BB89B0_game_task[p->unk1E8].unk164[8];
         break;
     }
-    p->unk4CC = func_09ABAA90_game_task((u8 *)p);
+    p->unk4CC = func_09ABAA90_game_task(p);
     *(s8 *)&p->unk534 = -1;
     p->unk535 = -1;
     p->unk53B = -1;

@@ -23,7 +23,7 @@ void func_09AC8A78_game_task(Unk09AC46B0 *p) {
         p->unk4C1 = 0;
         p->unk778 = 0;
         p->unk500 = 0;
-        *(void * *)&p->unk4CC = func_09ABAA90_game_task(p);
+        p->unk4CC = func_09ABAA90_game_task(p);
         *(s8 *)&p->unk534 = -1;
         p->unk535 = -1;
         p->unk53B = -1;

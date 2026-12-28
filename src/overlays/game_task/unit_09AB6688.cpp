@@ -57,11 +57,11 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern char *func_09AB7390_game_task(Unk09AC46B0 *);
+extern u8 *func_09AB7390_game_task(Unk09AC46B0 *);
 extern void func_09AB9070_game_task(UnkObj_A *, Vec *);
-extern char *func_09ABAA90_game_task(Unk09AC46B0 *);
-extern char *func_09ABDA28_game_task(Unk09AC46B0 *, u8);
-extern char *func_09AC32C8_game_task(Unk09AC46B0 *, u8);
+extern u8 *func_09ABAA90_game_task(Unk09AC46B0 *);
+extern u8 *func_09ABDA28_game_task(Unk09AC46B0 *, u8);
+extern u8 *func_09AC32C8_game_task(Unk09AC46B0 *, u8);
 extern u8 *func_09AC32F8_game_task(Unk09AC46B0 *, u8);
 extern void func_09AC7378_game_task(UnkObj_A *, s32);
 extern s32 func_09AC92B0_game_task(Unk09AC46B0 *, u8, s16);
@@ -69,7 +69,7 @@ extern void func_09AC9AC8_game_task(Unk09AC46B0 *, u8);
 extern Hdr *func_09AD1BB8_game_task(UnkObj_A *, char *, s16);
 extern void func_09C3ED98(Unk09D1A060 *, UnkObj_A *, char *, char *, char *, char *);
 
-char *func_09AB6688_game_task(Unk09AC46B0 *o, u8 *cmd);
+u8 *func_09AB6688_game_task(Unk09AC46B0 *o, u8 *cmd);
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -155,8 +155,8 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id);
 }
 
-char *func_09AB6688_game_task(Unk09AC46B0 *o, u8 *cmd) {
-    char *r = (char *)cmd;
+u8 *func_09AB6688_game_task(Unk09AC46B0 *o, u8 *cmd) {
+    u8 *r = (u8 *)cmd;
     Hdr *h;
     Rec *recs;
     Item *items;

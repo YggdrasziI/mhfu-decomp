@@ -1,4 +1,5 @@
 /* unit_09C38658: 0x09C38658-0x09C3869C, overlay game_sub.ovl (ULES01213) */
+#include "unk_records.h"
 #include "unk_objects.h"
 #include "unk_types_game_sub.h"
 
@@ -10,11 +11,11 @@
 typedef unsigned char u8;
 typedef short s16;
 
-void func_09C38658_game_sub(UnkObj_A *e, Unk09C38658_1 **prec) {
-    Unk09C38658_1 *rec = *prec;
+void func_09C38658_game_sub(UnkObj_A *e, UnkRec28_B **prec) {
+    UnkRec28_B *rec = *prec;
 
     if (e->unk2B8 & rec->unk2) {
-        *prec = rec + (rec->unk4 + 1);
+        *prec = rec + ((s16)rec->unk4 + 1);
     } else {
         *prec = rec + 1;
     }

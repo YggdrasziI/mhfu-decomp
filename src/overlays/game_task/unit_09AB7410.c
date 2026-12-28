@@ -7,7 +7,7 @@
 /* func_09AB7410_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void *func_09ABAA90_game_task(char *a0);
+extern u8 *func_09ABAA90_game_task(char *a0);
 
 u8 *func_09AB7410_game_task(Unk09AC46B0 *a0, u8 *a1) {
     a0->unk500 = a1[0];

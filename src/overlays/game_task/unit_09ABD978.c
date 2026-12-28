@@ -7,10 +7,11 @@
 /* func_09ABD978_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned char u8;
+typedef unsigned short u16;
 
-char *func_09ABD978_game_task(Unk09AC46B0 *p, u8 i)
+u16 *func_09ABD978_game_task(Unk09AC46B0 *p, u8 i)
 {
-    char **t = *(char ***)(*(char **)&p->unk4C8 + 0x14);
+    u16 **t = p->unk4C8->unk14;
 
     if (t == 0) {
         return 0;

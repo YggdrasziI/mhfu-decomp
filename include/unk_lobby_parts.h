@@ -298,7 +298,7 @@ typedef struct Unk09B22D70_12B94 {
 #endif
     /* 0x0 */ float unk0; /* a distance */
     /* 0x4 */ signed char unk4; /* step */
-    char pad5[0x1];
+    /* 0x5 */ signed char unk5;
     /* 0x6 */ signed char unk6;
     /* 0x8 */ int unk8; /* number of unkC */
     /* 0xC */ Unk09B22D70_12DA4 unkC;
@@ -388,6 +388,7 @@ struct Unk09B22D70_12C64 : public UnkSingleton<Unk09B22D70_12C64, &D_09B239D0_lo
 typedef struct Unk09B22D70_12C64 {
 #endif
     /* 0x0 */ signed char unk0; /* step */
+    /* 0x1 */ signed char unk1;
     /* 0x4 */ int unk4; /* number of unk8 */
     /* 0x8 */ Unk09B22D70_12DA4 unk8;
 #ifdef __cplusplus

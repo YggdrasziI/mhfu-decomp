@@ -14,12 +14,12 @@ extern void func_08865E40(UnkObj_A *);
 void func_09D22358_em82(Unk09AC46B0 *p, u8 mode) {
     Unk089BB5A0_790 *q;
 
-    ((char *)p)[0x7E8] = 0;
-    ((char *)p)[0x7E9] = 0;
-    ((char *)p)[0x7EA] = 0;
-    ((char *)p)[0x7EB] = mode;
+    ((Unk089BB5A0_790 *)p->unk790)->unk58 = 0;
+    ((Unk089BB5A0_790 *)p->unk790)->unk59 = 0;
+    ((Unk089BB5A0_790 *)p->unk790)->unk5A = 0;
+    ((Unk089BB5A0_790 *)p->unk790)->unk5B = mode;
     q = (Unk089BB5A0_790 *)p->unk790;
-    switch ((u8)((char *)p)[0x7EB]) {
+    switch ((u8)((Unk089BB5A0_790 *)p->unk790)->unk5B) {
     case 2:
         q->unk59 = 1;
         q->unk5C = 0x26;

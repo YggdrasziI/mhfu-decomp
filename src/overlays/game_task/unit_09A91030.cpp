@@ -36,7 +36,7 @@ void func_09A91030_game_task(Unk09A652A0 *p);
 
 void func_09A91030_game_task(Unk09A652A0 *p) {
     s16 r;
-    Unk09A652A0 *c;
+    Unk09AC46B0 *c;
     Unk08A62C7C_768_0 prm;
 
     p->unk2BA = 10;
@@ -57,7 +57,7 @@ void func_09A91030_game_task(Unk09A652A0 *p) {
             prm.unk32 = 100;
             prm.unk2C = r;
             prm.unk30 = 100;
-            c = (Unk09A652A0 *)(func_09AB2958_game_task(D_09C121B0_game_task, &prm));
+            c = (Unk09AC46B0 *)(func_09AB2958_game_task(D_09C121B0_game_task, &prm));
             if (c != 0) {
                 *(s32 *)((char *)c + 0x7B4) = p->unk1E6;
                 c->unk4AE = 0xFF;
@@ -77,7 +77,7 @@ void func_09A91030_game_task(Unk09A652A0 *p) {
         break;
     case 1:
     default:
-        c = (Unk09A652A0 *)((Unk09AC46B0 *)p->unk560);
+        c = (Unk09AC46B0 *)p->unk560;
         if (c == 0) {
             func_09A677F8_game_task(p, 0, 4, 0);
             break;

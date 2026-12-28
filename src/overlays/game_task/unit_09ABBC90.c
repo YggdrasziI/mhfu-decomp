@@ -45,7 +45,7 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern char *func_09AC32C8_game_task(Unk09AC46B0 *, u8);
+extern u8 *func_09AC32C8_game_task(Unk09AC46B0 *, u8);
 extern Unk09AD1BB8_r *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s16);
 extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Vec *, Vec *, u16);
 
@@ -180,7 +180,7 @@ static inline u8 get_b568(Unk09AC46B0 *o) {
     return o->unk568;
 }
 
-char *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
+u8 *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
     char *tbl;
     u16 id;
     f32 h;
@@ -208,12 +208,12 @@ char *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
     cmd += 3;
     h = 10.0f * (f32)(u32)o->unk578;
     if (o->unk29A == conv_id(wide, id)) {
-        return (char *)cmd;
+        return cmd;
     }
     hdr = func_09AD1BB8_game_task(o, *(char **)(tbl + 0x18), (s16)o->unk29A);
     recs = hdr->unk4;
     if (recs == 0) {
-        return (char *)cmd;
+        return cmd;
     }
     o->unk2E0 = conv_id(wide, id);
     if (o->unk2E0 == 0xFFFF) {
@@ -243,7 +243,7 @@ char *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
             }
         }
         if (found == 0) {
-            return (char *)cmd;
+            return cmd;
         }
     }
     o->unk568 = i;
@@ -296,7 +296,7 @@ set:
     o->unk50A = o->unk506;
     o->unk50C = o->unk508;
     o->unk50E = o->unk504;
-    o->unk4FC = (char *)cmd;
+    o->unk4FC = cmd;
     o->unk56B = items->h12;
     return func_09AC32C8_game_task(o, o->unk56B);
 }

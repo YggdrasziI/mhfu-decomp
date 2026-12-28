@@ -8,15 +8,15 @@
 typedef int s32;
 typedef unsigned char u8;
 
-void func_09AB73D0_game_task(Unk09AC46B0 *self, s32 v) {
+void func_09AB73D0_game_task(Unk09AC46B0 *self, u8 *v) {
     u8 f = self->unk4C1;
 
     if (f & 0x20) {
-        *(s32 *)&self->unk4D0 = v;
+        self->unk4D0 = v;
     } else if (f & 0x10) {
-        *(s32 *)&self->unk4D4 = v;
+        self->unk4D4 = v;
     } else if (f & 0x1) {
-        *(s32 *)&self->unk4D8 = v;
+        self->unk4D8 = v;
     } else {
         self->unk4CC = v;
     }

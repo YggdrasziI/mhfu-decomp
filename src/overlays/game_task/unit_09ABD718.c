@@ -16,7 +16,7 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern u16 *func_09ABD978_game_task(Unk09AC46B0 *self, u8 i);
 extern u16 *func_09ABD9A8_game_task(Unk09AC46B0 *self, char *e);
-extern s32 func_09ABDAB8_game_task(Unk09AC46B0 *self, u8 i);
+extern u8 *func_09ABDAB8_game_task(Unk09AC46B0 *self, u8 i);
 
 static inline u16 map_id(u16 id) {
     s32 v;
@@ -50,7 +50,7 @@ static inline u16 base_id(Unk09A4F060 *g, u16 id) {
     return func_id((char *)g, id);
 }
 
-s32 func_09ABD718_game_task(Unk09AC46B0 *self, s32 a1) {
+u8 *func_09ABD718_game_task(Unk09AC46B0 *self, u8 *a1) {
     u8 done;
     u16 *t;
     u16 v;
@@ -66,7 +66,7 @@ s32 func_09ABD718_game_task(Unk09AC46B0 *self, s32 a1) {
         v = t[self->unk53B];
         if (v >= 50000) {
             t = func_09ABD9A8_game_task(self,
-                (*(char ***)(*(char **)&self->unk4C8 + 0x1C))[(u16)(v - 50000)]);
+                (self->unk4C8->unk1C)[(u16)(v - 50000)]);
             self->unk540 = base_id(D_09A4F060, *t);
         } else {
             self->unk540 = base_id(D_09A4F060, v);
@@ -88,6 +88,6 @@ s32 func_09ABD718_game_task(Unk09AC46B0 *self, s32 a1) {
             return a1;
         }
     } while (1);
-    *(s32 *)&self->unk4F0 = a1;
+    self->unk4F0 = a1;
     return func_09ABDAB8_game_task(self, self->unk539);
 }
