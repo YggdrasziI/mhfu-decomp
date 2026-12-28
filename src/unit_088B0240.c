@@ -16,15 +16,15 @@ void func_088B0240(Unk088AFE78_r *arg0, char *arg1) {
     func_088B0084(arg0, arg1, 8);
 }
 
-void func_088B0284(Unk088AFE78_r *arg0, char *arg1) {
-    func_088B0010(arg0, (s32) *(u16 *)(arg1 + 0x12));
-    func_088B0084(arg0, arg1, (s32) *(u16 *)(arg1 + 0x12));
+void func_088B0284(Unk088AFE78_r *arg0, Unk09A291BC *arg1) {
+    func_088B0010(arg0, arg1->unk12);
+    func_088B0084(arg0, arg1, arg1->unk12);
 }
 
-void func_088B02C8(Unk088AFE78_r *arg0, char *arg1) {
-    u16 temp_s0;
+void func_088B02C8(Unk088AFE78_r *arg0, Unk09A2889C *arg1) {
+    u16 n;
 
-    temp_s0 = *(u16 *)(arg1 + 0xA0);
-    func_088B0010(arg0, (s32) temp_s0);
-    func_088B0084(arg0, arg1, (s32) temp_s0);
+    n = arg1->unkA0;
+    func_088B0010(arg0, n);
+    func_088B0084(arg0, arg1, n);
 }

@@ -1,3 +1,4 @@
+#include "unk_types_boot.h"
 /* unit_088AF75C: 0x088AF75C-0x088AF7E0 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between unit_088AF6EC and unit_088AF7E0.
@@ -16,24 +17,24 @@ extern u8 D_09A1FDE0;
 extern char *func_088AFE84(void);
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
-extern s32 func_088B0370(char *, void *);
+extern char *func_088B0370(Unk09A2889C *, void *);
 extern s32 func_088AF7E0(char *);
-extern void func_088AFA2C(char *, char *);
-extern void func_088B1668(char *, char *);
+extern void func_088AFA2C(char *, Unk09A2889C *);
+extern void func_088B1668(char *, Unk09A2889C *);
 
 void func_088AF75C(void) {
     char key[8];
-    char body[0xA4];
+    Unk09A2889C body;
     char *n;
 
     n = func_088AFE84();
-    memset(body, 0, sizeof(body));
+    memset(&body, 0, sizeof(body));
     func_088AEF64(key);
-    func_088B0370(body, n);
+    func_088B0370(&body, n);
     if (func_088AF7E0(key) == 0) {
-        func_088AFA2C(key, body);
+        func_088AFA2C(key, &body);
         if (D_09A1FDE0 != 2) {
-            func_088B1668(key, body);
+            func_088B1668(key, &body);
         }
     }
 }

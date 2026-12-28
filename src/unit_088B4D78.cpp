@@ -14,8 +14,6 @@ typedef unsigned char u8;
 extern "C" {
 extern s32 D_09A2886C;
 extern Unk09A29CD0 D_09A29CD0;
-extern u8 D_09A29CD6;
-extern u8 D_09A29CD7;
 
 extern void memset(void *p, int v, int n);
 extern void *func_088AFE84(void);
@@ -39,9 +37,7 @@ void func_088B4D78(void) {
         }
     }
     if (func_088B66D0((char *) &addr) != 0) {
-        *(Unk09A29CD0_0 *) &D_09A29CD0 = *(Unk09A29CD0_0 *) &addr;
-        D_09A29CD6 = addr.unk6;
-        D_09A29CD7 = addr.unk7;
+        D_09A29CD0 = addr;
         func_088B6B14(0xD);
     }
 }

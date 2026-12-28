@@ -17,7 +17,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char D_09A28E54[];
+extern Unk09A2887C D_09A28E54[];
 extern char D_09A29364[];
 extern u8 D_09A28863;
 extern u8 D_09A28876;
@@ -35,8 +35,8 @@ extern void func_088AFFD0(Unk088AFE78_r *);
 extern s32 func_088B012C(Unk088AFE78_r *);
 extern void func_088B01BC(u8, Unk088AEF64_0 *);
 extern char *func_088B0318(char *, char *);
-extern char *func_088B0324(char *, char *);
-extern char *func_088B0370(char *, char *);
+extern char *func_088B0324(Unk09A291BC *, char *);
+extern char *func_088B0370(Unk09A2889C *, char *);
 extern char *func_088B03BC(u8 *, char *);
 extern void func_088B6B14(s32);
 extern s32 func_088B7A10(Unk088AEF64_0 *);
@@ -81,7 +81,7 @@ void func_088B5968(void) {
     u8 n;
     char *src;
     s32 i;
-    char *p;
+    Unk09A2887C *p;
 
     src = func_088AFE84();
     if (func_088AEFE4(0) == 0) {
@@ -92,12 +92,12 @@ void func_088B5968(void) {
         i = 0;
         if (n > 0) {
             do {
-                src = func_088B0318(p, src);
-                src = func_088B0324(p + 8, src);
-                src = func_088B0370(p + 0x20, src);
-                src = func_088B03BC((u8 *) (p + 0xC5), src);
+                src = func_088B0318((char *)p, src);
+                src = func_088B0324(&p->unk8, src);
+                src = func_088B0370(&p->unk20, src);
+                src = func_088B03BC(&p->unkC5, src);
                 i++;
-                p += 0xC8;
+                p++;
             } while (i < n);
         }
         if (D_09A28876 == 0 && D_09A2886C == 2 && func_088B7A10(&own) == 0) {

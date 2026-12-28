@@ -19,8 +19,8 @@ typedef struct {
 } B8;
 
 typedef struct {
-    s8 b[0xA0];
-} BA0;
+    s16 h[0xB];
+} H11;
 
 typedef struct {
     s16 h[0x23];
@@ -40,40 +40,15 @@ typedef struct {
 } Rec64;
 
 typedef struct {
-    Unk09A29174 unk0;
-    u8 unk6;
-    u8 unk7;
-    Unk09A28884 unk8;
-    u16 unk1A;
-    u8 unk1C;
-    u8 unk1D;
-    u8 pad1E[2];
-    BA0 unk20;
-    u16 unkC0;
-    u8 unkC2;
-    u8 unkC3;
-    u8 padC4[4];
-} RecC8;
-
-typedef struct {
     u8 pad[0x14];
 } Res14;
 
+extern "C" {
 extern u32 D_09A2886C;
 extern s32 D_09A28870;
 extern u8 D_09A28876;
 extern u8 D_09A28877;
-extern Unk09A29174 D_09A2887C;
-extern u8 D_09A28882;
-extern u8 D_09A28883;
-extern Unk09A28884 D_09A28884;
-extern u16 D_09A28896;
-extern u8 D_09A28898;
-extern u8 D_09A28899;
-extern BA0 D_09A2889C;
-extern u16 D_09A2893C;
-extern u8 D_09A2893E;
-extern u8 D_09A2893F;
+extern Unk09A2887C D_09A2887C;
 extern Rec64 D_09A28B98;
 extern Unk09A291BC D_09A291BC;
 extern char D_09A29364;
@@ -83,12 +58,12 @@ extern void func_088B7A50(s32);
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
 extern u16 func_088B650C(void);
-extern s32 func_088B67D0(RecC8 *);
+extern s32 func_088B67D0(Unk09A2887C *);
 extern void func_088B4B94(Res14 *);
-extern void func_088B7860(RecC8 *);
+extern void func_088B7860(Unk09A2887C *);
 
 s32 func_088B3778(char *arg0, char *arg1, char *arg2) {
-    RecC8 rec;
+    Unk09A2887C rec;
     Res14 res;
     Rec64 *g = &D_09A28B98;
 
@@ -112,7 +87,7 @@ s32 func_088B3778(char *arg0, char *arg1, char *arg2) {
     memset(&D_09A28B98, 0, 0x64);
     *(B8 *) g = *(B8 *) &D_09A2887C;
     g->unk58 = func_088B650C();
-    D_09A291BC = *(Unk09A291BC *) arg0;
+    *(H11 *) &D_09A291BC = *(H11 *) arg0;
     if (arg0[0] != 0) {
         g->unk54 = 1;
     }
@@ -122,20 +97,12 @@ s32 func_088B3778(char *arg0, char *arg1, char *arg2) {
     g->unk56 = 1;
     memcpy(g->unk5C, arg0 + 0x68, 8);
     memset(&rec, 0, 0xC8);
-    rec.unk0 = *(Unk09A29174 *) &D_09A2887C;
-    rec.unk6 = D_09A28882;
-    rec.unk7 = D_09A28883;
-    rec.unk8 = D_09A28884;
-    rec.unk1A = D_09A28896;
-    rec.unk1C = D_09A28898;
-    rec.unk1D = D_09A28899;
-    rec.unk20 = D_09A2889C;
-    rec.unkC0 = D_09A2893C;
-    rec.unkC2 = D_09A2893E;
-    rec.unkC3 = D_09A2893F;
+    (Unk09A2887C_0 &) rec = D_09A2887C;
     func_088B67D0(&rec);
     func_088B4B94(&res);
-    func_088B7860((RecC8 *) &D_09A2887C);
+    func_088B7860(&D_09A2887C);
     func_088B6A08(0, arg1, arg2);
     return 0;
+}
+
 }

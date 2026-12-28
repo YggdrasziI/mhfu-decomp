@@ -1,6 +1,7 @@
 /* unit_0889D0E0: 0x0889D0E0-0x0889D244 (ULES01213) */
 #include "unk_net.h"
 #include "unk_main.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned char u8;

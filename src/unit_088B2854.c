@@ -16,12 +16,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct {
-    char unk0[0xC4];
-    u8 unkC4;
-    char padC5[3];
-} Rec;
-
 extern Unk088AFE78_r *func_088AFE78(void);
 extern void memset(void *, s32, s32);
 extern void func_088AFE90(Unk088AFE78_r *, u16);
@@ -30,10 +24,10 @@ extern s32 func_088B012C(Unk088AFE78_r *);
 extern void func_088B01BC(u8, char *);
 extern void func_088AFFE8(Unk088AFE78_r *, u8);
 extern void func_088B0240(Unk088AFE78_r *, char *);
-extern void func_088B0284(Unk088AFE78_r *, char *);
-extern void func_088B02C8(Unk088AFE78_r *, char *);
+extern void func_088B0284(Unk088AFE78_r *, Unk09A291BC *);
+extern void func_088B02C8(Unk088AFE78_r *, Unk09A2889C *);
 
-void func_088B2854(Unk088B21D0_0 *arg0, char *arg1, u8 *arg2, Rec *arg3) {
+void func_088B2854(Unk088B21D0_0 *arg0, char *arg1, u8 *arg2, Unk09A2887C *arg3) {
     s32 i;
     Unk088AFE78_r *h;
     Unk088B21D0_0 id;
@@ -48,9 +42,9 @@ void func_088B2854(Unk088B21D0_0 *arg0, char *arg1, u8 *arg2, Rec *arg3) {
     if (arg2[1] > 0) {
         do {
             func_088AFFE8(h, arg3->unkC4);
-            func_088B0240(h, arg3->unk0);
-            func_088B0284(h, arg3->unk0 + 8);
-            func_088B02C8(h, arg3->unk0 + 0x20);
+            func_088B0240(h, (char *)&arg3->unk0);
+            func_088B0284(h, &arg3->unk8);
+            func_088B02C8(h, &arg3->unk20);
             i++;
             arg3++;
         } while (i < arg2[1]);

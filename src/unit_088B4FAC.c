@@ -30,25 +30,6 @@ typedef struct {
     s8 b[0xA0];
 } BA0;
 
-typedef struct {
-    Unk09A29174 unk0;
-    u8 unk6;
-    u8 unk7;
-    B12 unk8;
-    u16 unk1A;
-    u8 unk1C;
-    u8 unk1D;
-    u8 pad1E[2];
-    BA0 unk20;
-    u16 unkC0;
-    u8 unkC2;
-    u8 unkC3;
-    u8 unkC4;
-    u8 unkC5;
-    u8 unkC6;
-    u8 unkC7;
-} RecC8;
-
 extern s32 D_09A2886C;
 extern u8 D_09A28876;
 extern Unk09A29174 D_09A2887C;
@@ -76,23 +57,23 @@ extern u8 D_09A2917E;
 
 extern s32 memcmp(void *, void *, s32);
 extern void memset(void *, s32, s32);
-extern void func_088AEF64(RecC8 *);
+extern void func_088AEF64(Unk09A2887C *);
 extern void func_088AEF98(Unk09A20602 *);
 extern char *func_088AFE84(void);
-extern char *func_088B0324(B12 *, char *);
-extern s32 func_088B0370(BA0 *, char *);
+extern char *func_088B0324(Unk09A291BC *, char *);
+extern char *func_088B0370(Unk09A2889C *, char *);
 extern char *func_088B03CC(u16 *, char *);
 extern char *func_088B040C(char *, u16, char *);
-extern void func_088B5C30(Unk088B21D0_0 *, RecC8 *, B12 *, BA0 *);
+extern void func_088B5C30(Unk088B21D0_0 *, Unk09A2887C *, Unk09A291BC *, Unk09A2889C *);
 extern void func_088B624C(Unk088B21D0_0 *, u8);
-extern s32 func_088B6768(RecC8 *);
-extern s32 func_088B67D0(RecC8 *);
+extern s32 func_088B6768(Unk09A2887C *);
+extern s32 func_088B67D0(Unk09A2887C *);
 extern u8 func_088B68FC(void);
 extern void func_088B6A80(s32);
-extern void func_088B7860(RecC8 *);
-extern s32 func_088B7C7C(u16, RecC8 *, Unk09A20602 *);
+extern void func_088B7860(Unk09A2887C *);
+extern s32 func_088B7C7C(u16, Unk09A2887C *, Unk09A20602 *);
 
-void func_088B5380(Unk088B21D0_0 *arg0, RecC8 *arg1, u16 arg2);
+void func_088B5380(Unk088B21D0_0 *arg0, Unk09A2887C *arg1, u16 arg2);
 
 /* Byte pairs loaded together then stored together (rec +0x1C/+0x1D,
  * +0xC2/+0xC3, D_09A28882/83): one copy of a two-byte structure each.
@@ -103,7 +84,7 @@ void func_088B4FAC(void) {
     u16 port;
     char key[0x16];
     Unk09A20602 info;
-    RecC8 rec;
+    Unk09A2887C rec;
     Unk088B21D0_0 b58;
     Unk088B21D0_0 b44;
     Unk088B21D0_0 b30;
@@ -159,14 +140,14 @@ void func_088B4FAC(void) {
         func_088B5C30(&b44, &rec, &rec.unk8, &rec.unk20);
         func_088B624C(&b30, D_09A28BEE);
         *(Unk09A29174 *) &D_09A28BFC = *(Unk09A29174 *) &rec;
-        D_09A28C02 = rec.unk6;
-        D_09A28C03 = rec.unk7;
+        D_09A28C02 = rec.unk0.unk6;
+        D_09A28C03 = rec.unk0.unk7;
         *(B12 *) &D_09A28C04 = *(B12 *) &rec.unk8;
-        D_09A28C16 = rec.unk1A;
-        *(AB *) &D_09A28C18 = *(AB *) &rec.unk1C;
+        D_09A28C16 = rec.unk8.unk12;
+        *(AB *) &D_09A28C18 = *(AB *) &rec.unk8.unk14;
         *(BA0 *) &D_09A28C1C = *(BA0 *) &rec.unk20;
-        D_09A28CBC = rec.unkC0;
-        *(AB *) &D_09A28CBE = *(AB *) &rec.unkC2;
+        D_09A28CBC = rec.unk20.unkA0;
+        *(AB *) &D_09A28CBE = *(AB *) &rec.unk20.unkA2;
         D_09A28CC0 = rec.unkC4;
         D_09A28CC1 = rec.unkC5;
         D_09A28CC2 = rec.unkC6;

@@ -4,6 +4,7 @@
  */
 #include "unk_game.h"
 #include "unk_net.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;

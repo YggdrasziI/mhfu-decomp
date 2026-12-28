@@ -17,9 +17,9 @@ extern void func_088AFE90(Unk088AFE78_r *, unsigned short);
 extern void func_088AFFD0(Unk088AFE78_r *);
 extern s32 func_088B012C(Unk088AFE78_r *);
 extern void func_088B01BC(unsigned char, char *);
-extern void func_088B02C8(Unk088AFE78_r *, char *);
+extern void func_088B02C8(Unk088AFE78_r *, Unk09A2889C *);
 
-void func_088B158C(Unk088B21D0_0 *arg0, char *arg1) {
+void func_088B158C(Unk088B21D0_0 *arg0, Unk09A2889C *arg1) {
     Unk088AFE78_r *h;
     Unk088B21D0_0 id;
 

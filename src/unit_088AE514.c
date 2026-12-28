@@ -1,3 +1,4 @@
+#include "unk_types_boot.h"
 /* unit_088AE514: 0x088AE514-0x088AE598 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between unit_088AE508 and unit_088AE598.
@@ -15,7 +16,8 @@ typedef unsigned short u16;
 
 typedef struct {
     char unk0[8];
-    char hdr[0x18];
+    Unk09A291BC hdr;
+    char pad1E[0x2];
     char body[0x42];
     char tail[0xA];
 } Msg;
@@ -25,7 +27,7 @@ extern char D_09A29DEC[];
 extern char *func_088AFE84(void);
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
-extern char *func_088B0324(char *, char *);
+extern char *func_088B0324(Unk09A291BC *, char *);
 extern char *func_088B03CC(char *, char *);
 extern void *func_088B040C(char *, u16, char *);
 extern void func_088B6B14(s32);
@@ -37,7 +39,7 @@ void func_088AE514(void) {
     memset(D_09A29DEC, 0, 0x6C);
     m = (Msg *) D_09A29DEC;
     func_088AEF64((char *) m);
-    n = func_088B0324(m->hdr, n);
+    n = func_088B0324(&m->hdr, n);
     func_088B03CC(m->tail, n);
     func_088B040C(m->body, 0x42, n);
     func_088B6B14(8);

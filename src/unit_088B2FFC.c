@@ -16,25 +16,21 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    char unk0[0xC8];
-} Rec;
-
 extern u8 D_09A29684;
 extern u8 D_09A29685;
-extern Rec D_09A29688[];
+extern Unk09A2887C D_09A29688[];
 extern u8 D_09A299AC;
 extern u8 D_09A299AD;
-extern Rec D_09A299B0[];
+extern Unk09A2887C D_09A299B0[];
 
 extern void memcpy(void *, void *, s32);
-extern s32 func_088B04EC(Rec *);
-extern void func_088B2854(Unk088B21D0_0 *, Rec *, u8 *, Rec *);
+extern s32 func_088B04EC(Unk09A2887C *);
+extern void func_088B2854(Unk088B21D0_0 *, Unk09A2887C *, u8 *, Unk09A2887C *);
 
 void func_088B2FFC(Unk088B48A4_0 *arg0) {
     Unk088B21D0_0 a;
     s32 i;
-    Rec *rec;
+    Unk09A2887C *rec;
 
     arg0->unk22++;
     rec = D_09A29688;

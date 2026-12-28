@@ -24,25 +24,6 @@ typedef struct {
 } BA0;
 
 typedef struct {
-    Unk09A29174 unk0;
-    u8 unk6;
-    u8 unk7;
-    B12 unk8;
-    u16 unk1A;
-    u8 unk1C;
-    u8 unk1D;
-    u8 pad1E[2];
-    BA0 unk20;
-    u16 unkC0;
-    u8 unkC2;
-    u8 unkC3;
-    u8 unkC4;
-    u8 unkC5;
-    u8 unkC6;
-    u8 unkC7;
-} RecC8;
-
-typedef struct {
     u8 a;
     u8 b;
 } AB;
@@ -64,10 +45,10 @@ extern char D_09A28B98[];
 
 extern void func_088AEF64(Unk088AEF64_0 *);
 extern char *func_088AFE84(void);
-extern char *func_088B0318(RecC8 *, char *);
-extern char *func_088B0324(B12 *, char *);
-extern s32 func_088B0370(BA0 *, char *);
-extern s32 func_088B04EC(RecC8 *);
+extern char *func_088B0318(Unk09A2887C *, char *);
+extern char *func_088B0324(Unk09A291BC *, char *);
+extern char *func_088B0370(Unk09A2889C *, char *);
+extern s32 func_088B04EC(Unk09A2887C *);
 extern s32 func_088B0514(void *, void *);
 extern void func_088B6B14(s32);
 
@@ -77,7 +58,7 @@ extern void func_088B6B14(s32);
  * instead of D_09A28C19 / D_09A28CBF (name-only difference). */
 void func_088B5D3C(void) {
     Unk088AEF64_0 own;
-    RecC8 rec;
+    Unk09A2887C rec;
     char *src;
 
     src = func_088AFE84();
@@ -88,14 +69,14 @@ void func_088B5D3C(void) {
     if (func_088B04EC(&rec) != 0) {
         if (func_088B0514(D_09A28B98, &own) == 0) {
             *(Unk09A29174 *) &D_09A28BFC = *(Unk09A29174 *) &rec;
-            D_09A28C02 = rec.unk6;
-            D_09A28C03 = rec.unk7;
+            D_09A28C02 = rec.unk0.unk6;
+            D_09A28C03 = rec.unk0.unk7;
             *(B12 *) &D_09A28C04 = *(B12 *) &rec.unk8;
-            D_09A28C16 = rec.unk1A;
-            D_09A28C18 = *(AB *) &rec.unk1C;
+            D_09A28C16 = rec.unk8.unk12;
+            D_09A28C18 = *(AB *) &rec.unk8.unk14;
             *(BA0 *) &D_09A28C1C = *(BA0 *) &rec.unk20;
-            D_09A28CBC = rec.unkC0;
-            D_09A28CBE = *(AB *) &rec.unkC2;
+            D_09A28CBC = rec.unk20.unkA0;
+            D_09A28CBE = *(AB *) &rec.unk20.unkA2;
             D_09A28CC0 = rec.unkC4;
             D_09A28CC1 = rec.unkC5;
             D_09A28CC2 = rec.unkC6;

@@ -4,6 +4,7 @@
  * on a pointer parameter).
  */
 #include "unk_main.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef signed char s8;

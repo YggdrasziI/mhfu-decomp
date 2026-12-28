@@ -14,30 +14,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 typedef struct {
-    s8 unk0[6];
-} Addr6;
-
-typedef struct {
-    s8 unk0[0xA0];
-} BytesA0;
-
-typedef struct {
-    Addr6 unk0;
-    u8 unk6;
-    u8 unk7;
-    Unk09A28884 unk8;
-    u16 unk1A;
-    u8 unk1C;
-    u8 unk1D;
-    char unk1E[2];
-    BytesA0 unk20;
-    u16 unkC0;
-    u8 unkC2;
-    u8 unkC3;
-    char unkC4[4];
-} UnkC8;
-
-typedef struct {
     u8 unk0;
     u8 unk1;
     u8 unk2;
@@ -49,41 +25,21 @@ extern "C" {
 extern u8 D_09A1FDE0;
 extern char D_09A1FE98;
 extern u8 D_09A28875;
-extern UnkC8 D_09A2887C;
-extern u8 D_09A28882;
-extern u8 D_09A28883;
-extern Unk09A28884 D_09A28884;
-extern u16 D_09A28896;
-extern u8 D_09A28898;
-extern u8 D_09A28899;
-extern BytesA0 D_09A2889C;
-extern u16 D_09A2893C;
-extern u8 D_09A2893E;
-extern u8 D_09A2893F;
+extern Unk09A2887C_0 D_09A2887C;
 
 extern void memset(void *p, int v, int n);
-extern s32 func_088AF848(UnkC8 *);
+extern s32 func_088AF848(Unk09A2887C *);
 extern void func_088B1204(Unk14 *);
 
 void func_088B0FF8(Unk088B48A4_0 *arg0) {
     Unk14 state;
-    UnkC8 copy;
+    Unk09A2887C copy;
 
     (arg0->unk22)++;
     D_09A28875 = 0;
     if (D_09A1FDE0 == 1) {
         memset(&D_09A1FE98, 0, 0x320);
-        *(Addr6 *) &copy = *(Addr6 *) &D_09A2887C;
-        copy.unk6 = D_09A28882;
-        copy.unk7 = D_09A28883;
-        copy.unk8 = D_09A28884;
-        copy.unk1A = D_09A28896;
-        copy.unk1C = D_09A28898;
-        copy.unk1D = D_09A28899;
-        copy.unk20 = D_09A2889C;
-        copy.unkC0 = D_09A2893C;
-        copy.unkC2 = D_09A2893E;
-        copy.unkC3 = D_09A2893F;
+        (Unk09A2887C_0 &) copy = D_09A2887C;
         func_088AF848(&copy);
         arg0->unkC = 0x5A;
         func_088B1204(&state);

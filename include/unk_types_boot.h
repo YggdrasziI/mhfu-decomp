@@ -447,8 +447,24 @@ typedef struct Unk09A28884 {
 } Unk09A28884; /* 0x12 bytes */
 
 /* D_09A2889C, func_088AFA2C (parameter 2) */
+typedef struct Unk09A2889C_0 {
+    /* 0x0 */ signed char unk0[160];
+} Unk09A2889C_0; /* 0xA0 bytes */
+
 typedef struct Unk09A2889C {
-    /* 0x0 */ short unk0[82];
+    /* 0x0 */ Unk09A2889C_0 unk0;
+    /* 0xA0 */ unsigned short unkA0; /* length */
+    /* 0xA2 */ unsigned char unkA2;
+    /* 0xA3 */ unsigned char unkA3;
+#ifdef __cplusplus
+    Unk09A2889C &operator=(const Unk09A2889C &o) {
+        *(Unk09A2889C_0 *) &unk0 = *(Unk09A2889C_0 *) &o.unk0;
+        unkA0 = o.unkA0;
+        unkA2 = o.unkA2;
+        unkA3 = o.unkA3;
+        return *this;
+    }
+#endif
 } Unk09A2889C; /* 0xA4 bytes */
 
 typedef struct Unk09A29CD0_0 {
@@ -460,6 +476,14 @@ typedef struct Unk09A29CD0 {
     /* 0x0 */ Unk09A29CD0_0 unk0;
     /* 0x6 */ unsigned char unk6;
     /* 0x7 */ unsigned char unk7;
+#ifdef __cplusplus
+    Unk09A29CD0 &operator=(const Unk09A29CD0 &o) {
+        *(Unk09A29CD0_0 *) &unk0 = *(Unk09A29CD0_0 *) &o.unk0;
+        unk6 = o.unk6;
+        unk7 = o.unk7;
+        return *this;
+    }
+#endif
 } Unk09A29CD0; /* 0x8 bytes */
 
 /* func_088B6964 (parameter 2), func_088B1668 (parameter 2) */
@@ -578,10 +602,51 @@ typedef struct Unk09A291BC_0 {
 /* D_09A291BC, func_088B4E54 (parameter 3) */
 typedef struct Unk09A291BC {
     /* 0x0 */ Unk09A291BC_0 unk0;
-    /* 0x12 */ unsigned short unk12;
+    /* 0x12 */ unsigned short unk12; /* length */
     /* 0x14 */ unsigned char unk14;
     /* 0x15 */ unsigned char unk15;
+#ifdef __cplusplus
+    Unk09A291BC &operator=(const Unk09A291BC &o) {
+        *(Unk09A291BC_0 *) &unk0 = *(Unk09A291BC_0 *) &o.unk0;
+        unk12 = o.unk12;
+        unk14 = o.unk14;
+        unk15 = o.unk15;
+        return *this;
+    }
+#endif
 } Unk09A291BC; /* 0x16 bytes */
+
+/* D_09A2887C: a console, with its address and the two texts it sends */
+#ifdef __cplusplus
+struct Unk09A2887C_0 {
+    /* 0x0 */ Unk09A29CD0 unk0;
+    /* 0x8 */ Unk09A291BC unk8;
+    char pad1E[0x2];
+    /* 0x20 */ Unk09A2889C unk20;
+    Unk09A2887C_0 &operator=(const Unk09A2887C_0 &o) {
+        unk0 = o.unk0;
+        unk8 = o.unk8;
+        unk20 = o.unk20;
+        return *this;
+    }
+};
+struct Unk09A2887C : public Unk09A2887C_0 {
+#else
+typedef struct Unk09A2887C {
+    /* 0x0 */ Unk09A29CD0 unk0;
+    /* 0x8 */ Unk09A291BC unk8;
+    char pad1E[0x2];
+    /* 0x20 */ Unk09A2889C unk20;
+#endif
+    /* 0xC4 */ unsigned char unkC4;
+    /* 0xC5 */ unsigned char unkC5;
+    /* 0xC6 */ unsigned char unkC6;
+    /* 0xC7 */ unsigned char unkC7;
+#ifdef __cplusplus
+};
+#else
+} Unk09A2887C; /* 0xC8 bytes */
+#endif
 
 /* func_088AD1EC, func_088AD378 (parameter 1). One block of a memory area. */
 typedef struct Unk088AD1EC_0_C {

@@ -21,42 +21,24 @@ typedef unsigned short u16;
 typedef int s32;
 
 
-typedef struct {
-    s16 h[0xB];
-} Part16;
-
-typedef struct {
-    s16 h[0x52];
-} PartA4;
-
-typedef struct {
-    char unk0[8];
-    Part16 unk8;
-    char pad1E[2];
-    PartA4 unk20;
-    u8 unkC4;
-    u8 unkC5;
-    char padC6[2];
-} Rec;
-
-extern Rec D_09A29364[];
+extern Unk09A2887C D_09A29364[];
 extern u16 D_09A28BF0;
 extern u8 D_09A299A9;
 
-extern s32 func_088B04B4(Rec *);
-extern s32 func_088B04EC(Rec *);
-extern Rec *func_088B34AC(Rec *);
-extern void func_088B2300(Unk088B21D0_0 *, Rec *, s32);
-extern void func_088B25B4(Unk088B21D0_0 *, Rec *, s32);
-extern s32 func_088B3594(Rec *);
+extern s32 func_088B04B4(Unk09A2887C *);
+extern s32 func_088B04EC(Unk09A2887C *);
+extern Unk09A2887C *func_088B34AC(Unk09A2887C *);
+extern void func_088B2300(Unk088B21D0_0 *, Unk09A2887C *, s32);
+extern void func_088B25B4(Unk088B21D0_0 *, Unk09A2887C *, s32);
+extern s32 func_088B3594(Unk09A2887C *);
 
 void func_088B2C20(Unk088B48A4_0 *arg0) {
     Unk088B21D0_0 a;
     Unk088B21D0_0 b;
-    Rec *slot;
+    Unk09A2887C *slot;
     s32 i;
     u8 n;
-    Rec *rec;
+    Unk09A2887C *rec;
 
     arg0->unk22++;
     *(s32 *) ((char *)arg0 + 0x10) = 0;
