@@ -13,14 +13,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
+extern Unk09A0E3B0 D_09A0E3B0;
 extern char D_09A0E3A0;
-extern s32 D_09A0E3B0;
-extern s32 D_09A0E3B4;
-extern s32 D_09A0E3B8;
-extern s32 D_09A0E3BC;
-extern s32 D_09A0E3C0;
-extern s32 D_09A0E3C4;
-extern s32 D_09A0E3C8;
 extern Unk09A0E3CC D_09A0E3CC[32];
 
 extern int memset(void *, s32, s32);
@@ -51,14 +45,14 @@ void func_088A4184(void) {
         var_s1 += 1;
         var_s0 += 1;
     } while (var_s1 < 0x20);
-    memset(&D_09A0E3B0, 0, 0x1C);
-    D_09A0E3B0 = -1;
-    D_09A0E3B4 = 0;
-    D_09A0E3B8 = 0;
-    D_09A0E3BC = 0;
-    D_09A0E3C0 = 0;
-    D_09A0E3C4 = 1;
-    D_09A0E3C8 = 0;
+    memset(&D_09A0E3B0, 0, sizeof(Unk09A0E3B0));
+    D_09A0E3B0.unk0.unk0[0] = -1;
+    D_09A0E3B0.unk0.unk0[1] = 0;
+    D_09A0E3B0.unk0.unk0[2] = 0;
+    D_09A0E3B0.unk0.unk0[3] = 0;
+    D_09A0E3B0.unk10.unk0[0] = 0;
+    D_09A0E3B0.unk10.unk0[1] = 1;
+    D_09A0E3B0.unk10.unk0[2] = 0;
 }
 
 Unk09A0E3CC *func_088A4248(u32 arg0) {

@@ -3,15 +3,14 @@
  * Bounds (hypothesis): 3 small functions between code still in assembly.
  */
 
-#include <stdio.h>
-#include "jpeg-6b/jpeglib.h"
+#include "unk_jpeg.h"
 
-extern const JOCTET *D_09A521A0;
-extern size_t D_09A521A4;
+extern Unk09A52184 D_09A52184;
+
 
 boolean func_088EF380(j_decompress_ptr cinfo) {
-    cinfo->src->bytes_in_buffer = D_09A521A4;
-    cinfo->src->next_input_byte = D_09A521A0;
+    cinfo->src->bytes_in_buffer = D_09A52184.unk20;
+    cinfo->src->next_input_byte = D_09A52184.unk1C;
     return TRUE;
 }
 

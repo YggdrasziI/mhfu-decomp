@@ -11,7 +11,6 @@ extern s32 func_088AD0D4(s32);
 extern s32 func_088AAFA4(s32, char *, u16, Packet *, s16);
 extern s32 func_088A8048(Session *, char *, s32, s32);
 extern char D_09A0FDC8;
-extern char D_09A11F76[];
 
 /* Speed mode puts the packet in $s6 and the length read-back in $s1; this
  * declaration order (found by search) fixes the loop registers, and `off = 0`
@@ -53,7 +52,7 @@ s32 func_088A7860(Session *arg0) {
     pkt = (u8 *) &D_09A11F70;
     pkt[1] = 3;
     pkt[2] = arg0->self;
-    dst = D_09A11F76;
+    dst = D_09A11F70.data;
     off = 0;
     while (room > 0 && off < g->pos) {
         memcpy(t, g->buf + off, 4);

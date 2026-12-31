@@ -4,24 +4,20 @@
  * (decomp.toml [compiler.dirs."src/gcc404"]).
  */
 
-typedef struct Node {
-    struct Node *next;
-    int vals[32];
-    int keys[32];
-} Node;
+#include "unk_thread_keys.h"
 
-extern Node D_089CBADC;
+extern Unk089CBADC D_089CBADC;
 extern int sceKernelCpuSuspendIntr(void);
 extern void sceKernelCpuResumeIntr(int);
 int func_0880C7E0(char *r) {
     int key = *(int *)(r + 0x37C);
     int s = sceKernelCpuSuspendIntr();
-    Node *n;
+    Unk089CBADC *n;
 
-    for (n = &D_089CBADC; n != 0; n = n->next) {
-        if (n->keys[key % 32] == key) {
-            n->vals[key % 32] = 0;
-            n->keys[key % 32] = 0;
+    for (n = &D_089CBADC; n != 0; n = n->unk0) {
+        if (n->unk84[key % 32] == key) {
+            n->unk4[key % 32] = 0;
+            n->unk84[key % 32] = 0;
             sceKernelCpuResumeIntr(s);
             return key;
         }

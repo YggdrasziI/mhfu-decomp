@@ -19,7 +19,6 @@ extern s32 func_088AD0D4(s32);
 extern s32 func_088AAD58(s32, u8 *, s16);
 extern void func_088A84B4(Session *, s32, u8);
 extern s32 func_088A8048(Session *, char *, s32, s32);
-extern char D_09A11F76[];
 
 
 /* `len = 6; dst = ...; pkt[2] = ...` in this order schedules the setup; the
@@ -55,7 +54,7 @@ s32 func_088A812C(Session *arg0, Store *g, s32 arg2) {
     pkt = (u8 *) &D_09A11F70;
     pkt[1] = type & 0xF;
     len = 6;
-    dst = D_09A11F76;
+    dst = D_09A11F70.data;
     pkt[2] = arg0->self;
     if ((1.0f + *(float *) arg0->unk6C < arg0->unk78 && g->pos > 0) ||
         2.0f + *(float *) arg0->unk6C < arg0->unk78) {

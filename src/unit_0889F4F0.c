@@ -7,13 +7,13 @@
 
 typedef int s32;
 
+extern Unk09A0C5D8 D_09A0C5D8;
 extern Unk09A0C638 *D_09A0C5D4;
-extern s32 D_09A0C5DC;
 
 Unk09A0C838 *func_0889F4F0(void) {
     Unk09A0C638 *temp_v1;
 
-    if (D_09A0C5DC == 0) {
+    if (D_09A0C5D8.unk4 == 0) {
         return 0;
     }
     if (D_09A0C5D4 == 0) {

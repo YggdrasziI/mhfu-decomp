@@ -4,7 +4,6 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern u8 D_09A0E3A0[];
-extern u8 D_09A0E3A1;
 
 void func_088A412C(void) {
     u32 i;
@@ -12,5 +11,5 @@ void func_088A412C(void) {
     for (i = 0; i < 16; i++) {
         D_09A0E3A0[i] = 0;
     }
-    D_09A0E3A1 = 5;
+    D_09A0E3A0[1] = 5;
 }

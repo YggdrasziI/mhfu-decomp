@@ -6,45 +6,35 @@
  * copies.
  */
 
+#include "unk_snddrv.h"
+
 typedef int s32;
 
-typedef struct {
-    s32 v[4];
-} W4;
-
-typedef struct {
-    s32 v[3];
-} W3;
-
-typedef struct {
-    W4 a;
-    W3 b;
-} Rec;
 
 extern s32 func_08897738(s32);
 extern s32 func_088977BC(s32, s32);
 extern s32 func_088976A4(s32, s32);
 extern s32 func_08897610(s32, s32);
 
-extern Rec D_09A0E3B0;
+extern Unk09A0E3B0 D_09A0E3B0;
 
-void func_088A4504(Rec *arg0) {
-    if (D_09A0E3B0.a.v[0] != arg0->a.v[0]) {
-        func_08897738(arg0->a.v[0]);
+void func_088A4504(Unk09A0E3B0 *arg0) {
+    if (D_09A0E3B0.unk0.unk0[0] != arg0->unk0.unk0[0]) {
+        func_08897738(arg0->unk0.unk0[0]);
     }
-    if (D_09A0E3B0.a.v[1] != arg0->a.v[1] || D_09A0E3B0.a.v[2] != arg0->a.v[2]) {
-        func_088977BC(arg0->a.v[1], arg0->a.v[2]);
+    if (D_09A0E3B0.unk0.unk0[1] != arg0->unk0.unk0[1] || D_09A0E3B0.unk0.unk0[2] != arg0->unk0.unk0[2]) {
+        func_088977BC(arg0->unk0.unk0[1], arg0->unk0.unk0[2]);
     }
-    if (D_09A0E3B0.a.v[3] != arg0->a.v[3] || D_09A0E3B0.b.v[0] != arg0->b.v[0]) {
-        if (arg0->a.v[0] != -1) {
-            func_088976A4(arg0->a.v[3], arg0->b.v[0]);
+    if (D_09A0E3B0.unk0.unk0[3] != arg0->unk0.unk0[3] || D_09A0E3B0.unk10.unk0[0] != arg0->unk10.unk0[0]) {
+        if (arg0->unk0.unk0[0] != -1) {
+            func_088976A4(arg0->unk0.unk0[3], arg0->unk10.unk0[0]);
         } else {
             func_088976A4(0, 0);
         }
     }
-    if (D_09A0E3B0.b.v[1] != arg0->b.v[1] || D_09A0E3B0.b.v[2] != arg0->b.v[2]) {
-        func_08897610(arg0->b.v[1], arg0->b.v[2]);
+    if (D_09A0E3B0.unk10.unk0[1] != arg0->unk10.unk0[1] || D_09A0E3B0.unk10.unk0[2] != arg0->unk10.unk0[2]) {
+        func_08897610(arg0->unk10.unk0[1], arg0->unk10.unk0[2]);
     }
-    D_09A0E3B0.a = arg0->a;
-    D_09A0E3B0.b = arg0->b;
+    D_09A0E3B0.unk0 = arg0->unk0;
+    D_09A0E3B0.unk10 = arg0->unk10;
 }

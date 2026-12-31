@@ -5,9 +5,7 @@
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_09A0B5BC;
-extern s32 D_09A0B5C4;
-extern s32 D_09A0B5C8;
+extern Unk09A0B5BC D_09A0B5BC;
 extern char D_089B20DC[];
 extern char D_089B20E4[];
 extern char D_089B20EC[];
@@ -25,8 +23,8 @@ s32 func_0889F0D8(s32 arg0, void *src, s32 size) {
     state = sceKernelSuspendDispatchThread();
     switch (arg0) {
     case 0:
-        q = (Unk09A0B5BC *)&D_09A0B5BC;
-        if (D_09A0B5C4 == D_09A0B5C8) {
+        q = &D_09A0B5BC;
+        if (D_09A0B5BC.unk8 == D_09A0B5BC.unkC) {
             printf(D_089B20DC);
             printf(D_089B20E4);
             printf(D_089B20EC);

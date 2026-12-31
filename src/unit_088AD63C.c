@@ -12,13 +12,9 @@
 typedef unsigned short u16;
 typedef int s32;
 
+extern Unk09A1FC44 D_09A1FC50;
+extern Unk09A1FC44 D_09A1FC44;
 extern Unk09A1FC5C D_09A1FC5C[];
-extern char D_09A1FC50[];
-extern char D_09A1FC44[];
-extern s32 D_09A1FC54;
-extern char *D_09A1FC58;
-extern s32 D_09A1FC48;
-extern char *D_09A1FC4C;
 extern char D_09A1F844[];
 extern char D_09A1DC44[];
 
@@ -27,14 +23,14 @@ extern void memcpy(void *, const void *, s32);
 
 void func_088AD63C(void *mac) {
     memset(D_09A1FC5C, 0, 0x180);
-    memset(D_09A1FC50, 0, 0xC);
-    memset(D_09A1FC44, 0, 0xC);
+    memset(&D_09A1FC50, 0, 0xC);
+    memset(&D_09A1FC44, 0, 0xC);
     memcpy(D_09A1FC5C, mac, 6);
     D_09A1FC5C[0].unk10 = 1;
     D_09A1FC5C[0].unk14 = 2;
     D_09A1FC5C[0].unk16 = 0xAAAA;
-    D_09A1FC54 = 0x400;
-    D_09A1FC58 = D_09A1F844;
-    D_09A1FC48 = 0x1C00;
-    D_09A1FC4C = D_09A1DC44;
+    D_09A1FC50.unk4 = 0x400;
+    D_09A1FC50.unk8 = D_09A1F844;
+    D_09A1FC44.unk4 = 0x1C00;
+    D_09A1FC44.unk8 = D_09A1DC44;
 }

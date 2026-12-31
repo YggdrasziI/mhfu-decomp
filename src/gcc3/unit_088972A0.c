@@ -5,29 +5,27 @@
  * Sony GCC 3.3.3 (decomp.toml [compiler.dirs."src/gcc3"]).
  */
 
+#include "unk_sas.h"
+
 typedef unsigned int u32;
 
-typedef struct SasCore {
-    char data[0xE40];
-} SasCore;
-
 extern int D_08A8B1EC; /* 1 once the core is ready */
-extern SasCore D_08A8B200;
+extern Unk08A8B200 D_08A8B200;
 
-extern int __sceSasCore(SasCore*, void*);
-extern int __sceSasInit(SasCore*, int, int, int, int);
-extern int __sceSasSetPitch(SasCore*, int, int);
-extern int __sceSasSetSimpleADSR(SasCore*, int, int, int);
-extern int __sceSasSetVolume(SasCore*, int, int, int, int, int);
-extern int __sceSasSetKeyOn(SasCore*, int);
-extern int __sceSasSetKeyOff(SasCore*, int);
-extern int __sceSasSetVoice(SasCore*, int, void*, int, int);
-extern u32 __sceSasGetEndFlag(SasCore*);
-extern int __sceSasGetOutputmode(SasCore*);
-extern int __sceSasRevVON(SasCore*, int, int);
-extern int __sceSasRevEVOL(SasCore*, int, int);
-extern int __sceSasRevType(SasCore*, int);
-extern int __sceSasRevParam(SasCore*, int, int);
+extern int __sceSasCore(Unk08A8B200*, void*);
+extern int __sceSasInit(Unk08A8B200*, int, int, int, int);
+extern int __sceSasSetPitch(Unk08A8B200*, int, int);
+extern int __sceSasSetSimpleADSR(Unk08A8B200*, int, int, int);
+extern int __sceSasSetVolume(Unk08A8B200*, int, int, int, int, int);
+extern int __sceSasSetKeyOn(Unk08A8B200*, int);
+extern int __sceSasSetKeyOff(Unk08A8B200*, int);
+extern int __sceSasSetVoice(Unk08A8B200*, int, void*, int, int);
+extern u32 __sceSasGetEndFlag(Unk08A8B200*);
+extern int __sceSasGetOutputmode(Unk08A8B200*);
+extern int __sceSasRevVON(Unk08A8B200*, int, int);
+extern int __sceSasRevEVOL(Unk08A8B200*, int, int);
+extern int __sceSasRevType(Unk08A8B200*, int);
+extern int __sceSasRevParam(Unk08A8B200*, int, int);
 
 #define C (&D_08A8B200)
 #define CHECK if (D_08A8B1EC == 0) return 0x80420100

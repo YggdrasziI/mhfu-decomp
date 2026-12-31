@@ -374,6 +374,30 @@ typedef struct Unk09A1DB60 {
     /* 0x14 */ int unk14;
 } Unk09A1DB60; /* 0x18 bytes */
 
+/* network settings screen of the system, D_09A1DB0C; the names are those of its public description */
+typedef struct Unk09A1DB0C {
+    /* 0x0 */ int unk0; /* size */
+    /* 0x4 */ int unk4; /* language */
+    /* 0x8 */ int unk8; /* buttonSwap */
+    /* 0xC */ int unkC; /* graphicsThread */
+    /* 0x10 */ int unk10; /* accessThread */
+    /* 0x14 */ int unk14; /* fontThread */
+    /* 0x18 */ int unk18; /* soundThread */
+    /* 0x1C */ int unk1C; /* result */
+    /* 0x20 */ int unk20[4]; /* reserved */
+    /* 0x30 */ int unk30; /* action */
+    /* 0x34 */ void *unk34; /* adhocparam */
+    /* 0x38 */ int unk38; /* hotspot */
+    /* 0x3C */ int unk3C; /* hotspot_connected */
+    /* 0x40 */ int unk40; /* wifisp */
+} Unk09A1DB0C; /* 0x44 bytes */
+
+/* a function called when the network changes; D_09A1DB78[8] */
+typedef struct Unk09A1DB78 {
+    /* 0x0 */ void (*unk0)(int, int, void *);
+    /* 0x4 */ void *unk4;
+} Unk09A1DB78;
+
 /* D_09A1FC5C */
 typedef struct Unk09A1FC5C {
     /* 0x0 */ unsigned char unk0[6];
@@ -382,6 +406,13 @@ typedef struct Unk09A1FC5C {
     /* 0x14 */ unsigned short unk14; /* active */
     /* 0x16 */ unsigned short unk16;
 } Unk09A1FC5C; /* 0x18 bytes */
+
+/* D_09A1FC44: what is to be sent; D_09A1FC50: the same for the other kind of socket */
+typedef struct Unk09A1FC44 {
+    /* 0x0 */ int unk0; /* bytes in use */
+    /* 0x4 */ unsigned int unk4; /* size of the buffer */
+    /* 0x8 */ char *unk8;
+} Unk09A1FC44;
 
 /* D_09A28884 */
 typedef struct Unk09A28884 {
@@ -432,6 +463,23 @@ typedef struct Unk09A29CD0 {
 typedef struct Unk09A29D44 {
     /* 0x0 */ short unk0[82];
 } Unk09A29D44; /* 0xA4 bytes */
+
+/* the text field of the keyboard of the system, D_09A521B4 */
+typedef struct Unk09A521B4 {
+    /* 0x0 */ int unk0;
+    /* 0x4 */ int unk4;
+    /* 0x8 */ int unk8;
+    /* 0xC */ int unkC;
+    /* 0x10 */ int unk10; /* kind of characters */
+    /* 0x14 */ int unk14;
+    /* 0x18 */ int unk18;
+    /* 0x1C */ unsigned short *unk1C;
+    /* 0x20 */ unsigned short *unk20; /* text at the start */
+    /* 0x24 */ int unk24; /* size of the text */
+    /* 0x28 */ unsigned short *unk28; /* text typed */
+    /* 0x2C */ int unk2C; /* 2: typed */
+    /* 0x30 */ int unk30; /* longest text */
+} Unk09A521B4; /* 0x34 bytes */
 
 /* D_09A521E8 */
 typedef struct Unk09A521E8 {

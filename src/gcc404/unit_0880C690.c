@@ -9,13 +9,9 @@
  * suspended; a new node when every slot of this rank is taken. Returns -1 if the key
  * is already there, 0 otherwise. */
 
-typedef struct Node {
-    /* 0x00 */ struct Node *next;
-    /* 0x04 */ int vals[32];
-    /* 0x84 */ int keys[32];
-} Node; /* size 0x104 */
+#include "unk_thread_keys.h"
 
-extern Node D_089CBADC;
+extern Unk089CBADC D_089CBADC;
 extern void *_impure_ptr;
 extern int sceKernelCpuSuspendIntr(void);
 extern void sceKernelCpuResumeIntr(int);
@@ -25,33 +21,33 @@ extern void *memset(void *, int, unsigned);
 int func_0880C690(int key, char *reent) {
     int s;
     int i;
-    Node *n;
-    Node *last;
+    Unk089CBADC *n;
+    Unk089CBADC *last;
     s = sceKernelCpuSuspendIntr();
     i = key % 32;
     *(int *)(reent + 0x37C) = key;
     n = &D_089CBADC;
     do {
-        if (n->keys[i] == 0) {
-            n->keys[i] = key;
-            n->vals[i] = (int)reent;
+        if (n->unk84[i] == 0) {
+            n->unk84[i] = key;
+            n->unk4[i] = (int)reent;
             break;
         }
-        if (n->keys[i] == key) {
+        if (n->unk84[i] == key) {
             sceKernelCpuResumeIntr(s);
             return -1;
         }
         last = n;
-        n = n->next;
+        n = n->unk0;
     } while (n != 0);
     sceKernelCpuResumeIntr(s);
     if (n == 0) {
-        n = _malloc_r(_impure_ptr, sizeof(Node));
-        memset(n, 0, sizeof(Node));
-        n->keys[i] = key;
-        n->vals[i] = (int)reent;
+        n = _malloc_r(_impure_ptr, sizeof(Unk089CBADC));
+        memset(n, 0, sizeof(Unk089CBADC));
+        n->unk84[i] = key;
+        n->unk4[i] = (int)reent;
         s = sceKernelCpuSuspendIntr();
-        last->next = n;
+        last->unk0 = n;
         sceKernelCpuResumeIntr(s);
     }
     return 0;

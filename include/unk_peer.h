@@ -88,7 +88,7 @@ typedef struct {
 
 typedef struct {
     s32 len;
-    s16 cap;
+    s32 cap;
     char *buf;
 } RecvBuf;
 

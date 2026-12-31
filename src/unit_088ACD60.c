@@ -13,13 +13,8 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
 
-typedef struct {
-    void (*fn)(s32, s32, void *);
-    void *arg;
-} Handler;
-
 extern Unk09A1DB60 D_09A1DB60;
-extern Handler D_09A1DB78[8];
+extern Unk09A1DB78 D_09A1DB78[8];
 extern s32 D_09A1DBB8;
 extern u8 D_09A1DBBC;
 extern u8 D_09A1DBBD;
@@ -55,11 +50,11 @@ void func_088ACD88(void) {
 
 s32 func_088ACE0C(void) {
     u32 i;
-    Handler *h;
+    Unk09A1DB78 *h;
 
     for (i = 0, h = D_09A1DB78; i < 8; i++, h++) {
-        if (h->fn != 0) {
-            h->fn(0, 6, h->arg);
+        if (h->unk0 != 0) {
+            h->unk0(0, 6, h->unk4);
         }
     }
     sceKernelExitGame();
@@ -68,48 +63,48 @@ s32 func_088ACE0C(void) {
 
 s32 func_088ACE74(s32 unused, s32 flags) {
     u32 i0;
-    Handler *h0;
-    Handler *h1;
+    Unk09A1DB78 *h0;
+    Unk09A1DB78 *h1;
     u32 i1;
-    Handler *h2;
+    Unk09A1DB78 *h2;
     u32 i2;
-    Handler *h3;
+    Unk09A1DB78 *h3;
     u32 i3;
-    Handler *h4;
+    Unk09A1DB78 *h4;
     u32 i4;
 
     if (flags & 0x80000) {
         for (i0 = 0, h0 = D_09A1DB78; i0 < 8; i0++, h0++) {
-            if (h0->fn != 0) {
-                h0->fn(0, 1, h0->arg);
+            if (h0->unk0 != 0) {
+                h0->unk0(0, 1, h0->unk4);
             }
         }
     }
     if (flags & 0x10000) {
         for (i1 = 0, h1 = D_09A1DB78; i1 < 8; i1++, h1++) {
-            if (h1->fn != 0) {
-                h1->fn(0, 2, h1->arg);
+            if (h1->unk0 != 0) {
+                h1->unk0(0, 2, h1->unk4);
             }
         }
     }
     if (flags & 0x20000) {
         for (i2 = 0, h2 = D_09A1DB78; i2 < 8; i2++, h2++) {
-            if (h2->fn != 0) {
-                h2->fn(0, 3, h2->arg);
+            if (h2->unk0 != 0) {
+                h2->unk0(0, 3, h2->unk4);
             }
         }
     }
     if (flags & 0x40000) {
         for (i3 = 0, h3 = D_09A1DB78; i3 < 8; i3++, h3++) {
-            if (h3->fn != 0) {
-                h3->fn(0, 4, h3->arg);
+            if (h3->unk0 != 0) {
+                h3->unk0(0, 4, h3->unk4);
             }
         }
     }
     if (flags & 0x100) {
         for (i4 = 0, h4 = D_09A1DB78; i4 < 8; i4++, h4++) {
-            if (h4->fn != 0) {
-                h4->fn(0, 5, h4->arg);
+            if (h4->unk0 != 0) {
+                h4->unk0(0, 5, h4->unk4);
             }
         }
     }

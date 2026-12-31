@@ -173,6 +173,26 @@ typedef struct Unk09A0B5D0 {
     } unk24; /* 0x24 */
 } Unk09A0B5D0;
 
+/* what func_088A4504 sent last, D_09A0E3B0; the copy goes by its two parts */
+typedef struct Unk09A0E3B0_0 {
+    /* 0x0 */ int unk0[4];
+} Unk09A0E3B0_0;
+
+typedef struct Unk09A0E3B0_10 {
+    /* 0x0 */ int unk0[3];
+} Unk09A0E3B0_10;
+
+typedef struct Unk09A0E3B0 {
+    /* 0x0 */ Unk09A0E3B0_0 unk0;
+    /* 0x10 */ Unk09A0E3B0_10 unk10;
+} Unk09A0E3B0;
+
+/* D_09A0B56C */
+typedef struct Unk09A0B56C {
+    /* 0x0 */ int unk0;
+    /* 0x4 */ int unk4[16];
+} Unk09A0B56C;
+
 /* queue of messages, D_09A0B5BC */
 typedef struct Unk09A0B5BC {
     /* 0x0 */ unsigned int unk0; /* next one to write */

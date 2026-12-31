@@ -46,9 +46,6 @@ extern Unk09A0B544 *D_09A0B544;
 extern Unk09CFBC28 *D_09CFBC28;
 extern Unk08A62C7C *D_08A62C7C;
 extern u8 D_08A62C8C[];
-extern u8 D_08A62C8D;
-extern u8 D_08A62C8E;
-extern u8 D_08A62C8F;
 extern char D_08A5C440[];
 
 extern void *memset(void *, int, unsigned int);
@@ -346,9 +343,9 @@ void func_09A8E188_lobby_task(Unk09B22D70_A780 *self) {
                 D_089CC438->unk38A = rec->unkF;
                 D_089CC438->unk38B = rec->unk10;
                 D_08A62C8C[0] = rec->unkB;
-                D_08A62C8D = rec->unkC;
-                D_08A62C8E = rec->unkD;
-                D_08A62C8F = rec->unkE;
+                D_08A62C8C[1] = rec->unkC;
+                D_08A62C8C[2] = rec->unkD;
+                D_08A62C8C[3] = rec->unkE;
                 for (i = 4; i < 15; i++) {
                     D_08A62C8C[i] = 0;
                 }

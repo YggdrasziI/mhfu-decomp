@@ -11,7 +11,7 @@
  * The length is taken as an s32 and narrowed into an s16 local, with a
  * fresh (s16) cast for the payload copy: the original keeps the raw
  * argument in a saved register and sign-extends it again there. The size
- * word is read through its own symbol D_09A1FC48 (as in unit_088AD63C).
+ * word is read through the global (as in unit_088AD63C).
  */
 #include "unk_types_boot.h"
 
@@ -33,28 +33,21 @@ typedef struct {
     u32 unk20;
 } Header;
 
-typedef struct {
-    s32 len;
-    u32 size;
-    char *data;
-} Queue;
-
-extern Queue D_09A1FC44;
+extern Unk09A1FC44 D_09A1FC44;
 extern Unk09A1FC5C D_09A1FC5C[];
 
 extern u32 func_088AD0F8(u32);
 extern void memcpy(void *, const void *, s32);
-extern u32 D_09A1FC48;
 s32 func_088ADA44(s32 id, u8 *mac, u16 port, void *data, s32 len, u16 count) {
     u32 seq;
     Header hdr;
-    Queue *q;
+    Unk09A1FC44 *q;
     s32 n;
     s16 l;
 
     q = &D_09A1FC44;
     l = len;
-    if (D_09A1FC48 < D_09A1FC44.len + l + 0x24) {
+    if (D_09A1FC44.unk4 < D_09A1FC44.unk0 + l + 0x24) {
         return -0xC;
     }
     hdr.time_lo = 0;
@@ -70,11 +63,11 @@ s32 func_088ADA44(s32 id, u8 *mac, u16 port, void *data, s32 len, u16 count) {
         seq = func_088AD0F8(D_09A1FC5C[0].unk10);
         D_09A1FC5C[0].unk10 += n;
     }
-    memcpy(q->data + q->len, &hdr, 0x20);
-    q->len += 0x20;
-    memcpy(q->data + q->len, &seq, 4);
-    q->len += 4;
-    memcpy(q->data + q->len, data, (s16)len);
-    q->len += l;
+    memcpy(q->unk8 + q->unk0, &hdr, 0x20);
+    q->unk0 += 0x20;
+    memcpy(q->unk8 + q->unk0, &seq, 4);
+    q->unk0 += 4;
+    memcpy(q->unk8 + q->unk0, data, (s16)len);
+    q->unk0 += l;
     return l;
 }

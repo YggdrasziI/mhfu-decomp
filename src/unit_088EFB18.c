@@ -16,7 +16,7 @@ typedef unsigned int u32;
 /* The keyboard's field description (0x34 bytes) and the parameter block of
  * sceUtilityOskInitStart (0x40 bytes), as words. */
 /* D_09A521B4.w[11] */
-extern s32 D_09A521E0;
+extern Unk09A521B4 D_09A521B4;
 extern Unk09A521E8 D_09A521E8;
 extern u16 D_09A52228[0x101];
 
@@ -49,7 +49,7 @@ s8 func_088EFB18(void *arg0, short arg1, short arg2) {
         ret = 0;
         break;
     case 3:
-        if (D_09A521E0 == 2) {
+        if (D_09A521B4.unk2C == 2) {
             func_088DD708(arg0, 0x100, D_09A52228);
         }
         sceUtilityOskShutdownStart();

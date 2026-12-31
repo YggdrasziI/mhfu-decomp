@@ -22,14 +22,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    s32 len;
-    u16 size;
-    char *data;
-} Buf;
-
 extern Unk09A1FC5C D_09A1FC5C[16];
-extern Buf D_09A1FC50;
+extern Unk09A1FC44 D_09A1FC50;
 
 extern s32 func_088AAF28(void *, u8 *, u16 *, void *, s16);
 extern u32 func_088AD12C(u32);
@@ -37,7 +31,7 @@ extern int memcmp(void *, void *, int);
 extern void memcpy(void *, const void *, s32);
 
 s32 func_088AD87C(void *id, u8 *mac, u16 *port, void *out, s16 len) {
-    Buf *b;
+    Unk09A1FC44 *b;
     u32 seq;
     s32 ret;
     Unk09A1FC5C *found;
@@ -51,11 +45,11 @@ s32 func_088AD87C(void *id, u8 *mac, u16 *port, void *out, s16 len) {
     b = &D_09A1FC50;
     t = D_09A1FC5C;
     for (;;) {
-        ret = func_088AAF28(id, from, &from_port, b->data, b->size);
+        ret = func_088AAF28(id, from, &from_port, b->unk8, (u16)b->unk4);
         if (ret <= 0) {
             return ret;
         }
-        b->len = ret;
+        b->unk0 = ret;
         i = 1;
         e = t + 1;
         do {
@@ -69,7 +63,7 @@ s32 func_088AD87C(void *id, u8 *mac, u16 *port, void *out, s16 len) {
         if (i == 16) {
             continue;
         }
-        memcpy(&seq, b->data, 4);
+        memcpy(&seq, b->unk8, 4);
         if (func_088AD12C(seq) != 0) {
             if (found->unk14 == 1) {
                 found->unk10 = func_088AD12C(seq);
@@ -85,11 +79,11 @@ s32 func_088AD87C(void *id, u8 *mac, u16 *port, void *out, s16 len) {
         }
         memcpy(mac, found, 6);
         *port = from_port;
-        n = b->len - 4;
+        n = b->unk0 - 4;
         if (len < n) {
             return -0xC;
         }
-        memcpy(out, b->data + 4, n);
+        memcpy(out, b->unk8 + 4, n);
         return n;
     }
 }

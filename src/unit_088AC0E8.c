@@ -11,19 +11,14 @@
 typedef unsigned int u32;
 typedef int s32;
 
-typedef struct {
-    void (*fn)(s32, s32, void *);
-    void *arg;
-} Handler;
-
 extern Unk09A1DB60 D_09A1DB60;
 extern Unk09A1DB60 D_09A1DB60;
-extern Handler D_09A1DB78[8];
+extern Unk09A1DB78 D_09A1DB78[8];
 
 void func_088AC0E8(s32 event, s32 arg) {
     u32 i;
-    Handler *h;
-    Handler *q;
+    Unk09A1DB78 *h;
+    Unk09A1DB78 *q;
     u32 j;
 
     if (event == 1) {
@@ -35,14 +30,14 @@ void func_088AC0E8(s32 event, s32 arg) {
     } else if (event == 0) {
         D_09A1DB60.unk14 = arg;
         for (i = 0, h = D_09A1DB78; i < 8; i++, h++) {
-            if (h->fn != 0) {
-                h->fn(arg, 8, h->arg);
+            if (h->unk0 != 0) {
+                h->unk0(arg, 8, h->unk4);
             }
         }
     } else if (event == 3) {
         for (j = 0, q = D_09A1DB78; j < 8; j++, q++) {
-            if (q->fn != 0) {
-                q->fn(0, 7, q->arg);
+            if (q->unk0 != 0) {
+                q->unk0(0, 7, q->unk4);
             }
         }
     }
@@ -50,7 +45,7 @@ void func_088AC0E8(s32 event, s32 arg) {
 
 void func_088AC1FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 i;
-    Handler *h;
+    Unk09A1DB78 *h;
 
     if (arg0 == 3 && arg1 == 4) {
         D_09A1DB60.unk14 = 0;
@@ -60,8 +55,8 @@ void func_088AC1FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (arg2 == 6) {
             D_09A1DB60.unk14 = arg3;
             for (i = 0, h = D_09A1DB78; i < 8; i++, h++) {
-                if (h->fn != 0) {
-                    h->fn(arg3, 8, h->arg);
+                if (h->unk0 != 0) {
+                    h->unk0(arg3, 8, h->unk4);
                 }
             }
         } else {

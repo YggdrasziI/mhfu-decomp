@@ -11,10 +11,6 @@ extern s32 func_088AAF28(s32, char *, u16 *, char *, s32);
 extern int func_088A8028(Session *, int, int);
 extern s32 func_088A8C78(Session *, char *, s32, u8 *);
 extern s32 func_088A7AF0(Session *, u8 *);
-extern s16 D_09A11EDC;
-extern char *D_09A11EE0;
-extern s32 D_09A1D594;
-extern char *D_09A1D598;
 
 s32 func_088A7BDC(Session *arg0) {
     u8 hdr[6];
@@ -27,7 +23,7 @@ s32 func_088A7BDC(Session *arg0) {
 
     g = &D_09A11ED8;
     for (;;) {
-        r = func_088AAF28(arg0->unk18, addr, &port, D_09A11EE0, D_09A11EDC);
+        r = func_088AAF28(arg0->unk18, addr, &port, D_09A11ED8.buf, (s16)D_09A11ED8.cap);
         if (r < 0) {
             return func_088A8028(arg0, 3, r);
         }
@@ -77,10 +73,10 @@ done:
         if (func_088A7AF0(arg0, hdr) < 0) {
             continue;
         }
-        if (D_09A1D594 < D_09A1D590.pos + g->len) {
+        if (D_09A1D590.cap < D_09A1D590.pos + g->len) {
             return func_088A8028(arg0, 4, D_09A1D590.pos + g->len);
         }
-        memcpy(D_09A1D598 + D_09A1D590.pos, g->buf, g->len);
+        memcpy(D_09A1D590.buf + D_09A1D590.pos, g->buf, g->len);
         D_09A1D590.pos += g->len;
     }
     return 0;

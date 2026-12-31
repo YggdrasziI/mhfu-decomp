@@ -12,6 +12,8 @@
 
 #include "unk_parts.h"
 
+#include "unk_types_boot.h"
+
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -29,13 +31,7 @@ typedef struct {
     u16 unk1E;
 } Header;
 
-typedef struct {
-    s32 len;
-    u32 size;
-    char *data;
-} Queue;
-
-extern Queue D_09A1FC44;
+extern Unk09A1FC44 D_09A1FC44;
 
 extern u64 sceKernelGetSystemTimeWide(void);
 extern s32 func_088AAFA4(s32, u8 *, u16, void *, s16);
@@ -46,7 +42,7 @@ extern void func_088AD064(void (*)(s32, s32, void *), void *);
 extern void func_088ADEF0(s32, s32, void *);
 
 s32 func_088ADBA4(s32 id) {
-    Queue *q;
+    Unk09A1FC44 *q;
     u64 now;
     s32 off;
     s32 ret;
@@ -57,11 +53,11 @@ s32 func_088ADBA4(s32 id) {
     q = &D_09A1FC44;
     now = sceKernelGetSystemTimeWide();
     off = 0;
-    if (D_09A1FC44.len > 0) {
+    if (D_09A1FC44.unk0 > 0) {
         do {
-            memcpy(&hdr, q->data + off, 0x20);
+            memcpy(&hdr, q->unk8 + off, 0x20);
             if (now >= hdr.time + 250000) {
-                ret = func_088AAFA4(id, hdr.mac, hdr.port, q->data + (off + 0x20), hdr.len);
+                ret = func_088AAFA4(id, hdr.mac, hdr.port, q->unk8 + (off + 0x20), hdr.len);
                 if (ret < 0) {
                     return ret;
                 }
@@ -73,18 +69,18 @@ s32 func_088ADBA4(s32 id) {
                 if (hdr.count == 0) {
                     n = hdr.len + 0x20;
                     end = off + n;
-                    if (end < q->len) {
-                        memcpy(q->data + off, q->data + end, q->len - end);
+                    if (end < q->unk0) {
+                        memcpy(q->unk8 + off, q->unk8 + end, q->unk0 - end);
                     }
-                    q->len -= n;
+                    q->unk0 -= n;
                 } else {
-                    memcpy(q->data + off, &hdr, 0x20);
+                    memcpy(q->unk8 + off, &hdr, 0x20);
                     off += hdr.len + 0x20;
                 }
             } else {
                 off += hdr.len + 0x20;
             }
-        } while (off < q->len);
+        } while (off < q->unk0);
     }
     return 0;
 }

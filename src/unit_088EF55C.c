@@ -9,28 +9,14 @@
  * (notes/COMPILER.md, "Speed and space").
  */
 
-#include <stdio.h>
-#include "jpeg-6b/jpeglib.h"
+#include "unk_jpeg.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-/* The source manager of the decoder (filled by func_088EF3E0) followed by the
- * request of the decoding thread. */
-typedef struct {
-    /* 0x00 */ struct jpeg_source_mgr src;
-    /* 0x1C */ const JOCTET *data;
-    /* 0x20 */ s32 size;
-    /* 0x24 */ u16 texWidth;
-    /* 0x26 */ u16 texHeight;
-    /* 0x28 */ u16 width;
-    /* 0x2A */ u16 height;
-    /* 0x2C */ void *texture;
-} JpegRequest;
-
-extern JpegRequest D_09A52184;
+extern Unk09A52184 D_09A52184;
 /* Follows the decoder's jpeg_error_mgr (D_09A520FC, 0x84 bytes). */
 extern volatile s32 D_09A52180;
 extern char D_089B7E88[];
@@ -67,19 +53,19 @@ s32 func_088EF55C(s32 arg0) {
     return arg0;
 }
 
-void func_088EF5EC(j_decompress_ptr cinfo, JpegRequest *req, u8 *dst) {
+void func_088EF5EC(j_decompress_ptr cinfo, Unk09A52184 *req, u8 *dst) {
     JSAMPARRAY rows;
     s32 y;
     s32 x;
     s32 offset;
 
-    rows = cinfo->mem->alloc_sarray((j_common_ptr)cinfo, JPOOL_IMAGE, req->width * 3, 1);
-    for (y = 0; y < req->texHeight; y++) {
+    rows = cinfo->mem->alloc_sarray((j_common_ptr)cinfo, JPOOL_IMAGE, req->unk28 * 3, 1);
+    for (y = 0; y < req->unk26; y++) {
         if (cinfo->output_scanline < cinfo->output_height) {
             jpeg_read_scanlines(cinfo, rows, 1);
             offset = 0;
-            for (x = 0; x < req->texWidth; x++) {
-                if (x < req->width) {
+            for (x = 0; x < req->unk24; x++) {
+                if (x < req->unk28) {
                     dst[0] = rows[0][offset];
                     dst[1] = rows[0][offset + 1];
                     dst[2] = rows[0][offset + 2];
@@ -95,7 +81,7 @@ void func_088EF5EC(j_decompress_ptr cinfo, JpegRequest *req, u8 *dst) {
                 }
             }
         } else {
-            for (x = 0; x < req->texWidth; x++) {
+            for (x = 0; x < req->unk24; x++) {
                 dst[0] = 0;
                 dst[1] = 0;
                 dst[2] = 0;
@@ -106,9 +92,9 @@ void func_088EF5EC(j_decompress_ptr cinfo, JpegRequest *req, u8 *dst) {
     }
 }
 
-s32 func_088EF75C(s32 args, JpegRequest **argp) {
+s32 func_088EF75C(s32 args, Unk09A52184 **argp) {
     struct jpeg_decompress_struct cinfo;
-    JpegRequest *req;
+    Unk09A52184 *req;
     u8 *pixels;
 
     req = *argp;
@@ -117,18 +103,18 @@ s32 func_088EF75C(s32 args, JpegRequest **argp) {
     func_088EF3E0(&cinfo);
     jpeg_read_header(&cinfo, TRUE);
     jpeg_start_decompress(&cinfo);
-    req->width = cinfo.output_width;
-    req->height = cinfo.output_height;
-    req->texWidth = func_088EF55C(cinfo.output_width);
-    req->texHeight = func_088EF55C(cinfo.output_height);
+    req->unk28 = cinfo.output_width;
+    req->unk2A = cinfo.output_height;
+    req->unk24 = func_088EF55C(cinfo.output_width);
+    req->unk26 = func_088EF55C(cinfo.output_height);
     if (cinfo.output_components != 3) {
         D_09A52180 = 3;
     } else {
-        func_0890931C(req->texture);
-        if (func_0890A310(req->texture, 3, req->texWidth, req->texHeight, 1, 1, 0) == 0) {
+        func_0890931C(req->unk2C);
+        if (func_0890A310(req->unk2C, 3, req->unk24, req->unk26, 1, 1, 0) == 0) {
             D_09A52180 = 1;
         } else {
-            pixels = func_089095FC(req->texture, 0, 0);
+            pixels = func_089095FC(req->unk2C, 0, 0);
             if (pixels == 0) {
                 D_09A52180 = 1;
             } else {
@@ -144,7 +130,7 @@ s32 func_088EF75C(s32 args, JpegRequest **argp) {
 }
 
 s32 func_088EF894(void *texture, void *data, s32 size, u16 *width, u16 *height) {
-    JpegRequest *req;
+    Unk09A52184 *req;
     s32 thread;
     s32 status;
 
@@ -152,9 +138,9 @@ s32 func_088EF894(void *texture, void *data, s32 size, u16 *width, u16 *height) 
         return 0;
     }
     req = &D_09A52184;
-    req->data = data;
-    req->size = size;
-    req->texture = texture;
+    req->unk1C = data;
+    req->unk20 = size;
+    req->unk2C = texture;
     thread = sceKernelCreateThread(D_089B7E88, func_088EF75C, 0x20, 0x1000, 0, 0);
     if (thread <= 0) {
         return 0;
@@ -173,7 +159,7 @@ s32 func_088EF894(void *texture, void *data, s32 size, u16 *width, u16 *height) 
     if (status != 0) {
         return -D_09A52180;
     }
-    *width = req->width;
-    *height = req->height;
+    *width = req->unk28;
+    *height = req->unk2A;
     return 0;
 }

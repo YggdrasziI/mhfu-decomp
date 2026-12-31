@@ -9,9 +9,9 @@
 
 typedef int s32;
 
-extern char *D_08A5C464;
+extern char D_08A5C440[];
 
 char *func_08869750(Unk08A62C7C *arg0, s32 arg1) {
     s32 off = arg0->unk50;
-    return (*(char **)(D_08A5C464 + off + arg1 * 4) + off);
+    return (*(char **)(*(char **)(D_08A5C440 + 0x24) + off + arg1 * 4) + off);
 }

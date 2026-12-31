@@ -13,13 +13,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-/* The keyboard's field description (0x34 bytes) and the parameter block of
- * sceUtilityOskInitStart (0x40 bytes), as words. */
-typedef struct {
-    s32 w[13];
-} OskData;
-
-extern OskData D_09A521B4;
+extern Unk09A521B4 D_09A521B4;
 extern Unk09A521E8 D_09A521E8;
 extern u16 D_09A52228[0x101];
 
@@ -36,7 +30,7 @@ extern s32 sceUtilityOskInitStart(void *);
  * folded into every store. */
 s32 func_088EF9C8(void *arg0, u8 arg1, u16 arg2, void *arg3) {
     Unk09A521E8 *params;
-    OskData *data;
+    Unk09A521B4 *data;
     s32 type;
 
     params = (Unk09A521E8 *)(size_t)&D_09A521E8;
@@ -63,19 +57,19 @@ s32 func_088EF9C8(void *arg0, u8 arg1, u16 arg2, void *arg3) {
     params->unk0[8] = 0;
     params->unk0[9] = 0;
     memset(&D_09A521B4, 0, 0x34);
-    data = (OskData *) &D_09A521B4;
-    data->w[12] = arg2;
-    data->w[0] = 1;
-    data->w[5] = 1;
-    data->w[6] = 1;
-    data->w[8] = (s32) D_09A52228;
-    data->w[10] = (s32) D_09A52228;
-    data->w[4] = type;
-    data->w[1] = 0;
-    data->w[2] = 0;
-    data->w[3] = 0;
-    data->w[7] = 0;
-    data->w[11] = 0;
-    data->w[9] = 0x202;
+    data = (Unk09A521B4 *) &D_09A521B4;
+    data->unk30 = arg2;
+    data->unk0 = 1;
+    data->unk14 = 1;
+    data->unk18 = 1;
+    data->unk20 = D_09A52228;
+    data->unk28 = D_09A52228;
+    data->unk10 = type;
+    data->unk4 = 0;
+    data->unk8 = 0;
+    data->unkC = 0;
+    data->unk1C = 0;
+    data->unk2C = 0;
+    data->unk24 = 0x202;
     return -(sceUtilityOskInitStart(&D_09A521E8) != 0);
 }

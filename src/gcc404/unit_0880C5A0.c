@@ -9,13 +9,9 @@
  * per node), with interrupts suspended. Returns the value found, or the word
  * _impure_ptr after printing a message. */
 
-typedef struct Node {
-    /* 0x00 */ struct Node *next;
-    /* 0x04 */ int vals[32];
-    /* 0x84 */ int keys[32];
-} Node; /* size 0x104 */
+#include "unk_thread_keys.h"
 
-extern Node D_089CBADC;
+extern Unk089CBADC D_089CBADC;
 extern int _impure_ptr;
 extern char D_08910504[];
 extern char D_08910524[];
@@ -29,17 +25,17 @@ static int lookup(char *r) {
     int key;
     int s;
     int ret;
-    Node *n;
+    Unk089CBADC *n;
     s = sceKernelCpuSuspendIntr();
     key = *(int *)(r + 0x37C);
     n = &D_089CBADC;
     do {
-        if (n->keys[key % 32] == key) {
-            ret = n->vals[key % 32];
+        if (n->unk84[key % 32] == key) {
+            ret = n->unk4[key % 32];
             sceKernelCpuResumeIntr(s);
             return ret;
         }
-        n = n->next;
+        n = n->unk0;
     } while (n != 0);
     sceKernelCpuResumeIntr(s);
     if (sceKernelPrintf)

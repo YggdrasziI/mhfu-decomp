@@ -15,29 +15,12 @@
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct {
-    s32 size;
-    s32 language;
-    s32 buttonSwap;
-    s32 graphicsThread;
-    s32 accessThread;
-    s32 fontThread;
-    s32 soundThread;
-    s32 result;
-    s32 reserved[4];
-    s32 action;
-    void *adhocparam;
-    s32 hotspot;
-    s32 hotspot_connected;
-    s32 wifisp;
-} Netconf;
-
-extern s32 sceUtilityNetconfInitStart(Netconf *);
+extern s32 sceUtilityNetconfInitStart(Unk09A1DB0C *);
 extern s32 sceUtilityNetconfGetStatus(void);
 extern s32 sceUtilityNetconfUpdate(s32);
 extern s32 sceUtilityNetconfShutdownStart(void);
 extern void memset(void *, s32, s32);
-extern Netconf D_09A1DB0C;
+extern Unk09A1DB0C D_09A1DB0C;
 extern s32 D_09A1DB50;
 extern char D_09A1DB00[];
 
@@ -53,40 +36,40 @@ s32 func_088AC308(Unk09A1DB60 *s) {
         s->unk10 = 0;
         break;
     case 0xA:
-        memset(&D_09A1DB0C, 0, sizeof(Netconf));
-        D_09A1DB0C.size = sizeof(Netconf);
+        memset(&D_09A1DB0C, 0, sizeof(Unk09A1DB0C));
+        D_09A1DB0C.unk0 = sizeof(Unk09A1DB0C);
         switch (D_09A1DB50) {
         case 1:
         default:
-            D_09A1DB0C.language = 1;
+            D_09A1DB0C.unk4 = 1;
             break;
         case 2:
-            D_09A1DB0C.language = 4;
+            D_09A1DB0C.unk4 = 4;
             break;
         case 3:
-            D_09A1DB0C.language = 2;
+            D_09A1DB0C.unk4 = 2;
             break;
         case 4:
-            D_09A1DB0C.language = 3;
+            D_09A1DB0C.unk4 = 3;
             break;
         case 5:
-            D_09A1DB0C.language = 5;
+            D_09A1DB0C.unk4 = 5;
             break;
         }
-        D_09A1DB0C.buttonSwap = 1;
-        D_09A1DB0C.graphicsThread = 0x2A;
-        D_09A1DB0C.accessThread = 0x2C;
-        D_09A1DB0C.fontThread = 0x2B;
-        D_09A1DB0C.soundThread = 0x29;
+        D_09A1DB0C.unk8 = 1;
+        D_09A1DB0C.unkC = 0x2A;
+        D_09A1DB0C.unk10 = 0x2C;
+        D_09A1DB0C.unk14 = 0x2B;
+        D_09A1DB0C.unk18 = 0x29;
         switch (s->unk4) {
         case 2:
-            D_09A1DB0C.action = 0;
-            D_09A1DB0C.hotspot = 1;
-            D_09A1DB0C.wifisp = 1;
+            D_09A1DB0C.unk30 = 0;
+            D_09A1DB0C.unk38 = 1;
+            D_09A1DB0C.unk40 = 1;
             break;
         case 1:
-            D_09A1DB0C.action = 2;
-            D_09A1DB0C.adhocparam = D_09A1DB00;
+            D_09A1DB0C.unk30 = 2;
+            D_09A1DB0C.unk34 = D_09A1DB00;
             break;
         }
         ret = sceUtilityNetconfInitStart(&D_09A1DB0C);
@@ -115,10 +98,10 @@ s32 func_088AC308(Unk09A1DB60 *s) {
                 s->unk1 = 0x5A;
             }
         } else if (ret == 0) {
-            if (D_09A1DB0C.result == 0) {
+            if (D_09A1DB0C.unk1C == 0) {
                 s->unk1++;
             } else {
-                s->unk8 = D_09A1DB0C.result;
+                s->unk8 = D_09A1DB0C.unk1C;
                 s->unk1 = 0x5A;
             }
         }

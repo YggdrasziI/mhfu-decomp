@@ -5,31 +5,20 @@
  * Sony GCC 3.3.3 (decomp.toml [compiler.dirs."src/gcc3"]).
  */
 
+#include "unk_sas.h"
+
 typedef unsigned int u32;
 typedef unsigned char u8;
-
-typedef struct Voice {
-    char unk0[8];
-    u32 left;
-    u32 right;
-    char unk10[0x30];
-} Voice;
-
-typedef struct Output {
-    int unk0;
-    int ch;
-    int unk8;
-} Output;
 
 extern int D_08A8C040; /* 1 once the channels are reserved */
 extern char D_08A8C044[0x70];
 extern char D_08A8C0B4[0x10];
-extern Voice D_08A8C0C4[8];
+extern Unk08A8C0C4 D_08A8C0C4[8];
 extern u8 D_08A8C2C4[0x200];
-extern Output D_08A8C4C4;
+extern Unk08A8C4C4 D_08A8C4C4;
 extern void *D_08A8C4D0;
 extern void *D_08A8C4D4;
-extern int D_08A8C4D8[4];
+extern int D_08A8C4D8[3];
 
 extern int sceAudioChReserve(int, int, int);
 extern int sceAudioChRelease(int);
@@ -50,13 +39,13 @@ int func_0889786C(void) {
     for (n = 0; n < 0x200; n++) *p++ = 0;
     p = D_08A8C2C4;
     for (n = 0; n < 0x200; n++) *p++ = 0;
-    D_08A8C4C4.ch = sceAudioChReserve(-1, 0x1C0, 0);
-    if (D_08A8C4C4.ch < 0) goto error;
+    D_08A8C4C4.unk4 = sceAudioChReserve(-1, 0x1C0, 0);
+    if (D_08A8C4C4.unk4 < 0) goto error;
     for (i = 0; i < 3; i++) {
         D_08A8C4D8[i] = sceAudioChReserve(-1, 0x100, 0);
         if (D_08A8C4D8[i] < 0) {
             for (i--; i >= 0; i--) sceAudioChRelease(i);
-            sceAudioChRelease(D_08A8C4C4.ch);
+            sceAudioChRelease(D_08A8C4C4.unk4);
             goto error;
         }
     }
@@ -70,8 +59,8 @@ int func_088979B4(u32 v, u32 l, u32 r) {
     if (v >= 8) return 0x80440005;
     if (l > 0x1000) return 0x8044000A;
     if (r > 0x1000) return 0x8044000A;
-    D_08A8C0C4[v].left = l;
-    D_08A8C0C4[v].right = r;
+    D_08A8C0C4[v].unk8 = l;
+    D_08A8C0C4[v].unkC = r;
     return 0;
 }
 
