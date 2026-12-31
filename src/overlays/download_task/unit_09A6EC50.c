@@ -56,7 +56,7 @@ void func_09A6EC50_download_task(void) {
                     D_09AAD8A8_download_task[i]->unk5 = 3;
                 } else {
                     D_09AAD8A8_download_task[i]->unk5 = 1;
-                    names[count] = ((Unk09B950F0 *)*(s32 *)&D_09AAD8A8_download_task[i])->unk44;
+                    names[count] = (*(Unk09B950F0 **)&D_09AAD8A8_download_task[i])->unk44;
                     D_09AAD6E0_download_task->unk36++;
                     count++;
                 }

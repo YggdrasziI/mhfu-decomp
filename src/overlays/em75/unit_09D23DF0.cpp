@@ -73,7 +73,7 @@ void Unk089BF33C::vfunc_20() {
             func_08865F24(e, &pos, 2);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
             vec_set(&ang, 0.0f, ANG(((UnkObj_A *)this->unkC)->unk1F4), 0.0f, 0.0f);
-            func_09CADC38(0x100C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), D_09D53EF8_em75[this->unk24], 0xA, &pos, &ang, &scl,
+            func_09CADC38(0x100C, this->unk2C, this->unk30, D_09D53EF8_em75[this->unk24], 0xA, &pos, &ang, &scl,
                           D_09D53F70_em75[this->unk24], D_09D53FE8_em75[this->unk24], D_09D53FF0_em75, D_09D54028_em75);
         }
         this->unk3A++;

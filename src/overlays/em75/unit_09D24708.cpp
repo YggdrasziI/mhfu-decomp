@@ -86,21 +86,21 @@ void Unk089BF364::vfunc_20() {
     if (this->unk38 == 0) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&ang, 0.5235988f + 0.08726647f * func_088526B4(D_089CC438), this->unk64, 0.0f, 0.0f);
-        func_09CAD6A8(0x102C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 8, &this->unk10, &ang, &scl,
+        func_09CAD6A8(0x102C, this->unk2C, this->unk30, 2, 8, &this->unk10, &ang, &scl,
                       D_09D542F0_em75, D_09D54308_em75, D_09D54350_em75);
         this->unk3A++;
     }
     if (this->unk38 == this->unk68) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&ang, 0.5235988f + 0.08726647f * func_088526B4(D_089CC438), this->unk64, 0.0f, 0.0f);
-        func_09CAD6A8(0x102C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 0xC, &this->unk10, &ang, &scl,
+        func_09CAD6A8(0x102C, this->unk2C, this->unk30, 2, 0xC, &this->unk10, &ang, &scl,
                       D_09D54378_em75, D_09D54390_em75, D_09D543D8_em75);
         this->unk3A++;
     }
     if (this->unk38 == this->unk6A) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&ang, 0.5235988f + 0.08726647f * func_088526B4(D_089CC438), this->unk64, 0.0f, 0.0f);
-        func_09CAD6A8(0x102C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 0xE, &this->unk10, &ang, &scl,
+        func_09CAD6A8(0x102C, this->unk2C, this->unk30, 2, 0xE, &this->unk10, &ang, &scl,
                       D_09D54400_em75, D_09D54418_em75, D_09D54460_em75);
         this->unk3A++;
     }

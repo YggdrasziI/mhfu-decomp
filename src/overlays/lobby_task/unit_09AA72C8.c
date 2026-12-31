@@ -15,7 +15,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct {
-    char *unk0;
+    s32 unk0;
     char *unk4;
     u16 unk8;
     u16 unkA;
@@ -55,11 +55,11 @@ void func_09AA72C8_lobby_task(Unk09B23698 *arg0) {
         id = rec->unk2;
         if (ok != 0) {
             e->unk4 = func_08851528(D_089CC438, id);
-            e->unk0 = (char *)func_09AA90C0_lobby_task(arg0, id);
+            e->unk0 = func_09AA90C0_lobby_task(arg0, id);
             e->unkA = 0;
             e->unkC = id;
             e->unkE = i;
-            if (func_09A800E0_lobby_task(arg0, (u32)e->unk0) == 0) {
+            if (func_09A800E0_lobby_task(arg0, e->unk0) == 0) {
                 e->unk8 = 1;
             } else if (ok == 2) {
                 if (func_09AA9110_lobby_task(arg0, e, 1) == 1) {

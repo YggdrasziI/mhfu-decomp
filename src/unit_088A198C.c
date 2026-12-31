@@ -38,7 +38,7 @@ extern int func_08897A78(s32, s32, s32);
 extern int func_08897B48(s32, s32);
 extern int func_08897A08(s32, s32);
 
-Unk09A0D260 *func_088A198C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+Unk09A0D260 *func_088A198C(s32 arg0, s32 arg1, char *arg2, s32 arg3) {
     Unk09A0D260 *p = 0;
     Unk09A0D260_150 prm;
     s32 tid;

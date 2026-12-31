@@ -7,7 +7,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char D_0899BF40;
+extern u8 *D_0899BF40[];
 extern u16 func_0884FF24(Unk089CC438 *, s32);
 
 u16 func_088503F8(Unk089CC438 *arg0, u8 arg1) {
@@ -16,7 +16,7 @@ u16 func_088503F8(Unk089CC438 *arg0, u8 arg1) {
     s32 var_a1;
 
     var_s0 = 0;
-    var_s2 = (u8 *)(((s32 *)&D_0899BF40)[(arg1 & 0xFF)]);
+    var_s2 = D_0899BF40[arg1 & 0xFF];
     for (var_a1 = *var_s2; var_a1 != 0xFF; var_a1 = *++var_s2) {
         var_s0 += func_0884FF24(arg0, var_a1);
     }

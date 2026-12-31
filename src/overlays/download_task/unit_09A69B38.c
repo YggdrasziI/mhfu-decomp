@@ -10,6 +10,6 @@ typedef float f32;
 
 extern s32 func_09A97748_download_task(s32, void *);
 
-s32 func_09A69B38_download_task(s32 ptr) {
-    return func_09A97748_download_task(3, (void *) ptr);
+s32 func_09A69B38_download_task(void *ptr) {
+    return func_09A97748_download_task(3, ptr);
 }

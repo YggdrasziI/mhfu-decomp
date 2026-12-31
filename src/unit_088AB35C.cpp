@@ -7,6 +7,7 @@
  * C++: virtual call.
  */
 #include "unk_monsters.h"
+#include "unk_types_boot.h"
 #include "unk_parts.h"
 #include "unk_player.h"
 #include "unk_game.h"
@@ -20,12 +21,12 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C121B0 *D_09C121B0;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_088AB500(u8 *arg0, u8 *arg1, char *arg2);
-extern void func_088AB7D8(Unk09A1DAEC *, s32, s32);
-extern void func_088AB980(s32, s32, s32);
-extern void func_09AB3540(Unk09C121B0 *, s32, s32);
+extern void func_088AB500(u8 *arg0, u8 *arg1, Unk088AB500_2 *arg2);
+extern void func_088AB7D8(Unk09A1DAEC *, s32, Unk088AB500_2 *);
+extern void func_088AB980(Unk09A1DAEC *, s32, Unk088AB500_2 *);
+extern void func_09AB3540(Unk09C121B0 *, s32, Unk088AB500_2 *);
 
-s32 func_088AB35C(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_088AB35C(s32 arg0, Unk088AB500_2 *arg1, Unk09A1DAEC *arg2) {
     u8 sp1F;
     u8 sp1E;
     Unk088CE05C *obj;
@@ -33,7 +34,7 @@ s32 func_088AB35C(s32 arg0, s32 arg1, s32 arg2) {
     if (func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) == 0) {
         return 0;
     }
-    func_088AB500(&sp1F, &sp1E, (char *) arg1);
+    func_088AB500(&sp1F, &sp1E, arg1);
     if (sp1F == 7) {
         func_088AB980(arg2, arg0, arg1);
     } else if ((u8) arg0 != D_089CC438->unk28) {
@@ -51,7 +52,7 @@ s32 func_088AB35C(s32 arg0, s32 arg1, s32 arg2) {
             func_09AB3540(D_09C121B0, arg0, arg1);
             break;
         case 10:
-            func_088AB7D8((Unk09A1DAEC *)arg2, arg0, arg1);
+            func_088AB7D8(arg2, arg0, arg1);
             break;
         case 0:
         case 5:

@@ -7,15 +7,15 @@
 typedef int s32;
 
 extern "C" {
-void func_088DB49C(Unk09A4F0C4 *arg0, s32 arg1);
+void func_088DB49C(Unk09A4F0C4 *arg0, UnkObj_A *arg1);
 }
 
-void func_088DB49C(Unk09A4F0C4 *arg0, s32 arg1) {
+void func_088DB49C(Unk09A4F0C4 *arg0, UnkObj_A *arg1) {
     s32 var_a2;
 
     var_a2 = 0;
     do {
-        if (arg0->unkC[var_a2] == (UnkObj_A *)arg1) {
+        if (arg0->unkC[var_a2] == arg1) {
             arg0->unkC[var_a2] = 0;
         }
         var_a2 += 1;

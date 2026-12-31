@@ -38,7 +38,7 @@ s32 Unk089BAAA8::vfunc_44(u16 idx, s32 part) {
     s32 status;
     s32 fd;
     s32 mid;
-    char *name;
+    s32 name;
 
     memset(&opt, 0, 0x14);
     opt.size = 0x14;
@@ -46,8 +46,8 @@ s32 Unk089BAAA8::vfunc_44(u16 idx, s32 part) {
     opt.mpidtext = part;
     opt.mpiddata = part;
     opt.position = 0;
-    name = (char *)unk2AC0[idx];
-    sprintf(unk101C, &D_0899A19C, (char *)unk1018 + (s32)name,
+    name = unk2AC0[idx];
+    sprintf(unk101C, &D_0899A19C, unk1018 + name,
                   vfunc_18(idx));
     while (1) {
         fd = sceIoOpen(unk101C, 1, 0);

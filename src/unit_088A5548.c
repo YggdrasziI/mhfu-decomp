@@ -43,7 +43,7 @@ typedef struct {
     char unk0[0x14];
 } EntryC;
 
-s32 func_088A5548(s32 *out, Header *hdr, u8 arg2, u8 arg3, u8 arg4) {
+s32 func_088A5548(void **out, Header *hdr, u8 arg2, u8 arg3, u8 arg4) {
     char *p1;
     char *p2;
     char *p3;
@@ -89,9 +89,9 @@ s32 func_088A5548(s32 *out, Header *hdr, u8 arg2, u8 arg3, u8 arg4) {
     if (arg3 < a->unk2 || arg3 > a->unk3) {
         return 0x8000000F;
     }
-    out[0] = (s32) base;
-    out[1] = (s32) a;
-    out[2] = (s32) b;
-    out[3] = (s32) c;
+    out[0] = base;
+    out[1] = a;
+    out[2] = b;
+    out[3] = c;
     return 0;
 }

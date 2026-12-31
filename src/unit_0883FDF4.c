@@ -99,7 +99,7 @@ void func_0883FDF4(Unk089CBBEC *arg0) {
     u8 a;
     s16 k;
 
-    if ((u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)(*(s32 *)&arg0->unk530)) == 0) {
+    if ((u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)arg0->unk530) == 0) {
         arg0->unk57B = -1;
         return;
     }

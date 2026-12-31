@@ -23,7 +23,7 @@ void func_08812B1C(Unk089CBBE4 *arg0) {
     arg0->unkB3C = 1;
     func_08812B9C(arg0);
     *(s32 *)&arg0->unkB10 = 0;
-    *(s32 *)&arg0->unkA84 = (s32)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    arg0->unkA84 = (void *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     arg0->unkAB0[2].unk10 = 0;
     arg0->unkAB0[1].unk10 = 0;
     arg0->unkAB0[0].unk10 = 0;

@@ -15,8 +15,8 @@ extern "C" {
 extern Unk09A2851C D_09A2851C;
 
 extern void memset(void *p, int v, int n);
-extern void *func_088AFE84(void);
-extern void *func_088B0318(char *, s32);
+extern char *func_088AFE84(void);
+extern void *func_088B0318(char *, char *);
 extern s32 func_088B66D0(char *);
 extern void func_088B6A80(s32);
 extern void func_088B6B14(s32);
@@ -25,7 +25,7 @@ extern void func_088B7A50(s32);
 
 void func_088B4D78(void) {
     Unk09A29CD0 addr;
-    s32 src = (s32) func_088AFE84();
+    char *src = func_088AFE84();
 
     memset(&addr, 0, 8);
     func_088B0318((char *) &addr, src);

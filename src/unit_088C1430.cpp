@@ -16,8 +16,8 @@ extern int memset(void *, s32, s32);
 extern void func_088BF858(Unk09A44C60 *, s32);
 
 void func_088C1430(Unk09A44C60 *arg0) {
-    D_089CC434->vfunc_34(0xC, (void *)(*(s32 *)&arg0->unk10), -1, 0, 0, 1);
-    D_089CC434->vfunc_34(0xD, (void *)(*(s32 *)&arg0->unk14), -1, 0, 0, 1);
+    D_089CC434->vfunc_34(0xC, arg0->unk10, -1, 0, 0, 1);
+    D_089CC434->vfunc_34(0xD, arg0->unk14, -1, 0, 0, 1);
     memset(arg0->unk94C, 0, sizeof(Unk09A44C60_94C));
     func_088BF858(arg0, 0);
 }

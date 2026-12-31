@@ -28,7 +28,7 @@ extern s32 func_09A8B888(UnkObj_A *);
 extern s32 func_088D27CC(UnkObj_A *);
 extern s32 func_08830F74(Unk089CBBEC *);
 extern s32 func_09A8B8F8(UnkObj_A *);
-extern s32 func_09A8B998(UnkObj_A *);
+extern char *func_09A8B998(UnkObj_A *);
 extern Mtx *func_08865F68(UnkObj_A *arg0, s32 arg1);
 extern void func_0888D958(Unk089CBBE4_B0 *, Mtx *, s32, s32, Vec *);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
@@ -167,7 +167,7 @@ void Unk089CBBE4_B0::func_08889CAC() {
             s->unk0.m[13] += 20.0f;
         } else {
             copy_q((char *)&p->unk200, (char *)&s->unk40);
-            r = (char *)func_09A8B998(p);
+            r = func_09A8B998(p);
             mul_m((char *)func_08865F68(p, 0), r, (char *)&s->unk0);
             s->unk0.m[13] += 20.0f;
         }

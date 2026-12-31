@@ -41,7 +41,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-s32 func_09CAD0F8_game_sub(s32 a, s32 b, s32 c, s32 d, Vec *v0, Vec *v1,
+s32 func_09CAD0F8_game_sub(s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, Vec *v0, Vec *v1,
                            Vec *v2, s32 e, s32 f, s32 g, s32 h) {
     Unk089BE070 *o;
     Unk09D19760 *p;
@@ -52,7 +52,7 @@ s32 func_09CAD0F8_game_sub(s32 a, s32 b, s32 c, s32 d, Vec *v0, Vec *v1,
         return -1;
     }
     o->vfunc_18();
-    o->func_09CAFDD8_game_sub(a, (UnkObj_A_50 *)b, (UnkObj_A_70 *)c, 0, d);
+    o->func_09CAFDD8_game_sub(a, b, c, 0, d);
     o->unk60 = 0x8D;
     vec_copy(&o->unkA0, v0);
     vec_copy(&o->unk70, v1);

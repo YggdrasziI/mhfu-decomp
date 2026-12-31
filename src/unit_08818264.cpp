@@ -35,7 +35,7 @@ typedef struct Box {
     u16 y;
     u16 h;
     u16 unk12;
-    s32 text;
+    char *text;
     s32 unk18;
     u16 unk1C;
     u16 unk1E;
@@ -70,7 +70,7 @@ extern u16 D_0893B04C;
 extern u16 D_0893B04E;
 extern u16 D_0893B050;
 extern u16 D_0893B052;
-extern s32 D_0893B054;
+extern char *D_0893B054;
 extern s32 D_0893B058;
 extern u16 D_0893B05C;
 extern u16 D_0893B05E;
@@ -135,7 +135,7 @@ void func_08818264(Unk089CBBEC *arg0) {
     if (m == 0) {
         sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC7C8));
     }
-    box.text = (s32)(D_089AC7CC + (n & 0xFF) * 26);
+    box.text = D_089AC7CC + (n & 0xFF) * 26;
     func_0882F580(arg0, &box, text, -1, 0xFF, 0);
     func_0882FB38(arg0, &box, arg0->unk57F, arg0->unk581, 0, 0);
     func_088915B0(D_08A631A8, (s16)box.x, box.y + box.h - 2, 0, &D_08938478, func_0886BEA4(D_08A62C7C, 0));

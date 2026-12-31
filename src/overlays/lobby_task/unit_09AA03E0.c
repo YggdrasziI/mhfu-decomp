@@ -87,8 +87,8 @@ extern s32 func_0885DC30(Unk08A62C54 *, Rec *);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern u8 func_09A800E0_lobby_task(Menu *, char *);
-extern s32 func_09AA17F0_lobby_task(Menu *);
-extern s32 func_09AA1880_lobby_task(Menu *);
+extern u16 *func_09AA17F0_lobby_task(Menu *);
+extern u16 *func_09AA1880_lobby_task(Menu *);
 
 /* Fills the list (+0x6C) with the equipment on sale. */
 void func_09AA03E0_lobby_task(Unk09B23698 *arg0) {
@@ -106,9 +106,9 @@ void func_09AA03E0_lobby_task(Unk09B23698 *arg0) {
     memset(e, 0, sizeof(obj->unk6C));
     obj->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E60_lobby_task[obj->unk25]);
     if (obj->unk25 == 0) {
-        obj->unk14 = (u16 *)func_09AA17F0_lobby_task(obj);
+        obj->unk14 = func_09AA17F0_lobby_task(obj);
     } else {
-        obj->unk14 = (u16 *)func_09AA1880_lobby_task(obj);
+        obj->unk14 = func_09AA1880_lobby_task(obj);
     }
     if (func_088506A4(D_089CC438) == 0xFFFF) {
         full = 1;

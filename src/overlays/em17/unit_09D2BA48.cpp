@@ -88,7 +88,7 @@ void Unk089BE9FC::vfunc_20() {
             vec_set(&ang, 0.0f, p->ang + this->unk64, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, 0.008726647f * func_088526F8(D_089CC438), 0.0f);
             vec_set(&scl, this->unk60, this->unk60, 1.0f, 0.0f);
-            func_09CADE18(0x110D, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 0x4A, 0x19, &pos, &ang, &scl,
+            func_09CADE18(0x110D, this->unk2C, this->unk30, 0x4A, 0x19, &pos, &ang, &scl,
                           D_09D31F10_em17, &rot, D_09D31F48_em17, D_09D31F80_em17);
         } else if (p->frame > this->unk38) {
             break;

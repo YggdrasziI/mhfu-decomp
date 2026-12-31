@@ -19,19 +19,19 @@ extern void func_0887FBC4(Unk08A62D84 *, s32);
 extern void func_0887FC40(Unk08A62D84 *, s32, char *, char *);
 
 void func_0888307C(Unk08A62D8C *arg0, s32 arg1, s32 arg2) {
-    s32 sum;
+    char *sum;
     s32 n;
     s32 end;
     s32 idx;
     s32 i;
-    s32 old;
-    s32 mid;
+    char *old;
+    char *mid;
 
     idx = func_0887FF1C(D_08A62D84);
     if (idx == -1) {
         return;
     }
-    sum = (s32)(arg0->unk549BD0);
+    sum = arg0->unk549BD0;
     n = arg1;
     end = arg2;
     for (i = 0; i < n; i++) {
@@ -43,6 +43,6 @@ void func_0888307C(Unk08A62D8C *arg0, s32 arg1, s32 arg2) {
         old = sum;
         mid = sum + D_089AC454[idx][n].a;
         sum = mid + D_089AC454[idx][n].b;
-        func_0887FC40(D_08A62D84, n, (char *)old, (char *)mid);
+        func_0887FC40(D_08A62D84, n, old, mid);
     }
 }

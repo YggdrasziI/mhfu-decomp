@@ -61,7 +61,7 @@ extern void func_08872E48(Unk08A62C7C *, s32);
 extern void func_08872EA0(Unk08A62C7C *, char *);
 extern void func_09A6FE20(UnkObj_A *, s32);
 extern void func_09A70068(char *);
-void func_088AB980(s32 arg0, s32 arg1, Msg *msg);
+void func_088AB980(Unk09A1DAEC *arg0, s32 arg1, Msg *msg);
 }
 
 /* Assumed layout of the object at D_089CC438: a two-word bit set at 0x410. */
@@ -70,7 +70,7 @@ typedef struct {
     u32 bits[2];
 } G;
 
-void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
+void func_088AB980(Unk09A1DAEC *arg0, s32 arg1, Msg *msg) {
     u8 type;
     u8 sub;
     Slots slots;
@@ -102,7 +102,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
             }
             slots.unk4 = D_089CC438->unk410[0];
             slots.unk8 = D_089CC438->unk410[1];
-            func_088AB6D0((Unk09A1DAEC *)arg0, 2, &slots);
+            func_088AB6D0(arg0, 2, &slots);
         }
         break;
     case 2:
@@ -110,9 +110,9 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
         if (n != 0xFF && D_089CC438->unk28 == msg->unk4) {
             p = (Unk09A652A0 *)(func_088DCEBC(D_09A4F0C4, msg->unk4));
             p->unk614 &= ~0x10000;
-            arg0 = ((u16 *) (&D_089CC438->unk390))[(u8) n * 2];
-            func_088D72A4(p, arg0, ((s16 *)&D_089CC438->unk390[0].unk2)[(u8) n * 2], 0);
-            func_0884853C(D_089CBBEC, arg0, n);
+            s32 id = ((u16 *) (&D_089CC438->unk390))[(u8) n * 2];
+            func_088D72A4(p, id, ((s16 *)&D_089CC438->unk390[0].unk2)[(u8) n * 2], 0);
+            func_0884853C(D_089CBBEC, id, n);
         } else {
             p = (Unk09A652A0 *)(func_088DCEBC(D_09A4F0C4, msg->unk4));
             *(s16 *)&p->unk5EC = 1;
@@ -137,7 +137,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
                 i++;
                 q++;
             } while (i < 6);
-            func_088AB6D0((Unk09A1DAEC *)arg0, 4, b38);
+            func_088AB6D0(arg0, 4, b38);
         }
         break;
     case 4:
@@ -148,7 +148,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
                 func_09A6FE20(p, n);
             } else {
                 b30[1] = n;
-                func_088AB6D0((Unk09A1DAEC *)arg0, 5, b30);
+                func_088AB6D0(arg0, 5, b30);
                 *(s16 *)&p->unk5EC = 0;
             }
         } else {
@@ -166,7 +166,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
                 i++;
                 q++;
             } while (i < 6);
-            func_088AB6D0((Unk09A1DAEC *)arg0, 6, b28);
+            func_088AB6D0(arg0, 6, b28);
         }
         break;
     case 6:
@@ -188,7 +188,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
                 i++;
                 q++;
             } while (i < 6);
-            func_088AB6D0((Unk09A1DAEC *)arg0, 8, b20);
+            func_088AB6D0(arg0, 8, b20);
         }
         break;
     case 8:

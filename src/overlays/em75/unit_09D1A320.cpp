@@ -98,7 +98,7 @@ void Unk089BF1D4::vfunc_1C() {
     vec_set(&off, 0.0f, -200.0f, 0.0f, 0.0f);
     vec_add3(&off, &this->unk10, &at);
     if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)this->unkC)) == 1) {
-        func_09CAE3D0(0x100C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 0xD, &at, &this->unk60, &scl,
+        func_09CAE3D0(0x100C, this->unk2C, this->unk30, 2, 0xD, &at, &this->unk60, &scl,
                       D_09D51AD0_em75, D_09D51AF8_em75);
     }
     this->vfunc_20();

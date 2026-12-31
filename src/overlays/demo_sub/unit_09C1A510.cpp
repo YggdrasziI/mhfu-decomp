@@ -14,8 +14,8 @@ extern "C" {
 
 extern Unk089CC434 *D_089CC434;
 
-s32 func_09C1A510_demo_sub(s32 arg0, s32 arg1) {
-    D_089CC434->vfunc_28((void *)arg0, arg1 << 11);
+s32 func_09C1A510_demo_sub(void *arg0, s32 arg1) {
+    D_089CC434->vfunc_28(arg0, arg1 << 11);
     return arg1;
 }
 

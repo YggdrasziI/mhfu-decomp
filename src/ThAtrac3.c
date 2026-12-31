@@ -39,7 +39,7 @@ extern s32 D_09A0DA70;
 extern s32 func_088A407C(void);
 void func_088A18B8(void);
 s32 func_088A18E8(s32);
-extern Unk09A0D260 *func_088A198C(s32, s32, s32, s32);
+extern Unk09A0D260 *func_088A198C(s32, s32, char *, s32);
 
 void func_088A173C(void *arg0) {
     *(s32 *)arg0 = sceKernelCreateSema(&D_089B243C, 0x100, 1, 1, 0);
@@ -104,7 +104,7 @@ s32 func_088A18E8(s32 arg0) {
     return old;
 }
 
-Unk09A0D260 *func_088A1914(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+Unk09A0D260 *func_088A1914(s32 arg0, s32 arg1, char *arg2, s32 arg3) {
     Unk09A0D260 *temp_s0;
 
     func_088A177C(&D_09A0D258);

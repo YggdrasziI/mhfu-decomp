@@ -129,20 +129,20 @@ void Unk089BF1D4::vfunc_20() {
             vec_set(&ang, this->unk60.x, this->unk60.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             s = 0.5f + 0.1f * ((u16)func_088900C4(D_08A631A0, 1) % 10);
             vec_set(&scl, s, s, s, 0.0f);
-            func_09CAE3D0(0x100E, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 0, 0xF, &this->unk10, &ang, &scl,
+            func_09CAE3D0(0x100E, this->unk2C, this->unk30, 0, 0xF, &this->unk10, &ang, &scl,
                           D_09D51A90_em75, D_09D51AB8_em75);
         }
         if (this->unk38 == 23) {
             vec_set(&off, 0.0f, -200.0f, 0.0f, 0.0f);
             vec_add3(&off, &this->unk10, &pos);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CAE3D0(0x100C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 2, 0xD, &pos, &this->unk60, &scl,
+            func_09CAE3D0(0x100C, this->unk2C, this->unk30, 2, 0xD, &pos, &this->unk60, &scl,
                           D_09D51B10_em75, D_09D51B38_em75);
         }
         if ((this->unk38 - 24) % 5 == 0 && this->unk38 >= 24 && this->unk38 < 80) {
             vec_set(&ang, this->unk60.x, this->unk60.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CAE3D0(0x100C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), 1, 0xA, &this->unk10, &ang, &scl,
+            func_09CAE3D0(0x100C, this->unk2C, this->unk30, 1, 0xA, &this->unk10, &ang, &scl,
                           D_09D51B50_em75, D_09D51B78_em75);
         }
         if (this->unk38 == 24) {

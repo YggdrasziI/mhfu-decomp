@@ -10,10 +10,10 @@ typedef unsigned int u32;
 extern "C" {
 extern Unk09D19760 *D_09D19760;
 extern Unk09D19760_19030_0 *func_09C33980(Unk09D19760 *a0, s32 i);
-s32 func_09D21298_em21(Unk089BB990 *a0, s32 a1);
+s32 func_09D21298_em21(Unk089BB990 *a0, UnkObj_A *a1);
 }
 
-s32 func_09D21298_em21(Unk089BB990 *a0, s32 a1) {
+s32 func_09D21298_em21(Unk089BB990 *a0, UnkObj_A *a1) {
     s32 i;
     Unk09D19760_19030_0 *e;
 
@@ -25,7 +25,7 @@ s32 func_09D21298_em21(Unk089BB990 *a0, s32 a1) {
         if ((u8)(((u32)e->unk20 & 0xFF000000) >> 24) != 0x16) {
             continue;
         }
-        if (e->unk24 == 1 && ((s32)e->unkC) == a1) {
+        if (e->unk24 == 1 && (UnkObj_A *)e->unkC == a1) {
             return 1;
         }
     }

@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char D_0899BF40;
+extern u8 *D_0899BF40[];
 extern unsigned short func_0884FFB8(Unk089CC438 *, u16);
 extern unsigned short func_0884FFCC(Unk089CC438 *, u16);
 
@@ -18,7 +18,7 @@ s32 func_0885028C(Unk089CC438 *arg0, u8 arg1, u8 *arg2) {
     u8 *var_s0;
     u8 var_v1;
 
-    var_s0 = (unsigned char *) (((s32 *)&D_0899BF40)[(arg1 & 0xFF)]);
+    var_s0 = D_0899BF40[arg1 & 0xFF];
     var_v1 = *var_s0;
     var_s1 = 0;
     if (var_v1 != 0xFF) {
@@ -44,7 +44,7 @@ u16 func_08850338(Unk089CC438 *arg0, u8 arg1, u8 *arg2) {
     u8 *var_s0;
     u8 var_v1;
 
-    var_s0 = (unsigned char *) (((s32 *)&D_0899BF40)[(arg1 & 0xFF)]);
+    var_s0 = D_0899BF40[arg1 & 0xFF];
     var_v1 = *var_s0;
     var_s1 = 0;
     if (var_v1 != 0xFF) {

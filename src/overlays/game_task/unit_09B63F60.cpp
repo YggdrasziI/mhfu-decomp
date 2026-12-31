@@ -29,7 +29,7 @@ static inline Unk089BD428 *make(char *mem) {
     return p;
 }
 
-extern "C" void func_09B63F60_game_task(Unk09C18FD0 *arg0, UnkObj_A *ent, s32 a2, s32 a3, s32 a4,
+extern "C" void func_09B63F60_game_task(Unk09C18FD0 *arg0, UnkObj_A *ent, Vec *a2, s32 a3, s32 a4,
                              u16 a5, u16 a6) {
     char *mem;
     Unk089BD428 *p;
