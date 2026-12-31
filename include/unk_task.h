@@ -14,7 +14,7 @@ struct Unk089BAB98 {
     /* func_0884B010 */ virtual ~Unk089BAB98() {}
     /* func_088971A0 */ virtual void vfunc_0C(); /* calls the function unk4 */
     virtual void vfunc_10() = 0;
-    static void *operator new(unsigned int, void *); /* func_08897290 */
+    static void *operator new(size_t, void *); /* func_08897290 */
     static void operator delete(void *); /* func_08897298 */
     /* 0x4 */ void (Unk089BAB98::*unk4)(); /* the member function that runs */
     /* 0x10 */ signed char unk10; /* number of the task, 0-3 */
