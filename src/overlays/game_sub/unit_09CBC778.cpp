@@ -35,7 +35,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_088C5364(Unk09A4F060 *, Vec *, s16, u16);
 extern void func_09C752D0_game_sub(Vec *, u8, f32);
 extern void func_09B64DF8(Unk09C18FD0 *, Vec *, s32, s32, u16);
@@ -282,7 +282,7 @@ void Unk089BE270::vfunc_18() {
                 func_09C752D0_game_sub(&p, 8, this->unk34->unk24);
             }
             if (this->unk34->unk23 != 0) {
-                func_09B64DF8(D_09C18FD0, &this->unk34->unk10, this->unk34->unk22, D_089CC438->unk6AF0E, this->unk34->unk20);
+                func_09B64DF8(D_09C18FD0_game_task, &this->unk34->unk10, this->unk34->unk22, D_089CC438->unk6AF0E, this->unk34->unk20);
             }
             this->unk52 = 0;
             this->unk50++;

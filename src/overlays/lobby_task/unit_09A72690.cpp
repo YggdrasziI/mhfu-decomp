@@ -24,7 +24,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern void func_08813DAC(Unk089CBBE4 *);
@@ -46,19 +46,19 @@ void Unk09A0FDC4::func_09A72690_lobby_task() {
 
     if (this->func_09A78500_lobby_task() == 1) {
         func_0884D7C8(D_089CC01C, 4, 0);
-        func_09C1C0F0(D_09CFB898, 3);
-        func_09C1C088(D_09CFB898, 0x99);
+        func_09C1C0F0(D_09CFB898_game_sub, 3);
+        func_09C1C088(D_09CFB898_game_sub, 0x99);
     }
     func_08885494(D_08A62D8C, 3, 0xA, -1, 0);
     for (i = 0; i < 5; i++) {
         func_08885494(D_08A62D8C, 3, i | 0x40, -1, 0);
     }
-    func_09C1DDD0(D_09CFB898);
+    func_09C1DDD0(D_09CFB898_game_sub);
     (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_08813DAC(D_089CBBE4);
-    func_09C1C020(D_09CFB898);
+    func_09C1C020(D_09CFB898_game_sub);
     STATE(this) = 0;
-    r = func_09C1D620(D_09CFB898);
+    r = func_09C1D620(D_09CFB898_game_sub);
     if (r == 0) {
         func_08813560(D_089CBBE4, 0x5A, 0, 0);
         {

@@ -10,7 +10,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -26,7 +26,7 @@ char *func_0888E218(Unk089CBBE4_B0 *arg0) {
 
     if (target != 0) {
         for (i = 0; i < 20; i++) {
-            if (get_entry(D_09C121B0, i) == target) {
+            if (get_entry(D_09C121B0_game_task, i) == target) {
                 return target + 0x10;
             }
         }

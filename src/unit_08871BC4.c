@@ -12,8 +12,8 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern Unk09C121B0 *D_09C121B0;
-extern u16 D_09BC8400[][3];
+extern Unk09C121B0 *D_09C121B0_game_task;
+extern u16 D_09BC8400_game_task[][3];
 extern s32 D_089ABD18[][2];
 
 extern char *func_08869774(Unk08A62C7C *, s32);
@@ -39,10 +39,10 @@ void func_08871BC4(Unk08A62C7C *arg0) {
             if (p->unk0 < 0) {
                 break;
             }
-            obj = (Unk09AC46B0 *)func_09AB2958(D_09C121B0, p);
+            obj = (Unk09AC46B0 *)func_09AB2958(D_09C121B0_game_task, p);
             if (obj != 0 && p->unk35 != 0) {
                 arg0->unk720 = (UnkObj_A *)obj;
-                if (D_09BC8400[obj->unk1E8][0] == D_09BC8400[prev1E8][0]) {
+                if (D_09BC8400_game_task[obj->unk1E8][0] == D_09BC8400_game_task[prev1E8][0]) {
                     x = obj->unk5F4;
                     prev5F4 = x - prev5F4;
                     if (prev5F4 < 0) {
@@ -82,5 +82,5 @@ void func_08871BC4(Unk08A62C7C *arg0) {
             p++;
         }
     }
-    func_09AB35F0(D_09C121B0);
+    func_09AB35F0(D_09C121B0_game_task);
 }

@@ -7,11 +7,11 @@
 
 typedef int s32;
 
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 /* The argument is unused; callers pass one (src/unit_0883D0EC.c). */
 s32 func_0883D3D4(Unk089CBBEC *arg0) {
-    s32 x = D_09B22D70->unk0;
+    s32 x = D_09B22D70_lobby_task->unk0;
 
     if (x == 0 || x == 0x16 || x == 8) {
         return 1;

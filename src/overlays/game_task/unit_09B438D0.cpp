@@ -14,7 +14,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern "C" {
-extern u16 D_09CE5008[];
+extern u16 D_09CE5008_game_sub[];
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern s32 func_09B32228_game_task(Unk089BCC44 *p);
@@ -26,7 +26,7 @@ static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
         return 1;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 void Unk089BCC44::vfunc_6C(short mode) {

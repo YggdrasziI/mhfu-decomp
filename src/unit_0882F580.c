@@ -52,7 +52,7 @@ typedef struct {
 extern Unk08A631A8 *D_08A631A8;
 extern char D_08938478[];
 extern Unk089CC438 *D_089CC438;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09A44C5C *D_09A44C5C;
 extern s32 D_09A4F068;
 
@@ -144,7 +144,7 @@ void func_0882F580(Unk089CBBEC *dl, Window *w, char *title, s32 sel, s32 frame, 
                 s = func_0885151C(D_089CC438, id);
                 break;
             case 1:
-                s = func_09A7B790(D_09B22D70, id);
+                s = func_09A7B790(D_09B22D70_lobby_task, id);
                 break;
             case 2:
                 s = func_09A63188(D_09A44C5C, id);
@@ -153,7 +153,7 @@ void func_0882F580(Unk089CBBEC *dl, Window *w, char *title, s32 sel, s32 frame, 
                 s = func_09A63198(D_09A44C5C, id);
                 break;
             case 5:
-                s = func_09A7B7C0(D_09B22D70, id);
+                s = func_09A7B7C0(D_09B22D70_lobby_task, id);
                 break;
             case 6:
                 s = func_09A6E348(D_09A4F068, id);

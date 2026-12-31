@@ -32,7 +32,7 @@ extern "C" {
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09D37590_em54[];
 extern char D_09D375C8_em54[];
 extern char D_09D375E0_em54[];
@@ -98,8 +98,8 @@ void Unk089BEC5C::vfunc_10(Unk09C18FD0_50A0 *arg1) {
     s8 t;
 
     sub = &this->unk100;
-    mdl = (char *)&D_09D19760->unk19040[0];
-    pal = (char *)&D_09D19760->unk19460[0];
+    mdl = (char *)&D_09D19760_game_sub->unk19040[0];
+    pal = (char *)&D_09D19760_game_sub->unk19460[0];
     k = 1;
     if (this->unk18 != cur_id(D_089CC438)) {
         return;
@@ -129,8 +129,8 @@ void Unk089BEC5C::vfunc_10(Unk09C18FD0_50A0 *arg1) {
         if (idx == -1) {
             return;
         }
-        mdl = (char *)get_a(D_09D19760, idx);
-        pal = (char *)get_b(D_09D19760, idx);
+        mdl = (char *)get_a(D_09D19760_game_sub, idx);
+        pal = (char *)get_b(D_09D19760_game_sub, idx);
         mode = 1;
         keys = D_09D37620_em54;
         keys2 = D_09D37648_em54;

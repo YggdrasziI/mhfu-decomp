@@ -49,7 +49,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void func_08842504(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
 extern void func_088423E0(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
@@ -126,7 +126,7 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk089BB330 *arg1, u16 arg2, u16 arg3) {
         found = 1;
     } else if (arg1->unk1E8 != 0xC || arg1->unk15CE == 0) {
         for (i = 0; i < 20; i++) {
-            e = get_entry(D_09C121B0, i);
+            e = get_entry(D_09C121B0_game_task, i);
             if (e == 0) {
                 continue;
             }

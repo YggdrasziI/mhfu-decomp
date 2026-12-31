@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09D28688_em02.
  * Sets up the object at p from the source object at +0xC of a and the three
  * floats at +0x10 of a, then links p at the head of the list at +0x502C of
- * D_09C18FD0 (+0x5030 last added, +0x5034 count).
+ * D_09C18FD0_game_task (+0x5030 last added, +0x5034 count).
  * Offsets are raw.
  */
 #include "unk_nodes.h"
@@ -15,7 +15,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 void Unk089BE7AC::func_09D28688_em02(Unk09D19760_19030_0 *a, s32 arg2)
 {
@@ -39,7 +39,7 @@ void Unk089BE7AC::func_09D28688_em02(Unk09D19760_19030_0 *a, s32 arg2)
     o->unk33D = 0;
     o->unk3F8 = 0;
     this->unk89 = 1;
-    g = D_09C18FD0;
+    g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
         g->unk502C = this;

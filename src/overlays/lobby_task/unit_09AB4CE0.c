@@ -5,7 +5,7 @@
 #include "unk_camera.h"
 #include "unk_objects.h"
 
-/* State byte at +0x1D5; the word at D_09CFBBF0 + 8 is the step shared by the scene. */
+/* State byte at +0x1D5; the word at D_09CFBBF0_game_sub + 8 is the step shared by the scene. */
 
 typedef int s32;
 typedef unsigned int u32;
@@ -15,7 +15,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_088D5C74(Unk088CE05C *, s32, s32, s32);
@@ -23,7 +23,7 @@ extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern void func_09AAF0B0_lobby_task(Unk088CE05C *, s32, s32, s32);
 
 void func_09AB4CE0_lobby_task(Unk088CE05C *p) {
-    s32 *step = (s32 *)((char *)D_09CFBBF0 + 8);
+    s32 *step = (s32 *)((char *)D_09CFBBF0_game_sub + 8);
 
     if (*step == 2) {
         p->unk1F4 = p->unk320 = 0x8000;

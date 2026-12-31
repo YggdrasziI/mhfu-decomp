@@ -18,14 +18,14 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B23A98 *D_09B23A98;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
 extern Unk089CBBE4 *D_089CBBE4;
-extern u16 D_09B05300[];
-extern Unk09B22D70 *D_09B22D70;
+extern u16 D_09B05300_lobby_task[];
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
@@ -70,13 +70,13 @@ void func_088392F4(Unk089CBBEC *arg0, Unk089CC438 *arg1) {
     s32 i;
     s16 w;
 
-    if (func_09C1C108(D_09CFB898) != 0) {
+    if (func_09C1C108(D_09CFB898_game_sub) != 0) {
         return;
     }
     func_08890DE8(D_08A631A8, 0xC, 0xC);
     i = 0;
     do {
-        obj = (Unk09AC46B0 *)(func_09ADC408(D_09B23A98, i));
+        obj = (Unk09AC46B0 *)(func_09ADC408(D_09B23A98_lobby_task, i));
         if (obj == 0) {
             goto next;
         }
@@ -87,7 +87,7 @@ void func_088392F4(Unk089CBBEC *arg0, Unk089CC438 *arg1) {
             rec = &D_089CC438->unk4A0.unk69254.unk8[obj->unk1E6];
         } else if (obj->unk480 == 0x20) {
             if (arg0->unk1190 != 0) {
-                rec = &D_09CFBBC8->unk0[obj->unk1E6];
+                rec = &D_09CFBBC8_game_sub->unk0[obj->unk1E6];
             } else {
                 rec = &D_089CC438->unk4A0.unk6974C[obj->unk1E6];
             }
@@ -116,7 +116,7 @@ void func_088392F4(Unk089CBBEC *arg0, Unk089CC438 *arg1) {
             else if (v >= 5) col = 6;
             else col = 5;
         }
-        str = func_09A7B790(D_09B22D70, D_09B05300[rec->unk1]);
+        str = func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[rec->unk1]);
         w = func_08890E48(D_08A631A8, str) * 3;
         func_0889198C(D_08A631A8, (s16)((u16)(u32)out[0] - w), (s16)(u32)out[1], 1, (s8)col, str, 1, 1);
     next:

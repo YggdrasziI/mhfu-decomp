@@ -18,7 +18,7 @@ typedef int s32;
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern s32 func_09AB3B88(Unk09C121B0 *, s32, s32, s32);
@@ -29,7 +29,7 @@ void func_088CB364(Unk09A4F060_0 *arg0) {
     if (arg0->vfunc_A4() == 0) {
         arg0->unk444 = 0;
     } else if (func_0886A30C(D_08A62C7C, 1) == 0) {
-        if ((u8) func_09AB3B88(D_09C121B0, 0x36, 1, 1) == 1) {
+        if ((u8) func_09AB3B88(D_09C121B0_game_task, 0x36, 1, 1) == 1) {
             arg0->unk444 = 2;
         } else {
             t = func_0886A35C(D_08A62C7C, 1);

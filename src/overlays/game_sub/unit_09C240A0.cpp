@@ -24,17 +24,15 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern const Unk09CD0610 D_09CD0610_game_sub;
 extern char D_09CD0628_game_sub[];
 extern char D_09CD0638_game_sub[];
 extern u8 D_09CF9468_game_sub[];
 extern u8 D_09CF9469_game_sub[];
-extern u16 D_09B05CF6;
-extern u16 D_09B05D04;
-extern u16 D_09B05D76;
-extern u16 D_09B05300[];
-extern u16 D_09B05D68[];
+extern u16 D_09B05CF0_lobby_task[];
+extern u16 D_09B05300_lobby_task[];
+extern u16 D_09B05D68_lobby_task[];
 extern u16 D_089AC876;
 
 extern char *func_09A7B790(Unk09B22D70 *, u16);
@@ -70,13 +68,13 @@ void func_09C240A0_game_sub(u8 mode, u8 col, u8 lv, s8 sel, s8 kind, u8 flag) {
     switch (k) {
     case 0:
         n = 3;
-        str = func_09A7B790(D_09B22D70, D_09B05CF6);
+        str = func_09A7B790(D_09B22D70_lobby_task, D_09B05CF0_lobby_task[3]);
         idx = 0;
         break;
     case 1:
     case 2:
         n = 5;
-        str = func_09A7B790(D_09B22D70, D_09B05D04);
+        str = func_09A7B790(D_09B22D70_lobby_task, D_09B05CF0_lobby_task[10]);
         idx = (k - 1) * 5 + 3;
         break;
     }
@@ -90,7 +88,7 @@ void func_09C240A0_game_sub(u8 mode, u8 col, u8 lv, s8 sel, s8 kind, u8 flag) {
         sprintf(buf, D_09CD0628_game_sub, str, k + 1);
         func_0882FA24(&out, &box, buf, 0, 0);
     } else {
-        sprintf(buf, D_09CD0638_game_sub, func_09A7B790(D_09B22D70, D_09B05D76));
+        sprintf(buf, D_09CD0638_game_sub, func_09A7B790(D_09B22D70_lobby_task, D_09B05D68_lobby_task[7]));
         func_0882FA24(&out, &box, buf, 0, 0);
         out.unk1C += 0x70;
         out.unk20 -= 0x70;
@@ -120,9 +118,9 @@ void func_09C240A0_game_sub(u8 mode, u8 col, u8 lv, s8 sel, s8 kind, u8 flag) {
             } else {
                 func_08890E38(D_08A631A8, 0);
             }
-            func_08891474(D_08A631A8, out.unkC, y, func_09A7B790(D_09B22D70, D_09B05300[rec->unk1]));
+            func_08891474(D_08A631A8, out.unkC, y, func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[rec->unk1]));
             if (mode == 0) {
-                s = func_09A7B790(D_09B22D70, D_09B05D68[D_089CC438->unk4A0.unk69CFD[idx]]);
+                s = func_09A7B790(D_09B22D70_lobby_task, D_09B05D68_lobby_task[D_089CC438->unk4A0.unk69CFD[idx]]);
                 func_08891474(D_08A631A8, (s16)func_08853004(D_089CC438, s, (s16)(out.unk1C + (out.unk20 >> 1)), 0xE), y, s);
             }
         } else {

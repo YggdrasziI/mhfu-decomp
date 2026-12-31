@@ -15,7 +15,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0D0 *D_09A4F0D0;
 
@@ -38,7 +38,7 @@ void func_088718F4(Unk08A62C7C *arg0) {
 
     for (i = 0; i < 20; i++) {
         {
-            Unk09C121B0 *base = D_09C121B0;
+            Unk09C121B0 *base = D_09C121B0_game_task;
             if (i < 0 || i >= 20) {
                 obj = 0;
             } else {
@@ -68,12 +68,12 @@ void func_088718F4(Unk08A62C7C *arg0) {
             p->unk34 = -1;
         }
         func_08871B34(arg0, obj);
-        func_09AB2E68(D_09C121B0, i);
+        func_09AB2E68(D_09C121B0_game_task, i);
     }
     func_0886D2E4(arg0, D_089CC438->unk6AF0E);
-    func_09AB46A8(D_09C121B0, 0x12);
-    func_09AB46A8(D_09C121B0, 0xA);
-    func_09AB46A8(D_09C121B0, 0x4A);
+    func_09AB46A8(D_09C121B0_game_task, 0x12);
+    func_09AB46A8(D_09C121B0_game_task, 0xA);
+    func_09AB46A8(D_09C121B0_game_task, 0x4A);
     func_088DE3D4(D_09A4F0D0, 0x12);
     func_088DE3D4(D_09A4F0D0, 0xA);
     func_088DE3D4(D_09A4F0D0, 0x4A);
@@ -82,7 +82,7 @@ void func_088718F4(Unk08A62C7C *arg0) {
         return;
     }
     while (*list != -1) {
-        func_09AB46A8(D_09C121B0, *list);
+        func_09AB46A8(D_09C121B0_game_task, *list);
         func_088DE3D4(D_09A4F0D0, *(u8 *)list);
         list++;
     }

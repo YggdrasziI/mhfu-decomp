@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C43458_game_sub.
  */
 #include "unk_objects.h"
+#include "unk_records.h"
 #include "unk_nodes.h"
 
 /* func_09C43458_game_sub: applies a hit record (rec) from an optional
@@ -33,16 +34,11 @@ typedef struct Ent {
     u8 b[10];
 } Ent;
 
-typedef struct TblRow {
-    Ent **p;
-    char pad[0x1D0 - 4];
-} TblRow;
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A631A0 *D_08A631A0;
-extern TblRow D_09BB8ABC[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 extern f32 D_09CF96B8_game_sub[][4];
@@ -128,7 +124,7 @@ void func_09C43458_game_sub(Unk09C18FD0_502C *rec, Unk09A652A0 *atk, Unk09AC46B0
     f23 = 0.0f;
     f22 = 0.0f;
     f21 = 0.0f;
-    ent = D_09BB8ABC[obj->unk1E8].p[(s8)obj->unk481];
+    ent = ((Ent **)D_09BB89B0_game_task[obj->unk1E8].unk10C)[(s8)obj->unk481];
     ent += part->unk4;
     f20 = 0.0f;
     v1A = rec->unk1A;

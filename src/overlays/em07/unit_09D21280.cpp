@@ -7,8 +7,8 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern "C" {
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern void func_09C58D68(char *, s32, s32, s32, Vec *, f32);
 extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
@@ -19,7 +19,7 @@ static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
         return 1;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 func_remap(u16 id) {
@@ -27,7 +27,7 @@ static inline u16 func_remap(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return v != 0xFFFF ? v : id;
 }
 

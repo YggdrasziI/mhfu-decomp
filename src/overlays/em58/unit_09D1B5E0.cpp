@@ -18,7 +18,7 @@ typedef float f32;
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern Vec D_09CE10A0[];
+extern Vec D_09CE10A0_game_sub[];
 extern f32 D_09D27480_em58;
 extern f32 D_09D27484_em58;
 extern f32 D_09D27488_em58;
@@ -34,7 +34,7 @@ void Unk089BEF04::vfunc_74() {
     s16 r;
 
     if (D_089CC438->unk6AF12 == 0) {
-        Vec *v = &D_09CE10A0[D_09A4F060->unk288];
+        Vec *v = &D_09CE10A0_game_sub[D_09A4F060->unk288];
         this->unk200.x = v->x;
         this->unk200.y = v->y;
         this->unk200.z = v->z;

@@ -21,7 +21,7 @@ extern Unk089CC438 *D_089CC438;
 extern s16 D_09C050E0_game_task[];
 extern char D_09C04F78_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 extern void func_09C59338(s16, u8, u8, Vec *, f32);
 extern void func_09C6F4B8(Vec *, s32, f32);
@@ -132,7 +132,7 @@ void Unk089BD6A4::vfunc_24() {
             this->func_09B67BB8_game_task();
         }
         if (this->unkC2 > 5) {
-            if (this->unk40.y <= func_09C3FB70(D_09D1A060, &this->unk40, 0)) {
+            if (this->unk40.y <= func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0)) {
                 this->unk1D = 0;
                 set_step1(this);
             }
@@ -154,7 +154,7 @@ void Unk089BD6A4::vfunc_24() {
         case 1:
             this->func_09B67BB8_game_task();
             if (this->unkC2 > 15) {
-                if (this->unk40.y <= func_09C3FB70(D_09D1A060, &this->unk40, 0)) {
+                if (this->unk40.y <= func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0)) {
                     this->unk1D = 0;
                     set_step2(this);
                 }
@@ -192,7 +192,7 @@ void Unk089BD6A4::vfunc_24() {
             if (this->unkC2 == 7) {
                 this->func_09B8B288_game_task(1);
             }
-            y = 50.0f + func_09C3FB70(D_09D1A060, &this->unk40, 0);
+            y = 50.0f + func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0);
             if (this->unk40.y <= y) {
                 this->unk40.y = y;
                 if (IS_LOCAL(this)) {
@@ -214,7 +214,7 @@ void Unk089BD6A4::vfunc_24() {
         if (this->unkC2 > 0) {
             this->func_09B67BB8_game_task();
             if (this->unkC2 > 5) {
-                if (this->unk40.y <= func_09C3FB70(D_09D1A060, &this->unk40, 0)) {
+                if (this->unk40.y <= func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0)) {
                     this->unk1D = 0;
                     this->unk14 = 0;
                     set_step4(this);

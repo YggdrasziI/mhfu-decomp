@@ -25,7 +25,7 @@ typedef struct {
 } Key;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk0893843C D_0893843C[];
 
 extern void func_088140C4(Unk089CBBE4 *, Vec *);
@@ -153,13 +153,13 @@ u8 func_0888CC10(Unk089CBBE4_B0 *arg0) {
     if (e->unk4 & 2) {
         rad28 = 28.0f;
         mask = 0x8009;
-        if (func_09C3AAA8(D_09D1A060, &cam->unk0, &arg0->unk0, rad28, &tmp30, mask) != 0) {
+        if (func_09C3AAA8(D_09D1A060_game_sub, &cam->unk0, &arg0->unk0, rad28, &tmp30, mask) != 0) {
             vec_copy(&tmp30, &arg0->unk0);
         }
-        if (func_09C3AAA8(D_09D1A060, &arg0->unk10, &arg0->unk0, rad28, &tmp30, mask) != 0) {
+        if (func_09C3AAA8(D_09D1A060_game_sub, &arg0->unk10, &arg0->unk0, rad28, &tmp30, mask) != 0) {
             vec_copy(&tmp30, &arg0->unk0);
         }
-        tmp30.y = func_09C3DA00(D_09D1A060, &arg0->unk0);
+        tmp30.y = func_09C3DA00(D_09D1A060_game_sub, &arg0->unk0);
         h = rad28 + tmp30.y;
         if (h > arg0->unk0.y) {
             arg0->unk0.y = h;

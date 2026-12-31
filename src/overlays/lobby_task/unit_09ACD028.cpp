@@ -17,12 +17,12 @@ extern u32 func_09C1B640(Unk09CFB898 *, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern Unk089BB034_4E0 D_09B0A310_lobby_task[];
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 void func_09ACD028_lobby_task(Unk089BB034 *self);
 }
 
 void func_09ACD028_lobby_task(Unk089BB034 *self) {
-    switch (func_09C1B640(D_09CFB898, self->unk1E6)) {
+    switch (func_09C1B640(D_09CFB898_game_sub, self->unk1E6)) {
     case 4:
         self->unk4E0 = D_09B0A310_lobby_task;
         self->unk1F4 = 0xA38E;

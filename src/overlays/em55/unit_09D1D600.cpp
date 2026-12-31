@@ -23,7 +23,7 @@ extern u8 func_09AD9DE0(Unk09AC46B0 *, char *); /* u8: the caller masks the resu
 extern void func_08865A9C(Unk09AC46B0 *, s32);
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09B658B8(Unk09C18FD0 *, void *, s32, s32, s32, s32);
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern char D_09D2A360_em55[];
 extern u8 func_09AD7EA8(Unk09AC46B0 *);
 extern void func_09AC8EE0(Unk09AC46B0 *, s32, s32, s32);
@@ -127,7 +127,7 @@ extern "C" void func_09D1D600_em55(Unk09AC46B0 *p) {
         break;
     case 5:
         if (func_08864348(4.0f, &p->unk80, 0)) {
-            func_09B658B8(D_09C18FD0, p, 3, 0, 0xE800, 0x8000);
+            func_09B658B8(D_09C18FD0_game_task, p, 3, 0, 0xE800, 0x8000);
         }
         if (func_0884FB38(D_089CC438, 0x15A) == 1) {
             p->unk1D5++;

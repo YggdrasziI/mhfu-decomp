@@ -19,11 +19,9 @@ typedef unsigned long long u64;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B05D00;
-extern u16 D_09B05D02;
-extern u16 D_09B05D0E;
-extern u16 D_09B05300[];
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B05CF0_lobby_task[];
+extern u16 D_09B05300_lobby_task[];
 extern u16 D_089AD120[];
 
 extern char *func_09A7B790(Unk09B22D70 *, u16);
@@ -63,7 +61,7 @@ void func_09C27610_game_sub(void)
                 g = D_089CC438;
                 v = *(u64 *)(k + (s32)g);
                 if ((v & mask) != 0) {
-                    sprintf(buf, func_09A7B790(D_09B22D70, D_09B05D02), func_09A7B790(D_09B22D70, D_09B05300[(u8)rec->unk1]), func_0885151C((Unk089CC438 *)g, D_089AD120[j]));
+                    sprintf(buf, func_09A7B790(D_09B22D70_lobby_task, D_09B05CF0_lobby_task[9]), func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[(u8)rec->unk1]), func_0885151C((Unk089CC438 *)g, D_089AD120[j]));
                     func_08830850(D_089CBBEC, buf);
                 }
                 j++;
@@ -72,14 +70,14 @@ void func_09C27610_game_sub(void)
         }
         D_089CC438->unk4A0.unk69D08[i] = 0;
         if (D_089CC438->unk4A0.unk69D00 & (1 << i)) {
-            a = func_09A7B790(D_09B22D70, D_09B05D00);
-            b = func_09A7B790(D_09B22D70, D_09B05300[(u8)rec->unk1]);
+            a = func_09A7B790(D_09B22D70_lobby_task, D_09B05CF0_lobby_task[8]);
+            b = func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[(u8)rec->unk1]);
             sprintf(buf, a, b, (u8)rec->unk16 + 1);
             func_08830850(D_089CBBEC, buf);
         }
         if (rec->unk0 & 0x80) {
-            a = func_09A7B790(D_09B22D70, D_09B05D0E);
-            sprintf(buf, a, func_09A7B790(D_09B22D70, D_09B05300[(u8)rec->unk1]));
+            a = func_09A7B790(D_09B22D70_lobby_task, D_09B05CF0_lobby_task[15]);
+            sprintf(buf, a, func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[(u8)rec->unk1]));
             func_08830850(D_089CBBEC, buf);
             rec->unk0 &= 0x7F;
         }

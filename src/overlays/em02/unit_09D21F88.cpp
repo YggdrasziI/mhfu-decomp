@@ -16,7 +16,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09B63270(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09D1FA78_em02(Unk089BE6B0 *p);
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 void func_09D21F88_em02(Unk089BE6B0 *p);
 }
 
@@ -37,7 +37,7 @@ void func_09D21F88_em02(Unk089BE6B0 *p) {
         if ((u8) ((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = s + 1;
             func_09AC5228(p, 7, 0, 0);
-            func_09B63270(D_09C18FD0, p, 2);
+            func_09B63270(D_09C18FD0_game_task, p, 2);
         }
         break;
     case 2:

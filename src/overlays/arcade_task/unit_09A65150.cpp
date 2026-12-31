@@ -33,7 +33,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern u16 D_089B7E94[];
 extern u16 D_089B7EC0;
 extern u16 D_089B7EDE;
@@ -136,8 +136,8 @@ void Unk089BAD98::func_09A65150_arcade_task() {
                 func_0884D790(D_089CC01C, 0x10, 1);
                 reset_models(this);
             } else {
-                func_09C2B730(D_09CFBC28, 3, func_09A6E348_arcade_task(D_089B7E94[(u16)(this->unkAD ? 0x26 : 0x27)]), 0x12);
-                func_09C2B9A0(D_09CFBC28, 1);
+                func_09C2B730(D_09CFBC28_game_sub, 3, func_09A6E348_arcade_task(D_089B7E94[(u16)(this->unkAD ? 0x26 : 0x27)]), 0x12);
+                func_09C2B9A0(D_09CFBC28_game_sub, 1);
                 this->unk8D = 8;
                 this->unk9D = 0;
             }
@@ -150,7 +150,7 @@ void Unk089BAD98::func_09A65150_arcade_task() {
                 this->unk8D = 3;
             } else {
                 func_09A6B490_arcade_task();
-                func_09C2B730(D_09CFBC28, 1, func_09A6E348_arcade_task(D_089B7EDE), 0x12);
+                func_09C2B730(D_09CFBC28_game_sub, 1, func_09A6E348_arcade_task(D_089B7EDE), 0x12);
                 this->unk8D = 6;
             }
             sound(0, 0x13);
@@ -179,22 +179,22 @@ void Unk089BAD98::func_09A65150_arcade_task() {
     case 8:
         if (this->unk9D == 0 && pad(0x80)) {
             this->unk9D = 1;
-            func_09C2B9A0(D_09CFBC28, 0);
+            func_09C2B9A0(D_09CFBC28_game_sub, 0);
             sound(0, 0x17);
         } else if (this->unk9D != 0 && pad(0x2020)) {
             this->unk9D = 0;
-            func_09C2B9A0(D_09CFBC28, 1);
+            func_09C2B9A0(D_09CFBC28_game_sub, 1);
             sound(0, 0x17);
         } else if (this->unk9D != 0 && pad(0x4000)) {
             func_0889A008(D_09A0B544);
             sound(0, 0x13);
             this->unk8D = 9;
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             reset_models(this);
         } else if (this->unk9D == 0 && pad(0x6000)) {
             sound(0, 0x14);
             this->unk8D = 1;
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
         }
         break;
     case 9:
@@ -311,13 +311,13 @@ void Unk089BAD98::func_09A65150_arcade_task() {
                 }
             }
             this->unk8D = 0;
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             sound(3, 0x1E);
         }
         break;
     case 10:
         if (pad(0x4000)) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             this->unk8D = 2;
             func_0884D790(D_089CC01C, 0x10, 1);
             reset_models(this);
@@ -327,17 +327,17 @@ void Unk089BAD98::func_09A65150_arcade_task() {
     case 11:
         reset_models(this);
         func_0889A008(D_09A0B544);
-        func_09C2B998(D_09CFBC28);
-        func_09C2B730(D_09CFBC28, 2, func_09A6E348_arcade_task(D_089B7EE8), 0x12);
-        func_09C2B9A8(D_09CFBC28, 0);
+        func_09C2B998(D_09CFBC28_game_sub);
+        func_09C2B730(D_09CFBC28_game_sub, 2, func_09A6E348_arcade_task(D_089B7EE8), 0x12);
+        func_09C2B9A8(D_09CFBC28_game_sub, 0);
         this->unk8D = 12;
         memset(D_09A0B544->unk12C8, 0, 8);
         sound(3, 0x1D);
     case 12:
         if (net_busy() == 0) {
-            func_09C2B9A8(D_09CFBC28, 1);
+            func_09C2B9A8(D_09CFBC28_game_sub, 1);
             if (pad(0x4000)) {
-                func_09C2B998(D_09CFBC28);
+                func_09C2B998(D_09CFBC28_game_sub);
                 func_0884D790(D_089CC01C, 0x10, 1);
                 this->unk8D = 13;
                 sound(0, 0x13);
@@ -400,5 +400,5 @@ void Unk089BAD98::func_09A65150_arcade_task() {
             func_09A6CB40_arcade_task(func_09A6E348_arcade_task(D_089B7EC0), this->unk9D);
         }
     }
-    func_09C2B278(D_09CFBC28);
+    func_09C2B278(D_09CFBC28_game_sub);
 }

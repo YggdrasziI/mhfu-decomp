@@ -18,7 +18,7 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62C50 *D_08A62C50;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B030B8_lobby_task[];
 extern u16 func_0884FB6C(Unk089CC438 *);
@@ -37,7 +37,7 @@ void func_09A686F8_lobby_task(Unk09B22D70_DA88 *p) {
 
     switch (obj->unk2) {
     case 0:
-        func_09C1E210(D_09CFB898);
+        func_09C1E210(D_09CFB898_game_sub);
         obj->unk2++;
     case 1:
         if (pad & 0x2000) {
@@ -46,7 +46,7 @@ void func_09A686F8_lobby_task(Unk09B22D70_DA88 *p) {
             obj->unk2 = 0;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
         } else if (pad & 0x4000) {
-            obj->unk4 = func_09C1B600(D_09CFB898);
+            obj->unk4 = func_09C1B600(D_09CFB898_game_sub);
             ok = 0;
             switch (obj->unk5) {
             case 0:

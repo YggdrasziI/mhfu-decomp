@@ -30,7 +30,7 @@ extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09BB8168 D_09BB8168_game_task[];
 extern char D_09BB8038_game_task[];
 extern char D_09BB8060_game_task[];
@@ -82,7 +82,7 @@ void Unk089BB404::vfunc_20() {
             func_08865F24((UnkObj_A *)this->unkC, &pos, 0x10);
             vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
             vec_set(&rot2, 0.0f, 0.0f, (0.0034906587f + 0.008726647f * func_088526B4(D_089CC438)) / 6.0f, 0.0f);
-            base = D_09D19760;
+            base = D_09D19760_game_sub;
             func_09CADE18(0x214D, &base->unk19040[0], &base->unk19460[0], 0x20, 6, &pos, &rot, &this->unk60,
                           D_09BB8038_game_task, &rot2, D_09BB8060_game_task, D_09BB8088_game_task);
         }

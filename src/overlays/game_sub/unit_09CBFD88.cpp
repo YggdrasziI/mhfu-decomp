@@ -30,7 +30,7 @@ extern u32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 extern Unk089CC438 *D_089CC438;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern s8 D_089AA1C8[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, u8, Vec *, s32);
@@ -202,7 +202,7 @@ void Unk089BE330::vfunc_18() {
     case 0:
         if (D_089CC438->unk419 & 1) {
             for (i = 0; i < 20; i++) {
-                e = get_entry(D_09C121B0, i);
+                e = get_entry(D_09C121B0_game_task, i);
                 if (e == 0) {
                     continue;
                 }

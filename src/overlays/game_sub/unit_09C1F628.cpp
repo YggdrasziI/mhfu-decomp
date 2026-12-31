@@ -11,12 +11,12 @@
 typedef unsigned char u8;
 
 extern "C" {
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 }
 
 void Unk09CFBBC8::func_09C1F628_game_sub() {
-    D_09B22D70->unk8 = 1;
-    D_09B22D70->unk0 = 0x3F;
+    D_09B22D70_lobby_task->unk8 = 1;
+    D_09B22D70_lobby_task->unk0 = 0x3F;
     Unk09CFBBC8_308 pm = &Unk09CFBBC8::func_09C1F8A0_game_sub;
     if (pm) {
         this->unk308 = pm;

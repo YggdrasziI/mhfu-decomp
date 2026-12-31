@@ -22,14 +22,14 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern u16 D_09CE4808[];
+extern u16 D_09CE4808_game_sub[];
 extern f32 D_09BCC5A8_game_task[];
 
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 
 static inline u16 map_id(u8 b) {
-    u16 v = D_09CE4808[b];
+    u16 v = D_09CE4808_game_sub[b];
     return v != 0xFFFF ? v : b;
 }
 

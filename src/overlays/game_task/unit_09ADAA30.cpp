@@ -14,7 +14,7 @@
 /* func_09ADAA30_game_task (game_task.ovl, ULES01213)
  *
  * Update step (meaning is a hypothesis): scans the 20 entries of the table
- * at D_09C121B0 + 0x1220 for entries with the same id at +0x29A, then
+ * at D_09C121B0_game_task + 0x1220 for entries with the same id at +0x29A, then
  * dispatches on the code returned by func_09AC7908_game_task (jump table
  * jtbl_09C0D0E8_game_task) to virtual slot 0x88. VObj is a placeholder
  * class; field names are their offsets. Speed setting and
@@ -46,9 +46,9 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern u16 D_09CE4808[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09AC9810_game_task(Unk09AC46B0 *p);
@@ -77,12 +77,12 @@ static inline u16 map_id(s32 id, const u16 &d, u16 e) {
     if (e == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[d];
+    v = D_09CE5220_game_sub[d];
     return (v != 0xFFFF) ? v : id;
 }
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
-    if (D_09CE4808[g->unk284] == 0xFFFF) {
+    if (D_09CE4808_game_sub[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -90,7 +90,7 @@ static inline s32 cur_flag(Unk09A4F060 *g) {
 
 static inline u16 base_id(Unk09A4F060 *g, u32 id, const u16 &d, u16 e) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[d]) {
+    if (f == D_09CE5008_game_sub[d]) {
         return id;
     }
     return map_id(id, d, e);

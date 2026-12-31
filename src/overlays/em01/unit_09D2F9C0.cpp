@@ -1,7 +1,7 @@
 /* unit_09D2F9C0: module em01 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2F9C0_em01.
  * Rotates around Y the matrices at +0x150 of four parts of the model at
- * +0x80 (part indices: s8 bytes 9, 8, 7, 6 of D_09BB89B0[0].unk1A8[4]) by the angles
+ * +0x80 (part indices: s8 bytes 9, 8, 7, 6 of D_09BB89B0_game_task[0].unk1A8[4]) by the angles
  * held in the words at +0x608, +0x604, +0x600 and +0x5FC.
  */
 #include "unk_objects.h"
@@ -17,7 +17,7 @@ typedef float f32;
 
 extern "C" {
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
-extern UnkRec1D0_A D_09BB89B0[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 static inline void rot_y(float *d, float *m, float ang) {
     float *pa = &ang;
@@ -44,7 +44,7 @@ static inline void rot_y(float *d, float *m, float ang) {
 }
 
 void Unk089BBE7C::vfunc_84() {
-    s8 *t = (s8 *)D_09BB89B0[0].unk1A8[4];
+    s8 *t = (s8 *)D_09BB89B0_game_task[0].unk1A8[4];
 
     rot_y((float *)func_0886421C(&this->unk80, t[9])->unk150[0].unk0,
           (float *)func_0886421C(&this->unk80, t[9])->unk150[0].unk0,

@@ -10,7 +10,7 @@
  *
  * For each of the 5 0x70-byte records at D_089CC438 + 0x696F4 whose s8 at
  * +0x8 is 3: if func_09C1C6D0_game_sub(arg0, i, 10) returns 1, formats one
- * line (format D_09B04F48, names from D_09B05300[+0x9] and D_09B04E08[+0xB])
+ * line (format D_09B04F44_lobby_task[2], names from D_09B05300_lobby_task[+0x9] and D_09B04E08_lobby_task[+0xB])
  * into a 0x80-byte buffer; raises the s16 at +0x32 by 5 up to 5000. Joins the
  * n lines with D_09CCFFD8..D_09CD0030_game_sub and passes the result to
  * func_08830850(D_089CBBEC, ...), then raises one of the bytes at +0x4..+0x7
@@ -27,10 +27,10 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B04F48;
-extern u16 D_09B05300[];
-extern u16 D_09B04E08[];
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B04F44_lobby_task[];
+extern u16 D_09B05300_lobby_task[];
+extern u16 D_09B04E08_lobby_task[];
 extern char D_09CCFFD8_game_sub[];
 extern char D_09CCFFE0_game_sub[];
 extern char D_09CD0010_game_sub[];
@@ -62,7 +62,7 @@ void func_09C1E448_game_sub(Unk09CFB898 *arg0)
     do {
         if (e->unk8[0].unk0 == 3) {
             if ((u8)func_09C1C6D0_game_sub(arg0, i, 10) == 1) {
-                sprintf(*p, func_09A7B790(D_09B22D70, D_09B04F48), func_09A7B790(D_09B22D70, D_09B05300[e->unk8[0].unk1]), func_09A7B790(D_09B22D70, D_09B04E08[e->unk8[0].unk3]));
+                sprintf(*p, func_09A7B790(D_09B22D70_lobby_task, D_09B04F44_lobby_task[2]), func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[e->unk8[0].unk1]), func_09A7B790(D_09B22D70_lobby_task, D_09B04E08_lobby_task[e->unk8[0].unk3]));
                 p++;
                 n++;
             }

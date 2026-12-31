@@ -14,14 +14,14 @@ typedef float f32;
 extern "C" {
 extern u32 func_09C1B640(Unk09CFB898 *, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 void func_09ACCBC0_lobby_task(Unk089BB034 *self);
 }
 
 void func_09ACCBC0_lobby_task(Unk089BB034 *self) {
     switch (self->unk1D6) {
     case 0:
-        if (func_09C1B640(D_09CFB898, self->unk1E6) < 2) {
+        if (func_09C1B640(D_09CFB898_game_sub, self->unk1E6) < 2) {
             self->unk1F4 = 0;
         }
         self->unk4EE = 0;

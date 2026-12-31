@@ -143,7 +143,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk09B22D70_12B94 *D_09B23940_lobby_task;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
@@ -223,7 +223,7 @@ void func_09AC4938_lobby_task(Unk089BB034 *obj) {
     UnkObj_A *pl;
 
     pl = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    if (obj->unk1D5 >= 4 && D_09CFBBF0->unk8 == 4) {
+    if (obj->unk1D5 >= 4 && D_09CFBBF0_game_sub->unk8 == 4) {
         if (obj->unk1D5 == 4) {
             switch (D_09B23940_lobby_task->unk6) {
             case 0:
@@ -244,11 +244,11 @@ void func_09AC4938_lobby_task(Unk089BB034 *obj) {
                 break;
             }
         }
-        set_statep(D_09CFBBF0, 5);
+        set_statep(D_09CFBBF0_game_sub, 5);
     }
     switch (obj->unk1D5) {
     case 0:
-        D_09CFBBF0->unk4 = 1;
+        D_09CFBBF0_game_sub->unk4 = 1;
         obj->unk4EE = 0;
         func_09ABD108_lobby_task(obj, 0x3E9, 4, 0, 0);
         obj->unk200.x = 7730.0f;
@@ -259,7 +259,7 @@ void func_09AC4938_lobby_task(Unk089BB034 *obj) {
         (obj->unk1D5)++;
         break;
     case 1:
-        if (D_09CFBBF0->unk8 == 1) {
+        if (D_09CFBBF0_game_sub->unk8 == 1) {
             func_09ABD108_lobby_task(obj, 0x445, 4, 0, 0);
             (obj->unk1D5)++;
         }
@@ -293,7 +293,7 @@ void func_09AC4938_lobby_task(Unk089BB034 *obj) {
         }
         break;
     case 4:
-        if (D_09CFBBF0->unk8 == 3) {
+        if (D_09CFBBF0_game_sub->unk8 == 3) {
             switch (D_09B23940_lobby_task->unk6) {
             case 0:
                 func_09ABD108_lobby_task(obj, 0x446, 4, 0, 0);
@@ -319,7 +319,7 @@ void func_09AC4938_lobby_task(Unk089BB034 *obj) {
             func_09ABD108_lobby_task(obj, 0x3E9, 0, 0, 0);
             func_09ABD108_lobby_task(obj, 0x3EB, 4, 0, 0);
         }
-        D_09CFBBF0->unk4 = 0;
+        D_09CFBBF0_game_sub->unk4 = 0;
         break;
     case 0x14:
         if (!playing(obj)) {
@@ -328,7 +328,7 @@ void func_09AC4938_lobby_task(Unk089BB034 *obj) {
         }
         break;
     case 0x15:
-        D_09CFBBF0->unk4 = 0;
+        D_09CFBBF0_game_sub->unk4 = 0;
         break;
     }
 }

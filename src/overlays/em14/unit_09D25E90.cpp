@@ -21,17 +21,15 @@ extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern u16 D_09CE4808[];
-extern u16 D_09CE50BC;
-extern u16 D_09CE52D4;
-extern u16 D_09CE50AC;
-extern u16 D_09CE52C4;
-extern f32 D_09BCC5A8[];
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
+extern f32 D_09BCC5A8_game_task[];
 
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
-    if (D_09CE4808[g->unk284] == 0xFFFF) {
+    if (D_09CE4808_game_sub[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -40,13 +38,13 @@ static inline s32 cur_flag(Unk09A4F060 *g) {
 static inline u16 map_id(void) {
     s32 v;
 
-    v = D_09CE52D4;
+    v = D_09CE5220_game_sub[90];
     return (v != 0xFFFF) ? v : 0x5A;
 }
 
 static inline u16 base_id(Unk09A4F060 *g) {
     s32 f = cur_flag(g);
-    if (f == D_09CE50BC) {
+    if (f == D_09CE5008_game_sub[90]) {
         return 0x5A;
     }
     return map_id();
@@ -55,13 +53,13 @@ static inline u16 base_id(Unk09A4F060 *g) {
 static inline u16 map_id2(void) {
     s32 v;
 
-    v = D_09CE52C4;
+    v = D_09CE5220_game_sub[82];
     return (v != 0xFFFF) ? v : 0x52;
 }
 
 static inline u16 base_id2(Unk09A4F060 *g) {
     s32 f = cur_flag(g);
-    if (f == D_09CE50AC) {
+    if (f == D_09CE5008_game_sub[82]) {
         return 0x52;
     }
     return map_id2();
@@ -75,7 +73,7 @@ void func_09D25E90_em14(Unk089BBD80 *p) {
     case 0:
         if (func_0886A58C(D_08A62C7C, p) != 0) {
             idx = D_089CC438->unk6AF10;
-            k = D_09CE4808[idx];
+            k = D_09CE4808_game_sub[idx];
             k = (k != 0xFFFF) ? k : idx;
             switch (k) {
             case 9:
@@ -141,7 +139,7 @@ void func_09D25E90_em14(Unk089BBD80 *p) {
                 p->vfunc_88(2, 2, 0);
                 break;
             default:
-                p->unk200.y = D_09BCC5A8[p->unk29A];
+                p->unk200.y = D_09BCC5A8_game_task[p->unk29A];
                 p->unk280 = 2;
                 p->vfunc_88(2, 0xC, 0);
                 break;

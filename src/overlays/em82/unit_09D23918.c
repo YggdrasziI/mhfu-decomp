@@ -15,7 +15,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CDEF40 D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 extern char D_09D329B8_em82[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
@@ -63,7 +63,7 @@ void func_09D23918_em82(Unk09AC46B0 *p) {
     Vec v70;
 
     s = (Unk089BB5A0_790 *)p->unk790;
-    t = (Unk088CE05C *)&D_09CDEF40[p->unk29A];
+    t = (Unk088CE05C *)&D_09CDEF40_game_sub[p->unk29A];
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

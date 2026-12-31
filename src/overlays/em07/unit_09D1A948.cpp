@@ -15,7 +15,7 @@ typedef float f32;
 
 extern "C" {
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
-extern UnkRec1D0_A D_09BB89B0[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 static inline void rot_y(float *d, float *m, float ang) {
     float *pa = &ang;
@@ -42,7 +42,7 @@ static inline void rot_y(float *d, float *m, float ang) {
 }
 
 void Unk089BE7F0::vfunc_84() {
-    s8 *t = (s8 *)D_09BB89B0[0].unk1A8[4];
+    s8 *t = (s8 *)D_09BB89B0_game_task[0].unk1A8[4];
 
     rot_y((float *)func_0886421C(&this->unk80, t[9])->unk150[0].unk0,
           (float *)func_0886421C(&this->unk80, t[9])->unk150[0].unk0,

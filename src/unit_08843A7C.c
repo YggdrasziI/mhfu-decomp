@@ -32,8 +32,8 @@ extern f32 D_08938A7C[];
 extern f32 D_0893897C[];
 extern f32 D_08938980[];
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09CE4708 D_09CE4708[];
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09CE4708 D_09CE4708_game_sub[];
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern void func_088444A4(Unk089CBBEC *, Unk09A652A0 *);
@@ -114,7 +114,7 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
     bx = arg1 - dx;
     by = arg2 - (s16)(5.0f * scale * (oy - iy));
     func_08832B98(arg0, 1);
-    if (arg0->unk578 == (u8)func_088446CC(arg0, *D_09CE4708[D_09A4F060->unk284].areas)) {
+    if (arg0->unk578 == (u8)func_088446CC(arg0, *D_09CE4708_game_sub[D_09A4F060->unk284].areas)) {
         fx = 150.0f * (base + arg0->unk564 * D_0893897C[idx * 2]) - ix;
         if (fx >= 0.0f && fx <= (30.4f * scale)) {
             fy = 150.0f * (base + arg0->unk568 * D_08938980[idx * 2]) - iy;
@@ -126,7 +126,7 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
         }
     }
     for (i = 0; i < 20; i++) {
-        q = get_entry(D_09C121B0, i);
+        q = get_entry(D_09C121B0_game_task, i);
         if (func_08844578(arg0, (UnkObj_A *)q) != 0) {
             fx = 150.0f * (base + q->unk260.x * arg0->unk564) - ix;
             if (fx < 0.0f || fx > (30.4f * scale)) {

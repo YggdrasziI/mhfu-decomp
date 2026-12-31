@@ -27,14 +27,14 @@ extern "C" {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_0893B386;
 extern char D_0893B37C;
 extern char D_0893B390;
 extern char D_0893B220;
-extern u16 D_09B051B4;
-extern u16 D_09B05C90[];
-extern u16 D_09B05C98[];
+extern u16 D_09B051AE_lobby_task[];
+extern u16 D_09B05C90_lobby_task[];
+extern u16 D_09B05C98_lobby_task[];
 
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, s32, s16, s16);
@@ -58,25 +58,25 @@ void func_08839824(Unk089CBBEC *arg0) {
         D_0893B386 = 3;
     }
     func_0882FA24(&box, &D_0893B37C, 1, 0, 0);
-    sprintf(text, &D_0893B390, func_09A7B790(D_09B22D70, D_09B051B4));
+    sprintf(text, &D_0893B390, func_09A7B790(D_09B22D70_lobby_task, D_09B051AE_lobby_task[3]));
     func_0882F580(arg0, &box, text, -1, 0xFF, 1);
     func_08890E38(D_08A631A8, 5);
 
-    id = &D_09B05C98[(s16) (D_089CBBEC->unk608 + 3)];
-    w = func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70, *id));
+    id = &D_09B05C98_lobby_task[(s16) (D_089CBBEC->unk608 + 3)];
+    w = func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70_lobby_task, *id));
     x = box.x + 0xC4 - (w * 7 >> 1);
-    func_08891474(D_08A631A8, x, box.y, &D_0893B220, func_09A7B790(D_09B22D70, *id));
+    func_08891474(D_08A631A8, x, box.y, &D_0893B220, func_09A7B790(D_09B22D70_lobby_task, *id));
 
-    id = &D_09B05C98[(s16) (D_089CBBEC->unk60A + 5)];
-    w = func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70, *id));
+    id = &D_09B05C98_lobby_task[(s16) (D_089CBBEC->unk60A + 5)];
+    w = func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70_lobby_task, *id));
     x = box.x + 0xC4 - (w * 7 >> 1);
-    func_08891474(D_08A631A8, x, box.y + box.h, &D_0893B220, func_09A7B790(D_09B22D70, *id));
+    func_08891474(D_08A631A8, x, box.y + box.h, &D_0893B220, func_09A7B790(D_09B22D70_lobby_task, *id));
 
     if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
-        id = &D_09B05C90[(s16) (D_089CBBEC->unk609 ^ 1)];
-        w = func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70, *id));
+        id = &D_09B05C90_lobby_task[(s16) (D_089CBBEC->unk609 ^ 1)];
+        w = func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70_lobby_task, *id));
     x = box.x + 0xC4 - (w * 7 >> 1);
-        func_08891474(D_08A631A8, x, box.y + box.h * 2, &D_0893B220, func_09A7B790(D_09B22D70, *id));
+        func_08891474(D_08A631A8, x, box.y + box.h * 2, &D_0893B220, func_09A7B790(D_09B22D70_lobby_task, *id));
     }
     func_0882E6F0(arg0, box.unkC + 0x92, box.y + box.h * arg0->unk57F, 0x46, 0xF0);
 }

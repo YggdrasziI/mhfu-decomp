@@ -23,7 +23,7 @@ typedef int s32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB798 *D_09CFB798_game_sub;
 extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern s32 func_08883FF0(Unk08A62D8C *, void *, s32);
@@ -52,7 +52,7 @@ u16 func_088C6AF8(Unk09A4F060 *arg0) {
     if (p->unk2 < 2) {
         v = (u16) (v + 4);
     }
-    if ((u8) func_09C19580(D_09CFB798, 0x5F) == 0) {
+    if ((u8) func_09C19580(D_09CFB798_game_sub, 0x5F) == 0) {
         v = (u16) (v + 8);
     }
     return (u16) v + 0x17BB;

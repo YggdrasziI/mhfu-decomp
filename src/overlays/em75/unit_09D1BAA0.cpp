@@ -26,7 +26,7 @@ extern "C" {
 static inline UnkObj_A_50 *get_a(Unk09D19760 *g) { return &g->unk19040[0]; }
 static inline UnkObj_A_70 *get_b(Unk09D19760 *g) { return &g->unk19460[0]; }
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09D51D58_em75[];
 extern char D_09D51D80_em75[];
 extern char D_09D51DA8_em75[];
@@ -93,28 +93,28 @@ void Unk089BF1FC::vfunc_20() {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG((u16)func_088900C4(D_08A631A0, 1) & 0x37F), 0.0f);
         vec_set(&ang, 0.0f, this->unk70.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        func_09CADA50(0x102D, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x4A, 0x14, &this->unk10, &ang, &scl,
+        func_09CADA50(0x102D, (UnkObj_A_50 *)get_a(D_09D19760_game_sub), (UnkObj_A_70 *)get_b(D_09D19760_game_sub), 0x4A, 0x14, &this->unk10, &ang, &scl,
                       D_09D51D58_em75, &rot, D_09D51D80_em75, D_09D51DA8_em75);
         this->unk3A++;
     }
     if (crossed(this->unk64, ((UnkObj_A *)this->unkC)->unk80.unk10[0].unk4, 10.0f) == 1) {
         vec_set(&rot, 0.0f, 0.0f, ANG((u16)func_088900C4(D_08A631A0, 1) & 0x37F), 0.0f);
         vec_set(&ang, 0.0f, this->unk70.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        func_09CADA50(0x102D, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x4A, 0x14, &this->unk10, &ang, &scl,
+        func_09CADA50(0x102D, (UnkObj_A_50 *)get_a(D_09D19760_game_sub), (UnkObj_A_70 *)get_b(D_09D19760_game_sub), 0x4A, 0x14, &this->unk10, &ang, &scl,
                       D_09D51DC8_em75, &rot, D_09D51DF0_em75, D_09D51E18_em75);
         this->unk3A++;
     }
     if (crossed(this->unk64, ((UnkObj_A *)this->unkC)->unk80.unk10[0].unk4, 52.0f) == 1) {
         vec_set(&rot, 0.0f, 0.0f, ANG((u16)func_088900C4(D_08A631A0, 1) & 0x37F), 0.0f);
         vec_set(&ang, 0.0f, this->unk70.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        func_09CADA50(0x102D, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x4A, 0x16, &this->unk10, &ang, &scl,
+        func_09CADA50(0x102D, (UnkObj_A_50 *)get_a(D_09D19760_game_sub), (UnkObj_A_70 *)get_b(D_09D19760_game_sub), 0x4A, 0x16, &this->unk10, &ang, &scl,
                       D_09D51E38_em75, &rot, D_09D51E70_em75, D_09D51EA8_em75);
         this->unk3A++;
     }
     if (crossed(this->unk64, ((UnkObj_A *)this->unkC)->unk80.unk10[0].unk4, 66.0f) == 1) {
         vec_set(&rot, 0.0f, 0.0f, ANG((u16)func_088900C4(D_08A631A0, 1) & 0x37F), 0.0f);
         vec_set(&ang, 0.0f, this->unk70.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        func_09CADA50(0x102D, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x4A, 0x19, &this->unk10, &ang, &scl,
+        func_09CADA50(0x102D, (UnkObj_A_50 *)get_a(D_09D19760_game_sub), (UnkObj_A_70 *)get_b(D_09D19760_game_sub), 0x4A, 0x19, &this->unk10, &ang, &scl,
                       D_09D51EC8_em75, &rot, D_09D51F00_em75, D_09D51F38_em75);
         this->unk3A++;
     }
@@ -122,7 +122,7 @@ void Unk089BF1FC::vfunc_20() {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG((u16)func_088900C4(D_08A631A0, 1) & 0x37F), 0.0f);
         vec_set(&ang, 0.0f, this->unk70.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        func_09CADA50(0x102D, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x23, 0x7, &this->unk10, &ang, &scl,
+        func_09CADA50(0x102D, (UnkObj_A_50 *)get_a(D_09D19760_game_sub), (UnkObj_A_70 *)get_b(D_09D19760_game_sub), 0x23, 0x7, &this->unk10, &ang, &scl,
                       D_09D51F58_em75, &rot, D_09D51F80_em75, D_09D51FA8_em75);
         this->unk3A++;
     }
@@ -130,7 +130,7 @@ void Unk089BF1FC::vfunc_20() {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG((u16)func_088900C4(D_08A631A0, 1) & 0x37F), 0.0f);
         vec_set(&ang, 0.0f, this->unk70.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        func_09CADA50(0x102D, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x23, 0x7, &this->unk10, &ang, &scl,
+        func_09CADA50(0x102D, (UnkObj_A_50 *)get_a(D_09D19760_game_sub), (UnkObj_A_70 *)get_b(D_09D19760_game_sub), 0x23, 0x7, &this->unk10, &ang, &scl,
                       D_09D51FC0_em75, &rot, D_09D51FE8_em75, D_09D52010_em75);
         this->unk3A++;
     }

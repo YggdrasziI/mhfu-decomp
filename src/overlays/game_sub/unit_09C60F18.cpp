@@ -23,7 +23,7 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern f32 D_09CE8FE8_game_sub[];
-extern UnkRec1D0_A D_09BB89B0[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk09D19760_19030_0 *func_09C647B8_game_sub(UnkObj_A *, u8, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
@@ -52,7 +52,7 @@ void func_09C60F18_game_sub(UnkObj_A *p, u8 a, s32 b) {
                 if (p->unk1E9 == 0) {
                     o->unk3C = 0.75f;
                 } else {
-                    o->unk3C = p->unk220.x * D_09BB89B0[p->unk1E8].unk40[3];
+                    o->unk3C = p->unk220.x * D_09BB89B0_game_task[p->unk1E8].unk40[3];
                 }
                 break;
             default:

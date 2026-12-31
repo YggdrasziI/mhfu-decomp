@@ -26,7 +26,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern XZ *D_09C01470_game_task[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
@@ -168,7 +168,7 @@ void Unk089BD428::func_09B7EEF8_game_task() {
         }
         break;
     }
-    this->unk40.y = func_09C3FB70(D_09D1A060, &this->unk40, 0);
+    this->unk40.y = func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0);
     w.x = this->unk40.x;
     w.y = 1000.0f + this->unk40.y;
     w.z = this->unk40.z;

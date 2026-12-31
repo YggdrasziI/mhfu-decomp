@@ -18,7 +18,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern char D_09D61250_em75[];
 extern UnkRec28_B *D_09D60768_em75[];
 
@@ -61,7 +61,7 @@ void Unk089BF3B4::vfunc_20() {
     s32 a;
     s32 b;
 
-    e = get_entry(D_09C121B0, o->unk15);
+    e = get_entry(D_09C121B0_game_task, o->unk15);
     if (e == 0) {
         set_pmf_null(o);
         return;

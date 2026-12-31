@@ -120,7 +120,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09CFB898 *D_09CFB898_game_sub;
 extern s8 D_089AA1C8[];
 extern s16 D_09CEB830_game_sub[];
@@ -216,7 +216,7 @@ void Unk089BDDA0::func_09C771A8_game_sub() {
                 this->unk220.unk14 = this->unkC->unk1E6;
                 this->unk220.unk1A = 5;
                 this->unk220.unk18 = D_089CC438->unk6AF0E;
-                func_09AB37A8(D_09C121B0, &this->unk220);
+                func_09AB37A8(D_09C121B0_game_task, &this->unk220);
             }
             this->unk29++;
             if (g->unk3A0 == 3) {

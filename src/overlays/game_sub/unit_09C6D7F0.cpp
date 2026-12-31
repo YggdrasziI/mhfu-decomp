@@ -13,7 +13,7 @@
  * 0x10 of 0x48. While 0x38 stays below 0x1519 and the byte at 0x1F7 is
  * clear, clears 0x29 and copies pos into the object at 0x44 (+0x10).
  * Otherwise clears flag 0x10, stores a pointer to member at 0x4C if
- * __ptmf_test passes and calls func_09AB3AC8(D_09C121B0, o + 0x1E0).
+ * __ptmf_test passes and calls func_09AB3AC8(D_09C121B0_game_task, o + 0x1E0).
  * The pointer to member is a constant to a VIRTUAL member: {0, 0x24, 0},
  * 12 bytes of the unit's .data at 0x09CE9F60 (split by splat as
  * D_09CE9F60_game_sub + D_09CE9F68_game_sub); offset 0x24 is the eighth
@@ -29,7 +29,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern void func_09AB3AC8(Unk09C121B0 *arg0, Unk09AB38F0_1 *arg1);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -48,7 +48,7 @@ void Unk089BDD50::func_09C6D7F0_game_sub() {
         if (pm) {
             this->unk4C = pm;
         }
-        func_09AB3AC8(D_09C121B0, &this->unk1E0);
+        func_09AB3AC8(D_09C121B0_game_task, &this->unk1E0);
     } else {
         this->unk29 = 0;
         vec_copy(&this->unk10, &this->unk44->unk10);

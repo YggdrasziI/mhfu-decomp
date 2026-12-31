@@ -26,7 +26,7 @@ extern void func_09AC8630(UnkObj_A *, u16, u16);
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 static inline f32 vec_dist(Vec *a, Vec *b) {
     f32 r;
@@ -70,14 +70,14 @@ void func_09D247A0_em40(Unk09AC46B0 *p) {
             func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
             if ((s32)(p->unk1E8 == 0x28) == 1) {
                 if (d <= 1800.0f) {
-                    func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, 0xFA51, 0xB6);
+                    func_09B63D30(D_09C18FD0_game_task, p, 0x22, 0, 0, 0xFA51, 0xB6);
                 } else if (d <= 2800.0f) {
-                    func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, 0xFB07, 0xB6);
+                    func_09B63D30(D_09C18FD0_game_task, p, 0x22, 0, 0, 0xFB07, 0xB6);
                 } else {
-                    func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, 0xFC73, 0xB6);
+                    func_09B63D30(D_09C18FD0_game_task, p, 0x22, 0, 0, 0xFC73, 0xB6);
                 }
             } else {
-                func_09B63D30(D_09C18FD0, p, 0x22, 0, 0,
+                func_09B63D30(D_09C18FD0_game_task, p, 0x22, 0, 0,
                               (u16)(s32)(0.5f + 65536.0f * (f32)((p->unk322 & 1) * 2 - 6) / 360.0f), 0);
             }
         }

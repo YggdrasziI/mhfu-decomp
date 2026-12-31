@@ -22,7 +22,7 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk089CC434 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09C1B720 *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720_demo_sub;
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
@@ -64,18 +64,18 @@ void Unk089BAC94::vfunc_10() {
         func_088901F8(D_08A631A0, 0x4B, 2);
         this->unk1C += 1;
     case 4:
-        if (!func_09C190F0(D_09C1B720)) {
+        if (!func_09C190F0(D_09C1B720_demo_sub)) {
             break;
         }
         this->unk1C += 1;
     case 5:
-        if (!func_09C19270(D_09C1B720)) {
+        if (!func_09C19270(D_09C1B720_demo_sub)) {
             break;
         }
         this->unk1C += 1;
     case 6:
         func_08882A74(D_08A62D8C, 5, 1);
-        D_09C1B720->unk8 = 0;
+        D_09C1B720_demo_sub->unk8 = 0;
         this->unk1C += 1;
     default:
         this->unk1C = 0;

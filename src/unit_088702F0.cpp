@@ -26,7 +26,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CC434 *D_089CC434;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern u16 D_089AC5B2;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
@@ -136,7 +136,7 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, Unk088AB514_2 *arg2) {
         if (arg2->unkA != -1) {
             *(char **)&arg0->unk24 = 0;
             for (j = 0; j < 20; j++) {
-                f = (char *)get_entry(D_09C121B0, j);
+                f = (char *)get_entry(D_09C121B0_game_task, j);
                 if (f != 0 && ((Unk09AC46B0 *) f)->unk4AC == arg2->unkA) {
                     *(char **)&arg0->unk24 = f;
                     break;

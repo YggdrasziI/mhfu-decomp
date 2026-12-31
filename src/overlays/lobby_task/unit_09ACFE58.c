@@ -137,7 +137,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABE3A8_lobby_task(UnkObj_A *);
@@ -358,7 +358,7 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         break;
     case 16:
         if ((o->unk80.unk10[0].unk2C & 1) == 0) {
-            func_09C1C048(D_09CFB898);
+            func_09C1C048(D_09CFB898_game_sub);
             o->unk1D5++;
         }
         break;

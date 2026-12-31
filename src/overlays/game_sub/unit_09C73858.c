@@ -26,7 +26,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_09C57070_game_sub(u8);
 extern void func_09B62FD0(Unk09C18FD0 *, Unk09D19760_19030_0 *, s32);
@@ -320,9 +320,9 @@ void func_09C73858_game_sub(Unk09D19760_19030_0 *o, UnkObj_A *ent, s32 a, s32 ki
             o->unk3C = ent->unk220.x;
             if ((s16)a == 2) {
                 if (func_09C57070_game_sub(ent->unk1E8) == 0) {
-                    func_09B62FD0(D_09C18FD0, o, 0xE);
+                    func_09B62FD0(D_09C18FD0_game_task, o, 0xE);
                 } else {
-                    func_09B62FD0(D_09C18FD0, o, 0x2F);
+                    func_09B62FD0(D_09C18FD0_game_task, o, 0x2F);
                 }
             }
             break;
@@ -350,7 +350,7 @@ void func_09C73858_game_sub(Unk09D19760_19030_0 *o, UnkObj_A *ent, s32 a, s32 ki
             break;
         case 7:
         case 0x32:
-            func_09B63660(D_09C18FD0, o, 0x50);
+            func_09B63660(D_09C18FD0_game_task, o, 0x50);
             break;
         default:
             o->unk3C = 1.0f;

@@ -15,7 +15,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern Unk08A62C7C_768_0 *func_0886DE78(Unk08A62C7C *, s32, u16);
 extern void func_09AC9608(UnkObj_A *);
@@ -54,7 +54,7 @@ void func_088707D4(Unk08A62C7C *arg0, Unk088AB514_2 *arg1) {
         return;
     }
     for (i = 0; i < 20; i++) {
-        p = get(D_09C121B0, i);
+        p = get(D_09C121B0_game_task, i);
         if (p == 0) {
             continue;
         }

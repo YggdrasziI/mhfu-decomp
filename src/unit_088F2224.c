@@ -27,9 +27,8 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B055A6;
-extern u16 D_09B055A8;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B05560_lobby_task[];
 
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
@@ -137,7 +136,7 @@ s32 func_088F2224(Unk09A5242C *arg0, u16 arg1) {
             func_08825DA8((Unk089CBBEC *)temp);
             func_08890DE8(D_08A631A8, 0xE, 0xE);
             func_0882DCA0(D_089CBBEC, 0x78, 0x4C, 0xF0, 0x80, 0xFF);
-            func_08827918(D_089CBBEC, 0xF0, 0x68, func_09A7B790(D_09B22D70, D_09B055A8), 0xE, 0x10);
+            func_08827918(D_089CBBEC, 0xF0, 0x68, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[36]), 0xE, 0x10);
             return arg1 & 8;
         }
         break;
@@ -202,12 +201,12 @@ s32 func_088F2224(Unk09A5242C *arg0, u16 arg1) {
     switch (arg0->unkD) {
     case 2:
         func_0882DCA0(D_089CBBEC, 0x78, 0x4C, 0xF0, 0x80, 0xFF);
-        func_08827918(D_089CBBEC, 0xF0, 0x68, func_09A7B790(D_09B22D70, D_09B055A6), 0xE, 0x10);
+        func_08827918(D_089CBBEC, 0xF0, 0x68, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[35]), 0xE, 0x10);
         func_088BA2E0(0xB8, 0xA8, arg0->unk25, 1);
         break;
     case 3:
         func_0882DCA0(D_089CBBEC, 0x78, 0x4C, 0xF0, 0x80, 0xFF);
-        func_08827918(D_089CBBEC, 0xF0, 0x68, func_09A7B790(D_09B22D70, D_09B055A8), 0xE, 0x10);
+        func_08827918(D_089CBBEC, 0xF0, 0x68, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[36]), 0xE, 0x10);
         break;
     case 4:
         func_088FCF84(arg0, 2);

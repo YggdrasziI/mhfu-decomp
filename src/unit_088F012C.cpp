@@ -78,9 +78,8 @@ extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C60 *D_08A62C60;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B0559E;
-extern u16 D_09B055A0;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B05560_lobby_task[];
 extern char D_09A5E6F8;
 
 extern void func_08825DA8(Unk089CBBEC *);
@@ -263,7 +262,7 @@ s32 func_088F012C(Unk09A5242C *arg0, u16 arg1) {
         func_08890E08(D_08A631A8, 5);
         func_08825DA8((Unk089CBBEC *)temp);
         func_0882DCA0(D_089CBBEC, 0x78, 0x4C, 0xF0, 0x80, 0xFF);
-        func_08827918(D_089CBBEC, 0xF0, 0x68, func_09A7B790(D_09B22D70, D_09B0559E), 0xE, 0x10);
+        func_08827918(D_089CBBEC, 0xF0, 0x68, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[31]), 0xE, 0x10);
         func_088BA2E0(0xB8, 0xA8, arg0->unk25, 1);
         return 0;
     case 4:
@@ -277,7 +276,7 @@ s32 func_088F012C(Unk09A5242C *arg0, u16 arg1) {
         func_08890E08(D_08A631A8, 5);
         func_08825DA8((Unk089CBBEC *)temp);
         func_0882DCA0(D_089CBBEC, 0x78, 0x4C, 0xF0, 0x80, 0xFF);
-        func_08827918(D_089CBBEC, 0xF0, 0x68, func_09A7B790(D_09B22D70, D_09B055A0), 0xE, 0x10);
+        func_08827918(D_089CBBEC, 0xF0, 0x68, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[32]), 0xE, 0x10);
         func_088BA664(0x9C, 0xA8);
         return 0;
     case 5:

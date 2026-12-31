@@ -37,7 +37,7 @@ static inline void set_pm(Unk089BF24C *o) {
     }
 }
 
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 void Unk089BF24C::vfunc_1C() {
     vec_set(&this->unkB0, 0.0f, ANG(*(s32 *)(((char *)this->unkC) + 0x1F4)), 0.0f, 0.0f);
@@ -45,9 +45,9 @@ void Unk089BF24C::vfunc_1C() {
     this->unk60[1] = 0;
     this->unk60[2] = 0;
     this->unkC0[0] = this->unk2C;
-    this->unkC0[1] = &D_09D19760->unk19040[0];
+    this->unkC0[1] = &D_09D19760_game_sub->unk19040[0];
     this->unkC8[0] = this->unk30;
-    this->unkC8[1] = &D_09D19760->unk19460[0];
+    this->unkC8[1] = &D_09D19760_game_sub->unk19460[0];
     this->vfunc_20();
     set_pm(this);
 }

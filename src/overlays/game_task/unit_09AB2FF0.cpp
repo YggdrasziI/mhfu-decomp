@@ -20,7 +20,7 @@ typedef int s32;
 extern "C" {
 
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk089CBBE0 *D_089CBBE0;
 
@@ -66,7 +66,7 @@ void func_09AB2FF0_game_task(Unk09C121B0 *arg0) {
 
     for (i = 0; i < 20; i++) {
         if (*(UnkObj_A * *)&arg0->unk1220[i] != 0) {
-            func_09C33EE0(D_09D19760,
+            func_09C33EE0(D_09D19760_game_sub,
                           func_088DE060(D_09A4F0D0, *(u8 *)((char *) *(UnkObj_A * *)&arg0->unk1220[i] + 0x1E8)));
             func_088688C8(D_08A62C5C, *(UnkObj_A * *)&arg0->unk1220[i]);
             unlink(*(UnkObj_A * *)&arg0->unk1220[i], D_08A62C5C);

@@ -6,7 +6,7 @@
 #include "unk_objects.h"
 #include "unk_effects.h"
 
-/* State byte at +0x1D5; the word at D_09CFBBF0 + 8 is the step shared by the scene. */
+/* State byte at +0x1D5; the word at D_09CFBBF0_game_sub + 8 is the step shared by the scene. */
 
 typedef int s32;
 typedef unsigned short u16;
@@ -14,7 +14,7 @@ typedef unsigned char u8;
 
 extern "C" {
 
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk09A4F060 *D_09A4F060;
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
@@ -37,7 +37,7 @@ void func_09AB3DF0_lobby_task(Unk088CE05C *p) {
         p->unk1D5++;
         break;
     case 1:
-        if (D_09CFBBF0->unk8 == 1) {
+        if (D_09CFBBF0_game_sub->unk8 == 1) {
             func_088D5C74(p, 0x586, 0, 0);
             p->unk680 = 0;
             p->unk2C4 = 0.0f;

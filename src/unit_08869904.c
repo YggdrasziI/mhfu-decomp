@@ -22,11 +22,19 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62CB4 *D_08A62CB4;
 extern Unk08A62C7C *D_08A62C7C;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern u8 D_08A62C8C[];
 extern Unk08A62C7C_4C D_08A5C440;
-extern u8 D_089A7EA4, D_089A7EA5, D_089A7EA6, D_089A7EA7, D_089A7EA8;
-extern u8 D_089A7EA9, D_089A7EAA, D_089A7EAB, D_089A7EAC, D_089A7EAD;
+extern u8 D_089A7EA4;
+extern u8 D_089A7EA5;
+extern u8 D_089A7EA6;
+extern u8 D_089A7EA7;
+extern u8 D_089A7EA8;
+extern u8 D_089A7EA9;
+extern u8 D_089A7EAA;
+extern u8 D_089A7EAB;
+extern u8 D_089A7EAC;
+extern u8 D_089A7EAD;
 extern u8 D_08A62C80[];
 
 extern void func_0886CA74(Unk08A62C7C *);
@@ -207,5 +215,5 @@ void func_08869904(Unk08A62C7C *arg0) {
     arg0->unk681 = 0;
     arg0->unk682 = 0;
     arg0->unk8A4 = 0;
-    D_09C121B0->unk1278 = 0;
+    D_09C121B0_game_task->unk1278 = 0;
 }

@@ -46,7 +46,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09D19760 *D_09D19760_game_sub;
 
 extern Rec *func_09C343B0_game_sub(Unk09D19760 *, u16);
@@ -71,7 +71,7 @@ void Unk089BDD50::func_09C6DD10_game_sub() {
                 if (this->unk200 == D_089CC438->unk6AF0E) {
                     func_09C752D0_game_sub(((char *)this->unk44) + 0x10, 0, 1.0f);
                 }
-                func_09B64070(D_09C18FD0, ((char *)this->unk44) + 0x10, 0, this->unk200, 0);
+                func_09B64070(D_09C18FD0_game_task, ((char *)this->unk44) + 0x10, 0, this->unk200, 0);
                 return;
             } else if (f & 0x10) {
                 *(f32 *)(((char *)this->unk44) + 0x14) = this->unk10.y;

@@ -134,3 +134,6 @@ D_09BDA768_game_task = 0x09BDA768; // type:u32 size:0x168
 // tables of {x, y, z}, one symbol each: 42 and 24 records
 D_09C01110_game_task = 0x09C01110; // size:0x1F8
 D_09C014C8_game_task = 0x09C014C8; // size:0x120
+// Pieces of tables, and variables of other modules, as the C names them.
+D_09BC8400_game_task = 0x09BC8400;
+D_09BC861C_game_task = 0x09BC861C;

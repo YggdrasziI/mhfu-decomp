@@ -25,7 +25,7 @@ extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 extern void func_09C34320(Unk09D19760 *unused, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
@@ -81,7 +81,7 @@ void Unk089BDAF4::vfunc_10(Unk09D19760_19BC0 *a1) {
 
     p = &this->unk60[a1->unk20];
     k = 1;
-    func_09C34320(D_09D19760, &col);
+    func_09C34320(D_09D19760_game_sub, &col);
     switch (this->unk24) {
     case 0:
     case 1:

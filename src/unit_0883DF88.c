@@ -42,7 +42,7 @@ typedef struct Style {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C50 *D_08A62C50;
-extern Unk09B22D70_12BB0 *D_09B23930;
+extern Unk09B22D70_12BB0 *D_09B23930_lobby_task;
 extern u16 D_089AC870;
 extern u16 D_089AC876;
 extern char D_0893B218;
@@ -107,7 +107,7 @@ void func_0883DF88(Unk089CBBEC *arg0, s32 arg1, s32 arg2, s32 arg3, Unk09C2B008_
         if (arg2 == (s32)0x8000C040 || sel < 0) {
             a = 0;
             b = 2;
-            if (arg3 == 1 && base + i < arg5 && (u8)func_09A92F88(D_09B23930, rec->unk0) == 0) {
+            if (arg3 == 1 && base + i < arg5 && (u8)func_09A92F88(D_09B23930_lobby_task, rec->unk0) == 0) {
                 a = 10;
                 b = 13;
             }

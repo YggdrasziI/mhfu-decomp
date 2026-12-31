@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1A4A0_em54.
  * If the id at +0x18 of s is the current one (+0x6AF0E of D_089CC438),
  * allocates a 0x2E0-byte object (type 0x1D) from the heap at
- * D_09C18FD0 + 0x5000, copies the owner, angles and positions of s into it and
+ * D_09C18FD0_game_task + 0x5000, copies the owner, angles and positions of s into it and
  * links it at the head of the list at +0x502C.
  * Names are hypotheses read from the code.
  */
@@ -18,7 +18,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern "C" Unk09C18FD0 *D_09C18FD0;
+extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" Unk089CC438 *D_089CC438;
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
@@ -48,7 +48,7 @@ void Unk089BEB90::func_09D1A4A0_em54(Unk09C18FD0_502C *s, s32 kind, s32 b8B) {
     Unk09C18FD0_502C *n;
 
     if ((s32)(s->unk18 == cur_id(D_089CC438)) != 0) {
-        mem = func_08859B44(&D_09C18FD0->unk5000, 0x2E0, 0x10);
+        mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x2E0, 0x10);
         p = (Unk09C18FD0_502C *)(mem != 0 ? make(mem) : 0);
         if (p != 0) {
             p->unkC = 0x1D;
@@ -69,7 +69,7 @@ void Unk089BEB90::func_09D1A4A0_em54(Unk09C18FD0_502C *s, s32 kind, s32 b8B) {
             vec_copy(&s->unk40, &p->unk40);
             vec_copy(&s->unkA0, &p->unkA0);
             p->unk1A = s->unk1A;
-            g = D_09C18FD0;
+            g = D_09C18FD0_game_task;
             n = g->unk502C;
             if (n == 0) {
                 g->unk502C = p;

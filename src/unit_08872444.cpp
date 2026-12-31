@@ -19,8 +19,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-extern Unk09CDE6C0 D_09CDE6C0[];
-extern u16 *D_09CDD850[]; /* lists {chance, item, count} */
+extern Unk09CDE6C0 D_09CDE6C0_game_sub[];
+extern u16 *D_09CDD850_game_sub[]; /* lists {chance, item, count} */
 extern s8 D_089A7F64[];
 extern s8 D_089A7F74[];
 extern s8 D_089A7F78[];
@@ -48,7 +48,7 @@ void func_08872444(Unk08A62C7C *arg0) {
     s32 c;
     u16 v;
 
-    for (rec = D_09CDE6C0; (id = rec->id) != 0xFF; rec++) {
+    for (rec = D_09CDE6C0_game_sub; (id = rec->id) != 0xFF; rec++) {
         if (rec->bit == 0x80) {
             if (arg0->unk350[(u8)id] == 0) {
                 continue;
@@ -72,7 +72,7 @@ void func_08872444(Unk08A62C7C *arg0) {
         if (v == 0xFFFF) {
             continue;
         }
-        val = D_09CDD850[v];
+        val = D_09CDD850_game_sub[v];
         if (rec->bit != 0x80) {
             chances = D_089A7F64;
         } else {

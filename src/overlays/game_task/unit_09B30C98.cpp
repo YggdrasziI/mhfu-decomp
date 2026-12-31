@@ -28,15 +28,9 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A631A0 *D_08A631A0;
 extern f32 D_09BCC5A8_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern u16 D_09CE4808[];
-extern u16 D_09CE50D0;
-extern u16 D_09CE50EA;
-extern u16 D_09CE5148;
-extern u16 D_09CE5154;
-extern u16 D_09CE52E8;
-extern u16 D_09CE5302;
-extern u16 D_09CE5360;
-extern u16 D_09CE536C;
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern s32 func_0886A58C(Unk08A62C7C *, UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -113,7 +107,7 @@ static inline u16 pick(u16 *flag, u16 *pv, u16 def) {
 
 static inline u16 cur_id(void) {
     s32 idx = D_089CC438->unk6AF10;
-    u16 k = D_09CE4808[idx];
+    u16 k = D_09CE4808_game_sub[idx];
 
     return (k != 0xFFFF) ? k : idx;
 }
@@ -296,25 +290,25 @@ void func_09B30C98_game_task(Unk089BCC44 *o, u16 a1, u16 a2, u8 a3) {
                 switch (cur_id()) {
                 case 0xB:
                 default:
-                    v = pick(&D_09CE50D0, &D_09CE52E8, 100);
+                    v = pick(&D_09CE5008_game_sub[100], &D_09CE5220_game_sub[100], 100);
                     o->unk540 = v;
                     o->unk2E0 = v;
                     o->unk504 = v;
                     break;
                 case 6:
-                    v = pick(&D_09CE50EA, &D_09CE5302, 0x71);
+                    v = pick(&D_09CE5008_game_sub[113], &D_09CE5220_game_sub[113], 0x71);
                     o->unk540 = v;
                     o->unk2E0 = v;
                     o->unk504 = v;
                     break;
                 case 4:
-                    v = pick(&D_09CE5148, &D_09CE5360, 0xA0);
+                    v = pick(&D_09CE5008_game_sub[160], &D_09CE5220_game_sub[160], 0xA0);
                     o->unk540 = v;
                     o->unk2E0 = v;
                     o->unk504 = v;
                     break;
                 case 5:
-                    v = pick(&D_09CE5154, &D_09CE536C, 0xA6);
+                    v = pick(&D_09CE5008_game_sub[166], &D_09CE5220_game_sub[166], 0xA6);
                     o->unk540 = v;
                     o->unk2E0 = v;
                     o->unk504 = v;

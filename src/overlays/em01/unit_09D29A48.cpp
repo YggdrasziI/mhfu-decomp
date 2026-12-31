@@ -24,7 +24,7 @@ struct Ent {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern u16 D_09CE4808[];
+extern u16 D_09CE4808_game_sub[];
 
 extern s32 func_09AC9810(Unk09AC46B0 *p);
 extern void func_09AD3128(Unk09AC46B0 *p);
@@ -51,7 +51,7 @@ extern void func_09D2A508_em01(Unk089BBE7C *p);
 }
 
 static inline u16 quest_kind(u8 c) {
-    u16 v = D_09CE4808[c];
+    u16 v = D_09CE4808_game_sub[c];
     return (v != 0xFFFF) ? v : c;
 }
 

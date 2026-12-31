@@ -10,7 +10,7 @@
 #include "unk_types_game_sub.h"
 
 /* func_09C235F0_game_sub: when the word at D_08A631A0 + 0xF7A574 is 3..5,
- * patches D_09CD0598/D_09CD05A0, draws a box, then six rows of strings from D_09B05CE8, greyed (9) when
+ * patches D_09CD0598/D_09CD05A0, draws a box, then six rows of strings from D_09B05CE8_lobby_task, greyed (9) when
  * func_09C27528_game_sub returns 0 (all rows) or not 2 (last row).
  * Optimized for speed: the row loop steps the table and colour pointers. */
 
@@ -24,9 +24,9 @@ typedef unsigned short u16;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B05CF4;
-extern u16 D_09B05CE8[];
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B05CF0_lobby_task[];
+extern u16 D_09B05CE8_lobby_task[];
 extern Unk09CD0610 D_09CD0598_game_sub;
 extern char D_09CD05B0_game_sub;
 
@@ -94,12 +94,12 @@ void func_09C235F0_game_sub(Unk09CFBBC8 *arg0)
         if (arg0->unk151 > 1) {
             st.unk10 = 0x80808080;
         }
-        sprintf(buf, &D_09CD05B0_game_sub, func_09A7B790(D_09B22D70, D_09B05CF4));
+        sprintf(buf, &D_09CD05B0_game_sub, func_09A7B790(D_09B22D70_lobby_task, D_09B05CF0_lobby_task[2]));
         func_0882FA24(&box, &st, buf, 0, 0);
         func_0882F580(D_089CBBEC, &box, buf, arg0->unk153, 0xFF, 0);
         y = box.unkE;
-        for (tp = D_09B05CE8, i = 0; i < 6; i++, tp++, y += box.unk10) {
-            func_088915B0(D_08A631A8, box.unkC, y, col[i], func_09A7B790(D_09B22D70, *tp));
+        for (tp = D_09B05CE8_lobby_task, i = 0; i < 6; i++, tp++, y += box.unk10) {
+            func_088915B0(D_08A631A8, box.unkC, y, col[i], func_09A7B790(D_09B22D70_lobby_task, *tp));
         }
     }
     func_09C23898_game_sub(arg0);

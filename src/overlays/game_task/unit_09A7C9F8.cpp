@@ -120,7 +120,7 @@ static inline f32 a2r(s32 a) {
 
 extern "C" {
 
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
 extern void func_09A77750_game_task(Unk089BB330 *, u8);
@@ -202,7 +202,7 @@ s32 func_09A7C9F8_game_task(Unk089BB330 *o) {
             func_09A85718_game_task(o);
             o->unk240.x = 0.0f;
             o->unk240.z = 0.0f;
-            func_09C3E598(D_09D1A060, o, (char *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, &n);
+            func_09C3E598(D_09D1A060_game_sub, o, (char *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, &n);
             if (n == 0) {
                 o->unk13CA = 0;
                 break;
@@ -212,13 +212,13 @@ s32 func_09A7C9F8_game_task(Unk089BB330 *o) {
                 o->unk200.y = o->unk1214->unk200.y;
                 o->unk200.z = o->unk1214->unk200.z;
                 *&o->unk210 = *&o->unk200;
-                func_09C3E598(D_09D1A060, o, (char *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, 0);
+                func_09C3E598(D_09D1A060_game_sub, o, (char *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, 0);
             } else if (o->unk1214->unk2CC - o->unk2CC >= 150.0f) {
                 o->unk200.x = o->unk1214->unk200.x;
                 o->unk200.y = o->unk1214->unk200.y;
                 o->unk200.z = o->unk1214->unk200.z;
                 *&o->unk210 = *&o->unk200;
-                func_09C3E598(D_09D1A060, o, (char *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, 0);
+                func_09C3E598(D_09D1A060_game_sub, o, (char *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, 0);
             }
             o->unk200.y = o->unk2CC - 78.0f;
             o->unk13CB = 0;

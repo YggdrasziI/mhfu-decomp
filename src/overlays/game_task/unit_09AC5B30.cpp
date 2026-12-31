@@ -38,9 +38,9 @@ typedef struct {
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern u16 D_09CE4808[];
+extern u16 D_09CE4808_game_sub[];
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern void func_09AC6EF8_game_task(Unk09AC46B0 *);
@@ -127,7 +127,7 @@ void func_09AC5B30_game_task(Unk09AC46B0 *o) {
     if ((s32)((fl & 0x800) != 0) == 0) {
         if (o->unk29A == cur_area()) {
             o->unk638 = fl | 0x800;
-            func_09C3ED98(D_09D1A060, o, (char *)&o->unk200, (char *)&o->unk290, (char *)&o->unk2CC, (char *)&o->unk2A0);
+            func_09C3ED98(D_09D1A060_game_sub, o, (char *)&o->unk200, (char *)&o->unk290, (char *)&o->unk2CC, (char *)&o->unk2A0);
             if (o->unk280 == 0) {
                 o->unk200.y = o->unk2CC;
             }
@@ -261,7 +261,7 @@ void func_09AC5B30_game_task(Unk09AC46B0 *o) {
         o->unk4B0 = ((Rec09BC7E80 *)D_09BB89B0_game_task[89].unk1A8[1] + 4)->unk0[0];
     }
     idx = D_089CC438->unk6AF10;
-    sel = D_09CE4808[idx];
+    sel = D_09CE4808_game_sub[idx];
     sel = (sel != 0xFFFF) ? sel : idx;
     switch (o->unk1E8) {
     case 1:
@@ -347,7 +347,7 @@ void func_09AC5B30_game_task(Unk09AC46B0 *o) {
         func_08865A9C(o, 0x20000);
     }
     func_09C416E0(o, 0);
-    func_09C3ED98(D_09D1A060, o, (char *)&o->unk200, (char *)&o->unk290, (char *)&o->unk2CC, (char *)&o->unk2A0);
+    func_09C3ED98(D_09D1A060_game_sub, o, (char *)&o->unk200, (char *)&o->unk290, (char *)&o->unk2CC, (char *)&o->unk2A0);
     if (o->unk575 == 0) {
         if (o->unk280 == 4) {
             o->unk276 = 1;

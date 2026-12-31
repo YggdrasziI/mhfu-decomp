@@ -15,7 +15,7 @@ typedef unsigned char u8;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern u16 D_09CE4808[];
+extern u16 D_09CE4808_game_sub[];
 
 extern void func_09D2A898_em54(Unk089BECA0 *self);
 extern void func_09D2AAA0_em54(Unk089BECA0 *self);
@@ -33,7 +33,7 @@ void func_09D2C380_em54(Unk089BECA0 *self) {
     self->unk461 = self->unk299;
     if (self->unk298 == 2 && self->unk299 == 10) {
         u8 idx = D_089CC438->unk6AF10;
-        u16 k = D_09CE4808[idx];
+        u16 k = D_09CE4808_game_sub[idx];
         k = (k != 0xFFFF) ? k : idx;
         switch (k) {
         case 14:

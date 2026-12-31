@@ -20,8 +20,8 @@ typedef struct Col {
     u8 r, g, b, a;
 } __attribute__((aligned(4))) Col;
 
-extern Unk09D19760 *D_09D19760;
-extern Col D_09CD33F0[];
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Col D_09CD33F0_game_sub[];
 extern u8 D_09BB76B8_game_task[][3];
 extern u8 D_09BB76D0_game_task[][3];
 
@@ -47,8 +47,8 @@ void func_09A97F70_game_task(Unk09A652A0 *a0, Mtx *m, u8 mode, s16 id) {
     Col c;
     UnkObj_A_70 *t;
 
-    w = &D_09D19760->unk19040[0];
-    t = &D_09D19760->unk19460[0];
+    w = &D_09D19760_game_sub->unk19040[0];
+    t = &D_09D19760_game_sub->unk19460[0];
     func_08862354(m, w->unk10);
     switch (mode) {
     case 1:
@@ -79,8 +79,8 @@ void func_09A97F70_game_task(Unk09A652A0 *a0, Mtx *m, u8 mode, s16 id) {
         }
         break;
     case 6:
-        r = func_09C34360(D_09D19760, id);
-        c = D_09CD33F0[r->unk6];
+        r = func_09C34360(D_09D19760_game_sub, id);
+        c = D_09CD33F0_game_sub[r->unk6];
         func_08862800(w, r->unk4, c.r, c.g, c.b);
         func_088629DC(w, r->unk4, c.r, c.g, c.b);
         func_0886171C(w, 0, t, (u8)r->unk4);

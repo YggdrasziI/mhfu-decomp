@@ -15,7 +15,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09C0B6C0_game_task[];
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
@@ -136,8 +136,8 @@ void Unk089BDA18::vfunc_10(Unk09C18FD0_50A0 *node) {
     s32 i;
     u8 *e;
 
-    mdl = &D_09D19760->unk19040[0];
-    pal = &D_09D19760->unk19460[0];
+    mdl = &D_09D19760_game_sub->unk19040[0];
+    pal = &D_09D19760_game_sub->unk19460[0];
     if (same_id(this->unk18, D_089CC438)) {
         mtx_scale(&m, this->unkA0.x, this->unkA0.x, this->unkA0.x);
         v3_set(&m.m[12], node->unk20.x, node->unk20.y, node->unk20.z);

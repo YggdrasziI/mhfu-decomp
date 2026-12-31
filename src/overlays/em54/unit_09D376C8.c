@@ -10,8 +10,8 @@ typedef unsigned short u16;
 
 /* Param of func_09AD8880_game_task; words 0x1BC and 0x1C0 of entry 54 of the records
  * at 0x09BB89B0 point to unk60 and unk60 + 8 */
-extern UnkRec8_A D_09BC93F0[];
-extern UnkRec8_A D_09BCA960[];
+extern UnkRec8_A D_09BC93F0_game_task[];
+extern UnkRec8_A D_09BCA960_game_task[];
 extern u32 D_09D376C8_em54[22];
 extern u32 D_09D37720_em54[10];
 extern u32 D_09D37748_em54[18];
@@ -2617,7 +2617,7 @@ UnkRec8_A D_09D3B468_em54[7] = {
     { 0x25, 0x1, &D_09D3B448_em54 }, { 0x26, 0x1, &D_09D3B458_em54 }, { -1, 0x0, 0 },
 };
 void *D_09D3B4A0_em54[6] = {
-    D_09BC93F0, D_09D3AEB8_em54, D_09BCA960, D_09D3B130_em54,
+    D_09BC93F0_game_task, D_09D3AEB8_em54, D_09BCA960_game_task, D_09D3B130_em54,
     D_09D3B380_em54, &D_09D3B468_em54,
 };
 
@@ -4933,7 +4933,7 @@ UnkRec8_A D_09D40740_em54[7] = {
     { -1, 0, 0 },
 };
 void *D_09D40778_em54[6] = {
-    D_09BC93F0, &D_09D40378_em54, D_09BCA960, &D_09D40590_em54,
+    D_09BC93F0_game_task, &D_09D40378_em54, D_09BCA960_game_task, &D_09D40590_em54,
     &D_09D406A8_em54, &D_09D40740_em54,
 };
 

@@ -5,7 +5,7 @@
 /* unit_09D1A640: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A640_em54.
  * Start of the object of func_09D1A2E0_em54 / func_09D1A4A0_em54: takes nodes
- * from D_09C18FD0 for the object and its parts (count by kind in
+ * from D_09C18FD0_game_task for the object and its parts (count by kind in
  * D_09D350A0_em54), sets the velocity from the two angles and the kind, then
  * the velocity and angle steps of each part.
  * Owns three pointers to virtual members, 12 bytes each, 8-aligned:
@@ -55,9 +55,9 @@ typedef struct Sub {
 
 extern "C" {
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern UnkRec28_B *D_09D34D60_em54[];
 extern char D_09D34E80_em54[];
 extern s8 D_09D34E88_em54[];
@@ -156,7 +156,7 @@ void Unk089BEB90::vfunc_20() {
         sub->h16 = 0;
         e = sub->part;
         acc += sub->idx;
-        nd = func_09B66C68(D_09C18FD0);
+        nd = func_09B66C68(D_09C18FD0_game_task);
         *(Node **)&this->unk84 = nd;
         if (nd != 0) {
             nd->id = -1;
@@ -170,7 +170,7 @@ void Unk089BEB90::vfunc_20() {
     }
     switch (this->unkD) {
     case 0:
-        this->unk40.y = func_09C3DA00(D_09D1A060, &this->unk40);
+        this->unk40.y = func_09C3DA00(D_09D1A060_game_sub, &this->unk40);
         this->unk40.y += D_09D35000_em54[0].y * D_09D350B0_em54[sub->idx];
         this->unkA0.z = 100.0f;
         vec_rot_y(&this->unkA0, ANG(this->unk90[1]));
@@ -181,7 +181,7 @@ void Unk089BEB90::vfunc_20() {
         vec_rot_y(&this->unkA0, ANG(this->unk90[1]));
         break;
     case 2:
-        sub->height = this->unk40.y - func_09C3DA00(D_09D1A060, &this->unk40);
+        sub->height = this->unk40.y - func_09C3DA00(D_09D1A060_game_sub, &this->unk40);
         sub->ang = this->unk90[0];
         this->unk90[0] = to_ang(360.0f * (f32)(u32)sub->ang / 65536.0f);
         this->unkA0.z = 100.0f;
@@ -201,7 +201,7 @@ void Unk089BEB90::vfunc_20() {
     this->unkC2 = 0;
     n = D_09D350A0_em54[this->unkD];
     for (i = 0; i < n; i++, e++) {
-        nd = func_09B66C68(D_09C18FD0);
+        nd = func_09B66C68(D_09C18FD0_game_task);
         e->node = nd;
         if (nd != 0) {
             nd->id = i;

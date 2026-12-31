@@ -14,7 +14,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB798 *D_09CFB798_game_sub;
 extern Unk09B23820 *D_09B23820_lobby_task;
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
@@ -24,7 +24,7 @@ extern void func_09A87260_lobby_task(Unk09B23820 *, u8);
 extern void func_09A95FB8_lobby_task(Unk09B22D70 *, s32);
 
 void func_09A9E3F8_lobby_task(Unk09B22D70 *p) {
-    if ((u8)func_09C19580(D_09CFB798, 0x2B) == 0) {
+    if ((u8)func_09C19580(D_09CFB798_game_sub, 0x2B) == 0) {
         func_09A95FB8_lobby_task(p, 0);
         return;
     }

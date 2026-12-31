@@ -15,7 +15,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk08A62C7C *D_08A62C7C;
-extern Unk09CD8FB0 D_09CD8FB0[];
+extern Unk09CD8FB0 D_09CD8FB0_game_sub[];
 extern u8 func_088698EC(Unk08A62C7C *);
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern s32 func_0886CC24(Unk08A62C7C *, Unk09A4F060_4 *, float *);
@@ -27,7 +27,7 @@ s32 func_09AC93D8_game_task(UnkObj_A *arg0) {
     s32 mode;
     s32 k;
 
-    row = &D_09CD8FB0[arg0->unk1E8 - 1];
+    row = &D_09CD8FB0_game_sub[arg0->unk1E8 - 1];
     if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {

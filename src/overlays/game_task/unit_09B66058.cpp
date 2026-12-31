@@ -8,7 +8,7 @@
 #pragma exceptions off
 
 /* func_09B66058_game_task: if the entity passes func_08865BAC, allocates a
- * 0xE0-byte block from the heap at D_09C18FD0 + 0x5000, clears it, builds an
+ * 0xE0-byte block from the heap at D_09C18FD0_game_task + 0x5000, clears it, builds an
  * object in it (func_09B67158, then func_09B692C8) and, if that gives an
  * object, passes it the entity and arg2 (func_09B69360).
  */

@@ -23,7 +23,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09D520D8_em75[];
 extern char D_09D52100_em75[];
 extern char D_09D52120_em75[];
@@ -141,40 +141,40 @@ void Unk089BF224::vfunc_20() {
     vec_set(&scl, this->unk64, this->unk64, this->unk64, 0.0f);
     if (this->unk38 == 0) {
         vec_add(&this->unk80, &D_09D524C0_em75[this->unk24], &off);
-        func_09CAE598(0x110D, (UnkObj_A *)this->unkC, (char *)get_a(D_09D19760, 0), (char *)get_b(D_09D19760, 0), 0x5C, 8,
+        func_09CAE598(0x110D, (UnkObj_A *)this->unkC, (char *)get_a(D_09D19760_game_sub, 0), (char *)get_b(D_09D19760_game_sub, 0), 0x5C, 8,
                       D_09D524A8_em75[this->unk24], &off, &ang, &scl, D_09D520D8_em75, D_09D52100_em75);
     }
     if (this->unk38 == 2) {
         vec_scale(&scl, D_09D524F0_em75[this->unk24]);
-        func_09CAE3D0(0x100D, (UnkObj_A_50 *)get_a(D_09D19760, 0), (UnkObj_A_70 *)get_b(D_09D19760, 0), 0x58, 8, &this->unk10, &ang, &scl,
+        func_09CAE3D0(0x100D, (UnkObj_A_50 *)get_a(D_09D19760_game_sub, 0), (UnkObj_A_70 *)get_b(D_09D19760_game_sub, 0), 0x58, 8, &this->unk10, &ang, &scl,
                       D_09D52120_em75, D_09D52158_em75);
         vec_set(&scl, this->unk64, this->unk64, this->unk64, 0.0f);
         vec_scale(&scl, D_09D52550_em75[this->unk24]);
         func_08865F24((UnkObj_A *)this->unkC, &pos, D_09D52540_em75[this->unk24]);
         pos.y = 10.0f + this->unkC->unk2CC;
-        func_09CAE3D0(0xC, (UnkObj_A_50 *)get_a(D_09D19760, 0), (UnkObj_A_70 *)get_b(D_09D19760, 0), 0x2A, 8, &pos, &ang, &scl,
+        func_09CAE3D0(0xC, (UnkObj_A_50 *)get_a(D_09D19760_game_sub, 0), (UnkObj_A_70 *)get_b(D_09D19760_game_sub, 0), 0x2A, 8, &pos, &ang, &scl,
                       D_09D52290_em75, D_09D522B8_em75);
         vec_set(&scl, this->unk64, this->unk64, this->unk64, 0.0f);
         vec_scale(&scl, D_09D52560_em75[this->unk24]);
         pos.y = this->unkC->unk2CC;
-        func_09CAD878(0x106D, (char *)get_a(D_09D19760, 0), (char *)get_b(D_09D19760, 0), 0x84, 0xE, &pos, &ang, &scl,
+        func_09CAD878(0x106D, (char *)get_a(D_09D19760_game_sub, 0), (char *)get_b(D_09D19760_game_sub, 0), 0x84, 0xE, &pos, &ang, &scl,
                       D_09D522D8_em75, D_09D52398_em75, D_09D52438_em75, D_09D52470_em75);
-        func_09CAD878(0x106D, (char *)get_a(D_09D19760, 0), (char *)get_b(D_09D19760, 0), 0x84, 0xE, &pos, &ang, &scl,
+        func_09CAD878(0x106D, (char *)get_a(D_09D19760_game_sub, 0), (char *)get_b(D_09D19760_game_sub, 0), 0x84, 0xE, &pos, &ang, &scl,
                       D_09D52300_em75, D_09D523C0_em75, D_09D52438_em75, D_09D52470_em75);
-        func_09CAD878(0x106D, (char *)get_a(D_09D19760, 0), (char *)get_b(D_09D19760, 0), 0x84, 0xE, &pos, &ang, &scl,
+        func_09CAD878(0x106D, (char *)get_a(D_09D19760_game_sub, 0), (char *)get_b(D_09D19760_game_sub, 0), 0x84, 0xE, &pos, &ang, &scl,
                       D_09D52328_em75, D_09D523E8_em75, D_09D52438_em75, D_09D52470_em75);
-        func_09CAD878(0x106D, (char *)get_a(D_09D19760, 0), (char *)get_b(D_09D19760, 0), 0x84, 0xE, &pos, &ang, &scl,
+        func_09CAD878(0x106D, (char *)get_a(D_09D19760_game_sub, 0), (char *)get_b(D_09D19760_game_sub, 0), 0x84, 0xE, &pos, &ang, &scl,
                       D_09D52360_em75, D_09D52410_em75, D_09D52438_em75, D_09D52470_em75);
     }
     if ((this->unk38 - 6) % 10 == 0 && (this->unk38 - 6) / 10 < D_09D52500_em75[this->unk24]) {
         vec_scale(&scl, D_09D524F0_em75[this->unk24]);
-        func_09CAE3D0(0x100D, (UnkObj_A_50 *)get_a(D_09D19760, 0), (UnkObj_A_70 *)get_b(D_09D19760, 0), 0x58, 0xF, &this->unk10, &ang, &scl,
+        func_09CAE3D0(0x100D, (UnkObj_A_50 *)get_a(D_09D19760_game_sub, 0), (UnkObj_A_70 *)get_b(D_09D19760_game_sub, 0), 0x58, 0xF, &this->unk10, &ang, &scl,
                       D_09D52178_em75, D_09D521B0_em75);
     }
     if ((this->unk38 - 11) % 10 == 0 && (this->unk38 - 11) / 10 < D_09D52510_em75[this->unk24]) {
         vec_scale(&scl, D_09D524F0_em75[this->unk24]);
         vec_set(&ang, 0.0f, this->unk90.y, ANG(func_088900C4(D_08A631A0, 1) & 0xFFFF), 0.0f);
-        func_09CAE3D0(0x100D, (UnkObj_A_50 *)get_a(D_09D19760, 0), (UnkObj_A_70 *)get_b(D_09D19760, 0), 0x23, 0xA, &this->unk10, &ang, &scl,
+        func_09CAE3D0(0x100D, (UnkObj_A_50 *)get_a(D_09D19760_game_sub, 0), (UnkObj_A_70 *)get_b(D_09D19760_game_sub, 0), 0x23, 0xA, &this->unk10, &ang, &scl,
                       D_09D521D0_em75, D_09D52208_em75);
     }
     if ((this->unk38 - 14) % 20 == 0 && (this->unk38 - 14) / 20 < D_09D52530_em75[this->unk24]) {

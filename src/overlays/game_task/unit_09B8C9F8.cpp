@@ -49,7 +49,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_08862354(RowMtx *, char *);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -134,7 +134,7 @@ void Unk089BD72C::vfunc_10(Unk09C18FD0_50A0 *part) {
     f32 x, y, z;
 
     if (is_current(this, D_089CC438) != 0) {
-        g = D_09D19760;
+        g = D_09D19760_game_sub;
         mdl = (char *)&g->unk19040[0];
         list = &g->unk19460[0];
         z = part->unk20.z;

@@ -21,7 +21,7 @@ typedef float f32;
 
 extern "C" {
 
-extern UnkRec1D0_A D_09BB89B0[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 Vec3 *func_09AD1D08(UnkObj_A *p, void *id);
 s32 func_09AB9FC8(UnkObj_A *p, u8 id, Vec *out, s32 flag);
@@ -87,7 +87,7 @@ extern "C" void func_09D2E5D8_em01(Unk089BBE7C *p) {
     u8 idx;
     Vec3 *e;
 
-    tbl = D_09BB89B0[p->unk1E8].unk158;
+    tbl = D_09BB89B0_game_task[p->unk1E8].unk158;
     if (p->unk542 == 0xFF) {
         (p)->vfunc_88(2, 6, 1);
         return;

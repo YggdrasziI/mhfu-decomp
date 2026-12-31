@@ -36,10 +36,10 @@ typedef unsigned long long u64;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B04DE0;
-extern u16 D_09B0557A;
-extern u16 D_09B056D0[];
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B04DE0_lobby_task;
+extern u16 D_09B05560_lobby_task[];
+extern u16 D_09B056D0_lobby_task[];
 extern s32 D_089B81F8[];
 extern u16 D_089B826C[][5];
 extern u8 D_089B82B4[];
@@ -104,7 +104,7 @@ void func_088F9EF4(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_08890E38(D_08A631A8, 5);
-    func_08827918(D_089CBBEC, 0x9A, 0x11, func_09A7B790(D_09B22D70, D_09B0557A), 0xE, 0x10);
+    func_08827918(D_089CBBEC, 0x9A, 0x11, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[13]), 0xE, 0x10);
     for (band = 0; band < 7; band++) {
         r = D_089B82B4[band * 3];
         g = D_089B82B4[band * 3 + 1];
@@ -137,8 +137,8 @@ void func_088F9EF4(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
         s16 widths2[7] = { 0, 0, 0, 5, -1, 0xA, 0 };
 
         for (line = 0, name = D_089B8678, y = 0x34; line < 7; name++, y += 0x10, line++) {
-            func_08827918(D_089CBBEC, 0x110 - widths2[lang], y, func_09A7B790(D_09B22D70, D_09B056D0[*name]), 0xE, 0x10);
-            func_08891474(D_08A631A8, 0x138, y, D_089B84A8, func_09A7B790(D_09B22D70, D_09B04DE0));
+            func_08827918(D_089CBBEC, 0x110 - widths2[lang], y, func_09A7B790(D_09B22D70_lobby_task, D_09B056D0_lobby_task[*name]), 0xE, 0x10);
+            func_08891474(D_08A631A8, 0x138, y, D_089B84A8, func_09A7B790(D_09B22D70_lobby_task, D_09B04DE0_lobby_task));
             if (arg1->unkC4[line][0] != 0) {
                 func_088912BC(D_08A631A8, 0x13E, y, (char *)arg1->unkC4[line]);
             }

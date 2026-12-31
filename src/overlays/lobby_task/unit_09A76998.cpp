@@ -17,7 +17,7 @@ typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
@@ -29,7 +29,7 @@ extern void func_08824B14(Unk089CBBEC *, s32);
 void Unk09A0FDC4::func_09A76998_lobby_task() {
     switch (this->unk1C) {
     case 0:
-        func_09C2A410(D_09CFBBF0);
+        func_09C2A410(D_09CFBBF0_game_sub);
         func_08823DB0(D_089CBBEC);
         this->unk1C += 1;
         break;

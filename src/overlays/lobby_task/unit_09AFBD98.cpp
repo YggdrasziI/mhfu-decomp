@@ -33,7 +33,7 @@ extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk09B23A98 *D_09B23A98_lobby_task;
@@ -183,7 +183,7 @@ void Unk089BB1EC::vfunc_0C() {
 
 /* func_09AFC0E8_lobby_task */
 void Unk089BB1EC::vfunc_10() {
-    if (func_09C1C108(D_09CFB898) != 6) {
+    if (func_09C1C108(D_09CFB898_game_sub) != 6) {
         PMF pm = &Unk089BACBC::vfunc_18;
         bool eq = this->unk1C == pm;
         if (eq == true) {
@@ -198,10 +198,10 @@ void Unk089BB1EC::vfunc_14() {
         char *e;
         s32 i;
 
-        if (func_09C1C108(D_09CFB898) != 2) {
+        if (func_09C1C108(D_09CFB898_game_sub) != 2) {
             return;
         }
-        if (func_09C1B600(D_09CFB898) <= this->unk34->unk1) {
+        if (func_09C1B600(D_09CFB898_game_sub) <= this->unk34->unk1) {
             return;
         }
         i = 0;
@@ -223,7 +223,7 @@ void Unk089BB1EC::vfunc_14() {
 
 /* func_09AFC358_lobby_task */
 void Unk089BB1EC::vfunc_18() {
-    if ((this->unk34->unk0 & 1) && func_09C1C108(D_09CFB898) != 2) {
+    if ((this->unk34->unk0 & 1) && func_09C1C108(D_09CFB898_game_sub) != 2) {
         set_next(this, &Unk089BACBC::vfunc_14);
         return;
     }

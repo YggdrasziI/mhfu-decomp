@@ -36,7 +36,7 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern char D_09B0DDA0_lobby_task[];
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern char D_09B0DDD8_lobby_task[];
 extern char D_09B0DE00_lobby_task[];
 extern char D_09B0DE20_lobby_task[];
@@ -148,7 +148,7 @@ void Unk089BB20C::vfunc_14() {
 void Unk089BB20C::vfunc_18() {
     f32 a;
 
-    if (func_09C1C108(D_09CFB898) != 6) {
+    if (func_09C1C108(D_09CFB898_game_sub) != 6) {
         this->unk4 &= ~1;
         return;
     }

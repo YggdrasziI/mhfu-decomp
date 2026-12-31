@@ -25,13 +25,13 @@ extern void func_09AD2538_lobby_task(Unk089BB034 *);
 extern void func_09AD2640_lobby_task(Unk089BB034 *);
 extern void func_09AD27A0_lobby_task(Unk089BB034 *);
 
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk089CC438 *D_089CC438;
 extern const s32 D_09B089A0_lobby_task;
 
 void func_09AD20A8_lobby_task(Unk089BB034 *self) {
     if (D_089CC438->unk4A0.unk69254.unk8[self->unk1E6].unk0 == 3) {
-        if (self->unk488 == 1.0f && func_09C1C110(D_09CFB898, self->unk1E6) == 1) {
+        if (self->unk488 == 1.0f && func_09C1C110(D_09CFB898_game_sub, self->unk1E6) == 1) {
             self->unk488 = 2.0f;
             if (self->unk1D7 == 0) {
                 func_09C899B8(self, 10, 2);

@@ -21,7 +21,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk089BB0EC *func_09C31010(Unk09D19760 *);
 
@@ -67,7 +67,7 @@ static inline void link(Unk09D19760 *g, Unk089BB0EC *o) {
 void func_09AF57C0_lobby_task(u8 kind, u16 life, Vec *pos, char *scaleKeys, char *colKeys, f32 grow) {
     Unk089BB0EC *o;
 
-    o = func_09C31010(D_09D19760);
+    o = func_09C31010(D_09D19760_game_sub);
     if (o != 0) {
         o->func_09C56ED8_game_sub();
         o->unk24 = kind;
@@ -122,7 +122,7 @@ void func_09AF57C0_lobby_task(u8 kind, u16 life, Vec *pos, char *scaleKeys, char
         o->unkC0 = scaleKeys;
         o->unkC4 = colKeys;
         o->unkB0.w = grow;
-        link(D_09D19760, o);
+        link(D_09D19760_game_sub, o);
         if (o->func_09AF6180_lobby_task() == 0) {
             set_pm(o);
         }

@@ -31,7 +31,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
 extern s8 D_089AA1C8[];
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern char *D_09D34F88_em54[];
 extern Vec D_09D35000_em54[];
 extern Vec D_09D35040_em54;
@@ -199,7 +199,7 @@ void Unk089BEB90::vfunc_24() {
         case 1:
         case 2:
             if (this->unk18 == cur_id(D_089CC438)) {
-                y = func_09C3DA00(D_09D1A060, &this->unk40);
+                y = func_09C3DA00(D_09D1A060_game_sub, &this->unk40);
                 vec_copy(&this->unk40, &tmp);
                 switch (this->unkD) {
                 case 0:
@@ -256,7 +256,7 @@ void Unk089BEB90::vfunc_24() {
         break;
     }
     sub->unk16 += 0x71C;
-    y = func_09C3DA00(D_09D1A060, &this->unk40);
+    y = func_09C3DA00(D_09D1A060_game_sub, &this->unk40);
     key = D_09D34F88_em54[0];
     func_08852114(D_089CC438, (f32)(this->unkC2 % 4), key, &sub->unk0);
     sub->unk0.x *= D_09D350B0_em54[sub->unk18];
@@ -392,7 +392,7 @@ void Unk089BEB90::vfunc_24() {
                 vec_add3(&off, &p->unk0, &p->unk0);
                 switch (p->unk42) {
                 case 1:
-                    p->unk0.y = func_09C3DA00(D_09D1A060, &p->unk0);
+                    p->unk0.y = func_09C3DA00(D_09D1A060_game_sub, &p->unk0);
                     break;
                 }
             } else if (p->unk3E > 0) {

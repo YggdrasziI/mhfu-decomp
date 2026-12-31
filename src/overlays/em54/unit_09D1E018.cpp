@@ -13,7 +13,7 @@ typedef unsigned short u16;
 typedef short s16;
 typedef float f32;
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -45,7 +45,7 @@ void Unk089BEC5C::func_09D1E018_em54(UnkObj_A *o, u8 kind, s32 mode, Vec *pos) {
     if ((u8)mode == 1) {
         vec_copy(&this->unkF0, pos);
     }
-    g = D_09C18FD0;
+    g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
         g->unk502C = this;

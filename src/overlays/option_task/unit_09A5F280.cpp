@@ -35,7 +35,7 @@ extern s32 D_08A62C74;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09A44C60 *D_09A44C60;
-extern Unk09C1B720 *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720_demo_sub;
 extern s32 D_09A1DB50;
 extern char D_09A60D80_option_task[];
 extern char D_09A60C00_option_task[];
@@ -268,17 +268,17 @@ void Unk089BAC0C::func_09A5F280_option_task() {
             this->unk11 = 1;
             this->unk18 = 3;
         } else {
-            func_09C19228(D_09C1B720);
+            func_09C19228(D_09C1B720_demo_sub);
             this->unk1C = 0xB;
         }
         return;
     case 11:
-        if ((u8)func_09C190F0(D_09C1B720) == 1) {
+        if ((u8)func_09C190F0(D_09C1B720_demo_sub) == 1) {
             this->unk1C = 0xC;
         }
         return;
     case 12:
-        if ((u8)func_09C1A130(D_09C1B720) == 1) {
+        if ((u8)func_09C1A130(D_09C1B720_demo_sub) == 1) {
             func_0885115C(D_089CC438);
             this->unk1C = 0xD;
         }

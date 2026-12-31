@@ -31,8 +31,8 @@ extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CE4848 D_09CE4848[];
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CE4848 D_09CE4848_game_sub[];
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 
@@ -93,7 +93,7 @@ void Unk09A0FDC4::func_09A77450_lobby_task() {
         }
         break;
     case 2:
-        D_09CFBBF0->unk5 = 4;
+        D_09CFBBF0_game_sub->unk5 = 4;
         func_08813388(D_089CBBE4, 0);
         func_08813560(D_089CBBE4, 0x5D, 0, 0);
         npc = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1B);
@@ -111,7 +111,7 @@ void Unk09A0FDC4::func_09A77450_lobby_task() {
         *(Vec *)&pl->unk210 = *&pl->unk200;
         pl->unk1F4 = pl->unk320 = 0xF289;
         pl->unk2F4 = 0;
-        D_09CFBBF0->unk8 = 0;
+        D_09CFBBF0_game_sub->unk8 = 0;
         this->unk1C += 1;
         break;
     case 3:
@@ -142,8 +142,8 @@ void Unk09A0FDC4::func_09A77450_lobby_task() {
         }
         break;
     case 302:
-        D_09CFBBF0->unk5 = 0;
-        rec = &D_09CE4848[D_09A4F060->unk288];
+        D_09CFBBF0_game_sub->unk5 = 0;
+        rec = &D_09CE4848_game_sub[D_09A4F060->unk288];
         func_08882C24(D_08A62D8C, 0, 8, rec->unk2);
         func_0884D790(D_089CC01C, 8, 0);
         this->unk1C += 1;

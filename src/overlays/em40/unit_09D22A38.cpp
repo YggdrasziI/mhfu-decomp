@@ -30,7 +30,7 @@ extern void func_09AC8630(UnkObj_A *, u16, u16);
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 void func_09D22A38_em40(Unk089BB798 *p);
 }
 
@@ -58,13 +58,13 @@ void func_09D22A38_em40(Unk089BB798 *p) {
             func_09C7F280(p, 0x24, 2, 0);
             switch (p->unk299) {
             case 0x10:
-                func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, 0x38E, 0);
+                func_09B63D30(D_09C18FD0_game_task, p, 0x22, 0, 0, 0x38E, 0);
                 break;
             case 0x1E:
-                func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, 0x444, 0);
+                func_09B63D30(D_09C18FD0_game_task, p, 0x22, 0, 0, 0x444, 0);
                 break;
             case 0x1F:
-                func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, 0x4FA, 0);
+                func_09B63D30(D_09C18FD0_game_task, p, 0x22, 0, 0, 0x4FA, 0);
                 break;
             }
         }

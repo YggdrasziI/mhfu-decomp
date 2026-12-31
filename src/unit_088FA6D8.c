@@ -24,9 +24,8 @@ typedef unsigned long long u64;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B0557E;
-extern u16 D_09B05582;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B05560_lobby_task[];
 extern s32 D_089B81F8[];
 extern s16 D_089B82E4[][8];
 extern u8 D_089B8344[];
@@ -67,7 +66,7 @@ void func_088FA6D8(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_08890E38(D_08A631A8, 5);
-    func_08827918(D_089CBBEC, 0x9A, 0x11, func_09A7B790(D_09B22D70, D_09B0557E), 0xE, 0x10);
+    func_08827918(D_089CBBEC, 0x9A, 0x11, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[15]), 0xE, 0x10);
     r = D_089B8344[arg2 * 3];
     g = D_089B8345[arg2 * 3];
     b = D_089B8346[arg2 * 3];
@@ -93,7 +92,7 @@ void func_088FA6D8(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_08890E38(D_08A631A8, 0);
     func_0882DCB0(D_089CBBEC, 0x4C, 0xB0, 0x90, 0x18, 0xFF, *frame);
     func_0882A9DC(D_089CBBEC, 0x5A, 0xB4, 0x35);
-    func_08891474(D_08A631A8, 0x6E, 0xB6, func_09A7B790(D_09B22D70, D_09B05582));
+    func_08891474(D_08A631A8, 0x6E, 0xB6, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[17]));
     func_08890E38(D_08A631A8, 5);
     func_08891474(D_08A631A8, 0xBC, 0xB6, D_089B8588, arg0->unkF + 1, 2);
 }

@@ -32,8 +32,8 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBE8 *D_089CBBE8;
 extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_0893AE68[];
-extern Unk09B22D70 *D_09B22D70;
-extern Unk09B23820 *D_09B23820;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern Unk09B23820 *D_09B23820_lobby_task;
 typedef struct {
     s16 a;
     s16 b;
@@ -171,9 +171,9 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
         }
         func_088912BC(D_08A631A8, (u16)(u32)out[0] - w, (u32)out[1], name);
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
-            if ((u8)func_09A7BFA8(D_09B22D70) == 1) {
+            if ((u8)func_09A7BFA8(D_09B22D70_lobby_task) == 1) {
                 p = &D_08939838;
-                put_icon(p, &D_0893AF74[func_09A884C8(D_09B23820, func_088298E4(arg0))], out, h, 0x8C);
+                put_icon(p, &D_0893AF74[func_09A884C8(D_09B23820_lobby_task, func_088298E4(arg0))], out, h, 0x8C);
             }
         } else {
             k = ((u8 *)D_09A0B544)[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63B];

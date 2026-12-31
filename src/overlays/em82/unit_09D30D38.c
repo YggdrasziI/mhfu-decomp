@@ -32,9 +32,9 @@ typedef struct {
 
 /* u16 id list, table of u16 lists (+0x1C4, func_09ADA4D8_game_task, func_09ABE788_game_task),
  * records of the field +0x50 (func_09A84AF0_game_task) */
-extern UnkRec8_A D_09BC93F0[];
-extern UnkRec8_A D_09BCA960[];
-extern char D_09BCC4C0[];
+extern UnkRec8_A D_09BC93F0_game_task[];
+extern UnkRec8_A D_09BCA960_game_task[];
+extern char D_09BCC4C0_game_task[];
 extern UnkRec88_B D_09D30D38_em82;
 extern u32 D_09D30DC0_em82[24];
 extern UnkRecC_A D_09D30E20_em82[16];
@@ -1307,7 +1307,7 @@ UnkRec8_A D_09D31E08_em82[6] = {
     { 0x26, 0x1, &D_09D31DF8_em82 }, { -1, 0x0, 0 },
 };
 void *D_09D31E38_em82[6] = {
-    D_09BC93F0, &D_09D31710_em82, D_09BCA960, &D_09D31B28_em82,
+    D_09BC93F0_game_task, &D_09D31710_em82, D_09BCA960_game_task, &D_09D31B28_em82,
     &D_09D31D28_em82, &D_09D31E08_em82,
 };
 
@@ -1668,7 +1668,7 @@ u32 D_09D326C8_em82[48] = {
 };
 
 void *D_09D32788_em82[16] = {
-    0, 0, D_09BCC4C0, &D_09D32460_em82,
+    0, 0, D_09BCC4C0_game_task, &D_09D32460_em82,
     0, &D_09D324B0_em82, 0, 0,
     &D_09D32518_em82, &D_09D32588_em82, &D_09D32610_em82, &D_09D32678_em82,
     &D_09D32698_em82, &D_09D326C8_em82, &D_09D32550_em82, 0,

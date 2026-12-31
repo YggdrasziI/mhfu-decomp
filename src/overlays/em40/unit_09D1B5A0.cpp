@@ -10,7 +10,7 @@ typedef float f32;
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-extern f32 D_09BCC5A8[];
+extern f32 D_09BCC5A8_game_task[];
 extern void func_09AD0FA8(UnkObj_A *p);
 extern void func_09AC73B0(UnkObj_A *, s32);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
@@ -49,7 +49,7 @@ void Unk089BB798::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a
     case 7:
         if (a2 == 0x10) {
             this->unk280 = 2;
-            this->unk200.y = D_09BCC5A8[this->unk29A];
+            this->unk200.y = D_09BCC5A8_game_task[this->unk29A];
         }
         this->unk4B0 = 1.0f;
         func_09AC8690(this, a1, a2, a3);

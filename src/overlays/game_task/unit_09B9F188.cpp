@@ -18,7 +18,7 @@ extern "C" {
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 extern void func_08862354(Mtx *, char *);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
@@ -150,7 +150,7 @@ void Unk089BDAB0::vfunc_10(Unk09C18FD0_50A0 *pos) {
     f32 px, py, pz;
     f32 ang;
 
-    g = D_09D19760;
+    g = D_09D19760_game_sub;
     a = (char *)&g->unk19040[0];
     b = &g->unk19460[0];
     if (is_here(this)) {

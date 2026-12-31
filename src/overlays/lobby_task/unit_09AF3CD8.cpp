@@ -18,7 +18,7 @@ extern "C" {
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Unk09C34320_1 *out);
 extern void func_08862354(Mtx *, f32 *);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
@@ -120,7 +120,7 @@ void Unk089BB09C::vfunc_10(Unk09D19760_19BC0 *arg1) {
     if (this->unkC4 != 0) {
         func_088522CC(D_089CC438, this->unkC4, this->unk38, &col);
         if (this->unk24 == 4) {
-            func_09C34320(D_09D19760, &tint);
+            func_09C34320(D_09D19760_game_sub, &tint);
             col.unk0 = tint.unk0;
             col.unk1 = tint.unk1;
             col.unk2 = tint.unk2;

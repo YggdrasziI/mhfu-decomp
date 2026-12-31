@@ -22,7 +22,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk09B22D70_12B94 *D_09B23940_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09A4F060 *D_09A4F060;
@@ -30,7 +30,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u16 D_09B04DE0_lobby_task[];
 extern u16 D_09B05288_lobby_task[];
 extern char D_09B07CA8_lobby_task[];
@@ -163,9 +163,9 @@ void func_09AB3F30_lobby_task(Unk088CE05C *p) {
         if (p->unk1D6 == 0) {
             func_08813388(D_089CBBE4, 1);
             func_08813560(D_089CBBE4, 0x58, 0, 0);
-            n = D_09D19760->unk19030.unk4;
+            n = D_09D19760_game_sub->unk19030.unk4;
             for (i = 0; i < n; i++) {
-                e = func_09C33980(D_09D19760, i);
+                e = func_09C33980(D_09D19760_game_sub, i);
                 if ((u8)((e->unk20 & 0xFF000000) >> 24) == 8) {
                     e->unk48 |= 8;
                 }
@@ -173,7 +173,7 @@ void func_09AB3F30_lobby_task(Unk088CE05C *p) {
             D_09B23940_lobby_task->unk6 = func_09A93AF8_lobby_task(D_09B23940_lobby_task);
             p->unk564 = 0;
             p->unk614 &= ~0x1000;
-            D_09CFBBF0->unk8 = 2;
+            D_09CFBBF0_game_sub->unk8 = 2;
             func_09AAEE70_lobby_task(p, 8, 0x10, 0);
         }
         break;

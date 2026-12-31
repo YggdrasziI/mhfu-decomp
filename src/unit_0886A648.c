@@ -12,7 +12,7 @@ typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern void func_09AB46A8(Unk09C121B0 *, u8);
 extern void func_088DE3D4(Unk09A4F0D0 *, s32);
@@ -31,15 +31,15 @@ void func_0886A648(Unk08A62C7C *arg0) {
     s32 b;
 
     for (i = 0; i < 2; i++) {
-        if (get_entry(D_09C121B0, i) == 0) {
+        if (get_entry(D_09C121B0_game_task, i) == 0) {
             s8 n = arg0->unk768[i].unk1E;
             if (n > 0 && arg0->unk768[i].unk1F < n) {
                 if (arg0->unk768[i].unk25[arg0->unk768[i].unk1F] == 0) {
                     a = arg0->unk768[i].unk14[arg0->unk768[i].unk1F];
                     b = (u8)arg0->unk768[i].unk14[arg0->unk768[i].unk1F - 1];
-                    func_09AB46A8(D_09C121B0, b);
+                    func_09AB46A8(D_09C121B0_game_task, b);
                     func_088DE3D4(D_09A4F0D0, b);
-                    func_09AB2B40(D_09C121B0, a);
+                    func_09AB2B40(D_09C121B0_game_task, a);
                     arg0->unk768[i].unk25[arg0->unk768[i].unk1F] = 1;
                 }
             }

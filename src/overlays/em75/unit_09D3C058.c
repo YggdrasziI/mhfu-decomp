@@ -14,7 +14,7 @@ typedef float f32;
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09D58B50_em75[];
 extern char D_09D58B88_em75[];
 extern char D_09D58BD0_em75[];
@@ -58,20 +58,20 @@ void func_09D3C058_em75(Unk09AC46B0 *p) {
         if (p->unk1E8 == 0x4C) {
             vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10)), 0.0f);
-            func_09CADE18(0x114D, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
+            func_09CADE18(0x114D, (UnkObj_A_50 *)tex_a(D_09D19760_game_sub), (UnkObj_A_70 *)tex_b(D_09D19760_game_sub), 0x4A, 0x14, &pos, &ang, &scl,
                           D_09D58B50_em75, &rot, D_09D58B88_em75, D_09D58BD0_em75);
             vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10)), 0.0f);
-            func_09CADE18(0x114D, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
+            func_09CADE18(0x114D, (UnkObj_A_50 *)tex_a(D_09D19760_game_sub), (UnkObj_A_70 *)tex_b(D_09D19760_game_sub), 0x4A, 0x14, &pos, &ang, &scl,
                           D_09D58C10_em75, &rot, D_09D58C48_em75, D_09D58C90_em75);
         } else {
             vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10)), 0.0f);
-            func_09CADE18(0x214D, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
+            func_09CADE18(0x214D, (UnkObj_A_50 *)tex_a(D_09D19760_game_sub), (UnkObj_A_70 *)tex_b(D_09D19760_game_sub), 0x4A, 0x14, &pos, &ang, &scl,
                           D_09D58B50_em75, &rot, D_09D58B88_em75, D_09D58BF0_em75);
             vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10)), 0.0f);
-            func_09CADE18(0x214D, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
+            func_09CADE18(0x214D, (UnkObj_A_50 *)tex_a(D_09D19760_game_sub), (UnkObj_A_70 *)tex_b(D_09D19760_game_sub), 0x4A, 0x14, &pos, &ang, &scl,
                           D_09D58C10_em75, &rot, D_09D58C48_em75, D_09D58CB0_em75);
         }
     }

@@ -12,7 +12,7 @@ typedef void (Unk089BAB98::*PMF)();
 extern "C" {
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC434 *D_089CC434;
-extern Unk09C1B720 *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720_demo_sub;
 extern u8 func_09C190F0(Unk09C1B720 *);
 extern u8 func_09C19270(Unk09C1B720 *);
 extern u8 func_09C19348(Unk09C1B720 *);
@@ -28,17 +28,17 @@ void Unk089BAB84::func_09A613D0_demo_task() {
         this->unk1C = this->unk1C + 1;
     }
     case 1:
-        if (func_09C190F0(D_09C1B720) == 0) {
+        if (func_09C190F0(D_09C1B720_demo_sub) == 0) {
             return;
         }
         this->unk1C = this->unk1C + 1;
     case 2:
-        if (func_09C19270(D_09C1B720) == 0) {
+        if (func_09C19270(D_09C1B720_demo_sub) == 0) {
             return;
         }
         this->unk1C = this->unk1C + 1;
     case 3:
-        if (func_09C19348(D_09C1B720) == 0) {
+        if (func_09C19348(D_09C1B720_demo_sub) == 0) {
             return;
         }
         {

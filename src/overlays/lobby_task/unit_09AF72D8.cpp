@@ -20,7 +20,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -48,7 +48,7 @@ static inline void set_pm1(Unk089BB114 *o) {
 }
 
 void Unk089BB114::vfunc_20() {
-    if (D_09CFBBF0->unk5 != 2) {
+    if (D_09CFBBF0_game_sub->unk5 != 2) {
         set_pm0(this);
         this->unk48 &= ~0x10;
         return;

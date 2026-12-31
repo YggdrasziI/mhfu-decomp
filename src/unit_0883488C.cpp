@@ -31,13 +31,13 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_089AC850;
 extern char D_0893B218;
 extern char D_0893AFA0;
 extern char D_0893B220;
-extern u16 D_09B051A0[];
-extern u16 D_09B051AE[];
+extern u16 D_09B051A0_lobby_task[];
+extern u16 D_09B051AE_lobby_task[];
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
@@ -77,7 +77,7 @@ void func_0883488C(Unk089CBBEC *arg0, s32 arg1) {
     marks[1] = 0;
     marks[0] = 0;
     if ((u8) q == 0) {
-        ids = D_09B051A0;
+        ids = D_09B051A0_lobby_task;
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
             marks[3] = 10;
             marks[4] = 10;
@@ -87,7 +87,7 @@ void func_0883488C(Unk089CBBEC *arg0, s32 arg1) {
             marks[1] = 10;
         }
     } else {
-        ids = D_09B051AE;
+        ids = D_09B051AE_lobby_task;
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
             marks[4] = 10;
             marks[5] = 10;
@@ -103,7 +103,7 @@ void func_0883488C(Unk089CBBEC *arg0, s32 arg1) {
         marks[6] = 10;
     }
     for (i = 0, m = marks; i < 7; i++, ids++, m++) {
-        char *s = func_09A7B790(D_09B22D70, *ids);
+        char *s = func_09A7B790(D_09B22D70_lobby_task, *ids);
         func_088915B0(D_08A631A8, box.unkC, (s16) ((u16)box.unkE + i * (u16)box.unk10), *m, &D_0893B220, s);
     }
 }

@@ -323,11 +323,11 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F06C *D_09A4F06C;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern u16 D_09CE4808[];
+extern u16 D_09CE4808_game_sub[];
 typedef struct Pair { u16 unk0; u16 unk2; } Pair;
-extern char D_09CE4848[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern char D_09CE4848_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern s32 sceKernelPowerTick(s32);
 extern void func_08813DAC(Unk089CBBE4 *);
@@ -489,7 +489,7 @@ s32 func_088CD044(Unk09A4F06C *arg0) {
         return 0;
     }
     id = D_089CC438->unk6AF10;
-    v = D_09CE4808[id];
+    v = D_09CE4808_game_sub[id];
     v = (v != 0xFFFF) ? v : id;
     switch ((u16) v) {
     case 2: ADD(3, D_089B62C8); break;
@@ -532,7 +532,7 @@ static inline bool is_plain(u16 id) {
     if (id == 0xFFFF) {
         return true;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 map_id(u16 id) {
@@ -541,7 +541,7 @@ static inline u16 map_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : id;
 }
 
@@ -647,7 +647,7 @@ int Unk09A4F06C::func_088CD3FC(Unk09A4F06C_4 *arg1) {
         id = D_08A62D90->unk28;
         vol = 0x7F;
         if (id == 0x197D) {
-            vol = ((Pair *) D_09CE4848)[D_09A4F060->unk288].unk2;
+            vol = ((Pair *) D_09CE4848_game_sub)[D_09A4F060->unk288].unk2;
         }
         func_08882E24(D_08A62D8C, 0, id, vol);
         func_08813DAC(D_089CBBE4);

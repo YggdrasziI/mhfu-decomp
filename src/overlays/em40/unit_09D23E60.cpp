@@ -13,7 +13,7 @@ typedef float f32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -55,21 +55,21 @@ void func_09D23E60_em40(Unk089BB798 *p) {
             func_09C7F280(p, 0x24, 1, 0);
             func_09C7F280(p, 0x24, 2, 0);
             t = (p->unk322 & 1) * 2;
-            func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, DEG(t + 42), DEG(t));
+            func_09B63D30(D_09C18FD0_game_task, p, 0x22, 0, 0, DEG(t + 42), DEG(t));
         }
         if (func_08864348(&p->unk80, 0, 120.0f)) {
             s32 t;
             func_09C7F280(p, 0x24, 1, 0);
             func_09C7F280(p, 0x24, 2, 0);
             t = (p->unk322 & 1) * 2;
-            func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, DEG(t + 42), DEG(t - 20));
+            func_09B63D30(D_09C18FD0_game_task, p, 0x22, 0, 0, DEG(t + 42), DEG(t - 20));
         }
         if (func_08864348(&p->unk80, 0, 164.0f)) {
             s32 t;
             func_09C7F280(p, 0x24, 1, 0);
             func_09C7F280(p, 0x24, 2, 0);
             t = (p->unk322 & 1) * 2;
-            func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, DEG(t + 42), DEG(t + 14));
+            func_09B63D30(D_09C18FD0_game_task, p, 0x22, 0, 0, DEG(t + 42), DEG(t + 14));
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;

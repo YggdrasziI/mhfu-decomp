@@ -20,7 +20,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern s32 *D_09BCE2C0_game_task[];
-extern u16 D_09CE4808[];
+extern u16 D_09CE4808_game_sub[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08865C88(UnkObj_A *, s32);
@@ -93,7 +93,7 @@ void func_09AD2DC0_game_task(Unk09AC46B0 *self) {
         }
         if (((Unk09A652A0 *)e)->unk1138 != 0) {
             idx = D_089CC438->unk6AF10;
-            m = D_09CE4808[(u8)idx];
+            m = D_09CE4808_game_sub[(u8)idx];
             m = (m != 0xFFFF) ? m : idx;
             if (m != 0xC || (self->unk1E8 != 0x36 && self->unk1E8 != 0x3C &&
                              self->unk1E8 != 0x40 && self->unk1E8 != 0x41)) {

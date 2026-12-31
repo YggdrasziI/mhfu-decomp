@@ -22,8 +22,8 @@ typedef struct {
     void *unk4[4];
 } UnkRec14;
 
-extern UnkRec8_A D_09BC93F0[];
-extern UnkRec8_A D_09BCA960[];
+extern UnkRec8_A D_09BC93F0_game_task[];
+extern UnkRec8_A D_09BCA960_game_task[];
 extern u32 D_09D28D08_em02[16];
 extern u32 D_09D28D48_em02[4];
 extern u32 D_09D28D58_em02[10];
@@ -725,7 +725,7 @@ UnkRec8_A D_09D29838_em02[3] = {
 };
 void *D_09D29850_em02[6] = {
     /* read through word 0x0 of the 0x1D0-byte records at 0x09BB8B08 (game_task), entries 2, 36 and 71 */
-    D_09BC93F0, &D_09D29780_em02, D_09BCA960, &D_09D297C8_em02,
+    D_09BC93F0_game_task, &D_09D29780_em02, D_09BCA960_game_task, &D_09D297C8_em02,
     &D_09D29800_em02, &D_09D29838_em02,
 };
 u32 D_09D29868_em02[2] = {

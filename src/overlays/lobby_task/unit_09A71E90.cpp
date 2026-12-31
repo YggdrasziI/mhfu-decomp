@@ -30,7 +30,7 @@ extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
@@ -72,8 +72,8 @@ void Unk09A0FDC4::func_09A71E90_lobby_task() {
     }
     switch (this->unk1C) {
     case 0:
-        func_09C1C0F0(D_09CFB898, 2);
-        func_09C1C088(D_09CFB898, 0x97);
+        func_09C1C0F0(D_09CFB898_game_sub, 2);
+        func_09C1C088(D_09CFB898_game_sub, 0x97);
         func_09AB20D8_lobby_task((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 2);
         func_08813DAC(D_089CBBE4);
         if (D_089CC438->unk4A0.unk69254.unk8[4].unk0 == 3) {
@@ -90,7 +90,7 @@ void Unk09A0FDC4::func_09A71E90_lobby_task() {
 
             this->unk28 = 0;
             v = func_08880884(D_08A62D8C, 0x7F, D_089CC438->unk6ADDA);
-            func_08882D9C(D_08A62D8C, 1, (u16)(func_09C1DD50(D_09CFB898) == 0 ? 0x19EE : 0x19F4), v, 0);
+            func_08882D9C(D_08A62D8C, 1, (u16)(func_09C1DD50(D_09CFB898_game_sub) == 0 ? 0x19EE : 0x19F4), v, 0);
             this->unk1C += 1;
         }
         break;
@@ -103,7 +103,7 @@ void Unk09A0FDC4::func_09A71E90_lobby_task() {
         } else if (t >= 0x50 && (t - 0x50) % 7 == 0) {
             s32 n = (t - 0x50) / 7;
 
-            if (n < 5 && func_09C1E2C0(D_09CFB898, n) == 1 && func_09C1DD40(D_09CFB898, n) == 1) {
+            if (n < 5 && func_09C1E2C0(D_09CFB898_game_sub, n) == 1 && func_09C1DD40(D_09CFB898_game_sub, n) == 1) {
                 UnkObj_A *p = func_09ADC408_lobby_task(D_09B23A98_lobby_task, n);
 
                 if (p != 0) {
@@ -112,7 +112,7 @@ void Unk09A0FDC4::func_09A71E90_lobby_task() {
                     func_08883988(D_08A62D8C, 7, n + 0x74, 0, func_08866284(p), 1, 0, 0, 0);
                     k = (func_088900C4(D_08A631A0, 1) & 1) * 3 + 0x32;
                     func_08883B54(D_08A62D8C, 7, k, 0, func_08866284(p), 0, &p->unk200, 2, 0, 0, 0);
-                    func_09C1C168(D_09CFB898, n);
+                    func_09C1C168(D_09CFB898_game_sub, n);
                 }
             }
         }

@@ -59,7 +59,7 @@ typedef struct {
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
 extern void memcpy(void *, void *, s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088511B4(Unk089CC438 *, char *);
@@ -244,7 +244,7 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
             }
             found = 0;
         end:
-            func_09C278F0(D_09CFBBC8, mp->data.b, (char *)found + 8);
+            func_09C278F0(D_09CFBBC8_game_sub, mp->data.b, (char *)found + 8);
         }
         break;
     }

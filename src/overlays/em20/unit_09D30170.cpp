@@ -14,7 +14,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern void func_09AB3B48(Unk09C121B0 *t, Unk09AB38F0_1 *p);
 
 static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
@@ -27,7 +27,7 @@ static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
 void Unk089BEA4C::vfunc_24() {
     Unk09AC46B0 *e;
 
-    e = get_entry(D_09C121B0, this->unk15);
+    e = get_entry(D_09C121B0_game_task, this->unk15);
     switch (this->unkD) {
     case 0x13:
     case 0x17:
@@ -48,7 +48,7 @@ void Unk089BEA4C::vfunc_24() {
         this->unk78 = pm;
     }
     if (this->unkD == 0x16) {
-        func_09AB3B48(D_09C121B0, &this->unkE0);
+        func_09AB3B48(D_09C121B0_game_task, &this->unkE0);
     }
 }
 

@@ -22,7 +22,7 @@ typedef struct Addr {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern Unk09A0B544 *D_09A0B544;
 extern u16 D_09B04E08_lobby_task[];
 extern u16 D_09B04E1E_lobby_task;

@@ -16,7 +16,7 @@ typedef float f32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -51,19 +51,19 @@ void func_09D22FB8_em17(Unk09AC46B0 *p, s32 kind) {
             switch ((s16)kind) {
             case 0:
             default:
-                func_09B64AA0(D_09C18FD0, p, 0xE);
+                func_09B64AA0(D_09C18FD0_game_task, p, 0xE);
                 break;
             case 1:
-                func_09B64AA0(D_09C18FD0, p, 0xC);
+                func_09B64AA0(D_09C18FD0_game_task, p, 0xC);
                 break;
             case 2:
-                func_09B64AA0(D_09C18FD0, p, 0x1F);
+                func_09B64AA0(D_09C18FD0_game_task, p, 0x1F);
                 break;
             case 3:
-                func_09B64AA0(D_09C18FD0, p, 0x22);
+                func_09B64AA0(D_09C18FD0_game_task, p, 0x22);
                 break;
             case 4:
-                func_09B64AA0(D_09C18FD0, p, 0x23);
+                func_09B64AA0(D_09C18FD0_game_task, p, 0x23);
                 break;
             }
         }

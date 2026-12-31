@@ -102,7 +102,7 @@ typedef struct SVec {
 } __attribute__((aligned(16))) SVec;
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
@@ -147,7 +147,7 @@ void func_09A9CFB0_game_task(Unk09A652A0 *o, s32 arg) {
             pos.x = o->unk200.x + out.x;
             pos.y = o->unk200.y + out.y;
             pos.z = o->unk200.z + out.z;
-            if (func_09C3F640(D_09D1A060, (UnkObj_A *)o, &pos, &h) == 1) {
+            if (func_09C3F640(D_09D1A060_game_sub, (UnkObj_A *)o, &pos, &h) == 1) {
                 o->unk200.y = h;
             }
             in.z = 55.0f;

@@ -23,7 +23,7 @@ typedef float f32;
 #define ANG(deg) ((u16)(s32)(0.5f + 65536.0f * (f32)(deg) / 360.0f))
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_09D1E958_em83(Unk089BB4A4 *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -83,9 +83,9 @@ void func_09D22F98_em83(Unk089BB4A4 *o, s32 kind) {
             }
             pitch += o->unk322 & 3;
             ang = ANG(pitch);
-            func_09B63D30(D_09C18FD0, o, 1, 0x24, 0, ang, 0);
-            func_09B63D30(D_09C18FD0, o, 1, 0x24, 0, ang, ANG(spread));
-            func_09B63D30(D_09C18FD0, o, 1, 0x24, 0, ang, ANG(-spread));
+            func_09B63D30(D_09C18FD0_game_task, o, 1, 0x24, 0, ang, 0);
+            func_09B63D30(D_09C18FD0_game_task, o, 1, 0x24, 0, ang, ANG(spread));
+            func_09B63D30(D_09C18FD0_game_task, o, 1, 0x24, 0, ang, ANG(-spread));
             o->unk1D5 += 1;
             func_09AC5228(o, 0xA0, 0, 0);
             o->unk1F4 = (o->unk1F4 + 0x7FFF + 1) & 0xFFFF;

@@ -44,7 +44,7 @@ extern Unk09A0B544 *D_09A0B544;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23690 *D_09B23690_lobby_task;
 
@@ -107,13 +107,13 @@ void Unk09A0FDC4::func_09A6F7E8_lobby_task() {
         break;
     case 3:
         if (D_089CC434->vfunc_38() == 0) {
-            func_09C2B9A8(D_09CFBC28, 1);
+            func_09C2B9A8(D_09CFBC28_game_sub, 1);
             STATE(this) = STATE(this) + 1;
         }
         break;
     case 4:
         if (pad & 0x4000) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
             func_08898748(D_09A0B540, 0x19);
             func_08870D30(D_08A62C7C);
@@ -149,5 +149,5 @@ void Unk09A0FDC4::func_09A6F7E8_lobby_task() {
         }
         break;
     }
-    func_09C2B278(D_09CFBC28);
+    func_09C2B278(D_09CFBC28_game_sub);
 }

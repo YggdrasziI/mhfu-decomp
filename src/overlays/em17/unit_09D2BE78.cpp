@@ -4,7 +4,7 @@
 /* unit_09D2BE78: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2BE78_em17.
  * Initialisation: counters, random scale at +0x70 (relative to the species
- * size in D_09BB89B0[kind].unk40[0]), position copied to +0x80, random angle at +0x60.
+ * size in D_09BB89B0_game_task[kind].unk40[0]), position copied to +0x80, random angle at +0x60.
  * Owns one pointer to virtual member {0, 0x20, 0} (C::v6) at 0x09D321B0,
  * 12 bytes, 8-aligned. Names are hypotheses read from the code.
  */
@@ -32,7 +32,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern UnkRec1D0_A D_09BB89B0[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern f32 func_088526B4(Unk089CC438 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -71,7 +71,7 @@ void Unk089BEA24::vfunc_1C() {
     this->unk38 = 0;
     this->unk3A = 0;
     s = 0.8f + 0.3f * func_088526B4(D_089CC438);
-    s = s * (this->unkC->unk220.x / D_09BB89B0[this->unkC->unk1E8].unk40[0]);
+    s = s * (this->unkC->unk220.x / D_09BB89B0_game_task[this->unkC->unk1E8].unk40[0]);
     vec_set(&this->unk70, s, s, s, 0.0f);
     vec_copy(&this->unk80, &this->unkC->unk200);
     this->unk60 = ANG(func_088900C4(D_08A631A0, 1));

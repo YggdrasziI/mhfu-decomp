@@ -25,3 +25,12 @@ D_09CD01E0_game_sub = 0x09CD01E0; // size:0x78
 D_09CCFA30_game_sub = 0x09CCFA30; // size:0x348
 D_09CD0598_game_sub = 0x09CD0598; // size:0x14
 D_09CD06F8_game_sub = 0x09CD06F8; // size:0x14
+// Pieces of tables, and variables of other modules, as the C names them.
+D_09CD0040_game_sub = 0x09CD0040; // size:0x20
+D_09CD0060_game_sub = 0x09CD0060;
+D_09CD0070_game_sub = 0x09CD0070;
+D_09CD3630_game_sub = 0x09CD3630;
+D_09CE10A0_game_sub = 0x09CE10A0;
+D_09CE14C0_game_sub = 0x09CE14C0;
+D_09CE1950_game_sub = 0x09CE1950;
+D_09CE5438_game_sub = 0x09CE5438;

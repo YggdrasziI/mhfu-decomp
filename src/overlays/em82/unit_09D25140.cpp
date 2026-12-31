@@ -18,7 +18,7 @@ extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
 extern void func_09D1D140_em82(Unk089BB5A0 *);
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u16 D_09D329A8_em82[];
 extern u16 D_09D329AA_em82[];
 void func_09D25140_em82(Unk089BB5A0 *p, s32 idx, s32 kind, s32 mode, s32 flag);
@@ -55,7 +55,7 @@ void func_09D25140_em82(Unk089BB5A0 *p, s32 idx, s32 kind, s32 mode, s32 flag) {
             if (kind == 1) {
                 n = 0x28;
             }
-            func_09B63D30(D_09C18FD0, p, 0x22, n, 0, D_09D329AA_em82[idx * 2], 0);
+            func_09B63D30(D_09C18FD0_game_task, p, 0x22, n, 0, D_09D329AA_em82[idx * 2], 0);
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;

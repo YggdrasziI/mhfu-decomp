@@ -33,7 +33,7 @@ extern u8 D_09CF8E50_game_sub[][2];
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 extern Unk089CC438 *D_089CC438;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern f32 D_09CF8E20_game_sub[];
 extern Pt D_09CF8E24_game_sub[];
 extern f32 D_09CF8E28_game_sub[];
@@ -42,7 +42,7 @@ extern f32 D_09CF8E3C_game_sub[];
 extern f32 D_09CF8E40_game_sub[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s8 D_089AA1C8[];
 extern Vec D_09CF8E60_game_sub;
 extern Vec D_09CF8E70_game_sub;
@@ -109,7 +109,7 @@ void Unk089BE450::vfunc_10() {
  * Clears the fields at +0x34..+0x38, copies three floats of a 12-byte
  * record (index: byte at +0x3C) from one of two tables, chosen by flag 2
  * of the word at D_089CC438 + 0x6AF14. When flag 2 of the byte at
- * D_089CC438 + 0x419 is set, searches the twenty entries of D_09C121B0
+ * D_089CC438 + 0x419 is set, searches the twenty entries of D_09C121B0_game_task
  * (+0x1220) for one accepted by func_08865BAC whose kind (+0x1E8) is 2,
  * 0x24 or 0x47 and sets the byte at +0x34 to 2 (its +0x324 is 0x403) or
  * 4. Then calls the fifth virtual method and stores a constant pointer to
@@ -138,7 +138,7 @@ void Unk089BE450::vfunc_14() {
     }
     if (D_089CC438->unk419 & 2) {
         for (i = 0; i < 20; i++) {
-            e = get_entry(D_09C121B0, i);
+            e = get_entry(D_09C121B0_game_task, i);
             if (e != 0 && (u8)func_08865BAC(e) != 0) {
                 k = e->unk1E8;
                 if (k == 2 || k == 0x24 || k == 0x47) {
@@ -180,7 +180,7 @@ void Unk089BE450::vfunc_18() {
     switch (this->unk34) {
     case 0:
         for (i = 0; i < 20; i++) {
-            e = get_entry(D_09C121B0, i);
+            e = get_entry(D_09C121B0_game_task, i);
             if (e != 0 && (u8)func_08865BAC(e) != 0) {
                 k = e->unk1E8;
                 if (k == 2 || k == 0x24 || k == 0x47) {
@@ -207,7 +207,7 @@ void Unk089BE450::vfunc_18() {
         v.x = this->unk40.x;
         v.y = e->unk2CC;
         v.z = this->unk40.z;
-        func_09B64DF8(D_09C18FD0, &v, 5, e->unk29A, 0);
+        func_09B64DF8(D_09C18FD0_game_task, &v, 5, e->unk29A, 0);
         break;
     case 1:
         this->unk40.y += this->unk38;
@@ -231,7 +231,7 @@ void Unk089BE450::vfunc_18() {
             }
         }
         for (i = 0; i < 20; i++) {
-            e = get_entry(D_09C121B0, i);
+            e = get_entry(D_09C121B0_game_task, i);
             if (e != 0 && (u8)func_08865BAC(e) != 0) {
                 k = e->unk1E8;
                 if (k == 2 || k == 0x24 || k == 0x47) {
@@ -248,7 +248,7 @@ void Unk089BE450::vfunc_18() {
         this->unk34 = this->unk34 + 1;
         this->unk36 = 0;
         for (i = 0; i < 20; i++) {
-            e = get_entry(D_09C121B0, i);
+            e = get_entry(D_09C121B0_game_task, i);
             if (e != 0 && (u8)func_08865BAC(e) != 0) {
                 k = e->unk1E8;
                 if (k == 2 || k == 0x24 || k == 0x47) {

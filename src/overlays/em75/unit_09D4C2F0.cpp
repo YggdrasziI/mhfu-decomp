@@ -17,10 +17,10 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern UnkRec28_B *D_09D613E8_em75[];
 extern char D_09D61438_em75[];
 extern Vec D_09D61440_em75;
@@ -147,7 +147,7 @@ void Unk089BF3F8::vfunc_20() {
     Vec rot;
     Vec scl;
 
-    e = (Unk09A652A0 *)(get_entry(D_09C121B0, o->unk15));
+    e = (Unk09A652A0 *)(get_entry(D_09C121B0_game_task, o->unk15));
     if (e == 0) {
         set_pmf_none(o);
         return;
@@ -182,7 +182,7 @@ void Unk089BF3F8::vfunc_20() {
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
             k = func_088DE060(D_09A4F0D0, e->unk1E8);
             idx = k;
-            o->unkE0 = func_09CAED10(0x1C, &D_09D19760->unk194A0[idx], &D_09D19760->unk19A20[idx],
+            o->unkE0 = func_09CAED10(0x1C, &D_09D19760_game_sub->unk194A0[idx], &D_09D19760_game_sub->unk19A20[idx],
                                                4, 0x55, &pos, &rot, &scl, D_09D61450_em75, D_09D61478_em75,
                                                D_09D61530_em75, D_09D61550_em75);
         }

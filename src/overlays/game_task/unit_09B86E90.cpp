@@ -14,7 +14,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09C03C58_game_task[];
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(f32 *, float *);
@@ -110,8 +110,8 @@ static inline u8 is_local(Unk09C18FD0_502C *o) {
 
 void Unk089BD5D8::vfunc_10(Unk09C18FD0_50A0 *pos) {
     f32 m[16] __attribute__((aligned(16)));
-    UnkObj_A_50 *mdl = &D_09D19760->unk19040[0];
-    UnkObj_A_70 *pal = &D_09D19760->unk19460[0];
+    UnkObj_A_50 *mdl = &D_09D19760_game_sub->unk19040[0];
+    UnkObj_A_70 *pal = &D_09D19760_game_sub->unk19460[0];
     s32 id;
     s32 n;
     s32 i;

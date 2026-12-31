@@ -44,14 +44,14 @@ extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09B0E3E8_lobby_task[];
 extern char D_09B0E430_lobby_task[];
 extern char D_09B0E468_lobby_task[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
-extern Unk09CFBBF0 *D_09CFBBF0;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern s32 func_09C2AB58(Unk09CFBBF0 *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 
@@ -241,7 +241,7 @@ void Unk089BB28C::vfunc_14() {
         s = 1.0f + 0.1f * (f32)(RND() % 10);
         s = s * this->unk44;
         vec_set(&scl, s, s, s, 0.0f);
-        func_09CADE18(0x104D, &D_09D19760->unk19040[0], &D_09D19760->unk19460[0], 0x4A, 0x1E, &pos, &ang, &scl,
+        func_09CADE18(0x104D, &D_09D19760_game_sub->unk19040[0], &D_09D19760_game_sub->unk19460[0], 0x4A, 0x1E, &pos, &ang, &scl,
                       D_09B0E3E8_lobby_task, &spin, D_09B0E430_lobby_task, D_09B0E468_lobby_task);
         this->unk4 &= ~1;
         return;
@@ -270,7 +270,7 @@ void Unk089BB28C::func_09B01680_lobby_task() {
     f32 ground;
     f32 k;
 
-    if (!has_bit(func_09C2AB58(D_09CFBBF0), 2) && D_09CFBBF0->unk5 != 5) {
+    if (!has_bit(func_09C2AB58(D_09CFBBF0_game_sub), 2) && D_09CFBBF0_game_sub->unk5 != 5) {
         this->unk4 &= ~1;
         return;
     }
@@ -281,7 +281,7 @@ void Unk089BB28C::func_09B01680_lobby_task() {
         vec_rot_y(&move, this->unk40);
         vec_add(&move, &this->unk50, &this->unk50);
         this->unk50.y = (f32)this->unk38 * (this->unk48 * this->unk48) + (this->unk60.y - (f32)(this->unk38 * this->unk38));
-        ground = func_09C3DA00(D_09D1A060, &this->unk50);
+        ground = func_09C3DA00(D_09D1A060_game_sub, &this->unk50);
         if (this->unk50.y < ground) {
             this->unk48 = 0.0f;
             if (this->unk60.y < 10.0f + ground) {

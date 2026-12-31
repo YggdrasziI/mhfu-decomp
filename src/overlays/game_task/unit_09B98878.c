@@ -73,7 +73,7 @@ typedef struct Obj2 {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09D19760;
+extern char *D_09D19760_game_sub;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern u16 *D_09C0A948_game_task[];
 
@@ -176,15 +176,15 @@ void func_09B98878_game_task(Obj *o, Obj2 *a1) {
     order = 0;
     matsel = 1;
     tbl = D_09C0A948_game_task[o->kind];
-    mdl = D_09D19760 + 0x19040;
-    tex = D_09D19760 + 0x19460;
+    mdl = D_09D19760_game_sub + 0x19040;
+    tex = D_09D19760_game_sub + 0x19460;
     if (tbl[e->sub] & 0x8000) {
         r = func_088DE060(D_09A4F0D0, o->bC4);
         if (r == -1) {
             return;
         }
-        mdl = get_a(D_09D19760, (u8)r);
-        tex = get_b(D_09D19760, (u8)r);
+        mdl = get_a(D_09D19760_game_sub, (u8)r);
+        tex = get_b(D_09D19760_game_sub, (u8)r);
     }
     if ((o->kind == 12 && e->sub == 3) || (o->kind == 14 && e->sub == 3)) {
         mode = D_09C09E58_game_task[o->b8A] & ~0x8000;
@@ -313,7 +313,7 @@ void func_09B98878_game_task(Obj *o, Obj2 *a1) {
             order = 2;
             matsel = 0;
             al = col.c.b3;
-            func_09C34320(D_09D19760, &col);
+            func_09C34320(D_09D19760_game_sub, &col);
             col.c.b3 = (u32)(col.c.b3 / 255.0f * al);
             break;
         case 1:

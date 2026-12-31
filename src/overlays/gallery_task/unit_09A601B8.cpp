@@ -18,7 +18,7 @@ extern u16 D_09A60F86_gallery_task;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09C1C0C8 *D_09C1C0C8;
+extern Unk09C1C0C8 *D_09C1C0C8_demo_sub;
 extern s32 sceKernelSetEventFlag(s32, u32);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_09C1A248(Unk09C1C0C8 *, s32);
@@ -36,13 +36,13 @@ void Unk089BAC94::func_09A601B8_gallery_task() {
         if (func_088855C4(D_08A62D8C, 1, 0, 0) != 0) {
             break;
         }
-        func_09C1A248(D_09C1C0C8, D_089CC438->unk6ADDA);
-        func_09C1A308(D_09C1C0C8, *(u16 *)((char *)&D_09A60F86_gallery_task + this->unk22[this->unk21] * 12));
+        func_09C1A248(D_09C1C0C8_demo_sub, D_089CC438->unk6ADDA);
+        func_09C1A308(D_09C1C0C8_demo_sub, *(u16 *)((char *)&D_09A60F86_gallery_task + this->unk22[this->unk21] * 12));
         this->unk1C = this->unk1C + 1;
         break;
     case 1:
-        if (*(u8 *)D_09C1C0C8 == 0) {
-            func_09C1A358(D_09C1C0C8);
+        if (*(u8 *)D_09C1C0C8_demo_sub == 0) {
+            func_09C1A358(D_09C1C0C8_demo_sub);
             this->unk1C = 0;
             {
                 PMF pm = (PMF)&Unk089BAC94::func_09A5F500_gallery_task;
@@ -60,19 +60,19 @@ void Unk089BAC94::func_09A601B8_gallery_task() {
         D_09A61500_gallery_task = n;
         if (n < 0) {
             this->unk1C = state + 1;
-            if (*(u8 *)D_09C1C0C8 != 0) {
-                sceKernelSetEventFlag(D_09C1C0C8->unk830, 8);
+            if (*(u8 *)D_09C1C0C8_demo_sub != 0) {
+                sceKernelSetEventFlag(D_09C1C0C8_demo_sub->unk830, 8);
             }
         } else {
-            Unk09C1C0C8 *p = D_09C1C0C8;
+            Unk09C1C0C8 *p = D_09C1C0C8_demo_sub;
 
             p->unk984 = (u32)(p->unk988 * n) >> 4;
             p->unk98C = n;
         }
         /* fall through */
     case 3:
-        if (*(u8 *)D_09C1C0C8 == 0) {
-            func_09C1A358(D_09C1C0C8);
+        if (*(u8 *)D_09C1C0C8_demo_sub == 0) {
+            func_09C1A358(D_09C1C0C8_demo_sub);
             this->unk1C = 0;
             {
                 PMF pm = (PMF)&Unk089BAC94::func_09A5F500_gallery_task;
@@ -83,5 +83,5 @@ void Unk089BAC94::func_09A601B8_gallery_task() {
         }
         break;
     }
-    func_09C1A2D0(D_09C1C0C8);
+    func_09C1A2D0(D_09C1C0C8_demo_sub);
 }

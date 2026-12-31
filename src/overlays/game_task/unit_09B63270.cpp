@@ -8,7 +8,7 @@
 #pragma exceptions off
 
 /* func_09B63270_game_task: if func_08865BAC accepts the entity (arg1),
- * allocates a 0xE0-byte object from the heap at D_09C18FD0 + 0x5000, clears
+ * allocates a 0xE0-byte object from the heap at D_09C18FD0_game_task + 0x5000, clears
  * it, places it (func_09B67158), runs its constructor (func_09D28560) and
  * initialises it with the entity and arg2 (func_09D285F8).
  * The allocation is a `mem != 0 ? make(mem) : 0` ternary over a static

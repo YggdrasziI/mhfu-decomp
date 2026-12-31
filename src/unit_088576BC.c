@@ -16,12 +16,12 @@ extern u8 func_08857A34(Unk089CC438 *);
 extern u8 func_09C19080(Unk09CFB798 *, u16);
 extern u8 func_088579BC(Unk089CC438 *);
 extern void func_0885793C(Unk089CC438 *);
-extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB798 *D_09CFB798_game_sub;
 
 void func_088576BC(Unk089CC438 *arg0) {
     if (func_0884FB38(arg0, 0x25) == 1) {
         if (func_08857A34(arg0) == 1) {
-            if (func_09C19080(D_09CFB798, 2) == 1) {
+            if (func_09C19080(D_09CFB798_game_sub, 2) == 1) {
                 if (func_0884FB38(arg0, 0x31) == 0) {
                     func_0884FAC4(arg0, 0x31);
                     func_0884FAC4(arg0, 0x30);

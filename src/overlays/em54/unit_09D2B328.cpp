@@ -22,9 +22,9 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A4F060 *D_09A4F060;
-extern u16 D_09CE4808[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern s32 func_09AC9810(Unk09AC46B0 *p);
 extern void func_09AD3128(Unk09AC46B0 *p);
@@ -49,7 +49,7 @@ extern void func_09D2C380_em54(Unk089BECA0 *p);
 }
 
 static inline u16 quest_kind(u8 c) {
-    u16 v = D_09CE4808[c];
+    u16 v = D_09CE4808_game_sub[c];
     return (v != 0xFFFF) ? v : c;
 }
 
@@ -63,12 +63,12 @@ static inline u16 map_id(s32 id, const u16 & d, s32 e) {
     if (e == 0xFFFF) {
         return d;
     }
-    v = D_09CE5220[d];
+    v = D_09CE5220_game_sub[d];
     return (v != 0xFFFF) ? v : id;
 }
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
-    if (D_09CE4808[g->unk284] == 0xFFFF) {
+    if (D_09CE4808_game_sub[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -76,7 +76,7 @@ static inline s32 cur_flag(Unk09A4F060 *g) {
 
 static inline u16 base_id(Unk09A4F060 *g, u32 id, const u16 & d, const s32 & e) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[d]) {
+    if (f == D_09CE5008_game_sub[d]) {
         return d;
     }
     return map_id(id, d, e);

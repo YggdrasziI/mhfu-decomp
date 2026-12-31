@@ -11,26 +11,26 @@ typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB798 *D_09CFB798_game_sub;
 extern void *D_09B06FA8_lobby_task[];
 extern u8 func_09C19080(Unk09CFB798 *, u16);
 
 u16 *func_09A801A0_lobby_task(Unk09B23698 *arg0) {
     s32 i;
 
-    if (func_09C19080(D_09CFB798, 10) == 1) {
+    if (func_09C19080(D_09CFB798_game_sub, 10) == 1) {
         i = 7;
-    } else if (func_09C19080(D_09CFB798, 8) == 1) {
+    } else if (func_09C19080(D_09CFB798_game_sub, 8) == 1) {
         i = 6;
-    } else if (func_09C19080(D_09CFB798, 7) == 1) {
+    } else if (func_09C19080(D_09CFB798_game_sub, 7) == 1) {
         i = 5;
-    } else if (func_09C19080(D_09CFB798, 6) == 1) {
+    } else if (func_09C19080(D_09CFB798_game_sub, 6) == 1) {
         i = 4;
-    } else if (func_09C19080(D_09CFB798, 5) == 1) {
+    } else if (func_09C19080(D_09CFB798_game_sub, 5) == 1) {
         i = 3;
-    } else if (func_09C19080(D_09CFB798, 4) == 1) {
+    } else if (func_09C19080(D_09CFB798_game_sub, 4) == 1) {
         i = 2;
-    } else if (func_09C19080(D_09CFB798, 2) == 1) {
+    } else if (func_09C19080(D_09CFB798_game_sub, 2) == 1) {
         i = 1;
     } else {
         i = 0;

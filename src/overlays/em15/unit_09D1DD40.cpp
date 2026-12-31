@@ -32,7 +32,7 @@ extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 extern s32 func_09C400D0(Unk09D1A060 *a0, char *pos, f32 *out, void *rec);
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -202,7 +202,7 @@ void func_09D1DD40_em15(Unk089BBC84 *p, u16 a1, u8 a2) {
             }
             p->unk2F4 = (UnkObj_A *)r;
             func_09AB9FC8(p, p->unk542, &pos, 0);
-            if (!(u8)func_09C400D0(D_09D1A060, (char *)&pos, &h, rec)) {
+            if (!(u8)func_09C400D0(D_09D1A060_game_sub, (char *)&pos, &h, rec)) {
                 a1 = 0x22;
                 break;
             }

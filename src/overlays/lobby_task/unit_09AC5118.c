@@ -26,8 +26,8 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09CFBBF0 *D_09CFBBF0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09B22D70_12C5C *D_09B239D8_lobby_task;
 extern char D_09B08680_lobby_task[];
 extern char D_09B086D8_lobby_task[];
@@ -345,12 +345,12 @@ void func_09AC5118_lobby_task(Unk089BB034 *p) {
         p->unk200.z = 10266.0f;
         YAW = 0x9556;
         p->unk2CC = p->unk200.y;
-        D_09CFBBF0->unk4 = 1;
+        D_09CFBBF0_game_sub->unk4 = 1;
         STEP++;
         break;
     case 1:
         if (!PLAYING) {
-            set_mode(D_09CFBBF0, 2);
+            set_mode(D_09CFBBF0_game_sub, 2);
             func_09ABD108_lobby_task(p, 0x43D, 4, 0, 0);
             p->unk502 = 0x71C;
             p->unk504 = 10;
@@ -520,7 +520,7 @@ void func_09AC5118_lobby_task(Unk089BB034 *p) {
         }
         break;
     case 17:
-        D_09CFBBF0->unk4 = 0;
+        D_09CFBBF0_game_sub->unk4 = 0;
         break;
     case 18:
     case 19:
@@ -538,7 +538,7 @@ void func_09AC5118_lobby_task(Unk089BB034 *p) {
                 pos.y -= 30.0f;
                 vec_zero(&ang);
                 func_08852114(D_089CC438, (f32)TIMER, D_09B08680_lobby_task, &scl);
-                func_09CAE3D0(0x100D, (UnkObj_A_50 *)tbl_a(D_09D19760), (UnkObj_A_70 *)tbl_b(D_09D19760), n, 0x10, &pos, &ang, &scl,
+                func_09CAE3D0(0x100D, (UnkObj_A_50 *)tbl_a(D_09D19760_game_sub), (UnkObj_A_70 *)tbl_b(D_09D19760_game_sub), n, 0x10, &pos, &ang, &scl,
                               D_09B086D8_lobby_task, D_09B08710_lobby_task);
             }
             if (window(p, 10.0f, 150.0f) == 1 && CLOCK % 6 == 0) {
@@ -546,7 +546,7 @@ void func_09AC5118_lobby_task(Unk089BB034 *p) {
                 pos.y += 80.0f + (f32)(RND() % 20);
                 vec_set(&ang, 0.0f, 0.0f, (f32)func_088900C4(D_08A631A0, 1), 0.0f);
                 vec_set(&scl, 2.0f, 2.0f, 2.0f, 0.0f);
-                func_09CACF28(0x100D, (UnkObj_A_50 *)tbl_a(D_09D19760), (UnkObj_A_70 *)tbl_b(D_09D19760), 0x24, 0x14, &pos, &ang, &scl,
+                func_09CACF28(0x100D, (UnkObj_A_50 *)tbl_a(D_09D19760_game_sub), (UnkObj_A_70 *)tbl_b(D_09D19760_game_sub), 0x24, 0x14, &pos, &ang, &scl,
                               D_09B08730_lobby_task, D_09B08768_lobby_task, D_09B08790_lobby_task);
             }
             if ((u8)AT(392.0f) == 1 || (u8)AT(394.0f) == 1 || (u8)AT(396.0f) == 1) {

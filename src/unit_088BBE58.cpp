@@ -26,7 +26,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern Unk09A4F060 *D_09A4F060;
-extern char D_09CE4848[];
+extern char D_09CE4848_game_sub[];
 
 extern int memset(void *, s32, s32);
 extern int memcpy(void *, void *, s32);
@@ -147,9 +147,9 @@ s32 func_088BBE58(Unk09A44C60 *arg0) {
                 arg0->unkC = 4;
                 if (arg0->unk990 & 8) {
                     func_08885494(D_08A62D8C, 7, 0, 0, 0);
-                    func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *)D_09CE4848)[D_09A4F060->unk288].unk2);
+                    func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *)D_09CE4848_game_sub)[D_09A4F060->unk288].unk2);
                 }
-                func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *)D_09CE4848)[D_09A4F060->unk288].unk2);
+                func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *)D_09CE4848_game_sub)[D_09A4F060->unk288].unk2);
             }
         }
         func_088BA5BC(0x10, 0x54, 0x1C0, 0x68);
@@ -177,7 +177,7 @@ s32 func_088BBE58(Unk09A44C60 *arg0) {
             }
             if (arg0->unkC == 4 && (arg0->unk990 & 8)) {
                 func_08885494(D_08A62D8C, 7, 0, 0, 0);
-                func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *)D_09CE4848)[D_09A4F060->unk288].unk2);
+                func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *)D_09CE4848_game_sub)[D_09A4F060->unk288].unk2);
             }
         }
         func_088BA5BC(0x10, 0x54, 0x1C0, 0x68);
@@ -200,7 +200,7 @@ s32 func_088BBE58(Unk09A44C60 *arg0) {
                     memcpy(arg0->unk980, arg0->unk988, 8);
                     r = 1;
                     func_08883988(D_08A62D8C, 0, 0x24, 0, 0, 0, 0, 0, 0);
-                    func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *)D_09CE4848)[D_09A4F060->unk288].unk2);
+                    func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *)D_09CE4848_game_sub)[D_09A4F060->unk288].unk2);
                     arg0->unkC = 0xA;
                 }
             } else if (st == 2 && arg0->unk18.abortStatus == 1) {
@@ -210,9 +210,9 @@ s32 func_088BBE58(Unk09A44C60 *arg0) {
                 arg0->unkC = 4;
                 if (arg0->unk990 & 8) {
                     func_08885494(D_08A62D8C, 7, 0, 0, 0);
-                    func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *)D_09CE4848)[D_09A4F060->unk288].unk2);
+                    func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *)D_09CE4848_game_sub)[D_09A4F060->unk288].unk2);
                 }
-                func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *)D_09CE4848)[D_09A4F060->unk288].unk2);
+                func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *)D_09CE4848_game_sub)[D_09A4F060->unk288].unk2);
             }
         }
         func_088BA5BC(0x10, 0x54, 0x1C0, 0x68);

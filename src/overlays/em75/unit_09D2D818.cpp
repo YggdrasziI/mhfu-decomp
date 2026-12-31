@@ -19,7 +19,7 @@ typedef struct Off {
 #define ANG(a) (6.2831855f * (360.0f * (f32)(a) / 65536.0f / 360.0f))
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s16 D_09D588C8_em75[];
 extern Off D_09D588E0_em75[];
 extern Off D_09D588E4_em75[]; /* D_09D588E0_em75 + 4: the z column */
@@ -121,7 +121,7 @@ void func_09D2D818_em75(Unk089BB69C *o, s32 arg1) {
             vec_rot_y(&v, ANG(seed));
             vec_add(&pos, &v);
             if (o->unk1E8 == 0x4C) {
-                func_09B664A0(3.0f, D_09C18FD0, o, &pos, 1);
+                func_09B664A0(3.0f, D_09C18FD0_game_task, o, &pos, 1);
             }
             if (e[1] == -1) {
                 o->unk1D5 += 1;

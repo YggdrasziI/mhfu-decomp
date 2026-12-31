@@ -32,7 +32,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Cand D_09CD0280_game_sub[];
 extern Cand D_09CD0350_game_sub[];
 extern Cand D_09CD0400_game_sub[];
@@ -407,8 +407,8 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
             } else {
                 r = 0x16D;
             }
-            D_09B22D70->unk12C74.unk14 = imax;
-            D_09B22D70->unk12C74.unk16 = gimax;
+            D_09B22D70_lobby_task->unk12C74.unk14 = imax;
+            D_09B22D70_lobby_task->unk12C74.unk16 = gimax;
             break;
         }
         if (r != 0 && (u8)func_09C289F0_game_sub(a0, r) == 0) {

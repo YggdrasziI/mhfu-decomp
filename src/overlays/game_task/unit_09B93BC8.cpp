@@ -27,9 +27,9 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D1A060 *D_09D1A060;
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern Unk09D1A060 *D_09D1A060_game_sub;
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 extern UnkRec28_B *D_09C08DB8_game_task[];
 extern Vec D_09C09860_game_task[];
 extern Vec D_09C09890_game_task[];
@@ -150,7 +150,7 @@ static inline bool is_plain(u16 id) {
     if (id == 0xFFFF) {
         return true;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 map_id(u16 id) {
@@ -159,7 +159,7 @@ static inline u16 map_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : id;
 }
 
@@ -258,7 +258,7 @@ void Unk089BD83C::vfunc_20() {
             vec_copy(&v, &D_09C09E80_game_task[this->unk8B]);
             rot_y(&v, ANG(this->unk90[1]));
             vec_sum(&owner->unk200, &v, &this->unk40);
-            this->unk40.y = func_09C3FB70(D_09D1A060, &this->unk40, 0);
+            this->unk40.y = func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0);
             break;
         case 14: {
             s8 cnt;

@@ -36,14 +36,14 @@ typedef struct Step {
 
 extern "C" {
 
-extern Unk09C121B0 *D_09C121B0;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C121B0 *D_09C121B0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Unk09D19760 *D_09D19760;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern s8 D_089AA1C8[];
 extern Vec D_09D62380_em75;
 extern char D_09D62390_em75[];
@@ -176,7 +176,7 @@ void Unk089BF4C4::func_09D50CD8_em75() {
     Mtx *m;
 
     sub = &this->unkF0;
-    e = get_entry(D_09C121B0, this->unk15);
+    e = get_entry(D_09C121B0_game_task, this->unk15);
     this->unk84->unk4 &= ~4;
     vec_copy(&D_09D62380_em75, &dir);
     vec_rot_x(&dir, -0.08726647f);
@@ -203,17 +203,17 @@ void Unk089BF4C4::func_09D50CD8_em75() {
         }
     }
     if (this->unkC2 % step == 0) {
-        if (func_09C3E040(D_09D1A060, &this->unk50, &this->unk40, &hit) == 1) {
+        if (func_09C3E040(D_09D1A060_game_sub, &this->unk50, &this->unk40, &hit) == 1) {
             idx = func_088DE060(D_09A4F0D0, e->unk1E8);
             s = 0.7f + 0.2f * func_088526B4(D_089CC438);
             vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
             vec_set(&scl, s, s, s, 0.0f);
-            func_09CAE3D0(0x1008, (UnkObj_A_50 *)((char *)get_a(D_09D19760, (u8)idx)), (UnkObj_A_70 *)((char *)get_b(D_09D19760, (u8)idx)), 1, 6, &hit, &ang, &scl,
+            func_09CAE3D0(0x1008, (UnkObj_A_50 *)((char *)get_a(D_09D19760_game_sub, (u8)idx)), (UnkObj_A_70 *)((char *)get_b(D_09D19760_game_sub, (u8)idx)), 1, 6, &hit, &ang, &scl,
                           D_09D623F0_em75, D_09D62428_em75);
             s = 0.7f + 0.3f * func_088526B4(D_089CC438);
             vec_set(&ang, 0.0f, ANG((u32)this->unk66), 0.43633234f * func_088526F8(D_089CC438), 0.0f);
             vec_set(&scl, s, s, s, 0.0f);
-            func_09CAE3D0(0x100C, (UnkObj_A_50 *)((char *)get_a(D_09D19760, (u8)idx)), (UnkObj_A_70 *)((char *)get_b(D_09D19760, (u8)idx)), 2, 0xE, &hit, &ang, &scl,
+            func_09CAE3D0(0x100C, (UnkObj_A_50 *)((char *)get_a(D_09D19760_game_sub, (u8)idx)), (UnkObj_A_70 *)((char *)get_b(D_09D19760_game_sub, (u8)idx)), 2, 0xE, &hit, &ang, &scl,
                           D_09D62448_em75, D_09D624B0_em75);
             if (sub->unk4 == 0) {
                 sub->unk4 = 1;
@@ -223,8 +223,8 @@ void Unk089BF4C4::func_09D50CD8_em75() {
     }
     if (sub->unk4 == 1) {
         if (sub->unk2 % 6 == 0 && this->unkC4 < 6) {
-            if (func_09C3E040(D_09D1A060, &this->unk50, &this->unk40, &hit) == 1) {
-                mem = func_08859B44(&D_09C18FD0->unk5000, 0x150, 0x10);
+            if (func_09C3E040(D_09D1A060_game_sub, &this->unk50, &this->unk40, &hit) == 1) {
+                mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x150, 0x10);
                 n = (Unk089BF4C4 *)(mem != 0 ? make(mem) : 0);
                 if (n != 0) {
                     n->func_09D4FA60_em75(e, 2, *(s8 *)&sub->unk5, 0, 0, 0);

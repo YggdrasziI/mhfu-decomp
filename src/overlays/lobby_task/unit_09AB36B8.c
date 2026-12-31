@@ -15,7 +15,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A4F060 *D_09A4F060;
@@ -33,7 +33,7 @@ extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
 void func_09AB36B8_lobby_task(UnkObj_A *o) {
     Vec v;
 
-    if (D_09CFBBF0->unk8 == 2) {
+    if (D_09CFBBF0_game_sub->unk8 == 2) {
         func_088D5C74(o, 0x736, 0, 0x82);
         o->unk1D5 = 4;
     }
@@ -53,7 +53,7 @@ void func_09AB36B8_lobby_task(UnkObj_A *o) {
             func_088C5FE4(D_09A4F060, 5, 3, -1);
             func_08883B54(D_08A62D8C, 3, 0x19, 0, func_08866284(o), 0, (char *)&o->unk200, o->unk408,
                           o->unk40C, 0, 0);
-            D_09CFBBF0->unk8 = 1;
+            D_09CFBBF0_game_sub->unk8 = 1;
         }
         if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             func_088D5C74(o, 0x735, 4, 0);
@@ -71,7 +71,7 @@ void func_09AB36B8_lobby_task(UnkObj_A *o) {
         break;
     case 3:
         if ((o->unk80.unk10[0].unk2C & 1) == 0) {
-            D_09CFBBF0->unk8 = 3;
+            D_09CFBBF0_game_sub->unk8 = 3;
             o->unk1D5 += 1;
         }
         break;

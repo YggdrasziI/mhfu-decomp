@@ -25,7 +25,7 @@ typedef float f32;
 
 extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
@@ -634,7 +634,7 @@ s16 func_09C8FD00_game_sub(Vec *out, UnkObj_A *ent, u8 kind, u8 flag, Vec *src) 
 
     r = func_09C8FBF0_game_sub((UnkObj_A *)ent, out, kind);
     if (r != 0 && (s16)se != 0) {
-        func_09B63080(D_09C18FD0, (UnkObj_A *)ent, out, se);
+        func_09B63080(D_09C18FD0_game_task, (UnkObj_A *)ent, out, se);
     }
     return r;
 }

@@ -15,7 +15,7 @@ extern "C" {
 
 extern s8 D_089AA1C8[];
 extern Unk089CC438 *D_089CC438;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B64140(Unk09C18FD0 *, UnkObj_A *, char *, s32);
@@ -79,7 +79,7 @@ void Unk089BEB90::func_09D1CE78_em54(Vec *pos) {
         o = this->unk10;
         func_09ACB3E0(o, 0x3C, D_089AA1C8[o->unk1E8], func_08866284(o), 0, &this->unk40, 3);
         func_09C9BD10(pos, *(u16 *)&this->unk90[1], n, f, this->unk10->unk1E8);
-        func_09B64140(D_09C18FD0, (UnkObj_A *)this->unk10, (char *)pos, (u8)kind);
+        func_09B64140(D_09C18FD0_game_task, (UnkObj_A *)this->unk10, (char *)pos, (u8)kind);
     }
 }
 

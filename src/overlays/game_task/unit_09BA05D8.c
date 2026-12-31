@@ -14,9 +14,9 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern s8 D_09CD3278[];
+extern s8 D_09CD3278_game_sub[];
 extern s16 D_09C0BA78_game_task[];
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern s32 func_09C397D8(Unk09D1A060 *, f32 *, Vec *);
 
 s32 func_09BA05D8_game_task(Unk09A652A0 *obj, Vec *pos, s32 idx) {
@@ -30,12 +30,12 @@ s32 func_09BA05D8_game_task(Unk09A652A0 *obj, Vec *pos, s32 idx) {
     if (obj != 0) {
         pos->y = obj->unk2CC;
     }
-    if (func_09C397D8(D_09D1A060, &h, pos) != 0 && h >= pos->y - 18.0f) {
+    if (func_09C397D8(D_09D1A060_game_sub, &h, pos) != 0 && h >= pos->y - 18.0f) {
         pos->y = 5.0f + h;
         return *p;
     }
     {
-        s8 k = D_09CD3278[D_089CC438->unk6AF0E];
+        s8 k = D_09CD3278_game_sub[D_089CC438->unk6AF0E];
         if (k == 10 || k == 14) {
             pos->y += 5.0f;
             return *p;

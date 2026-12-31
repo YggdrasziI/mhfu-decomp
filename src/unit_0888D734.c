@@ -11,7 +11,7 @@ typedef short s16;
 typedef unsigned char u8;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern float func_09C3DA00(Unk09D1A060 *, Vec *);
 
 s32 func_0888D734(Unk089CBBE4_B0 *arg0) {
@@ -31,7 +31,7 @@ s32 func_0888D734(Unk089CBBE4_B0 *arg0) {
         flags = 1;
         if (p->unk200.y < p->unk210.y - 10.0f) {
             flags = 2;
-            r = func_09C3DA00(D_09D1A060, &p->unk200);
+            r = func_09C3DA00(D_09D1A060_game_sub, &p->unk200);
             if (p->unk200.y > 300.0f + r) {
                 flags = 3;
             }

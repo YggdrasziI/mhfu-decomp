@@ -31,7 +31,7 @@ extern "C" {
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A631A0 *D_08A631A0;
 extern s8 D_089AA1C8[];
@@ -410,7 +410,7 @@ void Unk089BD428::vfunc_20() {
         }
         break;
     case 10:
-        this->unk40.y = func_09C3DA00(D_09D1A060, &this->unk40);
+        this->unk40.y = func_09C3DA00(D_09D1A060_game_sub, &this->unk40);
         break;
     case 14:
         for (i = 0; i < n; i++, q++) {
@@ -434,7 +434,7 @@ void Unk089BD428::vfunc_20() {
         q->unk16 = this->unk90[1];
         q->unk18 = 0;
         q->unk1A = 0x71C;
-        this->unk11C = func_09C3FB70(D_09D1A060, &this->unk40, 0);
+        this->unk11C = func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0);
         this->unk120 = this->unk10->unk324[0];
         break;
     case 32:
@@ -443,7 +443,7 @@ void Unk089BD428::vfunc_20() {
         q->unk14 = 0xC001;
         q->unk16 = 0x4000;
         q->unk18 = 0x4000;
-        this->unk11C = func_09C3FB70(D_09D1A060, &this->unk40, 0);
+        this->unk11C = func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0);
         this->unk120 = this->unk10->unk324[0];
         break;
     case 31:

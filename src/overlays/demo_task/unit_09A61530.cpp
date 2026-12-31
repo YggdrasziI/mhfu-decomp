@@ -32,7 +32,7 @@ extern Unk08A631A8 *D_08A631A8;
 extern s32 D_08A62C74;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09C1B720 *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720_demo_sub;
 extern u16 D_089ACAEC[];
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -168,16 +168,16 @@ void Unk089BAB84::func_09A61530_demo_task() {
         break;
     case 5:
         if (busy() == 0) {
-            D_09C1B720->unk8 = 1;
+            D_09C1B720_demo_sub->unk8 = 1;
             this->unk11 = 1;
             this->unk18 = 2;
         }
         break;
     }
 
-    func_09C19440(D_09C1B720, 2);
-    func_09C19838(D_09C1B720);
-    func_09C19B10(D_09C1B720, 0);
+    func_09C19440(D_09C1B720_demo_sub, 2);
+    func_09C19838(D_09C1B720_demo_sub);
+    func_09C19B10(D_09C1B720_demo_sub, 0);
     func_08825DA8(D_089CBBEC);
     func_08890E08(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0x28, 0x14);

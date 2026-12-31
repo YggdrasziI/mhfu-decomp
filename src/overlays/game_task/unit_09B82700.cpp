@@ -27,7 +27,7 @@ typedef struct Mdl {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_08862354(Mtx *, char *);
@@ -171,8 +171,8 @@ void Unk089BD4B0::vfunc_10(Unk09C18FD0_50A0 *node) {
     E16 *e;
 
     if (same_id(this->unk18, D_089CC438) && this->unk140 != 0) {
-        mdl = (Mdl *)((char *)&D_09D19760->unk19040[0]);
-        pal = &D_09D19760->unk19460[0];
+        mdl = (Mdl *)((char *)&D_09D19760_game_sub->unk19040[0]);
+        pal = &D_09D19760_game_sub->unk19460[0];
         switch (this->unkD) {
         case 0:
         case 2:

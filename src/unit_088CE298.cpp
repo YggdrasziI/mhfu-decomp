@@ -41,7 +41,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 extern Unk08A62C58 *D_08A62C58;
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09CE10A0 D_09CE10A0[];
+extern Unk09CE10A0 D_09CE10A0_game_sub[];
 
 extern s32 func_0885187C(Unk089CC438 *, s32, u32);
 extern s32 func_08851F20(Unk089CC438 *, s32);
@@ -87,7 +87,7 @@ void Unk088CE05C::vfunc_10() {
     this->unk2E4 = 0x64;
     this->unk62E = 0x12C;
     this->unk29A = D_089CC438->unk6AF0E;
-    func_088DA940(this, D_09CE10A0 + D_09A4F060->unk288);
+    func_088DA940(this, D_09CE10A0_game_sub + D_09A4F060->unk288);
     this->unk320 = this->unk1F4;
     for (i = 0; i < 0x20; i++) {
         this->unk2FF[i] = 0;

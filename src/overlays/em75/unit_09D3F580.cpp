@@ -22,8 +22,8 @@ typedef float f32;
 
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkRec1D0_A D_09BB89B0[];
-extern f32 D_09BC83C0[][4];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
+extern f32 D_09BC83C0_game_task[][4];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09ADA6B0(UnkObj_A *self, char *e);
@@ -91,7 +91,7 @@ void Unk089BB69C::vfunc_90() {
             continue;
         }
         if (this->unk29A == e->unk29A && e->unk298 != 3) {
-            row = D_09BC83C0[D_09BB89B0[this->unk1E8].unk14C[4]];
+            row = D_09BC83C0_game_task[D_09BB89B0_game_task[this->unk1E8].unk14C[4]];
             func_09AB9FC8((UnkObj_A *)this, i, &t, 1);
             vec_set(&a, this->unk200.x, 0.0f, this->unk200.z, 1.0f);
             vec_set(&b, t.x, 0.0f, t.z, 1.0f);
@@ -113,7 +113,7 @@ void Unk089BB69C::vfunc_90() {
                 if (*d <= row[k]) {
                     this->unk503 |= (u8)bit;
                     this->unk514[i] =
-                        D_09BB89B0[this->unk1E8].unk146;
+                        D_09BB89B0_game_task[this->unk1E8].unk146;
                 }
                 if (this->unk678[0] >= *d && this->unk678[0] >= 0.0f) {
                     s32 *r = func_09AD2B18((UnkObj_A *)this, 3, i);

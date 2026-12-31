@@ -21,7 +21,7 @@ extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Vec D_09D53E50_em75;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -62,7 +62,7 @@ void Unk089BF314::vfunc_1C() {
         this->unk74 = 2.6f;
         this->unk6C = ANG(func_088900C4(D_08A631A0, 1));
         this->unk70 = 1.0f + 0.4f * func_088526B4(D_089CC438);
-        this->unk44 = func_09C336F0(D_09D19760, 1, (this->unk20 & 0xFF000000) >> 24, 0);
+        this->unk44 = func_09C336F0(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, 0);
         if (this->unk44 != 0) {
             this->unk44->unk20 = 0;
             this->unk41 = 1;

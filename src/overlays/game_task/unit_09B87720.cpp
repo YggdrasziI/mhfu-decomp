@@ -27,7 +27,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern void func_09AB9D50_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9E00_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
@@ -156,7 +156,7 @@ void Unk089BD5D8::func_09B87720_game_task() {
         this->unk40.z += out.z;
         this->unk40.y += this->unkA0.y;
         this->unkA0.y += this->unkB0.y;
-        y = func_09C3DA00(D_09D1A060, &this->unk40);
+        y = func_09C3DA00(D_09D1A060_game_sub, &this->unk40);
         if (--this->unkC2 <= 0 || this->unk40.y < y) {
             if (this->unk18 == cur_id(D_089CC438)) {
                 func_09C752D0(&this->unk40, 0, 1.0f);
@@ -243,7 +243,7 @@ void Unk089BD5D8::func_09B87B08_game_task() {
         this->unk40.z += out.z;
         this->unk40.y += this->unkA0.y;
         this->unkA0.y += this->unkB0.y;
-        y = func_09C3DA00(D_09D1A060, &this->unk40);
+        y = func_09C3DA00(D_09D1A060_game_sub, &this->unk40);
         if (--this->unkC2 <= 0 || this->unk40.y < y) {
             if (this->unk18 == cur_id(D_089CC438)) {
                 switch (this->unkD) {

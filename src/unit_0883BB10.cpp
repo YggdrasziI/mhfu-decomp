@@ -85,7 +85,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
 extern Unk09A0B544 *D_09A0B544;
 
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -328,14 +328,14 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
             }
             arg0->unk57E = 1;
             arg0->unk117B = 0xFF;
-            func_09C26678(D_09CFBBC8);
+            func_09C26678(D_09CFBBC8_game_sub);
         } else {
             s32 e = arg0->unk117E;
 
             memset((char *)&D_089CC438->unk4A0.unk6974C[e], 0, 0x70);
             D_089CC438->unk4A0.unk69D00 &= ~(1 << (u8) e);
             D_089CC438->unk4A0.unk69D08[e] = 0;
-            func_09C26678(D_09CFBBC8);
+            func_09C26678(D_09CFBBC8_game_sub);
             arg1 = (u16) (arg1 | 0x2000);
         }
         break;

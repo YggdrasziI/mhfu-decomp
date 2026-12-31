@@ -14,7 +14,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09CE4848 D_09CE4848[];
+extern Unk09CE4848 D_09CE4848_game_sub[];
 
 extern s32 func_08882CFC(Unk08A62D8C *, s32);
 extern void func_09A65018_game_task(Unk08A62D90 *, u16);
@@ -42,7 +42,7 @@ void func_09A65130_game_task(Unk08A62D90 *o, u16 id) {
     o->unk14 |= 8;
     o->unk14 |= 0x40;
     r = func_08882CFC(D_08A62D8C, 0x12);
-    if (r != D_09CE4848[id].unk0) {
+    if (r != D_09CE4848_game_sub[id].unk0) {
         o->unk24 |= 1;
     }
     func_09A65018_game_task(o, id);

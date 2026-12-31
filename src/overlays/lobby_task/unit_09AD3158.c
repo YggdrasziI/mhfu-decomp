@@ -13,7 +13,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern void func_09C1C020(Unk09CFB898 *);
 extern void func_09ABD108_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 
@@ -43,7 +43,7 @@ void func_09AD3158_lobby_task(Unk089BB034 *p) {
     if (p->unk1D7 > 0) {
         p->unk1D7 -= 1;
         if (p->unk1D7 == 0) {
-            func_09C1C020(D_09CFB898);
+            func_09C1C020(D_09CFB898_game_sub);
         }
     }
 }

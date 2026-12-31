@@ -40,7 +40,7 @@ extern Unk08A62C58 *D_08A62C58;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 
 extern void *memcpy(void *, const void *, unsigned int);
 extern void *memset(void *, int, unsigned int);
@@ -97,7 +97,7 @@ void Unk089BAD98::func_09A5F280_arcade_task() {
     func_088DB068(D_09A4F0C4);
     func_08860A04(D_08A62C58, 0);
     func_08852A50(D_089CC438);
-    func_09C2B270(D_09CFBC28);
+    func_09C2B270(D_09CFBC28_game_sub);
     func_088306DC(D_089CBBEC);
     {
         Game *g = (Game *)D_089CC438;

@@ -23,7 +23,7 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A0B544 *D_09A0B544;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D94 *D_08A62D94;
@@ -70,9 +70,9 @@ s32 Unk089BAD98::func_09A6D818_arcade_task() {
                     id = 0x4F;
                 }
             }
-            func_09C2B730(D_09CFBC28, 0x82, func_09A6E348_arcade_task(D_089B7E94[(u16)id]), 0x12);
-            func_09C2B9A8(D_09CFBC28, 0);
-            func_09C2B278(D_09CFBC28);
+            func_09C2B730(D_09CFBC28_game_sub, 0x82, func_09A6E348_arcade_task(D_089B7E94[(u16)id]), 0x12);
+            func_09C2B9A8(D_09CFBC28_game_sub, 0);
+            func_09C2B278(D_09CFBC28_game_sub);
             func_0884D754(D_089CC01C, 1, 0, 0);
             vol = D_089CC438->unk6ADDA * 100 / 7;
             func_08886870(D_08A62D94, 0, 1, vol);

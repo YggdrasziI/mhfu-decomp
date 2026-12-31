@@ -181,8 +181,8 @@ extern char D_09B087D0_lobby_task[];
 extern char D_09B08818_lobby_task[];
 extern f32 D_09B08838_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Unk09CFB898 *D_09CFB898;
-extern Unk09D19760 *D_09D19760;
+extern Unk09CFB898 *D_09CFB898_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
@@ -330,7 +330,7 @@ void func_09AC1C18_lobby_task(Unk089BB034 *p) {
             p->unk1D5 = 0xF;
             break;
         case 0xA9:
-            switch (func_09C1B720(D_09CFB898, p->unk1E6)) {
+            switch (func_09C1B720(D_09CFB898_game_sub, p->unk1E6)) {
             case 0:
                 p->unk4EE = 2;
                 func_09ABD108_lobby_task(p, 0x417, 4, 0, 0);
@@ -404,7 +404,7 @@ void func_09AC1C18_lobby_task(Unk089BB034 *p) {
         }
         break;
     case 0x67:
-        if (p->unk4EF == 0xA9 && func_09C1B720(D_09CFB898, p->unk1E6) == 0) {
+        if (p->unk4EF == 0xA9 && func_09C1B720(D_09CFB898_game_sub, p->unk1E6) == 0) {
             if (m->unk2C.unk10 == 0x13 || m->unk2C.unk10 == 0x10) {
                 func_09ABD108_lobby_task(p, 0x444, 4, 0, 0);
                 p->unk1D5 = 0x6B;
@@ -461,7 +461,7 @@ void func_09AC1C18_lobby_task(Unk089BB034 *p) {
             p->unk1D5 = 0xC8;
             break;
         case 0xA9:
-            switch (func_09C1B720(D_09CFB898, p->unk1E6)) {
+            switch (func_09C1B720(D_09CFB898_game_sub, p->unk1E6)) {
             case 0:
                 p->unk4EE = 2;
                 func_09ABD108_lobby_task(p, 0x418, 4, 0, 0);
@@ -524,7 +524,7 @@ void func_09AC1C18_lobby_task(Unk089BB034 *p) {
         break;
     }
     if (p->unk4EF == 0xA9) {
-        switch (func_09C1B720(D_09CFB898, p->unk1E6)) {
+        switch (func_09C1B720(D_09CFB898_game_sub, p->unk1E6)) {
         case 5:
             if (p->unk324[0] == 0x450) {
                 if (!(p->unk80.unk10[0].unk2C & 1)) {
@@ -566,7 +566,7 @@ void func_09AC1C18_lobby_task(Unk089BB034 *p) {
                         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
                         s = 0.8f + 0.4f * func_088526B4(D_089CC438);
                         vec_set(&scl, s, s, 1.0f, 0.0f);
-                        func_09CAE3D0(0x210D, &D_09D19760->unk19040[0], &D_09D19760->unk19460[0], 0x23, 0xA, &pos, &ang, &scl,
+                        func_09CAE3D0(0x210D, &D_09D19760_game_sub->unk19040[0], &D_09D19760_game_sub->unk19460[0], 0x23, 0xA, &pos, &ang, &scl,
                                       D_09B087D0_lobby_task, D_09B08818_lobby_task);
                     }
                 }

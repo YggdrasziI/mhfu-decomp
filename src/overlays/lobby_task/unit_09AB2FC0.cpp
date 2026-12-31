@@ -22,7 +22,7 @@ extern "C" {
 /* Save data at +0x6A238. */
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D90 *D_08A62D90;
 extern u16 D_089ACA0C;
@@ -48,7 +48,7 @@ void func_09AB2FC0_lobby_task(Unk088CE05C *o) {
     case 1:
     default:
         if (func_08864348(&o->unk80, 0, 90.0f)) {
-            if (s->unkB0[D_09CFBBF0->unk0].unk4[0] == 0) {
+            if (s->unkB0[D_09CFBBF0_game_sub->unk0].unk4[0] == 0) {
                 func_08885E3C(D_08A62D90, 0x18F9);
                 func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA0C));
                 o->unk1D7 = 1;

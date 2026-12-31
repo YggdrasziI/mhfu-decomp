@@ -24,7 +24,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC01C *D_089CC01C;
@@ -56,8 +56,8 @@ void Unk09A0FDC4::func_09A77168_lobby_task() {
     (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (this->unk1C) {
     case 0:
-        if (D_089CC438->unk4A0.unk69D98.unk128.unk2 < 3 || D_09CFBBF0->unk4 == 0) {
-            func_09C2A828(D_09CFBBF0);
+        if (D_089CC438->unk4A0.unk69D98.unk128.unk2 < 3 || D_09CFBBF0_game_sub->unk4 == 0) {
+            func_09C2A828(D_09CFBBF0_game_sub);
             func_08823DB0(D_089CBBEC);
             this->unk1C += 1;
         }

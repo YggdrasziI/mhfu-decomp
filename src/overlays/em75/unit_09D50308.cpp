@@ -6,7 +6,7 @@
 /* unit_09D50308: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D50308_em75.
  * Start of an effect object: id, life and the sub-object at +0xF0 by kind
- * (+0xD), the nodes from D_09C18FD0, then the pointer to member at +0x78.
+ * (+0xD), the nodes from D_09C18FD0_game_task, then the pointer to member at +0x78.
  * Owns five pointers to virtual members, 12 bytes each, 8-aligned:
  * 0x09D62580 {0, 0x28, 0} (v8), 0x09D62590 {0, 0x10, 0} (v2),
  * 0x09D625A0 {0, 0x28, 0} (v8), 0x09D625B0 {0, 0x10, 0} (v2),
@@ -28,8 +28,8 @@ typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
 extern "C" {
 
-extern Unk09C121B0 *D_09C121B0;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C121B0 *D_09C121B0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern UnkRec28_B *D_09D62308_em75[];
@@ -137,7 +137,7 @@ void Unk089BF4C4::vfunc_20() {
     s32 a;
     s32 b;
 
-    e = (UnkObj_A *)get_entry(D_09C121B0, this->unk15);
+    e = (UnkObj_A *)get_entry(D_09C121B0_game_task, this->unk15);
     if (e == 0) {
         set_pm(this, &Unk09C18FD0_502C::vfunc_28);
         return;
@@ -198,7 +198,7 @@ void Unk089BF4C4::vfunc_20() {
         vec_add(&off, &sub->unk20);
         break;
     }
-    nd = func_09B66C68(D_09C18FD0);
+    nd = func_09B66C68(D_09C18FD0_game_task);
     this->unk84 = nd;
     if (nd != 0) {
         nd->unk10 = 0;
@@ -211,7 +211,7 @@ void Unk089BF4C4::vfunc_20() {
     case 2:
     case 3:
         sub = &this->unkF0_2;
-        nd = func_09B66C68(D_09C18FD0);
+        nd = func_09B66C68(D_09C18FD0_game_task);
         sub->unk14 = nd;
         if (nd != 0) {
             nd->unk10 = 1;

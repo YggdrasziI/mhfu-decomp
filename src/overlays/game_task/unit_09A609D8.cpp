@@ -32,7 +32,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F06C *D_09A4F06C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern void func_08885530(Unk08A62D8C *, s32);
@@ -86,7 +86,7 @@ void Unk09A44C5C::func_09A609D8_game_task() {
     case 4:
         func_088C6A90(D_09A4F060);
         func_088DDF50(D_09A4F0D0, 0);
-        func_09C2C0F8(D_09D19760);
+        func_09C2C0F8(D_09D19760_game_sub);
         func_09A65130_game_task(D_08A62D90, this->unk1C);
         D_089CC438->unk6AF0E = this->unk1C;
         D_09A4F060->unk288 = this->unk1C;

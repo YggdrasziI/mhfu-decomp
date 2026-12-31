@@ -22,7 +22,7 @@ typedef float f32;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern u16 D_09B04CF0_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
@@ -82,7 +82,7 @@ void func_09A937C8_lobby_task(Unk09B22D70_12B94 *arg0) {
             arg0->unk4 = 3;
             break;
         }
-        func_09C2B008(D_09CFBBF0, 0, 0x80808080, 0, &arg0->unkC, arg0->unk8);
+        func_09C2B008(D_09CFBBF0_game_sub, 0, 0x80808080, 0, &arg0->unkC, arg0->unk8);
         break;
     case 3:
         if (func_09A9F0C0_lobby_task((Unk09B22D70 *)menu, 0) == 0) {

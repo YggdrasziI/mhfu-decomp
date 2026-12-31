@@ -13,7 +13,7 @@ typedef signed char s8;
 typedef float f32;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 }
 
@@ -45,7 +45,7 @@ void Unk089BF3B4::func_09D4B318_em75(UnkObj_A *o, s32 arg2) {
     }
     o->unk33D = 0;
     o->unk3F8 = 0;
-    g = D_09C18FD0;
+    g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
         g->unk502C = this;

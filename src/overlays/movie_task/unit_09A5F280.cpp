@@ -23,7 +23,7 @@ extern s32 D_09A5F700_movie_task;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09C1C0C8 *D_09C1C0C8;
+extern Unk09C1C0C8 *D_09C1C0C8_demo_sub;
 extern s32 sceKernelSetEventFlag(s32, u32);
 extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
@@ -70,13 +70,13 @@ void Unk089BAEC8::func_09A5F380_movie_task() {
 
     switch (state) {
     case 0:
-        func_09C1A248(D_09C1C0C8, D_089CC438->unk6ADDA);
-        func_09C1A308(D_09C1C0C8, 0x32);
+        func_09C1A248(D_09C1C0C8_demo_sub, D_089CC438->unk6ADDA);
+        func_09C1A308(D_09C1C0C8_demo_sub, 0x32);
         this->unk1C = this->unk1C + 1;
         break;
     case 1:
-        if (*(u8 *)D_09C1C0C8 == 0) {
-            func_09C1A358(D_09C1C0C8);
+        if (*(u8 *)D_09C1C0C8_demo_sub == 0) {
+            func_09C1A358(D_09C1C0C8_demo_sub);
             this->unk1C = 0;
             {
                 PMF pm = (PMF)&Unk089BAEC8::func_09A5F580_movie_task;
@@ -94,19 +94,19 @@ void Unk089BAEC8::func_09A5F380_movie_task() {
         D_09A5F700_movie_task = n;
         if (n < 0) {
             this->unk1C = state + 1;
-            if (*(u8 *)D_09C1C0C8 != 0) {
-                sceKernelSetEventFlag(D_09C1C0C8->unk830, 8);
+            if (*(u8 *)D_09C1C0C8_demo_sub != 0) {
+                sceKernelSetEventFlag(D_09C1C0C8_demo_sub->unk830, 8);
             }
         } else {
-            Unk09C1C0C8 *p = D_09C1C0C8;
+            Unk09C1C0C8 *p = D_09C1C0C8_demo_sub;
 
             p->unk984 = (u32)(p->unk988 * n) >> 4;
             p->unk98C = n;
         }
         /* fall through */
     case 3:
-        if (*(u8 *)D_09C1C0C8 == 0) {
-            func_09C1A358(D_09C1C0C8);
+        if (*(u8 *)D_09C1C0C8_demo_sub == 0) {
+            func_09C1A358(D_09C1C0C8_demo_sub);
             this->unk1C = 0;
             {
                 PMF pm = (PMF)&Unk089BAEC8::func_09A5F580_movie_task;
@@ -117,7 +117,7 @@ void Unk089BAEC8::func_09A5F380_movie_task() {
         }
         break;
     }
-    func_09C1A2D0(D_09C1C0C8);
+    func_09C1A2D0(D_09C1C0C8_demo_sub);
 }
 
 void Unk089BAEC8::func_09A5F580_movie_task() {

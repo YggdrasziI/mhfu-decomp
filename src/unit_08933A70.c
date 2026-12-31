@@ -70,31 +70,31 @@ extern u32 D_08937D04[98];
 extern u32 D_08937E8C[93];
 extern u32 D_08938000[71];
 extern u32 D_0893811C[70];
-extern char D_09B0B3F0[];
-extern char D_09B0B5B0[];
-extern char D_09B0B670[];
-extern char D_09B0B778[];
-extern char D_09B0B880[];
-extern char D_09B0B9D8[];
-extern char D_09B0BCE0[];
-extern char D_09B0BD48[];
-extern char D_09B0C000[];
-extern char D_09B0C188[];
-extern char D_09B0C5A8[];
-extern char D_09B0C618[];
-extern char D_09B0C6E0[];
-extern char D_09B0C748[];
-extern char D_09B0C828[];
-extern char D_09B0CC18[];
-extern char D_09B0CD30[];
-extern char D_09B0CFB8[];
-extern char D_09B0D078[];
-extern char D_09B0D138[];
-extern char D_09B0D1F8[];
-extern char D_09B0D2B8[];
-extern char D_09B0D378[];
-extern char D_09B0D438[];
-extern char D_09B0D4F8[];
+extern char D_09B0B3F0_lobby_task[];
+extern char D_09B0B5B0_lobby_task[];
+extern char D_09B0B670_lobby_task[];
+extern char D_09B0B778_lobby_task[];
+extern char D_09B0B880_lobby_task[];
+extern char D_09B0B9D8_lobby_task[];
+extern char D_09B0BCE0_lobby_task[];
+extern char D_09B0BD48_lobby_task[];
+extern char D_09B0C000_lobby_task[];
+extern char D_09B0C188_lobby_task[];
+extern char D_09B0C5A8_lobby_task[];
+extern char D_09B0C618_lobby_task[];
+extern char D_09B0C6E0_lobby_task[];
+extern char D_09B0C748_lobby_task[];
+extern char D_09B0C828_lobby_task[];
+extern char D_09B0CC18_lobby_task[];
+extern char D_09B0CD30_lobby_task[];
+extern char D_09B0CFB8_lobby_task[];
+extern char D_09B0D078_lobby_task[];
+extern char D_09B0D138_lobby_task[];
+extern char D_09B0D1F8_lobby_task[];
+extern char D_09B0D2B8_lobby_task[];
+extern char D_09B0D378_lobby_task[];
+extern char D_09B0D438_lobby_task[];
+extern char D_09B0D4F8_lobby_task[];
 extern char D_09D2C780_em02[];
 extern char D_09D2D2F0_em02[];
 extern char D_09D2D5B8_em02[];
@@ -1479,13 +1479,13 @@ void *D_08938234[107] = {
     &D_089374C8, &D_089375D8, &D_089376E8, &D_089377F8,
     &D_08937D04, &D_08937E8C, &D_08938000, &D_0893811C,
     &D_08937904, &D_08937B90, &D_08937A78, (void *)-1,
-    &D_09B0B3F0, &D_09B0B5B0, &D_09B0B670, &D_09B0B778,
-    &D_09B0B880, &D_09B0B9D8, &D_09B0BCE0, &D_09B0BD48,
-    &D_09B0C000, &D_09B0C188, &D_09B0C5A8, &D_09B0C618,
-    &D_09B0C6E0, &D_09B0C748, &D_09B0C828, (void *)-1,
-    &D_09B0CC18, &D_09B0CD30, &D_09B0CFB8, &D_09B0D078,
-    &D_09B0D138, &D_09B0D1F8, &D_09B0D2B8, &D_09B0D378,
-    &D_09B0D438, &D_09B0D4F8, &D_08937020,
+    &D_09B0B3F0_lobby_task, &D_09B0B5B0_lobby_task, &D_09B0B670_lobby_task, &D_09B0B778_lobby_task,
+    &D_09B0B880_lobby_task, &D_09B0B9D8_lobby_task, &D_09B0BCE0_lobby_task, &D_09B0BD48_lobby_task,
+    &D_09B0C000_lobby_task, &D_09B0C188_lobby_task, &D_09B0C5A8_lobby_task, &D_09B0C618_lobby_task,
+    &D_09B0C6E0_lobby_task, &D_09B0C748_lobby_task, &D_09B0C828_lobby_task, (void *)-1,
+    &D_09B0CC18_lobby_task, &D_09B0CD30_lobby_task, &D_09B0CFB8_lobby_task, &D_09B0D078_lobby_task,
+    &D_09B0D138_lobby_task, &D_09B0D1F8_lobby_task, &D_09B0D2B8_lobby_task, &D_09B0D378_lobby_task,
+    &D_09B0D438_lobby_task, &D_09B0D4F8_lobby_task, &D_08937020,
 };
 
 u8 D_089383E0[92] = {

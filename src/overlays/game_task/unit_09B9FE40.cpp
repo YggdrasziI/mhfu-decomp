@@ -17,7 +17,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09C0BA58_game_task[];
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -57,7 +57,7 @@ void Unk089BDAF4::vfunc_1C() {
             e->unk3C = 0xFFFF & SPREAD(0.001f);
             break;
         }
-        e->unk40 = func_09C336F0(D_09D19760, 1, 0xD, 0);
+        e->unk40 = func_09C336F0(D_09D19760_game_sub, 1, 0xD, 0);
         if (e->unk40 != 0) {
             e->unk40->unk20 = i;
             func_09C56DF8(e->unk40, this);

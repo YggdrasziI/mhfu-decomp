@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C1F498_game_sub.
  */
 #include "unk_main.h"
+#include "unk_types_game_sub.h"
 #include "unk_game.h"
 /* func_09C1F498_game_sub: when the state byte at D_089CC438 + 0x6992C is 1,
  * draws +0x23A random values in 0..99 and counts in +0x23D..+0x240 which of
@@ -15,7 +16,7 @@ typedef unsigned short u16;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern u8 D_09CD0041_game_sub[][4];
+extern Unk09CD0040 D_09CD0040_game_sub[];
 extern u8 D_09CD0080_game_sub[][9][4];
 
 s32 func_09C1F498_game_sub(void)
@@ -30,7 +31,7 @@ s32 func_09C1F498_game_sub(void)
         return 0;
     }
     p = &D_089CC438->unk4A0.unk69254;
-    row = D_09CD0080_game_sub[D_09CD0041_game_sub[p->unk239][0]][p->unk23C - 1];
+    row = D_09CD0080_game_sub[D_09CD0040_game_sub[p->unk239].unk1][p->unk23C - 1];
     p->unk23D[3] = 0;
     p->unk23D[2] = 0;
     p->unk23D[1] = 0;

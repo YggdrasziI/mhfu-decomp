@@ -18,13 +18,13 @@ typedef struct Ent {
     s32 flags;
 } Ent;
 
-extern "C" Unk09D19760 *D_09D19760;
+extern "C" Unk09D19760 *D_09D19760_game_sub;
 
 Unk089BB330::~Unk089BB330() {
     Ent *e;
 
-    if (D_09D19760->unk19030.unk4 != 0) {
-    for (e = (Ent *)D_09D19760->unk19030.unk0; e != 0; e = e->next) {
+    if (D_09D19760_game_sub->unk19030.unk4 != 0) {
+    for (e = (Ent *)D_09D19760_game_sub->unk19030.unk0; e != 0; e = e->next) {
         if (e->owner != 0 && e->owner == (char *)this) {
             e->flags |= 2;
         }

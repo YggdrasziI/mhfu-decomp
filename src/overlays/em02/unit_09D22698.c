@@ -19,7 +19,7 @@ typedef float f32;
 
 static void func_09D22C40_em02(f32 *);
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern f32 D_09D28D00_em02;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8DE0(UnkObj_A *, char *);
@@ -75,7 +75,7 @@ void func_09D22698_em02(Unk09AC46B0 *p) {
             p->unk250.x = 0.0f;
             p->unk250.y = 0.0f;
             p->unk250.z = 9.0f;
-            func_09B63270(D_09C18FD0, p, 0x1E);
+            func_09B63270(D_09C18FD0_game_task, p, 0x1E);
         }
         break;
     case 2:
@@ -424,7 +424,7 @@ void func_09D22F00_em02(Unk09AC46B0 *p) {
             p->unk250.x = 0.0f;
             p->unk250.y = 0.0f;
             p->unk250.z = 9.0f;
-            func_09B63270(D_09C18FD0, p, 0x1E);
+            func_09B63270(D_09C18FD0_game_task, p, 0x1E);
         }
         break;
     case 2:

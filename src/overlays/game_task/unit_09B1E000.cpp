@@ -27,11 +27,11 @@ typedef struct Buf { f32 v[7]; } Buf;
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern s8 D_089AA1C8[];
-extern u16 D_09CE4808[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_08865A9C(Unk09AC46B0 *, s32);
@@ -61,7 +61,7 @@ extern void func_09AD7F48_game_task(Unk09AC46B0 *p, s32 bit);
 }
 
 static inline u16 quest_kind(u8 c) {
-    u16 v = D_09CE4808[c];
+    u16 v = D_09CE4808_game_sub[c];
     return (v != 0xFFFF) ? v : c;
 }
 
@@ -75,12 +75,12 @@ static inline u16 map_id(s32 id, const u16 & d, s32 e) {
     if (e == 0xFFFF) {
         return d;
     }
-    v = D_09CE5220[d];
+    v = D_09CE5220_game_sub[d];
     return (v != 0xFFFF) ? v : id;
 }
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
-    if (D_09CE4808[g->unk284] == 0xFFFF) {
+    if (D_09CE4808_game_sub[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -88,7 +88,7 @@ static inline s32 cur_flag(Unk09A4F060 *g) {
 
 static inline u16 base_id(Unk09A4F060 *g, u32 id, const u16 & d, const s32 & e) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[d]) {
+    if (f == D_09CE5008_game_sub[d]) {
         return d;
     }
     return map_id(id, d, e);
@@ -139,7 +139,7 @@ void Unk089BCB48::vfunc_7C() {
     if (this->unk1E8 != 0x42 && this->unk1E8 != 0x49) {
         if (this->unk1E8 == 0x43 || this->unk1E8 == 0x57) {
             if (this->unk29A == D_089CC438->unk6AF0E) {
-                q->unk6D = func_09C400D0(D_09D1A060, (char *)&this->unk200, (char *)&this->unk2A0, (char *)q + 0x60);
+                q->unk6D = func_09C400D0(D_09D1A060_game_sub, (char *)&this->unk200, (char *)&this->unk2A0, (char *)q + 0x60);
             } else if ((u8)func_09B28EE8_game_task(this, this->unk29A) == 1) {
                 q->unk6D = 1;
                 *(s32 *)&this->unk2A0 = 0x44BB8000; /* 1500.0f */

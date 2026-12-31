@@ -17,7 +17,7 @@ typedef float f32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -58,36 +58,36 @@ void func_09D21D60_em40(Unk089BB798 *self, u8 dir) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
             switch (dir) {
-            case 0: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x5B0, 0); break;
-            case 1: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANGLE(self), 0); break;
-            case 2: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0, 0); break;
-            case 3: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xB6, 0); break;
-            case 4: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x16C, 0); break;
-            case 5: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x444, 0); break;
+            case 0: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0x5B0, 0); break;
+            case 1: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, ANGLE(self), 0); break;
+            case 2: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0, 0); break;
+            case 3: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0xB6, 0); break;
+            case 4: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0x16C, 0); break;
+            case 5: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0x444, 0); break;
             }
         }
         if (func_08864348(&self->unk80, 0, 120.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
             switch (dir) {
-            case 0: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x4FA, 0xF1C8); break;
-            case 1: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANGLE(self), 0xF1C8); break;
-            case 2: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFF4B, 0xF1C8); break;
-            case 3: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0, 0xF334); break;
-            case 4: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x16C, 0xF334); break;
-            case 5: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x38E, 0xF1C8); break;
+            case 0: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0x4FA, 0xF1C8); break;
+            case 1: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, ANGLE(self), 0xF1C8); break;
+            case 2: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0xFF4B, 0xF1C8); break;
+            case 3: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0, 0xF334); break;
+            case 4: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0x16C, 0xF334); break;
+            case 5: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0x38E, 0xF1C8); break;
             }
         }
         if (func_08864348(&self->unk80, 0, 164.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
             switch (dir) {
-            case 0: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x444, 0x9F5); break;
-            case 1: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANGLE(self), 0x9F5); break;
-            case 2: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFF4B, 0x9F5); break;
-            case 3: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0, 0x889); break;
-            case 4: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x16C, 0x889); break;
-            case 5: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x2D8, 0x9F5); break;
+            case 0: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0x444, 0x9F5); break;
+            case 1: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, ANGLE(self), 0x9F5); break;
+            case 2: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0xFF4B, 0x9F5); break;
+            case 3: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0, 0x889); break;
+            case 4: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0x16C, 0x889); break;
+            case 5: func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0x2D8, 0x9F5); break;
             }
         }
         if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {

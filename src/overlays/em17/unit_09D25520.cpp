@@ -17,7 +17,7 @@ typedef float f32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_09AD8638(Unk09AC46B0 *);
 extern u16 func_09AC8AF0(Unk09AC46B0 *, Vec *, Vec *);
@@ -171,7 +171,7 @@ void func_09D25520_em17(Unk09AC46B0 *o) {
     case 7:
         if (func_08864348(136.0f, &o->unk80, 0)) {
             o->unk1D5++;
-            func_09B63E40(D_09C18FD0, o, 0x22, 4, 1, 0, 0, 0x37);
+            func_09B63E40(D_09C18FD0_game_task, o, 0x22, 4, 1, 0, 0, 0x37);
         }
         break;
     case 8:

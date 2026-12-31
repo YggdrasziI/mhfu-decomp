@@ -20,8 +20,9 @@ typedef float f32;
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern u16 D_09CE4808[];
-extern u16 D_09CE5192, D_09CE53AA; /* D_09CE5008[0xC5], D_09CE5220[0xC5] */
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 extern void func_08865E40(Unk09AC46B0 *);
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 extern u16 func_09AC8AF0(Unk09AC46B0 *, Vec *, Vec *);
@@ -64,7 +65,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
-    if (D_09CE4808[g->unk284] == 0xFFFF) {
+    if (D_09CE4808_game_sub[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -82,7 +83,7 @@ static inline u16 conv_id(u16 id, u16 *a, u16 *b) {
 }
 
 static inline void leave(Unk09AC46B0 *p) {
-    p->unk29A = conv_id(0xC5, &D_09CE5192, &D_09CE53AA);
+    p->unk29A = conv_id(0xC5, &D_09CE5008_game_sub[197], &D_09CE5220_game_sub[197]);
     p->unk1F4 = 0x74CB;
     p->unk200.x = 7540.0f;
     p->unk200.y = 240.0f;

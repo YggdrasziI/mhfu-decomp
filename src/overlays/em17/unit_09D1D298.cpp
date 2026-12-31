@@ -17,8 +17,8 @@ extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern f32 D_09BCC5A8[];
-extern u16 D_09CE4808[];
+extern f32 D_09BCC5A8_game_task[];
+extern u16 D_09CE4808_game_sub[];
 
 extern void func_09AD0FA8(UnkObj_A *p);
 extern void func_09AC73B0(UnkObj_A *p, s32 a1);
@@ -44,7 +44,7 @@ extern void func_09D1E098_em17(Unk089BBB88 *p, u16 a1, u8 a2);
 
 static inline u16 cur_quest(void) {
     u8 idx = D_089CC438->unk6AF10;
-    u16 k = D_09CE4808[idx];
+    u16 k = D_09CE4808_game_sub[idx];
     return (k != 0xFFFF) ? k : idx;
 }
 
@@ -140,7 +140,7 @@ void Unk089BBB88::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a
                 this->unk1F4 = 0x2000;
                 this->unk280 = 0;
             } else {
-                this->unk200.y = D_09BCC5A8[this->unk29A];
+                this->unk200.y = D_09BCC5A8_game_task[this->unk29A];
                 this->unk280 = 2;
             }
         }

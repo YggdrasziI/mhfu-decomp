@@ -14,7 +14,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern Unk09CE4C78 D_09CE4C78[];
+extern Unk09CE4C78 D_09CE4C78_game_sub[];
 
 void func_09A65018_game_task(Unk08A62D90 *arg0, u16 arg1) {
     Unk09CE4C78 *p;
@@ -23,7 +23,7 @@ void func_09A65018_game_task(Unk08A62D90 *arg0, u16 arg1) {
 
     arg0->unk1C[1] = 0xFFFF;
     arg0->unk1C[0] = 0xFFFF;
-    p = (Unk09CE4C78 *)D_09CE4C78;
+    p = (Unk09CE4C78 *)D_09CE4C78_game_sub;
     if (p->area != 0xFFFF) {
         n = 0;
         do {

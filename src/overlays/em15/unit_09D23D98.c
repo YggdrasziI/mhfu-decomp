@@ -22,9 +22,9 @@ typedef float f32;
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Unk09C18FD0 *D_09C18FD0;
-extern Unk09D19760 *D_09D19760;
-extern UnkRec1D0_A D_09BB89B0[];
+extern Unk09C18FD0 *D_09C18FD0_game_task;
+extern Unk09D19760 *D_09D19760_game_sub;
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern char D_09D305F0_em15[];
 extern char D_09D30608_em15[];
 extern char D_09D30618_em15[];
@@ -84,35 +84,35 @@ void func_09D23D98_em15(Unk09AC46B0 *p, s32 kind) {
         if (kind == 1 && func_08865BAC((UnkObj_A *)p) == 1 && func_08864348(&p->unk80, 0, 10.0f)) {
             idx = func_088DE060(D_09A4F0D0, p->unk1E8);
             if (idx >= 0) {
-                s = p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0];
+                s = p->unk220.x / D_09BB89B0_game_task[p->unk1E8].unk40[0];
                 vec_set(&scl, s, s, s, 0.0f);
                 func_08865F68((UnkObj_A *)p, 0xC);
                 vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);
                 vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-                func_09CAEB30(0x224C, (UnkObj_A *)p, (char *)get_a(D_09D19760, idx), (char *)get_b(D_09D19760, idx),
+                func_09CAEB30(0x224C, (UnkObj_A *)p, (char *)get_a(D_09D19760_game_sub, idx), (char *)get_b(D_09D19760_game_sub, idx),
                               0xC, 0x10, 0x22, &pos, &ang, &scl, D_09D305F0_em15, D_09D30608_em15, D_09D30618_em15);
                 vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);
                 vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
-                func_09CAE598(0x214D, (UnkObj_A *)p, (char *)get_a(D_09D19760, idx), (char *)get_b(D_09D19760, idx),
+                func_09CAE598(0x214D, (UnkObj_A *)p, (char *)get_a(D_09D19760_game_sub, idx), (char *)get_b(D_09D19760_game_sub, idx),
                               0, 7, 0x22, &pos, &ang, &scl, D_09D30640_em15, D_09D306A8_em15);
             }
         }
         if (func_08864348(&p->unk80, 0, 176.0f)) {
             if (kind == 0) {
-                func_09B63D30(D_09C18FD0, p, 0x22, 6, 0, 0, 0);
+                func_09B63D30(D_09C18FD0_game_task, p, 0x22, 6, 0, 0, 0);
                 if ((p->unk322 & 0x30) != 0) {
-                    func_09B63D30(D_09C18FD0, p, 0x22, 6, 0, 0, 0xE39);
-                    func_09B63D30(D_09C18FD0, p, 0x22, 6, 0, 0, 0xF1C8);
+                    func_09B63D30(D_09C18FD0_game_task, p, 0x22, 6, 0, 0, 0xE39);
+                    func_09B63D30(D_09C18FD0_game_task, p, 0x22, 6, 0, 0, 0xF1C8);
                 } else {
-                    func_09B63D30(D_09C18FD0, p, 0x22, 6, 0, 0, 0x71C);
-                    func_09B63D30(D_09C18FD0, p, 0x22, 6, 0, 0, 0xF8E5);
+                    func_09B63D30(D_09C18FD0_game_task, p, 0x22, 6, 0, 0, 0x71C);
+                    func_09B63D30(D_09C18FD0_game_task, p, 0x22, 6, 0, 0, 0xF8E5);
                 }
             } else {
-                func_09B63D30(D_09C18FD0, p, 0x22, 6, 0, 0, 0);
-                func_09B63D30(D_09C18FD0, p, 0x22, 6, 0, 0, 0x1555);
-                func_09B63D30(D_09C18FD0, p, 0x22, 6, 0, 0, 0xEAAC);
-                func_09B63D30(D_09C18FD0, p, 0x22, 6, 0, 0, 0x2AAB);
-                func_09B63D30(D_09C18FD0, p, 0x22, 6, 0, 0, 0xD556);
+                func_09B63D30(D_09C18FD0_game_task, p, 0x22, 6, 0, 0, 0);
+                func_09B63D30(D_09C18FD0_game_task, p, 0x22, 6, 0, 0, 0x1555);
+                func_09B63D30(D_09C18FD0_game_task, p, 0x22, 6, 0, 0, 0xEAAC);
+                func_09B63D30(D_09C18FD0_game_task, p, 0x22, 6, 0, 0, 0x2AAB);
+                func_09B63D30(D_09C18FD0_game_task, p, 0x22, 6, 0, 0, 0xD556);
             }
         }
         if (func_08864348(&p->unk80, 0, 254.0f)) {

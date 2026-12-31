@@ -14,8 +14,8 @@ typedef float f32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern Unk09C18FD0 *D_09C18FD0;
-extern UnkRec1D0_A D_09BB89B0[];
+extern Unk09C18FD0 *D_09C18FD0_game_task;
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -38,7 +38,7 @@ static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
 }
 
 static inline f32 scale_ratio(Unk09AC46B0 *p) {
-    return p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0];
+    return p->unk220.x / D_09BB89B0_game_task[p->unk1E8].unk40[0];
 }
 
 void func_09D23B68_em17(Unk09AC46B0 *p, s32 flag) {
@@ -57,7 +57,7 @@ void func_09D23B68_em17(Unk09AC46B0 *p, s32 flag) {
     case 2:
         if (flag != 0) {
             if (func_08864348(122.0f, &p->unk80, 0)) {
-                func_09B63E40(D_09C18FD0, p, 0x22, 4, 3, 0, 0, 0x14);
+                func_09B63E40(D_09C18FD0_game_task, p, 0x22, 4, 3, 0, 0, 0x14);
             }
             if (window(p, 64.0f, 88.0f) && (D_089CC438->unk1C & 3) == 0) {
                 func_09C8A430(scale_ratio(p), p, 0x1A, 0);

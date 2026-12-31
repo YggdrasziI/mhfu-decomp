@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09C1BF90(Unk09CFB898 *);
@@ -26,7 +26,7 @@ void func_09AB1C08_lobby_task(UnkObj_A *o) {
     case 1:
     default:
         if ((o->unk80.unk10[0].unk2C & 1) == 0) {
-            func_09C1BF90(D_09CFB898);
+            func_09C1BF90(D_09CFB898_game_sub);
             func_09AAF0B0_lobby_task(o, 0, 4, 0);
         }
         break;

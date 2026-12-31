@@ -48,7 +48,7 @@ typedef struct Param {
     f32 unk5C;
 } Param;
 
-extern Unk09CDEF40 D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 extern f32 D_09BCC5A8_game_task[];
 
 void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
@@ -70,7 +70,7 @@ void func_09AD8880_game_task(Unk09AC46B0 *o, s32 flags, Param *p) {
     f32 step;
     s32 sel;
 
-    ent = &D_09CDEF40[o->unk29A];
+    ent = &D_09CDEF40_game_sub[o->unk29A];
     rot = o->unk76A;
     sel = (u8)!(flags & 0x20);
     o->unk770 = rot;

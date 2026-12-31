@@ -10,7 +10,7 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB798 *D_09CFB798_game_sub;
 extern u8 func_09C19080(Unk09CFB798 *, u16);
 
 u8 func_09A5FB78_lobby_task(Unk09B22D70_12B10 *arg0, Unk09A5FB78_1 *arg1) {
@@ -18,7 +18,7 @@ u8 func_09A5FB78_lobby_task(Unk09B22D70_12B10 *arg0, Unk09A5FB78_1 *arg1) {
     case 0:
         return 1;
     case 1:
-        return func_09C19080(D_09CFB798, arg1->unk8);
+        return func_09C19080(D_09CFB798_game_sub, arg1->unk8);
     default:
         return 1;
     }

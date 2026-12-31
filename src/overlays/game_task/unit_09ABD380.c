@@ -18,15 +18,15 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern Unk09A4F060 *D_09A4F060;
-extern u16 D_09CE4808[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
-    if (D_09CE4808[g->unk284] == 0xFFFF) {
+    if (D_09CE4808_game_sub[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -38,13 +38,13 @@ static inline u16 map_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : id;
 }
 
 static inline u16 base_id(Unk09A4F060 *g, u16 id) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[id]) {
+    if (f == D_09CE5008_game_sub[id]) {
         return id;
     }
     return map_id(id);

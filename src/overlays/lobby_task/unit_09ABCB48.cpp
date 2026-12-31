@@ -19,7 +19,7 @@ typedef float f32;
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A0FDC4 *D_09A0FDC4;
-extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB798 *D_09CFB798_game_sub;
 extern s32 D_09B09C38_lobby_task;
 extern s32 D_09B09C3C_lobby_task;
 extern s32 D_09B09C40_lobby_task;
@@ -67,7 +67,7 @@ void func_09ABCB48_lobby_task(Unk089BB034 *self) {
         func_09CA7538(self, 0.3f);
         break;
     case 0x1A:
-        if (func_09C19580(D_09CFB798, 0x5F) == 1) {
+        if (func_09C19580(D_09CFB798_game_sub, 0x5F) == 1) {
             *(s32 *)&self->unk4E0 = D_09B09C50_lobby_task;
             self->unk1F4 = 0xD1C8;
         }

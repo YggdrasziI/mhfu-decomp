@@ -20,16 +20,16 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern u16 D_09CE4808[];
-extern u16 D_09CE50C4;
-extern u16 D_09CE52DC;
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern void func_09D1D798_em15(Unk089BBC84 *p);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u16 func_09AC8AF0(Unk09AC46B0 *, VecI *, VecI *);
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
-    if (D_09CE4808[g->unk284] == 0xFFFF) {
+    if (D_09CE4808_game_sub[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -38,13 +38,13 @@ static inline s32 cur_flag(Unk09A4F060 *g) {
 static inline u16 map_id(void) {
     s32 v;
 
-    v = D_09CE52DC;
+    v = D_09CE5220_game_sub[94];
     return (v != 0xFFFF) ? v : 0x5E;
 }
 
 static inline u16 base_id(Unk09A4F060 *g) {
     s32 f = cur_flag(g);
-    if (f == D_09CE50C4) {
+    if (f == D_09CE5008_game_sub[94]) {
         return 0x5E;
     }
     return map_id();
@@ -52,7 +52,7 @@ static inline u16 base_id(Unk09A4F060 *g) {
 
 static inline u16 cur_quest(void) {
     u8 idx = D_089CC438->unk6AF10;
-    u16 k = D_09CE4808[idx];
+    u16 k = D_09CE4808_game_sub[idx];
     return (k != 0xFFFF) ? k : idx;
 }
 

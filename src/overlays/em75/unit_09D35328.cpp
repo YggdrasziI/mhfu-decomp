@@ -34,9 +34,9 @@ struct Ent {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern u16 D_09CE4808[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
@@ -67,7 +67,7 @@ extern void func_09D36A08_em75(Unk09AC46B0 *p);
 }
 
 static inline u16 quest_kind(u8 c) {
-    u16 v = D_09CE4808[c];
+    u16 v = D_09CE4808_game_sub[c];
     return (v != 0xFFFF) ? v : c;
 }
 
@@ -89,12 +89,12 @@ static inline u16 map_id(s32 id, const u16 & d, s32 e) {
     if (e == 0xFFFF) {
         return d;
     }
-    v = D_09CE5220[d];
+    v = D_09CE5220_game_sub[d];
     return (v != 0xFFFF) ? v : id;
 }
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
-    if (D_09CE4808[g->unk284] == 0xFFFF) {
+    if (D_09CE4808_game_sub[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -102,7 +102,7 @@ static inline s32 cur_flag(Unk09A4F060 *g) {
 
 static inline u16 base_id(Unk09A4F060 *g, u32 id, const u16 & d, const s32 & e) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[d]) {
+    if (f == D_09CE5008_game_sub[d]) {
         return d;
     }
     return map_id(id, d, e);

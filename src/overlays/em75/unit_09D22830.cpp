@@ -30,7 +30,7 @@ typedef struct Owner {
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-extern UnkRec1D0_A D_09BB89B0[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -71,7 +71,7 @@ void Unk089BF2EC::vfunc_1C() {
     this->unk38 = 0;
     this->unk3A = 0;
     owner = ((Owner *)this->unkC);
-    s = owner->scale / D_09BB89B0[owner->b1E8].unk40[0];
+    s = owner->scale / D_09BB89B0_game_task[owner->b1E8].unk40[0];
     vec_set(&this->unk60, s, s, s, 0.0f);
     if (owner->b2B8 & 1) {
         vec_scale(&this->unk60, 0.8f);

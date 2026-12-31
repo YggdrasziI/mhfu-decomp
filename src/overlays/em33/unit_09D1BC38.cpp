@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
@@ -28,7 +28,7 @@ void func_09D1BC38_em33(Unk089BB894 *p) {
         func_09AC5228(p, 0xB, 0, 0);
         break;
     case 1:
-        func_09B63140(D_09C18FD0, p, 0x10);
+        func_09B63140(D_09C18FD0_game_task, p, 0x10);
         p->unk1D5 += 1;
     case 2:
         if ((u8)func_09AD9A10(p, 0x40, 0) == 1) {

@@ -12,7 +12,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk08A62D8C *D_08A62D8C;
 extern s16 D_09D350A0_em54[];
 extern void func_09B66CF8(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
@@ -33,13 +33,13 @@ void Unk089BEB90::vfunc_28() {
 
     this->unk14 = 0;
     if (this->unk84 != 0) {
-        func_09B66CF8(D_09C18FD0, this->unk84);
+        func_09B66CF8(D_09C18FD0_game_task, this->unk84);
         this->unk84 = 0;
     }
     n = D_09D350A0_em54[this->unkD];
     for (i = 0; i < n; i++, p++) {
         if (p->unk30 != 0) {
-            func_09B66CF8(D_09C18FD0, p->unk30);
+            func_09B66CF8(D_09C18FD0_game_task, p->unk30);
             p->unk30 = 0;
         }
     }

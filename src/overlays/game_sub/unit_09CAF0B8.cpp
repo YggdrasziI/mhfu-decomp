@@ -10,7 +10,7 @@
  * C++: gets a node from func_09C2FE20_game_sub, calls its virtual 0x18,
  * initialises it with func_09CAFDD8_game_sub, sets its type 0x4E, copies
  * three vectors and four words, links it at the head of the list at
- * D_09D19760 + 0x19030 (count at +0x19034). If func_09CAFDF0_game_sub
+ * D_09D19760_game_sub + 0x19030 (count at +0x19034). If func_09CAFDF0_game_sub
  * fails, stores the PMF constant D_09CF6978_game_sub at +0x4C if
  * __ptmf_test passes and returns -1; otherwise returns the node word at
  * +0x20.

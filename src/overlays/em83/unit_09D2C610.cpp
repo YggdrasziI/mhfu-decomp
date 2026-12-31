@@ -9,15 +9,15 @@ typedef int s32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 void Unk089BF5E0::vfunc_1C() {
     this->unk38 = 0;
     this->unk3A = 0;
     this->unk60 = this->unk2C;
     this->unk68 = this->unk30;
-    this->unk64 = &D_09D19760->unk19040[0];
-    this->unk6C = &D_09D19760->unk19460[0];
+    this->unk64 = &D_09D19760_game_sub->unk19040[0];
+    this->unk6C = &D_09D19760_game_sub->unk19460[0];
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {

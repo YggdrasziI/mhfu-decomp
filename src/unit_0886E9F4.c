@@ -38,7 +38,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A1DAEC *D_09A1DAEC;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern TimeEntry D_089A77C4[];
 extern u16 D_089AC5A0[];
 extern u16 D_089AC5A8;
@@ -360,7 +360,7 @@ s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
             continue;
         case 0x2A:
             for (i = 0; i < 20; i++) {
-                e = get_entry(D_09C121B0, i);
+                e = get_entry(D_09C121B0_game_task, i);
                 if (e != 0) {
                     break;
                 }

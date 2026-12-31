@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6A7E8_lobby_task.
  */
 #include "unk_lobby_parts.h"
+#include "unk_types_game_sub.h"
 #include "unk_village.h"
 #include "unk_game.h"
 
@@ -23,16 +24,10 @@ typedef struct {
     u16 n;
 } Item;
 
-typedef struct {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-} Row;
-
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB898 *D_09CFB898;
-extern Row D_09CD0040[];
-extern u16 D_09CD0070[][4];
+extern Unk09CFB898 *D_09CFB898_game_sub;
+extern Unk09CD0040 D_09CD0040_game_sub[];
+extern u16 D_09CD0070_game_sub[][4];
 
 extern s32 func_09C1C6D0(Unk09CFB898 *, s32, s32);
 extern void func_09C1E368(Unk09CFB898 *, u8);
@@ -54,8 +49,8 @@ void func_09A6A7E8_lobby_task(Unk09B22D70_DA88 *o)
             if (D_089CC438->unk4A0.unk69254.unk8[(s8)i].unk0 != 0) {
                 if (n == i) {
                     v = s->unk23A;
-                    if ((u8)func_09C1C6D0(D_09CFB898, i, (s16)v) == 1) {
-                        func_09C1E368(D_09CFB898, i);
+                    if ((u8)func_09C1C6D0(D_09CFB898_game_sub, i, (s16)v) == 1) {
+                        func_09C1E368(D_09CFB898_game_sub, i);
                     }
                     s->unk23B = 0xFF;
                     break;
@@ -68,7 +63,7 @@ void func_09A6A7E8_lobby_task(Unk09B22D70_DA88 *o)
         it[i].id = 0;
         it[i].n = 0;
     }
-    t = D_09CD0070[D_09CD0040[s->unk239].b0];
+    t = D_09CD0070_game_sub[D_09CD0040_game_sub[s->unk239].unk0];
     it = (Item *)D_089CC438->unk390;
     for (j = 0; j < 4; j++, t++) {
         if (s->unk23D[j] != 0) {

@@ -1,7 +1,7 @@
 /* unit_09D4C240: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4C240_em75.
  * Sets up the object p from the source object o, then links p at the head of
- * the list at +0x502C of D_09C18FD0 (+0x5030 last added, +0x5034 count).
+ * the list at +0x502C of D_09C18FD0_game_task (+0x5030 last added, +0x5034 count).
  */
 #include "unk_objects.h"
 #include "unk_nodes.h"
@@ -13,7 +13,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 }
 
 void Unk089BF3F8::func_09D4C240_em75(UnkObj_A *o, s32 arg2)
@@ -36,7 +36,7 @@ void Unk089BF3F8::func_09D4C240_em75(UnkObj_A *o, s32 arg2)
     this->unk40.z = o->unk200.z;
     o->unk33D = 0;
     o->unk3F8 = 0;
-    g = D_09C18FD0;
+    g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
         g->unk502C = this;

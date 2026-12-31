@@ -35,7 +35,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk09A1FDDC *D_09A1FDDC;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B052F0_lobby_task;
 extern u16 D_09B052F2_lobby_task;
@@ -104,9 +104,9 @@ void Unk09A0FDC4::func_09A6FDB8_lobby_task() {
             } else {
                 text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F2_lobby_task);
             }
-            func_09C2B730(D_09CFBC28, 0x82, text, 0x12);
-            func_09C2B9A8(D_09CFBC28, 0);
-            func_09C2B278(D_09CFBC28);
+            func_09C2B730(D_09CFBC28_game_sub, 0x82, text, 0x12);
+            func_09C2B9A8(D_09CFBC28_game_sub, 0);
+            func_09C2B278(D_09CFBC28_game_sub);
             D_09A0FDC4->unk75 = 0;
             {
                 PMF pm = &Unk09A0FDC4::func_09A6F7E8_lobby_task;
@@ -168,8 +168,8 @@ void Unk09A0FDC4::func_09A6FDB8_lobby_task() {
         }
         if (D_09A0B544->unk1AF8 == 0x8052) {
             STATE(this) = 0x14;
-            func_09C2B730(D_09CFBC28, 0x82, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F4_lobby_task), 0x12);
-            func_09C2B9A8(D_09CFBC28, 0);
+            func_09C2B730(D_09CFBC28_game_sub, 0x82, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F4_lobby_task), 0x12);
+            func_09C2B9A8(D_09CFBC28_game_sub, 0);
             func_08898948(D_09A0B544);
             func_088ADE7C(D_09A1FDDC);
         } else {
@@ -192,27 +192,27 @@ void Unk09A0FDC4::func_09A6FDB8_lobby_task() {
         break;
     case 0x14:
         if (func_088ADEAC(D_09A1FDDC) != 0) {
-            func_09C2B9A8(D_09CFBC28, 1);
+            func_09C2B9A8(D_09CFBC28_game_sub, 1);
             if (D_08A62C6C & 0x4000) {
-                func_09C2B998(D_09CFBC28);
+                func_09C2B998(D_09CFBC28_game_sub);
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
                 STATE(this) = STATE(this) + 1;
             }
         }
         break;
     case 0x15:
-        func_09C2B730(D_09CFBC28, 3, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052FA_lobby_task), 0x12);
-        func_09C2B9A0(D_09CFBC28, 0);
+        func_09C2B730(D_09CFBC28_game_sub, 3, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052FA_lobby_task), 0x12);
+        func_09C2B9A0(D_09CFBC28_game_sub, 0);
         this->unk76 = 1;
         STATE(this) = STATE(this) + 1;
     case 0x16:
         if (this->unk76 == 0 && (D_08A62C6C & 0x80)) {
             this->unk76 = 1;
-            func_09C2B9A0(D_09CFBC28, 0);
+            func_09C2B9A0(D_09CFBC28_game_sub, 0);
             play_se(0x17);
         } else if (this->unk76 != 0 && (D_08A62C6C & 0x20)) {
             this->unk76 = 0;
-            func_09C2B9A0(D_09CFBC28, 1);
+            func_09C2B9A0(D_09CFBC28_game_sub, 1);
             play_se(0x17);
         } else if (D_08A62C6C & 0x4000) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
@@ -229,7 +229,7 @@ void Unk09A0FDC4::func_09A6FDB8_lobby_task() {
                 }
                 STATE(this) = 0;
             }
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
         }
         break;
     case 0x17:

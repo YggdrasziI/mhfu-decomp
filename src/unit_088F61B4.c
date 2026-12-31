@@ -23,10 +23,8 @@ typedef struct {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B05596;
-extern u16 D_09B055B2;
-extern u16 D_09B055B4;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B05560_lobby_task[];
 extern u16 D_089B8560;
 extern u16 D_089B8562;
 extern u16 D_089B856C;
@@ -52,7 +50,7 @@ void func_088F61B4(Unk09A5242C *arg0, Line *arg1, s8 arg2) {
     temp->unk534 = 0xA;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8((Unk089CBBEC *)temp);
-    func_0882F580(D_089CBBEC, &D_089B8560, func_09A7B790(D_09B22D70, D_09B05596), arg2, 0xFF, 3);
+    func_0882F580(D_089CBBEC, &D_089B8560, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[27]), arg2, 0xFF, 3);
     func_08890DE8(D_08A631A8, 0x10, 0xE);
     for (i = 0; i < 3; i++, arg1++) {
         if (arg1->kind != 0) {
@@ -71,6 +69,6 @@ void func_088F61B4(Unk09A5242C *arg0, Line *arg1, s8 arg2) {
     func_0882A9DC(D_089CBBEC, D_089B8560 + 0xC, D_089B8562 + 0x48, 0x35);
     func_0882A9DC(D_089CBBEC, D_089B8560 + 0x52, D_089B8562 + 0x48, 0x33);
     func_08890E38(D_08A631A8, 0);
-    func_08891474(D_08A631A8, D_089B8560 + 0x1C, D_089B8562 + 0x49, func_09A7B790(D_09B22D70, D_09B055B2));
-    func_08891474(D_08A631A8, D_089B8560 + 0x62, D_089B8562 + 0x49, func_09A7B790(D_09B22D70, D_09B055B4));
+    func_08891474(D_08A631A8, D_089B8560 + 0x1C, D_089B8562 + 0x49, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[41]));
+    func_08891474(D_08A631A8, D_089B8560 + 0x62, D_089B8562 + 0x49, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[42]));
 }

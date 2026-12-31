@@ -17,7 +17,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern u16 D_09CE4808[];
+extern u16 D_09CE4808_game_sub[];
 void func_08865E40(Unk09AC46B0 *o);
 void func_09AB9070(Unk09AC46B0 *o, Vec *v);
 void func_09AC8690(Unk09AC46B0 *o, u16 a1, u16 a2, u8 a3);
@@ -79,7 +79,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 static inline u16 quest_id(void) {
     u8 idx = D_089CC438->unk6AF10;
-    u16 k = D_09CE4808[idx];
+    u16 k = D_09CE4808_game_sub[idx];
     return (k != 0xFFFF) ? k : idx;
 }
 

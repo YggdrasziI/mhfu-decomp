@@ -14,14 +14,14 @@ typedef float f32;
 
 extern "C" {
 
-extern s32 D_09CFB798;
+extern s32 D_09CFB798_game_sub;
 
 extern u8 func_09C19580(s32, u16);
 extern void func_08862354(float *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline u8 check(void) {
-    if (func_09C19580(D_09CFB798, 0x5F) == 1) return 1;
+    if (func_09C19580(D_09CFB798_game_sub, 0x5F) == 1) return 1;
     return 0;
 }
 

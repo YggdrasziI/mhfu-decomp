@@ -20,10 +20,10 @@ struct Ent {
 
 extern "C" {
 extern Unk09A4F060 *D_09A4F060;
-extern UnkRec1D0_A D_09BB89B0[];
-extern Vec D_09CE10A0[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
+extern Vec D_09CE10A0_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -55,7 +55,7 @@ static inline bool is_plain(u16 id) {
     if (id == 0xFFFF) {
         return true;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 map_id(u16 id) {
@@ -64,7 +64,7 @@ static inline u16 map_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : id;
 }
 
@@ -116,7 +116,7 @@ static inline s32 first_point(u16 id) {
 }
 
 extern "C" void func_09D202F8_em17(Unk09AC46B0 *obj) {
-    void **tbl = D_09BB89B0[obj->unk1E8].unk158;
+    void **tbl = D_09BB89B0_game_task[obj->unk1E8].unk158;
     Vec3 *pts;
     s32 side;
     s32 base;
@@ -149,7 +149,7 @@ extern "C" void func_09D202F8_em17(Unk09AC46B0 *obj) {
             obj->unk29A = obj->unk2E0;
             pts = func_09AD1BB8(obj, tbl[1], (s16)obj->unk29A)->pts;
             if (pts == 0) {
-                Vec *v = &D_09CE10A0[D_09A4F060->unk288];
+                Vec *v = &D_09CE10A0_game_sub[D_09A4F060->unk288];
                 obj->unk200.x = v->x;
                 obj->unk200.y = v->y;
                 obj->unk200.z = v->z;

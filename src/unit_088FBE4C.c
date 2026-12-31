@@ -20,10 +20,10 @@ typedef unsigned int u32;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_089B81F8[];
 extern u16 D_089AD058[];
-extern u16 D_09B05C08[];
+extern u16 D_09B05C08_lobby_task[];
 extern u8 D_089B8344[];
 extern u8 D_089B8345[];
 extern u8 D_089B8346[];
@@ -56,5 +56,5 @@ void func_088FBE4C(Unk09A5242C *arg0, s32 x, s32 y, s32 id, s32 kind)
     i = arg0->unk10 + arg0->unkF * 0x18;
     func_0882A9DC(D_089CBBEC, (u16)(x + 0xA), (u16)(y + 0x1C), D_089B82E4[i / 8][arg0->unk10 % 8]);
     func_08890E38(D_08A631A8, 0);
-    func_088920A8(D_08A631A8, x + 0x28, y + 0x18, func_09A7B790(D_09B22D70, D_09B05C08[id]));
+    func_088920A8(D_08A631A8, x + 0x28, y + 0x18, func_09A7B790(D_09B22D70_lobby_task, D_09B05C08_lobby_task[id]));
 }

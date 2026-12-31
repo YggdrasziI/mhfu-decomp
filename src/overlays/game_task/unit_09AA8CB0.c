@@ -97,7 +97,7 @@ typedef struct SVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) SVec;
 
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern s32 func_09C3F640(Unk09D1A060 *, UnkObj_A *, Vec *, float *);
 
@@ -129,7 +129,7 @@ s32 func_09AA8CB0_game_task(UnkObj_A *o, f32 *dst, f32 dist, f32 lo, f32 range) 
     in.y = o->unk200.y + out.y;
     top = o->unk200.y + lo;
     in.z = o->unk200.z + out.z;
-    if (func_09C3F640(D_09D1A060, o, &in, &h) != 1) {
+    if (func_09C3F640(D_09D1A060_game_sub, o, &in, &h) != 1) {
         return 1;
     }
     if (h >= top && h <= top + range) {

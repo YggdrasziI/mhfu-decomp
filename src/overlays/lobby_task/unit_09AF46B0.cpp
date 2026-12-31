@@ -19,7 +19,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089BB0C4 *func_09C30ED8(Unk09D19760 *);
 
 static inline void store_pm(Unk089BB0C4 *o, PMF pm) {
@@ -105,7 +105,7 @@ static inline void link(Unk09D19760 *g, Unk089BB0C4 *o) {
 void func_09AF46B0_lobby_task(u8 kind, Vec *pos, Mtx *mtx, UnkObj_A *owner, s16 delay) {
     Unk089BB0C4 *o;
 
-    o = func_09C30ED8(D_09D19760);
+    o = func_09C30ED8(D_09D19760_game_sub);
     if (o != 0) {
         o->func_09C56ED8_game_sub();
         o->unk24 = kind;
@@ -131,7 +131,7 @@ void func_09AF46B0_lobby_task(u8 kind, Vec *pos, Mtx *mtx, UnkObj_A *owner, s16 
         if (o->unk24 == 1) {
             o->unk80.y = 100.0f;
         }
-        link(D_09D19760, o);
+        link(D_09D19760_game_sub, o);
         if (o->func_09AF5210_lobby_task() == 0) {
             store_pm(o, &Unk09D19760_19030_0::vfunc_24);
         }

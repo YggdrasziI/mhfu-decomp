@@ -22,7 +22,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09D52C30_em75[];
 extern s16 D_09D52C38_em75[];
 extern char *D_09D52CB0_em75[];
@@ -115,9 +115,9 @@ void Unk089BF274::vfunc_1C() {
 
     this->unk60 = this->unkC->unk324[0];
     this->unkB0[0] = (char *)this->unk2C;
-    this->unkB0[1] = (char *)get_a(D_09D19760, 0);
+    this->unkB0[1] = (char *)get_a(D_09D19760_game_sub, 0);
     this->unkBC[0] = (char *)this->unk30;
-    this->unkBC[1] = (char *)get_b(D_09D19760, 0);
+    this->unkBC[1] = (char *)get_b(D_09D19760_game_sub, 0);
     vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
     vec_set(&this->unkA0, 0.0f, ANG(this->unkC->unk1F4), 0.0f, 0.0f);
@@ -140,7 +140,7 @@ void Unk089BF274::vfunc_1C() {
         vec_rot_y(&pos, this->unkA0.y);
         vec_add(&pos, &this->unk90, &pos);
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
-        func_09CAD6A8(0x1028, (UnkObj_A_50 *)get_a(D_09D19760, 0), (UnkObj_A_70 *)get_b(D_09D19760, 0), 0x8B, 0xD, &pos, &ang, &scl,
+        func_09CAD6A8(0x1028, (UnkObj_A_50 *)get_a(D_09D19760_game_sub, 0), (UnkObj_A_70 *)get_b(D_09D19760_game_sub, 0), 0x8B, 0xD, &pos, &ang, &scl,
                       D_09D53198_em75, D_09D531D0_em75, D_09D531F8_em75);
         break;
     case 2:

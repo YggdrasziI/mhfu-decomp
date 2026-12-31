@@ -14,7 +14,7 @@ typedef int s32;
 typedef float f32;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09B65740(Unk09C18FD0 *, Unk09AC46B0 *, s32);
@@ -138,7 +138,7 @@ void Unk089BEE08::vfunc_80() {
         break;
     case 0x3f2:
         if (func_08864348(&this->unk80, 0, 124.0f)) {
-            func_09B65740(D_09C18FD0, this, 0x3);
+            func_09B65740(D_09C18FD0_game_task, this, 0x3);
         }
         if (func_08864348(&this->unk80, 0, 58.0f)) {
             func_09D1E6E0_em55(this, 0x1a, 0x7, 2.0f, 0x0);
@@ -149,7 +149,7 @@ void Unk089BEE08::vfunc_80() {
         break;
     case 0x3f3:
         if (func_08864348(&this->unk80, 0, 124.0f)) {
-            func_09B65740(D_09C18FD0, this, 0x4);
+            func_09B65740(D_09C18FD0_game_task, this, 0x4);
         }
         if (func_08864348(&this->unk80, 0, 58.0f)) {
             func_09D1E6E0_em55(this, 0x12, 0x7, 2.0f, 0x0);
@@ -160,25 +160,25 @@ void Unk089BEE08::vfunc_80() {
         break;
     case 0x3f4:
         if (func_08864348(&this->unk80, 0, 48.0f)) {
-            func_09B65740(D_09C18FD0, this, 0x5);
+            func_09B65740(D_09C18FD0_game_task, this, 0x5);
         }
         if (func_08864348(&this->unk80, 0, 82.0f)) {
-            func_09B65740(D_09C18FD0, this, 0x6);
+            func_09B65740(D_09C18FD0_game_task, this, 0x6);
         }
         if (func_08864348(&this->unk80, 0, 110.0f)) {
-            func_09B65740(D_09C18FD0, this, 0x7);
+            func_09B65740(D_09C18FD0_game_task, this, 0x7);
         }
         if (func_08864348(&this->unk80, 0, 160.0f)) {
-            func_09B65740(D_09C18FD0, this, 0x8);
+            func_09B65740(D_09C18FD0_game_task, this, 0x8);
         }
         if (func_08864348(&this->unk80, 0, 190.0f)) {
-            func_09B65740(D_09C18FD0, this, 0x9);
+            func_09B65740(D_09C18FD0_game_task, this, 0x9);
         }
         if (func_08864348(&this->unk80, 0, 240.0f)) {
-            func_09B65740(D_09C18FD0, this, 0xa);
+            func_09B65740(D_09C18FD0_game_task, this, 0xa);
         }
         if (func_08864348(&this->unk80, 0, 334.0f)) {
-            func_09B65740(D_09C18FD0, this, 0xb);
+            func_09B65740(D_09C18FD0_game_task, this, 0xb);
         }
         if (func_08864348(&this->unk80, 0, 64.0f) || func_08864348(&this->unk80, 0, 206.0f)) {
             func_09D1E6E0_em55(this, 0x6, 0x7, 2.0f, 0x0);
@@ -243,7 +243,7 @@ void Unk089BEE08::vfunc_80() {
         break;
     case 0x3f8:
         if (func_08864348(&this->unk80, 0, 120.0f)) {
-            func_09B65740(D_09C18FD0, this, 0x2);
+            func_09B65740(D_09C18FD0_game_task, this, 0x2);
         }
         if (func_08864348(&this->unk80, 0, 144.0f)) {
             func_09C8A430(this->unk220.x, (UnkObj_A *)this, 0xb, 0x26);
@@ -268,7 +268,7 @@ void Unk089BEE08::vfunc_80() {
             func_09C8A430(this->unk220.x, (UnkObj_A *)this, 0x0, 0x0);
         }
         if (func_08864348(&this->unk80, 0, 50.0f)) {
-            func_09B65740(D_09C18FD0, this, 0x18);
+            func_09B65740(D_09C18FD0_game_task, this, 0x18);
         }
         break;
     case 0x400:
@@ -317,7 +317,7 @@ void Unk089BEE08::vfunc_80() {
 
             f = 1.0f;
             if (func_08864348(&this->unk80, 0, t)) {
-                func_09B65740(D_09C18FD0, this, 0x1);
+                func_09B65740(D_09C18FD0_game_task, this, 0x1);
             }
         }
         if (func_08864348(&this->unk80, 0, 204.0f)) {
@@ -339,22 +339,22 @@ void Unk089BEE08::vfunc_80() {
         break;
     case 0x412:
         if (func_08864348(&this->unk80, 0, 82.0f)) {
-            func_09B65740(D_09C18FD0, this, 0xc);
+            func_09B65740(D_09C18FD0_game_task, this, 0xc);
         }
         if (func_08864348(&this->unk80, 0, 146.0f)) {
-            func_09B65740(D_09C18FD0, this, 0xd);
+            func_09B65740(D_09C18FD0_game_task, this, 0xd);
         }
         if (func_08864348(&this->unk80, 0, 160.0f)) {
-            func_09B65740(D_09C18FD0, this, 0xe);
+            func_09B65740(D_09C18FD0_game_task, this, 0xe);
         }
         if (func_08864348(&this->unk80, 0, 166.0f)) {
-            func_09B65740(D_09C18FD0, this, 0xf);
+            func_09B65740(D_09C18FD0_game_task, this, 0xf);
         }
         if (func_08864348(&this->unk80, 0, 242.0f)) {
-            func_09B65740(D_09C18FD0, this, 0x10);
+            func_09B65740(D_09C18FD0_game_task, this, 0x10);
         }
         if (func_08864348(&this->unk80, 0, 334.0f)) {
-            func_09B65740(D_09C18FD0, this, 0x11);
+            func_09B65740(D_09C18FD0_game_task, this, 0x11);
         }
         if (func_08864348(&this->unk80, 0, 96.0f)) {
             func_09D1E6E0_em55(this, 0x1a, 0x7, 2.0f, 0x0);
@@ -431,7 +431,7 @@ void Unk089BEE08::vfunc_80() {
             func_09C8A430(this->unk220.x, (UnkObj_A *)this, 0x0, 0x0);
         }
         if (func_08864348(&this->unk80, 0, 90.0f)) {
-            func_09B65740(D_09C18FD0, this, 0x19);
+            func_09B65740(D_09C18FD0_game_task, this, 0x19);
         }
         break;
     case 0x41e:

@@ -16,8 +16,8 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern u16 **D_09CD3CF0[];
-extern Unk09CE4708 D_09CE4708[];
+extern u16 **D_09CD3CF0_game_sub[];
+extern Unk09CE4708 D_09CE4708_game_sub[];
 extern int func_08856D60(Unk089CC438 *o, u8 v);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
@@ -36,7 +36,7 @@ void func_0886A0B4(Unk08A62C7C *arg0, s32 arg1) {
     s32 r;
     s32 acc;
 
-    tbls = D_09CD3CF0[arg0->unk68->unk1C];
+    tbls = D_09CD3CF0_game_sub[arg0->unk68->unk1C];
     if (func_sel(arg0) != 0) {
         if (func_sel(arg0) == 1) {
             if (func_08856D60(D_089CC438, 0x1F) == 0) {
@@ -73,7 +73,7 @@ void func_0886A0B4(Unk08A62C7C *arg0, s32 arg1) {
         }
     } else if ((u16)arg1 == 0xFF) {
         if (D_089CC438->unk480 == 0) {
-            D_089CC438->unk6AF0E = *D_09CE4708[D_089CC438->unk6AF10].areas;
+            D_089CC438->unk6AF0E = *D_09CE4708_game_sub[D_089CC438->unk6AF10].areas;
         } else {
             D_089CC438->unk6AF0E = D_089CC438->unk484;
         }

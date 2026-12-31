@@ -21,7 +21,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A0B544 *D_09A0B544;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u8 D_08A62C8C[];
 extern u16 func_0884FB6C(Unk089CC438 *);
@@ -93,7 +93,7 @@ s32 func_09A8A4E8_lobby_task(Unk09B23820 *o) {
         break;
     case 3:
         if (pad & 0x4000) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
             return 1;
         }

@@ -190,7 +190,7 @@ static inline void set_pm7(Unk089BDFD0 *o) {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s8 D_089AA1C8[];
 extern Unk09D19760 *D_09D19760_game_sub;
 extern char *D_09CF5750_game_sub[];
@@ -349,7 +349,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
                     if (this->unk10.y < this->unkC->unk200.y - 1000.0f || pl->vfunc_60() == 0) {
                         this->unk40 = 1;
                     } else {
-                        func_09B63C58(D_09C18FD0, this->unkC, &this->unk10, 3);
+                        func_09B63C58(D_09C18FD0_game_task, this->unkC, &this->unk10, 3);
                         a = (this->unk20 & 0xFF000000) >> 24;
                         func_09ACB3E0(pl, 0x40, D_089AA1C8[pl->unk1E8], func_08866284(this->unkC), (u8)a, &this->unk10, 3);
                     }

@@ -61,45 +61,17 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_089B81F8[];
 extern char D_089B84B8[];
 extern u16 D_089AC65C[];
 extern u16 D_089AC8E4;
 extern u16 D_089AD058[];
 extern u16 D_0893AE80[];
-extern u16 D_09B05150[];
-extern u16 D_09B05300[];
-extern u16 D_09B055D0;
-extern u16 D_09B05628[];
-extern u16 D_09B0562A;
-extern u16 D_09B0562C;
-extern u16 D_09B0562E;
-extern u16 D_09B05630;
-extern u16 D_09B05634;
-extern u16 D_09B05636;
-extern u16 D_09B05638;
-extern u16 D_09B0563A;
-extern u16 D_09B0563C;
-extern u16 D_09B0563E;
-extern u16 D_09B05640;
-extern u16 D_09B05642;
-extern u16 D_09B05644;
-extern u16 D_09B05648;
-extern u16 D_09B0564A;
-extern u16 D_09B0564C;
-extern u16 D_09B0564E;
-extern u16 D_09B05650;
-extern u16 D_09B05652;
-extern u16 D_09B05654;
-extern u16 D_09B0565A;
-extern u16 D_09B0565C;
-extern u16 D_09B0565E;
-extern u16 D_09B05660;
-extern u16 D_09B05662;
-extern u16 D_09B05664;
-extern u16 D_09B05666;
-extern u16 D_09B05668;
+extern u16 D_09B05150_lobby_task[];
+extern u16 D_09B05300_lobby_task[];
+extern u16 D_09B05560_lobby_task[];
+extern u16 D_09B05628_lobby_task[];
 
 extern int sprintf(char *, char *, ...);
 extern void func_08825DA8(Unk089CBBEC *);
@@ -132,7 +104,7 @@ static inline void clear(char *q, u32 n) {
 #define TOP (arg0->unk23)
 #define VISIBLE(l) ((l) < TOP + 13 && (l) >= TOP)
 #define Y(l) (((l) - TOP) * 16 + 0x2D)
-#define STR(d) func_09A7B790(D_09B22D70, d)
+#define STR(d) func_09A7B790(D_09B22D70_lobby_task, d)
 #define LANG (D_08A631A0->unkF7A574)
 #define PUT(l, x) func_08891474(D_08A631A8, widths[lang] + (x), Y(l), buf)
 
@@ -153,7 +125,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_08825DA8((Unk089CBBEC *)temp);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 5);
-    func_08827918(D_089CBBEC, 0x9A, 0x11, STR(D_09B055D0), 0xE, 0x10);
+    func_08827918(D_089CBBEC, 0x9A, 0x11, STR(D_09B05560_lobby_task[56]), 0xE, 0x10);
     func_0882DCB0(D_089CBBEC, 0x10, 0x28, 0x1C0, 0xD8, 0xFF, D_089B81F8[arg2]);
     last = 0;
     line = 0;
@@ -178,21 +150,21 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
             switch (R->type) {
             case 1:
                 if (VISIBLE(line)) {
-                    sprintf(buf, STR(D_09B0562A), R->text);
+                    sprintf(buf, STR(D_09B05628_lobby_task[1]), R->text);
                     func_08890E38(D_08A631A8, 3);
                     PUT(line, 0x24);
                 }
                 break;
             case 0:
                 if (VISIBLE(line)) {
-                    sprintf(buf, STR(D_09B0562C), R->text);
+                    sprintf(buf, STR(D_09B05628_lobby_task[2]), R->text);
                     func_08890E38(D_08A631A8, 3);
                     PUT(line, 0x24);
                 }
                 break;
             case 4:
                 if (VISIBLE(line)) {
-                    sprintf(buf, STR(D_09B05628[0]), R->text);
+                    sprintf(buf, STR(D_09B05628_lobby_task[0]), R->text);
                     func_08890E38(D_08A631A8, 3);
                     PUT(line, 0x24);
                 }
@@ -215,7 +187,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                     if (VISIBLE(line)) {
                         char *s = func_0885151C(D_089CC438, D_089AC65C[R->a[j]]);
 
-                        sprintf(buf, STR(D_09B05638), s, R->b[j] * 10);
+                        sprintf(buf, STR(D_09B05628_lobby_task[8]), s, R->b[j] * 10);
                         func_08890E38(D_08A631A8, 6);
                         PUT(line, 0x30);
                     }
@@ -223,7 +195,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                     break;
                 case 0x14:
                     if (VISIBLE(line)) {
-                        sprintf(buf, STR(D_09B0563A), R->a[j] * 100);
+                        sprintf(buf, STR(D_09B05628_lobby_task[9]), R->a[j] * 100);
                         func_08890E38(D_08A631A8, 6);
                         PUT(line, 0x30);
                     }
@@ -232,7 +204,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                 case 0x1B:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 6);
-                        sprintf(buf, STR(D_09B05640), R->a[j] + 1);
+                        sprintf(buf, STR(D_09B05628_lobby_task[12]), R->a[j] + 1);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -258,7 +230,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                             p++;
                         }
                         func_08890E38(D_08A631A8, 0);
-                        sprintf(buf, STR(D_09B05642), R->b[j]);
+                        sprintf(buf, STR(D_09B05628_lobby_task[13]), R->b[j]);
                         func_08891474(D_08A631A8, widths[lang] + 0x30 + len * 7, Y(line), buf);
                     }
                     line++;
@@ -266,7 +238,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                 case 0x17:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 0);
-                        sprintf(buf, STR(D_09B05644), R->a[j] * 100);
+                        sprintf(buf, STR(D_09B05628_lobby_task[14]), R->a[j] * 100);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -274,7 +246,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                 case 0xA:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 0);
-                        sprintf(buf, STR(D_09B05662), R->a[j]);
+                        sprintf(buf, STR(D_09B05628_lobby_task[29]), R->a[j]);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -282,14 +254,14 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                 case 5:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 0);
-                        func_08891474(D_08A631A8, widths[lang] + 0x30, Y(line), STR(D_09B0564A));
+                        func_08891474(D_08A631A8, widths[lang] + 0x30, Y(line), STR(D_09B05628_lobby_task[17]));
                     }
                     line++;
                     break;
                 case 4:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 0);
-                        func_08891474(D_08A631A8, widths[lang] + 0x30, Y(line), STR(D_09B05648));
+                        func_08891474(D_08A631A8, widths[lang] + 0x30, Y(line), STR(D_09B05628_lobby_task[16]));
                     }
                     line++;
                     break;
@@ -298,7 +270,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                         char *s;
 
                         func_08890E38(D_08A631A8, 0);
-                        s = STR(D_09B05634);
+                        s = STR(D_09B05628_lobby_task[6]);
                         sprintf(buf, s, func_08851528(D_089CC438, R->a[j]));
                         PUT(line, 0x30);
                     }
@@ -309,8 +281,8 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                         char *s;
 
                         func_08890E38(D_08A631A8, 6);
-                        s = STR(D_09B0563C);
-                        sprintf(buf, s, STR(D_09B05150[R->a[j] + 0x17]));
+                        s = STR(D_09B05628_lobby_task[10]);
+                        sprintf(buf, s, STR(D_09B05150_lobby_task[R->a[j] + 0x17]));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -325,8 +297,8 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                             n++;
                         }
                         func_08890E38(D_08A631A8, 6);
-                        s = STR(D_09B05668);
-                        sprintf(buf, s, STR(D_09B05150[n]));
+                        s = STR(D_09B05628_lobby_task[32]);
+                        sprintf(buf, s, STR(D_09B05150_lobby_task[n]));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -334,7 +306,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                 case 0x16:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 6);
-                        sprintf(buf, STR(D_09B05636), R->a[j] * 100);
+                        sprintf(buf, STR(D_09B05628_lobby_task[7]), R->a[j] * 100);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -342,7 +314,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                 case 0x1C:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 0);
-                        sprintf(buf, STR(D_09B05666), R->a[j]);
+                        sprintf(buf, STR(D_09B05628_lobby_task[31]), R->a[j]);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -354,7 +326,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
 
                         func_0882A9DC(D_089CBBEC, widths[l] + 0x8C + offs[l], Y(line), D_0893AE80[R->a[j] + 0xB]);
                         func_08890E38(D_08A631A8, 6);
-                        sprintf(buf, STR(D_09B0565A), R->b[j] * 100);
+                        sprintf(buf, STR(D_09B05628_lobby_task[25]), R->b[j] * 100);
                         func_08891474(D_08A631A8, widths[l] + 0x30, Y(line), buf);
                     }
                     line++;
@@ -362,7 +334,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                 case 6:
                     if (VISIBLE(line)) {
                         func_08890E38(D_08A631A8, 0);
-                        func_08891474(D_08A631A8, widths[lang] + 0x30, Y(line), STR(D_09B0565C));
+                        func_08891474(D_08A631A8, widths[lang] + 0x30, Y(line), STR(D_09B05628_lobby_task[26]));
                     }
                     line++;
                     break;
@@ -374,7 +346,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                         func_08890E38(D_08A631A8, 0);
                         n = R->b[j];
                         s = func_0885151C(D_089CC438, D_089AC65C[R->a[j]]);
-                        sprintf(buf, STR(D_09B0565E), s, n / 10, n % 10);
+                        sprintf(buf, STR(D_09B05628_lobby_task[27]), s, n / 10, n % 10);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -387,7 +359,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                         func_08890E38(D_08A631A8, 0);
                         n = R->b[j];
                         s = func_0885151C(D_089CC438, D_089AC65C[R->a[j]]);
-                        sprintf(buf, STR(D_09B05660), s, n / 10, n % 10);
+                        sprintf(buf, STR(D_09B05628_lobby_task[28]), s, n / 10, n % 10);
                         PUT(line, 0x30);
                     }
                     line++;
@@ -397,8 +369,8 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                         char *s;
 
                         func_08890E38(D_08A631A8, 5);
-                        s = STR(D_09B0564C);
-                        sprintf(buf, s, STR(D_09B05650));
+                        s = STR(D_09B05628_lobby_task[18]);
+                        sprintf(buf, s, STR(D_09B05628_lobby_task[20]));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -408,8 +380,8 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                         char *s;
 
                         func_08890E38(D_08A631A8, 5);
-                        s = STR(D_09B0564C);
-                        sprintf(buf, s, STR(D_09B0564E));
+                        s = STR(D_09B05628_lobby_task[18]);
+                        sprintf(buf, s, STR(D_09B05628_lobby_task[19]));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -419,8 +391,8 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                         char *s;
 
                         func_08890E38(D_08A631A8, 5);
-                        s = STR(D_09B0564C);
-                        sprintf(buf, s, STR(D_09B05654));
+                        s = STR(D_09B05628_lobby_task[18]);
+                        sprintf(buf, s, STR(D_09B05628_lobby_task[22]));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -430,8 +402,8 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                         char *s;
 
                         func_08890E38(D_08A631A8, 5);
-                        s = STR(D_09B0564C);
-                        sprintf(buf, s, STR(D_09B05664));
+                        s = STR(D_09B05628_lobby_task[18]);
+                        sprintf(buf, s, STR(D_09B05628_lobby_task[30]));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -441,8 +413,8 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                         char *s;
 
                         func_08890E38(D_08A631A8, 5);
-                        s = STR(D_09B0564C);
-                        sprintf(buf, s, STR(D_09B05652));
+                        s = STR(D_09B05628_lobby_task[18]);
+                        sprintf(buf, s, STR(D_09B05628_lobby_task[21]));
                         PUT(line, 0x30);
                     }
                     line++;
@@ -455,7 +427,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                 s16 offs2[7] = { 0xE, 0x4C, 0, 0x4C, 0x42, 0x4C, 0xE };
 
                 func_0882A9DC(D_089CBBEC, widths[lang] + 0x24 + offs2[lang], Y(line), D_0893AE80[R->a[0] + 0xB]);
-                sprintf(buf, STR(D_09B0562E), R->b[0]);
+                sprintf(buf, STR(D_09B05628_lobby_task[3]), R->b[0]);
                 func_08890E38(D_08A631A8, 3);
                 PUT(line, 0x24);
             }
@@ -468,13 +440,13 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
 
                 n = R->b[0];
                 if (n > 0x5DC) {
-                    s = STR(D_09B05630);
+                    s = STR(D_09B05628_lobby_task[4]);
                     sprintf(buf, s, func_0885151C(D_089CC438, D_089AC8E4));
                 } else if (R->a[0] == 5) {
-                    s = STR(D_09B05630);
+                    s = STR(D_09B05628_lobby_task[4]);
                     sprintf(buf, s, func_08851540(D_089CC438, n));
                 } else {
-                    s = STR(D_09B05630);
+                    s = STR(D_09B05628_lobby_task[4]);
                     sprintf(buf, s, func_0885156C(D_089CC438, n));
                 }
                 func_08890E38(D_08A631A8, 3);
@@ -486,7 +458,7 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
             if (VISIBLE(line)) {
                 char *s = func_0885151C(D_089CC438, D_089AD058[R->unk6]);
 
-                sprintf(buf, STR(D_09B0563E), s);
+                sprintf(buf, STR(D_09B05628_lobby_task[11]), s);
                 func_08890E38(D_08A631A8, 3);
                 PUT(line, 0x24);
             }
@@ -503,8 +475,8 @@ void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                 } else {
                     n = 0x18;
                 }
-                s = STR(D_09B05300[R->unk6]);
-                sprintf(buf, STR(D_09B05628[n]), s);
+                s = STR(D_09B05300_lobby_task[R->unk6]);
+                sprintf(buf, STR(D_09B05628_lobby_task[n]), s);
                 func_08890E38(D_08A631A8, 3);
                 PUT(line, 0x24);
             }

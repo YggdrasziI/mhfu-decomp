@@ -18,8 +18,8 @@ typedef unsigned int u32;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B05568;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B05560_lobby_task[];
 
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
@@ -66,7 +66,7 @@ void func_088FCF84(Unk09A5242C *arg0, s32 arg1) {
     func_0882DCA0(D_089CBBEC, 0x78, 0x88 - y, 0xF0, h, 0xFF);
     y = 0xA0 - y;
     func_08890DE8(D_08A631A8, 0xE, 0xE);
-    func_08827918(D_089CBBEC, 0xF0, y, func_09A7B790(D_09B22D70, (&D_09B05568)[title]), 0xE, 0x10);
+    func_08827918(D_089CBBEC, 0xF0, y, func_09A7B790(D_09B22D70_lobby_task, (&D_09B05560_lobby_task[4])[title]), 0xE, 0x10);
     y += extra << 4;
     p = arg0->unk2C;
     func_08890DE8(D_08A631A8, 0x10, 0xE);

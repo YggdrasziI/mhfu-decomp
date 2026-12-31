@@ -504,3 +504,32 @@ rom:0x1B00F4 reloc:MIPS_NONE symbol:none
 // Two words of data without structure that fall inside the tables of equipment D_08963254 and D_0896F84C.
 rom:0x180D94 reloc:MIPS_NONE symbol:none
 rom:0x1849A8 reloc:MIPS_NONE symbol:none
+rom:0x136928 reloc:MIPS_32 symbol:D_09B0B3F0_lobby_task addend:0x0
+rom:0x13692C reloc:MIPS_32 symbol:D_09B0B5B0_lobby_task addend:0x0
+rom:0x136930 reloc:MIPS_32 symbol:D_09B0B670_lobby_task addend:0x0
+rom:0x136934 reloc:MIPS_32 symbol:D_09B0B778_lobby_task addend:0x0
+rom:0x136938 reloc:MIPS_32 symbol:D_09B0B880_lobby_task addend:0x0
+rom:0x13693C reloc:MIPS_32 symbol:D_09B0B9D8_lobby_task addend:0x0
+rom:0x136940 reloc:MIPS_32 symbol:D_09B0BCE0_lobby_task addend:0x0
+rom:0x136944 reloc:MIPS_32 symbol:D_09B0BD48_lobby_task addend:0x0
+rom:0x136948 reloc:MIPS_32 symbol:D_09B0C000_lobby_task addend:0x0
+rom:0x13694C reloc:MIPS_32 symbol:D_09B0C188_lobby_task addend:0x0
+rom:0x136950 reloc:MIPS_32 symbol:D_09B0C5A8_lobby_task addend:0x0
+rom:0x136954 reloc:MIPS_32 symbol:D_09B0C618_lobby_task addend:0x0
+rom:0x136958 reloc:MIPS_32 symbol:D_09B0C6E0_lobby_task addend:0x0
+rom:0x13695C reloc:MIPS_32 symbol:D_09B0C748_lobby_task addend:0x0
+rom:0x136960 reloc:MIPS_32 symbol:D_09B0C828_lobby_task addend:0x0
+rom:0x136968 reloc:MIPS_32 symbol:D_09B0CC18_lobby_task addend:0x0
+rom:0x13696C reloc:MIPS_32 symbol:D_09B0CD30_lobby_task addend:0x0
+rom:0x136970 reloc:MIPS_32 symbol:D_09B0CFB8_lobby_task addend:0x0
+rom:0x136974 reloc:MIPS_32 symbol:D_09B0D078_lobby_task addend:0x0
+rom:0x136978 reloc:MIPS_32 symbol:D_09B0D138_lobby_task addend:0x0
+rom:0x13697C reloc:MIPS_32 symbol:D_09B0D1F8_lobby_task addend:0x0
+rom:0x136980 reloc:MIPS_32 symbol:D_09B0D2B8_lobby_task addend:0x0
+rom:0x136984 reloc:MIPS_32 symbol:D_09B0D378_lobby_task addend:0x0
+rom:0x136988 reloc:MIPS_32 symbol:D_09B0D438_lobby_task addend:0x0
+rom:0x13698C reloc:MIPS_32 symbol:D_09B0D4F8_lobby_task addend:0x0
+rom:0x1394F8 reloc:MIPS_32 symbol:D_09B051C8_lobby_task addend:0x0
+rom:0x1394FC reloc:MIPS_32 symbol:D_09B050F0_lobby_task addend:0x0
+rom:0x13993C reloc:MIPS_32 symbol:D_09B05C98_lobby_task addend:0x0
+rom:0x13995C reloc:MIPS_32 symbol:D_09B05220_lobby_task addend:0x0

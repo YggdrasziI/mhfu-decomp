@@ -11,7 +11,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 }
 
 void Unk089BF530::func_09D303B8_em82(UnkObj_A *o, s32 arg2)
@@ -32,7 +32,7 @@ void Unk089BF530::func_09D303B8_em82(UnkObj_A *o, s32 arg2)
     this->unk90[3] = o->unk1FC;
     o->unk33D = 0;
     o->unk3F8 = 0;
-    g = D_09C18FD0;
+    g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
         g->unk502C = this;

@@ -28,7 +28,7 @@ typedef union Col {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern u16 *D_09C0A948_game_task[];
 
@@ -298,16 +298,16 @@ void Unk089BD83C::func_09B97EA8_game_task(Unk09C18FD0_50A0 *a1) {
 
     p = (Unk089BD83C_E0 *)((char *)this->unkE0_1.unk0 + a1->unk10 * 0xA0);
     k = 1;
-    tex = (char *)&D_09D19760->unk19040[0];
-    pal = (char *)&D_09D19760->unk19460[0];
+    tex = (char *)&D_09D19760_game_sub->unk19040[0];
+    pal = (char *)&D_09D19760_game_sub->unk19460[0];
     tbl = D_09C0A948_game_task[this->unkD];
     if (tbl[p->unk0] & 0x8000) {
         r = func_088DE060(D_09A4F0D0, *(u8 *)&this->unkC4);
         if (r == -1) {
             return;
         }
-        tex = (char *)get_a(D_09D19760, (u8)r);
-        pal = (char *)get_b(D_09D19760, (u8)r);
+        tex = (char *)get_a(D_09D19760_game_sub, (u8)r);
+        pal = (char *)get_b(D_09D19760_game_sub, (u8)r);
     }
     if (p->unk22 < 0) {
         mode = tbl[p->unk0] & ~0x8000;

@@ -46,10 +46,10 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088C60FC(Unk09A4F060 *, u8, char *, u8, Vec *, Vec *);
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern void func_09AF64E0_lobby_task(s32, s32, char *, f32);
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09B22D70_12B94 *D_09B23940_lobby_task;
 extern char D_09B0E240_lobby_task[];
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
@@ -450,7 +450,7 @@ void Unk089BB26C::vfunc_14() {
 
 /* func_09AFF5A0_lobby_task */
 void Unk089BB26C::vfunc_18() {
-    if (D_09CFBBF0->unk5 != 2) {
+    if (D_09CFBBF0_game_sub->unk5 != 2) {
         this->unk4 &= ~1;
         return;
     }
@@ -519,11 +519,11 @@ void Unk089BB26C::func_09AFF6B8_lobby_task() {
             this->unk57 = 1;
             this->unk5E = 0;
             this->unk55 += 1;
-            n = D_09D19760->unk19030.unk4;
+            n = D_09D19760_game_sub->unk19030.unk4;
             cnt = 0;
             vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);
             for (i = 0; i < n; i++) {
-                e = func_09C33980(D_09D19760, i);
+                e = func_09C33980(D_09D19760_game_sub, i);
                 if (e == 0) {
                     break;
                 }

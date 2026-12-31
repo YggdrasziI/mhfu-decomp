@@ -19,7 +19,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62C60 *D_08A62C60;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern void func_08835470(Unk089CBBEC *, s32);
 extern void func_08835F7C(Unk089CBBEC *, s32);
@@ -29,7 +29,7 @@ extern void func_0883D0EC(Unk089CBBEC *);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_088351F0(Unk089CBBEC *arg0) {
-    s32 *st = &D_09B22D70->unk0;
+    s32 *st = &D_09B22D70_lobby_task->unk0;
 
     switch (st[0]) {
     case 0xC:
@@ -38,7 +38,7 @@ void func_088351F0(Unk089CBBEC *arg0) {
         }
         break;
     case 0:
-        D_09B22D70->unk8 = 0;
+        D_09B22D70_lobby_task->unk8 = 0;
     case 0x16:
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 1 && (D_08A62C6C & 0x100)) {
             if (arg0->unk528 & 0x2000) {

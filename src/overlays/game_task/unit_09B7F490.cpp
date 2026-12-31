@@ -24,7 +24,7 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern f32 D_09C015E8_game_task[];
 extern s8 D_089AA1C8[];
@@ -199,7 +199,7 @@ void Unk089BD428::func_09B7F490_game_task(s32 arg1, Vec *pos) {
         }
         mid.x = 0.5f * pos->x + 0.5f * OWNER->unk200.x;
         mid.z = 0.5f * pos->z + 0.5f * OWNER->unk200.z;
-        mid.y = func_09C3FB70(D_09D1A060, &mid, 0);
+        mid.y = func_09C3FB70(D_09D1A060_game_sub, &mid, 0);
         SPAWN(0x33);
         break;
     case 26:

@@ -14,7 +14,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 
 extern s32 func_09A69E80_lobby_task(Unk09B22D70_DA88 *);
 extern void func_09C1BE80(Unk09CFB898 *, s32);
@@ -25,5 +25,5 @@ void func_09A6A560_lobby_task(Unk09B22D70_DA88 *o)
         func_09A69E80_lobby_task(o);
         o->unk22 = 0;
     }
-    func_09C1BE80(D_09CFB898, o->unk8);
+    func_09C1BE80(D_09CFB898_game_sub, o->unk8);
 }

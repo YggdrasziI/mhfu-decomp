@@ -8,7 +8,7 @@
 #pragma exceptions off
 
 /* func_09B65568_game_task: if func_08865BAC accepts the entity, allocates a
- * 0x2E0-byte object from the heap at D_09C18FD0 + 0x5000, clears it, runs its
+ * 0x2E0-byte object from the heap at D_09C18FD0_game_task + 0x5000, clears it, runs its
  * inlined constructor (func_09B67158_game_task placement, base constructor
  * func_09B67078_game_task, then the table D_089BEB90 at offset 0) and passes
  * it to func_09D1A2E0 with the remaining arguments. */

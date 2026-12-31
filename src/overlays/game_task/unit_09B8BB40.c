@@ -17,8 +17,8 @@ typedef struct List {
 } List;
 
 extern Unk089CC438 *D_089CC438;
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 extern Vec D_09C05210_game_task[];
 extern List *D_09C05288_game_task[];
 extern Vec D_09C05290_game_task[];
@@ -28,7 +28,7 @@ static inline u8 is_base(u16 id) {
     if (id == 0xFFFF) {
         return 1;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 map_id(u16 id) {
@@ -37,7 +37,7 @@ static inline u16 map_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : id;
 }
 

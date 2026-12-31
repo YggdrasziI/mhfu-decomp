@@ -8,7 +8,7 @@
 /* func_09C1DFD0_game_sub (overlay game_sub, ULES01213)
  *
  * For each of the 5 slots whose byte at D_089CC438 + 0x69942 + i is set,
- * formats one line (format D_09B04F46, a name from D_09B05300 picked through
+ * formats one line (format D_09B04F44_lobby_task[1], a name from D_09B05300_lobby_task picked through
  * the 0x70-byte record of the slot's s8 index at arg0 + 0xDD + i, and a string
  * from D_089ACEEC) into a 0x80-byte buffer, then joins the n lines with the
  * format D_09CCFFD8..D_09CD0030_game_sub for n and passes the result to
@@ -24,9 +24,9 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B04F46;
-extern u16 D_09B05300[];
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B04F44_lobby_task[];
+extern u16 D_09B05300_lobby_task[];
 extern u16 D_089ACEEC[];
 extern char D_09CCFFD8_game_sub[];
 extern char D_09CCFFE0_game_sub[];
@@ -56,7 +56,7 @@ void func_09C1DFD0_game_sub(Unk09CFB898 *arg0)
     do {
         g = D_089CC438;
         if (g->unk4A0.unk69254.unk24E[i] != 0) {
-            sprintf(*p, func_09A7B790(D_09B22D70, D_09B04F46), func_09A7B790(D_09B22D70, D_09B05300[rec->unk8[arg0->unkDD[i]].unk1]), func_0885151C((Unk089CC438 *)g, D_089ACEEC[rec->unk24E[i]]));
+            sprintf(*p, func_09A7B790(D_09B22D70_lobby_task, D_09B04F44_lobby_task[1]), func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[rec->unk8[arg0->unkDD[i]].unk1]), func_0885151C((Unk089CC438 *)g, D_089ACEEC[rec->unk24E[i]]));
             p++;
             n++;
         }

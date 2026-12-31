@@ -50,7 +50,7 @@ extern "C" {
 extern u32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Kind D_09B07CD0_lobby_task[];
 extern float D_09B07CE4_lobby_task[][16];
 extern float D_09B07D00_lobby_task[][16];
@@ -515,8 +515,8 @@ void Unk089BAFB8::vfunc_0C() {
         }
     }
     if (KIND == 0x11) {
-        a = &D_09D19760->unk19040[0];
-        b = &D_09D19760->unk19460[0];
+        a = &D_09D19760_game_sub->unk19040[0];
+        b = &D_09D19760_game_sub->unk19460[0];
         mtx_copy(MTX, &world);
         vec_set(&ofs, 0.0f, D_09B08620_lobby_task, D_09B08628_lobby_task, 0.0f);
         vec_rot_y(&ofs, 6.2831855f * (360.0f * (float)this->unk1F4 / 65536.0f / 360.0f) +

@@ -4,7 +4,7 @@
 #include "unk_village.h"
 #include "unk_objects.h"
 
-/* State byte at +0x1D5; the word at D_09CFBBF0 + 8 is the step shared by the scene. */
+/* State byte at +0x1D5; the word at D_09CFBBF0_game_sub + 8 is the step shared by the scene. */
 
 typedef int s32;
 typedef unsigned int u32;
@@ -14,12 +14,12 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 
 void func_09AB4928_lobby_task(UnkObj_A *p) {
-    if (D_09CFBBF0->unk8 == 4) {
+    if (D_09CFBBF0_game_sub->unk8 == 4) {
         func_088D5C74(p, 0x72D, 0, 0x42);
         p->unk1D5 = 2;
     }
@@ -30,7 +30,7 @@ void func_09AB4928_lobby_task(UnkObj_A *p) {
         break;
     case 1:
         if (!(p->unk80.unk10[0].unk2C & 1)) {
-            D_09CFBBF0->unk8 = 5;
+            D_09CFBBF0_game_sub->unk8 = 5;
             p->unk1D5++;
         }
         break;

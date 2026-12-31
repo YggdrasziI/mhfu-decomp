@@ -37,7 +37,7 @@ typedef struct Ofs {
 
 extern "C" {
 
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Ofs D_089B64D0[];
 extern Ofs D_089B64D4[];
 
@@ -155,7 +155,7 @@ s32 func_088D852C(UnkObj_A *arg0, u16 arg1, float arg2, float arg3) {
     vec_tfm3(&out, &m, &v);
     vec3_add(&v.x, (float *)&arg0->unk200.x, &out);
     lim = arg0->unk200.y + arg3;
-    r = func_09C3F640(D_09D1A060, arg0, &v, &res);
+    r = func_09C3F640(D_09D1A060_game_sub, arg0, &v, &res);
     if (r != 1) {
         return 0;
     }

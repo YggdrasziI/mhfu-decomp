@@ -18,7 +18,7 @@ extern "C" {
 extern Unk089CC01C *D_089CC01C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 
 extern u8 func_09A69DB0_lobby_task(Unk09B22D70_DA88 *);
@@ -66,7 +66,7 @@ extern "C" void func_09A68538_lobby_task(Unk09B22D70_DA88 *p) {
         break;
     case 3:
         D_09A4F060->unk0->vfunc_24();
-        func_09C1AEC0(D_09CFB898);
+        func_09C1AEC0(D_09CFB898_game_sub);
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         obj->unk1++;
         break;

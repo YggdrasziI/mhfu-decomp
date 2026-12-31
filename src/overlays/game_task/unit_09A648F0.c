@@ -13,10 +13,10 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern u16 D_09CE4808[];
-extern Unk09CE4E50 D_09CE4E50[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE4808_game_sub[];
+extern Unk09CE4E50 D_09CE4E50_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 extern u16 D_09BB74B0_game_task[];
 
 static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
@@ -30,7 +30,7 @@ static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
         return 1;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 func_remap(u16 id) {
@@ -38,7 +38,7 @@ static inline u16 func_remap(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return v != 0xFFFF ? v : id;
 }
 
@@ -56,7 +56,7 @@ static inline u16 get_id(void) {
 
 u16 func_09A648F0_game_task(Unk08A62D90 *p) {
     s32 idx = D_089CC438->unk6AF10;
-    u16 k = D_09CE4808[(u8)idx];
+    u16 k = D_09CE4808_game_sub[(u8)idx];
     u16 v;
     s32 i;
     Unk09AC46B0 *e;
@@ -70,8 +70,8 @@ u16 func_09A648F0_game_task(Unk08A62D90 *p) {
             e = get_entry(D_09C121B0_game_task, i);
             if (e != 0) {
                 for (j = 0; j < 15; j++) {
-                    if (D_09CE4E50[j].unk0 == e->unk1E8) {
-                        v = D_09CE4E50[j].unk2;
+                    if (D_09CE4E50_game_sub[j].unk0 == e->unk1E8) {
+                        v = D_09CE4E50_game_sub[j].unk2;
                         if (D_089CC438->unk6AF0E == 0x109) {
                             v = 0x19E9;
                         }

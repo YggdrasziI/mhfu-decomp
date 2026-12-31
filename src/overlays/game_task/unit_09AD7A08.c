@@ -27,7 +27,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Row D_09CD8FB0[];
+extern Row D_09CD8FB0_game_sub[];
 extern s32 D_09BCFB70_game_task[][3];
 extern s32 D_09BCFBC8_game_task[];
 extern s32 D_09BCFBD4_game_task[];
@@ -53,7 +53,7 @@ void func_09AD7A08_game_task(Unk09AC46B0 *arg0, void *arg1, s32 arg2) {
         return;
     }
     id = arg0->unk1E8;
-    row = &D_09CD8FB0[id - 1];
+    row = &D_09CD8FB0_game_sub[id - 1];
     if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {

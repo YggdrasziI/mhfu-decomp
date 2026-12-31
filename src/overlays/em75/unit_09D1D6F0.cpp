@@ -25,8 +25,8 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern s16 D_09D52590_em75[];
 extern s16 D_09D52598_em75[];
 extern char *D_09D52610_em75[];
@@ -243,12 +243,12 @@ void Unk089BF24C::vfunc_20() {
             vec_add3(&tmp, &this->unkA0, &this->unkA0);
         }
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
-        func_09CAD6A8(0x1028, get_mdl(D_09D19760), get_pal(D_09D19760), 0x8B, 0xF, &this->unkA0, &ang,
+        func_09CAD6A8(0x1028, get_mdl(D_09D19760_game_sub), get_pal(D_09D19760_game_sub), 0x8B, 0xF, &this->unkA0, &ang,
                       &scl, D_09D52720_em75, D_09D52758_em75, D_09D52780_em75);
     }
     if (frame_scaled(p, D_09D527A0_em75[this->unk24]) == 1) {
         func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &pos, 0x23);
-        h = func_09C3DA00(D_09D1A060, &pos);
+        h = func_09C3DA00(D_09D1A060_game_sub, &pos);
         pos.y = h < ((UnkObj_A *)this->unkC)->unk2CC ? h : ((UnkObj_A *)this->unkC)->unk2CC;
         pos.y += 5.0f;
         func_09CACF28(0x100C, this->unkC0[0], this->unkC8[0], 6, D_09D527A8_em75[this->unk24], &pos, &this->unkB0, &scl,
@@ -256,7 +256,7 @@ void Unk089BF24C::vfunc_20() {
     }
     if (frame_at(p, 110.0f) == 1) {
         func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &pos, 0x23);
-        h = func_09C3DA00(D_09D1A060, &pos);
+        h = func_09C3DA00(D_09D1A060_game_sub, &pos);
         pos.y = h < ((UnkObj_A *)this->unkC)->unk2CC ? h : ((UnkObj_A *)this->unkC)->unk2CC;
         func_09CACF28(0x100C, this->unkC0[0], this->unkC8[0], D_09D528E0_em75[this->unk24], 0x12, &pos, &this->unkB0, &scl,
                       D_09D52800_em75[this->unk24], D_09D52988_em75[this->unk24], D_09D529D8_em75[this->unk24]);

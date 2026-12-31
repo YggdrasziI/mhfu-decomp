@@ -18,7 +18,7 @@ typedef float f32;
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -60,7 +60,7 @@ void func_09D20430_em01(Unk089BBE7C *p) {
         } else if (func_08864348(78.0f, &p->unk80, 0)) {
             func_09C7F280(p, 0x24, 1, 0);
             func_09C7F280(p, 0x24, 2, 0);
-            func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, 0, 0);
+            func_09B63D30(D_09C18FD0_game_task, p, 0x22, 0, 0, 0, 0);
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;

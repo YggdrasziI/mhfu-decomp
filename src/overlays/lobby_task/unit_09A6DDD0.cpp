@@ -45,7 +45,7 @@ extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09A5242C *D_09A5242C;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern u16 D_09B052F0_lobby_task;
 extern u16 D_09B052F2_lobby_task;
 extern u16 D_09B052F4_lobby_task;
@@ -144,9 +144,9 @@ void Unk09A0FDC4::func_09A6DDD0_lobby_task() {
             } else {
                 msg = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F2_lobby_task);
             }
-            func_09C2B730(D_09CFBC28, 0x82, msg, 0x12);
-            func_09C2B9A8(D_09CFBC28, 0);
-            func_09C2B278(D_09CFBC28);
+            func_09C2B730(D_09CFBC28_game_sub, 0x82, msg, 0x12);
+            func_09C2B9A8(D_09CFBC28_game_sub, 0);
+            func_09C2B278(D_09CFBC28_game_sub);
             func_08834548(D_089CBBEC);
             STATE(this) = 0;
             SET_NEXT(this, func_09A6F7E8_lobby_task);

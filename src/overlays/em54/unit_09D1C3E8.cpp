@@ -53,8 +53,8 @@ extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Unk09D19760 *D_09D19760;
-extern u16 D_09CE4808[];
+extern Unk09D19760 *D_09D19760_game_sub;
+extern u16 D_09CE4808_game_sub[];
 
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09C34320(Unk09D19760 *unused, Col *out);
@@ -181,7 +181,7 @@ static inline void rot_xyz(Mtx *m, f32 x, f32 y, f32 z) {
 
 static inline u16 quest_id(void) {
     u8 idx = D_089CC438->unk6AF10;
-    u16 k = D_09CE4808[idx];
+    u16 k = D_09CE4808_game_sub[idx];
 
     return (k != 0xFFFF) ? k : idx;
 }
@@ -229,8 +229,8 @@ void Unk089BEB90::vfunc_10(Unk09C18FD0_50A0 *a1) {
     if (r == -1) {
         return;
     }
-    mdl = (char *)get_a(D_09D19760, (u8)r);
-    tex = (char *)get_b(D_09D19760, (u8)r);
+    mdl = (char *)get_a(D_09D19760_game_sub, (u8)r);
+    tex = (char *)get_b(D_09D19760_game_sub, (u8)r);
     GE_PUT(0xE7000001);
     white = -1;
     if (a1->unk10 == white) {
@@ -249,7 +249,7 @@ void Unk089BEB90::vfunc_10(Unk09C18FD0_50A0 *a1) {
         k = 2;
         col.w = white;
     } else {
-        func_09C34320(D_09D19760, &col);
+        func_09C34320(D_09D19760_game_sub, &col);
         p = &sub->parts[a1->unk10];
         switch (p->kind) {
         case 1:

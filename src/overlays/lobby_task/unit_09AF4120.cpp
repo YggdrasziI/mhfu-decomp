@@ -16,7 +16,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern s32 func_09C1C108(Unk09CFB898 *);
 
@@ -63,7 +63,7 @@ void Unk089BB09C::vfunc_20() {
     vec_add(&ofs, &this->unk70, &this->unk10);
     switch (this->unk24) {
     case 0:
-        if (func_09C1C108(D_09CFB898) != 2) {
+        if (func_09C1C108(D_09CFB898_game_sub) != 2) {
             this->unk48 &= ~0x10;
             store_pm(this, &Unk09D19760_19030_0::vfunc_24);
             return;
@@ -73,7 +73,7 @@ void Unk089BB09C::vfunc_20() {
         break;
     case 2:
     case 3:
-        if (func_09C1C108(D_09CFB898) != 6) {
+        if (func_09C1C108(D_09CFB898_game_sub) != 6) {
             this->unk48 &= ~0x10;
             store_pm(this, &Unk09D19760_19030_0::vfunc_24);
             return;
@@ -83,14 +83,14 @@ void Unk089BB09C::vfunc_20() {
         this->unkB0.z *= this->unkB0.w;
         break;
     case 4:
-        if (func_09C1C108(D_09CFB898) != 5 && func_09C1C108(D_09CFB898) != 7) {
+        if (func_09C1C108(D_09CFB898_game_sub) != 5 && func_09C1C108(D_09CFB898_game_sub) != 7) {
             this->unk48 &= ~0x10;
             store_pm(this, &Unk09D19760_19030_0::vfunc_24);
             return;
         }
         break;
     case 5:
-        if (func_09C1C108(D_09CFB898) != 2) {
+        if (func_09C1C108(D_09CFB898_game_sub) != 2) {
             this->unk48 &= ~0x10;
             store_pm(this, &Unk09D19760_19030_0::vfunc_24);
             return;

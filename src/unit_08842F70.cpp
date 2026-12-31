@@ -33,10 +33,10 @@ extern f32 D_0893897C[];
 extern f32 D_08938980[];
 extern s32 D_0893B5FC[];
 extern s32 D_0893B608[];
-extern Unk09C121B0 *D_09C121B0;
-extern Unk09CDEF40 D_09CDEF40[];
+extern Unk09C121B0 *D_09C121B0_game_task;
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09CE4708 D_09CE4708[];
+extern Unk09CE4708 D_09CE4708_game_sub[];
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern void func_088444A4(Unk089CBBEC *, Unk09A652A0 *);
@@ -105,7 +105,7 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
     arg2 += (u16)off;
     func_08832B98(arg0, 1);
     for (i = 0; i < 20; i++) {
-        ent = (Unk09AC46B0 *)get_ent(D_09C121B0, i);
+        ent = (Unk09AC46B0 *)get_ent(D_09C121B0_game_task, i);
         if ((u8)func_08844578(arg0, ent) == 0) {
             continue;
         }
@@ -114,7 +114,7 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
             x *= scale;
             y *= scale;
             if (0.0f == z) {
-                Unk09CDEF40 *e = &D_09CDEF40[ent->unk29A];
+                Unk09CDEF40 *e = &D_09CDEF40_game_sub[ent->unk29A];
                 x = sx * (e->unk0 + 0.5f * e->unk10);
                 z = 32.0f;
                 y = sy * (e->unk4 + 0.5f * e->unk14);
@@ -166,13 +166,13 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
         }
     }
     side = arg0->unk578;
-    if (side == (u8)func_088446CC(arg0, *D_09CE4708[D_09A4F060->unk284].areas)) {
+    if (side == (u8)func_088446CC(arg0, *D_09CE4708_game_sub[D_09A4F060->unk284].areas)) {
         x = sx * D_0893897C[idx * 2];
         y = sy * D_08938980[idx * 2];
         func_0882A9DC(arg0, (f32)arg1 + (x - 6.0f), (f32)arg2 + (y - 6.0f), 0x94);
     }
     for (i = 0; i < 20; i++) {
-        ent = (Unk09AC46B0 *)get_ent(D_09C121B0, i);
+        ent = (Unk09AC46B0 *)get_ent(D_09C121B0_game_task, i);
         if ((u8)func_08844578(arg0, ent) == 0) {
             continue;
         }

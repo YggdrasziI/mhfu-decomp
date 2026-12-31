@@ -31,7 +31,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern Unk09A0B544 *D_09A0B544;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern u16 D_089B7EE8;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC434 *D_089CC434;
@@ -200,17 +200,17 @@ void Unk089BAD98::func_09A66C38_arcade_task() {
         this->unk8E = 0;
         D_089CC434->func_088B871C();
         func_0889A008(D_09A0B544);
-        func_09C2B998(D_09CFBC28);
-        func_09C2B730(D_09CFBC28, 2, func_09A6E348_arcade_task(D_089B7EE8), 0x12);
-        func_09C2B9A8(D_09CFBC28, 0);
+        func_09C2B998(D_09CFBC28_game_sub);
+        func_09C2B730(D_09CFBC28_game_sub, 2, func_09A6E348_arcade_task(D_089B7EE8), 0x12);
+        func_09C2B9A8(D_09CFBC28_game_sub, 0);
         this->unk8D = 3;
         memset(D_09A0B544->unk12C8, 0, 8);
         SE3(0x1D);
     case 3:
         if ((s32)(NET_BUSY != 0) == 0) {
-            func_09C2B9A8(D_09CFBC28, 1);
+            func_09C2B9A8(D_09CFBC28_game_sub, 1);
             if (D_08A62C6C & 0x4000) {
-                func_09C2B998(D_09CFBC28);
+                func_09C2B998(D_09CFBC28_game_sub);
                 func_0884D790(D_089CC01C, 0x10, 1);
                 this->unk8D = 4;
                 SE(0x13);
@@ -277,5 +277,5 @@ void Unk089BAD98::func_09A66C38_arcade_task() {
         }
         break;
     }
-    func_09C2B278(D_09CFBC28);
+    func_09C2B278(D_09CFBC28_game_sub);
 }

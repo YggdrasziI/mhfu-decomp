@@ -21,7 +21,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09CDEF40 D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 extern char D_09D32618_em20[];
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);

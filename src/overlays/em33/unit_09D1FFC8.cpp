@@ -14,7 +14,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 #include "unk_objects.h"
 
 extern "C" {
-extern UnkRec1D0_A D_09BB89B0[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 void func_09D1FFC8_em33(Unk09D19760_19030_0 *arg0);
 }
 
@@ -47,7 +47,7 @@ void Unk089BEAD4::vfunc_1C() {
 
     o->unk38 = 0;
     p = o->unkC;
-    s = p->unk220.x / D_09BB89B0[p->unk1E8].unk40[0];
+    s = p->unk220.x / D_09BB89B0_game_task[p->unk1E8].unk40[0];
     vec_set((Vec *)((char *)o + 0x70), s, s, s, 0.0f);
     set_pmf(o);
     this->vfunc_20();

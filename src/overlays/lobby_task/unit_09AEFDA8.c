@@ -24,7 +24,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern u16 D_09B054D0_lobby_task;
 extern u16 D_09B054D2_lobby_task;
 extern u16 D_09B054DA_lobby_task;
@@ -74,7 +74,7 @@ void func_09AEFDA8_lobby_task(Unk09B22D70_D80C *m) {
                 }
             }
             if (func_0884FB38(D_089CC438, 7) == 1) {
-                if ((s8)func_09C1B600(D_09CFB898) >= m->unkA) {
+                if ((s8)func_09C1B600(D_09CFB898_game_sub) >= m->unkA) {
                     LOCK_LINES(m, i)
                     m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
                 } else {
@@ -97,7 +97,7 @@ void func_09AEFDA8_lobby_task(Unk09B22D70_D80C *m) {
             } else if (m->unkA == 1) {
                 LOCK_LINES(m, i)
                 m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
-            } else if ((s8)func_09C1B600(D_09CFB898) >= m->unkA) {
+            } else if ((s8)func_09C1B600(D_09CFB898_game_sub) >= m->unkA) {
                 LOCK_LINES(m, i)
                 m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
             } else {
@@ -108,7 +108,7 @@ void func_09AEFDA8_lobby_task(Unk09B22D70_D80C *m) {
         break;
     case 1:
         func_09AF13E8_lobby_task(m);
-        if ((s8)func_09C1B600(D_09CFB898) == 1) {
+        if ((s8)func_09C1B600(D_09CFB898_game_sub) == 1) {
             LOCK_LINES(m, i)
             m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DC_lobby_task);
         } else {

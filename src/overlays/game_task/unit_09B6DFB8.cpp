@@ -13,7 +13,7 @@ typedef float f32;
 
 extern "C" {
 
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
@@ -125,8 +125,8 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g) { return &g->unk19460[0]; }
 void Unk089BD3A0::func_09B6DFB8_game_task() {
     Mtx m;
     Mtx half;
-    char *mdl = (char *)get_a(D_09D19760);
-    char *tex = (char *)get_b(D_09D19760);
+    char *mdl = (char *)get_a(D_09D19760_game_sub);
+    char *tex = (char *)get_b(D_09D19760_game_sub);
     s32 i;
     f32 x, y, z;
 

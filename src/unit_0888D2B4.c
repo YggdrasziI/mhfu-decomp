@@ -12,7 +12,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Vec *, Vec *, u16);
 
 static inline void vec_copy(Vec *d, Vec *s) {
@@ -28,7 +28,7 @@ u8 func_0888D2B4(Unk089CBBE4_B0 *arg0) {
     Vec a;
     Vec b;
     Unk089CBBE4_B0_A0_0 *p = &arg0->unkA0.view0;
-    if ((u8)func_09C3E2D0(D_09D1A060, &p->unk50, &p->unk40, &hit, 0x8009) != 0) {
+    if ((u8)func_09C3E2D0(D_09D1A060_game_sub, &p->unk50, &p->unk40, &hit, 0x8009) != 0) {
         vec_copy(&a, &hit);
         vec_copy(&b, &p->unk40);
         a.y = 0.0f;

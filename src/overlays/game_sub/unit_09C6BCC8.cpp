@@ -26,7 +26,7 @@ typedef float f32;
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern s16 D_09CE9D30_game_sub[];
 extern Unk089BDD50 *func_09C2E478_game_sub(Unk09D19760 *);
 extern void func_09AB36E8(Unk09C121B0 *, Unk09AB38F0_1 *);
@@ -112,7 +112,7 @@ void func_09C6BCC8_game_sub(UnkObj_A *ent, u8 a, s32 b) {
                 o->unk1E0.unk16 = o->unk2A;
                 o->unk1E0.unk1C = D_09CE9D30_game_sub[o->unk2A];
                 *(u16 *)&o->unk1E0.unk18 = o->unkC->unk29A;
-                func_09AB36E8(D_09C121B0, &o->unk1E0);
+                func_09AB36E8(D_09C121B0_game_task, &o->unk1E0);
             }
             g = D_09D19760_game_sub;
             o->unk8 = 0;

@@ -4,7 +4,7 @@
  * Draws one page of seven lines of a list box: either the names of the
  * 4-byte entries at +0xBC28 (0x1A2 ends the list; a bit mask in arg1 marks
  * the lines to highlight) or, in mode 1 (+0x10), the first names of
- * D_09B05A18. Then the page number and, outside mode 1, a caption built from
+ * D_09B05A18_lobby_task. Then the page number and, outside mode 1, a caption built from
  * the selected entry.
  *
  * Optimized for speed: the loops step pointers and are tested at the bottom.
@@ -53,11 +53,11 @@ extern char D_089B8554;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B055A2;
-extern u16 D_09B056D0[];
-extern u16 D_09B05A18[];
-extern u16 D_09B05AD8[];
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B05560_lobby_task[];
+extern u16 D_09B056D0_lobby_task[];
+extern u16 D_09B05A18_lobby_task[];
+extern u16 D_09B05AD8_lobby_task[];
 
 extern int sprintf(char *, char *, ...);
 extern void func_08825DA8(Unk089CBBEC *);
@@ -120,7 +120,7 @@ void func_088F5C88(Unk09A5242C *arg0, u32 *arg1) {
             if (id == 0x1A2) {
                 break;
             }
-            names[count] = D_09B056D0[id];
+            names[count] = D_09B056D0_lobby_task[id];
             if (!((1 << (id & 0x1F)) & arg1[id >> 5])) {
                 flags[count] = 1;
             } else {
@@ -130,7 +130,7 @@ void func_088F5C88(Unk09A5242C *arg0, u32 *arg1) {
     } else {
         for (k = 0; k < 7; k++, idx++) {
             if (idx < arg0->unk18) {
-                names[count] = D_09B05A18[idx];
+                names[count] = D_09B05A18_lobby_task[idx];
                 count++;
             }
         }
@@ -141,7 +141,7 @@ void func_088F5C88(Unk09A5242C *arg0, u32 *arg1) {
     temp->unk534 = 0xC;
     func_08890E08(D_08A631A8, 3);
     func_08825DA8((Unk089CBBEC *)temp);
-    func_0882F580(D_089CBBEC, &box, func_09A7B790(D_09B22D70, D_09B055A2), arg0->unk11, 0xFF, 1);
+    func_0882F580(D_089CBBEC, &box, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[33]), arg0->unk11, 0xFF, 1);
     func_08891474(D_08A631A8, box.unk0 + 0x3F, box.unk2 + 8, &D_089B8554, arg0->unk14 + 1, arg0->unk1C);
     if (arg0->unk1C > 1) {
         func_0882E6F0(D_089CBBEC, box.unk0, (u16) (box.unk2 + 8), 0x6C, 0xF0);
@@ -164,10 +164,10 @@ void func_088F5C88(Unk09A5242C *arg0, u32 *arg1) {
         return;
     }
     if (M->entries[idx].count != 0) {
-        fmt = func_09A7B790(D_09B22D70, D_09B05AD8[M->entries[idx].kind]);
+        fmt = func_09A7B790(D_09B22D70_lobby_task, D_09B05AD8_lobby_task[M->entries[idx].kind]);
         sprintf(text, fmt, M->entries[idx].count);
     } else {
-        fmt = func_09A7B790(D_09B22D70, D_09B05AD8[M->entries[idx].kind]);
+        fmt = func_09A7B790(D_09B22D70_lobby_task, D_09B05AD8_lobby_task[M->entries[idx].kind]);
         sprintf(text, fmt);
     }
     switch (D_08A631A0->unkF7A574) {

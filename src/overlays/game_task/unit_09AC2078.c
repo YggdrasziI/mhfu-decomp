@@ -18,7 +18,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern s32 func_09C400D0(Unk09D1A060 *a0, char *pos, f32 *out, void *rec);
 extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
@@ -32,7 +32,7 @@ u8 *func_09AC2078_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
         if (self->unk29A == D_089CC438->unk6AF0E) {
-            if (func_09C400D0(D_09D1A060, (char *)&self->unk200, &out, rec) != 0) {
+            if (func_09C400D0(D_09D1A060_game_sub, (char *)&self->unk200, &out, rec) != 0) {
                 break;
             }
         }

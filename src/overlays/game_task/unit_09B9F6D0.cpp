@@ -43,7 +43,7 @@ static inline void vec_mul(Vec *b, Vec *a, Vec *dst) {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09C0B758_game_task[];
 extern char D_09C0B7A0_game_task[];
 extern char D_09C0B7D8_game_task[];
@@ -66,7 +66,7 @@ void Unk089BDAB0::func_09B9F6D0_game_task() {
     vec_mul(&scale, &this->unk100, &this->unk100);
     this->unk120 += this->unk124;
     if (this->unkF6 % 4 == 0) {
-        base = D_09D19760;
+        base = D_09D19760_game_sub;
         a = (char *)&base->unk19040[0];
         b = (char *)&base->unk19460[0];
         vec_set(&zero, 0.0f, 0.0f, 0.0f, 0.0f);

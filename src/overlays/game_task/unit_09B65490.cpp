@@ -7,7 +7,7 @@
 #pragma exceptions off
 
 /* func_09B65490_game_task: if func_08865BAC accepts the entity, allocates a
- * 0x130-byte object from the heap at D_09C18FD0 + 0x5000, clears it, builds it
+ * 0x130-byte object from the heap at D_09C18FD0_game_task + 0x5000, clears it, builds it
  * (func_09B67158_game_task placement, func_09B902D0_game_task) and initialises it with
  * func_09B90380_game_task. */
 

@@ -31,7 +31,7 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04F42_lobby_task;
 extern u16 D_09B04F44_lobby_task;
@@ -63,19 +63,19 @@ static inline s32 busy(void) {
 void Unk09A0FDC4::func_09A71740_lobby_task() {
     switch (STATE(this)) {
     case 0:
-        if (func_09C1BF98(D_09CFB898) == 0) {
+        if (func_09C1BF98(D_09CFB898_game_sub) == 0) {
             this->unk73 = 0;
             STATE(this) = STATE(this) + 1;
         }
         break;
     case 1: {
-        s32 item = func_09C1BFA0(D_09CFB898);
+        s32 item = func_09C1BFA0(D_09CFB898_game_sub);
 
         if (item == 0) {
             func_088307BC(D_089CBBEC, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04F44_lobby_task));
             STATE(this) = 10;
         } else {
-            s32 price = func_09C1BFE8(D_09CFB898, item);
+            s32 price = func_09C1BFE8(D_09CFB898_game_sub, item);
 
             if (D_089CC438->unk4A0.unk69250 < price) {
                 func_088307BC(D_089CBBEC, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04F42_lobby_task));
@@ -113,7 +113,7 @@ void Unk09A0FDC4::func_09A71740_lobby_task() {
         break;
     }
     case 11:
-        if (func_09C1BF98(D_09CFB898) == 0) {
+        if (func_09C1BF98(D_09CFB898_game_sub) == 0) {
             *(s32 *)D_09B22D70_lobby_task = 0;
             STATE(this) = 0;
             {

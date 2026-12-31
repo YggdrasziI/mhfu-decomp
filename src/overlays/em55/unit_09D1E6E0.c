@@ -14,7 +14,7 @@ typedef int s32;
 typedef float f32;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
@@ -34,25 +34,25 @@ void func_09D1E6E0_em55(Unk09AC46B0 *p, s16 k, u8 type, f32 scale, s32 flags) {
             func_08813024(D_089CBBE4, 2, (UnkObj_A *)p, 2);
         }
         if (flags & 1) {
-            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, &v, 9);
+            func_09B63C58(D_09C18FD0_game_task, (UnkObj_A *)p, &v, 9);
             switch ((s16)k) {
             case 0x1A:
-                func_09B65740(D_09C18FD0, p, 0x12);
+                func_09B65740(D_09C18FD0_game_task, p, 0x12);
                 break;
             case 0x16:
-                func_09B65740(D_09C18FD0, p, 0x13);
+                func_09B65740(D_09C18FD0_game_task, p, 0x13);
                 break;
             case 0x12:
-                func_09B65740(D_09C18FD0, p, 0x14);
+                func_09B65740(D_09C18FD0_game_task, p, 0x14);
                 break;
             case 0x1E:
-                func_09B65740(D_09C18FD0, p, 0x15);
+                func_09B65740(D_09C18FD0_game_task, p, 0x15);
                 break;
             case 6:
-                func_09B65740(D_09C18FD0, p, 0x16);
+                func_09B65740(D_09C18FD0_game_task, p, 0x16);
                 break;
             case 0xA:
-                func_09B65740(D_09C18FD0, p, 0x17);
+                func_09B65740(D_09C18FD0_game_task, p, 0x17);
                 break;
             }
         }

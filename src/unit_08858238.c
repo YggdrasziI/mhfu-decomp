@@ -61,7 +61,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern Unk09CD01E0 D_09CD01E0[];
+extern Unk09CD01E0 D_09CD01E0_game_sub[];
 
 void func_08858238(Unk089CC438 *arg0, Rec *arg1, s32 arg2) {
     u8 mac[8];
@@ -90,15 +90,15 @@ void func_08858238(Unk089CC438 *arg0, Rec *arg1, s32 arg2) {
     } else {
         arg1->unk16 = arg1->unk3 - 1;
         if (arg1->unk16 != 0) {
-            arg1->unk26 = D_09CD01E0[(u8)((arg1->unk16 & 0xFF) - 1)].unk0;
+            arg1->unk26 = D_09CD01E0_game_sub[(u8)((arg1->unk16 & 0xFF) - 1)].unk0;
         } else {
             arg1->unk26 = 0;
         }
         arg1->unk2A = 3500;
-        arg1->unk18 = (u16)(D_09CD01E0[arg1->unk16].unk2 + 10);
-        arg1->unk1C = (u16)(D_09CD01E0[arg1->unk16].unk3 + 10);
-        arg1->unk29 = (u16)(D_09CD01E0[arg1->unk16].unk5 + 11);
-        arg1->unk28 = (u16)(D_09CD01E0[arg1->unk16].unk4 + 100);
+        arg1->unk18 = (u16)(D_09CD01E0_game_sub[arg1->unk16].unk2 + 10);
+        arg1->unk1C = (u16)(D_09CD01E0_game_sub[arg1->unk16].unk3 + 10);
+        arg1->unk29 = (u16)(D_09CD01E0_game_sub[arg1->unk16].unk5 + 11);
+        arg1->unk28 = (u16)(D_09CD01E0_game_sub[arg1->unk16].unk4 + 100);
         arg1->unk4B = func_088900C4(D_08A631A0, 1) % 16;
         if (func_088900C4(D_08A631A0, 1) & 1) {
             arg1->unk2C = 0;

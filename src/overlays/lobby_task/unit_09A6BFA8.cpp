@@ -27,9 +27,9 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern Unk08A62D90 *D_08A62D90;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk09B23690 *D_09B23690_lobby_task;
 extern Unk089CC438 *D_089CC438;
 
@@ -54,9 +54,9 @@ void Unk09A0FDC4::func_09A6BFA8_lobby_task() {
     func_0884B284(D_089CBFFC);
     func_09A79938_lobby_task(D_09B22D70_lobby_task);
     D_09B22D70_lobby_task->unk24 = -1;
-    func_09C2B270(D_09CFBC28);
+    func_09C2B270(D_09CFBC28_game_sub);
     func_08885E00(D_08A62D90);
-    func_09C1AD18(D_09CFB898);
+    func_09C1AD18(D_09CFB898_game_sub);
     func_09A7C898_lobby_task(D_09B23690_lobby_task);
     func_08852A50(D_089CC438);
     func_08852A60(D_089CC438);

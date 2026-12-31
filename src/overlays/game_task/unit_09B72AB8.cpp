@@ -35,7 +35,7 @@ extern "C" {
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Vec3 D_09BFEDB0_game_task[2];
 extern Vec3 D_09BFEDC8_game_task[2];
 extern Vec3 D_09BFEDE0_game_task[6];
@@ -99,8 +99,8 @@ void Unk089BD3A0::func_09B72AB8_game_task(Unk09C18FD0_50A0 *part) {
     if ((s32)(this->unk18 == cur_id(D_089CC438)) != 0) {
         if (sub->b1 < 3) {
             idx = part->unk10;
-            mdl = &D_09D19760->unk19040[0];
-            pal = &D_09D19760->unk19460[0];
+            mdl = &D_09D19760_game_sub->unk19040[0];
+            pal = &D_09D19760_game_sub->unk19460[0];
             side = ((s16 *)&sub->ent[idx])[0] & 1;
             i = 0;
             do {

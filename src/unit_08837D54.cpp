@@ -32,8 +32,8 @@ extern "C" {
 
 
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B04E1E;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B04E1E_lobby_task;
 extern char D_0893B278;
 extern char D_0893B280;
 extern char D_0893B28C;
@@ -71,13 +71,13 @@ void func_08837D54(Unk089CBBEC *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     switch (n) {
     case 0:
-        sprintf(text, &D_0893B278, arg3 + 1, func_09A7B790(D_09B22D70, D_09B04E1E), arg4);
+        sprintf(text, &D_0893B278, arg3 + 1, func_09A7B790(D_09B22D70_lobby_task, D_09B04E1E_lobby_task), arg4);
         break;
     case 1:
-        sprintf(text, &D_0893B280, arg3 + 1, func_09A7B790(D_09B22D70, D_09B04E1E), arg4);
+        sprintf(text, &D_0893B280, arg3 + 1, func_09A7B790(D_09B22D70_lobby_task, D_09B04E1E_lobby_task), arg4);
         break;
     case 2:
-        sprintf(text, &D_0893B28C, arg3 + 1, func_09A7B790(D_09B22D70, D_09B04E1E), arg4);
+        sprintf(text, &D_0893B28C, arg3 + 1, func_09A7B790(D_09B22D70_lobby_task, D_09B04E1E_lobby_task), arg4);
         break;
     }
     func_08890DE8(D_08A631A8, 0xE, 0xE);

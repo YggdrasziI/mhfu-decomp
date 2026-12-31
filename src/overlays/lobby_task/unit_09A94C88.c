@@ -15,7 +15,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern u16 D_09B04D38_lobby_task[];
 
 extern u16 func_09C2ABC8(Unk09CFBBF0 *);
@@ -38,7 +38,7 @@ void func_09A94C88_lobby_task(Unk09B22D70_12C5C *arg0) {
     {
         s8 rate[6] = { 7, 2, 2, 3, 1, 1 };
 
-        r = func_09C2ABC8(D_09CFBBF0) & 0xF;
+        r = func_09C2ABC8(D_09CFBBF0_game_sub) & 0xF;
         for (i = 0; i < 6; i++) {
             if (r < rate[i]) {
                 p->unk2 = i;

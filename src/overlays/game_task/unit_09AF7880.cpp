@@ -21,8 +21,8 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern "C" {
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void func_09AD37F8_game_task(Unk09AC46B0 *o, s16 n);
@@ -46,7 +46,7 @@ static inline bool is_plain(u16 id) {
     if (id == 0xFFFF) {
         return true;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 map_id(u16 id) {
@@ -55,7 +55,7 @@ static inline u16 map_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : id;
 }
 

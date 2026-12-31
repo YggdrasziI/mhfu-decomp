@@ -18,7 +18,7 @@ extern "C" {
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
@@ -140,8 +140,8 @@ void Unk089BD548::vfunc_10(Unk09C18FD0_50A0 *p) {
     }
     n = D_09A4F060->unk0->vfunc_28()->unk14[0];
     if (this->unk8A < 3) {
-        char *mdl2 = (char *)&D_09D19760->unk19040[0];
-        UnkObj_A_70 *tex2 = &D_09D19760->unk19460[0];
+        char *mdl2 = (char *)&D_09D19760_game_sub->unk19040[0];
+        UnkObj_A_70 *tex2 = &D_09D19760_game_sub->unk19460[0];
 
         ge_cmd(0xDBFF8007);
         mtx_identity(&m);

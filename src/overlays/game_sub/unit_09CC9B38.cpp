@@ -34,7 +34,7 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern void func_09CB22F8_game_sub(Vec *, s32, s32, f32, char *);
@@ -194,7 +194,7 @@ void Unk089BE550::vfunc_18() {
     }
     if (this->unk34->unk0 == 0) {
         func_09CB22F8_game_sub(&this->unk40, 0xF, 0x96, 0.7f, 0);
-        func_09B65DE0(D_09C18FD0, &this->unk40, 1, 0x82);
+        func_09B65DE0(D_09C18FD0_game_task, &this->unk40, 1, 0x82);
     } else if (this->unk34->unk0 == 1) {
         this->unk3A = 0;
         this->unk3C = 0.8f + 0.01f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 40);

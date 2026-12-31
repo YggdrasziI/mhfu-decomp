@@ -19,7 +19,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08821890(Unk089CBBEC *, void *);
@@ -51,7 +51,7 @@ void func_08838894(Unk089CBBEC *arg0, char *arg1, Unk089CC438_4C0 *arg2, s32 arg
     buf[0] = 0;
     if (arg2 != 0) {
         func_08821890((Unk089CBBEC *)arg0, arg1);
-        func_09AE9780((Unk09B22D70_A888 *)(&D_09B22D70->unkA888), arg1);
+        func_09AE9780((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), arg1);
         if (arg2->unk1 != 5 && arg2->unk1 != 6) {
             if (func_08826EF4(arg0, (UnkObj_A *)arg1, arg2) == 0) {
                 return;
@@ -68,7 +68,7 @@ void func_08838894(Unk089CBBEC *arg0, char *arg1, Unk089CC438_4C0 *arg2, s32 arg
                 break;
             }
             a = func_088D8DF4(arg1, *e);
-            r = func_09AE99E8(&D_09B22D70->unkA888, *e);
+            r = func_09AE99E8(&D_09B22D70_lobby_task->unkA888, *e);
             if (r == 0) {
                 if (a > 0) {
                     *p = 0xE;
@@ -76,7 +76,7 @@ void func_08838894(Unk089CBBEC *arg0, char *arg1, Unk089CC438_4C0 *arg2, s32 arg
                     *p = 2;
                 }
             } else if (r != (u8)arg1[(u8)i + 0x676]) {
-                b = func_09AE9818((Unk09B22D70_A888 *)(&D_09B22D70->unkA888), *e, (char *)arg0 + 0x11CA, (char *)arg0 + 0x11BE);
+                b = func_09AE9818((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), *e, (char *)arg0 + 0x11CA, (char *)arg0 + 0x11BE);
                 if (b < a) {
                     *p = 4;
                 } else if (b > a) {

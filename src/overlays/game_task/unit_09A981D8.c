@@ -27,7 +27,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_088D18F0(char *, float *, s32);
@@ -325,7 +325,7 @@ void func_09A981D8_game_task(Unk09A652A0 *o, u16 mode) {
         flag = 0;
         break;
     }
-    p = &D_09D19760->unk19040[0];
+    p = &D_09D19760_game_sub->unk19040[0];
     if (n != 0) {
         f32 z = o->unk200.z;
         f32 y = o->unk2CC;

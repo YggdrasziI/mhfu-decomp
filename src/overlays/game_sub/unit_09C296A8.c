@@ -7,7 +7,7 @@
 #include "unk_game.h"
 
 /* func_09C296A8_game_sub: clears the 32 (id, num) slots at D_089CC438 + 0x390,
- * picks a kind from the u16 at D_09B23948 + 8 (jump table), a count from
+ * picks a kind from the u16 at D_09B23948_lobby_task + 8 (jump table), a count from
  * counts[kind] plus a random bit, a rank 0..2 from a percent roll against
  * rates[kind], a 6-byte entry table from flag tests (func_09C19580_game_sub),
  * then fills `count` slots with entries drawn by weight w[rank]. */
@@ -26,7 +26,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09B22D70_12B58 *D_09B23948;
+extern Unk09B22D70_12B58 *D_09B23948_lobby_task;
 extern Unk09CFB798 *D_09CFB798_game_sub;
 extern Entry D_09CD0B18_game_sub[];
 extern Entry D_09CD0A48_game_sub[];
@@ -55,7 +55,7 @@ void func_09C296A8_game_sub(void)
         D_089CC438->unk390[i].unk0 = 0;
         *(u16 *)&D_089CC438->unk390[i].unk2 = 0;
     }
-    switch (D_09B23948->unk8) {
+    switch (D_09B23948_lobby_task->unk8) {
     case 0x54:
     case 0x5A:
     case 0x5B:

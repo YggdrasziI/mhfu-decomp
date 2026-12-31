@@ -13,7 +13,7 @@ typedef int s32;
 typedef float f32;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern u8 func_08865BAC(UnkObj_A *);
@@ -29,7 +29,7 @@ void func_09D1E888_em55(Unk089BEE08 *arg0, s16 arg1) {
     if (func_08865BAC(arg0)) {
         func_08865F24(arg0, &v, arg1);
         v.y = arg0->unk2CC;
-        func_09B63C58(D_09C18FD0, arg0, &v, 9);
+        func_09B63C58(D_09C18FD0_game_task, arg0, &v, 9);
         func_08813024(D_089CBBE4, 2, arg0, 2);
     }
 }

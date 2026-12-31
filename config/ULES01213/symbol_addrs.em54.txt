@@ -45,3 +45,6 @@ D_09D423D8_em54 = 0x09D423D8;
 D_09D42870_em54 = 0x09D42870;
 D_09D42B28_em54 = 0x09D42B28;
 D_09D42CC0_em54 = 0x09D42CC0;
+// Pieces of tables, and variables of other modules, as the C names them.
+D_09BC93F0_game_task = 0x09BC93F0;
+D_09BCA960_game_task = 0x09BCA960;

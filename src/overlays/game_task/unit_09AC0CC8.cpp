@@ -23,7 +23,7 @@ static inline s32 flag_bit0(Unk088CE05C *o) {
 
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08865C88(UnkObj_A *, s32);
 extern s32 func_09C33678(Unk09D19760 *, UnkObj_A *);
@@ -60,7 +60,7 @@ u8 *func_09AC0CC8_game_task(Unk09AC46B0 *self, u8 *p) {
                     break;
                 }
                 if (func_08865C88(o, 0x80000) != 0
-                    && (u8)func_09C33678(D_09D19760, o) == 1) {
+                    && (u8)func_09C33678(D_09D19760_game_sub, o) == 1) {
                     found = 1;
                     *bp++ = i;
                     n++;

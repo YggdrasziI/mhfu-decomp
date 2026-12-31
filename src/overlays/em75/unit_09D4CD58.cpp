@@ -39,7 +39,7 @@ typedef struct Mdl {
 extern "C" {
 
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_09C34320(Unk09D19760 *unused, Ucol *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec3 *trans, u16 order, Mtx *m);
@@ -80,10 +80,10 @@ void Unk089BF43C::vfunc_10(Unk09C18FD0_50A0 *a1) {
 
     switch (this->unkD) {
     case 1:
-        mdl = (Mdl *)((char *)&D_09D19760->unk19040[0]);
-        tex = (char *)&D_09D19760->unk19460[0];
+        mdl = (Mdl *)((char *)&D_09D19760_game_sub->unk19040[0]);
+        tex = (char *)&D_09D19760_game_sub->unk19460[0];
         idx = func_08862768((UnkObj_A_50_0 *)mdl->w0, 0x29, 0);
-        func_09C34320(D_09D19760, &col);
+        func_09C34320(D_09D19760_game_sub, &col);
         mat = &mdl->mat[*idx];
         c0 = mat->c0.w;
         c4 = mat->c4.w;
@@ -97,8 +97,8 @@ void Unk089BF43C::vfunc_10(Unk09C18FD0_50A0 *a1) {
         break;
     case 3:
         r = func_088DE060(D_09A4F0D0, *(u8 *)(((char *)((char *)((void *)this->unk10))) + 0x1E8));
-        mdl = (Mdl *)get_a(D_09D19760, (u8)r);
-        tex = (char *)get_b(D_09D19760, (u8)r);
+        mdl = (Mdl *)get_a(D_09D19760_game_sub, (u8)r);
+        tex = (char *)get_b(D_09D19760_game_sub, (u8)r);
         vec_mul((Vec *)(f32 *)&this->unkA0, &this->unk140, &scale);
         func_08861E9C(&scale, &this->unk120, (Vec3 *)&a1->unk20, 6, &m2);
         func_08862354(&m2, mdl->mtx);

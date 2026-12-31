@@ -38,11 +38,11 @@ typedef struct Rec {
 #include "unk_types_game_task.h"
 
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk089CC438 *D_089CC438;
-extern u16 D_09CE4808[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern u8 *func_09AC32C8_game_task(Unk09AC46B0 *, u8);
@@ -101,7 +101,7 @@ static inline f32 vec_dist_xz(Vec *a, Vec *b) {
 }
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
-    if (D_09CE4808[g->unk284] == 0xFFFF) {
+    if (D_09CE4808_game_sub[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -113,13 +113,13 @@ static inline u16 map_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : id;
 }
 
 static inline u16 base_id(char *g, u16 id) {
     s32 f = cur_flag((Unk09A4F060 *)g);
-    if (f == D_09CE5008[id]) {
+    if (f == D_09CE5008_game_sub[id]) {
         return id;
     }
     return map_id(id);
@@ -131,13 +131,13 @@ static inline u16 map_x(u32 id, u16 d, s32 e) {
     if (e == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[d];
+    v = D_09CE5220_game_sub[d];
     return (v != 0xFFFF) ? v : id;
 }
 
 static inline u16 base_x(Unk09A4F060 *g, u32 id, u16 d, s32 e) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[d]) {
+    if (f == D_09CE5008_game_sub[d]) {
         return id;
     }
     return map_x(id, d, e);
@@ -153,7 +153,7 @@ static inline u16 conv_id(s32 v, u16 id) {
 }
 
 static inline s32 cur_flag2(void) {
-    if (D_09CE4808[D_09A4F060->unk284] == 0xFFFF) {
+    if (D_09CE4808_game_sub[D_09A4F060->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -161,7 +161,7 @@ static inline s32 cur_flag2(void) {
 
 static inline u16 base_id2(u16 id) {
     s32 f = cur_flag2();
-    if (f == D_09CE5008[id]) {
+    if (f == D_09CE5008_game_sub[id]) {
         return id;
     }
     return map_id(id);
@@ -277,7 +277,7 @@ u8 *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
             if (items->h10 != 0) {
                 vec_set(&a, o->unk200.x, o->unk200.y + h, o->unk200.z, 0.0f);
                 vec_set(&b, items->x, items->y + h, items->z, 0.0f);
-                if ((u8)func_09C3E2D0(D_09D1A060, &a, &b, &hit, o->unk27C) == 0) {
+                if ((u8)func_09C3E2D0(D_09D1A060_game_sub, &a, &b, &hit, o->unk27C) == 0) {
                     found = 1;
                     break;
                 }

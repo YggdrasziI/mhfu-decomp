@@ -22,7 +22,7 @@ extern Unk09C06040 D_09C06040_game_task[];
 extern char D_09C05EB8_game_task[];
 extern UnkRec28_B *D_09C05D18_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 
@@ -223,7 +223,7 @@ void Unk089BD72C::func_09B8E808_game_task() {
     } else {
         this->func_09B67BB8_game_task();
     }
-    f = func_09C3FB70(D_09D1A060, (Vec *)(&this->unk40), 0);
+    f = func_09C3FB70(D_09D1A060_game_sub, (Vec *)(&this->unk40), 0);
     if (this->unk40.y <= f) {
         this->unk1D = 0;
         set_1D0(this);

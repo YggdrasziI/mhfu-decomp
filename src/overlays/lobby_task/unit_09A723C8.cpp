@@ -25,7 +25,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern void func_08813DAC(Unk089CBBE4 *);
@@ -65,8 +65,8 @@ void Unk09A0FDC4::func_09A723C8_lobby_task() {
             func_08885494(D_08A62D8C, 3, i | 0x40, -1, 0);
         }
         func_09AB20D8_lobby_task((char *)o, 3);
-        func_09C1C0F0(D_09CFB898, 3);
-        func_09C1C088(D_09CFB898, 0x98);
+        func_09C1C0F0(D_09CFB898_game_sub, 3);
+        func_09C1C088(D_09CFB898_game_sub, 0x98);
         func_08813DAC(D_089CBBE4);
         func_08813560(D_089CBBE4, 0x54, 0, 0);
         func_0884D7C8(D_089CC01C, 4, 0);
@@ -74,14 +74,14 @@ void Unk09A0FDC4::func_09A723C8_lobby_task() {
         break;
     case 1:
         if (busy() == 0) {
-            func_09C1C020(D_09CFB898);
+            func_09C1C020(D_09CFB898_game_sub);
             func_09AB20D8_lobby_task((char *)o, 8);
             STATE(this) += 1;
         } else {
             break;
         }
     case 2:
-        if (func_09C1BF98(D_09CFB898) == 0) {
+        if (func_09C1BF98(D_09CFB898_game_sub) == 0) {
             {
                 PMF pm = &Unk09A0FDC4::func_09A72690_lobby_task;
 

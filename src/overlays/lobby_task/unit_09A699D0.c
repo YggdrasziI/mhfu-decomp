@@ -13,7 +13,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
@@ -25,7 +25,7 @@ s32 func_09A699D0_lobby_task(Unk09B22D70_DA88 *p) {
 
     if (keys & 0x4000) {
         p->unkB = 0;
-        if ((u8)func_09C1B888(D_09CFB898) == 1) {
+        if ((u8)func_09C1B888(D_09CFB898_game_sub) == 1) {
             p->unkB |= 3;
         }
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);

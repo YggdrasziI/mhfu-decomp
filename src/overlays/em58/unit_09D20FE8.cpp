@@ -14,8 +14,8 @@ typedef float f32;
 
 extern "C" {
 extern s8 D_089AA1C8[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
@@ -31,7 +31,7 @@ static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
         return 1;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 func_remap(u16 id) {
@@ -39,7 +39,7 @@ static inline u16 func_remap(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return v != 0xFFFF ? v : id;
 }
 

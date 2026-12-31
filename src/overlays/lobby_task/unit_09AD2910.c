@@ -17,7 +17,7 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C1B7B0(Unk09CFB898 *, s32, s32);
 extern void func_09AD2B00_lobby_task(Unk089BB034 *);
@@ -43,7 +43,7 @@ void func_09AD2910_lobby_task(Unk089BB034 *p) {
         p->unk488 = 1.0f;
         p->unk4EE = 0;
         p->unk200.x = 4900.0f + 65.0f * p->unk1E6;
-        func_09C1B7B0(D_09CFB898, p->unk1E6, 1);
+        func_09C1B7B0(D_09CFB898_game_sub, p->unk1E6, 1);
         if (*(s8 *)(&((Unk089CC438_696FC *)D_089CC438->unk4A0.unk69254.unk8)[p->unk1E6].unk0) == 3) {
             p->unk4FB = 1;
             p->unk200.y = 90.0f;
@@ -58,8 +58,8 @@ void func_09AD2910_lobby_task(Unk089BB034 *p) {
         for (i = 0; i < 5; i++) {
             s32 k = (base + i) % 5;
             s32 bit = 1 << k;
-            if ((D_09CFB898->unk1 & bit) == 0) {
-                D_09CFB898->unk1 |= bit;
+            if ((D_09CFB898_game_sub->unk1 & bit) == 0) {
+                D_09CFB898_game_sub->unk1 |= bit;
                 p->unk1D7 = k;
                 break;
             }

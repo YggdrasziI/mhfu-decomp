@@ -13,7 +13,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
@@ -35,17 +35,17 @@ void func_09D28738_em75(Unk089BB69C *p, s32 arg1) {
             func_09AC5228(p, 0x11, 1, 0x3C);
             p->unk1D5++;
             if (p->unk1E8 == 0x51) {
-                func_09B661E8(D_09C18FD0, p, 0x1F);
+                func_09B661E8(D_09C18FD0_game_task, p, 0x1F);
             } else {
-                func_09B661E8(D_09C18FD0, p, 6);
+                func_09B661E8(D_09C18FD0_game_task, p, 6);
             }
         } else if (p->unk324[0] == 0x3F5) {
             func_09AC5228(p, 0x11, 1, 0x56);
             p->unk1D5++;
             if (p->unk1E8 == 0x51) {
-                func_09B661E8(D_09C18FD0, p, 0x1F);
+                func_09B661E8(D_09C18FD0_game_task, p, 0x1F);
             } else {
-                func_09B661E8(D_09C18FD0, p, 6);
+                func_09B661E8(D_09C18FD0_game_task, p, 6);
             }
         } else {
             func_09AC5228(p, 0x11, 0, 0);
@@ -71,17 +71,17 @@ void func_09D28738_em75(Unk089BB69C *p, s32 arg1) {
         if (p->unk1E8 == 0x51) {
             if (func_08864348(40.0f, &p->unk80, 0)) {
                 p->unk1D5++;
-                func_09B661E8(D_09C18FD0, p, 0x1F);
+                func_09B661E8(D_09C18FD0_game_task, p, 0x1F);
             }
         } else if (p->unk1E8 == 0x4B) {
             if (func_08864348(40.0f, &p->unk80, 0)) {
                 p->unk1D5++;
-                func_09B661E8(D_09C18FD0, p, 6);
+                func_09B661E8(D_09C18FD0_game_task, p, 6);
             }
         } else {
             if (func_08864348(70.0f, &p->unk80, 0)) {
                 p->unk1D5++;
-                func_09B661E8(D_09C18FD0, p, 6);
+                func_09B661E8(D_09C18FD0_game_task, p, 6);
             }
         }
         /* fall through */

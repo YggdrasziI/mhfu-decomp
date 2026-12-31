@@ -19,7 +19,7 @@ typedef int s32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern s8 D_09D28E88_em58[4][2];
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
@@ -39,7 +39,7 @@ void func_09D211D0_em58(Unk089BEF04 *self) {
                 sub->unk4C[i][j] = 0;
             } else {
                 func_08865F24(self, &pos, D_09D28E88_em58[i][j]);
-                if (pos.y <= func_09C3DA00(D_09D1A060, &pos)) {
+                if (pos.y <= func_09C3DA00(D_09D1A060_game_sub, &pos)) {
                     sub->unk4C[i][j] = 0;
                 } else {
                     sub->unk4C[i][j] = 1;

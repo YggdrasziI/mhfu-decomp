@@ -22,7 +22,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09D542F0_em75[];
 extern char D_09D54308_em75[];
 extern char D_09D54350_em75[];
@@ -68,8 +68,8 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline UnkObj_A_50 *get_a(void) { return &D_09D19760->unk19040[0]; }
-static inline UnkObj_A_70 *get_b(void) { return &D_09D19760->unk19460[0]; }
+static inline UnkObj_A_50 *get_a(void) { return &D_09D19760_game_sub->unk19040[0]; }
+static inline UnkObj_A_70 *get_b(void) { return &D_09D19760_game_sub->unk19460[0]; }
 
 static inline void set_pm(Unk089BF364 *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_24;

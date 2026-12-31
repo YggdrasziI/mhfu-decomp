@@ -13,7 +13,7 @@ typedef short s16;
 typedef unsigned char u8;
 
 extern "C" {
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk089BEAD4 *func_09C31A38(Unk09D19760 *, u8);
 void func_09D1FEE8_em33(Unk089BB894 *ent, s16 arg1);
@@ -24,12 +24,12 @@ void func_09D1FEE8_em33(Unk089BB894 *ent, s16 arg1) {
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC(ent) != 0) {
-        o = func_09C31A38(D_09D19760, ent->unk1E8);
+        o = func_09C31A38(D_09D19760_game_sub, ent->unk1E8);
         if (o != 0) {
             o->func_09C56ED8_game_sub();
             o->unkC = ent;
             o->unk60 = arg1;
-            g = D_09D19760;
+            g = D_09D19760_game_sub;
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {

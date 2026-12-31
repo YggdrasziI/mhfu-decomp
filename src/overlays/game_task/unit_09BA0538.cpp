@@ -11,7 +11,7 @@ typedef short s16;
 extern "C" {
 
 extern s16 D_09C0BA58_game_task[];
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
 void Unk089BDAF4::vfunc_24() {
@@ -26,7 +26,7 @@ void Unk089BDAF4::vfunc_24() {
     if (n > 0) {
         do {
             if (q->unk40 != 0) {
-                func_09C33870(D_09D19760, q->unk40, 1);
+                func_09C33870(D_09D19760_game_sub, q->unk40, 1);
             }
             i++;
             q++;

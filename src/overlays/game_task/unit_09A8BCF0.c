@@ -141,7 +141,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09CE2150 D_09CE2150[];
+extern Unk09CE2150 D_09CE2150_game_sub[];
 
 extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
 extern void func_08865CEC(Unk09A652A0 *, s16);
@@ -152,7 +152,7 @@ extern u8 func_0884FA5C(Unk089CC438 *, s32);
 
 static inline u8 area_ready(void) {
     Unk09A4F060 *g = D_09A4F060;
-    if (g->unkA2C8 == 1 && (s32)(D_09CE2150[g->unk288].unk0 == 1) == 1) {
+    if (g->unkA2C8 == 1 && (s32)(D_09CE2150_game_sub[g->unk288].unk0 == 1) == 1) {
         return 1;
     }
     return 0;

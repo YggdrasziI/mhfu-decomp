@@ -13,7 +13,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern "C" {
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern s32 func_09C1B698(Unk09CFB898 *, s32);
 extern u32 func_09C1B720(Unk09CFB898 *, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
@@ -33,7 +33,7 @@ void func_09ABCE48_lobby_task(Unk089BB034 *self, s32 start) {
     s32 id;
 
     if (self->unk481 == 8) {
-        switch (func_09C1B698(D_09CFB898, self->unk1E6)) {
+        switch (func_09C1B698(D_09CFB898_game_sub, self->unk1E6)) {
         case 1:
             id = 0x431;
             break;
@@ -60,7 +60,7 @@ void func_09ABCE48_lobby_task(Unk089BB034 *self, s32 start) {
             break;
         }
     } else {
-        switch (func_09C1B720(D_09CFB898, self->unk1E6)) {
+        switch (func_09C1B720(D_09CFB898_game_sub, self->unk1E6)) {
         case 0:
             id = 0x431;
             break;

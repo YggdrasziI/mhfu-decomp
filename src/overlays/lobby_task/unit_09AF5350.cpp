@@ -22,7 +22,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern char D_09B0D9A0_lobby_task[];
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
@@ -62,7 +62,7 @@ static inline void vec_scale(Vec *src, Vec *dst, f32 s) {
 void Unk089BB0C4::vfunc_20() {
     Vec ofs;
 
-    if (D_09CFBBF0->unk5 != 1) {
+    if (D_09CFBBF0_game_sub->unk5 != 1) {
         store_pm(this, &Unk09D19760_19030_0::vfunc_24);
         this->unk48 &= ~0x10;
         return;

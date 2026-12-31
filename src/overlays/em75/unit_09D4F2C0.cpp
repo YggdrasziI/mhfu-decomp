@@ -18,7 +18,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s8 D_089AA1C8[];
 extern char D_09D61E28_em75[];
 extern char D_09D61E60_em75[];
@@ -115,11 +115,11 @@ void Unk089BF480::vfunc_24() {
                       D_09D62018_em75, D_09D62050_em75, D_09D62088_em75);
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
         vec_set(&rot, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 13) / 360.0f), 0.0f, 0.0f);
-        func_09CADE18(0x104D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x28, &this->unk40, &ang, &scl,
+        func_09CADE18(0x104D, get_a(D_09D19760_game_sub), get_b(D_09D19760_game_sub), 0x4A, 0x28, &this->unk40, &ang, &scl,
                       D_09D620A8_em75, &rot, D_09D620E0_em75, D_09D62118_em75);
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
         vec_set(&rot, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 12) / 360.0f), 0.0f, 0.0f);
-        func_09CADE18(0x104D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x2B, &this->unk40, &ang, &scl,
+        func_09CADE18(0x104D, get_a(D_09D19760_game_sub), get_b(D_09D19760_game_sub), 0x4A, 0x2B, &this->unk40, &ang, &scl,
                       D_09D62140_em75, &rot, D_09D62178_em75, D_09D621B0_em75);
         func_09ACB3E0(e, 0x1D, D_089AA1C8[e->unk1E8], 0xA0, 0x2D, &this->unk40, 3);
     }

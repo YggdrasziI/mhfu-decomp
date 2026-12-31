@@ -29,7 +29,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089BB114 *func_09C31148(Unk09D19760 *);
 extern void func_09C85AF0(Vec *, s32, u16, u16);
 extern Unk08A62D8C *D_08A62D8C;
@@ -105,7 +105,7 @@ void func_09AF64E0_lobby_task(s32 kind, s32 time, UnkObj_A *ent, f32 speed) {
     Unk089BB114 *o;
     Unk09D19760 *g;
 
-    o = func_09C31148(D_09D19760);
+    o = func_09C31148(D_09D19760_game_sub);
     if (o == 0) {
         return;
     }
@@ -131,7 +131,7 @@ void func_09AF64E0_lobby_task(s32 kind, s32 time, UnkObj_A *ent, f32 speed) {
     func_09C85AF0(&o->unk10, 0xA, ANGR(o->unk90.x), ANGR(o->unk90.y) - 0x4000);
     func_08883988(D_08A62D8C, 6, 0x38, 0, 0x80, o->unk24, 0, 0, 0);
     o->unkB0 = 0;
-    g = D_09D19760;
+    g = D_09D19760_game_sub;
     o->unk8 = 0;
     o->unk4 = 0;
     if (g->unk19030.unk0 != 0) {

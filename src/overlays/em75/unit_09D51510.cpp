@@ -26,8 +26,8 @@ extern "C" {
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09C121B0 *D_09C121B0;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09C121B0 *D_09C121B0_game_task;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern void func_08812F18(Unk089CBBE4 *, s32, Vec *);
 extern s32 func_08866284(UnkObj_A *);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
@@ -51,7 +51,7 @@ static inline Unk09AC46B0 *get_owner(Unk09C121B0 *g, s32 i) {
 
 void Unk089BF4C4::func_09D51510_em75() {
     Unk089BF4C4_F0_2 *m = &this->unkF0_2;
-    Unk09AC46B0 *owner = get_owner(D_09C121B0, this->unk15);
+    Unk09AC46B0 *owner = get_owner(D_09C121B0_game_task, this->unk15);
     s32 mask = ~4;
     Vec pos;
     f32 h;
@@ -61,11 +61,11 @@ void Unk089BF4C4::func_09D51510_em75() {
     switch (this->unk89) {
     case 0:
         this->func_09D518D8_em75(&this->unk40, m, this->unkC2);
-        m->unk4 = func_09C3FB70(D_09D1A060, &this->unk40, 0);
+        m->unk4 = func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0);
         func_08897BD8(&m->unk40, &m->unk40, &m->unk30);
         if (this->unkC2 > 0) {
             this->func_09D518D8_em75(&pos, m, (s16)(this->unkC2 + 2));
-            h = func_09C3FB70(D_09D1A060, &pos, 0);
+            h = func_09C3FB70(D_09D1A060_game_sub, &pos, 0);
             if (h > pos.y) {
                 pos.y = h;
                 func_08812F18(D_089CBBE4, 2, &pos);
@@ -80,7 +80,7 @@ void Unk089BF4C4::func_09D51510_em75() {
     case 1:
         this->func_09D518D8_em75(&this->unk40, m, this->unkC2);
         func_08897BD8(&m->unk40, &m->unk40, &m->unk30);
-        m->unk4 = func_09C3FB70(D_09D1A060, &this->unk40, 0);
+        m->unk4 = func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0);
         if (m->unk4 > this->unk40.y) {
             this->unk14 = 0;
             this->unk40.y = m->unk4;

@@ -55,12 +55,12 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09A5242C *D_09A5242C;
-extern Pos D_09CE14C0[];
-extern Pos D_09CE1950[];
-extern Unk09CE4708 D_09CE4708[];
-extern Unk09CFB798 *D_09CFB798;
-extern Unk09CFB898 *D_09CFB898;
-extern Unk09D19760 *D_09D19760;
+extern Pos D_09CE14C0_game_sub[];
+extern Pos D_09CE1950_game_sub[];
+extern Unk09CE4708 D_09CE4708_game_sub[];
+extern Unk09CFB798 *D_09CFB798_game_sub;
+extern Unk09CFB898 *D_09CFB898_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s32 D_09B031E0_lobby_task[];
 extern Ids D_09B03380_lobby_task[];
 extern Ids D_09B03382_lobby_task[];
@@ -134,7 +134,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
         func_0885100C(D_089CC438);
         D_089CC438->unk6AF14 |= 1;
         func_088664F8(D_08A62C5C);
-        func_09C2BF00(D_09D19760);
+        func_09C2BF00(D_09D19760_game_sub);
         if (D_08A62C5C->unk800A4 == 0) {
             func_08866AAC(D_08A62C5C, 0xA6000, 0x6A000);
             func_0886678C(D_08A62C5C, D_09B031E0_lobby_task);
@@ -145,20 +145,20 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
         D_09A4F0C4->func_088DAFC8();
         start = D_089CC438->unk6AF18;
         if (start == -1) {
-            func_09C19340(D_09CFB798);
+            func_09C19340(D_09CFB798_game_sub);
             if (func_0884FB38(D_089CC438, 0x32) == 1) {
-                func_09C1E820(D_09CFB898);
+                func_09C1E820(D_09CFB898_game_sub);
                 func_0884FAFC(D_089CC438, 0x32);
             }
             if (func_0884FB38(D_089CC438, 0xCD) == 1) {
-                func_09C1E7A0(D_09CFB898);
+                func_09C1E7A0(D_09CFB898_game_sub);
                 func_0884FAFC(D_089CC438, 0xCD);
             }
             if (this->func_09A794C8_lobby_task() == 1) {
                 Pos *p;
 
                 this->unk3C = 0x42;
-                p = (Pos *)D_09CE14C0;
+                p = (Pos *)D_09CE14C0_game_sub;
                 this->unk40 = p->x;
                 this->unk44 = p->y;
                 this->unk48 = p->z;
@@ -167,7 +167,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
                 Pos *p;
 
                 this->unk3C = 0x8B;
-                p = (Pos *)D_09CE1950;
+                p = (Pos *)D_09CE1950_game_sub;
                 this->unk40 = p->x;
                 this->unk44 = p->y;
                 this->unk48 = p->z;
@@ -198,7 +198,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
             Unk09A4F060 *w = D_09A4F060;
 
             w->unk284 = area;
-            w->unk288 = *D_09CE4708[area].areas;
+            w->unk288 = *D_09CE4708_game_sub[area].areas;
         }
         D_09A4F060->unk288 = D_089CC438->unk6AF0E;
         {
@@ -260,7 +260,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
         if (loading(D_09A4F0D0)) {
             break;
         }
-        func_09C34018(D_09D19760, SLOT(13), 0);
+        func_09C34018(D_09D19760_game_sub, SLOT(13), 0);
         STATE(this)++;
     case 19:
         if (D_089CC434->vfunc_38() != 0) {

@@ -20,7 +20,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B540 *D_09A0B540;
-extern u16 D_09C1AE80[];
+extern u16 D_09C1AE80_demo_sub[];
 extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern char *func_08898898(Unk09A0B540 *, s32);
 extern s32 func_0883104C(Unk089CBBEC *);
@@ -39,7 +39,7 @@ void Unk089BAC80::func_09A5F280_demo_task() {
         if (buf == 0) {
             return;
         }
-        D_089CC434->vfunc_34(D_09C1AE80[D_08A631A0->unkF7A574], (void *)buf, -1, 0, 0, 1);
+        D_089CC434->vfunc_34(D_09C1AE80_demo_sub[D_08A631A0->unkF7A574], (void *)buf, -1, 0, 0, 1);
         this->unk1C++;
         break;
     case 1:

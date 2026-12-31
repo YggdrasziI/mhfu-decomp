@@ -10,7 +10,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB798 *D_09CFB798_game_sub;
 
 extern s8 func_09A87680_lobby_task(Unk09B23820 *);
 extern u8 func_09A8E150_lobby_task(Unk09B23820 *);
@@ -26,15 +26,15 @@ s8 func_09A87AF8_lobby_task(Unk09B23820 *arg0, s8 arg1) {
     }
     if (arg1 == max) {
         if (arg0->unk69 == 2) {
-            if ((u8)func_09C19580(D_09CFB798, 0x24) == 1) {
+            if ((u8)func_09C19580(D_09CFB798_game_sub, 0x24) == 1) {
                 return 1;
             }
         } else if (arg0->unk69 == 3) {
-            if ((u8)func_09C19580(D_09CFB798, 0x2B) == 1) {
+            if ((u8)func_09C19580(D_09CFB798_game_sub, 0x2B) == 1) {
                 return 1;
             }
         } else if (arg0->unk69 == 0) {
-            if ((u8)func_09C1AC10(D_09CFB798) == 1) {
+            if ((u8)func_09C1AC10(D_09CFB798_game_sub) == 1) {
                 return 1;
             }
         }

@@ -11,9 +11,10 @@ typedef int s32;
 
 extern "C" {
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09C18FD0 *D_09C18FD0;
-extern u16 D_09CE4808[];
-extern u16 D_09CE5020, D_09CE5238, D_09CE516A, D_09CE5382, D_09CE516C, D_09CE5384;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -25,7 +26,7 @@ void func_09D1C2C8_em55(UnkObj_A *p, s32 mode);
 }
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
-    if (D_09CE4808[g->unk284] == 0xFFFF) {
+    if (D_09CE4808_game_sub[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -72,21 +73,21 @@ void func_09D1C2C8_em55(UnkObj_A *p, s32 mode) {
         if (func_08864348(4.0f, &p->unk80, 0)) {
             switch (mode) {
             case 0:
-                if (p->unk29A != CONV(0xC, D_09CE5020, D_09CE5238)) {
-                    func_09B658B8(D_09C18FD0, p, 5, 0, 0xE800, 0x8000);
-                    func_09B659B8(D_09C18FD0, p, CONV(0xC, D_09CE5020, D_09CE5238), 0x6000, 0);
+                if (p->unk29A != CONV(0xC, D_09CE5008_game_sub[12], D_09CE5220_game_sub[12])) {
+                    func_09B658B8(D_09C18FD0_game_task, p, 5, 0, 0xE800, 0x8000);
+                    func_09B659B8(D_09C18FD0_game_task, p, CONV(0xC, D_09CE5008_game_sub[12], D_09CE5220_game_sub[12]), 0x6000, 0);
                 } else {
-                    func_09B658B8(D_09C18FD0, p, 3, 0, 0xF800, 0x8000);
+                    func_09B658B8(D_09C18FD0_game_task, p, 3, 0, 0xF800, 0x8000);
                 }
                 func_09D20B08_em55(p);
                 break;
             case 1:
-                func_09B658B8(D_09C18FD0, p, 5, 0, 0xE800, 0x8000);
-                func_09B659B8(D_09C18FD0, p, CONV(0xB1, D_09CE516A, D_09CE5382), 0x6000, 0);
+                func_09B658B8(D_09C18FD0_game_task, p, 5, 0, 0xE800, 0x8000);
+                func_09B659B8(D_09C18FD0_game_task, p, CONV(0xB1, D_09CE5008_game_sub[177], D_09CE5220_game_sub[177]), 0x6000, 0);
                 break;
             case 2:
-                func_09B658B8(D_09C18FD0, p, 5, 0, 0xE800, 0x8000);
-                func_09B659B8(D_09C18FD0, p, CONV(0xB2, D_09CE516C, D_09CE5384), 0x6000, 0);
+                func_09B658B8(D_09C18FD0_game_task, p, 5, 0, 0xE800, 0x8000);
+                func_09B659B8(D_09C18FD0_game_task, p, CONV(0xB2, D_09CE5008_game_sub[178], D_09CE5220_game_sub[178]), 0x6000, 0);
                 break;
             }
         }

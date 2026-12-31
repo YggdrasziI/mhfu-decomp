@@ -1,0 +1,14 @@
+/* em58: symbols of other modules its C names that splat does not list. */
+
+/* Variables of the overlays, named with their module. */
+D_09BB89B0_game_task = 0x09BB89B0;
+D_09BC93F0_game_task = 0x09BC93F0;
+D_09BCA960_game_task = 0x09BCA960;
+D_09C121B0_game_task = 0x09C121B0;
+D_09C18FD0_game_task = 0x09C18FD0;
+D_09CE10A0_game_sub = 0x09CE10A0;
+D_09CE4808_game_sub = 0x09CE4808;
+D_09CE5008_game_sub = 0x09CE5008;
+D_09CE5220_game_sub = 0x09CE5220;
+D_09D19760_game_sub = 0x09D19760;
+D_09D1A060_game_sub = 0x09D1A060;

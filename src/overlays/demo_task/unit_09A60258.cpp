@@ -30,7 +30,7 @@ extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089ACBFC;
-extern Unk09C1B720 *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720_demo_sub;
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08890E08(Unk08A631A8 *, s8);
@@ -108,5 +108,5 @@ void Unk089BAC80::func_09A60258_demo_task() {
         }
         break;
     }
-    func_09C19440(D_09C1B720, 1);
+    func_09C19440(D_09C1B720_demo_sub, 1);
 }

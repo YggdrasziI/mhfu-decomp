@@ -17,7 +17,7 @@ typedef unsigned int u32;
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB798 *D_09CFB798_game_sub;
 
 extern void *memset(void *, int, unsigned int);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
@@ -73,7 +73,7 @@ void func_09A95790_lobby_task(Unk09B22D70 *p, Unk088CE05C *a1) {
         func_09ABE3A8_lobby_task(a1);
         break;
     case 26:
-        if (func_09C19580(D_09CFB798, 0x5F) == 0) {
+        if (func_09C19580(D_09CFB798_game_sub, 0x5F) == 0) {
             func_088131FC(D_089CBBE4, (char *)a1, 0);
         }
         break;

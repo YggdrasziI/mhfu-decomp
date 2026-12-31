@@ -28,8 +28,8 @@ typedef unsigned int u32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09B23A98 *D_09B23A98;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern char *func_09ADC408(Unk09B23A98 *, s32);
@@ -262,7 +262,7 @@ void func_088D6D10(Unk088CE05C *arg0) {
     if (arg0->unk324[0] == 0x26) {
         if ((bool) (D_089CC438->unk6AF14 & 1) != 0) {
             for (i = 0; i < 0x14; i++) {
-                obj = (Unk09AC46B0 *)func_09ADC408(D_09B23A98, i);
+                obj = (Unk09AC46B0 *)func_09ADC408(D_09B23A98_lobby_task, i);
                 if (obj != 0) {
                     d = vec_dist(*&arg0->unk200, *(Vec *)&obj->unk200.x);
                     if (d <= best) {
@@ -274,7 +274,7 @@ void func_088D6D10(Unk088CE05C *arg0) {
             }
         } else {
             for (i = 0; i < 0x14; i++) {
-                obj = slot_get(D_09C121B0, i);
+                obj = slot_get(D_09C121B0_game_task, i);
                 if (obj != 0) {
                     if ((bool) ((s32)obj->unk638 & 4) != 0) {
                         d = vec_dist(*&arg0->unk200, *(Vec *)&obj->unk200.x);

@@ -148,7 +148,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
@@ -248,7 +248,7 @@ void func_09A78D38_game_task(Unk089BB330 *p) {
     case 4:
         p->unk240.y = 28.0f;
         p->unk250.y = -2.0f;
-        func_09C3E598(D_09D1A060, p, (char *)&p->unk200, (char *)&p->unk290, &p->unk2CC, (char *)&p->unk2A0, 0);
+        func_09C3E598(D_09D1A060_game_sub, p, (char *)&p->unk200, (char *)&p->unk290, &p->unk2CC, (char *)&p->unk2A0, 0);
         p->unk200.y = p->unk2CC - 78.0f;
         p->unk13CB = 0;
         func_09A75930_game_task(p, 0x44C, 0, 0);

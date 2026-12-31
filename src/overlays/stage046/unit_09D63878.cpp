@@ -33,7 +33,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Ent D_09D63F60_stage046[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -100,10 +100,10 @@ void Unk089C17D0::vfunc_20() {
             best.z = e->z;
         }
     }
-    if (D_09CFBBF0->unk5 != 2) {
+    if (D_09CFBBF0_game_sub->unk5 != 2) {
         func_088C6BCC(D_09A4F060, a, b, 0, 0xC0, 0xB, &best, c);
     }
-    if (D_09CFBBF0->unk5 != 1) {
+    if (D_09CFBBF0_game_sub->unk5 != 1) {
         this->Unk09A4F060_0::vfunc_20();
     }
 }

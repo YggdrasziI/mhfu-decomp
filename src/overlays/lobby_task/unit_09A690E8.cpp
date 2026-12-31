@@ -20,7 +20,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A0FDC4 *D_09A0FDC4;
-extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
@@ -178,7 +178,7 @@ void func_09A690E8_lobby_task(Unk09B22D70_DA88 *p) {
 
         p->unk22 = 1;
         e = &*(Unk089CC438_696FC *)&D_089CC438->unk4A0.unk69254.unk8[((char *)p->unkC)[p->unk8]].unk0;
-        add_guest(D_09CFBBC8, e, find_free(D_089CC438));
+        add_guest(D_09CFBBC8_game_sub, e, find_free(D_089CC438));
         if (is_current(D_089CC438, &*(Unk089CC438_696FC *)&D_089CC438->unk4A0.unk69254.unk8[((char *)p->unkC)[p->unk8]].unk0) == 1) {
             func_088571E8(D_089CC438);
         }

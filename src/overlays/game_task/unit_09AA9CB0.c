@@ -136,7 +136,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern u8 func_08865BAC(UnkObj_A *);
 
@@ -160,7 +160,7 @@ s32 func_09AA9CB0_game_task(UnkObj_A *p) {
     i = 0;
     zero = 0.0f;
     for (; i < 10; i++) {
-        Unk09D1A060_0 *e = &D_09D1A060->unk0[p->unk1E6][i];
+        Unk09D1A060_0 *e = &D_09D1A060_game_sub->unk0[p->unk1E6][i];
         k = e->unk0;
         if (k == 0) {
             break;

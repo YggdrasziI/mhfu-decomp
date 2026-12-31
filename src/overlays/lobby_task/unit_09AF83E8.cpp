@@ -32,7 +32,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 D_09B23B28_lobby_task;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern u8 D_09B0DB70_lobby_task[];
@@ -254,7 +254,7 @@ void Unk089BB18C::vfunc_18() {
         this->func_09AF8978_lobby_task();
     }
     if (this->unk28 & 1) {
-        if (func_09C1C108(D_09CFB898) == 0 && --this->unk3E == 0) {
+        if (func_09C1C108(D_09CFB898_game_sub) == 0 && --this->unk3E == 0) {
             func_08883B54(D_08A62D8C, 3, 0x44, 0, 0x80, this->unk18, (char *)&this->unk50, 2, 0, 0, 0);
             if (func_088900C4(D_08A631A0, 1) % 8 == 0 && this->unk40 == 0) {
                 this->unk40 = 1;

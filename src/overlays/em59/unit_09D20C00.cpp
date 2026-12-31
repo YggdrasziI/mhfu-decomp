@@ -54,8 +54,8 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09CDEF40 D_09CDEF40[];
-extern UnkRec1D0_A D_09BB89B0[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern char D_09D296F0_em59[];
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);
@@ -75,7 +75,7 @@ void func_09D20C00_em59(Unk089BF0D8 *o) {
     f32 *v;
 
     s = &o->unk790;
-    e = &D_09CDEF40[o->unk29A];
+    e = &D_09CDEF40_game_sub[o->unk29A];
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -86,7 +86,7 @@ void func_09D20C00_em59(Unk089BF0D8 *o) {
         func_08865E40(o);
         o->unk240.z = 80.0f;
         o->unk5D0.y = e->unk18;
-        v = func_09AD1D08(o, D_09BB89B0[o->unk1E8].unk158[0]);
+        v = func_09AD1D08(o, D_09BB89B0_game_task[o->unk1E8].unk158[0]);
         if (v == 0) {
             o->unk5D0.x = e->unk10 / 2.0f;
             o->unk5D0.z = e->unk14 / 2.0f;

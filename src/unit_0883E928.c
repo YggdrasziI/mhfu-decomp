@@ -24,7 +24,7 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern u8 func_08823AE4(Unk089CBBEC *, u8);
@@ -187,7 +187,7 @@ s32 func_0883E928(Unk089CBBEC *p, u16 pad) {
     case 7:
         p->unk580--;
         if (p->unk580 == 0) {
-            func_09A7B178(D_09B22D70, 0x14);
+            func_09A7B178(D_09B22D70_lobby_task, 0x14);
             func_08853ABC(D_089CC438, p->unk590, p->unk593, 0xFFFF);
             p->unk52F = 0;
             p->unk590 = 0;

@@ -23,7 +23,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Box D_09CD05E8_game_sub[];
 extern s16 D_09CD05FC_game_sub;
 
@@ -74,6 +74,6 @@ void func_09C23E60_game_sub(Unk09CFBBC8 *arg0) {
     ids = arg0->unk15C;
     y = out.y;
     for (k2 = 0; k2 < arg0->unk161; k2++, y += out.h, ids++) {
-        func_088915B0(D_08A631A8, out.x, (s16)y, (s8)buf[k2], func_09A7B790(D_09B22D70, *ids));
+        func_088915B0(D_08A631A8, out.x, (s16)y, (s8)buf[k2], func_09A7B790(D_09B22D70_lobby_task, *ids));
     }
 }

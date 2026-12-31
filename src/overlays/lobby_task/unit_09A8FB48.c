@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern u16 D_09B052DE_lobby_task;
 extern u16 D_09B052E0_lobby_task;
 extern u16 D_09B052E2_lobby_task;
@@ -45,7 +45,7 @@ s32 func_09A8FB48_lobby_task(Unk09B22D70_A780 *arg0) {
             arg0->unk1 += 1;
             break;
         }
-        func_09C2B730(D_09CFBC28, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052E2_lobby_task), 0x12);
+        func_09C2B730(D_09CFBC28_game_sub, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052E2_lobby_task), 0x12);
         arg0->unk1 = 0;
         arg0->unk9 = 1;
         return 1;
@@ -61,27 +61,27 @@ s32 func_09A8FB48_lobby_task(Unk09B22D70_A780 *arg0) {
         if ((net_ok(net) ^ 1) != 0) {
             switch (err) {
             case 0x8011:
-                func_09C2B730(D_09CFBC28, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052E4_lobby_task), 0x12);
+                func_09C2B730(D_09CFBC28_game_sub, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052E4_lobby_task), 0x12);
                 arg0->unk1 = 0;
                 arg0->unk9 = 1;
                 return 1;
             case 0x8012:
-                func_09C2B730(D_09CFBC28, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052E0_lobby_task), 0x12);
+                func_09C2B730(D_09CFBC28_game_sub, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052E0_lobby_task), 0x12);
                 arg0->unk1 = 0;
                 arg0->unk9 = 1;
                 return 1;
             case 0x8014:
-                func_09C2B730(D_09CFBC28, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052E2_lobby_task), 0x12);
+                func_09C2B730(D_09CFBC28_game_sub, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052E2_lobby_task), 0x12);
                 arg0->unk1 = 0;
                 arg0->unk9 = 1;
                 return 1;
             case 0x8001:
-                func_09C2B730(D_09CFBC28, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052DE_lobby_task), 0x12);
+                func_09C2B730(D_09CFBC28_game_sub, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052DE_lobby_task), 0x12);
                 arg0->unk1 = 0;
                 arg0->unk9 = 1;
                 return 1;
             default:
-                func_09C2B730(D_09CFBC28, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052DE_lobby_task), 0x12);
+                func_09C2B730(D_09CFBC28_game_sub, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052DE_lobby_task), 0x12);
                 arg0->unk1 = 0;
                 arg0->unk9 = 0;
                 return 1;

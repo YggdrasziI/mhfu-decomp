@@ -9,7 +9,7 @@
 #include "unk_objects.h"
 #include "unk_effects.h"
 
-/* State byte at +0x1D5; the word at D_09CFBBF0 + 8 is the step shared by the scene. */
+/* State byte at +0x1D5; the word at D_09CFBBF0_game_sub + 8 is the step shared by the scene. */
 
 typedef int s32;
 typedef unsigned int u32;
@@ -19,7 +19,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
@@ -38,7 +38,7 @@ extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
 void func_09AB3940_lobby_task(UnkObj_A *p) {
     Vec v;
 
-    if (D_09CFBBF0->unk8 == 2) {
+    if (D_09CFBBF0_game_sub->unk8 == 2) {
         func_088D5C74(p, 0x737, 0, 0x118);
         p->unk1D5 = 4;
     }
@@ -56,7 +56,7 @@ void func_09AB3940_lobby_task(UnkObj_A *p) {
             func_088C5FE4(D_09A4F060, 2, 2, -1);
             func_088C5FE4(D_09A4F060, 5, 2, -1);
             func_08883B54(D_08A62D8C, 3, 0x1A, 0, func_08866284(p), 0, &p->unk200, p->unk408, p->unk40C, 0, 0);
-            D_09CFBBF0->unk8 = 1;
+            D_09CFBBF0_game_sub->unk8 = 1;
         }
         if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_088D5C74(p, 0x735, 4, 0);
@@ -78,7 +78,7 @@ void func_09AB3940_lobby_task(UnkObj_A *p) {
         break;
     case 3:
         if (!(p->unk80.unk10[0].unk2C & 1)) {
-            D_09CFBBF0->unk8 = 3;
+            D_09CFBBF0_game_sub->unk8 = 3;
             p->unk1D5++;
         }
         break;

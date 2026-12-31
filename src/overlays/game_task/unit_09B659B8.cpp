@@ -7,7 +7,7 @@
 #pragma exceptions off
 
 /* func_09B659B8_game_task: allocates a
- * 0xAF0-byte object from the heap at D_09C18FD0 + 0x5000, clears it, builds it
+ * 0xAF0-byte object from the heap at D_09C18FD0_game_task + 0x5000, clears it, builds it
  * (func_09B67158_game_task placement, func_09B67078_game_task,
  * then the table D_089BD83C at offset 0) and initialises it with
  * func_09B92860_game_task. */

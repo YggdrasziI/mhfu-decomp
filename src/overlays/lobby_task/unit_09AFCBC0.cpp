@@ -46,12 +46,12 @@ extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern Unk09A4F060 *D_09A4F060;
 extern void func_088C5E9C(Unk09A4F060 *, u8, char *, s16, s16, Vec *, s32 *);
 extern void func_09AF3718_lobby_task(Vec *, s32);
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern char D_09B0DE98_lobby_task[];
 extern char D_09B0DEC0_lobby_task[];
@@ -351,7 +351,7 @@ void Unk089BB22C::vfunc_14() {
 
 /* func_09AFD0D8_lobby_task */
 void Unk089BB22C::vfunc_18() {
-    if (func_09C1C108(D_09CFB898) != 5 && func_09C1C108(D_09CFB898) != 7) {
+    if (func_09C1C108(D_09CFB898_game_sub) != 5 && func_09C1C108(D_09CFB898_game_sub) != 7) {
         this->unk4 &= ~1;
         return;
     }
@@ -413,7 +413,7 @@ void Unk089BB22C::func_09AFD3D0_lobby_task() {
         this->unk70.y = DEG((u16)RND() % 360);
         this->unk70.z = DEG((u16)RND() % 360);
         vec_set(&this->unk60, 1.0f, 1.0f, 1.0f, 0.0f);
-        func_09CAE3D0(0x200C, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x2A, 5, &this->unk50, &this->unk70, &this->unk60,
+        func_09CAE3D0(0x200C, (UnkObj_A_50 *)get_a(D_09D19760_game_sub), (UnkObj_A_70 *)get_b(D_09D19760_game_sub), 0x2A, 5, &this->unk50, &this->unk70, &this->unk60,
                       D_09B0DE98_lobby_task, D_09B0DEC0_lobby_task);
     }
 }
@@ -468,13 +468,13 @@ void Unk089BB22C::func_09AFD8F0_lobby_task() {
         vec_rot_z(&off, 0.5235988f * (f32)k + 0.5235988f * FRND());
         vec_add(&off, &pos, &pos);
         vec_set(&ang, 0.0f, 0.0f, ANG(RND()), 0.0f);
-        func_09CAE3D0(0x210D, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x25, 0x16, &pos, &ang, &scl,
+        func_09CAE3D0(0x210D, (UnkObj_A_50 *)get_a(D_09D19760_game_sub), (UnkObj_A_70 *)get_b(D_09D19760_game_sub), 0x25, 0x16, &pos, &ang, &scl,
                       D_09B0DEE8_lobby_task, D_09B0DF30_lobby_task);
         vec_set(&ang, 0.0f, 0.0f, ANG(RND()), 0.0f);
-        func_09CAE3D0(0x210D, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x54, 0xA, &pos, &ang, &scl,
+        func_09CAE3D0(0x210D, (UnkObj_A_50 *)get_a(D_09D19760_game_sub), (UnkObj_A_70 *)get_b(D_09D19760_game_sub), 0x54, 0xA, &pos, &ang, &scl,
                       D_09B0DF50_lobby_task, D_09B0DF98_lobby_task);
         vec_set(&ang, 0.0f, 0.0f, ANG(RND()), 0.0f);
-        func_09CAE3D0(0x210D, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x41, 0x1B, &pos, &ang, &scl,
+        func_09CAE3D0(0x210D, (UnkObj_A_50 *)get_a(D_09D19760_game_sub), (UnkObj_A_70 *)get_b(D_09D19760_game_sub), 0x41, 0x1B, &pos, &ang, &scl,
                       D_09B0DFC0_lobby_task, D_09B0E018_lobby_task);
         this->unk46++;
     }

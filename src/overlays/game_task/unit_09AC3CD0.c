@@ -8,12 +8,12 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
-extern u16 D_09CE4808[];
+extern u16 D_09CE4808_game_sub[];
 extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 
 static inline u8 map_id(u8 b) {
-    u16 v = D_09CE4808[b];
+    u16 v = D_09CE4808_game_sub[b];
     return v != 0xFFFF ? v : b;
 }
 

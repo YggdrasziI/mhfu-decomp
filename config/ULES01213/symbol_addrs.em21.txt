@@ -19,3 +19,6 @@ D_09D2B8E8_em21 = 0x09D2B8E8;
 D_09D2BE88_em21 = 0x09D2BE88;
 D_09D2DBE8_em21 = 0x09D2DBE8;
 D_09D2E660_em21 = 0x09D2E660;
+// Pieces of tables, and variables of other modules, as the C names them.
+D_09BC93F0_game_task = 0x09BC93F0;
+D_09BCC4C0_game_task = 0x09BCC4C0;

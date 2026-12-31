@@ -21,7 +21,7 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09C1B720 *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720_demo_sub;
 extern u8 func_09C190F0(Unk09C1B720 *);
 extern s32 func_0885115C(Unk089CC438 *);
 extern void func_0888051C(Unk08A62D8C *);
@@ -33,7 +33,7 @@ extern u8 func_08881970(Unk08A62D8C *);
 void Unk089BAC80::func_09A5F420_demo_task() {
     switch (this->unk1C) {
     case 0:
-        if ((s32)(*(u8 *)D_09C1B720 != 0) != 0) {
+        if ((s32)(*(u8 *)D_09C1B720_demo_sub != 0) != 0) {
             this->unk1C = -1;
             return;
         }
@@ -46,7 +46,7 @@ void Unk089BAC80::func_09A5F420_demo_task() {
         D_089CC434->func_088B96D8(0, 0);
         this->unk1C = this->unk1C + 1;
     case 1:
-        if ((u8)func_09C190F0(D_09C1B720) == 0) {
+        if ((u8)func_09C190F0(D_09C1B720_demo_sub) == 0) {
             return;
         }
         func_0885115C(D_089CC438);
@@ -78,7 +78,7 @@ void Unk089BAC80::func_09A5F420_demo_task() {
         }
     }
     this->unk1C = 0;
-    if (D_09C1B720->unk8 == 0) {
+    if (D_09C1B720_demo_sub->unk8 == 0) {
         PMF pm = (PMF)&Unk089BAC80::func_09A5F670_demo_task;
         if (pm) {
             this->unk4 = pm;

@@ -48,11 +48,11 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62C7C *D_08A62C7C;
-extern char D_09CE5438[];
+extern char D_09CE5438_game_sub[];
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A1DAEC *D_09A1DAEC;
 extern u16 D_089ACFE8;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern Unk09A4F06C *D_09A4F06C;
 extern Unk09A0B540 *D_09A0B540;
 extern Unk089CBBEC *D_089CBBEC;
@@ -133,7 +133,7 @@ void Unk09A44C5C::func_09A60198_game_task() {
             off = 0;
             do {
                 if ((u8)func_088698EC(D_08A62C7C) == 1) {
-                    func_09C94810(D_09A4F060->unk0->vfunc_44() + off, D_09CE5438);
+                    func_09C94810(D_09A4F060->unk0->vfunc_44() + off, D_09CE5438_game_sub);
                 } else {
                     Unk09A4F060_0 *v = D_09A4F060->unk0;
                     func_09C94810(v->vfunc_44() + off, v->vfunc_3C((u8)D_08A62C7C->unk4C->unk44));
@@ -153,9 +153,9 @@ void Unk09A44C5C::func_09A60198_game_task() {
     case 1:
         if (is_flag()) {
             if (D_09A1DAEC->unk170 != 0) {
-                func_09C2B730(D_09CFBC28, 0x82, func_0885151C(D_089CC438, D_089ACFE8), 0x12);
-                func_09C2B9A8(D_09CFBC28, 0);
-                func_09C2B278(D_09CFBC28);
+                func_09C2B730(D_09CFBC28_game_sub, 0x82, func_0885151C(D_089CC438, D_089ACFE8), 0x12);
+                func_09C2B9A8(D_09CFBC28_game_sub, 0);
+                func_09C2B278(D_09CFBC28_game_sub);
                 {
                     PMF pm = (PMF)&Unk09A44C5C::func_09A61818_game_task;
                     if (pm) {

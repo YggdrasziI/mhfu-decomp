@@ -1,7 +1,7 @@
 /* unit_09D4CA68: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4CA68_em75.
  * Sets up the object at p (type 0x2C) from the owner o, at its key point
- * `key`, then links p at the head of the list at +0x502C of D_09C18FD0
+ * `key`, then links p at the head of the list at +0x502C of D_09C18FD0_game_task
  * (+0x5030 last added, +0x5034 count).
  * Names are hypotheses read from the code.
  */
@@ -18,7 +18,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -152,7 +152,7 @@ void Unk089BF43C::func_09D4CA68_em75(UnkObj_A *o, s32 key, s32 kind, s32 ax, u16
     vec_set(&this->unkA0, scale, scale, scale, 0.0f);
     o->unk33D = 0;
     o->unk3F8 = 0;
-    g = D_09C18FD0;
+    g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
         g->unk502C = this;

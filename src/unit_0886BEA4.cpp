@@ -17,14 +17,14 @@ typedef int s32;
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09B23820 *D_09B23820;
+extern Unk09B23820 *D_09B23820_lobby_task;
 s32 func_09A8A4B0(Unk09B23820 *);
 }
 
 extern "C" s32 func_0886BEA4(Unk08A62C7C *p, s32 idx)
 {
     if ((bool)(D_089CC438->unk6AF14 & 1) != false) {
-        return func_09A8A4B0(D_09B23820);
+        return func_09A8A4B0(D_09B23820_lobby_task);
     }
     s32 *t = *(s32 **)&p->unk58;
     s32 o = t[D_08A631A0->unkF7A574];

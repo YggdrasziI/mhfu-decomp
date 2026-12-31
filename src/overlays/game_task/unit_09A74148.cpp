@@ -111,7 +111,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09CE10A0 D_09CE10A0[];
+extern Unk09CE10A0 D_09CE10A0_game_sub[];
 extern s16 D_09BB7538_game_task[];
 extern s16 D_09BB753A_game_task[];
 extern s16 D_09BB753C_game_task[];
@@ -210,7 +210,7 @@ void Unk089BB330::vfunc_10() {
     this->unk2E4 = this->unk41E;
     this->unk1142 = this->unk41E;
     func_09A87F28_game_task(this);
-    func_088DA940(this, &D_09CE10A0[D_09A4F060->unk288]);
+    func_088DA940(this, &D_09CE10A0_game_sub[D_09A4F060->unk288]);
     this->unk29A = this->unk1214->unk29A;
     (*(s16 *)&this->unk320) = this->unk1F4;
     p = this->unk1214;

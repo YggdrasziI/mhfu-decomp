@@ -20,7 +20,7 @@ typedef unsigned int u32;
 /* One line of the list: price, state (0 can be taken, 1 locked, 2 empty), record. */
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB798 *D_09CFB798_game_sub;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u8 func_09C19080(Unk09CFB798 *, u16);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
@@ -29,7 +29,7 @@ void func_09AEF6A0_lobby_task(Unk09B22D70_D80C *m, UnkObj_A *npc) {
     switch (npc->unk480) {
     case 5:
         if (func_0884FB38(D_089CC438, 7) == 1) {
-            if (func_09C19080(D_09CFB798, 6) == 1) {
+            if (func_09C19080(D_09CFB798_game_sub, 6) == 1) {
                 func_09A9F840_lobby_task(D_09B22D70_lobby_task, 3, 0);
             } else {
                 func_09A9F840_lobby_task(D_09B22D70_lobby_task, 1, 0);

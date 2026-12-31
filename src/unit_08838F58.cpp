@@ -21,13 +21,13 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char D_0893B354;
 extern char D_0893B220;
 extern Unk0893B0F4 D_0893B368;
-extern u16 D_09B051C0[];
-extern u16 D_09B05D10[];
-extern u16 D_09B05560;
+extern u16 D_09B051C0_lobby_task[];
+extern u16 D_09B05D10_lobby_task[];
+extern u16 D_09B05560_lobby_task;
 extern u16 D_089AC588[];
 
 extern void func_0883488C(Unk089CBBEC *, s32);
@@ -83,7 +83,7 @@ void func_08838F58(Unk089CBBEC *arg0) {
     draw:
         y = box.unkE;
         for (i = 0; i < 3; i++, y += box.unk10) {
-            func_08892148(D_08A631A8, (s16)box.unkC, y, col[i], &D_0893B220, func_09A7B790(D_09B22D70, D_09B051C0[i]));
+            func_08892148(D_08A631A8, (s16)box.unkC, y, col[i], &D_0893B220, func_09A7B790(D_09B22D70_lobby_task, D_09B051C0_lobby_task[i]));
         }
         return;
     }
@@ -96,10 +96,10 @@ void func_08838F58(Unk089CBBEC *arg0) {
     id = arg0->unk5FC;
     if (id != 0) {
         if (arg0->unk57E == 1 || arg0->unk57E == 2 || arg0->unk57E == 4 || arg0->unk57E == 10) {
-            func_0882FC50(D_089CBBEC, &D_0893B368, func_09A7B790(D_09B22D70, D_09B05D10[id]), 0xFF);
+            func_0882FC50(D_089CBBEC, &D_0893B368, func_09A7B790(D_09B22D70_lobby_task, D_09B05D10_lobby_task[id]), 0xFF);
         }
         if (arg0->unk57E == 3) {
-            func_0882FC50(D_089CBBEC, &D_0893B368, func_09A7B790(D_09B22D70, D_09B05D10[arg0->unk5FC]), 0xFF);
+            func_0882FC50(D_089CBBEC, &D_0893B368, func_09A7B790(D_09B22D70_lobby_task, D_09B05D10_lobby_task[arg0->unk5FC]), 0xFF);
             func_088920A8(D_08A631A8, (s16)(u16)(D_0893B368.unk0 + D_0893B368.unk4 - 0x94), (s16)(u16)(D_0893B368.unk2 + D_0893B368.unk6 - 0x16), &D_0893B220,
                           func_0885151C(D_089CC438, D_089AC588[arg0->unk537]));
         }
@@ -110,6 +110,6 @@ void func_08838F58(Unk089CBBEC *arg0) {
     } else if (arg0->unk57E < 10) {
         func_0882DCA8(D_089CBBEC, 0x138, 0x88, 0xA0, 0x20, 0xFF);
         func_08890DE8(D_08A631A8, 0xE, 0xE);
-        func_08892148(D_08A631A8, 0x142, 0x92, 0, &D_0893B220, func_09A7B790(D_09B22D70, D_09B05560));
+        func_08892148(D_08A631A8, 0x142, 0x92, 0, &D_0893B220, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task));
     }
 }

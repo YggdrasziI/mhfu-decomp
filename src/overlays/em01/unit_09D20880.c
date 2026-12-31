@@ -13,7 +13,7 @@ typedef short s16;
 typedef float f32;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CDEF40 D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 extern char D_09D355A0_em01[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
@@ -64,7 +64,7 @@ void func_09D20880_em01(Unk09AC46B0 *p) {
 
     s = (Unk089BBE7C_790 *)p->unk790;
     t = func_088DCEBC(D_09A4F0C4, p->unk542);
-    e = &D_09CDEF40[p->unk29A];
+    e = &D_09CDEF40_game_sub[p->unk29A];
     if (s->unk6A != 0) {
         if (--s->unk6A <= 0) {
             s->unk6A = 0;

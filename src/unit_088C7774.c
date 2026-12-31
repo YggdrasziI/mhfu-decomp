@@ -11,10 +11,10 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09CE4708 D_09CE4708[];
+extern Unk09CE4708 D_09CE4708_game_sub[];
 
 s32 func_088C7774(Unk09A4F060 *arg0, u16 arg1) {
-    Unk09CE4708 *t = &D_09CE4708[D_089CC438->unk6AF10];
+    Unk09CE4708 *t = &D_09CE4708_game_sub[D_089CC438->unk6AF10];
     s32 n = t->count;
     s32 i = 0;
     u16 *p;

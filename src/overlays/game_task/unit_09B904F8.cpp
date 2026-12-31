@@ -24,7 +24,7 @@ typedef struct Ent {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(Mtx *, char *);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
@@ -338,8 +338,8 @@ void Unk089BD7F8::vfunc_10(Unk09C18FD0_50A0 *p) {
     if (!is_local(this)) {
         return;
     }
-    mdl = (char *)&D_09D19760->unk19040[0];
-    tex = &D_09D19760->unk19460[0];
+    mdl = (char *)&D_09D19760_game_sub->unk19040[0];
+    tex = &D_09D19760_game_sub->unk19460[0];
     if (this->unkE0.unk4C == 1) {
         this->unk90[2] = 0;
     }

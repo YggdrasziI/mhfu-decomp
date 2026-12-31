@@ -19,12 +19,8 @@ typedef int s32;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B05580;
-extern u16 D_09B05582;
-extern u16 D_09B05584;
-extern u16 D_09B05586;
-extern u16 D_09B05588;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B05560_lobby_task[];
 extern s32 D_089B81F8[];
 extern char D_089B8588[];
 
@@ -55,12 +51,12 @@ void func_088FAB0C(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_08890E38(D_08A631A8, 5);
-    func_08827918(D_089CBBEC, 0x9A, 0x11, func_09A7B790(D_09B22D70, D_09B05580), 0xE, 0x10);
+    func_08827918(D_089CBBEC, 0x9A, 0x11, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[16]), 0xE, 0x10);
     func_0882DAC0(D_089CBBEC, 0x26, 0x40, 0x1BC, 0x40, 0xFF, 0xFF, 0xFF);
     func_08890E38(D_08A631A8, 0);
-    func_08891474(D_08A631A8, 0x26, 0x30, func_09A7B790(D_09B22D70, D_09B05584));
-    func_08827918(D_089CBBEC, 0xFF, 0x30, func_09A7B790(D_09B22D70, D_09B05588), 0xE, 0x10);
-    func_08827918(D_089CBBEC, 0x192, 0x30, func_09A7B790(D_09B22D70, D_09B05586), 0xE, 0x10);
+    func_08891474(D_08A631A8, 0x26, 0x30, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[18]));
+    func_08827918(D_089CBBEC, 0xFF, 0x30, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[20]), 0xE, 0x10);
+    func_08827918(D_089CBBEC, 0x192, 0x30, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[19]), 0xE, 0x10);
     shown = 0;
     first = arg0->unk10 * 9;
     for (i = 0, entry = arg1; i < 0x1F; i++) {
@@ -81,7 +77,7 @@ void func_088FAB0C(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     }
     if (shown > 9) {
         func_0882A9DC(D_089CBBEC, 0x14A, 0xE8, 0x35);
-        func_08891474(D_08A631A8, 0x162, 0xEA, func_09A7B790(D_09B22D70, D_09B05582));
+        func_08891474(D_08A631A8, 0x162, 0xEA, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[17]));
         func_08890E38(D_08A631A8, 5);
         func_08891474(D_08A631A8, 0x1A8, 0xEA, D_089B8588, arg0->unk10 + 1, arg0->unk1F);
     }

@@ -21,7 +21,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_09A878E8_game_task(Unk089BB330 *);
 extern void func_09AB9D50_game_task(Mtx *, Mtx *, f32);
@@ -146,7 +146,7 @@ void Unk089BDA18::func_09B9DF68_game_task() {
         this->unk40.z += r.z;
         this->unk40.y += this->unkA0.y;
         this->unkA0.y += this->unkB0.y;
-        ground = func_09C3DA00(D_09D1A060, &this->unk40);
+        ground = func_09C3DA00(D_09D1A060_game_sub, &this->unk40);
         if (--this->unkC2 <= 0 || this->unk40.y < ground) {
             if (this->unk18 == cur_id(D_089CC438)) {
                 func_09C752D0(&this->unk40, 0, 1.0f);

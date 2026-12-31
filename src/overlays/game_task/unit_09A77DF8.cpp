@@ -113,7 +113,7 @@ struct Obj {
 extern "C" {
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern char *func_09A83318_game_task(Obj *, s32, s32, s32);
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern u8 func_09A85200_game_task(Obj *, V4 *, s32, u8);
@@ -494,7 +494,7 @@ extern "C" void func_09A77DF8_game_task(Obj *o) {
             func_09A85718_game_task(o);
             o->f240 = 0.0f;
             o->f248 = 0.0f;
-            func_09C3E598(D_09D1A060, o, &o->pos, o->u290, &o->f2CC, o->u2A0, &res);
+            func_09C3E598(D_09D1A060_game_sub, o, &o->pos, o->u290, &o->f2CC, o->u2A0, &res);
             if (res == 0) {
                 o->u13CA = 0;
                 break;
@@ -507,7 +507,7 @@ extern "C" void func_09A77DF8_game_task(Obj *o) {
                 o->prev.y = o->pos.y;
                 o->prev.z = o->pos.z;
                 o->prev.w = o->pos.w;
-                func_09C3E598(D_09D1A060, o, &o->pos, o->u290, &o->f2CC, o->u2A0, 0);
+                func_09C3E598(D_09D1A060_game_sub, o, &o->pos, o->u290, &o->f2CC, o->u2A0, 0);
             } else if (o->parent->f2CC - o->f2CC >= 150.0f) {
                 o->pos.x = o->parent->pos.x;
                 o->pos.y = o->parent->pos.y;
@@ -516,7 +516,7 @@ extern "C" void func_09A77DF8_game_task(Obj *o) {
                 o->prev.y = o->pos.y;
                 o->prev.z = o->pos.z;
                 o->prev.w = o->pos.w;
-                func_09C3E598(D_09D1A060, o, &o->pos, o->u290, &o->f2CC, o->u2A0, 0);
+                func_09C3E598(D_09D1A060_game_sub, o, &o->pos, o->u290, &o->f2CC, o->u2A0, 0);
             }
             o->pos.y = o->f2CC - 78.0f;
             o->u13CB = 0;

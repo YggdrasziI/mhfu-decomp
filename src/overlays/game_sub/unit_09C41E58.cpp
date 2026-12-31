@@ -20,9 +20,9 @@ typedef float f32;
 
 extern "C" {
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C421E8_game_sub(Unk09C18FD0_502C *);
 extern void func_09C425E0_game_sub(Unk09C18FD0_502C *, Unk09AC46B0 *, Unk09AC46B0 *);
@@ -44,7 +44,7 @@ void func_09C41E58_game_sub(void) {
     Unk09C121B0 *b;
     s32 j;
 
-    o = D_09C18FD0->unk502C;
+    o = D_09C18FD0_game_task->unk502C;
     while (o != 0) {
         o->unk16 = 0;
         if (o->unk14 == 2) {
@@ -56,7 +56,7 @@ void func_09C41E58_game_sub(void) {
             if (o->unkF == 0) {
                 t = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, o->unk15);
             } else {
-                t = (Unk09AC46B0 *)get_entry(D_09C121B0, o->unk15);
+                t = (Unk09AC46B0 *)get_entry(D_09C121B0_game_task, o->unk15);
             }
             if (t == 0) {
                 o = o->unk4;
@@ -64,7 +64,7 @@ void func_09C41E58_game_sub(void) {
             }
         }
         for (i = 0; i < 20; i++) {
-            b = D_09C121B0;
+            b = D_09C121B0_game_task;
             if (i < 0 || i >= 20) {
                 e = 0;
             } else {

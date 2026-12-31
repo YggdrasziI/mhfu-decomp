@@ -1,6 +1,6 @@
 /* func_09D1A298_em82: allocates an object of kind 0x52 (func_09C318C0),
  * initialises it (func_09C56ED8), fills position, id, scale and two
- * shorts, and pushes it at the head of the list at D_09D19760 + 0x19030
+ * shorts, and pushes it at the head of the list at D_09D19760_game_sub + 0x19030
  * (count at +0x19034).
  */
 #include "unk_nodes.h"
@@ -14,7 +14,7 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089BF508 *func_09C318C0(Unk09D19760 *, u8);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -28,7 +28,7 @@ void func_09D1A298_em82(Vec *pos, u8 id, float f, s16 a, u16 b) {
     Unk089BF508 *o;
     Unk09D19760 *g;
 
-    o = func_09C318C0(D_09D19760, 0x52);
+    o = func_09C318C0(D_09D19760_game_sub, 0x52);
     if (o != 0) {
         o->func_09C56ED8_game_sub();
         vec_copy(&o->unk10, pos);
@@ -36,7 +36,7 @@ void func_09D1A298_em82(Vec *pos, u8 id, float f, s16 a, u16 b) {
         o->unk60 = f;
         *(s16 *)&o->unk64 = a;
         *(s16 *)&o->unk66 = b;
-        g = D_09D19760;
+        g = D_09D19760_game_sub;
         o->unk8 = 0;
         o->unk4 = 0;
         if (g->unk19030.unk0 != 0) {

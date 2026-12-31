@@ -56,10 +56,10 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F06C *D_09A4F06C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09A0B544 *D_09A0B544;
-extern Unk09CE4708 D_09CE4708[];
-extern Unk09CE10A0 D_09CE10A0[];
+extern Unk09CE4708 D_09CE4708_game_sub[];
+extern Unk09CE10A0 D_09CE10A0_game_sub[];
 
 extern void memset(void *, s32, s32);
 extern void func_088832B4(Unk08A62D8C *, s32, s32);
@@ -147,7 +147,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
             i = D_089CC438->unk6AF10;
             p = (Unk089CC438 *)D_09A4F060;
             ((Unk09A4F060 *)p)->unk284 = i;
-            ((Unk09A4F060 *)p)->unk288 = *D_09CE4708[i].areas;
+            ((Unk09A4F060 *)p)->unk288 = *D_09CE4708_game_sub[i].areas;
             D_09A4F060->unk288 = D_089CC438->unk6AF0E;
             this->unk34++;
         }
@@ -169,9 +169,9 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         if (busy((char *)p)) {
             break;
         }
-        func_09C34018(D_09D19760, (D_09A4F0D0->unk0[13].unk0 & 2) ? (char *)D_09A4F0D0->unk0[13].unk4 : 0, 0);
-        func_09C34018(D_09D19760, (D_09A4F0D0->unk0[14].unk0 & 2) ? (char *)D_09A4F0D0->unk0[14].unk4 : 0, 1);
-        func_09C34018(D_09D19760, (D_09A4F0D0->unk0[15].unk0 & 2) ? (char *)D_09A4F0D0->unk0[15].unk4 : 0, 2);
+        func_09C34018(D_09D19760_game_sub, (D_09A4F0D0->unk0[13].unk0 & 2) ? (char *)D_09A4F0D0->unk0[13].unk4 : 0, 0);
+        func_09C34018(D_09D19760_game_sub, (D_09A4F0D0->unk0[14].unk0 & 2) ? (char *)D_09A4F0D0->unk0[14].unk4 : 0, 1);
+        func_09C34018(D_09D19760_game_sub, (D_09A4F0D0->unk0[15].unk0 & 2) ? (char *)D_09A4F0D0->unk0[15].unk4 : 0, 2);
         this->unk44 = 0;
         this->unk34++;
         break;
@@ -244,7 +244,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
             Unk09CE10A0 *r;
             func_08871BC4(D_08A62C7C);
             this->unk1C = D_089CC438->unk6AF0E;
-            r = &D_09CE10A0[D_09A4F060->unk288];
+            r = &D_09CE10A0_game_sub[D_09A4F060->unk288];
             this->unk20 = r->unk0;
             this->unk24 = r->unk4;
             this->unk28 = r->unk8;

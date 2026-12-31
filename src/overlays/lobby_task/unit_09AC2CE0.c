@@ -184,7 +184,7 @@ static inline void set_state(Unk09CFBBF0 *scene, s32 state) {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B22D70_12B58 *D_09B23948_lobby_task;
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
@@ -205,7 +205,7 @@ extern void func_09ABD158_lobby_task(Unk089BB034 *, s32, s32, s32, s32);
 void func_09AC2CE0_lobby_task(Unk089BB034 *p) {
     Unk089BB034 *pl = (Unk089BB034 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
-    if (D_09CFBBF0->unk8 == 2) {
+    if (D_09CFBBF0_game_sub->unk8 == 2) {
         p->unk200.x = 12338.8f;
         p->unk200.y = 1.0f;
         p->unk200.z = 7964.37f;
@@ -214,13 +214,13 @@ void func_09AC2CE0_lobby_task(Unk089BB034 *p) {
         func_09ABD158_lobby_task(p, 0x419, 0, 0x56, 0);
         p->unk230 = 0xFF;
         p->unk4 &= ~4;
-        set_state(D_09CFBBF0, 3);
+        set_state(D_09CFBBF0_game_sub, 3);
         p->unk414 = 0;
         p->unk1D5 = 15;
     }
     switch (p->unk1D5) {
     case 0:
-        D_09CFBBF0->unk4 = 1;
+        D_09CFBBF0_game_sub->unk4 = 1;
         p->unk4EE = 0;
         func_09ABD108_lobby_task(p, 0x433, 4, 0, 0);
         p->unk200.x = 12338.8f;
@@ -243,7 +243,7 @@ void func_09AC2CE0_lobby_task(Unk089BB034 *p) {
         p->unk1D5++;
         break;
     case 3:
-        if (D_09CFBBF0->unk8 == 1) {
+        if (D_09CFBBF0_game_sub->unk8 == 1) {
             func_09ABD108_lobby_task(p, 0x40C, 6, 0, 0);
             p->unk1D5++;
         }
@@ -372,7 +372,7 @@ void func_09AC2CE0_lobby_task(Unk089BB034 *p) {
     case 15:
         p->unk414--;
         if (p->unk414 <= 0) {
-            D_09CFBBF0->unk4 = 0;
+            D_09CFBBF0_game_sub->unk4 = 0;
         }
         break;
     case 25:

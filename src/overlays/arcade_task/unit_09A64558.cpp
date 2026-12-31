@@ -31,7 +31,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern u16 D_089B7EDE;
 extern u16 D_089B7F1E;
 extern u16 D_089B7F2A;
@@ -185,7 +185,7 @@ void Unk089BAD98::func_09A64558_arcade_task() {
                     char *pass;
                     s32 id;
 
-                    func_09C2B730(D_09CFBC28, 1, func_09A6E348_arcade_task(D_089B7EDE), 0x12);
+                    func_09C2B730(D_09CFBC28_game_sub, 1, func_09A6E348_arcade_task(D_089B7EDE), 0x12);
                     e = func_09A6DE38_arcade_task((this->unkD0)[this->unk9C]);
                     prm.unk0 = e->unk1A;
                     prm.unk1 = 0;
@@ -250,7 +250,7 @@ void Unk089BAD98::func_09A64558_arcade_task() {
                 this->unk8D = 7;
                 SE(3, 0x1C);
             } else {
-                func_09C2B730(D_09CFBC28, 2, func_09A6E348_arcade_task(D_089B7F2A), 0x12);
+                func_09C2B730(D_09CFBC28_game_sub, 2, func_09A6E348_arcade_task(D_089B7F2A), 0x12);
                 this->unkE4 = err;
                 this->unk8D = 8;
             }
@@ -258,7 +258,7 @@ void Unk089BAD98::func_09A64558_arcade_task() {
         break;
     case 7:
         if (net_busy(D_09A0B544) == 0) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             func_09A6E220_arcade_task(0x2BB);
             this->unk8D = 4;
             SE(7, 0x70);
@@ -283,7 +283,7 @@ void Unk089BAD98::func_09A64558_arcade_task() {
         break;
     case 8:
         if (D_08A62C6C & 0x4000) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             SE(0, 0x13);
             SET_STATE(func_09A638E0_arcade_task);
             this->unk8D = 0;
@@ -317,5 +317,5 @@ void Unk089BAD98::func_09A64558_arcade_task() {
     func_09A6CEB0_arcade_task(func_09A6E348_arcade_task(D_089B7F56));
     func_09A6A088_arcade_task();
     func_09A6CA70_arcade_task(func_09A6E348_arcade_task(D_089B7F1E));
-    func_09C2B278(D_09CFBC28);
+    func_09C2B278(D_09CFBC28_game_sub);
 }

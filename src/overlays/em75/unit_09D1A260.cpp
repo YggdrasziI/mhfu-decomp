@@ -8,14 +8,14 @@
 
 /* func_09D1A260_em75: allocates an object (func_09C2FCB0), initialises it
  * (func_09C56ED8), stores the entity and pushes it at the head of the list at
- * D_09D19760 + 0x19030 (count at +0x19034).
+ * D_09D19760_game_sub + 0x19030 (count at +0x19034).
  * Close relative of func_09D1B8C0_em75 (unit_09D1B8C0.c).
  */
 
 typedef int s32;
 
 extern "C" {
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089BF1D4 *func_09C2FCB0(Unk09D19760 *);
 void func_09D1A260_em75(Unk089BB69C *ent);
 }
@@ -24,11 +24,11 @@ void func_09D1A260_em75(Unk089BB69C *ent) {
     Unk089BF1D4 *o;
     Unk09D19760 *g;
 
-    o = func_09C2FCB0(D_09D19760);
+    o = func_09C2FCB0(D_09D19760_game_sub);
     if (o != 0) {
         o->func_09C56ED8_game_sub();
         o->unkC = ent;
-        g = D_09D19760;
+        g = D_09D19760_game_sub;
         o->unk8 = 0;
         o->unk4 = 0;
         if (g->unk19030.unk0 != 0) {

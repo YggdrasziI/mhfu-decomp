@@ -52,7 +52,7 @@ extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09C007D0 *D_09C00708_game_task[];
 extern Unk09C007D0 D_09C007D0_game_task[];
 extern Unk09C007D0 D_09C007E8_game_task[];
@@ -350,8 +350,8 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
     if (same_id(D_089CC438, this) == 0) {
         return;
     }
-    mdl0 = (Mdl *)((char *)&D_09D19760->unk19040[0]);
-    tex0 = (char *)&D_09D19760->unk19460[0];
+    mdl0 = (Mdl *)((char *)&D_09D19760_game_sub->unk19040[0]);
+    tex0 = (char *)&D_09D19760_game_sub->unk19460[0];
     mdl = 0;
     tex = 0;
     p = this->unk130;
@@ -376,8 +376,8 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
         if (id == -1) {
             return;
         }
-        mdl = (char *)get_a(D_09D19760, (u8)id);
-        tex = (char *)get_b(D_09D19760, (u8)id);
+        mdl = (char *)get_a(D_09D19760_game_sub, (u8)id);
+        tex = (char *)get_b(D_09D19760_game_sub, (u8)id);
         break;
     }
     GE_PUT(0xDBFF0006);
@@ -925,7 +925,7 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
         }
     case 0x10:
         if (((Owner *)((char *)((void *)this->unk10)))->b1E8 == 0x54) {
-            func_09C34320(D_09D19760, &col2);
+            func_09C34320(D_09D19760_game_sub, &col2);
         } else {
             col2.w = -1;
         }
@@ -934,15 +934,15 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
     case 0x21:
     case 0x23:
     case 0x29:
-        func_09C34320(D_09D19760, &col2);
+        func_09C34320(D_09D19760_game_sub, &col2);
     draw:
         if (((Owner *)((char *)((void *)this->unk10)))->b1E8 == 0x54) {
             id = func_088DE060(D_09A4F0D0, *(u8 *)&this->unkC4);
             if (id == -1) {
                 return;
             }
-            mdl = (char *)get_a(D_09D19760, (u8)id);
-            tex = (char *)get_b(D_09D19760, (u8)id);
+            mdl = (char *)get_a(D_09D19760_game_sub, (u8)id);
+            tex = (char *)get_b(D_09D19760_game_sub, (u8)id);
             vec_scale(&scl, &p->unk0, 0.5f);
             SCALE(&m, scl);
             rot_xyz(&m, ANGU(p->unk14), ANGU(p->unk16), ANGU(p->unk18));
@@ -958,7 +958,7 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
     case 0xF:
     case 0x11:
         if (((Owner *)((char *)((void *)this->unk10)))->b1E8 == 0x54) {
-            func_09C34320(D_09D19760, &col2);
+            func_09C34320(D_09D19760_game_sub, &col2);
         } else {
             col2.w = -1;
         }
@@ -966,7 +966,7 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
     case 0x1E:
     case 0x20:
     case 0x22:
-        func_09C34320(D_09D19760, &col2);
+        func_09C34320(D_09D19760_game_sub, &col2);
     draw2:
         switch (nd->unk10) {
         case 0:

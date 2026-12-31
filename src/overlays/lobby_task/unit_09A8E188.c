@@ -43,7 +43,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A0B540 *D_09A0B540;
 extern Unk09A0B544 *D_09A0B544;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern Unk08A62C7C *D_08A62C7C;
 extern u8 D_08A62C8C[];
 extern char D_08A5C440[];
@@ -91,7 +91,7 @@ extern void func_09A90140_lobby_task(Unk09B22D70_A780 *);
 extern void func_09A90218_lobby_task(Unk09B22D70_A780 *);
 
 #define MSG(kind, id) \
-    func_09C2B730(D_09CFBC28, kind, func_09A7B790_lobby_task(D_09B22D70_lobby_task, id), 0x12)
+    func_09C2B730(D_09CFBC28_game_sub, kind, func_09A7B790_lobby_task(D_09B22D70_lobby_task, id), 0x12)
 
 static inline s32 pressed(u16 key, s32 mask) {
     return key & mask;
@@ -146,7 +146,7 @@ void func_09A8E188_lobby_task(Unk09B22D70_A780 *self) {
     case 1:
         switch (func_09A8EFB8_lobby_task(self)) {
         case 0:
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             func_09A9F840_lobby_task(D_09B22D70_lobby_task, 0, 0);
             self->unk0++;
             if (player != 0 && func_088DA1B0((char *)player) != 0) {
@@ -206,7 +206,7 @@ void func_09A8E188_lobby_task(Unk09B22D70_A780 *self) {
                 self->unk0 = 0x13;
                 self->unk9 = 1;
             } else if (self->unk4 >= 60000) {
-                func_09C2B998(D_09CFBC28);
+                func_09C2B998(D_09CFBC28_game_sub);
                 if ((u8)func_09A8F870_lobby_task(self) == 1) {
                     self->unk7 = 0;
                     self->unk0 = 7;
@@ -231,7 +231,7 @@ void func_09A8E188_lobby_task(Unk09B22D70_A780 *self) {
             self->unk6--;
         }
         if (func_08870AEC(D_08A62C7C, self->unk4, ((char *)self->unkC)) == 1 && self->unk6 == 0) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             if ((u8)func_09A8F870_lobby_task(self) == 1) {
                 self->unk7 = 0;
                 self->unk0++;
@@ -362,7 +362,7 @@ void func_09A8E188_lobby_task(Unk09B22D70_A780 *self) {
         break;
     case 14:
         if (pressed(key, 0x4000)) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             self->unk0++;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
         }
@@ -380,14 +380,14 @@ void func_09A8E188_lobby_task(Unk09B22D70_A780 *self) {
         break;
     case 18:
         if (pressed(key, 0x4000)) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             self->unk0 = 0x11;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
         }
         break;
     case 19:
         if (pressed(key, 0x4000)) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             if (self->unk9 != 0) {
                 D_09A0B544->unk12C4 &= ~0x200;
             }

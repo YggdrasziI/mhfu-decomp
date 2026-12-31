@@ -12,7 +12,7 @@ typedef int s32;
 typedef float f32;
 
 extern "C" {
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08865E40(UnkObj_A *p);
@@ -50,7 +50,7 @@ void func_09D1D078_em58(Unk09AC46B0 *p) {
         p->unk414 = 0x8C;
         func_09AC5228(p, 0x31, 0, 0);
         for (i = 0; i < 20; i++) {
-            e = get_entry(D_09C121B0, i);
+            e = get_entry(D_09C121B0_game_task, i);
             if (e != 0 && e->unk1E8 == 0x38) {
                 if (p->unk1D6 > 0) {
                     p->unk1D6 -= 1;

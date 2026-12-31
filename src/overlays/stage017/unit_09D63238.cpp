@@ -15,7 +15,7 @@ typedef float f32;
 
 extern "C" {
 
-extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB798 *D_09CFB798_game_sub;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
@@ -32,7 +32,7 @@ void Unk089C0284::vfunc_20() {
     pos.y = -20.0f;
     pos.z = 1847.2f;
     pos.w = 0.0f;
-    if (func_09C19580(D_09CFB798, 0x5F) == 1) {
+    if (func_09C19580(D_09CFB798_game_sub, 0x5F) == 1) {
         if (D_089CC438->unk1C % this->unk460 == 0) {
             if (!(func_088900C4(D_08A631A0, 1) & 1)) {
                 this->unk460 = 0xD2;

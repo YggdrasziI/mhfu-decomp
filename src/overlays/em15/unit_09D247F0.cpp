@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
@@ -40,7 +40,7 @@ void func_09D247F0_em15(Unk089BBC84 *p) {
     case 2:
         if (func_08864348(&p->unk80, 0, 100.0f)) {
             p->unk1D5 += 1;
-            func_09B64840(D_09C18FD0, p, 0x2C);
+            func_09B64840(D_09C18FD0_game_task, p, 0x2C);
         }
     case 3:
         if (func_09AD9A10(p, 0x40, 1) == 1) {

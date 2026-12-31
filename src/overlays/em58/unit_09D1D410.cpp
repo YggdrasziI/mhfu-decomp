@@ -15,7 +15,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 extern void func_09B65808(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09D1A200_em58(Unk089BEF04 *p, s32 a1);
@@ -66,7 +66,7 @@ void func_09D1D410_em58(Unk089BEF04 *p, s32 arg1) {
             } else {
                 func_09D216F8_em58(p, 1, 0x6E, 2580.0f);
             }
-            func_09B65808(D_09C18FD0, p, 1);
+            func_09B65808(D_09C18FD0_game_task, p, 1);
         }
         break;
     case 2:

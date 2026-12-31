@@ -30,11 +30,11 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_08A62C6C;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC01C *D_089CC01C;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
@@ -94,7 +94,7 @@ void Unk09A0FDC4::func_09A76AB8_lobby_task() {
         this->unk1C += 1;
         break;
     case 3: {
-        D_09CFBBF0->unk5 = 5;
+        D_09CFBBF0_game_sub->unk5 = 5;
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         q = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1A);
         if (q == 0) {
@@ -115,7 +115,7 @@ void Unk09A0FDC4::func_09A76AB8_lobby_task() {
         o->unk210 = o->unk200;
         o->unk1F4 = o->unk320 = 0x471C;
         o->unk2F4 = 0;
-        D_09CFBBF0->unk8 = 0;
+        D_09CFBBF0_game_sub->unk8 = 0;
         Vec sp20 = {15330.0f, -10.0f, 2568.0f, 0.0f};
         Vec sp10 = {15101.0f, 260.0f, 2039.0f, 0.0f};
         sp4C = 0.95993108f;
@@ -135,8 +135,8 @@ void Unk09A0FDC4::func_09A76AB8_lobby_task() {
         }
         break;
     case 0x64:
-        if (D_09CFBBF0->unk8 == 3) {
-            func_09C2A5E0(D_09CFBBF0);
+        if (D_09CFBBF0_game_sub->unk8 == 3) {
+            func_09C2A5E0(D_09CFBBF0_game_sub);
             func_08823DB0(D_089CBBEC);
             func_08813DAC(D_089CBBE4);
             this->unk1C = 0xC8;
@@ -149,10 +149,10 @@ void Unk09A0FDC4::func_09A76AB8_lobby_task() {
         break;
     case 0x96:
         if ((u8)busy() == 0) {
-            D_09CFBBF0->unk8 = 2;
+            D_09CFBBF0_game_sub->unk8 = 2;
             func_08882F58(D_08A62D8C, 1);
             func_08885530(D_08A62D8C, 0);
-            func_09C2C0F8(D_09D19760);
+            func_09C2C0F8(D_09D19760_game_sub);
             this->unk1C += 1;
             func_08813DAC(D_089CBBE4);
         }
@@ -165,7 +165,7 @@ void Unk09A0FDC4::func_09A76AB8_lobby_task() {
         break;
     case 0x98:
         if ((u8)busy() == 0) {
-            func_09C2A5E0(D_09CFBBF0);
+            func_09C2A5E0(D_09CFBBF0_game_sub);
             func_08823DB0(D_089CBBEC);
             this->unk1C = 0xC8;
         }

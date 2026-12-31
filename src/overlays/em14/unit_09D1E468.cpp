@@ -15,8 +15,8 @@ typedef float f32;
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D1A060 *D_09D1A060;
-extern u16 D_09CE4808[];
+extern Unk09D1A060 *D_09D1A060_game_sub;
+extern u16 D_09CE4808_game_sub[];
 extern void func_09AD0FA8(UnkObj_A *p);
 extern void func_09AC73B0(UnkObj_A *, s32);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
@@ -40,7 +40,7 @@ extern void func_09D1F1A8_em14(Unk089BBD80 *arg0, u16 arg1, u8 arg2);
 
 static inline u16 quest_id(void) {
     u8 idx = D_089CC438->unk6AF10;
-    u16 k = D_09CE4808[idx];
+    u16 k = D_09CE4808_game_sub[idx];
     return (k != 0xFFFF) ? k : idx;
 }
 
@@ -170,7 +170,7 @@ void Unk089BBD80::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a
                 break;
             }
             if (func_08865BAC(this)) {
-                this->unk200.y = func_09C3DA00(D_09D1A060, (char *)&this->unk200) - this->unk2A8;
+                this->unk200.y = func_09C3DA00(D_09D1A060_game_sub, (char *)&this->unk200) - this->unk2A8;
             }
         }
         this->unk4B0 = 1.0f;

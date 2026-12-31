@@ -29,7 +29,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CC01C *D_089CC01C;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A4F060 *D_09A4F060;
-extern char D_09CE4848[];
+extern char D_09CE4848_game_sub[];
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 
@@ -84,7 +84,7 @@ static inline s32 read_choice(Unk09A44C60 *p) {
 }
 
 static inline void show_pair(void) {
-    func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *) D_09CE4848)[D_09A4F060->unk288].b);
+    func_08882C24(D_08A62D8C, 0, 0x10, ((Pair *) D_09CE4848_game_sub)[D_09A4F060->unk288].b);
 }
 
 s32 func_088BA870(Unk09A44C60 *p) {

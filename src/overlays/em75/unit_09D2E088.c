@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u16 D_09D54AE0_em75[3];
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
@@ -56,7 +56,7 @@ void func_09D2E088_em75(Unk09AC46B0 *p, s32 kind, s8 wide) {
             }
             k = kind;
             for (i = 0; i < 3; i++) {
-                func_09B66378(D_09C18FD0, p, 0x13, 1, 0, 11.0f, scale, D_09D54AE0_em75[i], k);
+                func_09B66378(D_09C18FD0_game_task, p, 0x13, 1, 0, 11.0f, scale, D_09D54AE0_em75[i], k);
             }
         }
         if (!is_busy(p)) {

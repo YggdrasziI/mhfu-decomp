@@ -53,11 +53,11 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern Unk09CFB798 *D_09CFB798;
-extern Unk09CFB898 *D_09CFB898;
-extern Unk09CFBBC8 *D_09CFBBC8;
-extern Unk09CFBBF0 *D_09CFBBF0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09CFB798 *D_09CFB798_game_sub;
+extern Unk09CFB898 *D_09CFB898_game_sub;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
@@ -131,9 +131,9 @@ void Unk09A44C5C::func_09A61B78_game_task() {
         break;
     case 1:
         if (this->unk5D == 0 && D_089CC438->unk2E != 7) {
-            func_09C1ADE0(D_09CFB898);
-            func_09C1F6B8(D_09CFBBC8);
-            func_09C28BE8(D_09CFBBF0);
+            func_09C1ADE0(D_09CFB898_game_sub);
+            func_09C1F6B8(D_09CFBBC8_game_sub);
+            func_09C28BE8(D_09CFBBF0_game_sub);
             func_08855428(D_089CC438);
         }
         if (D_089CBBEC->unk538 != 0) {
@@ -144,7 +144,7 @@ void Unk09A44C5C::func_09A61B78_game_task() {
         func_088C6A90(D_09A4F060);
         func_088C3290(D_09A4F060);
         func_088DDF50(D_09A4F0D0, 0);
-        func_09C2BF00(D_09D19760);
+        func_09C2BF00(D_09D19760_game_sub);
         {
             Unk09A4F0D0 *t = D_09A4F0D0;
 
@@ -192,7 +192,7 @@ void Unk09A44C5C::func_09A61B78_game_task() {
         func_088DD91C(D_09A4F0D0);
         func_08812264(D_089CBBE0, 0x2B);
         h = D_089CC438->unk4A0.unk18;
-        func_09C19340(D_09CFB798);
+        func_09C19340(D_09CFB798_game_sub);
         {
             Unk089CC438 *p = D_089CC438;
             u16 n = p->unk4A0.unk18;
@@ -214,7 +214,7 @@ void Unk09A44C5C::func_09A61B78_game_task() {
         } else {
             this->unk38 = 0;
         }
-        func_09C1AE30(D_09CFB898);
+        func_09C1AE30(D_09CFB898_game_sub);
         func_0884FAFC(D_089CC438, 0x1AB);
         func_0884FAFC(D_089CC438, 0x1AC);
         func_0884D754(D_089CC01C, 1, 0, 0);

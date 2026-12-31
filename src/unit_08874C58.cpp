@@ -33,7 +33,7 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62CB4 *D_08A62CB4;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
 
@@ -249,7 +249,7 @@ s32 func_08874C58(Unk08A62CB4 *arg0) {
             }
             arg0->unk100 = func_088552E0(D_089CC438);
             if (func_08873488(D_08A62C7C) != 0) {
-                func_09C26AE0(D_09CFBBC8, func_08857C38(D_089CC438));
+                func_09C26AE0(D_09CFBBC8_game_sub, func_08857C38(D_089CC438));
             }
             if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
                 if ((u8)func_08874190(arg0, *(s16 *)&D_089CC438->unk6AF12) != 1 ||

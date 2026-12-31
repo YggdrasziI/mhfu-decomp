@@ -33,8 +33,8 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09B23A98 *D_09B23A98;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -66,14 +66,14 @@ void Unk09CFBBC8::func_09C1FBD0_game_sub() {
         break;
     case 1:
         if (busy() == 0) {
-            func_09ADC3C8(D_09B23A98);
+            func_09ADC3C8(D_09B23A98_lobby_task);
             this->unk151 = 2;
         }
         break;
     case 2:
         func_09C2C0F8_game_sub(D_09D19760_game_sub);
         func_088C349C(D_09A4F060);
-        func_09ADC250(D_09B23A98);
+        func_09ADC250(D_09B23A98_lobby_task);
         this->unk151 = 3;
         break;
     case 3:
@@ -81,14 +81,14 @@ void Unk09CFBBC8::func_09C1FBD0_game_sub() {
         func_09C57BA0_game_sub(p, 1);
         D_09A4F060->unk0->vfunc_24();
         func_09C1AEC0_game_sub(D_09CFB898_game_sub);
-        func_09ADBB50(D_09B23A98, D_089CC438->unk6AF0E);
+        func_09ADBB50(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         func_0884D790(D_089CC01C, 8, 0);
         this->unk151 = 4;
         break;
     case 4:
         if (busy() == 0) {
-            D_09B22D70->unk8 = 0;
-            *(s32 *)D_09B22D70 = 0;
+            D_09B22D70_lobby_task->unk8 = 0;
+            *(s32 *)D_09B22D70_lobby_task = 0;
             this->unk308 = 0;
         }
         D_089CBBEC->unk1190 = 0;

@@ -17,8 +17,8 @@ extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
-extern u16 D_09CE4808[];
-extern f32 D_09BCC5A8[];
+extern u16 D_09CE4808_game_sub[];
+extern f32 D_09BCC5A8_game_task[];
 
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
@@ -31,7 +31,7 @@ void func_09D26888_em15(Unk089BBC84 *p) {
     case 0:
         if (func_0886A58C(D_08A62C7C, p) != 0) {
             idx = D_089CC438->unk6AF10;
-            k = D_09CE4808[idx];
+            k = D_09CE4808_game_sub[idx];
             k = (k != 0xFFFF) ? k : idx;
             if (k == 0x16) {
                 *(s32 *)&p->unk200.x = 0x45B2D000;
@@ -43,7 +43,7 @@ void func_09D26888_em15(Unk089BBC84 *p) {
                 p->unk280 = 2;
                 p->vfunc_88(7, 0, 0);
             } else {
-                p->unk200.y = D_09BCC5A8[p->unk29A];
+                p->unk200.y = D_09BCC5A8_game_task[p->unk29A];
                 p->unk280 = 2;
                 p->vfunc_88(2, 1, 0);
             }

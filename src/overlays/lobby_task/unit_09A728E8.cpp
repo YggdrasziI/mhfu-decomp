@@ -20,7 +20,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09C1BF98(Unk09CFB898 *);
@@ -38,16 +38,16 @@ void Unk09A0FDC4::func_09A728E8_lobby_task() {
         STATE(this) += 1;
         break;
     case 1:
-        if (func_09C1BF98(D_09CFB898) == 0) {
-            func_09C1E758(D_09CFB898);
+        if (func_09C1BF98(D_09CFB898_game_sub) == 0) {
+            func_09C1E758(D_09CFB898_game_sub);
             this->unk28 = 6;
             STATE(this) += 1;
         }
         break;
     case 2:
         if (--this->unk28 == 0) {
-            func_09C1C088(D_09CFB898, 0x9B);
-            D_09CFB898->unk1 = 0;
+            func_09C1C088(D_09CFB898_game_sub, 0x9B);
+            D_09CFB898_game_sub->unk1 = 0;
             STATE(this) += 1;
         }
         break;

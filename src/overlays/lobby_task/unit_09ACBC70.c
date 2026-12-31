@@ -37,7 +37,7 @@ extern void func_09ACD5A0_lobby_task(Unk089BB034 *);
 extern void func_09ACD620_lobby_task(Unk089BB034 *);
 extern void func_09ACD670_lobby_task(Unk089BB034 *);
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 
 /* Columns of one table of 16-byte rows (position, angle), one symbol per column. */
 typedef struct { f32 v; char pad[12]; } FRow;
@@ -52,7 +52,7 @@ void func_09ACBC70_lobby_task(Unk089BB034 *self) {
         s32 mode = D_089CC438->unk4A0.unk69254.unk0;
 
         if (mode == 1) {
-            s32 i = func_09C1B640(D_09CFB898, self->unk1E6);
+            s32 i = func_09C1B640(D_09CFB898_game_sub, self->unk1E6);
 
             self->unk200.x = D_09B08918_lobby_task[i].v;
             self->unk200.y = D_09B0891C_lobby_task[i].v;
@@ -62,11 +62,11 @@ void func_09ACBC70_lobby_task(Unk089BB034 *self) {
             self->unk1F4 = D_09B08924_lobby_task[i].v;
             self->unk1F8 = 0;
             self->unk1FC = 0;
-            if (func_09C1B698(D_09CFB898, self->unk1E6) == 4 || func_09C1B698(D_09CFB898, self->unk1E6) == 5) {
+            if (func_09C1B698(D_09CFB898_game_sub, self->unk1E6) == 4 || func_09C1B698(D_09CFB898_game_sub, self->unk1E6) == 5) {
                 func_09CA7538(self, 1.5f);
             }
             func_09ABC588_lobby_task(self);
-            func_09C1B7B0(D_09CFB898, self->unk1E6, 1);
+            func_09C1B7B0(D_09CFB898_game_sub, self->unk1E6, 1);
             self->unk1D5 += 1;
         } else if (mode == 3) {
             func_09ABD3B8_lobby_task(self, 0, 0x95);
@@ -82,7 +82,7 @@ void func_09ACBC70_lobby_task(Unk089BB034 *self) {
             return;
         }
     }
-    switch (func_09C1B698(D_09CFB898, self->unk1E6)) {
+    switch (func_09C1B698(D_09CFB898_game_sub, self->unk1E6)) {
     case 0:
         func_09ACBF68_lobby_task(self);
         break;

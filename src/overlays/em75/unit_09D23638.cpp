@@ -21,7 +21,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09D53DD0_em75[];
 extern char D_09D53E28_em75[];
 extern char D_09D53E60_em75[];
@@ -128,7 +128,7 @@ void Unk089BF314::vfunc_20() {
                           D_09D53DD0_em75, D_09D53E28_em75);
         }
         if (crossed(this->unk68, this->unkC->unk80.unk10[0].unk4, (f32)((s32)(this->unk68 + this->unkC->unk80.unk10[0].unk4) / 8 * 8)) == 1) {
-            c = func_09C322C0(D_09D19760, this->unkC->unk1E8);
+            c = func_09C322C0(D_09D19760_game_sub, this->unkC->unk1E8);
             if (c != 0) {
                 c->func_09C56ED8_game_sub();
                 c->unk24 = 1;
@@ -137,7 +137,7 @@ void Unk089BF314::vfunc_20() {
                 c->unk78 *= this->unk60 == 0 ? 1.0f : -1.0f;
                 this->unk60 = !this->unk60;
                 c->unk78 += ANG(this->unkC->unk1F4);
-                g = D_09D19760;
+                g = D_09D19760_game_sub;
                 c->unk8 = 0;
                 c->unk4 = 0;
                 if (g->unk19030.unk0 != 0) {

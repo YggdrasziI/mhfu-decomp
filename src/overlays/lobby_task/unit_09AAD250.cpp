@@ -40,11 +40,11 @@ extern u16 D_09B052D0_lobby_task;
 extern u16 D_09B052E6_lobby_task;
 extern u16 D_09B052E8_lobby_task;
 extern u16 D_09B052EA_lobby_task;
-extern Unk09CFB798 *D_09CFB798;
-extern Unk09CFB898 *D_09CFB898;
-extern Unk09CFBBC8 *D_09CFBBC8;
-extern Unk09CFBBF0 *D_09CFBBF0;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFB798 *D_09CFB798_game_sub;
+extern Unk09CFB898 *D_09CFB898_game_sub;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern s32 func_0883AB8C(Unk089CBBEC *, Unk088CE05C *);
@@ -260,17 +260,17 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
             it = func_09A7B7D0_lobby_task(m, p->unk554->unk16);
             switch (*(u16 *)it) {
             case 0x55:
-                if (func_09C19580(D_09CFB798, 7) == 0) {
+                if (func_09C19580(D_09CFB798_game_sub, 7) == 0) {
                     return;
                 }
                 break;
             case 0x2E:
-                if (func_09C19580(D_09CFB798, 5) == 0) {
+                if (func_09C19580(D_09CFB798_game_sub, 5) == 0) {
                     return;
                 }
                 break;
             case 0xD:
-                if (func_09C1B868(D_09CFB898) == 0) {
+                if (func_09C1B868(D_09CFB898_game_sub) == 0) {
                     return;
                 }
                 break;
@@ -337,28 +337,28 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
                     n = D_09A0B544->unk146C;
                     if ((s32)((s8)func_09A7C408_lobby_task(m) > (s8)(n + 1)) == 0) {
                         func_09A7BA50_lobby_task(m, 0);
-                        func_09C2B730(D_09CFBC28, 3, func_09A7B790_lobby_task(m, D_09B052E8_lobby_task), 0x12);
-                        func_09C2B9A0(D_09CFBC28, 0);
+                        func_09C2B730(D_09CFBC28_game_sub, 3, func_09A7B790_lobby_task(m, D_09B052E8_lobby_task), 0x12);
+                        func_09C2B9A0(D_09CFBC28_game_sub, 0);
                         m->unk0 = 0x1C;
                         m->unk8 = 1;
                         m->unk22 = p->unk554->unk16;
                     } else {
                         func_09A7BA50_lobby_task(m, 0);
-                        func_09C2B730(D_09CFBC28, 3, func_09A7B790_lobby_task(m, D_09B052E6_lobby_task), 0x12);
-                        func_09C2B9A0(D_09CFBC28, 1);
+                        func_09C2B730(D_09CFBC28_game_sub, 3, func_09A7B790_lobby_task(m, D_09B052E6_lobby_task), 0x12);
+                        func_09C2B9A0(D_09CFBC28_game_sub, 1);
                         m->unk0 = 0x1B;
                         m->unk8 = 1;
                         m->unk22 = p->unk554->unk16;
                     }
                 } else if (m->unk0 == 8) {
                     func_09A7BA50_lobby_task(m, 0);
-                    func_09C2B730(D_09CFBC28, 3, func_09A7B790_lobby_task(m, D_09B052EA_lobby_task), 0x12);
-                    func_09C2B9A0(D_09CFBC28, 1);
+                    func_09C2B730(D_09CFBC28_game_sub, 3, func_09A7B790_lobby_task(m, D_09B052EA_lobby_task), 0x12);
+                    func_09C2B9A0(D_09CFBC28_game_sub, 1);
                     m->unk0 = 0x21;
                     m->unk8 = 1;
                 } else {
                     func_09A7BA50_lobby_task(m, 0);
-                    func_09C2B730(D_09CFBC28, 0x41, func_09A7B790_lobby_task(m, D_09B052D0_lobby_task), 0x12);
+                    func_09C2B730(D_09CFBC28_game_sub, 0x41, func_09A7B790_lobby_task(m, D_09B052D0_lobby_task), 0x12);
                     m->unk0 = 0x16;
                     m->unk10[0] = 0;
                     m->unk22 = p->unk554->unk16;
@@ -416,10 +416,10 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
             m->unk8 = 1;
             break;
         case 12:
-            func_09C1F628(D_09CFBBC8);
+            func_09C1F628(D_09CFBBC8_game_sub);
             break;
         case 13:
-            if (func_09C1B888(D_09CFB898) == 0) {
+            if (func_09C1B888(D_09CFB898_game_sub) == 0) {
                 func_09AAFA88_lobby_task(p, &v, angle);
                 func_09A7B8F0_lobby_task(m);
             }
@@ -439,15 +439,15 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
             m->unk8 = 1;
             break;
         case 14:
-            if (s->unk0 <= func_09C294B8(D_09CFBBF0)) {
+            if (s->unk0 <= func_09C294B8(D_09CFBBF0_game_sub)) {
                 func_09A7B910_lobby_task(m, s->unk16);
                 m->unk8 = 1;
             }
             return;
         case 15:
-            if (func_09C294F8(D_09CFBBF0, s->unk16) != 0) {
+            if (func_09C294F8(D_09CFBBF0_game_sub, s->unk16) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
-                D_09CFBBF0->unk0 = p->unk554->unk16;
+                D_09CFBBF0_game_sub->unk0 = p->unk554->unk16;
                 v.x -= 80.0f;
                 vec_copy(&v, (Vec *)&p->unk650);
                 p->unk320 = angle;
@@ -456,14 +456,14 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
             }
             break;
         case 16:
-            if (func_09C29548(D_09CFBBF0, s->unk16) != 0) {
+            if (func_09C29548(D_09CFBBF0_game_sub, s->unk16) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
-                D_09CFBBF0->unk0 = p->unk554->unk16;
+                D_09CFBBF0_game_sub->unk0 = p->unk554->unk16;
                 (p)->vfunc_6C(8, 1, 0);
             }
             break;
         case 17:
-            if (func_09C29598(D_09CFBBF0) != 0) {
+            if (func_09C29598(D_09CFBBF0_game_sub) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
                 vec_copy(&v, (Vec *)&p->unk650);
                 p->unk320 = angle;
@@ -472,7 +472,7 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
             }
             break;
         case 18:
-            if (func_09C295E0(D_09CFBBF0) != 0) {
+            if (func_09C295E0(D_09CFBBF0_game_sub) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
                 vec_copy(&v, (Vec *)&p->unk650);
                 func_088D64E0(p, 5);
@@ -480,7 +480,7 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
             }
             break;
         case 19:
-            if (func_09C29688(D_09CFBBF0) != 0) {
+            if (func_09C29688(D_09CFBBF0_game_sub) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
                 vec_copy(&v, (Vec *)&p->unk650);
                 p->unk320 = angle;
@@ -489,10 +489,10 @@ void func_09AAD250_lobby_task(Unk089BAF3C *p) {
             }
             break;
         case 20:
-            if (func_09C29630(D_09CFBBF0, s->unk16) != 0) {
+            if (func_09C29630(D_09CFBBF0_game_sub, s->unk16) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
                 D_09B22D70_lobby_task->unk8 = 1;
-                D_09CFBBF0->unk0 = p->unk554->unk16;
+                D_09CFBBF0_game_sub->unk0 = p->unk554->unk16;
                 (p)->vfunc_6C(8, 8, 0);
             }
             break;

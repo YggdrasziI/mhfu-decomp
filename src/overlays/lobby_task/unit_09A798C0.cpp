@@ -15,7 +15,7 @@ extern "C" {
 
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
 
 extern void func_09C27610(Unk09CFBBC8 *);
 
@@ -33,7 +33,7 @@ void Unk09A0FDC4::func_09A798C0_lobby_task() {
         return;
     }
     if (D_089CC438->unk6AF0E == 0xD) {
-        func_09C27610(D_09CFBBC8);
+        func_09C27610(D_09CFBBC8_game_sub);
     }
 }
 

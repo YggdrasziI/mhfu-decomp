@@ -17,7 +17,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_08865F24(Unk089BB034 *, Vec *, s16);
@@ -54,7 +54,7 @@ void func_09AD3F28_lobby_task(Unk089BB034 *p) {
             if (func_08864348(109.0f, &p->unk80, 0)) {
                 p->unk1D5 += 1;
                 p->unk4 |= 4;
-                func_09C1C048(D_09CFB898);
+                func_09C1C048(D_09CFB898_game_sub);
             }
             break;
         case 3:
@@ -111,7 +111,7 @@ void func_09AD3F28_lobby_task(Unk089BB034 *p) {
         case 11:
             if ((p->unk1D6 -= 1) <= 0) {
                 p->unk1D5 += 1;
-                func_09C1C048(D_09CFB898);
+                func_09C1C048(D_09CFB898_game_sub);
             }
             break;
         case 1:
@@ -182,7 +182,7 @@ void func_09AD3F28_lobby_task(Unk089BB034 *p) {
             break;
         case 14:
             p->unk1D5 += 1;
-            func_09C1C048(D_09CFB898);
+            func_09C1C048(D_09CFB898_game_sub);
             break;
         case 2:
         case 8:

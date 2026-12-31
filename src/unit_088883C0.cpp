@@ -26,7 +26,7 @@ typedef struct {
 
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Vec D_08933AC0;
 extern Vec D_08933AD0;
 
@@ -267,7 +267,7 @@ void Unk089CBBE4_B0::func_088883C0() {
     mtx_rot_xyz(mtx, r0.x, r0.y, r0.z);
     xform3(mtx, &ofs0, &v);
     vec_add3(&cam->unk10, &v, &cam->unk0);
-    if (func_09C3AAA8(D_09D1A060, &pos, &cam->unk0, &hit, 0x8009, 28.0f) != 0) {
+    if (func_09C3AAA8(D_09D1A060_game_sub, &pos, &cam->unk0, &hit, 0x8009, 28.0f) != 0) {
         vec_copy(&hit, &cam->unk0);
     }
     y = func_0888E5B8(this, &cam->unk0, s3);

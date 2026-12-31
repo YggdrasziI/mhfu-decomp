@@ -16,10 +16,10 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" Unk09A4F060 *D_09A4F060;
-extern "C" u16 D_09CE4808[];
-extern "C" u16 D_09CE5008[];
-extern "C" u16 D_09CE5220[];
-extern "C" Unk09CDEF40 D_09CDEF40[];
+extern "C" u16 D_09CE4808_game_sub[];
+extern "C" u16 D_09CE5008_game_sub[];
+extern "C" u16 D_09CE5220_game_sub[];
+extern "C" Unk09CDEF40 D_09CDEF40_game_sub[];
 
 extern "C" s16 *func_09ABE400_game_task(Unk09AC46B0 *self);
 extern "C" s16 *func_09ABE5C8_game_task(Unk09AC46B0 *self, s32 id);
@@ -27,7 +27,7 @@ extern "C" u8 func_09ABE788_game_task(Unk09AC46B0 *self, u16 id);
 extern "C" u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
-    if (D_09CE4808[g->unk284] == 0xFFFF) {
+    if (D_09CE4808_game_sub[g->unk284] == 0xFFFF) {
         return 0;
     }
     return 1;
@@ -36,13 +36,13 @@ static inline s32 cur_flag(Unk09A4F060 *g) {
 static inline u16 map_id(s32 id, u16 d, u16 e) {
     u16 v;
     if (e == 0xFFFF) { return id; }
-    v = D_09CE5220[d];
+    v = D_09CE5220_game_sub[d];
     return (v != 0xFFFF) ? v : id;
 }
 
 static inline u16 base_id(Unk09A4F060 *g, u32 id, u16 d, u16 e) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[d]) { return id; }
+    if (f == D_09CE5008_game_sub[d]) { return id; }
     return map_id(id, d, e);
 }
 
@@ -56,12 +56,12 @@ static inline u16 conv_id(s32 id) {
 static inline u16 map_l(u16 id) {
     s32 v;
     if (id == 0xFFFF) { return id; }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : (u16)id;
 }
 static inline u16 base_l(Unk09A4F060 *g, u32 id) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[(u16)id]) { return id; }
+    if (f == D_09CE5008_game_sub[(u16)id]) { return id; }
     return map_l((u16)id);
 }
 static inline u16 conv_l(u16 id) {
@@ -74,12 +74,12 @@ static inline u16 conv_l(u16 id) {
 static inline u16 map_b(u8 id, u16 e) {
     u16 v;
     if (e == 0xFFFF) { return id; }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : id;
 }
 static inline u16 base_b(Unk09A4F060 *g, u8 id, u16 e) {
     s32 f = cur_flag(g);
-    if (f == D_09CE5008[id]) { return id; }
+    if (f == D_09CE5008_game_sub[id]) { return id; }
     return map_b(id, e);
 }
 static inline u16 conv_b(u16 id) {
@@ -133,10 +133,10 @@ extern "C" u8 *func_09ABDAD8_game_task(Unk09AC46B0 *self, u8 *cmd) {
                 goto end;
             }
         }
-        ar = &D_09CDEF40[self->unk29A];
+        ar = &D_09CDEF40_game_sub[self->unk29A];
         from.x = ar->unk0 + ar->unk10 / 2.0f;
         from.z = ar->unk4 + ar->unk14 / 2.0f;
-        ar = &D_09CDEF40[(u16)id];
+        ar = &D_09CDEF40_game_sub[(u16)id];
         to.x = ar->unk0 + ar->unk10 / 2.0f;
         to.z = ar->unk4 + ar->unk14 / 2.0f;
         i = 0;
@@ -146,7 +146,7 @@ extern "C" u8 *func_09ABDAD8_game_task(Unk09AC46B0 *self, u8 *cmd) {
                 break;
             }
             ids[i] = list[i];
-            ar = &D_09CDEF40[(u16)list[i]];
+            ar = &D_09CDEF40_game_sub[(u16)list[i]];
             pos[i].x = ar->unk0 + ar->unk10 / 2.0f;
             pos[i].z = ar->unk4 + ar->unk14 / 2.0f;
             cnt++;

@@ -18,7 +18,7 @@ typedef unsigned int u32;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A0B540 *D_09A0B540;
 extern Unk08A62C7C *D_08A62C7C;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern void *memset(void *, int, unsigned int);
@@ -35,7 +35,7 @@ void func_09A8FF98_lobby_task(Unk09B22D70_A780 *self) {
         obj->unkC = 0;
         obj->unk10 = 0;
     }
-    func_09C2B998(D_09CFBC28);
+    func_09C2B998(D_09CFBC28_game_sub);
     memset(D_09A0B544->unk12C8, 0, 8);
     D_09B22D70_lobby_task->unk8 = 0;
     D_09B22D70_lobby_task->unk1A = 0x14;

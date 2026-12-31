@@ -26,7 +26,7 @@ typedef struct {
 } Set;
 
 extern Set D_09B062A0_lobby_task[];
-extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB798 *D_09CFB798_game_sub;
 
 extern u8 func_09C19080(Unk09CFB798 *, u16);
 
@@ -48,7 +48,7 @@ void func_09A95EE8_lobby_task(Unk09B22D70 *p, UnkObj_A *a1) {
                 if (l->flag == 0xFFFF) {
                     break;
                 }
-                if (func_09C19080(D_09CFB798, l->flag) == 1) {
+                if (func_09C19080(D_09CFB798_game_sub, l->flag) == 1) {
                     break;
                 }
                 i++;

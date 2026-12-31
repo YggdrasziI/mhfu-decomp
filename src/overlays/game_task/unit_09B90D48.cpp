@@ -27,7 +27,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 extern "C" {
 
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 
@@ -518,7 +518,7 @@ void Unk089BD7F8::vfunc_24() {
             break;
         case 1:
             a = 0x5FF;
-            if (this->unk40.y <= 10.0f + func_09C3FB70(D_09D1A060, &this->unk40, 0)) {
+            if (this->unk40.y <= 10.0f + func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0)) {
                 drag = 0.98f;
             } else {
                 drag = 1.02f;
@@ -551,7 +551,7 @@ void Unk089BD7F8::vfunc_24() {
         } else {
             sub->unk49 = 0;
         }
-        if (this->unk40.y <= 10.0f + func_09C3FB70(D_09D1A060, &this->unk40, 0)) {
+        if (this->unk40.y <= 10.0f + func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0)) {
             if (this->unkD == 1) {
                 sub->unk10.y = 0.0f;
                 sub->unk4C = 1;

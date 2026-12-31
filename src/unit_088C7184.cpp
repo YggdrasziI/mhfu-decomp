@@ -31,7 +31,7 @@ typedef struct VecI {
 
 extern "C" {
 
-extern Unk09CE4708 D_09CE4708[];
+extern Unk09CE4708 D_09CE4708_game_sub[];
 extern void func_08859C40(void *, char *);
 extern s32 func_09C36758(VecI *, VecI *, VecI *, f32, f32);
 
@@ -57,8 +57,8 @@ void func_088C7184(Unk09A4F060 *arg0, Unk089BACBC *arg1) {
 u16 func_088C722C(Unk09A4F060 *arg0, s32 arg1, u16 arg2) {
     s32 i;
 
-    for (i = 0; i < D_09CE4708[arg1].count; i++) {
-        if (D_09CE4708[arg1].areas[i] == arg2) {
+    for (i = 0; i < D_09CE4708_game_sub[arg1].count; i++) {
+        if (D_09CE4708_game_sub[arg1].areas[i] == arg2) {
             return i;
         }
     }

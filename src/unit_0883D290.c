@@ -26,8 +26,8 @@ typedef struct {
 } Box;
 
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B052C0[];
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B052C0_lobby_task[];
 
 extern void func_0882FC50(char *, Box *, char *, s32);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
@@ -46,7 +46,7 @@ void func_0883D290(Unk089CBBEC *arg0) {
             func_088912BC(D_08A631A8, box.hC, (u16)box.hE + i * box.w10 * 2, (char *)&arg0->unk60C[i]);
             func_08890DE8(D_08A631A8, 0xE, 0xE);
             func_08891474(D_08A631A8, box.hC, (u16)box.hE + i * box.w10 * 2,
-                          func_09A7B790(D_09B22D70, D_09B052C0[arg0->unk60C[i].unk14]));
+                          func_09A7B790(D_09B22D70_lobby_task, D_09B052C0_lobby_task[arg0->unk60C[i].unk14]));
         }
     }
 }

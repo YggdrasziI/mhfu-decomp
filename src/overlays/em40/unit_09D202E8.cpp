@@ -1,7 +1,7 @@
 /* unit_09D202E8: module em40 (ULES01213)
  * Bounds (hypothesis): one function, func_09D202E8_em40.
  * Same code as func_09D20C80_em20 (src/overlays/em20/unit_09D20C80.cpp) with another
- * sub-object layout at 0x790 and the D_09BB89B0[].unk158 entry read before the switch.
+ * sub-object layout at 0x790 and the D_09BB89B0_game_task[].unk158 entry read before the switch.
  */
 #include "unk_objects.h"
 #include "unk_types_game_sub.h"
@@ -25,8 +25,8 @@ typedef float f32;
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09CDEF40 D_09CDEF40[];
-extern UnkRec1D0_A D_09BB89B0[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern char D_09D38D40_em40[];
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);
@@ -69,7 +69,7 @@ void func_09D202E8_em40(Unk089BB798 *o) {
     f32 *r;
 
     s = &o->unk790;
-    e = D_09BB89B0[o->unk1E8].unk158;
+    e = D_09BB89B0_game_task[o->unk1E8].unk158;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -79,7 +79,7 @@ void func_09D202E8_em40(Unk089BB798 *o) {
         func_09AC5228(o, 0xF, 0, 0);
         func_08865E40(o);
         o->unk240.z = 80.0f;
-        t = &D_09CDEF40[o->unk29A];
+        t = &D_09CDEF40_game_sub[o->unk29A];
         o->unk5D0.y = t->unk18;
         r = func_09AD1D08(o, *e);
         if (r == 0) {

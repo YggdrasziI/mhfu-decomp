@@ -72,7 +72,7 @@ extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09B0D7D0_lobby_task[];
 extern char D_09B0D808_lobby_task[];
 
@@ -90,7 +90,7 @@ void func_09AF3398_lobby_task(UnkObj_A *owner, u8 kind) {
     Unk089BB09C *o;
     Unk09D19760 *p;
 
-    o = func_09C30DA0(D_09D19760);
+    o = func_09C30DA0(D_09D19760_game_sub);
     if (o == 0) {
         return;
     }
@@ -119,7 +119,7 @@ void func_09AF3398_lobby_task(UnkObj_A *owner, u8 kind) {
     o->unkB0.w = 0.8f + (f32)(func_088900C4(D_08A631A0, 1) % 4) / 10.0f;
     o->unkC0 = D_09B0D7D0_lobby_task;
     o->unkC4 = D_09B0D808_lobby_task;
-    p = D_09D19760;
+    p = D_09D19760_game_sub;
     o->unk8 = 0;
     o->unk4 = 0;
     if (p->unk19030.unk0 != 0) {

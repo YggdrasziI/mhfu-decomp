@@ -48,9 +48,8 @@ extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B05C90;
-extern u16 D_09B05C92;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B05C90_lobby_task[];
 extern const u16 D_0893B248;
 extern const u16 D_0893B24A;
 extern const u16 D_0893B24C;
@@ -120,11 +119,11 @@ void func_088378A8(Unk089CBBEC *arg0, u32 arg1) {
         Unk0893B0F4 box = { 0x170, 0, 0x68, 0x20, 0xE, 0xE, 0, 1, 0x190, 0xA, 0x10 };
         Layout lay;
         if (arg0->unk528 & 0x2000) {
-            func_0882FC50(arg0, &box, func_09A7B790(D_09B22D70, D_09B05C90), 0xFF);
+            func_0882FC50(arg0, &box, func_09A7B790(D_09B22D70_lobby_task, D_09B05C90_lobby_task[0]), 0xFF);
             func_0882A9DC(arg0, box.unkC - 0x18, box.unkE - 2, 0x36);
             return;
         }
-        func_0882FC50(arg0, &box, func_09A7B790(D_09B22D70, D_09B05C92), 0xFF);
+        func_0882FC50(arg0, &box, func_09A7B790(D_09B22D70_lobby_task, D_09B05C90_lobby_task[1]), 0xFF);
         func_0882A9DC(arg0, box.unkC - 0x18, box.unkE - 2, 0x36);
         lay.x = D_0893B248;
         lay.y = D_0893B24A;

@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-extern f32 D_09BCC5A8[];
+extern f32 D_09BCC5A8_game_task[];
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
@@ -39,7 +39,7 @@ void func_09D20FD8_em59(Unk089BF0D8 *p) {
                 p->unk240.y += 0.75f;
             }
         }
-        if (p->unk200.y >= D_09BCC5A8[p->unk29A]) {
+        if (p->unk200.y >= D_09BCC5A8_game_task[p->unk29A]) {
             p->unk1D5 += 1;
             func_08865E40(p);
         }

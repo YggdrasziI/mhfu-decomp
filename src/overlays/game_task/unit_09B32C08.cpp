@@ -19,9 +19,9 @@ typedef struct Hdr {
 
 extern "C" {
 extern Unk09A4F060 *D_09A4F060;
-extern Vec D_09CE10A0[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern Vec D_09CE10A0_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
@@ -57,7 +57,7 @@ static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
         return 1;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 func_remap(u16 id) {
@@ -65,7 +65,7 @@ static inline u16 func_remap(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return v != 0xFFFF ? v : id;
 }
 
@@ -92,7 +92,7 @@ void func_09B32C08_game_task(Unk09AC46B0 *o) {
     h = func_09AD1BB8_game_task(o, D_09BB89B0_game_task[o->unk1E8].unk158[1], (s16)o->unk29A);
     pts = h->pts;
     if (pts == 0) {
-        Vec *p = &D_09CE10A0[D_09A4F060->unk288];
+        Vec *p = &D_09CE10A0_game_sub[D_09A4F060->unk288];
         o->unk200.x = p->x;
         o->unk200.y = p->y;
         o->unk200.z = p->z;

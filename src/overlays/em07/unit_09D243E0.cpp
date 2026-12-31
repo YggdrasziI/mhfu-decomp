@@ -1,7 +1,7 @@
 /* unit_09D243E0: module em07 (ULES01213)
  * Bounds (hypothesis): one function, func_09D243E0_em07.
  * Sets up the object at p from the source o and the vector v, then links p
- * at the head of the list at +0x502C of D_09C18FD0 (+0x5030 last added,
+ * at the head of the list at +0x502C of D_09C18FD0_game_task (+0x5030 last added,
  * +0x5034 count). Offsets are raw.
  */
 #include "unk_objects.h"
@@ -13,7 +13,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 }
 
 static inline void vec4_copy(float *dst, float *src) {
@@ -43,7 +43,7 @@ void Unk089BE8EC::func_09D243E0_em07(UnkObj_A *o, float *v, s32 arg3)
     o->unk3F8 = 0;
     this->unk89 = 1;
     this->unkE0 = 0;
-    g = D_09C18FD0;
+    g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
         g->unk502C = this;

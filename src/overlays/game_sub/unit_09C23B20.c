@@ -15,15 +15,15 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
-extern u16 D_09B05D10[];
+extern u16 D_09B05D10_lobby_task[];
 extern u16 D_089AD120[];
 extern u16 D_089AC588[];
-extern u16 D_09B054D2;
-extern u16 D_09B054D8;
+extern u16 D_09B054D2_lobby_task;
+extern u16 D_09B054D8_lobby_task;
 extern u8 D_09CD0258_game_sub[][6];
 extern u8 D_09CD0110_game_sub[];
 extern u16 D_09CD05B8_game_sub[][10];
@@ -62,7 +62,7 @@ void func_09C23B20_game_sub(Unk09CFBBC8 *arg0, s8 arg1, s8 arg2, u8 arg3) {
     }
     switch (arg2) {
     case 0x15:
-        text = func_09A7B790(D_09B22D70, D_09B05D10[arg2]);
+        text = func_09A7B790(D_09B22D70_lobby_task, D_09B05D10_lobby_task[arg2]);
         sprintf(buf, text, func_0885151C(D_089CC438, D_089AD120[arg0->unk167]));
         text = buf;
         break;
@@ -79,17 +79,17 @@ void func_09C23B20_game_sub(Unk09CFBBC8 *arg0, s8 arg1, s8 arg2, u8 arg3) {
                 count++;
             }
         }
-        sprintf(buf, func_09A7B790(D_09B22D70, D_09B05D10[arg2]), (u32)D_09CD0110_game_sub[bit] >> 1);
+        sprintf(buf, func_09A7B790(D_09B22D70_lobby_task, D_09B05D10_lobby_task[arg2]), (u32)D_09CD0110_game_sub[bit] >> 1);
         text = buf;
         break;
     case 0x64:
-        text = func_09A7B790(D_09B22D70, D_09B054D2);
+        text = func_09A7B790(D_09B22D70_lobby_task, D_09B054D2_lobby_task);
         break;
     case 0x65:
-        text = func_09A7B790(D_09B22D70, D_09B054D8);
+        text = func_09A7B790(D_09B22D70_lobby_task, D_09B054D8_lobby_task);
         break;
     default:
-        text = func_09A7B790(D_09B22D70, D_09B05D10[arg2]);
+        text = func_09A7B790(D_09B22D70_lobby_task, D_09B05D10_lobby_task[arg2]);
         break;
     }
     flags = arg1;

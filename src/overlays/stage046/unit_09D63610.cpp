@@ -17,7 +17,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern char D_09D64350_stage046[];
 extern s32 func_09C2AB58(Unk09CFBBF0 *);
 extern void func_08862354(Mtx *, float *);
@@ -115,7 +115,7 @@ void Unk089C17D0::vfunc_98(UnkObj_A_50 *a1, void *r_) {
         v = (s->unk6 & 4) != 0;
         break;
     case 9:
-        { u32 t = (((1 << func_09C2AB58(D_09CFBBF0)) & 2) != 0) ^ 1; v = t < 1; }
+        { u32 t = (((1 << func_09C2AB58(D_09CFBBF0_game_sub)) & 2) != 0) ^ 1; v = t < 1; }
         if (v == 1 && this->unk460 > 0x140) {
             v = 2;
         }

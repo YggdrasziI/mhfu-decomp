@@ -6,7 +6,7 @@
 #pragma exceptions off
 
 /* func_09C2D8E8_game_sub: allocates a 0xD0-byte object from the heap at
- * D_09D19760 + 0x19004, constructs it, sets its table pointer, tags it with
+ * D_09D19760_game_sub + 0x19004, constructs it, sets its table pointer, tags it with
  * a running counter and initialises it from three blocks of the parameter. */
 
 typedef int s32;

@@ -26,7 +26,7 @@ typedef unsigned int u32;
 
 extern "C" {
 
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern u8 func_08864408(UnkObj_A_80 *, s32, float);
@@ -81,7 +81,7 @@ void Unk09A652A0::vfunc_50() {
     u16 id;
 
     scale.set(1.0f, 1.0f, 1.0f, 0.0f);
-    a = &D_09D19760->unk19040[0];
+    a = &D_09D19760_game_sub->unk19040[0];
     if (this->unk1138 != 0) {
         func_09A98A10_game_task(this, this->unk113A);
         return;
@@ -112,7 +112,7 @@ void Unk09A652A0::vfunc_50() {
         case 0x4CB:
             s = this->unk694;
             {
-                Unk09CD3438 *r = func_09C34360(D_09D19760, s);
+                Unk09CD3438 *r = func_09C34360(D_09D19760_game_sub, s);
                 scale.set(r->unk8, r->unk8, r->unk8, 0.0f);
             }
             rot.set(-1.2217306f, 0.08726647f, -0.38397244f, 0.0f);

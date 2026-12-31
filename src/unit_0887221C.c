@@ -19,7 +19,7 @@ typedef unsigned short u16;
 
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern u16 D_09BC8400[][3];
+extern u16 D_09BC8400_game_task[][3];
 extern s16 D_089A8278[][2];
 
 extern void func_08880CF8(Unk08A62D8C *, s32);
@@ -55,9 +55,9 @@ void func_0887221C(Unk08A62C7C *arg0) {
         }
         if (id != 0xFFFF) {
             k = id - 0x17DF;
-            a[i] = D_09BC8400[k][0];
-            b[i] = D_09BC8400[k][1];
-            c[i] = D_09BC8400[k][2];
+            a[i] = D_09BC8400_game_task[k][0];
+            b[i] = D_09BC8400_game_task[k][1];
+            c[i] = D_09BC8400_game_task[k][2];
             ids[i] = k;
             func_08880D64(D_08A62D8C, D_089A8278[i][0], a[i], b[i], c[i], ids[i], i);
             count++;

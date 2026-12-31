@@ -41,7 +41,7 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk08A62C5C *D_08A62C5C;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CC438 *D_089CC438;
@@ -89,7 +89,7 @@ void Unk09A44C5C::func_09A5F280_game_task() {
     func_08812A08(D_089CBBE4);
     func_0884B284(D_089CBFFC);
     func_088664F8(D_08A62C5C);
-    func_09C2BF00(D_09D19760);
+    func_09C2BF00(D_09D19760_game_sub);
     if (D_08A62C5C->unk800A4 == 0) {
         func_08866AAC(D_08A62C5C, 0xA6000, 0x6A000);
         func_0886678C(D_08A62C5C, D_09BB7180_game_task);

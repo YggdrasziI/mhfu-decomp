@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  *
  * func_09AB2E68_game_task removes the object of slot `arg1` (slots at
- * +0x1220, count at +0x1270): drops its reference in D_09D19760, takes it
+ * +0x1220, count at +0x1270): drops its reference in D_09D19760_game_sub, takes it
  * out of its list of D_08A62C5C (heads at +0x80028, tails at +0x80064,
  * count at +0x800A0), destroys it through its first virtual function and
  * frees it.
@@ -22,7 +22,7 @@ typedef int s32;
 extern "C" {
 
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk08A62C5C *D_08A62C5C;
 
 extern signed char func_088DE060(Unk09A4F0D0 *, s32);
@@ -66,7 +66,7 @@ void func_09AB2E68_game_task(Unk09C121B0 *arg0, s32 arg1) {
 
     if (arg0->unk1270 != 0) {
         slot = (UnkObj_A **)((char *)(arg1 * 4) + (s32)arg0 + 0x1220);
-        func_09C33EE0(D_09D19760, func_088DE060(D_09A4F0D0, *(u8 *)((char *)*slot + 0x1E8)));
+        func_09C33EE0(D_09D19760_game_sub, func_088DE060(D_09A4F0D0, *(u8 *)((char *)*slot + 0x1E8)));
         func_088688C8(D_08A62C5C, *slot);
         unlink(*slot, D_08A62C5C);
         obj = *slot;

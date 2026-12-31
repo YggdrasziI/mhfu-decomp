@@ -172,7 +172,7 @@ static inline s32 heading(Vec *p, Vec *q) {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08865ADC(Unk089BB034 *, s32, s32, s32);
@@ -201,17 +201,17 @@ void func_09AC3638_lobby_task(Unk089BB034 *p) {
     Unk088CE05C *t;
     Unk09CFBBF0 *g;
 
-    if (p->unk1D5 >= 2 && D_09CFBBF0->unk8 == 2) {
+    if (p->unk1D5 >= 2 && D_09CFBBF0_game_sub->unk8 == 2) {
         set_pos(&p->unk200, 11914.7002f, 1.0f, 11107.5f, 0.0f);
         p->unk1F4 = 0xA6C6;
         func_09ABD158_lobby_task(p, 0x444, 0, 0xDE, 0);
-        g = D_09CFBBF0;
+        g = D_09CFBBF0_game_sub;
         g->unk8 = 3;
         p->unk1D5 = 0x1F;
     }
     switch (p->unk1D5) {
     case 0:
-        D_09CFBBF0->unk4 = 1;
+        D_09CFBBF0_game_sub->unk4 = 1;
         p->unk4EE = 0;
         func_09ABD108_lobby_task(p, 0x3E9, 4, 0, 0);
         p->unk200.x = 11941.0f;
@@ -222,7 +222,7 @@ void func_09AC3638_lobby_task(Unk089BB034 *p) {
         p->unk1D5++;
         break;
     case 1:
-        if (D_09CFBBF0->unk8 == 1) {
+        if (D_09CFBBF0_game_sub->unk8 == 1) {
             p->unk1D5++;
         }
         break;
@@ -376,7 +376,7 @@ void func_09AC3638_lobby_task(Unk089BB034 *p) {
         }
         break;
     case 31:
-        D_09CFBBF0->unk4 = 0;
+        D_09CFBBF0_game_sub->unk4 = 0;
         break;
     }
 }

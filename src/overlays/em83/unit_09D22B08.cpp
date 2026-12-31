@@ -14,7 +14,7 @@ typedef float f32;
 /* Action step: start an animation, then time its events until it ends. */
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
@@ -41,7 +41,7 @@ void func_09D22B08_em83(Unk089BB4A4 *p, s32 a1) {
             func_09AD9B50(p, 0xB6, 1);
         }
         if (func_08864348(&p->unk80, 0, 58.0f)) {
-            func_09B63E40(D_09C18FD0, p, 0x22, 0x26, 0, 0x1555, 0, (s16)a1);
+            func_09B63E40(D_09C18FD0_game_task, p, 0x22, 0x26, 0, 0x1555, 0, (s16)a1);
             func_09D2C540_em83(p);
         }
         if (func_08864348(&p->unk80, 0, 30.0f)) {

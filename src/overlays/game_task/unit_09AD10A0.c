@@ -211,7 +211,7 @@ static inline void ang_to_vec(Vec *dst, IVec *src) {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Mgr *D_09C121B0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CDEF40 D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 
 extern char *func_088DCEBC(void *, s32);
 extern s32 func_09AB9FC8_game_task(Obj *, u8, Vec3 *, s32);
@@ -321,7 +321,7 @@ void func_09AD10A0_game_task(Obj *o, Vec3 *out) {
             break;
         case 2:
             if (r == 0) {
-                a = &D_09CDEF40[*(u16 *)&o->h29A];
+                a = &D_09CDEF40_game_sub[*(u16 *)&o->h29A];
                 switch (o->h50E) {
                 case 0:
                     out->x = 0.2f * a->unk10;

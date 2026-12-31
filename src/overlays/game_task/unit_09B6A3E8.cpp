@@ -18,7 +18,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s8 D_09BFDF30_game_task[];
 extern s16 D_09BFDF50_game_task[];
 extern void func_08862354(Mtx *, float *);
@@ -137,8 +137,8 @@ void Unk089BD35C::vfunc_10(Unk09C18FD0_50A0 *arg1) {
     if (is_cur(this->unk18, D_089CC438) == 0) {
         return;
     }
-    w = &D_09D19760->unk19040[0];
-    t = &D_09D19760->unk19460[0];
+    w = &D_09D19760_game_sub->unk19040[0];
+    t = &D_09D19760_game_sub->unk19460[0];
     mtx_trans(&m, arg1->unk20.x, arg1->unk20.y, arg1->unk20.z);
     switch (D_09BFDF30_game_task[this->unkD]) {
     case 0:

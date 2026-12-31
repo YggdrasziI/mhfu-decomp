@@ -39,7 +39,7 @@ typedef struct {
 } Pl;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk08A631A0 *D_08A631A0;
 
 extern float func_08897D4C(float, float);
@@ -319,10 +319,10 @@ void func_0888EAF8(Unk089CBBE4_B0 *arg0, Unk089CBBE4_B0_A0_5_40 *arg1) {
         }
 
         if (c->unk9B != 0) {
-            if (func_09C3AAA8(D_09D1A060, &arg0->unk10, &arg0->unk0, 28.0f, &tmp, 0x8009) != 0) {
+            if (func_09C3AAA8(D_09D1A060_game_sub, &arg0->unk10, &arg0->unk0, 28.0f, &tmp, 0x8009) != 0) {
                 vec_copy(&tmp, &arg0->unk0);
             }
-            tmp.y = func_09C3DA00(D_09D1A060, &arg0->unk0);
+            tmp.y = func_09C3DA00(D_09D1A060_game_sub, &arg0->unk0);
             h = 30.0f + tmp.y;
             if (h > arg0->unk0.y) {
                 arg0->unk0.y = h;

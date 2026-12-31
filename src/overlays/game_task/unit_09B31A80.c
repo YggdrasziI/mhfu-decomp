@@ -14,13 +14,13 @@ typedef struct Pair {
 } Pair;
 
 extern Unk089CC438 *D_089CC438;
-extern u16 D_09CE4808[];
+extern u16 D_09CE4808_game_sub[];
 extern Pair D_09BF4628_game_task[];
 extern Pair D_09BF4638_game_task[];
 
 u16 func_09B31A80_game_task(Unk09AC46B0 *unused, u16 r) {
     s32 idx = D_089CC438->unk6AF10;
-    u16 k = D_09CE4808[idx];
+    u16 k = D_09CE4808_game_sub[idx];
     u16 total;
     Pair *tbl;
     Pair *p;

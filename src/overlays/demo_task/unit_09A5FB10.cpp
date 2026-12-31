@@ -12,7 +12,7 @@ typedef void (Unk089BAB98::*PMF)();
 extern "C" {
 extern Unk089CC01C *D_089CC01C;
 extern s32 D_08A62C6C;
-extern Unk09C1B720 *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720_demo_sub;
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern u8 func_09C19348(Unk09C1B720 *);
 extern void func_09C19440(Unk09C1B720 *, s32);
@@ -27,7 +27,7 @@ static inline u8 busy(void) {
 }
 
 void Unk089BAC80::func_09A5FB10_demo_task() {
-    u8 r = func_09C19348(D_09C1B720);
+    u8 r = func_09C19348(D_09C1B720_demo_sub);
 
     switch (this->unk1C) {
     case 0:
@@ -80,5 +80,5 @@ void Unk089BAC80::func_09A5FB10_demo_task() {
     if (D_08A62C6C & 0x4008) {
         this->unk28 = 1;
     }
-    func_09C19440(D_09C1B720, 0);
+    func_09C19440(D_09C1B720_demo_sub, 0);
 }

@@ -17,7 +17,7 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern Unk09A0B544 *D_09A0B544;
 extern u16 D_09B052D4_lobby_task;
 
@@ -50,7 +50,7 @@ s32 func_09A88528_lobby_task(Unk09B23820 *o) {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
                 return 0;
             }
-            func_09C2B730(D_09CFBC28, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052D4_lobby_task), 0x12);
+            func_09C2B730(D_09CFBC28_game_sub, 2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052D4_lobby_task), 0x12);
             o->unk67++;
         } else if (pad & 0x2000) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
@@ -86,7 +86,7 @@ s32 func_09A88528_lobby_task(Unk09B23820 *o) {
     case 2:
         if (pad & 0x4000) {
             o->unk67 = 1;
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
         }
         break;

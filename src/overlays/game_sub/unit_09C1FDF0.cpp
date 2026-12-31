@@ -71,14 +71,11 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09CFB898 *D_09CFB898_game_sub;
 extern u8 D_09CF93F0_game_sub[];
 extern u8 D_09CF93F8_game_sub[];
-extern u8 D_09B05D78;
-extern u8 D_09B05D80;
-extern u8 D_09B05D88;
-extern u8 D_09B05D90;
+extern u16 D_09B05D68_lobby_task[];
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_0881C398(Unk089CBBEC *, u8 *, u16, u8);
@@ -132,9 +129,9 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
                     switch (arg0->unk153) {
                     case 2:
                         arg0->unk161 = 2;
-                        arg0->unk15C = &D_09B05D80;
+                        arg0->unk15C = &D_09B05D68_lobby_task[12];
                         arg0->unk151 = 2;
-                        func_09A7BA50(D_09B22D70, 0);
+                        func_09A7BA50(D_09B22D70_lobby_task, 0);
                         break;
                     case 3:
                         arg0->unk151 = 2;
@@ -143,28 +140,28 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
                         } else {
                             arg0->unk161 = 2;
                         }
-                        arg0->unk15C = &D_09B05D88;
+                        arg0->unk15C = &D_09B05D68_lobby_task[16];
                         arg0->unk156 = 7;
                         arg0->unk162[D_089CC438->unk4A0.unk69CFC] = 0;
-                        func_09A7BA50(D_09B22D70, 0);
+                        func_09A7BA50(D_09B22D70_lobby_task, 0);
                         break;
                     case 0:
                         arg0->unk151 = 3;
                         arg0->unk156 = 0x23;
                         arg0->unk157 = 0xD;
-                        func_09A7BA50(D_09B22D70, 0);
+                        func_09A7BA50(D_09B22D70_lobby_task, 0);
                         break;
                     case 1:
                         arg0->unk161 = 2;
-                        arg0->unk15C = &D_09B05D78;
+                        arg0->unk15C = &D_09B05D68_lobby_task[8];
                         arg0->unk151 = 2;
-                        func_09A7BA50(D_09B22D70, 0);
+                        func_09A7BA50(D_09B22D70_lobby_task, 0);
                         break;
                     case 4:
                         arg0->unk161 = 2;
-                        arg0->unk15C = &D_09B05D90;
+                        arg0->unk15C = &D_09B05D68_lobby_task[20];
                         arg0->unk151 = 2;
-                        func_09A7BA50(D_09B22D70, 0);
+                        func_09A7BA50(D_09B22D70_lobby_task, 0);
                         if ((u8)func_09C1F368_game_sub(D_09CFB898_game_sub) == 0) {
                             arg0->unk162[0] = 0;
                         }
@@ -174,19 +171,19 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
                             arg0->unk151 = 3;
                             arg0->unk156 = 0x20;
                             arg0->unk157 |= 0xD;
-                            func_09A7BA50(D_09B22D70, 0);
+                            func_09A7BA50(D_09B22D70_lobby_task, 0);
                         } else {
-                            func_09A7BA50(D_09B22D70, 7);
+                            func_09A7BA50(D_09B22D70_lobby_task, 7);
                         }
                         break;
                     }
                 } else {
-                    func_09A7BA50(D_09B22D70, 7);
+                    func_09A7BA50(D_09B22D70_lobby_task, 7);
                 }
                 break;
             }
             if (btn & 0x2000) {
-                func_09A7BA50(D_09B22D70, 3);
+                func_09A7BA50(D_09B22D70_lobby_task, 3);
                 arg0->unk151 = 5;
                 break;
             }
@@ -207,7 +204,7 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
         if (func_0881C2E4(D_089CBBEC, &arg0->unk160, btn, arg0->unk161) == 0) {
             if (btn & 0x4000) {
                 if (arg0->unk162[arg0->unk160] == 0) {
-                    func_09A7BA50(D_09B22D70, 7);
+                    func_09A7BA50(D_09B22D70_lobby_task, 7);
                     break;
                 }
                 arg0->unk154 = 0;
@@ -248,13 +245,13 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
                     }
                     break;
                 }
-                func_09A7BA50(D_09B22D70, 0);
+                func_09A7BA50(D_09B22D70_lobby_task, 0);
                 break;
             }
             if (btn & 0x2000) {
                 arg0->unk151 = 1;
                 arg0->unk157 = 0;
-                func_09A7BA50(D_09B22D70, 3);
+                func_09A7BA50(D_09B22D70_lobby_task, 3);
                 break;
             }
         }
@@ -295,13 +292,13 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
                 arg0->unk155 = 0;
                 arg0->unk151 = 4;
                 arg0->unk152 = 0;
-                func_09A7BA50(D_09B22D70, 0);
+                func_09A7BA50(D_09B22D70_lobby_task, 0);
                 if (arg0->unk153 == 1) {
                     arg0->unk157 |= 0x20;
                     *(s8 *)&obj->unk156 = -1;
                 }
             } else {
-                func_09A7BA50(D_09B22D70, 7);
+                func_09A7BA50(D_09B22D70_lobby_task, 7);
             }
             if (arg0->unk153 == 5) {
                 arg0->unk157 = 1;
@@ -312,7 +309,7 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
                 D_089CC438->unk6AF0C = 0;
             }
             } else {
-                func_09A7BA50(D_09B22D70, 7);
+                func_09A7BA50(D_09B22D70_lobby_task, 7);
             }
             break;
         }
@@ -333,15 +330,15 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
                 arg0->unk156 = arg0->unk160 + 0x10;
                 break;
             }
-            func_09A7BA50(D_09B22D70, 3);
+            func_09A7BA50(D_09B22D70_lobby_task, 3);
         }
         break;
     case 4:
         k = func_09C20888_game_sub(obj);
         if (k == 3) {
-            func_09A7BA50(D_09B22D70, 3);
+            func_09A7BA50(D_09B22D70_lobby_task, 3);
         } else if (k == 0) {
-            func_09A7BA50(D_09B22D70, 0);
+            func_09A7BA50(D_09B22D70_lobby_task, 0);
         }
         break;
     case 5:

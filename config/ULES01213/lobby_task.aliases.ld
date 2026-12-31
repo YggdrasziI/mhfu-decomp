@@ -58,3 +58,19 @@ func_09AF8E80_lobby_task__1CFv = func_09AF8E80_lobby_task;
 func_09AF90C8_lobby_task__1CFv = func_09AF90C8_lobby_task;
 /* BOOT.BIN symbol that only the data of unit_09AE3D30 refers to. */
 D_089AC604 = 0x089AC604;
+
+/* Variables of the overlays, named with their module. */
+D_09CD0070_game_sub = 0x09CD0070;
+D_09CE14C0_game_sub = 0x09CE14C0;
+D_09CE1950_game_sub = 0x09CE1950;
+D_09CE4708_game_sub = 0x09CE4708;
+D_09CE4848_game_sub = 0x09CE4848;
+D_09CFB798_game_sub = 0x09CFB798;
+D_09CFB898_game_sub = 0x09CFB898;
+D_09CFBBC8_game_sub = 0x09CFBBC8;
+D_09CFBBF0_game_sub = 0x09CFBBF0;
+D_09CFBC28_game_sub = 0x09CFBC28;
+D_09D19760_game_sub = 0x09D19760;
+D_09D1A060_game_sub = 0x09D1A060;
+D_09CD0040_game_sub = 0x09CD0040;
+D_09CD0060_game_sub = 0x09CD0060;

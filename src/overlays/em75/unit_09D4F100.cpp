@@ -14,9 +14,9 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09D61E20_em75[];
 extern UnkRec28_B *D_09D61DE8_em75[];
 extern s8 func_088DE060(Unk09A4F0D0 *, u8);
@@ -33,7 +33,7 @@ void Unk089BF480::vfunc_20() {
     UnkObj_A *e;
     s8 idx;
 
-    e = get_entry(D_09C121B0, o->unk15);
+    e = get_entry(D_09C121B0_game_task, o->unk15);
     if (e == 0) {
         {
             PMF pm = &Unk09C18FD0_502C::vfunc_28;
@@ -49,8 +49,8 @@ void Unk089BF480::vfunc_20() {
         o->unk38 = 0;
         o->unk18 = e->unk29A;
         idx = func_088DE060(D_09A4F0D0, e->unk1E8);
-        *(char * *)&o->unkE4 = (char *)&D_09D19760->unk194A0[(u8)idx];
-        *(char * *)&o->unkE8 = (char *)&D_09D19760->unk19A20[(u8)idx];
+        *(char * *)&o->unkE4 = (char *)&D_09D19760_game_sub->unk194A0[(u8)idx];
+        *(char * *)&o->unkE8 = (char *)&D_09D19760_game_sub->unk19A20[(u8)idx];
         this->func_09B671B8_game_task();
         this->vfunc_24();
         {

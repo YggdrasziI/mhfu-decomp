@@ -21,7 +21,7 @@ typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern UnkRec28_B *D_09D37508_em54[];
 extern char D_09D37540_em54[];
 extern f32 D_09D37548_em54[];
@@ -179,7 +179,7 @@ void Unk089BEC5C::vfunc_20() {
     sub->unk0 = 0;
     sub->unk4 = (s32)(0.5f + 65536.0f * (360.0f * func_088526B4(D_089CC438)) / 360.0f);
     sub->unk3 = 0;
-    this->unk84 = func_09B66C68(D_09C18FD0);
+    this->unk84 = func_09B66C68(D_09C18FD0_game_task);
     if (this->unk84 != 0) {
         this->unk84->unk10 = 0;
         set_draw(this->unk84, this, &Unk09C18FD0_502C::vfunc_10);

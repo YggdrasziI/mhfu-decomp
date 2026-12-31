@@ -10,7 +10,7 @@ typedef int s32;
 typedef unsigned short u16;
 
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09CE4708 D_09CE4708[];
+extern Unk09CE4708 D_09CE4708_game_sub[];
 
 s32 func_088564F8(Unk089CC438 *arg0) {
     u16 r;
@@ -21,7 +21,7 @@ s32 func_088564F8(Unk089CC438 *arg0) {
     } else if (v == 0xC5) {
         r = 0x7F;
     } else {
-        r = *D_09CE4708[D_09A4F060->unk284].areas;
+        r = *D_09CE4708_game_sub[D_09A4F060->unk284].areas;
     }
     return r;
 }

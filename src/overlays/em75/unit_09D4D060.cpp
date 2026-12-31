@@ -31,8 +31,8 @@ struct Ent3 {
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09C121B0 *D_09C121B0;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C121B0 *D_09C121B0_game_task;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern UnkRec28_B *D_09D616F8_em75[];
 extern char D_09D61780_em75[];
 extern Ent D_09D61790_em75[];
@@ -106,7 +106,7 @@ void Unk089BF43C::vfunc_20() {
     Ent *e;
     Ent3 *e3;
 
-    owner = get_entry(D_09C121B0, this->unk15);
+    owner = get_entry(D_09C121B0_game_task, this->unk15);
     if (owner == 0) {
         set_step(this, &Unk09C18FD0_502C::vfunc_28);
         return;
@@ -129,7 +129,7 @@ void Unk089BF43C::vfunc_20() {
         vec_set(&this->unk110, 0.0f, e->f4 + 0.1f * (f32)((u16)RND() % ((s32)e->f14 * 10)),
                 e->f8 + (f32)((u16)RND() % (s32)e->f18), 0.0f);
         vec_scale(&this->unk110, this->unkE8);
-        this->unk84 = func_09B66C68(D_09C18FD0);
+        this->unk84 = func_09B66C68(D_09C18FD0_game_task);
         if (this->unk84 != 0) {
             set_draw(this->unk84, this, &Unk09C18FD0_502C::vfunc_10);
         } else {
@@ -143,7 +143,7 @@ void Unk089BF43C::vfunc_20() {
         vec_copy(&e3->v10, &this->unk110);
         vec_scale(&this->unk110, this->unkE8);
         this->unk152 = 0;
-        this->unk84 = func_09B66C68(D_09C18FD0);
+        this->unk84 = func_09B66C68(D_09C18FD0_game_task);
         if (this->unk84 != 0) {
             set_draw(this->unk84, this, &Unk09C18FD0_502C::vfunc_10);
         } else {

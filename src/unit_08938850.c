@@ -95,8 +95,8 @@ extern char D_089ACFBC[];
 extern char D_089ACFC4[];
 extern char D_089ACFE0[];
 extern char D_089ACFEC[];
-extern char D_09B050F0[];
-extern char D_09B051C8[];
+extern char D_09B050F0_lobby_task[];
+extern char D_09B051C8_lobby_task[];
 
 char D_08938850[8] = "%d%s";
 
@@ -1010,7 +1010,7 @@ s8 D_0893AF2C[8] = {
 
 void *D_0893AF34[8] = {
     D_089ACFA0, D_089ACFEC, D_089ACFBC, D_089ACFC4,
-    D_09B051C8, D_09B050F0, D_089AC58C, D_089ACFE0,
+    D_09B051C8_lobby_task, D_09B050F0_lobby_task, D_089AC58C, D_089ACFE0,
 };
 
 u16 D_0893AF54[8] = {

@@ -13,7 +13,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern Unk09CDEF40 D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char D_09D355A0_em01[];
 
@@ -78,7 +78,7 @@ void func_09D22B78_em01(Unk09AC46B0 *s) {
     f32 f;
 
     w = (Unk089BBE7C_790 *)((char *)s + 0x790);
-    e = &D_09CDEF40[(s->unk29A)];
+    e = &D_09CDEF40_game_sub[(s->unk29A)];
     p = func_088DCEBC(D_09A4F0C4, s->unk542);
     if (w->unk6A != 0) {
         if (--w->unk6A <= 0) {

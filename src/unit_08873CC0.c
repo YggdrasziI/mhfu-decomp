@@ -34,8 +34,8 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern u32 D_0893162C[];
 extern u32 D_08931644[];
-extern UnkRec1D0_A D_09BB89B0[];
-extern Unk09CD8FB0 D_09CD8FB0[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
+extern Unk09CD8FB0 D_09CD8FB0_game_sub[];
 extern Unk0899D198 D_0899D198[];
 
 extern u16 *func_08898694(Unk09A0B540 *, s32, s32);
@@ -86,7 +86,7 @@ void func_08873CC0(Unk08A62C7C *arg0) {
     count = 0;
     for (i = 0; i < 0x5A; i++) {
         if (i > 0 && (u8)arg0->unk7CC[i] != 0) {
-            Unk09CD8FB0 *row = &D_09CD8FB0[i - 1];
+            Unk09CD8FB0 *row = &D_09CD8FB0_game_sub[i - 1];
             if (i == 2) {
                 switch (mode) {
                 case 1:
@@ -129,7 +129,7 @@ void func_08873CC0(Unk08A62C7C *arg0) {
             if (id != 0xFFFF) {
                 item = func_0886D26C(arg0, id & 0x7FFF);
                 if (item != 0 && !(D_0899D198[item].unk4 & 6)) {
-                    if (((Bits5C *)D_09BB89B0[i].unk5C)->b2) {
+                    if (((Bits5C *)D_09BB89B0_game_task[i].unk5C)->b2) {
                         thr = D_0893162C[rank];
                     } else {
                         thr = D_08931644[rank];

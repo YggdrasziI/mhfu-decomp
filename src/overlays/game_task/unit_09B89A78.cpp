@@ -17,7 +17,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern f32 func_09B89FD8_game_task(f32);
@@ -139,8 +139,8 @@ void Unk089BD6A4::vfunc_10(Unk09C18FD0_50A0 *part) {
             rot_y(&m, RAD(ry));
             break;
         case 1:
-            mdl = &D_09D19760->unk19040[0];
-            pal = &D_09D19760->unk19460[0];
+            mdl = &D_09D19760_game_sub->unk19040[0];
+            pal = &D_09D19760_game_sub->unk19460[0];
             mtx_identity(&m);
             n = 0x85;
             break;

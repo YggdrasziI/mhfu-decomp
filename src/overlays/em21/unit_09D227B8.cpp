@@ -19,7 +19,7 @@ extern void func_09B63E40(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32,
 extern void func_09D28560_em21(Unk089BB990 *, float);
 extern void func_09D1E418_em21(Unk089BB990 *);
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 void func_09D227B8_em21(Unk089BB990 *p);
 }
 
@@ -33,7 +33,7 @@ void func_09D227B8_em21(Unk089BB990 *p) {
         break;
     case 1:
         if (func_08864348(&p->unk80, 0, 118.0f)) {
-            func_09B63E40(D_09C18FD0, p, 0x22, 1, 1, 0x71C, 0,
+            func_09B63E40(D_09C18FD0_game_task, p, 0x22, 1, 1, 0x71C, 0,
                           (s32)(30.0f * p->unk4B0));
         }
         if (func_08864348(&p->unk80, 0, 30.0f)) {

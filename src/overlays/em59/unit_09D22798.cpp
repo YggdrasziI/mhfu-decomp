@@ -12,7 +12,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
@@ -44,7 +44,7 @@ void func_09D22798_em59(Unk089BF0D8 *p) {
             func_08865E40(p);
             p->unk240.y = 12.0f;
             p->unk240.z = -7.0f;
-            func_09B658B8(D_09C18FD0, p, 9, 1, 0x4000, 0);
+            func_09B658B8(D_09C18FD0_game_task, p, 9, 1, 0x4000, 0);
         }
         break;
     case 2:

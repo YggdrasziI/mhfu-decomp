@@ -16,8 +16,8 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09CFB898 *D_09CFB898;
-extern Unk09D19760 *D_09D19760;
+extern Unk09CFB898 *D_09CFB898_game_sub;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Vec D_09B087C0_lobby_task;
 extern char D_09B087D0_lobby_task[];
 extern char D_09B08818_lobby_task[];
@@ -116,7 +116,7 @@ void func_09AC7228_lobby_task(Unk089BB034 *obj) {
 
     if (obj->unk1D5 == 0) {
         if (obj->unk4EF != obj->unk299) {
-            n = func_09C1B6F0(D_09CFB898, obj->unk1E6);
+            n = func_09C1B6F0(D_09CFB898_game_sub, obj->unk1E6);
             obj->unk4EF = obj->unk299;
             obj->unk200.x = D_09B08888_lobby_task[n].v;
             obj->unk200.y = D_09B0888C_lobby_task[n].v;
@@ -129,7 +129,7 @@ void func_09AC7228_lobby_task(Unk089BB034 *obj) {
         }
         obj->unk1D5++;
     }
-    switch (func_09C1B720(D_09CFB898, obj->unk1E6)) {
+    switch (func_09C1B720(D_09CFB898_game_sub, obj->unk1E6)) {
     case 0:
         obj->unk4EE = 2;
         break;
@@ -174,7 +174,7 @@ void func_09AC7228_lobby_task(Unk089BB034 *obj) {
                     vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                     s = 0.8f + 0.4f * func_088526B4(D_089CC438);
                     vec_set(&scl, s, s, 1.0f, 0.0f);
-                    func_09CAE3D0(0x210D, (UnkObj_A_50 *)fx_a(D_09D19760), (UnkObj_A_70 *)fx_b(D_09D19760), 0x23, 10, &pos, &ang, &scl,
+                    func_09CAE3D0(0x210D, (UnkObj_A_50 *)fx_a(D_09D19760_game_sub), (UnkObj_A_70 *)fx_b(D_09D19760_game_sub), 0x23, 10, &pos, &ang, &scl,
                                   D_09B087D0_lobby_task, D_09B08818_lobby_task);
                 }
             }

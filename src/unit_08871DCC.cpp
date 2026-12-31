@@ -20,7 +20,7 @@ extern "C" {
 
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CC434 *D_089CC434;
-extern u16 D_09BC8400[][3];
+extern u16 D_09BC8400_game_task[][3];
 extern s16 D_089A8278[][2];
 
 extern s32 *func_08869774(Unk08A62C7C *, s32);
@@ -59,9 +59,9 @@ void func_08871DCC(Unk08A62C7C *arg0) {
             break;
         }
         func_08880CF8(D_08A62D8C, i);
-        a[count] = D_09BC8400[list[i]][0];
-        b[count] = D_09BC8400[list[i]][1];
-        c[count] = D_09BC8400[list[i]][2];
+        a[count] = D_09BC8400_game_task[list[i]][0];
+        b[count] = D_09BC8400_game_task[list[i]][1];
+        c[count] = D_09BC8400_game_task[list[i]][2];
         ids[count] = list[i];
         func_08880D64(D_08A62D8C, D_089A8278[i][0], a[i], b[i], c[i], ids[i], i);
         count++;
@@ -77,7 +77,7 @@ void func_08871DCC(Unk08A62C7C *arg0) {
     func_08880D94(D_08A62D8C, c, 2);
     for (k = 0; k < count; k++) {
         for (j = 0; j < arg0->unk768[k].unk1E; j++) {
-            v = D_089CC434->vfunc_18(D_09BC8400[arg0->unk768[k].unk14[j]][1]);
+            v = D_089CC434->vfunc_18(D_09BC8400_game_task[arg0->unk768[k].unk14[j]][1]);
             if (vals[k] < v) {
                 vals[k] = v;
             }

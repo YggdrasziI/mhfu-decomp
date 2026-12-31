@@ -19,7 +19,7 @@ typedef unsigned long long u64;
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_09A7BA50(Unk09B22D70 *, s32);
 extern u8 func_08855278(Unk089CC438 *, s32);
 extern void func_088551F0(Unk089CC438 *, s32);
@@ -38,7 +38,7 @@ void Unk09CFBBC8::func_09C1F918_game_sub() {
     case 0:
         this->unk150 = 1;
         this->unk151 = 0;
-        func_09A7BA50(D_09B22D70, 9);
+        func_09A7BA50(D_09B22D70_lobby_task, 9);
         if (!func_08855278(D_089CC438, 0x2B)) {
             i = 0;
             do {

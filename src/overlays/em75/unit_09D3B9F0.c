@@ -14,7 +14,7 @@ typedef float f32;
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09D58A78_em75[];
 extern char D_09D58AB0_em75[];
 extern char D_09D58AD0_em75[];
@@ -96,12 +96,12 @@ void func_09D3B9F0_em75(Unk09AC46B0 *p, s32 arg1) {
                     50.0f + (f32)(func_088900C4(D_08A631A0, 1) % 60) - 30.0f, 0.0f);
             vec_rot_y(&off, ANG((u32)*(u16 *)&p->unk1F4));
             vec_add(&off, &pos, &pos);
-            func_09CAD2C8(0x200E, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760),
+            func_09CAD2C8(0x200E, (UnkObj_A_50 *)tex_a(D_09D19760_game_sub), (UnkObj_A_70 *)tex_b(D_09D19760_game_sub),
                           (s16)((func_088900C4(D_08A631A0, 1) & 1) ? 0x5E : 0x24), 0x1E, &pos, &ang, &scl, &rot,
                           D_09D58A78_em75, D_09D58AB0_em75);
             vec_set(&ang, 0.0f, (func_088900C4(D_08A631A0, 1) & 1) ? 0.0f : 3.1415927f, 0.0f, 0.0f);
             vec_set(&scl, 0.5f, 0.5f, 0.5f, 0.0f);
-            func_09CACF28(0x200D, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760), 0x55, 0xD, &pos, &ang,
+            func_09CACF28(0x200D, (UnkObj_A_50 *)tex_a(D_09D19760_game_sub), (UnkObj_A_70 *)tex_b(D_09D19760_game_sub), 0x55, 0xD, &pos, &ang,
                           &scl, D_09D58AD0_em75, D_09D58B08_em75, D_09D58B30_em75);
             break;
         case 1:
@@ -111,7 +111,7 @@ void func_09D3B9F0_em75(Unk09AC46B0 *p, s32 arg1) {
             vec_add(&off, &pos, &pos);
             vec_set(&ang, 0.0f, (func_088900C4(D_08A631A0, 1) & 1) ? 0.0f : 3.1415927f, 0.0f, 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CACF28(0x210D, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760), 0x55, 0xD, &pos, &ang,
+            func_09CACF28(0x210D, (UnkObj_A_50 *)tex_a(D_09D19760_game_sub), (UnkObj_A_70 *)tex_b(D_09D19760_game_sub), 0x55, 0xD, &pos, &ang,
                           &scl, D_09D58AD0_em75, D_09D58B08_em75, D_09D58B30_em75);
             break;
         }

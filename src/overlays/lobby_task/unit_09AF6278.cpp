@@ -21,7 +21,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk089CC438 *D_089CC438;
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 
@@ -72,7 +72,7 @@ static inline void set_pm1(Unk089BB0EC *o) {
 void Unk089BB0EC::vfunc_20() {
     Vec v;
 
-    if (D_09CFBBF0->unk5 != 3) {
+    if (D_09CFBBF0_game_sub->unk5 != 3) {
         set_pm0(this);
         this->unk48 &= ~0x10;
         return;

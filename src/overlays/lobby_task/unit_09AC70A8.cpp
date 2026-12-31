@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern "C" {
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
@@ -39,7 +39,7 @@ void func_09AC70A8_lobby_task(Unk089BB034 *obj) {
             obj->unk1D5 = 1;
         }
         func_08865A64(obj, 0x20000);
-        D_09CFBBF0->unk4 = 1;
+        D_09CFBBF0_game_sub->unk4 = 1;
         break;
     case 1:
         break;
@@ -57,7 +57,7 @@ void func_09AC70A8_lobby_task(Unk089BB034 *obj) {
         }
         break;
     case 4:
-        D_09CFBBF0->unk4 = 0;
+        D_09CFBBF0_game_sub->unk4 = 0;
         break;
     }
 }

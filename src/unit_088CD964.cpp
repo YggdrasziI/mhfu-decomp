@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function of the former text_088CD964 asm piece
  * (0x088CD964-0x088CDCB0), split around the NonMatching func_088CDA74.
  *
- * Finds the object (of the 20 at D_09C121B0 + 0x1220) whose kind matches
+ * Finds the object (of the 20 at D_09C121B0_game_task + 0x1220) whose kind matches
  * a request and passes it on.
  *
  * C++: the flag tests are bool conversions.
@@ -25,13 +25,13 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern void func_08813DAC(Unk089CBBE4 *);
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern u8 func_0884FC74(Unk089CC438 *, u8);
 
 static inline UnkObj_A *get_obj(s32 i) {
-    Unk09C121B0 *base = D_09C121B0;
+    Unk09C121B0 *base = D_09C121B0_game_task;
 
     if (i < 0 || i >= 20) {
         return 0;

@@ -116,7 +116,7 @@ static inline f32 a2r(s32 a) {
 
 extern "C" {
 
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
 extern void func_09A77750_game_task(Unk089BB330 *, u8);
@@ -153,7 +153,7 @@ void func_09A7D608_game_task(Unk089BB330 *o) {
     o->unk240.x = o->unk200.x - o->unk210.x;
     o->unk240.z = o->unk200.z - o->unk210.z;
     func_09A85718_game_task(o);
-    func_09C3E598(D_09D1A060, o, (char *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, &n);
+    func_09C3E598(D_09D1A060_game_sub, o, (char *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, &n);
     if (n >= 2) {
         o->unk200.x = o->unk1214->unk200.x;
         o->unk200.y = o->unk1214->unk200.y;

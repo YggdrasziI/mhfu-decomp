@@ -143,7 +143,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08865A64(Unk089BB034 *, s32);
@@ -192,7 +192,7 @@ void func_09ACECB0_lobby_task(Unk089BB034 *self) {
         if (self->unk1E6 == id) {
             func_09ABE3A8_lobby_task(self);
         }
-        switch (func_09C1B698(D_09CFB898, self->unk1E6)) {
+        switch (func_09C1B698(D_09CFB898_game_sub, self->unk1E6)) {
         case 0:
         case 15:
         case 16:
@@ -450,7 +450,7 @@ void func_09ACECB0_lobby_task(Unk089BB034 *self) {
         }
         break;
     case 0x70:
-        switch (func_09C1B698(D_09CFB898, self->unk1E6)) {
+        switch (func_09C1B698(D_09CFB898_game_sub, self->unk1E6)) {
         case 0:
         case 15:
         case 16:

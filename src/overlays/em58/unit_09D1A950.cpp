@@ -14,7 +14,7 @@ typedef float f32;
 #include "unk_records.h"
 
 extern "C" {
-extern UnkRec1D0_A D_09BB89B0[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern void func_09AD0B88(Unk09AC46B0 *p);
 extern u8 func_09AD8338(UnkObj_A *p);
 extern void func_09ACC640(Unk09AC46B0 *p);
@@ -63,7 +63,7 @@ void func_09D1A950_em58(Unk089BEF04 *p, u16 a1, u8 a2) {
         q->unk0 = 3;
         func_09AD0B88(p);
         p->unk414 = 600;
-        r = &D_09BB89B0[p->unk1E8].unk110[15];
+        r = &D_09BB89B0_game_task[p->unk1E8].unk110[15];
         if (func_09AD8338(p) == 1) {
             if (p->unk527 < 6) {
                 p->unk527 += 1;

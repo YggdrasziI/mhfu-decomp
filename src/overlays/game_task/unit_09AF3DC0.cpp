@@ -7,8 +7,8 @@
 
 /* func_09AF3DC0_game_task: calls func_09AF3CB0_game_task, then the virtual
  * method at vtable +0x88 with (0, 1, 0) when the s16 at +0x4AE is 12 or
- * when the remapped id of the u16 at +0x29A (tables D_09CE5008 and
- * D_09CE5220) is 0x94, 0xC4 or 0xDD (storing 10 at +0x35E and +0x2BA first
+ * when the remapped id of the u16 at +0x29A (tables D_09CE5008_game_sub and
+ * D_09CE5220_game_sub) is 0x94, 0xC4 or 0xDD (storing 10 at +0x35E and +0x2BA first
  * if +0x4AE is non-zero), else with (1, 8, 0). VObj is a placeholder class.
  */
 typedef int s32;
@@ -17,8 +17,8 @@ typedef short s16;
 typedef unsigned short u16;
 
 extern "C" {
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 void func_09AF3CB0_game_task(Unk09AC46B0 *o);
 }
 
@@ -26,7 +26,7 @@ static inline bool is_plain(u16 id) {
     if (id == 0xFFFF) {
         return true;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 map_id(u16 id) {
@@ -35,7 +35,7 @@ static inline u16 map_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : id;
 }
 

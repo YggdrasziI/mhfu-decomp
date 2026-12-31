@@ -35,7 +35,7 @@ typedef unsigned long long u64;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_089AC89A;
 extern u16 D_089AC89C;
 extern u16 D_089AD104;
@@ -53,9 +53,9 @@ extern u16 D_089AD11C;
 extern u16 D_089AD120[];
 extern u16 D_089AD168[];
 extern u16 D_089AD188[];
-extern u16 D_09B05300[];
-extern u16 D_09B05480[];
-extern u8 D_09CD0258[][6];
+extern u16 D_09B05300_lobby_task[];
+extern u16 D_09B05480_lobby_task[];
+extern u8 D_09CD0258_game_sub[][6];
 extern char D_08938478[];
 extern char D_08938548[];
 extern char D_08938850[];
@@ -77,7 +77,7 @@ static inline s32 bit_of(u32 m) {
     if (m >= 0x24) {
         return -1;
     }
-    return D_09CD0258[(u8) (m / 6)][(u8) (m % 6)];
+    return D_09CD0258_game_sub[(u8) (m / 6)][(u8) (m % 6)];
 }
 
 void func_08833290(Unk089CBBEC *arg0, u16 arg1, u16 arg2, Unk089CC438_696FC *e, s32 arg4) {
@@ -134,7 +134,7 @@ void func_08833290(Unk089CBBEC *arg0, u16 arg1, u16 arg2, Unk089CC438_696FC *e, 
     func_08891474(D_08A631A8, x, y, D_08938478, text);
     if (e->unk0 != 0) {
         if ((s32) ((D_089CC438->unk6AF14 & 1) != 0) == 1) {
-            text = func_09A7B790(D_09B22D70, D_09B05300[e->unk1]);
+            text = func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[e->unk1]);
         } else {
             text = (char *)D_089CC438 + 0x6A210;
         }
@@ -240,7 +240,7 @@ void func_08833290(Unk089CBBEC *arg0, u16 arg1, u16 arg2, Unk089CC438_696FC *e, 
     func_08891474(D_08A631A8, x, y, D_08938478, func_0885151C(D_089CC438, D_089AD116));
     if (e->unk0 != 0) {
         if ((s32) ((D_089CC438->unk6AF14 & 1) != 0) == 1) {
-            text = func_09A7B790(D_09B22D70, D_09B05480[e->unk2]);
+            text = func_09A7B790(D_09B22D70_lobby_task, D_09B05480_lobby_task[e->unk2]);
         } else {
             text = (char *)D_089CC438 + 0x6A224;
         }

@@ -6,7 +6,7 @@
 #include "unk_objects.h"
 
 /* func_09C36C30_game_sub (game_sub.ovl, ULES01213): pushes a point out of
- * the collision shapes of the entries of D_09C121B0 (VFPU code in asm
+ * the collision shapes of the entries of D_09C121B0_game_task (VFPU code in asm
  * blocks). Structure and member names are hypotheses read from the code.
  */
 
@@ -24,8 +24,8 @@ typedef struct Sphere {
     f32 r;
 } Sphere;
 
-extern Unk09C121B0 *D_09C121B0;
-extern UnkRec1D0_A D_09BB89B0[];
+extern Unk09C121B0 *D_09C121B0_game_task;
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C38658_game_sub(UnkObj_A *e, UnkRec28_B **prec);
 extern void func_09C37798_game_sub(UnkObj_A *e, UnkRec28_B *rec, Unk09C37798_2 *hit);
@@ -103,7 +103,7 @@ void func_09C36C30_game_sub(Unk09D1A060 *arg0, Vec *pos) {
     me.r = 30.0f;
     vec_zero(&push);
     for (i = 0; i < 20; i++) {
-        e = get_entry(D_09C121B0, i);
+        e = get_entry(D_09C121B0_game_task, i);
         if (e == 0) {
             continue;
         }
@@ -114,7 +114,7 @@ void func_09C36C30_game_sub(Unk09D1A060 *arg0, Vec *pos) {
             continue;
         }
         vec_copy(&cur, pos);
-        rec = (UnkRec28_B *)D_09BB89B0[e->unk1E8].unk50;
+        rec = (UnkRec28_B *)D_09BB89B0_game_task[e->unk1E8].unk50;
         while (rec->unk0 != -1) {
             if ((rec->unk8 & 4) || (rec->unk9 & 2) || (rec->unk9 & 8) || (rec->unkA & 8) || (rec->unkA & 2) || (rec->unkB & 2)) {
                 rec++;

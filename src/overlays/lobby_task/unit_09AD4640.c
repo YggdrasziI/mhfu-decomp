@@ -17,7 +17,7 @@ typedef int s32;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk09A4F060 *D_09A4F060;
 extern f32 func_088526F8(Unk089CC438 *);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
@@ -53,7 +53,7 @@ void func_09AD4640_lobby_task(Unk089BB034 *p) {
 
     switch (p->unk324[0]) {
     case 0x436:
-        if (func_09C1C108(D_09CFB898) == 6) {
+        if (func_09C1C108(D_09CFB898_game_sub) == 6) {
             break;
         }
         if (func_08864348(&p->unk80, 0, 32.0f) != 0 || func_08864348(&p->unk80, 0, 92.0f) != 0) {
@@ -121,7 +121,7 @@ void func_09AD4640_lobby_task(Unk089BB034 *p) {
         }
         break;
     case 0x441:
-        if (func_09C1C108(D_09CFB898) == 0 || func_09C1C108(D_09CFB898) == 2) {
+        if (func_09C1C108(D_09CFB898_game_sub) == 0 || func_09C1C108(D_09CFB898_game_sub) == 2) {
             if (p->unk4FC % 20 == 0) {
                 Vec pos = {5149.2827f, 95.9977f, 4873.1514f, 0.0f};
 

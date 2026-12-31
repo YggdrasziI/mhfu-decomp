@@ -18,7 +18,7 @@ extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09BFE6E0 D_09BFE6E0_game_task[];
 extern u8 D_09BFED58_game_task[][3];
 extern u8 D_09BFED59_game_task[][3];
@@ -282,8 +282,8 @@ void Unk089BD3A0::vfunc_10(Unk09C18FD0_50A0 *p) {
     if (t->unk1 == 0xFF) {
         return;
     }
-    mdl = (char *)&D_09D19760->unk19040[0];
-    tex = &D_09D19760->unk19460[0];
+    mdl = (char *)&D_09D19760_game_sub->unk19040[0];
+    tex = &D_09D19760_game_sub->unk19460[0];
     if (t->unk1 == 0x62) {
         if (this->unkC2 > 0xE) {
             return;

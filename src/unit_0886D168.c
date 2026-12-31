@@ -12,7 +12,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern char D_08A62C9C;
 extern Unk09A4F060 *D_09A4F060;
 extern void func_09AD7C88(Unk09AC46B0 *, s8);
@@ -31,7 +31,7 @@ void func_0886D168(Unk08A62C7C *arg0) {
     Unk09AC46B0 *e;
 
     for (i = 0; i < 20; i++) {
-        e = get_entry(D_09C121B0, i);
+        e = get_entry(D_09C121B0_game_task, i);
         if (e != 0 && e->unk630 != -1) {
             func_09AD7C88(e, e->unk630);
         }

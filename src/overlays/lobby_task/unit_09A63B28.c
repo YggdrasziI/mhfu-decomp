@@ -5,7 +5,7 @@
 #include "unk_lobby.h"
 #include "unk_camera.h"
 
-/* Resets the menu object D_09B22D70 and clears the first byte of arg0. */
+/* Resets the menu object D_09B22D70_lobby_task and clears the first byte of arg0. */
 
 typedef signed char s8;
 typedef unsigned char u8;

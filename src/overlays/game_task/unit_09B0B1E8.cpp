@@ -17,8 +17,8 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk08A62C7C *D_08A62C7C;
-extern "C" u16 D_09CE5008[];
-extern "C" u16 D_09CE5220[];
+extern "C" u16 D_09CE5008_game_sub[];
+extern "C" u16 D_09CE5220_game_sub[];
 extern "C" UnkRec8_F D_09BDA768_game_task[45];
 
 extern "C" s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
@@ -49,7 +49,7 @@ static inline u8 is_base(u16 id) {
     if (id == 0xFFFF) {
         return 1;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 map_id(u16 id) {
@@ -58,7 +58,7 @@ static inline u16 map_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : id;
 }
 

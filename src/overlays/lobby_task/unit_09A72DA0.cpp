@@ -32,7 +32,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 
@@ -72,7 +72,7 @@ static inline u8 busy(void) {
 void Unk09A0FDC4::func_09A72DA0_lobby_task() {
     switch (STATE(this)) {
     case 0:
-        func_09C1B8A0(D_09CFB898);
+        func_09C1B8A0(D_09CFB898_game_sub);
         func_08882D9C(D_08A62D8C, 1, 0x19F2, func_08880884(D_08A62D8C, 0x7F, D_089CC438->unk6ADDA), 0);
         STATE(this) += 1;
         break;
@@ -97,9 +97,9 @@ void Unk09A0FDC4::func_09A72DA0_lobby_task() {
             o->unk200.w = 0.0f;
             o->unk554 = 0;
             o->unk1F4 = o->unk320 = 0;
-            func_09C1C0F0(D_09CFB898, 0);
+            func_09C1C0F0(D_09CFB898_game_sub, 0);
             func_09ADC250_lobby_task(D_09B23A98_lobby_task);
-            func_09C1AEC0(D_09CFB898);
+            func_09C1AEC0(D_09CFB898_game_sub);
             func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
             func_08813DAC(D_089CBBE4);
             func_0884D790(D_089CC01C, 8, 0);
@@ -109,11 +109,11 @@ void Unk09A0FDC4::func_09A72DA0_lobby_task() {
     case 3:
         if (busy() == 0) {
             *(s32 *)D_09B22D70_lobby_task = 0;
-            func_09C1C1C0(D_09CFB898);
+            func_09C1C1C0(D_09CFB898_game_sub);
             this->unk73 = 0;
             func_088C6B84(D_09A4F060);
             func_088C6D2C(D_09A4F060);
-            if (func_09C1BFA0(D_09CFB898) >= 3) {
+            if (func_09C1BFA0(D_09CFB898_game_sub) >= 3) {
                 func_09ADC908_lobby_task(D_09B23A98_lobby_task);
             }
             STATE(this) = 0;

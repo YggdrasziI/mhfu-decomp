@@ -27,9 +27,9 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern u8 D_089383E0[];
-extern u16 D_09CE4808[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern u8 func_0884FC74(Unk089CC438 *, u8);
@@ -45,7 +45,7 @@ static inline bool is_plain(u16 id) {
     if (id == 0xFFFF) {
         return true;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 map_id(u16 id) {
@@ -54,7 +54,7 @@ static inline u16 map_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : id;
 }
 
@@ -121,7 +121,7 @@ extern "C" void func_08813594(Unk089CBBE4 *arg0, s32 arg1) {
         break;
     case 0x37:
         id = D_089CC438->unk6AF10;
-        v = D_09CE4808[id];
+        v = D_09CE4808_game_sub[id];
         v = (v != 0xFFFF) ? v : id;
         if ((u16)v == 1) {
             if (cur_id(D_089CC438) != 0xC) {

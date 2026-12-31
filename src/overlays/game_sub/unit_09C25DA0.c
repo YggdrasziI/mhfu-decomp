@@ -14,8 +14,8 @@ typedef int s32;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B05560;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B05560_lobby_task;
 extern char D_09CD05E0_game_sub[];
 
 extern void func_0882DCA8(Unk089CBBEC *, s32, u16, s32, s32, s32);
@@ -38,6 +38,6 @@ void func_09C25DA0_game_sub(s8 flags, u8 mode, u8 sub)
         func_0882DCA8(D_089CBBEC, 0x138, y, 0xA0, 0x20, 0xFF);
         func_08890DE8(D_08A631A8, 0xE, 0xE);
         func_08892148(D_08A631A8, 0x142, y + 10, 0, D_09CD05E0_game_sub,
-                      func_09A7B790(D_09B22D70, D_09B05560));
+                      func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task));
     }
 }

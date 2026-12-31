@@ -77,8 +77,8 @@ typedef struct Big {
     Set s;
 } Big;
 
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B051AE;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B051AE_lobby_task;
 extern char D_0893B218;
 extern char D_0893B39C;
 extern char D_0893B3B0;
@@ -140,7 +140,7 @@ void func_0883A07C(Unk089CBBEC *arg0, s32 arg1, char *arg2) {
     s16 x;
 
     set = (Set *)(arg2 + 0x20);
-    sprintf(text, &D_0893B218, func_09A7B790(D_09B22D70, D_09B051AE));
+    sprintf(text, &D_0893B218, func_09A7B790(D_09B22D70_lobby_task, D_09B051AE_lobby_task));
     func_0882FA24(&box, &D_0893B39C, text, 0, 0);
     switch (arg1) {
     case 1:

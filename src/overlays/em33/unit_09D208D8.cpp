@@ -12,7 +12,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09D19760_19BC0 *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
@@ -21,12 +21,12 @@ void Unk089BEAFC::vfunc_1C() {
 
     this->unk80 = this->unk2C;
     this->unk88 = this->unk30;
-    this->unk84 = &D_09D19760->unk19040[0];
-    this->unk8C = &D_09D19760->unk19460[0];
+    this->unk84 = &D_09D19760_game_sub->unk19040[0];
+    this->unk8C = &D_09D19760_game_sub->unk19460[0];
     this->unk38 = 0;
     this->unk60 = 0;
     this->unk3A = 0;
-    p = func_09C336F0(D_09D19760, 1, (this->unk20 & 0xFF000000) >> 24, 0);
+    p = func_09C336F0(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, 0);
     *(Unk09D19760_19BC0 * *)&this->unk44 = p;
     if (p == 0) {
         this->unk48 &= ~0x10;

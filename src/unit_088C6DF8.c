@@ -18,7 +18,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern void func_08859AE4(void *, void *, s32);
 extern char *func_08859B44(void *, s32, s32);
 extern char *func_088B89B0(char *, s32);
@@ -78,7 +78,7 @@ void func_088C6DF8(Unk09A4F060 *arg0, char *arg1, u8 arg2) {
         func_08814A14(D_089CBBE4, func_088B89B0(arg1, 4));
         r = (UnkObj_A_50_0 *)func_088B89B0(arg1, 5);
         if (r != 0) {
-            func_09C386E8(D_09D1A060, r);
+            func_09C386E8(D_09D1A060_game_sub, r);
         }
     }
     arg0->unkA3E8 = 1;

@@ -27,7 +27,7 @@ typedef union Col {
 
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09C02F98_game_task[];
 extern char D_09C02FC0_game_task[];
 extern char D_09C02FE8_game_task[];
@@ -90,8 +90,8 @@ void Unk089BD4B0::func_09B82FA0_game_task(Unk09C18FD0_50A0 *node) {
         if (p->unk8 <= 0) {
             return;
         }
-        mdl = (char *)&D_09D19760->unk19040[0];
-        pal = &D_09D19760->unk19460[0];
+        mdl = (char *)&D_09D19760_game_sub->unk19040[0];
+        pal = &D_09D19760_game_sub->unk19460[0];
         flat = 1;
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
         switch (p->unk0) {

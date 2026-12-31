@@ -29,7 +29,7 @@ typedef struct {
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk089CBBE4_B0_A0_0_6C D_08933BE0[];
 extern Unk089CBBE4_B0_A0_0_6C D_08933BFC[];
 
@@ -514,13 +514,13 @@ void Unk089CBBE4_B0::func_08886E50() {
         p.x = pl->unk200.x;
         p.y = 60.0f + pl->unk200.y;
         p.z = pl->unk200.z;
-        if ((u8)func_09C3AAA8(D_09D1A060, &p, &c->unk10, 33.0f, &tmp, 4) != 0) {
+        if ((u8)func_09C3AAA8(D_09D1A060_game_sub, &p, &c->unk10, 33.0f, &tmp, 4) != 0) {
             vec_copy(&tmp, &c->unk10);
         }
     }
     c->unk60 = c->unk60 + 0.05f * (c->unk64 - c->unk60);
     lim = 100.0f;
-    h = func_09C3DA00(D_09D1A060, &c->unk50);
+    h = func_09C3DA00(D_09D1A060_game_sub, &c->unk50);
     if (-(h - c->unk30) < 210.0f) {
         c->unk34 = 0;
         c->unk30 = h;
@@ -564,15 +564,15 @@ void Unk089CBBE4_B0::func_08886E50() {
         p2.x = c->unk10.x;
         p2.y = c->unk0.y;
         p2.z = c->unk10.z;
-        if (func_09C3AAA8(D_09D1A060, &p2, &c->unk0, rad28, &tD0, mask) != 0) {
+        if (func_09C3AAA8(D_09D1A060_game_sub, &p2, &c->unk0, rad28, &tD0, mask) != 0) {
             vec_copy(&tD0, &c->unk0);
             c->unk80 += 0x400;
         }
     } else if (c->unk8C == 0) {
         rad28 = 28.0f;
         mask = 0x8009;
-        hit = (u8)func_09C3AAA8(D_09D1A060, &c->unk0, &c->unk40, rad28, &tB0, mask);
-        c->unk89 = func_09C3AAA8(D_09D1A060, &c->unk50, &c->unk40, 28.0f, &tC0, 0x8009);
+        hit = (u8)func_09C3AAA8(D_09D1A060_game_sub, &c->unk0, &c->unk40, rad28, &tB0, mask);
+        c->unk89 = func_09C3AAA8(D_09D1A060_game_sub, &c->unk50, &c->unk40, 28.0f, &tC0, 0x8009);
         if (hit != 0 && c->unk89 != 0) {
             if ((u8)func_0888FCE4(arg0) == 1) {
                 vec_copy(&tC0, &c->unk0);
@@ -593,7 +593,7 @@ void Unk089CBBE4_B0::func_08886E50() {
         }
         rad28 = 28.0f;
         mask = 0x8009;
-        if ((u8)func_09C3AAA8(D_09D1A060, &tB0, &c->unk40, rad28, &tC0, mask) != 0) {
+        if ((u8)func_09C3AAA8(D_09D1A060_game_sub, &tB0, &c->unk40, rad28, &tC0, mask) != 0) {
             if (c->unk8D != 0) {
                 vec_copy(&tC0, &c->unk0);
                 vec_copy(&tC0, &c->unk20);
@@ -613,7 +613,7 @@ void Unk089CBBE4_B0::func_08886E50() {
                     tA0.x = c->unk50.x + dx * k;
                     tA0.y = c->unk0.y;
                     tA0.z = c->unk50.z + dz * k;
-                    if ((u8)func_09C3AAA8(D_09D1A060, &c->unk10, &tA0, rad28, &tC0, mask) != 0) {
+                    if ((u8)func_09C3AAA8(D_09D1A060_game_sub, &c->unk10, &tA0, rad28, &tC0, mask) != 0) {
                         vec_copy(&tC0, &c->unk0);
                     } else {
                         c->unk0.x = c->unk0.x + 0.666666687f * (tA0.x - c->unk0.x);
@@ -633,21 +633,21 @@ void Unk089CBBE4_B0::func_08886E50() {
     }
 
     if (c->unk8C == 0) {
-        func_09C36C30(D_09D1A060, &c->unk0);
-        func_09C36AA8(D_09D1A060, c->unk74, &c->unk0, &c->unk20);
+        func_09C36C30(D_09D1A060_game_sub, &c->unk0);
+        func_09C36AA8(D_09D1A060_game_sub, c->unk74, &c->unk0, &c->unk20);
     }
     if (c->unk8D != 0) {
         c->unk8D--;
     }
-    if (func_09C3AAA8(D_09D1A060, &c->unk0, &c->unk40, rad28, &t90, mask) != 0) {
+    if (func_09C3AAA8(D_09D1A060_game_sub, &c->unk0, &c->unk40, rad28, &t90, mask) != 0) {
         f32 l;
         vec_sub3(&c->unk10, &c->unk0, &t90);
         l = t90.x * t90.x + t90.z * t90.z;
         if (l > (150.0f + c->unk70->unk8) * (150.0f + c->unk70->unk8)) {
             vec_copy(&c->unk40, &c->unk0);
             vec_copy(&c->unk50, &c->unk20);
-            func_09C36C30(D_09D1A060, &c->unk0);
-            func_09C36AA8(D_09D1A060, c->unk74, &c->unk0, &c->unk20);
+            func_09C36C30(D_09D1A060_game_sub, &c->unk0);
+            func_09C36AA8(D_09D1A060_game_sub, c->unk74, &c->unk0, &c->unk20);
         }
     }
 

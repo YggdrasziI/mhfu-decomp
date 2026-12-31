@@ -18,7 +18,7 @@ extern "C" {
  * func_09CAE948 (random angle). Names are hypotheses read from the code.
  * Speed setting for the float constants built with lui/ori. The first
  * window's block computes the two list addresses into locals (p3 first),
- * which orders the `addu` from D_09D19760; the frame test callee is
+ * which orders the `addu` from D_09D19760_game_sub; the frame test callee is
  * declared (char *, s32, float) for the mov.s / addiu order.
  */
 
@@ -38,7 +38,7 @@ extern char D_09BB8120_game_task[];
 extern char D_09BB8148_game_task[];
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 extern u8 func_08864408(UnkObj_A_80 *, s32, float);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -96,8 +96,8 @@ void Unk089BB404::func_09AAF490_game_task(s32 idx) {
             vec_zero(&v60);
             vec_set(&v50, 0.0f, 0.0f, 6.2831855f * ((f32)func_088900C4(D_08A631A0, 1) * 360.0f / 65536.0f / 360.0f), 0.0f);
             vec_set(&v40, 0.0f, 0.0f, 0.017453294f + 0.017453294f * func_088526B4(D_089CC438), 0.0f);
-            p3 = &D_09D19760->unk19460[0];
-            p2 = &D_09D19760->unk19040[0];
+            p3 = &D_09D19760_game_sub->unk19460[0];
+            p2 = &D_09D19760_game_sub->unk19040[0];
             func_09CAE948(0x214D, this->unkC, p2, p3, 0x20, 4, 8, &v50,
                           &this->unk60, D_09BB8108_game_task, &v40, D_09BB8120_game_task, D_09BB8148_game_task);
         }
@@ -113,7 +113,7 @@ void Unk089BB404::func_09AAF490_game_task(s32 idx) {
             vec_zero(&v60);
             vec_set(&v50, 0.0f, 0.0f, 6.2831855f * ((f32)func_088900C4(D_08A631A0, 1) * 360.0f / 65536.0f / 360.0f), 0.0f);
             vec_set(&v40, 0.0f, 0.0f, 0.017453294f + 0.017453294f * func_088526B4(D_089CC438), 0.0f);
-            func_09CAE948(0x214D, this->unkC, &D_09D19760->unk19040[0], &D_09D19760->unk19460[0], 0x20, 4, 0xD, &v50,
+            func_09CAE948(0x214D, this->unkC, &D_09D19760_game_sub->unk19040[0], &D_09D19760_game_sub->unk19460[0], 0x20, 4, 0xD, &v50,
                           &this->unk60, D_09BB8108_game_task, &v40, D_09BB8120_game_task, D_09BB8148_game_task);
         }
     }

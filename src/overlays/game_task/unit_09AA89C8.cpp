@@ -141,7 +141,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 }
 
 extern "C" {
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern u8 func_08865BAC(UnkObj_A *);
 s8 func_09AA89C8_game_task(Unk09A652A0 *p);
@@ -171,12 +171,12 @@ s8 func_09AA89C8_game_task(Unk09A652A0 *p) {
     }
     if (p->unk278 != 0) {
         for (i = 0; i < 10; i++) {
-            k = D_09D1A060->unk0[p->unk1E6][i].unk0;
+            k = D_09D1A060_game_sub->unk0[p->unk1E6][i].unk0;
             if (k == 0) {
                 break;
             }
-            vec_from_xz(&d, ((Vec *)D_09D1A060->unk0[p->unk1E6][i].unk4)->x,
-                        ((Vec *)D_09D1A060->unk0[p->unk1E6][i].unk4)->z, 0.0f, 0.0f);
+            vec_from_xz(&d, ((Vec *)D_09D1A060_game_sub->unk0[p->unk1E6][i].unk4)->x,
+                        ((Vec *)D_09D1A060_game_sub->unk0[p->unk1E6][i].unk4)->z, 0.0f, 0.0f);
             a = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f);
             if ((k & 2) && (p->unk278 & 0xE0000007)) {
                 t = a - 0x4000;

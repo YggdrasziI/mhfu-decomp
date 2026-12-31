@@ -16,9 +16,9 @@ typedef unsigned int u32;
 
 
 /* One line of the list: price, state (0 can be taken, 1 locked, 2 empty), record. */
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern u8 func_09C1F2A0(Unk09CFB898 *);
 
 void func_09AEF768_lobby_task(Unk09B22D70_D80C *m) {
-    m->unkA = func_09C1F2A0(D_09CFB898);
+    m->unkA = func_09C1F2A0(D_09CFB898_game_sub);
 }

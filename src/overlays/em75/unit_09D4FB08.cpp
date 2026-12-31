@@ -18,8 +18,8 @@ extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern Unk09C121B0 *D_09C121B0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09C121B0 *D_09C121B0_game_task;
+extern Unk09D19760 *D_09D19760_game_sub;
 
 extern s8 func_088DE060(Unk09A4F0D0 *, u8);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
@@ -177,10 +177,10 @@ void Unk089BF4C4::vfunc_10(Unk09C18FD0_50A0 *arg1) {
     s8 idx;
     f32 t;
 
-    e = get_entry(D_09C121B0, this->unk15);
+    e = get_entry(D_09C121B0_game_task, this->unk15);
     idx = func_088DE060(D_09A4F0D0, e->unk1E8);
-    mdl = get_a(D_09D19760, idx);
-    tex = (char *)get_b(D_09D19760, idx);
+    mdl = get_a(D_09D19760_game_sub, idx);
+    tex = (char *)get_b(D_09D19760_game_sub, idx);
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
     switch (this->unkD) {
@@ -225,8 +225,8 @@ void Unk089BF4C4::vfunc_10(Unk09C18FD0_50A0 *arg1) {
             func_0886171C(mdl, 0, (UnkObj_A_70 *)tex, 3);
             break;
         case 1:
-            mdl = &D_09D19760->unk19040[0];
-            tex = (char *)&D_09D19760->unk19460[0];
+            mdl = &D_09D19760_game_sub->unk19040[0];
+            tex = (char *)&D_09D19760_game_sub->unk19460[0];
             t = 5.5f * sub->unkC;
             mtx_scale(&m, t, t, t);
             v3_set(&m.m[12], arg1->unk20.x, arg1->unk20.y, arg1->unk20.z);

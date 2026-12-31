@@ -25,7 +25,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
 
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -225,7 +225,7 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
             flag = 0;
         }
         if (flag == 1) {
-            func_09C267D0((s32)D_09CFBBC8, rec);
+            func_09C267D0((s32)D_09CFBBC8_game_sub, rec);
         }
     }
     if (rec->unk4A < 0xFF) {

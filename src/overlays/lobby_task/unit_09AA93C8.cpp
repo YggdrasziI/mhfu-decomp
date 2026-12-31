@@ -15,7 +15,7 @@ typedef float f32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern void func_08865934(UnkObj_A *);
 extern void func_09AAA688_lobby_task(UnkObj_A *);
@@ -76,7 +76,7 @@ void Unk089BAF3C::vfunc_38() {
     if (this->unk1E6 == D_089CC438->unk28) {
         func_09C416E0(this, 0);
     }
-    if (func_09C3E598(D_09D1A060, this, (char *)&this->unk200, (char *)&this->unk290, &h, (char *)&this->unk2A0, 0) == 1) {
+    if (func_09C3E598(D_09D1A060_game_sub, this, (char *)&this->unk200, (char *)&this->unk290, &h, (char *)&this->unk2A0, 0) == 1) {
         this->unk2CC = h;
     }
     this->unk200.y = this->unk2CC;

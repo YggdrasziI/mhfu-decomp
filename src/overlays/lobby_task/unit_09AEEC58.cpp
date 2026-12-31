@@ -24,7 +24,7 @@ typedef struct {
 
 extern "C" {
 extern Unk09A0B540 *D_09A0B540;
-extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
 extern Peer *func_08898694(Unk09A0B540 *, s32, s32);
 extern s32 memcmp(void *, void *, s32);
 extern s32 func_09C28A50(Unk09CFBBC8 *, char *);
@@ -165,7 +165,7 @@ extern "C" s32 func_09AEEC58_lobby_task(s32 argc, void *argp) {
                 state = 0x12D;
                 break;
             }
-            D_09CFBBC8->unk304 = func_09C28A50(D_09CFBBC8, self->unk24);
+            D_09CFBBC8_game_sub->unk304 = func_09C28A50(D_09CFBBC8_game_sub, self->unk24);
             memcpy(self->unk30, self->unk34, self->unk38);
             if (func_09AEF3A0_lobby_task(self, sock, self->unk30, self->unk38) < 0) {
                 ret = 2;
@@ -216,7 +216,7 @@ extern "C" s32 func_09AEEC58_lobby_task(s32 argc, void *argp) {
                 state = 0x12D;
                 break;
             }
-            D_09CFBBC8->unk304 = func_09C28A50(D_09CFBBC8, self->unk24);
+            D_09CFBBC8_game_sub->unk304 = func_09C28A50(D_09CFBBC8_game_sub, self->unk24);
             memcpy(self->unk30, self->unk34, self->unk38);
             memset(self->unk3C, 0, self->unk44);
             if (func_09AEF2F0_lobby_task(self, sock, self->unk3C, self->unk44) < 0) {

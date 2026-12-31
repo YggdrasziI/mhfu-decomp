@@ -20,7 +20,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09C7F4F0(Vec *, s32, s32, u16, f32, s32);
@@ -88,7 +88,7 @@ void Unk089BD428::vfunc_2C() {
             break;
         }
         if ((s32)(this->unk18 == is_own(D_089CC438)) == 1) {
-            f32 y = func_09C3FB70(D_09D1A060, &this->unk40, 0);
+            f32 y = func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0);
             v.x = this->unk40.x;
             v.y = y;
             v.z = this->unk40.z;

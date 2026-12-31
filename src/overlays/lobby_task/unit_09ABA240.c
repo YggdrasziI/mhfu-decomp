@@ -37,7 +37,7 @@ typedef struct Obj {
 
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0899C9B8[];
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern const u8 D_09B08650_lobby_task[];
 
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
@@ -175,7 +175,7 @@ void func_09ABA240_lobby_task(Unk089BB034 *a0, Hdr *a1) {
             *((u8 *)(MATS + p[8]) + 3) = 0xFF;
             break;
         }
-        switch (func_09C1B720(D_09CFB898, a0->unk1E6)) {
+        switch (func_09C1B720(D_09CFB898_game_sub, a0->unk1E6)) {
         case 0:
         case 1:
         case 3:

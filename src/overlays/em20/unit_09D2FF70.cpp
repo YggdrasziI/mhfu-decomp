@@ -18,7 +18,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern char D_09D39588_em20[];
 extern UnkRec28_B *D_09D39150_em20[];
 extern void func_09AB37A8(Unk09C121B0 *, Unk09AB38F0_1 *);
@@ -63,7 +63,7 @@ void Unk089BEA4C::vfunc_20() {
     s32 a;
     s32 b;
 
-    e = get_entry(D_09C121B0, o->unk15);
+    e = get_entry(D_09C121B0_game_task, o->unk15);
     this->func_09B67638_game_task(0x20);
     this->func_09B674C0_game_task(e, o->unkD, D_09D39588_em20);
     o->unk34 = D_09D39150_em20[o->unk26];
@@ -84,7 +84,7 @@ void Unk089BEA4C::vfunc_20() {
         o->unkE0.unk14 = 0;
         o->unkE0.unk1A = 5;
         o->unkE0.unk18 = o->unk18;
-        func_09AB37A8(D_09C121B0, &o->unkE0);
+        func_09AB37A8(D_09C121B0_game_task, &o->unkE0);
     }
     set_pmf(o);
 }

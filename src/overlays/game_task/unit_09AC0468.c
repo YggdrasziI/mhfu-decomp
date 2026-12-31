@@ -7,15 +7,15 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
 static inline u8 is_plain(u16 id) {
-    return (id == 0xFFFF) ? 1 : (D_09CE5008[id] == 0);
+    return (id == 0xFFFF) ? 1 : (D_09CE5008_game_sub[id] == 0);
 }
 
 static inline u16 map_id(u16 id) {
@@ -24,7 +24,7 @@ static inline u16 map_id(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return (v != 0xFFFF) ? v : id;
 }
 

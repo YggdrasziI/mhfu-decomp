@@ -13,7 +13,7 @@ typedef float f32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -55,18 +55,18 @@ void func_09D24248_em40(Unk089BB798 *self) {
         if (func_08864348(&self->unk80, 0, 78.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
-            func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFB07, 0);
+            func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0, 0xFB07, 0);
         }
         if (func_08864348(&self->unk80, 0, 120.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
-            func_09B63D30(D_09C18FD0, self, 0x22, 0, 0,
+            func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0,
                           (u16)(s32)(0.5f + (65536.0f * (f32)(((self->unk322 & 1) << 1) + 5)) / 360.0f), 0xF1C8);
         }
         if (func_08864348(&self->unk80, 0, 164.0f)) {
             func_09C7F280(self, 0x24, 1, 0);
             func_09C7F280(self, 0x24, 2, 0);
-            func_09B63D30(D_09C18FD0, self, 0x22, 0, 0,
+            func_09B63D30(D_09C18FD0_game_task, self, 0x22, 0, 0,
                           (u16)(s32)(0.5f + (65536.0f * (f32)(((self->unk322 & 1) << 1) + 4)) / 360.0f), 0x9F5);
         }
         if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {

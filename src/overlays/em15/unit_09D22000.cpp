@@ -21,7 +21,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09CDEF40 D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);
 u8 func_09AD9B50(Unk09AC46B0 *o, u16 a1, s32 a2);
@@ -70,7 +70,7 @@ void func_09D22000_em15(Unk089BBC84 *o) {
         func_09AC5228(o, 0xF, 0, 0);
         func_08865E40(o);
         o->unk240.z = 40.0f;
-        t = &D_09CDEF40[o->unk29A];
+        t = &D_09CDEF40_game_sub[o->unk29A];
         o->unk5D0.x = t->unk10 / 2.0f;
         o->unk5D0.y = t->unk18;
         o->unk5D0.z = t->unk14 / 2.0f;

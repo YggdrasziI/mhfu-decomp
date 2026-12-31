@@ -24,7 +24,7 @@ typedef float f32;
 
 extern "C" {
 
-extern UnkRec1D0_A D_09BB89B0[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C386A0_game_sub(Unk09C18FD0_502C *p, UnkRec28_B **prec);
 extern void func_09C38658_game_sub(UnkObj_A *e, UnkRec28_B **prec);
@@ -113,7 +113,7 @@ void func_09C42650_game_sub(Unk09C18FD0_502C *a, Unk09A652A0 *b, Unk09AC46B0 *e)
                 }
             }
         } else {
-            rec2 = (UnkRec28_B *)D_09BB89B0[e->unk1E8].unk50;
+            rec2 = (UnkRec28_B *)D_09BB89B0_game_task[e->unk1E8].unk50;
             while (rec2->unk0 != -1) {
                 switch (rec2->unk0) {
                 case 0x7F:

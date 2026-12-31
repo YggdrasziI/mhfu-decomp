@@ -26,7 +26,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 
 extern void func_08813558(Unk089CBBE4 *, s32);
@@ -69,28 +69,28 @@ void Unk09A0FDC4::func_09A71A10_lobby_task() {
     case 0:
         func_08885530(D_08A62D8C, 0);
         func_09ADC250_lobby_task(D_09B23A98_lobby_task);
-        func_09C1C0F0(D_09CFB898, 1);
+        func_09C1C0F0(D_09CFB898_game_sub, 1);
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
-        func_09C1C030(D_09CFB898);
-        func_09C1C088(D_09CFB898, 0x96);
+        func_09C1C030(D_09CFB898_game_sub);
+        func_09C1C088(D_09CFB898_game_sub, 0x96);
         func_08882D9C(D_08A62D8C, 1, 0x19ED, func_08880884(D_08A62D8C, 0x7F, D_089CC438->unk6ADDA), 0);
         func_0884D790(D_089CC01C, 8, 0);
         STATE(this) += 1;
         break;
     case 1:
         if (busy() == 0) {
-            func_09C1CAF0(D_09CFB898);
+            func_09C1CAF0(D_09CFB898_game_sub);
             STATE(this) += 1;
         }
         break;
     case 2:
-        r = func_09C1CB38(D_09CFB898);
+        r = func_09C1CB38(D_09CFB898_game_sub);
         if (r == 1) {
             func_08813558(D_089CBBE4, 0);
             func_08813560(D_089CBBE4, 0x5C, 0, 0);
-            func_09C1E2F0(D_09CFB898);
-            func_09C1C020(D_09CFB898);
-            func_09C1DBA0(D_09CFB898);
+            func_09C1E2F0(D_09CFB898_game_sub);
+            func_09C1C020(D_09CFB898_game_sub);
+            func_09C1DBA0(D_09CFB898_game_sub);
             STATE(this) += 1;
         } else if (r == -1) {
             STATE(this) = 0xA;
@@ -100,7 +100,7 @@ void Unk09A0FDC4::func_09A71A10_lobby_task() {
         if (D_08A62C6C & 1) {
             this->func_09A78508_lobby_task();
         }
-        if (func_09C1C058(D_09CFB898) == 1 || this->func_09A78500_lobby_task() == 1) {
+        if (func_09C1C058(D_09CFB898_game_sub) == 1 || this->func_09A78500_lobby_task() == 1) {
             func_0884D7C8(D_089CC01C, 4, 1);
             func_08882B58(D_08A62D8C, 1, 4);
             STATE(this) += 1;

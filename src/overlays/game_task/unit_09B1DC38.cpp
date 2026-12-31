@@ -24,30 +24,30 @@ typedef float f32;
 
 extern "C" Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern "C" u16 D_09CE4808[];
-extern "C" u16 D_09CE5086;
-extern "C" u16 D_09CE529E;
+extern "C" u16 D_09CE4808_game_sub[];
+extern "C" u16 D_09CE5008_game_sub[];
+extern "C" u16 D_09CE5220_game_sub[];
 
 extern "C" s32 func_09AC9020_game_task(Unk09AC46B0 *a0, s16 a1);
 extern "C" void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern "C" u8 func_0884FB38(Unk089CC438 *, s32);
 
 static inline s32 is_set(s32 i) {
-    if (D_09CE4808[i] == 0xFFFF) {
+    if (D_09CE4808_game_sub[i] == 0xFFFF) {
         return 0;
     }
     return 1;
 }
 
-/* D_09CE5086 and D_09CE529E are separate symbols of the split. */
+/* D_09CE5008_game_sub[63] and D_09CE5220_game_sub[63] are separate symbols of the split. */
 static inline u16 get_529E(void) {
-    s32 r = D_09CE529E;
+    s32 r = D_09CE5220_game_sub[63];
     r = (r != 0xFFFF) ? r : 0x3F;
     return r;
 }
 
 static inline u16 lookup(u16 i) {
-    s32 r = D_09CE4808[i];
+    s32 r = D_09CE4808_game_sub[i];
     r = (r != 0xFFFF) ? r : i;
     return r;
 }
@@ -78,7 +78,7 @@ extern "C" void func_09B1DC38_game_task(Unk089BCB48 *p, s32 a1) {
         case 0x2849:
             if (func_0884FB38(D_089CC438, 0x14C) == 0) {
                 k = is_set(D_09A4F060->unk284);
-                if (k == D_09CE5086) {
+                if (k == D_09CE5008_game_sub[63]) {
                     n = 0x3F;
                 } else {
                     n = get_529E();

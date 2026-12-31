@@ -21,10 +21,9 @@ typedef unsigned short u16;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A631A8 *D_08A631A8;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B04DE0;
-extern u16 D_09B04DF6;
-extern u16 D_09B04DF8;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B04DE0_lobby_task;
+extern u16 D_09B04DF4_lobby_task[];
 extern char D_0893B220[];
 extern char D_0893B224[];
 
@@ -81,18 +80,18 @@ void func_088375C8(Unk089CBBEC *arg0, u32 arg1) {
         }
         func_08890DFC(D_08A631A8, 0x24, 0x12);
         func_08891474(D_08A631A8, 0x24, 0x12, D_0893B224,
-                      func_09A7B790(D_09B22D70, D_09B04DE0),
-                      func_09A7B790(D_09B22D70, D_09B04DF8));
+                      func_09A7B790(D_09B22D70_lobby_task, D_09B04DE0_lobby_task),
+                      func_09A7B790(D_09B22D70_lobby_task, D_09B04DF4_lobby_task[2]));
         func_08838B08(arg0, 0, 0x10,
-                      (func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70, D_09B04DF8)) + 4) * 7 + 0x24,
+                      (func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70_lobby_task, D_09B04DF4_lobby_task[2])) + 4) * 7 + 0x24,
                       0x10, 0x801D3905, 0);
         func_08838E0C(arg0, 0x10, 0x10, 0x35, arg0->unk535, 0x14);
     } else {
         arg0->unk535 = 0x28;
         func_08891474(D_08A631A8, 0x24, 0x12, D_0893B220,
-                      func_09A7B790(D_09B22D70, D_09B04DF6));
+                      func_09A7B790(D_09B22D70_lobby_task, D_09B04DF4_lobby_task[1]));
         func_08838B08(arg0, 0, 0x10,
-                      (func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70, D_09B04DF6)) + 2) * 7 + 0x24,
+                      (func_08890E48(D_08A631A8, func_09A7B790(D_09B22D70_lobby_task, D_09B04DF4_lobby_task[1])) + 2) * 7 + 0x24,
                       0x10, 0x801D3905, 0);
     }
 }

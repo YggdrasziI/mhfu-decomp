@@ -32,7 +32,7 @@ typedef struct IVec {
 
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern float func_09C3DA00(Unk09D1A060 *, Vec *);
 }
@@ -166,7 +166,7 @@ void Unk089CBBE4_B0::func_08886B68() {
     q->unk80 = q->unk82;
     vec_copy(&q->unk40, &q->unk0);
     vec_copy(&q->unk50, &q->unk10);
-    q->unk30 = func_09C3DA00(D_09D1A060, &q->unk10);
+    q->unk30 = func_09C3DA00(D_09D1A060_game_sub, &q->unk10);
     q->unk34 = -1;
     q->unk90 = 0;
     vec_copy(&q->unk20, &q->unk0);

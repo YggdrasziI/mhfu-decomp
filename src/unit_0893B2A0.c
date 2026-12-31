@@ -12,8 +12,8 @@ typedef signed char s8;
 typedef signed int s32;
 #include "unk_records.h"
 
-extern char D_09B05220[];
-extern char D_09B05C98[];
+extern char D_09B05220_lobby_task[];
+extern char D_09B05C98_lobby_task[];
 /* D_0893B386 (0x0893B386) is inside the global before it */
 
 u16 D_0893B2A0[1] __attribute__((aligned(8))) = {
@@ -102,7 +102,7 @@ u16 D_0893B368[10] = {
 };
 
 UnkRec14_B D_0893B37C = {
-    0x00E8, 0x0028, 0x0E, 0x0E, 0x05, 0x03, 0x0020, 0x0003, D_09B05C98, (s32)0x8000C040,
+    0x00E8, 0x0028, 0x0E, 0x0E, 0x05, 0x03, 0x0020, 0x0003, D_09B05C98_lobby_task, (s32)0x8000C040,
 };
 
 char D_0893B390[8] = " %s~C00";
@@ -112,7 +112,7 @@ u32 D_0893B398[1] = {
 };
 
 UnkRec14_B D_0893B39C = {
-    0x00F8, 0x0008, 0x0E, 0x0E, 0x05, 0x00, 0x001D, 0x0003, D_09B05220, 0,
+    0x00F8, 0x0008, 0x0E, 0x0E, 0x05, 0x00, 0x001D, 0x0003, D_09B05220_lobby_task, 0,
 };
 
 UnkRecC_B D_0893B3B0 = {

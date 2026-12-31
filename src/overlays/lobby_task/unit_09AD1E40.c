@@ -24,7 +24,7 @@ extern s32 func_09C1B600(Unk09CFB898 *);
 extern u8 func_09C1E350(Unk09CFB898 *, u8);
 extern void func_09C1C048(Unk09CFB898 *);
 
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 
@@ -39,7 +39,7 @@ void func_09AD1E40_lobby_task(Unk089BB034 *self, s32 mode) {
         self->unk488 = 1.0f;
         self->unk4EE = 0;
         self->unk200.x = 65.0f * self->unk1E6 + 4900.0f;
-        func_09C1B7B0(D_09CFB898, self->unk1E6, 1);
+        func_09C1B7B0(D_09CFB898_game_sub, self->unk1E6, 1);
         if (D_089CC438->unk4A0.unk69254.unk8[self->unk1E6].unk0 == 3) {
             self->unk4FB = 1;
             self->unk200.y = 90.0f;
@@ -54,9 +54,9 @@ void func_09AD1E40_lobby_task(Unk089BB034 *self, s32 mode) {
         self->unk1D5++;
         break;
     case 1:
-        if (func_09C1C040(D_09CFB898) == 1) {
+        if (func_09C1C040(D_09CFB898_game_sub) == 1) {
             id = 0x442;
-            if (mode == 0 && func_09C1B600(D_09CFB898) >= 2 && func_09C1E350(D_09CFB898, self->unk1E6) == 1 &&
+            if (mode == 0 && func_09C1B600(D_09CFB898_game_sub) >= 2 && func_09C1E350(D_09CFB898_game_sub, self->unk1E6) == 1 &&
                 (func_088900C4(D_08A631A0, 1) & 7) == 0) {
                 self->unk4EE = 2;
                 id = 0x443;
@@ -71,7 +71,7 @@ void func_09AD1E40_lobby_task(Unk089BB034 *self, s32 mode) {
         break;
     case 2:
         if (!(self->unk80.unk10[0].unk2C & 1)) {
-            func_09C1C048(D_09CFB898);
+            func_09C1C048(D_09CFB898_game_sub);
             self->unk1D5++;
         }
         break;

@@ -20,8 +20,8 @@ typedef float f32;
 
 extern "C" {
 
-extern Unk09CDEF40 D_09CDEF40[];
-extern UnkRec1D0_A D_09BB89B0[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern char D_09D355A0_em01[];
 extern Unk089CBBEC *D_089CBBEC;
 
@@ -77,7 +77,7 @@ extern "C" void func_09D1E8E0_em01(Unk089BBE7C *p) {
     Unk09CDEF40 *e;
 
     s = &p->unk790;
-    e = &D_09CDEF40[p->unk29A];
+    e = &D_09CDEF40_game_sub[p->unk29A];
     Vec *v;
 
     switch (p->unk1D5) {
@@ -90,7 +90,7 @@ extern "C" void func_09D1E8E0_em01(Unk089BBE7C *p) {
         func_08865E40(p);
         p->unk240.z = 80.0f;
         p->unk5D0.y = e->unk18;
-        v = func_09AD1D08(p, D_09BB89B0[p->unk1E8].unk158[0]);
+        v = func_09AD1D08(p, D_09BB89B0_game_task[p->unk1E8].unk158[0]);
         if (v == 0) {
             p->unk5D0.x = e->unk10 / 2.0f;
             p->unk5D0.z = e->unk14 / 2.0f;

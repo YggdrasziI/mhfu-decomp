@@ -13,7 +13,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09B66378(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, f32, f32, u16, s32);
@@ -90,7 +90,7 @@ void func_09D2E228_em75(Unk089BB69C *p, s32 kind, s32 wide, s32 a3) {
                 n = 5;
             }
             for (i = 0; i < n; i++) {
-                func_09B66378(D_09C18FD0, p, 0x2C, 3, pitch, 1.0f, 1.3f, ang, (u8)(i % 3));
+                func_09B66378(D_09C18FD0_game_task, p, 0x2C, 3, pitch, 1.0f, 1.3f, ang, (u8)(i % 3));
                 ang += 0xE39;
             }
         }

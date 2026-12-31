@@ -15,13 +15,13 @@ typedef struct {
     u8 b1A;
 } Obj_09A64EB0;
 
-extern Unk09CE4F10 D_09CE4F10[];
+extern Unk09CE4F10 D_09CE4F10_game_sub[];
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_09A64EB0_game_task(Obj_09A64EB0 *p, u16 id)
 {
-    Unk09CE4F10 *e = D_09CE4F10;
+    Unk09CE4F10 *e = D_09CE4F10_game_sub;
     u8 *q;
 
     while (1) {

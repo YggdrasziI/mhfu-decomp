@@ -33,7 +33,7 @@ typedef struct {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void *func_088697D4(Unk08A62C7C *, u16, s32, s8);
 extern int func_09AB2958(Unk09C121B0 *, Unk08A62C7C_768_0 *);
@@ -41,7 +41,7 @@ extern u16 func_0886B8DC(Unk08A62C7C *);
 extern void func_09AB2DD8(Unk09C121B0 *, s32, float *, s32);
 
 static inline Unk09AC46B0 *get_obj(s32 i) {
-    Unk09C121B0 *base = D_09C121B0;
+    Unk09C121B0 *base = D_09C121B0_game_task;
 
     if (i < 0 || i >= 20) {
         return 0;
@@ -122,7 +122,7 @@ void func_088714F8(Unk08A62C7C *arg0) {
                 break;
             }
             if (!(e->unk2E & 1)) {
-                if (func_09AB2958(D_09C121B0, e) == 0) {
+                if (func_09AB2958(D_09C121B0_game_task, e) == 0) {
                     break;
                 }
                 e->unk8 = D_089CC438->unk6AF0E;
@@ -134,7 +134,7 @@ void func_088714F8(Unk08A62C7C *arg0) {
         s = (func_0886B8DC(arg0) & 1) ? t2 : t3;
         for (;;) {
             if (id == s->id) {
-                func_09AB2DD8(D_09C121B0, 0xA, s->pos, s->v);
+                func_09AB2DD8(D_09C121B0_game_task, 0xA, s->pos, s->v);
                 break;
             }
             s++;
@@ -144,7 +144,7 @@ void func_088714F8(Unk08A62C7C *arg0) {
         s = t1;
         for (;;) {
             if (id == s->id) {
-                func_09AB2DD8(D_09C121B0, 0x4A, s->pos, s->v);
+                func_09AB2DD8(D_09C121B0_game_task, 0x4A, s->pos, s->v);
                 break;
             }
             s++;

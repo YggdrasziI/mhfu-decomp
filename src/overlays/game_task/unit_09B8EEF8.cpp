@@ -14,7 +14,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -45,7 +45,7 @@ void Unk089BD72C::func_09B8EEF8_game_task() {
     } else {
         this->func_09B67BB8_game_task();
     }
-    y = func_09C3FB70(D_09D1A060, (Vec *)(&this->unk40), 0);
+    y = func_09C3FB70(D_09D1A060_game_sub, (Vec *)(&this->unk40), 0);
     if (this->unk40.y <= y) {
         this->unk1D = 0;
         set_1E0(this);

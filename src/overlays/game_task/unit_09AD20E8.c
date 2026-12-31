@@ -34,7 +34,7 @@ typedef struct Pl {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Unk09BC7E90 D_09BC7E90_game_task[];
@@ -121,9 +121,9 @@ u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
     a.z = o->unk200.z;
     a.w = o->unk200.w;
     if ((s32)((D_089CC438->unk6AF14 & 2) != 0) != 0) {
-        r = func_09C3E2D0(D_09D1A060, &a, e, &hit, o->unk27C | 0x4000);
+        r = func_09C3E2D0(D_09D1A060_game_sub, &a, e, &hit, o->unk27C | 0x4000);
     } else {
-        r = func_09C3E2D0(D_09D1A060, &a, e, &hit, o->unk27C);
+        r = func_09C3E2D0(D_09D1A060_game_sub, &a, e, &hit, o->unk27C);
     }
     if (r == 0) {
         o->unk54C = e->unk14;

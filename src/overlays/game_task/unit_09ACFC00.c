@@ -12,7 +12,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09CDEF40 D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 extern f32 D_09BCC5A8_game_task[];
 
 extern s32 func_088290A4(Unk089CBBEC *, f32 *, f32 *, u16);
@@ -23,7 +23,7 @@ void func_09ACFC00_game_task(Unk09AC46B0 *self, f32 *out) {
     f32 dx, dy;
     f32 a, t, r, x, z, b;
 
-    e = &D_09CDEF40[self->unk29A];
+    e = &D_09CDEF40_game_sub[self->unk29A];
     func_088290A4(D_089CBBEC, &x1, &y1, self->unk29A);
     func_088290A4(D_089CBBEC, &x2, &y2, self->unk2E0);
     dx = x2 - x1;

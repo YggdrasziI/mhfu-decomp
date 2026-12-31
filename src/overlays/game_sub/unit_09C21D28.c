@@ -25,7 +25,7 @@ typedef unsigned long long u64;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u8 D_09CD0258_game_sub[][6];
 extern u8 D_09CD0110_game_sub[];
 
@@ -76,15 +76,15 @@ s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
                 if (obj->unk168[obj->unk155] == 0) {
                     obj->unk167 = D_09CD0258_game_sub[obj->unk165][obj->unk155];
                     a0->unk156 = 0x15;
-                    func_09A7BA50(D_09B22D70, 0);
+                    func_09A7BA50(D_09B22D70_lobby_task, 0);
                     a0->unk166 = 0;
                 } else {
-                    func_09A7BA50(D_09B22D70, 7);
+                    func_09A7BA50(D_09B22D70_lobby_task, 7);
                     break;
                 }
             } else {
                 a0->unk156 = 0x17;
-                func_09A7BA50(D_09B22D70, 0);
+                func_09A7BA50(D_09B22D70_lobby_task, 0);
                 a0->unk166 = 1;
             }
             a0->unk152 = 1;
@@ -166,21 +166,21 @@ s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
             } else {
                 a0->unk152 = 0;
                 a0->unk157 |= 0x20;
-                func_09A7BA50(D_09B22D70, 0);
+                func_09A7BA50(D_09B22D70_lobby_task, 0);
             }
         } else if (btn & 0x2000) {
             *(s8 *)&obj->unk156 = -1;
             a0->unk152 = 0;
             a0->unk157 |= 0x20;
-            func_09A7BA50(D_09B22D70, 3);
+            func_09A7BA50(D_09B22D70_lobby_task, 3);
         } else if (btn & 0x80) {
             if (a0->unk166 != 0) {
-                func_09A7BA50(D_09B22D70, 1);
+                func_09A7BA50(D_09B22D70_lobby_task, 1);
                 a0->unk166 = 0;
             }
         } else if (btn & 0x20) {
             if (a0->unk166 != 1) {
-                func_09A7BA50(D_09B22D70, 1);
+                func_09A7BA50(D_09B22D70_lobby_task, 1);
                 a0->unk166 = 1;
             }
         }

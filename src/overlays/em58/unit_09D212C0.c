@@ -16,7 +16,7 @@ typedef int s32;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern s8 D_09D28E88_em58[4][2];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
@@ -36,7 +36,7 @@ void func_09D212C0_em58(Unk09AC46B0 *p) {
         for (i = 0, t = D_09D28E88_em58[0]; i < 4; i++) {
             for (j = 0; j < 2; j++) {
                 func_08865F24((UnkObj_A *)p, &v, t[j]);
-                h = func_09C3DA00(D_09D1A060, &v);
+                h = func_09C3DA00(D_09D1A060_game_sub, &v);
                 switch (q->unk4C[0][j]) {
                 case 0:
                     if (v.y > h) {
@@ -47,7 +47,7 @@ void func_09D212C0_em58(Unk09AC46B0 *p) {
                     y = v.y;
                     if (y > h) {
                         v.y = 1000.0f + p->unk200.y;
-                        h = func_09C3DA00(D_09D1A060, &v);
+                        h = func_09C3DA00(D_09D1A060_game_sub, &v);
                         v.y = y;
                     }
                     if (v.y <= h) {

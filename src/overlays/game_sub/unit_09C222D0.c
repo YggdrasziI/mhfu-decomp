@@ -18,7 +18,7 @@ typedef unsigned short u16;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09A0FDC4 *D_09A0FDC4;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09CFB898 *D_09CFB898_game_sub;
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_09A78A40(Unk09A0FDC4 *);
@@ -71,12 +71,12 @@ s32 func_09C222D0_game_sub(Unk09CFBBC8 *p)
             return 3;
         } else if (b & 0x80) {
             if (p->unk166 != 0) {
-                func_09A7BA50(D_09B22D70, 1);
+                func_09A7BA50(D_09B22D70_lobby_task, 1);
                 p->unk166 = 0;
             }
         } else if (b & 0x20) {
             if (p->unk166 != 1) {
-                func_09A7BA50(D_09B22D70, 1);
+                func_09A7BA50(D_09B22D70_lobby_task, 1);
                 p->unk166 = 1;
             }
         }

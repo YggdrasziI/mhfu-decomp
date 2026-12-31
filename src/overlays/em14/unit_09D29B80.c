@@ -13,8 +13,8 @@ typedef struct {
     u32 unk1C;
 } UnkRec20;
 
-extern UnkRec8_A D_09BC93F0[];
-extern UnkRec8_A D_09BCA960[];
+extern UnkRec8_A D_09BC93F0_game_task[];
+extern UnkRec8_A D_09BCA960_game_task[];
 extern UnkRecC_A D_09D29B80_em14[4];
 extern UnkRecC_A D_09D29BB0_em14[4];
 extern UnkRecC_A D_09D29BE0_em14[2];
@@ -712,7 +712,7 @@ UnkRec8_A D_09D2A758_em14[19] = {
 UnkRec20 D_09D2A7F0_em14 = {
     {
         /* read through a word field of the 0x1D0-byte records at 0x09BB8B08 (game_task), entry 14 */
-        D_09BC93F0, &D_09D29E40_em14, D_09BCA960, &D_09D29EB0_em14,
+        D_09BC93F0_game_task, &D_09D29E40_em14, D_09BCA960_game_task, &D_09D29EB0_em14,
         &D_09D29EB8_em14, &D_09D29EC0_em14, &D_09D2A758_em14,
     },
     0x00000000,

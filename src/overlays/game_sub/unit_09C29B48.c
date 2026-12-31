@@ -7,7 +7,7 @@
 
 /* func_09C29B48_game_sub: clears the 32 halfword pairs at D_089CC438 + 0x390,
  * then draws n = t[b4] + (rand & 1) entries (b3/b4: bytes 3 and 4 of
- * D_09B23938; t is an initialised local {1, 4, 6, 8}, the unit's constant
+ * D_09B23938_lobby_task; t is an initialised local {1, 4, 6, 8}, the unit's constant
  * at D_09CD31F8/D_09CD3200, 16 bytes) from one of five 10-byte tables chosen
  * by func_09A936D0: a roll % 100 walks the table, subtracting the weight
  * (column b3 of the first or second weight triple, the second when b4 == 3)
@@ -36,7 +36,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09B22D70_12BA8 *D_09B23938;
+extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
 extern Ent D_09CD0BF0_game_sub[];
 extern Ent D_09CD0CC8_game_sub[];
 extern Ent D_09CD0DF8_game_sub[];
@@ -63,10 +63,10 @@ void func_09C29B48_game_sub(void)
         *(s16 *)&D_089CC438->unk390[j].unk0 = 0;
         D_089CC438->unk390[j].unk2 = 0;
     }
-    k = (char)D_09B23938->unk3;
-    n = t[(char)D_09B23938->unk4];
+    k = (char)D_09B23938_lobby_task->unk3;
+    n = t[(char)D_09B23938_lobby_task->unk4];
     n += func_088900C4(D_08A631A0, 1) & 1;
-    switch (func_09A936D0((char *)D_09B23938)) {
+    switch (func_09A936D0((char *)D_09B23938_lobby_task)) {
     default:
         tbl = D_09CD0BF0_game_sub;
         break;
@@ -83,7 +83,7 @@ void func_09C29B48_game_sub(void)
         tbl = D_09CD10F0_game_sub;
         break;
     }
-    flag = (char)D_09B23938->unk4 == 3;
+    flag = (char)D_09B23938_lobby_task->unk4 == 3;
     for (i = 0; i < n; i++) {
         e = tbl;
         r = func_088900C4(D_08A631A0, 1) % 100;

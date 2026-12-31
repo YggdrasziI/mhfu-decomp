@@ -12,9 +12,9 @@ typedef struct {
     u32 unk1C;
 } UnkRec20;
 
-extern UnkRec8_A D_09BC93F0[];
-extern UnkRec8_A D_09BCA960[];
-extern char D_09BCC4C0[];
+extern UnkRec8_A D_09BC93F0_game_task[];
+extern UnkRec8_A D_09BCA960_game_task[];
+extern char D_09BCC4C0_game_task[];
 extern u32 D_09D2A300_em15[230];
 extern u32 D_09D2A698_em15[228];
 extern u32 D_09D2AA28_em15[242];
@@ -2526,7 +2526,7 @@ UnkRec8_A D_09D2EAC0_em15[10] = {
 UnkRec20 D_09D2EB10_em15 = {
     {
         /* read through a word field of the 0x1D0-byte records at 0x09BB8B08 (game_task), entry 15 */
-        D_09BC93F0, &D_09D2E410_em15, D_09BCA960, &D_09D2E588_em15,
+        D_09BC93F0_game_task, &D_09D2E410_em15, D_09BCA960_game_task, &D_09D2E588_em15,
         &D_09D2E608_em15, &D_09D2E658_em15, &D_09D2EAC0_em15,
     },
     0x00000000,
@@ -2853,7 +2853,7 @@ u32 D_09D2F460_em15[16] = {
 };
 
 void *D_09D2F4A0_em15[16] = {
-    0, 0, D_09BCC4C0, &D_09D2F120_em15,
+    0, 0, D_09BCC4C0_game_task, &D_09D2F120_em15,
     0, &D_09D2F170_em15, 0, 0,
     &D_09D2F1D8_em15, &D_09D2F210_em15, &D_09D2F298_em15, &D_09D2F300_em15,
     &D_09D2F320_em15, &D_09D2F360_em15, &D_09D2F420_em15, &D_09D2F460_em15,

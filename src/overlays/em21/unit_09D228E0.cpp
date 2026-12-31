@@ -13,8 +13,8 @@ typedef int s32;
 typedef float f32;
 
 extern "C" {
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern void func_09D1E460_em21(Unk089BB990 *, u8, u8);
 extern void func_08865E40(Unk09AC46B0 *);

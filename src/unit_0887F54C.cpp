@@ -22,7 +22,7 @@ extern "C" {
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A44C60 *D_09A44C60;
-extern Unk09C1B720 *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720_demo_sub;
 extern Unk08A631A0 *D_08A631A0;
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
@@ -72,7 +72,7 @@ void Unk089BAB84::vfunc_10() {
         }
         D_089CC438->unk494 = 0;
         this->unk1C = 0;
-        if ((bool) *(u8 *)D_09C1B720 != 0) {
+        if ((bool) *(u8 *)D_09C1B720_demo_sub != 0) {
             PMF pm = (PMF)&Unk089BAB84::func_09A61530_demo_task;
             if (pm) {
                 this->unk4 = pm;

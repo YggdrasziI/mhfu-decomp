@@ -31,7 +31,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Vec D_09D64CA0_stage046;
 extern Vec D_09D64CB0_stage046[];
 extern void func_09C610C8(Vec *, s32, f32);
@@ -81,7 +81,7 @@ void Unk089C17D0::vfunc_50() {
         }
     } while (++i < n);
 
-    if ((s32)(((1 << func_09C2AB58(D_09CFBBF0)) & 2) != 0) == 1) {
+    if ((s32)(((1 << func_09C2AB58(D_09CFBBF0_game_sub)) & 2) != 0) == 1) {
         this->unk460++;
     }
     this->Unk09A4F060_0::vfunc_50();

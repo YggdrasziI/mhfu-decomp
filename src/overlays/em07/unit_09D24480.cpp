@@ -12,7 +12,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 void Unk089BE8EC::func_09D24480_em07(Unk09D19760_19030_0 *d, s32 arg2)
 {
@@ -38,7 +38,7 @@ void Unk089BE8EC::func_09D24480_em07(Unk09D19760_19030_0 *d, s32 arg2)
     o->unk3F8 = 0;
     this->unk89 = 1;
     this->unkE0 = 0;
-    g = D_09C18FD0;
+    g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
         g->unk502C = this;

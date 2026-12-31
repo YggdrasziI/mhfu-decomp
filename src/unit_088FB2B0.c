@@ -30,13 +30,10 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_089B81F8[];
-extern u16 D_09B055C2;
-extern u16 D_09B055C4;
-extern u16 D_09B055C6;
-extern u16 D_09B055C8;
-extern u16 D_09B056A0[];
+extern u16 D_09B05560_lobby_task[];
+extern u16 D_09B056A0_lobby_task[];
 extern u16 D_089AC8E4;
 extern u16 D_0893AE68[];
 extern char D_089B8674[];
@@ -124,7 +121,7 @@ void func_088FB2B0(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_08890E38(D_08A631A8, 5);
-    func_08827918(D_089CBBEC, 0x9A, 0x11, func_09A7B790(D_09B22D70, D_09B055C6), 0xE, 0x10);
+    func_08827918(D_089CBBEC, 0x9A, 0x11, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[51]), 0xE, 0x10);
     phase = (u16) ((D_08A631A0->unkF7A554 & 0x3F) << 10);
     ang = phase;
     ang = 9.58737992e-05f * (float) ang;
@@ -162,7 +159,7 @@ void func_088FB2B0(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
                     func_0882B94C(D_089CBBEC, j * 16 + 0x16, y, 0xFF, 0xFF, 0xFF, 0x66, 0x15A);
                 }
                 func_0882B94C(D_089CBBEC, j * 16 + 0x16, y, 0xFF, 0xFF, 0xFF, 0x66, 0x15B);
-                func_08891474(D_08A631A8, 0x1C, y2, func_09A7B790(D_09B22D70, D_09B056A0[n]));
+                func_08891474(D_08A631A8, 0x1C, y2, func_09A7B790(D_09B22D70_lobby_task, D_09B056A0_lobby_task[n]));
                 if (rows == arg0->unk10) {
                     sel = n;
                 }
@@ -185,9 +182,9 @@ void func_088FB2B0(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_0882BE60(D_089CBBEC, 0x16, y2 + 2, 2, 0xC, 0x20, blink, 0x20, 0x106);
     func_0882BE60(D_089CBBEC, 0xC4, y2 + 2, 2, 0xC, 0x20, blink, 0x20, 0x106);
     func_0882DAC0(D_089CBBEC, 0xE8, 0x40, 0x1CA, 0x40, 0xFF, 0xFF, 0xFF);
-    func_08891474(D_08A631A8, 0xE8, 0x30, func_09A7B790(D_09B22D70, D_09B055C8));
-    func_08827918(D_089CBBEC, 0x143, 0x30, func_09A7B790(D_09B22D70, D_09B055C2), 0xE, 0x10);
-    func_08827918(D_089CBBEC, 0x1A0, 0x30, func_09A7B790(D_09B22D70, D_09B055C4), 0xE, 0x10);
+    func_08891474(D_08A631A8, 0xE8, 0x30, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[52]));
+    func_08827918(D_089CBBEC, 0x143, 0x30, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[49]), 0xE, 0x10);
+    func_08827918(D_089CBBEC, 0x1A0, 0x30, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[50]), 0xE, 0x10);
     func_08890DE8(D_08A631A8, 0x30, 0x18);
     func_08890E38(D_08A631A8, 6);
     for (line = 0; line < 5; line++) {

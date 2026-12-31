@@ -14,11 +14,11 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern char D_09B03F40[];
+extern char D_09B03F40_lobby_task[];
 
 char *func_088298E4(Unk089CBBEC *arg0) {
     if ((bool)(D_089CC438->unk6AF14 & 1) == true) {
-        return D_09B03F40;
+        return D_09B03F40_lobby_task;
     }
     return ((char *)D_08A62C7C->unk68);
 }

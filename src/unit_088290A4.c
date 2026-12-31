@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  *
  * Position from func_0882900C, scaled by a table, or the
- * centre of a D_09CDEF40 entry when its third output is zero.
+ * centre of a D_09CDEF40_game_sub entry when its third output is zero.
  */
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -17,7 +17,7 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern f32 D_0893887C[];
 extern f32 D_08938880[];
-extern Unk09CDEF40 D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 
 extern void func_0882900C(Unk089CBBEC *, f32 *, f32 *, f32 *, u16);
 
@@ -34,7 +34,7 @@ s32 func_088290A4(Unk089CBBEC *arg0, f32 *x, f32 *y, u16 idx) {
         *y = 0.0065789474f * *y * D_08938880[k];
         return 1;
     }
-    e = &D_09CDEF40[idx];
+    e = &D_09CDEF40_game_sub[idx];
     *x = e->unk0 + 0.5f * e->unk10;
     *y = e->unk4 + 0.5f * e->unk14;
     return 0;

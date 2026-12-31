@@ -21,7 +21,7 @@ typedef unsigned int u32;
 
 extern "C" {
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 /* The angles are 16-bit turns: degrees first, then radians. */
 #define TO_RAD(a) (6.2831855f * (360.0f * (a) / 65536.0f / 360.0f))
@@ -95,7 +95,7 @@ void Unk089BAEA4::vfunc_0C(float *arg1, float *arg2, float, float, float) {
     mtx_mul((Mtx *)this->unkD0, (Mtx *)arg1, (Mtx *)this->unk90);
     mtx_mul((Mtx *)this->unk90, (Mtx *)arg2, (Mtx *)this->unk90);
     if ((u32) (this->unk116 - 0x21) < 4) {
-        tbl = D_09C121B0->unk1220[0];
+        tbl = D_09C121B0_game_task->unk1220[0];
         if (tbl != 0) {
             rot_y((Mtx *)this->unkD0, TO_RAD((float) tbl->unk5FC[0x24 - this->unk116]));
             rot_y((Mtx *)this->unk90, TO_RAD((float) tbl->unk5FC[0x24 - this->unk116]));

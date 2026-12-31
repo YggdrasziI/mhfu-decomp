@@ -12,7 +12,7 @@ typedef unsigned short u16;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -36,7 +36,7 @@ static inline void set_pmf_b(Unk09C18FD0_502C *o) {
 }
 
 void Unk089BF094::vfunc_24() {
-    Unk09AC46B0 *e = get_entry(D_09C121B0, this->unk15);
+    Unk09AC46B0 *e = get_entry(D_09C121B0_game_task, this->unk15);
 
     switch (this->unkD) {
     case 6:

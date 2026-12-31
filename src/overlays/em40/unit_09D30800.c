@@ -10,9 +10,9 @@ typedef unsigned short u16;
 
 /* a 0xFFFF-terminated id list, then the 32 id lists read at word 0x6C of record 40
  * (func_09ABE788_game_task, func_09ADA4D8_game_task) */
-extern UnkRec8_A D_09BC93F0[];
-extern UnkRec8_A D_09BCA960[];
-extern char D_09BCC4C0[];
+extern UnkRec8_A D_09BC93F0_game_task[];
+extern UnkRec8_A D_09BCA960_game_task[];
+extern char D_09BCC4C0_game_task[];
 extern u32 D_09D30800_em40[34];
 extern u32 D_09D30888_em40[30];
 extern u32 D_09D30900_em40[26];
@@ -3654,7 +3654,7 @@ UnkRec8_A D_09D380C0_em40[11] = {
     { 0xBE, 0x1, &D_09D380A0_em40 }, { 0xBF, 0x1, &D_09D380B0_em40 }, { -1, 0x0, 0 },
 };
 void *D_09D38118_em40[6] = {
-    D_09BC93F0, &D_09D37BD8_em40, D_09BCA960, &D_09D37E98_em40,
+    D_09BC93F0_game_task, &D_09D37BD8_em40, D_09BCA960_game_task, &D_09D37E98_em40,
     &D_09D38018_em40, &D_09D380C0_em40,
 };
 
@@ -4058,7 +4058,7 @@ u32 D_09D38A60_em40[48] = {
 };
 
 void *D_09D38B20_em40[16] = {
-    0, 0, D_09BCC4C0, &D_09D387F8_em40,
+    0, 0, D_09BCC4C0_game_task, &D_09D387F8_em40,
     0, &D_09D38848_em40, 0, 0,
     &D_09D388B0_em40, &D_09D38920_em40, &D_09D389A8_em40, &D_09D38A10_em40,
     &D_09D38A30_em40, &D_09D38A60_em40, &D_09D388E8_em40, 0,

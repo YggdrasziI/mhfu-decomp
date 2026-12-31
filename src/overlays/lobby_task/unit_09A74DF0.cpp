@@ -36,8 +36,8 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_08A62C6C;
-extern Unk09D19760 *D_09D19760;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -105,7 +105,7 @@ void Unk09A0FDC4::func_09A74DF0_lobby_task() {
     case 3: {
         UnkObj_A *r;
 
-        D_09CFBBF0->unk5 = 1;
+        D_09CFBBF0_game_sub->unk5 = 1;
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         r = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x16);
         if (r == 0) {
@@ -126,7 +126,7 @@ void Unk09A0FDC4::func_09A74DF0_lobby_task() {
         *(Vec *)&pl->unk210 = *&pl->unk200;
         pl->unk1F4 = pl->unk320 = 0x38E4;
         pl->unk2F4 = 0;
-        D_09CFBBF0->unk8 = 0;
+        D_09CFBBF0_game_sub->unk8 = 0;
         func_08813388(D_089CBBE4, 1);
         {
             Vec eye = { 12305.0f, 87.0f, 7654.0f, 0.0f };
@@ -151,8 +151,8 @@ void Unk09A0FDC4::func_09A74DF0_lobby_task() {
         }
         break;
     case 0x64:
-        if (D_09CFBBF0->unk4 == 0) {
-            func_09C296A8(D_09CFBBF0);
+        if (D_09CFBBF0_game_sub->unk4 == 0) {
+            func_09C296A8(D_09CFBBF0_game_sub);
             func_08823DB0(D_089CBBEC);
             STATE(this) = 0xC8;
         } else if (D_08A62C6C & 1) {
@@ -164,10 +164,10 @@ void Unk09A0FDC4::func_09A74DF0_lobby_task() {
         break;
     case 0x96:
         if ((u8)busy() == 0) {
-            D_09CFBBF0->unk8 = 2;
+            D_09CFBBF0_game_sub->unk8 = 2;
             func_08882F58(D_08A62D8C, 1);
             func_08885530(D_08A62D8C, 0);
-            func_09C2C0F8(D_09D19760);
+            func_09C2C0F8(D_09D19760_game_sub);
             func_08813DAC(D_089CBBE4);
             STATE(this)++;
         }
@@ -195,7 +195,7 @@ void Unk09A0FDC4::func_09A74DF0_lobby_task() {
     }
     case 0x98:
         if ((u8)busy() == 0) {
-            func_09C296A8(D_09CFBBF0);
+            func_09C296A8(D_09CFBBF0_game_sub);
             func_08823DB0(D_089CBBEC);
             STATE(this) = 0xC8;
         }

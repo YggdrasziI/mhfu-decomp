@@ -11,13 +11,13 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09B66CF8(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
 
 void Unk089BEC5C::vfunc_28() {
     this->unk14 = 0;
     if (this->unk84 != 0) {
-        func_09B66CF8(D_09C18FD0, this->unk84);
+        func_09B66CF8(D_09C18FD0_game_task, this->unk84);
         this->unk84 = 0;
     }
     PMF pm = &Unk09C18FD0_502C::vfunc_38;

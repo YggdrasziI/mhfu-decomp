@@ -18,7 +18,7 @@ extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
 extern void func_09D1E330_em33(Unk089BB894 *);
 extern void func_09D205C8_em33(Unk089BB894 *);
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 void func_09D1CA30_em33(Unk089BB894 *o, s32 flag);
 }
 
@@ -42,9 +42,9 @@ void func_09D1CA30_em33(Unk089BB894 *o, s32 flag)
         }
         if (func_08864348(90.0f, &o->unk80, 0)) {
             if ((u8)flag == 0) {
-                func_09B63D30(D_09C18FD0, o, 0x17, 8, 0xC, 0, 0);
+                func_09B63D30(D_09C18FD0_game_task, o, 0x17, 8, 0xC, 0, 0);
             } else {
-                func_09B63D30(D_09C18FD0, o, 0x17, 8, 0xD, 0, 0);
+                func_09B63D30(D_09C18FD0_game_task, o, 0x17, 8, 0xD, 0, 0);
             }
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {

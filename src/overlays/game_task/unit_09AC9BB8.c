@@ -84,7 +84,7 @@ typedef struct Arg {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern void func_08865F24(Task *, Vec *, s16);
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, int);
@@ -388,11 +388,11 @@ void func_09AC9BB8_game_task(Task *o) {
         st.q = &q;
         if (o->kind != 0x38) {
             if ((s32)((D_089CC438->unk6AF14 & 2) != 0) == 1) {
-                if ((u8)func_09C403C0(D_09D1A060, o, &pos, &q, &out, 0x4100) == 1) {
+                if ((u8)func_09C403C0(D_09D1A060_game_sub, o, &pos, &q, &out, 0x4100) == 1) {
                     goto clear;
                 }
             } else {
-                if ((u8)func_09C403C0(D_09D1A060, o, &pos, &q, &out, 0x100) == 1) {
+                if ((u8)func_09C403C0(D_09D1A060_game_sub, o, &pos, &q, &out, 0x100) == 1) {
                     goto clear;
                 }
             }

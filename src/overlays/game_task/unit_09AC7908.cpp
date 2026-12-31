@@ -33,7 +33,7 @@ typedef struct Ent {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern u16 D_09CE4808[];
+extern u16 D_09CE4808_game_sub[];
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern void func_09AC8350_game_task(Unk09AC46B0 *, s16 *, s16 *);
@@ -58,7 +58,7 @@ static inline s32 bit(s8 i) {
 }
 
 static inline u16 map_id(u8 b) {
-    u16 v = D_09CE4808[b];
+    u16 v = D_09CE4808_game_sub[b];
     return v != 0xFFFF ? v : b;
 }
 

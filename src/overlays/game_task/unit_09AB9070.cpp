@@ -159,7 +159,7 @@ extern "C" {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CDEF40 D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8_game_task(Unk09AC46B0 *, u8, Vec3 *, s32);
@@ -266,7 +266,7 @@ void func_09AB9070_game_task(Unk09AC46B0 *o, Vec3 *out) {
         case 2:
             o->unk50E = o->unk504;
             if (r == 0) {
-                a = &D_09CDEF40[*(u16 *)(s16 *)&o->unk29A];
+                a = &D_09CDEF40_game_sub[*(u16 *)(s16 *)&o->unk29A];
                 switch (o->unk504) {
                 case 0:
                     out->x = 0.2f * a->unk10;

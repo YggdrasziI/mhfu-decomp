@@ -24,7 +24,7 @@ extern Unk0899D198 D_0899D198[];
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC864;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 *D_0893AF34[];
 
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
@@ -68,7 +68,7 @@ void func_08825ADC(Unk089CBBEC *arg0, s32 kind, u16 id, s32 arg3) {
             case 5:
             case 4:
                 func_0882FC50(arg0, &D_0893867C,
-                              func_09A7B790(D_09B22D70, D_0893AF34[(u8)kind][(u16)id]), 0xFF);
+                              func_09A7B790(D_09B22D70_lobby_task, D_0893AF34[(u8)kind][(u16)id]), 0xFF);
                 break;
             }
         }

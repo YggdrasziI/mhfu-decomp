@@ -14,7 +14,7 @@ typedef int s32;
 typedef float f32;
 
 extern "C" {
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 void func_09D25550_em59(Unk089BF0D8 *p, u8 a, u8 b, f32 scale, s32 flag);
@@ -24,7 +24,7 @@ void func_09D25550_em59(Unk089BF0D8 *p, u8 a, u8 b, f32 scale, s32 flag) {
     if (p->unk200.y <= 1000.0f + p->unk2CC) {
         func_09C8A430(scale * p->unk220.x, p, a, b);
         if ((u8)flag) {
-            func_09B63C58(D_09C18FD0, p, &p->unk200, 3);
+            func_09B63C58(D_09C18FD0_game_task, p, &p->unk200, 3);
         }
     }
 }

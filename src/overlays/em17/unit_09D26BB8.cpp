@@ -17,7 +17,7 @@ extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern u16 D_09CE4808[];
+extern u16 D_09CE4808_game_sub[];
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
@@ -35,7 +35,7 @@ void func_09D26BB8_em17(Unk089BBB88 *p) {
     p->unk4C0 = 2;
     p->unk4B6 = 2;
     idx = D_089CC438->unk6AF10;
-    k = D_09CE4808[idx];
+    k = D_09CE4808_game_sub[idx];
     k = (k != 0xFFFF) ? k : idx;
     switch (k) {
     case 9:

@@ -22,7 +22,7 @@ typedef void (Unk09A0FDC4::*PMF)();
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B052EE_lobby_task;
 
@@ -42,12 +42,12 @@ void Unk09A0FDC4::func_09A6F538_lobby_task() {
 
     switch (STATE(this)) {
     case 0:
-        func_09C2B730(D_09CFBC28, 0x82, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052EE_lobby_task), 0x12);
+        func_09C2B730(D_09CFBC28_game_sub, 0x82, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052EE_lobby_task), 0x12);
         STATE(this) = STATE(this) + 1;
         break;
     case 1:
         if (pad & 0x4000) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
             D_09B22D70_lobby_task->unk8 = 0;
             *(s32 *)D_09B22D70_lobby_task = 0;
@@ -64,5 +64,5 @@ void Unk09A0FDC4::func_09A6F538_lobby_task() {
         }
         break;
     }
-    func_09C2B278(D_09CFBC28);
+    func_09C2B278(D_09CFBC28_game_sub);
 }

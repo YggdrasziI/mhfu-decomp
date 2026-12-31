@@ -15,8 +15,8 @@ typedef unsigned char u8;
 
 extern "C" {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 extern Unk09AD1BB8_r *func_09AD1BB8_game_task(UnkObj_A *, void *, s16);
 void func_09AE8CA0_game_task(Unk09AC46B0 *o, u8 dir);
 }
@@ -25,7 +25,7 @@ static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
         return 1;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 func_remap(u16 id) {
@@ -33,7 +33,7 @@ static inline u16 func_remap(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return v != 0xFFFF ? v : id;
 }
 

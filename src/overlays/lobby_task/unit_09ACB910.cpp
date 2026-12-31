@@ -22,7 +22,7 @@ typedef struct Step {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern s32 func_09C1B810(Unk09CFB898 *, s32);
 extern void func_09ABF7E8_lobby_task(UnkObj_A *);
 extern void func_09ACBC70_lobby_task(UnkObj_A *);
@@ -136,7 +136,7 @@ void func_09ACB910_lobby_task(Unk089BB034 *self) {
         break;
     }
     if (D_089CC438->unk4A0.unk69254.unk0 == 1) {
-        if (func_09C1B810(D_09CFB898, self->unk1E6) != 0) {
+        if (func_09C1B810(D_09CFB898_game_sub, self->unk1E6) != 0) {
             self->unk2CC = self->unk200.y;
         } else {
             self->unk2CC = -100.0f;

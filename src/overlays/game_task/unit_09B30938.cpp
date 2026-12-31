@@ -10,7 +10,7 @@
 /* func_09B30938_game_task (game_task.ovl, ULES01213): state update of an
  * object by its kind byte at 0x1E8; calls virtual slot 0x88 with a state
  * chosen from the kind, the halfword at D_089CC438 + 0x6AF12 and the table
- * D_09CE4808. Obj is a placeholder class; C++ for the virtual calls.
+ * D_09CE4808_game_sub. Obj is a placeholder class; C++ for the virtual calls.
  */
 
 #pragma opt_rebuildconditionals off
@@ -23,9 +23,9 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09A4F060 *D_09A4F060;
-extern u16 D_09CE4808[];
-extern u16 D_09CE5010;
-extern u16 D_09CE5228;
+extern u16 D_09CE4808_game_sub[];
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 u16 func_0886B8DC(Unk08A62C7C *);
 u8 func_0884FB38(Unk089CC438 *, s32);
@@ -51,15 +51,15 @@ void func_09B30938_game_task(Unk089BCC44 *p) {
     if (k == 0x34 || k == 0x55) {
         if (D_089CC438->unk6AF12 == 0x277F &&
             func_0884FB38(D_089CC438, 0x147) == 0) {
-            if (D_09CE4808[D_09A4F060->unk284] == 0xFFFF) {
+            if (D_09CE4808_game_sub[D_09A4F060->unk284] == 0xFFFF) {
                 v = 0;
             } else {
                 v = 1;
             }
-            if (v == D_09CE5010) {
+            if (v == D_09CE5008_game_sub[4]) {
                 r = 4;
             } else {
-                r = D_09CE5228;
+                r = D_09CE5220_game_sub[4];
                 r = (r != 0xFFFF) ? r : 4;
                 r = (u16)r;
             }
@@ -98,7 +98,7 @@ void func_09B30938_game_task(Unk089BCC44 *p) {
         return;
     }
     idx = D_089CC438->unk6AF10;
-    r = D_09CE4808[idx];
+    r = D_09CE4808_game_sub[idx];
     r = (r != 0xFFFF) ? r : idx;
     if ((u16)r == 0x16) {
         if (k == 0x33 || k == 0x54) {

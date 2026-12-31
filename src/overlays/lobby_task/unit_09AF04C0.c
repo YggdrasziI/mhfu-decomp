@@ -37,8 +37,8 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern Unk09CFB898 *D_09CFB898;
-extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFB898 *D_09CFB898_game_sub;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 memcmp(void *, void *, s32);
@@ -123,7 +123,7 @@ void func_09AF04C0_lobby_task(Unk09B22D70_D80C *m) {
         func_0884FBA4(D_089CC438, -e->price);
         if (m->unk3 == 0 && func_0884FB38(D_089CC438, 0x5D) == 1) {
             u8 slot = find_free(D_089CC438);
-            Unk09CFBBC8 *mgr = D_09CFBBC8;
+            Unk09CFBBC8 *mgr = D_09CFBBC8_game_sub;
 
             if (slot < 13) {
                 func_09AF0AB0_lobby_task((Unk089CC438_696FC *)&D_089CC438->unk4A0.unk6974C[slot], &e->rec);
@@ -139,7 +139,7 @@ void func_09AF04C0_lobby_task(Unk09B22D70_D80C *m) {
             }
             func_08858840(D_089CC438, 3, e->rec.unk1);
         } else {
-            func_09C1B8C0(D_09CFB898, &e->rec, m->unk3);
+            func_09C1B8C0(D_09CFB898_game_sub, &e->rec, m->unk3);
             func_08858840(D_089CC438, 2, e->rec.unk1);
         }
         if (m->unk3 == 1) {
@@ -161,7 +161,7 @@ void func_09AF04C0_lobby_task(Unk09B22D70_D80C *m) {
             memset((Unk089CC438_696FC *)&D_089CC438->unk4A0.unk6974C[slot], 0, 0x70);
             D_089CC438->unk4A0.unk69D00 &= ~(1 << slot);
             clear_pair(D_089CC438, slot);
-            func_09C26678(D_09CFBBC8);
+            func_09C26678(D_09CFBBC8_game_sub);
         } else {
             if (func_09ADC438_lobby_task(D_09B23A98_lobby_task, 7) != 0 && e->rec.unk1 == m->unk0 &&
                 memcmp((char *)m->unk26C, &e->rec.unk60, 0x10) == 0) {
@@ -170,7 +170,7 @@ void func_09AF04C0_lobby_task(Unk09B22D70_D80C *m) {
                 d = &save->special;
                 rec_copy(d, &e->rec);
             }
-            func_09C1BBC8(D_09CFB898, m->unk6);
+            func_09C1BBC8(D_09CFB898_game_sub, m->unk6);
         }
         break;
     }

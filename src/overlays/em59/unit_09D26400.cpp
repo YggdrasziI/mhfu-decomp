@@ -11,7 +11,7 @@ typedef int s32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern u16 D_09CE4808[];
+extern u16 D_09CE4808_game_sub[];
 
 extern s32 func_09D1D900_em59(Unk089BF0D8 *p);
 extern s32 func_09D1DAB0_em59(Unk089BF0D8 *p);
@@ -25,7 +25,7 @@ s32 Unk089BF0D8::vfunc_DC(unsigned char kind) {
         return (u8)func_09D1D900_em59(this) == 1;
     case 1: {
         u8 idx = D_089CC438->unk6AF10;
-        u16 k = D_09CE4808[idx];
+        u16 k = D_09CE4808_game_sub[idx];
         k = (k != 0xFFFF) ? k : idx;
         return (u8)k;
     }

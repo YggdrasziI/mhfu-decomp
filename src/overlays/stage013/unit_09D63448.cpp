@@ -15,7 +15,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern char D_09D63AF0_stage013[];
 
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
@@ -70,8 +70,8 @@ void Unk089BFF94::vfunc_98(UnkObj_A_50 *arg1, void *arg2_) {
         func_0886171C(arg1, 0, &this->unk70, 0x23);
         break;
     case 1:
-        if (func_09C1C108(D_09CFB898) == 3) {
-            n = func_09C1BFA0(D_09CFB898) + 14;
+        if (func_09C1C108(D_09CFB898_game_sub) == 3) {
+            n = func_09C1BFA0(D_09CFB898_game_sub) + 14;
             mtx_identity(m);
             func_08862354(m, (char *)this + 0x1E0);
             func_0886171C((UnkObj_A_50 *)((char *)this + 0x1D0), 0, &this->unk70, (u8)n);

@@ -6,9 +6,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern Unk09C18FD0 *D_09C18FD0;
-extern u16 D_09CE5008[];
-extern u16 D_09CE5220[];
+extern Unk09C18FD0 *D_09C18FD0_game_task;
+extern u16 D_09CE5008_game_sub[];
+extern u16 D_09CE5220_game_sub[];
 
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -34,7 +34,7 @@ static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
         return 1;
     }
-    return D_09CE5008[id] == 0;
+    return D_09CE5008_game_sub[id] == 0;
 }
 
 static inline u16 func_remap(u16 id) {
@@ -42,7 +42,7 @@ static inline u16 func_remap(u16 id) {
     if (id == 0xFFFF) {
         return id;
     }
-    v = D_09CE5220[id];
+    v = D_09CE5220_game_sub[id];
     return v != 0xFFFF ? v : id;
 }
 
@@ -80,17 +80,17 @@ void func_09D1F9D8_em07(Unk09AC46B0 *p) {
         if (func_08864348(&p->unk80, 0, t)) {
             if (get_id(p) == 0xB) {
                 vec_set(&v, 13300.0f, 1700.0f, 20100.0f, 1.0f);
-                func_09B63588(D_09C18FD0, p, &v, 0x44);
+                func_09B63588(D_09C18FD0_game_task, p, &v, 0x44);
                 func_09D21280_em07(p);
             }
             if (get_id(p) == 0xC) {
                 vec_set(&v, 7300.0f, 1700.0f, 11700.0f, w);
-                func_09B63588(D_09C18FD0, p, &v, 0x45);
+                func_09B63588(D_09C18FD0_game_task, p, &v, 0x45);
                 func_09D21280_em07(p);
             }
             if (get_id(p) == 0x1E) {
                 vec_set(&v, 14600.0f, 1700.0f, 23700.0f, w);
-                func_09B63588(D_09C18FD0, p, &v, 0x46);
+                func_09B63588(D_09C18FD0_game_task, p, &v, 0x46);
                 func_09D21280_em07(p);
             }
         }

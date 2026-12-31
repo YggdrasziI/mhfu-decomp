@@ -55,9 +55,9 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09D19760 *D_09D19760;
-extern Unk09CE4708 D_09CE4708[];
-extern Pos D_09CE10A0[];
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Unk09CE4708 D_09CE4708_game_sub[];
+extern Pos D_09CE10A0_game_sub[];
 
 extern s32 func_088564F8(Unk089CC438 *);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
@@ -123,15 +123,15 @@ void Unk09A44C5C::func_09A61180_game_task() {
         Unk088CE05C *m;
         func_088C6A90(D_09A4F060);
         func_088DDF50(D_09A4F0D0, 0);
-        func_09C2C0F8(D_09D19760);
+        func_09C2C0F8(D_09D19760_game_sub);
         if (this->unk54 & 4) {
             D_089CC438->unk6AF0E = func_088564F8(D_089CC438);
         } else {
             D_089CC438->unk6AF0E =
-                *D_09CE4708[D_09A4F060->unk284].areas;
+                *D_09CE4708_game_sub[D_09A4F060->unk284].areas;
         }
         D_09A4F060->unk288 = D_089CC438->unk6AF0E;
-        *(Pos **)&this->unk50 = &D_09CE10A0[D_09A4F060->unk288];
+        *(Pos **)&this->unk50 = &D_09CE10A0_game_sub[D_09A4F060->unk288];
         this->unk4C = 0;
         this->unk1C = D_089CC438->unk6AF0E;
         {

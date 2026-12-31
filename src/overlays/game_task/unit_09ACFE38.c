@@ -11,7 +11,7 @@ typedef int s32;
 typedef float f32;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09CDEF40 D_09CDEF40[];
+extern Unk09CDEF40 D_09CDEF40_game_sub[];
 extern f32 D_09BCC5A8_game_task[];
 
 extern s32 func_088290A4(Unk089CBBEC *arg0, f32 *x, f32 *y, u16 idx);
@@ -29,7 +29,7 @@ void func_09ACFE38_game_task(Unk09AC46B0 *self) {
     self->unk29A = self->unk2E0;
     func_088290A4(D_089CBBEC, &a.x, &a.z, self->unk53E);
     func_088290A4(D_089CBBEC, &b.x, &b.z, self->unk29A);
-    e = D_09CDEF40 + self->unk29A;
+    e = D_09CDEF40_game_sub + self->unk29A;
     switch ((u16)((u16)(func_09AC8AF0_game_task((UnkObj_A *)self, &a, &b) + 0x1000) >> 13)) {
     case 4:
         x = e->unk10 / 2.0f;

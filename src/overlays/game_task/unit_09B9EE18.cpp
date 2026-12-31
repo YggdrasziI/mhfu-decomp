@@ -23,7 +23,7 @@ extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern s32 func_09B52158_game_task(UnkObj_A *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09AAD3B0_game_task(void *v, f32 f, UnkObj_A *owner, s32 kind);
@@ -71,7 +71,7 @@ void Unk089BDAB0::func_09B9EE18_game_task() {
         this->unkA0.y += this->unkB0.y;
         this->unkB0.y += -0.15f;
         this->func_09B9F6D0_game_task();
-        y = func_09C3FB70(D_09D1A060, &this->unk40, &this->unk50);
+        y = func_09C3FB70(D_09D1A060_game_sub, &this->unk40, &this->unk50);
         if (this->unk40.y < y) {
             if (this->unk18 == D_089CC438->unk6AF0E) {
                 switch (this->unkD) {

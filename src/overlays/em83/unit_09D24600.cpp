@@ -15,7 +15,7 @@ typedef float f32;
 #include "unk_records.h"
 
 extern "C" {
-extern UnkRec1D0_A D_09BB89B0[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern void func_09AD8778(Unk09AC46B0 *, s32);
 extern void func_09D1E958_em83(Unk089BB4A4 *, u8, u8);
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
@@ -83,7 +83,7 @@ void func_09D24600_em83(Unk089BB4A4 *o)
         o->unk250.y = -10.0f;
         o->unk240.y = (o->unk5D0.y - o->unk200.y) / (f32)o->unk414 - o->unk250.y * (f32)o->unk414 / 2.0f;
         o->unk240.z = dist_xz(&o->unk200, &o->unk5D0) / (f32)o->unk414;
-        func_09AC92B0(o, 1, D_09BB89B0[o->unk1E8].unk148);
+        func_09AC92B0(o, 1, D_09BB89B0_game_task[o->unk1E8].unk148);
         w->unk20 = 0;
         w->unk28 = 0;
         func_09ABAEF0(o);

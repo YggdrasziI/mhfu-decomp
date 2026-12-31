@@ -9,7 +9,7 @@
 #pragma exceptions off
 
 /* func_09C421E8_game_sub: tests the collision shapes of entry a0 against
- * those of every entry of the list at D_09C18FD0 + 0x502C sharing its id,
+ * those of every entry of the list at D_09C18FD0_game_task + 0x502C sharing its id,
  * and marks the first one hit. Structure and member names are hypotheses
  * read from the code.
  */
@@ -22,9 +22,9 @@ typedef float f32;
 
 extern "C" {
 
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_09C45090_game_sub(s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09C37950_game_sub(Vec *pos, UnkRec28_B *d, Unk09C37798_2 *out);
@@ -79,9 +79,9 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
     if (a->unkF == 0) {
         e1 = func_088DCEBC(D_09A4F0C4, a->unk15);
     } else {
-        e1 = get_entry1(D_09C121B0, a->unk15);
+        e1 = get_entry1(D_09C121B0_game_task, a->unk15);
     }
-    b = D_09C18FD0->unk502C;
+    b = D_09C18FD0_game_task->unk502C;
     if (b != 0) do {
         if (a->unk18 != b->unk18) {
             goto next;
@@ -105,7 +105,7 @@ void func_09C421E8_game_sub(Unk09C18FD0_502C *a) {
         if (b->unkF == 0) {
             e2 = func_088DCEBC(D_09A4F0C4, b->unk15);
         } else {
-            e2 = get_entry(D_09C121B0, b->unk15);
+            e2 = get_entry(D_09C121B0_game_task, b->unk15);
         }
         rec1 = a->unk34;
         if (rec1->unk0 != -1) do {

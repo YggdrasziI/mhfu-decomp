@@ -43,7 +43,7 @@ extern s16 D_08939904[];
 extern Unk09A0B540 *D_09A0B540;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09CFBC28 *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28_game_sub;
 extern u16 D_089B7E94[];
 extern u16 D_089B7EDE;
 extern u16 D_089B7F0A;
@@ -85,7 +85,7 @@ extern void func_09C2B998(Unk09CFBC28 *);
 
 #define SOUND(a, b) func_08883988(D_08A62D8C, a, b, 0, 0, 0, 0, 0, 0)
 #define MESSAGE(flags, id) \
-    func_09C2B730(D_09CFBC28, flags, func_09A6E348_arcade_task(id), 0x12)
+    func_09C2B730(D_09CFBC28_game_sub, flags, func_09A6E348_arcade_task(id), 0x12)
 
 static inline bool net_busy(void) {
     return D_09A0B544->unk12C0 != 0;
@@ -157,7 +157,7 @@ static inline void connect(Unk089BAD98 *arg0, char *pass) {
     clear_work();
     arg0->unkC4 = 1;
     arg0->unkC8 = 0;
-    func_09C2B730(D_09CFBC28, 1, arg0->func_09A6E348_arcade_task(D_089B7EDE), 0x12);
+    func_09C2B730(D_09CFBC28_game_sub, 1, arg0->func_09A6E348_arcade_task(D_089B7EDE), 0x12);
 }
 
 static inline void set_next_a(Unk089BAD98 *p) {
@@ -193,7 +193,7 @@ void Unk089BAD98::func_09A61820_arcade_task() {
         break;
     case 2:
         if (net_busy() == 0) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             this->unk8D = 3;
             SOUND(0, 0x11);
         }
@@ -266,7 +266,7 @@ void Unk089BAD98::func_09A61820_arcade_task() {
             case 0:
                 memcpy(D_08A5C440, (void *)func_08898898(D_09A0B540, 0x11), 0x6800);
                 this->unk8D = 7;
-                func_09C2B998(D_09CFBC28);
+                func_09C2B998(D_09CFBC28_game_sub);
                 break;
             case 2:
                 MESSAGE(2, D_089B7F52);
@@ -281,7 +281,7 @@ void Unk089BAD98::func_09A61820_arcade_task() {
         break;
     case 6:
         if (D_08A62C6C & 0x4000) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             SOUND(0, 0x13);
             this->unk8D = 3;
             release(0x11);
@@ -294,7 +294,7 @@ void Unk089BAD98::func_09A61820_arcade_task() {
         if (e != 0) {
             if (func_08870AEC(D_08A62C7C, e->unk50, buf)) {
                 this->unk8D = 7;
-                func_09C2B998(D_09CFBC28);
+                func_09C2B998(D_09CFBC28_game_sub);
             }
         } else {
             MESSAGE(2, D_089B7F28);
@@ -385,11 +385,11 @@ void Unk089BAD98::func_09A61820_arcade_task() {
                 }
                 SOUND(0, 0x17);
             } else if (pad & 0x4000) {
-                func_09C2B998(D_09CFBC28);
+                func_09C2B998(D_09CFBC28_game_sub);
                 connect(this, this->unkF5);
                 SOUND(0, 0x13);
             } else if (pad & 0x2000) {
-                func_09C2B998(D_09CFBC28);
+                func_09C2B998(D_09CFBC28_game_sub);
                 this->unk8D = 7;
                 SOUND(0, 0x14);
             }
@@ -400,16 +400,16 @@ void Unk089BAD98::func_09A61820_arcade_task() {
             s32 err;
             bool bad;
 
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             err = D_09A0B544->unk1AF8;
             bad = !net_ok();
             if (bad) {
-                func_09C2B998(D_09CFBC28);
+                func_09C2B998(D_09CFBC28_game_sub);
                 MESSAGE(2, D_089B7E94[error_text(err)]);
                 this->unkE4 = err;
                 this->unk8D = 0xC;
             } else {
-                func_09C2B998(D_09CFBC28);
+                func_09C2B998(D_09CFBC28_game_sub);
                 func_09A6E220_arcade_task(0x2BB);
                 SOUND(7, 0x70);
                 this->unk8D = 0xA;
@@ -442,11 +442,11 @@ void Unk089BAD98::func_09A61820_arcade_task() {
         if (net_flag200() != 0 && e == 0) {
             this->unkE4 = 0x8014;
             D_09A0B544->unk12C4 &= ~0x200;
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             MESSAGE(2, D_089B7F28);
         }
         if (D_08A62C6C & 0x4000) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             SOUND(0, 0x13);
             this->unk8D = 3;
             release(0x11);
@@ -459,11 +459,11 @@ void Unk089BAD98::func_09A61820_arcade_task() {
         if (net_flag200() != 0 && e == 0) {
             this->unkE4 = 0x8014;
             D_09A0B544->unk12C4 &= ~0x200;
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             MESSAGE(2, D_089B7F28);
         }
         if (D_08A62C6C & 0x4000) {
-            func_09C2B998(D_09CFBC28);
+            func_09C2B998(D_09CFBC28_game_sub);
             SOUND(0, 0x13);
             this->unk8D = 3;
             release(0x11);
@@ -517,7 +517,7 @@ void Unk089BAD98::func_09A61820_arcade_task() {
         }
         break;
     }
-    func_09C2B278(D_09CFBC28);
+    func_09C2B278(D_09CFBC28_game_sub);
     if (this->unk8C == 8) {
         Unk089CBBEC *w = D_089CBBEC;
         s16 *uv;

@@ -19,7 +19,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088AB500(u8 *arg0, u8 *arg1, Unk088AB500_2 *arg2);
 extern void func_088AB7D8(Unk09A1DAEC *, s32, Unk088AB500_2 *);
@@ -49,7 +49,7 @@ s32 func_088AB35C(s32 arg0, Unk088AB500_2 *arg1, Unk09A1DAEC *arg2) {
             }
             break;
         case 8:
-            func_09AB3540(D_09C121B0, arg0, arg1);
+            func_09AB3540(D_09C121B0_game_task, arg0, arg1);
             break;
         case 10:
             func_088AB7D8(arg2, arg0, arg1);

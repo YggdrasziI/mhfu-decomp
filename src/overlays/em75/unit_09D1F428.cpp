@@ -24,7 +24,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09D52C30_em75[];
 extern s16 D_09D52C38_em75[];
 extern char *D_09D52CB0_em75[];
@@ -208,7 +208,7 @@ void Unk089BF274::vfunc_20() {
             vec_rot_y(&pos, this->unkA0.y);
             vec_add(&pos, &this->unk90, &pos);
             vec_set(&ang, 0.0f, ANG(RND()), 0.0f, 0.0f);
-            func_09CAD6A8(0x1028, res_a(D_09D19760), res_b(D_09D19760), 0x8B, 0xD,
+            func_09CAD6A8(0x1028, res_a(D_09D19760_game_sub), res_b(D_09D19760_game_sub), 0x8B, 0xD,
                           &pos, &ang, &scl, D_09D53198_em75, D_09D531D0_em75, D_09D531F8_em75);
         }
         /* fall through */

@@ -16,7 +16,7 @@ extern "C" {
 extern Unk09A4F06C *D_09A4F06C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
@@ -35,7 +35,7 @@ void Unk09A44C5C::func_09A627F8_game_task() {
         func_088DB0A0(D_09A4F0C4);
     }
     func_09AB1318_game_task(D_09C121B0_game_task);
-    func_09C2D418(D_09D19760);
+    func_09C2D418(D_09D19760_game_sub);
     func_088C3364(D_09A4F060);
     func_09B62DA0_game_task(D_09C18FD0_game_task, func_088567B4(D_089CC438));
     func_088C3324(D_09A4F060);

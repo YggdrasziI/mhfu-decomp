@@ -11,14 +11,14 @@
 /* func_09D1D4D8_em75: if the entity passes func_08865BAC, allocates an
  * object (func_09C30208, with the entity byte at +0x1E8), initialises it
  * (func_09C56ED8), stores the entity and the byte argument and pushes it at
- * the head of the list at D_09D19760 + 0x19030 (count at +0x19034).
+ * the head of the list at D_09D19760_game_sub + 0x19030 (count at +0x19034).
  */
 
 typedef int s32;
 typedef unsigned char u8;
 
 extern "C" {
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk089BF24C *func_09C30208(Unk09D19760 *, u8);
 void func_09D1D4D8_em75(Unk089BB69C *ent, u8 arg1);
@@ -29,12 +29,12 @@ void func_09D1D4D8_em75(Unk089BB69C *ent, u8 arg1) {
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC(ent) != 0) {
-        o = func_09C30208(D_09D19760, ent->unk1E8);
+        o = func_09C30208(D_09D19760_game_sub, ent->unk1E8);
         if (o != 0) {
             o->func_09C56ED8_game_sub();
             o->unkC = ent;
             o->unk24 = arg1;
-            g = D_09D19760;
+            g = D_09D19760_game_sub;
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {

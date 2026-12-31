@@ -26,10 +26,10 @@ extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62C68;
 extern Unk09A44C5C *D_09A44C5C;
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09CE10A0 D_09CE10A0[];
-extern Unk09CE10A0 D_09CE42B0[];
+extern Unk09CE10A0 D_09CE10A0_game_sub[];
+extern Unk09CE10A0 D_09CE42B0_game_sub[];
 extern Unk0899D198 D_0899D198[];
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern void func_088DA940(Unk09A652A0 *, Unk09CE10A0 *);
 extern void func_09A70160_game_task(Unk09A652A0 *);
@@ -79,7 +79,7 @@ void Unk09A652A0::vfunc_40() {
     switch (this->unk2A4) {
     case 0:
     default:
-        func_088DA940(this, D_09CE10A0 + D_09A4F060->unk288);
+        func_088DA940(this, D_09CE10A0_game_sub + D_09A4F060->unk288);
         func_09A70160_game_task(this);
         this->unk2D0 = this->unk200.x;
         this->unk2D4 = this->unk200.y;
@@ -221,7 +221,7 @@ void Unk09A652A0::vfunc_40() {
                     this->unk2E4 = 1;
                 }
                 if ((u8)func_08857C2C(D_089CC438) == 1 &&
-                    func_09C3E598(D_09D1A060, this, (char *)&this->unk200, (char *)&this->unk290, &h, (char *)(u8 *)&this->unk2A0, 0) == 1 &&
+                    func_09C3E598(D_09D1A060_game_sub, this, (char *)&this->unk200, (char *)&this->unk290, &h, (char *)(u8 *)&this->unk2A0, 0) == 1 &&
                     this->unk200.y - h >= 300.0f) {
                     this->unk299 = 0x76;
                 }
@@ -250,7 +250,7 @@ void Unk09A652A0::vfunc_40() {
     case 2:
     case 3:
         if (this->unk2A4 == 2) {
-            func_088DA940(this, D_09CE42B0 + D_09A4F060->unk284);
+            func_088DA940(this, D_09CE42B0_game_sub + D_09A4F060->unk284);
             func_088D8740(this, (char *)&this->unk200, this->unk1F4);
         } else {
             func_088DA940(this, (Unk09CE10A0 *)&D_09A44C5C->unk20);

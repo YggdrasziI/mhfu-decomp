@@ -18,7 +18,7 @@ typedef struct Used {
     u16 box;
 } Used;
 
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 
 extern void func_09A92560_lobby_task(Unk09B22D70_12BB0 *);
 extern void func_09C2B008(Unk09CFBBF0 *, s32, u32, s32, Unk09C2B008_4 *, s32);
@@ -32,7 +32,7 @@ void func_09A924D0_lobby_task(Unk09B22D70_12BB0 *o) {
     case 4:
     case 5:
         func_09A92560_lobby_task(o);
-        func_09C2B008(D_09CFBBF0, o->unk3, color, 1, (Unk09C2B008_4 *)&o->unk50, o->unk4C);
+        func_09C2B008(D_09CFBBF0_game_sub, o->unk3, color, 1, (Unk09C2B008_4 *)&o->unk50, o->unk4C);
         break;
     }
 }

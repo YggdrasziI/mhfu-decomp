@@ -22,7 +22,7 @@ extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
 extern Unk09A0B540 *D_09A0B540;
 extern s32 D_09A1DB50;
-extern Unk09C1B720 *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720_demo_sub;
 extern s32 D_09A61C60_demo_task[];
 extern void func_0888051C(Unk08A62D8C *);
 extern void func_08880660(Unk08A62D8C *);
@@ -52,7 +52,7 @@ void Unk089BAC80::func_09A60590_demo_task() {
 
     switch (this->unk1C) {
     case 0:
-        if (D_09C1B720->unk8 != 0) {
+        if (D_09C1B720_demo_sub->unk8 != 0) {
             this->unk1C = -1;
             return;
         }

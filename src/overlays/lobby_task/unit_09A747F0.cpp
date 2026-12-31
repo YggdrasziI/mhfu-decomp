@@ -29,8 +29,8 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CC01C *D_089CC01C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
-extern Unk09D19760 *D_09D19760;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -82,11 +82,11 @@ static inline void reset_entries(void) {
 void Unk09A0FDC4::func_09A747F0_lobby_task() {
     switch (STATE(this)) {
     case 0:
-        func_09C2C0F8(D_09D19760);
+        func_09C2C0F8(D_09D19760_game_sub);
         func_09ADC250_lobby_task(D_09B23A98_lobby_task);
         reset_entries();
         D_089CC438->unk4A0.unk69254.unk0 = 1;
-        func_09C1AEC0(D_09CFB898);
+        func_09C1AEC0(D_09CFB898_game_sub);
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         if ((u8)func_08882F64(D_08A62D8C, 0) == 0) {
             func_08882E24(D_08A62D8C, 0, func_08886048(D_08A62D90), func_08886064(D_08A62D90));
@@ -95,16 +95,16 @@ void Unk09A0FDC4::func_09A747F0_lobby_task() {
             func_08882BB8(D_08A62D8C, 0, 8);
         }
         func_09C57BA0(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 1);
-        D_09CFB898->unk0 = 1;
+        D_09CFB898_game_sub->unk0 = 1;
         func_0884D790(D_089CC01C, 8, 0);
         STATE(this)++;
         break;
     case 1:
         if (busy() == 0) {
             D_09B22D70_lobby_task->unk8 = 0;
-            func_09C1C0F0(D_09CFB898, 0);
+            func_09C1C0F0(D_09CFB898_game_sub, 0);
             *(s32 *)D_09B22D70_lobby_task = 0;
-            if (D_09CFB898->unk0 == 1) {
+            if (D_09CFB898_game_sub->unk0 == 1) {
                 func_09C9A010((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
             }
             func_088C6B84(D_09A4F060);
@@ -124,7 +124,7 @@ void Unk09A0FDC4::func_09A747F0_lobby_task() {
         func_09ADC250_lobby_task(D_09B23A98_lobby_task);
         reset_entries();
         D_089CC438->unk4A0.unk69254.unk0 = 1;
-        func_09C1AEC0(D_09CFB898);
+        func_09C1AEC0(D_09CFB898_game_sub);
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         func_08882E24(D_08A62D8C, 0, func_08886048(D_08A62D90), func_08886064(D_08A62D90));
         func_08886074(D_08A62D90, func_08886048(D_08A62D90));
@@ -134,7 +134,7 @@ void Unk09A0FDC4::func_09A747F0_lobby_task() {
         } else {
             func_0884D7C8(D_089CC01C, 0x32, 0);
         }
-        D_09CFB898->unk0 = 1;
+        D_09CFB898_game_sub->unk0 = 1;
         STATE(this) = 1;
         break;
     }

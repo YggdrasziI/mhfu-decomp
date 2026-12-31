@@ -42,10 +42,10 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
-extern Unk09CFBBC8 *D_09CFBBC8;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B05D0A;
-extern u16 D_09B05300[];
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B05CF0_lobby_task[];
+extern u16 D_09B05300_lobby_task[];
 extern char D_08A5C440[];
 extern char D_089B16DC[];
 
@@ -345,7 +345,7 @@ extern "C" void func_0889B1A4(Unk088B7078_4 arg0) {
         if (m->unkC.unk0_18.unk84 == 0) {
             *(u8 *)&q->unk5C8 = 1;
             idx = (u8) q->unk5D8;
-            obj = D_09CFBBC8;
+            obj = D_09CFBBC8_game_sub;
             if (idx < 0xD) {
                 func_0889BCB4(&D_089CC438->unk4A0.unk6974C[idx], &m->unkC.unk0_18.unk0);
                 if (idx < 3) {
@@ -359,11 +359,11 @@ extern "C" void func_0889B1A4(Unk088B7078_4 arg0) {
                 func_09C26678(obj);
             }
             func_08858840(D_089CC438, 3, m->unkC.unk0_18.unk0.unk1);
-            fmt = func_09A7B790(D_09B22D70, D_09B05D0A);
+            fmt = func_09A7B790(D_09B22D70_lobby_task, D_09B05CF0_lobby_task[13]);
             sprintf(str, fmt,
-                          func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)&D_089CC438->unk4A0.unk6974C[q->unk5D8].unk1]));
+                          func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[*(u8 *)&D_089CC438->unk4A0.unk6974C[q->unk5D8].unk1]));
             func_08830850(D_089CBBEC, str);
-            func_09C27B30(D_09CFBBC8, (char *)m->unkC.unk0_b, m->unkC.unk0_18.unk70);
+            func_09C27B30(D_09CFBBC8_game_sub, (char *)m->unkC.unk0_b, m->unkC.unk0_18.unk70);
         } else {
             *(u8 *)&q->unk5C8 = 2;
         }

@@ -11,10 +11,10 @@
 #include "unk_types_game_sub.h"
 
 /* func_09C24730_game_sub: draws two frames and a header (strings of
- * D_09B04DE0 / D_09B05300), then either the six entries of row +0x165 of the
+ * D_09B04DE0_lobby_task / D_09B05300_lobby_task), then either the six entries of row +0x165 of the
  * 6x6 byte table D_09CD0258_game_sub (state +0x160 == 0: per-entry checks set
  * the colour and the byte at +0x168 + row, unknown entries print as eight
- * D_09B04DD0 strings) or the set bits of the 64-bit flag word at +0x34 of the
+ * D_09B04DD0_lobby_task strings) or the set bits of the 64-bit flag word at +0x34 of the
  * record at +0x1F4; with bit 0x20 of +0x157 it draws the description of the
  * selected entry.
  * Notes: the style record (0x14 bytes) is an initialised `s32 [5]` so that it
@@ -22,7 +22,7 @@
  * copy; the two offset tables are initialised `s16 [7]` arrays in nested blocks
  * (halfword copy loops). The three shifts by the bytes at +0x44..+0x46 are
  * `b = 1; b <<= c;` so that the count is sign-extended in the `jal` slot. The
- * eight D_09B04DD0 strings are call arguments (spilled temporaries). The final
+ * eight D_09B04DD0_lobby_task strings are call arguments (spilled temporaries). The final
  * search loop copies its entry into the result local twice (in the flag test and
  * at the end of each pass) so that the result is coloured after the record and
  * the counter (s5), with the counter declared before the index. */
@@ -44,13 +44,12 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern Unk09B22D70 *D_09B22D70;
-extern u16 D_09B04DE0;
-extern u16 D_09B04DD0;
-extern u16 D_09B05300[];
-extern u16 D_09B05CF8;
-extern u16 D_09B05CFA;
-extern u16 D_09B05D98[];
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern u16 D_09B04DE0_lobby_task;
+extern u16 D_09B04DD0_lobby_task;
+extern u16 D_09B05300_lobby_task[];
+extern u16 D_09B05CF0_lobby_task[];
+extern u16 D_09B05D98_lobby_task[];
 extern u16 D_089AD120[];
 extern u8 D_09CD0110_game_sub[];
 extern u8 D_09CD0258_game_sub[][6];
@@ -125,10 +124,10 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
     func_0882BE60(D_089CBBEC, x2, y2, 0x18, 0x18, 0xFF, 0xFF, 0xFF, 0xEF);
     x2 = pos[2].x + 0x10;
     y2 = pos[2].y + 2;
-    s = func_09A7B790(D_09B22D70, D_09B04DE0);
+    s = func_09A7B790(D_09B22D70_lobby_task, D_09B04DE0_lobby_task);
     func_08890E38(D_08A631A8, 0);
     func_08891474(D_08A631A8, (s16)x2, (s16)y2, D_09CD05E0_game_sub, s);
-    s = func_09A7B790(D_09B22D70, D_09B05300[REC(a0)->unk1]);
+    s = func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[REC(a0)->unk1]);
     func_08891474(D_08A631A8, (s16)(u16)(x2 + 0xE), (s16)y2, D_09CD05E0_game_sub, s);
     {
     s32 st[5] = { 0x00320010, 0x03000E0E, 0x0006001D, 0, 0x8000C040 };
@@ -150,7 +149,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
         if (n >= 3) {
             full = 1;
         }
-        s = func_09A7B790(D_09B22D70, D_09B05CF8);
+        s = func_09A7B790(D_09B22D70_lobby_task, D_09B05CF0_lobby_task[4]);
         func_08890E38(D_08A631A8, 5);
         {
         s16 xo1[7] = { 0, -35, -36, -28, -28, -28, 0 };
@@ -158,14 +157,14 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
         x3 = x2 + 0x7E;
         func_08891474(D_08A631A8, (s16)(x3 + xo1[k]), (s16)y2, D_09CD05E0_game_sub, s);
         }
-        s = func_09A7B790(D_09B22D70, D_09B05CFA);
+        s = func_09A7B790(D_09B22D70_lobby_task, D_09B05CF0_lobby_task[5]);
         func_08890E38(D_08A631A8, 5);
         {
         s16 xo2[7] = { 0, 0, 8, 0, 8, 0, 0 };
         func_08891474(D_08A631A8, (s16)(x3 - xo2[k]), (s16)(u16)(y2 + 0xE), D_09CD06B8_game_sub,
                       REC(a0)->unk30, s);
         }
-        func_09A7B790(D_09B22D70, D_09B05CFA);
+        func_09A7B790(D_09B22D70_lobby_task, D_09B05CF0_lobby_task[5]);
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (s16)(u16)(x2 + 0x9A), (s16)(u16)(y2 + 0x2A), D_09CD06C0_game_sub,
                       a0->unk165 + 1);
@@ -310,10 +309,10 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
                 char *s4;
                 char *s5;
                 char *s6;
-                sprintf(tmp, D_09CD06C8_game_sub, func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0), func_09A7B790(D_09B22D70, D_09B04DD0));
+                sprintf(tmp, D_09CD06C8_game_sub, func_09A7B790(D_09B22D70_lobby_task, D_09B04DD0_lobby_task), func_09A7B790(D_09B22D70_lobby_task, D_09B04DD0_lobby_task), func_09A7B790(D_09B22D70_lobby_task, D_09B04DD0_lobby_task), func_09A7B790(D_09B22D70_lobby_task, D_09B04DD0_lobby_task), func_09A7B790(D_09B22D70_lobby_task, D_09B04DD0_lobby_task), func_09A7B790(D_09B22D70_lobby_task, D_09B04DD0_lobby_task), func_09A7B790(D_09B22D70_lobby_task, D_09B04DD0_lobby_task), func_09A7B790(D_09B22D70_lobby_task, D_09B04DD0_lobby_task));
                 func_08891474(D_08A631A8, (s16)box.unkC, (s16)y, D_09CD05E0_game_sub, tmp);
             }
-            t = func_09A7B790(D_09B22D70, D_09B05CFA);
+            t = func_09A7B790(D_09B22D70_lobby_task, D_09B05CF0_lobby_task[5]);
             func_08891474(D_08A631A8, (s16)((u16)(s16)box.unkC + 0x8C), (s16)y, D_09CD06B8_game_sub, *cost, t);
         }
     } else {
@@ -336,7 +335,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
             if (a0->unk168[sel] == 2) {
                 s = 0;
             } else {
-                s = func_09A7B790(D_09B22D70, D_09B05D98[D_09CD0258_game_sub[a0->unk165][sel]]);
+                s = func_09A7B790(D_09B22D70_lobby_task, D_09B05D98_lobby_task[D_09CD0258_game_sub[a0->unk165][sel]]);
             }
         } else {
             u32 cnt2;
@@ -357,7 +356,7 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
                 }
                 k2 = e2;
             }
-            s = func_09A7B790(D_09B22D70, D_09B05D98[k2]);
+            s = func_09A7B790(D_09B22D70_lobby_task, D_09B05D98_lobby_task[k2]);
         }
         func_0882FC50(D_089CBBEC, D_09CD06A0_game_sub, s, 0xFF);
     }

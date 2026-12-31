@@ -10,7 +10,7 @@
  *
  * For some object states (byte at 0x1E8) with bit 0x8000 of the flags at
  * 0x638 set, copies the 4x4 matrix at 0xD0 of each record of the array at
- * 0x190 (count at 0x1A4) into the matching matrix at 0x210 of D_09C121B0.
+ * 0x190 (count at 0x1A4) into the matching matrix at 0x210 of D_09C121B0_game_task.
  * Names and structures are hypotheses read from the code.
  */
 

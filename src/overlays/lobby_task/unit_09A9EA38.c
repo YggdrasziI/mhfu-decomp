@@ -29,7 +29,7 @@ typedef struct {
 } Rec;
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
@@ -99,7 +99,7 @@ void func_09A9EA38_lobby_task(Unk09B22D70 *p, UnkObj_A *a1, s32 a2) {
         return;
     }
     if (r->id == 0) {
-        r->id = func_09C27E38(D_09CFBBC8, (u16)idx);
+        r->id = func_09C27E38(D_09CFBBC8_game_sub, (u16)idx);
     }
     p->unk2C.unk10 = r->id;
 }

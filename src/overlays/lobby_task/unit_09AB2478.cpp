@@ -17,7 +17,7 @@ typedef float f32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D90 *D_08A62D90;
 extern u16 D_089ACA8E;
@@ -36,7 +36,7 @@ void func_09AB2478_lobby_task(Unk088CE05C *o);
 /* Takes the first item of a slot of the stock at the key frame, then goes back to idle. */
 void func_09AB2478_lobby_task(Unk088CE05C *o) {
     Unk089CC438_6A238 *s = &D_089CC438->unk4A0.unk69D98;
-    s32 i = D_09CFBBF0->unk0;
+    s32 i = D_09CFBBF0_game_sub->unk0;
 
     switch (o->unk1D5) {
     case 0:

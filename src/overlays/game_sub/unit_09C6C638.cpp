@@ -40,7 +40,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Unk09C121B0 *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk08A631A0 *D_08A631A0;
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
@@ -87,7 +87,7 @@ void Unk089BDD50::func_09C6C638_game_sub() {
             sv.q C000, 0(dst)
         }
     }
-    func_09AB3748(D_09C121B0, &this->unk1E0);
+    func_09AB3748(D_09C121B0_game_task, &this->unk1E0);
     for (i = 0; i < 3; i++, e++) {
         e->unk20 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 12, (this->unk48 & 4) != 0);
         if (e->unk20 != 0) {

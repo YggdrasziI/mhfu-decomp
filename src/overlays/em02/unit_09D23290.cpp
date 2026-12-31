@@ -12,7 +12,7 @@ typedef int s32;
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern char *D_09D29F7C_em02[];
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865A64(Unk09AC46B0 *o, s32 a);
@@ -31,7 +31,7 @@ void func_09D23290_em02(Unk089BE6B0 *o) {
     case 1:
         if (o->unk1D6 < 8) {
             if (--o->unk414 <= 0) {
-                { char *t = D_09D29F7C_em02[o->unk322 & 1]; t += o->unk1D6; func_09B658B8(D_09C18FD0, o, 0xE, (s8)*t, 0, 0); }
+                { char *t = D_09D29F7C_em02[o->unk322 & 1]; t += o->unk1D6; func_09B658B8(D_09C18FD0_game_task, o, 0xE, (s8)*t, 0, 0); }
                 o->unk1D6++;
                 o->unk414 = 10;
             }
@@ -45,7 +45,7 @@ void func_09D23290_em02(Unk089BE6B0 *o) {
     case 2:
         if (o->unk1D6 < 16) {
             if (--o->unk414 <= 0) {
-                { char *t = D_09D29F7C_em02[o->unk322 & 1]; t += o->unk1D6; func_09B658B8(D_09C18FD0, o, 0xE, (s8)*t, 0, 0); }
+                { char *t = D_09D29F7C_em02[o->unk322 & 1]; t += o->unk1D6; func_09B658B8(D_09C18FD0_game_task, o, 0xE, (s8)*t, 0, 0); }
                 o->unk1D6++;
                 o->unk414 = 10;
             }
@@ -59,7 +59,7 @@ void func_09D23290_em02(Unk089BE6B0 *o) {
     case 3:
         if (o->unk1D6 < 24) {
             if (--o->unk414 <= 0) {
-                { char *t = D_09D29F7C_em02[o->unk322 & 1]; t += o->unk1D6; func_09B658B8(D_09C18FD0, o, 0xE, (s8)*t, 0, 0); }
+                { char *t = D_09D29F7C_em02[o->unk322 & 1]; t += o->unk1D6; func_09B658B8(D_09C18FD0_game_task, o, 0xE, (s8)*t, 0, 0); }
                 o->unk1D6++;
                 o->unk414 = 10;
             }

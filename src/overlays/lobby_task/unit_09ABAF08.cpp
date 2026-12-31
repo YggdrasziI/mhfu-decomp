@@ -16,12 +16,12 @@ typedef float f32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern u8 func_09ABEA20_lobby_task(UnkObj_A *);
 
 void func_09ABAF08_lobby_task(Unk089BB034 *self, u8 *color, s16 part) {
-    if (func_09C1C108(D_09CFB898) == 6) {
+    if (func_09C1C108(D_09CFB898_game_sub) == 6) {
         switch (part) {
         case 8: case 9: case 10: case 11: case 12: case 13:
         case 15: case 16: case 17: case 18: case 19: case 20:
@@ -34,7 +34,7 @@ void func_09ABAF08_lobby_task(Unk089BB034 *self, u8 *color, s16 part) {
         }
         return;
     }
-    if (func_09C1C108(D_09CFB898) == 7 && self->unk480 == 0x20) {
+    if (func_09C1C108(D_09CFB898_game_sub) == 7 && self->unk480 == 0x20) {
         return;
     }
     if (D_089CC438->unk4A0.unk69254.unk241 == 1) {

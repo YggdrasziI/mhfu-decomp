@@ -49,7 +49,7 @@ extern "C" {
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
 extern Vec D_09B23A00_lobby_task;
 extern Vec D_09B07B90_lobby_task;
@@ -164,8 +164,8 @@ void Unk089BAF3C::vfunc_50() {
             mdl = &D_09A4F060->unk0->unk1D0;
             tex = &D_09A4F060->unk0->unk70;
         } else {
-            mdl = &D_09D19760->unk19040[0];
-            tex = &D_09D19760->unk19460[0];
+            mdl = &D_09D19760_game_sub->unk19040[0];
+            tex = &D_09D19760_game_sub->unk19460[0];
         }
         func_08865044(this, mtx, bone, &pos, &rot, &scale);
         func_08862354(mtx, mdl->unk10);

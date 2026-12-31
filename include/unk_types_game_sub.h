@@ -152,4 +152,23 @@ typedef struct Unk09CD0610 {
     /* 0x10 */ int unk10; /* color */
 } Unk09CD0610; /* 0x14 bytes */
 
+/* D_09CD3630: drawing of a model, chosen by the third byte of an entry (func_09C343B0) */
+typedef struct Unk09CD3630 {
+    /* 0x0 */ short unk0; /* group of the model */
+    /* 0x2 */ short unk2;
+    /* 0x4 */ unsigned int unk4; /* float, copied into the command 0x4B of the display list */
+    /* 0x8 */ int unk8;
+    /* 0xC */ int unkC;
+    /* 0x10 */ Vec unk10;
+    /* 0x20 */ Vec unk20;
+    /* 0x30 */ Vec unk30;
+} Unk09CD3630; /* 0x40 bytes */
+
+/* D_09CD0040[8]; D_09CD0060 and D_09CD0070 follow it */
+typedef struct Unk09CD0040 {
+    /* 0x0 */ unsigned char unk0; /* line of D_09CD0070 */
+    /* 0x1 */ unsigned char unk1;
+    /* 0x2 */ unsigned short unk2; /* percentage */
+} Unk09CD0040; /* 0x4 bytes */
+
 #endif

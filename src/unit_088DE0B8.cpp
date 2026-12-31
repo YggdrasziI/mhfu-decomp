@@ -25,9 +25,7 @@ typedef unsigned int u32;
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
-extern u16 D_09BC8400[];
-extern u16 D_09BC8402[];
-extern u16 D_09BC8404[];
+extern u16 D_09BC8400_game_task[][3];
 
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
 extern char *func_088DDF94(Unk09A4F0D0 *, u8);
@@ -75,9 +73,9 @@ void func_088DE0B8(Unk09A4F0D0 *arg0, u8 arg1, s32 arg2, s32 arg3) {
 
 void func_088DE22C(Unk09A4F0D0 *arg0, u8 arg1, s32 arg2) {
     func_088DE2D8(arg0, arg1);
-    func_088DDBD8(arg0, arg2 + 0x1E, D_09BC8400[arg1 * 3], 0);
-    func_088DDBD8(arg0, arg2 + 0x22, D_09BC8402[arg1 * 3], 0);
-    func_088DDBD8(arg0, arg2 + 0x1A, D_09BC8404[arg1 * 3], 0);
+    func_088DDBD8(arg0, arg2 + 0x1E, D_09BC8400_game_task[arg1][0], 0);
+    func_088DDBD8(arg0, arg2 + 0x22, D_09BC8400_game_task[arg1][1], 0);
+    func_088DDBD8(arg0, arg2 + 0x1A, D_09BC8400_game_task[arg1][2], 0);
 }
 
 void func_088DE2D8(Unk09A4F0D0 *arg0, u8 arg1) {

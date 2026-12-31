@@ -15,7 +15,7 @@
  * +0x38 (shifted to a 16-bit angle) and translated to +0x10 of the second
  * argument. When bit 0 of the word at +0x6AF14 of D_089CC438 is set, the
  * draw is skipped if bits 1-2 of the byte at +0x298 of the record are set,
- * if the byte at +0x1F of D_09B22D70 is set (it is then cleared), or if
+ * if the byte at +0x1F of D_09B22D70_lobby_task is set (it is then cleared), or if
  * the byte at +0x280 of the object returned by func_088DCEBC is 1.
  * Field and helper names are hypotheses read from the code.
  */
@@ -29,7 +29,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Unk09B22D70 *D_09B22D70;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -85,8 +85,8 @@ void Unk089BDF80::vfunc_10(Unk09D19760_19BC0 *arg1) {
         if ((s32)((c->unk298 & 6) != 0) == 1) {
             return;
         }
-        if (*(s8 *)&D_09B22D70->unk1F != 0) {
-            *(s8 *)&D_09B22D70->unk1F = 0;
+        if (*(s8 *)&D_09B22D70_lobby_task->unk1F != 0) {
+            *(s8 *)&D_09B22D70_lobby_task->unk1F = 0;
             return;
         }
         if (func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk280 == 1) {

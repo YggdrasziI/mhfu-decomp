@@ -11,8 +11,8 @@ typedef float f32;
 typedef signed short s16;
 #include "unk_records.h"
 
-extern UnkRec8_A D_09BC93F0[];
-extern UnkRec8_A D_09BCA960[];
+extern UnkRec8_A D_09BC93F0_game_task[];
+extern UnkRec8_A D_09BCA960_game_task[];
 extern UnkRecC_A D_09D32B00_em01[10];
 extern UnkRecC_A D_09D32B78_em01[4];
 extern UnkRec40_B D_09D32BA8_em01;
@@ -1962,7 +1962,7 @@ UnkRec8_A D_09D34108_em01[8] = {
 };
 void *D_09D34148_em01[6] = {
     /* list table: word 0x00 of entry 1 of the 0x1D0-byte records at 0x09BB8B08 (game_task) */
-    D_09BC93F0, &D_09D339B0_em01, D_09BCA960, &D_09D33DB8_em01,
+    D_09BC93F0_game_task, &D_09D339B0_em01, D_09BCA960_game_task, &D_09D33DB8_em01,
     &D_09D34008_em01, &D_09D34108_em01,
 };
 UnkRec4_A D_09D34160_em01[2] = {

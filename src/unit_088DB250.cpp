@@ -29,7 +29,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62C5C *D_08A62C5C;
-extern Unk09C18FD0 *D_09C18FD0;
+extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_088666B4(Unk08A62C5C *, s32);
 extern void func_09B62E00(Unk09C18FD0 *);
@@ -51,7 +51,7 @@ void Unk09A4F0C4::func_088DB250() {
     flags = D_089CC438->unk6AF14;
     if ((bool) (flags & 1) == 0 && (bool) (flags & 8) == 0 && (bool) (flags & 0x20) == 0
         && (bool) (flags & 0x40) == 0) {
-        func_09B62E00(D_09C18FD0);
+        func_09B62E00(D_09C18FD0_game_task);
     }
     for (i = 0; i < 6; i++) {
         if (this->unkC[i] != 0 && (bool) (this->unkC[i]->unk4 & 1) == 0) {

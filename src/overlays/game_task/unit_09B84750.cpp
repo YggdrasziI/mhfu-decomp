@@ -22,7 +22,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern Unk09D1A060 *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, Vec *, s32, s32, s32);
@@ -90,7 +90,7 @@ void Unk089BD4B0::func_09B84750_game_task() {
         }
     case 2:
         if (this->unk18 == D_089CC438->unk6AF0E) {
-            if (func_09C3FB70(D_09D1A060, &this->unk40, 0) > this->unk40.y) {
+            if (func_09C3FB70(D_09D1A060_game_sub, &this->unk40, 0) > this->unk40.y) {
                 this->unk3C = 1;
             }
         }

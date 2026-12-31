@@ -25,7 +25,7 @@ typedef struct Sphere {
     f32 r;
 } Sphere;
 
-extern UnkRec1D0_A D_09BB89B0[];
+extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern void func_09C38658_game_sub(UnkObj_A *e, UnkRec28_B **prec);
 extern void func_09C37798_game_sub(UnkObj_A *e, UnkRec28_B *rec, Unk09C37798_2 *hit);
 extern s32 func_09C346C8_game_sub(Vec *a, Vec *b, Vec *out, f32 *outd, f32 r1, f32 r2);
@@ -135,7 +135,7 @@ void func_09C37F30_game_sub(Unk09A652A0 *a, UnkObj_A *b) {
 
     vec_copy_s(&a->unk200, &saved);
     n = 0;
-    rec = (UnkRec28_B *)D_09BB89B0[b->unk1E8].unk50;
+    rec = (UnkRec28_B *)D_09BB89B0_game_task[b->unk1E8].unk50;
     while (rec->unk0 != -1) {
         if ((rec->unk8 & 4) || (rec->unk9 & 2) || (rec->unk9 & 8) || (rec->unkA & 8) || (rec->unkA & 2) || (rec->unkB & 4) || (rec->unkB & 1)) {
             rec++;

@@ -24,7 +24,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-extern Unk09D19760 *D_09D19760;
+extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089BB114 *func_09C31148(Unk09D19760 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -59,7 +59,7 @@ void func_09AF6B10_lobby_task(s32 kind, s16 id, UnkObj_A *ent, Vec *pos, Vec *sc
     Unk089BB114 *o;
     Unk09D19760 *g;
 
-    o = func_09C31148(D_09D19760);
+    o = func_09C31148(D_09D19760_game_sub);
     if (o == 0) {
         return;
     }
@@ -77,7 +77,7 @@ void func_09AF6B10_lobby_task(s32 kind, s16 id, UnkObj_A *ent, Vec *pos, Vec *sc
     vec_set(&o->unk90, 0.0f, 0.0f, 0.0f, 0.0f);
     o->unk3C = 0.08726647f;
     o->unkB0 = 0;
-    g = D_09D19760;
+    g = D_09D19760_game_sub;
     o->unk8 = 0;
     o->unk4 = 0;
     if (g->unk19030.unk0 != 0) {
