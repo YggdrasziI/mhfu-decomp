@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B05A60_game_task.
  */
+#include "unk_track.h"
 #include "unk_objects.h"
 
 /* func_09B05A60_game_task (game_task.ovl, ULES01213) */
@@ -10,25 +11,13 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Ctl {
-    f32 x0;        /* 0x00 */
-    f32 x1;        /* 0x04 */
-    f32 dx;        /* 0x08 */
-    s16 idx;       /* 0x0C */
-    s16 flag;      /* 0x0E */
-    f32 d1;        /* 0x10 */
-    f32 d2;        /* 0x14 */
-    f32 d3;        /* 0x18 */
-    f32 *table;    /* 0x1C */
-} Ctl;
-
-extern Ctl D_09C12530_game_task;
-extern Ctl D_09C12570_game_task;
-extern f32 *D_09BD94D0_game_task[];
+extern Unk09C12308 D_09C12530_game_task;
+extern Unk09C12308 D_09C12570_game_task;
+extern Unk09C12308_1C *D_09BD94D0_game_task[];
 
 void func_09B05A60_game_task(Unk09AC46B0 *unused, s8 which, s8 id) {
-    Ctl *c;
-    f32 *v;
+    Unk09C12308 *c;
+    Unk09C12308_1C *k;
 
     switch (which) {
     case 0:
@@ -38,15 +27,15 @@ void func_09B05A60_game_task(Unk09AC46B0 *unused, s8 which, s8 id) {
         c = &D_09C12570_game_task;
         break;
     }
-    if ((c->table = D_09BD94D0_game_task[id]) != 0) {
-        c->idx = 0;
-        v = c->table + c->idx * 4;
-        c->x0 = v[0] / 2.0f;
-        c->x1 = v[4] / 2.0f;
-        c->dx = c->x1 - c->x0;
-        c->d1 = v[5] - v[1];
-        c->d2 = v[6] - v[2];
-        c->d3 = v[7] - v[3];
-        c->flag = 0;
+    if ((c->unk1C = D_09BD94D0_game_task[id]) != 0) {
+        c->unkC = 0;
+        k = c->unk1C + c->unkC;
+        c->unk0 = k[0].unk0 / 2.0f;
+        c->unk4 = k[1].unk0 / 2.0f;
+        c->unk8 = c->unk4 - c->unk0;
+        c->unk10[0] = k[1].unk4[0] - k[0].unk4[0];
+        c->unk10[1] = k[1].unk4[1] - k[0].unk4[1];
+        c->unk10[2] = k[1].unk4[2] - k[0].unk4[2];
+        c->unkE = 0;
     }
 }

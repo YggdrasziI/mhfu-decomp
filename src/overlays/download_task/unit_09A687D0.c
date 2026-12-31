@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09A687D0_download_task.
  */
 
+#include "unk_types_download_task.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -35,6 +37,7 @@ typedef struct {
     char *p;
 } AllocArg;
 
+extern Unk09AA95E8 D_09AA95E8_download_task;
 extern s32 func_09A69B48_download_task(s32, s32);
 extern s32 func_09A69B50_download_task(s32, s32);
 extern void func_09A97748_download_task(s32, AllocArg *);
@@ -43,7 +46,6 @@ extern s32 D_09AA95E0_download_task;
 extern s32 D_09AA95D8_download_task;
 extern char *D_09AA95D0_download_task;
 extern s32 D_09AA96F0_download_task;
-extern char D_09AA95E8_download_task[];
 extern char D_09A9D690_download_task[];
 extern char D_09A9D6B0_download_task[];
 extern char D_09A9D6D0_download_task[];
@@ -90,7 +92,7 @@ s32 func_09A687D0_download_task(void) {
         printf(D_09A9D700_download_task, err);
         return -1;
     }
-    err = sceFontGetFontInfo(D_09AA96F0_download_task, D_09AA95E8_download_task);
+    err = sceFontGetFontInfo(D_09AA96F0_download_task, &D_09AA95E8_download_task);
     if (err != 0) {
         printf(D_09A9D720_download_task, err);
         return -1;

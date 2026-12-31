@@ -12,24 +12,13 @@ typedef int s32;
 typedef unsigned int u32;
 
 /* Pad state of the page browser. */
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u8 level;             /* 0x8: how far the stick is pushed, 0 to 3 */
-    char pad9[0x10 - 0x9];
-} PadOut;
-
+extern Unk09B895C0 D_09B895C0_download_task[];
 extern Unk09AA8E68 D_09AA8E68_download_task[];
-extern PadOut D_09B895C0_download_task[];
-extern s8 D_09B895CA_download_task;
-extern s8 D_09B895CB_download_task;
 
 void func_09A960B8_download_task(void) {
     s32 i = 0;
     Unk09AA8E68 *in = D_09AA8E68_download_task;
-    PadOut *out = D_09B895C0_download_task;
+    Unk09B895C0 *out = D_09B895C0_download_task;
     s16 x = D_09AA8E68_download_task[0].unkC;
     s16 y = D_09AA8E68_download_task[0].unkE;
 
@@ -39,15 +28,15 @@ void func_09A960B8_download_task(void) {
         out->unk4 = in->unk4;
         out->unk6 = in->unk6;
         if (x < -0x7E || x > 0x7E || y < -0x7E || y > 0x7E) {
-            out->level = 3;
+            out->unk8 = 3;
         } else if (x < -0x5A || x > 0x5A || y < -0x5A || y > 0x5A) {
-            out->level = 2;
+            out->unk8 = 2;
         } else if (x < -0x28 || x > 0x28 || y < -0x28 || y > 0x28) {
-            out->level = 1;
+            out->unk8 = 1;
         } else {
-            out->level = 0;
+            out->unk8 = 0;
         }
-        D_09B895CA_download_task = x;
-        D_09B895CB_download_task = y;
+        D_09B895C0_download_task[0].unkA = x;
+        D_09B895C0_download_task[0].unkB = y;
     }
 }

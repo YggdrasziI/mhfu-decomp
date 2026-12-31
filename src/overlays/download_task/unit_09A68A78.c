@@ -11,22 +11,18 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_09AACBC8_download_task;
-extern s16 D_09AACBD4_download_task;
-extern s16 D_09AACBD6_download_task;
-extern s16 D_09AACBD8_download_task;
-extern s16 D_09AACBDA_download_task;
+extern Unk09AACBC8 D_09AACBC8_download_task;
 extern Unk09AAB720 *D_09AAB720_download_task;
 extern void func_09A691D0_download_task(Unk09AAB720 *);
 
 void func_09A68A78_download_task(void) {
     Unk09AAB720 *n;
 
-    D_09AACBC8_download_task = 0;
-    D_09AACBD4_download_task = 0x100;
-    D_09AACBD6_download_task = 0x100;
-    D_09AACBD8_download_task = 0x80;
-    D_09AACBDA_download_task = 0;
+    D_09AACBC8_download_task.unk0 = 0;
+    D_09AACBC8_download_task.unkC = 0x100;
+    D_09AACBC8_download_task.unkE = 0x100;
+    D_09AACBC8_download_task.unk10 = 0x80;
+    D_09AACBC8_download_task.unk12 = 0;
     n = D_09AAB720_download_task;
     while (n != 0) {
         if (n->unk0 == 1) {

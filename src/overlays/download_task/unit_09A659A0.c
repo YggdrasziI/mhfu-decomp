@@ -13,18 +13,11 @@ typedef int s32;
 typedef unsigned int u32;
 
 /* Common start of the records of every list, also the type of the list heads. */
-typedef struct Entry {
-    struct Entry *next; /* 0x000 */
-    char name[0x100];   /* 0x004 */
-    s32 used;           /* 0x104 */
-    Unk09A65AC8_2 flags;        /* 0x108 */
-} Entry;                /* 0x10C */
-
 typedef struct Request {
-    struct Request *next; /* 0x000 */
-    char name[0x100];     /* 0x004 */
-    s32 used;             /* 0x104 */
-    Unk09A65AC8_2 flags;          /* 0x108 */
+    struct Request *unk0; /* 0x000 */
+    char unk4[0x100];     /* 0x004 */
+    s32 unk104;             /* 0x104 */
+    Unk09A65AC8_2 unk108;          /* 0x108 */
     char unk10A[2];       /* 0x10A */
     u8 type;              /* 0x10C */
     u8 unk10D;            /* 0x10D */
@@ -37,36 +30,6 @@ typedef struct Request {
     u8 unk128;            /* 0x128 */
     s32 unk12C;           /* 0x12C */
 } Request;                /* 0x130 */
-
-typedef struct Buffer {
-    struct Buffer *next; /* 0x000 */
-    char name[0x100];    /* 0x004 */
-    s32 used;            /* 0x104 */
-    Unk09A65AC8_2 flags;         /* 0x108 */
-    char *data;          /* 0x10C */
-    s32 unk110;          /* 0x110 */
-} Buffer;                /* 0x114 */
-
-typedef struct Job {
-    struct Job *next; /* 0x000 */
-    char name[0x100]; /* 0x004 */
-    s32 used;         /* 0x104 */
-    Unk09A65AC8_2 flags;      /* 0x108 */
-    void *unk10C;       /* 0x10C */
-    s32 unk110;       /* 0x110 */
-    void *unk114;     /* 0x114 */
-    u16 unk118;       /* 0x118 */
-    u16 unk11A;       /* 0x11A */
-} Job;                /* 0x11C */
-
-typedef struct Cookie {
-    struct Cookie *next; /* 0x000 */
-    char name[0x100];    /* 0x004 */
-    s32 used;            /* 0x104 */
-    Unk09A65AC8_2 flags;         /* 0x108 */
-    char unk10A[2];      /* 0x10A */
-    char data[0x100];    /* 0x10C */
-} Cookie;                /* 0x20C */
 
 typedef struct Transfer {
     char unk000[8];
@@ -85,24 +48,25 @@ typedef struct Transfer {
 } Transfer;
 
 /* List heads and the current page. */
-extern Entry D_09AA8F18_download_task; /* Request */
-extern Entry D_09AA9028_download_task; /* Cookie */
-extern Entry *D_09AA9138_download_task;
-extern Entry D_09AA9140_download_task; /* Entry */
-extern Entry D_09AA9250_download_task; /* Job */
-extern Entry D_09AA9360_download_task; /* Buffer */
+extern char *D_09AA9470_download_task[8];
+extern Unk09AA9138 D_09AA8F18_download_task; /* Request */
+extern Unk09AA9138 D_09AA9028_download_task; /* Cookie */
+extern Unk09AA9138 *D_09AA9138_download_task;
+extern Unk09AA9138 D_09AA9140_download_task; /* Entry */
+extern Unk09AA9138 D_09AA9250_download_task; /* Job */
+extern Unk09AA9138 D_09AA9360_download_task; /* Buffer */
 
 /* Records. */
-extern Cookie D_09AEFD40_download_task[16];
+extern Unk09AEFD40 D_09AEFD40_download_task[16];
 extern Request D_09AF1E00_download_task[40];
-extern Entry D_09AF4D80_download_task[32];
-extern Job D_09AF6F00_download_task[32];
-extern Buffer D_09AF9280_download_task[3];
+extern Unk09AA9138 D_09AF4D80_download_task[32];
+extern Unk09AF6F00 D_09AF6F00_download_task[32];
+extern Unk09AF9280 D_09AF9280_download_task[3];
 extern Request *D_09AA9490_download_task;
-extern Cookie *D_09AA9498_download_task;
-extern Entry *D_09AA94A0_download_task;
-extern Job *D_09AA95C0_download_task;
-extern Buffer *D_09AA95C8_download_task;
+extern Unk09AEFD40 *D_09AA9498_download_task;
+extern Unk09AA9138 *D_09AA94A0_download_task;
+extern Unk09AF6F00 *D_09AA95C0_download_task;
+extern Unk09AF9280 *D_09AA95C8_download_task;
 
 extern char D_09A99B58_download_task[];
 extern char D_09A99B90_download_task[];
@@ -110,14 +74,6 @@ extern char D_09A99BB8_download_task[];
 extern char D_09AA8F00_download_task[];
 extern u8 D_09AA8F10_download_task;
 extern u8 D_09AA8F11_download_task;
-extern char *D_09AA9470_download_task;
-extern char *D_09AA9474_download_task;
-extern char *D_09AA9478_download_task;
-extern char *D_09AA947C_download_task;
-extern char *D_09AA9480_download_task;
-extern char *D_09AA9484_download_task;
-extern char *D_09AA9488_download_task;
-extern char *D_09AA948C_download_task;
 extern char D_09AA94A8_download_task[];
 extern s32 D_09AAE508_download_task;
 extern char D_09AAE510_download_task[];
@@ -139,8 +95,8 @@ extern void memcpy(void *, const void *, u32);
 extern int sprintf(char *, char *, ...);
 extern u32 strlen(char *);
 extern void strncpy(char *, char *, s32);
-extern Entry *func_09A65810_download_task(Entry *, char *);
-extern Entry *func_09A65940_download_task(Entry *, char *);
+extern Unk09AA9138 *func_09A65810_download_task(Unk09AA9138 *, char *);
+extern Unk09AA9138 *func_09A65940_download_task(Unk09AA9138 *, char *);
 extern void func_09A68570_download_task(void);
 extern s32 func_09A792D0_download_task(void *);
 extern s32 func_09A792F0_download_task(u8 *, s32, s32, u16 *, u16 *);
@@ -156,70 +112,70 @@ extern void func_09A95100_download_task(char *, s32);
 extern void func_09A95218_download_task(u8 *, s32);
 
 void func_09A66E08_download_task(void);
-void func_09A671A0_download_task(Entry *list);
+void func_09A671A0_download_task(Unk09AA9138 *list);
 
-static inline void clear(Entry *e) {
-    memset(e->name, 0, 0x100);
-    e->used = 0;
-    memset(&e->flags, 0, 2);
+static inline void clear(Unk09AA9138 *e) {
+    memset(e->unk4, 0, 0x100);
+    e->unk104 = 0;
+    memset(&e->unk108, 0, 2);
 }
 
-static inline void set(Entry *e, char *name) {
-    func_09A940F8_download_task(e->name, name);
-    e->used = 1;
+static inline void set(Unk09AA9138 *e, char *name) {
+    func_09A940F8_download_task(e->unk4, name);
+    e->unk104 = 1;
 }
 
-static Entry *func_09A659A0_download_task(Entry *list, Entry *e) {
-    Entry *p = list;
+static Unk09AA9138 *func_09A659A0_download_task(Unk09AA9138 *list, Unk09AA9138 *e) {
+    Unk09AA9138 *p = list;
 
-    if (p->next == e) {
+    if (p->unk0 == e) {
         return e;
     }
     for (;;) {
-        if (p->next == e) {
+        if (p->unk0 == e) {
             return p;
         }
-        p = p->next;
+        p = p->unk0;
     }
 }
 
-static Entry *func_09A659C8_download_task(Entry *list, Entry *e) {
-    Entry *n = e->next;
+static Unk09AA9138 *func_09A659C8_download_task(Unk09AA9138 *list, Unk09AA9138 *e) {
+    Unk09AA9138 *n = e->unk0;
 
     if (n == 0) {
         return e;
     }
-    if (n->used != 0) {
+    if (n->unk104 != 0) {
         return n;
     }
     return e;
 }
 
-Entry *func_09A659F8_download_task(Entry *list, Entry *cur) {
-    Entry *last = list;
-    Entry *e;
+Unk09AA9138 *func_09A659F8_download_task(Unk09AA9138 *list, Unk09AA9138 *cur) {
+    Unk09AA9138 *last = list;
+    Unk09AA9138 *e;
 
     for (;;) {
-        e = last->next;
+        e = last->unk0;
         if (e == 0) {
             break;
         }
         last = e;
     }
-    e = list->next;
-    list->next = e->next;
-    last->next = e;
-    e->next = 0;
+    e = list->unk0;
+    list->unk0 = e->unk0;
+    last->unk0 = e;
+    e->unk0 = 0;
     clear(e);
     if (cur == e) {
-        cur = list->next;
+        cur = list->unk0;
     }
     return cur;
 }
 
-Entry *func_09A65A88_download_task(Entry *list, Entry *cur) {
+Unk09AA9138 *func_09A65A88_download_task(Unk09AA9138 *list, Unk09AA9138 *cur) {
     for (;;) {
-        if (list->next == cur) {
+        if (list->unk0 == cur) {
             break;
         }
         cur = func_09A659F8_download_task(list, cur);
@@ -227,7 +183,7 @@ Entry *func_09A65A88_download_task(Entry *list, Entry *cur) {
     return cur;
 }
 
-void func_09A65AC8_download_task(Entry *list, s8 op, Unk09A65AC8_2 *flags, char *name) {
+void func_09A65AC8_download_task(Unk09AA9138 *list, s8 op, Unk09A65AC8_2 *flags, char *name) {
     switch (op) {
     case 4:
         D_09AA9138_download_task = func_09A659A0_download_task(list, D_09AA9138_download_task);
@@ -236,12 +192,12 @@ void func_09A65AC8_download_task(Entry *list, s8 op, Unk09A65AC8_2 *flags, char 
         D_09AA9138_download_task = func_09A659C8_download_task(list, D_09AA9138_download_task);
         break;
     case 6:
-        D_09AA9138_download_task->flags = *flags;
+        D_09AA9138_download_task->unk108 = *flags;
         break;
     default:
         D_09AA9138_download_task = func_09A65A88_download_task(list, D_09AA9138_download_task);
         D_09AA9138_download_task = func_09A65940_download_task(list, name);
-        D_09AA9138_download_task->flags = *flags;
+        D_09AA9138_download_task->unk108 = *flags;
         break;
     }
 }
@@ -258,67 +214,67 @@ static u8 func_09A65BE0_download_task(Unk09A65AC8_2 *f, u16 mask) {
     return f->unk1 & mask;
 }
 
-Entry *func_09A65BF8_download_task(Entry *list, char *name) {
-    Entry *p;
-    Entry *prev;
-    Entry *found;
-    Entry *foundPrev;
-    Entry *e;
+Unk09AA9138 *func_09A65BF8_download_task(Unk09AA9138 *list, char *name) {
+    Unk09AA9138 *p;
+    Unk09AA9138 *prev;
+    Unk09AA9138 *found;
+    Unk09AA9138 *foundPrev;
+    Unk09AA9138 *e;
 
     p = list;
     found = 0;
     foundPrev = 0;
     for (;;) {
-        e = p->next;
+        e = p->unk0;
         if (e == 0) {
             break;
         }
         prev = p;
         p = e;
-        if (e->used == 0) {
+        if (e->unk104 == 0) {
             continue;
         }
-        if (func_09A940F0_download_task(e->name, name) == 0) {
+        if (func_09A940F0_download_task(e->unk4, name) == 0) {
             found = e;
             foundPrev = prev;
             break;
         }
     }
     if (found != 0) {
-        if (found != list->next) {
-            foundPrev->next = found->next;
-            found->next = list->next;
-            list->next = found;
+        if (found != list->unk0) {
+            foundPrev->unk0 = found->unk0;
+            found->unk0 = list->unk0;
+            list->unk0 = found;
         }
         return found;
     }
     return 0;
 }
 
-Entry *func_09A65CC0_download_task(Entry *list) {
-    Entry *last = 0;
+Unk09AA9138 *func_09A65CC0_download_task(Unk09AA9138 *list) {
+    Unk09AA9138 *last = 0;
 
-    if (list->next->used == 0) {
+    if (list->unk0->unk104 == 0) {
         return last;
     }
     for (;;) {
-        list = list->next;
+        list = list->unk0;
         if (list == 0) {
             break;
         }
-        if (list->used != 0) {
+        if (list->unk104 != 0) {
             last = list;
         }
     }
     return last;
 }
 
-void func_09A65D00_download_task(Entry *list, Entry *e) {
-    Entry *prev = 0;
-    Entry *n;
+void func_09A65D00_download_task(Unk09AA9138 *list, Unk09AA9138 *e) {
+    Unk09AA9138 *prev = 0;
+    Unk09AA9138 *n;
 
     for (;;) {
-        n = list->next;
+        n = list->unk0;
         if (n == 0) {
             break;
         }
@@ -328,48 +284,48 @@ void func_09A65D00_download_task(Entry *list, Entry *e) {
         list = n;
     }
     if (prev != 0) {
-        if (e->next != 0) {
-            prev->next = e->next;
-            list->next = e;
-            e->next = 0;
+        if (e->unk0 != 0) {
+            prev->unk0 = e->unk0;
+            list->unk0 = e;
+            e->unk0 = 0;
         }
         clear(e);
     }
 }
 
-Entry *func_09A65D90_download_task(Entry *list, char *name) {
-    Entry *p = list;
-    Entry *prev;
-    Entry *e;
+Unk09AA9138 *func_09A65D90_download_task(Unk09AA9138 *list, char *name) {
+    Unk09AA9138 *p = list;
+    Unk09AA9138 *prev;
+    Unk09AA9138 *e;
 
     for (;;) {
-        e = p->next;
+        e = p->unk0;
         if (e == 0) {
             return 0;
         }
         prev = p;
         p = e;
-        if (e->used == 0) {
+        if (e->unk104 == 0) {
             break;
         }
     }
     if (prev != list) {
-        prev->next = e->next;
-        e->next = list->next;
-        list->next = e;
+        prev->unk0 = e->unk0;
+        e->unk0 = list->unk0;
+        list->unk0 = e;
     }
     set(e, name);
     return e;
 }
 
-void func_09A65E08_download_task(Buffer *e) {
-    func_09A65D00_download_task(&D_09AA9360_download_task, (Entry *)e);
-    memset(e->data, 0, 0x8000);
+void func_09A65E08_download_task(Unk09AF9280 *e) {
+    func_09A65D00_download_task(&D_09AA9360_download_task, (Unk09AA9138 *)e);
+    memset(e->unk10C, 0, 0x8000);
     e->unk110 = 0;
 }
 
-void func_09A65E50_download_task(Job *e) {
-    func_09A65D00_download_task(&D_09AA9250_download_task, (Entry *)e);
+void func_09A65E50_download_task(Unk09AF6F00 *e) {
+    func_09A65D00_download_task(&D_09AA9250_download_task, (Unk09AA9138 *)e);
     if (e->unk114 != 0) {
         func_09A792D0_download_task(e->unk114);
     }
@@ -380,23 +336,23 @@ void func_09A65E50_download_task(Job *e) {
     e->unk11A = 0;
 }
 
-void func_09A65EA8_download_task(Cookie *e) {
-    func_09A65D00_download_task(&D_09AA9028_download_task, (Entry *)e);
-    memset(e->data, 0, 0x100);
+void func_09A65EA8_download_task(Unk09AEFD40 *e) {
+    func_09A65D00_download_task(&D_09AA9028_download_task, (Unk09AA9138 *)e);
+    memset(e->unk10C, 0, 0x100);
 }
 
-Entry *func_09A65EE8_download_task(char *name) {
-    Entry *e;
+Unk09AA9138 *func_09A65EE8_download_task(char *name) {
+    Unk09AA9138 *e;
 
     e = func_09A65BF8_download_task(&D_09AA9028_download_task, name);
     if (e == 0) {
         e = func_09A65D90_download_task(&D_09AA9028_download_task, name);
         if (e == 0) {
-            func_09A65EA8_download_task((Cookie *)func_09A65CC0_download_task(&D_09AA9028_download_task));
+            func_09A65EA8_download_task((Unk09AEFD40 *)func_09A65CC0_download_task(&D_09AA9028_download_task));
             e = func_09A65D90_download_task(&D_09AA9028_download_task, name);
         }
     }
-    e->used = 2;
+    e->unk104 = 2;
     return e;
 }
 
@@ -408,42 +364,42 @@ void func_09A65F68_download_task(void) {
     D_09AA94A0_download_task = D_09AF4D80_download_task;
     D_09AA9490_download_task = D_09AF1E00_download_task;
     D_09AA9498_download_task = D_09AEFD40_download_task;
-    D_09AA9470_download_task = D_09ACFD40_download_task;
-    D_09AA9474_download_task = D_09AD3D40_download_task;
-    D_09AA9478_download_task = D_09AD7D40_download_task;
-    D_09AA947C_download_task = D_09ADBD40_download_task;
-    D_09AA9480_download_task = D_09ADFD40_download_task;
-    D_09AA9484_download_task = D_09AE3D40_download_task;
-    D_09AA9488_download_task = D_09AE7D40_download_task;
-    D_09AA948C_download_task = D_09AEBD40_download_task;
+    D_09AA9470_download_task[0] = D_09ACFD40_download_task;
+    D_09AA9470_download_task[1] = D_09AD3D40_download_task;
+    D_09AA9470_download_task[2] = D_09AD7D40_download_task;
+    D_09AA9470_download_task[3] = D_09ADBD40_download_task;
+    D_09AA9470_download_task[4] = D_09ADFD40_download_task;
+    D_09AA9470_download_task[5] = D_09AE3D40_download_task;
+    D_09AA9470_download_task[6] = D_09AE7D40_download_task;
+    D_09AA9470_download_task[7] = D_09AEBD40_download_task;
     memset(D_09AA95C8_download_task, 0, 0x33C);
-    D_09AA9360_download_task.next = (Entry *)D_09AA95C8_download_task;
-    D_09AA95C8_download_task[0].next = &D_09AA95C8_download_task[1];
-    D_09AA95C8_download_task[1].next = &D_09AA95C8_download_task[2];
-    D_09AA95C8_download_task[0].data = D_09AB6B40_download_task;
-    D_09AA95C8_download_task[1].data = D_09ABEB40_download_task;
-    D_09AA95C8_download_task[2].data = D_09AC6B40_download_task;
+    D_09AA9360_download_task.unk0 = (Unk09AA9138 *)D_09AA95C8_download_task;
+    D_09AA95C8_download_task[0].unk0 = &D_09AA95C8_download_task[1];
+    D_09AA95C8_download_task[1].unk0 = &D_09AA95C8_download_task[2];
+    D_09AA95C8_download_task[0].unk10C = D_09AB6B40_download_task;
+    D_09AA95C8_download_task[1].unk10C = D_09ABEB40_download_task;
+    D_09AA95C8_download_task[2].unk10C = D_09AC6B40_download_task;
     memset(D_09AA95C0_download_task, 0, 0x2380);
-    D_09AA9250_download_task.next = (Entry *)D_09AA95C0_download_task;
+    D_09AA9250_download_task.unk0 = (Unk09AA9138 *)D_09AA95C0_download_task;
     for (i = 0; i < 31; i++) {
-        D_09AA95C0_download_task[i].next = &D_09AA95C0_download_task[i + 1];
+        D_09AA95C0_download_task[i].unk0 = &D_09AA95C0_download_task[i + 1];
     }
     memset(D_09AA94A8_download_task, 0, 0x114);
     memset(D_09AA94A0_download_task, 0, 0x2180);
-    D_09AA9140_download_task.next = D_09AA94A0_download_task;
+    D_09AA9140_download_task.unk0 = D_09AA94A0_download_task;
     D_09AA9138_download_task = D_09AA94A0_download_task;
     for (i = 0; i < 31; i++) {
-        D_09AA94A0_download_task[i].next = &D_09AA94A0_download_task[i + 1];
+        D_09AA94A0_download_task[i].unk0 = &D_09AA94A0_download_task[i + 1];
     }
     memset(D_09AA9490_download_task, 0, 0x2F80);
-    D_09AA8F18_download_task.next = (Entry *)D_09AA9490_download_task;
+    D_09AA8F18_download_task.unk0 = (Unk09AA9138 *)D_09AA9490_download_task;
     for (i = 0; i < 39; i++) {
-        D_09AA9490_download_task[i].next = &D_09AA9490_download_task[i + 1];
+        D_09AA9490_download_task[i].unk0 = &D_09AA9490_download_task[i + 1];
     }
     memset(D_09AA9498_download_task, 0, 0x20C0);
-    D_09AA9028_download_task.next = (Entry *)D_09AA9498_download_task;
+    D_09AA9028_download_task.unk0 = (Unk09AA9138 *)D_09AA9498_download_task;
     for (i = 0; i < 15; i++) {
-        D_09AA9498_download_task[i].next = &D_09AA9498_download_task[i + 1];
+        D_09AA9498_download_task[i].unk0 = &D_09AA9498_download_task[i + 1];
     }
     memset(D_09AA8F00_download_task, 0, 0x14);
     func_09A94168_download_task();
@@ -455,86 +411,86 @@ void func_09A66570_download_task(void) {
 }
 
 char *func_09A66580_download_task(void) {
-    Entry *e;
+    Unk09AA9138 *e;
     Request *r;
 
     e = func_09A659A0_download_task(&D_09AA9140_download_task, D_09AA9138_download_task);
-    r = (Request *)func_09A65810_download_task(&D_09AA8F18_download_task, e->name);
+    r = (Request *)func_09A65810_download_task(&D_09AA8F18_download_task, e->unk4);
     if (r == 0) {
         return 0;
     }
     func_09A68570_download_task();
-    r->used = 4;
+    r->unk104 = 4;
     if (e == D_09AA9138_download_task) {
         r->type = 6;
         r->unk10D = 1;
-        r->path = D_09AA9138_download_task->name;
-        r->flags = e->flags;
+        r->path = D_09AA9138_download_task->unk4;
+        r->unk108 = e->unk108;
     } else {
         r->type = 4;
         r->unk10D = 1;
-        r->path = D_09AA9138_download_task->name;
-        r->flags = e->flags;
+        r->path = D_09AA9138_download_task->unk4;
+        r->unk108 = e->unk108;
     }
-    return e->name;
+    return e->unk4;
 }
 
 s32 func_09A66660_download_task(void) {
-    Entry *e = D_09AA9138_download_task;
+    Unk09AA9138 *e = D_09AA9138_download_task;
 
     return e != func_09A659A0_download_task(&D_09AA9140_download_task, e);
 }
 
 char *func_09A66690_download_task(void) {
-    Entry *e;
+    Unk09AA9138 *e;
     Request *r;
 
     e = func_09A659C8_download_task(&D_09AA9140_download_task, D_09AA9138_download_task);
-    r = (Request *)func_09A65810_download_task(&D_09AA8F18_download_task, e->name);
+    r = (Request *)func_09A65810_download_task(&D_09AA8F18_download_task, e->unk4);
     if (r == 0) {
         return 0;
     }
     func_09A68570_download_task();
-    r->used = 4;
+    r->unk104 = 4;
     if (e == D_09AA9138_download_task) {
         r->type = 6;
         r->unk10D = 1;
-        r->path = D_09AA9138_download_task->name;
-        r->flags = e->flags;
+        r->path = D_09AA9138_download_task->unk4;
+        r->unk108 = e->unk108;
     } else {
         r->type = 5;
         r->unk10D = 1;
-        r->path = e->name;
-        r->flags = e->flags;
+        r->path = e->unk4;
+        r->unk108 = e->unk108;
     }
-    return e->name;
+    return e->unk4;
 }
 
 s32 func_09A66770_download_task(void) {
-    Entry *e = D_09AA9138_download_task;
+    Unk09AA9138 *e = D_09AA9138_download_task;
 
     return e != func_09A659C8_download_task(&D_09AA9140_download_task, e);
 }
 
 static Unk09A65AC8_2 *func_09A667A0_download_task(void) {
-    return &D_09AA9138_download_task->flags;
+    return &D_09AA9138_download_task->unk108;
 }
 
 char *func_09A667B0_download_task(void) {
     Request *r;
 
-    r = (Request *)func_09A65810_download_task(&D_09AA8F18_download_task, D_09AA9138_download_task->name);
+    r = (Request *)func_09A65810_download_task(&D_09AA8F18_download_task, D_09AA9138_download_task->unk4);
     if (r == 0) {
         return 0;
     }
     func_09A68570_download_task();
-    r->used = 4;
+    r->unk104 = 4;
     r->type = 6;
     r->unk10D = 1;
-    r->path = D_09AA9138_download_task->name;
-    r->flags.unk0 = ++D_09AA8F10_download_task;
-    r->flags.unk1 = func_09A667A0_download_task()->unk1;
-    return D_09AA9138_download_task->name;
+    r->path = D_09AA9138_download_task->unk4;
+    r->unk108.unk0 = ++D_09AA8F10_download_task;
+    r->unk108.unk1 = func_09A667A0_download_task()->unk1;
+    return D_09AA9138_download_task->unk4;
 }
 
 s32 func_09A66858_download_task(void) {
@@ -546,11 +502,11 @@ s32 func_09A66858_download_task(void) {
 }
 
 char *func_09A668A8_download_task(void) {
-    return D_09AA9138_download_task->name;
+    return D_09AA9138_download_task->unk4;
 }
 
 char *func_09A668B8_download_task(void) {
-    return ((Cookie *)D_09AA9028_download_task.next)->data;
+    return ((Unk09AEFD40 *)D_09AA9028_download_task.unk0)->unk10C;
 }
 
 s32 func_09A668C8_download_task(void) {
@@ -572,12 +528,12 @@ s32 func_09A66940_download_task(char **name) {
         return 0;
     }
     func_09A68570_download_task();
-    r->used = 4;
+    r->unk104 = 4;
     r->type = 1;
     r->unk10D = 1;
     r->path = func_09A668A8_download_task();
-    r->flags.unk0 = ++D_09AA8F10_download_task;
-    r->flags.unk1 = 0;
+    r->unk108.unk0 = ++D_09AA8F10_download_task;
+    r->unk108.unk1 = 0;
     return 1;
 }
 
@@ -589,13 +545,13 @@ s32 func_09A669C8_download_task(char **name) {
         return 0;
     }
     func_09A68570_download_task();
-    r->used = 4;
+    r->unk104 = 4;
     r->type = 3;
     r->unk10D = 1;
     r->path = func_09A668A8_download_task();
-    r->flags.unk0 = ++D_09AA8F10_download_task;
-    r->flags.unk1 = 0;
-    func_09A65BA8_download_task(&r->flags, 1, 1);
+    r->unk108.unk0 = ++D_09AA8F10_download_task;
+    r->unk108.unk1 = 0;
+    func_09A65BA8_download_task(&r->unk108, 1, 1);
     return 1;
 }
 
@@ -680,13 +636,13 @@ s32 func_09A66E38_download_task(char **name) {
     if (r == 0) {
         return 0;
     }
-    r->used = 4;
+    r->unk104 = 4;
     r->type = 1;
     r->unk10D = 2;
     r->path = func_09A668A8_download_task();
-    r->flags = *func_09A667A0_download_task();
+    r->unk108 = *func_09A667A0_download_task();
     if (func_09A94AD0_download_task(*name) == 0) {
-        r->used = 6;
+        r->unk104 = 6;
         r->unk128 = 1;
         r->unk12C = 0;
     }
@@ -700,18 +656,18 @@ s32 func_09A66EE0_download_task(char **name, u8 *data, s32 size) {
         return 0;
     }
     func_09A68570_download_task();
-    r->used = 4;
+    r->unk104 = 4;
     r->type = 3;
     r->unk10D = 3;
     r->path = func_09A668A8_download_task();
-    r->flags = *func_09A667A0_download_task();
+    r->unk108 = *func_09A667A0_download_task();
     r->unk11C = data;
     r->unk124 = size;
     return 1;
 }
 
-Entry *func_09A66F80_download_task(char *name, s32 type, Unk09A65AC8_2 *flags) {
-    Entry *e;
+Unk09AA9138 *func_09A66F80_download_task(char *name, s32 type, Unk09A65AC8_2 *flags) {
+    Unk09AA9138 *e;
 
     switch (func_09A94A60_download_task(name)) {
     case 4:
@@ -747,21 +703,21 @@ Entry *func_09A66F80_download_task(char *name, s32 type, Unk09A65AC8_2 *flags) {
     if (e == 0) {
         e = func_09A65D90_download_task(&D_09AA9360_download_task, name);
         if (e == 0) {
-            func_09A65E08_download_task((Buffer *)func_09A65CC0_download_task(&D_09AA9360_download_task));
+            func_09A65E08_download_task((Unk09AF9280 *)func_09A65CC0_download_task(&D_09AA9360_download_task));
             e = func_09A65D90_download_task(&D_09AA9360_download_task, name);
         }
     }
-    e->used = 3;
+    e->unk104 = 3;
     return e;
 }
 
-Entry *func_09A670C0_download_task(char *name, s32 arg1, Unk09A65AC8_2 *flags) {
-    Entry *e = func_09A65BF8_download_task(&D_09AA9250_download_task, name);
+Unk09AA9138 *func_09A670C0_download_task(char *name, s32 arg1, Unk09A65AC8_2 *flags) {
+    Unk09AA9138 *e = func_09A65BF8_download_task(&D_09AA9250_download_task, name);
 
     if (e != 0) {
-        if (e->used == 5) {
-            if (D_09AA8F11_download_task != 0 && e->flags.unk0 != flags->unk0) {
-                func_09A65E50_download_task((Job *)e);
+        if (e->unk104 == 5) {
+            if (D_09AA8F11_download_task != 0 && e->unk108.unk0 != flags->unk0) {
+                func_09A65E50_download_task((Unk09AF6F00 *)e);
                 return 0;
             }
             return e;
@@ -771,28 +727,28 @@ Entry *func_09A670C0_download_task(char *name, s32 arg1, Unk09A65AC8_2 *flags) {
     if (e == 0) {
         e = func_09A65D90_download_task(&D_09AA9250_download_task, name);
         if (e == 0) {
-            func_09A65E50_download_task((Job *)func_09A65CC0_download_task(&D_09AA9250_download_task));
+            func_09A65E50_download_task((Unk09AF6F00 *)func_09A65CC0_download_task(&D_09AA9250_download_task));
             e = func_09A65D90_download_task(&D_09AA9250_download_task, name);
         }
     }
-    e->used = 3;
+    e->unk104 = 3;
     return e;
 }
 
-void func_09A671A0_download_task(Entry *list) {
-    Entry *e;
+void func_09A671A0_download_task(Unk09AA9138 *list) {
+    Unk09AA9138 *e;
 
     for (e = func_09A65CC0_download_task(list); e != 0; e = func_09A65CC0_download_task(list)) {
-        func_09A65E50_download_task((Job *)e);
+        func_09A65E50_download_task((Unk09AF6F00 *)e);
     }
 }
 
-s32 func_09A671F0_download_task(Job *job) {
+s32 func_09A671F0_download_task(Unk09AF6F00 *job) {
     s32 r;
-    Entry *e;
+    Unk09AA9138 *e;
 
     while (1) {
-        switch (func_09A94AD0_download_task(job->name)) {
+        switch (func_09A94AD0_download_task(job->unk4)) {
         case 2:
             r = func_09A792F0_download_task(job->unk10C, job->unk110, 0, &job->unk118, &job->unk11A);
             break;
@@ -811,20 +767,20 @@ s32 func_09A671F0_download_task(Job *job) {
         case -1:
             e = func_09A65CC0_download_task(&D_09AA9250_download_task);
             if (e == 0) {
-                job->used = 6;
+                job->unk104 = 6;
                 job->unk114 = 0;
                 return 5;
             }
-            if (e->flags.unk0 == func_09A667A0_download_task()->unk0) {
-                job->used = 6;
+            if (e->unk108.unk0 == func_09A667A0_download_task()->unk0) {
+                job->unk104 = 6;
                 job->unk114 = 0;
                 return 5;
             }
-            func_09A65E50_download_task((Job *)e);
+            func_09A65E50_download_task((Unk09AF6F00 *)e);
             break;
         case -2:
         case -3:
-            job->used = 6;
+            job->unk104 = 6;
             job->unk114 = 0;
             return 5;
         default:
@@ -949,7 +905,7 @@ void func_09A67618_download_task(Request *r) {
     }
     switch (t->unk02C) {
     case 0:
-        r->used = 5;
+        r->unk104 = 5;
         r->unk11C = t->unk008;
         r->unk124 = t->unk020;
         r->unk128 = 0;
@@ -959,20 +915,20 @@ void func_09A67618_download_task(Request *r) {
             if (t->unk02D == 0) {
                 t->unk02D = func_09A67350_download_task(r);
             }
-            func_09A65BA8_download_task(&r->flags, 8, 0);
-            func_09A65BA8_download_task(&r->flags, 4, 0);
-            func_09A65BA8_download_task(&r->flags, 0x10, 0);
+            func_09A65BA8_download_task(&r->unk108, 8, 0);
+            func_09A65BA8_download_task(&r->unk108, 4, 0);
+            func_09A65BA8_download_task(&r->unk108, 0x10, 0);
             switch (t->unk02D) {
             case 2:
-                func_09A65BA8_download_task(&r->flags, 8, 1);
+                func_09A65BA8_download_task(&r->unk108, 8, 1);
                 func_09A95218_download_task(r->unk11C, t->unk00C);
                 break;
             case 1:
             default:
-                func_09A65BA8_download_task(&r->flags, 4, 1);
+                func_09A65BA8_download_task(&r->unk108, 4, 1);
                 break;
             case 3:
-                func_09A65BA8_download_task(&r->flags, 0x10, 1);
+                func_09A65BA8_download_task(&r->unk108, 0x10, 1);
                 break;
             }
         }
@@ -981,18 +937,18 @@ void func_09A67618_download_task(Request *r) {
         }
         break;
     case 4:
-        r->used = 6;
+        r->unk104 = 6;
         r->unk128 = 2;
         r->unk12C = t->unk028;
         break;
     case 5:
     case 7:
-        r->used = 6;
+        r->unk104 = 6;
         r->unk128 = 3;
         r->unk12C = t->unk028;
         break;
     case 6:
-        r->used = 6;
+        r->unk104 = 6;
         r->unk128 = 4;
         r->unk12C = t->unk028;
         break;
@@ -1000,12 +956,12 @@ void func_09A67618_download_task(Request *r) {
     case 2:
     case 3:
     case 8:
-        r->used = 6;
+        r->unk104 = 6;
         r->unk128 = 1;
         r->unk12C = t->unk028;
         break;
     case 9:
-        r->used = 7;
+        r->unk104 = 7;
         r->unk128 = 6;
         r->unk12C = t->unk028;
         break;

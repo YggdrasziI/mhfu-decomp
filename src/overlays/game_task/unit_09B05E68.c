@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B05E68_game_task.
  */
+#include "unk_track.h"
 #include "unk_objects.h"
 
 /* func_09B05E68_game_task (game_task.ovl, ULES01213) */
@@ -10,33 +11,17 @@ typedef short s16;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Key {
-    f32 time;
-    s16 v[3];
-} Key;
-
-typedef struct Track {
-    f32 t;
-    f32 end;
-    f32 len;
-    s16 idx;
-    s16 done;
-    s16 d[3];
-    Key *keys;
-} Track;
-
-extern Track D_09C12550_game_task;
-extern Track D_09C12590_game_task;
-
-static inline void step(Unk09AC46B0 *o, Track *s, f32 k) {
-    o->unk1F0 += (s16)(s->d[0] * (k / s->len));
-    o->unk1F4 += (s16)(s->d[1] * (k / s->len));
-    o->unk1F8 += (s16)(s->d[2] * (k / s->len));
+extern Unk09C12550 D_09C12550_game_task;
+extern Unk09C12550 D_09C12590_game_task;
+static inline void step(Unk09AC46B0 *o, Unk09C12550 *s, f32 k) {
+    o->unk1F0 += (s16)(s->unk10[0] * (k / s->unk8));
+    o->unk1F4 += (s16)(s->unk10[1] * (k / s->unk8));
+    o->unk1F8 += (s16)(s->unk10[2] * (k / s->unk8));
 }
 
 void func_09B05E68_game_task(Unk09AC46B0 *o, s8 sel) {
-    Track *s;
-    Key *keys;
+    Unk09C12550 *s;
+    Unk09C12550_18 *keys;
     f32 r;
     f32 n;
 
@@ -49,33 +34,33 @@ void func_09B05E68_game_task(Unk09AC46B0 *o, s8 sel) {
         s = &D_09C12590_game_task;
         break;
     }
-    if (s->keys == 0 || s->done == 1) {
+    if (s->unk18 == 0 || s->unkE == 1) {
         return;
     }
-    s->t += 1.0f;
-    if (s->t < s->end) {
+    s->unk0 += 1.0f;
+    if (s->unk0 < s->unk4) {
         step(o, s, 1.0f);
         return;
     }
-    r = s->t - s->end;
-    keys = s->keys;
+    r = s->unk0 - s->unk4;
+    keys = s->unk18;
     if (r == 0.0f) {
         step(o, s, 1.0f);
     } else {
         step(o, s, r);
     }
-    s->idx++;
-    n = keys[s->idx + 1].time;
-    s->end = n;
+    s->unkC++;
+    n = keys[s->unkC + 1].unk0;
+    s->unk4 = n;
     if (n == -1.0f) {
-        s->done = 1;
+        s->unkE = 1;
         return;
     }
-    s->end = n / 2.0f;
-    s->len = s->end - keys[s->idx].time / 2.0f;
-    s->d[0] = keys[s->idx + 1].v[0] - keys[s->idx].v[0];
-    s->d[1] = keys[s->idx + 1].v[1] - keys[s->idx].v[1];
-    s->d[2] = keys[s->idx + 1].v[2] - keys[s->idx].v[2];
+    s->unk4 = n / 2.0f;
+    s->unk8 = s->unk4 - keys[s->unkC].unk0 / 2.0f;
+    s->unk10[0] = keys[s->unkC + 1].unk4[0] - keys[s->unkC].unk4[0];
+    s->unk10[1] = keys[s->unkC + 1].unk4[1] - keys[s->unkC].unk4[1];
+    s->unk10[2] = keys[s->unkC + 1].unk4[2] - keys[s->unkC].unk4[2];
     if (r > 0.0f) {
         step(o, s, r);
     }

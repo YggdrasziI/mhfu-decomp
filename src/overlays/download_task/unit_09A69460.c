@@ -26,15 +26,8 @@ typedef struct {
     s32 pad[11];
 } CharInfo;
 
-typedef struct {
-    s32 format;        /* 0x00 */
-    s32 x, y;          /* 0x04 */
-    u16 width, height; /* 0x0C */
-    u16 bytesPerLine;  /* 0x10 */
-    u16 pad;
-    void *buffer;      /* 0x14 */
-} GlyphImage;
-
+extern Unk09AACBC8 D_09AACBC8_download_task;
+extern Unk09AA95E8 D_09AA95E8_download_task;
 extern void func_09A69140_download_task(char *);
 extern s32 func_09A68B68_download_task(s32, s32);
 extern s32 func_09A68B18_download_task(s32);
@@ -52,7 +45,7 @@ static void func_09A69150_download_task(Unk09AA9710 *p, s32 glyph, s32 kind, f32
 }
 extern void func_09A68E30_download_task(Unk09AA9710 *, u32, s32);
 extern s32 sceFontGetCharInfo(s32, s32, CharInfo *);
-extern s32 sceFontGetCharGlyphImage(s32, s32, GlyphImage *);
+extern s32 sceFontGetCharGlyphImage(s32, s32, Unk09AACBC8 *);
 extern int printf(char *, ...);
 
 extern f32 D_09AA9708_download_task;
@@ -66,11 +59,6 @@ extern Unk09AAB720 *D_09AAB710_download_task; /* oldest */
 
 extern s32 D_09AA96F0_download_task;
 extern char *D_09AA95D0_download_task;
-extern s32 D_09AA95FC_download_task;
-extern GlyphImage D_09AACBC8_download_task;
-extern s32 D_09AACBCC_download_task;  /* .x */
-extern s32 D_09AACBD0_download_task;  /* .y */
-extern void *D_09AACBDC_download_task; /* .buffer */
 extern char D_09A9D748_download_task[];
 extern char D_09A9D778_download_task[];
 
@@ -182,13 +170,13 @@ void func_09A69460_download_task(const u8 *str, u32 color, s32 arg2, s32 utf8, f
                 }
                 g->unk1 = g->unk4 / 110;
                 g->unk2 = g->unk4 % 110;
-                D_09AACBDC_download_task = D_09AA95D0_download_task + (g->unk1 << 15);
+                D_09AACBC8_download_task.unk14 = D_09AA95D0_download_task + (g->unk1 << 15);
                 if (info.bitmapLeft < 0) {
                     info.bitmapLeft = 0;
                 }
                 cell = g->unk2;
-                D_09AACBCC_download_task = ((info.bitmapLeft + (cell % 11) * 22) << 6) + 0x40;
-                D_09AACBD0_download_task = (((cell / 11) * 24) << 6) + (D_09AA95FC_download_task - (info.bitmapTop << 6));
+                D_09AACBC8_download_task.unk4 = ((info.bitmapLeft + (cell % 11) * 22) << 6) + 0x40;
+                D_09AACBC8_download_task.unk8 = (((cell / 11) * 24) << 6) + (D_09AA95E8_download_task.unk14 - (info.bitmapTop << 6));
                 err = sceFontGetCharGlyphImage(D_09AA96F0_download_task, ucs, &D_09AACBC8_download_task);
                 if (err != 0) {
                     printf(D_09A9D778_download_task, err);
@@ -196,7 +184,7 @@ void func_09A69460_download_task(const u8 *str, u32 color, s32 arg2, s32 utf8, f
                 }
                 k = (u8) kind;
                 if (k == 1) {
-                    D_09AACBCC_download_task += 0x40;
+                    D_09AACBC8_download_task.unk4 += 0x40;
                     err = sceFontGetCharGlyphImage(D_09AA96F0_download_task, ucs, &D_09AACBC8_download_task);
                     if (err != 0) {
                         printf(D_09A9D778_download_task, err);

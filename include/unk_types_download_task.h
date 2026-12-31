@@ -128,4 +128,139 @@ typedef struct Unk09AA8F18 {
     /* 0x12C */ int unk12C; /* code */
 } Unk09AA8F18; /* 0x130 bytes */
 
+/* lists of the browser: the head of an entry, a cookie, a job, a buffer */
+typedef struct Unk09AEFD40 {
+    /* 0x0 */ struct Unk09AEFD40 *unk0; /* next */
+    /* 0x4 */ char unk4[0x100]; /* name */
+    /* 0x104 */ int unk104; /* used */
+    /* 0x108 */ Unk09A65AC8_2 unk108; /* flags */
+    /* 0x10A */ char unk10A[2];
+    /* 0x10C */ char unk10C[0x100]; /* data */
+} Unk09AEFD40; /* 0x20C bytes */
+
+typedef struct Unk09AF6F00 {
+    /* 0x0 */ struct Unk09AF6F00 *unk0; /* next */
+    /* 0x4 */ char unk4[0x100]; /* name */
+    /* 0x104 */ int unk104; /* used */
+    /* 0x108 */ Unk09A65AC8_2 unk108; /* flags */
+    /* 0x10C */ void *unk10C;
+    /* 0x110 */ int unk110;
+    /* 0x114 */ void *unk114;
+    /* 0x118 */ unsigned short unk118;
+    /* 0x11A */ unsigned short unk11A;
+} Unk09AF6F00; /* 0x11C bytes */
+
+typedef struct Unk09AF9280 {
+    /* 0x0 */ struct Unk09AF9280 *unk0; /* next */
+    /* 0x4 */ char unk4[0x100]; /* name */
+    /* 0x104 */ int unk104; /* used */
+    /* 0x108 */ Unk09A65AC8_2 unk108; /* flags */
+    /* 0x10C */ char *unk10C; /* data */
+    /* 0x110 */ int unk110;
+} Unk09AF9280; /* 0x114 bytes */
+
+typedef struct Unk09AA9138 {
+    /* 0x0 */ struct Unk09AA9138 *unk0; /* next */
+    /* 0x4 */ char unk4[0x100]; /* name */
+    /* 0x104 */ int unk104; /* used */
+    /* 0x108 */ Unk09A65AC8_2 unk108; /* flags */
+} Unk09AA9138; /* 0x10C bytes */
+
+/* the reader of PNG images, D_09AA8CB0: its stream of zlib, the row in progress, the whole */
+typedef struct Unk09AA8CB0_30 {
+    /* 0x0 */ unsigned char *unk0; /* next_in */
+    /* 0x4 */ unsigned int unk4; /* avail_in */
+    /* 0x8 */ unsigned int unk8; /* total_in */
+    /* 0xC */ unsigned char *unkC; /* next_out */
+    /* 0x10 */ unsigned int unk10; /* avail_out */
+    /* 0x14 */ char unk14[0x14];
+    /* 0x28 */ void *unk28; /* opaque */
+    /* 0x2C */ char unk2C[0xC];
+} Unk09AA8CB0_30; /* 0x38 bytes */
+
+typedef struct Unk09AA8CB0_90 {
+    /* 0x0 */ unsigned int unk0; /* width */
+    /* 0x4 */ unsigned int unk4; /* rowbytes */
+    /* 0x8 */ unsigned char unk8; /* color_type */
+    /* 0x9 */ unsigned char unk9; /* bit_depth */
+    /* 0xA */ unsigned char unkA; /* channels */
+    /* 0xB */ unsigned char unkB; /* pixel_depth */
+} Unk09AA8CB0_90; /* 0xC bytes */
+
+typedef struct Unk09AA8CB0 {
+    /* 0x0 */ int unk0; /* avail: input bytes left */
+    /* 0x4 */ int unk4; /* size */
+    /* 0x8 */ unsigned char *unk8; /* ptr: last bytes read */
+    /* 0xC */ signed char unkC; /* err */
+    /* 0x10 */ unsigned int unk10; /* width */
+    /* 0x14 */ unsigned int unk14; /* height */
+    /* 0x18 */ unsigned int unk18; /* tex_width */
+    /* 0x1C */ unsigned int unk1C; /* tex_height */
+    /* 0x20 */ unsigned char unk20; /* bit_depth */
+    /* 0x21 */ unsigned char unk21; /* color_type */
+    /* 0x22 */ unsigned char unk22; /* compression */
+    /* 0x23 */ unsigned char unk23; /* filter */
+    /* 0x24 */ unsigned char unk24; /* interlace */
+    /* 0x25 */ unsigned char unk25; /* channels */
+    /* 0x26 */ unsigned char unk26; /* pixel_depth */
+    /* 0x28 */ unsigned int unk28; /* rowbytes */
+    /* 0x2C */ unsigned char unk2C; /* has_trans */
+    /* 0x2D */ unsigned char unk2D; /* trans_r */
+    /* 0x2E */ unsigned char unk2E; /* trans_g */
+    /* 0x2F */ unsigned char unk2F; /* trans_b */
+    /* 0x30 */ Unk09AA8CB0_30 unk30; /* zs */
+    /* 0x68 */ unsigned char *unk68; /* zbuf */
+    /* 0x6C */ unsigned int unk6C; /* zbuf_size */
+    /* 0x70 */ unsigned int unk70; /* num_rows */
+    /* 0x74 */ unsigned int unk74; /* row_width */
+    /* 0x78 */ unsigned int unk78; /* irowbytes */
+    /* 0x7C */ unsigned char *unk7C; /* big_row_buf */
+    /* 0x80 */ signed char *unk80; /* row_buf */
+    /* 0x84 */ unsigned char *unk84; /* prev_row */
+    /* 0x88 */ unsigned int unk88;
+    /* 0x8C */ unsigned int unk8C; /* idat_size */
+    /* 0x90 */ Unk09AA8CB0_90 unk90; /* row_info */
+    /* 0x9C */ unsigned int unk9C; /* row_number */
+    /* 0xA0 */ unsigned char *unkA0; /* base */
+    /* 0xA4 */ unsigned char unkA4; /* row_init */
+    /* 0xA8 */ unsigned char *unkA8; /* palette */
+    /* 0xAC */ unsigned char *unkAC; /* trans */
+    /* 0xB0 */ unsigned short unkB0; /* num_palette */
+    /* 0xB2 */ unsigned short unkB2; /* num_trans */
+} Unk09AA8CB0; /* 0xB4 bytes */
+
+/* what sceFontGetFontInfo writes, D_09AA95E8 */
+typedef struct Unk09AA95E8 {
+    char unk0[0x14];
+    /* 0x14 */ int unk14;
+    char unk18[0xF0];
+} Unk09AA95E8; /* 0x108 bytes */
+
+/* the image given to sceFontGetCharGlyphImage, D_09AACBC8 */
+typedef struct Unk09AACBC8 {
+    /* 0x0 */ int unk0; /* format */
+    /* 0x4 */ int unk4; /* x */
+    /* 0x8 */ int unk8; /* y */
+    /* 0xC */ short unkC; /* width */
+    /* 0xE */ short unkE; /* height */
+    /* 0x10 */ short unk10; /* bytes of a line */
+    /* 0x12 */ short unk12;
+    /* 0x14 */ void *unk14; /* buffer */
+} Unk09AACBC8; /* 0x18 bytes */
+
+/* the pad as the browser reads it; D_09B895C0[2] */
+typedef struct Unk09B895C0 {
+    /* 0x0 */ unsigned short unk0;
+    /* 0x2 */ unsigned short unk2;
+    /* 0x4 */ unsigned short unk4;
+    /* 0x6 */ unsigned short unk6;
+    /* 0x8 */ unsigned char unk8; /* how far the stick is pushed, 0 to 3 */
+    char pad9[0x1];
+    /* 0xA */ signed char unkA; /* the stick */
+    /* 0xB */ signed char unkB;
+    /* 0xC */ unsigned char unkC;
+    /* 0xD */ unsigned char unkD;
+    char padE[0x2];
+} Unk09B895C0; /* 0x10 bytes */
+
 #endif

@@ -8,17 +8,10 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    char name[0x26];
-} Name;
+#include "unk_types_download_task.h"
 
-typedef struct {
-    char pad[0x9C];
-    Name names[1];
-} NameTable;
-
-extern NameTable D_09AAD728_download_task;
+extern Unk09AAD728 D_09AAD728_download_task;
 
 char *func_09A6AFD0_download_task(s32 arg0) {
-    return D_09AAD728_download_task.names[arg0].name;
+    return D_09AAD728_download_task.unk9C[arg0];
 }

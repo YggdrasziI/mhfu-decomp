@@ -11,6 +11,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
+extern char *D_09AA9470_download_task[8];
 extern void func_09A940F8_download_task(char *, char *);
 extern char *func_09A668A8_download_task(void);
 extern char *func_09A94688_download_task(char *, char *);
@@ -20,7 +21,6 @@ extern void func_09A67820_download_task(Unk09AACBE0 *, char *, char *, s32, char
 extern s32 func_09A94A60_download_task(char *);
 extern s32 func_09A69CD8_download_task(void);
 extern Unk09AA8F18 *func_09A670C0_download_task(char *, s32, Unk09A65AC8_2 *);
-extern s32 D_09AA9470_download_task[];
 
 void func_09A67A40_download_task(Unk09AA8F18 *e) {
     char name[0x100];
