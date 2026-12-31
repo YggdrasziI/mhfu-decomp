@@ -7,26 +7,27 @@ typedef unsigned int u32;
 
 /* virtual table: type, zero, functions */
 typedef struct {
-    u32 unk0;
+    void *unk0;
     u32 unk4;
     void *unk8[2];
 } UnkRec10;
 
-extern u32 D_08933188[2];
+extern void *D_08933188[2];
+extern void *D_0893329C[5];
 extern char func_0890BE00[];
 extern char func_0890BE48[];
 extern char func_0890CB64[];
 extern char func_0890D950[];
 
 UnkRec10 D_089BAEDC = {
-    (u32)D_08933188, 0x00000000,
+    D_08933188, 0x00000000,
     {
         func_0890BE00, func_0890BE48,
     },
 };
 
 UnkRec10 D_089BAEEC = {
-    0x089332A8, 0x00000000,
+    &D_0893329C[3], 0x00000000,
     {
         func_0890CB64, func_0890D950,
     },

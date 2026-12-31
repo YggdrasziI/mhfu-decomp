@@ -54,14 +54,8 @@ extern u16 D_089ACAC0[];
 extern u16 D_089ACAD0[];
 extern Pair D_089ACAA0[];
 extern Pair D_089ACAA2[];
-extern u16 D_089ACAD4;
-extern u16 D_089ACAD6;
-extern u16 D_089ACADA;
-extern u16 D_089ACADC;
-extern u16 D_089ACADE;
-extern u16 D_089ACAE0;
-extern u16 D_089ACAE2;
-extern u16 D_089AC578;
+extern u16 D_089ACAD8[];
+extern u16 D_089AC564[];
 extern s16 D_09A67D80_edit_task;
 extern s16 D_09A67D82_edit_task;
 extern s16 D_09A67D84_edit_task;
@@ -171,18 +165,18 @@ void Unk089BAA80::func_09A61E28_edit_task(u8 full) {
     func_08890DE8(D_08A631A8, 14, 14);
     func_08827918(D_089CBBEC, D_09A67D84_edit_task, D_09A67D86_edit_task + 0xe, func_0885151C(D_089CC438, D_089ACAD0[info->unk13]), 14, 16);
     func_0882E604(D_089CBBEC, D_09A67D88_edit_task, D_09A67D8A_edit_task + 0xe, D_09A67D8C_edit_task, D_09A67DA0_edit_task, D_09A67DA1_edit_task, D_09A67DA2_edit_task, D_09A67DA3_edit_task);
-    sprintf(buf, func_0885151C(D_089CC438, D_089ACAD4), info->unk15 + 1);
+    sprintf(buf, func_0885151C(D_089CC438, D_089ACAD0[2]), info->unk15 + 1);
     func_08827918(D_089CBBEC, D_09A67D84_edit_task, D_09A67D86_edit_task + 0x1c, buf, 14, 16);
     func_0882E604(D_089CBBEC, D_09A67D88_edit_task, D_09A67D8A_edit_task + 0x1c, D_09A67D8C_edit_task, D_09A67DA0_edit_task, D_09A67DA1_edit_task, D_09A67DA2_edit_task, D_09A67DA3_edit_task);
-    sprintf(buf, func_0885151C(D_089CC438, D_089ACAD4), info->unk16 + 1);
+    sprintf(buf, func_0885151C(D_089CC438, D_089ACAD0[2]), info->unk16 + 1);
     func_08827918(D_089CBBEC, D_09A67D84_edit_task, D_09A67D86_edit_task + 0x2a, buf, 14, 16);
     func_0882E604(D_089CBBEC, D_09A67D88_edit_task, D_09A67D8A_edit_task + 0x2a, D_09A67D8C_edit_task, D_09A67DA0_edit_task, D_09A67DA1_edit_task, D_09A67DA2_edit_task, D_09A67DA3_edit_task);
-    sprintf(buf, func_0885151C(D_089CC438, D_089ACAD4), info->unk17 + 1);
+    sprintf(buf, func_0885151C(D_089CC438, D_089ACAD0[2]), info->unk17 + 1);
     func_08827918(D_089CBBEC, D_09A67D84_edit_task, D_09A67D86_edit_task + 0x38, buf, 14, 16);
     func_0882E604(D_089CBBEC, D_09A67D88_edit_task, D_09A67D8A_edit_task + 0x38, D_09A67D8C_edit_task, D_09A67DA0_edit_task, D_09A67DA1_edit_task, D_09A67DA2_edit_task, D_09A67DA3_edit_task);
     sprintf(buf, D_09A67DE0_edit_task, info->color.c.r, info->color.c.g, info->color.c.b);
     func_08827918(D_089CBBEC, D_09A67D84_edit_task, D_09A67D86_edit_task + 0x46, buf, 14, 16);
-    sprintf(buf, func_0885151C(D_089CC438, D_089ACAD4), info->unk14 + 1);
+    sprintf(buf, func_0885151C(D_089CC438, D_089ACAD0[2]), info->unk14 + 1);
     func_08827918(D_089CBBEC, D_09A67D84_edit_task, D_09A67D86_edit_task + 0x54, buf, 14, 16);
     func_0882E604(D_089CBBEC, D_09A67D88_edit_task, D_09A67D8A_edit_task + 0x54, D_09A67D8C_edit_task, D_09A67DA0_edit_task, D_09A67DA1_edit_task, D_09A67DA2_edit_task, D_09A67DA3_edit_task);
     if (full == 0) {
@@ -219,7 +213,7 @@ void Unk089BAA80::func_09A61E28_edit_task(u8 full) {
             func_0882D6F0(D_089CBBEC, D_09A67DC4_edit_task + 1 + D_09A67DCA_edit_task * j, D_09A67DC6_edit_task + 1, D_09A67DC8_edit_task - 2, D_09A67DC8_edit_task - 2,
                           D_09A66D80_edit_task[j].r, D_09A66D80_edit_task[j].g, D_09A66D80_edit_task[j].b);
         }
-        func_08891474(D_08A631A8, D_09A67DD4_edit_task, D_09A67DD6_edit_task, func_0885151C(D_089CC438, D_089AC578));
+        func_08891474(D_08A631A8, D_09A67DD4_edit_task, D_09A67DD6_edit_task, func_0885151C(D_089CC438, D_089AC564[10]));
         if (this->unk24 == 4) {
             func_08832684(D_089CBBEC, D_09A67DD4_edit_task - 4, D_09A67DD6_edit_task - 4, D_09A67DD8_edit_task, D_09A67DDA_edit_task, 0xFF);
         } else {
@@ -229,29 +223,29 @@ void Unk089BAA80::func_09A61E28_edit_task(u8 full) {
         break;
     case 5:
         func_0882DCA0(D_089CBBEC, D_09A67DB0_edit_task, D_09A67DB2_edit_task, D_09A67DB4_edit_task, D_09A67DB6_edit_task, 0xFF);
-        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_0885151C(D_089CC438, D_089ACAD6), 14);
+        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_0885151C(D_089CC438, D_089ACAD0[3]), 14);
         func_088BA2E0(D_09A67D9A_edit_task, D_09A67D98_edit_task + 0x20, this->unk29, 1);
         break;
     case 7:
         func_0882DCA0(D_089CBBEC, D_09A67DB0_edit_task, D_09A67DB2_edit_task, D_09A67DB4_edit_task, D_09A67DB6_edit_task, 0xFF);
-        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_0885151C(D_089CC438, D_089ACADA), 14);
-        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task + 0x20, func_0885151C(D_089CC438, D_089ACADE), 14);
+        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_0885151C(D_089CC438, D_089ACAD8[1]), 14);
+        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task + 0x20, func_0885151C(D_089CC438, D_089ACAD8[3]), 14);
         break;
     case 8:
         func_0882DCA0(D_089CBBEC, D_09A67DB0_edit_task, D_09A67DB2_edit_task, D_09A67DB4_edit_task, D_09A67DB6_edit_task, 0xFF);
-        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_0885151C(D_089CC438, D_089ACADC), 14);
-        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task + 0x20, func_0885151C(D_089CC438, D_089ACADE), 14);
+        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_0885151C(D_089CC438, D_089ACAD8[2]), 14);
+        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task + 0x20, func_0885151C(D_089CC438, D_089ACAD8[3]), 14);
         break;
     case 4:
     case 10:
         func_0882DCA0(D_089CBBEC, D_09A67DB0_edit_task, D_09A67DB2_edit_task, D_09A67DB4_edit_task, D_09A67DB6_edit_task, 0xFF);
-        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_0885151C(D_089CC438, D_089ACAE0), 14);
+        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_0885151C(D_089CC438, D_089ACAD8[4]), 14);
         func_088BA2E0(D_09A67D9A_edit_task, D_09A67D98_edit_task + 0x20, this->unk29, 1);
         break;
     case 6:
     case 9:
         func_0882DCA0(D_089CBBEC, D_09A67DB0_edit_task, D_09A67DB2_edit_task, D_09A67DB4_edit_task, D_09A67DB6_edit_task, 0xFF);
-        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_0885151C(D_089CC438, D_089ACAE2), 14);
+        func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_0885151C(D_089CC438, D_089ACAD8[5]), 14);
         func_088BA2E0(D_09A67D9A_edit_task, D_09A67D98_edit_task + 0x20, this->unk29, 1);
         break;
     default:

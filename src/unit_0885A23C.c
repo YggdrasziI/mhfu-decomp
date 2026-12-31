@@ -36,17 +36,7 @@ typedef struct {
     s32 x20;
 } Banner;
 
-extern u16 D_0899D144;
-extern u16 D_0899D146;
-extern u16 D_0899D148;
-extern u16 D_0899D14A;
-extern u8 D_0899D14C;
-extern u8 D_0899D14D;
-extern u8 D_0899D14E;
-extern u8 D_0899D14F;
-extern u16 D_0899D150;
-extern u16 D_0899D152;
-extern u32 D_0899D154;
+extern Unk0893B0F4 D_0899D144;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
@@ -84,17 +74,7 @@ void func_0885A23C(Banner *p) {
     s32 w;
     s16 t;
 
-    box.unk2 = D_0899D146;
-    box.unk4 = D_0899D148;
-    box.unk6 = D_0899D14A;
-    box.unk8 = D_0899D14C;
-    box.unk9 = D_0899D14D;
-    box.unkA = D_0899D14E;
-    box.unkB = D_0899D14F;
-    box.unkC = D_0899D150;
-    box.unkE = D_0899D152;
-    box.unk10 = D_0899D154;
-    box.unk0 = D_0899D144;
+    box = D_0899D144;
     box.unk0 = p->xC;
     box.unk4 = p->xE;
     box.unk6 = p->x14;

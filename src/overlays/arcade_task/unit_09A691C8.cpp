@@ -19,8 +19,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089B7E94[];
-extern u16 D_089B7E9C;
-extern u16 D_089B7F62;
+extern u16 D_089B7F16[];
 extern u16 D_089B80D0[][2];
 extern u16 D_089B80F0[][2];
 extern s32 D_09A6E870_arcade_task[];
@@ -55,9 +54,9 @@ void Unk089BAD98::func_09A691C8_arcade_task(s8 arg1, s32 arg2) {
     func_08827918(D_089CBBEC, 0x16C, 0x10, buf, 0xE, 0x10);
     func_08890E38(D_08A631A8, 5);
     if (arg2) {
-        str = func_09A6E348_arcade_task(D_089B7E9C);
+        str = func_09A6E348_arcade_task(D_089B7E94[4]);
     } else {
-        str = func_09A6E348_arcade_task(D_089B7F62);
+        str = func_09A6E348_arcade_task(D_089B7F16[38]);
     }
     func_08827918(D_089CBBEC, 0x16C, 0x28, str, 0xE, 0x10);
     func_08890E38(D_08A631A8, 0);

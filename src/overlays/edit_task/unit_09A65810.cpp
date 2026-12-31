@@ -31,7 +31,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_08A62C6C;
-extern u16 D_089ACAE6;
+extern u16 D_089ACAD8[];
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_08815964(Unk089CBBE4 *);
 extern void func_08825DA8(Unk089CBBEC *);
@@ -134,7 +134,7 @@ void Unk089BAA80::func_09A65810_edit_task() {
     func_0882DCA0(D_089CBBEC, 0x10, 0xC0, 0x1C0, 0x48, 0xFF);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
-    func_09A62D60_edit_task(0xF0, 0xCC, func_0885151C(D_089CC438, D_089ACAE6), 0xE);
+    func_09A62D60_edit_task(0xF0, 0xCC, func_0885151C(D_089CC438, D_089ACAD8[7]), 0xE);
     func_088BA2E0(0xB8, 0xEC, this->unk29, 1);
     func_08815964(D_089CBBE4);
     e = &D_089CC438->unk4A0;

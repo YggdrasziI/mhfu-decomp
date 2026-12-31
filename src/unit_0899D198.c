@@ -4,6 +4,7 @@
  */
 #include "unk_types_boot.h"
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
+typedef unsigned char u8;
 typedef unsigned int u32;
 
 extern u32 D_089A5B18[1];
@@ -13,13 +14,6 @@ extern u32 D_089A5B24[1];
 extern u32 D_089A5B28[1];
 extern u32 D_089A5B2C[1];
 extern u32 D_089A5B30[1];
-/* D_0899D112 (0x0899D112) is inside the global before it */
-/* D_0899D146 (0x0899D146) is inside the global before it */
-/* D_0899D14A (0x0899D14A) is inside the global before it */
-/* D_0899D14D (0x0899D14D) is inside the global before it */
-/* D_0899D14E (0x0899D14E) is inside the global before it */
-/* D_0899D14F (0x0899D14F) is inside the global before it */
-/* D_0899D152 (0x0899D152) is inside the global before it */
 /* D_089A5597 (0x089A5597) is inside the global before it */
 
 /* 1261 items of 0x18 bytes (Unk0899D198): the count is the limit 0x4ED tested by func_088D72A4 */
@@ -1715,7 +1709,11 @@ u32 D_089A5B60[3] = {
     0x00020001, 0x00040003, 0x00000005,
 };
 
-u32 D_089A5B6C[5] = {
-    0x140A0500, 0x0000321E, 0x02040300, 0x02040300,
-    0x00000505,
+u8 D_089A5B6C[8] = {
+    0x00, 0x05, 0x0A, 0x14, 0x1E, 0x32, 0x00, 0x00,
+};
+
+/* of the ids above 0x5DC: func_0885CD18 */
+u8 D_089A5B74[12] = {
+    0x00, 0x03, 0x04, 0x02, 0x00, 0x03, 0x04, 0x02, 0x05, 0x05, 0x00, 0x00,
 };

@@ -49,8 +49,7 @@ extern char D_0899D118[];
 extern char D_0899D120[];
 extern char D_0899D12C[];
 extern char D_0899D138[];
-extern s16 D_0899D110;
-extern s16 D_0899D112;
+extern s16 D_0899D110[];
 extern u16 D_089ACA0C[];
 extern u16 D_089ACA40[];
 extern u16 D_089ACA68[];
@@ -157,8 +156,8 @@ void func_08859D14(Box *arg0) {
         arg0->unkE += 16;
     }
     pp = &pos[1];
-    pp[-1] = D_0899D110;
-    pp[0] = D_0899D112;
+    pp[-1] = D_0899D110[0];
+    pp[0] = D_0899D110[1];
     arg0->unkC = (x = pp[-1]) - (arg0->unkE >> 1);
     arg0->unk18 = 0x3C;
     arg0->unk4 = ((f32)pp[0] - (f32)(arg0->unk14 >> 1)) / 3.0f;

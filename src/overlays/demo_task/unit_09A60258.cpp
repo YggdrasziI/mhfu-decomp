@@ -29,7 +29,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A8 *D_08A631A8;
-extern u16 D_089ACBFC;
+extern u16 D_089ACB74[];
 extern Unk09C1B720 *D_09C1B720_demo_sub;
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -79,7 +79,7 @@ void Unk089BAC80::func_09A60258_demo_task() {
 
             func_08890E08(D_08A631A8, 0);
             func_08890DE8(D_08A631A8, 0x1A, 0x10);
-            p = func_0885151C(D_089CC438, D_089ACBFC);
+            p = func_0885151C(D_089CC438, D_089ACB74[68]);
             func_0889198C(D_08A631A8, (s16)((0x1E0 - func_08891F1C(D_08A631A8, p) * 26 / 2) / 2),
                           0xE8, 2, 0, p, 2, 2);
         }

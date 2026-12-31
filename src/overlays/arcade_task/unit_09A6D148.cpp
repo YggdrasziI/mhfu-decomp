@@ -20,9 +20,7 @@ extern Unk08A631A8 *D_08A631A8;
 extern Unk09A0B544 *D_09A0B544;
 extern u16 D_089B8120[];
 extern u16 D_089B812C[][2];
-extern u16 D_089B812E;
 extern u16 D_089B8180[];
-extern u16 D_089B8196;
 extern s8 D_09A6E9A8_arcade_task[];
 extern char D_09A6E9B0_arcade_task[];
 extern char D_09A6E9B8_arcade_task[];
@@ -105,12 +103,12 @@ void Unk089BAD98::func_09A6D148_arcade_task() {
                           func_09A6E348_arcade_task(D_089B812C[info[0] + 10][1]), 2, 2);
             func_08890DE8(D_08A631A8, 0x10, 0x10);
             num = func_09A6E348_arcade_task(D_089B8180[r->num]);
-            sep = func_09A6E348_arcade_task(D_089B8196);
+            sep = func_09A6E348_arcade_task(D_089B8180[11]);
             sprintf(buf, D_09A6E9B8_arcade_task, num, sep, func_09A6E348_arcade_task(D_089B8180[r->max]));
             func_0889198C(D_08A631A8, x + 0x1B8, i * 0x24 + 0x21, 1, color, buf, 2, 2);
         } else if (used && r->num >= r->max) {
             func_08890DE8(D_08A631A8, 0x10, 0x10);
-            func_0889198C(D_08A631A8, x + 0x12C, i * 0x24 + 0x28, 1, 6, func_09A6E348_arcade_task(D_089B812E), 2, 2);
+            func_0889198C(D_08A631A8, x + 0x12C, i * 0x24 + 0x28, 1, 6, func_09A6E348_arcade_task(D_089B812C[0][1]), 2, 2);
         } else {
             func_08890DE8(D_08A631A8, 0x10, 0x10);
             func_0889198C(D_08A631A8, x + 0x12C, i * 0x24 + 0x28, 1, color,

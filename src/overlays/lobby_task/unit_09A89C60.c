@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern u16 *D_089B1F40;
+extern u16 *D_089B1EBC[];
 extern s32 func_09A8A778_lobby_task(Unk09B23820 *, u16);
 
 void func_09A89C60_lobby_task(Unk09B23820 *o) {
@@ -31,7 +31,7 @@ void func_09A89C60_lobby_task(Unk09B23820 *o) {
             o->unk80[i][j] = 0;
         }
     }
-    src = D_089B1F40;
+    src = D_089B1EBC[33];
     n = 0;
     for (i = 0; i < 80; i++, src++) {
         if (*src == 0) {

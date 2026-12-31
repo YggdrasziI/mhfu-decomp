@@ -15,11 +15,8 @@ typedef unsigned int u32;
 typedef float f32;
 
 
-typedef struct { f32 v; char pad[8]; } RowF;
-typedef struct { u8 v; char pad[11]; } RowB;
-extern RowF D_0893123C[];
-extern RowB D_08931240[];
-extern RowB D_08931241[];
+typedef struct { u32 mask; f32 f; u8 b8; u8 b9; char pad[2]; } Row;
+extern Row D_08931238[];
 
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 
@@ -46,7 +43,7 @@ static inline u8 is_cur(UnkObj_A *p) {
 }
 
 static inline u32 rep(UnkObj_A *p) {
-    return D_08931241[func_09BA43F8_game_task((char *)p)].v;
+    return D_08931238[func_09BA43F8_game_task((char *)p)].b9;
 }
 
 void func_09BA33A0_game_task(Unk09A652A0 *p, s32 a, s32 b) {
@@ -64,7 +61,7 @@ void func_09BA33A0_game_task(Unk09A652A0 *p, s32 a, s32 b) {
         if (b == 0) {
             p->unk1D7 = 0;
         } else {
-            p->unk1D7 = D_08931240[func_09BA43F8_game_task((char *)p)].v;
+            p->unk1D7 = D_08931238[func_09BA43F8_game_task((char *)p)].b8;
         }
         func_09A6F4C0_game_task((UnkObj_A *)p, 0, 1, 0);
         switch (a) {
@@ -94,7 +91,7 @@ void func_09BA33A0_game_task(Unk09A652A0 *p, s32 a, s32 b) {
             if (b == 0) {
                 func_09B63710_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, p->unk55C, 0xE, 0, 1.0f);
             } else {
-                r = D_0893123C[func_09BA43F8_game_task((char *)p)].v;
+                r = D_08931238[func_09BA43F8_game_task((char *)p)].f;
                 if (p->unk1D7 > 1) {
                     func_09B63710_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, p->unk55C, 0xE, 2, r);
                 } else {

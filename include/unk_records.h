@@ -1,6 +1,8 @@
 #ifndef UNK_RECORDS_H
 #define UNK_RECORDS_H
 
+#include "unk_vec.h"
+
 /* Records of the initialised data, shared by the data units that hold them. Each
  * layout is proven by the matched code that reads it (named below); its members
  * are named by their offset. Names: UnkRec<size>_<letter>, one letter per layout
@@ -146,9 +148,11 @@ typedef struct UnkRec1D0_A_60 {
  * func_09AC90C0, func_09AD52C8, text_09AD0A38/0B88; 0x1C4 id list func_09ABE788.
  * Fields read by no code stay u32. */
 typedef struct {
-    float unk0[5];
+    Vec unk0;
+    float unk10;
     unsigned int unk14[3];
-    float unk20[5];
+    Vec unk20;
+    float unk30;
     unsigned int unk34[3];
     float unk40[4];
     void *unk50;

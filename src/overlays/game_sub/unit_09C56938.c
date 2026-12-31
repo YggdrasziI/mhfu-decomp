@@ -1,9 +1,7 @@
 /* unit_09C56938: overlay game_sub.ovl (ULES01213)
  *
  * Bounds (hypothesis): one function, func_09C56938_game_sub.
- * D_089A9448 is read as rows of five byte-table pointers (20 bytes); the
- * columns 2, 3 and 4 carry their own splat names (D_089A9450, D_089A9454,
- * D_089A9458) and are declared as separate arrays of the same row type.
+ * D_089A9448 is read as rows of five byte-table pointers (20 bytes).
  */
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -20,9 +18,6 @@ typedef struct {
 } Tbl;
 
 extern Tbl D_089A9448[];
-extern Tbl D_089A9450[];
-extern Tbl D_089A9454[];
-extern Tbl D_089A9458[];
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern u8 func_08865BAC(UnkObj_A *);
@@ -48,9 +43,9 @@ s32 func_09C56938_game_sub(Unk09A652A0 *p, s32 mode) {
     q = D_089A9448[p->unk4E0].t[0];
     q += p->unk536[0];
     a = *q;
-    b = D_089A9458[p->unk4E0].t[0][p->unk536[5]];
-    c = D_089A9450[p->unk4E0].t[0][p->unk536[3]];
-    d = D_089A9454[p->unk4E0].t[0][p->unk536[4]];
+    b = D_089A9448[p->unk4E0].t[4][p->unk536[5]];
+    c = D_089A9448[p->unk4E0].t[2][p->unk536[3]];
+    d = D_089A9448[p->unk4E0].t[3][p->unk536[4]];
     r = 0;
     if ((func_08865BAC((UnkObj_A *)p) & 0xFF) == 1) {
         switch (mode) {

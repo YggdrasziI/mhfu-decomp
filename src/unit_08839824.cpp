@@ -28,8 +28,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern u16 D_0893B386;
-extern char D_0893B37C;
+extern UnkRec14_B D_0893B37C;
 extern char D_0893B390;
 extern char D_0893B220;
 extern u16 D_09B051AE_lobby_task[];
@@ -53,11 +52,11 @@ void func_08839824(Unk089CBBEC *arg0) {
     s16 w;
 
     if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
-        D_0893B386 = 2;
+        D_0893B37C.unkA = 2;
     } else {
-        D_0893B386 = 3;
+        D_0893B37C.unkA = 3;
     }
-    func_0882FA24(&box, &D_0893B37C, 1, 0, 0);
+    func_0882FA24(&box, (char *)&D_0893B37C, 1, 0, 0);
     sprintf(text, &D_0893B390, func_09A7B790(D_09B22D70_lobby_task, D_09B051AE_lobby_task[3]));
     func_0882F580(arg0, &box, text, -1, 0xFF, 1);
     func_08890E38(D_08A631A8, 5);

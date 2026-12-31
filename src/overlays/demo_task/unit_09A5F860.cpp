@@ -17,8 +17,7 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09C1B720 *D_09C1B720_demo_sub;
-extern u16 D_089ACBFE;
-extern u16 D_089ACC00;
+extern u16 D_089ACB74[];
 extern u8 func_09C19270(Unk09C1B720 *);
 extern void func_09C19440(Unk09C1B720 *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
@@ -78,8 +77,8 @@ void Unk089BAC80::func_09A5F860_demo_task() {
         break;
     }
     func_09C19440(D_09C1B720_demo_sub, 2);
-    s1 = func_0885151C(D_089CC438, D_089ACBFE);
-    s0 = func_0885151C(D_089CC438, D_089ACC00);
+    s1 = func_0885151C(D_089CC438, D_089ACB74[69]);
+    s0 = func_0885151C(D_089CC438, D_089ACB74[70]);
     w0 = func_08890E48(D_08A631A8, s1);
     w1 = func_08890E48(D_08A631A8, s0);
     func_08890DE8(D_08A631A8, 0x14, 0x14);

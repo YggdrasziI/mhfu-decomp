@@ -12,8 +12,7 @@
  * func_09C55FA0_game_sub: reads four signed bytes from four tables of five
  * pointers per row (row = byte 0x4E0, element = halfword 0x536/0x540/0x53C/
  * 0x53E), builds a flag set from func_08851CC8, then plays one entry
- * (func_08883B54) chosen by arg1. D_089A9450/54/58 are D_089A9448 + 8/12/16
- * (separate symbols in the split). The first table row goes through the local
+ * (func_08883B54) chosen by arg1. The first table row goes through the local
  * pointer p (sets the a1/a2 registers of the first read).
  */
 typedef signed char s8;
@@ -26,9 +25,6 @@ typedef struct {
 } Tbl;
 
 extern Tbl D_089A9448[];
-extern Tbl D_089A9450[];
-extern Tbl D_089A9454[];
-extern Tbl D_089A9458[];
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
@@ -51,9 +47,9 @@ s32 func_09C55FA0_game_sub(Unk09A652A0 *arg0, s32 arg1) {
     p = D_089A9448[arg0->unk4E0].t[0];
     a = p[arg0->unk536[0]];
     ret = 0;
-    d = D_089A9458[arg0->unk4E0].t[0][arg0->unk536[5]];
-    c = D_089A9450[arg0->unk4E0].t[0][arg0->unk536[3]];
-    b = D_089A9454[arg0->unk4E0].t[0][arg0->unk536[4]];
+    d = D_089A9448[arg0->unk4E0].t[4][arg0->unk536[5]];
+    c = D_089A9448[arg0->unk4E0].t[2][arg0->unk536[3]];
+    b = D_089A9448[arg0->unk4E0].t[3][arg0->unk536[4]];
     flags = 0;
     if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1 &&
         (s32)(arg0->unk1E6 == D_089CC438->unk28) == 0) {

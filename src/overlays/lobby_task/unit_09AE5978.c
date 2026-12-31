@@ -31,7 +31,7 @@ typedef union Col {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
-extern const u16 D_089AC57E;
+extern const u16 D_089AC57A[];
 extern u32 D_089B7E54[];
 extern u16 D_09B050D8_lobby_task[];
 extern char D_09B0AE20_lobby_task[];
@@ -255,7 +255,7 @@ void func_09AE5978_lobby_task(Unk09B22D70_A888 *self) {
         }
         func_08832684(D_089CBBEC, px - 3, py + 1, 0x24, 0x14, alpha);
         func_08890E38(D_08A631A8, 0);
-        func_08891474(D_08A631A8, px + 1, py + 5, func_0885151C(D_089CC438, D_089AC57E));
+        func_08891474(D_08A631A8, px + 1, py + 5, func_0885151C(D_089CC438, D_089AC57A[2]));
         func_09AE6698_lobby_task(self, 2);
     }
 }

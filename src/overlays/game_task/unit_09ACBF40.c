@@ -10,11 +10,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern s32 D_089ABD18[][2];
-extern s32 D_089ABD1C[][2];
 
 s32 func_09ACBF40_game_task(UnkObj_A *obj) {
     s32 idx = obj->unk1E8;
-    s32 b = D_089ABD1C[idx][0];
+    s32 b = D_089ABD18[idx][1];
     s32 r = 0;
     s32 v;
     u16 w;

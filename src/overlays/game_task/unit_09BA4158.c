@@ -14,16 +14,15 @@ typedef float f32;
 
 
 typedef struct { union { s16 id; u8 b; } u; s16 v; } Mod;
-typedef struct { u8 v; char pad; } Row2;
 typedef struct { u8 v; char pad[27]; } Row28;
 extern Mod D_09C0BAB0_game_task[];
-extern Row2 D_089786B5[];
+extern u8 D_089786B4[][2];
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
 s32 func_09BA4158_game_task(char *p, s32 idx) {
     s32 i;
-    s16 n = D_089786B5[(u8)idx].v - D_08960B9C[((Unk088CE05C *)p)->unk4E8.unk2].unk13;
+    s16 n = D_089786B4[(u8)idx][1] - D_08960B9C[((Unk088CE05C *)p)->unk4E8.unk2].unk13;
 
     for (i = 0; D_09C0BAB0_game_task[i].u.id != 0; i++) {
         if ((u8)func_088D6A1C((UnkObj_A *)p, D_09C0BAB0_game_task[i].u.b) == 1) {

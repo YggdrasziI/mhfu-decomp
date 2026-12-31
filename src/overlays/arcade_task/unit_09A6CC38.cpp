@@ -20,7 +20,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A0B544 *D_09A0B544;
-extern u16 D_089B7EF8;
+extern u16 D_089B7E94[];
 extern char D_09A6E950_arcade_task[];
 extern s16 D_09A6E99A_arcade_task;
 extern s16 D_09A6E99C_arcade_task;
@@ -60,7 +60,7 @@ void Unk089BAD98::func_09A6CC38_arcade_task() {
     n = D_09A0B544->unkEE0;
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
-    func_08827918(D_089CBBEC, 0xF0, D_09A6E99A_arcade_task, func_09A6E348_arcade_task(D_089B7EF8), 0xE, 0x10);
+    func_08827918(D_089CBBEC, 0xF0, D_09A6E99A_arcade_task, func_09A6E348_arcade_task(D_089B7E94[50]), 0xE, 0x10);
     for (i = 0; i < n; i++) {
         if (i != D_089CC438->unk6AF0B) {
             func_08890E38(D_08A631A8, 0);

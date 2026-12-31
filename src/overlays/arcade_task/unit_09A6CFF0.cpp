@@ -24,7 +24,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62C58 *D_08A62C58;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern u16 D_089B7ED2;
+extern u16 D_089B7E94[];
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
@@ -53,7 +53,7 @@ void Unk089BAD98::func_09A6CFF0_arcade_task() {
             } else if (D_08A631A0->unkF7A554 & 0x10) {
                 if (this->unkC4 != 0) {
                     func_08890DE8(D_08A631A8, 0xE, 0xE);
-                    func_08827918(D_089CBBEC, 0x96, 0x5A, func_09A6E348_arcade_task(D_089B7ED2), 0xE, 0x10);
+                    func_08827918(D_089CBBEC, 0x96, 0x5A, func_09A6E348_arcade_task(D_089B7E94[31]), 0xE, 0x10);
                 }
             }
         } else if (o != 0) {

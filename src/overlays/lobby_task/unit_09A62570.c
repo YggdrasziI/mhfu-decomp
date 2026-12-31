@@ -31,7 +31,7 @@ extern void func_08832684(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 
-extern u16 D_089AC578;
+extern u16 D_089AC564[];
 extern u16 D_09B01B6C_lobby_task;
 extern u8 D_09B02C08_lobby_task[][4];
 extern u16 D_09B02CB0_lobby_task;
@@ -103,5 +103,5 @@ void func_09A62570_lobby_task(Unk09B22D70_12B10 *arg0) {
         a = 0x80;
     }
     func_08832684(D_089CBBEC, cx - 4, cy - 4, 0x24, 0x13, a);
-    func_08891474(D_08A631A8, cx, cy, func_0885151C(D_089CC438, D_089AC578));
+    func_08891474(D_08A631A8, cx, cy, func_0885151C(D_089CC438, D_089AC564[10]));
 }

@@ -21,7 +21,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk08A62D90 *D_08A62D90;
-extern u16 D_089ACA8E;
+extern u16 D_089ACA8C[];
 
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u16 func_09AAAA40_game_task(Unk09A652A0 *);
@@ -83,7 +83,7 @@ s32 func_09AAA720_game_task(Unk09A652A0 *self, u16 arg1) {
             if (self->unk1E6 == D_089CC438->unk28) {
                 func_08885E3C(D_08A62D90, 0x18F9);
             }
-            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8E));
+            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8C[1]));
         }
     } else {
         if (k == 0x372) {

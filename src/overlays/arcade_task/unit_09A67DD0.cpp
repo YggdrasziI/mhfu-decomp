@@ -39,19 +39,11 @@ extern u16 D_08A62C74;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern u16 D_089ACBFA;
+extern u16 D_089ACB74[];
 extern u16 D_089B7E94[];
-extern u16 D_089B7EA6;
-extern u16 D_089B7EB8;
-extern u16 D_089B7EC0;
-extern u16 D_089B7ECC;
-extern u16 D_089B7F5A;
-extern u16 D_089B7F5E;
-extern u16 D_089B7F60;
-extern u16 D_089B7F62;
-extern u16 D_089B7F6A;
+extern u16 D_089B7F16[];
 extern u16 D_089B80A0[];
-extern Ent D_089B80F2[];
+extern Ent D_089B80F0[];
 extern u16 D_09A6E860_arcade_task[];
 
 extern void func_08850FB8(Unk089CC438 *);
@@ -270,7 +262,7 @@ void Unk089BAD98::func_09A67DD0_arcade_task() {
             D_089CC438->unk47C = 0;
             strcpy(((Save *)D_089CC438)->unk428, func_09A6DFE0_arcade_task(this->unk9E, 0));
             D_089CC434->func_088B96D8(0, 0);
-            D_089CC434->func_088B96D8(2, (char *)func_0885151C(D_089CC438, D_089ACBFA));
+            D_089CC434->func_088B96D8(2, (char *)func_0885151C(D_089CC438, D_089ACB74[67]));
             func_0884D754(D_089CC01C, 1, 0, 0);
             this->unk9A = 0;
             this->unk8D = 6;
@@ -419,38 +411,38 @@ void Unk089BAD98::func_09A67DD0_arcade_task() {
     case 1:
     case 7:
         func_09A6CA08_arcade_task();
-        func_09A6CEB0_arcade_task(func_09A6E348_arcade_task(D_089B7F5A));
+        func_09A6CEB0_arcade_task(func_09A6E348_arcade_task(D_089B7F16[34]));
         if (func_0884FB38(D_089CC438, 4)) {
             u16 id;
 
-            list[0] = D_089B7F5E;
-            list[1] = D_089B7F60;
-            list[2] = D_089B7EB8;
-            list[3] = D_089B7F62;
-            list[4] = D_089B7EA6;
+            list[0] = D_089B7F16[36];
+            list[1] = D_089B7F16[37];
+            list[2] = D_089B7E94[18];
+            list[3] = D_089B7F16[38];
+            list[4] = D_089B7E94[9];
             func_09A6DC80_arcade_task(0x138, 0x18, 0x24, this->unk98, 5, list);
             if (this->unkA1 == 0) {
-                id = D_089B7ECC;
+                id = D_089B7E94[28];
             } else if (this->unkA0 == 0) {
-                id = D_089B7F6A;
+                id = D_089B7F16[42];
             } else {
                 id = msg(D_09A6E860_arcade_task[this->unk98]);
             }
             func_09A6CA70_arcade_task(func_09A6E348_arcade_task(id));
         } else {
-            one[0] = D_089B7F62;
+            one[0] = D_089B7F16[38];
             func_09A6DC80_arcade_task(0x138, 0x18, 0x24, this->unk98, 1, one);
-            func_09A6CA70_arcade_task(func_09A6E348_arcade_task(D_089B7F6A));
+            func_09A6CA70_arcade_task(func_09A6E348_arcade_task(D_089B7F16[42]));
         }
         break;
     case 8:
         func_09A6CA08_arcade_task();
-        func_09A6CEB0_arcade_task(func_09A6E348_arcade_task(D_089B7F62));
+        func_09A6CEB0_arcade_task(func_09A6E348_arcade_task(D_089B7F16[38]));
         func_09A691C8_arcade_task(this->unk99, 0);
-        func_09A6CA70_arcade_task(func_09A6E348_arcade_task(D_089B80F2[this->unk99].unk0));
+        func_09A6CA70_arcade_task(func_09A6E348_arcade_task(D_089B80F0[this->unk99].unk2));
         break;
     case 9:
-        func_09A6CEB0_arcade_task(func_09A6E348_arcade_task(D_089B7EB8));
+        func_09A6CEB0_arcade_task(func_09A6E348_arcade_task(D_089B7E94[18]));
         func_09A6BE68_arcade_task();
         break;
     case 2:
@@ -464,7 +456,7 @@ void Unk089BAD98::func_09A67DD0_arcade_task() {
             if (this->unk8C == 2) {
                 func_09A6CA70_arcade_task(func_09A6E348_arcade_task(D_089B80A0[(u16)(this->unkD0[this->unk9C] - 0x4E21)]));
             } else {
-                func_09A6CB40_arcade_task(func_09A6E348_arcade_task(D_089B7EC0), this->unk9D);
+                func_09A6CB40_arcade_task(func_09A6E348_arcade_task(D_089B7E94[22]), this->unk9D);
             }
         }
         break;

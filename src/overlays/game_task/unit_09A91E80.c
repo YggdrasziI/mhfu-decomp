@@ -16,7 +16,7 @@ typedef unsigned char u8;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern u16 D_089ACA90;
+extern u16 D_089ACA8C[];
 
 extern s32 func_0886B064(Unk08A62C7C *arg0);
 extern void func_0886D28C(Unk08A62C7C *arg0);
@@ -35,6 +35,6 @@ void func_09A91E80_game_task(UnkObj_A *arg0) {
         func_0886D28C(D_08A62C7C);
     }
     if (D_08A62C7C->unk14 <= 0 && r == 1) {
-        func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA90));
+        func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8C[2]));
     }
 }

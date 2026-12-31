@@ -48,8 +48,14 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09D1A060 *D_09D1A060_game_sub;
 extern f32 D_089CC014;
-extern f32 D_08979480;
-extern f32 D_08979468;
+typedef struct {
+    s32 unk0;
+    f32 unk4;
+    f32 unk8[2];
+    f32 unk10;
+    f32 unk14;
+} Unk08979458;
+extern Unk08979458 D_08979458[];
 extern Def D_09BFE6E0_game_task[];
 extern char D_09BFE6D8_game_task[];
 extern UnkRec28_B *D_09BFE370_game_task[];
@@ -527,9 +533,9 @@ void Unk089BD3A0::func_09B70CA8_game_task() {
             }
             if (s->unk34 & 0x20) {
                 if (s->unk39 == 0) {
-                    f += D_08979480;
+                    f += D_08979458[1].unk10;
                 } else {
-                    f += D_08979468;
+                    f += D_08979458[0].unk10;
                 }
             }
             if (s->unk36 & 0x20) {

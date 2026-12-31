@@ -3,19 +3,13 @@
  * Bounds (hypothesis): one function, func_09A86F90_game_task.
  */
 #include "unk_objects.h"
-
-typedef float f32;
-
-typedef struct {
-    f32 x;
-    f32 y;
-} D_09BBB3A0_t;
+#include "unk_records.h"
 
 extern "C" {
-extern D_09BBB3A0_t D_09BBB3A0_game_task;
+extern UnkRec1D0_A D_09BB89B0_game_task[90];
 }
 
 void Unk089BB330::vfunc_34(float *a1, float *a2) {
-    *a1 = D_09BBB3A0_game_task.y * this->unk220.x;
-    *a2 = D_09BBB3A0_game_task.y * this->unk220.z;
+    *a1 = D_09BB89B0_game_task[23].unk40[1] * this->unk220.x;
+    *a2 = D_09BB89B0_game_task[23].unk40[1] * this->unk220.z;
 }

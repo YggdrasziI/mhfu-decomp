@@ -49,8 +49,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CC434 *D_089CC434;
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;
-extern u16 D_089ACBFA;
-extern u16 D_089ACBF8;
+extern u16 D_089ACB74[];
 extern Unk09A1DAEC *D_09A1DAEC;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F06C *D_09A4F06C;
@@ -118,7 +117,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         memset(&D_08A62C7C->unk684, 0, 0x88);
         func_088832B4(D_08A62D8C, 1, 0);
         if (D_089CC438->unk480 == 0) {
-            D_089CC434->func_088B96D8(2, func_0885151C(D_089CC438, D_089ACBFA));
+            D_089CC434->func_088B96D8(2, func_0885151C(D_089CC438, D_089ACB74[67]));
             this->unk60 = 0;
         } else {
             D_089CC434->func_088B96D8(2, (char *)D_089CC438 + 0x428);
@@ -202,7 +201,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         break;
     case 9:
         if (D_089CC438->unk480 == 0) {
-            D_089CC434->func_088B96D8(2, func_0885151C(D_089CC438, D_089ACBF8));
+            D_089CC434->func_088B96D8(2, func_0885151C(D_089CC438, D_089ACB74[66]));
         }
         func_08885E00(D_08A62D90);
         n = D_089CC438->unk6AF0E;

@@ -20,7 +20,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D90 *D_08A62D90;
-extern u16 D_089ACA8E;
+extern u16 D_089ACA8C[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
@@ -57,7 +57,7 @@ void func_09AB2478_lobby_task(Unk088CE05C *o) {
                 s->unk30[i][3] = 0;
             } else {
                 func_08885E3C(D_08A62D90, 0x18F9);
-                func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8E));
+                func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8C[1]));
             }
         }
         if ((o->unk80.unk10[0].unk2C & 1) == 0) {

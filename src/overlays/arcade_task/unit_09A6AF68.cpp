@@ -13,7 +13,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-extern u16 D_089B7ED8;
+extern u16 D_089B7E94[];
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
@@ -24,5 +24,5 @@ extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 void Unk089BAD98::func_09A6AF68_arcade_task() {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_0882A9DC(D_089CBBEC, 0x70, 0xB6, 0x39);
-    func_088920A8(D_08A631A8, 0x88, 0xB8, func_09A6E348_arcade_task(D_089B7ED8));
+    func_088920A8(D_08A631A8, 0x88, 0xB8, func_09A6E348_arcade_task(D_089B7E94[34]));
 }

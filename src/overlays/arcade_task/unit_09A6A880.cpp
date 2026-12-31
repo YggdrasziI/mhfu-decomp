@@ -15,7 +15,7 @@ typedef unsigned int u32;
 
 extern "C" {
 extern u16 D_089B7E94[];
-extern u16 D_089B7F48;
+extern u16 D_089B7F16[];
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern void func_08825DA8(Unk089CBBEC *);
@@ -95,7 +95,7 @@ void Unk089BAD98::func_09A6A880_arcade_task(s32 show) {
                 Col color = {0xFF, 0xFF, 0xFF, 0xFF};
                 func_08890DE8(D_08A631A8, 0xE, 0xE);
                 func_08890E38(D_08A631A8, 0);
-                func_08891474(D_08A631A8, 0x118, 0x10, func_09A6E348_arcade_task(D_089B7F48));
+                func_08891474(D_08A631A8, 0x118, 0x10, func_09A6E348_arcade_task(D_089B7F16[25]));
                 y += 0x20;
                 for (i = 0; i < D_09A0B544->unkEE1; i++) {
                     Id id = *(Id *)&D_09A0B544->unk25C[(u8)i];

@@ -14,8 +14,7 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern u16 *D_089B1EE8[];
-extern u16 *D_089B1F14[];
+extern u16 *D_089B1EBC[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_0884FE80(Unk089CC438 *, u16);
 extern s32 func_09A8A778_lobby_task(Unk09B23820 *, u16);
@@ -31,9 +30,9 @@ u16 func_09A89F50_lobby_task(Unk09B23820 *o, s8 idx, s32 any) {
         return 0;
     }
     if (func_09A8E150_lobby_task(o) == 0) {
-        list = D_089B1EE8[idx];
+        list = (D_089B1EBC + 11)[idx];
     } else {
-        list = D_089B1F14[idx];
+        list = (D_089B1EBC + 22)[idx];
     }
     for (n = 0; list[n] != 0; n++) {
     }

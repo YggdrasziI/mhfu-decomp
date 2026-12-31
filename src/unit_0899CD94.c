@@ -2,16 +2,11 @@
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label, raw words until their types are known.
  */
+#include "unk_types_boot.h"
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
+typedef signed short s16;
 typedef unsigned int u32;
 
-/* D_0899D112 (0x0899D112) is inside the global before it */
-/* D_0899D146 (0x0899D146) is inside the global before it */
-/* D_0899D14A (0x0899D14A) is inside the global before it */
-/* D_0899D14D (0x0899D14D) is inside the global before it */
-/* D_0899D14E (0x0899D14E) is inside the global before it */
-/* D_0899D14F (0x0899D14F) is inside the global before it */
-/* D_0899D152 (0x0899D152) is inside the global before it */
 /* D_089A5597 (0x089A5597) is inside the global before it */
 
 u32 D_0899CD94[221] = {
@@ -77,8 +72,8 @@ u32 D_0899D108[2] = {
     0x0F000000, 0x0C000000,
 };
 
-u32 D_0899D110[1] = {
-    0x009000F0,
+s16 D_0899D110[2] = {
+    240, 144,
 };
 
 u32 D_0899D114[1] = {
@@ -101,24 +96,9 @@ u32 D_0899D138[3] = {
     0x25207325, 0x73252073, 0x00000000,
 };
 
-u32 D_0899D144[1] = {
-    0x00000000,
-};
-
-u32 D_0899D148[1] = {
-    0x00000000,
-};
-
-u32 D_0899D14C[1] = {
-    0x00000E0E,
-};
-
-u32 D_0899D150[1] = {
-    0x00000000,
-};
-
-u32 D_0899D154[1] = {
-    0x00000010,
+/* a box of the menus: func_0885A23C */
+Unk0893B0F4 D_0899D144 = {
+    0, 0, 0, 0, 0x0E, 0x0E, 0, 0, 0, 0, 0x10,
 };
 
 u32 D_0899D158[6] = {

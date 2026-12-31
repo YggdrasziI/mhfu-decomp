@@ -6,7 +6,7 @@
 #include "unk_empty.h"
 
 /* func_0885CD18: returns a byte for (kind arg1, id arg2): ids above 0x5DC read
- * D_089A5597 directly; kind 5 / kind 6 map the id through the first u16 of
+ * D_089A5B74 directly; kind 5 / kind 6 map the id through the first u16 of
  * D_08959FCC (24-byte records) / D_08960B9C (28-byte records) into
  * D_08978488; any other kind gives 0.
  * `arg2 > 0x5DC` (not `>= 0x5DD`) keeps the compare in $at.
@@ -16,12 +16,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern u8 D_089A5597[];
+extern u8 D_089A5B74[];
 extern u8 D_08978488[];
 
 u8 func_0885CD18(Unk08A62C54 *arg0, u8 arg1, u16 arg2) {
     if (arg2 > 0x5DC) {
-        return D_089A5597[arg2];
+        return D_089A5B74[arg2 - 0x5DD];
     }
     if (arg1 == 5) {
         return D_08978488[D_08959FCC[arg2].unk0];

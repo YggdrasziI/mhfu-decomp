@@ -56,8 +56,6 @@ extern Unk09A0B540 *D_09A0B540;
 extern Unk09C1B720 *D_09C1B720_demo_sub;
 extern u16 D_089ACAF8[];
 extern u16 D_089ACB74[];
-extern u16 D_089ACBF0;
-extern u16 D_089ACBF2;
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 func_088574A4(Unk089CC438 *, s32);
@@ -295,7 +293,7 @@ void Unk089BAC94::func_09A5F500_gallery_task() {
     func_08890E38(D_08A631A8, 0);
     func_0882DCA8(D_089CBBEC, 4, 0x38, 0xC0, 0xD0, 0xFF);
     func_0882DCA0(D_089CBBEC, 0xC4, 0xA4, 0x118, 0x50, 0xFF);
-    func_0887D02C(0x1DC, 0xF8, func_0885151C(D_089CC438, D_089ACBF0), 0xE);
+    func_0887D02C(0x1DC, 0xF8, func_0885151C(D_089CC438, D_089ACB74[62]), 0xE);
     if (this->unk1C != 3) {
         func_08831F3C(D_089CBBEC, 0xA, (this->unk21 - this->unk20) * 20 + 0x50, 0xB6, 0x10, 0, 0x80, 0);
     } else {
@@ -307,7 +305,7 @@ void Unk089BAC94::func_09A5F500_gallery_task() {
 
         for (i = this->unk20, n = 0, y = 0x52; n < 8 && i < this->unk5F; i++, y += 0x14, n++) {
             e = &D_09A60F80_gallery_task[this->unk22[i]];
-            str = func_0885151C(D_089CC438, D_089ACBF2);
+            str = func_0885151C(D_089CC438, D_089ACB74[63]);
             name = func_0885151C(D_089CC438, D_089ACAF8[e->b0]);
             func_08891474(D_08A631A8, 0xA, y, str, i + 1, name);
         }

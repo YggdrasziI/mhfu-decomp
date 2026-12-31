@@ -533,3 +533,14 @@ rom:0x1394F8 reloc:MIPS_32 symbol:D_09B051C8_lobby_task addend:0x0
 rom:0x1394FC reloc:MIPS_32 symbol:D_09B050F0_lobby_task addend:0x0
 rom:0x13993C reloc:MIPS_32 symbol:D_09B05C98_lobby_task addend:0x0
 rom:0x13995C reloc:MIPS_32 symbol:D_09B05220_lobby_task addend:0x0
+// Bytes of D_089786B4 and D_089AA1D2.
+rom:0x176C7C reloc:MIPS_NONE symbol:none
+rom:0x176C80 reloc:MIPS_NONE symbol:none
+rom:0x176C8C reloc:MIPS_NONE symbol:none
+rom:0x176C90 reloc:MIPS_NONE symbol:none
+rom:0x176C94 reloc:MIPS_NONE symbol:none
+rom:0x176C98 reloc:MIPS_NONE symbol:none
+rom:0x176C9C reloc:MIPS_NONE symbol:none
+rom:0x1A8790 reloc:MIPS_NONE symbol:none
+// The type information of the second virtual table of unit_089BAEDC.
+rom:0x1B94A0 reloc:MIPS_32 symbol:D_0893329C addend:0xC

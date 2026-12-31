@@ -20,7 +20,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
-extern u16 D_089AC578;
+extern u16 D_089AC564[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09CD0610 D_09B02DE0_lobby_task;
 extern u8 D_09B02DF8_lobby_task[];
@@ -85,7 +85,7 @@ void func_09A63588_lobby_task(Unk09B22D70_12C74 *arg0) {
             func_088915B0(D_08A631A8, box.unkC, y, color, D_09B02E00_lobby_task, str);
         }
     }
-    name = func_0885151C(D_089CC438, D_089AC578);
+    name = func_0885151C(D_089CC438, D_089AC564[10]);
     x2 = box.unk0 + box.unk4 - 0x1C - func_08890E48(D_08A631A8, name) * 7;
     y2 = (u16)box.unkE + (u16)box.unk10 * 6;
     func_0882A9DC(D_089CBBEC, x2, y2 - 1, 0x33);

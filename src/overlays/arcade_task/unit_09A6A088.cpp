@@ -15,9 +15,6 @@ typedef unsigned int u32;
 extern "C" {
 extern s16 D_08939904[];
 extern u16 D_089B7E94[];
-extern u16 D_089B7F0C;
-extern u16 D_089B7F0E;
-extern u16 D_089B7F10;
 extern u16 D_089B7F16[];
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
@@ -41,7 +38,7 @@ void Unk089BAD98::func_09A6A088_arcade_task() {
     func_08832B98(D_089CBBEC, 1);
     func_0882AF70(D_089CBBEC, 0x102, 8, 0xD4, 0xB8, 0xB0);
     func_08832B98(D_089CBBEC, 0);
-    func_08891474(D_08A631A8, 0x122, 0x20, func_09A6E348_arcade_task(D_089B7F0C));
+    func_08891474(D_08A631A8, 0x122, 0x20, func_09A6E348_arcade_task(D_089B7E94[60]));
     if (this->unkEC == 0) {
         func_0882E6F0(D_089CBBEC, 0x184, 0x20, 0x2A, 0xF0);
     } else {
@@ -49,7 +46,7 @@ void Unk089BAD98::func_09A6A088_arcade_task() {
     }
     str = func_09A6E348_arcade_task(D_089B7F16[this->unkE8]);
     func_08891474(D_08A631A8, func_08853004(D_089CC438, str, 0x1A0, 0xE), 0x20, str);
-    func_08891474(D_08A631A8, 0x122, 0x50, func_09A6E348_arcade_task(D_089B7F0E));
+    func_08891474(D_08A631A8, 0x122, 0x50, func_09A6E348_arcade_task(D_089B7E94[61]));
     if (this->unkEC == 1) {
         func_0882E6F0(D_089CBBEC, 0x184, 0x50, 0x2A, 0xF0);
     } else {
@@ -78,5 +75,5 @@ void Unk089BAD98::func_09A6A088_arcade_task() {
     } else {
         func_0882B94C(D_089CBBEC, 0x112, 0x98, 0x40, 0xC0, 0, 0x80, 0x8E);
     }
-    func_08891474(D_08A631A8, 0x122, 0x98, func_09A6E348_arcade_task(D_089B7F10));
+    func_08891474(D_08A631A8, 0x122, 0x98, func_09A6E348_arcade_task(D_089B7E94[62]));
 }

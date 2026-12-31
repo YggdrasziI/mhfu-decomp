@@ -15,3 +15,8 @@ func_09A66100_edit_task__1CFv = func_09A66100_edit_task;
 /* Variables of the overlays, named with their module. */
 D_09C1B720_demo_sub = 0x09C1B720;
 D_09C1C0C8_demo_sub = 0x09C1C0C8;
+
+/* Tables of BOOT.BIN. */
+D_089AC564 = 0x089AC564;
+D_089ACAD8 = 0x089ACAD8;
+D_089ACAE8 = 0x089ACAE8;

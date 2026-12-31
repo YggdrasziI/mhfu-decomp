@@ -23,17 +23,8 @@ typedef void (Unk089BAB98::*PMF)();
 
 extern "C" {
 extern s32 D_08A62C6C;
-extern u16 D_089B7EA6;
-extern u16 D_089B7EB8;
-extern u16 D_089B7EC2;
-extern u16 D_089B7ECC;
-extern u16 D_089B7EEE;
-extern u16 D_089B7EF2;
-extern u16 D_089B7EF4;
-extern u16 D_089B7F34;
-extern u16 D_089B7F36;
-extern u16 D_089B7F3A;
-extern u16 D_089B7F74;
+extern u16 D_089B7E94[];
+extern u16 D_089B7F16[];
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
@@ -193,23 +184,23 @@ void Unk089BAD98::func_09A61180_arcade_task() {
     func_09A6CF20_arcade_task();
     func_09A6B790_arcade_task(3);
     func_09A6CA08_arcade_task();
-    func_09A6CEB0_arcade_task(func_09A6E348_arcade_task(D_089B7EEE));
+    func_09A6CEB0_arcade_task(func_09A6E348_arcade_task(D_089B7E94[45]));
     switch (this->unk8C) {
     case 0:
     case 1:
     case 2:
     case 3:
     case 4:
-        items[0] = D_089B7EF2;
-        items[1] = D_089B7EF4;
-        items[2] = D_089B7EB8;
-        items[3] = D_089B7EA6;
+        items[0] = D_089B7E94[47];
+        items[1] = D_089B7E94[48];
+        items[2] = D_089B7E94[18];
+        items[3] = D_089B7E94[9];
         func_09A6DC80_arcade_task(0x138, 0x18, 0x24, this->unk96, 4, items);
-        help[0] = D_089B7F34;
-        help[1] = D_089B7F36;
-        help[2] = D_089B7EC2;
-        help[3] = D_089B7F3A;
-        func_09A6CA70_arcade_task(func_09A6E348_arcade_task(this->unkA1 == 0 ? D_089B7ECC : this->unkA0 == 0 ? D_089B7F74 : help[this->unk96]));
+        help[0] = D_089B7F16[15];
+        help[1] = D_089B7F16[16];
+        help[2] = D_089B7E94[23];
+        help[3] = D_089B7F16[18];
+        func_09A6CA70_arcade_task(func_09A6E348_arcade_task(this->unkA1 == 0 ? D_089B7E94[28] : this->unkA0 == 0 ? D_089B7F16[47] : help[this->unk96]));
         break;
     default:
         break;

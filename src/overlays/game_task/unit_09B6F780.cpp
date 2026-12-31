@@ -22,10 +22,14 @@ typedef struct V2 {
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern f32 D_0897945C;
-extern V2 D_08979460;
-extern f32 D_08979474;
-extern V2 D_08979478;
+typedef struct {
+    s32 unk0;
+    f32 unk4;
+    V2 unk8;
+    f32 unk10;
+    f32 unk14;
+} Unk08979458;
+extern Unk08979458 D_08979458[];
 extern V2 D_089CC008;
 extern f32 D_089CC010;
 extern UnkRec28_B *D_09BFE370_game_task[];
@@ -251,13 +255,13 @@ void Unk089BD3A0::func_09B6F780_game_task() {
         }
         if (sub->unk34 & 0x20) {
             if (sub->unk39 == 0) {
-                base += D_08979474;
-                amp += D_08979478.x;
-                amp2 += D_08979478.y;
+                base += D_08979458[1].unk4;
+                amp += D_08979458[1].unk8.x;
+                amp2 += D_08979458[1].unk8.y;
             } else {
-                base += D_0897945C;
-                amp += D_08979460.x;
-                amp2 += D_08979460.y;
+                base += D_08979458[0].unk4;
+                amp += D_08979458[0].unk8.x;
+                amp2 += D_08979458[0].unk8.y;
             }
         }
         base *= e->unk8;

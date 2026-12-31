@@ -16,8 +16,14 @@ typedef float f32;
 extern Unk09BFE6E0 D_09BFE6E0_game_task[];
 extern s16 *D_09BFECF0_game_task[];
 extern f32 D_089CC018;
-extern f32 D_0897946C;
-extern f32 D_08979484;
+typedef struct {
+    s32 unk0;
+    f32 unk4;
+    f32 unk8[2];
+    f32 unk10;
+    f32 unk14;
+} Unk08979458;
+extern Unk08979458 D_08979458[];
 
 s32 Unk089BD3A0::func_09B72368_game_task() {
     Unk089BD3A0_F0 *e = &this->unkF0;
@@ -37,9 +43,9 @@ s32 Unk089BD3A0::func_09B72368_game_task() {
     }
     if (e->unk34 & 0x20) {
         if (e->unk39 == 0) {
-            k += D_08979484;
+            k += D_08979458[1].unk14;
         } else {
-            k += D_0897946C;
+            k += D_08979458[0].unk14;
         }
     }
     while (e->unk1 != 0xFF) {

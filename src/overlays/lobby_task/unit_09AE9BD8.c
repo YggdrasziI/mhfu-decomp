@@ -57,7 +57,7 @@ extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_0893AEB8[];
 extern u16 D_089AC8E0;
-extern u16 D_089AC8E8;
+extern u16 D_089AC8E6[];
 extern u16 D_09B05C68_lobby_task;
 extern u16 D_09B05C70_lobby_task;
 extern const u16 D_09B0B1B0_lobby_task;
@@ -143,7 +143,7 @@ void func_09AE9BD8_lobby_task(Unk09B22D70_A888 *self, u16 *slots, s32 page, s32 
     if (flags & 4) {
         color = 10;
         dim = 1;
-        fmt = func_0885151C(D_089CC438, D_089AC8E8);
+        fmt = func_0885151C(D_089CC438, D_089AC8E6[1]);
     } else {
         color = 0;
         dim = 0;
@@ -173,7 +173,7 @@ void func_09AE9BD8_lobby_task(Unk09B22D70_A888 *self, u16 *slots, s32 page, s32 
             kind = item((Chest *)chest, n)->kind;
             id = item((Chest *)chest, n)->id;
             if ((u8)func_09AEC400_lobby_task(self, slots, n) == 0) {
-                str = func_0885151C(D_089CC438, D_089AC8E8);
+                str = func_0885151C(D_089CC438, D_089AC8E6[1]);
             }
         } else {
             kind = D_0893AEB8[i];
