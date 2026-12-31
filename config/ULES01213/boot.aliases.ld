@@ -323,3 +323,6 @@ D_09D5C510_em75 = 0x09D5C510;
 
 /* A virtual function of the characters (Unk088CE05C, include/unk_objects.h) that is in game_sub. */
 func_09C48B78 = 0x09C48B78;
+
+/* $gp of .rodata.sceModuleInfo: an address, not a variable (nothing uses $gp, notes/COMPILER.md). */
+D_089D3A80 = 0x089D3A80;

@@ -3670,17 +3670,17 @@ segments:
       - [0x1C9EA8, .vtables, overlays/stage265/unit_09D630B8]
       - [0x1C9F64, .vtables, overlays/stage266/unit_09D630B8]
       - { start: 0x1CA020, type: .data, name: unit_089CBA6C, linker_section_order: .vtables }  # after the virtual tables
-      - { start: 0x1CA044, type: bss, vram: 0x089CBA90, name: bss }
+      - { start: 0x1CA044, type: .bss, vram: 0x089CBA90, name: unit_089CBA90 }
       - { start: 0x1CA044, type: .bss, vram: 0x089CBAA0, name: newlib-1.12.0/libc/stdlib/malloc_r }
-      - { start: 0x1CA044, type: bss, vram: 0x089CBAD4, name: bss_089CBAD4 }
+      - { start: 0x1CA044, type: .bss, vram: 0x089CBAD4, name: unit_089CBAD4 }
       - { start: 0x1CA044, type: .bss, vram: 0x08A631AC, name: unit_088907D8 }
-      - { start: 0x1CA044, type: bss, vram: 0x08A631E0, name: bss_08A631E0 }
+      - { start: 0x1CA044, type: .bss, vram: 0x08A631E0, name: unit_08A631E0 }
       - { start: 0x1CA044, type: .bss, vram: 0x08A8C4E4, name: unit_08897ED8 }
-      - { start: 0x1CA044, type: bss, vram: 0x09A0B538, name: bss_09A0B538 }
+      - { start: 0x1CA044, type: .bss, vram: 0x09A0B538, name: unit_09A0B538 }
       - { start: 0x1CA044, type: .bss, vram: 0x09A44C64, name: unit_088C3180 }
-      - { start: 0x1CA044, type: bss, vram: 0x09A4F064, name: bss_09A4F064 }
+      - { start: 0x1CA044, type: .bss, vram: 0x09A4F064, name: unit_09A4F064 }
       - { start: 0x1CA044, type: .bss, vram: 0x09A4F070, name: unit_088DCEEC }
-      - { start: 0x1CA044, type: bss, vram: 0x09A4F0C8, name: bss_09A4F0C8 }
+      - { start: 0x1CA044, type: .bss, vram: 0x09A4F0C8, name: unit_09A4F0C8 }
       - { start: 0x1CA044, type: .bss, vram: 0x09A5242C, name: unit_088EFF88 }
       - { start: 0x1CA044, type: bss, vram: 0x09A5E6F8, name: bss_09A5E6F8 }
 
