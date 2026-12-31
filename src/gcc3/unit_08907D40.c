@@ -5,9 +5,8 @@
  * (decomp.toml [compiler.dirs."src/gcc3"]).
  */
 
-extern void *D_09A5E7F8;
-extern int func_089087C0(void *, int);
+#include "unk_displist.h"
 
-int func_08907D40(int a) {
-    return func_089087C0(D_09A5E7F8, a);
+void func_08907D40(int a) {
+    func_089087C0(D_09A5E7B0.list, a);
 }

@@ -32,7 +32,6 @@ typedef struct {
 } Pair;
 
 extern Pair D_09A5F120[];
-extern Pair D_09A5F124[];
 
 s32 func_0890DA8C(Info *arg0, u32 arg1) {
     s32 i;
@@ -45,7 +44,7 @@ s32 func_0890DA8C(Info *arg0, u32 arg1) {
             if (e->unk0->unk0 <= arg1 &&
                 arg1 < e->unk4->unk0 + (e->unk4->unk4 & ~1)) {
                 arg0->unkC = D_09A5F120[i].unk0;
-                arg0->unk10 = D_09A5F124[i].unk0;
+                arg0->unk10 = D_09A5F120[i].unk4;
                 return 1;
             }
         }

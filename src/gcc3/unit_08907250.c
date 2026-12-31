@@ -8,7 +8,7 @@
 #include "unk_displist.h"
 
 void func_08907250(int psm, int w, int h, u32 disp, int fbw) {
-    if (D_09A5ECF0) D_09A5ECF0(psm, w, h, disp, fbw);
+    if (D_09A5ECE8.c) D_09A5ECE8.c(psm, w, h, disp, fbw);
     D_09A5E7B0.width = w;
     D_09A5E7B0.height = h;
     D_09A5E7B0.disp = disp;

@@ -70,7 +70,7 @@ typedef struct { void *sf; void *sa; void *ff; void *fa; } Cb;
 typedef struct {
     void (*a)(void);
     void (*b)(void);
-    int c;
+    void (*c)(int, int, int, int, int);
     u32 (*d)(int, u32, int);
 } Swap;
 
@@ -82,7 +82,6 @@ typedef union {
 extern Ctx D_09A5E7B0;
 extern Sig D_09A5E780;
 extern Swap D_09A5ECE8;
-extern void (*D_09A5ECF0)(int, int, int, int, int);
 extern char D_08932BE8[];
 extern u32 D_08932BF4[];
 

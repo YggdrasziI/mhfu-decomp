@@ -3682,7 +3682,8 @@ segments:
       - { start: 0x1CA044, type: .bss, vram: 0x09A4F070, name: unit_088DCEEC }
       - { start: 0x1CA044, type: .bss, vram: 0x09A4F0C8, name: unit_09A4F0C8 }
       - { start: 0x1CA044, type: .bss, vram: 0x09A5242C, name: unit_088EFF88 }
-      - { start: 0x1CA044, type: bss, vram: 0x09A5E6F8, name: bss_09A5E6F8 }
+      - { start: 0x1CA044, type: .bss, vram: 0x09A5E6F8, name: unit_09A5E6F8 }
+      - { start: 0x1CA044, type: bss, vram: 0x09A5F1A0, name: bss_09A5F1A0 }
 
   - [0x1CA044, bin, elf_tail]
   - [0x1D251C]

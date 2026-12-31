@@ -5,19 +5,8 @@
  * (decomp.toml [compiler.dirs."src/gcc3"]).
  */
 
-typedef unsigned int u32;
+#include "unk_displist.h"
 
-/* Display list being written: words are appended at cur. */
-typedef struct {
-    /* 0x00 */ u32 *start;
-    /* 0x04 */ u32 *base;
-    /* 0x08 */ u32 *cur;
-    /* 0x0C */ char pad0C[0xC4];
-    /* 0xD0 */ int unkD0;
-} List;
-
-extern List *D_09A5E7F8;
-
-void func_08907B54(int a) {
-    D_09A5E7F8->unkD0 = a;
+void func_08907B54(u32 a) {
+    D_09A5E7B0.list->unkD0 = a;
 }

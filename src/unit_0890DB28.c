@@ -5,29 +5,33 @@
 
 /* func_0890DB28: finds the first free slot (word 0 == 0) among 16
  * two-word entries at D_09A5F120, stores arg0 in its first word, arg1 then
- * arg1 - 12 in its second word (D_09A5F124), returns the index, or -1 when
+ * arg1 - 12 in its second word, returns the index, or -1 when
  * no slot is free. Derived from the assembly only. */
 
 typedef int s32;
 
-extern s32 D_09A5F120[];
-extern char *D_09A5F124[];
+typedef struct {
+    s32 unk0;
+    char *unk4;
+} Pair;
+
+extern Pair D_09A5F120[];
 
 s32 func_0890DB28(s32 arg0, char *arg1) {
     s32 i;
-    s32 *p;
+    Pair *p;
 
     i = 0;
     p = D_09A5F120;
     do {
-        if (*p == 0) {
-            D_09A5F120[i * 2] = arg0;
-            D_09A5F124[i * 2] = arg1;
-            D_09A5F124[i * 2] = arg1 - 12;
+        if (p->unk0 == 0) {
+            D_09A5F120[i].unk0 = arg0;
+            D_09A5F120[i].unk4 = arg1;
+            D_09A5F120[i].unk4 = arg1 - 12;
             return i;
         }
         i++;
-        p += 2;
+        p++;
     } while (i < 16);
     return -1;
 }
