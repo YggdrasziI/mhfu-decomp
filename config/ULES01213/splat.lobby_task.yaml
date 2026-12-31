@@ -1661,16 +1661,14 @@ segments:
       - [0xB0D48, .ctor, overlays/lobby_task/unit_09ADC948]
       - [0xB0D4C, .ctor, overlays/lobby_task/unit_09AEF468]
       - [0xB0D50, pad, pad_09B0FF50]
-      - { start: 0xb0d80, type: bss, vram: 0x09B0FF80, name: bss_09B0FF80 }
+      - { start: 0xb0d80, type: .bss, vram: 0x09B0FF80, name: overlays/lobby_task/unit_09B0FF80 }
       - { start: 0xb0d80, type: .bss, vram: 0x09B0FFA8, name: overlays/lobby_task/unit_09A77F68 }
-      - { start: 0xb0d80, type: bss, vram: 0x09B0FFA9, name: bss_09B0FFA9 }
       - { start: 0xb0d80, type: .bss, vram: 0x09B0FFB0, name: overlays/lobby_task/unit_09A7C4E8 }
-      - { start: 0xb0d80, type: bss, vram: 0x09B22D74, name: bss_09B22D74 }
+      - { start: 0xb0d80, type: .bss, vram: 0x09B22D74, name: overlays/lobby_task/unit_09B22D74 }
       - { start: 0xb0d80, type: .bss, vram: 0x09B23258, name: overlays/lobby_task/unit_09A7C848 }
-      - { start: 0xb0d80, type: bss, vram: 0x09B23694, name: bss_09B23694 }
+      - { start: 0xb0d80, type: .bss, vram: 0x09B23694, name: overlays/lobby_task/unit_09B23694 }
       - { start: 0xb0d80, type: .bss, vram: 0x09B23A20, name: overlays/lobby_task/unit_09ADC948 }
-      - { start: 0xb0d80, type: bss, vram: 0x09B23A9C, name: bss_09B23A9C }
       - { start: 0xb0d80, type: .bss, vram: 0x09B23AA0, name: overlays/lobby_task/unit_09AEF468 }
-      - { start: 0xb0d80, type: bss, vram: 0x09B23B14, name: bss_09B23B14 }
+      - { start: 0xb0d80, type: .bss, vram: 0x09B23B14, name: overlays/lobby_task/unit_09B23B14 }
 
   - [0xb0d80]

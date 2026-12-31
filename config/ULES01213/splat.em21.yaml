@@ -246,6 +246,6 @@ segments:
       - [0x150E4, .data, overlays/em21/unit_09D2F264]
       - { start: 0x150E8, type: .rodata, name: overlays/em21/unit_09D27A28, linker_section_order: .data }  # jump table
       - [0x1515C, .data, overlays/em21/unit_09D2F2DC]
-      - { start: 0x15180, type: bss, vram: 0x09D2F300, name: bss_09D2F300 }
+      - { start: 0x15180, type: .bss, vram: 0x09D2F300, name: overlays/em21/unit_09D2F300 }
 
   - [0x15180]

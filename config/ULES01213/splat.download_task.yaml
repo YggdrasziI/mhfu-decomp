@@ -773,6 +773,6 @@ segments:
       - { start: 0x49670, type: .rodata, name: overlays/download_task/unit_09A97748, linker_section_order: .data }  # jump table
       - [0x4972C, .data, overlays/download_task/unit_09AA892C]
       - { start: 0x49780, type: .bss, vram: 0x09AA8980, name: zlib-1.1.4/zutil }
-      - { start: 0x49780, type: bss, vram: 0x09AA8984, name: bss_09AA8984 }
+      - { start: 0x49780, type: .bss, vram: 0x09AA8984, name: overlays/download_task/unit_09AA8984 }
 
   - [0x49780]

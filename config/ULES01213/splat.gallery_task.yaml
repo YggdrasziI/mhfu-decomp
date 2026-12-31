@@ -84,6 +84,6 @@ segments:
       - [0x22A4, pad, pad_09A614A4]     # 4 bytes, the next one is 8-aligned
       - [0x22A8, .data, overlays/gallery_task/unit_09A601B8]  # member pointers {0, -1, 0x09A5F500}, {0, -1, 0x09A5F500}, 8-aligned
       - [0x22C4, .data, overlays/gallery_task/unit_09A614C4]
-      - { start: 0x2300, type: bss, vram: 0x09A61500, name: bss_09A61500 }
+      - { start: 0x2300, type: .bss, vram: 0x09A61500, name: overlays/gallery_task/unit_09A61500 }
 
   - [0x2300]

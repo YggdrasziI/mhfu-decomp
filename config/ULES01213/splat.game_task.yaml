@@ -3749,10 +3749,10 @@ segments:
       - [0x1B1CE4, .ctor, overlays/game_task/unit_09B549E0]
       - [0x1B1CE8, .ctor, overlays/game_task/unit_09B62A10]
       - [0x1B1CEC, pad, pad_09C10EEC]
-      - { start: 0x1b1d00, type: bss, vram: 0x09C10F00, name: bss_09C10F00 }
+      - { start: 0x1b1d00, type: .bss, vram: 0x09C10F00, name: overlays/game_task/unit_09C10F00 }
       - { start: 0x1b1d00, type: .bss, vram: 0x09C10F10, name: overlays/game_task/unit_09AB4B18 }
-      - { start: 0x1b1d00, type: bss, vram: 0x09C121B4, name: bss_09C121B4 }
+      - { start: 0x1b1d00, type: .bss, vram: 0x09C121B4, name: overlays/game_task/unit_09C121B4 }
       - { start: 0x1b1d00, type: .bss, vram: 0x09C12718, name: overlays/game_task/unit_09B62A10 }
-      - { start: 0x1b1d00, type: bss, vram: 0x09C18FD4, name: bss_09C18FD4 }
+      - { start: 0x1b1d00, type: .bss, vram: 0x09C18FD4, name: overlays/game_task/unit_09C18FD4 }
 
   - [0x1b1d00]

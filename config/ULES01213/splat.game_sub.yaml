@@ -1582,6 +1582,6 @@ segments:
       - { start: 0xE2780, type: .bss, vram: 0x09CFBC30, name: overlays/game_sub/unit_09C2BE28 }
       - { start: 0xE2780, type: .bss, vram: 0x09D19768, name: overlays/game_sub/unit_09C38A58 }
       - { start: 0xE2780, type: .bss, vram: 0x09D1A068, name: overlays/game_sub/unit_09C56D58 }
-      - { start: 0xE2780, type: bss, vram: 0x09D1A084, name: bss_09D1A084 }
+      - { start: 0xE2780, type: .bss, vram: 0x09D1A084, name: overlays/game_sub/unit_09D1A084 }
 
   - [0xe2780]

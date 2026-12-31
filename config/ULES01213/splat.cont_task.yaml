@@ -76,6 +76,6 @@ segments:
       - [0xA0C, .data, overlays/cont_task/unit_09A5FC0C]
       - { start: 0xA80, type: .rodata, name: overlays/cont_task/unit_09A5F280, linker_section_order: .data }  # jump table
       - [0xA9C, .data, overlays/cont_task/unit_09A5FC9C]
-      - { start: 0xb00, type: bss, vram: 0x09A5FD00, name: bss_09A5FD00 }
+      - { start: 0xb00, type: .bss, vram: 0x09A5FD00, name: overlays/cont_task/unit_09A5FD00 }
 
   - [0xb00]
