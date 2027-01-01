@@ -61,7 +61,7 @@ u8 Unk09B22D70_A888::func_09ADCBD0_lobby_task() {
         if (ret & 0x2000) {
             break;
         }
-        func_0881C2E4(D_089CBBEC, (u8 *)((char *)obj + 0x36), pad, 6);
+        func_0881C2E4(D_089CBBEC, (u8 *)((char *)&obj->unk36), pad, 6);
         if (!(ret & 0x4000)) {
             break;
         }

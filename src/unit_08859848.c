@@ -66,7 +66,7 @@ u8 func_08859848(Unk08A62C40 *arg0, UnkObj_A_50_0 *hdr, s32 i, s32 j, u32 k, Out
 
     if (((char *)hdr)[0] != '.' || ((char *)hdr)[1] != 'T' || ((char *)hdr)[2] != 'M' || ((char *)hdr)[3] != 'H') return 0;
     if (i >= hdr->unk8) return 0;
-    p = (Part *)((char *)hdr + 0x10);
+    p = (Part *)((char *)&hdr->unk10);
     for (n = 0; n < i; n++) p = (Part *)((char *)p + p->size);
     if (p->kind != 0) return 0;
     if ((u32)j >= p->u.count) return 0;

@@ -268,7 +268,7 @@ s32 func_09C1CB38_game_sub(Unk09CFB898 *p)
     }
 
     s = (char *)D_089CBBEC;
-    s[0x534] = 9;
+    ((Unk089CBBEC *)s)->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8((Unk089CBBEC *)s);
     func_08890DE8(D_08A631A8, 14, 14);

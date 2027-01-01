@@ -180,7 +180,7 @@ void Unk089BC854::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a
             if (m == 10) {
                 char *t = ((char *)this->unk5C4);
                 if (t != 0) {
-                    vec_copy_from((Vec *)(t + 0x200), &this->unk5D0);
+                    vec_copy_from(&((UnkObj_A *)t)->unk200, &this->unk5D0);
                 }
                 func_09AD9860_game_task((UnkObj_A *)this, this->unk76C, 100.0f, 10);
             } else {

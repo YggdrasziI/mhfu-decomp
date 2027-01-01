@@ -13,7 +13,7 @@ extern s32 func_0881ECDC(Unk089CBBEC *);
 s32 func_0881EAF8(Unk089CBBEC *arg0, s32 arg1) {
     arg0->unk5E8 = (s32) (arg0->unk5E8 & ~4);
     if ((func_0881ECDC(arg0) & 0xFF) == 1) {
-        func_0881C45C(arg0, ((char *)arg0 + 0x57F), arg1, (s32) arg0->unk581);
+        func_0881C45C(arg0, ((char *)&arg0->unk57F), arg1, (s32) arg0->unk581);
     }
     return arg1;
 }

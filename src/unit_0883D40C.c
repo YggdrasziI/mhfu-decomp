@@ -28,7 +28,7 @@ u8 func_0883D40C(Unk089CBBEC *arg0) {
         return 0;
     }
     arg0->unk57F = func_0883B498(arg0, p->unk1E6);
-    memcpy((char *)arg0 + 0x1172, (char *)&D_09A0B544->unk57C[arg0->unk57F], 8);
+    memcpy((char *)&arg0->unk1172, (char *)&D_09A0B544->unk57C[arg0->unk57F], 8);
     arg0->unk582 = 0;
     func_08883988(D_08A62D8C, 0, 0x11, 0, 0, 0, 0, 0, 0);
     return 1;

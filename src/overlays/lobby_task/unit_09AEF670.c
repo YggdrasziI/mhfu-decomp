@@ -6,6 +6,7 @@
 
 #include "unk_game.h"
 #include "unk_lobby_parts.h"
+#include "unk_classes.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -19,7 +20,7 @@ typedef unsigned int u32;
 
 
 void func_09AEF670_lobby_task(Unk09B22D70_D80C *m, u8 *npc) {
-    switch (npc[0x480]) {
+    switch (((Unk089BB034 *)npc)->unk480) {
     case 5:
         m->unk3 = 0;
         break;

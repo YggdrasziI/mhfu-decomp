@@ -15,7 +15,7 @@ void func_088607F8(Unk08A62C58 *arg0) {
         char *e = (char *)arg0 + i * 0xA0 + 0x10;
         if (i == 1) {
             char *d = e + 0x90;
-            char *s = (char *)D_089CBBE4 + 0xCA0;
+            char *s = (char *)&D_089CBBE4->unkC80[8];
             asm {
                 lv.q C000, 0(s)
                 sv.q C000, 0(d)

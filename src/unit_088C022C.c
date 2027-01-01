@@ -77,5 +77,5 @@ void func_088C03CC(Unk09A44C60 *arg0, char *blk, s32 i) {
     t = (char **) (blk + (s32) e);
     t = &t[D_08A631A0->unkF7A574];
     e = *t;
-    strcpy((char *)arg0 + i * 0x28 + 0x9B0, *(char **) (e + (s32) blk) + (s32) blk);
+    strcpy((char *)&arg0->unk9B0[i], *(char **) (e + (s32) blk) + (s32) blk);
 }

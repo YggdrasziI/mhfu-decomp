@@ -20,9 +20,9 @@ void func_09C33EE0_game_sub(Unk09D19760 *p, u8 idx) {
             func_08859C40(&p->unk19004, (char *)p->unk194A0[idx].unk8);
             func_08859C40(&p->unk19004, (char *)p->unk19520[idx].unk110[0]);
             func_08859C40(&p->unk19004, (char *)p->unk19A20[idx].unk4);
-            memset(&p->unk194A0[idx], 0, 0x20);
-            memset(&p->unk19520[idx], 0, 0x140);
-            memset(&p->unk19A20[idx], 0, 0x10);
+            memset(&p->unk194A0[idx], 0, sizeof(p->unk194A0[idx]));
+            memset(&p->unk19520[idx], 0, sizeof(p->unk19520[idx]));
+            memset(&p->unk19A20[idx], 0, sizeof(p->unk19A20[idx]));
         }
     }
 }

@@ -14,8 +14,8 @@ extern int strcpy(void *, void *);
 extern int sceUtilitySavedataInitStart(void *);
 
 void func_088BFBEC(Unk09A44C60 *arg0) {
-    memset(&arg0->unk18, 0, 0x600);
-    memset(&arg0->unkAEC, 0, 0x24);
+    memset(&arg0->unk18, 0, sizeof(arg0->unk18));
+    memset(&arg0->unkAEC, 0, sizeof(arg0->unkAEC));
     memset(&arg0->unkB10, 0, 0x12C0);
     memset(&arg0->unk4990, 0, 0x48);
     arg0->unk18.base.size = 0x600;

@@ -58,7 +58,7 @@ u16 Unk09B22D70_A888::func_09AE8438_lobby_task(u16 btn) {
                 this->unk5D = 0;
                 SE(0x14);
             } else {
-                func_0881C45C(D_089CBBEC, (u8 *)((char *)this + 0x54), btn, this->unk56);
+                func_0881C45C(D_089CBBEC, (u8 *)((char *)&this->unk54), btn, this->unk56);
             }
             return 0;
         }
@@ -66,7 +66,7 @@ u16 Unk09B22D70_A888::func_09AE8438_lobby_task(u16 btn) {
             SE(0x14);
             return 0x2000;
         }
-        this->func_09AE7AA8_lobby_task((u16 *)((char *)this + 0x42), btn, 0);
+        this->func_09AE7AA8_lobby_task((u16 *)((char *)&this->unk40[1]), btn, 0);
         if (!(btn & 0x4000) && (btn & 0x8000)) {
             *(char **)&this->unk50 = (char *)&D_089CC438->unk4A0.unkA8[this->unk40[1]];
             if (*((u8 *)this->unk50) != 0) {

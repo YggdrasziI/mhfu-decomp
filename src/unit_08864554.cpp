@@ -16,8 +16,8 @@ void UnkObj_A::vfunc_10() {
     void (UnkObj_A::*f)();
 
     func_088626E4(this);
-    memset((void *) ((char *)this + 0x1F0), 0, 0x10);
-    memset((void *) ((char *)this + 0x200), 0, 0x10);
+    memset((void *) ((char *)&this->unk1F0), 0, 0x10);
+    memset((void *) ((char *)&this->unk200), 0, 0x10);
     memset(&this->unk210, 0, 0x10);
     *(s32 *)&this->unk220.z = 0x3F800000;
     *(s32 *)&this->unk220.y = 0x3F800000;

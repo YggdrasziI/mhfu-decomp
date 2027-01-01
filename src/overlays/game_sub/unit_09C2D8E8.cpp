@@ -21,7 +21,7 @@ extern "C" void func_08859C40(void *, char *);
 static inline Unk089BDBE8 *construct(Unk09D19760 *heap, char *mem) {
     Unk089BDBE8 *obj;
 
-    memset(mem, 0, 0xD0);
+    memset(mem, 0, sizeof(Unk089BDBE8));
     obj = new (mem) Unk089BDBE8;
     if (obj == 0) {
         func_08859C40(&heap->unk19004, mem);
@@ -43,7 +43,7 @@ extern "C" Unk089BDBE8 *func_09C2D8E8_game_sub(Unk09D19760 *p) {
     char *mem;
     Unk089BDBE8 *obj;
 
-    mem = func_08859B44(&heap->unk19004, 0xD0, 0x10);
+    mem = func_08859B44(&heap->unk19004, sizeof(Unk089BDBE8), 0x10);
     obj = (mem != 0) ? construct(heap, mem) : 0;
     if (obj != 0) {
         return setup(obj, p);

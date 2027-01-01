@@ -37,7 +37,7 @@ extern void func_088D897C(UnkObj_A *);
 }
 
 static inline void start(Unk089CBBE4 *g) {
-    Win *w = (Win *)((char *)g + 0x7E0);
+    Win *w = (Win *)((char *)&g->unkB0[4].unkA0.view5.unk10);
 
     if (w->unk54 != 0) {
         w->unk54 = 0;

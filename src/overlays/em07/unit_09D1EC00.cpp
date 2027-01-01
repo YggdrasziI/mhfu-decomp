@@ -19,7 +19,7 @@ extern "C" {
 void func_09D1EC00_em07(Unk089BE7F0 *obj) {
     obj->unk4B0 = 1.0f;
     obj->unk410 &= ~2;
-    *((u8 *)obj + 0x4B5) = 1;
+    *((u8 *)&obj->unk4B5) = 1;
     if (obj->unk280 == 0) {
         obj->unk280 = 0;
         obj->vfunc_88(0, 4, 0);

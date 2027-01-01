@@ -25,9 +25,9 @@ extern "C" Unk089BDC38 *func_09C2DB98_game_sub(Unk09D19760 *p)
     Unk089BDC38 *t;
     u32 n;
 
-    mem = func_08859B44(&heap->unk19004, 0x370, 0x10);
+    mem = func_08859B44(&heap->unk19004, sizeof(Unk089BDC38), 0x10);
     if (mem != 0) {
-        memset(mem, 0, 0x370);
+        memset(mem, 0, sizeof(Unk089BDC38));
         o = new (mem) Unk089BDC38;
         if (o == 0) {
             func_08859C40(&heap->unk19004, mem);

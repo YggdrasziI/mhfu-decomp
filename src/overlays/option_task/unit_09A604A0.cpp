@@ -15,7 +15,7 @@ extern Unk089CC438 *D_089CC438;
 }
 
 s32 Unk089BAC0C::func_09A604A0_option_task() {
-    char *b = (char *)D_089CC438 + 0x6ADD8;
+    char *b = (char *)&D_089CC438->unk6ADD8;
     s32 i = 1;
 
     do {

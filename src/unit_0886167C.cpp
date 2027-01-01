@@ -13,5 +13,5 @@ extern void func_08861694(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, char *);
 
 /* func_0886167C */
 void Unk089BAB18::vfunc_0C() {
-    func_08861694(&this->unk50, &this->unk80, &this->unk70, (char *)this + 0x10);
+    func_08861694(&this->unk50, &this->unk80, &this->unk70, (char *)&this->unk10);
 }

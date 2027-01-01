@@ -36,7 +36,7 @@ void func_09AD29F8_game_task(Unk09AC46B0 *self, s32 add, s32 max, u8 arg3) {
         return;
     }
     j = idx;
-    p = (s32 *)((char *)self + 0x554) + j;
+    p = (s32 *)((char *)&self->unk554) + j;
     v = *p + add;
     if (v < max) {
         *p = v;

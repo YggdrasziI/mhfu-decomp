@@ -24,7 +24,7 @@ void Unk089BAAA8::vfunc_24(u16 arg1) {
     s32 v;
     s32 r;
 
-    *((u8 *)this + 0x111C) = 1;
+    *((u8 *)&this->unk111C) = 1;
     unk111E = arg1;
     ent = (s32 *)(unk2AC0) + arg1;
     off = *ent << 11;

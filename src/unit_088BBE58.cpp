@@ -166,8 +166,8 @@ s32 func_088BBE58(Unk09A44C60 *arg0) {
             } else {
                 func_088C0594(arg0, arg0->unk94C->unk16A0DC.unk4);
                 memcpy(arg0->unk988, arg0->unk94C->unk16A0DC.unk4, 8);
-                memcpy(arg0->unk94C->unk0, (char *)D_089CC438 + 0x6ADD8, 0xE);
-                memcpy(&arg0->unk94C->unk10, (char *)D_089CC438 + 0x6ADE8, 0x14);
+                memcpy(arg0->unk94C->unk0, (char *)&D_089CC438->unk6ADD8, 0xE);
+                memcpy(&arg0->unk94C->unk10, (char *)&D_089CC438->unk6ADE8, 0x14);
                 memcpy(&arg0->unk94C->unk1000[arg0->unk97C].unk0, &D_089CC438->unk4A0, sizeof(Unk089CC438_4A0));
                 arg0->unk94C->unk1000[arg0->unk97C].unk0.unk12 = 1;
                 arg0->unk94C->unk24 = arg0->unk97C + 1;

@@ -29,9 +29,9 @@ static inline Unk089BE8EC *func_09B63588_new(void) {
     void *p;
     Unk089BE8EC *q;
 
-    p = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xF0, 0x10);
+    p = func_08859B44(&D_09C18FD0_game_task->unk5000, sizeof(Unk089BE8EC), 0x10);
     if (p != 0) {
-        memset(p, 0, 0xF0);
+        memset(p, 0, sizeof(Unk089BE8EC));
         q = new (p) Unk089BE8EC;
         return q;
     }

@@ -35,7 +35,7 @@ void func_09ACE1E8_game_task(Unk09AC46B0 *o, u16 *src) {
         s->unk57C[0].unk4 = *p & 0xFFF;
         i++;
         p++;
-        s = (Unk09AC46B0 *)((char *)s + 8);
+        s = (Unk09AC46B0 *)((char *)&s->unk8);
     } while (i < 8);
     o->unk57C[8].unk4 = src[8];
     if ((mask & 0xFF) != 0) {

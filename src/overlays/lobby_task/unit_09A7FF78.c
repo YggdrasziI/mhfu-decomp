@@ -23,7 +23,7 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 void func_09A7FF78_lobby_task(Unk09B23698 *o) {
     Unk088CE05C *p;
 
-    memset(&D_09B22D70_lobby_task->unk2C, 0, 0x14);
+    memset(&D_09B22D70_lobby_task->unk2C, 0, sizeof(D_09B22D70_lobby_task->unk2C));
     o->unk21 = 0;
     o->unk4C = 0;
     o->unk24 = 0;

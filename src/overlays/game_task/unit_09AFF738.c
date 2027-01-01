@@ -162,7 +162,7 @@ void func_09AFF738_game_task(Unk09AC46B0 *p) {
     f32 sz;
     f32 sx;
 
-    vec_copy((Vec *)((char *)p + 0x7A0), &s);
+    vec_copy((Vec *)(p->unk790 + 0x10), &s);
     switch (p->unk1D5) {
     case 0:
         *(signed char *)&p->unk1D5 = p->unk1D5 + 1;

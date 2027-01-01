@@ -378,7 +378,8 @@ typedef struct Unk089CC438_4A0 {
     char pad69D02[0x6];
     /* 0x69D08 */ unsigned long long unk69D08[13];
     /* 0x69D70 */ unsigned char unk69D70;
-    char pad69D71[0x27];
+    char pad69D71[0x13];
+    /* 0x69D84 */ char unk69D84[0x14]; /* a name */
     /* 0x69D98 */ Unk089CC438_6A238 unk69D98;
     /* 0x69EE4 */ int unk69EE4[96];
     /* 0x6A064 */ unsigned int unk6A064[14];
@@ -477,7 +478,7 @@ typedef struct Unk089CC438 {
     /* 0x422 */ unsigned char unk422;
     /* 0x423 */ unsigned char unk423;
     /* 0x424 */ char *unk424;
-    char pad428[0x54];
+    /* 0x428 */ char unk428[0x54]; /* name of the quest */
     /* 0x47C */ int unk47C;
     /* 0x480 */ unsigned char unk480;
     char pad481[0x1];

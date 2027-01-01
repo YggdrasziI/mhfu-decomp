@@ -39,7 +39,7 @@ void func_09C9BC10_game_sub(Vec *a, Vec *b, s32 c, f32 f, s32 d) {
         o->unk24 = c;
         o->unk3C = f;
         o->unk460 = d;
-        vec_copy((Vec *)((char *)o + 0x90), b);
+        vec_copy((Vec *)((char *)&o->unk60_2[0].unk30), b);
         g = D_09D19760_game_sub;
         o->unk8 = 0;
         o->unk4 = 0;

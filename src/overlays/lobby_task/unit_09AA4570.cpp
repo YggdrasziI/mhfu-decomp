@@ -39,7 +39,7 @@ void func_09AA4570_lobby_task(Unk09B23698 *o) {
     e = o->unk4F3C;
     slot = o->unk1C;
     memset(&eq, 0, sizeof(eq));
-    memset(o->unk4F3C, 0, 0x4ED0);
+    memset(o->unk4F3C, 0, sizeof(o->unk4F3C));
     o->unk10 = o->unk4F3C;
     eq = D_089CC438->unk4A0.unkA8[slot];
     n = 0;

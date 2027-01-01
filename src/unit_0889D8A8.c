@@ -244,7 +244,7 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
             }
             found = 0;
         end:
-            func_09C278F0(D_09CFBBC8_game_sub, mp->data.b, (char *)found + 8);
+            func_09C278F0(D_09CFBBC8_game_sub, mp->data.b, (char *)&found->unk8);
         }
         break;
     }

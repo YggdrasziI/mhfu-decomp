@@ -115,7 +115,7 @@ void func_09BB5F40_game_task(Unk09A652A0 *p, s32 kind) {
                 if (func_088D6A1C(p, 0xBC) == 1) {
                     v.z += -10.0f;
                 }
-                vec_xform((Mtx *)((char *)p + 0x10), &v, &out);
+                vec_xform((Mtx *)((char *)&p->unk10), &v, &out);
                 p->unk200.x += out.x;
                 p->unk200.z += out.z;
             }

@@ -19,7 +19,7 @@ void func_09B12F98_game_task(Unk09AC46B0 *obj);
 }
 
 void func_09B12F98_game_task(Unk09AC46B0 *obj) {
-    switch (*((u8 *)obj + 0x299)) {
+    switch (*((u8 *)&obj->unk299)) {
     case 0:
         func_09B13060_game_task(obj, 0);
         break;

@@ -33,10 +33,10 @@ void Unk089BE0E8::func_09CB6408_game_sub()
 
     switch (this->unk24) {
     case 0:
-        func_09C556E0_game_sub((UnkObj_A *)(char *)q, 0xC, 0, (char *)q + 0x200, 1, 0);
+        func_09C556E0_game_sub((UnkObj_A *)(char *)q, 0xC, 0, (char *)&q->unk200, 1, 0);
         break;
     case 4:
-        func_09C556E0_game_sub((UnkObj_A *)(char *)q, 0xE, 0, (char *)q + 0x200, 1, 0);
+        func_09C556E0_game_sub((UnkObj_A *)(char *)q, 0xE, 0, (char *)&q->unk200, 1, 0);
         break;
     case 6:
         if (this->unk360 == 1 && this->unk29 == 2) {
@@ -45,7 +45,7 @@ void Unk089BE0E8::func_09CB6408_game_sub()
         }
         break;
     case 8:
-        func_09C556E0_game_sub((UnkObj_A *)(char *)q, 0x1C, 0, (char *)q + 0x200, 1, 0);
+        func_09C556E0_game_sub((UnkObj_A *)(char *)q, 0x1C, 0, (char *)&q->unk200, 1, 0);
         break;
     case 10:
         switch (q->unk1E8) {
@@ -59,7 +59,7 @@ void Unk089BE0E8::func_09CB6408_game_sub()
         break;
     case 0x11:
         func_08883B54(D_08A62D8C, 1, 0x9C, 0, 0x60,
-                      (u8)((this->unk20 & 0xFF000000) >> 24), (char *)q + 0x200, 1, 0, 0, 0);
+                      (u8)((this->unk20 & 0xFF000000) >> 24), (char *)&q->unk200, 1, 0, 0, 0);
         break;
     }
 }

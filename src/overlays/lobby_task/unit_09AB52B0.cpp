@@ -53,7 +53,7 @@ void Unk089BAFB8::vfunc_10() {
     this->unk2B4 = -1;
     *(u8 *)&this->unk10FC = 0;
     this->unk230 = 0xFF;
-    vec_set((Vec *)((char *)this + 0x1100), 0.0f, 0.0f, 0.0f, 0.0f);
+    vec_set((Vec *)((char *)&this->unk1100), 0.0f, 0.0f, 0.0f, 0.0f);
     set_handler(this);
 }
 }

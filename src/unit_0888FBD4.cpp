@@ -42,7 +42,7 @@ extern "C" void func_0888FBD4(char *arg0) {
     s32 t;
     s8 r;
 
-    arg0[0x133] = 0;
+    ((Unk089CBBE4_B0 *)arg0)->unkA0.view0.unk93 = 0;
     if ((bool)(D_089CC438->unk6AF14 & 1) == 0) {
         if ((u8)check(obj) == 1) {
             p->b93 = 1;

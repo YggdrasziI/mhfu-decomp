@@ -41,6 +41,6 @@ s32 func_09A93E48_lobby_task(Unk09B22D70_12B58 *arg0) {
         return 3;
     }
     n = arg0->unkC;
-    func_0881C098(D_089CBBEC, (u8 *)((char *)arg0 + 2), pad, (n / 8 + (n % 8 ? 1 : 0)) * 8);
+    func_0881C098(D_089CBBEC, (u8 *)((char *)&arg0->unk2), pad, (n / 8 + (n % 8 ? 1 : 0)) * 8);
     return 2;
 }

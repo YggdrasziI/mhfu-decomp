@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_shop.h"
 #include "unk_models.h"
+#include "unk_classes.h"
 
 /* Removes every object of the group (as func_09ADC100_lobby_task). */
 
@@ -53,7 +54,7 @@ void func_09ADC250_lobby_task(Unk09B23A98 *arg0) {
 
     for (i = 0; i < arg0->unk5C; i++) {
         obj = (UnkObj_A *)arg0->unkC[i];
-        *((char *)obj + 0x484) = 0;
+        ((Unk089BB034 *)obj)->unk484 = 0;
         func_08868968(D_08A62C5C, obj);
         unlink(D_08A62C5C, obj);
         g = D_08A62C5C;

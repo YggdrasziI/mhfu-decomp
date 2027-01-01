@@ -25,7 +25,7 @@ void func_09B64AA0_game_task(Unk09C18FD0 *arg0, Unk09AC46B0 *ent, s32 arg2);
 
 static inline Unk089BE9B8 *make(char *mem) {
     Unk089BE9B8 *p;
-    memset(mem, 0, 0xE0);
+    memset(mem, 0, sizeof(Unk089BE9B8));
     p = new (mem) Unk089BE9B8;
     return p;
 }
@@ -35,7 +35,7 @@ void func_09B64AA0_game_task(Unk09C18FD0 *arg0, Unk09AC46B0 *ent, s32 arg2) {
     Unk089BE9B8 *p;
 
     if ((u8)func_08865BAC(ent) == 1) {
-        mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xE0, 0x10);
+        mem = func_08859B44(&D_09C18FD0_game_task->unk5000, sizeof(Unk089BE9B8), 0x10);
         p = mem != 0 ? make(mem) : 0;
         if (p != 0) {
             p->func_09D2B1A0_em17(ent, arg2);

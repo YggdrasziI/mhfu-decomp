@@ -23,7 +23,7 @@ void func_09C33870_game_sub(Unk09D19760 *p, char *e, s32 n) {
 
     idx = -1;
     for (i = 0; i < 0x52; i++) {
-        if (e == (char *)p + i * 0x30 + 0x19BC0) {
+        if (e == (char *)&p->unk19BC0[i]) {
             flags = (char *)p->unk19A60;
             base = (char *)&p->unk19BC0;
             idx = i;
@@ -31,7 +31,7 @@ void func_09C33870_game_sub(Unk09D19760 *p, char *e, s32 n) {
         }
     }
     for (j = 0; j < 0x100; j++) {
-        if (e == (char *)p + j * 0x30 + 0x1AB20) {
+        if (e == (char *)&p->unk1AB20[j]) {
             flags = (char *)p->unk19AB2;
             base = (char *)&p->unk1AB20;
             idx = j;
@@ -42,6 +42,6 @@ void func_09C33870_game_sub(Unk09D19760 *p, char *e, s32 n) {
     end = i + (u8)n;
     for (; i < end; i++) {
         flags[i] = 0;
-        func_09C56DA8_game_sub(base + i * 0x30);
+        func_09C56DA8_game_sub(base + i * (s32)sizeof(Unk09D19760_19BC0));
     }
 }

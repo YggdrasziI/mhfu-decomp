@@ -86,7 +86,7 @@ void Unk089BAC0C::func_09A5F280_option_task() {
     case 0:
         func_0884D790(D_089CC01C, 0x10, 0);
         func_088812B4(D_08A62D8C, 6, 0x1A00, 0, 0);
-        p = (char *)D_089CC438 + 0x6ADD8;
+        p = (char *)&D_089CC438->unk6ADD8;
         this->unk28[0] = p[0];
         this->unk28[1] = p[1];
         this->unk28[2] = p[2];

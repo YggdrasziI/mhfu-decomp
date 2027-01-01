@@ -123,7 +123,7 @@ void func_09AB7428_lobby_task(Unk089BAFB8 *o) {
         vec3_set(n[1].unk150[0].unk0 + 12, 0.0f, -32.300003f, -5.499998f);
         vec3_set(n[1].unk150[0].unk0 + 12, 0.0f, -42.699986f, 3.499999f);
         n->vfunc_0C(m.m, m.m, 1.0f, 1.0f, 1.0f);
-        func_088D2E18(o, mdl, (Mtx *)((char *)n + 0x7C0), (Mtx *)((char *)n + 0x320));
+        func_088D2E18(o, mdl, (Mtx *)((char *)&n[3].unkD0), (Mtx *)((char *)&n[1].unkD0));
         n->vfunc_0C(m.m, m.m, 1.0f, 1.0f, 1.0f);
         break;
     case 2:

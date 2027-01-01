@@ -138,7 +138,7 @@ void Unk09A44C5C::func_09A60198_game_task() {
                     Unk09A4F060_0 *v = D_09A4F060->unk0;
                     func_09C94810(v->vfunc_44() + off, v->vfunc_3C((u8)D_08A62C7C->unk4C->unk44));
                 }
-                off += 0x20;
+                off += sizeof(UnkObj_A_50);
                 i++;
             } while (i < D_09A4F060->unk0->vfunc_40());
         }

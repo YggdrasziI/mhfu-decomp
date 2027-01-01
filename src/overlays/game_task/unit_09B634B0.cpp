@@ -29,9 +29,9 @@ void func_09B634B0_game_task(Unk09C18FD0 *a0, Unk09AC46B0 *ent, s32 a2, s32 a3) 
     Unk089BE8EC *t;
 
     if ((u8)func_08865BAC(ent) == 1) {
-        mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xF0, 0x10);
+        mem = func_08859B44(&D_09C18FD0_game_task->unk5000, sizeof(Unk089BE8EC), 0x10);
         if (mem != 0) {
-            memset((void *)mem, 0, 0xF0);
+            memset((void *)mem, 0, sizeof(Unk089BE8EC));
             o = new (mem) Unk089BE8EC;
             t = o;
         } else {

@@ -152,9 +152,9 @@ void func_088AB980(Unk09A1DAEC *arg0, s32 arg1, Msg *msg) {
                 *(s16 *)&p->unk5EC = 0;
             }
         } else {
-            *(s16 *) ((char *)func_088DCEBC(D_09A4F0C4, msg->unk4) + 0x5EC) = 0;
+            func_088DCEBC(D_09A4F0C4, msg->unk4)->unk5EC = 0;
         }
-        func_08872EA0(D_08A62C7C, (char *) msg + 6);
+        func_08872EA0(D_08A62C7C, (char *)&msg->unk6);
         break;
     case 5:
         if (D_089CC438->unk420 == D_089CC438->unk28) {
@@ -170,7 +170,7 @@ void func_088AB980(Unk09A1DAEC *arg0, s32 arg1, Msg *msg) {
         }
         break;
     case 6:
-        func_08872EA0(D_08A62C7C, (char *) msg + 6);
+        func_08872EA0(D_08A62C7C, (char *)&msg->unk6);
         break;
     case 7:
         if (D_089CC438->unk420 == D_089CC438->unk28) {
@@ -195,8 +195,8 @@ void func_088AB980(Unk09A1DAEC *arg0, s32 arg1, Msg *msg) {
         if (msg->unk5 != 0xFF && D_089CC438->unk28 == msg->unk4) {
             func_09A70068((char *)func_088DCEBC(D_09A4F0C4, msg->unk4));
         }
-        *(s16 *) ((char *)func_088DCEBC(D_09A4F0C4, msg->unk4) + 0x5EC) = 0;
-        func_08872EA0(D_08A62C7C, (char *) msg + 6);
+        func_088DCEBC(D_09A4F0C4, msg->unk4)->unk5EC = 0;
+        func_08872EA0(D_08A62C7C, (char *)&msg->unk6);
         break;
     }
 }

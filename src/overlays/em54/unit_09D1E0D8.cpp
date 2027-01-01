@@ -27,7 +27,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 static inline Unk089BEC5C *make(char *mem) {
     Unk089BEC5C *p;
 
-    memset(mem, 0, 0x120);
+    memset(mem, 0, sizeof(Unk089BEC5C));
     p = new (mem) Unk089BEC5C;
     return p;
 }
@@ -60,7 +60,7 @@ void Unk089BEC5C::func_09D1E0D8_em54(Unk09C18FD0_502C *src, Vec *pos, u8 step) {
     if (src->unkD >= 5) {
         return;
     }
-    mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x120, 0x10);
+    mem = func_08859B44(&D_09C18FD0_game_task->unk5000, sizeof(Unk089BEC5C), 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
         p->unkF = src->unkF;

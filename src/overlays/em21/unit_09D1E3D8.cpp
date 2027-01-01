@@ -19,9 +19,9 @@ typedef unsigned char u8;
 extern "C" {
 void func_09D1E3D8_em21(Unk089BB990 *obj) {
     obj->unk4B0 = 1.0f;
-    *((u8 *)obj + 0x280) = 0;
+    *((u8 *)&obj->unk280) = 0;
     obj->unk410 &= ~2;
-    *((u8 *)obj + 0x4B5) = 1;
+    *((u8 *)&obj->unk4B5) = 1;
     obj->vfunc_88(0, 1, 0);
 }
 }

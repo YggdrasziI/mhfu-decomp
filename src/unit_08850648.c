@@ -13,5 +13,5 @@ void func_08850648(Unk089CC438 *arg0, s32 arg1) {
     s32 i;
 
     i = func_088572B0(arg0, arg1);
-    ((u32 *)((char *)arg0 + 0x6ADF0))[i >> 5] &= ~(1 << (i & 0x1F));
+    ((u32 *)((char *)&arg0->unk6ADF0))[i >> 5] &= ~(1 << (i & 0x1F));
 }

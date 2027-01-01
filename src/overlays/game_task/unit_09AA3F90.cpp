@@ -29,7 +29,7 @@ void func_09AA3F90_game_task(Unk09A652A0 *arg0);
 void func_09AA3F90_game_task(Unk09A652A0 *arg0) {
     arg0->unk614 |= 8;
     if ((s32)(arg0->unk1E6 == D_089CC438->unk28) == 1) {
-        func_088268E0(D_089CBBEC, (u16 *)((char *)arg0 + 0x64A));
+        func_088268E0(D_089CBBEC, (u16 *)((char *)&arg0->unk64A));
     }
     func_09AA9128_game_task(arg0);
     switch (arg0->unk1D5) {

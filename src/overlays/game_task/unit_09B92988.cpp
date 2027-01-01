@@ -61,7 +61,7 @@ void Unk089BD83C::vfunc_14(s32 arg1) {
         break;
     case 0xF:
     case 0x10:
-        b = (PartB *)((char *)this + 0xE0);
+        b = (PartB *)((char *)&this->unkE0_1);
         for (j = 0; j < n; j++, b++) {
             if (b->node != 0 && (s32)((b->node->flags & 4) != 0) == 0) {
                 func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)b->node, b->node->pos, 0);

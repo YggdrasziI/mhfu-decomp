@@ -126,11 +126,11 @@ void func_09BB07F8_game_task(Unk09A652A0 *o, s32 step, f32 dist) {
     r.x = 0;
     r.y = o->unk1F4;
     r.z = 0;
-    mtx_rot((Mtx *)((char *)o + 0x10), &r);
+    mtx_rot((Mtx *)((char *)&o->unk10), &r);
     in.x = 0.0f;
     in.y = 0.0f;
     in.z = dist;
-    vec_xform((Mtx *)((char *)o + 0x10), &in, &out);
+    vec_xform((Mtx *)((char *)&o->unk10), &in, &out);
     o->unk200.x += out.x;
     o->unk200.z += out.z;
 }

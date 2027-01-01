@@ -186,7 +186,7 @@ void Unk089BDEE0::func_09C94218_game_sub(Vec *out, UnkObj_A *obj) {
         break;
     }
     pm = &m;
-    mtx_copy(pm, (Mtx *)((char *)obj->unk80.unk110[0] + 0x2A70));
+    mtx_copy(pm, (Mtx *)((char *)&obj->unk80.unk110[0][18].unkD0));
     tmp.x = -9.2f;
     tmp.y = -1.7f;
     tmp.z = 12.0f;

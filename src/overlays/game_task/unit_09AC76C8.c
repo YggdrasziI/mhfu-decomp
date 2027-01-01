@@ -96,7 +96,7 @@ s32 func_09AC76C8_game_task(Unk09AC46B0 *self, Unk09C121B0_0 *other) {
         }
         dist3(&self->unk200, (Vec *)e, &d);
         if (e->unk10 >= d) {
-            vec_set((Vec *)((char *)self + 0x5E0), e->unk0, e->unk4, e->unk8, 0.0f);
+            vec_set((Vec *)((char *)&self->unk5E0), e->unk0, e->unk4, e->unk8, 0.0f);
             return 1;
         }
     }

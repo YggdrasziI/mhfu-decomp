@@ -27,5 +27,5 @@ void func_0887EA88(Unk08A62CB4 *arg0) {
     memcpy((char *)temp_s1->unk3F28, temp_s0, 0x60);
     func_088D893C(temp_s2);
     memcpy((char *)temp_s1->unk20, temp_s0 + 0x60, 0xC);
-    memcpy((char *)temp_s1 + 0x2C, temp_s0 + 0x6C, 0x3C);
+    memcpy((char *)&temp_s1->unk20[1], temp_s0 + 0x6C, 0x3C);
 }

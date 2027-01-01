@@ -78,11 +78,11 @@ void func_09A5FBC0_lobby_task(Unk09B22D70_12B10 *arg0) {
     }
     if (n != 0) {
         func_08850910(D_089CC438);
-        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[2]), (Equip *)((char *)p + 0x38));
-        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[1]), (Equip *)((char *)p + 0x2C));
-        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[3]), (Equip *)((char *)p + 0x44));
-        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[4]), (Equip *)((char *)p + 0x50));
-        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[5]), (Equip *)((char *)p + 0x5C));
+        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[2]), (Equip *)((char *)&p->unk20[2]));
+        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[1]), (Equip *)((char *)&p->unk20[1]));
+        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[3]), (Equip *)((char *)&p->unk20[3]));
+        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[4]), (Equip *)((char *)&p->unk20[4]));
+        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[5]), (Equip *)((char *)&p->unk20[5]));
         func_09A7D290_lobby_task(D_09B23690_lobby_task);
         arg0->unk3E = 1;
     } else {

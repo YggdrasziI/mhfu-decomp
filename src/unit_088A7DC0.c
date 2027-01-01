@@ -11,8 +11,8 @@ extern char D_09A0FED8;
 extern int memset(void *, s32, s32);
 
 void func_088A7DC0(void) {
-    memset(&D_09A11EE4, 0, 0xC);
-    memset(&D_09A11ED8, 0, 0xC);
+    memset(&D_09A11EE4, 0, sizeof(D_09A11EE4));
+    memset(&D_09A11ED8, 0, sizeof(D_09A11ED8));
     D_09A11EE4.cap = 0x2000;
     D_09A11EE4.buf = &D_09A0FED8;
     D_09A11ED8.cap = 0xFF;

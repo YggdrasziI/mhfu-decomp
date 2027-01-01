@@ -23,7 +23,7 @@ extern s32 func_088903BC(Unk08A631A0 *);
 extern int sceUtilitySavedataInitStart(void *);
 
 void func_088BF858(Unk09A44C60 *arg0, s32 arg1) {
-    memset(&arg0->unk18, 0, 0x600);
+    memset(&arg0->unk18, 0, sizeof(arg0->unk18));
     arg0->unk18.base.size = 0x600;
     arg0->unk18.base.language = func_088903BC(D_08A631A0);
     arg0->unk18.base.buttonSwap = 1;

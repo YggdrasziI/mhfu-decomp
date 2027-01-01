@@ -34,6 +34,6 @@ void func_09A87C50_lobby_task(Unk09B23820 *arg0) {
         arg0->unk58 = arg0->unk80[arg0->unk5A][arg0->unk60];
         text = func_09A87D18_lobby_task(arg0, arg0->unk58);
     }
-    strcpy((char *)D_089CC438 + 0x428, func_09A8A4B0_lobby_task(arg0, 0));
+    strcpy(D_089CC438->unk428, func_09A8A4B0_lobby_task(arg0, 0));
     arg0->unk6C = text->unk4;
 }

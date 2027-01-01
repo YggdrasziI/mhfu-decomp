@@ -30,9 +30,9 @@ static inline Unk089BDC10 *create(Unk09D19760 *base)
     char *mem;
     Unk089BDC10 *o;
 
-    mem = func_08859B44(&base->unk19004, 0x2B0, 0x10);
+    mem = func_08859B44(&base->unk19004, sizeof(Unk089BDC10), 0x10);
     if (mem != 0) {
-        memset(mem, 0, 0x2B0);
+        memset(mem, 0, sizeof(Unk089BDC10));
         o = new (mem) Unk089BDC10;
         if (o == 0) {
             func_08859C40(&base->unk19004, mem);

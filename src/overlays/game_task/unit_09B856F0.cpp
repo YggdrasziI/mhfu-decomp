@@ -146,7 +146,7 @@ void Unk089BD548::vfunc_10(Unk09C18FD0_50A0 *p) {
         ge_cmd(0xDBFF8007);
         mtx_identity(&m);
         mtx_set_trans(&m, p->unk20.x, p->unk20.y, p->unk20.z);
-        func_08862354(&m, mdl2 + 0x10);
+        func_08862354(&m, (char *)((UnkObj_A_50 *)mdl2)->unk10);
         func_0886171C((UnkObj_A_50 *)mdl2, 0, tex2, 0x74);
     }
     if (this->unk8A != 4 && this->unk8A != 5 && this->unk8A != 6) {

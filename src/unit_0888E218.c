@@ -5,6 +5,7 @@
 #include "unk_camera.h"
 
 #include "unk_monsters.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -27,7 +28,7 @@ char *func_0888E218(Unk089CBBE4_B0 *arg0) {
     if (target != 0) {
         for (i = 0; i < 20; i++) {
             if (get_entry(D_09C121B0_game_task, i) == target) {
-                return target + 0x10;
+                return (char *)((UnkObj_A *)target)->unk10;
             }
         }
     }

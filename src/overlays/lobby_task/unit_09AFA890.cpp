@@ -378,7 +378,7 @@ void Unk089BB1CC::func_09AFB438_lobby_task() {
         this->unk4 &= ~1;
         break;
     }
-    this->unk80.x += 0.5f * *(f32 *)(p + 0x94);
+    this->unk80.x += 0.5f * ((UnkObj_A *)p)->unk80.unk10[0].unk4;
 }
 
 void Unk089BB1CC::func_09AFB528_lobby_task() {
@@ -439,7 +439,7 @@ void Unk089BB1CC::func_09AFB7D8_lobby_task() {
         this->unk4 &= ~1;
         break;
     }
-    this->unk80.x += 0.5f * *(f32 *)(p + 0x94);
+    this->unk80.x += 0.5f * ((UnkObj_A *)p)->unk80.unk10[0].unk4;
 }
 
 void Unk089BB1CC::func_09AFB898_lobby_task() {

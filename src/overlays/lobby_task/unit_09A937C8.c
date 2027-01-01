@@ -39,7 +39,7 @@ extern void func_09C2B008(Unk09CFBBF0 *, s32, u32, s32, void *, s32);
 
 void func_09A937C8_lobby_task(Unk09B22D70_12B94 *arg0) {
     Unk09B22D70 *menu = D_09B22D70_lobby_task;
-    UnkObj_A *npc = *(UnkObj_A **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
+    UnkObj_A *npc = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk2F4;
 
     switch (arg0->unk4) {
     case 0:

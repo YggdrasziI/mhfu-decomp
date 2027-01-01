@@ -27,7 +27,7 @@ void func_09AAB6E0_lobby_task(Unk088CE05C *p);
 void func_09AAB6E0_lobby_task(Unk088CE05C *p) {
     p->unk614 |= 8;
     if (p->unk1E6 == D_089CC438->unk28) {
-        func_088268E0(D_089CBBEC, (char *)p + 0x64A);
+        func_088268E0(D_089CBBEC, (char *)&p->unk64A);
     }
     switch (p->unk1D5) {
     case 0:

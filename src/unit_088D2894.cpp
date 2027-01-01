@@ -83,7 +83,7 @@ static inline void rot_z(float *m, float ang) {
 void func_088D2894(UnkObj_A *arg0) {
     func_088652DC(arg0);
     func_088D28DC(arg0);
-    func_088640F8((UnkObj_A_80 *)((char *)arg0 + 0x80), (char *)arg0 + 0x10, 1.0f, 1.0f, 1.0f);
+    func_088640F8((UnkObj_A_80 *)((char *)&arg0->unk80), (char *)&arg0->unk10, 1.0f, 1.0f, 1.0f);
 }
 
 void func_088D28DC(UnkObj_A *arg0) {
@@ -124,7 +124,7 @@ static inline void to_world(float *mtx, float *src, float *dst) {
 void func_088D2B90(UnkObj_A *arg0, float *arg1, s16 arg2) {
     float *mtx;
 
-    mtx = (float *)((char *)arg0 + 0x10);
+    mtx = (float *)((char *)&arg0->unk10);
     to_world(mtx, (float *)(func_088D2BEC((Unk088CE05C *)arg0, arg2) + 0x30), arg1);
 }
 

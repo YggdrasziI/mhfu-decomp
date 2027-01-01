@@ -39,7 +39,7 @@ static inline void h2(Unk089C17D0 *o, Unk089CC438_6A238 *p) {
     s32 j;
 
     for (j = 0; j < o->vfunc_40() && j < p->unk1 + 1; j++) {
-        func_09C94810(o->vfunc_44() + j * 0x20, o->vfunc_3C(j));
+        func_09C94810(o->vfunc_44() + j * (s32)sizeof(UnkObj_A_50), o->vfunc_3C(j));
     }
 }
 

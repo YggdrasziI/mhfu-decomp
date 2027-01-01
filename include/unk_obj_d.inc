@@ -48,7 +48,8 @@
     /* 0x114A */ unsigned char unk114A;
     /* 0x114B */ unsigned char unk114B;
     /* 0x114C */ unsigned char unk114C[21];
-    char pad1161[0x4F];
+    char pad1161[0xF];
+    /* 0x1170 */ float unk1170[16]; /* matrix */
     /* 0x11B0 */ unsigned int unk11B0;
     /* 0x11B4 */ unsigned short unk11B4;
     /* 0x11B6 */ short unk11B6;

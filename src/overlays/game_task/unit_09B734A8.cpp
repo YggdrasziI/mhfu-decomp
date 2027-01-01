@@ -26,7 +26,7 @@ static inline void vec4_copy(f32 *dst, f32 *src) {
 
 void Unk089BD428::func_09B734A8_game_task(UnkObj_A *o, f32 *v, s32 kind, s32 b8B, u16 angX, u16 angY) {
     this->unk66 = angY;
-    vec4_copy((f32 *)((char *)this + 0x40), v);
+    vec4_copy((f32 *)((char *)&this->unk40), v);
     *(u16 *)&this->unkC4 = o->unk1E8;
     *(u16 *)&this->unkC2 = 0;
     this->unk90[0] = angX;

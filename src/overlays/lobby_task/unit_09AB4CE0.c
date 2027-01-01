@@ -23,7 +23,7 @@ extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern void func_09AAF0B0_lobby_task(Unk088CE05C *, s32, s32, s32);
 
 void func_09AB4CE0_lobby_task(Unk088CE05C *p) {
-    s32 *step = (s32 *)((char *)D_09CFBBF0_game_sub + 8);
+    s32 *step = (s32 *)((char *)&D_09CFBBF0_game_sub->unk8);
 
     if (*step == 2) {
         p->unk1F4 = p->unk320 = 0x8000;

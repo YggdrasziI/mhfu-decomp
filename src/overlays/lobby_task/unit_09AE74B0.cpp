@@ -51,7 +51,7 @@ char *Unk09B22D70_A888::func_09AE74B0_lobby_task(u8 kind) {
             }
         }
         func_0885C5DC((Unk089CC438_390 *)obj->unkA2, i);
-        return (char *)obj + 0xA2;
+        return (char *)&obj->unkA2;
     } else {
         Unk089CC438_4C0 *s = (Unk089CC438_4C0 *)save->unkA8;
         Unk089CC438_4C0 *d = obj->unkA2;
@@ -68,9 +68,9 @@ char *Unk09B22D70_A888::func_09AE74B0_lobby_task(u8 kind) {
                 d++;
             }
         }
-        memset((char *)obj + num * 12 + 0xA2, 0, (n - num) * 12);
+        memset(&obj->unkA2[num], 0, (n - num) * 12);
         func_09AE8858_lobby_task(obj, obj->unkA2, num);
-        return (char *)obj + 0xA2;
+        return (char *)&obj->unkA2;
     }
 }
 

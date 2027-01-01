@@ -40,7 +40,7 @@ void func_09AC6EF8_game_task(Unk09AC46B0 *p) {
                         if (d->unk28 == i) {
                             p->unk6DB = 1;
                             p->unk6DC = D_089CC438->unk28;
-                            func_09ACD758_game_task((UnkObj_A *)p, 4, 0, (u8 *)((char *)D_089CC438 + 0x28));
+                            func_09ACD758_game_task((UnkObj_A *)p, 4, 0, (u8 *)((char *)&D_089CC438->unk28));
                             D_09C121B0_game_task->unk1278 = 0;
                         } else {
                             p->unk6DB = 0;

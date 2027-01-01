@@ -21,7 +21,7 @@ extern "C" void memset(void *, s32, s32);
 static inline Unk089BD83C *make(char *mem) {
     Unk089BD83C *p;
 
-    memset(mem, 0, 0xAF0);
+    memset(mem, 0, sizeof(Unk089BD83C));
     p = new (mem) Unk089BD83C;
     return p;
 }
@@ -30,7 +30,7 @@ extern "C" void func_09B65B58_game_task(Unk09C18FD0 *self, Unk09AC46B0 *ent, s32
     char *mem;
     Unk089BD83C *p;
 
-    mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xAF0, 0x10);
+    mem = func_08859B44(&D_09C18FD0_game_task->unk5000, sizeof(Unk089BD83C), 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
         p->func_09B928E8_game_task(ent, a2, a3, a4, a5, a6);

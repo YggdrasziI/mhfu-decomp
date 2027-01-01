@@ -28,7 +28,7 @@ void func_09AA3228_game_task(UnkObj_A *o);
 void func_09AA3228_game_task(UnkObj_A *o)
 {
     if ((s32)(o->unk1E6 == D_089CC438->unk28) == 1) {
-        func_088268E0(D_089CBBEC, (u16 *)((char *)o + 0x64A));
+        func_088268E0(D_089CBBEC, (u16 *)&((Unk088CE05C *)o)->unk64A);
     }
     switch (o->unk1D5) {
     case 0:

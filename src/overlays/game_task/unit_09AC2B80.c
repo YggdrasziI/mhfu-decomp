@@ -27,7 +27,7 @@ u8 *func_09AC2B80_game_task(Unk09AC46B0 *self, u8 *p) {
     case 0:
         k = *p++;
         sel = self->unk511;
-        if (sel == 0xFF || ((s32 *)((char *)self + 0x554))[sel] < lim[k]) {
+        if (sel == 0xFF || ((s32 *)((char *)&self->unk554))[sel] < lim[k]) {
             for (;;) {
                 if (p[0] == 100 && p[1] == 1) {
                     break;

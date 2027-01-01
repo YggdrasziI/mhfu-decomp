@@ -90,7 +90,7 @@ void Unk09A44C5C::func_09A609D8_game_task() {
         func_09A65130_game_task(D_08A62D90, this->unk1C);
         D_089CC438->unk6AF0E = this->unk1C;
         D_09A4F060->unk288 = this->unk1C;
-        *(char **)&this->unk50 = (char *)this + 0x20;
+        *(char **)&this->unk50 = (char *)&this->unk20;
         this->unk4C = 0;
         (this->unk34)++;
         break;

@@ -36,7 +36,7 @@ void func_088CAB98(Unk09A4F060_0 *arg0) {
     f32 dist;
     f32 inv;
 
-    fog = (Fog *)((char *)arg0 + 0x448);
+    fog = (Fog *)((char *)&arg0->unk448);
     if (func_0884C89C(D_089CBFFC, 1) == 0) {
         return;
     }

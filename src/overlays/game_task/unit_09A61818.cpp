@@ -88,7 +88,7 @@ void Unk09A44C5C::func_09A61818_game_task() {
                 Unk089CC438 *q = D_089CC438;
 
                 if ((bool)(q->unk6AF14 & 4) != 0) {
-                    *((char *)q + 0x70000 - 0x515C) = 1;
+                    q->unk6AEA4 = 1;
                     func_0887EA88(D_08A62CB4);
                 } else if (func_08855410((Unk089CC438 *)q) != 0) {
                     func_0887EB20(D_08A62CB4);

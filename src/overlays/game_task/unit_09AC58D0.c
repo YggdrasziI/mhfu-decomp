@@ -47,7 +47,7 @@ void func_09AC58D0_game_task(Unk09AC46B0 *p) {
             if (n > 0) {
                 do {
                     mtx_copy((char *)&p->unk80.unk110[0][i].unkD0,
-                             (char *)D_09C121B0_game_task + i * 0x40 + 0x210);
+                             (char *)D_09C121B0_game_task->unk210[i]);
                     i++;
                 } while (i < n);
             }

@@ -12,7 +12,7 @@ void func_09B0ECE8_game_task(UnkObj_A *arg0);
 void func_09B0EDB8_game_task(UnkObj_A *arg0);
 
 void func_09B0EAF8_game_task(unsigned char *arg0) {
-    switch (arg0[0x299]) {
+    switch (((UnkObj_A *)arg0)->unk299) {
     case 0:
         func_09B0EB80_game_task((UnkObj_A *)arg0);
         break;

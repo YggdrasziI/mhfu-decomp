@@ -45,7 +45,7 @@ void func_0888E788(Unk089CBBE4_B0 *arg0, Vec *out, s32 *src) {
         char *b = *(char * *)&g->unk80.unk110[0];
         s32 i = (u8)sub->unk4B;
 
-        xform(out, b + i * 0x250 + 0xD0);
+        xform(out, (char *)&((UnkObj_A_80_110 *)b)[i].unkD0);
         break;
     }
     case 0:

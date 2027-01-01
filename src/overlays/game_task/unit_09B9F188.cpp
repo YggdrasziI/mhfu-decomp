@@ -174,7 +174,7 @@ void Unk089BDAB0::vfunc_10(Unk09C18FD0_50A0 *pos) {
         m.m[13] = py;
         m.m[14] = pz;
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-        func_08862354(&m, a + 0x10);
+        func_08862354(&m, (char *)((UnkObj_A_50 *)a)->unk10);
         func_08862D34((UnkObj_A_50 *)a, 0x60, 2);
         func_08862800((UnkObj_A_50 *)a, 0x60, 0xFF, 0x95, 0);
         func_088629DC((UnkObj_A_50 *)a, 0x60, 0xFF, 0x95, 0);

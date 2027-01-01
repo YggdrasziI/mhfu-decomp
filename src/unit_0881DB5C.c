@@ -233,7 +233,7 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
                         func_08829EEC(arg0, 0);
                     }
                     arg0->unk5B8 += 1;
-                    arg0->unk5B6 = func_0885B82C(D_08A62C50, (char *)arg0 + 0x5E5, work,
+                    arg0->unk5B6 = func_0885B82C(D_08A62C50, (char *)&arg0->unk5E5, work,
                                                            (s16)tbl[arg0->unk5B0].unk0,
                                                            (s16)tbl[arg0->unk5B1].unk0, 0);
                     arg0->unk528 |= 8;

@@ -22,9 +22,9 @@ s32 Unk089BDFD0::func_09CA6768_game_sub()
     s16 i;
     s32 n;
 
-    e = (char *)this + 0x120;
+    e = (char *)&this->unk60_2[1].unk40;
     n = D_09CF5BA8_game_sub[this->unk24];
-    for (i = 2; i < n; i++, e += 0x60) {
+    for (i = 2; i < n; i++, e += sizeof(Unk089BDFD0_60)) {
         if (*(u8 *)e != 0xFF) {
             return 0;
         }

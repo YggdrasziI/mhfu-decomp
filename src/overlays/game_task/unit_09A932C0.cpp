@@ -321,7 +321,7 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
 #define FLAG8 ((s32)((this->unk410 & 8) != 0))
 #define HDR5 (this->unk7F4->unk5)
 #define POS(b) (&(b)->unk150[0].unk0[12])
-#define BONEM(this, i) ((Mtx *)((char *)(this) + (i) * 0x250 + 0x90))
+#define BONEM(this, i) ((Mtx *)&((UnkObj_A_80_110 *)(this))[i].unk90)
 #define CURVE(k) func_09A96EC0_game_task(this, k)
 #define RST_pos(n) vec3_set(POS(&bones[n]), pos.x, pos.y, pos.z)
 #define RST_ofs(n) vec3_set(POS(&bones[n]), ofs.x, ofs.y, ofs.z)
@@ -410,25 +410,25 @@ void Unk09A652A0::vfunc_78() {
     } else {
         switch (KIND) {
         case 4:
-            mtx_copy(&world, (Mtx *)((char *)p + 0x1560));
+            mtx_copy(&world, (Mtx *)((char *)&p[9].unk90));
             break;
         case 6:
-            mtx_copy(&world, (Mtx *)((char *)p + 0x1560));
+            mtx_copy(&world, (Mtx *)((char *)&p[9].unk90));
             break;
         default:
-            mtx_copy(&world, (Mtx *)((char *)p + 0x17B0));
+            mtx_copy(&world, (Mtx *)((char *)&p[10].unk90));
             break;
         }
         switch (KIND) {
         case 6:
             vec_copy(&ofs, &D_089AFB00[HDR5].unk10[4]);
             vec_copy(&rot, &D_089AFB00[HDR5].unk10[5]);
-            vec_tfm3(&tmp, (Mtx *)((char *)p + 0x1560), &ofs);
+            vec_tfm3(&tmp, (Mtx *)((char *)&p[9].unk90), &ofs);
             break;
         case 10:
             vec_copy(&ofs, &D_089AFC50[HDR5][3]);
             vec_copy(&rot, &D_089AFC50[HDR5][4]);
-            vec_tfm3(&tmp, (Mtx *)((char *)p + 0x17B0), &ofs);
+            vec_tfm3(&tmp, (Mtx *)((char *)&p[10].unk90), &ofs);
             break;
         default:
             if (KIND == 5 && (K324 == 0x3EA || K324 == 0x58E || K324 == 0x58F || K324 == 0x3EB || K324 == 0x3F1 || K324 == 0x3F2) && p80->unk10[0].unk2E == 0) {
@@ -458,7 +458,7 @@ void Unk09A652A0::vfunc_78() {
                 vec_set(&ofs, e[0], e[1], e[2], 0.0f);
                 vec_set(&rot, e[3], e[4], e[5], 0.0f);
             }
-            vec_tfm3(&tmp, (Mtx *)((char *)p + 0x17B0), &ofs);
+            vec_tfm3(&tmp, (Mtx *)((char *)&p[10].unk90), &ofs);
             break;
         }
         vec_add((Vec *) &world.m[12], *(Vec *) &world.m[12], tmp);
@@ -944,17 +944,17 @@ void Unk09A652A0::vfunc_78() {
         bones = mdl->unk110[1];
         switch (KIND) {
         case 4:
-            mtx_copy(&world, (Mtx *)((char *)p + 0x27E0));
+            mtx_copy(&world, (Mtx *)((char *)&p[17].unk90));
             mtx_euler((Mtx *)bones[0].unk150[0].unk0, DEG_TO_RAD(-26.0f), DEG_TO_RAD(-3.0f), DEG_TO_RAD(8.0f));
             vec_set(&ofs, -21.0f, 2.2f, 5.0f, 0.0f);
             break;
         case 3:
-            mtx_copy(&world, (Mtx *)((char *)p + 0x27E0));
+            mtx_copy(&world, (Mtx *)((char *)&p[17].unk90));
             mtx_euler((Mtx *)bones[0].unk150[0].unk0, DEG_TO_RAD(21.0f), DEG_TO_RAD(-172.0f), DEG_TO_RAD(-2.5f));
             vec_set(&ofs, -18.0f, 2.0f, -14.0f, 0.0f);
             break;
         case 9:
-            mtx_copy(&world, (Mtx *)((char *)p + 0x27E0));
+            mtx_copy(&world, (Mtx *)((char *)&p[17].unk90));
             vec_set(&ofs, -18.0f, 2.0f, -14.0f, 0.0f);
             vec_set(&rot, DEG_TO_RAD(21.0f), DEG_TO_RAD(172.0f), DEG_TO_RAD(-2.5f), 0.0f);
             mtx_identity((Mtx *)bones[0].unk150[0].unk0);
@@ -968,7 +968,7 @@ void Unk09A652A0::vfunc_78() {
                 vec_copy(&rot, &D_089AFB00[HDR5].unk10[3]);
                 mtx_copy(&world, BONEM(p, k));
             } else {
-                mtx_copy(&world, (Mtx *)((char *)p + 0x1560));
+                mtx_copy(&world, (Mtx *)((char *)&p[9].unk90));
                 vec_copy(&ofs, &D_089AFB00[HDR5].unk10[6]);
                 vec_copy(&rot, &D_089AFB00[HDR5].unk10[7]);
             }
@@ -976,7 +976,7 @@ void Unk09A652A0::vfunc_78() {
             mtx_euler((Mtx *)bones[0].unk150[0].unk0, rot.x, rot.y, rot.z);
             break;
         case 10:
-            mtx_copy(&world, (Mtx *)((char *)p + 0x530));
+            mtx_copy(&world, (Mtx *)((char *)&p[2].unk90));
             vec_set(&ofs, 8.5f, 0.5f, -20.0f, 0.0f);
             vec_set(&rot, DEG_TO_RAD(-10.0f), 0.0f, DEG_TO_RAD(-16.0f), 0.0f);
             mtx_identity((Mtx *)bones[0].unk150[0].unk0);
@@ -1065,11 +1065,11 @@ void Unk09A652A0::vfunc_78() {
         }
     }
     if (KIND == 7 && mode != 2) {
-        mtx_copy(&world, (Mtx *)((char *)p + 0x17B0));
+        mtx_copy(&world, (Mtx *)((char *)&p[10].unk90));
         e = D_089AD628[KIND];
         vec_set(&ofs, e[0], e[1], e[2], 0.0f);
         vec_set(&rot, e[3], e[4], e[5], 0.0f);
-        vec_tfm3(&tmp, (Mtx *)((char *)p + 0x17B0), &ofs);
+        vec_tfm3(&tmp, (Mtx *)((char *)&p[10].unk90), &ofs);
         vec_add((Vec *) &world.m[12], *(Vec *) &world.m[12], tmp);
         scale = 0.8f;
         mtx_identity((Mtx *)bones[0].unk150[0].unk0);

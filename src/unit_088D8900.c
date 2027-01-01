@@ -12,12 +12,12 @@ extern int memcpy(void *, void *, s32);
 extern char *func_08856884(Unk089CC438 *, s32);
 
 void func_088D8900(UnkObj_A *arg0) {
-    memcpy((char *)D_089CC438 + 0x43C8, func_08856884(D_089CC438, 0), 0x60);
+    memcpy((char *)&D_089CC438->unk4A0.unk3F28, func_08856884(D_089CC438, 0), 0x60);
 }
 
 void func_088D893C(Unk088CE05C *arg0) {
     Unk089CC438 *temp_s0;
 
     temp_s0 = D_089CC438;
-    memcpy(func_08856884(temp_s0, 0), (char *)temp_s0 + 0x43C8, 0x60);
+    memcpy(func_08856884(temp_s0, 0), (char *)&temp_s0->unk4A0.unk3F28, 0x60);
 }

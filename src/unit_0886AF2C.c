@@ -23,7 +23,7 @@ s32 func_0886AF2C(Unk08A62C7C *arg0, s32 arg1) {
     ret = 0;
     i = 0;
     p = arg0;
-    for (; i < 2; i++, e++, p = (Unk08A62C7C *)((char *)p + 8)) {
+    for (; i < 2; i++, e++, p = (Unk08A62C7C *)((char *)&p->unk8)) {
         if (e->unk0 & 0x60) {
             continue;
         }

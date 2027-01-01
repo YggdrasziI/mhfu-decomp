@@ -2413,7 +2413,8 @@ struct Unk089BEAD4 : public Unk09D19760_19030_0 {
     Unk089BEAD4(); /* func_09D1FE50_em33 */
     /* func_09D1FE88_em33 */ virtual ~Unk089BEAD4();
     /* 0x60 */ short unk60;
-    char pad62[0x1E];
+    char pad62[0xE];
+    /* 0x70 */ Vec unk70;
     /* func_09D1FFB8_em33 */ virtual void vfunc_10(Unk09D19760_19BC0 *arg1);
     /* func_09D1FFC0_em33 */ virtual void vfunc_14();
     /* func_09D1FFC8_em33 */ virtual void vfunc_1C();

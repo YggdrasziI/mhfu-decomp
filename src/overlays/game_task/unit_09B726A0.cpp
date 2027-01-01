@@ -57,13 +57,13 @@ void Unk089BD3A0::func_09B726A0_game_task(s16 arg1) {
                 }
                 switch (func_09A6F598_game_task(owner, this->unkD)) {
                 case 0:
-                    func_09C556E0(owner, base + 0xA, 0, (f32 *)((char *)this + 0x40), 1, 0);
+                    func_09C556E0(owner, base + 0xA, 0, (f32 *)((char *)&this->unk40), 1, 0);
                     break;
                 case 1:
-                    func_09C556E0(owner, base + 0xB, 0, (f32 *)((char *)this + 0x40), 1, 0);
+                    func_09C556E0(owner, base + 0xB, 0, (f32 *)((char *)&this->unk40), 1, 0);
                     break;
                 case 2:
-                    func_09C556E0(owner, base + 0xC, 0, (f32 *)((char *)this + 0x40), 1, 0);
+                    func_09C556E0(owner, base + 0xC, 0, (f32 *)((char *)&this->unk40), 1, 0);
                     break;
                 }
             }

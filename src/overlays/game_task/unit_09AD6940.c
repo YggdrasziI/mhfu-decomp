@@ -4,6 +4,7 @@
  */
 #include "unk_monsters.h"
 #include "unk_mtx.h"
+#include "unk_objects.h"
 
 /* func_09AD6940_game_task: transforms the position at a1 + 0x200 into the
  * local space of matrix number idx of the table at D_09C121B0_game_task + 0x210
@@ -74,8 +75,8 @@ void func_09AD6940_game_task(char *self, char *obj, s16 idx, Vec *out) {
     t.x = m->r[3].x;
     t.y = m->r[3].y;
     t.z = m->r[3].z;
-    d.x = ((Vec *)(obj + 0x200))->x - t.x;
-    d.y = ((Vec *)(obj + 0x200))->y - t.y;
-    d.z = ((Vec *)(obj + 0x200))->z - t.z;
+    d.x = ((UnkObj_A *)obj)->unk200.x - t.x;
+    d.y = ((UnkObj_A *)obj)->unk200.y - t.y;
+    d.z = ((UnkObj_A *)obj)->unk200.z - t.z;
     vec_xform(&d, &inv, out);
 }

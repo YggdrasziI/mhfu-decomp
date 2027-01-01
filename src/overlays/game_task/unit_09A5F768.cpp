@@ -120,7 +120,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
             D_089CC434->func_088B96D8(2, func_0885151C(D_089CC438, D_089ACB74[67]));
             this->unk60 = 0;
         } else {
-            D_089CC434->func_088B96D8(2, (char *)D_089CC438 + 0x428);
+            D_089CC434->func_088B96D8(2, D_089CC438->unk428);
             this->unk60 = 0;
         }
         this->unk64 = 0;
@@ -183,7 +183,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
     case 6:
         p = D_089CC438;
         if (p->unk480 == 0) {
-            D_089CC434->func_088B96D8(2, (char *)p + 0x428);
+            D_089CC434->func_088B96D8(2, p->unk428);
         }
         func_088CC828(D_09A4F06C);
         this->unk34++;

@@ -20,7 +20,7 @@ void Unk09A4F060_0::vfunc_10() {
     void (Unk09A4F060_0::*f)();
 
     memset(&this->unk1D0, 0, sizeof(this->unk1D0));
-    memset(&this->unk1F0, 0, 0x140);
+    memset(&this->unk1F0, 0, sizeof(this->unk1F0));
     func_088626E4((char *)this);
     this->unk330 = 0;
     this->unk3D4 = 0;

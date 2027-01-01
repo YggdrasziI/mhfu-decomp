@@ -280,9 +280,8 @@ typedef struct Unk089CBBEC {
     /* 0x11B8 */ short unk11B8;
     /* 0x11BA */ short unk11BA;
     /* 0x11BC */ short unk11BC;
-    char pad11BE[0x1];
-    /* 0x11BF */ unsigned char unk11BF;
-    char pad11C0[0x46];
+    /* 0x11BE */ Unk089CC438_4C0 unk11BE; /* the weapon and the armour of the player, unk4E8 and unk4F4 */
+    /* 0x11CA */ Unk089CC438_4C0 unk11CA[5];
     /* 0x1206 */ unsigned char unk1206;
     /* 0x1207 */ unsigned char unk1207;
     /* 0x1208 */ unsigned short unk1208;

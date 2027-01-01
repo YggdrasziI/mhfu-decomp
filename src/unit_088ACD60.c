@@ -39,7 +39,7 @@ void func_088ACD88(void) {
     u8 psid[16];
 
     D_09A1DBB8 = -1;
-    memset(D_09A1DB78, 0, 0x40);
+    memset(D_09A1DB78, 0, sizeof(D_09A1DB78));
     D_09A1DBBD = 1;
     D_09A1DBBC = 1;
     sceOpenPSIDGetOpenPSID(psid);

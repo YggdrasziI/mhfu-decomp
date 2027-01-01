@@ -30,7 +30,7 @@ typedef struct {
 } Sel;
 
 void func_09A7E498_lobby_task(Unk09B23690 *arg0) {
-    Sel *sel = (Sel *)((char *)arg0 + 0x28);
+    Sel *sel = (Sel *)((char *)&arg0->unk0[0].unk8[8]);
     s32 id;
     u16 cur;
 

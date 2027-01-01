@@ -95,7 +95,7 @@ void Unk089BDFF8::vfunc_20() {
     vec_copy(&out, (Vec *)(D_09A4F060->unkA2D0));
     this->unk3C = 0.7f * base.w;
     if (this->unk29 == 0) {
-        if (*(u16 *)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x10F6) != 0) {
+        if (((Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28))->unk10F6 != 0) {
             this->unk29 = 1;
         }
     } else {

@@ -20,11 +20,11 @@ extern "C" void memset(void *, s32, s32);
 
 static inline Unk089BB074 *alloc_obj(void) {
     Unk09D19760 *base = D_09D19760_game_sub;
-    char *mem = func_08859B44(&base->unk19004, 0xD0, 0x10);
+    char *mem = func_08859B44(&base->unk19004, sizeof(Unk089BB074), 0x10);
     Unk089BB074 *o;
 
     if (mem != 0) {
-        memset(mem, 0, 0xD0);
+        memset(mem, 0, sizeof(Unk089BB074));
         o = new (mem) Unk089BB074;
         if (o == 0) {
             func_08859C40(&base->unk19004, mem);

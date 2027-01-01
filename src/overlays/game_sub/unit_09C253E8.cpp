@@ -61,7 +61,7 @@ extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
 
 static inline char *slot(Unk089CC438 *base, u8 k)
 {
-    return (char *)base + k * 0x70 + 0x69BEC;
+    return (char *)&base->unk4A0.unk6974C[k];
 }
 
 void func_09C253E8_game_sub(Unk09CFBBC8 *arg0)

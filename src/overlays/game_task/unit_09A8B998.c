@@ -16,5 +16,5 @@ char *func_09A8B998_game_task(UnkObj_A *p) {
 def:
     return D_09BB7660_game_task;
 hit:
-    return (char *)p + 0x1170;
+    return (char *)&((Unk09A652A0 *)p)->unk1170;
 }

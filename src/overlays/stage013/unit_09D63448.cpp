@@ -73,12 +73,12 @@ void Unk089BFF94::vfunc_98(UnkObj_A_50 *arg1, void *arg2_) {
         if (func_09C1C108(D_09CFB898_game_sub) == 3) {
             n = func_09C1BFA0(D_09CFB898_game_sub) + 14;
             mtx_identity(m);
-            func_08862354(m, (char *)this + 0x1E0);
-            func_0886171C((UnkObj_A_50 *)((char *)this + 0x1D0), 0, &this->unk70, (u8)n);
+            func_08862354(m, (char *)&this->unk1D0.unk10);
+            func_0886171C((UnkObj_A_50 *)((char *)&this->unk1D0), 0, &this->unk70, (u8)n);
         }
         break;
     }
-    func_08862354((float *)((char *)this + 0x10), (char *)arg1->unk10);
+    func_08862354((float *)((char *)&this->unk10), (char *)arg1->unk10);
 }
 
 }

@@ -196,7 +196,7 @@ void Unk089BD83C::func_09B9A910_game_task()
 {
     Vec v;
     Mtx *m;
-    u16 *t = (u16 *)((char *)this + 0xE0);
+    u16 *t = (u16 *)((char *)&this->unkE0_1);
 
     m = func_08865F68((UnkObj_A *)this->unk10, D_09C0AAB0_game_task[this->unkD]);
     v.x = D_09C0AAC8_game_task[this->unkD].f;

@@ -9,9 +9,9 @@ typedef short s16;
 typedef int s32;
 
 void func_088D5BD4(Unk09A652A0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    ((s16 *)((char *)arg0 + 0x324))[arg4] = arg1;
-    ((s16 *)((char *)arg0 + 0x334))[arg4] = arg2 / 2;
-    ((s16 *)((char *)arg0 + 0x32C))[arg4] = arg3;
+    ((s16 *)((char *)&arg0->unk324))[arg4] = arg1;
+    ((s16 *)((char *)&arg0->unk334))[arg4] = arg2 / 2;
+    ((s16 *)((char *)&arg0->unk32C))[arg4] = arg3;
     if (arg4 == 0) {
         arg0->unk614 &= ~0x80;
     } else {

@@ -83,7 +83,7 @@ void func_09A9A8E0_game_task(UnkObj_A *p);
 }
 
 void func_09A9A8E0_game_task(UnkObj_A *p) {
-    switch (*((unsigned char *)(void *)p + 0x299)) {
+    switch (*((unsigned char *)(void *)&p->unk299)) {
     case 0:
         func_09A9B0E0_game_task(p, 0);
         break;

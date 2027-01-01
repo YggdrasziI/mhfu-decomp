@@ -27,7 +27,7 @@ typedef struct {
 } S;
 
 void func_088131FC(Unk089CBBE4 *arg0, char *arg1, u8 arg2) {
-    S *s = (S *)((char *)arg0 + 0x7E0);
+    S *s = (S *)((char *)&arg0->unkB0[4].unkA0.view5.unk10);
     char *src;
     char *dst;
     s32 n;
@@ -50,7 +50,7 @@ void func_088131FC(Unk089CBBE4 *arg0, char *arg1, u8 arg2) {
         s->unk50 = 0x3F060A92;
         s->unk34 = 0xF;
         s->unk31[s->unk54] = 0;
-        dst = (char *)s + 0x10;
+        dst = s->pad10;
         src = arg1 + 0x200;
         asm {
             lv.q C000, 0(src)

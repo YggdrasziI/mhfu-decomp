@@ -16,7 +16,7 @@ typedef unsigned char u8;
 
 #define SOUND(a, n) func_08883988(D_08A62D8C, a, n, 0, 0, 0, 0, 0, 0)
 #define HELP(n) (D_089CBBEC->unk5FC = (n))
-#define SET(p) ((Set *)((char *)D_089CC438 + p->unk7F * 0x20 + 0x47D4))
+#define SET(p) ((Set *)&D_089CC438->unk4A0.unk4334[p->unk7F])
 
 typedef struct {
     u8 lo : 4;

@@ -23,7 +23,7 @@ extern "C" void *memset(void *, s32, u32);
 
 static inline Unk089BDB70 *make(Unk09D19760 *g, char *mem) {
     Unk089BDB70 *p;
-    memset(mem, 0, 0x3C0);
+    memset(mem, 0, sizeof(Unk089BDB70));
     p = new (mem) Unk089BDB70;
     if (p == 0) {
         func_08859C40((char *)&g->unk19004, mem);
@@ -38,7 +38,7 @@ extern "C" Unk089BDB70 *func_09C2D490_game_sub(Unk09D19760 *arg0) {
     s32 n;
 
     g = D_09D19760_game_sub;
-    mem = func_08859B44((char *)&g->unk19004, 0x3C0, 0x10);
+    mem = func_08859B44((char *)&g->unk19004, sizeof(Unk089BDB70), 0x10);
     p = mem != 0 ? make(g, mem) : 0;
     if (p != 0) {
         n = arg0->unk1902C;

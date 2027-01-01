@@ -61,7 +61,7 @@ extern void func_09A7D290_lobby_task(Unk09B23690 *);
 extern s32 func_09A7D3E0_lobby_task(Unk09B23690 *);
 
 static inline void set_anim(Unk089CBBE4 *g, u8 kind, u8 flag) {
-    char *t = (char *)g + 0x7E0;
+    char *t = (char *)&g->unkB0[4].unkA0.view5.unk10;
 
     *(u8 *)(*(s32 *)(t + 0x54) + (s32)t + 0x31) = kind;
     func_088131FC(g, 0, flag);

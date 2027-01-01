@@ -48,7 +48,7 @@ s32 func_09AE7020_lobby_task(Unk09B22D70_A888 *self, s32 pad) {
             func_08883988(D_08A62D8C, 0, 9, 0, 0, 0, 0, 0, 0);
         }
         if (self->unk54 == 2) {
-            func_09AE9318_lobby_task(self, (char *)self + 0x63, pad, self->unk64, 0);
+            func_09AE9318_lobby_task(self, (char *)&self->unk63, pad, self->unk64, 0);
         }
     }
     return pad;

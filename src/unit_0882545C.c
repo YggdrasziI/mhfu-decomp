@@ -103,7 +103,7 @@ void func_0882545C(Unk089CBBEC *arg0, s16 sel, u8 dark, s8 hint) {
         func_08890E38(D_08A631A8, 0);
         func_08890DE8(D_08A631A8, 0xE, 0xE);
         func_088920A8(D_08A631A8, x + 0x1C, y - 0x18,
-                      func_09A63198(D_09A44C5C, D_089B5574), (char *)D_089CC438 + 0x6A210);
+                      func_09A63198(D_09A44C5C, D_089B5574), (char *)&D_089CC438->unk4A0.unk69D70);
     }
     yy = y;
     for (r2 = rows; r2 > 0; r2--) {

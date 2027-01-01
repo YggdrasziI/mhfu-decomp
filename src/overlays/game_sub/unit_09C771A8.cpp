@@ -268,7 +268,7 @@ void Unk089BDDA0::func_09C771A8_game_sub() {
                     Vec own;
                     UnkObj_A_80_110 *b;
 
-                    b = (UnkObj_A_80_110 *)((char *)ow->unk80.unk110[0] + 0x1970);
+                    b = (UnkObj_A_80_110 *)((char *)&ow->unk80.unk110[0][11]);
                     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
                     if (D_089CC438->unk1C % 8 == 0) {
                         func_08865F24(this->unkC, &own, 0xB);

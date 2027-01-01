@@ -135,7 +135,7 @@ void Unk089BAD98::func_09A60710_arcade_task() {
         break;
     case 5:
         if (D_08A62C74 & 0x10) {
-            cur = (s8 *)((char *)D_089CC438 + 0x6AF0B);
+            cur = (s8 *)((char *)&D_089CC438->unk6AF0B);
             if (*cur == 0) {
                 *cur = D_09A0B544->unkEE0 / 2 - 1;
             } else if (*cur == D_09A0B544->unkEE0 / 2) {
@@ -146,7 +146,7 @@ void Unk089BAD98::func_09A60710_arcade_task() {
             play_se(0x17);
         } else if (D_08A62C74 & 0x40) {
             num = D_09A0B544->unkEE0;
-            cur = (s8 *)((char *)D_089CC438 + 0x6AF0B);
+            cur = (s8 *)((char *)&D_089CC438->unk6AF0B);
             pos = *cur;
             if (pos == num / 2 - 1) {
                 *cur = 0;
@@ -158,7 +158,7 @@ void Unk089BAD98::func_09A60710_arcade_task() {
             play_se(0x17);
         } else if (D_08A62C74 & 0xA0) {
             num = D_09A0B544->unkEE0;
-            cur = (s8 *)((char *)D_089CC438 + 0x6AF0B);
+            cur = (s8 *)((char *)&D_089CC438->unk6AF0B);
             half = num / 2;
             if (*cur < half) {
                 *cur += (s8)half;

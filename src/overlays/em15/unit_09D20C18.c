@@ -46,7 +46,7 @@ void func_09D20C18_em15(Unk09AC46B0 *p) {
         }
         break;
     case 1:
-        func_09AC8CF8((UnkObj_A *)p, (char *)p + 0x1F0);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&p->unk1F0);
         if (p->unk240.y < -10.0f) {
             p->unk240.y += 0.75f;
         }
@@ -65,7 +65,7 @@ void func_09D20C18_em15(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        func_09AC8CF8((UnkObj_A *)p, (char *)p + 0x1F0);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&p->unk1F0);
         if (--p->unk414 < 0) {
             *(s32 *)&p->unk240.y = 0xC1200000;
         }

@@ -26,7 +26,6 @@ void func_09C2C0F8_game_sub(Unk09D19760 *p) {
     Unk09D19760_19030_0 *next;
     Unk09D19760_19030_0 *prev;
     s32 i;
-    char *q;
 
     node = HEAD;
     if (node != 0) while (node != 0) {
@@ -66,10 +65,10 @@ void func_09C2C0F8_game_sub(Unk09D19760 *p) {
     next_node:
         node = next;
     }
-    for (i = 0, q = (char *)p; i < 0x100; i++, q += 0x30) {
+    for (i = 0; i < 0x100; i++) {
         if (p->unk19AB2[i] != 0) {
             p->unk19AB2[i] = 0;
-            func_09C56DA8_game_sub(q + 0x1AB20);
+            func_09C56DA8_game_sub((char *)&p->unk1AB20[i]);
         }
     }
 }

@@ -24,5 +24,5 @@ void Unk089BAD98::func_09A6BDF8_arcade_task() {
     st = &D_089CC438->unk4A0;
     memcpy(sv, (char *)st->unk3F28, 0x60);
     memcpy(sv + 0x60, (char *)st->unk20, 0xC);
-    memcpy(sv + 0x6C, (char *)st + 0x2C, 0x3C);
+    memcpy(sv + 0x6C, (char *)&st->unk20[1], 0x3C);
 }

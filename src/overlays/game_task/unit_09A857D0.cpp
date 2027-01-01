@@ -17,8 +17,8 @@ void func_09A857D0_game_task(Unk089BB330 *obj);
 }
 
 void func_09A857D0_game_task(Unk089BB330 *obj) {
-    func_09C3E598(D_09D1A060_game_sub, obj, (char *)&obj->unk200, ((char *)obj + 0x290), (f32 *)&obj->unk2CC,
-                  (s32 *)((char *)obj + 0x2A0), 0);
+    func_09C3E598(D_09D1A060_game_sub, obj, (char *)&obj->unk200, ((char *)&obj->unk290), (f32 *)&obj->unk2CC,
+                  (s32 *)((char *)&obj->unk2A0), 0);
     if (obj->unk13CB == 1) {
         f32 h = obj->unk2CC;
         if (obj->unk200.y < h) {

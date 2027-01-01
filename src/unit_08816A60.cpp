@@ -15,9 +15,9 @@ extern int memset(void *, s32, s32);
 }
 
 Unk089CBBEC::Unk089CBBEC() {
-    memset(this, 0, 0x1220);
+    memset(this, 0, sizeof(*(this)));
     unk5A8 = 0;
-    memset(unkE28, 0, 0x2D0);
+    memset(unkE28, 0, sizeof(unkE28));
     unk1198 = 0;
     unk119E = 0;
     unk119C = 0;

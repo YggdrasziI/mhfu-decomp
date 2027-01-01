@@ -50,7 +50,7 @@ static inline u8 same_id(Unk089CC438 *g, char *p)
         if ((s8)b == -1) {
             return 0;
         }
-        if (memcmp((char *)g + b * 0x70 + 0x6975C, p + 0x60, 0x10) == 0) {
+        if (memcmp((char *)&g->unk4A0.unk69254.unk8[b].unk60, p + 0x60, 0x10) == 0) {
             return 1;
         }
     }

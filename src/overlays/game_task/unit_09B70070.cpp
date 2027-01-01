@@ -24,7 +24,7 @@ extern u8 func_0885CCE8(Unk08A62C54 *, char *);
 void Unk089BD3A0::func_09B70070_game_task() {
     Unk088CE05C *owner = (Unk088CE05C *)this->unk10;
     Unk089BD3A0_F0 *sub = &this->unkF0;
-    char *item = (char *)owner + 0x4E8;
+    char *item = (char *)&owner->unk4E8;
 
     this->unkF0.unk28 = owner->unk380;
     this->unkF0.unk34 = owner->unk4E8.unk4;

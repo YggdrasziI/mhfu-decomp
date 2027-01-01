@@ -23,17 +23,17 @@ void func_088688C8(Unk08A62C5C *arg0, UnkObj_A *arg1) {
     if (temp_a1 != 0) {
         func_08859C40((&arg0->unk80000), temp_a1);
     }
-    memset(&arg1->unk50, 0, 0x20);
+    memset(&arg1->unk50, 0, sizeof(arg1->unk50));
     temp_a1_2 = ((char *)arg1->unk80.unk110[0]);
     if (temp_a1_2 != 0) {
         func_08859C40((&arg0->unk80000), temp_a1_2);
     }
-    memset(&arg1->unk80, 0, 0x140);
+    memset(&arg1->unk80, 0, sizeof(arg1->unk80));
     temp_a1_3 = ((char *)arg1->unk70.unk4);
     if (temp_a1_3 != 0) {
         func_08859C40((&arg0->unk80000), temp_a1_3);
     }
-    memset(&arg1->unk70, 0, 0x10);
+    memset(&arg1->unk70, 0, sizeof(arg1->unk70));
 }
 
 void func_08868968(Unk08A62C5C *arg0, UnkObj_A *arg1) {

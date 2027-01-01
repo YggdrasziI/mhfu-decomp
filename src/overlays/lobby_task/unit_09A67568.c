@@ -70,7 +70,7 @@ void func_09A67568_lobby_task(Unk09B22D70_DAE0 *arg0) {
             func_08837D54(D_089CBBEC, (s16)pos[0], (s16)pos[1], arg0->unk8, arg0->unkA);
         }
     }
-    e = (Ent *)((char *)arg0 + arg0->unk8 * 0x80 + 0x160);
+    e = (Ent *)&arg0->unk160[arg0->unk8 * 8];
     for (i = 0; i < 8; i++, e++) {
         s16 off[3] = {0x74, 0x100, -0x18};
 

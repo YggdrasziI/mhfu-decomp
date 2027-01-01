@@ -43,8 +43,8 @@ void func_0888E8E8(Unk089CBBE4_B0 *arg0, Vec *arg1, s32 *arg2) {
     switch ((u8)arg0->unkA0.view5.unk4A) {
     case 2:
         m = *(char * *)&pl->unk80.unk110[0];
-        m += (u8)c->unk4C * 0x250;
-        to_world(m + 0xD0, arg1);
+        m += (u8)c->unk4C * sizeof(UnkObj_A_80_110);
+        to_world((char *)&((UnkObj_A_80_110 *)m)->unkD0, arg1);
         break;
     case 0:
         to_world((char *)pl->unk10, arg1);

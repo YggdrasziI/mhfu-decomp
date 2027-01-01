@@ -23,7 +23,7 @@ u8 Unk089BAC0C::func_09A60448_option_task() {
     s32 i;
 
     t = D_0899BE20;
-    a = (s8 *)((char *)D_089CC438 + 0x6ADD8);
+    a = (s8 *)((char *)&D_089CC438->unk6ADD8);
     i = 1;
     do {
         if (t[i] != a[i]) {

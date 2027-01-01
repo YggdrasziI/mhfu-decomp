@@ -20,7 +20,7 @@ extern Unk09AA8E68 D_09AA8E68_download_task[];
 char *func_09A96048_download_task(void) {
     func_09A79298_download_task(0x16, 0x16);
     if (func_088EFB18(D_09AAD6E0_download_task->unk748, D_09B895C0_download_task[0].unk0, D_09AA8E68_download_task[0].unk4) != 0) {
-        return (char *)D_09AAD6E0_download_task + 0x748;
+        return (char *)&D_09AAD6E0_download_task->unk748;
     }
     return 0;
 }

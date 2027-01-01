@@ -63,7 +63,7 @@ void Unk089BB330::vfunc_0C() {
     }
     func_08860A78(D_08A62C58, this);
     func_08860EC0(D_08A62C58, this);
-    func_0884CDE4(D_089CBFFC, (char *)this + 0x10);
+    func_0884CDE4(D_089CBFFC, (char *)&this->unk10);
     func_088641C0(&this->unk80);
     func_09A75048_game_task(this);
     switch (this->unk11EE) {

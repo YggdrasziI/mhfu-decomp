@@ -67,5 +67,5 @@ void func_09A8FDC0_lobby_task(Unk09B22D70_A780 *self) {
     strcpy(*dst++, func_09A8F9C8_lobby_task(self, 3));
     strcpy(*dst++, func_09A8F9C8_lobby_task(self, 4));
     strcpy(*dst, func_09A8F9C8_lobby_task(self, 5));
-    strcpy((char *)D_089CC438 + 0x428, func_09A8F9C8_lobby_task(self, 0));
+    strcpy(D_089CC438->unk428, func_09A8F9C8_lobby_task(self, 0));
 }

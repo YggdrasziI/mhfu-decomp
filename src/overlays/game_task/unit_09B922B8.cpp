@@ -26,7 +26,7 @@ static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)((Unk09C121B0 *)base)->unk1220[i];
 }
 
 void Unk089BD7F8::vfunc_28() {

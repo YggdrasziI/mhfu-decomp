@@ -21,7 +21,7 @@ void func_0886BD84(Unk08A62C7C *arg0, u16 arg1) {
     Ent *e;
     s32 i;
 
-    e = (Ent *)((char *)arg0 + 0x74C);
+    e = (Ent *)((char *)&arg0->unk74C);
     for (i = 0; i < 2; i++, e++) {
         switch (e->active) {
         case 1:

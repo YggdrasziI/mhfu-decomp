@@ -15,7 +15,7 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_09ABDF80_lobby_task(UnkObj_A *, s32, Vec *);
 
 void func_09ABE178_lobby_task(UnkObj_A *self, s32 id, f32 frame) {
-    if (func_08864348((UnkObj_A_80 *)((char *)self + 0x80), 0, frame)) {
+    if (func_08864348((UnkObj_A_80 *)((char *)&self->unk80), 0, frame)) {
         func_09ABDF80_lobby_task(self, (s32)id, &self->unk200);
     }
 }

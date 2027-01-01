@@ -62,7 +62,7 @@ s32 func_09A61008_lobby_task(Unk09B22D70_12B10 *arg0) {
         break;
     case 1:
         arg0->unk12 = 0xC;
-        func_0881C2E4(D_089CBBEC, (u8 *)((char *)arg0 + 0x3D), pad, 8);
+        func_0881C2E4(D_089CBBEC, (u8 *)((char *)&arg0->unk3D), pad, 8);
         if (pad & 0x4000) {
             pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             if (pl->unk530 != arg0->unk3D) {

@@ -55,7 +55,7 @@ void func_09B02E38_game_task(Unk09AC46B0 *p) {
         *(signed char *)&p->unk523 = 1;
         break;
     case 1:
-        if ((u8)func_08864408(30.0f, (UnkObj_A_80 *)((char *)p + 0x80), 0) == 0 && p->unk80.unk10[0].unk2E == 0) {
+        if ((u8)func_08864408(30.0f, (UnkObj_A_80 *)((char *)&p->unk80), 0) == 0 && p->unk80.unk10[0].unk2E == 0) {
             v.x = 21.428572f * *(f32 *)&p->unk220;
             v.y = 0.0f;
             v.z = 0.0f;

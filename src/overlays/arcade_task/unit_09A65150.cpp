@@ -273,7 +273,7 @@ void Unk089BAD98::func_09A65150_arcade_task() {
         if (!busy()) {
             D_089CC438->unk6AF12 = this->unk9E;
             D_089CC438->unk47C = 0;
-            strcpy((char *)D_089CC438 + 0x428, func_09A6DFE0_arcade_task(this->unk9E, 0));
+            strcpy(D_089CC438->unk428, func_09A6DFE0_arcade_task(this->unk9E, 0));
             D_089CC434->func_088B96D8(0, 0);
             D_089CC434->func_088B96D8(2, func_0885151C(D_089CC438, D_089ACB74[67]));
             func_0884D754(D_089CC01C, 1, 0, 0);

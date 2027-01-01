@@ -64,7 +64,7 @@ s32 func_0885DFA0(Unk08A62C54 *arg0, u16 type, s16 idx, s32 mode) {
     mask = 0;
     i = 0;
     e = r;
-    for (; i < 4; i++, e = (Unk0894E628 *)((char *)e + 4)) {
+    for (; i < 4; i++, e = (Unk0894E628 *)((char *)&e->unk4)) {
         if (e->unk4[0].unk0 == 0 || e->unk4[0].unk2 == 0) {
             mask |= (u8)(1 << i);
             continue;

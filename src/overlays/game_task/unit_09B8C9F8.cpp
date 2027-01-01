@@ -154,7 +154,7 @@ void Unk089BD72C::vfunc_10(Unk09C18FD0_50A0 *part) {
             rot_x(&m, ANG(this->unk90[0]));
             rot_y(&m, ANG(this->unk90[1]));
         }
-        func_08862354(&m, mdl + 0x10);
+        func_08862354(&m, (char *)((UnkObj_A_50 *)mdl)->unk10);
         func_08862BB8((UnkObj_A_50 *)mdl, tex, 0xFF);
         func_0886171C((UnkObj_A_50 *)mdl, 0, list, (u8)tex);
     }

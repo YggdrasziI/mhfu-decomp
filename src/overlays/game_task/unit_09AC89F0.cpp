@@ -15,10 +15,10 @@ extern void func_09AB9070_game_task(Unk09AC46B0 *, char *);
 extern void func_09AD10A0_game_task(Unk09AC46B0 *, char *);
 
 void func_09AC89F0_game_task(Unk09AC46B0 *o, u16 a, u16 b, u8 c) {
-    if (*((u8 *) o + 0x6DB)) {
-        func_09AB9070_game_task(o, (char *) o + 0x5D0);
+    if (*((u8 *)&o->unk6DB)) {
+        func_09AB9070_game_task(o, (char *)&o->unk5D0);
     } else {
-        func_09AD10A0_game_task(o, (char *) o + 0x5D0);
+        func_09AD10A0_game_task(o, (char *)&o->unk5D0);
     }
     o->vfunc_88(a, b, c);
 }

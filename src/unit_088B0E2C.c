@@ -34,7 +34,7 @@ s32 func_088B0E2C(u8 *arg0, Rec *arg1) {
             arg1++;
         }
         i++;
-        b = (Unk09A1FDE0 *)((char *)b + 0xC8);
+        b = (Unk09A1FDE0 *)((char *)&b->unkB8[0].unk8.unk0.unk0[8]);
     } while (i < 4);
     return 0;
 }

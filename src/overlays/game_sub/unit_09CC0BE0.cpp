@@ -360,7 +360,7 @@ void Unk089BE370::vfunc_10() {
         PMF pm = &Unk089BACBC::vfunc_18;
         bool eq = this->unk1C == pm;
         if (eq == true) {
-            func_0884CBD8(D_089CBFFC, 8, (UnkObj_A *)(char *)this, (char *)this + 0x40, 0);
+            func_0884CBD8(D_089CBFFC, 8, (UnkObj_A *)(char *)this, (char *)&this->unk40, 0);
         }
     }
 }

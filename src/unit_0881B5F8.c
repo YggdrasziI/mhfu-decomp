@@ -5,6 +5,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 /* func_0881B5F8: draws up to 6 entries from the bytes at 0x676 of a record. */
 
@@ -32,7 +33,7 @@ void func_0881B5F8(Unk089CBBEC *a, u8 *p, s16 x, s16 y, s8 *kind)
     s32 bx;
 
     func_08890DE8(D_08A631A8, 14, 13);
-    if ((p[0x676] | p[0x677] | p[0x678] | p[0x679] | p[0x67A]) == 0) {
+    if ((((Unk088CE05C *)p)->unk676[0] | ((Unk088CE05C *)p)->unk676[1] | ((Unk088CE05C *)p)->unk676[2] | ((Unk088CE05C *)p)->unk676[3] | ((Unk088CE05C *)p)->unk676[4]) == 0) {
         func_088915B0(D_08A631A8, x, y, 0, &D_08938478,
                       func_0885151C(D_089CC438, D_089ACD38[0]));
         return;
@@ -40,7 +41,7 @@ void func_0881B5F8(Unk089CBBEC *a, u8 *p, s16 x, s16 y, s8 *kind)
     i = 0;
     bx = x - 8;
     for (; i < 6; i++) {
-        if (p[(u8)i + 0x676] == 0) {
+        if (((Unk088CE05C *)p)->unk676[(u8)i] == 0) {
             continue;
         }
         if ((u8)func_08827BF4(a, p, i) == 1) {
@@ -49,7 +50,7 @@ void func_0881B5F8(Unk089CBBEC *a, u8 *p, s16 x, s16 y, s8 *kind)
             c = 9;
         }
         func_088915B0(D_08A631A8, x, y, c, &D_08938478,
-                      func_0885151C(D_089CC438, D_089ACD38[p[(u8)i + 0x676]]));
+                      func_0885151C(D_089CC438, D_089ACD38[((Unk088CE05C *)p)->unk676[(u8)i]]));
         if (kind[i] == 14 || kind[i] == 2) {
             func_0882C7B4((Unk089CBBEC *)a, bx, y + 1, 6, 12, 0xD0, 0xD0, 0xD0, 0xC0, 0x8E, 0);
         }

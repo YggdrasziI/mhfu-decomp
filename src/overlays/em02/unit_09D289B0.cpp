@@ -24,10 +24,10 @@ static inline Unk09AC46B0 *get_entry(Unk09C121B0 *base, s32 i) {
 
 #define SET_PMF(name, method) \
     static inline void name(char *o) { \
-        *(u8 *)(o + 0x14) = 0; \
+        ((Unk09C18FD0_502C *)o)->unk14 = 0; \
         PMF pm = method; \
         if (pm) { \
-            *(PMF *)(o + 0x78) = pm; \
+            ((Unk09C18FD0_502C *)o)->unk78 = pm; \
         } \
     }
 

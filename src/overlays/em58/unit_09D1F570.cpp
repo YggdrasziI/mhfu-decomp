@@ -116,7 +116,7 @@ extern "C" void func_09D1F570_em58(Unk089BEF04 *p) {
         p->unk1F4 = func_09AC8AF0(p, &p->unk200, &p->unk5D0);
         break;
     case 1:
-        func_09AC8CF8(p, (char *)p + 0x1F0);
+        func_09AC8CF8(p, (char *)&p->unk1F0);
         d = dist_xz(&p->unk200, &p->unk5D0);
         if (--p->unk414 <= 0 || d <= 100.0f) {
             p->unk1D5++;
@@ -131,7 +131,7 @@ extern "C" void func_09D1F570_em58(Unk089BEF04 *p) {
         }
         break;
     case 2:
-        func_09AC8CF8(p, (char *)p + 0x1F0);
+        func_09AC8CF8(p, (char *)&p->unk1F0);
         d = dist_xz(&p->unk200, &p->unk5D0);
         if (--p->unk414 <= 0 || d <= 100.0f) {
             p->unk1D5++;
@@ -146,7 +146,7 @@ extern "C" void func_09D1F570_em58(Unk089BEF04 *p) {
         }
         break;
     case 3:
-        func_09AC8CF8(p, (char *)p + 0x1F0);
+        func_09AC8CF8(p, (char *)&p->unk1F0);
         if (func_0884FB38(D_089CC438, 0x162) == 1) {
             leave(p);
             return;

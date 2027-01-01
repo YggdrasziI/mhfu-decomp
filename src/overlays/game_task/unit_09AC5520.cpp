@@ -19,6 +19,6 @@ extern "C" void func_09AC5520_game_task(UnkObj_A *p, s32 id, s32 a2, s32 a3, s32
     p->unk32C[i] = a3;
     r = p->vfunc_20(id);
     if (r != 0) {
-        func_08863E70((char *)p + 0x80, r, p->unk32C[i], p->unk334[i], i);
+        func_08863E70((char *)&p->unk80, r, p->unk32C[i], p->unk334[i], i);
     }
 }

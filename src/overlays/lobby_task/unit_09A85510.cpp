@@ -87,16 +87,16 @@ extern "C" void func_09A85510_lobby_task(Unk09B23698 *arg0) {
             if (kind < 5) {
                 func_08867B34(D_08A62C5C, MODEL(obj), func_08856CA0(D_089CC438, kind));
                 own = 1;
-                part = func_088516A4(D_089CC438, *(u8 *)(*(char **)obj + 0x4E0),
+                part = func_088516A4(D_089CC438, obj->unk0->unk4E0,
                                      func_08856CA0(D_089CC438, kind), id, 1);
                 if (kind == 1 && part == 0) {
                     own = 0;
-                    part = *(u16 *)(*(char **)obj + 0x53A);
+                    part = *(u16 *)((char *)&obj->unk0->unk536 + 4);
                 }
                 func_09AB53C8_lobby_task(MODEL(obj), kind, func_08856CA0(D_089CC438, kind), (u16)part,
-                                         *(u8 *)(*(char **)obj + 0x4E0), 0, own, 0);
+                                         obj->unk0->unk4E0, 0, own, 0);
                 if (kind == 1) {
-                    func_09AB5558_lobby_task(MODEL(obj), *(s32 *)(*(char **)obj + 0x4E4));
+                    func_09AB5558_lobby_task(MODEL(obj), *(s32 *)obj->unk0->unk4E4);
                 }
                 switch (func_08851E54(D_089CC438, kind, id)) {
                 case 0:
@@ -122,7 +122,7 @@ extern "C" void func_09A85510_lobby_task(Unk09B23698 *arg0) {
                     s32 m = func_0885CCD0(D_08A62C54, func_08851EC8(D_089CC438, kind, id));
 
                     func_09AB53C8_lobby_task(MODEL(obj), kind, m, func_08851EC8(D_089CC438, kind, id),
-                                             *(u8 *)(*(char **)obj + 0x4E0), 0, 1,
+                                             obj->unk0->unk4E0, 0, 1,
                                              obj->unk9E18);
                 } else {
                     s32 m = func_0885CCD0(D_08A62C54, func_08851EC8(D_089CC438, kind, id));

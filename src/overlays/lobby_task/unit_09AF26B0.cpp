@@ -71,7 +71,7 @@ void Unk089BB074::vfunc_10(Unk09D19760_19BC0 *arg1) {
     GE(0xC4000020);
     GE(0xCB000000);
     ge_scale(1.0f, 1.0f);
-    addr = (u32)((char *)this + 0x68);
+    addr = (u32)((char *)&this->unk68);
     GE(((addr & 0xFF000000) >> 8) | 0x10000000);
     GE((addr & 0xFFFFFF) | 0x01000000);
     GE(0x1200019F);

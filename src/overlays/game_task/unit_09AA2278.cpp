@@ -35,7 +35,7 @@ void func_09AA2278_game_task(Unk09A652A0 *p, s32 arg1);
 
 void func_09AA2278_game_task(Unk09A652A0 *p, s32 arg1) {
     if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
-        func_088268E0(D_089CBBEC, (u16 *)((char *)p + 0x64A));
+        func_088268E0(D_089CBBEC, (u16 *)((char *)&p->unk64A));
     }
     switch (p->unk1D5) {
     case 0:

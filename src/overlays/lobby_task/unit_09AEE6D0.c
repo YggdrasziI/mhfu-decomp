@@ -57,7 +57,7 @@ s32 func_09AEE6D0_lobby_task(Unk09B23B10 *arg0) {
     arg0->unk14 = ret;
     memcpy(name, D_09B0D5C8_lobby_task, 8);
     *(s32 *)arg0 = 1;
-    memcpy((char *)arg0 + 4, name, 8);
+    memcpy((char *)&arg0->unk4, name, 8);
     arg0->unkC = 0x3C;
     arg0->unk10 = 0;
     ret = sceWlanGetEtherAddr(arg0->unk49);

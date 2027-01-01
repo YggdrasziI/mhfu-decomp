@@ -50,7 +50,7 @@ void func_088CBD20(Unk09A4F060_0 *arg0) {
         col = alpha << 24;
         arg0->unk414[3].unk0 = col;
         arg0->unk414[2].unk0 = col;
-        addr = (u32)((char *)arg0 + 0x42C);
+        addr = (u32)((char *)&arg0->unk414[2]);
         *D_089CC000 = ((addr & 0xFF000000) >> 8) | 0x10000000;
         D_089CC000++;
         *D_089CC000 = (addr & 0xFFFFFF) | 0x01000000;

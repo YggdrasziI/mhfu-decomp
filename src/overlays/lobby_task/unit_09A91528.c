@@ -55,7 +55,7 @@ extern void func_09A924D0_lobby_task(Unk09B22D70_12BB0 *);
 
 void func_09A91528_lobby_task(Unk09B22D70_12BB0 *o) {
     Unk09B22D70 *m = D_09B22D70_lobby_task;
-    UnkObj_A *arg = *(UnkObj_A **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
+    UnkObj_A *arg = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk2F4;
     Unk089CC438_6A238 *b;
 
     switch (o->unk0) {

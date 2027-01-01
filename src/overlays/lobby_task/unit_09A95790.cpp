@@ -32,7 +32,7 @@ void func_09A95790_lobby_task(Unk09B22D70 *p, Unk088CE05C *a1);
 }
 
 void func_09A95790_lobby_task(Unk09B22D70 *p, Unk088CE05C *a1) {
-    memset((s32 *)&p->unk2C, 0, 0x14);
+    memset((s32 *)&p->unk2C, 0, sizeof(p->unk2C));
     if (a1->unk480 == 0x1D && p->unk1C != 0) {
         return;
     }

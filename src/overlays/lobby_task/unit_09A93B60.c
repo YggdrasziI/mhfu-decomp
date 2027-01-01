@@ -47,12 +47,12 @@ extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
 void func_09A93B60_lobby_task(Unk09B22D70_12B58 *arg0) {
     Unk09B22D70_12B58 *obj = arg0;
     Unk09B22D70 *menu = D_09B22D70_lobby_task;
-    UnkObj_A *npc = *(UnkObj_A **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
+    UnkObj_A *npc = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk2F4;
 
     switch (obj->unk0) {
     case 0:
         func_09A95C08_lobby_task((Unk09B22D70 *)menu, npc);
-        obj->unkC = func_0885C75C(D_08A62C50, D_09B04D08_lobby_task, 7, (char *)obj + 0x10);
+        obj->unkC = func_0885C75C(D_08A62C50, D_09B04D08_lobby_task, 7, (char *)&obj->unk10);
         if (func_0884FB38(D_089CC438, 0x40) == 1) {
             func_09A9F840_lobby_task((Unk09B22D70 *)menu, 0xD, 0);
             obj->unk0 = 4;

@@ -13,6 +13,6 @@ void func_088306DC(Unk089CBBEC *p) {
     p->unk10F8 = 0;
     p->unk10F9 = 0;
     p->unk10FA = 0;
-    memset(p->unkE28, 0, 0x2D0);
+    memset(p->unkE28, 0, sizeof(p->unkE28));
     func_08859AE4(&p->unk500, p->unk0, 0x500);
 }

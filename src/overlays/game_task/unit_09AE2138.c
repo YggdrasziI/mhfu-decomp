@@ -120,7 +120,7 @@ void func_09AE2138_game_task(Unk09AC46B0 *p) {
         func_09ABAEF0_game_task((UnkObj_A *)p);
         break;
     case 1:
-        if (func_08864408(10.0f, (UnkObj_A_80 *)((char *)p + 0x80), 0)) {
+        if (func_08864408(10.0f, (UnkObj_A_80 *)((char *)&p->unk80), 0)) {
             p->unk1D5++;
             ang.x = 0;
             ang.y = p->unk360 + 0x8000;

@@ -80,8 +80,8 @@ s32 func_09A8A4E8_lobby_task(Unk09B23820 *o) {
         for (i = 4; i < 15; i++) {
             D_08A62C8C[i] = 0;
         }
-        s1 = o->unk1 != 0 ? (char *)o + 4 : 0;
-        s2 = o->unk2 != 0 ? (char *)o + 0x16 : 0;
+        s1 = o->unk1 != 0 ? (char *)&o->unk4 : 0;
+        s2 = o->unk2 != 0 ? (char *)&o->unk16 : 0;
         func_08899BE8(D_09A0B544, s1, s2, o->unk5C, o->unk0 + 1, (char *)rec, 8);
         o->unk67 = o->unk67 + 1;
         break;

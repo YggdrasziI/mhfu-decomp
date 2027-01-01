@@ -120,7 +120,7 @@ void Unk089BB47C::vfunc_10(Unk09D19760_19BC0 *arg1) {
     D_089CC000 = p + 1;
     p[1] = 0xDF0000A2;
     D_089CC000++;
-    func_0884CDE4(D_089CBFFC, (char *)this->unkC + 0x10);
+    func_0884CDE4(D_089CBFFC, (char *)&this->unkC->unk10);
     func_0886477C((UnkObj_A_50 *)this->unk2C, (UnkObj_A_80 *)this->unk34, (UnkObj_A_70 *)this->unk30, 0);
     *D_089CC000 = 0x21000000;
     p = D_089CC000;

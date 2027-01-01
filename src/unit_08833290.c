@@ -136,7 +136,7 @@ void func_08833290(Unk089CBBEC *arg0, u16 arg1, u16 arg2, Unk089CC438_696FC *e, 
         if ((s32) ((D_089CC438->unk6AF14 & 1) != 0) == 1) {
             text = func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[e->unk1]);
         } else {
-            text = (char *)D_089CC438 + 0x6A210;
+            text = (char *)&D_089CC438->unk4A0.unk69D70;
         }
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (u16) (x + 0xE), y, D_08938478, text);
@@ -242,7 +242,7 @@ void func_08833290(Unk089CBBEC *arg0, u16 arg1, u16 arg2, Unk089CC438_696FC *e, 
         if ((s32) ((D_089CC438->unk6AF14 & 1) != 0) == 1) {
             text = func_09A7B790(D_09B22D70_lobby_task, D_09B05480_lobby_task[e->unk2]);
         } else {
-            text = (char *)D_089CC438 + 0x6A224;
+            text = D_089CC438->unk4A0.unk69D84;
         }
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (u16) (x + 0xE), y, D_08938478, text);

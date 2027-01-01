@@ -12,7 +12,7 @@ extern void func_09B104F0_game_task(Unk09AC46B0 *);
 extern void func_09B10598_game_task(Unk09AC46B0 *);
 
 void func_09B103B8_game_task(Unk09AC46B0 *arg0) {
-    switch (*((u8 *)arg0 + 0x299)) {
+    switch (*((u8 *)&arg0->unk299)) {
     case 0:
         func_09B10420_game_task(arg0);
         break;

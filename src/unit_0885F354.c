@@ -26,15 +26,15 @@ s32 func_0885F354(Unk08A62C54 *arg0, u8 kind, u16 idx, u8 mask) {
 
     switch (kind) {
     case 0:
-        tbl = (u8 *)((char *)base + 0x6A598);
+        tbl = (u8 *)((char *)&base->unk6A598);
         n = 0x33E;
         break;
     case 1:
-        tbl = (u8 *)((char *)base + 0x6A14C);
+        tbl = (u8 *)((char *)&base->unk6A14C);
         n = 0x898;
         break;
     case 2:
-        tbl = (u8 *)((char *)base + 0x6A737);
+        tbl = (u8 *)((char *)&base->unk6A737);
         n = 0xC8;
         break;
     default:

@@ -99,7 +99,7 @@ extern "C" s32 func_08823E18(Unk089CBBEC *p, s32 arg1) {
     }
     switch (p->unk120A) {
     case 0:
-        if (func_0881C2E4(p, (u8 *)((char *)p + 0x120B), pad, 3) != 0) {
+        if (func_0881C2E4(p, (u8 *)((char *)&p->unk120B), pad, 3) != 0) {
             p->unk5FC = p->unk120B + 4;
         } else if ((u16)pad & 0x4000) {
             if (p->unk120B == 0) {
@@ -252,7 +252,7 @@ extern "C" s32 func_08823E18(Unk089CBBEC *p, s32 arg1) {
                 func_08883988(D_08A62D8C, 0, 9, 0, 0, 0, 0, 0, 0);
             }
         } else {
-            func_0881C098(p, (char *)p + 0x586, pad, 0x18);
+            func_0881C098(p, (char *)&p->unk586, pad, 0x18);
         }
         break;
     case 4:

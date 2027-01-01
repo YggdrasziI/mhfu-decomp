@@ -178,7 +178,7 @@ void Unk089BB28C::vfunc_0C() {
 /* func_09B00B88_lobby_task */
 void Unk089BB28C::vfunc_10() {
     if (is_active(this) == 1) {
-        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)this, (char *)this + 0x50, 0);
+        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)this, (char *)&this->unk50, 0);
     }
 }
 

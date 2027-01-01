@@ -30,7 +30,7 @@ extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 
 void func_09AA18F0_game_task(UnkObj_A *arg0) {
     if ((s32)(arg0->unk1E6 == D_089CC438->unk28) == 1) {
-        func_088268E0(D_089CBBEC, (u16 *)((char *)arg0 + 0x64A));
+        func_088268E0(D_089CBBEC, (u16 *)((char *)&arg0->unk64A));
     }
     arg0->unk2BA = 2;
     switch (arg0->unk1D5) {

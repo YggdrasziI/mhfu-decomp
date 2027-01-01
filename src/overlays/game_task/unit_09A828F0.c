@@ -58,6 +58,6 @@ void func_09A828F0_game_task(Unk09A652A0 *self) {
     b.z = o[7].unkD0[14];
     vec_add(&b, &a, &m2);
     vec_scale(&m2, &m2, 0.5f);
-    vec_copy((Vec *)((char *)self + 0x4A0), &m1);
-    vec_copy((Vec *)((char *)self + 0x4C0), &m2);
+    vec_copy((Vec *)((char *)&self->unk4A0), &m1);
+    vec_copy((Vec *)((char *)&self->unk4A0[1]), &m2);
 }

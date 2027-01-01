@@ -40,7 +40,7 @@ s32 func_08880A70(Unk08A62D8C *arg0, s32 arg1, u16 *arg2, u16 *arg3, s32 arg4, s
         func_0887FD64(D_08A62D84, arg1);
     }
     if (arg0->unk8B94 == 0) {
-        r = (Unk08A62D8C_8B34 *)((char *)arg0 + 0xB34 + 0x7FF8);
+        r = (Unk08A62D8C_8B34 *)((char *)&arg0->unk0.unk180[0][2484] + 0x7FF8);
         for (i = 0; i < arg5; i++) {
             r->unk0[i] = arg2[i];
             r->unk8[i] = arg3[i];

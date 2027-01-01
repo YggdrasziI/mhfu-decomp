@@ -9,6 +9,7 @@
 #include "unk_main.h"
 #include "unk_game.h"
 #include "unk_mtx.h"
+#include "unk_nodes.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -142,11 +143,11 @@ static inline void vec_scale(Vec *src, Vec *dst, f32 s) {
     D_089CC000++
 
 static inline char *get_a(char *g, s32 i) {
-    return g + i * 32 + 0x194A0;
+    return (char *)&((Unk09D19760 *)g)->unk194A0[i];
 }
 
 static inline char *get_b(char *g, s32 i) {
-    return g + i * 16 + 0x19A20;
+    return (char *)&((Unk09D19760 *)g)->unk19A20[i];
 }
 
 void func_09B98878_game_task(Obj *o, Obj2 *a1) {
@@ -176,8 +177,8 @@ void func_09B98878_game_task(Obj *o, Obj2 *a1) {
     order = 0;
     matsel = 1;
     tbl = D_09C0A948_game_task[o->kind];
-    mdl = D_09D19760_game_sub + 0x19040;
-    tex = D_09D19760_game_sub + 0x19460;
+    mdl = (char *)((Unk09D19760 *)D_09D19760_game_sub)->unk19040;
+    tex = (char *)((Unk09D19760 *)D_09D19760_game_sub)->unk19460;
     if (tbl[e->sub] & 0x8000) {
         r = func_088DE060(D_09A4F0D0, o->bC4);
         if (r == -1) {
@@ -459,7 +460,7 @@ void func_09B98878_game_task(Obj *o, Obj2 *a1) {
     GE_PUT((*(u32 *)&fb2 >> 8) | 0x4A000000);
     GE_PUT((*(u32 *)&fb >> 8) | 0x4B000000);
     if (e->b5A == 0) {
-        func_08862354(&m, mdl + 0x10);
+        func_08862354(&m, (char *)((UnkObj_A_50 *)mdl)->unk10);
         func_088629DC(mdl, mode, col.c.b0, col.c.b1, col.c.b2);
         func_08862BB8(mdl, mode, col.c.b3);
         func_0886171C(mdl, 0, tex, mode);

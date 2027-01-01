@@ -17,7 +17,7 @@ extern s32 D_089B4EE8[];
 extern u32 D_089B4EF8[];
 
 u16 func_088C2B94(Unk09A44C60 *arg0, s32 i) {
-    u16 *p = (u16 *) ((char *) arg0 + 0xAA0) + i;
+    u16 *p = (u16 *) ((char *)&arg0->unkAA0) + i;
     u32 v = *p;
 
     v *= D_089B4EE8[i];

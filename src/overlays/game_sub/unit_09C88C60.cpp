@@ -18,7 +18,7 @@ extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 void Unk089BDE40::func_09C88C60_game_sub() {
     Unk09D19760_19BC0 *e = this->unk44;
     if (e != 0) {
-        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e, (char *)e + 0x10, 0);
+        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e, (char *)&e->unk10, 0);
     }
 }
 

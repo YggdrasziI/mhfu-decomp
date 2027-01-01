@@ -219,7 +219,7 @@ void Unk09A0FDC4::func_09A75EA0_lobby_task() {
             list = D_09A4F060->unk0;
             n = D_089CC438->unk4A0.unk69D98.unk1;
             for (i = 0; i < list->vfunc_40() && i < n + 1; i++) {
-                func_09C94810(list->vfunc_44() + i * 0x20, list->vfunc_3C(i));
+                func_09C94810(list->vfunc_44() + i * (s32)sizeof(UnkObj_A_50), list->vfunc_3C(i));
             }
             func_09C9A010(obj);
             func_09C57BA0(obj, 1);

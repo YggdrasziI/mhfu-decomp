@@ -610,8 +610,8 @@ void Unk089BB26C::func_09AFFEF8_lobby_task() {
     }
     if (this->unk58 == 0) {
         this->unk58 += 1;
-        *(u8 *)((char *)this + 0x59) = func_088900C4(D_08A631A0, 1) % 30;
-    } else if (this->unk58 == 1 && (*(u8 *)((char *)this + 0x59))-- == 0) {
+        *(u8 *)((char *)this->pad59) = func_088900C4(D_08A631A0, 1) % 30;
+    } else if (this->unk58 == 1 && (*(u8 *)((char *)this->pad59))-- == 0) {
         this->unk58 += 1;
         this->unk5A = 1;
         this->unk5E = 0xFFFF;

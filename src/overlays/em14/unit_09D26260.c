@@ -39,7 +39,7 @@ void func_09D26260_em14(Unk09AC46B0 *p) {
             *(signed char *)&p->unk280 = 4;
         } else {
             *(signed char *)&p->unk280 = 0;
-            if (!func_08864408((UnkObj_A_80 *)((char *)p + 0x80), 0, 100.0f)) {
+            if (!func_08864408((UnkObj_A_80 *)((char *)&p->unk80), 0, 100.0f)) {
                 p->unk575 = 2;
                 *(signed char *)&p->unk276 = 2;
             }

@@ -99,7 +99,7 @@ extern "C" s32 func_09A69E80_lobby_task(Unk09B22D70_DA88 *o)
         }
     }
     {
-        u8 *p = (u8 *)((char *)D_089CC438 + 0x6992F);
+        u8 *p = (u8 *)((char *)&D_089CC438->unk4A0.unk69254.unk23B);
         if ((s8)*p != -1) {
             *p = pos[*p];
         }

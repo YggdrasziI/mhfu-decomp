@@ -26,10 +26,10 @@ extern "C" void func_09B653C8_game_task(Unk09C18FD0 *arg0, UnkObj_A *ent, s32 ar
     Unk089BD7B4 *p;
 
     if ((u8)func_08865BAC(ent) == 1) {
-        mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x100, 0x10);
+        mem = func_08859B44(&D_09C18FD0_game_task->unk5000, sizeof(Unk089BD7B4), 0x10);
         if (mem != 0) {
             Unk089BD7B4 *q;
-            memset(mem, 0, 0x100);
+            memset(mem, 0, sizeof(Unk089BD7B4));
             q = new (mem) Unk089BD7B4;
             p = q;
         } else {

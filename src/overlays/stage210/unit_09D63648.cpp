@@ -302,7 +302,7 @@ void Unk089C90FC::vfunc_10() {
     bool eq = this->unk1C == pm;
 
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, (char *)this + 0x40, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, (char *)&this->unk40, 0);
     }
 }
 

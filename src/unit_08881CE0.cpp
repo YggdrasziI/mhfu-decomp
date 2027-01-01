@@ -38,7 +38,7 @@ void func_08881CE0(Unk08A62D8C *arg0) {
     s32 size;
     s32 v;
 
-    base = (Unk08A62D8C_8B34 *)((char *)arg0 + 0xB34 + 0x7FF8);
+    base = (Unk08A62D8C_8B34 *)((char *)&arg0->unk0.unk180[0][2484] + 0x7FF8);
     switch (arg0->unk8B98) {
     case 0:
         pos = func_0887FDDC(D_08A62D84, base->unk12);

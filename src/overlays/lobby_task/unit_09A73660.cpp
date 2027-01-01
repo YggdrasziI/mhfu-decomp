@@ -94,7 +94,7 @@ static inline u8 is_selected(Unk089CC438 *g, char *e) {
         if ((s8)b == -1) {
             return 0;
         }
-        if (memcmp((char *)g + b * 0x70 + 0x6975C, e + 0x60, 0x10) == 0) {
+        if (memcmp((char *)&g->unk4A0.unk69254.unk8[b].unk60, e + 0x60, 0x10) == 0) {
             return 1;
         }
     }

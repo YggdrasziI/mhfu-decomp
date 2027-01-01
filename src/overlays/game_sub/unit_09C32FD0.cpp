@@ -26,11 +26,11 @@ extern "C" s8 func_088DE060(Unk09A4F0D0 *, s32);
 
 static inline Unk089BF5E0 *alloc_obj(void) {
     Unk09D19760 *base = D_09D19760_game_sub;
-    char *mem = func_08859B44(&base->unk19004, 0x70, 0x10);
+    char *mem = func_08859B44(&base->unk19004, sizeof(Unk089BF5E0), 0x10);
     Unk089BF5E0 *o;
 
     if (mem != 0) {
-        memset(mem, 0, 0x70);
+        memset(mem, 0, sizeof(Unk089BF5E0));
         o = new (mem) Unk089BF5E0;
         if (o == 0) {
             func_08859C40(&base->unk19004, mem);

@@ -49,7 +49,7 @@ extern void func_09A949A8_lobby_task(Unk09B22D70_12C5C *);
 void func_09A94578_lobby_task(Unk09B22D70_12C5C *arg0) {
     Unk09B22D70_12C5C *obj = arg0;
     Unk09B22D70 *m = D_09B22D70_lobby_task;
-    UnkObj_A *w = *(UnkObj_A **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
+    UnkObj_A *w = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk2F4;
 
     switch (obj->unk0) {
     case 0:

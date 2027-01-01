@@ -144,7 +144,7 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
 
 static inline Unk089BF4C4 *make(char *mem) {
     Unk089BF4C4 *p;
-    memset(mem, 0, 0x150);
+    memset(mem, 0, sizeof(Unk089BF4C4));
     p = new (mem) Unk089BF4C4;
     return p;
 }
@@ -224,12 +224,12 @@ void Unk089BF4C4::func_09D50CD8_em75() {
     if (sub->unk4 == 1) {
         if (sub->unk2 % 6 == 0 && this->unkC4 < 6) {
             if (func_09C3E040(D_09D1A060_game_sub, &this->unk50, &this->unk40, &hit) == 1) {
-                mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x150, 0x10);
+                mem = func_08859B44(&D_09C18FD0_game_task->unk5000, sizeof(Unk089BF4C4), 0x10);
                 n = (Unk089BF4C4 *)(mem != 0 ? make(mem) : 0);
                 if (n != 0) {
                     n->func_09D4FA60_em75(e, 2, *(s8 *)&sub->unk5, 0, 0, 0);
                     *(u8 *)&n->unkF0 = this->unkC4;
-                    vec_copy(&hit, (Vec *)((char *)n + 0x110));
+                    vec_copy(&hit, (Vec *)((char *)&n->unkF0_2.unk20));
                     func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, far, this->unk40));
                     type = this->unkC;
                     snd = func_08866284(e);

@@ -8,5 +8,5 @@ typedef int s32;
 typedef unsigned int u32;
 
 void func_088505E0(Unk089CC438 *arg0, s32 arg1) {
-    ((u32 *)((char *)arg0 + 0x6ADE8))[arg1 >> 5] |= 1 << (arg1 & 0x1F);
+    ((u32 *)((char *)&arg0->unk6ADE8))[arg1 >> 5] |= 1 << (arg1 & 0x1F);
 }

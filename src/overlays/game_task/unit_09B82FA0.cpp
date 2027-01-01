@@ -131,7 +131,7 @@ void Unk089BD4B0::func_09B82FA0_game_task(Unk09C18FD0_50A0 *node) {
         func_08861E9C(&scale, &rot, &node->unk20, order, &m);
         mode = D_09C03050_game_task[p->unk0];
         if (flat == 0) {
-            func_08862354(&m, mdl + 0x10);
+            func_08862354(&m, (char *)((UnkObj_A_50 *)mdl)->unk10);
             func_088629DC((UnkObj_A_50 *)mdl, mode, 0xFF, 0xFF, 0xFF);
             func_08862BB8((UnkObj_A_50 *)mdl, mode, 0xFF);
             func_0886171C((UnkObj_A_50 *)mdl, 0, pal, (u8)mode);

@@ -21,7 +21,7 @@ extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
 void Unk089BDE18::func_09C85600_game_sub()
 {
     s32 n = D_09CED888_game_sub[this->unk24];
-    char **q = (char **)((char *)this + 0x60);
+    char **q = (char **)((char *)&this->unk60);
     s16 i = 0;
 
     if (n > 0) {
@@ -30,7 +30,7 @@ void Unk089BDE18::func_09C85600_game_sub()
                 func_09C33870_game_sub(D_09D19760_game_sub, *q, 1);
             }
             i++;
-            q += 0x10;
+            q = (char **)((char *)q + sizeof(this->unk60[0]));
         } while (i < n);
     }
     ((Unk09D19760_19030_0 *)this)->func_09C56F68_game_sub();

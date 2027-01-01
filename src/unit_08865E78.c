@@ -1,8 +1,10 @@
 /* func_08865E78: VFPU asm block (notes/COMPILER.md, "VFPU in asm blocks"). */
 
+#include "unk_objects.h"
+
 void func_08865E78(char *arg0) {
-    char *a = arg0 + 0x200;
-    char *b = arg0 + 0x240;
+    char *a = (char *)&((UnkObj_A *)arg0)->unk200;
+    char *b = (char *)&((UnkObj_A *)arg0)->unk240;
     asm {
         lv.q C000, 0(a)
         lv.q C010, 0(b)

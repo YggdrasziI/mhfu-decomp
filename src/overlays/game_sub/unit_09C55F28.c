@@ -14,7 +14,7 @@ extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern s32 func_09C55FA0_game_sub(char *, s32);
 
 s32 func_09C55F28_game_sub(char *arg0, s32 arg1, s32 arg2) {
-    if (func_08865BAC((UnkObj_A *)arg0) == 1 && func_08864348((float)arg1, (UnkObj_A_80 *)(arg0 + 0x80), 0)) {
+    if (func_08865BAC((UnkObj_A *)arg0) == 1 && func_08864348((float)arg1, &((UnkObj_A *)arg0)->unk80, 0)) {
         func_09C55FA0_game_sub(arg0, arg2);
     }
     return 0;

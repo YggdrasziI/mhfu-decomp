@@ -7,9 +7,9 @@
 /* func_08865E94: VFPU asm block (notes/COMPILER.md, "VFPU in asm blocks"). */
 
 void func_08865E94(UnkObj_A *arg0) {
-    char *a = (char *)arg0 + 0x200;
-    char *b = (char *)arg0 + 0x240;
-    char *c = (char *)arg0 + 0x250;
+    char *a = (char *)&arg0->unk200;
+    char *b = (char *)&arg0->unk240;
+    char *c = (char *)&arg0->unk250;
     asm {
         lv.q C000, 0(a)
         lv.q C010, 0(b)

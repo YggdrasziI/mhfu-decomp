@@ -178,7 +178,7 @@ void Unk09A0FDC4::func_09A74DF0_lobby_task() {
         s32 i;
 
         for (i = 0; i < list->vfunc_40() && i < n + 1; i++) {
-            func_09C94810(list->vfunc_44() + i * 0x20, list->vfunc_3C(i));
+            func_09C94810(list->vfunc_44() + i * (s32)sizeof(UnkObj_A_50), list->vfunc_3C(i));
         }
         func_09C9A010(pl);
         func_09C57BA0(pl, 1);

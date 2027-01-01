@@ -153,7 +153,7 @@ void Unk089BDFA8::vfunc_1C() {
     for (i = 0; i < D_09CF3480_game_sub[this->unk24]; i++) {
         switch (this->unk24) {
         case 0:
-            memset(e, 0, 0x50);
+            memset(e, 0, sizeof(*(e)));
             e->unk41 = 0xFF;
             j = i;
             e->unk40 = D_09CF3488_game_sub[j];
@@ -213,7 +213,7 @@ void Unk089BDFA8::vfunc_1C() {
             vec_add(&pos, &e->unk20);
             break;
         case 1:
-            memset(e, 0, 0x50);
+            memset(e, 0, sizeof(*(e)));
             e->unk41 = 0xFF;
             e->unk40 = (func_088900C4(D_08A631A0, 1) & 1) + 0x92;
             e->unk6 = -(func_088900C4(D_08A631A0, 1) % 5);

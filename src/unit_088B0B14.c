@@ -28,7 +28,7 @@ extern void func_088B7A5C(void);
 s32 func_088B0B14(char *arg0) {
     Unk088AAED0_0 t;
 
-    memset(&D_09A2851C, 0, 0x1C740);
+    memset(&D_09A2851C, 0, sizeof(D_09A2851C));
     func_088B0554((u8 *) &D_09A1FDE0.unk410);
     memcpy(&D_09A1FDE0.unk410.unk8, arg0, 0x16);
     memcpy(&D_09A1FDE0.unk410.unk20, arg0 + 0x18, 0xA4);

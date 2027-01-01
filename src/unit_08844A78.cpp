@@ -33,7 +33,7 @@ static inline float sin_vfpu(float x) {
 }
 
 u32 func_08844A78(Unk089CBBEC *arg0, Unk09AC46B0 *arg1) {
-    if (*((u8 *)arg1 + 0x298) == 5 || (u8)arg1->vfunc_44() == 1) {
+    if (*((u8 *)&arg1->unk298) == 5 || (u8)arg1->vfunc_44() == 1) {
         u32 phase;
         float ang;
         u32 a;
@@ -64,7 +64,7 @@ u32 func_08844A78(Unk089CBBEC *arg0, Unk09AC46B0 *arg1) {
         s = sin_vfpu(ang);
         return ((((s8)(54.0f * s) + 0x53) << 8) | 0xFFFA0000) | ((s8)(6.0f * s) + 0xDD);
     }
-    if (*((u8 *)arg1 + 0x4B9) == 1) {
+    if (*((u8 *)&arg1->unk4B9) == 1) {
         u32 phase;
         float ang;
 

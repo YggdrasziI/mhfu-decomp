@@ -10,7 +10,7 @@ typedef unsigned char u8;
 extern void func_09B56078_game_task(Unk09AC46B0 *a0);
 
 void func_09B56080_game_task(Unk09AC46B0 *a0) {
-    switch (*((u8 *)a0 + 0x299)) {
+    switch (*((u8 *)&a0->unk299)) {
     case 0:
         func_09B56078_game_task(a0);
         break;

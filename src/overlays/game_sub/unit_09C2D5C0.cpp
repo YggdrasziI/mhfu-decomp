@@ -43,10 +43,10 @@ static inline Unk089BDB98 *setup(Unk089BDB98 *obj, Unk09D19760 *arg0, s32 arg1, 
 static inline Unk089BDB98 *create(void) {
     Unk089BDB98 *obj;
     Unk09D19760 *heap = D_09D19760_game_sub;
-    char *mem = func_08859B44(&heap->unk19004, 0x60, 0x10);
+    char *mem = func_08859B44(&heap->unk19004, sizeof(Unk089BDB98), 0x10);
 
     if (mem != 0) {
-        memset(mem, 0, 0x60);
+        memset(mem, 0, sizeof(Unk089BDB98));
         obj = new (mem) Unk089BDB98;
         if (obj == 0) {
             func_08859C40(&heap->unk19004, mem);

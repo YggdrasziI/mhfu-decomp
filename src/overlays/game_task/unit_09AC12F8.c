@@ -11,7 +11,7 @@ char *func_09AC12F8_game_task(Unk09AC46B0 *self, char *arg1) {
     u8 idx = self->unk511;
 
     if (idx != 0xFF) {
-        ((s32 *)((u8 *)self + 0x688))[idx & 0xF] = 0;
+        ((s32 *)((u8 *)&self->unk688))[idx & 0xF] = 0;
     }
     return arg1;
 }

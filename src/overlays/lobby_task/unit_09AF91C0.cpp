@@ -453,7 +453,7 @@ void Unk089BB1AC::vfunc_10() {
     bool eq = (*(PMF *)((char *)(this) + 0x1C)) == pm;
 
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 8, (UnkObj_A *)this, (char *)this + 0x590, 1);
+        func_0884CBD8(D_089CBFFC, 8, (UnkObj_A *)this, (char *)&this->unk590, 1);
     }
 }
 

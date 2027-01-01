@@ -16,8 +16,8 @@ u8 func_088574A4(Unk089CC438 *arg0, s32 arg1) {
     char *c;
 
     if (arg1 & 1) {
-        a = (char *)arg0 + 0x6ADD8;
-        b = (char *)arg0 + 0x6AF1C;
+        a = (char *)&arg0->unk6ADD8;
+        b = (char *)&arg0->unk6AF1C;
         a++;
         b++;
         for (i = 1; i < 14; i++, a++, b++) {
@@ -27,8 +27,8 @@ u8 func_088574A4(Unk089CC438 *arg0, s32 arg1) {
         }
     }
     if (arg1 & 2) {
-        c = (char *)arg0 + 0x6ADE8;
-        d = (char *)arg0 + 0x6AF2C;
+        c = (char *)&arg0->unk6ADE8;
+        d = (char *)&arg0->unk6AF2C;
         for (j = 0; j < 20; j++, c++, d++) {
             if (*c != *d) {
                 return 0;

@@ -34,7 +34,7 @@ void Unk089BDF30::vfunc_14() {
             for (i = 0; i < 5; i++) {
                 e = this->unk78[i];
                 if (e != 0 && (s32)((e->unk4 & 4) != 0) == 0) {
-                    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)e, (char *)e + 0x10, 0);
+                    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)e, (char *)&e->unk10, 0);
                 }
             }
         }

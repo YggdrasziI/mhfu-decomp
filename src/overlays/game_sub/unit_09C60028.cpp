@@ -32,7 +32,7 @@ void Unk089BDC38::vfunc_14() {
                 func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e, &e->unk10, 0);
             }
             i++;
-            off += 0x30;
+            off += sizeof(Unk09D19760_19BC0);
         } while (i < this->unk41);
     }
 }

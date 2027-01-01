@@ -264,7 +264,7 @@ void Unk089BAC94::func_09A5F500_gallery_task() {
                     D_089CC438->unk423 = 0;
                 }
                 func_0884FAFC(D_089CC438, *h);
-                strcpy((char *)D_089CC438 + 0x428, func_0885151C(D_089CC438, D_089ACAF8[ent->b3 & 0xFFF]));
+                strcpy(D_089CC438->unk428, func_0885151C(D_089CC438, D_089ACAF8[ent->b3 & 0xFFF]));
                 D_089CC438->unk482 = (this->unk20 << 8) + this->unk21;
                 g = D_089CC438;
                 g->unk30[0].unk0 = 1;

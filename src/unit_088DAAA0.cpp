@@ -55,7 +55,7 @@ u8 func_088DAB94(Unk088CE05C *arg0, s16 arg1) {
     if (arg0->unk4E8.unk1 != 5) {
         return 0;
     }
-    tbl = D_0897923C[(u8) func_0885CCE8(D_08A62C54, (char *)arg0 + 0x4E8)];
+    tbl = D_0897923C[(u8) func_0885CCE8(D_08A62C54, (char *)&arg0->unk4E8)];
     p = tbl + D_08959FCC[arg0->unk4E8.unk2].unk8 * 7;
     for (i = 0; i < 7; i++, p++) {
         if (*p >= arg1) {

@@ -202,8 +202,8 @@ void Unk088CE05C::vfunc_4C() {
     mdl = (char *)this->unk80.unk110[0];
     mtx_identity(mtx);
     i = 0;
-    p0 = mdl + 0x2ED0;
-    p1 = mdl + 0x2F10;
+    p0 = (char *)((UnkObj_A_80_110 *)mdl)[20].unk90;
+    p1 = (char *)((UnkObj_A_80_110 *)mdl)[20].unkD0;
     for (; i < 6; i++) {
         anim = get_anim(this, i);
         part = get_part(this, i);
@@ -220,7 +220,7 @@ void Unk088CE05C::vfunc_4C() {
             break;
         case 2:
             if ((u32)anim->unk124 > 4) {
-                ((UnkObj_A_80_110 *)((char *)obj + 0x940))->vfunc_0C((float *)p1, (float *)p0, 1.0f, 1.0f, 1.0f);
+                (&((UnkObj_A_80_110 *)obj)[4])->vfunc_0C((float *)p1, (float *)p0, 1.0f, 1.0f, 1.0f);
             }
             func_088D3DBC(this, obj, mdl, i, mtx);
             break;

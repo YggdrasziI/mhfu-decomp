@@ -26,7 +26,7 @@ extern void func_0883488C(Unk089CBBEC *p, int a);
 extern void func_0881908C(Unk089CBBEC *);
 
 void func_08834730(Unk089CBBEC *arg0) {
-    u8 *p = (u8 *)((char *)arg0 + 0x1118);
+    u8 *p = (u8 *)((char *)&arg0->unk1118);
 
     switch (p[0]) {
     case 0:

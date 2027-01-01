@@ -110,7 +110,7 @@ void Unk089BE210::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
 
     if ((u8)(this->unk1C == pm) == 1) {
-        func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)this, (char *)this + 0x40, 1);
+        func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)this, (char *)&this->unk40, 1);
     }
 }
 

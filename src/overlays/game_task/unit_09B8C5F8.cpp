@@ -44,7 +44,7 @@ static inline void link(Unk089BD72C *p) {
 static inline Unk089BD72C *make(char *mem) {
     Unk089BD72C *p;
 
-    memset(mem, 0, 0x100);
+    memset(mem, 0, sizeof(Unk089BD72C));
     p = new (mem) Unk089BD72C;
     return p;
 }
@@ -54,7 +54,7 @@ extern "C" void func_09B8C5F8_game_task(Unk09C18FD0_502C *o, Unk09A652A0 *owner,
     Unk089BD72C *p;
     Unk089BD72C_E0 *hit;
 
-    mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x100, 0x10);
+    mem = func_08859B44(&D_09C18FD0_game_task->unk5000, sizeof(Unk089BD72C), 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
         p->unkC = 0x18;

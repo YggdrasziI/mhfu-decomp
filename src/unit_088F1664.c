@@ -133,7 +133,7 @@ s32 func_088F1664(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
         if (arg1 & 0x4000) {
             id = arg0->unkBC28[arg0->unk11 + arg0->unk14 * 7].unk0;
             if (id != 0x1A2) {
-                ((u16 *)((char *)arg2 + 0x9A))[arg0->unk10] = id;
+                ((u16 *)((char *)&arg2->unk9A))[arg0->unk10] = id;
                 arg0->unkD = 1;
                 SND(0x13);
             } else {

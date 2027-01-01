@@ -75,7 +75,7 @@ void func_09C1E448_game_sub(Unk09CFB898 *arg0)
             cnt++;
         }
         i++;
-        e = (Unk089CC438_696F4 *)((char *)e + 0x70);
+        e = (Unk089CC438_696F4 *)((char *)&e->unk8[0].unk60.unk0[8]);
     } while (i < 5);
     if (n > 0) {
         switch (n) {

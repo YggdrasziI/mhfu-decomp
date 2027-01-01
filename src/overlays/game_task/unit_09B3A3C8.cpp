@@ -63,7 +63,7 @@ void func_09B3A3C8_game_task(Unk09AC46B0 *o, s32 kind) {
         }
         if (o->vfunc_54() == 0) {
             if (func_08864348(200.0f, &o->unk80, 0)) {
-                func_09B63C58_game_task(D_09C18FD0_game_task, o, (char *)o + 0x200, 0x10);
+                func_09B63C58_game_task(D_09C18FD0_game_task, o, (char *)&o->unk200, 0x10);
                 func_08812F90(D_089CBBE4, 5, o);
             }
         }

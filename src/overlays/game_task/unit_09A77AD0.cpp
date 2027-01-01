@@ -51,7 +51,7 @@ void func_09A82838_game_task(Unk089BB330 *p);
 
 void func_09A77AD0_game_task(Unk089BB330 *p)
 {
-    switch (*((u8 *)p + 0x299)) {
+    switch (*((u8 *)&p->unk299)) {
     case 0:
         func_09A77DF8_game_task((Unk09A652A0 *)(void *)p);
         break;

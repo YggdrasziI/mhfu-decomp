@@ -40,7 +40,7 @@ void func_088D66F4(Unk088CE05C *arg0) {
     arg0->unk532 = rec->unk17;
     *(s32 *)arg0->unk4E4 = rec->unk1C;
     arg0->unk4E1 = rec->unk14;
-    func_088DA974(arg0, (char *) rec + 0x6A79E, 0xFF);
+    func_088DA974(arg0, (char *)&rec->unk6A79E, 0xFF);
     arg0->unk534 = func_0885DF38(D_08A62C54, &rec->unk20[0]);
     arg0->unk4E8 = rec->unk20[0];
     arg0->unk1E8 = D_08978488[arg0->unk534];

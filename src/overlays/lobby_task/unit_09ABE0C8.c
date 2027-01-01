@@ -16,7 +16,7 @@ extern s32 func_09ABE8F0_lobby_task(UnkObj_A *, s32);
 extern void func_09ABDE50_lobby_task(UnkObj_A *, s32, Vec *);
 
 void func_09ABE0C8_lobby_task(UnkObj_A *self, s32 id, f32 frame) {
-    if (func_08864348((UnkObj_A_80 *)((char *)self + 0x80), 0, frame)) {
+    if (func_08864348((UnkObj_A_80 *)((char *)&self->unk80), 0, frame)) {
         id = func_09ABE8F0_lobby_task(self, id);
         func_09ABDE50_lobby_task(self, id, &self->unk200);
     }

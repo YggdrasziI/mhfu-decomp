@@ -23,8 +23,8 @@ extern void memcpy(void *, const void *, s32);
 
 void func_088AD63C(void *mac) {
     memset(D_09A1FC5C, 0, 0x180);
-    memset(&D_09A1FC50, 0, 0xC);
-    memset(&D_09A1FC44, 0, 0xC);
+    memset(&D_09A1FC50, 0, sizeof(D_09A1FC50));
+    memset(&D_09A1FC44, 0, sizeof(D_09A1FC44));
     memcpy(D_09A1FC5C, mac, 6);
     D_09A1FC5C[0].unk10 = 1;
     D_09A1FC5C[0].unk14 = 2;

@@ -251,7 +251,7 @@ void Unk089BDCD8::vfunc_10(Unk09D19760_19BC0 *arg1) {
             rot_y(&world, ANG(*(u16 *)&this->unk3A));
             mtx_mul3(&world, &world, &scl);
             func_08852114(D_089CC438, (f32)this->unk38, D_09CE9820_game_sub, &rot);
-            mtx_euler((Mtx *)((char *)bones + 0x530), DEG_TO_RAD(rot.x), DEG_TO_RAD(rot.y), DEG_TO_RAD(rot.z));
+            mtx_euler((Mtx *)((char *)&bones[2].unk90), DEG_TO_RAD(rot.x), DEG_TO_RAD(rot.y), DEG_TO_RAD(rot.z));
             goto end;
         }
     }

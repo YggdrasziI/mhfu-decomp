@@ -54,8 +54,8 @@ void Unk089BB330::vfunc_40() {
     vec_copy((Vec *)&this->unk650, (Vec *)&this->unk660);
     for (i = 0; i < 4; i++) {
         this->unk80.unk128[i] = 0;
-        ((s16 *)((char *)this + 0x1B8))[i] = 0;
-        ((s16 *)((char *)this + 0x1B0))[i] = 0;
+        ((s16 *)((char *)&this->unk80.unk138))[i] = 0;
+        ((s16 *)((char *)&this->unk80.unk130))[i] = 0;
     }
     (*(u8 *)&this->unk67E) = 0;
     func_088D2894(this);

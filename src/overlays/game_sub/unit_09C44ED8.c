@@ -4,12 +4,14 @@
  * Returns 1 when the byte at 0x1E9 is set and the byte at 0x6DB is clear.
  */
 
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef int s32;
 
 u8 func_09C44ED8_game_sub(u8 *p) {
-    if (p[0x1E9] != 0) {
-        if (p[0x6DB] == 0) {
+    if (((UnkObj_A *)p)->unk1E9 != 0) {
+        if (((Unk09AC46B0 *)p)->unk6DB == 0) {
             return 1;
         }
     }

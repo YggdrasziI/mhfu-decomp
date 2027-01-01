@@ -30,7 +30,7 @@ void func_08860A78(Unk08A62C58 *arg0, UnkObj_A *arg1) {
             dst[2] = src[2];
         }
         i++;
-        p = (Unk08A62C58_10 *)((char *)p + 0x30);
+        p = (Unk08A62C58_10 *)((char *)&p->unk10[0].unk20);
         off += 0x10;
     } while (i < 3);
 }

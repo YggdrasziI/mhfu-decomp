@@ -68,7 +68,7 @@ s32 func_08828938(Unk089CBBEC *arg0, u16 arg1) {
         } else {
             arg0->unk58E = arg0->unk590 + 0x18;
         }
-        func_0881C098(arg0, (char *)arg0 + 0x586, arg1 & 0xA0, 0x18);
+        func_0881C098(arg0, (char *)&arg0->unk586, arg1 & 0xA0, 0x18);
         if (arg1 & 0x4000) {
             switch (arg0->unk58C) {
             case 0:
@@ -97,7 +97,7 @@ s32 func_08828938(Unk089CBBEC *arg0, u16 arg1) {
             arg0->unk5DA = 1;
             func_08883988(D_08A62D8C, 0, 9, 0, 0, 0, 0, 0, 0);
         }
-        func_0881C098(arg0, (char *)arg0 + 0x586, arg1, 0x18);
+        func_0881C098(arg0, (char *)&arg0->unk586, arg1, 0x18);
         if (arg1 & 0x4000) {
             arg0->unk58E = 0x16;
             arg0->unk5DA = 0;
@@ -137,7 +137,7 @@ s32 func_08828938(Unk089CBBEC *arg0, u16 arg1) {
         }
         break;
     case 6:
-        func_0881C1C8(arg0, (char *)arg0 + 0x586, 0);
+        func_0881C1C8(arg0, (char *)&arg0->unk586, 0);
         arg0->unk52F = 0;
         arg0->unk590 = 0;
         if (arg0->unk52D != 0 && arg0->unk57D == 0) {

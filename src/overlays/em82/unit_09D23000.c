@@ -78,7 +78,7 @@ void func_09D23000_em82(Unk09AC46B0 *s) {
     u8 st;
     f32 f;
 
-    w = (Unk089BB5A0_790 *)((char *)s + 0x790);
+    w = (Unk089BB5A0_790 *)((char *)&s->unk790);
     e = &D_09CDEF40_game_sub[(s->unk29A)];
     st = s->unk1D5;
     switch (st) {
@@ -147,7 +147,7 @@ void func_09D23000_em82(Unk09AC46B0 *s) {
                 s->unk1F8 += w->unk28;
             }
         }
-        if (func_08864408(46.0f, (UnkObj_A_80 *)((char *)s + 0x80), 0)) {
+        if (func_08864408(46.0f, (UnkObj_A_80 *)((char *)&s->unk80), 0)) {
             func_09D25760_em82((UnkObj_A *)s, 0, -200.0f);
             f = s->unk240.z;
             if (50.0f < f) {
@@ -217,7 +217,7 @@ void func_09D23000_em82(Unk09AC46B0 *s) {
         }
         func_09AD9B50((UnkObj_A *)s, (u16)w->unk24, 2);
         func_09D25760_em82((UnkObj_A *)s, 2, 100.0f);
-        if (s->unk324[0] == 0x415 && func_08864408(76.0f, (UnkObj_A_80 *)((char *)s + 0x80), 0)) {
+        if (s->unk324[0] == 0x415 && func_08864408(76.0f, (UnkObj_A_80 *)((char *)&s->unk80), 0)) {
             func_09ACF6B0((UnkObj_A *)s, &w->unk10, 50.0f, 0.0f);
         } else if (s->unk542 != 0xFF) {
             func_09AB9FC8((UnkObj_A *)s, s->unk542, &v50, 0);

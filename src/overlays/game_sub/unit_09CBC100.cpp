@@ -160,7 +160,7 @@ void Unk089BE250::vfunc_10() {
     bool eq = this->unk1C == pm;
     if (eq == true) {
         if ((this->unk28 & 4) == 0 || (D_089CC438->unk419 & 1) == 0) {
-            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, (char *)this + 0x50, 0);
+            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(char *)this, (char *)&this->unk50, 0);
         }
     }
 }

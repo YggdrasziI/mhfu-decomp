@@ -147,7 +147,7 @@ void Unk089BEB90::vfunc_20() {
     Node *nd;
 
     o = this->unk10;
-    sub = (Sub *)((char *)this + 0xE0);
+    sub = (Sub *)((char *)&this->unkE0);
     acc = 0;
     switch (this->unkD) {
     case 0:

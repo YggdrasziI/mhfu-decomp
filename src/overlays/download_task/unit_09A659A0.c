@@ -372,31 +372,31 @@ void func_09A65F68_download_task(void) {
     D_09AA9470_download_task[5] = D_09AE3D40_download_task;
     D_09AA9470_download_task[6] = D_09AE7D40_download_task;
     D_09AA9470_download_task[7] = D_09AEBD40_download_task;
-    memset(D_09AA95C8_download_task, 0, 0x33C);
+    memset(D_09AA95C8_download_task, 0, 3 * sizeof(*(D_09AA95C8_download_task)));
     D_09AA9360_download_task.unk0 = (Unk09AA9138 *)D_09AA95C8_download_task;
     D_09AA95C8_download_task[0].unk0 = &D_09AA95C8_download_task[1];
     D_09AA95C8_download_task[1].unk0 = &D_09AA95C8_download_task[2];
     D_09AA95C8_download_task[0].unk10C = D_09AB6B40_download_task;
     D_09AA95C8_download_task[1].unk10C = D_09ABEB40_download_task;
     D_09AA95C8_download_task[2].unk10C = D_09AC6B40_download_task;
-    memset(D_09AA95C0_download_task, 0, 0x2380);
+    memset(D_09AA95C0_download_task, 0, 32 * sizeof(*(D_09AA95C0_download_task)));
     D_09AA9250_download_task.unk0 = (Unk09AA9138 *)D_09AA95C0_download_task;
     for (i = 0; i < 31; i++) {
         D_09AA95C0_download_task[i].unk0 = &D_09AA95C0_download_task[i + 1];
     }
     memset(D_09AA94A8_download_task, 0, 0x114);
-    memset(D_09AA94A0_download_task, 0, 0x2180);
+    memset(D_09AA94A0_download_task, 0, 32 * sizeof(*(D_09AA94A0_download_task)));
     D_09AA9140_download_task.unk0 = D_09AA94A0_download_task;
     D_09AA9138_download_task = D_09AA94A0_download_task;
     for (i = 0; i < 31; i++) {
         D_09AA94A0_download_task[i].unk0 = &D_09AA94A0_download_task[i + 1];
     }
-    memset(D_09AA9490_download_task, 0, 0x2F80);
+    memset(D_09AA9490_download_task, 0, 40 * sizeof(*(D_09AA9490_download_task)));
     D_09AA8F18_download_task.unk0 = (Unk09AA9138 *)D_09AA9490_download_task;
     for (i = 0; i < 39; i++) {
         D_09AA9490_download_task[i].unk0 = &D_09AA9490_download_task[i + 1];
     }
-    memset(D_09AA9498_download_task, 0, 0x20C0);
+    memset(D_09AA9498_download_task, 0, 16 * sizeof(*(D_09AA9498_download_task)));
     D_09AA9028_download_task.unk0 = (Unk09AA9138 *)D_09AA9498_download_task;
     for (i = 0; i < 15; i++) {
         D_09AA9498_download_task[i].unk0 = &D_09AA9498_download_task[i + 1];

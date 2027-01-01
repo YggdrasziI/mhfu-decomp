@@ -84,7 +84,7 @@ s32 func_0883E928(Unk089CBBEC *p, u16 pad) {
         } else {
             p->unk58E = p->unk590 + 0x18;
         }
-        func_0881C098(p, (char *)p + 0x586, pad & 0xA0, 0x18);
+        func_0881C098(p, (char *)&p->unk586, pad & 0xA0, 0x18);
         if (pad & 0x4000) {
             switch (p->unk58C) {
             case 0:
@@ -135,7 +135,7 @@ s32 func_0883E928(Unk089CBBEC *p, u16 pad) {
             p->unk5DA = 1;
             func_08883988(D_08A62D8C, 0, 9, 0, 0, 0, 0, 0, 0);
         }
-        func_0881C098(p, (char *)p + 0x586, pad, 0x18);
+        func_0881C098(p, (char *)&p->unk586, pad, 0x18);
         if (pad & 0x4000) {
             p->unk58E = 0x16;
             p->unk5DA = 0;

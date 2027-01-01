@@ -82,7 +82,7 @@ void Unk089BDE18::func_09C852C0_game_sub(Unk09D19760_19BC0 *a1) {
         break;
     }
     GE_PUT(0xDBFF0006);
-    func_08862354(&m, mdl + 0x10);
+    func_08862354(&m, (char *)((UnkObj_A_50 *)mdl)->unk10);
     func_0886171C((UnkObj_A_50 *)mdl, 0, tex, 0x49);
     GE_PUT(0xDBFF8007);
 }

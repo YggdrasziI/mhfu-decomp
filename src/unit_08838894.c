@@ -76,7 +76,7 @@ void func_08838894(Unk089CBBEC *arg0, char *arg1, Unk089CC438_4C0 *arg2, s32 arg
                     *p = 2;
                 }
             } else if (r != (u8)arg1[(u8)i + 0x676]) {
-                b = func_09AE9818((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), *e, (char *)arg0 + 0x11CA, (char *)arg0 + 0x11BE);
+                b = func_09AE9818((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), *e, (char *)arg0->unk11CA, (char *)&arg0->unk11BE);
                 if (b < a) {
                     *p = 4;
                 } else if (b > a) {

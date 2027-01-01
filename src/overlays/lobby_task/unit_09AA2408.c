@@ -29,7 +29,7 @@ extern s32 func_09AA29B8_lobby_task(Unk09B23698 *);
 void func_09AA2408_lobby_task(Unk09B23698 *arg0) {
     u8 type = 0;
 
-    memset((char *)arg0 + 0x6C, 0, 0x4ED0);
+    memset(arg0->unk6C, 0, sizeof(arg0->unk6C));
     switch (arg0->unk24) {
     case 0:
         if (arg0->unk25 == 0) {

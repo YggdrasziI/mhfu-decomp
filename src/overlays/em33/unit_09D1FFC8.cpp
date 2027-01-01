@@ -48,7 +48,7 @@ void Unk089BEAD4::vfunc_1C() {
     o->unk38 = 0;
     p = o->unkC;
     s = p->unk220.x / D_09BB89B0_game_task[p->unk1E8].unk40[0];
-    vec_set((Vec *)((char *)o + 0x70), s, s, s, 0.0f);
+    vec_set((Vec *)((char *)&o->unk70), s, s, s, 0.0f);
     set_pmf(o);
     this->vfunc_20();
 }

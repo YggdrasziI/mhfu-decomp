@@ -191,7 +191,7 @@ void Unk089BAD98::func_09A66218_arcade_task() {
         if (!busy()) {
             D_089CC438->unk6AF12 = this->unk9E;
             D_089CC438->unk47C = 0;
-            strcpy((char *)D_089CC438 + 0x428, func_09A6DFE0_arcade_task(this->unk9E, 0));
+            strcpy(D_089CC438->unk428, func_09A6DFE0_arcade_task(this->unk9E, 0));
             this->unkA2 = 1;
             {
                 PMF pm = (PMF)&Unk089BAD98::func_09A6B4B0_arcade_task;

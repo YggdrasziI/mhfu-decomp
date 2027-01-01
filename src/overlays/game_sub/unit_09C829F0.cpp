@@ -170,8 +170,8 @@ static inline void vec_scale(Vec *src, Vec *dst, f32 s) {
         return; \
     } \
     g = (char *)D_09D19760_game_sub; \
-    tex = g + (u8)idx * 0x20 + 0x194A0; \
-    pal = g + (u8)idx * 0x10 + 0x19A20
+    tex = (char *)&((Unk09D19760 *)g)->unk194A0[(u8)idx]; \
+    pal = (char *)&((Unk09D19760 *)g)->unk19A20[(u8)idx]
 
 void Unk089BDE18::func_09C829F0_game_sub(Unk09D19760_19BC0 *a1) {
     Col col;

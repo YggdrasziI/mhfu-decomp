@@ -196,11 +196,11 @@ void Unk089BDC38::vfunc_10(Unk09D19760_19BC0 *arg) {
     m.m[13] = m.m[13] + v.y;
     m.m[14] = m.m[14] + v.z;
     seg = base;
-    mtx_copy(&m, seg + 0x90);
-    seg += 0x250;
+    mtx_copy(&m, (char *)((UnkObj_A_80_110 *)seg)->unk90);
+    seg += sizeof(UnkObj_A_80_110);
     n--;
-    mtx_copy(&m, seg + 0x90);
-    seg += 0x250;
+    mtx_copy(&m, (char *)((UnkObj_A_80_110 *)seg)->unk90);
+    seg += sizeof(UnkObj_A_80_110);
     n--;
     len = vec_len((Vec *)&m.m[8]);
     for (i = 0; i < 4; i++) {
@@ -225,8 +225,8 @@ void Unk089BDC38::vfunc_10(Unk09D19760_19BC0 *arg) {
             m.m[12] = p.x;
             m.m[13] = p.y;
             m.m[14] = p.z;
-            mtx_copy(&m, seg + 0x90);
-            seg += 0x250;
+            mtx_copy(&m, (char *)((UnkObj_A_80_110 *)seg)->unk90);
+            seg += sizeof(UnkObj_A_80_110);
             if (--n <= 0) {
                 goto end;
             }

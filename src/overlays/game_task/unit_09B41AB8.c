@@ -21,7 +21,7 @@ void func_09B41AB8_game_task(UnkObj_A *p, s32 frame, s32 id) {
     if (p->unk4B0 != 1.0f && t == 2.0f) {
         t *= p->unk4B0;
     }
-    if (func_08864348((UnkObj_A_80 *)((char *)p + 0x80), 0, t)) {
+    if (func_08864348((UnkObj_A_80 *)((char *)&p->unk80), 0, t)) {
         func_08812F90(D_089CBBE4, id, p);
     }
 }

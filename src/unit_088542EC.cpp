@@ -75,7 +75,7 @@ s32 func_088542EC(Obj *arg0, Rec *arg1) {
         if (memcmp(arg0->recs[i].name, arg1->name, 0x12) == 0 &&
             memcmp(arg0->recs[i].unk248, arg1->unk248, 8) == 0) {
             arg0->recs[i] = *arg1;
-            func_08854BAC((char *)arg0, (char *)arg0 + i * 40 + 0x687D0);
+            func_08854BAC((char *)arg0, (char *)&((Unk089CC438 *)arg0)->unk4A0.unk68330[i]);
             func_0885128C((char *)arg0, i);
             return 1;
         }
@@ -84,7 +84,7 @@ s32 func_088542EC(Obj *arg0, Rec *arg1) {
         if (*(u16 *)arg0->recs[i].name == 0) {
             arg0->recs[i] = *arg1;
             D_089CC438->unk4A0.unk69EE4[i] = 0;
-            func_08854BAC((char *)arg0, (char *)arg0 + i * 40 + 0x687D0);
+            func_08854BAC((char *)arg0, (char *)&((Unk089CC438 *)arg0)->unk4A0.unk68330[i]);
             func_0885128C((char *)arg0, i);
             arg0->ents[i].unk26 = 0;
             return 1;

@@ -404,7 +404,7 @@ void Unk089CBBE4_B0::func_08886E50() {
         char *e;
         u8 idx = arg0->unk92;
         arg0->unk92 = 0xFF;
-        e = (char *)g + idx * 0x1A0;
+        e = (char *)g + idx * sizeof(Unk089CBBE4_B0);
         c->unk82 = c->unk80 = angle_of((Vec *)(e + 0xB0), (Vec *)(e + 0xC0));
         c->unk8D = 1;
     } else if (g->unkA8C != 0 && g->unkA8C != 1) {
@@ -510,7 +510,7 @@ void Unk089CBBE4_B0::func_08886E50() {
     c->unk10.x = c->unk50.x;
     c->unk10.z = c->unk50.z;
     c->unk10.y = c->unk10.y + 0.5f * (c->unk50.y - c->unk10.y);
-    if ((s32)(*((u8 *)arg0 + 0x133) != 0) == 1) {
+    if ((s32)(*((u8 *)&arg0->unkA0.view0.unk93) != 0) == 1) {
         p.x = pl->unk200.x;
         p.y = 60.0f + pl->unk200.y;
         p.z = pl->unk200.z;

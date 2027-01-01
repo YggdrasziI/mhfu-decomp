@@ -10,5 +10,5 @@ typedef unsigned char u8;
 typedef int s32;
 
 u8 func_088DA150(UnkObj_A *arg0, s16 arg1) {
-    return ((s16 *)((char *)arg0 + 0x6A0))[arg1] > 0;
+    return ((s16 *)((char *)&arg0->unk6A0))[arg1] > 0;
 }

@@ -35,7 +35,7 @@ void func_09AA0700_lobby_task(Unk09B23698 *arg0) {
     func_09AA17C8_lobby_task(arg0, kind, id, 0);
     arg0->unk2A = 0;
     arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B0520C_lobby_task);
-    if (kind != 6 && kind != 5 && (u8)func_0885DD9C(D_08A62C54, (u8 *)arg0 + 0x5E) == 0) {
+    if (kind != 6 && kind != 5 && (u8)func_0885DD9C(D_08A62C54, (u8 *)&arg0->unk5E) == 0) {
         arg0->unk2A = 1;
         arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E68_lobby_task);
     }

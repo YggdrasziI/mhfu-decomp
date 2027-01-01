@@ -113,7 +113,7 @@ void Unk089BD290::vfunc_20() {
         v.y = 0.0f;
         v.z = 200.0f;
         v.w = 0.0f;
-        m = (Mtx *)((char *)e + 0x10);
+        m = (Mtx *)((char *)&e->unk10);
         vec_xform(m, &v, &r);
         this->unk40.x += r.x;
         this->unk40.y += r.y;

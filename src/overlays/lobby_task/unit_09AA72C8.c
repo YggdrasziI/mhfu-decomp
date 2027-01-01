@@ -46,7 +46,7 @@ void func_09AA72C8_lobby_task(Unk09B23698 *arg0) {
     s32 rows;
     u16 id;
 
-    memset(e, 0, 0x4ED0);
+    memset(e, 0, 1261 * sizeof(*(e)));
     *(char **)&arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EFA_lobby_task);
     i = 0;
     n = 0;

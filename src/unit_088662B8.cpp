@@ -21,7 +21,7 @@ Unk08A62C5C::Unk08A62C5C() {
         unk80064[i] = 0;
     }
     unk800A0 = 0;
-    memset((char *)unk80258, 0, 0xC0);
+    memset((char *)unk80258, 0, sizeof(unk80258));
     memset((char *)unk80318, 0, 0xC0);
     memset((char *)unk803D8, 0, 0x30);
     memset((char *)unk80408, 0xFF, 0x60);

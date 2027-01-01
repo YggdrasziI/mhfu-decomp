@@ -124,8 +124,8 @@ s32 func_09C20940_game_sub(Unk09CFBBC8 *p)
                                 }
                                 r = REC(p->unk154);
                                 r->f00 |= 2;
-                                strcpy((char *)D_089CC438 + 0x6A210, func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[r->f01]));
-                                strcpy((char *)D_089CC438 + 0x6A224, func_09A7B790(D_09B22D70_lobby_task, D_09B05480_lobby_task[r->f02]));
+                                strcpy((char *)&D_089CC438->unk4A0.unk69D70, func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[r->f01]));
+                                strcpy(D_089CC438->unk4A0.unk69D84, func_09A7B790(D_09B22D70_lobby_task, D_09B05480_lobby_task[r->f02]));
                             }
                         } else {
                             func_09A7BA50(D_09B22D70_lobby_task, 7);

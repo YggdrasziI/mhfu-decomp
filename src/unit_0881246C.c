@@ -19,6 +19,6 @@ void func_0881246C(Unk089CBBE0 *arg0, char *arg1) {
     base = func_08812610(arg0, 0x2D);
     if (base != (char *)-1) {
         off = arg1 - base;
-        ((u32 *)((char *)arg0 + 0xC58))[off >> 15] &= ~(1 << ((off >> 10) & 0x1F));
+        ((u32 *)((char *)&arg0->unkC58))[off >> 15] &= ~(1 << ((off >> 10) & 0x1F));
     }
 }

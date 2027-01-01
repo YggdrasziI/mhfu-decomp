@@ -320,7 +320,7 @@ void Unk089BD3A0::vfunc_10(Unk09C18FD0_50A0 *p) {
     func_08862BB8((UnkObj_A_50 *)mdl, n, 0xFF);
     func_08862800((UnkObj_A_50 *)mdl, n, D_09BFED58_game_task[(s8)t->unk2][0], D_09BFED59_game_task[(s8)t->unk2][0], D_09BFED5A_game_task[(s8)t->unk2][0]);
     func_088629DC((UnkObj_A_50 *)mdl, n, D_09BFED58_game_task[(s8)t->unk2][0], D_09BFED59_game_task[(s8)t->unk2][0], D_09BFED5A_game_task[(s8)t->unk2][0]);
-    func_08862354(&m, mdl + 0x10);
+    func_08862354(&m, (char *)((UnkObj_A_50 *)mdl)->unk10);
     func_0886171C((UnkObj_A_50 *)mdl, 0, tex, (u8)n);
     func_08862800((UnkObj_A_50 *)mdl, n, 0xFF, 0xFF, 0xFF);
     *D_089CC000 = 0x4A000000;

@@ -155,7 +155,7 @@ void Unk09A0FDC4::func_09A70730_lobby_task() {
         STATE(this) = STATE(this) + 1;
     case 5:
         if (D_08A62C74 & 0x10) {
-            cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
+            cur = (s8 *)((char *)&D_089CC438->unk6AF0A);
             if (*cur == 0) {
                 *cur = D_09A0B544->unkEE0 / 2 - 1;
             } else if (*cur == D_09A0B544->unkEE0 / 2) {
@@ -166,7 +166,7 @@ void Unk09A0FDC4::func_09A70730_lobby_task() {
             play_se(0x17);
         } else if (D_08A62C74 & 0x40) {
             num = D_09A0B544->unkEE0;
-            cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
+            cur = (s8 *)((char *)&D_089CC438->unk6AF0A);
             pos = *cur;
             if (pos == num / 2 - 1) {
                 *cur = 0;
@@ -178,7 +178,7 @@ void Unk09A0FDC4::func_09A70730_lobby_task() {
             play_se(0x17);
         } else if (D_08A62C74 & 0xA0) {
             num = D_09A0B544->unkEE0;
-            cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
+            cur = (s8 *)((char *)&D_089CC438->unk6AF0A);
             half = num / 2;
             if (*cur < half) {
                 *cur += (s8)half;

@@ -41,12 +41,12 @@ extern void func_09A7B988_lobby_task(Unk09B22D70 *);
 void func_09A941E8_lobby_task(Unk09B22D70_12C64 *arg0) {
     Unk09B22D70_12C64 *obj = arg0;
     Unk09B22D70 *m = D_09B22D70_lobby_task;
-    UnkObj_A *w = *(UnkObj_A **)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
+    UnkObj_A *w = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk2F4;
 
     switch (obj->unk0) {
     case 0:
         func_09A95C08_lobby_task((Unk09B22D70 *)m, w);
-        obj->unk4 = func_0885C75C(D_08A62C50, D_09B04D30_lobby_task, 1, (Unk09C2B008_4 *)((char *)obj + 8));
+        obj->unk4 = func_0885C75C(D_08A62C50, D_09B04D30_lobby_task, 1, (Unk09C2B008_4 *)((char *)&obj->unk8));
         if (func_0884FB38(D_089CC438, 0x3D) == 1) {
             func_09A9F840_lobby_task((Unk09B22D70 *)m, 0xA, 0);
             obj->unk0 = 3;
@@ -88,7 +88,7 @@ void func_09A941E8_lobby_task(Unk09B22D70_12C64 *arg0) {
             obj->unk0 = 3;
             break;
         }
-        func_09C2B008(D_09CFBBF0_game_sub, 0, 0x80808080, 0, (Unk09C2B008_4 *)((char *)obj + 8), obj->unk4);
+        func_09C2B008(D_09CFBBF0_game_sub, 0, 0x80808080, 0, (Unk09C2B008_4 *)((char *)&obj->unk8), obj->unk4);
         break;
     case 3:
         if (func_09A9F0C0_lobby_task((Unk09B22D70 *)m, 0) == 0) {

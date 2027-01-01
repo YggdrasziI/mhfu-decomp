@@ -27,7 +27,7 @@ void Unk089BAC0C::func_09A5FB60_option_task(s32 idx, s32 delta) {
     if (idx == 7 || idx == 8) {
         return;
     }
-    p = (s8 *)((char *)D_089CC438 + 0x6ADD8); p += idx;
+    p = (s8 *)((char *)&D_089CC438->unk6ADD8); p += idx;
     if (idx == 0) {
         do {
             *p += (s8)delta;

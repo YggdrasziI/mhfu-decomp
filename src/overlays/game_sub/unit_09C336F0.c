@@ -32,11 +32,11 @@ Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 m
     if (mode == 1) {
         n = 0x52;
         flags = p->unk19A60;
-        recs = (Unk09D19760_19BC0 *)((char *)p + 0x19BC0);
+        recs = (Unk09D19760_19BC0 *)((char *)&p->unk19BC0);
     } else {
         n = 0x100;
         flags = p->unk19AB2;
-        recs = (Unk09D19760_19BC0 *)((char *)p + 0x1AB20);
+        recs = (Unk09D19760_19BC0 *)((char *)&p->unk1AB20);
     }
     for (i = 0; i < n; i++) {
         if (flags[i] == 0) {

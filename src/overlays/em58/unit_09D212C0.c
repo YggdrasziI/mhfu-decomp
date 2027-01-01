@@ -61,7 +61,7 @@ void func_09D212C0_em58(Unk09AC46B0 *p) {
                 }
             }
             t += 2;
-            q = (Unk089BEF04_790 *)((char *)q + 2);
+            q = (Unk089BEF04_790 *)((char *)&q->unk2);
         }
     }
 }

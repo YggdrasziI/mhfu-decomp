@@ -100,7 +100,7 @@ void func_09A66B08_lobby_task(Unk09B22D70_DAE0 *arg0) {
             func_08837D54(D_089CBBEC, (s16)pos[0], (s16)pos[1], arg0->unk8, arg0->unkA);
         }
     }
-    e = (Row *)((char *)arg0 + arg0->unk8 * 0x60 + 0x1C);
+    e = (Row *)&arg0->unk1C[arg0->unk8 * 8];
     for (i = 0; i < 8; i++, e++) {
         if (i + arg0->unk8 * 8 >= arg0->unk10) {
             break;

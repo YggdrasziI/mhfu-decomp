@@ -60,7 +60,7 @@ void func_09AC68B0_game_task(Unk09AC46B0 *o) {
     o->unk80.unk10[3].unk4 = 2.0f * o->unk4B0;
     func_09AC5200_game_task(o);
     func_09C416E0(o, 0);
-    func_09C3ED98(D_09D1A060_game_sub, o, (char *)&o->unk200, (char *)o + 0x290, (char *)o + 0x2CC, (char *)o + 0x2A0);
+    func_09C3ED98(D_09D1A060_game_sub, o, (char *)&o->unk200, (char *)&o->unk290, (char *)&o->unk2CC, (char *)&o->unk2A0);
     if (o->unk280 != 2 && o->unk280 != 4) {
         o->unk200.y = o->unk2CC;
     }

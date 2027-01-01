@@ -24,9 +24,9 @@ static inline Unk089BDBC0 *new_obj(void)
     Unk089BDBC0 *o;
 
     s = D_09D19760_game_sub;
-    p = func_08859B44((char *)&s->unk19004, 0x70, 0x10);
+    p = func_08859B44((char *)&s->unk19004, sizeof(Unk089BDBC0), 0x10);
     if (p != 0) {
-        memset(p, 0, 0x70);
+        memset(p, 0, sizeof(Unk089BDBC0));
         o = new (p) Unk089BDBC0;
         if (o == 0) {
             func_08859C40((char *)&s->unk19004, p);

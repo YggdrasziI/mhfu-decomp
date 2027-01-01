@@ -45,7 +45,7 @@ void Unk089BD3A0::func_09B6D278_game_task(UnkObj_A *owner, s32 kind, s16 life, u
     } else {
         this->unkE0 = b;
     }
-    memset((char *)((char *)this + 0xF0), 0, 0x50);
+    memset(&this->unkF0, 0, 0x50);
     this->unkF0.unk2C = f;
     list_add(D_09C18FD0_game_task, this);
 }

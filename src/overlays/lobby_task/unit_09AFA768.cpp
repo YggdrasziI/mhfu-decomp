@@ -57,9 +57,9 @@ void Unk089BB1CC::func_09AFA768_lobby_task(u8 arg1, char *arg2, s16 arg3, Vec *p
     this->unk50.z = pos->z;
     this->unk50.w = pos->w;
     if (m != 0) {
-        mtx_copy((Mtx *)((char *)this + 0xA0), m);
+        mtx_copy((Mtx *)((char *)&this->unkA0), m);
     } else {
-        mtx_identity((Mtx *)((char *)this + 0xA0));
+        mtx_identity((Mtx *)((char *)&this->unkA0));
     }
 }
 

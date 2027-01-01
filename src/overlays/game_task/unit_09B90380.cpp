@@ -84,7 +84,7 @@ void Unk089BD7F8::func_09B90380_game_task(UnkObj_A *o, u8 arg2, u8 arg3) {
     this->unkA0.x = 0.0f;
     this->unkA0.y = 0.0f;
     this->unkA0.z = 0.0f;
-    s = (Sub *)((char *)this + 0xE0);
+    s = (Sub *)((char *)&this->unkE0);
     s->h30 = o->unk1F4;
     s->f0 = v.y - this->unk10->unk200.y;
     s->b38 = 0x16;

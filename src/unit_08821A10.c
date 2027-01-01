@@ -30,7 +30,7 @@ void func_08821A10(Unk089CBBEC *arg0, Unk088CE05C *arg1, Unk089CC438_4C0 *arg2) 
     dst->unk2 = src->unk2;
     dst->unk4 = src->unk4;
     dst->unk6 = src->unk6;
-    if (arg0->unk11BF != src->unk1) {
+    if (arg0->unk11BE.unk1 != src->unk1) {
         func_08821CA8(arg0, arg1);
     }
     func_088D897C(arg1);

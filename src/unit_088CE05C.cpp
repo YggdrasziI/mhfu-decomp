@@ -20,7 +20,7 @@ Unk088CE05C::Unk088CE05C() {
     memset(&this->unkF60, 0, sizeof(this->unkF60));
     memset(&this->unkF80, 0, sizeof(this->unkF80));
     memset(&this->unk10C0, 0, sizeof(this->unk10C0));
-    memset(&this->unk1DC, 0, 8);
+    memset(&this->unk1DC, 0, 2 * sizeof(this->unk1DC));
     this->unk7F0 = 0;
     this->unk612 = 0;
     this->unk7F4 = 0;

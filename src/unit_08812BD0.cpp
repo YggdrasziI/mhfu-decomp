@@ -42,7 +42,7 @@ void func_08812BD0(Unk089CBBE4 *p) {
             p->unkA8D = 2;
         }
         p->unkA8C = p->unkA8D;
-        for (i = 0, e = (char *)p; i < 6; i++, e += 0x1A0) {
+        for (i = 0, e = (char *)p; i < 6; i++, e += sizeof(Unk089CBBE4_B0)) {
             ((Unk089CBBE4_B0 *)(e + 0xB0))->func_088868AC(i);
         }
         p->unkA74 = 0;
@@ -77,7 +77,7 @@ void func_08812BD0(Unk089CBBE4 *p) {
         p->unkA8D = 2;
         break;
     }
-    for (i = 0, e = (char *)p; i < 6; i++, e += 0x1A0) {
+    for (i = 0, e = (char *)p; i < 6; i++, e += sizeof(Unk089CBBE4_B0)) {
         ((Unk089CBBE4_B0 *)(e + 0xB0))->func_08886B2C();
     }
     func_08814E18(p);

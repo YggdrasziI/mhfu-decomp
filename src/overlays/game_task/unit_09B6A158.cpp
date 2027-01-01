@@ -30,7 +30,7 @@ extern "C" s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32,
 static inline Unk089BD35C *make(char *mem) {
     Unk089BD35C *p;
 
-    memset(mem, 0, 0x100);
+    memset(mem, 0, sizeof(Unk089BD35C));
     p = new (mem) Unk089BD35C;
     return p;
 }
@@ -63,7 +63,7 @@ extern "C" void func_09B6A158_game_task(Unk09C18FD0_502C *self, UnkObj_A *owner,
     if (D_09BFDF30_game_task[kind] != 1 && D_09BFDF30_game_task[kind] != 2 && (u8)func_08865BAC(owner) == 0) {
         return;
     }
-    mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x100, 0x10);
+    mem = func_08859B44(&D_09C18FD0_game_task->unk5000, sizeof(Unk089BD35C), 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
         p->unkC = 3;

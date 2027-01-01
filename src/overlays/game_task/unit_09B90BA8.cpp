@@ -28,7 +28,7 @@ static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)((Unk09C121B0 *)base)->unk1220[i];
 }
 
 extern UnkRec28_B *D_09C08700_game_task;

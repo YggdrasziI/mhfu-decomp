@@ -40,7 +40,7 @@ s32 func_0888B884(void *arg0, Unk089CBBE4_A90_20_r *obj, Vec *pos) {
     Vec *pv;
 
     min = 10000000.0f;
-    pt = (f32 *)((char *)obj + 0x100);
+    pt = (f32 *)((char *)&obj->unk100);
     pd = dist;
     idx = 0;
     i = 0;

@@ -308,7 +308,7 @@ void Unk089BB22C::vfunc_10() {
 
     if (eq == true) {
         if (this->unk38 == 10) {
-            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, (char *)this + 0x50, 0);
+            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, (char *)&this->unk50, 0);
         }
     }
 }

@@ -21,7 +21,7 @@ f32 func_0886025C(UnkObj_A_80_110 *arg0, char *arg1) {
     f32 v;
     p = (UnkObj_A_50_0 *)(arg1 + 0x14);
     for (i = 0; i < (u32)a->unk4; i++) {
-        q = (UnkObj_A_50_0 *)((char *)p + 0xC);
+        q = (UnkObj_A_50_0 *)((char *)&p->unkC);
         for (j = 0; j < (u32)p->unk4; j++) {
             v = func_0886364C(&arg0->unk150[0], (char *)q);
             if (v > max) {

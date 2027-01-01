@@ -22,7 +22,7 @@ typedef struct Obj {
 } Obj;
 
 void func_08860CB0(Color *out, Unk08A62C58 *arg1, Obj *arg2, s32 idx) {
-    float *v = ((Vec *)((char *)arg1 + 0xC0))[idx].f;
+    float *v = ((Vec *)((char *)&arg1->unk10[1].unk10))[idx].f;
     float g;
     float r;
     float b;

@@ -369,7 +369,7 @@ void Unk089BD7F8::vfunc_10(Unk09C18FD0_50A0 *p) {
     func_088629DC((UnkObj_A_50 *)mdl, (u16)n, col.c.r, col.c.g, col.c.b);
     func_08862BB8((UnkObj_A_50 *)mdl, n, col.c.a);
     mtx_pos(&m2, &p->unk20);
-    func_08862354(&m2, mdl + 0x10);
+    func_08862354(&m2, (char *)((UnkObj_A_50 *)mdl)->unk10);
     touch_parts(mdl, n);
     func_0886171C((UnkObj_A_50 *)mdl, 0, tex, (u8)n);
 }

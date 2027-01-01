@@ -145,7 +145,7 @@ void Unk089BD3A0::func_09B6DFB8_game_task() {
             rot_z4(&half, 3.1415927f);
             mul33(&m, &half, &m);
         }
-        func_08862354(&m, mdl + 0x10);
+        func_08862354(&m, (char *)((UnkObj_A_50 *)mdl)->unk10);
         func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 0x59);
     }
 }
