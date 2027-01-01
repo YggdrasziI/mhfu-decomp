@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_shop.h"
+#include "unk_classes.h"
 #include "unk_lobby.h"
 
 typedef signed char s8;
@@ -37,7 +38,7 @@ void func_09A7E5E8_lobby_task(Unk09B23698 *arg0) {
         arg0->unk27 = 3;
         arg0->unk23 = 0;
         func_09A7FC50_lobby_task(arg0);
-        func_09A95C08_lobby_task(D_09B22D70_lobby_task, (UnkObj_A *)((char *)arg0->unk4));
+        func_09A95C08_lobby_task(D_09B22D70_lobby_task, (UnkObj_A *)arg0->unk4);
         arg0->unk20++;
         break;
     case 1:
@@ -50,7 +51,7 @@ void func_09A7E5E8_lobby_task(Unk09B23698 *arg0) {
         case 0:
         case 3:
             arg0->unk20++;
-            if (*(u8 *)(((char *)arg0->unk4) + 0x480) == 4) {
+            if (arg0->unk4->unk480 == 4) {
                 func_09A9F840_lobby_task(D_09B22D70_lobby_task, 13, 0);
             } else {
                 func_09A9F840_lobby_task(D_09B22D70_lobby_task, 2, 0);

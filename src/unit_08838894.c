@@ -23,17 +23,17 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08821890(Unk089CBBEC *, void *);
-extern void func_09AE9780(Unk09B22D70_A888 *, char *);
+extern void func_09AE9780(Unk09B22D70_A888 *, Unk088CE05C *);
 extern u8 func_08826EF4(Unk089CBBEC *, UnkObj_A *, Unk089CC438_4C0 *);
-extern void func_08821ADC(Unk089CBBEC *, char *, Unk089CC438_4C0 *);
-extern void func_08821A10(Unk089CBBEC *, char *, Unk089CC438_4C0 *);
-extern s8 func_088D8DF4(char *, s32);
+extern void func_08821ADC(Unk089CBBEC *, Unk088CE05C *, Unk089CC438_4C0 *);
+extern void func_08821A10(Unk089CBBEC *, Unk088CE05C *, Unk089CC438_4C0 *);
+extern s8 func_088D8DF4(Unk088CE05C *, s32);
 extern u8 func_09AE99E8(Unk09B22D70_A888 *, u8);
 extern s8 func_09AE9818(Unk09B22D70_A888 *, u8, char *, char *);
-extern void func_0881B5F8(Unk089CBBEC *, char *, s32, s16, u8 *);
-extern void func_08821924(Unk089CBBEC *, char *);
+extern void func_0881B5F8(Unk089CBBEC *, Unk088CE05C *, s32, s16, u8 *);
+extern void func_08821924(Unk089CBBEC *, Unk088CE05C *);
 
-void func_08838894(Unk089CBBEC *arg0, char *arg1, Unk089CC438_4C0 *arg2, s32 arg3, s16 arg4) {
+void func_08838894(Unk089CBBEC *arg0, Unk088CE05C *arg1, Unk089CC438_4C0 *arg2, s32 arg3, s16 arg4) {
     u8 buf[6];
     s32 i;
     u8 *e;
@@ -63,7 +63,7 @@ void func_08838894(Unk089CBBEC *arg0, char *arg1, Unk089CC438_4C0 *arg2, s32 arg
         i = 0;
         p = buf;
         do {
-            e = (u8 *)(arg1 + i + 0x634);
+            e = &arg1->unk634[i];
             if (*e == 0) {
                 break;
             }
@@ -75,7 +75,7 @@ void func_08838894(Unk089CBBEC *arg0, char *arg1, Unk089CC438_4C0 *arg2, s32 arg
                 } else if (a < 0) {
                     *p = 2;
                 }
-            } else if (r != (u8)arg1[(u8)i + 0x676]) {
+            } else if (r != arg1->unk676[(u8)i]) {
                 b = func_09AE9818((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), *e, (char *)arg0->unk11CA, (char *)&arg0->unk11BE);
                 if (b < a) {
                     *p = 4;

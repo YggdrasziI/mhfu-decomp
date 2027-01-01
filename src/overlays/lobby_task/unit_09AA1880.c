@@ -19,7 +19,6 @@ extern u8 func_09C19080(Unk09CFB798 *, u16);
 
 /* Table word of the progress rank 0-3, one table for each value (zero or not) of the player's +0x4E0. */
 u16 *func_09AA1880_lobby_task(Unk09B23698 *arg0) {
-    char **obj = (char **)arg0;
     s32 r;
 
     if (func_09C19080(D_09CFB798_game_sub, 6) == 1) {
@@ -31,7 +30,7 @@ u16 *func_09AA1880_lobby_task(Unk09B23698 *arg0) {
     } else {
         r = 0;
     }
-    if (*(u8 *)(*obj + 0x4E0) == 0) {
+    if (arg0->unk0->unk4E0 == 0) {
         return D_09B078C0_lobby_task[r];
     }
     return D_09B078D8_lobby_task[r];

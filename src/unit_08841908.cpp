@@ -23,8 +23,8 @@ extern "C" void func_08832B98(Unk089CBBEC *, s32);
 extern "C" void func_08845270(Unk089CBBEC *, s32, s16, s16, s32);
 
 extern "C" void func_08841908(Unk089CBBEC *p) {
-    char *list[4];
-    char **lp;
+    Unk088CE05C *list[4];
+    Unk088CE05C **lp;
     s32 n;
     s32 i;
     s32 y;
@@ -33,7 +33,7 @@ extern "C" void func_08841908(Unk089CBBEC *p) {
     s16 v;
 
     if (p->unk1194 & 0x20) return;
-    list[0] = ((char *)p->unk530);
+    list[0] = (Unk088CE05C *)p->unk530;
     lp = &list[1];
     n = 1;
     for (i = 0; i < 4; i++) {
@@ -42,7 +42,7 @@ extern "C" void func_08841908(Unk089CBBEC *p) {
         if (e == 0) continue;
         if ((bool)(e->unk4 & 1) == 0) continue;
         if ((bool)*(u8 *)&D_089CC438->unk30[(u8)i] != 0 || e->unk1E8 == 0xC) {
-            *lp++ = (char *)e;
+            *lp++ = e;
             n++;
         }
     }
@@ -57,7 +57,7 @@ extern "C" void func_08841908(Unk089CBBEC *p) {
     lp = list;
     y = 0x40;
     for (; n > 0; n--) {
-        idx = *(u16 *)(*lp + 0x1E6);
+        idx = (*lp)->unk1E6;
         v = p->unk56C[idx];
         if (v >= 0) {
             func_08845270(p, 0xE, y, v, D_0893ABAC[idx & 3]);

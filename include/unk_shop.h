@@ -55,7 +55,7 @@ struct Unk09B23698 : public UnkSingleton<Unk09B23698, &D_09B23698_lobby_task> {
 typedef struct Unk09B23698 {
 #endif
     /* 0x0 */ Unk088CE05C *unk0; /* the player */
-    /* 0x4 */ char *unk4;
+    /* 0x4 */ struct Unk089BB034 *unk4; /* the seller, one of the characters of the village */
     /* 0x8 */ char *unk8; /* title */
     /* 0xC */ unsigned short *unkC;
     /* 0x10 */ Unk09B23698_6C *unk10; /* list that is shown */

@@ -21,7 +21,7 @@ s32 func_08813E90(Unk089CBBE4 *arg0) {
     if (arg0->unkB0[5].unkA0.view5.unk9A != 0) {
         return 1;
     }
-    switch (p[0x4E]) {
+    switch (((Unk089CBBE4_B0_A0_5 *)p)->unk4E) {
     case 3:
     case 4:
     case 5:
