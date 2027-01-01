@@ -20,7 +20,7 @@ s32 func_088697D4(Unk08A62C7C *arg0, u16 arg1, s32 arg2, s8 arg3) {
     Unk08A62C7C_71C *e;
     s32 v;
 
-    tbl = ((s32 *)arg0->unk718);
+    tbl = arg0->unk718;
     if (D_089CC438->unk6AF12 == 0) {
         return 0;
     }

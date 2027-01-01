@@ -160,7 +160,7 @@ void func_08869904(Unk08A62C7C *arg0) {
     arg0->unk1C = 0;
     arg0->unk1E = 0;
     arg0->unk58 = arg0->unk68->unk14 + arg0->unk50;
-    arg0->unk718 = (char *)(base->unk18 + arg0->unk50);
+    arg0->unk718 = (s32 *)(base->unk18 + arg0->unk50);
     arg0->unk71C = (Unk08A62C7C_71C *)(base->unk14 + arg0->unk50);
     arg0->unk60 = base->unk1C + arg0->unk50;
     arg0->unk5C = (char *)(base->unkC + arg0->unk50);

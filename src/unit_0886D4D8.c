@@ -6,13 +6,13 @@
 
 typedef int s32;
 
-extern void func_0886DB0C(Unk08A62C7C *, void *, s32 *);
-extern void func_0886DC68(Unk08A62C7C *, void *, s32 *);
+extern void func_0886DB0C(Unk08A62C7C *, Unk08A62C7C_71C *, s32 *);
+extern void func_0886DC68(Unk08A62C7C *, s32 *, s32 *);
 
 void func_0886D4D8(Unk08A62C7C *arg0) {
     s32 sp1C;
     Unk08A62C7C_71C *temp_a1;
-    char *temp_a1_2;
+    s32 *temp_a1_2;
 
     sp1C = 0;
     temp_a1 = arg0->unk71C;

@@ -18,26 +18,19 @@ static inline u8 func_test(Unk08A62C7C *o, s32 bit) {
     return (o->unk56C[bit / 32] & (1 << (bit % 32))) != 0;
 }
 
-typedef struct Group {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8; /* 0 at the end of the list */
-    s32 unkC; /* offset of the entries (Unk08A62C7C_768_0) */
-} Group;
-
-void func_0887370C(Unk08A62C7C *arg0, char **arg1, u16 *arg2) {
+void func_0887370C(Unk08A62C7C *arg0, s32 *arg1, u16 *arg2) {
     Unk08A62C7C_768_0 *q;
-    Group *p;
+    Unk08A62C7C_71C *p;
 
     while (1) {
-        p = (Group *)*arg1;
+        p = (Unk08A62C7C_71C *)*arg1;
         if (p == 0) {
             return;
         }
         if (D_089CC438->unk6AF12 == 0) {
-            p = (Group *)*arg1;
+            p = (Unk08A62C7C_71C *)*arg1;
         } else {
-            p = (Group *)(*arg1 + arg0->unk50);
+            p = (Unk08A62C7C_71C *)((char *)*arg1 + arg0->unk50);
         }
         while (1) {
             if (p->unk8 == 0) {

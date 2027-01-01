@@ -14,7 +14,7 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 extern void func_0886D5E4(Unk08A62C7C *arg0, Unk08A62C7C_768_0 *arg1, s32 *arg2);
 
-void func_0886DC68(Unk08A62C7C *arg0, Unk08A62C7C_71C **arg1, s32 *arg2) {
+void func_0886DC68(Unk08A62C7C *arg0, s32 *arg1, s32 *arg2) {
     Unk08A62C7C_768_0 *p;
     Unk08A62C7C_71C *e;
 
@@ -23,7 +23,7 @@ void func_0886DC68(Unk08A62C7C *arg0, Unk08A62C7C_71C **arg1, s32 *arg2) {
             break;
         }
         if (D_089CC438->unk6AF12 == 0) {
-            e = *arg1;
+            e = (Unk08A62C7C_71C *)*arg1;
         } else {
             e = (Unk08A62C7C_71C *)((char *)*arg1 + arg0->unk50);
         }

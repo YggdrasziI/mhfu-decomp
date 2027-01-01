@@ -231,7 +231,7 @@ typedef struct Unk08A62C7C {
     /* 0x714 */ unsigned short unk714;
     /* 0x716 */ unsigned char unk716;
     char pad717[0x1];
-    /* 0x718 */ char *unk718;
+    /* 0x718 */ int *unk718; /* offsets in the file of a Unk08A62C7C_71C for each place, ended with 0 */
     /* 0x71C */ Unk08A62C7C_71C *unk71C;
     /* 0x720 */ UnkObj_A *unk720; /* a monster, from func_09AB2958 */
     /* 0x724 */ signed char unk724;

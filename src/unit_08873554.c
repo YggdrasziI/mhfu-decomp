@@ -9,7 +9,7 @@ typedef short s16;
 typedef int s32;
 
 extern void func_08873614(Unk08A62C7C *arg0, void *arg1, s16 *arg2);
-extern void func_0887370C(Unk08A62C7C *arg0, char **arg1, s16 *arg2);
+extern void func_0887370C(Unk08A62C7C *arg0, s32 *arg1, s16 *arg2);
 
 void func_08873554(Unk08A62C7C *arg0, s16 *arg1) {
     s16 *p = arg1;
@@ -22,5 +22,5 @@ void func_08873554(Unk08A62C7C *arg0, s16 *arg1) {
         *arg1++ = 0;
     }
     func_08873614(arg0, arg0->unk71C, p);
-    func_0887370C(arg0, (char **)arg0->unk718, p);
+    func_0887370C(arg0, arg0->unk718, p);
 }
