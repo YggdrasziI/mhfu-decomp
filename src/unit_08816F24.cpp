@@ -9,6 +9,7 @@
  * `idx` is an `s32`, which gives the `andi` when it is passed as a `u8`.
  */
 #include "unk_types_boot.h"
+#include "unk_types_game_sub.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -35,7 +36,7 @@ extern char D_0893AFF0;
 extern char D_0893B004;
 extern char D_0893B0E0;
 
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern s32 func_08829928(Unk089CBBEC *);
 extern s32 func_08829A48(Unk089CBBEC *, u16);
@@ -43,7 +44,7 @@ extern u16 *func_08856884(Unk089CC438 *, s32);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
-extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
+extern void func_0882F9A8(Unk089CBBEC *, Unk09CD0610 *, char *, s32, s32, s32);
 extern void func_08829B58(Unk089CBBEC *, s32);
 extern void func_08832E34(Unk089CBBEC *, s16, s16, s32, s32, s32);
 extern void func_088197A0(Unk089CBBEC *, s32, s32, s32, s32);
@@ -59,7 +60,7 @@ void func_08816F24(Unk089CBBEC *arg0) {
 
     idx = arg0->unk586;
     flags = 0;
-    func_0882FA24(&box, &D_0893AFDC, 0, 0, 0);
+    func_0882FA24(&box, (Unk09CD0610 *)&D_0893AFDC, 0, 0, 0);
     if ((bool) (arg0->unk530->unk614 & 4) == 1) {
         kind = 0;
         if ((u8) func_08829928(arg0) != 1) {
@@ -100,7 +101,7 @@ void func_08816F24(Unk089CBBEC *arg0) {
         case 0:
             box.unk18 = 0x80808080;
             func_0882F580(arg0, &box, 0, arg0->unk588, 0xFF, 0);
-            func_0882F9A8(arg0, &D_0893AFF0, 0, arg0->unk537, 0xFF, 0);
+            func_0882F9A8(arg0, (Unk09CD0610 *)&D_0893AFF0, 0, arg0->unk537, 0xFF, 0);
             break;
         case 1:
             func_08829B58(arg0, 0);
@@ -108,7 +109,7 @@ void func_08816F24(Unk089CBBEC *arg0) {
         case 2:
             switch (arg0->unk589) {
             case 1:
-                func_0882F9A8(arg0, &D_0893B004, 0, arg0->unk537, 0xFF, 0);
+                func_0882F9A8(arg0, (Unk09CD0610 *)&D_0893B004, 0, arg0->unk537, 0xFF, 0);
                 break;
             case 0:
                 func_08832E34(arg0, 0xF0, 0x68, arg0->unk58A,
@@ -130,7 +131,7 @@ void func_08816F24(Unk089CBBEC *arg0) {
     if (flags & 0x80) {
         idx = (u8) (arg0->unk586 >> 3);
         if (idx == (u32) arg0->unk595 >> 3) {
-            func_0882FA24(&box2, &D_0893B0E0, (char *) 1, 0, 0);
+            func_0882FA24(&box2, (Unk09CD0610 *)&D_0893B0E0, (char *) 1, 0, 0);
             func_0882F4A4(arg0, box2.unk1C, box2.unk1E + (u16)box2.unk10 * (arg0->unk586 - idx * 8), box2.unk20,
                           box2.unk22, 0x400000);
         }

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_text.h"
+#include "unk_types_game_sub.h"
 #include "unk_net.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -21,7 +22,7 @@ extern char *D_0893AF70;
 extern char D_089386C0;
 extern char D_089386D4;
 
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern int func_0882A8B8(Unk089CBBEC *, s32);
 extern char *func_0883B3D4(Unk089CBBEC *, s32);
@@ -45,9 +46,9 @@ void func_08829B58(Unk089CBBEC *arg0, s32 arg1) {
     switch (arg0->unk589) {
     case 1:
         if (arg1 == 0) {
-            func_0882FA24(&box, &D_089386C0, 0, 0, 0);
+            func_0882FA24(&box, (Unk09CD0610 *)&D_089386C0, 0, 0, 0);
         } else {
-            func_0882FA24(&box, &D_089386D4, 0, 0, 0);
+            func_0882FA24(&box, (Unk09CD0610 *)&D_089386D4, 0, 0, 0);
         }
         g = D_089CC438;
         if ((s32)((g->unk6AF14 & 1) != 0) == 0) {

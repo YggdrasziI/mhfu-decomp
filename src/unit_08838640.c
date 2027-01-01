@@ -1,5 +1,6 @@
 /* unit_08838640: 0x08838640-0x08838894 (ULES01213) */
 #include "unk_equip.h"
+#include "unk_types_game_sub.h"
 #include "unk_box.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -17,12 +18,12 @@ extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC8CE;
 extern u16 D_089AC8C6;
 extern char D_0893B218[];
-extern char D_0893B318[];
+extern Unk09CD0610 D_0893B318;
 extern Unk0893B0F4 D_0893B32C;
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882FC50(Unk089CBBEC *, Unk0893B0F4 *, char *, s32);
 extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
@@ -38,7 +39,7 @@ void func_08838640(Unk089CBBEC *arg0, char *arg1, s16 arg2, s16 arg3, s32 arg4) 
     u8 n;
 
     sprintf(text, D_0893B218, func_0885151C(D_089CC438, D_089AC8CE));
-    func_0882FA24(&box, D_0893B318, text, arg2, arg3);
+    func_0882FA24(&box, &D_0893B318, text, arg2, arg3);
     if (p->unk1E == 0) {
         rec = D_0893B32C;
         box.unkA = 0xA;

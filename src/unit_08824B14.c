@@ -6,6 +6,7 @@
  * opened in a nested block where the original copies it.
  */
 #include "unk_task.h"
+#include "unk_types_game_sub.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -29,10 +30,7 @@ extern u16 D_089AC59C;
 extern u16 D_089AC59E;
 extern u16 D_089AC590[];
 extern u16 D_089B53E4;
-extern char D_08938628;
-extern s16 D_08938630;
-extern char *D_08938634;
-extern u32 D_08938638;
+extern Unk09CD0610 D_08938628;
 extern char D_0893863C;
 extern char D_089B556C;
 extern char D_089AD0FC;
@@ -53,7 +51,7 @@ extern void func_0882545C(Unk089CBBEC *, s16, u8, s8);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_0887D02C(s32, s32, char *, s32);
-extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
+extern void func_0882F9A8(Unk089CBBEC *, Unk09CD0610 *, char *, s32, s32, s32);
 extern char *func_09A63198(Unk09A44C5C *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_088197A0(Unk089CBBEC *, s32, s32, s32, s32);
@@ -111,10 +109,10 @@ void func_08824B14(Unk089CBBEC *p, s32 flag) {
         }
         switch (p->unk120A) {
         case 0:
-            D_08938638 = 0x8000C040;
+            D_08938628.unk10 = 0x8000C040;
             break;
         case 1:
-            D_08938638 = 0x80808080;
+            D_08938628.unk10 = 0x80808080;
             func_08823CBC(p, 0, p->unk1218);
             func_0882545C(p, p->unk120C, 0, p->unk1210);
             if (!(p->unk120E & 1)) {
@@ -122,7 +120,7 @@ void func_08824B14(Unk089CBBEC *p, s32 flag) {
             }
             break;
         case 2:
-            D_08938638 = 0x80808080;
+            D_08938628.unk10 = 0x80808080;
             func_08823CBC(p, 0, p->unk1218);
             func_0882545C(p, p->unk120C, 0, -1);
             if (p->unk1210 >= 0) {
@@ -134,7 +132,7 @@ void func_08824B14(Unk089CBBEC *p, s32 flag) {
             }
             break;
         case 3:
-            D_08938638 = 0x80808080;
+            D_08938628.unk10 = 0x80808080;
             func_08823CBC(p, 0, p->unk1218);
             func_0882545C(p, p->unk120C, 1, p->unk1210);
             if (!(p->unk120E & 1)) {
@@ -142,7 +140,7 @@ void func_08824B14(Unk089CBBEC *p, s32 flag) {
             }
             break;
         case 4:
-            D_08938638 = 0x80808080;
+            D_08938628.unk10 = 0x80808080;
             func_08823CBC(p, 0, p->unk1218);
             func_0882545C(p, -1, 0, 0);
             break;
@@ -151,16 +149,16 @@ void func_08824B14(Unk089CBBEC *p, s32 flag) {
             break;
         }
         if (p->unk1218 != 0) {
-            D_08938634 = &D_089B556C;
-            D_08938630 = 0x18;
+            D_08938628.unkC = &D_089B556C;
+            D_08938628.unk8 = 0x18;
             func_0882F9A8(p, &D_08938628, 0, p->unk120B, 0xFF, 4);
         } else if (flag != 0) {
-            D_08938634 = &D_089AD0FC;
-            D_08938630 = 0x16;
+            D_08938628.unkC = &D_089AD0FC;
+            D_08938628.unk8 = 0x16;
             func_0882F9A8(p, &D_08938628, 0, p->unk120B, 0xFF, 0);
         } else {
-            D_08938634 = &D_089B5564;
-            D_08938630 = 0x16;
+            D_08938628.unkC = &D_089B5564;
+            D_08938628.unk8 = 0x16;
             func_0882F9A8(p, &D_08938628, 0, p->unk120B, 0xFF, 4);
         }
         if (flag == 0) {

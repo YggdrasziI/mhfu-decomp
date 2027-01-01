@@ -7,6 +7,7 @@
  * the byte before the global.
  */
 #include "unk_text.h"
+#include "unk_types_game_sub.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -38,7 +39,7 @@ extern char D_08938478;
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
 extern s32 func_08852F58(Unk089CC438 *);
@@ -74,7 +75,7 @@ void func_08819E10(Unk089CBBEC *arg0) {
     s16 v;
 
     sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC60A));
-    func_0882FA24(&box, &D_0893B0CC, text, 0, 0);
+    func_0882FA24(&box, (Unk09CD0610 *)&D_0893B0CC, text, 0, 0);
     func_0882F580(arg0, &box, text, -1, 0xFF, 0);
     if (arg0->unk5D9 >= 0) {
         e = &D_08930BDC[arg0->unk5D9];

@@ -6,13 +6,14 @@
  */
 #include "unk_ui.h"
 #include "unk_types_boot.h"
+#include "unk_types_game_sub.h"
 
 typedef int s32;
 
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, short, short);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, short, short);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 
-void func_0882F9A8(Unk089CBBEC *arg0, char *arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5)
+void func_0882F9A8(Unk089CBBEC *arg0, Unk09CD0610 *arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5)
 {
     Unk0882F580_1 box;
 

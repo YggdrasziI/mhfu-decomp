@@ -4,6 +4,7 @@
  * copied whole (member by member in C++).
  */
 #include "unk_text.h"
+#include "unk_types_game_sub.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_types_boot.h"
@@ -33,8 +34,8 @@ extern void func_08819128(Unk089CBBEC *, u8, u16, s32);
 extern void func_088197A0(Unk089CBBEC *, s32, s32, s32, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
-extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882F9A8(Unk089CBBEC *, Unk09CD0610 *, char *, s32, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882FC50(Unk089CBBEC *, Unk0893B0F4 *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
@@ -81,13 +82,13 @@ extern "C" void func_08818950(Unk089CBBEC *p) {
     case 3: {
         Unk0882F580_1 box;
 
-        func_0882FA24(&box, &D_0893B130, 0, 0, 0);
+        func_0882FA24(&box, (Unk09CD0610 *)&D_0893B130, 0, 0, 0);
         box.unk14 = D_089AC600;
         box.unk18 = D_0893AAB0[p->unk52F];
         func_0882F580(p, &box, 0, p->unk58C, 0xFF, 0);
         break;
     }
     case 5:
-        func_0882F9A8(p, &D_0893B130, 0, p->unk537, 0xFF, 0);
+        func_0882F9A8(p, (Unk09CD0610 *)&D_0893B130, 0, p->unk537, 0xFF, 0);
     }
 }

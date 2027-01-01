@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A61F40_lobby_task.
  */
 #include "unk_lobby_parts.h"
+#include "unk_types_game_sub.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -22,8 +23,7 @@ typedef struct {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern char D_09B02C48_lobby_task[];
-extern char D_09B02C68_lobby_task[];
-extern u32 D_09B02C78_lobby_task;
+extern Unk09CD0610 D_09B02C68_lobby_task;
 extern Rec6 D_09B02C80_lobby_task[];
 extern u16 D_09B05078_lobby_task;
 extern u16 D_09B0507A_lobby_task;
@@ -34,7 +34,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_09A62230_lobby_task(Unk09B22D70_12B10 *);
 extern void func_09A629F0_lobby_task(Unk09B22D70_12B10 *);
 extern void func_09A61AE0_lobby_task(Unk09B22D70_12B10 *, s32);
-extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
+extern void func_0882F9A8(Unk089CBBEC *, Unk09CD0610 *, char *, s32, s32, s32);
 extern void func_08838B08(Unk089CBBEC *, s16, s16, s16, s16, u32, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
@@ -56,11 +56,11 @@ void func_09A61F40_lobby_task(Unk09B22D70_12B10 *arg0) {
     case 2:
     case 5:
         if (arg0->unk2 == 1) {
-            D_09B02C78_lobby_task = 0x8000C040;
+            D_09B02C68_lobby_task.unk10 = 0x8000C040;
         } else {
-            D_09B02C78_lobby_task = 0x80808080;
+            D_09B02C68_lobby_task.unk10 = 0x80808080;
         }
-        func_0882F9A8(D_089CBBEC, D_09B02C68_lobby_task, 0, arg0->unk9, 0xFF, 5);
+        func_0882F9A8(D_089CBBEC, &D_09B02C68_lobby_task, 0, arg0->unk9, 0xFF, 5);
     default:
         func_09A61AE0_lobby_task(arg0, 0);
         break;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A61AE0_lobby_task.
  */
 #include "unk_lobby_parts.h"
+#include "unk_types_game_sub.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 
@@ -37,7 +38,7 @@ extern char D_09B01B08_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk089CBBEC *D_089CBBEC;
 
-extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
+extern void func_0882F9A8(Unk089CBBEC *, Unk09CD0610 *, char *, s32, s32, s32);
 
 void func_09A61AE0_lobby_task(Unk09B22D70_12B10 *arg0, s32 arg1) {
     Tmpl t;
@@ -59,5 +60,5 @@ void func_09A61AE0_lobby_task(Unk09B22D70_12B10 *arg0, s32 arg1) {
     if ((u8)arg1 == 0) {
         t.color = 0x80808080;
     }
-    func_0882F9A8(D_089CBBEC, (char *)&t, 0, arg0->unk10, 0xFF, 5);
+    func_0882F9A8(D_089CBBEC, (Unk09CD0610 *)&t, 0, arg0->unk10, 0xFF, 5);
 }

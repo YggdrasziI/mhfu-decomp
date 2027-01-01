@@ -87,7 +87,7 @@ extern void func_08818028(Unk089CBBEC *, s16, s16, u8, u16, u8);
 extern Unk089A47D0 *func_0885B5B8(Unk08A62C50 *, s16, s16, s32, s32, s32);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
-extern void func_0882FA24(Unk0882F580_1 *, void *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern s32 func_0885BE08(Unk08A62C50 *, Unk089A47D0 *, s32);
 extern u8 func_0885C718(s8);
@@ -214,7 +214,7 @@ void func_088172D8(Unk089CBBEC *arg0) {
             k = D_08A631A0->unkF7A574;
             D_089384B8.unk0 = 0xF8 - w[k];
             D_089384B8.unk8 = h[k] + 9;
-            func_0882FA24(&box, &D_089384B8, 0, 0, 0);
+            func_0882FA24(&box, (Unk09CD0610 *)&D_089384B8, 0, 0, 0);
             func_0882F580(arg0, &box, 0, arg0->unk5B9, 0xFF, 0);
             val = arg0->unk5BA == 0 ? 0 : 10;
             func_088915B0(D_08A631A8, (s16)box.unkC, (s16)box.unkE, val, &D_08938478, func_0885151C(D_089CC438, D_089AC840));

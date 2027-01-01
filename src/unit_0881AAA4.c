@@ -14,6 +14,7 @@
  * that orders or masks the arguments as the original.
  */
 #include "unk_types_boot.h"
+#include "unk_types_game_sub.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_main.h"
@@ -55,7 +56,7 @@ extern s32 D_0893ABBC[];
 extern u8 func_08826F80(Unk089CBBEC *, int);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
@@ -99,7 +100,7 @@ void func_0881AAA4(Unk089CBBEC *arg0, Unk088CE05C *arg1, u8 arg2) {
     sel = 1;
     n = func_08826F80(arg0, 9) + 2;
     sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC884));
-    func_0882FA24(&box, &D_0893B018, text, 0, 0);
+    func_0882FA24(&box, (Unk09CD0610 *)&D_0893B018, text, 0, 0);
     switch (arg2) {
     case 0:
         box.unk6 = 0xE0;

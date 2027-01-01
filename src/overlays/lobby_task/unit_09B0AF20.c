@@ -20,14 +20,9 @@ Unk09CD0610 D_09B0AF50_lobby_task = { 320, 120, 14, 14, 5, 3, 12, 6, 0, 0x8000C0
 
 u32 D_09B0AF64_lobby_task[1] = { 0 }; /* alignment */
 
-u16 D_09B0AF68_lobby_task[1] = {
-    0x0004,
-};
+Unk09CD0610 D_09B0AF68_lobby_task = { 4, 5, 14, 14, 5, 1, 19, 14, 0, 0x8000C040 };
 
-u16 D_09B0AF6A_lobby_task[11] __attribute__((aligned(2))) = {
-    0x0005, 0x0E0E, 0x0105, 0x0013, 0x000E, 0x0000, 0x0000, 0xC040,
-    0x8000, 0x0000, 0x0000,
-};
+u32 D_09B0AF7C_lobby_task[1] = { 0 }; /* alignment */
 
 char D_09B0AF80_lobby_task[8] = " %s";
 
@@ -49,14 +44,10 @@ u32 D_09B0AFC0_lobby_task[8] = {
     0x00810020, 0x00FC0134, 0x002000AC, 0x00000081,
 };
 
-u16 D_09B0AFE0_lobby_task[2] = {
-    0x00B0, 0x0048,
-};
+extern u16 D_09B0507E_lobby_task[]; /* numbers of texts */
+Unk09CD0610 D_09B0AFE0_lobby_task = { 176, 72, 14, 14, 0, 3, 10, 2, &D_09B0507E_lobby_task[1], 0x8000C040 };
 
-u8 D_09B0AFE4_lobby_task[20] = {
-    0x0E, 0x0E, 0x00, 0x03, 0x0A, 0x00, 0x02, 0x00, 0x80, 0x50, 0xB0, 0x09,
-    0x40, 0xC0, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00,
-};
+u32 D_09B0AFF4_lobby_task[1] = { 0 }; /* alignment */
 
 u16 D_09B0AFF8_lobby_task[1] = {
     0x0140,

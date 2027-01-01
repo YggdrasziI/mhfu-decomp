@@ -25,7 +25,7 @@ extern u16 D_09B05510_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
@@ -61,7 +61,7 @@ void func_09A6AAC0_lobby_task(Unk09B22D70_DA88 *self) {
         st.unk10 = 0x80808080;
     }
     s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05510_lobby_task[0]);
-    func_0882FA24(&box, (char *)&st, s, 0, 0);
+    func_0882FA24(&box, (Unk09CD0610 *)&st, s, 0, 0);
     box.unk24 = func_08853004(D_089CC438, s, (s16)(box.unk0 + (box.unk4 >> 1)), 0xE);
     box.unk1C += 0x80;
     box.unk20 -= 0x80;

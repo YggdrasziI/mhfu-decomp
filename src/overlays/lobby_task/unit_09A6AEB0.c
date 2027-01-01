@@ -41,7 +41,7 @@ extern u16 D_09B05518_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_0882FA24(Box *, char *, char *, s16, s16);
+extern void func_0882FA24(Box *, Unk09CD0610 *, char *, s16, s16);
 extern s32 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_0882F4A4(Unk089CBBEC *, u16, u16, u16, u16, s32);
@@ -73,7 +73,7 @@ void func_09A6AEB0_lobby_task(Unk09B22D70_DA88 *self) {
         st.unk10 = 0x80808080;
     }
     s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05518_lobby_task);
-    func_0882FA24(&box, (char *)&st, s, 0, 0);
+    func_0882FA24(&box, (Unk09CD0610 *)&st, s, 0, 0);
     box.cx = func_08853004(D_089CC438, s, (s16)(box.tx + (box.tw >> 1)), 0xE);
     func_0882F580(D_089CBBEC, &box, s, obj->unk6, 0xFF, 0);
     if (obj->unk7 != -1) {

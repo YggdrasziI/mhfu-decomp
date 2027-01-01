@@ -37,8 +37,7 @@ extern u32 D_089B7E54[];
 extern u16 D_09B050D8_lobby_task[];
 extern char D_09B0AE20_lobby_task[];
 extern Unk09CD0610 D_09B0AF50_lobby_task;
-extern u16 D_09B0AF68_lobby_task[];
-extern u16 D_09B0AF6A_lobby_task;
+extern Unk09CD0610 D_09B0AF68_lobby_task;
 extern char D_09B0AF80_lobby_task[];
 extern char D_09B0AF88_lobby_task[];
 extern char D_09B0AF90_lobby_task[];
@@ -49,7 +48,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern int sprintf(char *, char *, ...);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
-extern void func_0882F9A8(Unk089CBBEC *, u16 *, char *, s32, s32, s32);
+extern void func_0882F9A8(Unk089CBBEC *, Unk09CD0610 *, char *, s32, s32, s32);
 extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_08832684(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
@@ -197,21 +196,21 @@ void func_09AE5978_lobby_task(Unk09B22D70_A888 *self) {
         s16 py;
 
         alpha = (u8)(u32)(207.0f + 48.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(D_089CC438->unk1C << 10) / 65536.0f / 360.0f)));
-        x = D_09B0AF68_lobby_task[0] + 0x1D;
-        x2 = D_09B0AF68_lobby_task[0] + 0xE;
-        x3 = D_09B0AF68_lobby_task[0] + 0x70;
+        x = D_09B0AF68_lobby_task.unk0 + 0x1D;
+        x2 = D_09B0AF68_lobby_task.unk0 + 0xE;
+        x3 = D_09B0AF68_lobby_task.unk0 + 0x70;
         sprintf(buf, D_09B0AF80_lobby_task,
                       func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B050D8_lobby_task[self->unk65]));
-        func_0882F9A8(D_089CBBEC, D_09B0AF68_lobby_task, buf, -1, 0xFF, 0);
+        func_0882F9A8(D_089CBBEC, &D_09B0AF68_lobby_task, buf, -1, 0xFF, 0);
         switch (self->unk67) {
         case 1:
         case 2:
         case 3:
-            func_08832684(D_089CBBEC, x + 4 + (self->unk67 - 1) * 28, D_09B0AF6A_lobby_task + 0x1D, 0xE, 0xC0, alpha);
+            func_08832684(D_089CBBEC, x + 4 + (self->unk67 - 1) * 28, D_09B0AF68_lobby_task.unk2 + 0x1D, 0xE, 0xC0, alpha);
             break;
         }
         px = x + 7;
-        py = D_09B0AF6A_lobby_task + 0xE0;
+        py = D_09B0AF68_lobby_task.unk2 + 0xE0;
         draw_labels(px, py);
         px = x;
         if (((u32)(cur.head << 24) >> 28) == 1 || (self->unk65 == 0 && func_09AEE458_lobby_task(self) == 0)) {
@@ -229,11 +228,11 @@ void func_09AE5978_lobby_task(Unk09B22D70_A888 *self) {
             draw_values(px, py + 0xC, cur.r, cur.g, cur.b);
         }
         px = x + 6;
-        py = D_09B0AF6A_lobby_task + 0x1B;
+        py = D_09B0AF68_lobby_task.unk2 + 0x1B;
         draw_bars(px, py, &val, &red, &green, &blue);
         n = has_flag(D_089CC438->unk4A0.unk6A79D, 2) == 1 ? 12 : 11;
         px = x2;
-        py = D_09B0AF6A_lobby_task + 0x24;
+        py = D_09B0AF68_lobby_task.unk2 + 0x24;
         tbl = D_089B7E54;
         for (i = 0; i < n; i++, tbl++) {
             if (i == 11) {
@@ -249,7 +248,7 @@ void func_09AE5978_lobby_task(Unk09B22D70_A888 *self) {
             py += 0xE;
         }
         px = x3;
-        py = D_09B0AF6A_lobby_task + 0xC6;
+        py = D_09B0AF68_lobby_task.unk2 + 0xC6;
         alpha = 0xFF;
         if (self->unk67 != 4) {
             alpha = 0x80;

@@ -1,0 +1,3 @@
+// Names and sizes of the data of arcade_task, for the split.
+// A text box: one variable.
+D_09A6E7F0_arcade_task = 0x09A6E7F0; // size:0x14
