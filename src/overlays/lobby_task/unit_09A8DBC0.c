@@ -16,52 +16,12 @@ typedef unsigned char u8;
 
 /* Quest detail panel: frame, separators, captions, values and the quest title. */
 
-extern u16 D_09B048D4_lobby_task;
-extern s16 D_09B048D6_lobby_task;
-extern u16 D_09B048D8_lobby_task;
-extern u16 D_09B048DA_lobby_task;
-extern u16 D_09B048E0_lobby_task;
-extern u16 D_09B048E2_lobby_task;
-extern u16 D_09B048E4_lobby_task;
-extern u16 D_09B048EC_lobby_task;
-extern u16 D_09B048EE_lobby_task;
-extern u16 D_09B048F0_lobby_task;
-extern u16 D_09B048F8_lobby_task;
-extern u16 D_09B048FA_lobby_task;
-extern u16 D_09B048FC_lobby_task;
-extern u16 D_09B048A4_lobby_task;
-extern u16 D_09B048A6_lobby_task;
-extern u16 D_09B048B0_lobby_task;
-extern u16 D_09B048B2_lobby_task;
-extern u16 D_09B048BC_lobby_task;
-extern u16 D_09B048BE_lobby_task;
-extern u16 D_09B048C8_lobby_task;
-extern u16 D_09B048CA_lobby_task;
-extern u16 D_09B04904_lobby_task;
-extern u16 D_09B04906_lobby_task;
-extern u16 D_09B04910_lobby_task;
-extern u16 D_09B04912_lobby_task;
-extern s16 D_09B0491C_lobby_task;
-extern s16 D_09B0491E_lobby_task;
-extern s16 D_09B04920_lobby_task;
-extern s16 D_09B04922_lobby_task;
-extern u16 D_09B04940_lobby_task;
-extern u16 D_09B04942_lobby_task;
-extern u16 D_09B04958_lobby_task;
-extern u16 D_09B0495A_lobby_task;
-extern u32 D_09B048E8_lobby_task;
-extern u32 D_09B048F4_lobby_task;
-extern u32 D_09B04900_lobby_task;
-extern u32 D_09B0490C_lobby_task;
-extern u32 D_09B04918_lobby_task;
-extern u32 D_09B04924_lobby_task;
-extern s16 D_09B0489A_lobby_task;
-extern s16 D_09B04928_lobby_task;
-extern s16 D_09B0492A_lobby_task;
-extern s16 D_09B04934_lobby_task;
-extern s16 D_09B04936_lobby_task;
-extern s16 D_09B0494C_lobby_task;
-extern s16 D_09B0494E_lobby_task;
+typedef struct {
+    u16 x, y, w, h;
+    u32 color;
+} Row;
+
+extern Row D_09B04898_lobby_task[];
 extern u16 D_09B0516C_lobby_task;
 extern u16 D_09B05170_lobby_task;
 extern u16 D_09B05154_lobby_task;
@@ -126,34 +86,34 @@ void func_09A8DBC0_lobby_task(Unk09B23820 *self) {
     if (self->unk67 == 0) {
         return;
     }
-    func_0882AF70(D_089CBBEC, D_09B048D4_lobby_task, D_09B048D6_lobby_task, D_09B048D8_lobby_task,
-                  D_09B048DA_lobby_task, 0xB0);
-    LINE(D_09B048E0_lobby_task, D_09B048E2_lobby_task, D_09B048E4_lobby_task, D_09B048E8_lobby_task);
-    LINE(D_09B048EC_lobby_task, D_09B048EE_lobby_task, D_09B048F0_lobby_task, D_09B048F4_lobby_task);
-    LINE(D_09B048F8_lobby_task, D_09B048FA_lobby_task, D_09B048FC_lobby_task, D_09B04900_lobby_task);
-    BAR(D_09B04904_lobby_task, D_09B04906_lobby_task, D_09B0490C_lobby_task);
-    BAR(D_09B04910_lobby_task, D_09B04912_lobby_task, D_09B04918_lobby_task);
-    func_0882E86C(D_089CBBEC, D_09B0491C_lobby_task, D_09B0491E_lobby_task, D_09B04920_lobby_task,
-                  D_09B04922_lobby_task, D_09B04924_lobby_task);
+    func_0882AF70(D_089CBBEC, D_09B04898_lobby_task[5].x, *(s16 *)&D_09B04898_lobby_task[5].y, D_09B04898_lobby_task[5].w,
+                  D_09B04898_lobby_task[5].h, 0xB0);
+    LINE(D_09B04898_lobby_task[6].x, D_09B04898_lobby_task[6].y, D_09B04898_lobby_task[6].w, D_09B04898_lobby_task[6].color);
+    LINE(D_09B04898_lobby_task[7].x, D_09B04898_lobby_task[7].y, D_09B04898_lobby_task[7].w, D_09B04898_lobby_task[7].color);
+    LINE(D_09B04898_lobby_task[8].x, D_09B04898_lobby_task[8].y, D_09B04898_lobby_task[8].w, D_09B04898_lobby_task[8].color);
+    BAR(D_09B04898_lobby_task[9].x, D_09B04898_lobby_task[9].y, D_09B04898_lobby_task[9].color);
+    BAR(D_09B04898_lobby_task[10].x, D_09B04898_lobby_task[10].y, D_09B04898_lobby_task[10].color);
+    func_0882E86C(D_089CBBEC, *(s16 *)&D_09B04898_lobby_task[11].x, *(s16 *)&D_09B04898_lobby_task[11].y, *(s16 *)&D_09B04898_lobby_task[11].w,
+                  *(s16 *)&D_09B04898_lobby_task[11].h, D_09B04898_lobby_task[11].color);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     s = TXT(D_09B0516C_lobby_task);
-    tx = D_09B048D4_lobby_task;
-    TEXT((s16)center((u16)tx, D_09B048D8_lobby_task, s), D_09B0489A_lobby_task, 6, s);
-    LABEL(D_09B048A4_lobby_task, D_09B048A6_lobby_task, D_09B05170_lobby_task);
-    LABEL(D_09B048B0_lobby_task, D_09B048B2_lobby_task, D_09B05154_lobby_task);
-    LABEL(D_09B048BC_lobby_task, D_09B048BE_lobby_task, D_09B05156_lobby_task);
-    LABEL(D_09B048C8_lobby_task, D_09B048CA_lobby_task, D_09B0516E_lobby_task);
+    tx = D_09B04898_lobby_task[5].x;
+    TEXT((s16)center((u16)tx, D_09B04898_lobby_task[5].w, s), *(s16 *)&D_09B04898_lobby_task[0].y, 6, s);
+    LABEL(D_09B04898_lobby_task[1].x, D_09B04898_lobby_task[1].y, D_09B05170_lobby_task);
+    LABEL(D_09B04898_lobby_task[2].x, D_09B04898_lobby_task[2].y, D_09B05154_lobby_task);
+    LABEL(D_09B04898_lobby_task[3].x, D_09B04898_lobby_task[3].y, D_09B05156_lobby_task);
+    LABEL(D_09B04898_lobby_task[4].x, D_09B04898_lobby_task[4].y, D_09B0516E_lobby_task);
     sprintf(buf, D_09B04A38_lobby_task, TXT(D_09B04E08_lobby_task[self->unk0 + 1]));
-    TEXT((s16)(u16)func_08853004(D_089CC438, buf, D_09B04928_lobby_task, 0xE), D_09B0492A_lobby_task, 0, buf);
+    TEXT((s16)(u16)func_08853004(D_089CC438, buf, *(s16 *)&D_09B04898_lobby_task[12].x, 0xE), *(s16 *)&D_09B04898_lobby_task[12].y, 0, buf);
     s = TXT(D_09B04DE6_lobby_task[self->unk1]);
-    TEXT((s16)(u16)func_08853004(D_089CC438, s, D_09B04934_lobby_task, 0xE), D_09B04936_lobby_task, 0, s);
+    TEXT((s16)(u16)func_08853004(D_089CC438, s, *(s16 *)&D_09B04898_lobby_task[13].x, 0xE), *(s16 *)&D_09B04898_lobby_task[13].y, 0, s);
     s = TXT(D_09B04DE6_lobby_task[self->unk2]);
-    TEXT((s16)(u16)func_08853004(D_089CC438, s, D_09B0494C_lobby_task, 0xE), D_09B0494E_lobby_task, 0, s);
+    TEXT((s16)(u16)func_08853004(D_089CC438, s, *(s16 *)&D_09B04898_lobby_task[15].x, 0xE), *(s16 *)&D_09B04898_lobby_task[15].y, 0, s);
     func_08890DE8(D_08A631A8, 0x14, 0x14);
-    tx = D_09B04940_lobby_task;
-    ty = D_09B04942_lobby_task;
+    tx = D_09B04898_lobby_task[14].x;
+    ty = D_09B04898_lobby_task[14].y;
     func_088912F8(D_08A631A8, tx + 2, ty + 2, 1, (char *)self->unk4);
     func_088912F8(D_08A631A8, (s16)tx, (s16)ty, 0, (char *)self->unk4);
     func_08890DE8(D_08A631A8, 0x10, 0x10);
-    func_09A89388_lobby_task(self, D_09B04958_lobby_task, D_09B0495A_lobby_task, (char *)self->unk16);
+    func_09A89388_lobby_task(self, D_09B04898_lobby_task[16].x, D_09B04898_lobby_task[16].y, (char *)self->unk16);
 }

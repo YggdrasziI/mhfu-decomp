@@ -6,9 +6,9 @@
 
 typedef int s32;
 
-extern char D_09A0D258;
-extern void func_088A177C(char *);
-extern void func_088A178C(char *);
+extern int D_09A0D258;
+extern void func_088A177C(void *);
+extern void func_088A178C(void *);
 extern void func_088A2244(Unk09A0D260 *);
 
 void func_088A2204(Unk09A0D260 *arg0) {

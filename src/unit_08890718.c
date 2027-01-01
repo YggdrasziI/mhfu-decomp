@@ -9,7 +9,7 @@ typedef int s32;
 
 extern s32 sceUtilityGetSystemParamInt(s32 id, s32 *value);
 extern s32 D_09A1DB50;
-extern u8 D_0899BE20;
+extern signed char D_0899BE20[];
 extern s32 func_088902A8(Unk08A631A0 *);
 
 void func_08890718(Unk08A631A0 *arg0) {
@@ -43,5 +43,5 @@ void func_08890718(Unk08A631A0 *arg0) {
     arg0->unkF7A574 = lang;
     D_09A1DB50 = lang;
     func_088902A8(arg0);
-    D_0899BE20 = lang;
+    D_0899BE20[0] = lang;
 }

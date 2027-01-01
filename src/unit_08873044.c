@@ -14,11 +14,7 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_089AC5A0[];
-extern s32 D_089A853C[];
-extern s32 D_089A8540[];
-extern s32 D_089A8544[];
-extern s32 D_089A8548[];
-extern s32 D_089A854C[];
+extern s32 D_089A853C[][5];
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 
@@ -53,24 +49,24 @@ void func_08873044(Unk08A62C7C *arg0, u8 arg1, s32 arg2, s32 arg3) {
     if (!var_v1) {
         if (arg3 > 20 && arg2 < 21 && arg0->unk762[4] == 0) {
             arg0->unk762[4] = 1;
-            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A854C[var_s0 * 5]]));
+            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A853C[var_s0][4]]));
         }
         if (arg3 > 10 && arg2 < 11 && arg0->unk762[3] == 0) {
             arg0->unk762[3] = 1;
-            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A8548[var_s0 * 5]]));
+            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A853C[var_s0][3]]));
         }
         if (arg3 > 5 && arg2 < 6 && arg0->unk762[2] == 0) {
             arg0->unk762[2] = 1;
-            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A8544[var_s0 * 5]]));
+            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A853C[var_s0][2]]));
         }
     } else {
         if (arg3 > 2 && arg2 < 3 && arg0->unk762[1] == 0) {
             arg0->unk762[1] = 1;
-            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A8540[var_s0 * 5]]));
+            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A853C[var_s0][1]]));
         }
         if (arg3 > 1 && arg2 < 2 && arg0->unk762[0] == 0) {
             arg0->unk762[0] = 1;
-            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A853C[var_s0 * 5]]));
+            func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[D_089A853C[var_s0][0]]));
         }
     }
 }

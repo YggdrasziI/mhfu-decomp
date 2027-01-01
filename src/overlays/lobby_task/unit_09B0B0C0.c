@@ -455,16 +455,8 @@ u16 D_09B0B3A6_lobby_task[33] __attribute__((aligned(2))) = {
     0x0000,
 };
 
-u8 D_09B0B3E8_lobby_task[1] = {
-    0xFF,
-};
-
-u8 D_09B0B3E9_lobby_task[1] __attribute__((aligned(1))) = {
-    0xFF,
-};
-
-u8 D_09B0B3EA_lobby_task[6] __attribute__((aligned(1))) = {
-    0xFF, 0x00, 0x00, 0x00, 0x00, 0x00,
+u8 D_09B0B3E8_lobby_task[8] = {
+    0xFF, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
 u8 D_09B0B3F0_lobby_task[448] = {

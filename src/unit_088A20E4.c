@@ -7,10 +7,10 @@
 
 typedef int s32;
 
-extern char D_09A0D25C;
+extern int D_09A0D25C;
 extern s32 func_088A1E70(Unk09A0D260 *, void *, s32);
-extern void func_088A177C(char *);
-extern void func_088A178C(char *);
+extern void func_088A177C(void *);
+extern void func_088A178C(void *);
 extern void func_088A17D8(Unk09A0D260 *);
 extern void func_088A1814(Unk09A0D260 *);
 extern void func_088A2244(Unk09A0D260 *);

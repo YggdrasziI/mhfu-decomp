@@ -21,9 +21,7 @@ extern char D_09B0B378_lobby_task[];
 extern char D_09B0B398_lobby_task[];
 extern char D_09B0B3A4_lobby_task[];
 extern char D_09B0B3A6_lobby_task[];
-extern u8 D_09B0B3E8_lobby_task;
-extern u8 D_09B0B3E9_lobby_task;
-extern u8 D_09B0B3EA_lobby_task;
+extern u8 D_09B0B3E8_lobby_task[4];
 extern s16 func_08850E58(Unk089CC438 *);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern void func_0882BBE8(Unk089CBBEC *, u16, u16, u8 *, s32);
@@ -39,10 +37,10 @@ void func_09AEE0D0_lobby_task(s32 idx, u16 page, s8 color, s32 alpha) {
 
     if (func_08850E58(D_089CC438) > 1) {
         func_0882FC50(D_089CBBEC, D_09B0B398_lobby_task + idx * 0x14, 0, alpha);
-        col[0] = D_09B0B3E8_lobby_task;
-        col[1] = D_09B0B3E9_lobby_task;
-        col[2] = D_09B0B3EA_lobby_task;
-        *(f32 *)col = *(f32 *)&D_09B0B3E8_lobby_task;
+        col[0] = D_09B0B3E8_lobby_task[0];
+        col[1] = D_09B0B3E8_lobby_task[1];
+        col[2] = D_09B0B3E8_lobby_task[2];
+        *(f32 *)col = *(f32 *)D_09B0B3E8_lobby_task;
         col[3] = alpha;
         py = (u16 *)(D_09B0B3A6_lobby_task + idx * 0x14);
         px = (u16 *)(D_09B0B3A4_lobby_task + idx * 0x14);

@@ -7,8 +7,6 @@
 
 #include "unk_image.h"
 
-extern Alloc D_089B9238;
-extern Free D_089B9244;
 
 int func_08908A98(Block *b, int type) {
     Block *e;
@@ -43,8 +41,8 @@ void func_08908B58(Alloc a, Free f) {
 void func_08908B9C(Alloc a, Free f) {
     if (a == 0) a = malloc;
     if (f == 0) f = free;
-    D_089B9238 = a;
-    D_089B9244 = f;
+    D_089B9234[1] = a;
+    D_089B9240[1] = f;
 }
 
 void *func_08908BD0(u32 n) {

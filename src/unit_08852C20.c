@@ -9,20 +9,7 @@
 typedef int s32;
 typedef signed char s8;
 
-extern s8 D_0899BE20;
-extern s8 D_0899BE21;
-extern s8 D_0899BE22;
-extern s8 D_0899BE23;
-extern s8 D_0899BE24;
-extern s8 D_0899BE25;
-extern s8 D_0899BE26;
-extern s8 D_0899BE27;
-extern s8 D_0899BE28;
-extern s8 D_0899BE29;
-extern s8 D_0899BE2A;
-extern s8 D_0899BE2B;
-extern s8 D_0899BE2C;
-extern s8 D_0899BE2D;
+extern s8 D_0899BE20[];
 extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09A1DB50;
 extern Unk08A62D8C *D_08A62D8C;
@@ -37,20 +24,20 @@ void func_08852C20(Unk089CC438 *arg0, s32 arg1) {
     s32 v;
 
     old = arg0->unk6ADD8;
-    arg0->unk6ADD8 = D_0899BE20;
-    arg0->unk6ADD9 = D_0899BE21;
-    arg0->unk6ADDA = D_0899BE22;
-    arg0->unk6ADDB = D_0899BE23;
-    arg0->unk6ADDC = D_0899BE24;
-    arg0->unk6ADDD = D_0899BE25;
-    arg0->unk6ADDE = D_0899BE26;
-    arg0->unk6ADDF = D_0899BE27;
-    arg0->unk6ADE0 = D_0899BE28;
-    arg0->unk6ADE1 = D_0899BE29;
-    arg0->unk6ADE2 = D_0899BE2A;
-    arg0->unk6ADE3 = D_0899BE2B;
-    arg0->unk6ADE4 = D_0899BE2C;
-    arg0->unk6ADE5 = D_0899BE2D;
+    arg0->unk6ADD8 = D_0899BE20[0];
+    arg0->unk6ADD9 = D_0899BE20[1];
+    arg0->unk6ADDA = D_0899BE20[2];
+    arg0->unk6ADDB = D_0899BE20[3];
+    arg0->unk6ADDC = D_0899BE20[4];
+    arg0->unk6ADDD = D_0899BE20[5];
+    arg0->unk6ADDE = D_0899BE20[6];
+    arg0->unk6ADDF = D_0899BE20[7];
+    arg0->unk6ADE0 = D_0899BE20[8];
+    arg0->unk6ADE1 = D_0899BE20[9];
+    arg0->unk6ADE2 = D_0899BE20[10];
+    arg0->unk6ADE3 = D_0899BE20[11];
+    arg0->unk6ADE4 = D_0899BE20[12];
+    arg0->unk6ADE5 = D_0899BE20[13];
     if ((arg1 & 0xFF) == 1) {
         Unk08A631A0 *p;
         v = arg0->unk6ADD8;

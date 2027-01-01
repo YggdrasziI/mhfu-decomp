@@ -16,20 +16,12 @@ extern char func_08908E1C[];
 extern char func_08908E24[];
 extern char func_0890C248[];
 extern char func_0890C26C[];
-void *D_089B9234[1] = {
-    malloc,
+void *D_089B9234[3] = {
+    malloc, malloc, func_08908E1C,
 };
 
-void *D_089B9238[2] = {
-    malloc, func_08908E1C,
-};
-
-void *D_089B9240[1] = {
-    free,
-};
-
-void *D_089B9244[2] = {
-    free, func_08908E24,
+void *D_089B9240[3] = {
+    free, free, func_08908E24,
 };
 
 char D_089B924C[16] = "std::exception";

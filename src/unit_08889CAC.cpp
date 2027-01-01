@@ -19,9 +19,7 @@ typedef float f32;
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
-extern f32 D_08933C20;
-extern f32 D_08933C24;
-extern f32 D_08933C28;
+extern f32 D_08933C20[][2][4]; /* a distance, then a place */
 
 extern u8 func_0888D888(void);
 extern s32 func_09A8B888(UnkObj_A *);
@@ -186,14 +184,14 @@ tail:
     pos.x = s->unk0.m[12];
     pos.y = s->unk0.m[13];
     pos.z = s->unk0.m[14];
-    t.x = *(f32 *)((char *)&D_08933C20 + s->unk68 * 32);
+    t.x = D_08933C20[s->unk68][0][0];
     t.y = 0.0f;
-    t.z = *(f32 *)((char *)&D_08933C28 + s->unk68 * 32);
+    t.z = D_08933C20[s->unk68][0][2];
     xform3((char *)&s->unk0, (char *)&t, &t);
     func_08897BD8(&this->unk0, &pos, &t);
-    this->unk0.y += *(f32 *)((char *)&D_08933C24 + s->unk68 * 32);
-    xform3((char *)&s->unk0, (char *)&D_08933C20 + s->unk68 * 32 + 0x10, &t);
+    this->unk0.y += D_08933C20[s->unk68][0][1];
+    xform3((char *)&s->unk0, (char *)D_08933C20[s->unk68][1], &t);
     func_08897BD8(&this->unk10, &pos, &t);
-    this->unk10.y += *(f32 *)((char *)&D_08933C24 + s->unk68 * 32);
+    this->unk10.y += D_08933C20[s->unk68][0][1];
     this->unk91 = 1;
 }

@@ -3,6 +3,7 @@
  */
 #include "unk_shop.h"
 #include "unk_ui.h"
+#include "unk_types_lobby_task.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -10,17 +11,8 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct Pos {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-    s32 step;
-} Pos;
-
 extern Unk089CBBEC *D_089CBBEC;
-extern Pos D_09B047DC_lobby_task;
-extern Pos D_09B047E8_lobby_task;
+extern Unk09B04728 D_09B04728_lobby_task[];
 extern u16 D_09B049C0_lobby_task[];
 
 extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
@@ -30,16 +22,16 @@ static inline u16 add(s16 a, s32 b) {
 }
 
 void func_09A8DA10_lobby_task(Unk09B23820 *self, s8 kind) {
-    Pos *p;
-    Pos *q;
+    Unk09B04728 *p;
+    Unk09B04728 *q;
     s32 i;
     u16 id;
 
     if (kind == 5) {
         kind = 2;
     }
-    p = &D_09B047DC_lobby_task;
-    q = &D_09B047E8_lobby_task;
+    p = &D_09B04728_lobby_task[15];
+    q = &D_09B04728_lobby_task[16];
     for (i = 0; i < 8; i++) {
         if (kind == 2) {
             if ((i & 1) != 0) {
@@ -50,7 +42,7 @@ void func_09A8DA10_lobby_task(Unk09B23820 *self, s8 kind) {
         } else {
             id = D_09B049C0_lobby_task[kind];
         }
-        func_0882C11C(D_089CBBEC, add((s32)p->x, p->step * i), (u16)p->y, p->w, p->h, 0xFF, 0xFF, 0xFF, 0x80, id);
-        func_0882C11C(D_089CBBEC, add((s32)q->x, q->step * i), (u16)q->y, q->w, q->h, 0xFF, 0xFF, 0xFF, 0x80, id);
+        func_0882C11C(D_089CBBEC, add((s32)p->unk0, p->unk8 * i), (u16)p->unk2, p->unk4, p->unk6, 0xFF, 0xFF, 0xFF, 0x80, id);
+        func_0882C11C(D_089CBBEC, add((s32)q->unk0, q->unk8 * i), (u16)q->unk2, q->unk4, q->unk6, 0xFF, 0xFF, 0xFF, 0x80, id);
     }
 }

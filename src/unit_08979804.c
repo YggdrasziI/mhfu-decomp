@@ -7264,60 +7264,9 @@ u16 D_0899BAD8[420] = {
     0x013E, 0x013F, 0x0140, 0x0141,
 };
 
-u8 D_0899BE20[1] = {
-    0x01,
-};
-
-s8 D_0899BE21[1] __attribute__((aligned(1))) = {
-    1,
-};
-
-s8 D_0899BE22[1] __attribute__((aligned(1))) = {
-    7,
-};
-
-s8 D_0899BE23[1] __attribute__((aligned(1))) = {
-    7,
-};
-
-s8 D_0899BE24[1] = {
-    0,
-};
-
-s8 D_0899BE25[1] __attribute__((aligned(1))) = {
-    0,
-};
-
-s8 D_0899BE26[1] __attribute__((aligned(1))) = {
-    0,
-};
-
-s8 D_0899BE27[1] __attribute__((aligned(1))) = {
-    0,
-};
-
-s8 D_0899BE28[1] = {
-    0,
-};
-
-s8 D_0899BE29[1] __attribute__((aligned(1))) = {
-    0,
-};
-
-s8 D_0899BE2A[1] __attribute__((aligned(1))) = {
-    0,
-};
-
-s8 D_0899BE2B[1] __attribute__((aligned(1))) = {
-    1,
-};
-
-s8 D_0899BE2C[1] = {
-    1,
-};
-
-s8 D_0899BE2D[3] __attribute__((aligned(1))) = {
-    1, 0, 0,
+s8 D_0899BE20[16] = {
+    1, 1, 7, 7, 0, 0, 0, 0, 0, 0, 0, 1,
+    1, 1, 0, 0,
 };
 
 u32 D_0899BE30[1] = {
