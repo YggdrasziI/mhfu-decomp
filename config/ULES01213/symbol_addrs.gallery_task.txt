@@ -1,0 +1,5 @@
+// Names of gallery_task.ovl only.
+
+// Tables of records: one variable each, their columns are not names of their own.
+D_09A60F80_gallery_task = 0x09A60F80; // size:0x2E0
+D_09A61260_gallery_task = 0x09A61260; // size:0xB8

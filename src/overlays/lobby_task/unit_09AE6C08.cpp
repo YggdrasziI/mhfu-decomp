@@ -18,15 +18,10 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct LayoutU {
-    u16 v;
-    u16 unk2[7];
-} LayoutU;
-
-typedef struct LayoutS {
-    s16 v;
-    s16 unk2[7];
-} LayoutS;
+typedef struct Layout {
+    u16 unk0, unk2, unk4, unk6;
+    s16 unk8, unkA, unkC, unkE;
+} Layout;
 
 extern "C" {
 
@@ -36,14 +31,7 @@ extern const u16 D_089AC864;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
-extern LayoutU D_09B0B008_lobby_task[];
-extern LayoutU D_09B0B00A_lobby_task[];
-extern LayoutU D_09B0B00C_lobby_task[];
-extern LayoutU D_09B0B00E_lobby_task[];
-extern LayoutS D_09B0B010_lobby_task[];
-extern LayoutS D_09B0B012_lobby_task[];
-extern LayoutS D_09B0B014_lobby_task[];
-extern LayoutS D_09B0B016_lobby_task[];
+extern Layout D_09B0B008_lobby_task[];
 extern u32 D_09B0B028_lobby_task[][5];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
@@ -73,14 +61,14 @@ void Unk09B22D70_A888::func_09AE6C08_lobby_task(u8 kind, u16 id, s32 mode) {
             if (has_flag(this->unk30, 1) == 1) {
                 i = 1;
             }
-            func_0882DCA0(D_089CBBEC, D_09B0B014_lobby_task[i].v, D_09B0B016_lobby_task[i].v, 0x100, 0x40, 0xFF);
+            func_0882DCA0(D_089CBBEC, D_09B0B008_lobby_task[i].unkC, D_09B0B008_lobby_task[i].unkE, 0x100, 0x40, 0xFF);
             n = id - 0x18;
-            func_08819450(D_089CBBEC, n, D_09B0B014_lobby_task[i].v + 0x30, D_09B0B016_lobby_task[i].v + 9, mode);
+            func_08819450(D_089CBBEC, n, D_09B0B008_lobby_task[i].unkC + 0x30, D_09B0B008_lobby_task[i].unkE + 9, mode);
             item = &D_0899D198[n];
-            func_0882E2C0(D_089CBBEC, n, D_09B0B008_lobby_task[i].v, D_09B0B00A_lobby_task[i].v, D_09B0B00C_lobby_task[i].v, D_09B0B00E_lobby_task[i].v, 1, 0xFF);
+            func_0882E2C0(D_089CBBEC, n, D_09B0B008_lobby_task[i].unk0, D_09B0B008_lobby_task[i].unk2, D_09B0B008_lobby_task[i].unk4, D_09B0B008_lobby_task[i].unk6, 1, 0xFF);
             func_08890E38(D_08A631A8, func_088303A0(D_089CBBEC, item->unk2));
             func_08890DE8(D_08A631A8, 0xC, 0xC);
-            func_088920A8(D_08A631A8, D_09B0B010_lobby_task[i].v, D_09B0B012_lobby_task[i].v, func_0885151C(D_089CC438, D_089AC864), item->unk2 + 1);
+            func_088920A8(D_08A631A8, D_09B0B008_lobby_task[i].unk8, D_09B0B008_lobby_task[i].unkA, func_0885151C(D_089CC438, D_089AC864), item->unk2 + 1);
         } else {
             if (has_flag(this->unk30, 1) == 1) {
                 i = 1;

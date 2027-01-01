@@ -52,8 +52,6 @@ extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Kind D_09B07CD0_lobby_task[];
-extern float D_09B07CE4_lobby_task[][16];
-extern float D_09B07D00_lobby_task[][16];
 extern Vec D_09B08150_lobby_task[][2];
 extern Vec D_09B082B0_lobby_task[][2];
 extern u16 D_09B085D0_lobby_task[][4];
@@ -517,7 +515,7 @@ void Unk089BAFB8::vfunc_0C() {
         mtx_copy(MTX, &world);
         vec_set(&ofs, 0.0f, D_09B08620_lobby_task, D_09B08628_lobby_task, 0.0f);
         vec_rot_y(&ofs, 6.2831855f * (360.0f * (float)this->unk1F4 / 65536.0f / 360.0f) +
-                            D_09B07CE4_lobby_task[KIND][0]);
+                            D_09B07CD0_lobby_task[KIND].rot.y);
         vec_add((Vec *)&world.m[12], *(Vec *)&world.m[12], ofs);
         func_08862354(&world, a->unk10);
         func_0886171C(a, 0, b, (u8)(this->unk4E0 + 0x11));
@@ -535,7 +533,7 @@ void Unk089BAFB8::vfunc_0C() {
             }
         }
         mtx_identity(MTX);
-        vec_scale(&scl, *&this->unk220, D_09B07D00_lobby_task[KIND][0]);
+        vec_scale(&scl, *&this->unk220, D_09B07CD0_lobby_task[KIND].scale);
         mtx_scale(MTX, scl.x, scl.y, scl.z);
         rot.x = ANG16(*(u16 *)&this->unk1F0);
         rot.y = ANG16(*(u16 *)&this->unk1F4);
@@ -598,7 +596,7 @@ void Unk089BAFB8::vfunc_0C() {
             vec_add(&pos, pos, D_09B07CD0_lobby_task[KIND].ofs);
             break;
         }
-        vec_scale(&pos, pos, D_09B07D00_lobby_task[KIND][0]);
+        vec_scale(&pos, pos, D_09B07CD0_lobby_task[KIND].scale);
         vec_add(&pos, pos, *&this->unk200);
         vec3_set(&this->unk10[12], pos.x, pos.y, pos.z);
         mtx_mul3(MTX, MTX, (Mtx *)D_089CBBE4->unkC80);

@@ -20,9 +20,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 typedef struct Row3 { f32 f; f32 pad[2]; } Row3;
 extern u8 D_09C0AAB0_game_task[];
-extern Row3 D_09C0AAC8_game_task[];
-extern Row3 D_09C0AACC_game_task[];
-extern Row3 D_09C0AAD0_game_task[];
+extern f32 D_09C0AAC8_game_task[][3];
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
@@ -56,9 +54,9 @@ void Unk089BD83C::func_09B9A630_game_task(Unk089BD83C_E0_2_10 *e)
     UnkObj_A *p = this->unk10;
 
     m = func_08865F68((UnkObj_A *)p, D_09C0AAB0_game_task[this->unkD]);
-    v.x = D_09C0AAC8_game_task[this->unkD].f;
-    v.y = D_09C0AACC_game_task[this->unkD].f;
-    v.z = D_09C0AAD0_game_task[this->unkD].f;
+    v.x = D_09C0AAC8_game_task[this->unkD][0];
+    v.y = D_09C0AAC8_game_task[this->unkD][1];
+    v.z = D_09C0AAC8_game_task[this->unkD][2];
     vec_xform(m, &v, &v);
     e->unk10.x = m->r[3].x;
     e->unk10.y = m->r[3].y;

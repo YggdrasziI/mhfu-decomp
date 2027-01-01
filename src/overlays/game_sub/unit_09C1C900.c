@@ -16,7 +16,7 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern s8 D_09CCF41F_game_sub[];
+extern s8 D_09CCF418_game_sub[][8];
 extern u16 D_09CCF890_game_sub[][32];
 
 extern s32 func_09C1B600_game_sub(Unk09CFB898 *);
@@ -36,7 +36,7 @@ u16 func_09C1C900_game_sub(Unk09CFB898 *a0, s32 idx)
         return D_09CCF890_game_sub[0][0];
     }
     rec = &D_089CC438->unk4A0.unk69254.unk8[idx];
-    lv = D_09CCF41F_game_sub[rec->unk6 * 8]; lv += rec->unkD;
+    lv = D_09CCF418_game_sub[rec->unk6][7]; lv += rec->unkD;
     if (lv > 4) {
         lv = 4;
     }

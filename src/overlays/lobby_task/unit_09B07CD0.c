@@ -8,28 +8,10 @@ typedef unsigned char u8;
 typedef float f32;
 typedef double f64;
 
-f32 D_09B07CD0_lobby_task[1] __attribute__((aligned(8))) = {
-    -8e+01f,
-};
-
-f32 D_09B07CD4_lobby_task[1] = {
-    8e+01f,
-};
-
-f32 D_09B07CD8_lobby_task[1] = {
-    -5e+01f,
-};
-
-f32 D_09B07CDC_lobby_task[2] = {
-    5e+01f, 0.0f,
-};
-
-f32 D_09B07CE4_lobby_task[7] = {
-    -0.5235988f, 0.0f, 0.0f, -1.2e+02f,
-    -35.0f, 0.0f, 0.0f,
-};
-
-f32 D_09B07D00_lobby_task[276] = {
+f32 D_09B07CD0_lobby_task[288] __attribute__((aligned(8))) = {
+    -8e+01f, 8e+01f, -5e+01f, 5e+01f,
+    0.0f, -0.5235988f, 0.0f, 0.0f,
+    -1.2e+02f, -35.0f, 0.0f, 0.0f,
     1.0f, 0.0f, 0.0f, 0.0f,
     -5e+01f, 5e+01f, -5e+01f, 5e+01f,
     0.0f, -0.5235988f, 0.0f, 0.0f,

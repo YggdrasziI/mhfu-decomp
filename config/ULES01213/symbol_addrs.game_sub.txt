@@ -56,3 +56,8 @@ D_09CF9468_game_sub = 0x09CF9468; // size:0x8
 D_09CF9770_game_sub = 0x09CF9770; // size:0x8
 D_09CF9778_game_sub = 0x09CF9778; // size:0x4C
 D_09CF9828_game_sub = 0x09CF9828; // size:0x60
+
+// Tables of records: one variable each, their columns are not names of their own.
+D_09CCF418_game_sub = 0x09CCF418; // size:0xFE
+D_09CCF858_game_sub = 0x09CCF858; // size:0x1E
+D_09CD05B8_game_sub = 0x09CD05B8; // size:0x28

@@ -29,7 +29,6 @@ typedef struct Player {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern u16 D_089AA140[][17][2];
-extern u16 D_089AA142[][17][2];
 
 extern s32 func_08880A70(Unk08A62D8C *, s32, u16 *, u16 *, s32, s32);
 
@@ -41,7 +40,7 @@ void Unk09A0FDC4::func_09A78E80_lobby_task() {
     first[0] = 0x1255;
     second[0] = 0x1256;
     first[1] = D_089AA140[p->unk40][p->unk41][0];
-    second[1] = D_089AA142[p->unk40][p->unk41][0];
+    second[1] = D_089AA140[p->unk40][p->unk41][1];
     func_08880A70(D_08A62D8C, 2, first, second, 0x1257, 2);
 }
 

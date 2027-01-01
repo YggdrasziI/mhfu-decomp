@@ -40,12 +40,8 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09CFB898 *D_09CFB898_game_sub;
 
 /* Columns of one table of 16-byte rows (position, angle), one symbol per column. */
-typedef struct { f32 v; char pad[12]; } FRow;
-typedef struct { u16 v; char pad[14]; } HRow;
-extern const FRow D_09B08918_lobby_task[];
-extern const FRow D_09B0891C_lobby_task[];
-extern const FRow D_09B08920_lobby_task[];
-extern const HRow D_09B08924_lobby_task[];
+typedef struct { f32 x, y, z; u16 unkC; } Row;
+extern const Row D_09B08918_lobby_task[];
 
 void func_09ACBC70_lobby_task(Unk089BB034 *self) {
     if (self->unk1D5 == 0) {
@@ -54,12 +50,12 @@ void func_09ACBC70_lobby_task(Unk089BB034 *self) {
         if (mode == 1) {
             s32 i = func_09C1B640(D_09CFB898_game_sub, self->unk1E6);
 
-            self->unk200.x = D_09B08918_lobby_task[i].v;
-            self->unk200.y = D_09B0891C_lobby_task[i].v;
-            self->unk200.z = D_09B08920_lobby_task[i].v;
+            self->unk200.x = D_09B08918_lobby_task[i].x;
+            self->unk200.y = D_09B08918_lobby_task[i].y;
+            self->unk200.z = D_09B08918_lobby_task[i].z;
             self->unk200.w = 0.0f;
             self->unk1F0 = 0;
-            self->unk1F4 = D_09B08924_lobby_task[i].v;
+            self->unk1F4 = D_09B08918_lobby_task[i].unkC;
             self->unk1F8 = 0;
             self->unk1FC = 0;
             if (func_09C1B698(D_09CFB898_game_sub, self->unk1E6) == 4 || func_09C1B698(D_09CFB898_game_sub, self->unk1E6) == 5) {

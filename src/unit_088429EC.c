@@ -25,11 +25,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk08A631A0 *D_08A631A0;
-extern u16 D_0893B5B4[];
-extern u16 D_0893B5B6[];
-extern s16 D_0893B5B8[];
-extern u16 D_0893B5BA[];
-extern u16 D_0893B5BC[];
+typedef struct { u16 x0, unk2; s16 x1; u16 unk6, unk8; } T10;
+extern T10 D_0893B5B4[];
 
 extern void func_0882B1CC(Unk089CBBEC *, u16, s32, s32, s32, s32, u8, s32);
 
@@ -59,19 +56,19 @@ void func_088429EC(Unk089CBBEC *arg0, s32 arg1) {
     ang = 9.58737992e-05f * (float) ang;
     alpha = (s8) (96.0f * sin_vfpu(ang)) + 0x9F;
     if (arg0->unk57B != 0) {
-        x = D_0893B5B4[arg1 * 5];
+        x = D_0893B5B4[arg1].x0;
         if (arg0->unk530->unk1E8 == 9) {
             x += 0x38;
         }
-        func_0882B1CC(arg0, x, D_0893B5B6[arg1 * 5], 0xFF, 0xFF, 0xFF, alpha, D_0893B5BC[arg1 * 5]);
+        func_0882B1CC(arg0, x, D_0893B5B4[arg1].unk2, 0xFF, 0xFF, 0xFF, alpha, D_0893B5B4[arg1].unk8);
     } else {
         s16 pos[4][3] = {{0xCC, 0xD0, 0xB8}, {0xC8, 0xC0, 0xBC}, {0xCC, 0xC3, 0xBC}, {0xC8, 0xBA, 0xBC}};
         s32 sel = D_08A631A0->unkF7A574;
         if (sel < 2) {
-            y = D_0893B5B8[arg1 * 5];
+            y = D_0893B5B4[arg1].x1;
         } else {
             y = pos[sel - 2][arg1];
         }
-        func_0882B1CC(arg0, y, D_0893B5BA[arg1 * 5], 0xFF, 0xFF, 0xFF, alpha, D_0893B5BC[arg1 * 5]);
+        func_0882B1CC(arg0, y, D_0893B5B4[arg1].unk6, 0xFF, 0xFF, 0xFF, alpha, D_0893B5B4[arg1].unk8);
     }
 }

@@ -126,3 +126,12 @@ D_09B0AE18_lobby_task = 0x09B0AE18; // size:0x8
 D_09B0AFF8_lobby_task = 0x09B0AFF8; // size:0x10
 D_09B0B0C0_lobby_task = 0x09B0B0C0; // size:0x8
 D_09B0DC88_lobby_task = 0x09B0DC88; // size:0x50
+
+// Tables of records: one variable each, their columns are not names of their own.
+D_09B02E08_lobby_task = 0x09B02E08; // size:0x70
+D_09B040A8_lobby_task = 0x09B040A8; // size:0x68
+D_09B07CD0_lobby_task = 0x09B07CD0; // size:0x480
+D_09B08888_lobby_task = 0x09B08888; // size:0x90
+D_09B08918_lobby_task = 0x09B08918; // size:0x80
+D_09B0B008_lobby_task = 0x09B0B008; // size:0x20
+D_09B0B078_lobby_task = 0x09B0B078; // size:0x10

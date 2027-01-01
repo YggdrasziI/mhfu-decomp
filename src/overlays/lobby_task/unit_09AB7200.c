@@ -18,10 +18,6 @@ typedef float f32;
 extern s32 D_08A62C6C;
 extern Unk08A62C64 *D_08A62C64;
 extern f32 D_09B07CD0_lobby_task[][16];
-extern f32 D_09B07CD4_lobby_task[][16];
-extern f32 D_09B07CD8_lobby_task[][16];
-extern f32 D_09B07CDC_lobby_task[][16];
-extern f32 D_09B07D00_lobby_task[][16];
 
 static inline s32 in_dead_zone(s32 v) {
     return v > -64 && v < 64;
@@ -42,7 +38,7 @@ void func_09AB7200_lobby_task(Unk089BAFB8 *o) {
         if (D_08A62C6C & 0x100) {
             o->unk10FD = (o->unk10FD != 0) ^ 1;
         }
-        step = 3.6f / D_09B07D00_lobby_task[o->unk10F0][0];
+        step = 3.6f / D_09B07CD0_lobby_task[o->unk10F0][12];
         if (o->unk10FD == 1) {
             zoom = 2.0f;
         } else {
@@ -66,15 +62,15 @@ void func_09AB7200_lobby_task(Unk089BAFB8 *o) {
         if (o->unk1100[0] < lim) {
             o->unk1100[0] = lim;
         }
-        lim = zoom * D_09B07CD4_lobby_task[o->unk10F0][0];
+        lim = zoom * D_09B07CD0_lobby_task[o->unk10F0][1];
         if (o->unk1100[0] > lim) {
             o->unk1100[0] = lim;
         }
-        lim = zoom * D_09B07CD8_lobby_task[o->unk10F0][0];
+        lim = zoom * D_09B07CD0_lobby_task[o->unk10F0][2];
         if (o->unk1100[1] < lim) {
             o->unk1100[1] = lim;
         }
-        lim = zoom * D_09B07CDC_lobby_task[o->unk10F0][0];
+        lim = zoom * D_09B07CD0_lobby_task[o->unk10F0][3];
         if (o->unk1100[1] > lim) {
             o->unk1100[1] = lim;
         }

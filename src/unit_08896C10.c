@@ -7,8 +7,8 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern char D_089B152E;
+extern u8 D_089B152C[][4];
 
 u8 func_08896C10(Unk089CBBEC *arg0, s32 arg1) {
-    return *(&D_089B152E + ((arg1 & 0xFF) * 4));
+    return D_089B152C[arg1 & 0xFF][2];
 }

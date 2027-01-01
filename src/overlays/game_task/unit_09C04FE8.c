@@ -7,22 +7,14 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-f32 D_09C04FE8_game_task[1] __attribute__((aligned(8))) = {
-    0.0f,
-};
-
-f32 D_09C04FEC_game_task[1] = {
-    0.0f,
-};
-
-f32 D_09C04FF0_game_task[26] = {
-    2.5e+02f, 0.0f, 0.0f, 1.8e+02f,
+f32 D_09C04FE8_game_task[28] __attribute__((aligned(8))) = {
+    0.0f, 0.0f, 2.5e+02f, 0.0f,
+    0.0f, 1.8e+02f, 0.0f, 0.0f,
+    325.0f, 0.0f, 0.0f, 325.0f,
+    0.0f, 0.0f, 75.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, -8.0f,
+    0.0f, 0.0f, 2.5e+02f, 0.0f,
     0.0f, 0.0f, 325.0f, 0.0f,
-    0.0f, 325.0f, 0.0f, 0.0f,
-    75.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, -8.0f, 0.0f, 0.0f,
-    2.5e+02f, 0.0f, 0.0f, 0.0f,
-    325.0f, 0.0f,
 };
 
 f32 D_09C05058_game_task[10] = {
@@ -35,16 +27,8 @@ f32 D_09C05080_game_task[4] = {
     0.0f, -5.0f, 5.0f, 0.0f,
 };
 
-f32 D_09C05090_game_task[1] = {
-    0.0f,
-};
-
-f32 D_09C05094_game_task[1] = {
-    0.0f,
-};
-
-f32 D_09C05098_game_task[10] = {
-    0.0f, 2e+01f, 0.0f, 13.0f,
-    -2e+01f, 0.0f, 13.0f, 0.0f,
-    0.0f, 25.0f,
+f32 D_09C05090_game_task[12] = {
+    0.0f, 0.0f, 0.0f, 2e+01f,
+    0.0f, 13.0f, -2e+01f, 0.0f,
+    13.0f, 0.0f, 0.0f, 25.0f,
 };

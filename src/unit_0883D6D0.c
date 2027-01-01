@@ -34,7 +34,6 @@ extern u16 D_09B05300_lobby_task[];
 extern u16 D_09B05480_lobby_task[];
 extern u16 D_089ACEEC[];
 extern s8 D_09CCF418_game_sub[][8];
-extern s8 D_09CCF41F_game_sub[][8];
 extern char D_0893B220[];
 extern char D_0893B42C[];
 
@@ -146,7 +145,7 @@ void func_0883D6D0(Unk089CBBEC *arg0, u16 arg1, s32 arg2, Unk089CC438 *e) {
     func_08891474(D_08A631A8, (u16) (x + 0x46), y, D_0893B220, text);
     if (*(s8 *)e != 0) {
         func_08890E38(D_08A631A8, 0);
-        v = D_09CCF41F_game_sub[*(s8 *)&e->unk6][0];
+        v = D_09CCF418_game_sub[*(s8 *)&e->unk6][7];
         if (v != 0) {
             func_08890DFC(D_08A631A8, (u16) (x + 0x54), y);
             func_0881A9D8(arg0, v);

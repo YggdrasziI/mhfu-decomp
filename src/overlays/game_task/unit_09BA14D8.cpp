@@ -14,12 +14,11 @@ typedef int s32;
 typedef float f32;
 
 typedef struct Row {
-    signed char v, pad;
+    signed char unk0, unk1;
 } Row;
 
 extern "C" {
 extern const Row D_09C0BAA0_game_task[];
-extern const Row D_09C0BAA1_game_task[];
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
@@ -135,7 +134,7 @@ void func_09BA14D8_game_task(Unk09A652A0 *obj, s32 kind) {
         default:
             if ((u8)func_08864408(&obj->unk80, 0, 58.0f) != 0) {
                 obj->unk1D5 += 1;
-                func_088D5C74(obj, 0x594, D_09C0BAA0_game_task[kind].v, D_09C0BAA1_game_task[kind].v);
+                func_088D5C74(obj, 0x594, D_09C0BAA0_game_task[kind].unk0, D_09C0BAA0_game_task[kind].unk1);
             func_08865CEC(obj, 0);
             func_09B62E48_game_task(D_09C18FD0_game_task, obj, 3, 0);
             }
@@ -146,7 +145,7 @@ void func_09BA14D8_game_task(Unk09A652A0 *obj, s32 kind) {
         case 5:
             if (!(obj->unk80.unk10[0].unk2C & 1)) {
                 obj->unk1D5 += 1;
-                func_088D5C74(obj, 0x594, D_09C0BAA0_game_task[kind].v, D_09C0BAA1_game_task[kind].v);
+                func_088D5C74(obj, 0x594, D_09C0BAA0_game_task[kind].unk0, D_09C0BAA0_game_task[kind].unk1);
             func_08865CEC(obj, 0);
             func_09B62E48_game_task(D_09C18FD0_game_task, obj, 3, 0);
                 if (kind == 4) {

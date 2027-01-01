@@ -16,9 +16,7 @@ typedef float f32;
 
 typedef struct Row3 { f32 f; f32 pad[2]; } Row3;
 extern u8 D_09C0AAB0_game_task[];
-extern Row3 D_09C0AAC8_game_task[];
-extern Row3 D_09C0AACC_game_task[];
-extern Row3 D_09C0AAD0_game_task[];
+extern f32 D_09C0AAC8_game_task[][3];
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -199,9 +197,9 @@ void Unk089BD83C::func_09B9A910_game_task()
     u16 *t = (u16 *)((char *)&this->unkE0_1);
 
     m = func_08865F68((UnkObj_A *)this->unk10, D_09C0AAB0_game_task[this->unkD]);
-    v.x = D_09C0AAC8_game_task[this->unkD].f;
-    v.y = D_09C0AACC_game_task[this->unkD].f;
-    v.z = D_09C0AAD0_game_task[this->unkD].f;
+    v.x = D_09C0AAC8_game_task[this->unkD][0];
+    v.y = D_09C0AAC8_game_task[this->unkD][1];
+    v.z = D_09C0AAC8_game_task[this->unkD][2];
     vec_xform(m, &v, &v);
     vec_add(&this->unk40, &m->r[3], &v);
     vec_copy(&this->unk40, &this->unk50);

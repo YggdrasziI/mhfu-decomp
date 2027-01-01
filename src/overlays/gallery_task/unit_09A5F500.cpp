@@ -15,8 +15,7 @@
  * State machine of the gallery task (state at +0x1C): list navigation with a
  * cursor (+0x21) and a scroll top (+0x20) over a list of entry indices (+0x22,
  * count at +0x5F), then drawing of the list. Entries are 12-byte records of
- * D_09A60F80_gallery_task; byte +4 is read through D_09A60F84_gallery_task (its own
- * symbol). Field names are placeholders.
+ * D_09A60F80_gallery_task. Field names are placeholders.
  */
 
 typedef int s32;
@@ -40,9 +39,7 @@ typedef struct {
 
 extern "C" {
 extern Entry D_09A60F80_gallery_task[];
-extern Entry D_09A60F84_gallery_task[];
 extern s16 D_09A61260_gallery_task[][2];
-extern s16 D_09A61262_gallery_task[][2];
 extern s32 D_09A61318_gallery_task[][2];
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
@@ -230,7 +227,7 @@ void Unk089BAC94::func_09A5F500_gallery_task() {
         if (!busy()) {
             idx = this->unk22[this->unk21];
             func_09A60478_gallery_task(this, idx);
-            if (D_09A60F84_gallery_task[idx].b0 != 0) {
+            if (D_09A60F80_gallery_task[idx].b4 != 0) {
                 {
                     PMF pm = (PMF)&Unk089BAC94::func_09A601B8_gallery_task;
                     if (pm) {
@@ -254,7 +251,7 @@ void Unk089BAC94::func_09A5F500_gallery_task() {
                 hh = ent->h6;
                 D_089CC438->unk6AF12 = D_09A61318_gallery_task[hh][this->unk60];
                 D_089CC438->unk484 = ent->h8[this->unk60 & 1];
-                D_089CC438->unk488 = D_09A61262_gallery_task[hh][0];
+                D_089CC438->unk488 = D_09A61260_gallery_task[hh][1];
                 D_089CC438->unk47C = 0;
                 D_089CC438->unk422 = 1;
                 h = D_09A61260_gallery_task[hh];

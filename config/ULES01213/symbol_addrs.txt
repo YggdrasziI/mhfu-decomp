@@ -689,3 +689,13 @@ D_089B64D0 = 0x089B64D0; // size:0x20
 D_089B70BC = 0x089B70BC; // size:0x20
 D_089B7240 = 0x089B7240; // size:0x180
 D_089B8344 = 0x089B8344; // size:0x18
+
+// Tables of records: one variable each, their columns are not names of their own.
+D_08938598 = 0x08938598; // size:0x8
+D_08938758 = 0x08938758; // size:0x18
+D_0893ABAC = 0x0893ABAC; // size:0x10
+D_0893ACD0 = 0x0893ACD0; // size:0x10
+D_0893B5B4 = 0x0893B5B4; // size:0x20
+D_0893B7D0 = 0x0893B7D0; // size:0x8
+D_089AA140 = 0x089AA140; // size:0x88
+D_089B152C = 0x089B152C; // size:0x4C

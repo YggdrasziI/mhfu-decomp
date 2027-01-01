@@ -15,8 +15,6 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0893ABAC[];
-extern u8 D_0893ABAD[];
-extern u8 D_0893ABAE[];
 
 extern void func_0882CC9C(Unk089CBBEC *, s16 *, u8, u8, u8, s32);
 extern void func_08845270(Unk089CBBEC *, s32, s32, s16, s32);
@@ -106,7 +104,7 @@ void func_08844FC8(Unk089CBBEC *arg0, u16 a, f32 x, f32 y, f32 z, s32 idx) {
     }
     h = (idx == D_089CC438->unk28) ? 0x92 : 0x97;
     k = (idx & 3) * 4;
-    func_0882CC9C(arg0, pts, D_0893ABAC[k], D_0893ABAD[k], D_0893ABAE[k], h);
+    func_0882CC9C(arg0, pts, D_0893ABAC[k], D_0893ABAC[k + 1], D_0893ABAC[k + 2], h);
     if (arg0->unk56C[idx] >= 0) {
         func_08845270(arg0, (s32)x, (s32)y, arg0->unk56C[idx], *(s32 *)&D_0893ABAC[k]);
     }

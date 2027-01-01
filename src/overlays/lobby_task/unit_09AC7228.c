@@ -22,10 +22,7 @@ extern Vec D_09B087C0_lobby_task;
 extern char D_09B087D0_lobby_task[];
 extern char D_09B08818_lobby_task[];
 extern f32 D_09B08838_lobby_task[];
-extern const struct { f32 v; char pad[12]; } D_09B08888_lobby_task[];
-extern const struct { f32 v; char pad[12]; } D_09B0888C_lobby_task[];
-extern const struct { f32 v; char pad[12]; } D_09B08890_lobby_task[];
-extern const struct { u16 v; char pad[14]; } D_09B08894_lobby_task[];
+extern const struct { f32 x, y, z; u16 unkC; } D_09B08888_lobby_task[];
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08865F24(Unk089BB034 *, Vec *, s16);
@@ -118,12 +115,12 @@ void func_09AC7228_lobby_task(Unk089BB034 *obj) {
         if (obj->unk4EF != obj->unk299) {
             n = func_09C1B6F0(D_09CFB898_game_sub, obj->unk1E6);
             obj->unk4EF = obj->unk299;
-            obj->unk200.x = D_09B08888_lobby_task[n].v;
-            obj->unk200.y = D_09B0888C_lobby_task[n].v;
-            obj->unk200.z = D_09B08890_lobby_task[n].v;
+            obj->unk200.x = D_09B08888_lobby_task[n].x;
+            obj->unk200.y = D_09B08888_lobby_task[n].y;
+            obj->unk200.z = D_09B08888_lobby_task[n].z;
             obj->unk200.w = 0.0f;
             obj->unk1F0 = 0;
-            obj->unk1F4 = D_09B08894_lobby_task[n].v;
+            obj->unk1F4 = D_09B08888_lobby_task[n].unkC;
             obj->unk1F8 = 0;
             obj->unk1FC = 0;
         }

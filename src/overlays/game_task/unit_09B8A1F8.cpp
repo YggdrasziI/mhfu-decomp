@@ -19,13 +19,9 @@ extern Unk089CC438 *D_089CC438;
 extern UnkRec28_B *D_09C04E50_game_task[];
 extern char D_09C04F78_game_task[];
 extern Vec3 D_09C04FE8_game_task[];
-extern Vec3 D_09C04FEC_game_task[];
-extern Vec3 D_09C04FF0_game_task[];
 extern f32 D_09C05058_game_task[];
 extern f32 D_09C05080_game_task[];
 extern f32 D_09C05090_game_task[];
-extern f32 D_09C05094_game_task[];
-extern f32 D_09C05098_game_task[];
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
 
@@ -121,16 +117,16 @@ void Unk089BD6A4::vfunc_20() {
     }
     vec_copy(&this->unk40, &this->unk50);
     this->unkA0.x = D_09C04FE8_game_task[this->unkD].x;
-    this->unkA0.y = D_09C04FEC_game_task[this->unkD].x;
-    this->unkA0.z = D_09C04FF0_game_task[this->unkD].x;
+    this->unkA0.y = D_09C04FE8_game_task[this->unkD].y;
+    this->unkA0.z = D_09C04FE8_game_task[this->unkD].z;
     this->unkB0.x = 0.0f;
     this->unkB0.y = D_09C05058_game_task[this->unkD];
     this->unkB0.z = 0.0f;
     switch (this->unkD) {
     case 4:
         this->unkA0.x += D_09C05090_game_task[this->unk8B & 3];
-        this->unkA0.y += D_09C05094_game_task[this->unk8B & 3];
-        this->unkA0.z += D_09C05098_game_task[this->unk8B & 3];
+        this->unkA0.y += (D_09C05090_game_task + 1)[this->unk8B & 3];
+        this->unkA0.z += (D_09C05090_game_task + 2)[this->unk8B & 3];
         break;
     case 1:
         this->unkA0.x += D_09C05080_game_task[this->unkD0 & 3];

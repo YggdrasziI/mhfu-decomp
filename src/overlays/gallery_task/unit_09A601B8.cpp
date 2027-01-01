@@ -14,7 +14,7 @@ typedef void (Unk089BAB98::*PMF)();
 
 extern "C" {
 extern s32 D_09A61500_gallery_task;
-extern u16 D_09A60F86_gallery_task;
+extern u16 D_09A60F80_gallery_task[][6];
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
@@ -37,7 +37,7 @@ void Unk089BAC94::func_09A601B8_gallery_task() {
             break;
         }
         func_09C1A248(D_09C1C0C8_demo_sub, D_089CC438->unk6ADDA);
-        func_09C1A308(D_09C1C0C8_demo_sub, *(u16 *)((char *)&D_09A60F86_gallery_task + this->unk22[this->unk21] * 12));
+        func_09C1A308(D_09C1C0C8_demo_sub, D_09A60F80_gallery_task[this->unk22[this->unk21]][3]);
         this->unk1C = this->unk1C + 1;
         break;
     case 1:

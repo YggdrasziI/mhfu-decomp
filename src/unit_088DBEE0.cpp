@@ -30,7 +30,6 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern u16 D_089A989C[][2];
 extern Pair D_089AA140[][17];
-extern Pair D_089AA142[][17];
 
 extern s32 func_08851F20(Unk089CC438 *, s32);
 extern s32 func_08880A70(Unk08A62D8C *, s32, u16 *, u16 *, s32, s32);
@@ -95,7 +94,7 @@ s32 func_088DBF3C(Unk09A4F0C4 *arg0, s32 arg1) {
             b[1] = 0x12A6;
         } else {
             a[1] = D_089AA140[rec->unk10[0]][rec->unk10[1]].a;
-            b[1] = D_089AA142[rec->unk10[0]][rec->unk10[1]].a;
+            b[1] = D_089AA140[rec->unk10[0]][rec->unk10[1]].b;
         }
         func_08880A70(D_08A62D8C, arg1 + 2, a, b, 0x1257, 2);
         arg0->unk24[arg1]++;

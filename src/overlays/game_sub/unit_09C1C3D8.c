@@ -14,7 +14,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern s8 D_09CCF41F_game_sub[][8];
+extern s8 D_09CCF418_game_sub[][8];
 extern s32 D_09CCF558_game_sub[][16];
 extern s32 func_09C1B600_game_sub(Unk09CFB898 *p);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -29,7 +29,7 @@ s32 *func_09C1C3D8_game_sub(Unk09CFB898 *p, s32 idx, s32 flag) {
         return D_09CCF558_game_sub[0];
     }
     e = &D_089CC438->unk4A0.unk69254.unk8[idx];
-    v = D_09CCF41F_game_sub[e->unk6][0];
+    v = D_09CCF418_game_sub[e->unk6][7];
     v = (s8)(v + e->unkD) * 2;
     lvl = e->unk3;
     if (lvl > 3) {

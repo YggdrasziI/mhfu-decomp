@@ -64,7 +64,6 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern s32 D_09B031E0_lobby_task[];
 extern u16 D_09B03380_lobby_task[][4];
 extern Start D_09B040A8_lobby_task[];
-extern StartPos D_09B040AC_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23690 *D_09B23690_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
@@ -182,7 +181,7 @@ void Unk09A0FDC4::func_09A6C668_lobby_task() {
                 }
             }
             this->unk3C = D_09B040A8_lobby_task[start].id;
-            *(F4 *)&this->unk40 = *(F4 *)&D_09B040AC_lobby_task[start];
+            *(F4 *)&this->unk40 = *(F4 *)&((StartPos *)D_09B040A8_lobby_task[0].f)[start];
             if (start == 4) {
                 D_089CC438->unk6AF14 &= ~4;
                 D_089CC438->unk6AF14 &= ~0x100;

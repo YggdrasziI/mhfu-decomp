@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_0893B7D0[];
+extern u32 D_0893B7D0[];
 extern u32 *D_089CC000;
 
 void func_0884C7C0(Unk089CBFFC *arg0, u8 arg1) {

@@ -21,7 +21,6 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Pair09C1C610 D_09CCF858_game_sub[8];
-extern s16 D_09CCF85A_game_sub;
 extern s32 func_09C1B600_game_sub(Unk09CFB898 *);
 
 u16 func_09C1C610_game_sub(Unk09CFB898 *p, s32 idx)
@@ -40,6 +39,6 @@ u16 func_09C1C610_game_sub(Unk09CFB898 *p, s32 idx)
         }
     }
     r->unk12.unk0 = D_09CCF858_game_sub[0].a;
-    r->unk12.unk2 = D_09CCF85A_game_sub;
+    r->unk12.unk2 = D_09CCF858_game_sub[0].b;
     return 12;
 }

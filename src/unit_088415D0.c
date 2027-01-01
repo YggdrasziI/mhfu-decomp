@@ -5,8 +5,6 @@
  *
  * Optimized for speed: the divisions by 7 are multiplications.
  *
- * splat named D_0893ACD0 + 2 on its own (D_0893ACD2): the first loop's
- * pointer starts from that name so the relocation names the same symbol.
  */
 
 #include "unk_ui.h"
@@ -18,7 +16,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern s16 D_0893ACD0[];
-extern s16 D_0893ACD2[];
 extern u8 D_0893ACE0[][4];
 
 extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
@@ -48,7 +45,7 @@ void func_088415D0(Unk089CBBEC *arg0) {
     if (n > 0) {
         off = (s16) ((n * -24) / 7) + 0x96;
         i = 1;
-        for (p = D_0893ACD2; i < 5; i++, p++) {
+        for (p = &D_0893ACD0[1]; i < 5; i++, p++) {
             id = arg0->unk11A6[i];
             if (id == 0) {
                 break;

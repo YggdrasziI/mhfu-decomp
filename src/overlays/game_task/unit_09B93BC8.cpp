@@ -41,8 +41,6 @@ extern f32 D_09C0AA10_game_task[];
 extern f32 D_09C0AA60_game_task[];
 extern u8 D_09C0AAB0_game_task[];
 extern Vec3 D_09C0AAC8_game_task[];
-extern Vec3 D_09C0AACC_game_task[]; /* D_09C0AAC8_game_task + 4: the y column */
-extern Vec3 D_09C0AAD0_game_task[]; /* D_09C0AAC8_game_task + 8: the z column */
 
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -219,8 +217,8 @@ void Unk089BD83C::vfunc_20() {
     if (D_09C0AAB0_game_task[this->unkD] != 0xFF) {
         m = func_08865F68(owner, D_09C0AAB0_game_task[this->unkD]);
         v.x = D_09C0AAC8_game_task[this->unkD].x;
-        v.y = D_09C0AACC_game_task[this->unkD].x;
-        v.z = D_09C0AAD0_game_task[this->unkD].x;
+        v.y = D_09C0AAC8_game_task[this->unkD].y;
+        v.z = D_09C0AAC8_game_task[this->unkD].z;
         vec_xform(&v, m, &v);
         this->unk40.x = m->r[3].x;
         this->unk40.y = m->r[3].y;

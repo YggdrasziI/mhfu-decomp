@@ -19,10 +19,9 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct { u16 v; u16 pad[3]; } T8;
+typedef struct { u16 x, y; u16 unk4[2]; } T8;
 
 extern T8 D_08938758[];
-extern T8 D_0893875A[];
 extern char D_08938478[];
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
@@ -45,8 +44,8 @@ s32 func_08830078(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, s16 arg2, s16 arg3, 
     s16 x;
     s32 m;
 
-    pb = &D_0893875A[arg6].v;
-    pa = &D_08938758[arg6].v;
+    pb = (u16 *)((char *)D_08938758 + 2) + arg6 * 4;
+    pa = &D_08938758[arg6].x;
     func_0882DCA0(arg0, arg2, arg3, *pa, *pb, 0xFF);
     if (arg1 != 0 && arg1->unk2 == 0) {
         arg1 = 0;
