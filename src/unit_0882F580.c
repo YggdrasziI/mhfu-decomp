@@ -54,7 +54,7 @@ extern char D_08938478[];
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09A44C5C *D_09A44C5C;
-extern s32 D_09A4F068;
+extern struct Unk089BAD98 *D_09A4F068;
 
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern void func_0882DCA8(Unk089CBBEC *, s32, s32, s32, s32, s32);
@@ -70,7 +70,7 @@ extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern char *func_09A63188(Unk09A44C5C *, u16);
 extern char *func_09A63198(Unk09A44C5C *, u16);
 extern char *func_09A7B7C0(Unk09B22D70 *, u16);
-extern char *func_09A6E348(s32, u16);
+extern char *func_09A6E348(struct Unk089BAD98 *, u16);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
 
 void func_0882F580(Unk089CBBEC *dl, Window *w, char *title, s32 sel, s32 frame, s32 src) {

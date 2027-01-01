@@ -14,8 +14,8 @@ typedef float f32;
 /* One task of the page browser. */
 /* State of the page browser. */
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
-/* Drawing functions by state, from 4 (0x09A9DF60); the words before belong to other data. */
-extern void (*D_09A9DF50_download_task[])(Unk09B950F0 *);
+/* Drawing functions by state, from 4. */
+extern void (*D_09A9DF60_download_task[])(Unk09B950F0 *);
 extern void func_09A86938_download_task(Unk09B950F0 *, s32, s32);
 extern void func_09A96200_download_task(s32);
 extern void func_09A96610_download_task(Unk09B950F0 *);
@@ -36,7 +36,7 @@ void func_09A86868_download_task(Unk09B950F0 *t) {
         break;
     default:
         func_09A86938_download_task(t, 15, 0);
-        D_09A9DF50_download_task[t->unk9](t);
+        D_09A9DF60_download_task[t->unk9 - 4](t);
         break;
     case 99:
         func_09A96610_download_task(t);

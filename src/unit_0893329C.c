@@ -3,9 +3,7 @@
  * one global per label, to the data of newlib's impure.c.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
-typedef unsigned int u32;
-
-extern u32 D_08933188[2];
+extern void *D_08933188[2];
 extern void *D_0893329C[5];
 extern char D_089B92A4[];
 

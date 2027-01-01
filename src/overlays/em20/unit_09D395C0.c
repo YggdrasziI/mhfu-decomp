@@ -60,7 +60,7 @@ extern u32 D_09D35620_em20[4];
 extern u32 D_09D35630_em20[8];
 extern u32 D_09D35650_em20[8];
 extern u32 D_09D35670_em20[8];
-extern u32 D_09D356A8_em20[4];
+extern void *D_09D356A8_em20[4];
 extern u32 D_09D3A4D8_em20[20];
 extern u32 D_09D3A528_em20[34];
 extern u32 D_09D3A5B0_em20[12];

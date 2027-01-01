@@ -14,7 +14,7 @@ extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
 /* Row of the state table. */
 typedef struct State {
-    s32 unk0;             /* 0x0 */
+    void *unk0;           /* 0x0 */
     s32 unk4;             /* 0x4 */
     s32 keep;             /* 0x8: 1 when the character goes to the text */
 } State;

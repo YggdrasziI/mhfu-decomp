@@ -44,7 +44,7 @@ extern Unk09A0B540 *D_09A0B540;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern char *D_09BA4CF0_download_task;
-extern s32 D_09BA4CF8_download_task[];
+extern char *D_09BA4CF8_download_task[2];
 extern u8 D_09BA4D00_download_task;
 
 extern void *memcpy(void *, const void *, u32);
@@ -163,7 +163,7 @@ void func_09A97748_download_task(s32 service, void *arg) {
         *(char **)arg = D_09BA4CF0_download_task;
         break;
     case 8:
-        ((s32 *)arg)[1] = D_09BA4CF8_download_task[*(s32 *)arg];
+        ((char **)arg)[1] = D_09BA4CF8_download_task[*(s32 *)arg];
         break;
     case 9:
         memset(D_09A44C60->unk94C, 0, sizeof(Unk09A44C60_94C));

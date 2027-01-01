@@ -1,0 +1,9 @@
+// The overlay has no relocation table: these data words are addresses the splitter does not name by itself.
+// D_09A60C18: rows of the table of texts D_089ACF50 of BOOT.BIN, one for each page (func_09A5FE00).
+rom:0x1A18 reloc:MIPS_32 symbol:D_089ACF50 addend:0x14
+rom:0x1A1C reloc:MIPS_32 symbol:D_089ACF50 addend:0x20
+rom:0x1A20 reloc:MIPS_32 symbol:D_089ACF50 addend:0x28
+rom:0x1A24 reloc:MIPS_32 symbol:D_089ACF50 addend:0x28
+rom:0x1A28 reloc:MIPS_32 symbol:D_089ACF50 addend:0x2C
+rom:0x1A2C reloc:MIPS_32 symbol:D_089ACF50 addend:0x2C
+rom:0x1A30 reloc:MIPS_32 symbol:D_089ACF50 addend:0x2C

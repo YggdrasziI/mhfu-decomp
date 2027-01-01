@@ -5,7 +5,10 @@
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
 typedef unsigned char u8;
+typedef unsigned short u16;
 typedef signed char s8;
+
+extern u16 D_089ACF50[];
 
 u32 D_09A60C00_option_task[2] __attribute__((aligned(8))) = {
     0x00000000, 0x00000000,
@@ -20,8 +23,8 @@ s8 D_09A60C09_option_task[15] __attribute__((aligned(1))) = {
     1, 0, 1, 0, 1, 0, 0,
 };
 
-u32 D_09A60C18_option_task[10] = {
-    0x089ACF64, 0x089ACF70, 0x089ACF78, 0x089ACF78,
-    0x089ACF7C, 0x089ACF7C, 0x089ACF7C, 0x00000000,
-    0x00000000, 0x00000000,
+u16 *D_09A60C18_option_task[10] = {
+    &D_089ACF50[10], &D_089ACF50[16], &D_089ACF50[20], &D_089ACF50[20],
+    &D_089ACF50[22], &D_089ACF50[22], &D_089ACF50[22], 0,
+    0, 0,
 };
