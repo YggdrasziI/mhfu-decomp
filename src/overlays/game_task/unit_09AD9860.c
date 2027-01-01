@@ -66,11 +66,11 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags) {
+void func_09AD9860_game_task(Unk09AC46B0 *s, f32 a, f32 b, u16 flags) {
     f32 d;
 
-    a = func_09AD9820_game_task(s, a);
-    b = func_09AD9820_game_task(s, b);
+    a = func_09AD9820_game_task((UnkObj_A *)s, a);
+    b = func_09AD9820_game_task((UnkObj_A *)s, b);
     if (s->unk50A == 0) {
         s->unk637 = 0;
         s->unk76C = a;

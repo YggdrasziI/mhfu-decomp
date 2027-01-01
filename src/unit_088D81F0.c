@@ -7,5 +7,5 @@
 typedef unsigned char u8;
 
 void func_088D81F0(UnkObj_A *arg0) {
-    arg0->unk5F6 = 0xFF;
+    ((Unk088CE05C *)arg0)->unk5F6 = 0xFF;
 }

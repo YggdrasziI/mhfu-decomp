@@ -385,7 +385,8 @@ struct Unk09A4F060_0 : public Unk089BAB18 {
 typedef struct Unk09A4F060_0 {
     /* 0x000 */ char *vt;
     /* 0x004 */ int unk4;
-    /* 0x008 */ char pad8[8];
+    /* 0x008 */ struct UnkObj_A *unk8; /* next one drawn in the same place (func_0884CBD8) */
+    /* 0x00C */ float unkC; /* its depth */
     /* 0x010 */ float unk10[16]; /* matrix */
     /* 0x050 */ UnkObj_A_50 unk50; /* first model, with the object after unk70 */
     /* 0x070 */ UnkObj_A_70 unk70; /* textures */

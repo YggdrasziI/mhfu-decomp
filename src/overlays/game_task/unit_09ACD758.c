@@ -166,7 +166,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
+void func_09ACD758_game_task(Unk09AC46B0 *o, s32 type, s32 arg2, u8 *arg3) {
     Unk09ACE878_3 msg;
     u8 size;
     Vec p;
@@ -214,9 +214,9 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
             msg.unk0_1.unk3F_1 = 0;
         }
         msg.unk0_1.unk3F_2 = o->unk4B6;
-        msg.unk0_1.unk0.unk20 = func_09ACD4E8_game_task(o);
+        msg.unk0_1.unk0.unk20 = func_09ACD4E8_game_task((UnkObj_A *)o);
         func_09ACE278_game_task((Unk09AC46B0 *)o, type, &msg);
-        func_09ACE750_game_task(o, (u8)arg2);
+        func_09ACE750_game_task((UnkObj_A *)o, (u8)arg2);
         break;
     case 2:
         msg.unk0_2.unk0.unkC.x = o->unk200.x;
@@ -242,7 +242,7 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
         } else {
             msg.unk0_2.unk3A_4 = func_088C7774(D_09A4F060, o->unk53E);
         }
-        msg.unk0_2.unk0.unk20 = func_09ACD4E8_game_task(o);
+        msg.unk0_2.unk0.unk20 = func_09ACD4E8_game_task((UnkObj_A *)o);
         func_09ACE278_game_task((Unk09AC46B0 *)o, type, &msg);
         break;
     case 3:
@@ -272,7 +272,7 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
             msg.unk0_3.unk3C_1 = 0;
         }
         msg.unk0_3.unk3C_2 = o->unk4B6;
-        msg.unk0_3.unk0.unk20 = func_09ACD4E8_game_task(o);
+        msg.unk0_3.unk0.unk20 = func_09ACD4E8_game_task((UnkObj_A *)o);
         func_09ACE278_game_task((Unk09AC46B0 *)o, type, &msg);
         break;
     case 4:
@@ -331,11 +331,11 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
         msg.unk0_5.unk4 = o->unk1E6;
         size = 0x14;
         msg.unk0_5.unk8_0 = func_088C7774(D_09A4F060, o->unk29A);
-        func_08865F24(o, &p, 0x2B);
+        func_08865F24((UnkObj_A *)o, &p, 0x2B);
         msg.unk0_5.unkC.x = p.x;
         msg.unk0_5.unkC.y = p.y;
         msg.unk0_5.unkC.z = p.z;
-        m = func_08865F68(o, 0x2B);
+        m = func_08865F68((UnkObj_A *)o, 0x2B);
         vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);
         to_world(&v, &out, m);
         msg.unk0_5.unk6 = (s32)(0.5f + 65536.0f *

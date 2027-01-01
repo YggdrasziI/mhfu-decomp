@@ -212,7 +212,7 @@ static inline s32 heading(Vec *p, Vec *q) {
 }
 
 static inline u8 flag1000(UnkObj_A *q) {
-    return (q->unk614 & 0x1000) != 0;
+    return (((Unk088CE05C *)q)->unk614 & 0x1000) != 0;
 }
 
 static inline u8 playing(Unk089BB034 *p) {

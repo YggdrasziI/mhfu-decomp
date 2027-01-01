@@ -1,6 +1,7 @@
 /* unit_09A79A60: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A79A60_lobby_task.
  */
+#include "unk_classes.h"
 #include "unk_shop.h"
 #include "unk_parts.h"
 #include "unk_player.h"
@@ -71,7 +72,7 @@ void func_09A79A60_lobby_task(Unk09B22D70 *arg0) {
         if (o == 0) {
             break;
         }
-        if ((o->unk4 & 1) && *(s8 *)&o->unk482 != 1) {
+        if ((o->unk4 & 1) && *(s8 *)&((Unk089BB034 *)o)->unk482 != 1) {
             if ((id == 0x8B || id == 0x42) && o->unk1E8 == 4 && arg0->unk1C != 0) {
                 continue;
             }

@@ -113,7 +113,7 @@ void func_09C48C30_game_sub(UnkObj_A *o) {
         func_09C55830_game_sub(o, 0x6C, 0x44);
         break;
     case 0xC:
-                switch (o->unk534) {
+                switch (((Unk088CE05C *)o)->unk534) {
         case 0x217:
         case 0x218:
             func_09C55950_game_sub(o, 2, func_0888553C(D_08A62D8C, 0x26, 2, 0x26, 2), 0);
@@ -184,7 +184,7 @@ void func_09C48C30_game_sub(UnkObj_A *o) {
         func_09C55F28_game_sub(o, 0xE, 3);
         break;
     case 0x1C:
-                switch (o->unk534) {
+                switch (((Unk088CE05C *)o)->unk534) {
         case 0x217:
         case 0x218:
             func_09C55950_game_sub(o, 2, func_0888553C(D_08A62D8C, 0x26, 3, 0x26, 1), 0);
@@ -297,7 +297,7 @@ void func_09C48C30_game_sub(UnkObj_A *o) {
         func_09C55E48_game_sub(o, 0x66, 1);
         break;
     case 0x32:
-                switch (o->unk534) {
+                switch (((Unk088CE05C *)o)->unk534) {
         case 0x217:
         case 0x218:
             func_09C55950_game_sub(o, 0x1A, func_0888553C(D_08A62D8C, 0x26, 2, 0x26, 2), 0);
@@ -1131,7 +1131,7 @@ void func_09C48C30_game_sub(UnkObj_A *o) {
         func_09C55E48_game_sub(o, 0x36, 0);
         break;
     case 0x321:
-                switch (o->unk534) {
+                switch (((Unk088CE05C *)o)->unk534) {
         case 0x217:
         case 0x218:
             func_09C55950_game_sub(o, 4, 0x26, 0);

@@ -11,5 +11,5 @@
 typedef unsigned char u8;
 
 u8 func_09B4E5E8_game_task(UnkObj_A *p) {
-    return ((Unk089BCD40_790 *)p->unk790)->unk3C;
+    return ((Unk089BCD40_790 *)((Unk09AC46B0 *)p)->unk790)->unk3C;
 }

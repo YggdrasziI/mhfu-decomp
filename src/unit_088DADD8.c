@@ -21,7 +21,7 @@ s32 func_088DADD8(UnkObj_A *arg0) {
     u32 v = arg0->unk420;
 
     if (func_088D6A54(arg0, 0x24)) {
-        if (arg0->unk5F3 == 1) {
+        if (((Unk088CE05C *)arg0)->unk5F3 == 1) {
             v = (u16) (u32) (1.05f * (float) v);
         }
     }

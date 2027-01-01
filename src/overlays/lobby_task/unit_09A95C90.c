@@ -34,7 +34,7 @@ extern void func_09A9EA38_lobby_task(Unk09B22D70 *, UnkObj_A *, s32 a2);
 extern void func_09A95EE8_lobby_task(Unk09B22D70 *, UnkObj_A *);
 
 void func_09A95C90_lobby_task(Unk09B22D70 *p, UnkObj_A *a1, s32 a2) {
-    switch (a1->unk480) {
+    switch (((Unk088CE05C *)a1)->unk480) {
     case 0:
         func_09A98BE0_lobby_task(p, a1, a2);
         break;

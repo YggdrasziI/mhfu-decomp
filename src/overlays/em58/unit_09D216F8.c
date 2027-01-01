@@ -22,7 +22,7 @@ extern Vec *func_09AD1D08(UnkObj_A *p, void *a1);
 void func_09D216F8_em58(UnkObj_A *p, s8 mode, s32 frames, f32 f) {
     Vec *rec;
     f32 y;
-    Unk089BEF04_790 *sub = (Unk089BEF04_790 *)p->unk790;
+    Unk089BEF04_790 *sub = (Unk089BEF04_790 *)((Unk09AC46B0 *)p)->unk790;
 
     rec = func_09AD1D08(p, D_09BB89B0_game_task[p->unk1E8].unk158[1]);
     if (rec == 0) {

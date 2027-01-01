@@ -9,7 +9,7 @@ typedef signed char s8; typedef unsigned char u8; typedef unsigned short u16; ty
 extern Unk089CC438 *D_089CC438;
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 static inline s32 flag8(UnkObj_A *p) { return (p->unk410 & 8) ? 1 : 0; }
-static inline u8 isx(UnkObj_A *p) { u32 w = *(u32 *)&p->unk480; if (flag8(p) == 0 && (w & 0x200)) return 1; return 0; }
+static inline u8 isx(UnkObj_A *p) { u32 w = *(u32 *)&((Unk088CE05C *)p)->unk480; if (flag8(p) == 0 && (w & 0x200)) return 1; return 0; }
 s32 func_09AA5EB0_game_task(Unk09A652A0 *p) {
     s32 r = 0;
     s32 h;

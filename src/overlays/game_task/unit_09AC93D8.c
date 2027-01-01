@@ -20,7 +20,7 @@ extern u8 func_088698EC(Unk08A62C7C *);
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern s32 func_0886CC24(Unk08A62C7C *, Unk09A4F060_4 *, float *);
 
-s32 func_09AC93D8_game_task(UnkObj_A *arg0) {
+s32 func_09AC93D8_game_task(Unk09AC46B0 *arg0) {
     Unk09A4F060_4 e;
     Vec pos;
     Unk09CD8FB0 *row;
@@ -46,7 +46,7 @@ s32 func_09AC93D8_game_task(UnkObj_A *arg0) {
     *(u8 *)&arg0->unk502 = row->unk33;
     k = *(u8 *)&arg0->unk502;
     if (k) {
-        func_08865F24(arg0, &pos, k);
+        func_08865F24((UnkObj_A *)arg0, &pos, k);
         pos.y = arg0->unk2CC;
         arg0->unk510 = func_0886CC24(D_08A62C7C, &e, &pos.x);
     } else {

@@ -12,7 +12,7 @@ typedef signed char s8;
 extern Unk08A62C7C *D_08A62C7C;
 extern void func_0886CE10(Unk08A62C7C *, s32);
 
-void func_09AC9608_game_task(UnkObj_A *arg0) {
+void func_09AC9608_game_task(Unk09AC46B0 *arg0) {
     func_0886CE10(D_08A62C7C, arg0->unk510);
     arg0->unk510 = -1;
 }

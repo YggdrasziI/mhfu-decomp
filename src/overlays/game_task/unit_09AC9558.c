@@ -16,17 +16,17 @@ extern void func_09AC9608_game_task(UnkObj_A *p);
 extern void func_08865F24(UnkObj_A *, Vec *, short);
 void func_0886CE4C(Unk08A62C7C *, s32, char *);
 
-s32 func_09AC9558_game_task(UnkObj_A *p) {
+s32 func_09AC9558_game_task(Unk09AC46B0 *p) {
     s8 idx = p->unk510;
     Vec v;
 
     if (idx != -1) {
         if (D_09A4F060->unk4[idx].unk12 <= 0) {
-            func_09AC9608_game_task(p);
+            func_09AC9608_game_task((UnkObj_A *)p);
             return -1;
         }
         if (*(u8 *)&p->unk502 != 0) {
-            func_08865F24(p, &v, *(u8 *)&p->unk502);
+            func_08865F24((UnkObj_A *)p, &v, *(u8 *)&p->unk502);
             v.y = p->unk2CC;
             func_0886CE4C(D_08A62C7C, p->unk510, (char *)&v);
         } else {

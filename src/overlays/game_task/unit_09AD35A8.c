@@ -74,33 +74,33 @@ void func_09AD35A8_game_task(UnkObj_A *p) {
     ent = &D_09BCCA88_game_task[D_09BB89B0_game_task[p->unk1E8].unk152 * 8];
     rate = func_09AD84C0_game_task(p);
     if (func_0887276C(D_08A62C7C, p->unk1E8) != 0xFF) {
-        p->unk546 = 0;
+        ((Unk09AC46B0 *)p)->unk546 = 0;
         return;
     }
     if (*ent == 0) {
-        p->unk546 = 0;
+        ((Unk09AC46B0 *)p)->unk546 = 0;
         return;
     }
     if (p->unk298 >= 5) {
-        p->unk546 = 0;
+        ((Unk09AC46B0 *)p)->unk546 = 0;
         return;
     }
     if (p->unk2E4 >= (s16)((f32)p->unk41E * rate)) {
         return;
     }
     v = D_09BCCA88_game_task[D_09BB89B0_game_task[p->unk1E8].unk152 * 8];
-    if (p->unk544 == 1 && p->unk545 == v) {
+    if (((Unk09AC46B0 *)p)->unk544 == 1 && ((Unk09AC46B0 *)p)->unk545 == v) {
         return;
     }
     if (func_09AC9640_game_task(p, 0x80) != 0) {
         return;
     }
-    if (list != 0 && p->unk4B9 == 1) {
+    if (list != 0 && ((Unk09AC46B0 *)p)->unk4B9 == 1) {
         for (; *list != -1; list++) {
             if (p->unk29A == conv_id(*list)) {
                 return;
             }
         }
     }
-    p->unk546 = 1;
+    ((Unk09AC46B0 *)p)->unk546 = 1;
 }
