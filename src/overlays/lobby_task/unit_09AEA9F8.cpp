@@ -35,7 +35,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern u16 D_089AC8C6;
+extern u16 D_089AC8C4[];
 extern u16 D_09B050EE_lobby_task;
 extern u16 D_09B05C68_lobby_task;
 extern u8 D_09B0ADD0_lobby_task[][6];
@@ -134,7 +134,7 @@ void func_09AEA9F8_lobby_task(Unk09B22D70_A888 *self, s32 mode, u16 *slots, s32 
     case 0:
         func_09AE9BD8_lobby_task(self, slots, page, sel, count, flags);
         if (self_flag(self, 8) == 0) {
-            func_0882FC50(D_089CBBEC, (char *)D_09B0B230_lobby_task, func_0885151C(D_089CC438, D_089AC8C6), 0xFF);
+            func_0882FC50(D_089CBBEC, (char *)D_09B0B230_lobby_task, func_0885151C(D_089CC438, D_089AC8C4[1]), 0xFF);
             if (slots[0] != 0xFFFF) {
                 func_08838894(D_089CBBEC, p, 0, D_09B0B23C_lobby_task, D_09B0B23E_lobby_task + D_09B0B240_lobby_task);
             }

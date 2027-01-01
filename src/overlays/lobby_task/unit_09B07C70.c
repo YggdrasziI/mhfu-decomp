@@ -9,12 +9,8 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-s16 D_09B07C70_lobby_task[1] __attribute__((aligned(8))) = {
-    621,
-};
-
-s16 D_09B07C72_lobby_task[7] __attribute__((aligned(2))) = {
-    8, 631, 6, 632, 6, 640, 6,
+s16 D_09B07C70_lobby_task[8] __attribute__((aligned(8))) = {
+    621, 8, 631, 6, 632, 6, 640, 6,
 };
 
 u8 D_09B07C80_lobby_task[16] = {
@@ -32,10 +28,6 @@ f32 D_09B07C98_lobby_task[4] = {
 
 char D_09B07CA8_lobby_task[8] = "%s%s";
 
-u16 D_09B07CB0_lobby_task[1] = {
-    0x18F8,
-};
-
-u16 D_09B07CB2_lobby_task[7] __attribute__((aligned(2))) = {
-    0x0064, 0x18F6, 0x0064, 0x18F4, 0x003C, 0x18EA, 0x0046,
+u16 D_09B07CB0_lobby_task[8] = {
+    0x18F8, 0x0064, 0x18F6, 0x0064, 0x18F4, 0x003C, 0x18EA, 0x0046,
 };

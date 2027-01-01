@@ -20,8 +20,7 @@ extern char D_089A8870;
 extern u16 D_089ACAF8[];
 extern u16 D_089B539C;
 extern u16 D_089B539E;
-extern u16 D_089B53A0;
-extern u16 D_089B53A2;
+extern u16 D_089B53A0[];
 extern u16 D_089B53AE;
 extern u16 D_089B53EC;
 extern Unk089CBBEC *D_089CBBEC;
@@ -59,9 +58,9 @@ void func_08877C04(Unk08A62CB4 *arg0) {
     func_0882DCA0(D_089CBBEC, 0x18, 0x30, 0x1B0, 0xB0, 0xFF);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0x10, 0x10);
-    sprintf(text, &D_089A8870, func_09A63198(D_09A44C5C, D_089B53A0));
+    sprintf(text, &D_089A8870, func_09A63198(D_09A44C5C, D_089B53A0[0]));
     func_0887941C(arg0, 0x40, text);
-    func_08827918(D_089CBBEC, 0xF0, 0x60, func_09A63198(D_09A44C5C, D_089B53A2), 0x10, 0x10);
+    func_08827918(D_089CBBEC, 0xF0, 0x60, func_09A63198(D_09A44C5C, D_089B53A0[1]), 0x10, 0x10);
     n = 0;
     for (i = 0; i < 0x3D; i++) {
         if (func_08874278(arg0, i) != 0) {

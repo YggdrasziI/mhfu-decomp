@@ -21,10 +21,8 @@ extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char D_09C0B318_game_task[];
 extern UnkRec28_B *D_09C0B280_game_task[];
-extern B2 D_09C0B320_game_task[];
-extern B2 D_09C0B321_game_task[];
-extern B2 D_09C0B340_game_task[];
-extern B2 D_09C0B341_game_task[];
+extern u8 D_09C0B320_game_task[][2];
+extern u8 D_09C0B340_game_task[][2];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
@@ -82,13 +80,13 @@ void Unk089BD94C::vfunc_20() {
     case 2:
     case 3:
     default:
-        this->unk1E = D_09C0B320_game_task[e->unk5F5].a;
+        this->unk1E = D_09C0B320_game_task[e->unk5F5][0];
         if (func_088D6A1C(e, 0xB8) == 1) {
             this->unk1E = (u32)(1.1f * (f32)(u32)this->unk1E);
         } else if (func_088D6A1C(e, 0xB9) == 1) {
             this->unk1E = (u32)(1.2f * (f32)(u32)this->unk1E);
         }
-        this->unk2A = D_09C0B321_game_task[e->unk5F5].a;
+        this->unk2A = D_09C0B320_game_task[e->unk5F5][1];
         this->unk28 = 0x10;
         if ((u8)e->unk5F2 <= 1) {
             this->unk1E = (u32)(0.75f * (f32)(u32)this->unk1E);
@@ -96,13 +94,13 @@ void Unk089BD94C::vfunc_20() {
         }
         break;
     case 4:
-        this->unk1E = D_09C0B340_game_task[e->unk5F5 / 3].a;
+        this->unk1E = D_09C0B340_game_task[e->unk5F5 / 3][0];
         if (func_088D6A1C(e, 0xB8) == 1) {
             this->unk1E = (u32)(1.1f * (f32)(u32)this->unk1E);
         } else if (func_088D6A1C(e, 0xB9) == 1) {
             this->unk1E = (u32)(1.2f * (f32)(u32)this->unk1E);
         }
-        this->unk2A = D_09C0B341_game_task[e->unk5F5 / 3].a;
+        this->unk2A = D_09C0B340_game_task[e->unk5F5 / 3][1];
         this->unk28 = 0x10;
         break;
     }

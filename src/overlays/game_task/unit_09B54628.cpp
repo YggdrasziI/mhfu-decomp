@@ -16,8 +16,6 @@ typedef struct Ent3 {
 
 extern "C" {
 extern f32 D_09BF60B8_game_task[][3];
-extern f32 D_09BF60BC_game_task[][3];
-extern f32 D_09BF60C0_game_task[][3];
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
@@ -41,8 +39,8 @@ void func_09B54628_game_task(Unk09AC46B0 *o, u8 k)
             o->unk280 = 2;
             func_08865E40(o);
             o->unk240.y = D_09BF60B8_game_task[k][0];
-            o->unk250.y = D_09BF60BC_game_task[k][0];
-            o->unk240.z = D_09BF60C0_game_task[k][0];
+            o->unk250.y = D_09BF60B8_game_task[k][1];
+            o->unk240.z = D_09BF60B8_game_task[k][2];
             func_09B65A90_game_task(D_09C18FD0_game_task, o, 2);
         }
         break;

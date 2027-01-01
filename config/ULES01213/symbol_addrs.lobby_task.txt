@@ -108,3 +108,21 @@ D_09B02CB0_lobby_task = 0x09B02CB0; // size:0x14
 D_09B0AF68_lobby_task = 0x09B0AF68; // size:0x14
 D_09B0AFE0_lobby_task = 0x09B0AFE0; // type:u32 size:0x14
 D_09B0507E_lobby_task = 0x09B0507E; // size:0xA
+
+// Tables of records: one variable each, their columns are not names of their own.
+D_09B03380_lobby_task = 0x09B03380; // size:0x20
+D_09B04E08_lobby_task = 0x09B04E08; // size:0x14
+D_09B04E60_lobby_task = 0x09B04E60; // size:0x4
+D_09B05090_lobby_task = 0x09B05090; // size:0x4
+D_09B05150_lobby_task = 0x09B05150; // size:0x4
+D_09B0520C_lobby_task = 0x09B0520C; // size:0x4
+D_09B05CC0_lobby_task = 0x09B05CC0; // size:0x10
+D_09B05CD0_lobby_task = 0x09B05CD0; // size:0x18
+D_09B07C70_lobby_task = 0x09B07C70; // size:0x10
+D_09B07CB0_lobby_task = 0x09B07CB0; // size:0x10
+D_09B085D0_lobby_task = 0x09B085D0; // size:0x10
+D_09B08A80_lobby_task = 0x09B08A80; // size:0x28
+D_09B0AE18_lobby_task = 0x09B0AE18; // size:0x8
+D_09B0AFF8_lobby_task = 0x09B0AFF8; // size:0x10
+D_09B0B0C0_lobby_task = 0x09B0B0C0; // size:0x8
+D_09B0DC88_lobby_task = 0x09B0DC88; // size:0x50

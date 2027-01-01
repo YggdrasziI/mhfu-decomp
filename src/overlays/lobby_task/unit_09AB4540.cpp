@@ -21,7 +21,6 @@ extern Unk09B22D70_12B94 *D_09B23940_lobby_task;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09B07CB0_lobby_task[][2];
-extern u16 D_09B07CB2_lobby_task[][2];
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
@@ -73,7 +72,7 @@ void func_09AB4540_lobby_task(Unk088CE05C *p) {
     default:
         if (!(p->unk80.unk10[0].unk2C & 1)) {
             i = D_09B23940_lobby_task->unk6;
-            func_08882E24(D_08A62D8C, 1, D_09B07CB0_lobby_task[i][0], D_09B07CB2_lobby_task[i][0]);
+            func_08882E24(D_08A62D8C, 1, D_09B07CB0_lobby_task[i][0], D_09B07CB0_lobby_task[i][1]);
             D_09CFBBF0_game_sub->unk8 = 3;
             (p)->vfunc_6C(8, i + 0x11, 0);
         }

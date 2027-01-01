@@ -25,7 +25,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_089AC8E4;
 extern u16 D_09B04D38_lobby_task[];
-extern u16 D_09B05CD2_lobby_task;
+extern u16 D_09B05CD0_lobby_task[];
 extern Unk0882F580_1 D_09B04D78_lobby_task;
 extern char D_09B04DA0_lobby_task[];
 extern char D_09B04DA8_lobby_task[];
@@ -54,11 +54,11 @@ void func_09A95108_lobby_task(Unk09B22D70_12C5C *arg0, s32 color) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     D_09B04D78_lobby_task.unk24 =
-        func_08853004(D_089CC438, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05CD2_lobby_task),
+        func_08853004(D_089CC438, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05CD0_lobby_task[1]),
                       D_09B04D78_lobby_task.unk0 + (s32)((u32)D_09B04D78_lobby_task.unk4 >> 1), 0xE);
     D_09B04D78_lobby_task.unk18 = color;
     func_0882F580(D_089CBBEC, &D_09B04D78_lobby_task,
-                  func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05CD2_lobby_task), arg0->unk3, 0xFF, 0);
+                  func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05CD0_lobby_task[1]), arg0->unk3, 0xFF, 0);
     none = func_0885151C(D_089CC438, D_089AC8E4);
     for (i = 0; i < 5; i++) {
         if (i < arg0->unk6) {

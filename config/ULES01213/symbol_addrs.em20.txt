@@ -32,3 +32,7 @@ D_09D3C4C8_em20 = 0x09D3C4C8;
 D_09BC93F0_game_task = 0x09BC93F0;
 D_09BCA960_game_task = 0x09BCA960;
 D_09BCC4C0_game_task = 0x09BCC4C0;
+
+// Tables of records: one variable each, their columns are not names of their own.
+D_09D30400_em20 = 0x09D30400; // size:0x20
+D_09D325F0_em20 = 0x09D325F0; // size:0x10

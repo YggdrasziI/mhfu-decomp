@@ -50,8 +50,6 @@ extern Wt D_09CE7000_game_sub[];
 extern Vec3 D_09CE6FB8_game_sub[];
 extern s16 D_09CE7088_game_sub[];
 extern u8 D_09CD3388_game_sub[];
-extern u8 D_09CD3389_game_sub[];
-extern u8 D_09CD338A_game_sub[];
 
 extern void func_09C60B50_game_sub(Unk089BDC38 *o, Vec *v, s16 sel);
 extern void func_09C5FF10_game_sub(Mtx *m, Vec *x, Vec *y);
@@ -239,8 +237,8 @@ end:
     case 0:
     default:
         r = D_09CD3388_game_sub[0];
-        g = D_09CD3389_game_sub[0];
-        b = D_09CD338A_game_sub[0];
+        g = D_09CD3388_game_sub[1];
+        b = D_09CD3388_game_sub[2];
         a = 0xFF;
         break;
     case 1:

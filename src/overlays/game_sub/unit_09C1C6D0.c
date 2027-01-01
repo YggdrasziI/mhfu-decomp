@@ -13,7 +13,7 @@ typedef short s16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern s16 D_09CCF878_game_sub;
+extern s16 D_09CCF876_game_sub[];
 extern s16 D_09CCF87A_game_sub;
 extern s16 D_09CCF87C_game_sub;
 extern s16 D_09CCF87E_game_sub;
@@ -40,7 +40,7 @@ s32 func_09C1C6D0_game_sub(Unk09CFB898 *a0, s32 idx, s32 n)
         p->unk4 = 9999;
     }
     v = p->unk4;
-    if (D_09CCF878_game_sub <= v && D_09CCF87A_game_sub > v) {
+    if (D_09CCF876_game_sub[1] <= v && D_09CCF87A_game_sub > v) {
         lv = 1;
     } else if (D_09CCF87A_game_sub <= v && D_09CCF87C_game_sub > v) {
         lv = 2;

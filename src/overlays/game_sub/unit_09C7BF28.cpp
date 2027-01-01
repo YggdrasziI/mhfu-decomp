@@ -42,8 +42,6 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern f32 D_09CEC5A0_game_sub[];
 extern u8 D_09CD3388_game_sub[];
-extern u8 D_09CD3389_game_sub[];
-extern u8 D_09CD338A_game_sub[];
 
 extern s32 func_09C34250_game_sub(Unk09D19760 *a0, u8 id);
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
@@ -155,8 +153,8 @@ void Unk089BDDF0::vfunc_10(Unk09D19760_19BC0 *a1) {
         GE_UV();
         idx = func_09C34250_game_sub(D_09D19760_game_sub, this->unk40);
         col.c.b0 = D_09CD3388_game_sub[idx * 4];
-        col.c.b1 = D_09CD3389_game_sub[idx * 4];
-        col.c.b2 = D_09CD338A_game_sub[idx * 4];
+        col.c.b1 = D_09CD3388_game_sub[idx * 4 + 1];
+        col.c.b2 = D_09CD3388_game_sub[idx * 4 + 2];
         if (p->unk38 >= 8) {
             f = (f32)(p->unk38 - 8) / 8.0f;
             col.c.b0 = fade(col.c.b0, f);
@@ -195,8 +193,8 @@ void Unk089BDDF0::vfunc_10(Unk09D19760_19BC0 *a1) {
             fu = 0.0f;
             fv = 0.0f;
             col.c.b0 = D_09CD3388_game_sub[idx * 4];
-            col.c.b1 = D_09CD3389_game_sub[idx * 4];
-            col.c.b2 = D_09CD338A_game_sub[idx * 4];
+            col.c.b1 = D_09CD3388_game_sub[idx * 4 + 1];
+            col.c.b2 = D_09CD3388_game_sub[idx * 4 + 2];
         }
         func_08861E9C(&scale, &rot, &a1->unk10, 3, &m);
         GE_UV();
@@ -228,8 +226,8 @@ void Unk089BDDF0::vfunc_10(Unk09D19760_19BC0 *a1) {
             fu = 0.0f;
             fv = 0.0f;
             col.c.b0 = D_09CD3388_game_sub[idx * 4];
-            col.c.b1 = D_09CD3389_game_sub[idx * 4];
-            col.c.b2 = D_09CD338A_game_sub[idx * 4];
+            col.c.b1 = D_09CD3388_game_sub[idx * 4 + 1];
+            col.c.b2 = D_09CD3388_game_sub[idx * 4 + 2];
         }
         func_08861E9C(&scale, &rot, &a1->unk10, 3, &m);
         GE_UV();
@@ -310,8 +308,8 @@ void Unk089BDDF0::vfunc_10(Unk09D19760_19BC0 *a1) {
         fv = 0.125f * (f32)(p->unk40 >> 1);
         GE_UV();
         col.c.b0 = D_09CD3388_game_sub[0];
-        col.c.b1 = D_09CD3389_game_sub[0];
-        col.c.b2 = D_09CD338A_game_sub[0];
+        col.c.b1 = D_09CD3388_game_sub[1];
+        col.c.b2 = D_09CD3388_game_sub[2];
         break;
     }
     if (this->unk24 != 14) {

@@ -23,8 +23,7 @@ typedef struct Dst {
 
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern f32 D_09CEB7F8_game_sub[];
-extern f32 D_09CEB7FC_game_sub[];
+extern f32 D_09CEB7F8_game_sub[][2];
 
 void func_09C78F38_game_sub(Unk09D19760_19030_0 *src, Dst *dst)
 {
@@ -32,8 +31,8 @@ void func_09C78F38_game_sub(Unk09D19760_19030_0 *src, Dst *dst)
 
     dst->h30 = func_088900C4(D_08A631A0, 1) & 0x1F;
     i = (s16)(func_088900C4(D_08A631A0, 1) % 5);
-    dst->x = src->unk3C * D_09CEB7F8_game_sub[i * 2];
-    dst->y = src->unk3C * D_09CEB7FC_game_sub[i * 2];
+    dst->x = src->unk3C * D_09CEB7F8_game_sub[i][0];
+    dst->y = src->unk3C * D_09CEB7F8_game_sub[i][1];
     dst->z = 1.0f;
     dst->f10 = 0.010000001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
     dst->f14 = 0.0050000004f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);

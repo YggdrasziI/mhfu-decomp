@@ -24,9 +24,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_089B81F8[];
 extern u16 D_089AD058[];
 extern u16 D_09B05C08_lobby_task[];
-extern u8 D_089B8344[];
-extern u8 D_089B8345[];
-extern u8 D_089B8346[];
+extern u8 D_089B8344[][3];
 extern s16 D_089B82E4[][8];
 
 extern void func_08890E40(Unk08A631A8 *, s32);
@@ -52,7 +50,7 @@ void func_088FBE4C(Unk09A5242C *arg0, s32 x, s32 y, s32 id, s32 kind)
     func_08890E38(D_08A631A8, 2);
     func_08891474(D_08A631A8, x + 8, y + 6, func_0885151C(D_089CC438, D_089AD058[id]));
     func_0882DAC0(D_089CBBEC, x + 8, y + 0x16, x + 0xEA, y + 0x16, 0xFF, 0xFF, 0xFF);
-    func_0882B94C(D_089CBBEC, (u16)(x + 6), (u16)(y + 0x18), D_089B8344[kind * 3], D_089B8345[kind * 3], D_089B8346[kind * 3], 0xFF, 0x102);
+    func_0882B94C(D_089CBBEC, (u16)(x + 6), (u16)(y + 0x18), D_089B8344[kind][0], D_089B8344[kind][1], D_089B8344[kind][2], 0xFF, 0x102);
     i = arg0->unk10 + arg0->unkF * 0x18;
     func_0882A9DC(D_089CBBEC, (u16)(x + 0xA), (u16)(y + 0x1C), D_089B82E4[i / 8][arg0->unk10 % 8]);
     func_08890E38(D_08A631A8, 0);

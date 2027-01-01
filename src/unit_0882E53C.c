@@ -16,9 +16,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern u8 D_0893AA5C[];
-extern u8 D_0893AA5D[];
-extern u8 D_0893AA5E[];
+extern u8 D_0893AA5C[][4];
 
 extern s32 func_088303B8(Unk089CBBEC *, s32, s32);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
@@ -29,7 +27,7 @@ void func_0882E53C(Unk089CBBEC *arg0, s32 arg1, u8 col, u16 x, u16 y, u16 w, u16
     arg1 = (u8)arg1;
     if (arg1 != 0xFF) {
         r = func_088303B8(arg0, arg1, w < 21);
-        func_0882BE60(arg0, x, y, w, h, D_0893AA5C[col * 4], D_0893AA5D[col * 4],
-                      D_0893AA5E[col * 4], r);
+        func_0882BE60(arg0, x, y, w, h, D_0893AA5C[col][0], D_0893AA5C[col][1],
+                      D_0893AA5C[col][2], r);
     }
 }

@@ -17,7 +17,6 @@ extern "C" {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern u16 D_09B0AE18_lobby_task[][2];
-extern u16 D_09B0AE1A_lobby_task[][2];
 
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
@@ -50,7 +49,7 @@ void Unk09B22D70_A888::func_09AE37F8_lobby_task() {
                 if (flag2(this) == 1) {
                     i = 1;
                 }
-                func_0882A9DC(D_089CBBEC, D_09B0AE18_lobby_task[i][0], D_09B0AE1A_lobby_task[i][0], 0x33);
+                func_0882A9DC(D_089CBBEC, D_09B0AE18_lobby_task[i][0], D_09B0AE18_lobby_task[i][1], 0x33);
             }
         }
     }

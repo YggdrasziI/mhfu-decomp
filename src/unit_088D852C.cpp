@@ -38,8 +38,7 @@ typedef struct Ofs {
 extern "C" {
 
 extern Unk09D1A060 *D_09D1A060_game_sub;
-extern Ofs D_089B64D0[];
-extern Ofs D_089B64D4[];
+extern float D_089B64D0[][2];
 
 extern s32 func_09C3F640(Unk09D1A060 *, UnkObj_A *, Vec *, float *);
 
@@ -184,9 +183,9 @@ void func_088D8740(UnkObj_A *arg0, float *arg1, u16 arg2) {
     vec_set4(&rot, ANG_TO_RAD(ang.x), ANG_TO_RAD(ang.y), ANG_TO_RAD(ang.z), 0.0f);
     mtx_identity(&m);
     mtx_euler(&m, rot.x, rot.y, rot.z);
-    v.x = D_089B64D0[arg0->unk1E6].unk0;
+    v.x = D_089B64D0[arg0->unk1E6][0];
     v.y = 0.0f;
-    v.z = D_089B64D4[arg0->unk1E6].unk0;
+    v.z = D_089B64D0[arg0->unk1E6][1];
     v.w = 0.0f;
     /* Taken here: the pointer registers depend on it. */
     po = &out;

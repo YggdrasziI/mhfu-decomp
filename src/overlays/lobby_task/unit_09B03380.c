@@ -7,19 +7,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-u16 D_09B03380_lobby_task[1] __attribute__((aligned(8))) = {
-    0x0001,
-};
-
-u16 D_09B03382_lobby_task[1] __attribute__((aligned(2))) = {
-    0x1537,
-};
-
-u16 D_09B03384_lobby_task[1] = {
-    0x1536,
-};
-
-u16 D_09B03386_lobby_task[13] __attribute__((aligned(2))) = {
-    0x1538, 0x0006, 0x154F, 0x154E, 0x154D, 0x0007, 0x158B, 0x158A,
-    0x158C, 0xFFFF, 0x0000, 0x0000, 0x0000,
+u16 D_09B03380_lobby_task[16] __attribute__((aligned(8))) = {
+    0x0001, 0x1537, 0x1536, 0x1538, 0x0006, 0x154F, 0x154E, 0x154D,
+    0x0007, 0x158B, 0x158A, 0x158C, 0xFFFF, 0x0000, 0x0000, 0x0000,
 };

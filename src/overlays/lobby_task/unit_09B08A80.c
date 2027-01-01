@@ -211,14 +211,10 @@ extern UnkRec18 D_09B0AA68_lobby_task[8];
 extern UnkRec18 D_09B0AB28_lobby_task[22];
 extern UnkRec18 D_09B0AD38_lobby_task[2];
 
-f32 D_09B08A80_lobby_task[1] __attribute__((aligned(8))) = {
-    1.0f,
-};
-
-f32 D_09B08A84_lobby_task[9] = {
-    1.0f, 2.0f, 2.0f, 2.0f,
-    2.0f, 2.0f, 2.0f, 4.0f,
-    6.0f,
+f32 D_09B08A80_lobby_task[10] __attribute__((aligned(8))) = {
+    1.0f, 1.0f, 2.0f, 2.0f,
+    2.0f, 2.0f, 2.0f, 2.0f,
+    4.0f, 6.0f,
 };
 
 UnkRec8_2 D_09B08AA8_lobby_task[9] = {

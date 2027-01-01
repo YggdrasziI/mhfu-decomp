@@ -46,12 +46,9 @@ extern f32 D_09CF9728_game_sub[];
 extern f32 D_09CF9738_game_sub[];
 extern f32 D_09CF9754_game_sub[];
 extern s16 D_09CF9770_game_sub[];
-extern s16 D_09CF9772_game_sub;
 extern s16 D_09CF9778_game_sub[];
-extern s16 D_09CF977A_game_sub[];
 extern s16 D_09CF97C4_game_sub;
 extern s16 D_09CF9828_game_sub[];
-extern s16 D_09CF982A_game_sub[];
 
 extern u8 func_09C45040_game_sub(Unk09AC46B0 *, UnkRec28_B *);
 extern void func_09C44E70_game_sub(Unk09C18FD0_502C *);
@@ -289,7 +286,7 @@ void func_09C43458_game_sub(Unk09C18FD0_502C *rec, Unk09A652A0 *atk, Unk09AC46B0
                     u8 sub2 = sub;
                     lock = 0;
                     if (sub2 != 0 && atk->unk397 == 0) {
-                        se = D_09CF9772_game_sub;
+                        se = D_09CF9770_game_sub[1];
                     } else {
                         se = D_09CF9770_game_sub[atk->unk397];
                     }
@@ -322,14 +319,14 @@ void func_09C43458_game_sub(Unk09C18FD0_502C *rec, Unk09A652A0 *atk, Unk09AC46B0
                     if (atk->unk1E8 != 0xC) {
                         snd = D_09CF9778_game_sub[atk->unk1E8 * 8 + k * 2];
                         func_08865F8C(obj, snd, 0, func_08866284(obj), 0, arg5, 1, 0, 0);
-                        snd2 = D_09CF977A_game_sub[atk->unk1E8 * 8 + k * 2];
+                        snd2 = D_09CF9778_game_sub[atk->unk1E8 * 8 + k * 2 + 1];
                         if (snd2 != 0) {
                             func_08865F8C(obj, snd2, 0, func_08866284(obj), 0, arg5, 1, 0, 0);
                         }
                     } else {
                         snd = D_09CF9828_game_sub[k * 2 + func_09A88308(atk) * 8];
                         func_08865F8C(obj, snd, 0, func_08866284(obj), 0, arg5, 1, 0, 0);
-                        snd2 = D_09CF982A_game_sub[k * 2 + func_09A88308(atk) * 8];
+                        snd2 = D_09CF9828_game_sub[k * 2 + func_09A88308(atk) * 8 + 1];
                         if (snd2 != 0) {
                             func_08865F8C(obj, snd2, 0, func_08866284(obj), 0, arg5, 1, 0, 0);
                         }

@@ -19,3 +19,6 @@ D_09D30DD0_em17 = 0x09D30DD0;
 // Pieces of tables, and variables of other modules, as the C names them.
 D_09BC93F0_game_task = 0x09BC93F0;
 D_09BCA960_game_task = 0x09BCA960;
+
+// Tables of records: one variable each, their columns are not names of their own.
+D_09D2DB80_em17 = 0x09D2DB80; // size:0x10

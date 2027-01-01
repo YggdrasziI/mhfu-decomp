@@ -15,8 +15,7 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09D2C040_em20(Unk089BBA8C *, u16, s32, s32, s32);
 extern void func_09D1C5D0_em20(Unk089BBA8C *);
 
-extern u16 D_09D325F0_em20[];
-extern u16 D_09D325F2_em20[];
+extern u16 D_09D325F0_em20[][2];
 void func_09D24850_em20(Unk089BBA8C *p, s32 idx, u16 kind);
 }
 
@@ -35,12 +34,12 @@ void func_09D24850_em20(Unk089BBA8C *p, s32 idx, u16 kind) {
         }
         break;
     case 2:
-        t = (f32)(u32)D_09D325F0_em20[idx * 2];
+        t = (f32)(u32)D_09D325F0_em20[idx][0];
         if (p->unk4B0 != 1.0f && t == 2.0f) {
             t *= p->unk4B0;
         }
         if (func_08864348(&p->unk80, 0, t)) {
-            func_09D2C040_em20(p, kind, 0, D_09D325F2_em20[idx * 2], 0);
+            func_09D2C040_em20(p, kind, 0, D_09D325F0_em20[idx][1], 0);
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;

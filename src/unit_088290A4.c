@@ -16,7 +16,6 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern f32 D_0893887C[];
-extern f32 D_08938880[];
 extern Unk09CDEF40 D_09CDEF40_game_sub[];
 
 extern void func_0882900C(Unk089CBBEC *, f32 *, f32 *, f32 *, u16);
@@ -31,7 +30,7 @@ s32 func_088290A4(Unk089CBBEC *arg0, f32 *x, f32 *y, u16 idx) {
         k = D_089CC438->unk6AF10;
         k = k + k;
         *x = 0.0065789474f * *x * D_0893887C[k];
-        *y = 0.0065789474f * *y * D_08938880[k];
+        *y = 0.0065789474f * *y * D_0893887C[k + 1];
         return 1;
     }
     e = &D_09CDEF40_game_sub[idx];

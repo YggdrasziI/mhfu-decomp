@@ -52,8 +52,7 @@ extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C58 *D_08A62C58;
 extern u16 D_089ACAC0[];
 extern u16 D_089ACAD0[];
-extern Pair D_089ACAA0[];
-extern Pair D_089ACAA2[];
+extern u16 D_089ACAA0[][2];
 extern u16 D_089ACAD8[];
 extern u16 D_089AC564[];
 extern s16 D_09A67D80_edit_task;
@@ -253,8 +252,8 @@ void Unk089BAA80::func_09A61E28_edit_task(u8 full) {
         if (this->unk20 == 0 && this->unk30 == 1) {
             func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_08851680(D_089CC438, 0x31), 14);
         } else {
-            func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_0885151C(D_089CC438, D_089ACAA0[this->unk20].id), 14);
-            func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task + 0x20, func_0885151C(D_089CC438, D_089ACAA2[this->unk20].id), 14);
+            func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task, func_0885151C(D_089CC438, D_089ACAA0[this->unk20][0]), 14);
+            func_09A62D60_edit_task(D_09A67D96_edit_task, D_09A67D98_edit_task + 0x20, func_0885151C(D_089CC438, D_089ACAA0[this->unk20][1]), 14);
         }
         func_08832C60(D_089CBBEC, 0);
         break;

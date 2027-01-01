@@ -10,8 +10,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern s16 D_09B07C70_lobby_task[];
-extern s16 D_09B07C72_lobby_task[];
+extern s16 D_09B07C70_lobby_task[][2];
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
@@ -20,14 +19,14 @@ void func_09AB0310_lobby_task(UnkObj_A *o, s32 idx) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
-        func_088D5C74(o, D_09B07C70_lobby_task[idx * 2], 4, 0);
+        func_088D5C74(o, D_09B07C70_lobby_task[idx][0], 4, 0);
         o->unk3F4 = 0;
         func_08865ADC(o, 0, 0, 0);
         break;
     case 1:
     default:
         if (!(o->unk80.unk10[0].unk2C & 1)) {
-            func_09AAF0B0_lobby_task(o, 0, D_09B07C72_lobby_task[idx * 2], 0);
+            func_09AAF0B0_lobby_task(o, 0, D_09B07C70_lobby_task[idx][1], 0);
         }
         break;
     }

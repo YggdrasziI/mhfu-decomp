@@ -12,12 +12,8 @@ typedef signed int s32;
 typedef unsigned short u16;
 typedef float f32;
 
-u16 D_09B0B0C0_lobby_task[1] __attribute__((aligned(8))) = {
-    0x00E0,
-};
-
-u16 D_09B0B0C2_lobby_task[3] __attribute__((aligned(2))) = {
-    0x0038, 0x01B0, 0x00E0,
+u16 D_09B0B0C0_lobby_task[4] __attribute__((aligned(8))) = {
+    0x00E0, 0x0038, 0x01B0, 0x00E0,
 };
 
 s16 D_09B0B0C8_lobby_task[1] = {

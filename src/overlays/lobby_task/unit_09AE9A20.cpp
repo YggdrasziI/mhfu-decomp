@@ -22,7 +22,7 @@ extern "C" {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC8CE;
-extern u16 D_089AC8C6;
+extern u16 D_089AC8C4[];
 extern char D_09B0AF80_lobby_task[];
 extern char D_09B0B168_lobby_task[];
 extern char D_09B0B198_lobby_task[];
@@ -53,7 +53,7 @@ void Unk09B22D70_A888::func_09AE9A20_lobby_task(s32 x, s32 y, s32 untitled) {
     st.unkC = D_09B0B180_lobby_task.unkC;
     st.unk10 = D_09B0B180_lobby_task.unk10;
     func_0882F9A8(D_089CBBEC, &st, buf, -1, 0xFF, 0);
-    func_0882FC50(D_089CBBEC, D_09B0B198_lobby_task, func_0885151C(D_089CC438, D_089AC8C6), 0xFF);
+    func_0882FC50(D_089CBBEC, D_09B0B198_lobby_task, func_0885151C(D_089CC438, D_089AC8C4[1]), 0xFF);
 }
 
 }

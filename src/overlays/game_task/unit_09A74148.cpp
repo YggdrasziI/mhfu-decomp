@@ -112,8 +112,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09CE10A0 D_09CE10A0_game_sub[];
-extern s16 D_09BB7538_game_task[];
-extern s16 D_09BB753A_game_task[];
+extern s16 D_09BB7538_game_task[][4];
 extern s16 D_09BB753C_game_task[];
 extern s16 D_09BB753E_game_task[];
 extern u16 D_09BB7506_game_task[];
@@ -182,13 +181,13 @@ void Unk089BB330::vfunc_10() {
     }
     this->unk11D8 = r;
     this->unk11E8 = g->unk2C;
-    t = D_09BB7538_game_task[g->unk4B * 4];
+    t = D_09BB7538_game_task[g->unk4B][0];
     if (t == -1) {
         this->unk11E9 = -1;
     } else {
         this->unk11E9 = D_09BB7506_game_task[t];
     }
-    (*(u8 *)&this->unk11EA) = D_09BB7516_game_task[D_09BB753A_game_task[g->unk4B * 4]];
+    (*(u8 *)&this->unk11EA) = D_09BB7516_game_task[D_09BB7538_game_task[g->unk4B][1]];
     (*(u8 *)&this->unk11EB) = D_09BB7526_game_task[D_09BB753C_game_task[g->unk4B * 4]];
     (*(u8 *)&this->unk11EC) = D_09BB753E_game_task[g->unk4B * 4];
     (*(u8 *)&this->unk11EE) = D_089CC438->unk4A0.unk69CFC;

@@ -14,7 +14,7 @@ typedef unsigned char u8;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Unk09BC7E90 D_09BC7E90_game_task[];
-extern u8 D_09BCCA89_game_task[];
+extern u8 D_09BCCA88_game_task[][8];
 
 void func_09AD3458_game_task(Unk09AC46B0 *p) {
     Unk09BC7E90 *e = &D_09BC7E90_game_task[D_09BB89B0_game_task[p->unk1E8].unk14C[1]];
@@ -27,7 +27,7 @@ void func_09AD3458_game_task(Unk09AC46B0 *p) {
     if ((p->unk494 -= v) < 0) {
         p->unk494 = 0;
     }
-    if (D_09BCCA89_game_task[D_09BB89B0_game_task[p->unk1E8].unk152 * 8] != 0) {
+    if (D_09BCCA88_game_task[D_09BB89B0_game_task[p->unk1E8].unk152][1] != 0) {
         switch (p->unk52C) {
         case 0:
             if (p->unk494 == 0) {

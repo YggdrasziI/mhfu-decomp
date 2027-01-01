@@ -8,12 +8,8 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned short u16;
 
-u16 D_09B0AE18_lobby_task[1] __attribute__((aligned(8))) = {
-    0x00E2,
-};
-
-u16 D_09B0AE1A_lobby_task[3] __attribute__((aligned(2))) = {
-    0x0048, 0x00D6, 0x0036,
+u16 D_09B0AE18_lobby_task[4] __attribute__((aligned(8))) = {
+    0x00E2, 0x0048, 0x00D6, 0x0036,
 };
 
 char D_09B0AE20_lobby_task[8] = "%s";

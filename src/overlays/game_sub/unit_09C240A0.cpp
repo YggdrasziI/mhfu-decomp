@@ -29,7 +29,6 @@ extern const Unk09CD0610 D_09CD0610_game_sub;
 extern char D_09CD0628_game_sub[];
 extern char D_09CD0638_game_sub[];
 extern u8 D_09CF9468_game_sub[];
-extern u8 D_09CF9469_game_sub[];
 extern u16 D_09B05CF0_lobby_task[];
 extern u16 D_09B05300_lobby_task[];
 extern u16 D_09B05D68_lobby_task[];
@@ -103,7 +102,7 @@ void func_09C240A0_game_sub(u8 mode, u8 col, u8 lv, s8 sel, s8 kind, u8 flag) {
         }
     }
     if (sel != -1) {
-        if (sel >= D_09CF9468_game_sub[kind] && sel < D_09CF9469_game_sub[k]) {
+        if (sel >= D_09CF9468_game_sub[kind] && sel < D_09CF9468_game_sub[k + 1]) {
             func_0882F4A4(D_089CBBEC, out.unk1C, out.unk1E + (u16)out.unk10 * (sel - D_09CF9468_game_sub[kind]), out.unk20, out.unk22, 0x400000);
         }
     }

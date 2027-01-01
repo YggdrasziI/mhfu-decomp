@@ -26,8 +26,7 @@ typedef unsigned int u32;
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
-extern u16 D_089A9470[];
-extern u16 D_089A9472[];
+extern u16 D_089A9470[][2];
 extern u16 D_09CE4848_game_sub[];
 
 extern void func_088711C0(Unk08A62C7C *, s32);
@@ -35,8 +34,8 @@ extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
 
 static inline void sub(Unk09A4F0D0 *arg0, u32 n) {
     func_088DDBD8(arg0, 0x26, D_09CE4848_game_sub[n * 2], 0);
-    func_088DDBD8(arg0, 0x27, D_089A9470[n * 2], 0);
-    func_088DDBD8(arg0, 0x28, D_089A9472[n * 2], 0);
+    func_088DDBD8(arg0, 0x27, D_089A9470[n][0], 0);
+    func_088DDBD8(arg0, 0x28, D_089A9470[n][1], 0);
 }
 void func_088DE6EC(Unk09A4F0D0 *arg0, s32 arg1) {
     func_088DDBD8(arg0, 0x15, (u16) arg1 + 0x16B0, 0);

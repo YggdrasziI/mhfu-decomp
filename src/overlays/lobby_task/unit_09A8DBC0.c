@@ -67,7 +67,7 @@ extern u16 D_09B05170_lobby_task;
 extern u16 D_09B05154_lobby_task;
 extern u16 D_09B05156_lobby_task;
 extern u16 D_09B0516E_lobby_task;
-extern u16 D_09B04E0A_lobby_task[];
+extern u16 D_09B04E08_lobby_task[];
 extern u16 D_09B04DE6_lobby_task[];
 extern char D_09B04A38_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -143,7 +143,7 @@ void func_09A8DBC0_lobby_task(Unk09B23820 *self) {
     LABEL(D_09B048B0_lobby_task, D_09B048B2_lobby_task, D_09B05154_lobby_task);
     LABEL(D_09B048BC_lobby_task, D_09B048BE_lobby_task, D_09B05156_lobby_task);
     LABEL(D_09B048C8_lobby_task, D_09B048CA_lobby_task, D_09B0516E_lobby_task);
-    sprintf(buf, D_09B04A38_lobby_task, TXT(D_09B04E0A_lobby_task[self->unk0]));
+    sprintf(buf, D_09B04A38_lobby_task, TXT(D_09B04E08_lobby_task[self->unk0 + 1]));
     TEXT((s16)(u16)func_08853004(D_089CC438, buf, D_09B04928_lobby_task, 0xE), D_09B0492A_lobby_task, 0, buf);
     s = TXT(D_09B04DE6_lobby_task[self->unk1]);
     TEXT((s16)(u16)func_08853004(D_089CC438, s, D_09B04934_lobby_task, 0xE), D_09B04936_lobby_task, 0, s);

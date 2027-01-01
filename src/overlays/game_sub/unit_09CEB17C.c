@@ -259,14 +259,10 @@ u8 D_09CEB7E8_game_sub[16] = {
     0x0E, 0x0F, 0xFF, 0x00,
 };
 
-f32 D_09CEB7F8_game_sub[1] = {
-    1.0f,
-};
-
-f32 D_09CEB7FC_game_sub[9] = {
-    1.0f, 1.5f, 3.0f, 1.25f,
-    2.5f, 1.0f, 2.0f, 1.25f,
-    3.0f,
+f32 D_09CEB7F8_game_sub[10] = {
+    1.0f, 1.0f, 1.5f, 3.0f,
+    1.25f, 2.5f, 1.0f, 2.0f,
+    1.25f, 3.0f,
 };
 
 s16 D_09CEB820_game_sub[8] = {

@@ -32,17 +32,11 @@ typedef unsigned int u32;
 extern "C" {
 
 extern u16 D_089B70BC[][2];
-extern u16 D_089B70BE[][2];
 extern float D_089B70DC[];
 extern Vec D_089B70F0[];
 extern float D_089B71D0[];
 extern Vec D_089B7200[];
 extern float D_089B7240[][6];
-extern float D_089B7244[][6];
-extern float D_089B7248[][6];
-extern float D_089B724C[][6];
-extern float D_089B7250[][6];
-extern float D_089B7254[][6];
 extern float D_089B73C0[];
 extern float D_089B73CC[];
 
@@ -471,7 +465,7 @@ void func_088D2E18(Unk088CE05C *arg0, UnkObj_A_80 *arg1, Mtx *arg2, Mtx *arg3) {
         vec_set(&pull, 0.0f, D_089B70DC[arg0->unk6D4[i]->unk4], 0.0f, 0.0f);
         vec_add(&pull, pull, ofs);
         start = D_089B70BC[arg0->unk6D4[i]->unk0][0];
-        end = D_089B70BE[arg0->unk6D4[i]->unk0][0];
+        end = D_089B70BC[arg0->unk6D4[i]->unk0][1];
         if (end >= (u32)arg1->unk124) {
             continue;
         }
@@ -519,18 +513,18 @@ void func_088D2E18(Unk088CE05C *arg0, UnkObj_A_80 *arg1, Mtx *arg2, Mtx *arg3) {
                     if (c != -1) {
                         if (loc.x < D_089B7240[(s16) c][0]) {
                             loc.x = D_089B7240[(s16) c][0];
-                        } else if (loc.x > D_089B7244[(s16) c][0]) {
-                            loc.x = D_089B7244[(s16) c][0];
+                        } else if (loc.x > D_089B7240[(s16) c][1]) {
+                            loc.x = D_089B7240[(s16) c][1];
                         }
-                        if (loc.y < D_089B7248[(s16) c][0]) {
-                            loc.y = D_089B7248[(s16) c][0];
-                        } else if (loc.y > D_089B724C[(s16) c][0]) {
-                            loc.y = D_089B724C[(s16) c][0];
+                        if (loc.y < D_089B7240[(s16) c][2]) {
+                            loc.y = D_089B7240[(s16) c][2];
+                        } else if (loc.y > D_089B7240[(s16) c][3]) {
+                            loc.y = D_089B7240[(s16) c][3];
                         }
-                        if (loc.z < D_089B7250[(s16) c][0]) {
-                            loc.z = D_089B7250[(s16) c][0];
-                        } else if (loc.z > D_089B7254[(s16) c][0]) {
-                            loc.z = D_089B7254[(s16) c][0];
+                        if (loc.z < D_089B7240[(s16) c][4]) {
+                            loc.z = D_089B7240[(s16) c][4];
+                        } else if (loc.z > D_089B7240[(s16) c][5]) {
+                            loc.z = D_089B7240[(s16) c][5];
                         }
                     }
                 }

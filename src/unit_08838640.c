@@ -16,7 +16,7 @@ typedef unsigned short u16;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089AC8CE;
-extern u16 D_089AC8C6;
+extern u16 D_089AC8C4[];
 extern char D_0893B218[];
 extern Unk09CD0610 D_0893B318;
 extern Unk0893B0F4 D_0893B32C;
@@ -45,7 +45,7 @@ void func_08838640(Unk089CBBEC *arg0, char *arg1, s16 arg2, s16 arg3, s32 arg4) 
         box.unkA = 0xA;
         func_0882F580(arg0, &box, text, -1, 0xFF, 0);
         rec.unkA = 0xA;
-        func_0882FC50(arg0, &rec, func_0885151C(D_089CC438, D_089AC8C6), 0xFF);
+        func_0882FC50(arg0, &rec, func_0885151C(D_089CC438, D_089AC8C4[1]), 0xFF);
     } else {
         func_0882F580(arg0, &box, text, -1, 0xFF, 0);
         n = p->unk20;
@@ -53,7 +53,7 @@ void func_08838640(Unk089CBBEC *arg0, char *arg1, s16 arg2, s16 arg3, s32 arg4) 
             func_0882FB38(arg0, &box, (u8)sel, n, 0, 0);
         }
         func_0881B9A0(arg0, box.unkC, box.unkE, sel, p->unk1F, 9, p->unk12.unk1);
-        func_0882FC50(arg0, &D_0893B32C, func_0885151C(D_089CC438, D_089AC8C6), 0xFF);
+        func_0882FC50(arg0, &D_0893B32C, func_0885151C(D_089CC438, D_089AC8C4[1]), 0xFF);
         func_08838894(arg0, arg1, &p->unk12, (s16)D_0893B32C.unkC, D_0893B32C.unkE + D_0893B32C.unk10);
     }
 }

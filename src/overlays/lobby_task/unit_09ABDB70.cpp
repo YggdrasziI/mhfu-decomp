@@ -17,14 +17,13 @@ typedef struct Pair {
 
 extern "C" {
 
-extern Pair D_09B08A80_lobby_task[];
-extern Pair D_09B08A84_lobby_task[];
+extern f32 D_09B08A80_lobby_task[][2];
 
 void Unk089BB034::vfunc_34(f32 *a, f32 *b) {
     s32 i = this->unk1E8;
 
-    *a = D_09B08A80_lobby_task[i].a;
-    *b = D_09B08A84_lobby_task[i].a;
+    *a = D_09B08A80_lobby_task[i][0];
+    *b = D_09B08A80_lobby_task[i][1];
     *a *= this->unk220.x;
     *b *= this->unk220.z;
 }

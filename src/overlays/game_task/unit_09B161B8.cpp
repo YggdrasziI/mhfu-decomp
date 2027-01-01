@@ -22,12 +22,6 @@ extern Unk08A62C7C *D_08A62C7C;
 extern u16 D_09CE5008_game_sub[];
 extern u16 D_09CE5220_game_sub[];
 extern f32 D_09BE0210_game_task[];
-extern f32 D_09BE0214_game_task[];
-extern f32 D_09BE0218_game_task[];
-extern f32 D_09BE021C_game_task[];
-extern f32 D_09BE0220_game_task[];
-extern f32 D_09BE0224_game_task[];
-extern f32 D_09BE0228_game_task;
 extern f32 D_09BE022C_game_task;
 extern f32 D_09BE0230_game_task;
 extern f32 D_09BE02D0_game_task[];
@@ -145,9 +139,9 @@ void Unk089BC950::vfunc_88(unsigned short a1, unsigned short a2, unsigned char a
             switch (conv_id(this->unk29A)) {
             case 0x22:
                 i = 1;
-                vec_set(&this->unk200, D_09BE0228_game_task, D_09BE022C_game_task, D_09BE0230_game_task, 0.0f);
-                vec_set((Vec *)(&this->unk210), D_09BE0210_game_task[i * 6], D_09BE0214_game_task[i * 6], D_09BE0218_game_task[i * 6], 0.0f);
-                vec_set(&b, D_09BE021C_game_task[i * 6], D_09BE0220_game_task[i * 6], D_09BE0224_game_task[i * 6], 0.0f);
+                vec_set(&this->unk200, D_09BE0210_game_task[6], D_09BE022C_game_task, D_09BE0230_game_task, 0.0f);
+                vec_set((Vec *)(&this->unk210), D_09BE0210_game_task[i * 6], D_09BE0210_game_task[i * 6 + 1], D_09BE0210_game_task[i * 6 + 2], 0.0f);
+                vec_set(&b, D_09BE0210_game_task[i * 6 + 3], D_09BE0210_game_task[i * 6 + 4], D_09BE0210_game_task[i * 6 + 5], 0.0f);
                 this->unk1F4 = func_09AC8AF0_game_task(this, &this->unk200, &b);
                 break;
             case 0x64:

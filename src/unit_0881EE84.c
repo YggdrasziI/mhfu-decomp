@@ -63,8 +63,7 @@ extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 extern Offs7 D_089385B8;
-extern u16 D_089385C8[];
-extern u16 D_089385CA[];
+extern u16 D_089385C8[][2];
 extern s32 D_0893ABBC[];
 extern char D_08938478[];
 extern char D_08938548[];
@@ -77,7 +76,7 @@ extern u16 D_089AC8A4;
 extern u16 D_089AC8A6;
 extern u16 D_089AC8A8;
 extern u16 D_089AC8AA;
-extern u16 D_089AC8C6;
+extern u16 D_089AC8C4[];
 extern u16 D_089AC8E6;
 extern u16 D_089AC8EC[];
 extern u16 D_089AC8F4[];
@@ -89,7 +88,6 @@ extern u16 D_089AC920[];
 extern u16 D_089AC934[];
 extern u16 D_089AC944[];
 extern u16 D_089AC94A[];
-extern u16 D_089AC94C;
 extern u16 D_089AC954[];
 extern u16 D_089AC95E;
 extern u16 D_089AC960;
@@ -200,7 +198,7 @@ void func_0881EE84(Unk089CBBEC *a0v, Unk089CC438_4C0 *item, u16 px, u16 py, s32 
     func_08890E38(D_08A631A8, dim);
     sx0 = px;
     sy0 = py;
-    px = sx0 + D_089385C8[arg7 * 2];
+    px = sx0 + D_089385C8[arg7][0];
     py = sy0 + 8;
     switch (kind) {
     case 0: {
@@ -554,7 +552,7 @@ void func_0881EE84(Unk089CBBEC *a0v, Unk089CC438_4C0 *item, u16 px, u16 py, s32 
                     s32 yd = yb + 0x10;
 
                     func_08892148(D_08A631A8, x16 + 0x70 + offs[sel], yd, dim, D_08938478,
-                                  func_0885151C(D_089CC438, D_089AC94C));
+                                  func_0885151C(D_089CC438, D_089AC94A[1]));
                     func_08892148(D_08A631A8, x16 + 0x9A, yd, base, D_08938478,
                                   func_0885151C(D_089CC438, D_089AC94A[rec->unk13]));
                 }
@@ -581,7 +579,7 @@ void func_0881EE84(Unk089CBBEC *a0v, Unk089CC438_4C0 *item, u16 px, u16 py, s32 
         s16 sx = px;
         u16 yb;
 
-        func_08891474(D_08A631A8, sx, py, func_0885151C(D_089CC438, D_089AC8C6));
+        func_08891474(D_08A631A8, sx, py, func_0885151C(D_089CC438, D_089AC8C4[1]));
         yb = py + 0x10;
         if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
             if (item != 0) {
@@ -667,7 +665,7 @@ void func_0881EE84(Unk089CBBEC *a0v, Unk089CC438_4C0 *item, u16 px, u16 py, s32 
             y4 = yy + 0x40;
             func_08821D48(arg0, sx, y4, rec, all, add, 3, flag);
             func_08821D48(arg0, sx, yy + 0x50, rec, all, add, 4, flag);
-            px = px + D_089385CA[arg7 * 2];
+            px = px + D_089385C8[arg7][1];
             func_088920A8(D_08A631A8, px + 0x2A, sy, D_08938478, func_0885151C(D_089CC438, D_089AC962));
             sx = px;
             func_08821D48(arg0, sx, y1, rec, all, add, 5, flag);

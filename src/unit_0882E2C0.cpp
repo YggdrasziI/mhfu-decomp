@@ -26,9 +26,7 @@ typedef unsigned int u32;
 
 extern "C" {
 extern Unk0899D198 D_0899D198[];
-extern u8 D_0893AA5C[];
-extern u8 D_0893AA5D[];
-extern u8 D_0893AA5E[];
+extern u8 D_0893AA5C[][4];
 extern Unk08A62C54 *D_08A62C54;
 
 extern void func_08832B98(Unk089CBBEC *, s32);
@@ -55,8 +53,8 @@ void func_0882E2C0(Unk089CBBEC *p, u16 id, u16 x, u16 y, u16 k, u16 h, u8 mode, 
     }
     func_08832B98(p, 1);
     v = func_088303B8(p, e->unk5, k < 0x15);
-    func_0882C11C(p, x, y, (s16)k, (s16)h, D_0893AA5C[e->unk6 * 4], D_0893AA5D[e->unk6 * 4],
-                  D_0893AA5E[e->unk6 * 4], layer, v);
+    func_0882C11C(p, x, y, (s16)k, (s16)h, D_0893AA5C[e->unk6][0], D_0893AA5C[e->unk6][1],
+                  D_0893AA5C[e->unk6][2], layer, v);
     if (mode == 1) {
         if (e->unk4 & 1) {
             func_0882C11C(p, x, y, (s16)k, (s16)h, 0xFF, 0xFF, 0xFF, layer, k < 0x15 ? 0xEE : 0x84);

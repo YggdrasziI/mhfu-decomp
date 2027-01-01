@@ -34,12 +34,8 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 extern Unk089CC438 *D_089CC438;
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern f32 D_09CF8E20_game_sub[];
-extern Pt D_09CF8E24_game_sub[];
-extern f32 D_09CF8E28_game_sub[];
-extern f32 D_09CF8E38_game_sub[];
-extern f32 D_09CF8E3C_game_sub[];
-extern f32 D_09CF8E40_game_sub[];
+extern f32 D_09CF8E20_game_sub[][3];
+extern f32 D_09CF8E38_game_sub[][3];
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
@@ -128,13 +124,13 @@ void Unk089BE450::vfunc_14() {
     o->unk36 = 0;
     *(s32 *)&o->unk38 = 0;
     if ((s32)((D_089CC438->unk6AF14 & 2) != 0) != 0) {
-        o->unk40.x = D_09CF8E20_game_sub[o->unk3C * 3];
-        o->unk40.y = D_09CF8E24_game_sub[o->unk3C].y;
-        o->unk40.z = D_09CF8E28_game_sub[o->unk3C * 3];
+        o->unk40.x = D_09CF8E20_game_sub[o->unk3C][0];
+        o->unk40.y = D_09CF8E20_game_sub[o->unk3C][1];
+        o->unk40.z = D_09CF8E20_game_sub[o->unk3C][2];
     } else {
-        o->unk40.x = D_09CF8E38_game_sub[o->unk3C * 3];
-        o->unk40.y = D_09CF8E3C_game_sub[o->unk3C * 3];
-        o->unk40.z = D_09CF8E40_game_sub[o->unk3C * 3];
+        o->unk40.x = D_09CF8E38_game_sub[o->unk3C][0];
+        o->unk40.y = D_09CF8E38_game_sub[o->unk3C][1];
+        o->unk40.z = D_09CF8E38_game_sub[o->unk3C][2];
     }
     if (D_089CC438->unk419 & 2) {
         for (i = 0; i < 20; i++) {
@@ -212,8 +208,8 @@ void Unk089BE450::vfunc_18() {
     case 1:
         this->unk40.y += this->unk38;
         this->unk38 += -20.0f;
-        if (this->unk40.y <= D_09CF8E24_game_sub[this->unk3C].y - 1750.0f) {
-            this->unk40.y = D_09CF8E24_game_sub[this->unk3C].y - 1750.0f;
+        if (this->unk40.y <= D_09CF8E20_game_sub[this->unk3C][1] - 1750.0f) {
+            this->unk40.y = D_09CF8E20_game_sub[this->unk3C][1] - 1750.0f;
             this->unk38 *= -0.2f;
             this->unk34 = this->unk34 + 1;
             func_08812F18(D_089CBBE4, 5, &this->unk40);
@@ -224,8 +220,8 @@ void Unk089BE450::vfunc_18() {
         if (this->unk35 < 3) {
             this->unk40.y += this->unk38;
             this->unk38 += -20.0f;
-            if (this->unk40.y <= D_09CF8E24_game_sub[this->unk3C].y - 1750.0f) {
-                this->unk40.y = D_09CF8E24_game_sub[this->unk3C].y - 1750.0f;
+            if (this->unk40.y <= D_09CF8E20_game_sub[this->unk3C][1] - 1750.0f) {
+                this->unk40.y = D_09CF8E20_game_sub[this->unk3C][1] - 1750.0f;
                 this->unk38 *= -0.2f;
                 this->unk35 = this->unk35 + 1;
             }
@@ -261,9 +257,9 @@ void Unk089BE450::vfunc_18() {
         break;
     case 3:
         this->unk40.y += 29.166666f;
-        if (this->unk40.y > D_09CF8E24_game_sub[this->unk3C].y) {
+        if (this->unk40.y > D_09CF8E20_game_sub[this->unk3C][1]) {
             this->unk34 = this->unk34 + 1;
-            this->unk40.y = D_09CF8E24_game_sub[this->unk3C].y;
+            this->unk40.y = D_09CF8E20_game_sub[this->unk3C][1];
             this->unk36 = 0;
         }
         break;

@@ -19,7 +19,7 @@ typedef struct Flag {
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Unk09BC7E90 D_09BC7F20_game_task[];
-extern Flag D_09BCCA8A_game_task[];
+extern u8 D_09BCCA88_game_task[][8];
 
 void func_09AD3370_game_task(Unk09AC46B0 *p) {
     Unk09BC7E90 *e = &D_09BC7F20_game_task[D_09BB89B0_game_task[p->unk1E8].unk14C[2]];
@@ -31,7 +31,7 @@ void func_09AD3370_game_task(Unk09AC46B0 *p) {
         d = e->unk10;
     }
     p->unk498 -= d;
-    if (D_09BCCA8A_game_task[D_09BB89B0_game_task[p->unk1E8].unk152].b0 != 0) {
+    if (D_09BCCA88_game_task[D_09BB89B0_game_task[p->unk1E8].unk152][2] != 0) {
         if (p->unk498 < 0) {
             p->unk498 = 0;
         }

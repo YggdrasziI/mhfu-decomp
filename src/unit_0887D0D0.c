@@ -20,9 +20,7 @@ typedef unsigned short u16;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089A872C[];
-extern u8 D_089A8708[10][3];
-extern u8 D_089A8709[10][3];
-extern u8 D_089A870A[10][3];
+extern u8 D_089A8708[][3];
 extern u8 D_089A8728;
 extern u8 D_089A8729;
 extern u8 D_089A872A;
@@ -35,9 +33,7 @@ extern s32 func_0887E320(Unk08A62CB4 *);
 
 /* The first loop covers 90 halfword pairs; its bound is written `i <= 0x59`
  * (test in $at). The structure pointer is reloaded inside the loop body so
- * the unrolled remainder adds index + base. splat names the field addresses
- * D_089A8709, D_089A870A, D_089A8729 and D_089A872A: they are their own
- * externs. */
+ * the unrolled remainder adds index + base. */
 void func_0887D0D0(Unk08A62CB4 *arg0) {
     u8 i;
     s32 j;
@@ -62,9 +58,9 @@ void func_0887D0D0(Unk08A62CB4 *arg0) {
     v = (func_0886A35C(D_08A62C7C, 1) - func_0886A35C(g, 0) - 1) / 1800;
     if (v < D_089A8708[lvl][0]) {
         r = D_089A8728;
-    } else if (v < D_089A8709[lvl][0]) {
+    } else if (v < D_089A8708[lvl][1]) {
         r = D_089A8729;
-    } else if (v < D_089A870A[lvl][0]) {
+    } else if (v < D_089A8708[lvl][2]) {
         r = D_089A872A;
     } else {
         r = 0;

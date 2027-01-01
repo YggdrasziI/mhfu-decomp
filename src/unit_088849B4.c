@@ -8,9 +8,7 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-extern f32 D_089AA35C[];
-extern f32 D_089AA360[];
-extern f32 D_089AA364[];
+extern f32 D_089AA35C[][3];
 extern s32 *D_089AB710[];
 extern s32 D_089AB7F8[];
 extern s32 D_089AB83C[];
@@ -52,8 +50,8 @@ s32 func_088849B4(Unk08A62D8C *arg0, f32 *pos, s32 kind) {
     if (arg0->unk5623E0 == 0) {
         return 0;
     }
-    step = D_089AA360[kind * 3];
-    limit = D_089AA364[kind * 3];
+    step = D_089AA35C[kind][1];
+    limit = D_089AA35C[kind][2];
     if (kind == 0x11) {
         tbl = D_089AB7F8;
     } else if (kind == 0x20) {
@@ -81,7 +79,7 @@ s32 func_088849B4(Unk08A62D8C *arg0, f32 *pos, s32 kind) {
             return 0;
         }
     }
-    if (dist < D_089AA35C[kind * 3]) {
+    if (dist < D_089AA35C[kind][0]) {
         return 0x7F;
     }
     n = func_08897D28(dist / step);

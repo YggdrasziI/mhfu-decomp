@@ -28,9 +28,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B05560_lobby_task[];
 extern s32 D_089B81F8[];
 extern s16 D_089B82E4[][8];
-extern u8 D_089B8344[];
-extern u8 D_089B8345[];
-extern u8 D_089B8346[];
+extern u8 D_089B8344[][3];
 extern char D_089B8588[];
 
 extern void func_08825DA8(Unk089CBBEC *);
@@ -67,9 +65,9 @@ void func_088FA6D8(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     func_08890E38(D_08A631A8, 0);
     func_08890E38(D_08A631A8, 5);
     func_08827918(D_089CBBEC, 0x9A, 0x11, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[15]), 0xE, 0x10);
-    r = D_089B8344[arg2 * 3];
-    g = D_089B8345[arg2 * 3];
-    b = D_089B8346[arg2 * 3];
+    r = D_089B8344[arg2][0];
+    g = D_089B8344[arg2][1];
+    b = D_089B8344[arg2][2];
     mask = 1;
     if (arg0->unkF != 0) {
         mask <<= 24;

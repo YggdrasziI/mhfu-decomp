@@ -13,8 +13,7 @@ typedef signed char s8;
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern s8 D_09A60C08_option_task[];
-extern s8 D_09A60C09_option_task[];
+extern s8 D_09A60C08_option_task[][2];
 extern void func_08880864(Unk08A62D8C *, s32);
 extern void func_08880874(Unk08A62D8C *, s32);
 extern void func_08882AEC(Unk08A62D8C *, s32, s32);
@@ -44,12 +43,12 @@ void Unk089BAC0C::func_09A5FB60_option_task(s32 idx, s32 delta) {
     } else {
         *p += (s8)delta;
         if (delta > 0) {
-            if (*p > D_09A60C09_option_task[idx * 2]) {
-                *p = D_09A60C08_option_task[idx * 2];
+            if (*p > D_09A60C08_option_task[idx][1]) {
+                *p = D_09A60C08_option_task[idx][0];
             }
         } else {
-            if (*p < D_09A60C08_option_task[idx * 2]) {
-                *p = D_09A60C09_option_task[idx * 2];
+            if (*p < D_09A60C08_option_task[idx][0]) {
+                *p = D_09A60C08_option_task[idx][1];
             }
         }
     }

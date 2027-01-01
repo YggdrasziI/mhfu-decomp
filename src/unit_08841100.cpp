@@ -31,9 +31,6 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u8 D_08938858[];
 extern u8 D_08938860[][4];
-extern u8 D_08938861[][4];
-extern u8 D_08938862[][4];
-extern u8 D_08938863[][4];
 
 extern void func_08842D3C(Unk089CBBEC *);
 extern void func_088428EC(Unk089CBBEC *);
@@ -133,8 +130,8 @@ void func_08841100(Unk089CBBEC *arg0) {
         ang = phase;
         ang = 9.58737992e-05f * (float) ang;
         s = sin_vfpu(ang);
-        func_0882B94C(arg0, 0x3C, 0x1D, D_08938860[k][0], D_08938861[k][0], D_08938862[k][0],
-                      (u8) (((s8) (64.0f * s) + 0x40) & D_08938863[k][0]), 9);
+        func_0882B94C(arg0, 0x3C, 0x1D, D_08938860[k][0], D_08938860[k][1], D_08938860[k][2],
+                      (u8) (((s8) (64.0f * s) + 0x40) & D_08938860[k][3]), 9);
     }
 }
 

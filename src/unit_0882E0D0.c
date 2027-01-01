@@ -18,9 +18,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk0899D198 D_0899D198[];
-extern u8 D_0893AA5C[];
-extern u8 D_0893AA5D[];
-extern u8 D_0893AA5E[];
+extern u8 D_0893AA5C[][4];
 
 extern u8 func_088269C0(Unk089CBBEC *, u16);
 extern s32 func_088303B8(Unk089CBBEC *, s32, s32);
@@ -46,9 +44,9 @@ void func_0882E0D0(Unk089CBBEC *arg0, u16 idx, u16 x, u16 y, u16 w, u16 h, s8 mo
             }
         }
         v = func_088303B8(arg0, D_0899D198[idx].unk5, w < 21);
-        r = D_0893AA5C[col * 4];
-        g = D_0893AA5D[col * 4];
-        b = D_0893AA5E[col * 4];
+        r = D_0893AA5C[col][0];
+        g = D_0893AA5C[col][1];
+        b = D_0893AA5C[col][2];
         if (mode == 0) {
             func_0882BE60(arg0, x, y, w, h, r, g, b, v);
         } else {

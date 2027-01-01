@@ -13,8 +13,7 @@ extern "C" {
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk08A631A0 *D_08A631A0;
-extern f32 D_09CEB7F8_game_sub[];
-extern f32 D_09CEB7FC_game_sub[];
+extern f32 D_09CEB7F8_game_sub[][2];
 
 void Unk089BDDA0::func_09C78DF8_game_sub(Unk089BDDA0_60 *p)
 {
@@ -23,8 +22,8 @@ void Unk089BDDA0::func_09C78DF8_game_sub(Unk089BDDA0_60 *p)
     p->unk32 = -9;
     p->unk30 = func_088900C4(D_08A631A0, 1) & 0x1F;
     i = (s32)func_088900C4(D_08A631A0, 1) % 5;
-    p->unk0.x = D_09CEB7F8_game_sub[i * 2];
-    p->unk0.y = D_09CEB7FC_game_sub[i * 2];
+    p->unk0.x = D_09CEB7F8_game_sub[i][0];
+    p->unk0.y = D_09CEB7F8_game_sub[i][1];
     p->unk0.z = 1.0f;
     p->unk10.x = 0.015000001f * (f32)((s32)(func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
     p->unk10.y = 0.005f * (f32)(s32)(func_088900C4(D_08A631A0, 1) & 0x3FF);

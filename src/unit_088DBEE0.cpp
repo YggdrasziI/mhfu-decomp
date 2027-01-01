@@ -28,8 +28,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern u16 D_089A989C[];
-extern u16 D_089A989E[];
+extern u16 D_089A989C[][2];
 extern Pair D_089AA140[][17];
 extern Pair D_089AA142[][17];
 
@@ -72,8 +71,8 @@ s32 func_088DBF3C(Unk09A4F0C4 *arg0, s32 arg1) {
             return 1;
         }
         id = func_08851F20((Unk089CC438 *)g, arg1);
-        a[0] = D_089A989C[id * 2];
-        b[0] = D_089A989E[id * 2];
+        a[0] = D_089A989C[id][0];
+        b[0] = D_089A989C[id][1];
         if (id == 0x6F || id == 0xAA) {
             if (rec->unk10[0] == 0) {
                 a[1] = 0x129E;

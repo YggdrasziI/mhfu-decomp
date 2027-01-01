@@ -16,8 +16,7 @@
 typedef int s32;
 typedef float f32;
 
-extern f32 D_089AB884[];
-extern f32 D_089AB888[];
+extern f32 D_089AB880[][3];
 extern s32 *D_089ABCE0[];
 
 extern f32 func_08897D28(f32);
@@ -45,8 +44,8 @@ s32 func_08884CE4(Unk08A62D8C *arg0, f32 *arg1, f32 *arg2, s32 idx, s32 mode) {
     s32 *tbl;
     s32 v;
 
-    step = D_089AB884[idx * 3];
-    max = D_089AB888[idx * 3];
+    step = D_089AB880[idx][1];
+    max = D_089AB880[idx][2];
     tbl = D_089ABCE0[idx];
     if (mode == 1) {
         d = vec_dist(arg1, arg2);

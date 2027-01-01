@@ -61,7 +61,6 @@ extern char D_089384E0;
 extern char D_08938540;
 extern char D_08938548;
 extern u16 D_089AC834[];
-extern u16 D_089AC836;
 extern u16 D_089AC838;
 extern u16 D_089AC83A;
 extern u16 D_089AC83C;
@@ -150,10 +149,10 @@ void func_088172D8(Unk089CBBEC *arg0) {
         if (arg0->unk5B8 > 0) {
             switch (arg0->unk5B8) {
             case 2:
-                func_0882FC50(arg0, &D_089384E0, func_0885151C(D_089CC438, D_089AC836), 0xFF);
+                func_0882FC50(arg0, &D_089384E0, func_0885151C(D_089CC438, D_089AC834[1]), 0xFF);
                 break;
             default:
-                func_0882FC50(arg0, &D_08938490, func_0885151C(D_089CC438, D_089AC836), 0xFF);
+                func_0882FC50(arg0, &D_08938490, func_0885151C(D_089CC438, D_089AC834[1]), 0xFF);
                 break;
             }
             if (arg0->unk5B8 == 1) {

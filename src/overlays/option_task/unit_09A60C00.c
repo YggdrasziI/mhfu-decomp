@@ -14,13 +14,9 @@ u32 D_09A60C00_option_task[2] __attribute__((aligned(8))) = {
     0x00000000, 0x00000000,
 };
 
-s8 D_09A60C08_option_task[1] = {
-    0,
-};
-
-s8 D_09A60C09_option_task[15] __attribute__((aligned(1))) = {
-    0, 1, 3, 0, 7, 0, 7, 0,
-    1, 0, 1, 0, 1, 0, 0,
+s8 D_09A60C08_option_task[16] = {
+    0, 0, 1, 3, 0, 7, 0, 7, 0, 1, 0, 1,
+    0, 1, 0, 0,
 };
 
 u16 *D_09A60C18_option_task[10] = {

@@ -137,3 +137,22 @@ D_09C014C8_game_task = 0x09C014C8; // size:0x120
 // Pieces of tables, and variables of other modules, as the C names them.
 D_09BC8400_game_task = 0x09BC8400;
 D_09BC861C_game_task = 0x09BC861C;
+
+// Tables of records: one variable each, their columns are not names of their own.
+D_09BB73D0_game_task = 0x09BB73D0; // size:0x50
+D_09BB7422_game_task = 0x09BB7422; // size:0x8E
+D_09BB74F0_game_task = 0x09BB74F0; // size:0x16
+D_09BB7538_game_task = 0x09BB7538; // size:0x4
+D_09BB76A0_game_task = 0x09BB76A0; // size:0x10
+D_09BB7710_game_task = 0x09BB7710; // size:0x18
+D_09BB7728_game_task = 0x09BB7728; // size:0x18
+D_09BB7740_game_task = 0x09BB7740; // size:0x48
+D_09BCCA88_game_task = 0x09BCCA88; // size:0x2D0
+D_09BE0210_game_task = 0x09BE0210; // size:0x1C
+D_09BE0240_game_task = 0x09BE0240; // size:0x30
+D_09BE0270_game_task = 0x09BE0270; // size:0x60
+D_09BE6C60_game_task = 0x09BE6C60; // size:0x50
+D_09BF60B8_game_task = 0x09BF60B8; // size:0x28
+D_09BFED58_game_task = 0x09BFED58; // size:0x10
+D_09C0B320_game_task = 0x09C0B320; // size:0x20
+D_09C0B340_game_task = 0x09C0B340; // size:0x10

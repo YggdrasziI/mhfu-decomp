@@ -51,7 +51,6 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern f32 D_09BE6C50_game_task[];
 extern f32 D_09BE6C60_game_task[];
-extern f32 D_09BE6C64_game_task[];
 extern char D_09BE6CB0_game_task[];
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
@@ -1289,7 +1288,7 @@ void func_09B23240_game_task(Unk089BCB48 *o, s32 a1) {
         ang.x = 0;
         ang.y = o->unk1F4;
         in.x = D_09BE6C60_game_task[i];
-        in.z = D_09BE6C64_game_task[i];
+        in.z = D_09BE6C60_game_task[i + 1];
         in.y = 0;
         ang.z = 0;
         func_09AB9F78_game_task(&fa, &ang);

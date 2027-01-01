@@ -71,8 +71,7 @@ extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
-extern s16 D_09B0DC88_lobby_task[20][2];
-extern s16 D_09B0DC8A_lobby_task[20][2];
+extern s16 D_09B0DC88_lobby_task[][2];
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
@@ -500,7 +499,7 @@ void Unk089BB1AC::func_09AFA0B8_lobby_task(s32 i) {
     this->unk1C0[i].unk8 = 0.0523598827f;
     this->unk1C0[i].unkC = (f32)D_09B0DC88_lobby_task[i][0] + ((f32)(func_088900C4(D_08A631A0, 1) % 20) - 10.0f);
     this->unk1C0[i].unk10 = 100.0f + (f32)(func_088900C4(D_08A631A0, 1) % 10);
-    this->unk1C0[i].unk2 = D_09B0DC8A_lobby_task[i][0] * 3 + func_088900C4(D_08A631A0, 1) % 20;
+    this->unk1C0[i].unk2 = D_09B0DC88_lobby_task[i][1] * 3 + func_088900C4(D_08A631A0, 1) % 20;
 }
 
 /* func_09AFA238_lobby_task */

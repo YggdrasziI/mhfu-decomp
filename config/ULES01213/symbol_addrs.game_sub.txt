@@ -39,3 +39,20 @@ D_09CCFF38_game_sub = 0x09CCFF38; // size:0x28
 D_09CCFF88_game_sub = 0x09CCFF88; // type:u32 size:0x28
 D_09CD05E8_game_sub = 0x09CD05E8; // size:0x28
 D_09CD0640_game_sub = 0x09CD0640; // size:0x14
+
+// Tables of records: one variable each, their columns are not names of their own.
+D_09CCF876_game_sub = 0x09CCF876; // size:0x4
+D_09CD3388_game_sub = 0x09CD3388; // size:0x20
+D_09CE7030_game_sub = 0x09CE7030; // size:0x58
+D_09CE9E48_game_sub = 0x09CE9E48; // size:0x18
+D_09CE9E60_game_sub = 0x09CE9E60; // size:0x10
+D_09CE9E70_game_sub = 0x09CE9E70; // size:0x10
+D_09CEABE8_game_sub = 0x09CEABE8; // size:0x18
+D_09CEB7F8_game_sub = 0x09CEB7F8; // size:0x28
+D_09CF2BF0_game_sub = 0x09CF2BF0; // size:0x10
+D_09CF8E20_game_sub = 0x09CF8E20; // size:0x18
+D_09CF8E38_game_sub = 0x09CF8E38; // size:0x18
+D_09CF9468_game_sub = 0x09CF9468; // size:0x8
+D_09CF9770_game_sub = 0x09CF9770; // size:0x8
+D_09CF9778_game_sub = 0x09CF9778; // size:0x4C
+D_09CF9828_game_sub = 0x09CF9828; // size:0x60

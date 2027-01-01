@@ -5,7 +5,7 @@
 
 /* func_0885F194: for an item of kind 0-4, converts the record word at +8
  * (unsigned) to float, scales it by the pair selected by func_0885F068
- * (factor at D_08979720 + i * 8, offset at D_08979724 + i * 8) and returns
+ * (factor at D_08979720 + i * 8, offset at + 4 of the same pair) and returns
  * the result as an unsigned integer; 0 for other kinds or a negative index.
  */
 
@@ -23,8 +23,7 @@ typedef struct {
     char pad[4];
 } F8;
 
-extern F8 D_08979720[];
-extern F8 D_08979724[];
+extern float D_08979720[][2];
 
 extern s32 func_0885F068(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1);
 
@@ -43,5 +42,5 @@ u32 func_0885F194(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
     if (i < 0) {
         return 0;
     }
-    return (u32)(v * D_08979720[i].f + D_08979724[i].f);
+    return (u32)(v * D_08979720[i][0] + D_08979720[i][1]);
 }

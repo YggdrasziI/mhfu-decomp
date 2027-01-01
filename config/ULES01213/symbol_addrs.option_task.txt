@@ -1,0 +1,4 @@
+// Names of option_task.ovl only.
+
+// Tables of records: one variable each, their columns are not names of their own.
+D_09A60C08_option_task = 0x09A60C08; // size:0x10

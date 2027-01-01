@@ -33,7 +33,6 @@ extern char D_09B0AE20_lobby_task[];
 extern char D_09B0AED8_lobby_task[];
 extern s8 D_0893AF2C[];
 extern u16 D_089AC834[];
-extern u16 D_089AC836;
 extern u16 D_089AC838;
 extern u16 D_089AC83A;
 extern u16 D_089AC83C;
@@ -116,7 +115,7 @@ void Unk09B22D70_A888::func_09AE3D30_lobby_task() {
             break;
         }
     case 2:
-        func_0882FC50(D_089CBBEC, &D_09B0AE40_lobby_task, SYS(D_089AC836), 0xFF);
+        func_0882FC50(D_089CBBEC, &D_09B0AE40_lobby_task, SYS(D_089AC834[1]), 0xFF);
         if (this->unk39 == 2) {
             func_088915B0(D_08A631A8, (s16)(D_09B0AE4C_lobby_task.x + D_09B0AE50_lobby_task * 3 + shift[lang]), (s16)D_09B0AE4C_lobby_task.y, 3, D_09B0AE20_lobby_task, SYS(D_089AC846));
             if ((u8)this->func_09ADF580_lobby_task(this->unk8A, d->unk2F88[this->unk40[0]].unk0, 0) == 1) {

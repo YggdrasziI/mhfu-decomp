@@ -21,8 +21,7 @@ typedef struct Off {
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s16 D_09D588C8_em75[];
-extern Off D_09D588E0_em75[];
-extern Off D_09D588E4_em75[]; /* D_09D588E0_em75 + 4: the z column */
+extern f32 D_09D588E0_em75[][2];
 extern s8 *D_09D589E0_em75[];
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
@@ -107,7 +106,7 @@ void func_09D2D818_em75(Unk089BB69C *o, s32 arg1) {
             e = D_09D589E0_em75[(s8)arg1] + o->unk1D6;
             func_08865F24(o, &pos, 2);
             n = o->unk1D6 & 7;
-            vec_set(&v, D_09D588E0_em75[e[0]].x, 0.0f, D_09D588E4_em75[e[0]].x, 0.0f);
+            vec_set(&v, D_09D588E0_em75[e[0]][0], 0.0f, D_09D588E0_em75[e[0]][1], 0.0f);
             vec_rot_y(&v, ANG(o->unk1F4));
             vec_add(&pos, &v);
             seed = o->unk322;

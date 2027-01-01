@@ -564,21 +564,9 @@ extern char D_09D3CFB8_em20[];
 extern char D_09D3CFC0_em20[];
 extern char D_09D3CFC8_em20[];
 
-s16 D_09D30400_em20[1] __attribute__((aligned(8))) = {
-    0,
-};
-
-s16 D_09D30402_em20[1] __attribute__((aligned(2))) = {
-    0,
-};
-
-s16 D_09D30404_em20[1] = {
-    0,
-};
-
-s16 D_09D30406_em20[13] __attribute__((aligned(2))) = {
-    0, 2, 0, 3, 4, 1, 4, 3,
-    1, 1, 1, 5, 0,
+s16 D_09D30400_em20[16] __attribute__((aligned(8))) = {
+    0, 0, 0, 0, 2, 0, 3, 4,
+    1, 4, 3, 1, 1, 1, 5, 0,
 };
 
 UnkRec88_B D_09D30420_em20 = {
@@ -1994,12 +1982,8 @@ void *D_09D325B0_em20[16] = {
     0, 0, &D_09D324B0_em20, 0,
 };
 
-u16 D_09D325F0_em20[1] = {
-    0x0020,
-};
-
-u16 D_09D325F2_em20[7] __attribute__((aligned(2))) = {
-    0x038E, 0x0024, 0xF8E5, 0x0020, 0xFC73, 0x0020, 0x2AAB,
+u16 D_09D325F0_em20[8] = {
+    0x0020, 0x038E, 0x0024, 0xF8E5, 0x0020, 0xFC73, 0x0020, 0x2AAB,
 };
 
 u16 D_09D32600_em20[12] = {

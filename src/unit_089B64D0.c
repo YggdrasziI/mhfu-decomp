@@ -10,13 +10,9 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-f32 D_089B64D0[1] = {
-    0.0f,
-};
-
-f32 D_089B64D4[7] = {
-    0.0f, 8e+01f, 8e+01f, -8e+01f,
-    8e+01f, 0.0f, 1.2e+02f,
+f32 D_089B64D0[8] = {
+    0.0f, 0.0f, 8e+01f, 8e+01f,
+    -8e+01f, 8e+01f, 0.0f, 1.2e+02f,
 };
 
 s16 D_089B64F0[6] = {

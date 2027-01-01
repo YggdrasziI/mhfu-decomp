@@ -11,8 +11,7 @@ typedef int s32;
 typedef float f32;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern f32 D_089AA35C[];
-extern f32 D_089AA364[];
+extern f32 D_089AA35C[][3];
 
 extern void func_08883384(Unk08A62D8C *);
 extern s32 func_088849B4(Unk08A62D8C *, f32 *, s32);
@@ -48,7 +47,7 @@ void func_08884E44(Unk08A62D8C *arg0, f32 *arg1, s32 arg2, s32 *arg3, s32 *arg4)
     f32 max;
     f32 d;
 
-    max = D_089AA364[arg2 * 3];
+    max = D_089AA35C[arg2][2];
     func_08883384(arg0);
     *arg3 = func_088849B4(arg0, arg1, arg2);
     vec_dist(arg1, (f32 *)(arg0->unk5623F0), &dist);
@@ -64,7 +63,7 @@ void func_08884E44(Unk08A62D8C *arg0, f32 *arg1, s32 arg2, s32 *arg3, s32 *arg4)
             return;
         }
     }
-    if (d < D_089AA35C[arg2 * 3]) {
+    if (d < D_089AA35C[arg2][0]) {
         *arg4 = 0x40;
         *arg3 = 0x7F;
         return;

@@ -38,10 +38,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern char D_09CF2B58_game_sub[];
 extern char D_09CF2CA0_game_sub[];
-extern u8 D_09CF2BF0_game_sub[];
-extern u8 D_09CF2BF1_game_sub[];
-extern u8 D_09CF2BF2_game_sub[];
-extern u8 D_09CF2BF3_game_sub[];
+extern u8 D_09CF2BF0_game_sub[][4];
 extern char *D_09CF2F98_game_sub[];
 
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
@@ -150,10 +147,10 @@ void Unk089BDF58::vfunc_10(Unk09D19760_19BC0 *a1) {
         rot.z = ANG(p->unk3E);
         order = 3;
         idx = this->unk2B;
-        r = D_09CF2BF0_game_sub[idx * 4];
-        g = D_09CF2BF1_game_sub[idx * 4];
-        b = D_09CF2BF2_game_sub[idx * 4];
-        ua = D_09CF2BF3_game_sub[idx * 4];
+        r = D_09CF2BF0_game_sub[idx][0];
+        g = D_09CF2BF0_game_sub[idx][1];
+        b = D_09CF2BF0_game_sub[idx][2];
+        ua = D_09CF2BF0_game_sub[idx][3];
         rgb = r | (g << 8) | (b << 16);
         col.w = rgb | ((u8)(u32)((f32)ua * p->unk30) << 24);
         break;

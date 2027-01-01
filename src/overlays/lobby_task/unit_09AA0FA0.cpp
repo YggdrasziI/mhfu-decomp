@@ -19,8 +19,7 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern u16 D_09B04E60_lobby_task;
-extern u16 D_09B04E62_lobby_task;
+extern u16 D_09B04E60_lobby_task[];
 
 extern "C" {
 extern u8 func_08826EF4(Unk089CBBEC *, UnkObj_A *, Unk089CC438_4C0 *);
@@ -45,13 +44,13 @@ extern "C" void func_09AA0FA0_lobby_task(Unk09B23698 *arg0) {
                 arg0->unk4C &= ~0x10;
                 arg0->unk36 = 0;
                 arg0->unk38 = 0;
-                arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E60_lobby_task);
+                arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E60_lobby_task[0]);
                 break;
             case 1:
                 arg0->unk4C &= ~0x10;
                 arg0->unk36 = 0;
                 arg0->unk38 = (u8)func_088303E8(D_089CBBEC, (char *)&arg0->unk52, 0x10, (char *)&arg0->unk5E);
-                arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E60_lobby_task);
+                arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E60_lobby_task[0]);
                 break;
             case 2:
                 arg0->unk4C |= 0x10;
@@ -66,13 +65,13 @@ extern "C" void func_09AA0FA0_lobby_task(Unk09B23698 *arg0) {
                 arg0->unk4C &= ~0x10;
                 arg0->unk36 = 0;
                 arg0->unk38 = 0;
-                arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E62_lobby_task);
+                arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E60_lobby_task[1]);
                 break;
             case 1:
                 arg0->unk4C &= ~0x10;
                 arg0->unk36 = 0;
                 arg0->unk38 = (u8)func_088303E8(D_089CBBEC, (char *)&arg0->unk52, 0x10, (char *)&arg0->unk5E);
-                arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E62_lobby_task);
+                arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E60_lobby_task[1]);
                 break;
             case 2:
                 arg0->unk4C |= 0x10;

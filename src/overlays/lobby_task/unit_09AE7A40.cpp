@@ -22,8 +22,7 @@ typedef struct {
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
-extern const volatile Pos D_09B0B0C0_lobby_task[];
-extern const volatile Pos D_09B0B0C2_lobby_task[];
+extern const volatile s16 D_09B0B0C0_lobby_task[][2];
 
 extern void func_08832CE4(Unk089CBBEC *, s16, s16, s32, s32, s32);
 
@@ -32,9 +31,9 @@ void Unk09B22D70_A888::func_09AE7A40_lobby_task(u8 sel) {
     s16 n = this->unk58;
 
     if (n != 9999) {
-        s16 x = D_09B0B0C0_lobby_task[sel].v;
+        s16 x = D_09B0B0C0_lobby_task[sel][0];
         s32 m = n + 1;
-        s16 y = D_09B0B0C2_lobby_task[sel].v;
+        s16 y = D_09B0B0C0_lobby_task[sel][1];
 
         m -= this->unk57;
         func_08832CE4(D_089CBBEC, x, y, n, m, 0);

@@ -16,7 +16,6 @@ typedef float f32;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B05090_lobby_task[];
-extern u16 D_09B05092_lobby_task;
 
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890DFC(Unk08A631A8 *, s16, s16);
@@ -41,7 +40,7 @@ void func_09AE8338_lobby_task(Unk09B22D70_A888 *self, s32 alt) {
                       self->unk48_0);
     } else {
         func_08890E38(D_08A631A8, 0);
-        func_0889134C(D_08A631A8, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05092_lobby_task));
+        func_0889134C(D_08A631A8, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05090_lobby_task[1]));
     }
     func_09AE6AC0_lobby_task(self);
 }

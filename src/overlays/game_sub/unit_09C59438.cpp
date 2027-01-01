@@ -39,9 +39,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_09CE5558_game_sub[];
 extern char D_09CE55A0_game_sub[];
 extern char D_09CE55C8_game_sub[];
-extern u8 D_09CD3388_game_sub[];
-extern u8 D_09CD3389_game_sub[];
-extern u8 D_09CD338A_game_sub[];
+extern u8 D_09CD3388_game_sub[][4];
 
 extern s32 func_09C34250_game_sub(Unk09D19760 *a0, u8 id);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
@@ -450,9 +448,9 @@ void Unk089BDBC0::vfunc_10(Unk09D19760_19BC0 *arg1) {
         a = ((u8 *)&col)[3];
     } else {
         if (idx >= 0) {
-            r = D_09CD3388_game_sub[idx * 4];
-            g = D_09CD3389_game_sub[idx * 4];
-            b = D_09CD338A_game_sub[idx * 4];
+            r = D_09CD3388_game_sub[idx][0];
+            g = D_09CD3388_game_sub[idx][1];
+            b = D_09CD3388_game_sub[idx][2];
         }
         a = 0xFF;
     }

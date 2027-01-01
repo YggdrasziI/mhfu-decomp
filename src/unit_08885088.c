@@ -12,15 +12,14 @@ typedef struct {
     f32 pad[2];
 } Ent12;
 
-extern Ent12 D_089AB880[];
-extern Ent12 D_089AB888[];
+extern f32 D_089AB880[][3];
 extern Unk08A62D84 *D_08A62D84;
 
 extern s32 func_08884CE4(Unk08A62D8C *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4);
 extern s32 func_0887FBBC(Unk08A62D84 *);
 
 void func_08885088(Unk08A62D8C *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4, s32 arg5) {
-    f32 lim = D_089AB888[arg3].v;
+    f32 lim = D_089AB880[arg3][2];
     f32 d;
     f32 *pd;
     f32 x;
@@ -54,7 +53,7 @@ void func_08885088(Unk08A62D8C *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4,
             return;
         }
     }
-    if (x < D_089AB880[arg3].v) {
+    if (x < D_089AB880[arg3][0]) {
         *arg4 = 0;
     }
 }

@@ -19,8 +19,6 @@ typedef struct {
 
 extern "C" {
 extern f32 D_09CE7030_game_sub[][3];
-extern f32 D_09CE7034_game_sub[][3];
-extern f32 D_09CE7038_game_sub[][3];
 extern Ent70B0 D_09CE70B0_game_sub[];
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -44,7 +42,7 @@ void func_09C60B50_game_sub(Unk089BDC38 *p, Vec *out, s16 flag) {
         return;
     }
     out->x = D_09CE7030_game_sub[p->unk24][0];
-    out->y = D_09CE7034_game_sub[p->unk24][0];
-    out->z = D_09CE7038_game_sub[p->unk24][0];
+    out->y = D_09CE7030_game_sub[p->unk24][1];
+    out->z = D_09CE7030_game_sub[p->unk24][2];
 }
 }

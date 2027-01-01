@@ -23,7 +23,6 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A1DAEC *D_09A1DAEC;
 extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_089AC5A0[];
-extern u16 D_089AC5A2;
 extern u16 D_089AC5A4;
 extern u16 D_089AC5B4;
 
@@ -126,7 +125,7 @@ s32 func_0886B0E0(Unk08A62C7C *arg0) {
             if (arg0->unk28 & 0x80000) {
                 if ((arg0->unk28 & 0x200000) && func_08872B40(arg0) == 0) {
                     arg0->unk710 = 0x708;
-                    func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A2));
+                    func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[1]));
                 } else {
                     arg0->unk710 = 0x258;
                     func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[0]));
@@ -136,7 +135,7 @@ s32 func_0886B0E0(Unk08A62C7C *arg0) {
                 }
             } else {
                 arg0->unk710 = 0x708;
-                func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A2));
+                func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5A0[1]));
             }
             break;
         case 2:

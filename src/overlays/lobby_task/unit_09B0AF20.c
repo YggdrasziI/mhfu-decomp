@@ -49,12 +49,8 @@ Unk09CD0610 D_09B0AFE0_lobby_task = { 176, 72, 14, 14, 0, 3, 10, 2, &D_09B0507E_
 
 u32 D_09B0AFF4_lobby_task[1] = { 0 }; /* alignment */
 
-u16 D_09B0AFF8_lobby_task[1] = {
-    0x0140,
-};
-
-u16 D_09B0AFFA_lobby_task[7] __attribute__((aligned(2))) = {
-    0x00F0, 0x0078, 0x0048, 0x0060, 0x002C, 0x0050, 0x0038,
+u16 D_09B0AFF8_lobby_task[8] = {
+    0x0140, 0x00F0, 0x0078, 0x0048, 0x0060, 0x002C, 0x0050, 0x0038,
 };
 
 u16 D_09B0B008_lobby_task[1] = {

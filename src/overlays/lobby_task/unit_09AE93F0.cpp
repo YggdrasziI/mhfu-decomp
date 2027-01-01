@@ -25,7 +25,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089AC8CE;
-extern u16 D_089AC8C6;
+extern u16 D_089AC8C4[];
 extern char D_09B0AE20_lobby_task[];
 extern char D_09B0AF80_lobby_task[];
 extern Unk09CD0610 D_09B0B138_lobby_task;
@@ -109,7 +109,7 @@ void func_09AE93F0_lobby_task(Unk09B22D70_A888 *self, char *arg1, s32 x, s32 y, 
         col = self->unk12.unk1;
     }
     func_0881B9A0(D_089CBBEC, cx, cy, page, self->unk1F, 5, col);
-    func_0882FC50(D_089CBBEC, D_09B0B150_lobby_task, func_0885151C(D_089CC438, D_089AC8C6), 0xFF);
+    func_0882FC50(D_089CBBEC, D_09B0B150_lobby_task, func_0885151C(D_089CC438, D_089AC8C4[1]), 0xFF);
     if (gray) {
         func_08838894(D_089CBBEC, arg1, 0, D_09B0B15C_lobby_task, (s16)(D_09B0B15E_lobby_task + D_09B0B160_lobby_task));
     } else {

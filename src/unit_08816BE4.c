@@ -22,7 +22,6 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62C7C *D_08A62C7C;
 extern f32 D_08938A7C[];
 extern f32 D_0893887C[];
-extern f32 D_08938880[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0883D274(Unk089CBBEC *);
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
@@ -71,7 +70,7 @@ void func_08816BE4(Unk089CBBEC *p) {
         p->unk568 = f;
         p->unk564 = f;
         p->unk564 *= 1.0f / D_0893887C[k];
-        p->unk568 *= 1.0f / D_08938880[k];
+        p->unk568 *= 1.0f / D_0893887C[k + 1];
         p->unk576 = 0;
         p->unk577 = 0;
         p->unk548 = p->unk53C[0] = p->unk56C[0] = -1;

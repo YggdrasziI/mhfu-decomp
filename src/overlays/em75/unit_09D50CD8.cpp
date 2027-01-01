@@ -53,8 +53,7 @@ extern char D_09D62428_em75[];
 extern char D_09D62448_em75[];
 extern char D_09D624B0_em75[];
 extern u8 D_09D62528_em75[];
-extern s32 D_09D62530_em75[];
-extern s32 D_09D62534_em75[];
+extern s32 D_09D62530_em75[][2];
 
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
@@ -196,9 +195,9 @@ void Unk089BF4C4::func_09D50CD8_em75() {
     func_08897BD8(&this->unk40, &this->unk50, &far);
     func_08852618(D_089CC438, this->unkC2, D_09D623D8_em75, &sub->unk8);
     func_08852114(D_089CC438, this->unkC2, D_09D62390_em75, &sub->unk10);
-    for (i = 0; D_09D62530_em75[i * 2] > 0; i++) {
-        if (this->unkC2 < D_09D62530_em75[i * 2]) {
-            step = D_09D62534_em75[i * 2];
+    for (i = 0; D_09D62530_em75[i][0] > 0; i++) {
+        if (this->unkC2 < D_09D62530_em75[i][0]) {
+            step = D_09D62530_em75[i][1];
             break;
         }
     }

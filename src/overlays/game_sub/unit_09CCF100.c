@@ -383,12 +383,8 @@ s16 D_09CCF85A_game_sub[14] __attribute__((aligned(2))) = {
     2, 229, 3, 136, 3, 247,
 };
 
-s16 D_09CCF876_game_sub[1] __attribute__((aligned(2))) = {
-    3,
-};
-
-s16 D_09CCF878_game_sub[1] = {
-    0,
+s16 D_09CCF876_game_sub[2] __attribute__((aligned(2))) = {
+    3, 0,
 };
 
 s16 D_09CCF87A_game_sub[1] __attribute__((aligned(2))) = {

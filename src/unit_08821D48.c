@@ -33,8 +33,7 @@ extern u8 D_089786F8[][0x20];
 extern u16 D_089AC96E;
 extern u16 D_089AC970;
 extern u16 D_089AC972;
-extern u16 D_089AC974;
-extern u16 D_089AC976;
+extern u16 D_089AC974[];
 extern u16 D_089AC998[];
 extern char D_0893855C;
 extern char D_089385E4;
@@ -47,9 +46,9 @@ extern void func_08892004(Unk08A631A8 *, char *, ...);
 
 static inline void stepA(char *dst, char *src, u8 prev, u8 cur) {
     if (prev != cur) {
-        sprintf(dst, func_0885151C(D_089CC438, D_089AC974), src, cur);
+        sprintf(dst, func_0885151C(D_089CC438, D_089AC974[0]), src, cur);
     } else {
-        sprintf(dst, func_0885151C(D_089CC438, D_089AC976), src);
+        sprintf(dst, func_0885151C(D_089CC438, D_089AC974[1]), src);
     }
 }
 

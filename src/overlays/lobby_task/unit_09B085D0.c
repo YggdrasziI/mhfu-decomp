@@ -11,20 +11,8 @@ typedef unsigned short u16;
 typedef float f32;
 typedef double f64;
 
-u16 D_09B085D0_lobby_task[1] __attribute__((aligned(8))) = {
-    0x000C,
-};
-
-u16 D_09B085D2_lobby_task[1] __attribute__((aligned(2))) = {
-    0x006C,
-};
-
-u16 D_09B085D4_lobby_task[1] = {
-    0x00E3,
-};
-
-u16 D_09B085D6_lobby_task[5] __attribute__((aligned(2))) = {
-    0x00FB, 0x0018, 0x002C, 0x00C7, 0x00C3,
+u16 D_09B085D0_lobby_task[8] __attribute__((aligned(8))) = {
+    0x000C, 0x006C, 0x00E3, 0x00FB, 0x0018, 0x002C, 0x00C7, 0x00C3,
 };
 
 u32 D_09B085E0_lobby_task[8] = {

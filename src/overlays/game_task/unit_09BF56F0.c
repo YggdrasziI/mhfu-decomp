@@ -864,17 +864,10 @@ f32 D_09BF60A8_game_task[4] = {
     4e+02f, 6e+02f, 0.0f, 0.0f,
 };
 
-f32 D_09BF60B8_game_task[1] = {
-    2e+01f,
-};
-
-f32 D_09BF60BC_game_task[1] = {
-    -2.0f,
-};
-
-f32 D_09BF60C0_game_task[8] = {
-    2e+01f, 14.0f, -1.2f, 22.0f,
-    4e+01f, -5.0f, 5e+01f, 0.0f,
+f32 D_09BF60B8_game_task[10] = {
+    2e+01f, -2.0f, 2e+01f, 14.0f,
+    -1.2f, 22.0f, 4e+01f, -5.0f,
+    5e+01f, 0.0f,
 };
 
 u32 D_09BF60E0_game_task[4] = {

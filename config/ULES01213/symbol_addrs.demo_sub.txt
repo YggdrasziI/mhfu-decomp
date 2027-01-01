@@ -4,3 +4,7 @@
 // previous function's return.
 func_09C1A6B8_demo_sub = 0x09C1A6B8; // type:func
 func_09C1A958_demo_sub = 0x09C1A958; // type:func
+
+// Tables of records: one variable each, their columns are not names of their own.
+D_09C1AEA0_demo_sub = 0x09C1AEA0; // size:0x30
+D_09C1AED0_demo_sub = 0x09C1AED0; // size:0x20

@@ -17,11 +17,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern u8 D_09CE9E60_game_sub[];
-extern u8 D_09CE9E61_game_sub[];
-extern u8 D_09CE9E62_game_sub[];
 extern u8 D_09CE9E70_game_sub[];
-extern u8 D_09CE9E71_game_sub[];
-extern u8 D_09CE9E72_game_sub[];
 
 extern void func_08862354(Mtx *, float *);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
@@ -88,11 +84,11 @@ void Unk089BDD50::func_09C6D8C8_game_sub(Unk09D19760_19BC0 *arg1) {
     mtx_trans(&m, this->unk10.x, this->unk10.y, this->unk10.z);
     idx = this->unk2A * 4;
     r0 = D_09CE9E60_game_sub[idx];
-    g0 = D_09CE9E61_game_sub[idx];
-    b0 = D_09CE9E62_game_sub[idx];
+    g0 = D_09CE9E60_game_sub[idx + 1];
+    b0 = D_09CE9E60_game_sub[idx + 2];
     r1 = D_09CE9E70_game_sub[idx];
-    g1 = D_09CE9E71_game_sub[idx];
-    b1 = D_09CE9E72_game_sub[idx];
+    g1 = D_09CE9E70_game_sub[idx + 1];
+    b1 = D_09CE9E70_game_sub[idx + 2];
     rot_y(&m, ANG(this->unk3A));
     func_08862354(&m, this->unk2C->unk10);
     n = (u8)func_08862748((UnkObj_A_50_0 *)this->unk2C->unk0, (s16)k);

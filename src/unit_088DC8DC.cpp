@@ -41,8 +41,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
-extern u16 D_089ABFE8[];
-extern u16 D_089ABFEA[];
+extern u16 D_089ABFE8[][2];
 extern u8 D_089B657C[];
 
 extern void func_08859C40(void *, Unk09A652A0 *);
@@ -103,8 +102,8 @@ s32 func_088DCA10(Unk09A4F0C4 *arg0, s32 arg1) {
     case 0:
         a[0] = 0x159A;
         b[0] = 0x1599;
-        a[1] = D_089ABFE8[id * 2];
-        b[1] = D_089ABFEA[id * 2];
+        a[1] = D_089ABFE8[id][0];
+        b[1] = D_089ABFE8[id][1];
         func_08880A70(D_08A62D8C, arg1 + 2, a, b, 0x159B, 2);
         arg0->unk24[arg1]++;
         break;

@@ -43,9 +43,7 @@ extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
-extern u8 D_09CEABE8_game_sub[];
-extern u8 D_09CEABE9_game_sub[];
-extern u8 D_09CEABEA_game_sub[];
+extern u8 D_09CEABE8_game_sub[][3];
 
 extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
@@ -257,9 +255,9 @@ void Unk089BDD78::vfunc_10(Unk09D19760_19BC0 *a1) {
         } else if (this->unk24 == 0x1D) {
             col.w = 0xFF7F7FFF;
         } else if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {
-            col.w = D_09CEABE8_game_sub[this->unk40 * 3] |
-                    (D_09CEABE9_game_sub[this->unk40 * 3] << 8) |
-                    (D_09CEABEA_game_sub[this->unk40 * 3] << 16) | 0xFF000000;
+            col.w = D_09CEABE8_game_sub[this->unk40][0] |
+                    (D_09CEABE8_game_sub[this->unk40][1] << 8) |
+                    (D_09CEABE8_game_sub[this->unk40][2] << 16) | 0xFF000000;
         } else {
             col.w = -1;
         }
