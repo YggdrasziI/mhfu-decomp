@@ -17,7 +17,7 @@ typedef float f32;
 #include "unk_types_game_sub.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern void func_09C38658(Unk09A652A0 *e, UnkRec28_B **prec);
+extern void func_09C38658(UnkObj_A *e, UnkRec28_B **prec);
 extern void func_09A84CE0_game_task(char *, UnkObj_A *, UnkRec28_B *, Vec *);
 extern u8 func_09A87428_game_task(char *, UnkObj_A *);
 
@@ -54,7 +54,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-UnkRec28_B *func_09A84AF0_game_task(Unk09A652A0 *self, Unk09A652A0 *e) {
+UnkRec28_B *func_09A84AF0_game_task(Unk09A652A0 *self, Unk09AC46B0 *e) {
     f32 best_d = 200000.0f;
     UnkRec28_B *rec;
     UnkRec28_B *best;
@@ -65,7 +65,7 @@ UnkRec28_B *func_09A84AF0_game_task(Unk09A652A0 *self, Unk09A652A0 *e) {
     best = 0;
     while (rec->unk0 != -1) {
         if (rec->unk0 == 0x7D) {
-            func_09C38658(e, &rec);
+            func_09C38658((UnkObj_A *)e, &rec);
         } else if (!(rec->unk8 & 4) && !(rec->unk9 & 0xE) && !(rec->unkA & 0xF) && !(rec->unkB & 1)) {
             func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, rec, &v);
             if (func_09A87428_game_task((char *)self, (UnkObj_A *)e) != 0 ||

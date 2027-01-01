@@ -13,6 +13,7 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_game_sub.h"
 
 typedef int s32;
 typedef short s16;
@@ -21,20 +22,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 typedef unsigned int u32;
-
-typedef struct Layout {
-    u16 x;
-    u16 y;
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    u16 w;
-    u16 h;
-    u16 u;
-    u16 v;
-    u32 color;
-} Layout;
 
 extern "C" {
 extern s32 D_0893AA94[];
@@ -60,7 +47,7 @@ extern void func_088197A0(Unk089CBBEC *, s32, s32, s32, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882FC50(Unk089CBBEC *, Unk0893B0F4 *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
@@ -72,7 +59,7 @@ extern char *func_09A7B790(Unk09B22D70 *, u16);
 }
 
 extern "C" void func_0883E4B8(Unk089CBBEC *p) {
-    Layout layout = {0xE0, 0xB8, 0x0E, 0x0E, 0x00, 0x01, 0x0C, 0x03, 0, 0, 0x8000C040};
+    Unk09CD0610 layout = {0xE0, 0xB8, 0x0E, 0x0E, 0x00, 0x01, 0x0C, 0x03, 0, 0x8000C040};
     s8 lvl;
     s32 n;
     u8 c;
@@ -112,7 +99,7 @@ extern "C" void func_0883E4B8(Unk089CBBEC *p) {
     case 3: {
         Unk0882F580_1 box;
 
-        func_0882FA24(&box, (char *)&layout, 0, 0, 0);
+        func_0882FA24(&box, &layout, 0, 0, 0);
         box.unk18 = D_0893AAB0[p->unk52F];
         func_0882F580(p, &box, 0, p->unk58C, 0xFF, 0);
         c = ((s32)(func_0885C3DC(D_08A62C50, p->unk590) < p->unk593) == 0) ? (u8)0 : (u8)10;

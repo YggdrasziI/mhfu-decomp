@@ -7,6 +7,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* unit_09C1CB38: 0x09C1CB38-0x09C1D61C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1CB38_game_sub.
@@ -61,18 +62,8 @@ extern s32 D_08A62C74;
 extern s32 D_08A62C6C;
 extern s8 D_09CCFA1F_game_sub[];
 extern PosTable D_09CCFFB0_game_sub;
-extern s16 D_09CCFF88_game_sub;
-extern s16 D_09CCFF8C_game_sub;
-extern s16 D_09CCFF94_game_sub;
-extern s16 D_09CCFFA4_game_sub;
-extern s16 D_09CCFFA8_game_sub;
-extern s32 D_09CCFFA0_game_sub;
-extern u16 D_09CCFF38_game_sub;
-extern u16 D_09CCFF3C_game_sub;
-extern s16 D_09CCFF44_game_sub;
-extern u16 D_09CCFF46_game_sub;
-extern u16 D_09CCFF48_game_sub;
-extern u16 D_09CCFF5C_game_sub;
+extern Unk0882F580_1 D_09CCFF88_game_sub;
+extern Unk0882F580_1 D_09CCFF38_game_sub;
 extern char D_09CCFF60_game_sub;
 extern s16 D_09CCFF6C_game_sub;
 extern u16 D_09CCFF6E_game_sub;
@@ -98,7 +89,7 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern int sprintf(char *, char *, ...);
 extern s32 func_08853004(Unk089CC438 *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, void *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, void *, u16, u16, s32, s32);
 extern void func_088915B0(Unk08A631A8 *, s32, s32, s32, char *, ...);
 extern void func_0882FC50(Unk089CBBEC *, void *, char *, s32);
@@ -236,11 +227,11 @@ s32 func_09C1CB38_game_sub(Unk09CFB898 *p)
     k = D_08A631A0->unkF7A574;
     x = pos[k].x;
     y = pos[k].y;
-    D_09CCFF88_game_sub = 0xD2 - x;
-    D_09CCFF8C_game_sub = x + 0x60;
-    D_09CCFF94_game_sub = 0xDA - y;
-    D_09CCFFA4_game_sub = 0xD8 - x;
-    D_09CCFFA8_game_sub = x + 0x54;
+    D_09CCFF88_game_sub.unk0 = 0xD2 - x;
+    D_09CCFF88_game_sub.unk4 = x + 0x60;
+    D_09CCFF88_game_sub.unkC = 0xDA - y;
+    D_09CCFF88_game_sub.unk1C = 0xD8 - x;
+    D_09CCFF88_game_sub.unk20 = x + 0x54;
 
     if (p->unk7C == 0) {
         it = &p->unk8C[0];
@@ -278,8 +269,8 @@ s32 func_09C1CB38_game_sub(Unk09CFB898 *p)
         sel = p->unk84;
     }
     sprintf(txt, func_09A7B790(D_09B22D70_lobby_task, D_09B04F20_lobby_task[15]));
-    D_09CCFF5C_game_sub = func_08853004(D_089CC438, txt, (s16)(D_09CCFF38_game_sub + (s32)((u32)D_09CCFF3C_game_sub >> 1)), 14);
-    D_09CCFF5C_game_sub -= 12;
+    D_09CCFF38_game_sub.unk24 = func_08853004(D_089CC438, txt, (s16)(D_09CCFF38_game_sub.unk0 + (s32)((u32)D_09CCFF38_game_sub.unk4 >> 1)), 14);
+    D_09CCFF38_game_sub.unk24 -= 12;
     func_0882F580(D_089CBBEC, &D_09CCFF38_game_sub, txt, sel, 0xFF, 1);
     if (cnt > 8) {
         func_0882FB38(D_089CBBEC, &D_09CCFF38_game_sub, (u16)p->unk7C, 2, 0, 0);
@@ -298,7 +289,7 @@ s32 func_09C1CB38_game_sub(Unk09CFB898 *p)
         } else {
             c = 10;
         }
-        func_088915B0(D_08A631A8, D_09CCFF44_game_sub, (s16)(D_09CCFF46_game_sub + i * D_09CCFF48_game_sub), c, func_09A7B790(D_09B22D70_lobby_task, *ip));
+        func_088915B0(D_08A631A8, (s16)D_09CCFF38_game_sub.unkC, (s16)(D_09CCFF38_game_sub.unkE + i * D_09CCFF38_game_sub.unk10), c, func_09A7B790(D_09B22D70_lobby_task, *ip));
     }
 
     func_0882FC50(D_089CBBEC, &D_09CCFF60_game_sub, func_09A7B790(D_09B22D70_lobby_task, D_09B04F20_lobby_task[1]), 0xFF);
@@ -314,11 +305,11 @@ s32 func_09C1CB38_game_sub(Unk09CFB898 *p)
     }
     func_088915B0(D_08A631A8, D_09CCFF80_game_sub, (s16)(D_09CCFF82_game_sub + D_09CCFF84_game_sub), 0, func_09A7B790(D_09B22D70_lobby_task, (D_09B04F58_lobby_task + p->unk80 * 16)[p->unk74[1]]));
     if (p->unk70 != 3) {
-        D_09CCFFA0_game_sub = 0x8000C040;
+        D_09CCFF88_game_sub.unk18 = 0x8000C040;
         func_0882F580(D_089CBBEC, &D_09CCFF88_game_sub, 0, p->unk88, 0xFF, 1);
         goto end;
     }
-    D_09CCFFA0_game_sub = 0x80808080;
+    D_09CCFF88_game_sub.unk18 = 0x80808080;
     func_0882F580(D_089CBBEC, &D_09CCFF88_game_sub, 0, 0, 0xFF, 1);
     st.a = 0xD8;
     st.b = 0xC8;

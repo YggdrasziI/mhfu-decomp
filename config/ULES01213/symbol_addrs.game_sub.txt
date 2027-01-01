@@ -34,3 +34,8 @@ D_09CE10A0_game_sub = 0x09CE10A0;
 D_09CE14C0_game_sub = 0x09CE14C0;
 D_09CE1950_game_sub = 0x09CE1950;
 D_09CE5438_game_sub = 0x09CE5438;
+// Text windows and text boxes: one variable each.
+D_09CCFF38_game_sub = 0x09CCFF38; // size:0x28
+D_09CCFF88_game_sub = 0x09CCFF88; // type:u32 size:0x28
+D_09CD05E8_game_sub = 0x09CD05E8; // size:0x28
+D_09CD0640_game_sub = 0x09CD0640; // size:0x14

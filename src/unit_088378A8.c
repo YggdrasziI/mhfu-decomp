@@ -20,29 +20,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    u16 x;     /* 0x00 */
-    u16 y;     /* 0x02 */
-    u16 w;     /* 0x04 */
-    u16 h;     /* 0x06 */
-    u8 b8;     /* 0x08 */
-    u8 b9;     /* 0x09 */
-    u8 bA;     /* 0x0A */
-    u8 bB;     /* 0x0B */
-    u16 hC;    /* 0x0C */
-    u16 hE;    /* 0x0E */
-    u16 h10;   /* 0x10 */
-    u16 h12;   /* 0x12 */
-    u32 w14;   /* 0x14 */
-    u32 w18;   /* 0x18 */
-    u16 h1C;   /* 0x1C */
-    u16 h1E;   /* 0x1E */
-    u16 h20;   /* 0x20 */
-    u16 h22;   /* 0x22 */
-    u16 tx;    /* 0x24 */
-    u16 ty;    /* 0x26 */
-} Layout;
-
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
@@ -76,7 +53,7 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_0882FC50(Unk089CBBEC *, Unk0893B0F4 *, char *, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
-extern void func_0882F580(Unk089CBBEC *, Layout *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0883B498(Unk089CBBEC *, s32);
 extern void func_0883B53C(Unk089CBBEC *, s16, s16, s32, s32);
@@ -117,7 +94,7 @@ void func_088378A8(Unk089CBBEC *arg0, u32 arg1) {
     func_08825DA8(arg0);
     {
         Unk0893B0F4 box = { 0x170, 0, 0x68, 0x20, 0xE, 0xE, 0, 1, 0x190, 0xA, 0x10 };
-        Layout lay;
+        Unk0882F580_1 lay;
         if (arg0->unk528 & 0x2000) {
             func_0882FC50(arg0, &box, func_09A7B790(D_09B22D70_lobby_task, D_09B05C90_lobby_task[0]), 0xFF);
             func_0882A9DC(arg0, box.unkC - 0x18, box.unkE - 2, 0x36);
@@ -125,39 +102,39 @@ void func_088378A8(Unk089CBBEC *arg0, u32 arg1) {
         }
         func_0882FC50(arg0, &box, func_09A7B790(D_09B22D70_lobby_task, D_09B05C90_lobby_task[1]), 0xFF);
         func_0882A9DC(arg0, box.unkC - 0x18, box.unkE - 2, 0x36);
-        lay.x = D_0893B248;
-        lay.y = D_0893B24A;
-        lay.w = D_0893B24C;
-        lay.h = D_0893B24E;
-        lay.b8 = D_0893B250;
-        lay.b9 = D_0893B251;
-        lay.bA = D_0893B252;
-        lay.bB = D_0893B253;
-        lay.hC = D_0893B254;
-        lay.hE = D_0893B256;
-        lay.h10 = D_0893B258;
-        lay.h12 = D_0893B25A;
-        lay.w14 = D_0893B25C;
-        lay.w18 = D_0893B260;
-        lay.h1C = D_0893B264;
-        lay.h1E = D_0893B266;
-        lay.h20 = D_0893B268;
-        lay.h22 = D_0893B26A;
-        lay.tx = D_0893B26C;
-        lay.ty = D_0893B26E;
+        lay.unk0 = D_0893B248;
+        lay.unk2 = D_0893B24A;
+        lay.unk4 = D_0893B24C;
+        lay.unk6 = D_0893B24E;
+        lay.unk8 = D_0893B250;
+        lay.unk9 = D_0893B251;
+        lay.unkA = D_0893B252;
+        lay.unkB = D_0893B253;
+        lay.unkC = D_0893B254;
+        lay.unkE = D_0893B256;
+        lay.unk10 = D_0893B258;
+        lay.unk12 = D_0893B25A;
+        lay.unk14 = (void *)D_0893B25C;
+        lay.unk18 = D_0893B260;
+        lay.unk1C = D_0893B264;
+        lay.unk1E = D_0893B266;
+        lay.unk20 = D_0893B268;
+        lay.unk22 = D_0893B26A;
+        lay.unk24 = D_0893B26C;
+        lay.unk26 = D_0893B26E;
         c = D_09A0B544->unkEE3;
-        lay.h12 = c;
-        lay.h = lay.h - ((4 - c) << 4);
+        lay.unk12 = c;
+        lay.unk6 = lay.unk6 - ((4 - c) << 4);
         func_0882F580(arg0, &lay, 0, -1, 0xFF, 0);
         p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         if (func_0883B498(arg0, p->unk1E6) != -1) {
-            func_0883B53C(arg0, (s16)lay.hC, (s16)lay.hE, func_0883B498(arg0, p->unk1E6), 0);
+            func_0883B53C(arg0, (s16)lay.unkC, (s16)lay.unkE, func_0883B498(arg0, p->unk1E6), 0);
         }
         n = 1;
         for (i = 0; i < D_09A0B544->unkEE3; i++) {
             q = D_09A0B544;
             if (memcmp(func_0889C518((Unk09A0B544 *)q), &q->unk57C[(u8)i], 6) != 0) {
-                func_0883B53C(arg0, (s16)lay.hC, lay.hE + lay.h10 * n, i, 0);
+                func_0883B53C(arg0, (s16)lay.unkC, lay.unkE + lay.unk10 * n, i, 0);
                 n++;
             }
         }

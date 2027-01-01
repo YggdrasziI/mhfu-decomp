@@ -27,8 +27,8 @@ typedef struct Unk09C18FD0_50A0 {
     /* 0x0 */ void *unk0; /* table of virtual functions */
 #endif
     /* 0x4 */ int unk4;
-    /* 0x8 */ int unk8;
-    /* 0xC */ int unkC;
+    /* 0x8 */ struct UnkObj_A *unk8; /* next object to draw (func_0884CBD8) */
+    /* 0xC */ float unkC; /* its distance from the camera */
     /* 0x10 */ int unk10;
     char pad14[0xC];
     /* 0x20 */ Vec unk20;
@@ -250,8 +250,8 @@ typedef struct Unk09D19760_19BC0 {
     /* 0x0 */ void *unk0; /* table of virtual functions */
 #endif
     /* 0x4 */ unsigned int unk4; /* flags; unsigned: func_09C62F48 */
-    /* 0x8 */ int unk8;
-    /* 0xC */ int unkC;
+    /* 0x8 */ struct UnkObj_A *unk8; /* next object to draw (func_0884CBD8) */
+    /* 0xC */ float unkC; /* its distance from the camera */
     /* 0x10 */ Vec unk10;
     /* 0x20 */ unsigned char unk20;
     char pad21[0x3];

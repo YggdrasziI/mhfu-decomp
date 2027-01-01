@@ -3,34 +3,15 @@
  * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
+#include "unk_types_boot.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-u32 D_09B04C38_lobby_task[3] __attribute__((aligned(8))) = {
-    0x00500010, 0x005000B0, 0x03000E0E,
-};
-
-u16 D_09B04C44_lobby_task[1] = {
-    0x0018,
-};
-
-u16 D_09B04C46_lobby_task[1] __attribute__((aligned(2))) = {
-    0x0068,
-};
-
-u16 D_09B04C48_lobby_task[10] = {
-    0x0010, 0x0003, 0x0000, 0x0000, 0xC040, 0x8000, 0x0016, 0x0066,
-    0x00A4, 0x0012,
-};
-
-u16 D_09B04C5C_lobby_task[1] = {
-    0x0078,
-};
-
-u16 D_09B04C5E_lobby_task[1] __attribute__((aligned(2))) = {
-    0x0058,
+Unk0882F580_1 D_09B04C38_lobby_task __attribute__((aligned(8))) = {
+    16, 80, 176, 80, 14, 14, 0, 3, 24, 104, 16, 3,
+    0, (int)0x8000C040, 22, 102, 164, 18, 120, 88,
 };
 
 u32 D_09B04C60_lobby_task[3] = {
@@ -57,24 +38,9 @@ char D_09B04C90_lobby_task[24] = "----------------";
 
 char D_09B04CA8_lobby_task[8] = "-";
 
-u16 D_09B04CB0_lobby_task[6] = {
-    0x0158, 0x0028, 0x0080, 0x0040, 0x0E0E, 0x0300,
-};
-
-u16 D_09B04CBC_lobby_task[1] = {
-    0x0160,
-};
-
-u16 D_09B04CBE_lobby_task[1] __attribute__((aligned(2))) = {
-    0x0030,
-};
-
-u16 D_09B04CC0_lobby_task[4] = {
-    0x0010, 0x0003, 0x0000, 0x0000,
-};
-
-u32 D_09B04CC8_lobby_task[4] = {
-    0x8000C040, 0x002E015E, 0x00120074, 0x00300160,
+Unk0882F580_1 D_09B04CB0_lobby_task = {
+    344, 40, 128, 64, 14, 14, 0, 3, 352, 48, 16, 3,
+    0, (int)0x8000C040, 350, 46, 116, 18, 352, 48,
 };
 
 u16 D_09B04CD8_lobby_task[12] = {

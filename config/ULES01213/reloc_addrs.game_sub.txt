@@ -1,0 +1,3 @@
+// The overlay has no relocation table: these data words are addresses the splitter does not name by itself.
+// D_09CCFF88: the texts of a window, in lobby_task.
+rom:0xB6F9C reloc:MIPS_32 symbol:D_09B04F50_lobby_task addend:0x0

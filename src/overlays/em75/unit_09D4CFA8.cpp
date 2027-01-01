@@ -23,12 +23,12 @@ static inline u8 same_area(Unk089CC438 *g, u16 id) {
 }
 
 void Unk089BF43C::vfunc_14(s32 arg1) {
-    UnkObj_A *p;
+    Unk09C18FD0_50A0 *p;
 
     if (same_area(D_089CC438, this->unk18)) {
-        p = (UnkObj_A *)this->unk84;
+        p = this->unk84;
         if (p != 0 && (s32)((p->unk4 & 4) != 0) == 0) {
-            func_0884CBD8(D_089CBFFC, 5, p, (char *)&p->unk10[4], 0);
+            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)p, (char *)&p->unk20, 0);
             if ((u8)arg1 == 0) {
                 this->unk84->unk4 |= 4;
             }

@@ -217,7 +217,7 @@ void func_088172D8(Unk089CBBEC *arg0) {
             func_0882FA24(&box, &D_089384B8, 0, 0, 0);
             func_0882F580(arg0, &box, 0, arg0->unk5B9, 0xFF, 0);
             val = arg0->unk5BA == 0 ? 0 : 10;
-            func_088915B0(D_08A631A8, (s16)box.unkC, box.unkE, val, &D_08938478, func_0885151C(D_089CC438, D_089AC840));
+            func_088915B0(D_08A631A8, (s16)box.unkC, (s16)box.unkE, val, &D_08938478, func_0885151C(D_089CC438, D_089AC840));
         }
     case 3:
     case 4:

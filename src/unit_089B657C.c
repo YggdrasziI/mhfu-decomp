@@ -6,6 +6,7 @@
 
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 #include "unk_records.h"
+#include "unk_types_boot.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -974,42 +975,7 @@ u16 D_089B841A[1] __attribute__((aligned(2))) = {
     0x000D,
 };
 
-u16 D_089B841C[1] = {
-    0x0010,
-};
-
-u16 D_089B841E[5] __attribute__((aligned(2))) = {
-    0x0010, 0x01BC, 0x00C8, 0x0E0E, 0x0100,
-};
-
-u16 D_089B8428[1] = {
-    0x001C,
-};
-
-u16 D_089B842A[1] __attribute__((aligned(2))) = {
-    0x003C,
-};
-
-u16 D_089B842C[4] = {
-    0x0010, 0x0000, 0x0000, 0x0000,
-};
-
-s32 D_089B8434[1] = {
-    -2147434432,
-};
-
-u16 D_089B8438[1] = {
-    0x0014,
-};
-
-u16 D_089B843A[1] __attribute__((aligned(2))) = {
-    0x003B,
-};
-
-u16 D_089B843C[1] = {
-    0x01AE,
-};
-
-u16 D_089B843E[3] __attribute__((aligned(2))) = {
-    0x0010, 0x009C, 0x0018,
+Unk0882F580_1 D_089B841C = {
+    16, 16, 444, 200, 14, 14, 0, 1, 28, 60, 16, 0,
+    0, (int)0x8000C040, 20, 59, 430, 16, 156, 24,
 };

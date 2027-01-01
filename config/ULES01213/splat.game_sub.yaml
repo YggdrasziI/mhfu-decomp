@@ -28,6 +28,7 @@ options:
     - config/ULES01213/symbol_addrs.boot.txt
     - config/ULES01213/symbol_addrs.txt
     - config/ULES01213/symbol_addrs.game_sub.txt
+  reloc_addrs_path: config/ULES01213/reloc_addrs.game_sub.txt
   undefined_funcs_auto_path: build/ULES01213/game_sub.undefined_funcs_auto.txt
   undefined_syms_auto_path: build/ULES01213/game_sub.undefined_syms_auto.txt
   # symbols outside this overlay: func_08890144, D_089CC438, as in BOOT.BIN; the
@@ -673,7 +674,7 @@ segments:
       - [0x5FD90, cpp, overlays/game_sub/unit_09C78D90]
       - [0x5FDF8, cpp, overlays/game_sub/unit_09C78DF8]
       - [0x5FF38, c, overlays/game_sub/unit_09C78F38]
-      - [0x60090, c, overlays/game_sub/unit_09C79090]
+      - [0x60090, cpp, overlays/game_sub/unit_09C79090]
       - [0x60178, cpp, overlays/game_sub/unit_09C79178]
       - [0x60288, cpp, overlays/game_sub/unit_09C79288]
       - [0x60370, cpp, overlays/game_sub/unit_09C79370]
@@ -933,7 +934,7 @@ segments:
       - [0x97A00, cpp, overlays/game_sub/unit_09CB0A00]
       - [0x97D70, cpp, overlays/game_sub/unit_09CB0D70]
       - [0x981A8, cpp, overlays/game_sub/unit_09CB11A8]
-      - [0x98218, c, overlays/game_sub/unit_09CB1218]
+      - [0x98218, cpp, overlays/game_sub/unit_09CB1218]
       - [0x98390, cpp, overlays/game_sub/unit_09CB1390]
       - [0x983D8, cpp, overlays/game_sub/unit_09CB13D8]
       - [0x98438, cpp, overlays/game_sub/unit_09CB1438]

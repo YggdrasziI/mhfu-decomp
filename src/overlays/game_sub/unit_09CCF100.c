@@ -14,6 +14,7 @@ typedef signed int s32;
 typedef unsigned short u16;
 #include "unk_records.h"
 #include "unk_types_game_sub.h"
+#include "unk_types_boot.h"
 
 /* {weight, a, b, c, d, e} roll entry, read until the draw falls in its weight:
  * func_09C25EE8_game_sub (Roll), through the table D_09CD01C8_game_sub and
@@ -713,29 +714,9 @@ s8 D_09CCFED8_game_sub[96] = {
     0, 0, 0, 0, 0, 0, 0, 0,
 };
 
-u16 D_09CCFF38_game_sub[2] = {
-    0x0132, 0x0028,
-};
-
-u16 D_09CCFF3C_game_sub[4] = {
-    0x00A6, 0x00A0, 0x0E0E, 0x0300,
-};
-
-s16 D_09CCFF44_game_sub[1] = {
-    314,
-};
-
-u16 D_09CCFF46_game_sub[1] __attribute__((aligned(2))) = {
-    0x0040,
-};
-
-u16 D_09CCFF48_game_sub[10] = {
-    0x0010, 0x0008, 0x0000, 0x0000, 0xC040, 0x8000, 0x0138, 0x003E,
-    0x009A, 0x0012,
-};
-
-u16 D_09CCFF5C_game_sub[2] = {
-    0x015E, 0x0030,
+Unk0882F580_1 D_09CCFF38_game_sub = {
+    306, 40, 166, 160, 14, 14, 0, 3, 314, 64, 16, 8,
+    0, (int)0x8000C040, 312, 62, 154, 18, 350, 48,
 };
 
 u32 D_09CCFF60_game_sub[3] = {
@@ -770,28 +751,10 @@ s32 D_09CCFF84_game_sub[1] = {
     16,
 };
 
-s16 D_09CCFF88_game_sub[2] = {
-    210, 136,
-};
-
-s16 D_09CCFF8C_game_sub[4] = {
-    96, 48, 3598, 256,
-};
-
-s16 D_09CCFF94_game_sub[6] = {
-    218, 145, 16, 2, 20304, 2480,
-};
-
-s32 D_09CCFFA0_game_sub[1] = {
-    -2147434432,
-};
-
-s16 D_09CCFFA4_game_sub[2] = {
-    216, 144,
-};
-
-s16 D_09CCFFA8_game_sub[4] = {
-    84, 16, 0, 0,
+extern u16 D_09B04F50_lobby_task[]; /* numbers of texts */
+Unk0882F580_1 D_09CCFF88_game_sub = {
+    210, 136, 96, 48, 14, 14, 0, 1, 218, 145, 16, 2,
+    D_09B04F50_lobby_task, (int)0x8000C040, 216, 144, 84, 16, 0, 0,
 };
 
 u16 D_09CCFFB0_game_sub[16] = {

@@ -16,6 +16,7 @@
  * hypotheses read from the code.
  */
 #include "unk_model.h"
+#include "unk_objects.h"
 #include "unk_lists.h"
 #include "unk_pad.h"
 #include "unk_draw.h"
@@ -26,25 +27,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Part { char pad0[0x10]; } Part;
-
-typedef struct Mdl {
-    char pad0[0x114];
-    UnkObj_A_80_110 *unk114;
-} Mdl;
-
-typedef struct Model {
-    char pad0[0x50];
-    Part part;          /* 0x50 */
-    char pad60[0x10];
-    char unk70[0x10];   /* 0x70 */
-    Mdl mdl;            /* 0x80 */
-    char pad198[0x88];
-    f32 sx, sy, sz;     /* 0x220 */
-    char pad22C[4];
-    u8 b230;            /* 0x230 */
-} Model;
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define DEG_TO_RAD(a) (6.2831855f * ((a) / 360.0f))
@@ -59,8 +41,8 @@ extern char D_09CE9668_game_sub[];
 extern char D_09CE9790_game_sub[];
 extern char D_09CE9820_game_sub[];
 
-void func_08860A78(Unk08A62C58 *, Model *);
-void func_08860EC0(Unk08A62C58 *, Model *);
+void func_08860A78(Unk08A62C58 *, UnkObj_A *);
+void func_08860EC0(Unk08A62C58 *, UnkObj_A *);
 void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 void func_08860648(UnkObj_A_80_110 *);
@@ -214,9 +196,9 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
 }
 
 void Unk089BDCD8::vfunc_10(Unk09D19760_19BC0 *arg1) {
-    Model *model;
-    Part *part;
-    Mdl *mdl;
+    UnkObj_A *model;
+    UnkObj_A_50 *part;
+    UnkObj_A_80 *mdl;
     s32 grp;
     char *p70;
     UnkObj_A_80_110 *bones;
@@ -227,26 +209,26 @@ void Unk089BDCD8::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Vec v;
     Vec rot;
 
-    model = ((Model *)this->unkC);
+    model = this->unkC;
     grp = this->unk69;
-    part = &model->part;
-    mdl = &model->mdl;
-    p70 = model->unk70;
+    part = &model->unk50;
+    mdl = &model->unk80;
+    p70 = (char *)&model->unk70;
     func_08860A78(D_08A62C58, model);
     func_08860EC0(D_08A62C58, model);
-    bones = mdl->unk114;
+    bones = mdl->unk110[1];
     switch (this->unk66) {
     case 0:
         if (this->unk68 == 1) {
             func_08852618(D_089CC438, D_09CE9640_game_sub, &v.x, (f32)this->unk38);
             func_08852618(D_089CC438, D_09CE9668_game_sub, &v.y, (f32)this->unk38);
             func_08852618(D_089CC438, D_09CE9790_game_sub, &v.z, (f32)this->unk38);
-            v.x *= model->sx;
-            v.y *= model->sy;
-            v.z *= model->sz;
+            v.x *= model->unk220.x;
+            v.y *= model->unk220.y;
+            v.z *= model->unk220.z;
             vec_rot_y(&v, ANG(*(u16 *)&this->unk3A));
             vec_add(&v, &this->unk10, &pos);
-            mtx_scale(&scl, model->sx, model->sy, model->sz);
+            mtx_scale(&scl, model->unk220.x, model->unk220.y, model->unk220.z);
             mtx_trans(&world, pos.x, pos.y, pos.z);
             rot_y(&world, ANG(*(u16 *)&this->unk3A));
             mtx_mul3(&world, &world, &scl);
@@ -255,7 +237,7 @@ void Unk089BDCD8::vfunc_10(Unk09D19760_19BC0 *arg1) {
             goto end;
         }
     }
-    mtx_scale(&scl, model->sx, model->sy, model->sz);
+    mtx_scale(&scl, model->unk220.x, model->unk220.y, model->unk220.z);
     mtx_trans(&world, arg1->unk10.x, arg1->unk10.y, arg1->unk10.z);
     rot_y(&world, ANG(*(u16 *)&this->unk3A));
     mtx_mul3(&world, &world, &scl);
@@ -263,15 +245,15 @@ end:
     mtx_identity(&ident);
     bones->vfunc_0C(world.m, ident.m, 1.0f, 1.0f, 1.0f);
     func_08860648(bones);
-    if (((Model *)this->unkC)->b230 != 0xFF) {
+    if (this->unkC->unk230 != 0xFF) {
         *D_089CC000 = 0xDF000032;
         D_089CC000++;
         *D_089CC000 = 0xDBFF0006;
         D_089CC000++;
     }
-    func_08862BB8((UnkObj_A_50 *)part, grp, ((Model *)this->unkC)->b230);
+    func_08862BB8(part, grp, this->unkC->unk230);
     func_0884CDE4(D_089CBFFC, &world);
-    func_0886477C((UnkObj_A_50 *)part, (UnkObj_A_80 *)mdl, (UnkObj_A_70 *)p70, grp);
+    func_0886477C(part, mdl, (UnkObj_A_70 *)p70, grp);
     func_08860C54(D_08A62C58);
     func_08861184(D_08A62C58, 1);
 }

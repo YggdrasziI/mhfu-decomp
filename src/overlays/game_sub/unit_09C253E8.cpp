@@ -94,9 +94,9 @@ void func_09C253E8_game_sub(Unk09CFBBC8 *arg0)
         }
     }
     if ((u8)i == 3) {
-        func_08891474(D_08A631A8, (s16)box.unkC, box.unkE, func_0885151C(D_089CC438, D_089AC876));
+        func_08891474(D_08A631A8, (s16)box.unkC, (s16)box.unkE, func_0885151C(D_089CC438, D_089AC876));
     } else {
-        func_08891474(D_08A631A8, (s16)box.unkC, box.unkE, func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[(u8)p[1]]));
+        func_08891474(D_08A631A8, (s16)box.unkC, (s16)box.unkE, func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[(u8)p[1]]));
     }
     u.s.unk0 = D_09CD06F8_game_sub.unk0;
     u.s.unk2 = D_09CD06F8_game_sub.unk2;

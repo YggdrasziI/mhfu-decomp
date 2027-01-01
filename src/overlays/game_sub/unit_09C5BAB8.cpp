@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C5BAB8_game_sub: when owner is set and func_08865BAC(owner) is
@@ -19,19 +20,14 @@ typedef unsigned short u16;
 typedef short s16;
 typedef float f32;
 
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad60[0x240];
-    s16 unk2A0;
-} Obj;
-
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C2DA20_game_sub(Unk09D19760 *, u8);
+extern Unk089BDC10 *func_09C2DA20_game_sub(Unk09D19760 *, u8);
 
 void func_09C5BAB8_game_sub(UnkObj_A *owner, u8 kind, f32 f, s32 n, s16 h) {
-    Obj *o;
+    Unk089BDC10 *o;
     Unk09D19760 *w;
     f32 d;
 
@@ -58,7 +54,7 @@ void func_09C5BAB8_game_sub(UnkObj_A *owner, u8 kind, f32 f, s32 n, s16 h) {
             o->unk8 = 0;
             o->unk4 = 0;
             if (w->unk19030.unk0 != 0) {
-                o->unk4 = (Obj *)w->unk19030.unk0;
+                o->unk4 = w->unk19030.unk0;
                 w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
             w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;

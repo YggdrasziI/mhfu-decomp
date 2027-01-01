@@ -34,7 +34,7 @@ extern Unk089CBBE0 *D_089CBBE0;
 extern char *func_08898898(Unk09A0B540 *, s32);
 extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
-extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk089CBBE0_0 *);
 extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 
 static inline s32 push(Unk08A62C40 *l, Cmd *c, s32 id) {
@@ -71,7 +71,7 @@ static inline s32 push(Unk08A62C40 *l, Cmd *c, s32 id) {
 void func_088314A0(Unk089CBBEC *arg0, s32 arg1, s32 arg2) {
     Cmd c;
     Unk08859848_5 tex;
-    Unk088125A4_2 surf;
+    Unk089CBBE0_0 surf;
     u32 hi;
     u32 n;
     u32 w8;
@@ -103,16 +103,16 @@ void func_088314A0(Unk089CBBEC *arg0, s32 arg1, s32 arg2) {
     } else {
         func_088125A4(D_089CBBE0, arg1 & 0xFF, &surf);
         *(u32 *)((char *)&c + 0x8) = 0xC2000001;
-        *(u32 *)((char *)&c + 0xC) = surf.unkC | 0xC3000000;
-        *(u32 *)((char *)&c + 0x10) = (surf.unk8 & 0xFFFFFF) | 0xA0000000;
-        *(u32 *)((char *)&c + 0x14) = ((surf.unk8 & 0xFF000000) >> 8) | 0xA8000000 | surf.unk4;
-        hi = (func_0885981C(D_08A62C40, surf.unk6) << 8) | 0xB8000000;
-        *(u32 *)((char *)&c + 0x18) = hi | func_0885981C(D_08A62C40, surf.unk4);
+        *(u32 *)((char *)&c + 0xC) = surf.unk4.unk8 | 0xC3000000;
+        *(u32 *)((char *)&c + 0x10) = ((u32)surf.unk4.unk4 & 0xFFFFFF) | 0xA0000000;
+        *(u32 *)((char *)&c + 0x14) = (((u32)surf.unk4.unk4 & 0xFF000000) >> 8) | 0xA8000000 | surf.unk4.unk0;
+        hi = (func_0885981C(D_08A62C40, surf.unk4.unk2) << 8) | 0xB8000000;
+        *(u32 *)((char *)&c + 0x18) = hi | func_0885981C(D_08A62C40, surf.unk4.unk0);
         *(u32 *)((char *)&c + 0x1C) = surf.unk14 | 0xC500FF00;
-        *(u32 *)((char *)&c + 0x20) = (surf.unk10 & 0xFFFFFF) | 0xB0000000;
-        *(u32 *)((char *)&c + 0x24) = ((surf.unk10 & 0xFF000000) >> 8) | 0xB1000000;
+        *(u32 *)((char *)&c + 0x20) = ((u32)surf.unk4.unkC & 0xFFFFFF) | 0xB0000000;
+        *(u32 *)((char *)&c + 0x24) = (((u32)surf.unk4.unkC & 0xFF000000) >> 8) | 0xB1000000;
         n = 0x100;
-        if (surf.unkC == 4) {
+        if (surf.unk4.unk8 == 4) {
             n = 0x10;
         }
         *(u32 *)((char *)&c + 0x28) = ((n + 7) >> 3) | 0xC4000000;

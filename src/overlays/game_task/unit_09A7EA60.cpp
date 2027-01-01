@@ -161,8 +161,8 @@ extern u8 func_09A87748_game_task(Unk089BB330 *);
 extern u8 func_09A87428_game_task(Unk089BB330 *, Unk09AC46B0 *);
 extern u8 func_09A83C78_game_task(Unk089BB330 *, Unk09AC46B0 *);
 extern u8 func_09A83E58_game_task(Unk089BB330 *, Unk09AC46B0 *);
-extern Unk089BB330 *func_09A83318_game_task(Unk089BB330 *, s32, s32, s32);
-extern UnkRec28_B *func_09A84AF0_game_task(Unk089BB330 *, Unk089BB330 *);
+extern Unk09AC46B0 *func_09A83318_game_task(Unk089BB330 *, s32, s32, s32);
+extern UnkRec28_B *func_09A84AF0_game_task(Unk089BB330 *, Unk09AC46B0 *);
 void func_09A7E9A0_game_task(Unk089BB330 *p, Vec *pos, u8 x);
 void func_09A7C6C8_game_task(Unk089BB330 *p);
 u8 func_09A80510_game_task(Unk089BB330 *p);
@@ -193,7 +193,7 @@ void func_09A7EA60_game_task(Unk089BB330 *o, u8 mode) {
     Vec vE0;
     Vec vD0;
     Vec vC0;
-    Unk089BB330 *r;
+    Unk09AC46B0 *r;
     u8 res;
     f32 d5;
 

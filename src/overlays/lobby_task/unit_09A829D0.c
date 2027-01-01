@@ -7,6 +7,7 @@
 #include "unk_ui.h"
 #include "unk_shop.h"
 #include "unk_types_lobby_task.h"
+#include "unk_types_boot.h"
 
 /* Draws the list window: title, page marker and one page (8 rows) of entries.
  */
@@ -27,16 +28,12 @@ extern u16 D_09B04F18_lobby_task;
 extern char D_09B04160_lobby_task[];
 extern char D_09B041C0_lobby_task[];
 extern char D_09B042B8_lobby_task[];
-extern char D_09B042D8_lobby_task[];
-extern u16 D_09B042E4_lobby_task;
-extern u16 D_09B042E6_lobby_task;
-extern u16 D_09B042E8_lobby_task;
-extern u16 D_09B042F6_lobby_task;
+extern Unk0882F580_1 D_09B042D8_lobby_task;
 
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
-extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_08837D54(Unk089CBBEC *, s16, s16, s16, s16);
 extern s32 func_0885F354(Unk08A62C54 *, u8, u16, u8);
@@ -45,7 +42,7 @@ extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A81388_lobby_task(Unk09B23698 *, s16, s16, Unk09A81388_3 *);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
-#define ROW_Y(i) (D_09B042E6_lobby_task + D_09B042E8_lobby_task * (i))
+#define ROW_Y(i) (D_09B042D8_lobby_task.unkE + D_09B042D8_lobby_task.unk10 * (i))
 
 void func_09A829D0_lobby_task(Unk09B23698 *p) {
     Unk09A81388_3 *e;
@@ -53,18 +50,18 @@ void func_09A829D0_lobby_task(Unk09B23698 *p) {
 
     if (p->unk25 == 0 || p->unk22 == 0) {
         if (p->unk25 == 2) {
-            D_09B042E6_lobby_task = 0x70;
-            D_09B042F6_lobby_task = 0x6E;
+            D_09B042D8_lobby_task.unkE = 0x70;
+            D_09B042D8_lobby_task.unk1E = 0x6E;
         } else {
-            D_09B042E6_lobby_task = 0x30;
-            D_09B042F6_lobby_task = 0x2E;
+            D_09B042D8_lobby_task.unkE = 0x30;
+            D_09B042D8_lobby_task.unk1E = 0x2E;
         }
         func_08890E38(D_08A631A8, 0);
         func_08890DE8(D_08A631A8, 14, 14);
         if (p->unk48 == 0) {
             u16 pos[2] = { 0x160, 0x60 };
 
-            func_0882F580(D_089CBBEC, D_09B042D8_lobby_task, 0, -1, 0xFF, 0);
+            func_0882F580(D_089CBBEC, &D_09B042D8_lobby_task, 0, -1, 0xFF, 0);
             switch (p->unk25) {
             case 0:
                 func_08890E38(D_08A631A8, 2);
@@ -79,7 +76,7 @@ void func_09A829D0_lobby_task(Unk09B23698 *p) {
             }
             return;
         } else {
-            func_0882F580(D_089CBBEC, D_09B042D8_lobby_task, 0, p->unk3C, 0xFF, 0);
+            func_0882F580(D_089CBBEC, &D_09B042D8_lobby_task, 0, p->unk3C, 0xFF, 0);
             if (p->unk25 != 2) {
                 u16 pos[2] = { 0x19A, 0x20 };
 
@@ -103,15 +100,15 @@ void func_09A829D0_lobby_task(Unk09B23698 *p) {
                     break;
                 }
                 if (e->unk8 == 2) {
-                    func_08891474(D_08A631A8, D_09B042E4_lobby_task + off[2], ROW_Y(i), D_09B04160_lobby_task,
+                    func_08891474(D_08A631A8, D_09B042D8_lobby_task.unkC + off[2], ROW_Y(i), D_09B04160_lobby_task,
                                   D_09B042B8_lobby_task);
                 } else {
                     if (p->unk25 == 0 && (u8)func_0885F354(D_08A62C54, 2, e->unkE, 1) == 0) {
                         func_0885F290(D_08A62C54, 2, e->unkE, 1);
                         func_0885F290(D_08A62C54, 2, e->unkE, 2);
                     }
-                    func_08891474(D_08A631A8, D_09B042E4_lobby_task, ROW_Y(i), D_09B04160_lobby_task, e->unk4);
-                    func_08891474(D_08A631A8, D_09B042E4_lobby_task + off[0], ROW_Y(i), D_09B041C0_lobby_task,
+                    func_08891474(D_08A631A8, D_09B042D8_lobby_task.unkC, ROW_Y(i), D_09B04160_lobby_task, e->unk4);
+                    func_08891474(D_08A631A8, D_09B042D8_lobby_task.unkC + off[0], ROW_Y(i), D_09B041C0_lobby_task,
                                   e->unk0);
                     func_09A81388_lobby_task(p, off[1], ROW_Y(i), e);
                 }

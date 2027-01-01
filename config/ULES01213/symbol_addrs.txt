@@ -653,3 +653,10 @@ D_089B81C8 = 0x089B81C8;
 D_0899C9B8 = 0x0899C9B8;
 D_0899D110 = 0x0899D110; // size:0x4
 D_0899D144 = 0x0899D144; // size:0x14
+// Text windows and text boxes: one variable each.
+D_089B1680 = 0x089B1680; // size:0x14
+D_089B841C = 0x089B841C; // size:0x28
+D_089B84D4 = 0x089B84D4; // size:0x28
+D_089B8560 = 0x089B8560; // size:0x28
+// An object of func_088AD1EC (memory of the JPEG library).
+D_09A4F0D4 = 0x09A4F0D4; // size:0x28

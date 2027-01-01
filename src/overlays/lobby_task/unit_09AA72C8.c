@@ -14,15 +14,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    s32 unk0;
-    char *unk4;
-    u16 unk8;
-    u16 unkA;
-    u16 unkC;
-    u16 unkE;
-} Entry;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -35,11 +26,11 @@ extern char *func_08851528(Unk089CC438 *, u16);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern u8 func_09A800E0_lobby_task(Unk09B23698 *, u32);
 extern s32 func_09AA90C0_lobby_task(Unk09B23698 *, u16);
-extern u8 func_09AA9110_lobby_task(Unk09B23698 *, Entry *, s32);
+extern u8 func_09AA9110_lobby_task(Unk09B23698 *, Unk09B23698_6C *, s32);
 
 void func_09AA72C8_lobby_task(Unk09B23698 *arg0) {
     Unk0894E628 *rec;
-    Entry *e = (Entry *)&arg0->unk6C;
+    Unk09B23698_6C *e = (Unk09B23698_6C *)&arg0->unk6C;
     s32 i;
     s32 n;
     s32 ok;
@@ -82,5 +73,5 @@ void func_09AA72C8_lobby_task(Unk09B23698 *arg0) {
     arg0->unk34 = rows;
     arg0->unk29 = 3;
     arg0->unk2A = 0;
-    *(Entry **)&arg0->unk10 = (Entry *)&arg0->unk6C;
+    *(Unk09B23698_6C **)&arg0->unk10 = (Unk09B23698_6C *)&arg0->unk6C;
 }

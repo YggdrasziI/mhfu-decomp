@@ -5,6 +5,7 @@
  * func_09AA6410_lobby_task (0x09B07900 picks).
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
+#include "unk_types_boot.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef signed char s8;
@@ -152,60 +153,14 @@ extern u32 D_09B07698_lobby_task[44];
 extern u32 D_09B07748_lobby_task[44];
 extern u32 D_09B077F8_lobby_task[44];
 
-u16 D_09B04D50_lobby_task[2] __attribute__((aligned(8))) = {
-    0x0170, 0x0028,
+Unk0882F580_1 D_09B04D50_lobby_task __attribute__((aligned(8))) = {
+    368, 40, 104, 142, 14, 14, 0, 3, 376, 64, 16, 7,
+    0, (int)0x8000C040, 374, 62, 92, 18, 383, 48,
 };
 
-u16 D_09B04D54_lobby_task[4] = {
-    0x0068, 0x008E, 0x0E0E, 0x0300,
-};
-
-u16 D_09B04D5C_lobby_task[1] = {
-    376,
-};
-
-u16 D_09B04D5E_lobby_task[1] __attribute__((aligned(2))) = {
-    0x0040,
-};
-
-u16 D_09B04D60_lobby_task[4] = {
-    0x0010, 0x0007, 0x0000, 0x0000,
-};
-
-s32 D_09B04D68_lobby_task[3] = {
-    -2147434432, 4063606, 1179740,
-};
-
-s16 D_09B04D74_lobby_task[2] = {
-    383, 48,
-};
-
-u16 D_09B04D78_lobby_task[2] = {
-    0x0127, 0x0028,
-};
-
-u16 D_09B04D7C_lobby_task[4] = {
-    0x0048, 0x006E, 0x0E0E, 0x0300,
-};
-
-u16 D_09B04D84_lobby_task[1] = {
-    303,
-};
-
-u16 D_09B04D86_lobby_task[1] __attribute__((aligned(2))) = {
-    0x0040,
-};
-
-u16 D_09B04D88_lobby_task[4] = {
-    0x0010, 0x0005, 0x0000, 0x0000,
-};
-
-s32 D_09B04D90_lobby_task[3] = {
-    -2147434432, 4063533, 1179708,
-};
-
-s16 D_09B04D9C_lobby_task[2] = {
-    303, 48,
+Unk0882F580_1 D_09B04D78_lobby_task = {
+    295, 40, 72, 110, 14, 14, 0, 3, 303, 64, 16, 5,
+    0, (int)0x8000C040, 301, 62, 60, 18, 303, 48,
 };
 
 char D_09B04DA0_lobby_task[8] = "%4dpkt";
@@ -623,9 +578,12 @@ u16 D_09B04F42_lobby_task[1] __attribute__((aligned(2))) = {
     0x00A6,
 };
 
-u16 D_09B04F44_lobby_task[10] = {
-    0x00A7, 0x00A8, 0x00A9, 0x0000, 0x0000, 0x0000, 0x00AA, 0x00AB,
-    0x0000, 0x0000,
+u16 D_09B04F44_lobby_task[6] = {
+    0x00A7, 0x00A8, 0x00A9, 0x0000, 0x0000, 0x0000,
+};
+
+u16 D_09B04F50_lobby_task[4] = {
+    0x00AA, 0x00AB, 0x0000, 0x0000,
 };
 
 u16 D_09B04F58_lobby_task[80] = {
@@ -650,9 +608,12 @@ u16 D_09B04FF8_lobby_task[44] = {
     0x0124, 0x0000, 0x0000, 0x0000,
 };
 
-u16 D_09B05050_lobby_task[12] = {
-    0x0125, 0x0000, 0x0000, 0x0000, 0x0126, 0x0127, 0x0128, 0x0129,
-    0x012A, 0x012B, 0x0000, 0x0000,
+u16 D_09B05050_lobby_task[4] = {
+    0x0125, 0x0000, 0x0000, 0x0000,
+};
+
+u16 D_09B05058_lobby_task[8] = {
+    0x0126, 0x0127, 0x0128, 0x0129, 0x012A, 0x012B, 0x0000, 0x0000,
 };
 
 u32 D_09B05068_lobby_task[4] = {

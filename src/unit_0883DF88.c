@@ -29,16 +29,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Style {
-    u16 a;
-    u16 b;
-    u8 c[4];
-    u16 d;
-    u16 e;
-    s32 f;
-    s32 g;
-} Style;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C50 *D_08A62C50;
@@ -52,7 +42,7 @@ extern char D_0893B458;
 extern Unk0899D198 D_0899D198[];
 
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Unk0882F580_1 *, Style *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
@@ -65,7 +55,7 @@ extern s32 func_0885C498(Unk08A62C50 *, u16);
 extern s32 func_09A92F88(Unk09B22D70_12BB0 *, u16);
 
 void func_0883DF88(Unk089CBBEC *arg0, s32 arg1, s32 arg2, s32 arg3, Unk09C2B008_4 *arg4, s32 arg5) {
-    Style style = { 0x11E, 0x28, { 0xE, 0xE, 5, 3 }, 0x18, 8, 0, 0x8000C040 };
+    Unk09CD0610 style = { 0x11E, 0x28, 0xE, 0xE, 5, 3, 0x18, 8, 0, 0x8000C040 };
     char c0[4] = "\xEF\xBC\x88";
     char c1[4] = "\xEF\xBC\x89";
     char text[0x20];

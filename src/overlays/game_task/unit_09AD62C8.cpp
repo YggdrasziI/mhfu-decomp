@@ -51,10 +51,10 @@ extern f32 *D_09BCFA38_game_task[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09AD6940_game_task(Unk088CE05C *, Unk088CE05C *, s16, Vec *);
-extern s32 func_09AD6E28_game_task(Unk088CE05C *, Tri *, Vec *, Vec *, Vec *);
+extern void func_09AD6940_game_task(Unk09AC46B0 *, Unk088CE05C *, s16, Vec *);
+extern s32 func_09AD6E28_game_task(Unk09AC46B0 *, Tri *, Vec *, Vec *, Vec *);
 
-void func_09AD62C8_game_task(Unk088CE05C *a0) {
+void func_09AD62C8_game_task(Unk09AC46B0 *a0) {
     Vec v;
     Vec tmp;
     Vec save;

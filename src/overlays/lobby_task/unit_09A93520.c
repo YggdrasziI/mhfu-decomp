@@ -5,6 +5,7 @@
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 /* Draws the window of the three choices and the text of the current one. */
 
@@ -19,17 +20,13 @@ typedef float f32;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern u16 D_09B04CB0_lobby_task[];
-extern u16 D_09B04CBC_lobby_task;
-extern u16 D_09B04CBE_lobby_task;
-extern u16 D_09B04CC0_lobby_task;
-extern u32 D_09B04CC8_lobby_task;
+extern Unk0882F580_1 D_09B04CB0_lobby_task;
 extern u16 D_09B04CD8_lobby_task[];
 extern u16 D_09B05CA8_lobby_task[];
 extern u16 D_09B05CB0_lobby_task[];
 
 extern void func_08825DA8(Unk089CBBEC *);
-extern void func_0882F580(Unk089CBBEC *, u16 *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882FC50(Unk089CBBEC *, u16 *, char *, s32);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E08(Unk08A631A8 *, s8);
@@ -46,8 +43,8 @@ void func_09A93520_lobby_task(Unk09B22D70_12BA8 *arg0, u32 color) {
     func_08825DA8((Unk089CBBEC *)draw);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
-    D_09B04CC8_lobby_task = color;
-    func_0882F580(D_089CBBEC, D_09B04CB0_lobby_task, 0, arg0->unk2, 0xFF, 0);
+    D_09B04CB0_lobby_task.unk18 = color;
+    func_0882F580(D_089CBBEC, &D_09B04CB0_lobby_task, 0, arg0->unk2, 0xFF, 0);
     for (i = 0; i < 3; i++) {
         if (color == 0x8000C040) {
             func_08890E38(D_08A631A8, 0);
@@ -56,7 +53,7 @@ void func_09A93520_lobby_task(Unk09B22D70_12BA8 *arg0, u32 color) {
         } else {
             func_08890E38(D_08A631A8, 0xA);
         }
-        func_08891474(D_08A631A8, D_09B04CBC_lobby_task, D_09B04CBE_lobby_task + D_09B04CC0_lobby_task * i,
+        func_08891474(D_08A631A8, D_09B04CB0_lobby_task.unkC, D_09B04CB0_lobby_task.unkE + D_09B04CB0_lobby_task.unk10 * i,
                       func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05CA8_lobby_task[i]));
     }
     func_0882FC50(D_089CBBEC, D_09B04CD8_lobby_task,

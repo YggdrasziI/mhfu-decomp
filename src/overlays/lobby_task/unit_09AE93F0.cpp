@@ -7,6 +7,7 @@
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_types_boot.h"
+#include "unk_types_game_sub.h"
 
 #pragma exceptions off
 
@@ -27,7 +28,7 @@ extern u16 D_089AC8CE;
 extern u16 D_089AC8C6;
 extern char D_09B0AE20_lobby_task[];
 extern char D_09B0AF80_lobby_task[];
-extern char D_09B0B138_lobby_task[];
+extern Unk09CD0610 D_09B0B138_lobby_task;
 extern char D_09B0B150_lobby_task[];
 extern const s16 D_09B0B15C_lobby_task;
 extern const u16 D_09B0B15E_lobby_task;
@@ -38,7 +39,7 @@ extern char D_09B0B178_lobby_task[];
 
 extern int sprintf(char *, char *, ...);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s32, s32);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
@@ -70,7 +71,7 @@ void func_09AE93F0_lobby_task(Unk09B22D70_A888 *self, char *arg1, s32 x, s32 y, 
         return;
     }
     page = flags & 0xF;
-    func_0882FA24(&box, D_09B0B138_lobby_task, buf, x, y);
+    func_0882FA24(&box, &D_09B0B138_lobby_task, buf, x, y);
     sprintf(buf, D_09B0B168_lobby_task);
     if (self->unk20 > 1) {
         func_0882F580(D_089CBBEC, &box, buf, -1, 0xFF, 0);

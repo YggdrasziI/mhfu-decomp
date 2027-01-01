@@ -5,6 +5,7 @@
 #include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 /* Draws one page (8 entries) of the list of entries at +0x160: name, price, icon. */
 
@@ -41,16 +42,13 @@ extern char D_09B02EC8_lobby_task[];
 extern char D_09B02F38_lobby_task[];
 extern char D_09B02F40_lobby_task[];
 extern char D_09B02F48_lobby_task[];
-extern char D_09B02F80_lobby_task[];
-extern u16 D_09B02F8C_lobby_task;
-extern u16 D_09B02F8E_lobby_task;
-extern u16 D_09B02F90_lobby_task;
+extern Unk0882F580_1 D_09B02F80_lobby_task;
 extern char D_09B02FB8_lobby_task[];
 
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
-extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_08837D54(Unk089CBBEC *, s16, s16, s16, s16);
 extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, u8);
 extern void func_09A67418_lobby_task(Unk09B22D70_DAE0 *);
@@ -62,7 +60,7 @@ void func_09A67568_lobby_task(Unk09B22D70_DAE0 *arg0) {
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_09A67418_lobby_task(arg0);
-    func_0882F580(D_089CBBEC, D_09B02F80_lobby_task, 0, arg0->unk5, 0xFF, 0);
+    func_0882F580(D_089CBBEC, &D_09B02F80_lobby_task, 0, arg0->unk5, 0xFF, 0);
     {
         u16 pos[2] = {0x18C, 0x20};
 
@@ -86,27 +84,27 @@ void func_09A67568_lobby_task(Unk09B22D70_DAE0 *arg0) {
             break;
         }
         if (e->state == 2) {
-            func_08891474(D_08A631A8, D_09B02F8C_lobby_task + off[2],
-                          D_09B02F8E_lobby_task + D_09B02F90_lobby_task * i, D_09B02EC8_lobby_task,
+            func_08891474(D_08A631A8, D_09B02F80_lobby_task.unkC + off[2],
+                          D_09B02F80_lobby_task.unkE + D_09B02F80_lobby_task.unk10 * i, D_09B02EC8_lobby_task,
                           D_09B02FB8_lobby_task);
         } else {
-            func_08891474(D_08A631A8, D_09B02F8C_lobby_task, D_09B02F8E_lobby_task + D_09B02F90_lobby_task * i,
+            func_08891474(D_08A631A8, D_09B02F80_lobby_task.unkC, D_09B02F80_lobby_task.unkE + D_09B02F80_lobby_task.unk10 * i,
                           D_09B02EC8_lobby_task, e->name);
             switch (D_08A631A0->unkF7A574) {
             case 2:
-                func_08891474(D_08A631A8, D_09B02F8C_lobby_task + off[0],
-                              D_09B02F8E_lobby_task + D_09B02F90_lobby_task * i, D_09B02F38_lobby_task, e->price);
+                func_08891474(D_08A631A8, D_09B02F80_lobby_task.unkC + off[0],
+                              D_09B02F80_lobby_task.unkE + D_09B02F80_lobby_task.unk10 * i, D_09B02F38_lobby_task, e->price);
                 break;
             case 5:
-                func_08891474(D_08A631A8, D_09B02F8C_lobby_task + off[0],
-                              D_09B02F8E_lobby_task + D_09B02F90_lobby_task * i, D_09B02F40_lobby_task, e->price);
+                func_08891474(D_08A631A8, D_09B02F80_lobby_task.unkC + off[0],
+                              D_09B02F80_lobby_task.unkE + D_09B02F80_lobby_task.unk10 * i, D_09B02F40_lobby_task, e->price);
                 break;
             default:
-                func_08891474(D_08A631A8, D_09B02F8C_lobby_task + off[0],
-                              D_09B02F8E_lobby_task + D_09B02F90_lobby_task * i, D_09B02F48_lobby_task, e->price);
+                func_08891474(D_08A631A8, D_09B02F80_lobby_task.unkC + off[0],
+                              D_09B02F80_lobby_task.unkE + D_09B02F80_lobby_task.unk10 * i, D_09B02F48_lobby_task, e->price);
                 break;
             }
-            func_0882E2C0(D_089CBBEC, e->id, off[1], D_09B02F8E_lobby_task + D_09B02F90_lobby_task * i, 0x10,
+            func_0882E2C0(D_089CBBEC, e->id, off[1], D_09B02F80_lobby_task.unkE + D_09B02F80_lobby_task.unk10 * i, 0x10,
                           0x10, 1, 0xFF);
         }
     }

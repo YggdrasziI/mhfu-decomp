@@ -14,13 +14,13 @@ typedef unsigned char u8;
 extern Unk08A62C40 *D_08A62C40;
 extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_08811E18(Unk089CBBE0 *, s32, u16, u16, u16, u16, s32);
-extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk089CBBE0_0 *);
 extern void func_08812264(Unk089CBBE0 *, u8);
 extern s32 func_08859480(Unk08A62C40 *, u32 *, s32, s32);
 
 u8 func_0881263C(Unk089CBBE0 *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5) {
     Unk08859848_5 tex;
-    Unk088125A4_2 surf;
+    Unk089CBBE0_0 surf;
     u32 buf[32];
     u32 v;
     u32 *p;
@@ -39,7 +39,7 @@ u8 func_0881263C(Unk089CBBE0 *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s3
         func_08812264(arg0, r);
         return 0xFF;
     }
-    switch (surf.unkC) {
+    switch (surf.unk4.unk8) {
     case 1:
         v = (u32)tex.unk8 >> 1;
         h = tex.unkA;
@@ -63,8 +63,8 @@ u8 func_0881263C(Unk089CBBE0 *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s3
     p = buf;
     p[0] = (tex.unk0 & 0xFFFFFF) | 0xB2000000;
     p[1] = (((tex.unk0 & 0xFF000000) >> 8) | 0xB3000000) | v;
-    p[2] = (surf.unk8 & 0xFFFFFF) | 0xB4000000;
-    p[3] = (((surf.unk8 & 0xFF000000) >> 8) | 0xB5000000) | v;
+    p[2] = ((u32)surf.unk4.unk4 & 0xFFFFFF) | 0xB4000000;
+    p[3] = ((((u32)surf.unk4.unk4 & 0xFF000000) >> 8) | 0xB5000000) | v;
     p[4] = 0xEB000000;
     p[5] = 0xEC000000;
     p[6] = (((h - 1) << 10) | 0xEE000000) | (v - 1);
@@ -84,8 +84,8 @@ u8 func_0881263C(Unk089CBBE0 *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s3
         }
         p[0] = (tex.unkC & 0xFFFFFF) | 0xB2000000;
         p[1] = (((tex.unkC & 0xFF000000) >> 8) | 0xB3000000) | w;
-        p[2] = (surf.unk10 & 0xFFFFFF) | 0xB4000000;
-        p[3] = (((surf.unk10 & 0xFF000000) >> 8) | 0xB5000000) | w;
+        p[2] = ((u32)surf.unk4.unkC & 0xFFFFFF) | 0xB4000000;
+        p[3] = ((((u32)surf.unk4.unkC & 0xFF000000) >> 8) | 0xB5000000) | w;
         p[4] = 0xEB000000;
         p[5] = 0xEC000000;
         p[6] = (w - 1) | 0xEE000000;

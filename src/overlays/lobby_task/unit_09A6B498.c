@@ -22,7 +22,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern char D_09B03130_lobby_task[];
-extern char D_09B03138_lobby_task[];
+extern Unk09CD0610 D_09B03138_lobby_task;
 extern const Unk09CD0610 D_09B03150_lobby_task;
 extern char D_09B03168_lobby_task[];
 extern u16 D_09B03174_lobby_task;
@@ -35,7 +35,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
 
 extern void func_09A6BA38_lobby_task(Unk09B22D70_DA88 *, s32);
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
@@ -86,7 +86,7 @@ void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
 
     if (obj->unk2 == 0) {
         func_09A6BA38_lobby_task(obj, 1);
-        func_0882FA24(&box, D_09B03138_lobby_task, 0, 0, 0);
+        func_0882FA24(&box, &D_09B03138_lobby_task, 0, 0, 0);
         func_0882F580(D_089CBBEC, &box, 0, obj->unk9, 0xFF, 0);
         y = box.unkE;
         ids = D_09B05D90_lobby_task;
@@ -126,7 +126,7 @@ void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
             st.unk10 = 0x80808080;
         }
         s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05D90_lobby_task[obj->unk9]);
-        func_0882FA24(&box, (char *)&st, s, 0, 0);
+        func_0882FA24(&box, &st, s, 0, 0);
         box.unk24 = func_08853004(D_089CC438, s, (s16)(box.unk0 + (box.unk4 >> 1)), 0xE);
         func_0882F580(D_089CBBEC, &box, s, obj->unk8, 0xFF, 0);
         func_08890E38(D_08A631A8, (obj->unkB & 4) ? 9 : 0);

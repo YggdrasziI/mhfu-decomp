@@ -6,7 +6,7 @@
 
 /* 0x4 bytes, cleared by func_08869904 */
 typedef struct Unk08A62C7C_6C {
-    /* 0x0 */ short unk0;
+    /* 0x0 */ unsigned short unk0;
     /* 0x2 */ signed char unk2;
     char pad3[0x1];
 } Unk08A62C7C_6C;

@@ -3,6 +3,7 @@
  * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
+#include "unk_types_boot.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef signed short s16;
@@ -90,25 +91,9 @@ u16 D_089B8552[1] __attribute__((aligned(2))) = {
 
 char D_089B8554[12] = " %2d/%2d";
 
-u16 D_089B8560[1] = {
-    0x013C,
-};
-
-u16 D_089B8562[5] __attribute__((aligned(2))) = {
-    0x0028, 0x00A0, 0x0060, 0x0E0E, 0x0100,
-};
-
-u16 D_089B856C[1] = {
-    364,
-};
-
-u16 D_089B856E[1] __attribute__((aligned(2))) = {
-    0x0040,
-};
-
-u16 D_089B8570[12] = {
-    0x0010, 0x0003, 0x0000, 0x0000, 0xC040, 0x8000, 0x0140, 0x003F,
-    0x0098, 0x0010, 0x017E, 0x0030,
+Unk0882F580_1 D_089B8560 = {
+    316, 40, 160, 96, 14, 14, 0, 1, 364, 64, 16, 3,
+    0, (int)0x8000C040, 320, 63, 152, 16, 382, 48,
 };
 
 char D_089B8588[8] = "%d/%d";

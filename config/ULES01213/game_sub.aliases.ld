@@ -58,6 +58,7 @@ D_09B04DE0_lobby_task = 0x09B04DE0;
 D_09B04E08_lobby_task = 0x09B04E08;
 D_09B04F20_lobby_task = 0x09B04F20;
 D_09B04F44_lobby_task = 0x09B04F44;
+D_09B04F50_lobby_task = 0x09B04F50;
 D_09B04F58_lobby_task = 0x09B04F58;
 D_09B04FF8_lobby_task = 0x09B04FF8;
 D_09B052EE_lobby_task = 0x09B052EE;

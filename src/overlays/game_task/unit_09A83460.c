@@ -18,7 +18,7 @@ typedef float f32;
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
-extern UnkRec28_B *func_09A84AF0_game_task(Unk09A652A0 *, Unk09A652A0 *);
+extern UnkRec28_B *func_09A84AF0_game_task(Unk09A652A0 *, Unk09AC46B0 *);
 extern void func_09A84CE0_game_task(Unk09A652A0 *, UnkObj_A *, UnkRec28_B *, Vec *);
 extern u8 func_09A87428_game_task(Unk09A652A0 *, UnkObj_A *);
 
@@ -107,7 +107,7 @@ Unk09AC46B0 *func_09A83460_game_task(Unk089BB330 *self, u32 a0, u32 b, s32 c) {
                 continue;
             }
         }
-        r = func_09A84AF0_game_task((Unk09A652A0 *)self, (Unk09A652A0 *)e);
+        r = func_09A84AF0_game_task((Unk09A652A0 *)self, e);
         if (r == 0) {
             continue;
         }

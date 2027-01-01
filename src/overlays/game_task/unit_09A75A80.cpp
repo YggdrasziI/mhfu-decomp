@@ -49,7 +49,7 @@ extern UnkRec28_B *func_09A84DD8_game_task(Unk089BB330 *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u8 func_088DAE98(Unk089BB330 *, s32);
 extern s32 func_088D852C(Unk089BB330 *, u16, f32, f32);
-extern Unk089BB330 *func_09A83318_game_task(Unk089BB330 *, s32, s32, s32);
+extern Unk09AC46B0 *func_09A83318_game_task(Unk089BB330 *, s32, s32, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09AC46B0 *func_09A83460_game_task(Unk089BB330 *, s32, s32, s32);
 extern Unk09AC46B0 *func_09A83870_game_task(Unk089BB330 *, s32, s32, s32);
@@ -57,18 +57,18 @@ extern Pair *func_08856884(Unk089CC438 *, s32);
 extern u8 func_09A84A10_game_task(Unk089BB330 *);
 extern u8 func_09A6F278_game_task(Unk089BB330 *, u8);
 extern u8 func_09C411A8(Unk09D1A060 *, Vec *);
-extern UnkRec28_B *func_09A84AF0_game_task(Unk089BB330 *, Unk089BB330 *);
-extern u8 func_09A87328_game_task(Unk089BB330 *, Unk089BB330 *);
+extern UnkRec28_B *func_09A84AF0_game_task(Unk089BB330 *, Unk09AC46B0 *);
+extern u8 func_09A87328_game_task(Unk089BB330 *, Unk09AC46B0 *);
 extern u8 func_09A87748_game_task(Unk089BB330 *);
-extern void func_09A84CE0_game_task(Unk089BB330 *, Unk089BB330 *, UnkRec28_B *, Vec *);
-extern u8 func_09A87428_game_task(Unk089BB330 *, Unk089BB330 *);
+extern void func_09A84CE0_game_task(Unk089BB330 *, Unk09AC46B0 *, UnkRec28_B *, Vec *);
+extern u8 func_09A87428_game_task(Unk089BB330 *, Unk09AC46B0 *);
 
 void func_09A75A80_game_task(Unk089BB330 *p);
 
 }
 
 void func_09A75A80_game_task(Unk089BB330 *p) {
-    Unk089BB330 *s;
+    Unk09AC46B0 *s;
     Unk09AC46B0 *r1;
     Unk09AC46B0 *r2;
     u8 found;

@@ -19,7 +19,7 @@ typedef unsigned char u8;
 
 extern Unk089CBBE0 *D_089CBBE0;
 extern Unk08A62C40 *D_08A62C40;
-extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk089CBBE0_0 *);
 extern s32 func_08894988(Unk08A631A8 *);
 extern s32 func_088952E4(Unk08A631A8 *, u16);
 extern u32 *func_088597FC(Unk08A62C40 *);
@@ -28,7 +28,7 @@ extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_0885980C(Unk08A62C40 *, u32 *);
 
 void func_08893894(Unk08A631A8 *arg0, u16 arg1, s32 arg2, Unk08A631A8_228 *arg3) {
-    Unk088125A4_2 tex;
+    Unk089CBBE0_0 tex;
     u32 c;
     s16 off;
     u32 col;
@@ -93,14 +93,14 @@ void func_08893894(Unk08A631A8 *arg0, u16 arg1, s32 arg2, Unk08A631A8_228 *arg3)
     p[8] = (((u32)p & 0xFF000000) >> 8) | 0x10000000;
     p[9] = ((u32)p & 0xFFFFFF) | 0x01000000;
     p[10] = 0xC2000000;
-    p[11] = tex.unkC | 0xC3000000;
-    p[12] = (tex.unk8 & 0xFFFFFF) | 0xA0000000;
-    p[13] = ((tex.unk8 & 0xFF000000) >> 8) | 0xA8000000 | tex.unk4;
-    hi = (func_0885981C(D_08A62C40, tex.unk6) << 8) | 0xB8000000;
-    p[14] = hi | func_0885981C(D_08A62C40, tex.unk4);
+    p[11] = tex.unk4.unk8 | 0xC3000000;
+    p[12] = ((u32)tex.unk4.unk4 & 0xFFFFFF) | 0xA0000000;
+    p[13] = (((u32)tex.unk4.unk4 & 0xFF000000) >> 8) | 0xA8000000 | tex.unk4.unk0;
+    hi = (func_0885981C(D_08A62C40, tex.unk4.unk2) << 8) | 0xB8000000;
+    p[14] = hi | func_0885981C(D_08A62C40, tex.unk4.unk0);
     p[15] = (colA << 16) | 0xC500FF00 | tex.unk14;
-    p[16] = (tex.unk10 & 0xFFFFFF) | 0xB0000000;
-    p[17] = ((tex.unk10 & 0xFF000000) >> 8) | 0xB1000000;
+    p[16] = ((u32)tex.unk4.unkC & 0xFFFFFF) | 0xB0000000;
+    p[17] = (((u32)tex.unk4.unkC & 0xFF000000) >> 8) | 0xB1000000;
     p[18] = 0xC4000004;
     p[19] = 0xCB000000;
     p[20] = 0x1E000001;

@@ -7,6 +7,7 @@
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_types_boot.h"
+#include "unk_types_game_sub.h"
 
 #pragma exceptions off
 
@@ -17,7 +18,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct { s16 x, y; u8 a, b, c, d; s16 w; u16 n; s32 unk_0C; u32 color; } Box;
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
@@ -29,10 +29,10 @@ extern u32 D_089B7E54[];
 extern u16 D_09B050BC_lobby_task;
 extern u16 D_09B050C0_lobby_task[];
 extern u16 D_09B050D8_lobby_task[];
-extern Box D_09B0AF20_lobby_task;
-extern Box D_09B0AF38_lobby_task;
+extern Unk09CD0610 D_09B0AF20_lobby_task;
+extern Unk09CD0610 D_09B0AF38_lobby_task;
 
-extern void func_0882FA24(Unk0882F580_1 *, Box *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);

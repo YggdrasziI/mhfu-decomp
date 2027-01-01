@@ -8,6 +8,7 @@
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_types_boot.h"
+#include "unk_types_game_sub.h"
 
 #pragma exceptions off
 
@@ -20,7 +21,6 @@ typedef unsigned int u32;
 
 typedef struct { s16 x, y, w, h; u8 a, b, c, d; } Frame;
 typedef struct { u16 x, y; } Pos;
-typedef struct { s16 x, y; u8 a, b, c, d; s16 w; u16 n; char *unk_0C; u32 color; } Box;
 typedef struct { Frame frame; u16 x, y; s32 line; } Panel;
 extern "C" {
 
@@ -53,7 +53,7 @@ extern void func_08819CF8(Unk089CBBEC *, u8);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern s32 func_0885C33C(Unk08A62C50 *, u16);
-extern void func_0882FA24(Unk0882F580_1 *, Box *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882FC50(Unk089CBBEC *, Frame *, char *, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
@@ -78,7 +78,7 @@ void Unk09B22D70_A888::func_09AE3D30_lobby_task() {
     /* 0x09B0AE68 */
     static Panel panel = {{0xEE, 0x60, 0x9C, 0x60, 0xE, 0xE, 5, 1}, 0xF6, 0x68, 0x10};
     /* 0x09B0AE80 */
-    static Box box = {0x9E, 0xC0, 0xE, 0xE, 0, 1, 9, 2, D_089AC604, 0x8000C040};
+    static Unk09CD0610 box = {0x9E, 0xC0, 0xE, 0xE, 0, 1, 9, 2, D_089AC604, 0x8000C040};
     s32 lang = D_08A631A0->unkF7A574;
     Unk089CC438_4A0 *d = &D_089CC438->unk4A0;
     s32 flags;
@@ -165,12 +165,12 @@ void Unk09B22D70_A888::func_09AE3D30_lobby_task() {
         s32 l = D_08A631A0->unkF7A574;
         s32 color;
 
-        box.x = 0x9E - dx[l];
-        box.w = dw[l] + 9;
+        box.unk0 = 0x9E - dx[l];
+        box.unk8 = dw[l] + 9;
         func_0882FA24(&out, &box, 0, 0, 0);
         func_0882F580(D_089CBBEC, &out, 0, this->unk47, 0xFF, 0);
         color = this->unk9F == 0 ? 0 : 10;
-        func_088915B0(D_08A631A8, (s16)out.unkC, out.unkE, color, D_09B0AE20_lobby_task, SYS(D_089AC840));
+        func_088915B0(D_08A631A8, (s16)out.unkC, (s16)out.unkE, color, D_09B0AE20_lobby_task, SYS(D_089AC840));
     }
     case 4:
     case 5:

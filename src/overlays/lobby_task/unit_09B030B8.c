@@ -17,31 +17,25 @@ Unk09CD0610 D_09B030C8_lobby_task = { 264, 16, 0x0E, 0x0E, 5, 3, 27, 0, 0, 0x800
 
 u32 D_09B030DC_lobby_task[1] = { 0 }; /* alignment */
 
-u32 D_09B030E0_lobby_task[6] = {
-    0x00B00178, 0x03000E0E, 0x0002000B, 0x00000000,
-    0x8000C040, 0x00000000,
-};
+Unk09CD0610 D_09B030E0_lobby_task = { 376, 176, 14, 14, 0, 3, 11, 2, 0, 0x8000C040 };
+
+u32 D_09B030F4_lobby_task[1] = { 0 }; /* alignment */
 
 Unk09CD0610 D_09B030F8_lobby_task = { 344, 16, 0x0E, 0x0E, 5, 3, 16, 0, 0, 0x8000C040 };
 
 u32 D_09B0310C_lobby_task[1] = { 0 }; /* alignment */
 
-u16 D_09B03110_lobby_task[4] = {
-    0x00F0, 0x0050, 0x0E0E, 0x0300,
-};
+Unk09CD0610 D_09B03110_lobby_task = { 240, 80, 14, 14, 0, 3, 12, 2, 0, 0x8000C040 };
 
-u16 D_09B03118_lobby_task[8] = {
-    0x000C, 0x0002, 0x0000, 0x0000, 0xC040, 0x8000, 0x0000, 0x0000,
-};
+u32 D_09B03124_lobby_task[1] = { 0 }; /* alignment */
 
 char D_09B03128_lobby_task[8] = "%d";
 
 char D_09B03130_lobby_task[8] = "%s";
 
-u32 D_09B03138_lobby_task[6] = {
-    0x008000F0, 0x03000E0E, 0x0002000C, 0x00000000,
-    0x8000C040, 0x00000000,
-};
+Unk09CD0610 D_09B03138_lobby_task = { 240, 128, 14, 14, 0, 3, 12, 2, 0, 0x8000C040 };
+
+u32 D_09B0314C_lobby_task[1] = { 0 }; /* alignment */
 
 Unk09CD0610 D_09B03150_lobby_task = { 344, 16, 0x0E, 0x0E, 5, 3, 16, 0, 0, 0x8000C040 };
 
@@ -59,10 +53,9 @@ u16 D_09B03176_lobby_task[5] __attribute__((aligned(2))) = {
     0x0068, 0x0010, 0x0000, 0x0000, 0x0000,
 };
 
-u32 D_09B03180_lobby_task[6] = {
-    0x00200158, 0x03050E0E, 0x00060010, 0x00000000,
-    0x8000C040, 0x00000000,
-};
+Unk09CD0610 D_09B03180_lobby_task = { 344, 32, 14, 14, 5, 3, 16, 6, 0, 0x8000C040 };
+
+u32 D_09B03194_lobby_task[1] = { 0 }; /* alignment */
 
 u32 D_09B03198_lobby_task[10] = {
     0x00CC00D8, 0x00400100, 0x00000E0E, 0x00D500E0,

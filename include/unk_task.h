@@ -19,7 +19,7 @@ struct Unk089BAB98 {
     /* 0x4 */ void (Unk089BAB98::*unk4)(); /* the member function that runs */
     /* 0x10 */ signed char unk10; /* number of the task, 0-3 */
     /* 0x11 */ unsigned char unk11; /* 1: finished; func_08895538 then starts the kind unk18 */
-    /* 0x12 */ unsigned char unk12;
+    /* 0x12 */ signed char unk12; /* turns left before the end */
     /* 0x14 */ int unk14; /* kind, 1-14 */
     /* 0x18 */ int unk18; /* kind of the next task, 0 for none */
 };
@@ -39,7 +39,7 @@ typedef struct Unk08A8B1E8_0 {
     /* 0x4 */ int unk4[3]; /* pointer to the member function that runs */
     /* 0x10 */ signed char unk10; /* number of the task, 0-3 */
     /* 0x11 */ unsigned char unk11; /* 1: finished; func_08895538 then starts the kind unk18 */
-    /* 0x12 */ unsigned char unk12;
+    /* 0x12 */ signed char unk12; /* turns left before the end */
     /* 0x14 */ int unk14; /* kind, 1-14 */
     /* 0x18 */ int unk18; /* kind of the next task, 0 for none */
 } Unk08A8B1E8_0;

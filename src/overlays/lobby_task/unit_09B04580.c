@@ -3,27 +3,16 @@
  * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
+#include "unk_types_boot.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 typedef unsigned short u16;
 
-u32 D_09B04580_lobby_task[3] __attribute__((aligned(8))) = {
-    0x00180008, 0x007000E0, 0x00050E0E,
-};
-
-u16 D_09B0458C_lobby_task[1] = {
-    0x0010,
-};
-
-u16 D_09B0458E_lobby_task[1] __attribute__((aligned(2))) = {
-    0x0030,
-};
-
-u16 D_09B04590_lobby_task[12] = {
-    0x0010, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
-    0x0000, 0x0000, 0x0010, 0x0020,
+Unk0882F580_1 D_09B04580_lobby_task __attribute__((aligned(8))) = {
+    8, 24, 224, 112, 14, 14, 5, 0, 16, 48, 16, 0,
+    0, 0, 0, 0, 0, 0, 16, 32,
 };
 
 u32 D_09B045A8_lobby_task[3] = {

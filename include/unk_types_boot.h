@@ -62,8 +62,8 @@ typedef struct Unk0882F580_1 {
     /* 0xA */ signed char unkA; /* colour */
     /* 0xB */ unsigned char unkB; /* kind */
     /* 0xC */ unsigned short unkC; /* x of the text */
-    /* 0xE */ short unkE; /* y of the text */
-    /* 0x10 */ short unk10; /* step from a line to the next */
+    /* 0xE */ unsigned short unkE; /* y of the text */
+    /* 0x10 */ unsigned short unk10; /* step from a line to the next */
     /* 0x12 */ unsigned short unk12; /* count */
     /* 0x14 */ void *unk14; /* items */
     /* 0x18 */ int unk18; /* current line; a color in some of the units */
@@ -71,7 +71,7 @@ typedef struct Unk0882F580_1 {
     /* 0x1E */ unsigned short unk1E;
     /* 0x20 */ unsigned short unk20;
     /* 0x22 */ unsigned short unk22;
-    /* 0x24 */ short unk24; /* title x */
+    /* 0x24 */ unsigned short unk24; /* title x */
     /* 0x26 */ unsigned short unk26; /* title y */
 } Unk0882F580_1; /* 0x28 bytes */
 

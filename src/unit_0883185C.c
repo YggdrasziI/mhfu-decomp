@@ -48,13 +48,13 @@ extern u32 *func_088597FC(Unk08A62C40 *);
 extern char *func_08898898(Unk09A0B540 *, s32);
 extern u8 func_08859848(Unk08A62C40 *, UnkObj_A_50_0 *, s32, s32, s32, Unk08859848_5 *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
-extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk089CBBE0_0 *);
 extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_0885980C(Unk08A62C40 *, u32 *);
 
 void func_0883185C(Unk089CBBEC *arg0, Sprite *arg1) {
     Unk08859848_5 tex;
-    Unk088125A4_2 surf;
+    Unk089CBBE0_0 surf;
     s32 n;
     u32 *p;
     u32 unit;
@@ -109,8 +109,8 @@ void func_0883185C(Unk089CBBEC *arg0, Sprite *arg1) {
     } else {
         func_088125A4(D_089CBBE0, arg1->u.flags, &surf);
         p[0] = 0xC2000001;
-        p[1] = surf.unkC | 0xC3000000;
-        switch (surf.unkC) {
+        p[1] = surf.unk4.unk8 | 0xC3000000;
+        switch (surf.unk4.unk8) {
         case 0:
         case 1:
         case 2:
@@ -129,17 +129,17 @@ void func_0883185C(Unk089CBBEC *arg0, Sprite *arg1) {
         }
         per = 0x80 / unit;
         row = (arg1->y / 8) * per;
-        off = surf.unk4 * row;
+        off = surf.unk4.unk0 * row;
         off += unit * (per * (arg1->x / unit));
-        p[2] = ((surf.unk8 + off) & 0xFFFFFF) | 0xA0000000;
-        p[3] = surf.unk4 | ((((surf.unk8 + off) & 0xFF000000) >> 8) | 0xA8000000);
+        p[2] = (((u32)surf.unk4.unk4 + off) & 0xFFFFFF) | 0xA0000000;
+        p[3] = surf.unk4.unk0 | (((((u32)surf.unk4.unk4 + off) & 0xFF000000) >> 8) | 0xA8000000);
         hi = (func_0885981C(D_08A62C40, arg1->h) << 8) | 0xB8000000;
         p[4] = hi | func_0885981C(D_08A62C40, arg1->w);
         p[5] = surf.unk14 | 0xC500FF00;
-        p[6] = (surf.unk10 & 0xFFFFFF) | 0xB0000000;
-        p[7] = ((surf.unk10 & 0xFF000000) >> 8) | 0xB1000000;
+        p[6] = ((u32)surf.unk4.unkC & 0xFFFFFF) | 0xB0000000;
+        p[7] = (((u32)surf.unk4.unkC & 0xFF000000) >> 8) | 0xB1000000;
         sz = 0x100;
-        if (surf.unkC == 4) {
+        if (surf.unk4.unk8 == 4) {
             sz = 0x10;
         }
         p[8] = ((sz + 7) >> 3) | 0xC4000000;

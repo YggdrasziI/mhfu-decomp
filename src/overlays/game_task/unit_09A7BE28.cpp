@@ -24,8 +24,8 @@ extern void func_09A77750_game_task(Unk089BB330 *p, u8 a);
 extern u8 func_09A87428_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
-extern Unk09A652A0 *func_09A83318_game_task(Unk089BB330 *, s32, s32, s32);
-extern UnkRec28_B *func_09A84AF0_game_task(Unk09A652A0 *, Unk09A652A0 *);
+extern Unk09AC46B0 *func_09A83318_game_task(Unk089BB330 *, s32, s32, s32);
+extern UnkRec28_B *func_09A84AF0_game_task(Unk09A652A0 *, Unk09AC46B0 *);
 extern void func_088D8DA4(Unk089BB330 *, u8, u8 *, s32, s8);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
@@ -104,7 +104,7 @@ void func_09A7BE28_game_task(Unk089BB330 *self) {
             self->unk13B4 = 0;
             func_09A77750_game_task(self, 0x11);
         } else if (self->unk13B4 == 90) {
-            Unk09A652A0 *r;
+            Unk09AC46B0 *r;
             for (i = 0; i < 20; i++) {
                 if (self->unk1364[i] == 0) {
                     self->unk1364[i] = e;

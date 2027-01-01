@@ -19,6 +19,7 @@
 #include "unk_types_game_sub.h"
 #include "unk_types_game_task.h"
 #include "unk_records.h"
+#include "unk_monsters.h"
 
 typedef int s32;
 typedef short s16;
@@ -43,22 +44,6 @@ typedef struct Elem {
     Rec20 *recs;
     char pad8[0x10];
 } Elem;
-
-typedef struct Ent {
-    Vec3 p;
-    char padC[8];
-    u8 b14;
-    u8 b15;
-} Ent;
-
-typedef struct Mgr {
-    char pad0[0x88];
-    struct Ent *ents[32];   /* 0x088 */
-    char pad108[0x208 - 0x108];
-    s8 b208;                /* 0x208 */
-    char pad209[0x1220 - 0x209];
-    char *slots[20];        /* 0x1220 */
-} Mgr;
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -170,7 +155,7 @@ static inline void ang_to_vec(Vec *dst, IVec *src) {
 }
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern Mgr *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09CDEF40 D_09CDEF40_game_sub[];
 
@@ -195,13 +180,13 @@ extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9E00_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9D50_game_task(Mtx *, Mtx *, f32);
 
-static inline char *get_slot(s32 i) {
-    Mgr *g = D_09C121B0_game_task;
-    char *p;
+static inline Unk09AC46B0 *get_slot(s32 i) {
+    Unk09C121B0 *g = D_09C121B0_game_task;
+    Unk09AC46B0 *p;
     if (i < 0 || i >= 20) {
         p = 0;
     } else {
-        p = g->slots[i];
+        p = g->unk1220[i];
     }
     return p;
 }
@@ -225,7 +210,7 @@ void func_09AD10A0_game_task(Unk09AC46B0 *o, Vec3 *out) {
     Unk09AD1BB8_r *q;
     Elem *el;
     Rec20 *rec;
-    Ent *e;
+    Unk09AB38F0_1 *e;
     Unk088CE05C *p;
     s32 i;
     s8 k;
@@ -392,16 +377,16 @@ void func_09AD10A0_game_task(Unk09AC46B0 *o, Vec3 *out) {
         break;
     case 7:
         found = 0;
-        if (D_09C121B0_game_task->b208 != 0) {
+        if (D_09C121B0_game_task->unk208 != 0) {
             o->unk54C = o->unk50C;
             o->unk54D = o->unk50E;
             for (k = 0; k < 32; k++) {
-                e = D_09C121B0_game_task->ents[k];
-                if (e != 0 && e->b14 == o->unk50C && e->b15 == o->unk50E) {
+                e = D_09C121B0_game_task->unk88[k];
+                if (e != 0 && e->unk14 == o->unk50C && e->unk15 == o->unk50E) {
                     found = 1;
-                    out->x = e->p.x;
-                    out->y = e->p.y;
-                    out->z = e->p.z;
+                    out->x = e->unk0.x;
+                    out->y = e->unk0.y;
+                    out->z = e->unk0.z;
                     break;
                 }
             }

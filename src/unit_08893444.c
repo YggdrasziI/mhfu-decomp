@@ -36,7 +36,7 @@ typedef struct {
 } GlyphImage;
 
 extern Unk089CBBE0 *D_089CBBE0;
-extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk088125A4_2 *);
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Unk089CBBE0_0 *);
 extern s32 func_08894874(Unk08A631A8 *, s32);
 extern s32 sceFontGetCharInfo(s32, s32, CharInfo *);
 extern s32 sceFontGetCharGlyphImage(s32, s32, GlyphImage *);
@@ -44,7 +44,7 @@ extern s32 sceFontGetCharGlyphImage(s32, s32, GlyphImage *);
 void func_08893444(Unk08A631A8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     GlyphImage glyph;
     CharInfo info;
-    Unk088125A4_2 surf;
+    Unk089CBBE0_0 surf;
     u8 *p;
     s32 j;
     s32 i;
@@ -60,8 +60,8 @@ void func_08893444(Unk08A631A8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     glyph.pixelFormat = 0;
     glyph.pad = 0;
     glyph.bytesPerLine = 0x80;
-    glyph.buffer = surf.unk8;
-    p = (u8 *) (surf.unk8 + (arg3 / 2 + arg4 * 128));
+    glyph.buffer = (s32)surf.unk4.unk4;
+    p = (u8 *) (surf.unk4.unk4 + (arg3 / 2 + arg4 * 128));
     for (i = 0; i < arg0->unk119; i++) {
         for (j = 0; j < (s32) ((u32) arg0->unk118 >> 1); j++) {
             *p = 0;

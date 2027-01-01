@@ -16,7 +16,7 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 extern void func_09A84CE0_game_task(Unk09A652A0 *, UnkObj_A *, UnkRec28_B *, Vec *);
 extern u8 func_09A87428_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
-extern UnkRec28_B *func_09A84AF0_game_task(Unk09A652A0 *, Unk09A652A0 *);
+extern UnkRec28_B *func_09A84AF0_game_task(Unk09A652A0 *, Unk09AC46B0 *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -98,7 +98,7 @@ Unk09AC46B0 *func_09A83870_game_task(Unk089BB330 *self, u32 best0, u32 lim, s32 
                 continue;
             }
         }
-        r = func_09A84AF0_game_task((Unk09A652A0 *)self, (Unk09A652A0 *)e);
+        r = func_09A84AF0_game_task((Unk09A652A0 *)self, e);
         if (r == 0) {
             continue;
         }

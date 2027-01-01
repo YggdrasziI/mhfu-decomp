@@ -8,6 +8,7 @@
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -25,16 +26,12 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B05560_lobby_task[];
-extern u16 D_089B8560;
-extern u16 D_089B8562;
-extern u16 D_089B856C;
-extern u16 D_089B856E;
-extern u16 D_089B8570;
+extern Unk0882F580_1 D_089B8560;
 
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
-extern void func_0882F580(Unk089CBBEC *, u16 *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08890E38(Unk08A631A8 *, s8);
@@ -61,14 +58,14 @@ void func_088F61B4(Unk09A5242C *arg0, Line *arg1, s8 arg2) {
             } else {
                 func_08890E38(D_08A631A8, 9);
             }
-            func_088912BC(D_08A631A8, D_089B856C, D_089B856E + D_089B8570 * i, arg1->text);
+            func_088912BC(D_08A631A8, D_089B8560.unkC, D_089B8560.unkE + D_089B8560.unk10 * i, arg1->text);
         }
     }
     func_08890DE8(D_08A631A8, 0xE, 0xE);
-    func_0882D6F0(D_089CBBEC, D_089B8560 + 7, D_089B8562 + 0x47, 0x92, 1, 0x80, 0x80, 0x80);
-    func_0882A9DC(D_089CBBEC, D_089B8560 + 0xC, D_089B8562 + 0x48, 0x35);
-    func_0882A9DC(D_089CBBEC, D_089B8560 + 0x52, D_089B8562 + 0x48, 0x33);
+    func_0882D6F0(D_089CBBEC, D_089B8560.unk0 + 7, D_089B8560.unk2 + 0x47, 0x92, 1, 0x80, 0x80, 0x80);
+    func_0882A9DC(D_089CBBEC, D_089B8560.unk0 + 0xC, D_089B8560.unk2 + 0x48, 0x35);
+    func_0882A9DC(D_089CBBEC, D_089B8560.unk0 + 0x52, D_089B8560.unk2 + 0x48, 0x33);
     func_08890E38(D_08A631A8, 0);
-    func_08891474(D_08A631A8, D_089B8560 + 0x1C, D_089B8562 + 0x49, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[41]));
-    func_08891474(D_08A631A8, D_089B8560 + 0x62, D_089B8562 + 0x49, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[42]));
+    func_08891474(D_08A631A8, D_089B8560.unk0 + 0x1C, D_089B8560.unk2 + 0x49, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[41]));
+    func_08891474(D_08A631A8, D_089B8560.unk0 + 0x62, D_089B8560.unk2 + 0x49, func_09A7B790(D_09B22D70_lobby_task, D_09B05560_lobby_task[42]));
 }

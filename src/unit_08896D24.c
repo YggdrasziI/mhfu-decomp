@@ -8,6 +8,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_game_sub.h"
 
 typedef int s32;
 typedef short s16;
@@ -18,10 +19,10 @@ typedef unsigned short u16;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089AD0B8;
-extern char D_089B1680[];
+extern Unk09CD0610 D_089B1680;
 extern char D_089B167C[];
 
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
@@ -36,7 +37,7 @@ void func_08896D24(Unk089CBBEC *arg0, Unk0882F580_1 *box, char *text, s8 color, 
     if (box == 0) {
         box = &local;
     }
-    func_0882FA24(box, D_089B1680, (char *)1, 0, 0);
+    func_0882FA24(box, &D_089B1680, (char *)1, 0, 0);
     if (arg6 != 0) {
         box->unkB = 2;
     }

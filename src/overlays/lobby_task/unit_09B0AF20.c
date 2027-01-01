@@ -3,24 +3,22 @@
  * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
+#include "unk_types_game_sub.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-u32 D_09B0AF20_lobby_task[6] __attribute__((aligned(8))) = {
-    0x00780140, 0x03050E0E, 0x0006000C, 0x00000000,
-    0x8000C040, 0x00000000,
-};
+Unk09CD0610 D_09B0AF20_lobby_task __attribute__((aligned(8))) = { 320, 120, 14, 14, 5, 3, 12, 6, 0, 0x8000C040 };
 
-u32 D_09B0AF38_lobby_task[6] = {
-    0x00180160, 0x03050E0E, 0x000C000E, 0x00000000,
-    0x8000C040, 0x00000000,
-};
+u32 D_09B0AF34_lobby_task[1] = { 0 }; /* alignment */
 
-u32 D_09B0AF50_lobby_task[6] = {
-    0x00780140, 0x03050E0E, 0x0006000C, 0x00000000,
-    0x8000C040, 0x00000000,
-};
+Unk09CD0610 D_09B0AF38_lobby_task = { 352, 24, 14, 14, 5, 3, 14, 12, 0, 0x8000C040 };
+
+u32 D_09B0AF4C_lobby_task[1] = { 0 }; /* alignment */
+
+Unk09CD0610 D_09B0AF50_lobby_task = { 320, 120, 14, 14, 5, 3, 12, 6, 0, 0x8000C040 };
+
+u32 D_09B0AF64_lobby_task[1] = { 0 }; /* alignment */
 
 u16 D_09B0AF68_lobby_task[1] = {
     0x0004,
@@ -41,10 +39,10 @@ char D_09B0AF98_lobby_task[8] = "B";
 
 char D_09B0AFA0_lobby_task[8] = "%03d";
 
-u32 D_09B0AFA8_lobby_task[6] = {
-    0x00180010, 0x03000E0E, 0x00060014, 0x09B05058,
-    0x8000C040, 0x00000000,
-};
+extern u16 D_09B05058_lobby_task[]; /* numbers of texts */
+Unk09CD0610 D_09B0AFA8_lobby_task = { 16, 24, 14, 14, 0, 3, 20, 6, D_09B05058_lobby_task, 0x8000C040 };
+
+u32 D_09B0AFBC_lobby_task[1] = { 0 }; /* alignment */
 
 u32 D_09B0AFC0_lobby_task[8] = {
     0x008C0000, 0x002000A1, 0x01340080, 0x00AC00DC,

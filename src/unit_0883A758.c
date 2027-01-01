@@ -35,16 +35,16 @@ void func_0883A758(Unk089CBBEC *p, s16 a, s32 b, s32 c, s32 e) {
     func_0882FA24(&box, &D_0893B3D4, 0, a, b);
     func_0882F580(p, &box, 0, (s8)c, 0xFF, 0);
     sel = func_0883B498(p, D_089CC438->unk28);
-    b = box.unkE;
+    b = (s16)box.unkE;
     for (i = 0; i < D_09A0B544->unkEE3; i++) {
         if (sel != i) {
             func_0883B53C(p, box.unkC, b, i, e);
-            b = (s16)(b + box.unk10);
+            b = (s16)(b + (s16)box.unk10);
         }
     }
     func_08890E38(D_08A631A8, 0);
     for (; i < 4; i++) {
         func_08891474(D_08A631A8, box.unkC, b, D_0893AF70);
-        b = (s16)(b + box.unk10);
+        b = (s16)(b + (s16)box.unk10);
     }
 }

@@ -7,6 +7,7 @@
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_types_boot.h"
+#include "unk_types_game_sub.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -35,7 +36,7 @@ extern const u16 D_089AC57A[];
 extern u32 D_089B7E54[];
 extern u16 D_09B050D8_lobby_task[];
 extern char D_09B0AE20_lobby_task[];
-extern char D_09B0AF50_lobby_task[];
+extern Unk09CD0610 D_09B0AF50_lobby_task;
 extern u16 D_09B0AF68_lobby_task[];
 extern u16 D_09B0AF6A_lobby_task;
 extern char D_09B0AF80_lobby_task[];
@@ -49,7 +50,7 @@ extern int sprintf(char *, char *, ...);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882F9A8(Unk089CBBEC *, u16 *, char *, s32, s32, s32);
-extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, Unk09CD0610 *, char *, s16, s16);
 extern void func_08832684(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E38(Unk08A631A8 *, s8);
@@ -132,7 +133,7 @@ void func_09AE5978_lobby_task(Unk09B22D70_A888 *self) {
         s32 i;
         s32 font;
 
-        func_0882FA24(&box, D_09B0AF50_lobby_task, 0, 0, 0);
+        func_0882FA24(&box, &D_09B0AF50_lobby_task, 0, 0, 0);
         func_0882F580(D_089CBBEC, &box, 0, self->unk65, 0xFF, 1);
         x = box.unkC;
         y = box.unkE;

@@ -7,6 +7,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* Draws the price list: title first, 5 rows, grey when the player cannot pay. */
 
@@ -25,13 +26,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_089AC8E4;
 extern u16 D_09B04D38_lobby_task[];
 extern u16 D_09B05CD2_lobby_task;
-extern u16 D_09B04D78_lobby_task;
-extern u16 D_09B04D7C_lobby_task;
-extern u16 D_09B04D86_lobby_task;
-extern u16 D_09B04D88_lobby_task;
-extern u16 D_09B04D84_lobby_task;
-extern s16 D_09B04D9C_lobby_task;
-extern s32 D_09B04D90_lobby_task;
+extern Unk0882F580_1 D_09B04D78_lobby_task;
 extern char D_09B04DA0_lobby_task[];
 extern char D_09B04DA8_lobby_task[];
 extern char D_09B04DB0_lobby_task[];
@@ -43,7 +38,7 @@ extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_08853004(Unk089CC438 *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
@@ -58,11 +53,11 @@ void func_09A95108_lobby_task(Unk09B22D70_12C5C *arg0, s32 color) {
     func_08825DA8((Unk089CBBEC *)font);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
-    D_09B04D9C_lobby_task =
+    D_09B04D78_lobby_task.unk24 =
         func_08853004(D_089CC438, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05CD2_lobby_task),
-                      D_09B04D78_lobby_task + (s32)((u32)D_09B04D7C_lobby_task >> 1), 0xE);
-    D_09B04D90_lobby_task = color;
-    func_0882F580(D_089CBBEC, (char *)&D_09B04D78_lobby_task,
+                      D_09B04D78_lobby_task.unk0 + (s32)((u32)D_09B04D78_lobby_task.unk4 >> 1), 0xE);
+    D_09B04D78_lobby_task.unk18 = color;
+    func_0882F580(D_089CBBEC, &D_09B04D78_lobby_task,
                   func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05CD2_lobby_task), arg0->unk3, 0xFF, 0);
     none = func_0885151C(D_089CC438, D_089AC8E4);
     for (i = 0; i < 5; i++) {
@@ -70,20 +65,20 @@ void func_09A95108_lobby_task(Unk09B22D70_12C5C *arg0, s32 color) {
             col = func_09A94A28_lobby_task(arg0, i) ? 0 : 9;
             switch (D_08A631A0->unkF7A574) {
             case 2:
-                func_088915B0(D_08A631A8, D_09B04D84_lobby_task, D_09B04D86_lobby_task + D_09B04D88_lobby_task * i, col,
+                func_088915B0(D_08A631A8, D_09B04D78_lobby_task.unkC, D_09B04D78_lobby_task.unkE + D_09B04D78_lobby_task.unk10 * i, col,
                               D_09B04DA0_lobby_task, D_09B04D38_lobby_task[i]);
                 break;
             case 5:
-                func_088915B0(D_08A631A8, D_09B04D84_lobby_task, D_09B04D86_lobby_task + D_09B04D88_lobby_task * i, col,
+                func_088915B0(D_08A631A8, D_09B04D78_lobby_task.unkC, D_09B04D78_lobby_task.unkE + D_09B04D78_lobby_task.unk10 * i, col,
                               D_09B04DA8_lobby_task, D_09B04D38_lobby_task[i]);
                 break;
             default:
-                func_088915B0(D_08A631A8, D_09B04D84_lobby_task, D_09B04D86_lobby_task + D_09B04D88_lobby_task * i, col,
+                func_088915B0(D_08A631A8, D_09B04D78_lobby_task.unkC, D_09B04D78_lobby_task.unkE + D_09B04D78_lobby_task.unk10 * i, col,
                               D_09B04DB0_lobby_task, D_09B04D38_lobby_task[i]);
                 break;
             }
         } else {
-            func_088915B0(D_08A631A8, D_09B04D84_lobby_task, D_09B04D86_lobby_task + D_09B04D88_lobby_task * i, 9, none);
+            func_088915B0(D_08A631A8, D_09B04D78_lobby_task.unkC, D_09B04D78_lobby_task.unkE + D_09B04D78_lobby_task.unk10 * i, 9, none);
         }
     }
 }

@@ -12,6 +12,7 @@ typedef double f64;
 #include "unk_vec.h"
 #include "unk_sema.h"
 #include "unk_anim.h"
+#include "unk_types_game_sub.h"
 
 /* Rows of 3 pointers read by func_088CF1E0 (row * 0xC + column * 4), as
  * D_089AF274 by func_088CF1B0; 4 rows, then a block of words read by no code
@@ -2159,10 +2160,7 @@ void *D_089B1630[19] = {
 
 char D_089B167C[4] = "%s";
 
-u32 D_089B1680[5] = {
-    0x0030004E, 0x03050E0E, 0x0009002E, 0x00000000,
-    0x8000C040,
-};
+Unk09CD0610 D_089B1680 = { 78, 48, 14, 14, 5, 3, 46, 9, 0, 0x8000C040 };
 
 u16 D_089B1694[1] = {
     0x004E,
