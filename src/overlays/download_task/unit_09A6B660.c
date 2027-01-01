@@ -11,9 +11,8 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-/* The module's main state block, reached by raw offsets. */
+/* The module's main state block. */
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
-#define G (char *)D_09AAD6E0_download_task
 
 extern Unk09B8C628 D_09B8C628_download_task[];
 
@@ -26,15 +25,15 @@ void func_09A6B660_download_task(void) {
     u16 i;
 
     func_09A96408_download_task();
-    memset(G + 0x748, 0, 0x100);
-    memset(G + 0x854, 0, 4);
-    memset(G + 0x644, 0, 0x50);
+    memset(D_09AAD6E0_download_task->unk748, 0, sizeof(D_09AAD6E0_download_task->unk748));
+    memset(&D_09AAD6E0_download_task->unk854, 0, sizeof(D_09AAD6E0_download_task->unk854));
+    memset(D_09AAD6E0_download_task->unk644, 0, sizeof(D_09AAD6E0_download_task->unk644));
     func_09A6B600_download_task();
-    memset(G + 0x694, 0, 0x28);
-    memset(G + 0x6BC, 0, 0x28);
-    memset(G + 0x6E4, 0, 0x50);
-    memset(G + 0x860, 0, 0x8000);
-    D_09AAD6E0_download_task->unk8864 = G + 0x860;
+    memset(D_09AAD6E0_download_task->unk694, 0, sizeof(D_09AAD6E0_download_task->unk694));
+    memset(D_09AAD6E0_download_task->unk6BC, 0, sizeof(D_09AAD6E0_download_task->unk6BC));
+    memset(D_09AAD6E0_download_task->unk6E4, 0, sizeof(D_09AAD6E0_download_task->unk6E4));
+    memset(D_09AAD6E0_download_task->unk860, 0, sizeof(D_09AAD6E0_download_task->unk860));
+    D_09AAD6E0_download_task->unk8864 = D_09AAD6E0_download_task->unk860;
     D_09AAD6E0_download_task->unk860[0] = 0;
     D_09AAD6E0_download_task->unk8864++;
     for (i = 2; i < 0x10; i++) {

@@ -66,7 +66,7 @@ void func_09AB2E68_game_task(Unk09C121B0 *arg0, s32 arg1) {
 
     if (arg0->unk1270 != 0) {
         slot = (UnkObj_A **)((char *)(arg1 * 4) + (s32)arg0 + 0x1220);
-        func_09C33EE0(D_09D19760_game_sub, func_088DE060(D_09A4F0D0, *(u8 *)((char *)*slot + 0x1E8)));
+        func_09C33EE0(D_09D19760_game_sub, func_088DE060(D_09A4F0D0, (*slot)->unk1E8));
         func_088688C8(D_08A62C5C, *slot);
         unlink(*slot, D_08A62C5C);
         obj = *slot;

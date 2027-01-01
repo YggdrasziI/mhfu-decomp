@@ -14,7 +14,6 @@ typedef unsigned int u32;
 
 /* The module's main state block, reached by raw offsets. */
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
-#define G (char *)D_09AAD6E0_download_task
 
 extern char D_09AA8D68_download_task[];
 extern s32 D_09AAE4F0_download_task;
@@ -72,7 +71,7 @@ void func_09A6AFF8_download_task(char *arg0, u8 arg1) {
     }
     D_09AAD6E0_download_task->unk85D = 1;
     D_09AAD6E0_download_task->unk20 = 0x2EF;
-    D_09AAD6E0_download_task->unk8864 = G + 0x860;
+    D_09AAD6E0_download_task->unk8864 = D_09AAD6E0_download_task->unk860;
     func_09A82698_download_task();
     func_09A73820_download_task();
     memset(D_09AA8E68_download_task, 0, 0x50);

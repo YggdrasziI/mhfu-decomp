@@ -22,8 +22,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-#define OB(o, off) (((u8 *)(o))[off])
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -77,7 +75,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Unk09C18FD0_502C *rec, UnkObj_A *sr
     id = (rec->unk70 != 0) ? rec->unk70->unk0 : 0xFF;
     v = 0;
     kind = 0xB;
-    if (src != 0 && OB(src, 0x1E9) == 0) {
+    if (src != 0 && src->unk1E9 == 0) {
         switch (rec->unkC) {
         case 0:
             switch (rec->unkD) {
@@ -94,10 +92,10 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Unk09C18FD0_502C *rec, UnkObj_A *sr
         case 6:
         case 0x18:
         case 0x26:
-            kind = OB(src, 0x1E8);
+            kind = src->unk1E8;
             break;
         }
-        if (((s32)(src->unk1E6 == OB((char *)D_089CC438, 0x28)) == 1 || OB(src, 0x1E8) == 0xC) &&
+        if (((s32)(src->unk1E6 == D_089CC438->unk28) == 1 || src->unk1E8 == 0xC) &&
             obj->unk1E9 != 0) {
             v = 1;
         }
@@ -175,7 +173,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Unk09C18FD0_502C *rec, UnkObj_A *sr
             }
         case 1:
         case 27:
-            if (src != 0 && OB(src, 0x1E9) == 0) {
+            if (src != 0 && src->unk1E9 == 0) {
                 f = rec->unk28;
                 if (f & 0x10) {
                     func_09C79178_game_sub(h, 0, obj->unk360, src, 1.0f);
@@ -398,7 +396,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Unk09C18FD0_502C *rec, UnkObj_A *sr
     case 0x23:
     case 0x24:
     case 0x25:
-        if (src != 0 && OB(src, 0x1E9) == 0) {
+        if (src != 0 && src->unk1E9 == 0) {
             f = rec->unk28;
             if (f & 0x10) {
                 func_09C79178_game_sub(h, 0, obj->unk360, src, 1.5f);

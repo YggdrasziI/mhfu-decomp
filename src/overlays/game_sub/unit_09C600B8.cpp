@@ -67,7 +67,7 @@ void Unk089BDC38::vfunc_1C() {
     }
     this->unk41 = n;
     for (i = 0; i < n; i++) {
-        off = i * 0x30;
+        off = i * sizeof(Unk09D19760_19BC0);
         func_09C56DF8_game_sub((Unk09D19760_19BC0 *)((char *)*(Unk09D19760_19BC0 * *)&this->unk44 + off), this);
         ((Unk09D19760_19BC0 *)((char *)*(Unk09D19760_19BC0 * *)&this->unk44 + off))->unk20 = i;
         func_09C60B50_game_sub(this, &v, i);

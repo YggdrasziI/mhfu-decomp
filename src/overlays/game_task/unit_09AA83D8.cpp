@@ -32,8 +32,7 @@ extern void func_09A8B478_game_task(Unk09A652A0 *);
 void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1);
 }
 
-#define UW(p, o) (*(u32 *)((p) + (o)))
-#define TST(p, o, m) ((s32)((UW(p, o) & (m)) != 0))
+#define TST(w, m) ((s32)(((w) & (m)) != 0))
 
 void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1) {
     u32 flags = *(u32 *)&p->unk480;
@@ -42,7 +41,7 @@ void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1) {
     if (!(flags & 0x200)) {
         return;
     }
-    if (TST((char *)p, 0x410, 8) == 0) {
+    if (TST(p->unk410, 8) == 0) {
         switch (p->unk1120) {
         case 3:
             done = 0;
@@ -81,7 +80,7 @@ void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1) {
             func_09A67778_game_task(p, 2, 0x17, 0);
             break;
         case 6:
-            if (TST((char *)p, 0x410, 0x10) == 0) {
+            if (TST(p->unk410, 0x10) == 0) {
                 func_09BAACB0_game_task(p, 0);
             }
             break;
@@ -121,7 +120,7 @@ void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1) {
             func_09BB0778_game_task(p, 0);
             break;
         case 6:
-            if (TST((char *)p, 0x410, 0x10) == 0) {
+            if (TST(p->unk410, 0x10) == 0) {
                 func_09BAACB0_game_task(p, 0);
             } else {
                 func_09BAACB0_game_task(p, 1);
