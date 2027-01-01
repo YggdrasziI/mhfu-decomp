@@ -185,7 +185,7 @@ void Unk089BE370::vfunc_0C() {
     *D_089CC000 = 0xDE000001;
     D_089CC000++;
     for (i = 0; i < this->unk94->unk0; i++) {
-        if (this->unk34->unk0 + i >= *(u16 *)(*(char **)((char *)this->unk2C) + 0x1C)) {
+        if (this->unk34->unk0 + i >= this->unk2C->unk0->unk1C) {
             break;
         }
         f = this->unk94->unk4[i];
