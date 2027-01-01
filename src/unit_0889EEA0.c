@@ -5,7 +5,7 @@ typedef unsigned int u32;
 
 #include "unk_sema.h"
 
-extern s32 sceKernelCreateSema(char *, s32, s32, s32, s32);
+extern s32 sceKernelCreateSema(char *, s32, s32, s32, void *);
 
 void func_0889EEA0(void) {
     u32 i;

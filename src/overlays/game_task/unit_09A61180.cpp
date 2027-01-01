@@ -131,11 +131,11 @@ void Unk09A44C5C::func_09A61180_game_task() {
                 *D_09CE4708_game_sub[D_09A4F060->unk284].areas;
         }
         D_09A4F060->unk288 = D_089CC438->unk6AF0E;
-        *(Pos **)&this->unk50 = &D_09CE10A0_game_sub[D_09A4F060->unk288];
+        this->unk50 = &D_09CE10A0_game_sub[D_09A4F060->unk288];
         this->unk4C = 0;
         this->unk1C = D_089CC438->unk6AF0E;
         {
-            Pos *p = *(Pos **)&this->unk50;
+            Pos *p = (Pos *)this->unk50;
             this->unk20 = p->x;
             this->unk24 = p->y;
             this->unk28 = p->z;

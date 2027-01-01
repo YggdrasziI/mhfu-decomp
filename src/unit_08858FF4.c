@@ -10,15 +10,15 @@ typedef int s32;
 typedef unsigned char u8;
 
 typedef struct {
-    s32 signal_func;
-    s32 signal_arg;
+    void *signal_func;
+    void *signal_arg;
     void *finish_func;
-    s32 finish_arg;
+    void *finish_arg;
 } GeCallbackData;
 
 extern int sceDisplaySetMode(s32, s32, s32);
 extern int sceGeEdramSetAddrTranslation(s32);
-extern s32 sceGeListEnQueue(char *, s32, s32, s32);
+extern s32 sceGeListEnQueue(char *, void *, s32, void *);
 extern int sceGeListSync(s32, s32);
 extern int sceGeSetCallback(GeCallbackData *);
 extern void func_088592E4(Unk08A62C40 *);

@@ -17,7 +17,7 @@ extern int sceUtilityMsgDialogInitStart(char *);
 
 void func_088BFE54(Unk09A44C60 *arg0, s32 arg1) {
     memset(&arg0->unk688, 0, 0x2C4);
-    arg0->unk688.base.size = 0x2C4;
+    arg0->unk688.base.size = sizeof(arg0->unk688);
     arg0->unk688.base.language = func_088903BC(D_08A631A0);
     arg0->unk688.base.buttonSwap = 1;
     arg0->unk688.base.graphicsThread = 0x32;

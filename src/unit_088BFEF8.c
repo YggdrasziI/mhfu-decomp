@@ -34,7 +34,7 @@ void func_088BFEF8(Unk09A44C60 *arg0, char *arg1) {
     s8 *p;
 
     memset(&arg0->unk688, 0, 0x2C4);
-    arg0->unk688.base.size = 0x2C4;
+    arg0->unk688.base.size = sizeof(arg0->unk688);
     arg0->unk688.base.language = func_088903BC(D_08A631A0);
     arg0->unk688.base.buttonSwap = 1;
     arg0->unk688.base.graphicsThread = 0x32;

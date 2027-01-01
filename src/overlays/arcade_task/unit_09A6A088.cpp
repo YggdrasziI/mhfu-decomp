@@ -5,6 +5,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -13,7 +14,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-extern s16 D_08939904[];
+extern Unk089391A8 D_089391A8[];
 extern u16 D_089B7E94[];
 extern u16 D_089B7F16[];
 extern Unk089CBBEC *D_089CBBEC;
@@ -65,7 +66,7 @@ void Unk089BAD98::func_09A6A088_arcade_task() {
             x += 0xE;
         }
         if (this->unk8C == 3) {
-            s16 *sz = (s16 *)D_08939904;
+            s16 *sz = (s16 *)&D_089391A8[157];
             func_0882C7B4(D_089CBBEC, this->unkF0 * 0xE + 0x17A, 0x61, sz[2], sz[3], 0, 0xC0, 0x40, 0xFF, 0x9D, 0);
             func_0882C7B4(D_089CBBEC, this->unkF0 * 0xE + 0x17A, 0x81, sz[2], sz[3], 0, 0xC0, 0x40, 0xFF, 0x9D, 4);
         }

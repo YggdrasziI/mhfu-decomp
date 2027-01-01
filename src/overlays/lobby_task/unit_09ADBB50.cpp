@@ -1,6 +1,7 @@
 /* unit_09ADBB50: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADBB50_lobby_task.
  */
+#include "unk_models.h"
 #include "unk_objects.h"
 #include "unk_shop.h"
 #include "unk_village.h"
@@ -21,16 +22,8 @@ typedef int s32;
  * D_08A62C5C and to the group. */
 
 #define NEXT(o) ((o)->unk1C4)
-#define HEAD(g, k) ((g)->head[k])
-#define TAIL(g, k) ((g)->tail[k])
-
-struct Heap {
-    char pad0[0x80000];
-    char alloc[0x28];
-    UnkObj_A *head[15];
-    UnkObj_A *tail[15];
-    s32 count;
-};
+#define HEAD(g, k) ((g)->unk80028[k])
+#define TAIL(g, k) ((g)->unk80064[k])
 
 struct Entry {
     u8 kind;
@@ -40,7 +33,6 @@ struct Entry {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern Heap *D_08A62C5C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Entry *D_09B0AD68_lobby_task[];
@@ -64,13 +56,13 @@ extern u8 func_09ADC478_lobby_task(Unk09B23A98 *, s32, u16);
     { \
         T *v; \
         T *r; \
-        Heap *g = D_08A62C5C; \
-        UnkObj_A *tmp = func_08859B44(g->alloc, size, 0x10); \
+        Unk08A62C5C *g = D_08A62C5C; \
+        UnkObj_A *tmp = func_08859B44(&g->unk80000, size, 0x10); \
         if (tmp != 0) { \
             memset(tmp, 0, size); \
             v = new (tmp) T; \
             if (v == 0) { \
-                func_08859C40(g->alloc, tmp); \
+                func_08859C40(&g->unk80000, tmp); \
             } \
             r = v; \
         } else { \
@@ -79,7 +71,7 @@ extern u8 func_09ADC478_lobby_task(Unk09B23A98 *, s32, u16);
         var = r; \
     }
 
-static inline void append(Heap *g, UnkObj_A *obj, s32 k) {
+static inline void append(Unk08A62C5C *g, UnkObj_A *obj, s32 k) {
     if (HEAD(g, k) == 0) {
         HEAD(g, k) = obj;
     } else {
@@ -88,7 +80,7 @@ static inline void append(Heap *g, UnkObj_A *obj, s32 k) {
     }
     obj->unk1C0 = k;
     TAIL(g, k) = obj;
-    g->count++;
+    g->unk800A0++;
 }
 
 extern "C" void func_09ADBB50_lobby_task(Unk09B23A98 *arg0, u16 arg1) {
@@ -102,7 +94,7 @@ extern "C" void func_09ADBB50_lobby_task(Unk09B23A98 *arg0, u16 arg1) {
     if (arg1 == 0xD) {
         n = func_09C1B318(D_09CFB898_game_sub);
         for (i = 0; i < n; i++) {
-            CREATE(obj, 0x510, Unk089BB034);
+            CREATE(obj, sizeof(Unk089BB034), Unk089BB034);
             if (obj != 0) {
                 append(D_08A62C5C, obj, 7);
                 func_09ADB350_lobby_task(arg0, obj);
@@ -127,7 +119,7 @@ extern "C" void func_09ADBB50_lobby_task(Unk09B23A98 *arg0, u16 arg1) {
                 if (D_089CC438->unk4A0.unk6974C[i].unk0 != 0) {
                     Unk089BB034 *o;
 
-                    CREATE(o, 0x510, Unk089BB034);
+                    CREATE(o, sizeof(Unk089BB034), Unk089BB034);
                     if (o != 0) {
                         append(D_08A62C5C, o, 7);
                         func_09ADB350_lobby_task(arg0, o);
@@ -149,7 +141,7 @@ extern "C" void func_09ADBB50_lobby_task(Unk09B23A98 *arg0, u16 arg1) {
             if (func_09ADC478_lobby_task(arg0, i, arg1) == 1) {
                 Unk089BB034 *o;
 
-                CREATE(o, 0x510, Unk089BB034);
+                CREATE(o, sizeof(Unk089BB034), Unk089BB034);
                 if (o != 0) {
                     append(D_08A62C5C, o, 7);
                     func_09ADB350_lobby_task(arg0, o);

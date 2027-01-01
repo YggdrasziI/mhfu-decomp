@@ -13,7 +13,7 @@ extern "C" {
 extern void *sceGeEdramGetAddr(void);
 extern u32 sceGeEdramGetSize(void);
 extern char D_089B2A58;
-extern s32 sceKernelCreateSema(char *, s32, s32, s32, s32);
+extern s32 sceKernelCreateSema(char *, s32, s32, s32, void *);
 }
 
 void Unk089BAC20::vfunc_0C() {

@@ -97,11 +97,11 @@ Unk088CE05C *func_088DB608(Unk09A4F0C4 *arg0, s32 arg1) {
     }
     flags = D_089CC438->unk6AF14;
     if ((bool) (flags & 1) != 0) {
-        CREATE(obj, 0x1120, Unk089BAF3C);
+        CREATE(obj, sizeof(Unk089BAF3C), Unk089BAF3C);
     } else if ((bool) (flags & 8) == 1 || (bool) (flags & 0x20) == 1 || (bool) (flags & 0x40) == 1) {
-        CREATE(obj, 0x10F0, Unk089BAE28);
+        CREATE(obj, sizeof(Unk089BAE28), Unk089BAE28);
     } else {
-        CREATE(obj, 0x11C0, Unk09A652A0);
+        CREATE(obj, sizeof(Unk09A652A0), Unk09A652A0);
     }
     if (obj != 0) {
         g = D_08A62C5C;

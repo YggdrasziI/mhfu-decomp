@@ -8,6 +8,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 /* func_0881B408 (ULES01213)
  *
@@ -39,7 +40,7 @@ typedef struct Size {
 
 extern const Pos D_08938598[];
 extern s16 D_0893859A[];
-extern Size D_08939700;
+extern Unk089391A8 D_089391A8[];
 extern u8 D_0893AEB8[];
 extern u16 D_089AC8E0;
 extern u16 D_089AC8E2;
@@ -64,7 +65,7 @@ void func_0881B408(Unk089CBBEC *arg0, Unk088CE05C *arg1, s32 arg2) {
     const s16 *py;
 
     pos = &D_08938598[arg2];
-    sz = (Size *)&D_08939700;
+    sz = (Size *)&D_089391A8[114];
     func_08831338(arg0, arg1->unk4E8.unk1, arg1->unk4E8.unk2, pos->x, 0x44, sz->w, sz->h, 0xFF, 0);
     func_088920A8(D_08A631A8, D_0893859A[arg2 * 2], 0x4A, func_0885151C(D_089CC438, D_089AC8E0),
                   func_0885C968(D_08A62C54, arg1->unk4E8.unk1, arg1->unk4E8.unk2));

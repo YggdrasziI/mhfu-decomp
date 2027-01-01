@@ -144,9 +144,14 @@
     /* 0x57B */ unsigned char unk57B;
     /* 0x57C */ Unk09AC46B0_57C unk57C[9]; /* parts of the body */
     /* 0x5C4 */ struct Unk09AC46B0 *unk5C4; /* another monster, func_09ACD2B0 */
-    /* 0x5C8 */ unsigned char unk5C8;
-    char pad5C9[0x1];
-    /* 0x5CA */ unsigned short unk5CA;
+    union {
+        struct {
+            /* 0x5C8 */ unsigned char unk5C8;
+            char pad5C9[0x1];
+            /* 0x5CA */ unsigned short unk5CA;
+        };
+        /* 0x5C8 */ struct UnkObj_A *unk5C8_0; /* the target of some monsters */
+    };
     /* 0x5CC */ short unk5CC;
     char pad5CE[0x2];
     /* 0x5D0 */ Vec unk5D0;

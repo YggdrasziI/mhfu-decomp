@@ -11,7 +11,7 @@ typedef unsigned int u32;
 extern char D_09A9DD00_download_task[];
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 extern Unk09AAD6E8 *D_09AAD6E8_download_task;
-extern s32 sceIoDevctl(char *, s32, s32, s32, s32 *, s32);
+extern s32 sceIoDevctl(char *, s32, void *, s32, s32 *, s32);
 extern void func_09A97748_download_task(s32, s32 *);
 
 s32 func_09A78D58_download_task(void) {

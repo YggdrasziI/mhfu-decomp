@@ -4,6 +4,7 @@
  */
 #include "unk_text.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -12,7 +13,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s16 D_08939904[];
+extern Unk089391A8 D_089391A8[];
 extern char D_089386E8[];
 extern Unk08A631A8 *D_08A631A8;
 
@@ -23,7 +24,7 @@ extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_08832CE4(Unk089CBBEC *arg0, s16 arg1, s16 arg2, u32 arg3, u32 arg4, s32 arg5) {
     char buf[16];
-    s16 *tbl = D_08939904;
+    s16 *tbl = (s16 *)&D_089391A8[157];
 
     if (!(arg5 & 1)) {
         if (arg3 < arg4) {

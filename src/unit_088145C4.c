@@ -5,7 +5,7 @@
 #include "unk_camera.h"
 
 extern void func_088144B4(Unk089CBBE4 *arg0, char *arg1, float, float, float, float);
-extern void func_08815E9C(char *arg0);
+extern void func_08815E9C(Unk089CBBE4 *arg0);
 
 void func_088145C4(Unk089CBBE4 *arg0, float arg1, float arg2, float arg3, float arg4) {
     float *q;
@@ -46,5 +46,5 @@ void func_088145C4(Unk089CBBE4 *arg0, float arg1, float arg2, float arg3, float 
         sv.q C020, 0x20(q)
         sv.q C030, 0x30(q)
     }
-    func_08815E9C((char *)arg0);
+    func_08815E9C(arg0);
 }

@@ -167,7 +167,7 @@ typedef struct Unk09A44C5C {
     /* 0x44 */ int unk44;
     /* 0x48 */ int unk48;
     /* 0x4C */ struct Unk09A4F060_0_30 *unk4C;
-    /* 0x50 */ int unk50;
+    /* 0x50 */ void *unk50; /* a position */
     /* 0x54 */ int unk54; /* flags */
     /* 0x58 */ int unk58;
     /* 0x5C */ unsigned char unk5C;

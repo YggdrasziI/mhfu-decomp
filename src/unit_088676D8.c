@@ -35,7 +35,7 @@ s32 func_088676D8(Unk08A62C5C *arg0, UnkObj_A *arg1, s32 arg2) {
     func_088623DC(&arg1->unk50, a, p, func_08862710(p));
 
     p = func_088B89B0(*ent, 1);
-    a = func_08859B44(&arg0->unk80000, node_count(p) * 0x250, 0x10);
+    a = func_08859B44(&arg0->unk80000, node_count(p) * sizeof(UnkObj_A_80_110), 0x10);
     z = arg1->unk50.unk10[2];
     y = arg1->unk50.unk10[1];
     x = arg1->unk50.unk10[0];

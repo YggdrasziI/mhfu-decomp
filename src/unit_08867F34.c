@@ -57,7 +57,7 @@ s32 func_08867F34(Unk08A62C5C *arg0, Unk088CE05C *arg1, u8 arg2, u8 arg3) {
     }
     func_088623DC(arg3 == 0 ? &arg1->unk50 : &arg1->unk830[arg3 - 1], (void *)a, r, (char *)dst);
     r = func_088B89B0((char *)*slot, 1);
-    a = func_08859B44(&arg0->unk80000, node_count(r) * 0x250, 16);
+    a = func_08859B44(&arg0->unk80000, node_count(r) * sizeof(UnkObj_A_80_110), 16);
     {
         UnkObj_A_50 *pos = arg3 == 0 ? &arg1->unk50 : &arg1->unk830[arg3 - 1];
         z = pos->unk10[2];

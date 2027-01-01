@@ -5,6 +5,7 @@
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -22,7 +23,7 @@ extern u16 D_09B04E08_lobby_task[];
 extern char D_09B03010_lobby_task[];
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
-extern Spr D_08939904;
+extern Unk089391A8 D_089391A8[];
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
@@ -32,7 +33,7 @@ extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32
 void func_09A68210_lobby_task(Unk09B22D70_DAE0 *p) {
     u16 id = ((Ent *)(&p->unk160))[p->unkC].id;
     Pt pos[3] = { { 0xDD, 0x40 }, { 0xDE, 0x30 }, { 0xDE, 0x50 } };
-    Spr *spr = &D_08939904;
+    Spr *spr = (Spr *)&D_089391A8[157];
 
     func_08890DE8(D_08A631A8, 14, 14);
     func_088915B0(D_08A631A8, (s16)pos[0].x, (s16)pos[0].y, 0, D_09B03010_lobby_task, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[p->unk7 / 10]),

@@ -28,7 +28,7 @@ extern float func_0888C318(Unk089CBBE4_B0 *, char *, s32, float);
 extern float func_0888C344(float, Unk089CBBE4_B0 *, char *, s32);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
 extern float func_0888C294(Unk089CBBE4_B0 *, float, char *);
-extern void func_0888E350(Unk089CBBE4_B0 *, char *);
+extern void func_0888E350(Unk089CBBE4_B0 *, Unk089CBBE4_A90 *);
 extern float func_0888E3DC(Unk089CBBE4_B0 *);
 }
 
@@ -425,7 +425,7 @@ void Unk089CBBE4_B0::func_08888B98() {
         c->unk40 = scale * func_0888C294(arg0, vec_dist(&c->unk10, &c->unk0), (char *)(char *)(char *)(char *)s2);
         break;
     }
-    func_0888E350(arg0, (char *)(char *)(char *)(char *)s2);
+    func_0888E350(arg0, s2);
     switch (arg0->unk9C) {
     case 0:
         vec_copy(&c->unk0, &arg0->unk0);

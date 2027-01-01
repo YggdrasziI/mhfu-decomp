@@ -18,26 +18,19 @@ typedef int s32;
 
 typedef unsigned char (Unk09B22D70_A888::*PMF)();
 
-struct Win {
-    char pad0[0x31];
-    u8 unk31[3];
-    char pad34[0x20];
-    s32 unk54;
-};
-
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern void func_088131FC(Unk089CBBE4 *, char *, u8);
+extern void func_088131FC(Unk089CBBE4 *, UnkObj_A *, u8);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D897C(UnkObj_A *);
 }
 
 static inline void start(Unk089CBBE4 *g) {
-    Win *w = (Win *)((char *)&g->unkB0[4].unkA0.view5.unk10);
+    Unk089CBBE4_B0_A0_4_10 *w = &g->unkB0[4].unkA0.view4.unk10;
 
     if (w->unk54 != 0) {
         w->unk54 = 0;

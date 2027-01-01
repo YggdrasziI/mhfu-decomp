@@ -1,5 +1,6 @@
 /* unit_09D1E4C8: module em21 (ULES01213) */
 #include "unk_objects.h"
+#include "unk_player.h"
 #include "unk_kinds.h"
 #include "unk_monsters.h"
 
@@ -12,7 +13,7 @@ typedef unsigned int u32;
 
 extern "C" {
 extern Unk09C121B0 *D_09C121B0_game_task;
-u8 func_09D1E4C8_em21(Unk089BB990 *self, char *p);
+u8 func_09D1E4C8_em21(Unk089BB990 *self, Unk088CE05C *p);
 }
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
@@ -22,11 +23,11 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-u8 func_09D1E4C8_em21(Unk089BB990 *self, char *p) {
+u8 func_09D1E4C8_em21(Unk089BB990 *self, Unk088CE05C *p) {
     s16 i;
     Unk09AC46B0 *e;
     u32 f;
-    u16 *q = (u16 *)(p + 0x29A);
+    u16 *q = &p->unk29A;
 
     for (i = 0; i < 20; i++) {
         e = (Unk09AC46B0 *)get_entry((Unk09C121B0 *)(char *)D_09C121B0_game_task, i);

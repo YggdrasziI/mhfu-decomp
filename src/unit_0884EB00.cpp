@@ -10,7 +10,7 @@ typedef unsigned int u32;
 
 extern "C" {
 extern int sceKernelClearEventFlag(s32, s32);
-extern s32 sceKernelPollEventFlag(s32, s32, s32, s32);
+extern s32 sceKernelPollEventFlag(s32, s32, s32, void *);
 extern int sceKernelSetEventFlag(s32, s32);
 extern int sceKernelStartThread(s32, s32, void *);
 extern int sceKernelTerminateThread(s32);

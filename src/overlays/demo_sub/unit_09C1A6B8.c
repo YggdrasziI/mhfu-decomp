@@ -18,19 +18,19 @@ typedef unsigned char u8;
 extern s32 D_08A62C4C;
 extern Unk08A62C40 *D_08A62C40;
 
-extern int sceKernelWaitEventFlag(s32, s32, s32, s32, s32);
-extern s32 sceKernelPollEventFlag(s32, s32, s32, s32);
+extern int sceKernelWaitEventFlag(s32, s32, s32, void *, void *);
+extern s32 sceKernelPollEventFlag(s32, s32, s32, void *);
 extern s32 sceKernelSetEventFlag(s32, u32);
 extern int sceKernelClearEventFlag(s32, s32);
 extern s32 sceKernelExitThread(s32);
 extern s32 sceKernelDelayThread(u32);
 extern s32 sceMpegRingbufferAvailableSize(char *);
 extern s32 sceMpegRingbufferPut(char *, s32, s32);
-extern s32 sceMpegGetAvcAu(char *, s32, char *, s32);
+extern s32 sceMpegGetAvcAu(char *, void *, char *, void *);
 extern s32 sceMpegAvcDecode(char *, char *, s32, s32 *, s32 *);
 extern s32 sceMpegAvcDecodeStop(char *, s32, s32 *, s32 *);
-extern s32 sceMpegGetAtracAu(char *, s32, char *, s32);
-extern s32 sceMpegAtracDecode(char *, char *, s32, s32);
+extern s32 sceMpegGetAtracAu(char *, void *, char *, void *);
+extern s32 sceMpegAtracDecode(char *, char *, void *, s32);
 extern int sceDisplaySetFrameBuf(void *, s32, s32, s32);
 extern s32 func_08897AE0(s32, s32, s32, void *);
 

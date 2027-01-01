@@ -3,8 +3,9 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
-/* func_08832228: nine-piece frame drawn with the D_0893997C corner sizes;
+/* func_08832228: nine-piece frame drawn with the D_089391A8[167] corner sizes;
  * opaque (a == 0xFF) or tinted with alpha a. */
 
 typedef int s32;
@@ -19,7 +20,7 @@ typedef struct {
     s16 x6;
 } Rect;
 
-extern Rect D_0893997C;
+extern Unk089391A8 D_089391A8[];
 
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882AC18(Unk089CBBEC *, u16, u16, u16, u16, s32);
@@ -27,7 +28,7 @@ extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
 extern void func_0882AD70(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8, s32);
 
 void func_08832228(Unk089CBBEC *p, u16 x, u16 y, u16 w, u16 h, u8 a) {
-    Rect *m = (Rect *)&D_0893997C;
+    Rect *m = (Rect *)&D_089391A8[167];
     s32 x1 = x + m->x4;
     s32 x2 = x + w - m->x4;
     u16 cw = w - m->x4 - m->x4;

@@ -39,7 +39,7 @@ void func_09C34018_game_sub(Unk09D19760 *arg0, char *arg1, s32 arg2) {
 
     hdr = (s32 *)func_088B89B0(arg1, 0);
     if (hdr != 0) {
-        buf = func_08859B44(&arg0->unk19004, node_count((UnkObj_A_50_0 *)hdr) * 0x250, 0x10);
+        buf = func_08859B44(&arg0->unk19004, node_count((UnkObj_A_50_0 *)hdr) * sizeof(UnkObj_A_80_110), 0x10);
         z = arg0->unk19040[(u8)arg2].unk10[2];
         y = arg0->unk19040[(u8)arg2].unk10[1];
         x = arg0->unk19040[(u8)arg2].unk10[0];

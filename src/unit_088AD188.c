@@ -10,7 +10,7 @@ typedef int s32;
 
 extern s32 D_09A1DBB8;
 extern int sceKernelSignalSema(s32, s32);
-extern int sceKernelWaitSema(s32, s32, s32);
+extern int sceKernelWaitSema(s32, s32, void *);
 
 void func_088AD188(Unk088AD1EC_0 *arg0) {
     if (arg0->unk14 != 0) {

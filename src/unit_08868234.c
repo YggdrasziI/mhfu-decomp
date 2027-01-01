@@ -57,7 +57,7 @@ s32 func_08868234(Unk08A62C5C *arg0, Unk088CE05C *arg1, u8 arg2) {
     if (hdr == 0) {
         return 0;
     }
-    buf = func_08859B44(&arg0->unk80000, node_count((UnkObj_A_50_0 *)hdr) * 0x250, 0x10);
+    buf = func_08859B44(&arg0->unk80000, node_count((UnkObj_A_50_0 *)hdr) * sizeof(UnkObj_A_80_110), 0x10);
     z = arg1->unkF60.unk10[2];
     y = arg1->unkF60.unk10[1];
     x = arg1->unkF60.unk10[0];

@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern "C" {
-extern int sceKernelWaitEventFlag(s32, s32, s32, s32, s32);
+extern int sceKernelWaitEventFlag(s32, s32, s32, void *, void *);
 extern int sceKernelClearEventFlag(s32, s32);
 extern int sceKernelSetEventFlag(s32, s32);
 extern s32 sceKernelDcacheWritebackAll(void);

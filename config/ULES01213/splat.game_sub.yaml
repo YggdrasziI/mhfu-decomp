@@ -787,7 +787,7 @@ segments:
       - [0x7AE78, cpp, overlays/game_sub/unit_09C93E78]
       - [0x7AEA8, cpp, overlays/game_sub/unit_09C93EA8]
       - [0x7AED0, cpp, overlays/game_sub/unit_09C93ED0]
-      - [0x7B188, c, overlays/game_sub/unit_09C94188]
+      - [0x7B188, cpp, overlays/game_sub/unit_09C94188]
       - [0x7B218, cpp, overlays/game_sub/unit_09C94218]
       - [0x7B5A8, cpp, overlays/game_sub/unit_09C945A8]
       - [0x7B650, cpp, overlays/game_sub/unit_09C94650]

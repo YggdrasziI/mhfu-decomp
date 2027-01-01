@@ -12,6 +12,7 @@
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -35,7 +36,7 @@ extern u16 D_0893B6A2, D_0893B6A4, D_0893B6A6, D_0893B6A8, D_0893B6AA, D_0893B6A
 extern u16 D_0893B6AE, D_0893B6B0, D_0893B6B2, D_0893B6B4, D_0893B6B6, D_0893B6BA;
 extern u16 D_0893B6BC, D_0893B6BE, D_0893B6C0, D_0893B6C2;
 extern u16 D_0893B6C4, D_0893B6C6, D_0893B6C8, D_0893B6CA, D_0893B6CC, D_0893B6CE;
-extern Box D_089398EC;
+extern Unk089391A8 D_089391A8[];
 extern u16 D_089CBFF0[2];
 extern u16 D_089CBFF4[2];
 extern s8 D_089CBFF8;
@@ -127,7 +128,7 @@ void func_08845EA8(Unk089CBBEC *arg0) {
             a = func_088D81FC(p, c, 1);
             break;
         }
-        box = (Box *)&D_089398EC;
+        box = (Box *)&D_089391A8[155];
         func_0882C3D0(arg0, t[0], D_0893B698, box->unk4 / 2, box->unk6, 0xFF, 0xFF, 0xFF, 0, 0x9B);
         if (a != 0xFF) {
             func_0882E0D0(arg0, func_08856884(D_089CC438, a)->unk0, t[0],

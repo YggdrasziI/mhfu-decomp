@@ -130,13 +130,13 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
     s = func_09A7B790(D_09B22D70_lobby_task, D_09B05300_lobby_task[REC(a0)->unk1]);
     func_08891474(D_08A631A8, (s16)(u16)(x2 + 0xE), (s16)y2, D_09CD05E0_game_sub, s);
     {
-    s32 st[5] = { 0x00320010, 0x03000E0E, 0x0006001D, 0, 0x8000C040 };
+    Unk09CD0610 st = { 0x10, 0x32, 0xE, 0xE, 0, 3, 0x1D, 6, 0, 0x8000C040 };
     if (a0->unk152 != 0) {
-        st[4] = 0x80808080;
+        st.unk10 = 0x80808080;
     }
     if (a0->unk160 == 0) {
         buf[0] = 0;
-        func_0882FA24(&box, (Unk09CD0610 *)st, buf, 0, 0);
+        func_0882FA24(&box, &st, buf, 0, 0);
         func_0882F580(D_089CBBEC, &box, buf, a0->unk155, 0xFF, 0);
         y = (u16)box.unkE;
         full = 0;
@@ -316,8 +316,8 @@ void func_09C24730_game_sub(Unk09CFBBC8 *a0)
             func_08891474(D_08A631A8, (s16)((u16)(s16)box.unkC + 0x8C), (s16)y, D_09CD06B8_game_sub, *cost, t);
         }
     } else {
-        ((Unk09CD0610 *)st)->unkA = func_09C25E70_game_sub(a0, FLAGS(REC(a0)));
-        func_0882FA24(&box, (Unk09CD0610 *)st, 0, 0, 0);
+        st.unkA = func_09C25E70_game_sub(a0, FLAGS(REC(a0)));
+        func_0882FA24(&box, &st, 0, 0, 0);
         func_0882F580(D_089CBBEC, &box, 0, a0->unk155, 0xFF, 0);
         y = (u16)box.unkE;
         for (i = 0; i < 36; i++) {

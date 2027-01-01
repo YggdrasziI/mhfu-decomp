@@ -32,7 +32,7 @@ u32 D_0899CD34[2][12] = {
 extern "C" {
 
 extern void func_088592E4(Unk08A62C40 *);
-extern s32 sceGeListEnQueue(char *, s32, s32, s32);
+extern s32 sceGeListEnQueue(char *, void *, s32, void *);
 extern int sceGeListSync(s32, s32);
 
 void func_08859224(Unk08A62C40 *arg0) {

@@ -15,8 +15,7 @@ typedef int s32;
 extern char D_08938478;
 extern char D_08938540;
 extern char D_0893879C;
-extern Unk08939850 D_08939430;
-extern Unk08939850 D_08939850;
+extern Unk089391A8 D_089391A8[];
 extern Unk08A631A8 *D_08A631A8;
 extern int sprintf(char *, char *, ...);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
@@ -57,7 +56,7 @@ void func_08832F20(Unk089CBBEC *arg0, s16 x, s16 y, u8 idx, u8 cnt, s32 flags) {
         }
     }
     if (m != 0) {
-        p = &D_08939850;
+        p = (Unk08939850 *)&D_089391A8[142];
         if (!(flags & 2)) {
             if (m & 1) {
                 func_0882C7B4(arg0, (s16) x - 2 - p->unk4, (s16) ((s16) y - 1), p->unk4, p->unk6, 0, 0xC0, 0x40, 0xF0, 0x8E, 1);
@@ -66,7 +65,7 @@ void func_08832F20(Unk089CBBEC *arg0, s16 x, s16 y, u8 idx, u8 cnt, s32 flags) {
                 func_0882C11C(arg0, (s16) x + 2 + w, (s16) ((s16) y - 1), p->unk4, p->unk6, 0, 0xC0, 0x40, 0xF0, 0x8E);
             }
         } else {
-            q = &D_08939430;
+            q = (Unk08939850 *)&D_089391A8[54];
             if (m & 1) {
                 func_0882C7B4(arg0, (s16) x - 4 - p->unk4 - q->unk4, (s16) ((s16) y - 1), p->unk4, p->unk6, 0, 0xC0, 0x40, 0xF0, 0x8E, 1);
                 func_0882A9DC(arg0, (s16) x - 2 - q->unk4, (s16) ((s16) y - 1) - 1, 0x36);

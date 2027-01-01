@@ -41,7 +41,7 @@ s32 Unk089BAAA8::vfunc_44(u16 idx, s32 part) {
     s32 name;
 
     memset(&opt, 0, 0x14);
-    opt.size = 0x14;
+    opt.size = sizeof(opt);
     opt.access = 1;
     opt.mpidtext = part;
     opt.mpiddata = part;

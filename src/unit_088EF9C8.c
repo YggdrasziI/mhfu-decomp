@@ -45,7 +45,7 @@ s32 func_088EF9C8(void *arg0, u8 arg1, u16 arg2, void *arg3) {
         break;
     }
     memset((Unk09A521E8 *)(size_t)&D_09A521E8, 0, sizeof(*((Unk09A521E8 *)(size_t)&D_09A521E8)));
-    params->unk0[0] = 0x40;
+    params->unk0[0] = sizeof(*params);
     params->unk0[1] = 1;
     params->unk0[2] = 1;
     params->unk0[12] = 1;

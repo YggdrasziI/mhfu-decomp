@@ -39,7 +39,10 @@ typedef struct Unk09B22D70_A888 {
     /* 0x44 */ unsigned short unk44;
     /* 0x46 */ unsigned char unk46;
     /* 0x47 */ unsigned char unk47;
-    /* 0x48 */ int unk48;
+    union {
+        /* 0x48 */ int unk48;
+        /* 0x48 */ char *unk48_0; /* a text (func_09AE8338_lobby_task) */
+    };
     /* 0x4C */ Unk089CC438_4C0 *unk4C; /* the two compared elements */
     /* 0x50 */ Unk089CC438_4C0 *unk50;
     /* 0x54 */ unsigned char unk54;

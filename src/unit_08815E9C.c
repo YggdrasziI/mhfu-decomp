@@ -3,11 +3,13 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_camera.h"
+
 typedef int s32;
 
-extern void func_08815E28(float *arg0, float *arg1, float *arg2, float *arg3, float *arg4);
+extern void func_08815E28(Unk089CBBE4 *arg0, float *arg1, float *arg2, float *arg3, float *arg4);
 
-void func_08815E9C(float *arg0) {
+void func_08815E9C(Unk089CBBE4 *arg0) {
     float cx;
     float cr;
     float sx;
@@ -29,8 +31,8 @@ void func_08815E9C(float *arg0) {
         vzero.q C000
         sv.q C000, 0(pz)
     }
-    a[2] = b[2] = 1.5f * -arg0[1];
-    h = 0.5f * arg0[3];
+    a[2] = b[2] = 1.5f * -arg0->unk4;
+    h = 0.5f * arg0->unkC;
     cx = h;
     pr = &cr;
     px = &cx;
@@ -54,28 +56,28 @@ void func_08815E9C(float *arg0) {
     }
     s = sr;
     r = c / s;
-    a[0] = -arg0[1] * r;
-    a[1] = arg0[1] * r / arg0[2];
+    a[0] = -arg0->unk4 * r;
+    a[1] = arg0->unk4 * r / arg0->unk8;
     b[0] = a[0];
     b[1] = -a[1];
-    func_08815E28(arg0, arg0 + 0x354, z, a, b);
+    func_08815E28(arg0, arg0->unkD50, z, a, b);
     r = c / s;
-    t = arg0[1];
+    t = arg0->unk4;
     a[0] = t * r;
-    a[1] = -t * r / arg0[2];
+    a[1] = -t * r / arg0->unk8;
     b[0] = a[0];
     b[1] = -a[1];
-    func_08815E28(arg0, arg0 + 0x358, z, a, b);
-    a[0] = arg0[1] * r;
-    a[1] = a[0] / arg0[2];
+    func_08815E28(arg0, arg0->unkD60, z, a, b);
+    a[0] = arg0->unk4 * r;
+    a[1] = a[0] / arg0->unk8;
     b[0] = -a[0];
     b[1] = a[1];
-    func_08815E28(arg0, arg0 + 0x35C, z, a, b);
-    a[0] = -arg0[1] * r;
-    a[1] = a[0] / arg0[2];
+    func_08815E28(arg0, arg0->unkD70, z, a, b);
+    a[0] = -arg0->unk4 * r;
+    a[1] = a[0] / arg0->unk8;
     b[0] = -a[0];
     b[1] = a[1];
-    func_08815E28(arg0, arg0 + 0x360, z, a, b);
-    arg0[0x365] = -arg0[1];
-    arg0[0x364] = -arg0[0];
+    func_08815E28(arg0, arg0->unkD80, z, a, b);
+    arg0->unkD94 = -arg0->unk4;
+    arg0->unkD90 = -arg0->unk0;
 }

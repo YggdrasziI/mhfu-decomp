@@ -35,7 +35,7 @@ void func_08867B34(Unk08A62C5C *a0, UnkObj_A *a1, u8 a2)
     func_088623DC(&a1->unk50, r, (UnkObj_A_50_0 *)p, func_08862710((UnkObj_A_50_0 *)p));
 
     p = func_088B89B0(*slot, 1);
-    r = func_08859B44(&a0->unk80000, node_count((UnkObj_A_50_0 *)p) * 0x250, 16);
+    r = func_08859B44(&a0->unk80000, node_count((UnkObj_A_50_0 *)p) * sizeof(UnkObj_A_80_110), 16);
     z = a1->unk50.unk10[2];
     y = a1->unk50.unk10[1];
     x = a1->unk50.unk10[0];

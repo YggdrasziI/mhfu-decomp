@@ -7,13 +7,14 @@
  * .data (0x0893B270-0x0893B278). Optimized for speed: the divisions by 100
  * and 10 are multiplications.
  *
- * The address of the record table D_08939850 is kept in $s3 for both calls:
- * the pointer is set through an integer cast; a plain `&D_08939850[0]` is
+ * The address of the record table D_089391A8[142] is kept in $s3 for both calls:
+ * the pointer is set through an integer cast; a plain `&D_089391A8[142]` is
  * folded into each read (notes/MATCHING.md).
  */
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef short s16;
@@ -39,7 +40,7 @@ extern char D_0893B280;
 extern char D_0893B28C;
 extern char D_0893B220;
 typedef struct Rec12 { s16 x; s16 y; s16 w; s16 h; s16 unk8; s16 unkA; } Rec12;
-extern Rec12 D_08939850[];
+extern Unk089391A8 D_089391A8[];
 
 extern s32 func_08838004(Unk089CBBEC *);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
@@ -89,7 +90,7 @@ void func_08837D54(Unk089CBBEC *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     u16 r[4] = {0x10, 0, 0x18, 0xE};
 
-    p = (Rec12 *)&D_08939850[0];
+    p = (Rec12 *)&D_089391A8[142];
     y = arg2 - r[1];
     draw_rect(arg0, arg1 - r[0], y, p, (u8 *)&color, 1);
     draw_rect(arg0, arg1 + r[2] + r[3] * n, y, p, (u8 *)&color, 0);

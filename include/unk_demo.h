@@ -61,7 +61,7 @@ typedef struct Unk09C1C0C8 {
     /* 0x830 */ int unk830; /* event flag */
     /* 0x834 */ int unk834; /* time of the video */
     /* 0x838 */ int unk838; /* time of the sound */
-    /* 0x83C */ int unk83C; /* sceMpeg */
+    /* 0x83C */ void *unk83C; /* sceMpeg */
     /* 0x840 */ char unk840[0x80]; /* ring buffer */
     /* 0x8C0 */ int unk8C0; /* size and address of the data of the ring buffer */
     /* 0x8C4 */ char *unk8C4;
@@ -73,8 +73,8 @@ typedef struct Unk09C1C0C8 {
     /* 0x8DC */ char *unk8DC;
     /* 0x8E0 */ char *unk8E0;
     char pad8E4[0x4];
-    /* 0x8E8 */ int unk8E8; /* video stream */
-    /* 0x8EC */ int unk8EC; /* sound stream */
+    /* 0x8E8 */ void *unk8E8; /* video stream */
+    /* 0x8EC */ void *unk8EC; /* sound stream */
     /* 0x8F0 */ void *unk8F0;
     char pad8F4[0x4];
     /* 0x8F8 */ Unk09C1C0C8_8F8 unk8F8; /* video */

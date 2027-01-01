@@ -13,7 +13,7 @@ typedef unsigned int u32;
 typedef long long s64;
 
 extern "C" {
-extern int sceKernelWaitSema(s32, s32, s32);
+extern int sceKernelWaitSema(s32, s32, void *);
 extern int sceKernelSignalSema(s32, s32);
 extern s32 sceIoLseek(s32, s64, s32);
 extern s32 sceIoRead(s32, void *, u32);

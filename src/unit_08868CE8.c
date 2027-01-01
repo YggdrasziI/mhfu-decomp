@@ -7,6 +7,7 @@
  * from the neighbouring code). */
 
 #include "unk_parts.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -18,7 +19,7 @@ void func_08868CE8(Unk08A62C60 *p, u8 mode, void *a2, void *a3, unsigned short *
     Unk08A62C60_40 *s;
 
     memset(p, 0, 0x40);
-    p->unk0 = 0x40;
+    p->unk0 = sizeof(Unk09A521E8);
     p->unk4 = p->unk75;
     p->unk8 = p->unk76;
     p->unkC = 0x2A;

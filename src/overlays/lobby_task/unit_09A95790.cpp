@@ -22,7 +22,7 @@ extern Unk09CFB798 *D_09CFB798_game_sub;
 extern void *memset(void *, int, unsigned int);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09A959A8_lobby_task(Unk09B22D70 *, UnkObj_A *, s32);
-extern void func_088131FC(Unk089CBBE4 *, char *, u8);
+extern void func_088131FC(Unk089CBBE4 *, UnkObj_A *, u8);
 extern void func_09ABE3A8_lobby_task(UnkObj_A *);
 extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
@@ -69,12 +69,12 @@ void func_09A95790_lobby_task(Unk09B22D70 *p, Unk088CE05C *a1) {
     case 30:
     case 31:
     case 32:
-        func_088131FC(D_089CBBE4, (char *)a1, 0);
+        func_088131FC(D_089CBBE4, a1, 0);
         func_09ABE3A8_lobby_task(a1);
         break;
     case 26:
         if (func_09C19580(D_09CFB798_game_sub, 0x5F) == 0) {
-            func_088131FC(D_089CBBE4, (char *)a1, 0);
+            func_088131FC(D_089CBBE4, a1, 0);
         }
         break;
     case 29:
@@ -88,7 +88,7 @@ void func_09A95790_lobby_task(Unk09B22D70 *p, Unk088CE05C *a1) {
                 p->unk2C.unk12 = func_09A9F850_lobby_task(p);
             }
             p->unk0 = 0xE;
-            func_088131FC(D_089CBBE4, (char *)a1, 0);
+            func_088131FC(D_089CBBE4, a1, 0);
         }
         break;
     case 8:

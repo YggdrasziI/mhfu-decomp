@@ -9,6 +9,7 @@
 #include "unk_ui.h"
 #include "unk_equip.h"
 #include "unk_objects.h"
+#include "unk_types_boot.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -31,8 +32,7 @@ extern Unk08A631A8 *D_08A631A8;
 extern u8 D_08978488[];
 extern s16 *D_0897923C[];
 extern u8 D_0893AC9C[];
-extern s16 D_08939A54[];
-extern s16 D_08939A40;
+extern Unk089391A8 D_089391A8[];
 extern char D_089385D8[];
 
 extern void *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
@@ -109,11 +109,11 @@ void func_08821080(Unk089CBBEC *arg0, Unk088CE05C *arg1, Unk089CC438_4C0 *arg2, 
             func_0882D6F0(arg0, x + w, y, 90 - w, 6, 0, 0, 0);
         }
         yy = arg4;
-        t = (s16 *)D_08939A54;
+        t = (s16 *)&D_089391A8[185];
         cg = col.c.g;
         cb = col.c.b;
         func_0882B624((Unk089CBBEC *)arg0, arg3, yy, cb, cg, col.c.r, 0xB7, 0);
-        func_0882BE60(arg0, x0 + D_08939A40, yy, 98 - t[2] - D_08939A40, 16, cb, cg, col.c.r, 0xB8);
+        func_0882BE60(arg0, x0 + D_089391A8[183].unk4, yy, 98 - t[2] - D_089391A8[183].unk4, 16, cb, cg, col.c.r, 0xB8);
         func_0882B624((Unk089CBBEC *)arg0, x0 + 98 - t[2], yy, cb, cg, col.c.r, 0xB9, 0);
     }
 }

@@ -41,8 +41,7 @@ typedef struct {
     s16 h;
 } Sz;
 
-extern Sz D_08939838;
-extern Sz D_0893982C;
+extern Unk089391A8 D_089391A8[];
 extern Unk0893AF74 D_0893AF74[];
 
 extern void func_08890E08(Unk08A631A8 *, s8);
@@ -172,7 +171,7 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
         func_088912BC(D_08A631A8, (u16)(u32)out[0] - w, (u32)out[1], name);
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0) {
             if ((u8)func_09A7BFA8(D_09B22D70_lobby_task) == 1) {
-                p = &D_08939838;
+                p = (Sz *)&D_089391A8[140];
                 put_icon(p, &D_0893AF74[func_09A884C8(D_09B23820_lobby_task, func_088298E4(arg0))], out, h, 0x8C);
             }
         } else {
@@ -180,19 +179,19 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
             if (k == 3) {
                 c = &D_0893AF74[func_0889E1BC(D_09A0B544, func_0883B498(arg0, e->unk1E6))];
                 if ((s32)(((u8 *)D_09A0B544)[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63A] != 0) == 1) {
-                    p = &D_08939838;
+                    p = (Sz *)&D_089391A8[140];
                     put_icon(p, c, out, h, 0x8C);
                 } else {
-                    p = &D_0893982C;
+                    p = (Sz *)&D_089391A8[139];
                     put_icon(p, c, out, h, 0x8B);
                 }
             } else if (k == 4) {
                 c = &D_0893AF74[func_0889E1BC(D_09A0B544, func_0883B498(arg0, e->unk1E6))];
                 if ((s32)(((u8 *)D_09A0B544)[(u8)func_0883B498(arg0, e->unk1E6) * 200 + 0x63A] != 0) == 1) {
-                    p = &D_08939838;
+                    p = (Sz *)&D_089391A8[140];
                     put_icon(p, c, out, h, 0x8C);
                 } else if (D_08A631A0->unkF7A554 & 0x10) {
-                    p = &D_0893982C;
+                    p = (Sz *)&D_089391A8[139];
                     put_icon(p, c, out, h, 0x8B);
                 }
             }

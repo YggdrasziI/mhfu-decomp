@@ -30,9 +30,9 @@ extern s32 func_088A5B50(s32, void *, s32);
 extern s32 *func_088A5ECC(s32, void *, s32);
 extern char *func_088A4C54(u32);
 extern s32 func_088A5454(char *, u8);
-extern s32 func_088A5548(char *, char *, u8, u8, u8);
+extern s32 func_088A5548(void **, char *, u8, u8, u8);
 extern s32 func_088A4BE8(s32);
-extern s32 func_088A5774(R *, char *, u8, s32);
+extern s32 func_088A5774(R *, void **, u8, s32);
 extern s32 func_088A6F30(R *, R *);
 
 s32 func_088A658C(s32 arg0) {
@@ -61,7 +61,7 @@ void func_088A6628(s32 a, s32 b, s32 c) {
 }
 
 s32 func_088A6690(R *arg0, u16 arg1) {
-    char buf[0x10] = { 0 };
+    void *buf[4] = { 0 };
     R r;
     char *h;
     s32 n;

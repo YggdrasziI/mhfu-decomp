@@ -44,7 +44,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23690 *D_09B23690_lobby_task;
 
-extern void func_088131FC(Unk089CBBE4 *, char *, u8);
+extern void func_088131FC(Unk089CBBE4 *, UnkObj_A *, u8);
 extern void func_08813388(Unk089CBBE4 *, s32);
 extern s32 func_088134C0(Unk089CBBE4 *);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
@@ -61,9 +61,9 @@ extern void func_09A7D290_lobby_task(Unk09B23690 *);
 extern s32 func_09A7D3E0_lobby_task(Unk09B23690 *);
 
 static inline void set_anim(Unk089CBBE4 *g, u8 kind, u8 flag) {
-    char *t = (char *)&g->unkB0[4].unkA0.view5.unk10;
+    Unk089CBBE4_B0_A0_4_10 *t = &g->unkB0[4].unkA0.view4.unk10;
 
-    *(u8 *)(*(s32 *)(t + 0x54) + (s32)t + 0x31) = kind;
+    t->unk31[t->unk54] = kind;
     func_088131FC(g, 0, flag);
 }
 

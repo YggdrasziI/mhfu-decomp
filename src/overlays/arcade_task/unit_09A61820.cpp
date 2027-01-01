@@ -14,6 +14,7 @@
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -39,7 +40,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A8 *D_08A631A8;
 extern char D_08A5C440[];
-extern s16 D_08939904[];
+extern Unk089391A8 D_089391A8[];
 extern Unk09A0B540 *D_09A0B540;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -523,7 +524,7 @@ void Unk089BAD98::func_09A61820_arcade_task() {
         for (i = 0, x = 0xD4; i < 4; i++, x += 16) {
             func_08891474(D_08A631A8, x, 0x80, D_09A6E648_arcade_task, this->unkF5[i]);
         }
-        uv = (s16 *)D_08939904;
+        uv = (s16 *)&D_089391A8[157];
         func_0882C7B4(D_089CBBEC, this->unkF0 * 16 + 0xD1, 0x70, uv[2], uv[3],
                       0, 0xC0, 0x40, 0xFF, 0x9D, 0);
         func_0882C7B4(D_089CBBEC, this->unkF0 * 16 + 0xD1, 0x90, uv[2], uv[3],

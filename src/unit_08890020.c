@@ -10,7 +10,7 @@ typedef unsigned int u32;
 extern char D_089AD240[];
 extern s32 D_08A631A4;
 
-extern s32 sceKernelCreateCallback(char *, char *, s32);
+extern s32 sceKernelCreateCallback(char *, char *, void *);
 extern int sceKernelRegisterExitCallback(s32);
 extern s32 sceKernelDelayThreadCB(u32);
 extern s32 sceKernelExitGame(void);

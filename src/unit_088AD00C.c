@@ -9,7 +9,7 @@ extern char D_089B2828;
 extern char D_089B2830;
 extern char func_088ACE0C;
 extern char func_088ACE74;
-extern s32 sceKernelCreateCallback(char *, char *, s32);
+extern s32 sceKernelCreateCallback(char *, char *, void *);
 extern int sceKernelRegisterExitCallback(s32);
 extern int scePowerRegisterCallback(s32, s32);
 

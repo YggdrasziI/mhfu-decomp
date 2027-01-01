@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ui.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -22,12 +23,12 @@ extern Unk089CC438 *D_089CC438;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
 
-s32 func_0889695C(signed char *arg0, Entry *p) {
+s32 func_0889695C(Unk089CBBEC *arg0, Entry *p) {
     for (; p->id >= 0; p++) {
-        if (p->level >= arg0[0x1111]) {
-            if (p->level == arg0[0x1111] && func_0884FB38(D_089CC438, p->id) != 1) {
+        if (p->level >= (signed char)arg0->unk1111) {
+            if (p->level == (signed char)arg0->unk1111 && func_0884FB38(D_089CC438, p->id) != 1) {
                 func_0884FAC4(D_089CC438, p->id);
-                arg0[0x1113] = p->unk4;
+                arg0->unk1113 = p->unk4;
                 if (p->unk5 > 0) {
                     func_0884FAC4(D_089CC438, p->unk5 + 100);
                 }

@@ -19,7 +19,7 @@ extern "C" {
 extern s32 sceMpegQueryStreamOffset(char *, char *, char *);
 extern s32 sceMpegQueryStreamSize(char *, char *);
 extern s32 sceKernelSetEventFlag(s32, u32);
-extern s32 sceKernelPollEventFlag(s32, s32, s32, s32);
+extern s32 sceKernelPollEventFlag(s32, s32, s32, void *);
 extern void func_09C1AAB0_demo_sub(Unk09C1C0C8 *);
 extern void func_09C1AD28_demo_sub(Unk09C1C0C8 *);
 }

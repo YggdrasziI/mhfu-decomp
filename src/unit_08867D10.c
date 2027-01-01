@@ -41,7 +41,7 @@ void func_08867D10(Unk08A62C5C *a0, Unk089BAFB8 *a1)
         char *r;
         UnkObj_A_80 *m;
         p = func_088B89B0(a0->unk80258[14], 1);
-        r = func_08859B44(&a0->unk80000, node_count(p) * 0x250, 0x10);
+        r = func_08859B44(&a0->unk80000, node_count(p) * sizeof(UnkObj_A_80_110), 0x10);
         z = a1->unkF60.unk10[2];
         y = a1->unkF60.unk10[1];
         x = a1->unkF60.unk10[0];

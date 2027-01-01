@@ -660,3 +660,6 @@ D_089B84D4 = 0x089B84D4; // size:0x28
 D_089B8560 = 0x089B8560; // size:0x28
 // An object of func_088AD1EC (memory of the JPEG library).
 D_09A4F0D4 = 0x09A4F0D4; // size:0x28
+
+// The table of the sprites of the interface: 527 entries of 0xC bytes.
+D_089391A8 = 0x089391A8; // size:0x18B4

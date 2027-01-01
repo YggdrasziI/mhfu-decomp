@@ -19,8 +19,7 @@ typedef struct {
     s16 unk4;
 } Rect;
 
-extern Rect D_08939370;
-extern Rect D_08939388;
+extern Unk089391A8 D_089391A8[];
 extern char D_0893AA5C[];
 extern Unk0899D198 D_0899D198[];
 extern Unk089CC438 *D_089CC438;
@@ -31,8 +30,8 @@ extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32)
 extern Unk089CC438_390 *func_08856884(Unk089CC438 *, s32);
 
 void func_088471D8(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u8 idx) {
-    Rect *l = &D_08939370;
-    Rect *r = &D_08939388;
+    Rect *l = (Rect *)&D_089391A8[38];
+    Rect *r = (Rect *)&D_089391A8[40];
     s32 color;
 
     if (idx == 0xFF) {

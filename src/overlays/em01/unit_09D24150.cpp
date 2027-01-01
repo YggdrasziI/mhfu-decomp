@@ -1526,7 +1526,7 @@ void func_09D27368_em01(Unk089BBE7C *o) {
     Vec out2;
     Mtx m2;
     IVec rot2;
-    Unk089BB034 *e = (Unk089BB034 *)((UnkObj_A *)(*(char * *)&o->unk5C8));
+    Unk089BB034 *e = (Unk089BB034 *)o->unk5C8_0;
     Unk089BBE7C_790 *p = &o->unk790;
     Unk09CDEF40 *rec = &D_09CDEF40_game_sub[o->unk29A];
     u8 st;

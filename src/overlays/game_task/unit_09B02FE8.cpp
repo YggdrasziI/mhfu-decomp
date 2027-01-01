@@ -44,7 +44,7 @@ void func_09B02FE8_game_task(Unk09AC46B0 *obj) {
         b->unk523 = 1;
         break;
     case 1:
-        p = *(Unk09AC46B0 **) &b->unk5C8;
+        p = (Unk09AC46B0 *)b->unk5C8_0;
         if (p != 0) {
             k = p->unk1E8;
             if (k == 1 || k == 0x2A || k == 0x25 || k == 0xB || k == 0x29 || k == 0x31) {

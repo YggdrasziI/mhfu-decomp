@@ -9,9 +9,9 @@ typedef unsigned char u8;
 
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern void func_0888E324(char *, s32);
+extern void func_0888E324(Unk089CBBE4_B0 *, s32);
 
-void func_0888E350(char *arg0, Unk089CBBE4_A90 *arg1) {
+void func_0888E350(Unk089CBBE4_B0 *arg0, Unk089CBBE4_A90 *arg1) {
     Unk089CBBE4 *g = D_089CBBE4;
     s32 v;
     u8 *p;
@@ -42,7 +42,7 @@ void func_0888E350(char *arg0, Unk089CBBE4_A90 *arg1) {
         break;
     case 0:
     case 1:
-        arg0[0x9C] = 0;
+        arg0->unk9C = 0;
         break;
     }
 }

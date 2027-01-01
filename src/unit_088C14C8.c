@@ -27,7 +27,7 @@ void func_088C14C8(Unk09A44C60 *arg0, s32 arg1) {
     if (arg1 != 0) {
         memset(&arg0->unk18, 0, sizeof(arg0->unk18));
     }
-    arg0->unk18.base.size = 0x600;
+    arg0->unk18.base.size = sizeof(arg0->unk18);
     arg0->unk18.base.language = func_088903BC(D_08A631A0);
     arg0->unk18.base.buttonSwap = 1;
     arg0->unk18.base.graphicsThread = 0x32;
@@ -86,7 +86,7 @@ void func_088C1694(Unk09A44C60 *arg0, s32 arg1) {
     char *temp_a1;
 
     memset(&arg0->unk18, 0, sizeof(arg0->unk18));
-    arg0->unk18.base.size = 0x600;
+    arg0->unk18.base.size = sizeof(arg0->unk18);
     arg0->unk18.base.language = 1;
     arg0->unk18.base.buttonSwap = 1;
     arg0->unk18.base.graphicsThread = 0x32;

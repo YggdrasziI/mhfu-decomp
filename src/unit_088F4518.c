@@ -1,7 +1,7 @@
 /* unit_088F4518: 0x088F4518-0x088F4A7C (ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
- * Draws the sprite of D_08939F58 as three stacked bands, arg3 lines taller
+ * Draws the sprite of D_089391A8[292] as three stacked bands, arg3 lines taller
  * than the sprite: its top half, arg3 lines taken below the middle, then the
  * bottom half moved down by arg3. Each band is two vertices and nine
  * display-list commands, copied to the display list of D_08A62C40.
@@ -10,6 +10,7 @@
 #include "unk_cards.h"
 #include "unk_draw.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -34,7 +35,7 @@ typedef struct {
     /* 0x08 */ u32 w[15];
 } Packet;
 
-extern Sprite D_08939F58;
+extern Unk089391A8 D_089391A8[];
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62C40 *D_08A62C40;
 
@@ -80,7 +81,7 @@ void func_088F4518(Unk09A5242C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Packet pkt;
     /* x, y, w, h, u, v read as words through a cast: a Sprite pointer, or an
      * s16 array, folds the address into each load of the first block. */
-    s16 *spr = (s16 *) &D_08939F58;
+    s16 *spr = (s16 *) &D_089391A8[292];
     s16 half;
 
     func_088314A0(D_089CBBEC, (u16) spr[4], (u16) spr[5]);

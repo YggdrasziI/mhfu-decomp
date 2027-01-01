@@ -94,7 +94,7 @@ s32 Unk089BAEB4::func_09A5FAB8_install_task() {
         memset(&this->unk24, 0, sizeof(this->unk24));
         memset(&this->unk684, 0, sizeof(this->unk684));
         memset(this->unk6C0, 0, 0x12C0);
-        this->unk24.base.size = 0x600;
+        this->unk24.base.size = sizeof(this->unk24);
         this->unk24.base.language = 0;
         this->unk24.base.buttonSwap = 0;
         this->unk24.base.graphicsThread = 0x2A;
@@ -295,7 +295,7 @@ s32 Unk089BAEB4::func_09A5FAB8_install_task() {
         if (D_089CC434->vfunc_38() == 0) {
             D_089CC434->unk2FBCC = 0;
             memset(&this->unk24, 0, sizeof(this->unk24));
-            this->unk24.base.size = 0x600;
+            this->unk24.base.size = sizeof(this->unk24);
             this->unk24.base.language = 0;
             this->unk24.base.buttonSwap = 0;
             this->unk24.base.graphicsThread = 0x2A;
@@ -420,7 +420,7 @@ s32 Unk089BAEB4::func_09A5FAB8_install_task() {
         break;
     case 18:
         memset(&this->unk24, 0, sizeof(this->unk24));
-        this->unk24.base.size = 0x600;
+        this->unk24.base.size = sizeof(this->unk24);
         this->unk24.base.language = 0;
         this->unk24.base.buttonSwap = 0;
         this->unk24.base.graphicsThread = 0x2A;

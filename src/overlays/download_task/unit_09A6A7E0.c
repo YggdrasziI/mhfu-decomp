@@ -15,7 +15,7 @@ extern s32 sceHttpReadData(s32, void *, u32);
 extern s32 sceKernelGetThreadId(void);
 extern s32 sceNetFreeThreadinfo(s32);
 extern s32 sceKernelExitThread(s32);
-extern s32 sceKernelWaitSema(s32, s32, s32);
+extern s32 sceKernelWaitSema(s32, s32, void *);
 extern s32 sceKernelSignalSema(s32, s32);
 
 s32 func_09A6A7E0_download_task(s32 size, Unk09AACBE0 **arg) {

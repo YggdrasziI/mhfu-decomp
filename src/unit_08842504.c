@@ -14,15 +14,14 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern Unk0893925C D_08939244;
-extern Unk0893925C D_0893925C;
+extern Unk089391A8 D_089391A8[];
 
 extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
 extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
 
 void func_08842504(Unk089CBBEC *p, u16 x, u16 y, u16 w, u8 r, u8 g, u8 b, u8 a) {
-    Unk0893925C *s = (Unk0893925C *)&D_08939244;
-    Unk0893925C *t = (Unk0893925C *)&D_0893925C;
+    Unk0893925C *s = (Unk0893925C *)&D_089391A8[13];
+    Unk0893925C *t = (Unk0893925C *)&D_089391A8[15];
 
     func_0882B94C(p, x, y, r, g, b, 0xFF, 0x20C);
     func_0882C11C(p, x + s->unk4, y, (s16)(w - t->unk4 - s->unk4), s->unk6, r, g, b, a, 0x20D);

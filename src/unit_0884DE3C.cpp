@@ -22,7 +22,7 @@ extern char D_0899A174[];
 extern char D_08979804[];
 
 extern int sceKernelSleepThread(void);
-extern int sceKernelWaitSema(s32, s32, s32);
+extern int sceKernelWaitSema(s32, s32, void *);
 extern int sprintf(char *, char *, ...);
 extern s32 sceIoOpen(char *, s32, s32);
 extern s32 sceKernelDelayThreadCB(u32);
@@ -30,7 +30,7 @@ extern s32 sceIoLseek(s32, s64, s32);
 extern s32 sceIoClose(s32);
 extern int sceKernelClearEventFlag(s32, s32);
 extern int sceKernelSetEventFlag(s32, s32);
-extern int sceKernelWaitEventFlag(s32, s32, s32, s32, s32);
+extern int sceKernelWaitEventFlag(s32, s32, s32, void *, void *);
 extern s32 memcmp(void *, void *, s32);
 extern s32 sceKernelSuspendDispatchThread(void);
 extern s32 sceKernelResumeDispatchThread(s32);

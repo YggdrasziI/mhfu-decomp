@@ -36,7 +36,7 @@ extern s32 sceHttpGetNetworkPspError(s32, s32 *);
 extern s32 sceHttpsGetSslError(s32, s32 *, s32 *);
 extern s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
 extern s32 sceKernelStartThread(s32, s32, void *);
-extern s32 sceKernelWaitSema(s32, s32, s32);
+extern s32 sceKernelWaitSema(s32, s32, void *);
 extern s32 sceKernelSignalSema(s32, s32);
 extern s32 sceKernelDelayThread(u32);
 extern s32 sceKernelGetThreadExitStatus(s32);

@@ -100,7 +100,7 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id)
     func_08862510((char *)obj, buf, (UnkObj_A_50_0 *)hdr, dst);
 
     p = (UnkObj_A_50_0 *)func_088B89B0(res, 0);
-    mem = func_08859B44(&D_08A62C5C->unk80000, node_count(p) * 0x250, 0x10);
+    mem = func_08859B44(&D_08A62C5C->unk80000, node_count(p) * sizeof(UnkObj_A_80_110), 0x10);
     if ((u8)id != 0x3B) {
         func_09AB4368_game_task(&obj->unk80, mem, (char *)p,
                                 pos->unk10[0], pos->unk10[1], pos->unk10[2]);

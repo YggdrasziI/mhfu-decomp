@@ -30,7 +30,7 @@ extern void func_09AE6AC0_lobby_task(Unk09B22D70_A888 *);
 void func_09AE8338_lobby_task(Unk09B22D70_A888 *self, s32 alt) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890DFC(D_08A631A8, 0x10, 0x2A);
-    if (*(char **)&self->unk48 != 0) {
+    if (self->unk48_0 != 0) {
         if ((u8)alt == 0) {
             alt = 0;
         } else {
@@ -38,7 +38,7 @@ void func_09AE8338_lobby_task(Unk09B22D70_A888 *self, s32 alt) {
         }
         func_08890E38(D_08A631A8, 5);
         func_08892004(D_08A631A8, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05090_lobby_task[(u16)alt]),
-                      *(char **)&self->unk48);
+                      self->unk48_0);
     } else {
         func_08890E38(D_08A631A8, 0);
         func_0889134C(D_08A631A8, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05092_lobby_task));

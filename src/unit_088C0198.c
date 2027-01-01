@@ -10,7 +10,7 @@ typedef int s32;
 extern char D_089B4DE4;
 extern char D_089B4DF0;
 extern char func_088C0200;
-extern int sceIoDevctl(char *, s32, s32 *, s32, s32, s32);
+extern int sceIoDevctl(char *, s32, s32 *, s32, void *, s32);
 extern s32 sceKernelCreateCallback(char *, char *, char *);
 
 void func_088C0198(Unk09A44C60 *arg0) {

@@ -81,7 +81,7 @@ void func_088DC1F0(Unk09A4F0C4 *arg0, Unk09A652A0 *arg1) {
     func_08862510(arg1, mem, part, dst);
 
     part2 = (UnkObj_A_50_0 *)func_088B89B0(res, 0);
-    func_088DC40C(&arg1->unk80, (UnkObj_A_80_110 *) func_08859B44((char *)&D_08A62C5C->unk80000, node_count(part2) * 0x250, 0x10), part2,
+    func_088DC40C(&arg1->unk80, (UnkObj_A_80_110 *) func_08859B44((char *)&D_08A62C5C->unk80000, node_count(part2) * sizeof(UnkObj_A_80_110), 0x10), part2,
                   arg1->unk50.unk10[0], arg1->unk50.unk10[1], arg1->unk50.unk10[2]);
 
     part = (UnkObj_A_50_0 *)func_088B89B0(res, 2);

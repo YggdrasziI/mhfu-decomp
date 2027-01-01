@@ -43,7 +43,7 @@ void func_09C339D8_game_sub(Unk09D19760 *p, char *src, s32 arg) {
     }
     e = func_088B89B0(src, 4);
     if (e != 0) {
-        res = func_08859B44(&p->unk19004, node_count(e) * 0x250, 0x10);
+        res = func_08859B44(&p->unk19004, node_count(e) * sizeof(UnkObj_A_80_110), 0x10);
         slot = (Unk09D19760 *)((char *)(idx * 32) + (s32)p);
         z = slot->unk194A0[0].unk10[2];
         y = slot->unk194A0[0].unk10[1];

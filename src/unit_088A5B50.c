@@ -30,7 +30,7 @@ extern int memset(void *, s32, s32);
 extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 extern int sceKernelSignalSema(s32, s32);
-extern int sceKernelWaitSema(s32, s32, s32);
+extern int sceKernelWaitSema(s32, s32, void *);
 
 s32 func_088A5B50(s32 arg0, T *arg1, s32 arg2) {
     s32 id;

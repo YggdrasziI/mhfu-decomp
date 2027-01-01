@@ -26,7 +26,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A8 *D_08A631A8;
 extern s8 D_089AA1D2;
 
-extern s16 func_08892708(Unk08A631A8 *, s16, char *, void *, s32 *);
+extern s16 func_08892708(Unk08A631A8 *, s16, char *, char *, char **);
 extern s32 func_088855D0(Unk08A62D8C *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
@@ -45,7 +45,7 @@ s32 func_0883095C(Unk089CBBEC *arg0, char *arg1, u32 arg2, s32 arg3, s32 arg4) {
     s32 r;
     u32 w;
     char buf[8];
-    s32 tmp;
+    char *tmp;
 
     if (arg0->unk604 != 0) {
         return -1;

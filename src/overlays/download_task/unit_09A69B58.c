@@ -12,7 +12,7 @@ extern char D_09A9D870_download_task[];
 extern s32 D_09A9D7F8_download_task;
 
 extern void *memset(void *, s32, u32);
-extern s32 sceKernelCreateSema(char *, s32, s32, s32, s32);
+extern s32 sceKernelCreateSema(char *, s32, s32, s32, void *);
 extern s32 sceSslInit(s32);
 extern s32 sceHttpInit(s32);
 extern void func_09A94050_download_task(void);
