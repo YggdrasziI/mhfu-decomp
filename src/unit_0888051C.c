@@ -18,6 +18,6 @@ void func_0888051C(Unk08A62D8C *arg0) {
     if (arg0->unk562421 != 1) {
         arg0->unk562424 = sceKernelCreateThread(D_089AC554, func_088805A0, 0x10, 0x1000, 0, 0);
         self = (char *)arg0;
-        sceKernelStartThread(arg0->unk562424, 4, &self);
+        sceKernelStartThread(arg0->unk562424, sizeof(self), &self);
     }
 }

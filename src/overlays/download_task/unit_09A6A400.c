@@ -44,7 +44,7 @@ void func_09A6A400_download_task(Unk09AACBE0 *job) {
                 JOB_FAIL(2, 1);
                 break;
             }
-            ret = sceKernelStartThread(job->unk148, 4, &job);
+            ret = sceKernelStartThread(job->unk148, sizeof(job), &job);
             if (ret != 0) {
                 JOB_FAIL(2, 1);
                 break;

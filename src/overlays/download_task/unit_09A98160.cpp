@@ -19,5 +19,5 @@ void Unk089BACA8::func_09A98160_download_task(s32 unload) {
     this->unk34 = unload;
     this->unk2C = sceKernelCreateThread(D_09AA80F8_download_task, (void *)func_09A981C0_download_task, 0x10, 0x1000, 0, 0);
     arg = this;
-    sceKernelStartThread(this->unk2C, 4, &arg);
+    sceKernelStartThread(this->unk2C, sizeof(arg), &arg);
 }

@@ -76,9 +76,9 @@ void func_09C1AAB0_demo_sub(Unk09C1C0C8 *p)
                                                 pri - 1, 0x800, 0, 0);
     p->unk82C = sceKernelCreateThread(D_09C1B5E0_demo_sub, func_09C1A958_demo_sub,
                                                 pri - 3, 0x800, 0, 0);
-    sceKernelStartThread(p->unk824, 4, &D_09C1C0C8_demo_sub);
-    sceKernelStartThread(p->unk82C, 4, &D_09C1C0C8_demo_sub);
-    sceKernelStartThread(p->unk828, 4, &D_09C1C0C8_demo_sub);
+    sceKernelStartThread(p->unk824, sizeof(D_09C1C0C8_demo_sub), &D_09C1C0C8_demo_sub);
+    sceKernelStartThread(p->unk82C, sizeof(D_09C1C0C8_demo_sub), &D_09C1C0C8_demo_sub);
+    sceKernelStartThread(p->unk828, sizeof(D_09C1C0C8_demo_sub), &D_09C1C0C8_demo_sub);
     p->unk834 = 0;
     p->unk838 = 0;
     p->unk980 = 0xFF;

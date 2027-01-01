@@ -26,7 +26,7 @@ void Unk089BAAA8::func_0884EB00() {
         sceKernelClearEventFlag(unk2FBE8, -2);
         sceKernelSetEventFlag(unk2FBE8, 0x10);
         sp1C = this;
-        sceKernelStartThread(unk2FBEC, 4, &sp1C);
+        sceKernelStartThread(unk2FBEC, sizeof(sp1C), &sp1C);
     }
     if (sceKernelPollEventFlag(unk2FBC0, 1, 0, 0) == 0) {
         temp_a1 = unk2FBC8;
@@ -35,7 +35,7 @@ void Unk089BAAA8::func_0884EB00() {
             sceKernelClearEventFlag(unk2FBC0, -2);
             sceKernelSetEventFlag(unk2FBC0, 0x10);
             sp18 = this;
-            sceKernelStartThread(unk2FBC4, 4, &sp18);
+            sceKernelStartThread(unk2FBC4, sizeof(sp18), &sp18);
         }
     }
 }

@@ -28,7 +28,7 @@ s32 func_09AEEB90_lobby_task(Unk09B23B10 *arg0, void *entry) {
     }
     arg0->unk54 = ret;
     arg = (char *)arg0;
-    ret = sceKernelStartThread(arg0->unk54, 4, &arg);
+    ret = sceKernelStartThread(arg0->unk54, sizeof(arg), &arg);
     if (ret < 0) {
         sceKernelDeleteThread(arg0->unk54);
         return ret;

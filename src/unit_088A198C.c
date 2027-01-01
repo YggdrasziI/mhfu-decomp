@@ -141,7 +141,7 @@ Unk09A0D260 *func_088A198C(s32 arg0, s32 arg1, char *arg2, s32 arg3) {
     func_08897A78(p->unk24, p->unk70, p->unk70);
     func_08897B48(p->unk24, 0);
     func_08897A08(p->unk24, 0x40);
-    ret = sceKernelStartThread(p->unk4, 4, &p);
+    ret = sceKernelStartThread(p->unk4, sizeof(p), &p);
     if (ret != 0) {
         printf(D_089B2450);
         printf(D_089B2458);

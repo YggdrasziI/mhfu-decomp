@@ -30,5 +30,5 @@ void func_088C30B8(Unk09A44C60 *arg0, u8 mode, s32 second) {
     }
     arg0->unk4A84 = sceKernelCreateThread(D_089B4F2C, func_088C3010, 0x35, 0x1000, 0, 0);
     self = (char *)arg0;
-    sceKernelStartThread(arg0->unk4A84, 4, &self);
+    sceKernelStartThread(arg0->unk4A84, sizeof(self), &self);
 }

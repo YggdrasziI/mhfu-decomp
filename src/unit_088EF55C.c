@@ -145,7 +145,7 @@ s32 func_088EF894(void *texture, void *data, s32 size, u16 *width, u16 *height) 
     if (thread <= 0) {
         return 0;
     }
-    if (sceKernelStartThread(thread, 4, &req) != 0) {
+    if (sceKernelStartThread(thread, sizeof(req), &req) != 0) {
         return 0;
     }
     while (1) {

@@ -18,5 +18,5 @@ void func_088C3054(Unk09A44C60 *arg0) {
     arg0->unk4A88 = 1;
     arg0->unk4A80 = sceKernelCreateThread(&D_089B4F1C, &func_088C2FD8, 0x35, 0x1000, 0, 0);
     sp1C = (char *)arg0;
-    sceKernelStartThread(arg0->unk4A80, 4, &sp1C);
+    sceKernelStartThread(arg0->unk4A80, sizeof(sp1C), &sp1C);
 }

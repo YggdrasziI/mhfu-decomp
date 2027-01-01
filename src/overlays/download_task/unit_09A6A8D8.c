@@ -105,7 +105,7 @@ void func_09A6A8D8_download_task(Unk09AACBE0 *arg0) {
             FINISH(2, 1);
             break;
         }
-        r = sceKernelStartThread(arg0->unk148, 4, &arg0);
+        r = sceKernelStartThread(arg0->unk148, sizeof(arg0), &arg0);
         if (r != 0) {
             FINISH(2, 1);
             break;
