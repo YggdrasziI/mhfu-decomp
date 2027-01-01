@@ -193,6 +193,20 @@ typedef struct Unk09A0B56C {
     /* 0x4 */ int unk4[16];
 } Unk09A0B56C;
 
+/* thread of the driver, func_088A4004; D_09A0E384 */
+typedef struct Unk09A0E384 {
+    /* 0x0 */ int unk0; /* the thread */
+    /* 0x4 */ int unk4; /* number of turns */
+    /* 0x8 */ void (*unk8)(int); /* called at each turn, with unk4 */
+} Unk09A0E384;
+
+/* timer that wakes the driver, func_0889F03C; D_09A0B5B0 */
+typedef struct Unk09A0B5B0 {
+    /* 0x0 */ int unk0; /* VTimerCtx.timerID, see flRsVTimer.c */
+    /* 0x4 */ int unk4; /* microseconds to the next call, 0x411A */
+    /* 0x8 */ int unk8; /* number of calls */
+} Unk09A0B5B0;
+
 /* queue of messages, D_09A0B5BC */
 typedef struct Unk09A0B5BC {
     /* 0x0 */ unsigned int unk0; /* next one to write */

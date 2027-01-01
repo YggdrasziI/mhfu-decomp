@@ -3,11 +3,13 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_snddrv.h"
+
 typedef int s32;
 
-extern void *D_09A0E38C;
+extern Unk09A0E384 D_09A0E384;
 
-s32 func_088A3FF4(void *arg0) {
-    D_09A0E38C = arg0;
+s32 func_088A3FF4(void (*arg0)(s32)) {
+    D_09A0E384.unk8 = arg0;
     return 0;
 }

@@ -7,20 +7,16 @@
  * is set, then exits the thread.
  */
 
+#include "unk_snddrv.h"
+
 typedef int s32;
 
 extern s32 D_09A0E380;
 extern void func_0889EF20(s32);
 extern s32 sceKernelExitThread(s32);
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    void (*unk8)(s32);
-} T;
-
 s32 func_088A4004(s32 args, void *argp) {
-    volatile T *s = *(volatile T **)argp;
+    volatile Unk09A0E384 *s = *(volatile Unk09A0E384 **)argp;
 
     while (D_09A0E380 == 0) {
         func_0889EF20(0);
