@@ -42,7 +42,7 @@ void func_088718F4(Unk08A62C7C *arg0) {
             if (i < 0 || i >= 20) {
                 obj = 0;
             } else {
-                obj = *(UnkObj_A **)(i * 4 + (char *)base + 0x1220);
+                obj = (UnkObj_A *)base->unk1220[i];
             }
         }
         if (obj == 0) {

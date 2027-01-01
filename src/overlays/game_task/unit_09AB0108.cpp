@@ -8,6 +8,7 @@
  * Offsets are raw; bounds are a hypothesis.
  */
 #include "unk_lists.h"
+#include "unk_objects.h"
 
 typedef float f32;
 
@@ -16,7 +17,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 void Unk089BB42C::vfunc_1C() {
     Unk09D19760_19030_0 *p = this;
 
-    p->unk10.y = *(f32 *)(((char *)p->unkC) + 0x2CC);
+    p->unk10.y = p->unkC->unk2CC;
     p->unk38 = 0;
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {

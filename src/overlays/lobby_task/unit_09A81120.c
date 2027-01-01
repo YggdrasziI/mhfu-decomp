@@ -45,7 +45,7 @@ void func_09A81120_lobby_task(Unk09B23698 *arg0) {
             func_08837D54(D_089CBBEC, (s16)pos[0], (s16)pos[1], arg0->unk32, arg0->unk34);
         }
     }
-    e = (Unk09A81388_3 *)(((char *)arg0->unk10) + arg0->unk32 * 0x80);
+    e = (Unk09A81388_3 *)&arg0->unk10[arg0->unk32 * 8];
     for (i = 0; i < 8; i++, e++) {
         s16 off[3] = {0x7C, 0x100, -0x18};
 

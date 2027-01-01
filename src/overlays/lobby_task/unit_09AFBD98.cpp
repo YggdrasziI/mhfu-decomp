@@ -14,6 +14,7 @@
 #include "unk_draw.h"
 #include "unk_shop.h"
 #include "unk_main.h"
+#include "unk_classes.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -116,8 +117,8 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-static inline s32 is_two(char *e) {
-    return *(u8 *)(e + 0x4FB) == 2;
+static inline s32 is_two(Unk089BB034 *e) {
+    return e->unk4FB == 2;
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -195,7 +196,7 @@ void Unk089BB1EC::vfunc_10() {
 /* func_09AFC188_lobby_task */
 void Unk089BB1EC::vfunc_14() {
     if (this->unk34->unk0 & 1) {
-        char *e;
+        Unk089BB034 *e;
         s32 i;
 
         if (func_09C1C108(D_09CFB898_game_sub) != 2) {
@@ -205,8 +206,8 @@ void Unk089BB1EC::vfunc_14() {
             return;
         }
         i = 0;
-        while ((e = func_09ADC408_lobby_task(D_09B23A98_lobby_task, i++)) != 0) {
-            if (*(u16 *)(e + 0x1E6) == this->unk34->unk1) {
+        while ((e = (Unk089BB034 *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, i++)) != 0) {
+            if (e->unk1E6 == this->unk34->unk1) {
                 if (is_two(e) == 0) {
                     return;
                 }

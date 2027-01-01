@@ -27,7 +27,7 @@ extern Entry D_09BCE8E0_game_task[];
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern u8 func_09ACC350_game_task(char *self, u8 a, u8 b);
+extern u8 func_09ACC350_game_task(Unk09AC46B0 *self, u8 a, u8 b);
 extern void func_09AD7F48_game_task(UnkObj_A *, s32);
 extern void func_09C58D68(char *, s32, s32, s32, Vec *, f32);
 
@@ -56,7 +56,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09AD4940_game_task(char *self, u8 mask) {
+void func_09AD4940_game_task(Unk09AC46B0 *self, u8 mask) {
     Mtx m;
     Vec out;
     u8 bit;
@@ -72,8 +72,8 @@ void func_09AD4940_game_task(char *self, u8 mask) {
     for (i = 0; i < 8; i++) {
         if ((u8)mask & bit) {
             e = D_09BCE8E0_game_task;
-            for (j = 0, slot = (u8 *)(self + i * 8 + 0x582); j < 0x3E; j++, e++) {
-                if (!func_09ACC350_game_task(self, self[0x1E8], e->f0)) {
+            for (j = 0, slot = &self->unk57C[i].unk6; j < 0x3E; j++, e++) {
+                if (!func_09ACC350_game_task(self, self->unk1E8, e->f0)) {
                     continue;
                 }
                 if (e->f1 != i) {
@@ -88,13 +88,13 @@ void func_09AD4940_game_task(char *self, u8 mask) {
                     out.x += m.r[3].x;
                     out.y += m.r[3].y;
                     out.z += m.r[3].z;
-                    func_09C58D68(self, 0, 10, 0, &out, 1.0f);
+                    func_09C58D68((char *)self, 0, 10, 0, &out, 1.0f);
                 }
                 if (e->f6 != 0xFFFF) {
                     func_09AD7F48_game_task((UnkObj_A *)self, e->f6);
                 }
                 if (e->f3 == 1) {
-                    self[0x481] = 1;
+                    self->unk481 = 1;
                 }
                 break;
             }

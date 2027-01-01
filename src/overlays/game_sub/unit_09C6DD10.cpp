@@ -63,23 +63,23 @@ void Unk089BDD50::func_09C6DD10_game_sub() {
     this->unk48 |= 0x10;
     switch (this->unk29) {
     case 0:
-        *(f32 *)(((char *)this->unk44) + 0x14) += -0.72727275f * (f32)this->unk2A;
-        if (*(f32 *)(((char *)this->unk44) + 0x14) < this->unk10.y) {
+        this->unk44->unk10.y += -0.72727275f * (f32)this->unk2A;
+        if (this->unk44->unk10.y < this->unk10.y) {
             f = func_09C343B0_game_sub(D_09D19760_game_sub, e->unk50)->flags;
             if (f & 0x20) {
                 finish(this);
                 if (this->unk200 == D_089CC438->unk6AF0E) {
-                    func_09C752D0_game_sub(((char *)this->unk44) + 0x10, 0, 1.0f);
+                    func_09C752D0_game_sub((char *)&this->unk44->unk10, 0, 1.0f);
                 }
-                func_09B64070(D_09C18FD0_game_task, ((char *)this->unk44) + 0x10, 0, this->unk200, 0);
+                func_09B64070(D_09C18FD0_game_task, (char *)&this->unk44->unk10, 0, this->unk200, 0);
                 return;
             } else if (f & 0x10) {
-                *(f32 *)(((char *)this->unk44) + 0x14) = this->unk10.y;
+                this->unk44->unk10.y = this->unk10.y;
                 this->unk38 = 0;
                 this->unk29++;
                 if (this->unk200 == D_089CC438->unk6AF0E) {
                     func_08883B54(D_08A62D8C, 1, 0x74, 0, 0x60, (u8)((this->unk20 & 0xFF000000) >> 24),
-                                  ((char *)this->unk44) + 0x10, 1, 0, 0, 0);
+                                  (char *)&this->unk44->unk10, 1, 0, 0, 0);
                 }
                 return;
             } else {

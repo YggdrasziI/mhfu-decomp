@@ -12,7 +12,7 @@ typedef struct {
 } Bits;
 
 void func_08872E48(Unk08A62C7C *arg0, s32 arg1) {
-    Bits *b = (Bits *)((char *)((char *)arg0 + arg1) + 0x75C);
+    Bits *b = (Bits *)(&arg0->unk75C[arg1]);
     b->flag = 0;
     b->value = 0x7F;
 }

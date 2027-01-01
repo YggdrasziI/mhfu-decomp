@@ -13,5 +13,5 @@ s32 func_088CDCC8(Unk09A4F06C *arg0) {
     if (arg0->unk0 == 0) {
         return -1;
     }
-    return ((Unk09A4F06C *)((char *)arg0 + (arg0->unk1 << 5)))->unk4[0].unk1C->unk0;
+    return ((Unk09A4F06C *)((Unk09A4F06C_4 *)arg0 + arg0->unk1))->unk4[0].unk1C->unk0;
 }

@@ -40,10 +40,10 @@ void Unk089BD4B0::vfunc_14(s32 arg1) {
         }
         break;
     }
-    if (((char *)this->unk84) != 0 && (s32)((*(s32 *)(((char *)this->unk84) + 4) & 4) != 0) == 0) {
+    if (this->unk84 != 0 && (s32)((this->unk84->unk4 & 4) != 0) == 0) {
         func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this->unk84, &this->unk84->unk20, 0);
         if ((u8)arg1 == 0) {
-            *(s32 *)(((char *)this->unk84) + 4) |= 4;
+            this->unk84->unk4 |= 4;
         }
     }
     this->func_09B671B0_game_task(arg1);

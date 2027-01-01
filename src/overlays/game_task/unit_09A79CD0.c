@@ -36,8 +36,8 @@ void func_09A79CD0_game_task(Unk089BB330 *p) {
             p->unk3D4 = 10;
             p->unk3D6 = 0x1518;
             func_09C60CA0((char *)p, 0, 2, 10, 0, 4.0f);
-            *(u8 *)(((char *)p->unk1214) + 0x3D4) = 10;
-            *(s16 *)(((char *)p->unk1214) + 0x3D6) = 0x1518;
+            p->unk1214->unk3D4 = 10;
+            p->unk1214->unk3D6 = 0x1518;
             func_09C60CA0(((char *)p->unk1214), 0, 2, 10, 0, 4.0f);
             return;
         } else {

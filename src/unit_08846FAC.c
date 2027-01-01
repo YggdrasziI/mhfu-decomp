@@ -26,12 +26,12 @@ void func_08846FAC(Unk089CBBEC *arg0)
     if (arg0->unk528 & 2) {
         func_08847418(arg0, D_0893B6E4, D_0893B6E6, D_0893B6E8, D_0893B6EA);
         y = D_0893B6EE;
-        if (*(u8 *)(((char *)arg0->unk530) + 0x674) & 0x10) {
+        if (arg0->unk530->unk674 & 0x10) {
             y += 2;
         }
         func_0882A9DC(arg0, D_0893B6EC, y, 0x34);
         y = D_0893B6F0;
-        if (*(u8 *)(((char *)arg0->unk530) + 0x674) & 8) {
+        if (arg0->unk530->unk674 & 8) {
             y += 2;
         }
         func_0882A9DC(arg0, D_0893B6EC, y, 0x33);

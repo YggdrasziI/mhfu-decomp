@@ -115,7 +115,7 @@ void func_09C1AEC0_game_sub(Unk09CFB898 *a0)
         e = (Ent *)&a0->unk0;
         for (; i < 5; i++, off += 0x70, e++) {
             g = D_089CC438;
-            p = (char *)g + off + 0x696FC;
+            p = (char *)((Unk089CC438 *)((char *)g + off))->unk4A0.unk69254.unk8;
             if (*p == 0) {
                 continue;
             }

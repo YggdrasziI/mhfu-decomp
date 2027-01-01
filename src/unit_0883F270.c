@@ -96,36 +96,36 @@ void func_0883F270(Unk089CBBEC *arg0) {
     case 0:
         arg0->unk52C++;
         D_089CC438->unk10 = 0;
-        arg0->unk560 = *(s16 *)(((u8 *)arg0->unk530) + 0x2E4);
-        arg0->unk562 = *(s16 *)(((u8 *)arg0->unk530) + 0x41C);
+        arg0->unk560 = arg0->unk530->unk2E4;
+        arg0->unk562 = arg0->unk530->unk41C;
         break;
     case 1:
-        if (arg0->unk560 != *(s16 *)(((u8 *)arg0->unk530) + 0x2E4)) {
-            if (arg0->unk560 < *(s16 *)(((u8 *)arg0->unk530) + 0x2E4)) {
+        if (arg0->unk560 != arg0->unk530->unk2E4) {
+            if (arg0->unk560 < arg0->unk530->unk2E4) {
                 (arg0->unk560)++;
             } else {
                 (arg0->unk560)--;
             }
         }
-        arg0->unk562 = *(s16 *)(((u8 *)arg0->unk530) + 0x41C);
+        arg0->unk562 = arg0->unk530->unk41C;
         arg0->unk528 &= ~2;
-        if (arg0->unk596 != *(u16 *)(((u8 *)arg0->unk530) + 0x648)) {
-            arg0->unk596 = *(u16 *)(((u8 *)arg0->unk530) + 0x648);
-            if (func_0882693C(arg0, *(u16 *)(((u8 *)arg0->unk530) + 0x648)) == 1) {
+        if (arg0->unk596 != arg0->unk530->unk648) {
+            arg0->unk596 = arg0->unk530->unk648;
+            if (func_0882693C(arg0, arg0->unk530->unk648) == 1) {
                 arg0->unk598 = 2;
-                if (*(u8 *)(((u8 *)arg0->unk530) + 0x674) & 4) {
+                if (arg0->unk530->unk674 & 4) {
                     arg0->unk599 = -1;
                 } else {
                     arg0->unk599 = 1;
                 }
             }
         }
-        if (*(u8 *)(((u8 *)arg0->unk530) + 0x5F3) == 1) {
-            if (arg0->unk59C != *(u8 *)(((u8 *)arg0->unk530) + 0x686)) {
-                arg0->unk59C = *(u8 *)(((u8 *)arg0->unk530) + 0x686);
-                if (*(u8 *)(((u8 *)arg0->unk530) + 0x686) != 0xFF) {
+        if (arg0->unk530->unk5F3 == 1) {
+            if (arg0->unk59C != *(u8 *)&arg0->unk530->unk686) {
+                arg0->unk59C = *(u8 *)&arg0->unk530->unk686;
+                if (*(u8 *)&arg0->unk530->unk686 != 0xFF) {
                     arg0->unk59A = 2;
-                    if (*(u8 *)(((u8 *)arg0->unk530) + 0x674) & 0x10) {
+                    if (arg0->unk530->unk674 & 0x10) {
                         arg0->unk59B = -1;
                     } else {
                         arg0->unk59B = 1;
@@ -145,7 +145,7 @@ void func_0883F270(Unk089CBBEC *arg0) {
             arg0->unk579 = 4;
         }
         arg0->unk5DB = 0;
-        if ((s32)((*(s32 *)(((u8 *)arg0->unk530) + 0x614) & 1) != 0) == 0) {
+        if ((s32)((arg0->unk530->unk614 & 1) != 0) == 0) {
             arg0->unk5DB = arg0->unk5DC;
         }
         if (arg0->unk577 != 0) {
@@ -190,8 +190,8 @@ void func_0883F270(Unk089CBBEC *arg0) {
                     } else if (arg0->unk554 != 0) {
                         func_08848630(arg0);
                     }
-                    arg0->unk52E = (*(s32 *)(((u8 *)arg0->unk530) + 0x614) & 2) != 0;
-                    arg0->unk554 = (*(s32 *)(((u8 *)arg0->unk530) + 0x614) & 0x200) != 0;
+                    arg0->unk52E = (arg0->unk530->unk614 & 2) != 0;
+                    arg0->unk554 = (arg0->unk530->unk614 & 0x200) != 0;
                     break;
                 case 1:
                     func_08848E04(arg0, btn);

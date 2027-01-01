@@ -48,7 +48,7 @@ void func_09AC6A60_game_task(Unk09AC46B0 *p) {
     Unk09BC7E90 *e2;
     Unk09BC7E90 *e3;
 
-    for (i = 0, s = (Unk09AC46B0 *)(char *)p; i < 2; i++, s = (Unk09AC46B0 *)((char *)s + 0x40)) {
+    for (i = 0, s = (Unk09AC46B0 *)(char *)p; i < 2; i++, s = (Unk09AC46B0 *)((char *)s + sizeof(s->unk6E8[0]))) {
         s->unk6E8[0].unk0 = 0;
         s->unk6E8[0].unkC[0] = 0;
         s->unk6E8[0].unkC[1] = 0;

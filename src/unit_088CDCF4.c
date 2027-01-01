@@ -9,7 +9,7 @@ typedef int s32;
 
 s32 func_088CDCF4(Unk09A4F06C *arg0) {
     if (arg0->unk0 != 0) {
-        return (((Unk09A4F06C *)((char *)arg0 + (arg0->unk1 << 5)))->unk4[0].unk1C->unkA & 1) != 0;
+        return (((Unk09A4F06C *)((Unk09A4F06C_4 *)arg0 + arg0->unk1))->unk4[0].unk1C->unkA & 1) != 0;
     }
     return 0;
 }

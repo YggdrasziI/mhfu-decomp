@@ -19,6 +19,6 @@ void func_0886D5E4(Unk08A62C7C *arg0, Unk08A62C7C_768_0 *arg1, s32 *arg2) {
     arg1->unk32 = -1;
     arg1->unk34 = -1;
     arg1->unk2C = (s16) *arg2;
-    arg1->unk35 = (s8) ((u32) (*(u8 *)((char *)&D_09BB89B0_game_task[arg1->unk0] + 0x5C) << 0x1D) >> 0x1F);
+    arg1->unk35 = (s8) ((u32) (((UnkRec1D0_A *)((char *)D_09BB89B0_game_task + arg1->unk0 * sizeof(UnkRec1D0_A)))->unk5C[0] << 0x1D) >> 0x1F);
     *arg2 += 1;
 }

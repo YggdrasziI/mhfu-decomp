@@ -65,18 +65,18 @@ extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern void func_0886BBE4(Unk08A62C7C *);
 extern s32 func_0887019C(Unk08A62C7C *, Cmd *);
-extern s32 func_09AC88F0(s32);
+extern s32 func_09AC88F0(UnkObj_A *); /* defined without a parameter */
 extern void func_0886E0D8(Unk08A62C7C *, u16, s32);
 extern s16 func_0886E008(Unk08A62C7C *, s32);
 extern s32 func_0886F78C(Unk08A62C7C *);
 extern s32 func_08872B40(Unk08A62C7C *);
 extern void func_08813594(Unk089CBBE4 *, s32);
 
-static inline s32 get_entry(Unk09C121B0 *base, s32 i) {
+static inline UnkObj_A *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(s32 *)(i * 4 + (char *)base + 0x1220);
+    return (UnkObj_A *)base->unk1220[i];
 }
 
 s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
@@ -86,7 +86,7 @@ s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
     s32 t;
     s32 n;
     s32 i;
-    s32 e;
+    UnkObj_A *e;
     Cmd *q;
     char *s;
     UnkObj_A *obj;

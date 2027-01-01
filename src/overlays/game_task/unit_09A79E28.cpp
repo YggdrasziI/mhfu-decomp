@@ -42,9 +42,9 @@ void func_09A79E28_game_task(Unk089BB330 *p)
             func_09A6FB78_game_task(p);
         }
         func_09C60CA0((char *)p, 0, 3, 10, 0, 4.0f);
-        if (*(s16 *)(((char *)p->unk1214) + 0x110E) == 0) {
-            *(u8 *)(((char *)p->unk1214) + 0x3D8) = 40;
-            *(s16 *)(((char *)p->unk1214) + 0x3DA) = 0x1518;
+        if (p->unk1214->unk110E == 0) {
+            p->unk1214->unk3D8 = 40;
+            p->unk1214->unk3DA = 0x1518;
         } else {
             func_09A6FB78_game_task((Unk09A652A0 *)((char *)p->unk1214));
         }

@@ -12,7 +12,7 @@ u8 func_08872E84(Unk08A62C7C *arg0, s32 arg1) {
 }
 
 s32 func_08872E90(Unk08A62C7C *arg0, s32 arg1) {
-    return *(u8 *)((char *)(((char *)arg0 + arg1)) + 0x75C) & 0x7F;
+    return ((Unk08A62C7C *)((char *)arg0 + arg1))->unk75C[0] & 0x7F;
 }
 
 void func_08872EA0(Unk08A62C7C *arg0, u8 *arg1) {

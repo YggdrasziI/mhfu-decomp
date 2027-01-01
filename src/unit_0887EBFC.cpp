@@ -160,7 +160,7 @@ void func_0887EBFC(Unk08A62CB4 *arg0) {
             if (r->unk1E8 == 0xC) {
                 continue;
             }
-            memcpy((char *)D_08A62C7C + k * 18 + 0x6A8, D_09A0B544->unkBBC.unk4[(u8) r->unk1E6].unk8.unk0, 0x12);
+            memcpy(D_08A62C7C->unk684.unk24 + k * 18, D_09A0B544->unkBBC.unk4[(u8) r->unk1E6].unk8.unk0, 0x12);
             k++;
             c = ((Unk09A652A0 *) r)->unk113E;
             if (c != 0) {

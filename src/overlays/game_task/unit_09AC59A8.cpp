@@ -49,7 +49,7 @@ void func_09AC59A8_game_task(Unk09AC46B0 *p) {
     func_09AD4F28_game_task(p);
     func_09AC7450_game_task(p);
     for (i = 0; i < 32; i++) {
-        ((u8 *)p + i)[0x2FF] = 1;
+        p->unk2FF[i] = 1;
     }
     p->vfunc_F4();
     func_09AC89E0_game_task(p);

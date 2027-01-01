@@ -296,7 +296,7 @@ void Unk089BD83C::func_09B97EA8_game_task(Unk09C18FD0_50A0 *a1) {
     s8 r;
     u16 *tbl;
 
-    p = (Unk089BD83C_E0 *)((char *)this->unkE0_1.unk0 + a1->unk10 * 0xA0);
+    p = (Unk089BD83C_E0 *)((char *)this->unkE0_1.unk0 + a1->unk10 * sizeof(Unk089BD83C_E0));
     k = 1;
     tex = (char *)&D_09D19760_game_sub->unk19040[0];
     pal = (char *)&D_09D19760_game_sub->unk19460[0];

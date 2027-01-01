@@ -450,7 +450,7 @@ void Unk089BB1AC::vfunc_0C() {
 /* func_09AF9EA0_lobby_task */
 void Unk089BB1AC::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
-    bool eq = (*(PMF *)((char *)(this) + 0x1C)) == pm;
+    bool eq = (*(PMF *)((char *)&this->unk1C)) == pm;
 
     if (eq == true) {
         func_0884CBD8(D_089CBFFC, 8, (UnkObj_A *)this, (char *)&this->unk590, 1);

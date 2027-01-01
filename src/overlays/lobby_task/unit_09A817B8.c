@@ -33,11 +33,6 @@ extern s16 func_08853064(Unk089CC438 *, char *, s16, s16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_09A81968_lobby_task(Unk09B23698 *);
 
-typedef struct Item {
-    /* 0x00 */ s32 price;
-    /* 0x04 */ s32 unk4[3];
-} Item;
-
 /* Draws the help window: the text of the selected item, with its price put in place of the '$'. */
 void func_09A817B8_lobby_task(Unk09B23698 *self) {
     char buf[0x180];
@@ -51,7 +46,7 @@ void func_09A817B8_lobby_task(Unk09B23698 *self) {
         D_09B041CC_lobby_task = 0xE0;
     }
     if (((char *)self->unk8) != 0) {
-        total = self->unk44 * (((Item *)self->unk10))[self->unk40].price;
+        total = self->unk44 * self->unk10[self->unk40].unk0;
         strcpy(buf, ((char *)self->unk8));
         p = strrchr(buf, '$');
         if (p != 0) {

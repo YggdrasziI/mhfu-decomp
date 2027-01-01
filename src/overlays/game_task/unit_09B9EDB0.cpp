@@ -30,7 +30,7 @@ void Unk089BDAB0::vfunc_24() {
     p = this->unk84;
     if (p != 0) {
         vec_copy((Vec *)(&this->unk40), &p->unk20);
-        *(s32 *)(((char *)this->unk84) + 4) &= ~4;
+        this->unk84->unk4 &= ~4;
     }
 }
 

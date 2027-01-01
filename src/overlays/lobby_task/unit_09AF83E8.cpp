@@ -219,7 +219,7 @@ void Unk089BB18C::vfunc_0C() {
 /* func_09AF8588_lobby_task */
 void Unk089BB18C::vfunc_10() {
     PMF pm = &Unk089BACBC::vfunc_18;
-    bool eq = (*(PMF *)((char *)(this) + 0x1C)) == pm;
+    bool eq = (*(PMF *)((char *)&this->unk1C)) == pm;
 
     if (eq == true) {
         func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, (char *)&this->unk50, 0);

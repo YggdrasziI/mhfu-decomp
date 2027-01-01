@@ -40,7 +40,7 @@ void func_09C1DE50_game_sub(Unk09CFB898 *p)
 
     n = 0;
     for (i = 0, off = 0, q = (u8 *)p; i < 5; i++, off += 0x70, q += 0xC) {
-        r = (char *)((char *)D_089CC438) + off + 0x696FC;
+        r = (char *)((Unk089CC438 *)((char *)D_089CC438 + off))->unk4A0.unk69254.unk8;
         if (q[0xC] == 1) {
             if (r[3] < 4) {
                 lv = r[0xA];

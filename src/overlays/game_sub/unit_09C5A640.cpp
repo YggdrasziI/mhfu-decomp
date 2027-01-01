@@ -73,7 +73,7 @@ void Unk089BDBC0::vfunc_1C() {
         v.x = 0.010000000707805157f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
         v.y = 5.0f + 0.010000000707805157f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
         v.z = 0.0f;
-        node = func_0886421C((UnkObj_A_80 *)(((char *)this->unkC) + 0x80), this->unk29);
+        node = func_0886421C(&this->unkC->unk80, this->unk29);
         vec_xform(&v, (Mtx *)node->unkD0);
         this->unk10.x = node->unkD0[12];
         this->unk10.y = node->unkD0[13];

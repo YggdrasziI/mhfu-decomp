@@ -337,8 +337,8 @@ typedef struct Unk089BACBC {
     /* 0x0 */ void *unk0; /* table of virtual functions */
 #endif
     /* 0x4 */ int unk4;
-    /* 0x8 */ int unk8;
-    /* 0xC */ int unkC;
+    /* 0x8 */ struct UnkObj_A *unk8; /* next one drawn in the same place (func_0884CBD8) */
+    /* 0xC */ float unkC; /* its depth */
     /* 0x10 */ struct Unk089BACBC *unk10; /* previous */
     /* 0x14 */ struct Unk089BACBC *unk14; /* next */
     /* 0x18 */ unsigned char unk18; /* kind */

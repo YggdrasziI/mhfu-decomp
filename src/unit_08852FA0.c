@@ -19,7 +19,7 @@ u8 func_08852FA0(Unk089CC438 *arg0, s32 n) {
     m = (u8)n;
     count = 1;
     for (i = 0; i < m; i++) {
-        b = ((u8 *)arg0)[(i >> 3) + 0x44AC];
+        b = ((Unk089CC438 *)((char *)arg0 + (i >> 3)))->unk4A0.unk400C[0];
         if (b & (1 << (i & 7))) {
             count++;
         }

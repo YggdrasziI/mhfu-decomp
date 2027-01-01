@@ -4,6 +4,7 @@
 #include "unk_vec.h"
 #include "unk_files.h"
 #include "unk_lists.h"
+#include "unk_objects.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -88,7 +89,7 @@ void Unk089BF43C::vfunc_10(Unk09C18FD0_50A0 *a1) {
         mat->c4.w = c4;
         break;
     case 3:
-        r = func_088DE060(D_09A4F0D0, *(u8 *)(((char *)((char *)((void *)this->unk10))) + 0x1E8));
+        r = func_088DE060(D_09A4F0D0, this->unk10->unk1E8);
         mdl = (UnkObj_A_50 *)get_a(D_09D19760_game_sub, (u8)r);
         tex = (char *)get_b(D_09D19760_game_sub, (u8)r);
         vec_mul((Vec *)(f32 *)&this->unkA0, &this->unk140, &scale);

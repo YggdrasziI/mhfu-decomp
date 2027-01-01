@@ -1,4 +1,5 @@
 #include "unk_lists.h"
+#include "unk_objects.h"
 /* unit_09D1D5B8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1D5B8_em75.
  * Start of an effect object: angle vector from the owner's heading, three
@@ -40,7 +41,7 @@ static inline void set_pm(Unk089BF24C *o) {
 extern Unk09D19760 *D_09D19760_game_sub;
 
 void Unk089BF24C::vfunc_1C() {
-    vec_set(&this->unkB0, 0.0f, ANG(*(s32 *)(((char *)this->unkC) + 0x1F4)), 0.0f, 0.0f);
+    vec_set(&this->unkB0, 0.0f, ANG(this->unkC->unk1F4), 0.0f, 0.0f);
     this->unk60[0] = 0;
     this->unk60[1] = 0;
     this->unk60[2] = 0;

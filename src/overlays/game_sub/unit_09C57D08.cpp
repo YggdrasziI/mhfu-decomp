@@ -306,7 +306,7 @@ void Unk089BDB98::vfunc_10(Unk09D19760_19BC0 *arg1) {
                 pos.y = p->m[13];
                 pos.z = p->m[14];
             }
-            if (*((u8 *)(this->unkC) + 0x1E9) == 0) {
+            if (this->unkC->unk1E9 == 0) {
                 if ((u8)func_088DAC58(this->unkC) == 1) {
                     pos.y = pos.y - 13.0f;
                     y = func_09C3DA00_game_sub(D_09D1A060_game_sub, &pos);

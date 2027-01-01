@@ -71,7 +71,7 @@ void Unk089BDE18::func_09C85030_game_sub() {
     this->unk48 |= 0x10;
     for (; i < n; i++, e++) {
         if (e->unk0) {
-            *(u32 *)(((char *)e->unk0) + 4) |= 4;
+            e->unk0->unk4 |= 4;
         }
         if (e->unk4 == -1) {
             done++;
@@ -94,10 +94,10 @@ void Unk089BDE18::func_09C85030_game_sub() {
             e->unk10.y *= -0.5f;
         }
         if (e->unk0) {
-            *(f32 *)(((char *)e->unk0) + 0x10) = e->unk20.x;
-            *(f32 *)(((char *)e->unk0) + 0x14) = e->unk20.y;
-            *(f32 *)(((char *)e->unk0) + 0x18) = e->unk20.z;
-            *(u32 *)(((char *)e->unk0) + 4) &= ~4;
+            e->unk0->unk10.x = e->unk20.x;
+            e->unk0->unk10.y = e->unk20.y;
+            e->unk0->unk10.z = e->unk20.z;
+            e->unk0->unk4 &= ~4;
         }
     }
     if (done >= n) {

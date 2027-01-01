@@ -5,6 +5,7 @@
  * +0x60 differs from +0x324 of the object at +0xC, sets the next step at
  * +0x4C (a pointer to member function tested by __ptmf_test). */
 #include "unk_lists.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
@@ -90,7 +91,7 @@ void Unk089BEAD4::vfunc_20() {
                       (char *)&this->unk70, D_09D26360_em33, D_09D26378_em33, D_09D263A0_em33);
     }
     this->unk38 = this->unk38 + 1;
-    if (this->unk60 != *(u16 *)(((char *)this->unkC) + 0x324)) {
+    if (this->unk60 != this->unkC->unk324[0]) {
         set_step(this);
     }
 }

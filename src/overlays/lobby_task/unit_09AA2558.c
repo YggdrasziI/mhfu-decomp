@@ -102,7 +102,7 @@ void func_09AA2558_lobby_task(Unk09B23698 *o) {
                 }
             }
             avail = func_0885DFA0(D_08A62C54, 1, i, 0);
-            if (avail != 0 && ((u8)func_0885DC30(D_08A62C54, (u8 *)&sl) & (1 << *(u8 *)(((char *)o->unk0) + 0x4E0)))) {
+            if (avail != 0 && ((u8)func_0885DC30(D_08A62C54, (u8 *)&sl) & (1 << o->unk0->unk4E0))) {
                 if ((u8)func_09AA6520_lobby_task(o, it->unk2) == 1) {
                     e->name = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC2_lobby_task);
                     e->price = 1000;

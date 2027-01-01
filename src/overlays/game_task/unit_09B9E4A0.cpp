@@ -28,9 +28,9 @@ void Unk089BDA18::vfunc_24() {
         this->func_09B9DF68_game_task();
         break;
     }
-    if (((char *)this->unk84) != 0) {
-        vec_copy((Vec *)(&this->unk40), (Vec *)(((char *)this->unk84) + 0x20));
-        *(s32 *)(((char *)this->unk84) + 4) &= ~4;
+    if (this->unk84 != 0) {
+        vec_copy((Vec *)(&this->unk40), &this->unk84->unk20);
+        this->unk84->unk4 &= ~4;
     }
 }
 

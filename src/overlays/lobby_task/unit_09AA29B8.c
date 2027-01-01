@@ -106,7 +106,7 @@ s32 func_09AA29B8_lobby_task(Unk09B23698 *o) {
             rec = func_0885CA50(D_08A62C54, &sl);
             if (it->unk0 == type && (mask & rec[4])) {
                 avail = func_0885DFA0(D_08A62C54, 0, i, 0);
-                if (avail != 0 && ((u8)func_0885DC30(D_08A62C54, (u8 *)&sl) & (1 << *(u8 *)(((char *)o->unk0) + 0x4E0)))) {
+                if (avail != 0 && ((u8)func_0885DC30(D_08A62C54, (u8 *)&sl) & (1 << o->unk0->unk4E0))) {
                     e->name = func_0885C968(D_08A62C54, it->unk0, it->unk2);
                     e->price = func_09AA65A8_lobby_task(o, it->unk0, it->unk2);
                     e->index = i;

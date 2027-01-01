@@ -1,4 +1,5 @@
 #include "unk_lists.h"
+#include "unk_objects.h"
 
 /* unit_09D1CAA0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1CAA0_em75.
@@ -39,8 +40,8 @@ static inline void set_pm(Unk089BF224 *o) {
 }
 
 void Unk089BF224::vfunc_1C() {
-    vec_set(&this->unk90, 0.0f, ANG(*(s32 *)(((char *)this->unkC) + 0x1F4)), 0.0f, 0.0f);
-    this->unk60 = *(u16 *)(((char *)this->unkC) + 0x324);
+    vec_set(&this->unk90, 0.0f, ANG(this->unkC->unk1F4), 0.0f, 0.0f);
+    this->unk60 = this->unkC->unk324[0];
     this->vfunc_20();
     set_pm(this);
 }
