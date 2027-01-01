@@ -25,7 +25,9 @@ typedef struct {
 } Src;
 
 typedef struct {
-    char pad0[0x28];
+    char pad0[0x20];
+    struct Unk09D19760_19BC0 *node; /* 0x20 */
+    char pad24[0x28 - 0x24];
     f32 size;
     char pad2C[0x32 - 0x2C];
     s16 rnd;

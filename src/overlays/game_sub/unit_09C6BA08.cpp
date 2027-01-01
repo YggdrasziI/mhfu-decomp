@@ -13,15 +13,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct {
-    char pad0[0x10];
-    s32 owner;
-    char pad14[4];
-    u16 h18;
-    char pad1A[0x26];
-    Vec v40;
-} Src;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -36,7 +27,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C6BA08_game_sub(Src *p, u8 a, u8 b) {
+void func_09C6BA08_game_sub(Unk09C18FD0_502C *p, u8 a, u8 b) {
     Unk089BDD50 *o;
     s32 n;
     Unk09D19760_19030_0 *e;
@@ -47,14 +38,14 @@ void func_09C6BA08_game_sub(Src *p, u8 a, u8 b) {
         return;
     }
     g = D_089CC438;
-    if (p->h18 != g->unk6AF0E) {
+    if (p->unk18 != g->unk6AF0E) {
         return;
     }
     if (a == 1 && b < 2u) {
         e = (Unk09D19760_19030_0 *)D_09D19760_game_sub->unk19030.unk0;
         n = 0;
         if (e != 0) do {
-            if ((u8)((e->unk20 & 0xFF000000) >> 24) == 12 && e->unk24 == 1 && e->unk2A < 2u && *(s32 *)&e->unkC == p->owner) {
+            if ((u8)((e->unk20 & 0xFF000000) >> 24) == 12 && e->unk24 == 1 && e->unk2A < 2u && e->unkC == p->unk10) {
                 if (++n >= 4) {
                     e->unk48 |= 8;
                 }
@@ -68,10 +59,10 @@ void func_09C6BA08_game_sub(Src *p, u8 a, u8 b) {
     }
     o->func_09C56ED8_game_sub();
     o->unk24 = a;
-    vec_copy(&o->unk10, &p->v40);
+    vec_copy(&o->unk10, &p->unk40);
     o->unk2A = b;
-    *(s32 *)&o->unkC = p->owner;
-    o->unk200 = p->h18;
+    o->unkC = p->unk10;
+    o->unk200 = p->unk18;
     if (o->unk24 == 1) {
         func_09C6BBE0_game_sub(&o->unk10, 0, 5, o->unk2A);
     }

@@ -6,6 +6,7 @@
 #include "unk_sound.h"
 #include "unk_lists.h"
 #include "unk_game.h"
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -17,17 +18,6 @@ typedef float f32;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-struct Part {
-    s32 w0;
-    s32 flags;      /* 0x04 */
-    char pad8[8];
-    s32 w10;        /* 0x10 */
-    char pad14[0xC];
-    Vec pos;        /* 0x20 */
-    Unk09C18FD0_502C *self;      /* 0x30 */
-    PMF draw;       /* 0x34 */
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -36,7 +26,7 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern Unk09D1A060 *D_09D1A060_game_sub;
 extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
-extern void func_09B66CF8_game_task(Unk09C18FD0 *, Part *);
+extern void func_09B66CF8_game_task(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09C6BA08(Unk09C18FD0_502C *, s32, s32);
 extern void func_09C6BBE0(Vec *, s32, s32, s32);
@@ -67,7 +57,7 @@ static inline void set_step3(Unk09C18FD0_502C *o) {
     }
 }
 
-#define IS_LOCAL(o) ((o)->unk18 == D_089CC438->unk6AF0E)
+#define IS_LOCAL(o) (o->unk18 == D_089CC438->unk6AF0E)
 
 static inline u8 is_local(Unk09C18FD0_502C *o) {
     return IS_LOCAL(o);
@@ -155,7 +145,7 @@ void Unk089BD35C::func_09B6B8D8_game_task() {
             break;
         }
         this->unk14 = 0;
-        func_09B66CF8_game_task(D_09C18FD0_game_task, ((Part *)this->unk84));
+        func_09B66CF8_game_task(D_09C18FD0_game_task, ((Unk09C18FD0_50A0 *)this->unk84));
         this->unk84 = 0;
         set_step3(this);
     }

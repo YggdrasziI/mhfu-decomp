@@ -24,22 +24,6 @@ typedef int s32;
 
 #define OB(o, off) (((u8 *)(o))[off])
 
-typedef struct Rec {
-    char pad00[0xC];
-    u8 f0C;
-    u8 f0D;
-    u8 f0E;
-    char pad0F[0x18 - 0xF];
-    u16 f18;
-    char pad1A[0x28 - 0x1A];
-    u16 f28;
-    char pad2A;
-    u8 f2B;
-    char pad2C[0x70 - 0x2C];
-    s16 *f70;
-    u8 f74;
-} Rec;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -65,7 +49,7 @@ extern void func_09C60F18_game_sub(UnkObj_A *, u8, s32);
 extern void func_09CB1C58_game_sub(UnkObj_A *, u8, float);
 extern void func_09C6A498_game_sub(UnkObj_A *);
 
-void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *obj, char *h)
+void func_09C2C270_game_sub(Unk09D19760 *a0, Unk09C18FD0_502C *rec, UnkObj_A *src, UnkObj_A *obj, char *h)
 {
     s32 cnt;
     s32 i;
@@ -78,10 +62,10 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
     UnkObj_A *fp;
     u16 f;
 
-    if ((rec->f2B & 0x3F) == 0) {
+    if ((rec->unk2B & 0x3F) == 0) {
         return;
     }
-    if (rec->f18 != D_089CC438->unk6AF0E) {
+    if (rec->unk18 != D_089CC438->unk6AF0E) {
         return;
     }
     cnt = 0;
@@ -90,13 +74,13 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
             cnt++;
         }
     }
-    id = (rec->f70 != 0) ? *rec->f70 : 0xFF;
+    id = (rec->unk70 != 0) ? rec->unk70->unk0 : 0xFF;
     v = 0;
     kind = 0xB;
     if (src != 0 && OB(src, 0x1E9) == 0) {
-        switch (rec->f0C) {
+        switch (rec->unkC) {
         case 0:
-            switch (rec->f0D) {
+            switch (rec->unkD) {
             case 0x61:
             case 0x60:
             case 5:
@@ -120,9 +104,9 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
     }
     flag = v;
     if (flag == 1) {
-        if (rec->f2B & 0x80) {
+        if (rec->unk2B & 0x80) {
             func_09CB22F8_game_sub(h, 0x10, 0, 0, 1.0f);
-        } else if (rec->f2B & 0x40) {
+        } else if (rec->unk2B & 0x40) {
             func_09CB22F8_game_sub(h, 0x10, 1, 0, 1.0f);
         }
     }
@@ -142,9 +126,9 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
         }
     }
 
-    switch (rec->f2B & 0x3F) {
+    switch (rec->unk2B & 0x3F) {
     case 28:
-        if (rec->f0C == 6) {
+        if (rec->unkC == 6) {
             if (cnt < 2) {
                 func_09C752D0_game_sub(h, 0, 0.9f);
             } else {
@@ -163,7 +147,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
     case 17:
     case 20:
     case 27:
-        switch (rec->f2B & 0x3F) {
+        switch (rec->unk2B & 0x3F) {
         case 6:
             func_09C85948_game_sub(h, 7, 1, 1);
             break;
@@ -181,7 +165,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
             break;
         case 4:
         case 5:
-            switch (rec->f74) {
+            switch (rec->unk74) {
             case 0:
             case 2:
             case 3:
@@ -192,7 +176,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
         case 1:
         case 27:
             if (src != 0 && OB(src, 0x1E9) == 0) {
-                f = rec->f28;
+                f = rec->unk28;
                 if (f & 0x10) {
                     func_09C79178_game_sub(h, 0, obj->unk360, src, 1.0f);
                 } else if (f & 0x20) {
@@ -216,13 +200,13 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
                 } else if (f & 0x4000) {
                     func_09C85948_game_sub(h, 7, 5, 0);
                 }
-                if (rec->f28 & 0x2000) {
+                if (rec->unk28 & 0x2000) {
                     func_09CB8DD0_game_sub(h, 0);
                 }
             }
             break;
         }
-        m = rec->f74;
+        m = rec->unk74;
         switch (m) {
         case 3:
             if (kind == 6) {
@@ -232,7 +216,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
         }
         switch (m) {
         case 1:
-            if (rec->f0E != 0xFF) {
+            if (rec->unkE != 0xFF) {
                 func_09C58B48_game_sub(obj, 0, h);
                 func_09C7B588_game_sub(obj, id, 6, 1, h, 1, 1.0f);
             }
@@ -249,7 +233,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
                     break;
                 }
             }
-            func_09C7BBA8_game_sub(obj, h, 2, 0, 0.8f, rec->f2B, 1);
+            func_09C7BBA8_game_sub(obj, h, 2, 0, 0.8f, rec->unk2B, 1);
             break;
         case 2:
             if (flag == 1) {
@@ -262,10 +246,10 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
                     break;
                 }
             }
-            func_09C7BBA8_game_sub(obj, h, 2, 2, 0.8f, rec->f2B, 1);
+            func_09C7BBA8_game_sub(obj, h, 2, 2, 0.8f, rec->unk2B, 1);
             break;
         case 3:
-            func_09C7BBA8_game_sub(obj, h, 5, 3, 1.0f, rec->f2B, 1);
+            func_09C7BBA8_game_sub(obj, h, 5, 3, 1.0f, rec->unk2B, 1);
             if (flag == 1) {
                 switch (kind) {
                 case 6:
@@ -279,7 +263,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
             }
             break;
         }
-        if ((rec->f2B & 0x3F) == 27 && rec->f74 != 1) {
+        if ((rec->unk2B & 0x3F) == 27 && rec->unk74 != 1) {
             func_09C58B48_game_sub(obj, 0xC, h);
         }
         break;
@@ -298,11 +282,11 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
     case 35:
     case 36:
     case 37:
-        switch (rec->f2B & 0x3F) {
+        switch (rec->unk2B & 0x3F) {
         case 9:
         case 10:
         case 34:
-            if (rec->f0E != 0xFF) {
+            if (rec->unkE != 0xFF) {
                 func_09C58B48_game_sub(obj, 0, h);
                 func_09C7B588_game_sub(obj, id, 6, 1, h, 1, 1.0f);
             }
@@ -311,7 +295,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
         case 16:
         case 37:
             func_09C7B588_game_sub(obj, id, 0, 0, h, 1, 0.8f);
-            func_09C7BBA8_game_sub(obj, h, 2, 0, 0.8f, rec->f2B & 0x3F, 1);
+            func_09C7BBA8_game_sub(obj, h, 2, 0, 0.8f, rec->unk2B & 0x3F, 1);
             break;
         case 11:
         case 12:
@@ -319,15 +303,15 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
             if (flag == 1) {
                 func_09C7B588_game_sub(obj, id, 0, 2, h, 1, 0.8f);
             }
-            func_09C7BBA8_game_sub(obj, h, 2, 2, 0.8f, rec->f2B & 0x3F, 1);
+            func_09C7BBA8_game_sub(obj, h, 2, 2, 0.8f, rec->unk2B & 0x3F, 1);
             break;
         case 13:
         case 14:
         case 36:
-            func_09C7BBA8_game_sub(obj, h, 5, 3, 1.0f, rec->f2B & 0x3F, 1);
+            func_09C7BBA8_game_sub(obj, h, 5, 3, 1.0f, rec->unk2B & 0x3F, 1);
             if (flag == 1) {
                 func_09C7B588_game_sub(obj, id, 0, 3, h, 1, 1.0f);
-                func_09C58FA0_game_sub(obj, rec->f2B & 0x3F, 4, 3, h, 1.0f);
+                func_09C58FA0_game_sub(obj, rec->unk2B & 0x3F, 4, 3, h, 1.0f);
             }
             break;
         }
@@ -339,7 +323,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
         } else if (obj->unk1E9 == 0) {
             func_09C7B588_game_sub(obj, id, 9, 0, h, 1, 1.0f);
         }
-        if (rec->f28 & 0x2000) {
+        if (rec->unk28 & 0x2000) {
             func_09CB8DD0_game_sub(h, 1);
         }
         break;
@@ -408,14 +392,14 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
         break;
     }
 
-    switch (rec->f2B & 0x3F) {
+    switch (rec->unk2B & 0x3F) {
     case 0x18:
     case 0x22:
     case 0x23:
     case 0x24:
     case 0x25:
         if (src != 0 && OB(src, 0x1E9) == 0) {
-            f = rec->f28;
+            f = rec->unk28;
             if (f & 0x10) {
                 func_09C79178_game_sub(h, 0, obj->unk360, src, 1.5f);
             } else if (f & 0x20) {

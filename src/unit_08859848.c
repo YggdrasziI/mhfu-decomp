@@ -4,6 +4,7 @@
  */
 #include "unk_draw.h"
 #include "unk_model.h"
+#include "unk_types_boot.h"
 
 /* func_08859848 (ULES01213), 0x29C bytes.
  *
@@ -20,16 +21,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned int u32;
 typedef unsigned short u16;
-
-typedef struct {
-    char *data; /* 0x00 */
-    s32 type; /* 0x04 */
-    u16 w; /* 0x08 */
-    u16 h; /* 0x0A */
-    char *pal; /* 0x0C */
-    s32 palType; /* 0x10 */
-    s32 palCount; /* 0x14 */
-} Out;
 
 /* A part of the file, followed by its data */
 typedef struct {
@@ -49,7 +40,7 @@ typedef struct {
     } v; /* 0x0C */
 } Part;
 
-u8 func_08859848(Unk08A62C40 *arg0, UnkObj_A_50_0 *hdr, s32 i, s32 j, u32 k, Out *out) {
+u8 func_08859848(Unk08A62C40 *arg0, UnkObj_A_50_0 *hdr, s32 i, s32 j, u32 k, Unk08859848_5 *out) {
     Part *p;
     Part *q;
     Part *r;
@@ -95,12 +86,12 @@ u8 func_08859848(Unk08A62C40 *arg0, UnkObj_A_50_0 *hdr, s32 i, s32 j, u32 k, Out
         palCount = r->v.colours;
         pal = (char *)(r + 1);
     }
-    out->data = data;
-    out->type = type;
-    out->w = w;
-    out->h = h;
-    out->pal = pal;
-    out->palType = palType;
-    out->palCount = palCount;
+    out->unk0 = (u32)data;
+    out->unk4 = type;
+    out->unk8 = w;
+    out->unkA = h;
+    out->unkC = (u32)pal;
+    out->unk10 = palType;
+    out->unk14 = palCount;
     return 1;
 }

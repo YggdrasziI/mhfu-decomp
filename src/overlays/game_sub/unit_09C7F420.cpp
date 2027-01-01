@@ -29,7 +29,7 @@ extern "C" void func_09C7F420_game_sub(Vec *pos, f32 f, s32 id, s32 owner, s32 f
     e = (Unk089BDE18 *)func_09C85698_game_sub(owner, id);
     if (e != 0) {
         e->unk3C = f;
-        *(s32 *)&e->unkC = 0;
+        e->unkC = 0;
         e->unk1A2 = flag;
         vec_copy(&e->unk10, pos);
     }

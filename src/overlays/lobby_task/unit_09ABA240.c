@@ -30,11 +30,6 @@ typedef struct Hdr {
     Ent *ent;
 } Hdr;
 
-typedef struct Obj {
-    char pad0[0x2FF];
-    u8 vis[0x20];
-} Obj;
-
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0899C9B8[];
 extern Unk09CFB898 *D_09CFB898_game_sub;
@@ -85,7 +80,7 @@ void func_09ABA240_lobby_task(Unk089BB034 *a0, Hdr *a1) {
     if (a1 != 0) {
         *(Hdr * *)&a0->unk4E4 = a1;
         for (i = 0; i < 0x20; i++) {
-            ((Obj *)a0)->vis[i] = 0;
+            a0->unk2FF[i] = 0;
         }
     }
     hdr = ((Hdr *)a0->unk4E4);

@@ -18,7 +18,7 @@ void func_09A79938_lobby_task(Unk09B22D70 *arg0) {
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
-    *(s32 *)&arg0->unkC = 0;
+    arg0->unkC = 0;
     arg0->unk18 = 0;
     arg0->unk1A = 0;
     if ((u8)func_0884FB38(D_089CC438, 0x1AB) == 1) {

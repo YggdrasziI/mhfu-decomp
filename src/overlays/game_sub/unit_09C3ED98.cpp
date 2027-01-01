@@ -44,20 +44,6 @@ typedef struct Plane {
     f32 f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34;
 } Plane;
 
-typedef struct Obj {
-    char pad000[0x1E8];
-    u8 u1E8;
-    u8 u1E9;
-    char pad1EA[0x290 - 0x1EA];
-    Id id290;
-    char pad294[0x29A - 0x294];
-    u16 u29A;
-    char pad29C[0x2A8 - 0x29C];
-    f32 f2A8;
-    char pad2AC[0x410 - 0x2AC];
-    u32 flags;
-} Obj;
-
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
@@ -111,7 +97,7 @@ static inline void minpick(f32 *src, Rec *srcid, s8 cnt, f32 *dst, Rec *dstid) {
     }
 }
 
-s32 func_09C3ED98_game_sub(Unk09D1A060 *arg0, Obj *obj, f32 *pos, Id *out, f32 *outH, f32 *outH2) {
+s32 func_09C3ED98_game_sub(Unk09D1A060 *arg0, UnkObj_A *obj, f32 *pos, Id *out, f32 *outH, f32 *outH2) {
     Rec rec158;
     Rec rec150;
     f32 hs[5];
@@ -131,11 +117,11 @@ s32 func_09C3ED98_game_sub(Unk09D1A060 *arg0, Obj *obj, f32 *pos, Id *out, f32 *
     s32 k;
 
     sep = 0;
-    obj->flags &= ~0x20;
-    obj->flags &= ~0x40;
-    if ((u8)func_08865BAC((UnkObj_A *)obj) == 0) {
-        Unk09CDEF40 *ar = &D_09CDEF40_game_sub[obj->u29A];
-        if (obj->u1E9 == 1 && (obj->u1E8 == 0x15 || obj->u1E8 == 0x2E)) {
+    (*(u32 *)&obj->unk410) &= ~0x20;
+    (*(u32 *)&obj->unk410) &= ~0x40;
+    if ((u8)func_08865BAC(obj) == 0) {
+        Unk09CDEF40 *ar = &D_09CDEF40_game_sub[obj->unk29A];
+        if (obj->unk1E9 == 1 && (obj->unk1E8 == 0x15 || obj->unk1E8 == 0x2E)) {
             *outH = ar->unk1C;
         } else {
             *outH = ar->unk18;
@@ -147,7 +133,7 @@ s32 func_09C3ED98_game_sub(Unk09D1A060 *arg0, Obj *obj, f32 *pos, Id *out, f32 *
         return -1;
     }
     hs[0] = pos[1];
-    CP(ids[0], obj->id290);
+    CP(ids[0], (*(Id *)&obj->unk290));
     n = 0;
     if (func_09C3A360_game_sub(arg0, pos) == 1) {
         pp = func_09C3B670_game_sub(arg0, pos);
@@ -173,13 +159,13 @@ s32 func_09C3ED98_game_sub(Unk09D1A060 *arg0, Obj *obj, f32 *pos, Id *out, f32 *
                     f32 h = -(e->f28 * pos[0] + e->f30 * pos[2] + e->f34) / e->f2C;
                     Mat *tb = (Mat *)D_09A4F060->unk0->vfunc_28()->unkC;
                     if (tb[e->id.a].b7) {
-                        obj->flags |= 0x40;
+                        (*(u32 *)&obj->unk410) |= 0x40;
                         *outH2 = h;
                         CP(rec150, e->id);
                     }
                     if (tb[e->id.a].b5) {
                         sep = 1;
-                        *outH2 = h - obj->f2A8;
+                        *outH2 = h - obj->unk2A8;
                         CP(rec158, e->id);
                     } else {
                         hs[n] = h;
@@ -203,7 +189,7 @@ s32 func_09C3ED98_game_sub(Unk09D1A060 *arg0, Obj *obj, f32 *pos, Id *out, f32 *
         found = 0;
         m = 0;
         for (k = 0; k < n; k++) {
-            if ((s32)((obj->flags & 0x40) != 0) == 1) {
+            if ((s32)(((*(u32 *)&obj->unk410) & 0x40) != 0) == 1) {
                 if (hs[k] <= 100.0f + pos[1]) {
                     found = 1;
                     lowid[m] = ids[k];
@@ -244,13 +230,13 @@ s32 func_09C3ED98_game_sub(Unk09D1A060 *arg0, Obj *obj, f32 *pos, Id *out, f32 *
             hit = 1;
         }
     }
-    if ((s32)((obj->flags & 0x40) != 0) == 1) {
+    if ((s32)(((*(u32 *)&obj->unk410) & 0x40) != 0) == 1) {
         CP(*out, rec150);
     }
     if (hit) {
-        obj->flags |= 0x20;
+        (*(u32 *)&obj->unk410) |= 0x20;
     } else {
-        obj->flags &= ~0x20;
+        (*(u32 *)&obj->unk410) &= ~0x20;
     }
     if (*outH == -0.0f) *outH = 0;
     return 1;

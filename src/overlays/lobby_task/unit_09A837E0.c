@@ -18,21 +18,6 @@ typedef int s32;
 
 typedef struct { s16 x, y; } Pt;
 typedef struct { char *price; char *name; s16 kind; u16 type; u16 id; u16 unkE; } Ent;
-typedef struct {
-    char *unk0;
-    u8 unk4[0xC];
-    Ent *ent;
-    u8 unk14[0xE];
-    s8 mode;
-    u8 unk23[0x13];
-    s16 page;
-    u8 unk38[8];
-    s32 idx;
-    u8 unk44[0xE];
-    char unk52[0xC];
-    char unk5E[0xC];
-} Obj;
-
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C54 *D_08A62C54;
@@ -62,11 +47,11 @@ extern void func_08838458(Unk089CBBEC *, u16, u16, u16, u16);
 extern void func_08825EE8(Unk089CBBEC *, char *, char *, s16, s16, s32, s32);
 extern void func_08838640(Unk089CBBEC *, char *, s16, s16, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern s32 func_09AA1660_lobby_task(Obj *, u16, u16);
+extern s32 func_09AA1660_lobby_task(Unk09B23698 *, u16, u16);
 
 void func_09A837E0_lobby_task(Unk09B23698 *p) {
-    Obj *obj = (Obj *)p;
-    Ent *e = &obj->ent[obj->idx];
+    Unk09B23698 *obj = p;
+    Ent *e = (Ent *)&obj->unk10[obj->unk40];
     u16 type;
     u16 id;
     Pt pos[10] = { { 0xF0, 0xB4 }, { 0xE0, 3 }, { 0x110, 0xBA }, { 0x1A4, 0xEA }, { -16, -1 },
@@ -80,7 +65,7 @@ void func_09A837E0_lobby_task(Unk09B23698 *p) {
     type = e->type;
     id = e->id;
     func_08890DE8(D_08A631A8, 14, 14);
-    switch (obj->mode) {
+    switch (obj->unk22) {
     case 0:
         func_0882D8DC(D_089CBBEC, pos[0].x, pos[0].y, pos[1].x, pos[1].y, 0x82, 0xAC, 0x70, 0xCC);
         if (e->kind != 2) {
@@ -117,10 +102,10 @@ void func_09A837E0_lobby_task(Unk09B23698 *p) {
         }
         break;
     case 1:
-        func_08825EE8(D_089CBBEC, obj->unk52, obj->unk5E, pos[8].x, pos[8].y, obj->page | 0x10, 0);
+        func_08825EE8(D_089CBBEC, (char *)&obj->unk52, (char *)&obj->unk5E, pos[8].x, pos[8].y, obj->unk36 | 0x10, 0);
         break;
     case 2:
-        func_08838640(D_089CBBEC, obj->unk0, pos[9].x, pos[9].y, obj->page);
+        func_08838640(D_089CBBEC, (char *)obj->unk0, pos[9].x, pos[9].y, obj->unk36);
         break;
     }
 }

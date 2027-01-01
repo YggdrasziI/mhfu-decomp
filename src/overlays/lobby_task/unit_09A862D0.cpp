@@ -279,7 +279,7 @@ void func_09A862D0_lobby_task(Unk09B23820 *o) {
     case 6:
         switch (func_09A88528_lobby_task(o)) {
         case 0:
-            if (*(s32 *)&o->unk6C > 0) {
+            if ((s32)o->unk6C > 0) {
                 func_09A9F840_lobby_task(m, 2, 0);
             } else {
                 func_09A9F840_lobby_task(m, 9, 0);

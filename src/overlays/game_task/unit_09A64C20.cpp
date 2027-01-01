@@ -80,8 +80,8 @@ s32 func_09A64C20_game_task(Unk08A62D90 *arg0) {
         return 0;
     }
     for (j = 0; j < 4; j++) {
-        e = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, j);
-        if (e != 0 && e->unk566 != 0 && e->unk29A == D_089CC438->unk6AF0E) {
+        Unk088CE05C *p = func_088DCEBC(D_09A4F0C4, j);
+        if (p != 0 && p->unk566 != 0 && p->unk29A == D_089CC438->unk6AF0E) {
             return 1;
         }
     }

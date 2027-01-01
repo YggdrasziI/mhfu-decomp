@@ -7,6 +7,7 @@
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
+#include "unk_shop.h"
 
 /* Draws the selected weapon of a list: either its materials window (flag 0x20 of +0x4C),
  * or the lower window, page 0 (name, price, owned), 1 or 2.
@@ -24,27 +25,6 @@ typedef struct { s32 unk0; char *name; s16 kind; u8 type; u8 unkB; u16 id; u16 r
 typedef struct { u16 id; s16 num; } Mat;
 typedef struct { Mat mat[7]; } Rec28;
 typedef struct { u8 unk0[4]; Mat mat[4]; u8 unk14[6]; } Rec26;
-typedef struct {
-    s32 unk0;
-    u8 unk4[0xC];
-    Ent *ent;
-    u8 unk14[0xE];
-    s8 page;
-    u8 unk23;
-    s8 unk24;
-    s8 unk25;
-    u8 unk26[0x10];
-    s16 unk36;
-    u8 unk38[8];
-    s32 idx;
-    s32 unk44;
-    s32 unk48;
-    s32 flags;
-    u8 unk50[2];
-    char unk52[0xC];
-    char unk5E[1];
-} Obj;
-
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C54 *D_08A62C54;
@@ -84,15 +64,15 @@ extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790_lobby_task(void *, u16);
-extern s32 func_09AA1660_lobby_task(Obj *, u16, u16);
-extern s32 func_09AA6520_lobby_task(Obj *, u16);
-extern s32 func_09AA65F8_lobby_task(Obj *, u8, u16);
+extern s32 func_09AA1660_lobby_task(Unk09B23698 *, u16, u16);
+extern s32 func_09AA6520_lobby_task(Unk09B23698 *, u16);
+extern s32 func_09AA65F8_lobby_task(Unk09B23698 *, u8, u16);
 
-void func_09A83BD8_lobby_task(Obj *p) {
+void func_09A83BD8_lobby_task(Unk09B23698 *p) {
     u16 id;
     u8 type;
     s32 craft;
-    Ent *e = &p->ent[p->idx];
+    Ent *e = (Ent *)&p->unk10[p->unk40];
     Rec28 *big = 0;
     Rec26 *rec = 0;
     Pt pos[19] = { { 0xF0, 0xB4 }, { 0xE0, 3 }, { 0x110, 0xBA }, { 0x1A4, 0xEA }, { -16, -1 },
@@ -126,7 +106,7 @@ void func_09A83BD8_lobby_task(Obj *p) {
         }
     }
     func_08890DE8(D_08A631A8, 14, 14);
-    if (p->flags & 0x20) {
+    if (p->unk4C & 0x20) {
         s16 x, y;
         s32 bx, by;
 
@@ -173,7 +153,7 @@ void func_09A83BD8_lobby_task(Obj *p) {
             }
         }
     } else {
-        switch (p->page) {
+        switch (p->unk22) {
         case 0: {
                 s16 x, y;
                 s32 by;
@@ -229,7 +209,7 @@ void func_09A83BD8_lobby_task(Obj *p) {
                 break;
             }
         case 1:
-            func_08825EE8(D_089CBBEC, p->unk52, p->unk5E, pos[10].x, pos[10].y, p->unk36 | 0x10, 0);
+            func_08825EE8(D_089CBBEC, (char *)&p->unk52, (char *)&p->unk5E, pos[10].x, pos[10].y, p->unk36 | 0x10, 0);
             break;
         case 2:
             func_08838640(D_089CBBEC, *(char **)&p->unk0, pos[18].x, pos[18].y, p->unk36);

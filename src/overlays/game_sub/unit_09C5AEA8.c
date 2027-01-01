@@ -28,32 +28,23 @@ typedef float f32;
 
 typedef struct { u8 b0, b1, b2, b3; } B4;
 
-typedef struct Ent {
-    char pad0[0x10];
-    f32 x;
-    f32 y;
-    f32 z;
-    char pad1C[4];
-    u8 idx;
-} Ent;
-
 extern u32 *D_089CC000;
 extern volatile B4 D_09CE6368_game_sub;
 
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u16 arg4, B4 arg5);
 extern void func_09C5B4E8_game_sub(Unk09D19760_19030_0 *arg0, Mtx *arg1, char *arg2, u8 arg3);
 
-void func_09C5AEA8_game_sub(Unk09D19760_19030_0 *arg0, Ent *arg1) {
+void func_09C5AEA8_game_sub(Unk09D19760_19030_0 *arg0, Unk09D19760_19BC0 *arg1) {
     B4 col;
     Mtx m;
     f32 x;
     f32 y;
     f32 z;
 
-    func_09C5B4E8_game_sub(arg0, &m, (char *)arg0 + arg1->idx * 0x30 + 0x60, 1);
-    z = arg1->z;
-    y = arg1->y;
-    x = arg1->x;
+    func_09C5B4E8_game_sub(arg0, &m, (char *)arg0 + arg1->unk20 * 0x30 + 0x60, 1);
+    z = arg1->unk10.z;
+    y = arg1->unk10.y;
+    x = arg1->unk10.x;
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;

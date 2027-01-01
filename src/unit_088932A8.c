@@ -5,18 +5,8 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    u8 pad0[0x158];
-    u16 unk158;
-    u16 unk15A;
-    u8 pad15C[0x162 - 0x15C];
-    u16 unk162;
-    u8 pad164[0x2628 - 0x164];
-    u16 unk2628[1];
-} Obj;
-
 u16 func_088932A8(Unk08A631A8 *arg0) {
-    Obj *obj = (Obj *)arg0;
+    Unk08A631A8 *obj = arg0;
     s32 n;
     s32 start;
     s32 i;

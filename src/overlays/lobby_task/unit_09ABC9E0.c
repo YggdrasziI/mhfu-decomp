@@ -38,7 +38,7 @@ void func_09ABC9E0_lobby_task(Unk089BB034 *self) {
         self->unk220.y = e->unk8;
         self->unk220.z = e->unk8;
         self->unk220.w = 0.0f;
-        *(s32 *)&self->unk4E4 = e->unk10;
+        self->unk4E4 = (char *)e->unk10;
         self->unk4E0 = (Unk089BB034_4E0 *) e->unk14;
         func_09ABCB48_lobby_task(self);
         if (self->unk4E0 != 0) {

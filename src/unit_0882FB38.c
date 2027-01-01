@@ -11,22 +11,13 @@
  */
 #include "unk_text.h"
 #include "unk_ui.h"
+#include "unk_types_boot.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    /* 0x00 */ u16 x;
-    /* 0x02 */ u16 y;
-    /* 0x04 */ u16 w;
-    /* 0x06 */ u16 h;
-    /* 0x08 */ u8 size;
-    /* 0x09 */ u8 pad9[0x26 - 0x09];
-    /* 0x26 */ u16 titleY;
-} Box;
 
 extern Unk08A631A8 *D_08A631A8;
 extern char D_08938540;
@@ -38,19 +29,19 @@ extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern void func_0882E604(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
 
-void func_0882FB38(Unk089CBBEC *arg0, Box *box, u16 index, u16 count, s32 colour, s32 flag)
+void func_0882FB38(Unk089CBBEC *arg0, Unk0882F580_1 *box, u16 index, u16 count, s32 colour, s32 flag)
 {
     char buf[0x20];
     s32 px;
 
     if (count > 0) {
         sprintf(buf, &D_08938540, index + 1, count);
-        px = box->x + box->w - 0x15 - (box->size >> 1) * func_08890E48(D_08A631A8, buf);
-        func_088915B0(D_08A631A8, px, box->titleY, (s8)colour, &D_08938478, buf);
+        px = box->unk0 + box->unk4 - 0x15 - (box->unk8 >> 1) * func_08890E48(D_08A631A8, buf);
+        func_088915B0(D_08A631A8, px, box->unk26, (s8)colour, &D_08938478, buf);
     }
     if ((s8)flag == 0) {
-        func_0882E6F0(arg0, box->x, box->titleY, box->w - 0xE, 0xF0);
+        func_0882E6F0(arg0, box->unk0, box->unk26, box->unk4 - 0xE, 0xF0);
     } else {
-        func_0882E604(arg0, box->x, box->titleY, box->w - 0xE, 0x20, 0x70, 0x20, 0xA0);
+        func_0882E604(arg0, box->unk0, box->unk26, box->unk4 - 0xE, 0x20, 0x70, 0x20, 0xA0);
     }
 }

@@ -3,15 +3,13 @@
  */
 /* Calls the pointer to member at +0x34 on the object at +0x30, with the owner
  * as argument, when both are set. */
-struct P30;
-struct Target { void m(P30 *); };
-struct P30 { char pad[0x30]; Target *target; void (Target::*pmf)(P30 *); };
+#include "unk_nodes.h"
 
 extern "C" {
 
-void func_09B67030_game_task(P30 *o) {
-    if (o->target != 0 && o->pmf) {
-        (o->target->*o->pmf)(o);
+void func_09B67030_game_task(Unk09C18FD0_50A0 *o) {
+    if (o->unk30 != 0 && o->unk34) {
+        (o->unk30->*o->unk34)(o);
     }
 }
 

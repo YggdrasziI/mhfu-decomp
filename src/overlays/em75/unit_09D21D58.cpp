@@ -14,11 +14,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mdl {
-    char pad0[0x110];
-    UnkObj_A_80_110 *bones;
-} Mdl;
-
 extern "C" {
 
 extern u32 *D_089CC000;
@@ -88,7 +83,7 @@ void Unk089BF2C4::vfunc_10(Unk09D19760_19BC0 *arg1) {
     func_08862BB8(this->unk2C, 0, this->unk420);
     for (i = 0; i < 2; i++) {
         if (this->unk421[i] != 0) {
-            UnkObj_A_80_110 *p = &((Mdl *)this->unk34)->bones[3];
+            UnkObj_A_80_110 *p = &this->unk34->unk110[0][3];
             UnkObj_A_80_110 *b = p;
             s32 j;
 

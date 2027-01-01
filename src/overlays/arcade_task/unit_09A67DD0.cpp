@@ -21,14 +21,6 @@ typedef void (Unk089BAB98::*PMF)();
 
 typedef struct { u16 unk0, unk2; } Ent;
 
-typedef struct {
-    char pad0[0x428];
-    char unk428[0x54];
-    s32 unk47C;
-    char pad480[0x43C8 - 0x480];
-    Ent ent[1];
-} Save;
-
 extern "C" {
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC434 *D_089CC434;
@@ -260,7 +252,7 @@ void Unk089BAD98::func_09A67DD0_arcade_task() {
         if (!busy()) {
             D_089CC438->unk6AF12 = this->unk9E;
             D_089CC438->unk47C = 0;
-            strcpy(((Save *)D_089CC438)->unk428, func_09A6DFE0_arcade_task(this->unk9E, 0));
+            strcpy(D_089CC438->unk428, func_09A6DFE0_arcade_task(this->unk9E, 0));
             D_089CC434->func_088B96D8(0, 0);
             D_089CC434->func_088B96D8(2, (char *)func_0885151C(D_089CC438, D_089ACB74[67]));
             func_0884D754(D_089CC01C, 1, 0, 0);
@@ -307,7 +299,7 @@ void Unk089BAD98::func_09A67DD0_arcade_task() {
                 SE(0, 0x14);
                 func_09A6BDF8_arcade_task();
             } else if (D_08A62C6C & 0x4000) {
-                Ent *e = &((Save *)D_089CC438)->ent[D_089CBBEC->unk586];
+                Ent *e = (Ent *)&D_089CC438->unk4A0.unk3F28[D_089CBBEC->unk586];
 
                 if (e->unk0 != 0) {
                     u16 n = func_08853ABC(D_089CC438, e->unk0, e->unk2, 0xFFFF);

@@ -32,8 +32,8 @@ void func_088665A8(Unk08A62C5C *arg0) {
                 next = o;
             } while (o != 0);
         }
-        *(s32 *)&arg0->unk80028[i] = 0;
-        *(s32 *)&arg0->unk80064[i] = 0;
+        arg0->unk80028[i] = 0;
+        arg0->unk80064[i] = 0;
     }
     arg0->unk800A0 = 0;
     func_08859AE4(&arg0->unk80000, (char *)arg0, 0x80000);

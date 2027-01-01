@@ -13,6 +13,7 @@
 #include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_types_boot.h"
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -27,11 +28,6 @@ typedef struct Attr {
     u8 b7 : 1;
     u8 pad[3];
 } Attr;
-
-typedef struct Actor {
-    char pad0[0x1E8];
-    u8 kind;
-} Actor;
 
 extern "C" {
 
@@ -103,7 +99,7 @@ static inline f32 sqrt_vfpu(f32 x) {
     return r;
 }
 
-s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *out, u16 mask) {
+s32 func_09C403C0_game_sub(Unk09D1A060 *obj, UnkObj_A *act, Vec *p, Vec *q, Vec *out, u16 mask) {
     Unk09C3B6F8_1 *visited[10];
     Unk09D1A060_210 *g;
     s32 found;
@@ -207,7 +203,7 @@ s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *ou
                         e = list[k];
                         at = (Attr *)D_09A4F060->unk0->vfunc_28()->unkC; at += e->unk0;
                         skip = at->b5;
-                        if (act->kind == 8 || act->kind == 0x22 || act->kind == 0xE || act->kind == 0x1A) {
+                        if (act->unk1E8 == 8 || act->unk1E8 == 0x22 || act->unk1E8 == 0xE || act->unk1E8 == 0x1A) {
                             skip |= at->b7;
                         }
                         if (skip) {

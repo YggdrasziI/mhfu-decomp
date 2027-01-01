@@ -109,7 +109,7 @@ typedef struct Unk089CBBEC {
     /* 0x54A */ short unk54A;
     /* 0x54C */ short unk54C;
     /* 0x54E */ short unk54E;
-    char pad550[0x4];
+    /* 0x550 */ unsigned char unk550[4]; /* func_088421C4: one for each character, as the four shorts at 0x548 */
     /* 0x554 */ unsigned char unk554;
     char pad555[0x3];
     /* 0x558 */ int unk558;

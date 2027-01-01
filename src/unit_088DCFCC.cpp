@@ -47,17 +47,6 @@ typedef struct Rec {
     Item item[6];
 } Rec;
 
-typedef struct Obj {
-    char pad0[0x2FF];
-    u8 unk2FF[0x20];
-    char pad31F[0x1C9];
-    Item item[6];
-    char pad530[0xC7];
-    u8 unk5F7[0x15];
-    char pad60C[0x94];
-    u16 unk6A0[0x15];
-} Obj;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -88,7 +77,6 @@ extern void func_088DAD58(Unk088CE05C *, u16);
 
 /* func_088DCFCC */
 void Unk089BAE28::vfunc_10() {
-    Obj *o = (Obj *) this;
     Rec *rec;
     s32 i;
     s32 j;
@@ -115,15 +103,15 @@ void Unk089BAE28::vfunc_10() {
     this->unk62E = 300;
     func_088D2C14(this);
     for (i = 0; i < 0x20; i++) {
-        o->unk2FF[i] = 0;
+        this->unk2FF[i] = 0;
     }
     rec = (Rec *)&D_089CC438->unk30[this->unk1E6];
     *(s8 *)&this->unk4E0 = rec->unk10;
     this->unk4E1 = rec->unk11;
     *(s32 *)&this->unk4E4[0] = rec->unk2C;
-    ITEM_COPY(&o->item[0], &rec->item[0]);
+    ITEM_COPY(((Item *)&this->unk4E8), &rec->item[0]);
     for (j = 0; j < 5; j++) {
-        ITEM_COPY(&o->item[j + 1], &rec->item[j + 1]);
+        ITEM_COPY(((Item *)&this->unk4F4[j]), &rec->item[j + 1]);
     }
     this->unk530 = rec->unk12;
     this->unk531 = rec->unk13;
@@ -137,8 +125,8 @@ void Unk089BAE28::vfunc_10() {
     func_088CF210(this, this->unk612);
     this->unk610 = 0;
     for (k = 0; k < 0x15; k++) {
-        o->unk5F7[k] = 0;
-        o->unk6A0[k] = 0;
+        this->unk5F7[k] = 0;
+        this->unk6A0[k] = 0;
     }
     this->unk6CC = 0;
     func_088DAAA0(this);

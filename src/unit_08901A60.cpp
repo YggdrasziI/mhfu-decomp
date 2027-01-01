@@ -69,18 +69,9 @@ typedef struct {
     /* 0x26 */ s8 unk26;
 } Header; /* 0x28 */
 
-typedef struct {
-    /* 0x00000 */ char pad0[0x4A58];
-    /* 0x04A58 */ Record rec[0x60];
-    /* 0x67758 */ char pad67758[0x1078];
-    /* 0x687D0 */ Header hdr[0x60];
-    /* 0x696D0 */ char pad696D0[0xCB4];
-    /* 0x6A384 */ s32 val[0x60];
-} Save;
-
 extern Unk089CC438 *D_089CC438;
 
-#define SAVE ((Save *)D_089CC438)
+#define SAVE (D_089CC438)
 
 extern void memset(void *, s32, s32);
 
@@ -114,9 +105,9 @@ void func_08901A60(Unk09A5242C *arg0) {
 
     count = count_used();
     for (i = 0; i < count; i++) {
-        rec = &SAVE->rec[i];
-        val = &SAVE->val[i];
-        hdr = &SAVE->hdr[i];
+        rec = (Record *)&SAVE->unk4A0.unk45B8[i];
+        val = &SAVE->unk4A0.unk69EE4[i];
+        hdr = (Header *)&SAVE->unk4A0.unk68330[i];
         if (is_used(rec)) {
             continue;
         }
@@ -134,9 +125,9 @@ void func_08901A60(Unk09A5242C *arg0) {
             hdr++;
             hdr2++;
         }
-        memset(&SAVE->rec[0x5F], 0, sizeof(Record));
-        memset(&SAVE->hdr[0x5F], 0, sizeof(Header));
-        SAVE->val[0x5F] = 0;
+        memset(&SAVE->unk4A0.unk45B8[0x5F], 0, sizeof(Record));
+        memset(&SAVE->unk4A0.unk68330[0x5F], 0, sizeof(Header));
+        SAVE->unk4A0.unk69EE4[0x5F] = 0;
         i--;
     }
 }

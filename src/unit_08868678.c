@@ -8,5 +8,5 @@
 typedef int s32;
 
 void func_08868678(Unk08A62C5C *arg0, UnkObj_A *arg1) {
-    *(s32 *)&arg1->unk80.unk12C = 0;
+    arg1->unk80.unk12C = 0;
 }

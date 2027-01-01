@@ -17,7 +17,8 @@ typedef struct Src {
 typedef struct Dst {
     char pad0[0x10];
     Vec pos;
-    char pad20[0x32 - 0x20];
+    struct Unk09D19760_19BC0 *node; /* 0x20 */
+    char pad24[0x32 - 0x24];
     s16 h32;
     s16 h34;
     s16 h36;

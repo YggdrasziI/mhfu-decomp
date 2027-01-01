@@ -4,20 +4,15 @@
 /* Sets bit 0 of the byte at +0x485 of every object of the group. */
 
 #include "unk_classes.h"
+#include "unk_shop.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct Group {
-    char pad0[0xC];
-    Unk089BB034 *slot[20];
-    s32 count;
-} Group;
-
-void func_09ADC908_lobby_task(Group *arg0) {
+void func_09ADC908_lobby_task(Unk09B23A98 *arg0) {
     s32 i;
 
-    for (i = 0; i < arg0->count; i++) {
-        arg0->slot[i]->unk485 |= 1;
+    for (i = 0; i < arg0->unk5C; i++) {
+        ((Unk089BB034 *)arg0->unkC[i])->unk485 |= 1;
     }
 }

@@ -12,17 +12,10 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u8 pad0[0x50];
-    s32 unk50;
-    u8 pad54[0x56C - 0x54];
-    u32 flags[1];
-} Obj;
-
 extern Unk089CC438 *D_089CC438;
 
-static inline u8 func_test(Obj *o, s32 bit) {
-    return (o->flags[bit / 32] & (1 << (bit % 32))) != 0;
+static inline u8 func_test(Unk08A62C7C *o, s32 bit) {
+    return (o->unk56C[bit / 32] & (1 << (bit % 32))) != 0;
 }
 
 typedef struct Group {
@@ -32,7 +25,7 @@ typedef struct Group {
     s32 unkC; /* offset of the entries (Unk08A62C7C_768_0) */
 } Group;
 
-void func_0887370C(Obj *arg0, char **arg1, u16 *arg2) {
+void func_0887370C(Unk08A62C7C *arg0, char **arg1, u16 *arg2) {
     Unk08A62C7C_768_0 *q;
     Group *p;
 
@@ -58,7 +51,7 @@ void func_0887370C(Obj *arg0, char **arg1, u16 *arg2) {
                     }
                     if (!func_test(arg0, q->unk2C)) {
                         arg2[q->unk0] += q->unk4;
-                        arg0->flags[q->unk2C / 32] |= 1 << (q->unk2C % 32);
+                        arg0->unk56C[q->unk2C / 32] |= 1 << (q->unk2C % 32);
                     }
                     q++;
                 }

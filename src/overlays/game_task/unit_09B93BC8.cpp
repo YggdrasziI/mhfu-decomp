@@ -284,7 +284,7 @@ void Unk089BD83C::vfunc_20() {
         }
     }
     vec_copy_to(&this->unk40, &this->unk50);
-    *(s32 *)&this->unk84 = 0;
+    this->unk84 = 0;
     switch (this->unkD) {
     case 15:
     case 16:

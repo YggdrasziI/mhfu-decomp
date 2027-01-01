@@ -35,7 +35,7 @@ void func_09C5B9C8_game_sub(Vec *pos, s32 a, s32 b, f32 f) {
     if (o != 0) {
         o->func_09C56ED8_game_sub();
         o->unk24 = a;
-        *(s32 *)&o->unkC = 0;
+        o->unkC = 0;
         o->unk2B = b;
         o->unk3C = f;
         vec_copy(&o->unk10, pos);

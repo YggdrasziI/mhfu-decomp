@@ -16,21 +16,13 @@ typedef struct E16 {
     char pad4[0xC];
 } E16;
 
-typedef struct Mdl {
-    char *a;        /* 0x0 */
-    char pad4[4];
-    E16 *ent;       /* 0x8 */
-    char padC[4];
-    char m10[1];    /* 0x10 */
-} Mdl;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -162,7 +154,7 @@ static inline u8 same_id(u16 id, Unk089CC438 *g) {
 
 void Unk089BD4B0::vfunc_10(Unk09C18FD0_50A0 *node) {
     Mtx m;
-    Mdl *mdl;
+    UnkObj_A_50 *mdl;
     UnkObj_A_70 *pal;
     s32 mode;
     s32 n;
@@ -171,7 +163,7 @@ void Unk089BD4B0::vfunc_10(Unk09C18FD0_50A0 *node) {
     E16 *e;
 
     if (same_id(this->unk18, D_089CC438) && this->unk140 != 0) {
-        mdl = (Mdl *)((char *)&D_09D19760_game_sub->unk19040[0]);
+        mdl = &D_09D19760_game_sub->unk19040[0];
         pal = &D_09D19760_game_sub->unk19460[0];
         switch (this->unkD) {
         case 0:
@@ -182,10 +174,10 @@ void Unk089BD4B0::vfunc_10(Unk09C18FD0_50A0 *node) {
             mtx_scale(&m, 3.0f, 3.0f, 3.0f);
             rot_y(&m, ANG(this->unk90[1]));
             mode = 0x37;
-            n = func_08862748((UnkObj_A_50_0 *)mdl->a, mode);
-            t = func_08862768((UnkObj_A_50_0 *)mdl->a, mode, 0);
+            n = func_08862748(mdl->unk0, mode);
+            t = func_08862768(mdl->unk0, mode, 0);
             for (i = 0; i < n; i++) {
-                e = &mdl->ent[*t++];
+                e = (E16 *)&mdl->unk8[*t++];
                 if (i > 0) {
                     e->b3 = 0;
                 }
@@ -195,10 +187,10 @@ void Unk089BD4B0::vfunc_10(Unk09C18FD0_50A0 *node) {
             mtx_scale(&m, 4.5f, 4.5f, 4.5f);
             rot_y(&m, ANG(this->unk90[1]));
             mode = 0x37;
-            n = func_08862748((UnkObj_A_50_0 *)mdl->a, mode);
-            t = func_08862768((UnkObj_A_50_0 *)mdl->a, mode, 0);
+            n = func_08862748(mdl->unk0, mode);
+            t = func_08862768(mdl->unk0, mode, 0);
             for (i = 0; i < n; i++) {
-                e = &mdl->ent[*t++];
+                e = (E16 *)&mdl->unk8[*t++];
                 if (i > 0) {
                     e->b3 = 0;
                 }
@@ -213,10 +205,10 @@ void Unk089BD4B0::vfunc_10(Unk09C18FD0_50A0 *node) {
             mtx_scale(&m, 2.1f, 2.1f, 2.1f);
             rot_y(&m, ANG(this->unk90[1]));
             mode = 0x37;
-            n = func_08862748((UnkObj_A_50_0 *)mdl->a, mode);
-            t = func_08862768((UnkObj_A_50_0 *)mdl->a, mode, 0);
+            n = func_08862748(mdl->unk0, mode);
+            t = func_08862768(mdl->unk0, mode, 0);
             for (i = 0; i < n; i++) {
-                e = &mdl->ent[*t++];
+                e = (E16 *)&mdl->unk8[*t++];
                 switch (i) {
                 case 0:
                 case 1:
@@ -234,10 +226,10 @@ void Unk089BD4B0::vfunc_10(Unk09C18FD0_50A0 *node) {
             rot_x(&m, ANG(this->unk90[0]));
             rot_y(&m, ANG(this->unk90[1]));
             mode = 0x37;
-            n = func_08862748((UnkObj_A_50_0 *)mdl->a, mode);
-            t = func_08862768((UnkObj_A_50_0 *)mdl->a, mode, 0);
+            n = func_08862748(mdl->unk0, mode);
+            t = func_08862768(mdl->unk0, mode, 0);
             for (i = 0; i < n; i++) {
-                e = &mdl->ent[*t++];
+                e = (E16 *)&mdl->unk8[*t++];
                 switch (i) {
                 case 0:
                 case 2:
@@ -251,8 +243,8 @@ void Unk089BD4B0::vfunc_10(Unk09C18FD0_50A0 *node) {
             break;
         }
         v3_set(&m.m[12], node->unk20.x, node->unk20.y, node->unk20.z);
-        func_08862354(&m, mdl->m10);
-        func_0886171C((UnkObj_A_50 *)mdl, 0, pal, (u8)mode);
+        func_08862354(&m, mdl->unk10);
+        func_0886171C(mdl, 0, pal, (u8)mode);
     }
 }
 

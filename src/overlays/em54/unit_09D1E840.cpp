@@ -16,13 +16,6 @@ typedef signed char s8;
 typedef float f32;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-struct Part {
-    char pad0[4];
-    u32 flags;
-    char pad8[0x18];
-    Vec pos;
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -69,7 +62,7 @@ void Unk089BEC5C::vfunc_24() {
     Unk089BEC5C_100 *sub = &this->unk100;
     UnkObj_A *owner;
 
-    if (((Part *)this->unk84) == 0) {
+    if (((Unk09C18FD0_50A0 *)this->unk84) == 0) {
         set_pmf_none(this);
         return;
     }
@@ -117,8 +110,8 @@ void Unk089BEC5C::vfunc_24() {
             break;
         }
     }
-    vec_copy(&this->unk40, &((Part *)this->unk84)->pos);
-    ((Part *)this->unk84)->flags &= ~4;
+    vec_copy(&this->unk40, &((Unk09C18FD0_50A0 *)this->unk84)->unk20);
+    ((Unk09C18FD0_50A0 *)this->unk84)->unk4 &= ~4;
 }
 
 }

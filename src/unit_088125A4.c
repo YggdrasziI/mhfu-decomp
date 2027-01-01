@@ -17,23 +17,15 @@ typedef struct {
     f32 v[4];
 } Vec4;
 
-typedef struct {
-    u8 b0;
-    u8 b1;
-    u16 h2;
-    Vec4 v;
-    f32 f14;
-} Rec;
+u8 func_088125A4(Unk089CBBE0 *arg0, u8 idx, Unk089CBBE0_0 *out) {
+    Unk089CBBE0_0 *e = (Unk089CBBE0_0 *)((char *)(idx * sizeof(Unk089CBBE0_0)) + (s32)arg0);
 
-u8 func_088125A4(Unk089CBBE0 *arg0, u8 idx, Rec *out) {
-    Rec *e = (Rec *)((char *)(idx * sizeof(Rec)) + (s32)arg0);
-
-    if (e->b1 != 0) {
-        out->b0 = e->b0;
-        out->b1 = e->b1;
-        out->h2 = e->h2;
-        out->v = e->v;
-        out->f14 = e->f14;
+    if (e->unk1 != 0) {
+        out->unk0 = e->unk0;
+        out->unk1 = e->unk1;
+        out->unk2 = e->unk2;
+        out->unk4 = e->unk4;
+        *(f32 *)&out->unk14 = *(f32 *)&e->unk14;
         return 1;
     }
     return 0;

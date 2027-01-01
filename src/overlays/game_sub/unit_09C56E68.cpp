@@ -6,14 +6,14 @@
 
 /* func_09C56E68_game_sub: calls the pointer to member at +0x4C when set. */
 
-typedef struct P4C { char pad[0x4C]; void (P4C::*pmf)(); } P4C;
+#include "unk_nodes.h"
 
 extern "C" {
 
-void func_09C56E68_game_sub(P4C *arg0)
+void func_09C56E68_game_sub(Unk09D19760_19030_0 *arg0)
 {
-    if (arg0->pmf) {
-        (arg0->*arg0->pmf)();
+    if (arg0->unk4C) {
+        (arg0->*arg0->unk4C)();
     }
 }
 

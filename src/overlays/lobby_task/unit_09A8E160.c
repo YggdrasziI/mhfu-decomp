@@ -14,9 +14,9 @@ void func_09A8E160_lobby_task(Unk09B22D70_A780 *self) {
     self->unk0 = 0;
     self->unk1 = 0;
     self->unk2 = 0;
-    *(s32 *)&self->unkC = 0;
-    *(s32 *)&self->unk10 = 0;
-    *(s32 *)&self->unk14 = 0;
-    *(s32 *)&self->unk18 = 0;
+    self->unkC = 0;
+    self->unk10 = 0;
+    self->unk14 = 0;
+    self->unk18 = 0;
     self->unkA = 0xFFFF;
 }

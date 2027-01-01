@@ -30,13 +30,6 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Child {
-    char pad00[4];
-    u32 flags;          /* 0x04 */
-    char pad08[8];
-    Vec pos;            /* 0x10 */
-};
-
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
         lv.q C000, 0(src)
@@ -206,7 +199,7 @@ void Unk089BE070::vfunc_20() {
             this->unk92 = p->unk4;
         }
     }
-    vec_copy(&this->unk10, &((Child *)this->unk44)->pos);
+    vec_copy(&this->unk10, &((Unk09D19760_19BC0 *)this->unk44)->unk10);
 }
 
 }

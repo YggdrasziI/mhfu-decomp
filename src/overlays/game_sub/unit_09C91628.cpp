@@ -109,22 +109,13 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-typedef struct Ent {
-    char pad0[0x10];
-    f32 x, y, z;        /* 0x10 */
-    char pad1C[0x14];
-    s32 ax, ay, az;     /* 0x30 */
-    char pad3C[4];
-    f32 scale;          /* 0x40 */
-} Ent;
-
 void Unk089BDEB8::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     Mtx scl;
-    Ent *e;
+    Unk089BDEB8_60 *e;
     s32 k;
 
-    e = (Ent *)&this->unk60[arg1->unk20];
+    e = (Unk089BDEB8_60 *)&this->unk60[arg1->unk20];
     switch (this->unk24) {
     case 0:
         k = 0x2B;
@@ -140,9 +131,9 @@ void Unk089BDEB8::vfunc_10(Unk09D19760_19BC0 *arg1) {
         func_088629DC(this->unk2C, k, 0xD0, 0x8E, 0x65);
         break;
     }
-    mtx_scale(&scl, e->scale, e->scale, e->scale);
-    mtx_trans(&m, e->x, e->y, e->z);
-    mtx_euler(&m, ANG(e->ax), ANG(e->ay), ANG(e->az));
+    mtx_scale(&scl, e->unk40, e->unk40, e->unk40);
+    mtx_trans(&m, e->unk10.x, e->unk10.y, e->unk10.z);
+    mtx_euler(&m, ANG((s32)e->unk30), ANG((s32)e->unk34), ANG((s32)e->unk38));
     mtx_mul3(&m, &m, &scl);
     func_08862354(&m, this->unk2C->unk10);
     func_0886171C(this->unk2C, 0, this->unk30, (u8)k);

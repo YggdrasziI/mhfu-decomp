@@ -41,15 +41,15 @@ void func_08868498(Unk08A62C5C *a0, Unk088CE05C *a1)
 
     for (i = 0; i < 6; i++) {
         u8 k = i;
-        if (*(s32 *)&((UnkObj_A_50 *)func_A(a1, k))->unk8 != 0) {
+        if (((UnkObj_A_50 *)func_A(a1, k))->unk8 != 0) {
             func_08859C40(&a0->unk80000, *(char **)&((UnkObj_A_50 *)func_A(a1, k))->unk8);
         }
         memset(func_A(a1, k), 0, sizeof(UnkObj_A_50));
-        if (*(s32 *)&((UnkObj_A_80 *)func_B(a1, k))->unk110 != 0) {
-            func_08859C40(&a0->unk80000, *(char **)&((UnkObj_A_80 *)func_B(a1, k))->unk110);
+        if (((UnkObj_A_80 *)func_B(a1, k))->unk110[0] != 0) {
+            func_08859C40(&a0->unk80000, (char *)((UnkObj_A_80 *)func_B(a1, k))->unk110[0]);
         }
         memset(func_B(a1, k), 0, sizeof(UnkObj_A_80));
-        if (*(s32 *)&((UnkObj_A_70 *)func_C(a1, k))->unk4 != 0) {
+        if (((UnkObj_A_70 *)func_C(a1, k))->unk4 != 0) {
             func_08859C40(&a0->unk80000, *(char **)&((UnkObj_A_70 *)func_C(a1, k))->unk4);
         }
         memset(func_C(a1, k), 0, sizeof(UnkObj_A_70));

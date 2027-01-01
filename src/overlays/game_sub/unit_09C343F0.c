@@ -10,27 +10,18 @@
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    char pad8[0x20 - 0x8];
-    s32 id;
-    char pad24[0x48 - 0x24];
-    u32 flags;
-} Obj;
-
 void func_09C343F0_game_sub(Unk09D19760 *arg0, s32 id) {
-    Obj *o;
+    Unk09D19760_19030_0 *o;
 
     if (arg0->unk19030.unk4 == 0) {
         return;
     }
-    o = (Obj *)arg0->unk19030.unk0;
+    o = arg0->unk19030.unk0;
     if (o != 0) do {
-        if (o->id == id) {
-            o->flags |= 8;
+        if (o->unk20 == id) {
+            o->unk48 |= 8;
             return;
         }
-        o = o->next;
+        o = o->unk4;
     } while (o != 0);
 }

@@ -21,17 +21,6 @@ typedef unsigned char u8;
 
 /* State machine of the quest download screen (step at +0x0, sub-step at +0x1). */
 
-typedef struct {
-    /* 0x00 */ void *unk0;
-    /* 0x04 */ char pad4[4];
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ s8 unkC;
-    /* 0x0D */ char padD[2];
-    /* 0x0F */ s8 unkF;
-    /* 0x10 */ u16 unk10;
-    /* 0x12 */ u16 unk12;
-} List;
-
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23820 *D_09B23820_lobby_task;
 extern u16 D_09B052D0_lobby_task;
@@ -116,12 +105,12 @@ static inline void leave(Unk09B22D70_A780 *self, s32 kind) {
 
 void func_09A8E188_lobby_task(Unk09B22D70_A780 *self) {
     u16 key;
-    List *list;
+    Unk09B22D70_2C *list;
     Unk09B22D70_A780_20 *rec;
     Unk088CE05C *player;
     s32 i;
 
-    list = (List *)(&D_09B22D70_lobby_task->unk2C);
+    list = (Unk09B22D70_2C *)(&D_09B22D70_lobby_task->unk2C);
     key = func_0884FB6C(D_089CC438);
     player = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (self->unk0) {

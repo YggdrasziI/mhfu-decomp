@@ -23,15 +23,6 @@ typedef struct {
     Slots unk6;
 } Rec;
 
-typedef struct {
-    s32 unk0;
-    char pad4[4];
-    s16 unk8;
-    u16 unkA;
-    u16 unkC;
-    char padE[2];
-} Entry;
-
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23690 *D_09B23690_lobby_task;
 extern char D_09B04E28_lobby_task[];
@@ -341,7 +332,7 @@ s32 func_09AA1B70_lobby_task(Unk09B23698 *arg0) {
         }
         break;
     case 12: {
-        Entry *e = (Entry *)((char *)(arg0->unk40 * 0x10) + (s32)((Entry *)arg0->unk10));
+        Unk09B23698_6C *e = (Unk09B23698_6C *)((char *)(arg0->unk40 * 0x10) + (s32)((Unk09B23698_6C *)arg0->unk10));
         u8 type = e->unkA;
         u16 id = e->unkC;
 

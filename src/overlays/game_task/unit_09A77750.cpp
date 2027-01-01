@@ -123,7 +123,7 @@ void func_09A77750_game_task(Unk089BB330 *s, u8 mode) {
     b = 0;
     func_088D8DA4(s, 0, &b, 0, 0);
     for (i = 0; i < 20; i++) {
-        *(s32 *)&s->unk1364[i] = 0;
+        s->unk1364[i] = 0;
     }
     s->unk15FC = 0;
     s->unk240.x = 0.0f;

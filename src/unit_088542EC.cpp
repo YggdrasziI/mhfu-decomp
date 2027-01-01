@@ -53,13 +53,6 @@ typedef struct Rec {
 
 typedef struct { char pad[0x26]; s8 unk26; char pad27[40 - 0x27]; } Ent;
 
-typedef struct Obj {
-    char pad0[0x4A58];
-    Rec recs[0x60];
-    char pad[0x687D0 - 0x4A58 - 0x60 * 0x1078];
-    Ent ents[0x60];
-} Obj;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -68,25 +61,25 @@ extern s32 memcmp(void *, void *, s32);
 extern void func_08854BAC(char *, char *);
 extern void func_0885128C(char *, s32);
 
-s32 func_088542EC(Obj *arg0, Rec *arg1) {
+s32 func_088542EC(Unk089CC438 *arg0, Rec *arg1) {
     s32 i;
 
     for (i = 0; i < 0x60; i++) {
-        if (memcmp(arg0->recs[i].name, arg1->name, 0x12) == 0 &&
-            memcmp(arg0->recs[i].unk248, arg1->unk248, 8) == 0) {
-            arg0->recs[i] = *arg1;
-            func_08854BAC((char *)arg0, (char *)&((Unk089CC438 *)arg0)->unk4A0.unk68330[i]);
+        if (memcmp(arg0->unk4A0.unk45B8[i].unk0, arg1->name, 0x12) == 0 &&
+            memcmp(arg0->unk4A0.unk45B8[i].unk248, arg1->unk248, 8) == 0) {
+            arg0->unk4A0.unk45B8[i] = *(Unk089CC438_4A58 *)arg1;
+            func_08854BAC((char *)arg0, (char *)&arg0->unk4A0.unk68330[i]);
             func_0885128C((char *)arg0, i);
             return 1;
         }
     }
     for (i = 0; i < 0x60; i++) {
-        if (*(u16 *)arg0->recs[i].name == 0) {
-            arg0->recs[i] = *arg1;
+        if (*(u16 *)arg0->unk4A0.unk45B8[i].unk0 == 0) {
+            arg0->unk4A0.unk45B8[i] = *(Unk089CC438_4A58 *)arg1;
             D_089CC438->unk4A0.unk69EE4[i] = 0;
-            func_08854BAC((char *)arg0, (char *)&((Unk089CC438 *)arg0)->unk4A0.unk68330[i]);
+            func_08854BAC((char *)arg0, (char *)&arg0->unk4A0.unk68330[i]);
             func_0885128C((char *)arg0, i);
-            arg0->ents[i].unk26 = 0;
+            arg0->unk4A0.unk68330[i].unk26 = 0;
             return 1;
         }
     }

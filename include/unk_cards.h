@@ -78,7 +78,7 @@ typedef struct Unk09A5242C {
     /* 0xA72D */ signed char unkA72D;
     /* 0xA730 */ Unk089CC438_4A58 *unkA730[96];
     /* 0xA8B0 */ Unk089CC438_687D0 *unkA8B0[96];
-    char padAA30[0x180];
+    /* 0xAA30 */ unsigned int unkAA30[96]; /* func_088F4A7C shows them with two decimals */
     /* 0xABB0 */ Unk089CC438_4A58 unkABB0; /* the shown card */
     /* 0xBC28 */ Unk09A5242C_BC28 unkBC28[0x1A2];
     /* 0xC2B0 */ unsigned short unkC2B0; /* number of unkBC28 */

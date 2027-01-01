@@ -13,31 +13,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Slot {
-    u8 pad0[0x6E8];
-    s16 h6E8;
-    u8 pad6EA[3];
-    u8 b6ED;
-    s16 h6EE;
-    s16 h6F0;
-    u8 pad6F2[2];
-    s32 w6F4;
-    s32 w6F8;
-    s32 w6FC;
-    s16 h700;
-    s16 h702;
-    s16 h704;
-    u8 pad706[0x18];
-    u8 b71E;
-    u8 b71F;
-    s16 h720;
-    s16 h722;
-    u8 pad724[2];
-    u8 lo726 : 4;
-    u8 hi726 : 4;
-    u8 pad727[0x19];
-} Slot;
-
 typedef struct Nib {
     u8 lo : 4;
     u8 hi : 4;
@@ -67,28 +42,28 @@ void func_09AC6A60_game_task(Unk09AC46B0 *p);
 
 void func_09AC6A60_game_task(Unk09AC46B0 *p) {
     s32 i;
-    Slot *s;
+    Unk09AC46B0 *s;
     u8 k;
     Unk09BC7E90 *e1;
     Unk09BC7E90 *e2;
     Unk09BC7E90 *e3;
 
-    for (i = 0, s = (Slot *)(char *)p; i < 2; i++, s = (Slot *)((char *)s + 0x40)) {
-        s->h6E8 = 0;
-        s->w6F4 = 0;
-        s->w6F8 = 0;
-        s->w6FC = 0;
-        s->h700 = 0;
-        s->h702 = 0;
-        s->h704 = 0;
-        s->b71E = 0;
-        s->b71F = 0;
-        s->b6ED = 0;
-        s->h6F0 = 0;
-        s->h6EE = 0;
-        s->lo726 = 0;
-        s->h720 = 0;
-        s->h722 = 0;
+    for (i = 0, s = (Unk09AC46B0 *)(char *)p; i < 2; i++, s = (Unk09AC46B0 *)((char *)s + 0x40)) {
+        s->unk6E8[0].unk0 = 0;
+        s->unk6E8[0].unkC[0] = 0;
+        s->unk6E8[0].unkC[1] = 0;
+        s->unk6E8[0].unkC[2] = 0;
+        s->unk6E8[0].unk18[0] = 0;
+        s->unk6E8[0].unk18[1] = 0;
+        s->unk6E8[0].unk18[2] = 0;
+        s->unk6E8[0].unk36 = 0;
+        s->unk6E8[0].unk37 = 0;
+        s->unk6E8[0].unk5 = 0;
+        s->unk6E8[0].unk8 = 0;
+        s->unk6E8[0].unk6 = 0;
+        s->unk6E8[0].unk3E_0 = 0;
+        s->unk6E8[0].unk38 = 0;
+        s->unk6E8[0].unk3A = 0;
     }
     func_09ABAAC0_game_task(p);
     p->unk292 = 1;

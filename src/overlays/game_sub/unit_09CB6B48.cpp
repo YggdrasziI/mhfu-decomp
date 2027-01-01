@@ -24,11 +24,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Link {
-    char pad0[0x10];
-    Vec pos;
-} Link;
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
@@ -508,7 +503,7 @@ void Unk089BE110::vfunc_20() {
         break;
     }
     this->func_09CB7E30_game_sub();
-    vec_copy((Vec *)(f32 *)&this->unk10, &((Link *)(this->unk44))->pos);
+    vec_copy((Vec *)(f32 *)&this->unk10, &((Unk09D19760_19BC0 *)(this->unk44))->unk10);
 }
 
 }

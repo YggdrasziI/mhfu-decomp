@@ -24,18 +24,10 @@ typedef float f32;
 typedef void (Unk09C18FD0_502C::*PMF)();
 typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
-typedef struct Node {
-    char pad0[0x10];
-    s32 id;
-    char pad14[0x1C];
-    Unk09C18FD0_502C *owner;
-    PMFNode pm;
-} Node;
-
 typedef struct Part {
     char pad0[0x20];
     Vec vel;
-    Node *node;
+    Unk09C18FD0_50A0 *node;
     char pad34[4];
     s16 h38, h3A, h3C, h3E;
     char pad40[2];
@@ -65,7 +57,7 @@ extern Vec D_09D35000_em54[];
 extern Vec D_09D35090_em54;
 extern s16 D_09D350A0_em54[];
 extern f32 D_09D350B0_em54[];
-extern Node *func_09B66C68(Unk09C18FD0 *);
+extern Unk09C18FD0_50A0 *func_09B66C68(Unk09C18FD0 *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern f32 func_088526B4(Unk089CC438 *);
 
@@ -116,10 +108,10 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMFNode pm) {
+static inline void set_owner(Unk09C18FD0_50A0 *n, Unk09C18FD0_502C *o, PMFNode pm) {
     if (o != 0 && pm) {
-        n->owner = o;
-        n->pm = pm;
+        n->unk30 = o;
+        n->unk34 = pm;
     }
 }
 
@@ -144,7 +136,7 @@ void Unk089BEB90::vfunc_20() {
     s16 acc;
     s16 n;
     u16 h1A;
-    Node *nd;
+    Unk09C18FD0_50A0 *nd;
 
     o = this->unk10;
     sub = (Sub *)((char *)&this->unkE0);
@@ -157,14 +149,14 @@ void Unk089BEB90::vfunc_20() {
         e = sub->part;
         acc += sub->idx;
         nd = func_09B66C68(D_09C18FD0_game_task);
-        *(Node **)&this->unk84 = nd;
+        *(Unk09C18FD0_50A0 **)&this->unk84 = nd;
         if (nd != 0) {
-            nd->id = -1;
-            set_owner(((Node *)this->unk84), this, &Unk09C18FD0_502C::vfunc_10);
+            nd->unk10 = -1;
+            set_owner(((Unk09C18FD0_50A0 *)this->unk84), this, &Unk09C18FD0_502C::vfunc_10);
         }
         break;
     case 3:
-        *(Node **)&this->unk84 = 0;
+        *(Unk09C18FD0_50A0 **)&this->unk84 = 0;
         acc += this->unk8B;
         break;
     }
@@ -204,7 +196,7 @@ void Unk089BEB90::vfunc_20() {
         nd = func_09B66C68(D_09C18FD0_game_task);
         e->node = nd;
         if (nd != 0) {
-            nd->id = i;
+            nd->unk10 = i;
             set_owner(e->node, this, &Unk09C18FD0_502C::vfunc_10);
         }
         e->h38 = 0;

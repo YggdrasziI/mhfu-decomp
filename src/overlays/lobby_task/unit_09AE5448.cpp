@@ -6,6 +6,7 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 #pragma exceptions off
 
@@ -17,8 +18,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct { s16 x, y; u8 a, b, c, d; s16 w; u16 n; s32 unk_0C; u32 color; } Box;
-typedef struct { s16 w[6]; s16 x, y, h; u16 n; s16 r[10]; } Out;
-
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
@@ -33,8 +32,8 @@ extern u16 D_09B050D8_lobby_task[];
 extern Box D_09B0AF20_lobby_task;
 extern Box D_09B0AF38_lobby_task;
 
-extern void func_0882FA24(Out *, Box *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Out *, char *, s32, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, Box *, char *, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);
@@ -49,11 +48,10 @@ extern s32 func_09AEE5A8_lobby_task(Unk09B22D70_A888 *, u8);
 
 typedef union { u8 v; struct { u8 lo : 4, hi : 4; } b; } Kind;
 typedef struct { Kind k; u8 b, c, d; } Slot;
-typedef struct { char pad[0x6AC3E]; Slot slot[5]; } Save;
 typedef union { u32 w; u8 b[4]; } Color;
 
 static inline u8 slotKind(u8 i) {
-    Slot s = ((Save *)D_089CC438)->slot[i];
+    Slot s = *(Slot *)&D_089CC438->unk4A0.unk6A79E[i];
 
     return s.k.v;
 }
@@ -67,7 +65,7 @@ static inline u32 slotColor(u32 k) {
 
 void func_09AE5448_lobby_task(Unk09B22D70_A888 *o) {
     Slot cur = *(Slot *)((char *)(o->unk69 * 4) + (s32)(char *)D_089CC438 + 0x6AC3E);
-    Out out;
+    Unk0882F580_1 out;
     Kind kind;
     s16 y;
 
@@ -81,8 +79,8 @@ void func_09AE5448_lobby_task(Unk09B22D70_A888 *o) {
 
         func_0882FA24(&out, &D_09B0AF20_lobby_task, 0, 0, 0);
         func_0882F580(D_089CBBEC, &out, 0, o->unk65, 0xFF, 1);
-        x = out.x;
-        y = out.y;
+        x = out.unkC;
+        y = out.unkE;
         for (i = 0; i < 6; i++) {
             color = 0;
             switch (i) {
@@ -108,7 +106,7 @@ void func_09AE5448_lobby_task(Unk09B22D70_A888 *o) {
             }
             func_08890E38(D_08A631A8, color);
             func_08891474(D_08A631A8, x + 14, y, D_09B0AE20_lobby_task, TXT(D_09B050D8_lobby_task[i]));
-            y += out.h;
+            y += out.unk10;
         }
         func_08890E38(D_08A631A8, 0);
         break;
@@ -124,15 +122,15 @@ void func_09AE5448_lobby_task(Unk09B22D70_A888 *o) {
 
         func_0882FA24(&out, &D_09B0AF38_lobby_task, title, 0, 0);
         if (D_089CC438->unk4A0.unk6A79D & 2) {
-            out.w[3] = 0xE0;
-            out.n = 12;
+            out.unk6 = 0xE0;
+            out.unk12 = 12;
         } else {
-            out.w[3] = 0xD0;
-            out.n = 11;
+            out.unk6 = 0xD0;
+            out.unk12 = 11;
         }
         sprintf(title, D_09B0AE20_lobby_task, TXT(D_09B050BC_lobby_task));
         func_0882F580(D_089CBBEC, &out, title, o->unk67, 0xFF, 1);
-        y = out.y;
+        y = out.unkE;
         one = 1;
         sel = -1;
         if (o->unk65 == 0) {
@@ -156,16 +154,16 @@ void func_09AE5448_lobby_task(Unk09B22D70_A888 *o) {
         } else {
             sel = cur.k.b.lo;
         }
-        for (i = 0; i < out.n; i++) {
+        for (i = 0; i < out.unk12; i++) {
             color = 0;
             if (one == 1) {
                 color = i == sel ? 5 : 0;
             }
-            func_08892148(D_08A631A8, (u16)out.x + 0x1C, y, color, TXT(D_09B050C0_lobby_task[i]));
-            y += out.h;
+            func_08892148(D_08A631A8, (u16)out.unkC + 0x1C, y, color, TXT(D_09B050C0_lobby_task[i]));
+            y += out.unk10;
         }
-        y = (u16)out.y + 1;
-        for (i2 = 0; i2 < out.n; i2++) {
+        y = (u16)out.unkE + 1;
+        for (i2 = 0; i2 < out.unk12; i2++) {
             u8 *c;
 
             if (i2 < 11) {
@@ -174,8 +172,8 @@ void func_09AE5448_lobby_task(Unk09B22D70_A888 *o) {
                 tmp.w = func_088DCB00();
                 c = tmp.b;
             }
-            o->func_09AEBD28_lobby_task((u16)out.x + 5, y, c[0], c[1], c[2]);
-            y += out.h;
+            o->func_09AEBD28_lobby_task((u16)out.unkC + 5, y, c[0], c[1], c[2]);
+            y += out.unk10;
         }
         func_09AE6698_lobby_task(o, 2);
         break;

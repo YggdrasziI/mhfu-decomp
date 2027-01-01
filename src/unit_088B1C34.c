@@ -17,22 +17,15 @@ typedef float f32;
 
 /* Copied one member at a time through float registers: +0xC is a byte,
  * +0x10 a 16-bit error code. */
-typedef struct {
-    char unk0[0x23];
-    u8 unk23;
-    char unk24[2];
-    u16 unk26;
-} Record;
-
 extern Unk09A2851C D_09A2851C;
 
-extern void func_088B1BF8(Record *);
-extern void func_088B1C28(Record *);
+extern void func_088B1BF8(Unk088B48A4_0 *);
+extern void func_088B1C28(Unk088B48A4_0 *);
 
 void func_088B1C34(Unk088B7078_4 arg0) {
-    Record *r;
+    Unk088B48A4_0 *r;
 
-    r = (Record *)&D_09A2851C.unk1BA60[10];
+    r = (Unk088B48A4_0 *)&D_09A2851C.unk1BA60[10];
 
     if (arg0.unkC == 0) {
         r->unk23 = 1;

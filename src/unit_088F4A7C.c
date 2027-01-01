@@ -61,14 +61,7 @@ extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
-typedef struct {
-    char pad0[0xA730];
-    char *names[0x60];
-    Unk089CC438_687D0 *items[0x60];
-    u32 values[0x60];
-} Menu;
-
-#define M ((Menu *) arg0)
+#define M ((Unk09A5242C *) arg0)
 #define ITEMS arg0->unkA8B0
 #define NAMES ((char **) arg0->unkA730)
 
@@ -144,7 +137,7 @@ void func_088F4A7C(Unk09A5242C *arg0) {
             func_08890DE8(D_08A631A8, 0x10, 0xE);
             func_088912BC(D_08A631A8, D_089B8428 + 0x9A, D_089B842A + D_089B842C * j, name);
             func_08890DE8(D_08A631A8, 0xE, 0xE);
-            func_08891474(D_08A631A8, D_089B8428 + 0xFC, D_089B842A + D_089B842C * j, &D_089B84AC, M->values[idx] / 100, M->values[idx] % 100);
+            func_08891474(D_08A631A8, D_089B8428 + 0xFC, D_089B842A + D_089B842C * j, &D_089B84AC, M->unkAA30[idx] / 100, M->unkAA30[idx] % 100);
             if (*(s32 *)&item->unk0 != 0) {
                 func_08891474(D_08A631A8, D_089B8428 + 0x150, D_089B842A + D_089B842C * j, &D_089B84B8, item->unk0_0.unk0, item->unk0_0.unk1, item->unk0_0.unk2);
             } else {
@@ -152,8 +145,8 @@ void func_088F4A7C(Unk09A5242C *arg0) {
             }
         }
         idx++;
-        name = M->names[idx];
-        item = M->items[idx];
+        name = (char *)M->unkA730[idx];
+        item = M->unkA8B0[idx];
     }
     {
         s16 widths[7] = { 0, 0xC, 0xC, 8, 8, 4, 0 };

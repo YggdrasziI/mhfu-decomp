@@ -47,11 +47,6 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-typedef struct Self {
-    u8 pad[0x1364];
-    char *list[20];
-} Self;
-
 static inline Unk09AC46B0 *find_entry(Unk09C121B0 *base, s16 id) {
     s32 i;
     for (i = 0; i < 20; i++) {
@@ -111,7 +106,7 @@ void func_09A7BE28_game_task(Unk089BB330 *self) {
         } else if (self->unk13B4 == 90) {
             Unk09A652A0 *r;
             for (i = 0; i < 20; i++) {
-                if (((Self *)self)->list[i] == 0) {
+                if (self->unk1364[i] == 0) {
                     self->unk1364[i] = e;
                     break;
                 }

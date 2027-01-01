@@ -11,24 +11,15 @@ typedef float f32;
 typedef void (Unk09C18FD0_502C::*PMF)();
 typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
-typedef struct Node {
-    char pad0[4];
-    s32 flags;      /* 0x04 */
-    char pad8[0x18];
-    Vec pos;        /* 0x20 */
-    Unk09C18FD0_502C *owner;     /* 0x30 */
-    PMFNode pm;         /* 0x34 */
-} Node;
-
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
+extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
 
-static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMFNode pm) {
+static inline void set_owner(Unk09C18FD0_50A0 *n, Unk09C18FD0_502C *o, PMFNode pm) {
     if (o != 0 && pm) {
-        n->owner = o;
-        n->pm = pm;
+        n->unk30 = o;
+        n->unk34 = pm;
     }
 }
 
@@ -41,9 +32,9 @@ static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
 void Unk089BD5D8::vfunc_20() {
     this->func_09B872E0_game_task();
     if (this->unkD != 8) {
-        *(Node **)&this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
-        if (((Node *)this->unk84) != 0) {
-            set_owner(((Node *)this->unk84), this, &Unk09C18FD0_502C::vfunc_10);
+        *(Unk09C18FD0_50A0 **)&this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
+        if (((Unk09C18FD0_50A0 *)this->unk84) != 0) {
+            set_owner(((Unk09C18FD0_50A0 *)this->unk84), this, &Unk09C18FD0_502C::vfunc_10);
         } else {
             this->func_09B672F8_game_task();
             return;

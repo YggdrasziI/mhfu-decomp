@@ -10,6 +10,7 @@
  */
 #include "unk_objects.h"
 #include "unk_vec.h"
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef short s16;
@@ -17,14 +18,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Obj {
-    char pad0[0x21];
-    u8 flags;
-    s8 deg;
-    char pad23[0x43];
-    u16 unk66;
-} Obj;
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -150,10 +143,10 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void func_09C42CA0_game_sub(Obj *obj, Unk09AC46B0 *out, Vec *p, Vec *q) {
+void func_09C42CA0_game_sub(Unk09C18FD0_502C *obj, Unk09AC46B0 *out, Vec *p, Vec *q) {
     Vec v;
 
-    if (obj->flags & 0x10) {
+    if (obj->unk21 & 0x10) {
         v.x = p->x - q->x;
         v.y = 0.0f;
         v.z = p->z - q->z;
@@ -161,6 +154,6 @@ void func_09C42CA0_game_sub(Obj *obj, Unk09AC46B0 *out, Vec *p, Vec *q) {
         vec_normalize(&v);
         out->unk360 = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
     } else {
-        out->unk360 = obj->unk66 + (u16)(s32)(0.5f + 65536.0f * (f32)obj->deg / 360.0f);
+        out->unk360 = obj->unk66 + (u16)(s32)(0.5f + 65536.0f * (f32)(s8)obj->unk22 / 360.0f);
     }
 }

@@ -12,11 +12,6 @@
 typedef unsigned char u8;
 typedef int s32;
 
-typedef struct Ent {
-    char pad0[0x200];
-    float pos[3];
-} Ent;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -37,14 +32,14 @@ static inline void mtx_identity(float *m) {
 
 void Unk09A4F060_0::vfunc_7C(UnkObj_A_50 *arg1, Unk09A4F060_0_7C *arg2, unsigned char arg3) {
     float m[16];
-    Ent *c;
+    Unk088CE05C *c;
     float x, y, z;
 
-    c = (Ent *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    c = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (c != 0) {
-        if (c->pos[0] < arg2->unk10[0] || arg2->unk20[0] < c->pos[0] ||
-            c->pos[1] < arg2->unk10[1] || arg2->unk20[1] < c->pos[1] ||
-            c->pos[2] < arg2->unk10[2] || arg2->unk20[2] < c->pos[2]) {
+        if (c->unk200.x < arg2->unk10[0] || arg2->unk20[0] < c->unk200.x ||
+            c->unk200.y < arg2->unk10[1] || arg2->unk20[1] < c->unk200.y ||
+            c->unk200.z < arg2->unk10[2] || arg2->unk20[2] < c->unk200.z) {
             return;
         }
     }

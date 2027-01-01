@@ -3,14 +3,11 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_camera.h"
+
 typedef int s32;
 
-typedef struct {
-    char pad[0xC];
-    float limit;
-} Unk;
-
-s32 func_0888BB40(char *arg0, float *out, Unk *arg2, float *arr, s32 n) {
+s32 func_0888BB40(char *arg0, float *out, Unk089CBBE4_A90_20_r_100 *arg2, float *arr, s32 n) {
     float v;
     float best;
     s32 result;
@@ -20,9 +17,9 @@ s32 func_0888BB40(char *arg0, float *out, Unk *arg2, float *arr, s32 n) {
         *out = 0.0f;
         best = -v;
         result = -1;
-    } else if (v > arg2->limit) {
-        best = v - arg2->limit;
-        *out = arg2->limit;
+    } else if (v > arg2->unkC) {
+        best = v - arg2->unkC;
+        *out = arg2->unkC;
         result = 1;
     } else {
         *out = v;
@@ -41,10 +38,10 @@ s32 func_0888BB40(char *arg0, float *out, Unk *arg2, float *arr, s32 n) {
                 *out = 0.0f;
                 result = -1;
             }
-        } else if (v > arg2->limit) {
-            v -= arg2->limit;
+        } else if (v > arg2->unkC) {
+            v -= arg2->unkC;
             if (best > v) {
-                *out = arg2->limit;
+                *out = arg2->unkC;
                 best = v;
                 result = 1;
             }

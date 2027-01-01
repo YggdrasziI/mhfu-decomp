@@ -13,8 +13,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-struct Obj;
-
 typedef struct Part {
     s32 w0;
     s32 flags;      /* 0x04 */
@@ -22,88 +20,40 @@ typedef struct Part {
     s32 w10;        /* 0x10 */
     char pad14[0xC];
     Vec pos;        /* 0x20 */
-    struct Obj *self; /* 0x30 */
+    Unk09C18FD0_502C *self; /* 0x30 */
     f32 draw[3];    /* 0x34 */
 } Part;
 
-typedef struct Obj {
-    void *vtbl;
-    struct Obj *next; /* 0x04 */
-    struct Obj *prev; /* 0x08 */
-    u8 bC;
-    u8 kind;        /* 0x0D */
-    u8 bE;
-    u8 bF;
-    char *owner;    /* 0x10 */
-    u8 b14;
-    u8 b15;
-    char pad16[2];
-    u16 id;         /* 0x18 */
-    char pad1A[3];
-    u8 b1D;
-    char pad1E[8];
-    u8 b26;
-    char pad27[0xD];
-    s32 w34;
-    s32 w38;
-    char pad3C[4];
-    Vec pos;        /* 0x40 */
-    Vec old;        /* 0x50 */
-    char pad60[6];
-    u16 h66;
-    char pad68[0xF];
-    u8 b77;
-    f32 step[3];    /* 0x78 */
-    Part *part;     /* 0x84 */
-    char pad88[2];
-    u8 b8A;
-    u8 state;       /* 0x8B */
-    char pad8C[4];
-    s32 rx;         /* 0x90 */
-    s32 ry;
-    s32 rz;
-    char pad9C[4];
-    Vec vel;        /* 0xA0 */
-    Vec acc;        /* 0xB0 */
-    char padC0[2];
-    s16 timer;      /* 0xC2 */
-    s16 hC4;
-    char padC6[0xA];
-    u16 hD0;
-    char padD2[0xE];
-    u8 bE0;
-} Obj;
-
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
-static inline void link_obj(Unk09C18FD0 *l, Obj *o) {
+static inline void link_obj(Unk09C18FD0 *l, Unk09C18FD0_502C *o) {
     if (l->unk502C == 0) {
-        l->unk502C = (Unk09C18FD0_502C *)o;
+        l->unk502C = o;
     } else {
-        o->next = (Obj *)l->unk502C;
-        o->prev = 0;
-        l->unk502C->unk8 = (Unk09C18FD0_502C *)o;
-        l->unk502C = (Unk09C18FD0_502C *)o;
+        o->unk4 = (Unk09C18FD0_502C *)l->unk502C;
+        o->unk8 = 0;
+        l->unk502C->unk8 = o;
+        l->unk502C = o;
     }
-    l->unk5030 = (Unk09C18FD0_502C *)o;
+    l->unk5030 = o;
     l->unk5034++;
 }
 
-void func_09B899C8_game_task(Obj *o, Unk09AC46B0 *owner, Vec *pos, s32 kind, u8 n) {
-    o->bC = 0x16;
-    o->kind = kind;
-    o->b15 = 0;
-    o->bF = 1;
-    o->owner = (char *)owner;
-    o->h66 = owner->unk1F4;
-    o->pos.x = pos->x;
-    o->pos.y = pos->y;
-    o->pos.z = pos->z;
-    o->pos.w = pos->w;
-    o->id = owner->unk29A;
-    o->rx = 0;
-    o->ry = 0;
-    o->b8A = 0;
-    o->timer = -n * 20;
+void func_09B899C8_game_task(Unk09C18FD0_502C *o, Unk09AC46B0 *owner, Vec *pos, s32 kind, u8 n) {
+    o->unkC = 0x16;
+    o->unkD = kind;
+    o->unk15 = 0;
+    o->unkF = 1;
+    o->unk10 = (UnkObj_A *)owner;
+    o->unk66 = owner->unk1F4;
+    o->unk40.x = pos->x;
+    o->unk40.y = pos->y;
+    o->unk40.z = pos->z;
+    o->unk40.w = pos->w;
+    o->unk18 = owner->unk29A;
+    o->unk90[0] = 0;
+    o->unk90[1] = 0;
+    o->unk8A = 0;
+    o->unkC2 = -n * 20;
     link_obj(D_09C18FD0_game_task, o);
 }

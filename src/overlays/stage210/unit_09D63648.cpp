@@ -25,15 +25,6 @@ typedef float f32;
 typedef signed char s8;
 typedef void (Unk089BACBC::*PMF)();
 
-typedef struct Ent {
-    char pad0[4];
-    u32 flags;    /* 0x4 */
-    char pad8[0x1F8];
-    f32 x;        /* 0x200 */
-    f32 y;        /* 0x204 */
-    f32 z;        /* 0x208 */
-} Ent;
-
 extern "C" {
 
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -335,20 +326,20 @@ void Unk089C90FC::vfunc_14() {
 /* func_09D63B98_stage210 */
 void Unk089C90FC::vfunc_18() {
     s32 i;
-    Ent *e;
+    Unk088CE05C *e;
     f32 dx, dz, d;
     u16 a;
     u16 diff;
 
     if (this->unk35 != 4 && this->unk35 != 5) {
         for (i = 0; i < 4; i++) {
-            e = (Ent *)func_088DCEBC(D_09A4F0C4, i);
+            e = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, i);
             if (e == 0) {
                 continue;
             }
-            if ((bool)(e->flags & 1) != 0) {
-                dx = e->x - this->unk40;
-                dz = e->z - this->unk48;
+            if ((bool)(e->unk4 & 1) != 0) {
+                dx = e->unk200.x - this->unk40;
+                dz = e->unk200.z - this->unk48;
                 d = sqrt_vfpu(dx * dx + dz * dz);
                 if (d < 200.0f) {
                     if (dx != 0.0f || dz != 0.0f) {

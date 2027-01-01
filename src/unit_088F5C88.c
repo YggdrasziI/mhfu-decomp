@@ -70,12 +70,7 @@ extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 
-typedef struct {
-    char pad0[0xBC28];
-    Entry entries[0x1A2];
-} Menu;
-
-#define M ((Menu *) arg0)
+#define M ((Unk09A5242C *) arg0)
 #define ENTRIES(p) ((Entry *) ((p) + 0xBC28))
 
 void func_088F5C88(Unk09A5242C *arg0, u32 *arg1) {
@@ -163,11 +158,11 @@ void func_088F5C88(Unk09A5242C *arg0, u32 *arg1) {
     if (ENTRIES((char *)arg0)[idx].id == 0x1A2) {
         return;
     }
-    if (M->entries[idx].count != 0) {
-        fmt = func_09A7B790(D_09B22D70_lobby_task, D_09B05AD8_lobby_task[M->entries[idx].kind]);
-        sprintf(text, fmt, M->entries[idx].count);
+    if (M->unkBC28[idx].unk3 != 0) {
+        fmt = func_09A7B790(D_09B22D70_lobby_task, D_09B05AD8_lobby_task[M->unkBC28[idx].unk2]);
+        sprintf(text, fmt, M->unkBC28[idx].unk3);
     } else {
-        fmt = func_09A7B790(D_09B22D70_lobby_task, D_09B05AD8_lobby_task[M->entries[idx].kind]);
+        fmt = func_09A7B790(D_09B22D70_lobby_task, D_09B05AD8_lobby_task[M->unkBC28[idx].unk2]);
         sprintf(text, fmt);
     }
     switch (D_08A631A0->unkF7A574) {

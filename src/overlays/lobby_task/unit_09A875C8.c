@@ -27,9 +27,9 @@ extern u8 func_09A8E150_lobby_task(Unk09B23820 *);
 extern void func_09C2B998(Unk09CFBC28 *);
 
 void func_09A875C8_lobby_task(Unk09B23820 *arg0) {
-    if (*(s32 *)&arg0->unk70 != 0) {
+    if (arg0->unk70 != 0) {
         func_08898748(D_09A0B540, 25);
-        *(s32 *)&arg0->unk70 = 0;
+        arg0->unk70 = 0;
     }
     if (func_09A8E150_lobby_task(arg0) != 1 && arg0->unk69 != 5) {
         func_088BA860(D_09A44C60);

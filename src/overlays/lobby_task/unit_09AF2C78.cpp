@@ -7,6 +7,8 @@
 
 #include "unk_lists.h"
 #include "unk_camera.h"
+#include "unk_classes.h"
+#include "unk_nodes.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -60,24 +62,6 @@ static inline void vec_scale(Vec *src, Vec *dst, f32 s) {
     }
 }
 
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 kind;
-    char pad1E9[0x200 - 0x1E9];
-    Vec pos;
-    char pad210[0x230 - 0x210];
-    u8 alpha;
-    char pad231[0x480 - 0x231];
-    u8 b480;
-    char pad481[3];
-    s8 b484;
-} Owner;
-
-typedef struct Node {
-    char pad0[0x10];
-    Vec pos;
-} Node;
-
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
@@ -86,8 +70,8 @@ extern Unk089BB074_68 D_09B0D6E0_lobby_task[];
 extern f32 D_09B0D770_lobby_task;
 extern f32 D_09B0D778_lobby_task;
 
-static inline s32 is_on(Owner *p) {
-    return p->b484 != 0;
+static inline s32 is_on(Unk089BB034 *p) {
+    return p->unk484 != 0;
 }
 
 static inline f32 depth(Vec *v) {
@@ -99,7 +83,7 @@ void Unk089BB074::vfunc_20() {
     Vec v;
     Vec t;
     Vec w;
-    Owner *p;
+    Unk089BB034 *p;
     f32 d;
     f32 r;
     f32 r2;
@@ -111,7 +95,7 @@ void Unk089BB074::vfunc_20() {
     Unk089BB074_68 *q;
     s32 i;
 
-    p = ((Owner *)this->unkC);
+    p = ((Unk089BB034 *)this->unkC);
     this->unk38 = (this->unk38 + 1) % 32;
     if (is_on(p) == 0) {
         this->unk48 &= ~0x10;
@@ -122,13 +106,13 @@ void Unk089BB074::vfunc_20() {
         return;
     }
     this->unk60 = this->unkC->unk230;
-    vec_set(&v, 20.0f, D_09B0D6C8_lobby_task[p->kind], 80.0f, 0.0f);
-    if (p->kind == 1 && (p->b480 == 4 || p->b480 == 5)) {
+    vec_set(&v, 20.0f, D_09B0D6C8_lobby_task[p->unk1E8], 80.0f, 0.0f);
+    if (p->unk1E8 == 1 && (p->unk480 == 4 || p->unk480 == 5)) {
         v.y += 70.0f;
     }
     c = D_089CBBE4;
     vec_xform((Mtx *)c->unkC80, &v, &t);
-    vec_add(&p->pos, &t, &v);
+    vec_add(&p->unk200, &t, &v);
     d = -1.0f * depth(&v);
     if (d < D_09B0D770_lobby_task) {
         r = d / D_09B0D770_lobby_task;
@@ -150,16 +134,16 @@ void Unk089BB074::vfunc_20() {
     vec_scale(&t, &v, this->unk3C);
     v.y = t.y;
     vec_xform((Mtx *)D_089CBBE4->unkCC0, &v, &v);
-    vec_add(&p->pos, &v, &((Node *)this->unk44)->pos);
+    vec_add(&p->unk200, &v, &this->unk44->unk10);
     e = this->unk68;
     q = D_09B0D6E0_lobby_task;
     for (i = 0; i < 4; i++, q++, e++) {
         vec_set(&w, q->unkC, q->unk10, q->unk14, 0.0f);
         vec_xform((Mtx *)D_089CBBE4->unkC80, &w, &w);
         vec_scale(&w, &w, size);
-        e->unkC = ((Node *)this->unk44)->pos.x + w.x;
-        e->unk10 = ((Node *)this->unk44)->pos.y + w.y;
-        e->unk14 = ((Node *)this->unk44)->pos.z + w.z;
+        e->unkC = this->unk44->unk10.x + w.x;
+        e->unk10 = this->unk44->unk10.y + w.y;
+        e->unk14 = this->unk44->unk10.z + w.z;
         e->unkB = this->unk60;
     }
 }

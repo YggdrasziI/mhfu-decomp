@@ -14,11 +14,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    char pad0[0x548];
-    Unk089CC438_4C0 rec[1];
-} Game;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -31,7 +26,7 @@ extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 void func_09AA07E0_lobby_task(Unk09B23698 *arg0) {
     Unk09B23698_6C *e = &arg0->unk10[arg0->unk40];
-    Unk089CC438_4C0 *rec = &((Game *)D_089CC438)->rec[arg0->unk40];
+    Unk089CC438_4C0 *rec = &D_089CC438->unk4A0.unkA8[arg0->unk40];
 
     arg0->unk28 = 0;
     arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B0520E_lobby_task);

@@ -19,7 +19,7 @@ static inline void mtx_identity(f32 *dst) {
 
 void func_088626E4(Unk089BAFB8 *p) {
     p->unk4 = 3;
-    *(s32 *)&p->unk8 = 0;
-    *(s32 *)&p->unkC = 0;
+    p->unk8 = 0;
+    p->unkC = 0;
     mtx_identity(p->unk10);
 }

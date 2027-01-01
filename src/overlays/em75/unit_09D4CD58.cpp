@@ -28,14 +28,6 @@ typedef struct Mat {
     s32 w8, wC;
 } Mat;
 
-typedef struct Mdl {
-    char *w0;
-    s32 w4;
-    Mat *mat;
-    s32 wC;
-    char mtx[0x10];
-} Mdl;
-
 extern "C" {
 
 extern Unk09A4F0D0 *D_09A4F0D0;
@@ -43,7 +35,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_09C34320(Unk09D19760 *unused, Ucol *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec3 *trans, u16 order, Mtx *m);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
@@ -70,7 +62,7 @@ void Unk089BF43C::vfunc_10(Unk09C18FD0_50A0 *a1) {
     Mtx m;
     Mtx m2;
     Vec scale;
-    Mdl *mdl;
+    UnkObj_A_50 *mdl;
     char *tex;
     Mat *mat;
     u8 *idx;
@@ -80,30 +72,30 @@ void Unk089BF43C::vfunc_10(Unk09C18FD0_50A0 *a1) {
 
     switch (this->unkD) {
     case 1:
-        mdl = (Mdl *)((char *)&D_09D19760_game_sub->unk19040[0]);
+        mdl = (UnkObj_A_50 *)((char *)&D_09D19760_game_sub->unk19040[0]);
         tex = (char *)&D_09D19760_game_sub->unk19460[0];
-        idx = func_08862768((UnkObj_A_50_0 *)mdl->w0, 0x29, 0);
+        idx = func_08862768((UnkObj_A_50_0 *)mdl->unk0, 0x29, 0);
         func_09C34320(D_09D19760_game_sub, &col);
-        mat = &mdl->mat[*idx];
+        mat = (Mat *)&mdl->unk8[*idx];
         c0 = mat->c0.w;
         c4 = mat->c4.w;
         mat->c0.w = mat->c4.w = col.w;
         mat->c0.c.b3 = (u32)(255.0f * this->unkEC);
         func_08861E9C((Vec *)(f32 *)&this->unkA0, &this->unk120, (Vec3 *)&a1->unk20, 6, &m);
-        func_08862354(&m, mdl->mtx);
-        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 0x29);
+        func_08862354(&m, mdl->unk10);
+        func_0886171C(mdl, 0, (UnkObj_A_70 *)tex, 0x29);
         mat->c0.w = c0;
         mat->c4.w = c4;
         break;
     case 3:
         r = func_088DE060(D_09A4F0D0, *(u8 *)(((char *)((char *)((void *)this->unk10))) + 0x1E8));
-        mdl = (Mdl *)get_a(D_09D19760_game_sub, (u8)r);
+        mdl = (UnkObj_A_50 *)get_a(D_09D19760_game_sub, (u8)r);
         tex = (char *)get_b(D_09D19760_game_sub, (u8)r);
         vec_mul((Vec *)(f32 *)&this->unkA0, &this->unk140, &scale);
         func_08861E9C(&scale, &this->unk120, (Vec3 *)&a1->unk20, 6, &m2);
-        func_08862354(&m2, mdl->mtx);
-        func_08862BB8((UnkObj_A_50 *)mdl, 3, (u8)(255.0f * this->unkEC));
-        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 3);
+        func_08862354(&m2, mdl->unk10);
+        func_08862BB8(mdl, 3, (u8)(255.0f * this->unkEC));
+        func_0886171C(mdl, 0, (UnkObj_A_70 *)tex, 3);
         break;
     }
 }

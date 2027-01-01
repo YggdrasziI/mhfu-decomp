@@ -30,11 +30,6 @@ typedef struct {
     u16 unk6[3];
 } Item;
 
-typedef struct {
-    char pad0[0x548];
-    Item unk548[1];
-} G;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 extern Unk09A0B540 *D_09A0B540;
@@ -55,7 +50,7 @@ u8 func_09AA6870_lobby_task(Unk09B23698 *arg0) {
     u8 ret;
 
     ret = 1;
-    item = &((G *)D_089CC438)->unk548[arg0->unk1C];
+    item = (Item *)&D_089CC438->unk4A0.unkA8[arg0->unk1C];
     if (arg0->unk25 == 1 && item->unk1 >= 5 && (u8)func_09AA6678_lobby_task(arg0, item->unk1, item->unk2) == 0) {
         n = func_0885E718(D_08A62C54, (u16 *)item);
         if (n != 0) {

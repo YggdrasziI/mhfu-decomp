@@ -12,17 +12,6 @@ typedef float f32;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-struct Part {
-    s32 w0;
-    s32 flags;      /* 0x04 */
-    char pad8[8];
-    s32 w10;        /* 0x10 */
-    char pad14[0xC];
-    Vec pos;        /* 0x20 */
-    Unk09C18FD0_502C *self;      /* 0x30 */
-    PMF draw;       /* 0x34 */
-};
-
 extern "C" {
 
 extern s8 D_09BFDF30_game_task[];
@@ -77,9 +66,9 @@ void Unk089BD35C::vfunc_24() {
             break;
         }
     }
-    if (((Part *)this->unk84) != 0) {
-        vec_copy(&this->unk40, &((Part *)this->unk84)->pos);
-        ((Part *)this->unk84)->flags &= ~4;
+    if (((Unk09C18FD0_50A0 *)this->unk84) != 0) {
+        vec_copy(&this->unk40, &((Unk09C18FD0_50A0 *)this->unk84)->unk20);
+        ((Unk09C18FD0_50A0 *)this->unk84)->unk4 &= ~4;
     }
 }
 

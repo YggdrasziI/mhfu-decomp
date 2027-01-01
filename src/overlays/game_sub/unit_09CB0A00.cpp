@@ -62,7 +62,7 @@ void Unk089BE098::vfunc_1C() {
 
     this->unk38 = 0;
     this->unk29 = 0;
-    *(s32 *)&this->unk44 = 0;
+    this->unk44 = 0;
     this->unk3A = this->unkC->unk1F4;
     this->unk60 = 0;
     e = this->unk6C.unk0;

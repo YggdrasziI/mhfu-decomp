@@ -19,7 +19,6 @@ typedef unsigned int u32;
 
 typedef struct { s16 x, y; } Pt;
 typedef struct { s32 unk0; char *name; s16 kind; s16 unkA; u16 id; u16 unkE; } Ent;
-typedef struct { u8 unk0[0xC]; s32 idx; u8 unk10[0x150]; Ent ent[1]; } Obj;
 typedef struct { u8 rank; u8 unk1[15]; } Rec;
 
 extern Unk089CBBEC *D_089CBBEC;
@@ -72,7 +71,7 @@ extern void func_09A82170_lobby_task(Unk09B23698 *, u16, s16, s16, s32);
 void func_09A678B8_lobby_task(Unk09B22D70_DAE0 *p) {
     s16 y;
     s16 cnt;
-    Ent *e = &((Obj *)(s8 *)p)->ent[((Obj *)(s8 *)p)->idx];
+    Ent *e = (Ent *)&((Unk09B22D70_DAE0 *)(s8 *)p)->unk160[((Unk09B22D70_DAE0 *)(s8 *)p)->unkC];
     s32 total = 0;
     u16 id;
     char lp[4] = "\xEF\xBC\x88";

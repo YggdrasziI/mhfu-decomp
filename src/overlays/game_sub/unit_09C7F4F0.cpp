@@ -23,7 +23,7 @@ extern "C" void func_09C7F4F0_game_sub(Vec *pos, int a1, char a2, int a3, f32 f,
     if (p != 0) {
         p->unk2B = a2;
         vec_copy(&p->unk10, pos);
-        *(int *)&p->unkC = 0;
+        p->unkC = 0;
         p->unk3C = f;
         p->unk1A2 = a4;
     }

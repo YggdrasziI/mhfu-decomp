@@ -14,11 +14,6 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Pos {
-    char pad0[0x10];
-    f32 x, y, z;
-} Pos;
-
 extern Unk089CBBE4 *D_089CBBE4;
 
 static inline void vec_xform(Vec *src, Vec *dst, Mtx *m) {
@@ -62,7 +57,7 @@ void Unk089BDBC0::vfunc_20() {
         }
         return;
     }
-    if (((Pos *)this->unk44) == 0) {
+    if (((Unk09D19760_19BC0 *)this->unk44) == 0) {
         return;
     }
     switch (this->unk24) {
@@ -82,9 +77,9 @@ void Unk089BDBC0::vfunc_20() {
         v.x = 0.0f;
         v.y = 0.0f;
         vec_xform(&v, &v, (Mtx *)D_089CBBE4->unkC80);
-        ((Pos *)this->unk44)->x = this->unk10.x + v.x;
-        ((Pos *)this->unk44)->y = this->unk10.y + v.y;
-        ((Pos *)this->unk44)->z = this->unk10.z + v.z;
+        ((Unk09D19760_19BC0 *)this->unk44)->unk10.x = this->unk10.x + v.x;
+        ((Unk09D19760_19BC0 *)this->unk44)->unk10.y = this->unk10.y + v.y;
+        ((Unk09D19760_19BC0 *)this->unk44)->unk10.z = this->unk10.z + v.z;
         this->unk60 = 7;
         return;
     case 6:
@@ -93,17 +88,17 @@ void Unk089BDBC0::vfunc_20() {
         v.x = 0.0f;
         v.y = 0.0f;
         vec_xform(&v, &v, (Mtx *)D_089CBBE4->unkC80);
-        ((Pos *)this->unk44)->x = this->unk10.x + v.x;
-        ((Pos *)this->unk44)->y = this->unk10.y + v.y;
-        ((Pos *)this->unk44)->z = this->unk10.z + v.z;
+        ((Unk09D19760_19BC0 *)this->unk44)->unk10.x = this->unk10.x + v.x;
+        ((Unk09D19760_19BC0 *)this->unk44)->unk10.y = this->unk10.y + v.y;
+        ((Unk09D19760_19BC0 *)this->unk44)->unk10.z = this->unk10.z + v.z;
         this->unk60 = 7;
         return;
     case 8:
         this->unk10.y += -0.4f * t;
         break;
     }
-    ((Pos *)this->unk44)->x = this->unk10.x;
-    ((Pos *)this->unk44)->y = this->unk10.y;
-    ((Pos *)this->unk44)->z = this->unk10.z;
+    ((Unk09D19760_19BC0 *)this->unk44)->unk10.x = this->unk10.x;
+    ((Unk09D19760_19BC0 *)this->unk44)->unk10.y = this->unk10.y;
+    ((Unk09D19760_19BC0 *)this->unk44)->unk10.z = this->unk10.z;
     this->unk60 = 5;
 }

@@ -19,7 +19,9 @@ typedef struct Dst {
     f32 f10;
     f32 f14;
     f32 f18;
-    char pad1C[0x14];
+    char pad1C[0x4];
+    struct Unk09D19760_19BC0 *node; /* 0x20 */
+    char pad24[0xC];
     s16 h30;
 } Dst;
 

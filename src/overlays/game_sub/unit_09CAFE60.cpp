@@ -20,11 +20,11 @@ void Unk089BE070::vfunc_18() {
     this->func_09C56ED8_game_sub();
     *(s16 *)&this->unk90 = 0;
     *(s16 *)&this->unk60 = 0;
-    *(s32 *)&this->unkF0 = 0;
-    *(s32 *)&this->unkF4 = 0;
-    *(s32 *)&this->unkF8 = 0;
-    *(s32 *)&this->unkFC = 0;
-    *(s32 *)&this->unk100 = 0;
+    this->unkF0 = 0;
+    this->unkF4 = 0;
+    this->unkF8 = 0;
+    this->unkFC = 0;
+    this->unk100 = 0;
 }
 
 }

@@ -10,17 +10,16 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 
-typedef struct Mgr { char pad[0x1220]; char *ent[20]; } Mgr;
 extern "C" {
 extern Unk09C121B0 *D_09C121B0_game_task;
 u8 func_09D1E4C8_em21(Unk089BB990 *self, char *p);
 }
 
-static inline char *get_entry(Mgr *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return base->ent[i];
+    return (char *)base->unk1220[i];
 }
 
 u8 func_09D1E4C8_em21(Unk089BB990 *self, char *p) {
@@ -30,7 +29,7 @@ u8 func_09D1E4C8_em21(Unk089BB990 *self, char *p) {
     u16 *q = (u16 *)(p + 0x29A);
 
     for (i = 0; i < 20; i++) {
-        e = (Unk09AC46B0 *)get_entry((Mgr *)(char *)D_09C121B0_game_task, i);
+        e = (Unk09AC46B0 *)get_entry((Unk09C121B0 *)(char *)D_09C121B0_game_task, i);
         if (e != 0) {
             if (e != self && (s32)(((u32)e->unk4 & 1) != 0) != 0) {
                 f = e->unk638;

@@ -23,14 +23,6 @@ typedef struct Ent {
     char pad2[0xA];
 } Ent;
 
-typedef struct Sub {
-    u8 b0, b1;
-    char pad2[0x22];
-    s16 h24;
-    char pad26[0x1C];
-    Ent ent[1];
-} Sub;
-
 extern "C" {
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
@@ -85,7 +77,7 @@ static inline u16 cur_id(Unk089CC438 *g) {
 void Unk089BD3A0::func_09B72AB8_game_task(Unk09C18FD0_50A0 *part) {
     Mtx m;
     Vec scl;
-    Sub *sub = (Sub *)&this->unkF0;
+    Unk089BD3A0_F0 *sub = (Unk089BD3A0_F0 *)&this->unkF0;
     f32 x, y, z;
     UnkObj_A_50 *mdl;
     s32 idx;
@@ -97,11 +89,11 @@ void Unk089BD3A0::func_09B72AB8_game_task(Unk09C18FD0_50A0 *part) {
     f32 px, py, pz;
 
     if ((s32)(this->unk18 == cur_id(D_089CC438)) != 0) {
-        if (sub->b1 < 3) {
+        if (sub->unk1 < 3) {
             idx = part->unk10;
             mdl = &D_09D19760_game_sub->unk19040[0];
             pal = &D_09D19760_game_sub->unk19460[0];
-            side = ((s16 *)&sub->ent[idx])[0] & 1;
+            side = ((s16 *)&(&sub->unk3C)[idx].unk6)[0] & 1;
             i = 0;
             do {
                 if (i == 0) {
@@ -114,8 +106,8 @@ void Unk089BD3A0::func_09B72AB8_game_task(Unk09C18FD0_50A0 *part) {
                     scl.z = z;
                 } else {
                     id = 0x42;
-                    if (sub->b1 == 1 && sub->h24 < 6) {
-                        *(Vec3 *)&scl = D_09BFEDE0_game_task[sub->h24];
+                    if (sub->unk1 == 1 && sub->unk24 < 6) {
+                        *(Vec3 *)&scl = D_09BFEDE0_game_task[sub->unk24];
                     } else {
                         *(Vec3 *)&scl = D_09BFEDC8_game_task[side];
                     }

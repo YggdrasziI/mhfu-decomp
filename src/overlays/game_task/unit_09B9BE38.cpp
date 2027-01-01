@@ -26,7 +26,7 @@ void Unk089BD908::func_09B9BE38_game_task(f32 *pos, s32 kind, s32 delay) {
     this->unk15 = 0;
     this->unkF = 0;
     this->unkC2 = 0;
-    *(s32 *)&this->unk10 = 0;
+    this->unk10 = 0;
     this->unk40.x = pos[0];
     this->unk40.y = pos[1];
     this->unk40.z = pos[2];

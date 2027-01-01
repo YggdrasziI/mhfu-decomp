@@ -41,11 +41,6 @@ typedef struct Mdl {
     Mat *mat;
 } Mdl;
 
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 b1E8;
-} Owner;
-
 extern "C" {
 
 extern u32 *D_089CC000;
@@ -658,7 +653,7 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
                     default:
                         continue;
                     }
-                    switch (((Owner *)((char *)((void *)this->unk10)))->b1E8) {
+                    switch (((UnkObj_A *)((char *)((void *)this->unk10)))->unk1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 0;
@@ -677,7 +672,7 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
                 case 1:
                     switch (p->unk10) {
                     case 0:
-                        switch (((Owner *)((char *)((void *)this->unk10)))->b1E8) {
+                        switch (((UnkObj_A *)((char *)((void *)this->unk10)))->unk1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 7;
@@ -691,7 +686,7 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
                         flag = 1;
                         break;
                     case 1:
-                        switch (((Owner *)((char *)((void *)this->unk10)))->b1E8) {
+                        switch (((UnkObj_A *)((char *)((void *)this->unk10)))->unk1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 0;
@@ -706,7 +701,7 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
                         GE_V(v);
                         break;
                     case 2:
-                        switch (((Owner *)((char *)((void *)this->unk10)))->b1E8) {
+                        switch (((UnkObj_A *)((char *)((void *)this->unk10)))->unk1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 1;
@@ -730,7 +725,7 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
                     flag2 = 0;
                     switch (p->unk10) {
                     case 1:
-                        switch (((Owner *)((char *)((void *)this->unk10)))->b1E8) {
+                        switch (((UnkObj_A *)((char *)((void *)this->unk10)))->unk1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 0;
@@ -748,7 +743,7 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
                         }
                         break;
                     case 2:
-                        switch (((Owner *)((char *)((void *)this->unk10)))->b1E8) {
+                        switch (((UnkObj_A *)((char *)((void *)this->unk10)))->unk1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 1;
@@ -924,7 +919,7 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
             mode = 0x49;
         }
     case 0x10:
-        if (((Owner *)((char *)((void *)this->unk10)))->b1E8 == 0x54) {
+        if (((UnkObj_A *)((char *)((void *)this->unk10)))->unk1E8 == 0x54) {
             func_09C34320(D_09D19760_game_sub, &col2);
         } else {
             col2.w = -1;
@@ -936,7 +931,7 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
     case 0x29:
         func_09C34320(D_09D19760_game_sub, &col2);
     draw:
-        if (((Owner *)((char *)((void *)this->unk10)))->b1E8 == 0x54) {
+        if (((UnkObj_A *)((char *)((void *)this->unk10)))->unk1E8 == 0x54) {
             id = func_088DE060(D_09A4F0D0, *(u8 *)&this->unkC4);
             if (id == -1) {
                 return;
@@ -957,7 +952,7 @@ void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
         break;
     case 0xF:
     case 0x11:
-        if (((Owner *)((char *)((void *)this->unk10)))->b1E8 == 0x54) {
+        if (((UnkObj_A *)((char *)((void *)this->unk10)))->unk1E8 == 0x54) {
             func_09C34320(D_09D19760_game_sub, &col2);
         } else {
             col2.w = -1;

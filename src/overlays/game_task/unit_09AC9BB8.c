@@ -5,6 +5,7 @@
 #include "unk_ground.h"
 #include "unk_player.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 /* func_09AC9BB8_game_task (game_task.ovl, ULES01213)
  *
@@ -30,51 +31,6 @@ typedef struct Lim {
     u16 h10;
 } Lim;
 
-typedef struct Ent {
-    char pad0[4];
-    u32 flags;
-    char pad8[0x280 - 0x8];
-    u8 b280;
-    char pad281[0x298 - 0x281];
-    u8 b298;
-    char pad299;
-    u16 h29A;
-    char pad29C[0x111C - 0x29C];
-    u32 flags111C;
-} Ent;
-
-typedef struct Task {
-    char pad0[0x1E8];
-    u8 kind;
-    char pad1E9[0x1F4 - 0x1E9];
-    s32 ang;
-    char pad1F8[0x200 - 0x1F8];
-    f32 x;
-    f32 y;
-    f32 z;
-    char pad20C[0x29A - 0x20C];
-    u16 h29A;
-    char pad29C[0x2C4 - 0x29C];
-    s32 w2C4;
-    char pad2C8[0x4B6 - 0x2C8];
-    u8 b4B6;
-    char pad4B7[2];
-    u8 b4B9;
-    char pad4BA[0x503 - 0x4BA];
-    u8 b503;
-    char pad504[0x513 - 0x504];
-    u8 b513;
-    u16 h514[4];
-    char pad51C[0x554 - 0x51C];
-    s32 w554[4];
-    char pad564[0x644 - 0x564];
-    Lim *lim;
-    char pad648[0x668 - 0x648];
-    f32 f668[4];
-    char pad678[0x698 - 0x678];
-    u16 h698[4];
-} Task;
-
 typedef struct Arg {
     Vec *pos;
     Vec *q;
@@ -86,16 +42,16 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09D1A060 *D_09D1A060_game_sub;
 
-extern void func_08865F24(Task *, Vec *, s16);
+extern void func_08865F24(Unk09AC46B0 *, Vec *, s16);
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, int);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09AD3DF8_game_task(Task *, Arg *);
-extern s32 func_09ADA6B0_game_task(Task *, Ent *);
-extern s32 func_09AB9FC8_game_task(Task *, u8, Vec *, s32);
-extern s32 func_09C403C0(Unk09D1A060 *, Task *, Vec *, Vec *, Vec *, u16);
-extern s32 func_09AD40E8_game_task(Task *, Arg *);
-extern s32 *func_09AD2B18_game_task(Task *, u8, s32);
-extern void func_09AD29F8_game_task(Task *, s32, s32, u8);
+extern void func_09AD3DF8_game_task(Unk09AC46B0 *, Arg *);
+extern s32 func_09ADA6B0_game_task(Unk09AC46B0 *, Unk09A652A0 *);
+extern s32 func_09AB9FC8_game_task(Unk09AC46B0 *, u8, Vec *, s32);
+extern s32 func_09C403C0(Unk09D1A060 *, Unk09AC46B0 *, Vec *, Vec *, Vec *, u16);
+extern s32 func_09AD40E8_game_task(Unk09AC46B0 *, Arg *);
+extern s32 *func_09AD2B18_game_task(Unk09AC46B0 *, u8, s32);
+extern void func_09AD29F8_game_task(Unk09AC46B0 *, s32, s32, u8);
 
 static inline void to_world(Vec *src, Vec *dst, char *mtx) {
     asm {
@@ -259,12 +215,12 @@ static inline f32 yaw_of(Vec *out, UnkObj_A_80_110 *m) {
     }
 
 #define STORED_POS(P)                                                           \
-    (P)->x = o->x;                                                              \
-    (P)->y = 100.0f + o->y;                                                     \
-    (P)->z = o->z;                                                              \
-    ang = o->ang;
+    (P)->x = o->unk200.x;                                                              \
+    (P)->y = 100.0f + o->unk200.y;                                                     \
+    (P)->z = o->unk200.z;                                                              \
+    ang = o->unk1F4;
 
-void func_09AC9BB8_game_task(Task *o) {
+void func_09AC9BB8_game_task(Unk09AC46B0 *o) {
     Arg st;
     Vec pos;
     Vec out;
@@ -277,19 +233,19 @@ void func_09AC9BB8_game_task(Task *o) {
     f32 l3;
     u16 h;
     s32 i;
-    Ent *e;
+    Unk09A652A0 *e;
     s32 ang;
     s32 bit;
     f32 d;
     f32 f;
     s32 *r;
 
-    if (o->b4B6 != 0) {
-        o->b513 = 0;
+    if (o->unk4B6 != 0) {
+        o->unk513 = 0;
         return;
     }
-    o->w2C4 = 0;
-    switch (o->kind) {
+    o->unk2C4 = 0;
+    switch (o->unk1E8) {
     case 0x1: case 0x2A: case 0x25: case 0xB: case 0x29: case 0x31: case 0x6:
     case 0x26: case 0x8: case 0xE: case 0x2B: case 0xF: case 0x2D: case 0x11:
     case 0x2F: case 0x14: case 0x27: case 0x15: case 0x2E: case 0x16: case 0x1A:
@@ -325,7 +281,7 @@ void func_09AC9BB8_game_task(Task *o) {
         STORED_POS(&pos)
         break;
     }
-    lim = o->lim;
+    lim = (Lim *)o->unk644;
     l0 = lim->f0;
     l1 = lim->f4;
     l2 = lim->f8;
@@ -334,59 +290,59 @@ void func_09AC9BB8_game_task(Task *o) {
     st.pos = &pos;
     st.ang = ang;
     st.h = h;
-    if (o->kind == 0x4C || o->kind == 0x58) {
+    if (o->unk1E8 == 0x4C || o->unk1E8 == 0x58) {
         st.h = 0x2AAB;
     }
     func_09AD3DF8_game_task(o, &st);
     for (i = 0; i < 4; i++) {
-        e = (Ent *)func_088DCEBC(D_09A4F0C4, i);
+        e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) {
             continue;
         }
-        if (e->b298 == 3) {
+        if (e->unk298 == 3) {
             goto clear;
         }
-        if (o->h29A != e->h29A) {
+        if (o->unk29A != e->unk29A) {
             goto clear;
         }
-        if ((s32)((e->flags & 1) != 0) == 0) {
+        if ((s32)((e->unk4 & 1) != 0) == 0) {
             goto clear;
         }
         if ((u8)func_09ADA6B0_game_task(o, e) == 1) {
             goto clear;
         }
-        if ((s32)((e->flags111C & 0x200) != 0) != 0) {
+        if ((s32)((e->unk111C & 0x200) != 0) != 0) {
             u8 mask = ~(1 << i);
-            o->h514[i] = 0;
-            o->b503 &= mask;
-            o->w554[i] = 0;
+            o->unk514[i] = 0;
+            o->unk503 &= mask;
+            o->unk554[i] = 0;
             goto clear;
         }
         func_09AB9FC8_game_task(o, (u8)i, &t, 1);
-        d = t.y - o->y;
+        d = t.y - o->unk200.y;
         if (l2 != 0.0f && d > 0.0f && d > l2) {
             goto clear;
         }
         if (l3 != 0.0f && d < 0.0f && -d > l3) {
             goto clear;
         }
-        f = o->f668[i];
+        f = o->unk668[i];
         if (l0 != 0.0f && f > l0) {
             goto clear;
         }
         if (l1 != 0.0f && f < l1) {
             goto clear;
         }
-        if ((u16)((o->h698[i] + h - ang) & 0xFFFF) > (s32)(h * 2)) {
+        if ((u16)((o->unk698[i] + h - ang) & 0xFFFF) > (s32)(h * 2)) {
             goto clear;
         }
-        if (e->b280 == 1) {
+        if (e->unk280 == 1) {
             vec_load(&q, t.x, 50.0f + t.y, t.z, 0.0f);
         } else {
             vec_load(&q, t.x, 170.0f + t.y, t.z, 0.0f);
         }
         st.q = &q;
-        if (o->kind != 0x38) {
+        if (o->unk1E8 != 0x38) {
             if ((s32)((D_089CC438->unk6AF14 & 2) != 0) == 1) {
                 if ((u8)func_09C403C0(D_09D1A060_game_sub, o, &pos, &q, &out, 0x4100) == 1) {
                     goto clear;
@@ -401,15 +357,15 @@ void func_09AC9BB8_game_task(Task *o) {
             goto clear;
         }
         bit = 1 << i;
-        if ((o->b513 & bit) == 0) {
-            if (o->b4B9 == 0) {
+        if ((o->unk513 & bit) == 0) {
+            if (o->unk4B9 == 0) {
                 r = func_09AD2B18_game_task(o, 0, (u8)i);
                 func_09AD29F8_game_task(o, r[0], r[1], (u8)i);
             }
         }
-        o->b513 |= (u8)bit;
+        o->unk513 |= (u8)bit;
         continue;
     clear:
-        o->b513 &= (u8)~(1 << i);
+        o->unk513 &= (u8)~(1 << i);
     }
 }

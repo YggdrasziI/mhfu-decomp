@@ -26,10 +26,6 @@ typedef struct {
     s16 h[0x23];
 } H23;
 
-typedef struct {
-    u8 pad[0x14];
-} Res14;
-
 extern "C" {
 extern Unk09A2851C D_09A2851C;
 
@@ -39,12 +35,12 @@ extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
 extern u16 func_088B650C(void);
 extern s32 func_088B67D0(Unk09A2887C *);
-extern void func_088B4B94(Res14 *);
+extern void func_088B4B94(Unk088B21D0_0 *);
 extern void func_088B7860(Unk09A2887C *);
 
 s32 func_088B3778(Unk088B3778_0 *arg0, Unk088B7078_Fn arg1, void *arg2) {
     Unk09A2887C rec;
-    Res14 res;
+    Unk088B21D0_0 res;
     Unk088B3A3C_0 *g = &D_09A2851C.unk67C;
 
     switch (D_09A2851C.unk350) {

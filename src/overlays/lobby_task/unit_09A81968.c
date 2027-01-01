@@ -39,16 +39,6 @@ typedef struct Pos {
     s16 y;
 } Pos;
 
-typedef struct Item {
-    /* 0x00 */ s32 price;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ u16 unk8;
-    /* 0x0A */ u8 kind;
-    /* 0x0B */ u8 unkB;
-    /* 0x0C */ u16 id;
-    /* 0x0E */ u16 unkE;
-} Item;
-
 static inline s8 check(Unk09B23698 *self) {
     s8 r;
 
@@ -62,7 +52,7 @@ static inline s8 check(Unk09B23698 *self) {
 
 /* Draws what the current step (+0x21) needs, for each mode (+0x23). */
 void func_09A81968_lobby_task(Unk09B23698 *self) {
-    Item *item = &(((Item *)self->unk10))[self->unk40];
+    Unk09B23698_6C *item = &(((Unk09B23698_6C *)self->unk10))[self->unk40];
 
     switch (self->unk23) {
     case 0:
@@ -113,7 +103,7 @@ void func_09A81968_lobby_task(Unk09B23698 *self) {
                                   pos[D_08A631A0->unkF7A574].y, 0, num);
                 }
             }
-            if (func_09AA6678_lobby_task(self, item->kind, item->id) == 0 && self->unk22 == 1) {
+            if (func_09AA6678_lobby_task(self, item->unkA, item->unkC) == 0 && self->unk22 == 1) {
                 func_09A82090_lobby_task(self, 0);
             }
         }

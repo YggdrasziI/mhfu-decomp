@@ -11,11 +11,6 @@
 
 typedef float f32;
 
-typedef struct Link {
-    char pad0[0x10];
-    Vec pos;
-} Link;
-
 extern "C" {
 
 
@@ -98,7 +93,7 @@ void Unk089BDF08::vfunc_20() {
             this->unk10.z = an->unk10.z + d.z * an->unk30;
         }
     }
-    vec_copy((Vec *)(f32 *)&this->unk10, &((Link *)(this->unk44))->pos);
+    vec_copy((Vec *)(f32 *)&this->unk10, &((Unk09D19760_19BC0 *)(this->unk44))->unk10);
 }
 
 }

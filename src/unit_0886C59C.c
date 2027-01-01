@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_quest.h"
+#include "unk_objects.h"
 
 /* func_0886C59C: adds or updates a (id, value) entry in a 4-entry table at
  * 0x542 of arg1 after measuring a margin with func_0886E578 / func_0886E6F4.
@@ -21,16 +22,11 @@ typedef struct {
     s16 val;
 } Ent;
 
-typedef struct {
-    char pad[0x542];
-    Ent ent[4];
-} Rec;
-
 extern Unk08A62C7C *D_08A62C7C;
 extern s32 func_0886E578(Unk08A62C7C *, s32, u16);
 extern s16 func_0886E6F4(Unk08A62C7C *, s32);
 
-s32 func_0886C59C(Unk08A62C7C *arg0, Rec *arg1, s32 arg2, s16 arg3) {
+s32 func_0886C59C(Unk08A62C7C *arg0, Unk088CE05C *arg1, s32 arg2, s16 arg3) {
     s16 i;
     s16 max;
     s16 r;
@@ -53,30 +49,30 @@ s32 func_0886C59C(Unk08A62C7C *arg0, Rec *arg1, s32 arg2, s16 arg3) {
     }
     r = 0;
     for (i = 0; i < 4; i++) {
-        if (arg1->ent[i].id == (u16)arg2) {
-            r = arg1->ent[i].val;
+        if (arg1->unk542[i].unk0 == (u16)arg2) {
+            r = arg1->unk542[i].unk2;
         }
     }
     if (r == 0) {
         res = 0;
         for (i = 0; i < 4; i++) {
-            if (arg1->ent[i].id == 0) {
-                arg1->ent[i].id = arg2;
+            if (arg1->unk542[i].unk0 == 0) {
+                arg1->unk542[i].unk0 = arg2;
                 if ((s16)arg3 >= max) {
                     res = 2;
                 }
-                arg1->ent[i].val = (s8)arg3;
+                arg1->unk542[i].unk2 = (s8)arg3;
                 return res;
             }
         }
     } else {
         res = 1;
         for (i = 0; i < 4; i++) {
-            if (arg1->ent[i].id == (u16)arg2) {
+            if (arg1->unk542[i].unk0 == (u16)arg2) {
                 if ((s16)arg3 >= max) {
                     res = 2;
                 }
-                arg1->ent[i].val = (s8)arg3;
+                arg1->unk542[i].unk2 = (s8)arg3;
                 return res;
             }
         }

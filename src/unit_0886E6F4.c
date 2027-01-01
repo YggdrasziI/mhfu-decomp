@@ -12,7 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 typedef struct { u16 id; s16 val; } Ent;
-typedef struct { char pad[0x542]; Ent ent[4]; } Big;
 typedef struct { s32 flags; u16 id; u16 pad; } Slot;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -23,7 +22,7 @@ s32 func_0886E6F4(Unk08A62C7C *arg0, s32 arg1) {
     s16 sum;
     s32 i;
     s32 j;
-    Big *e;
+    Unk088CE05C *e;
     Slot *p;
     s32 k;
 
@@ -39,20 +38,20 @@ s32 func_0886E6F4(Unk08A62C7C *arg0, s32 arg1) {
         return 0;
     }
     if (p->flags & 0x80) {
-        e = (Big *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        e = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         for (i = 0; i < 4; i++) {
-            if (e->ent[i].id == id) {
-                sum = e->ent[i].val;
+            if (e->unk542[i].unk0 == id) {
+                sum = e->unk542[i].unk2;
                 break;
             }
         }
     } else {
         for (j = 0; j < 4; j++) {
-            e = (Big *)func_088DCEBC(D_09A4F0C4, j);
+            e = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, j);
             if (e != 0) {
                 for (i = 0; i < 4; i++) {
-                    if (e->ent[i].id == id) {
-                        sum += e->ent[i].val;
+                    if (e->unk542[i].unk0 == id) {
+                        sum += e->unk542[i].unk2;
                     }
                 }
             }

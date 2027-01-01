@@ -17,11 +17,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct Xform {
-    char pad0[0x10];
-    float x, y, z;
-};
-
 extern "C" {
 
 extern Unk09A4F0D0 *D_09A4F0D0;
@@ -48,7 +43,7 @@ static inline char *entry_value(Unk09A4F0D0 *tbl, s32 i) {
 }
 
 void func_09ADB550_lobby_task(Unk09B23A98 *arg0, UnkObj_A *arg1, u8 arg2) {
-    Xform *xf = (Xform *)&arg1->unk50;
+    UnkObj_A_50 *xf = &arg1->unk50;
     s32 slot = arg2 + 0x10;
     s32 size;
     char *mem;
@@ -76,7 +71,7 @@ void func_09ADB550_lobby_task(Unk09B23A98 *arg0, UnkObj_A *arg1, u8 arg2) {
     }
     nodes = (UnkObj_A_50_0 *)func_088B89B0(res, 0);
     func_09ADB7E0_lobby_task(&arg1->unk80, func_08859B44(&D_08A62C5C->unk80000, node_count(nodes) * 0x250, 0x10), (char *)nodes,
-                             xf->x, xf->y, xf->z);
+                             xf->unk10[0], xf->unk10[1], xf->unk10[2]);
     part2 = (char *)func_088B89B0(res, 2);
     func_088626D0(arg1, (Unk08A62C5C *)(func_08859B44(&D_08A62C5C->unk80000, ((UnkObj_A_50_0 *) part2)->unk8 << 5, 0x10)), (UnkObj_A_50_0 *)part2);
     part3 = func_088B89B0(res, 3);

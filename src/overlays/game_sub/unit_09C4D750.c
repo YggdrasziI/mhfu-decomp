@@ -6,6 +6,7 @@
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 /* func_09C4D750_game_sub: timed events of an object by its mode byte at
  * +0x1E8 (jump table) then by its action id at +0x324. Each inner switch
@@ -31,20 +32,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Obj {
-    char pad0[0x1E6];
-    u16 u1E6;
-    u8 u1E8;
-    char pad1E9[0x324 - 0x1E9];
-    u16 u324;
-    char pad326[0x60E - 0x326];
-    s8 u60E;
-    char pad60F[0x612 - 0x60F];
-    u8 u612;
-    char pad613[0x7F4 - 0x613];
-    u8 *u7F4;
-} Obj;
-
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
@@ -52,23 +39,23 @@ extern s32 D_09CD3890_game_sub[3];
 extern s32 D_09CD389C_game_sub[3];
 
 extern s32 func_08851F20(Unk089CC438 *, s32);
-extern s32 func_08866284(Obj *);
+extern s32 func_08866284(Unk088CE05C *);
 extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
-extern u8 func_088D27F4(Obj *);
-extern s32 func_09C55830_game_sub(Obj *, s32, s32);
-extern s32 func_09C55950_game_sub(Obj *, s32, s32, s32);
-extern s32 func_09C55A80_game_sub(Obj *, s32, s32);
-extern s32 func_09C55E48_game_sub(Obj *, s32, s32);
-extern s32 func_09C55F28_game_sub(Obj *, s32, s32);
-extern void func_09C56560_game_sub(Obj *);
+extern u8 func_088D27F4(Unk088CE05C *);
+extern s32 func_09C55830_game_sub(Unk088CE05C *, s32, s32);
+extern s32 func_09C55950_game_sub(Unk088CE05C *, s32, s32, s32);
+extern s32 func_09C55A80_game_sub(Unk088CE05C *, s32, s32);
+extern s32 func_09C55E48_game_sub(Unk088CE05C *, s32, s32);
+extern s32 func_09C55F28_game_sub(Unk088CE05C *, s32, s32);
+extern void func_09C56560_game_sub(Unk088CE05C *);
 
-void func_09C4D750_game_sub(Obj *o) {
+void func_09C4D750_game_sub(Unk088CE05C *o) {
     s32 *tbl;
 
     func_09C56560_game_sub(o);
-    switch (o->u1E8) {
+    switch (o->unk1E8) {
     case 1:
-        switch (o->u324) {
+        switch (o->unk324[0]) {
         case 0x3EA:
             func_09C55950_game_sub(o, 2, 1, 0);
             func_09C55950_game_sub(o, 0x4C, 2, 0);
@@ -169,7 +156,7 @@ void func_09C4D750_game_sub(Obj *o) {
         }
         break;
     case 2:
-        switch (o->u324) {
+        switch (o->unk324[0]) {
         case 0x3EA:
             func_09C55950_game_sub(o, 2, 1, 0);
             func_09C55F28_game_sub(o, 0x18, 3);
@@ -252,7 +239,7 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55F28_game_sub(o, 0x80, 3);
             break;
         case 0x57B:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x185) {
+            if (func_08851F20(D_089CC438, o->unk1E6) == 0x185) {
                 func_09C55950_game_sub(o, 4, func_0888553C(D_08A62D8C, 0x23, 3, 0x23, 3), 0);
             } else {
                 func_09C55950_game_sub(o, 4, func_0888553C(D_08A62D8C, 0x26, 3, 0x26, 3), 0);
@@ -265,7 +252,7 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55950_game_sub(o, 0x26, 6, 0);
             break;
         case 0x57C:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x185) {
+            if (func_08851F20(D_089CC438, o->unk1E6) == 0x185) {
                 func_09C55950_game_sub(o, 0x1A, 0x25, 0);
             }
             func_09C55950_game_sub(o, 0xC0, func_0888553C(D_08A62D8C, 0x26, 3, 0x26, 3), 0);
@@ -295,7 +282,7 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55F28_game_sub(o, 0x30, 0);
             break;
         case 0x57E:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x185) {
+            if (func_08851F20(D_089CC438, o->unk1E6) == 0x185) {
                 func_09C55950_game_sub(o, 0x14, 0x23, 0);
             } else {
                 func_09C55950_game_sub(o, 0x14, 0x26, 0);
@@ -368,7 +355,7 @@ void func_09C4D750_game_sub(Obj *o) {
         }
         break;
     case 8:
-        switch (o->u324) {
+        switch (o->unk324[0]) {
         case 0x3EA:
             func_09C55950_game_sub(o, 2, 1, 0);
             func_09C55F28_game_sub(o, 0x18, 3);
@@ -631,7 +618,7 @@ void func_09C4D750_game_sub(Obj *o) {
         }
         break;
     case 5:
-        switch (o->u324) {
+        switch (o->unk324[0]) {
         case 0x3EA:
             func_09C55950_game_sub(o, 2, 1, 0);
             func_09C55E48_game_sub(o, 0x18, 0);
@@ -652,7 +639,7 @@ void func_09C4D750_game_sub(Obj *o) {
         case 0x57D:
         case 0x57E:
         case 0x57F:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x186) {
+            if (func_08851F20(D_089CC438, o->unk1E6) == 0x186) {
                 if ((u8)func_088D27F4(o) == 1) {
                     func_09C55950_game_sub(o, 0xF, 0x2C, 0);
                 } else {
@@ -685,7 +672,7 @@ void func_09C4D750_game_sub(Obj *o) {
         case 0x579:
         case 0x57A:
         case 0x57B:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x186) {
+            if (func_08851F20(D_089CC438, o->unk1E6) == 0x186) {
                 func_09C55950_game_sub(o, 0xF, 0x25, 0);
             }
             func_09C55950_game_sub(o, 0x1E, 5, 0);
@@ -702,7 +689,7 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55950_game_sub(o, 0x68, 4, 0);
             break;
         case 0x580:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x186) {
+            if (func_08851F20(D_089CC438, o->unk1E6) == 0x186) {
                 func_09C55950_game_sub(o, 0xF, 0x25, 0);
             }
             func_09C55950_game_sub(o, 0x1E, 5, 0);
@@ -714,7 +701,7 @@ void func_09C4D750_game_sub(Obj *o) {
             break;
         case 0x581:
         case 0x582:
-            if (func_08851F20(D_089CC438, o->u1E6) == 0x186) {
+            if (func_08851F20(D_089CC438, o->unk1E6) == 0x186) {
                 func_09C55950_game_sub(o, 0xF, 0x25, 0);
             }
             func_09C55950_game_sub(o, 0x1E, 5, 0);
@@ -767,7 +754,7 @@ void func_09C4D750_game_sub(Obj *o) {
         }
         break;
     case 10:
-        switch (o->u324) {
+        switch (o->unk324[0]) {
         case 0x3EA:
             func_09C55F28_game_sub(o, 4, 3);
             func_09C55950_game_sub(o, 0x10, 1, 0);
@@ -921,7 +908,7 @@ void func_09C4D750_game_sub(Obj *o) {
         }
         break;
     case 3:
-        switch (o->u324) {
+        switch (o->unk324[0]) {
         case 0x3EA:
             func_09C55950_game_sub(o, 2, 2, 0);
             func_09C55950_game_sub(o, 0xA, 3, 0);
@@ -1116,7 +1103,7 @@ void func_09C4D750_game_sub(Obj *o) {
         }
         break;
     case 9:
-        switch (o->u324) {
+        switch (o->unk324[0]) {
         case 0x3EA:
             func_09C55950_game_sub(o, 2, 2, 0);
             func_09C55950_game_sub(o, 0xA, 3, 0);
@@ -1312,7 +1299,7 @@ void func_09C4D750_game_sub(Obj *o) {
         }
         break;
     case 4:
-        switch (o->u324) {
+        switch (o->unk324[0]) {
         case 0x3EA:
             func_09C55950_game_sub(o, 2, 1, 0);
             func_09C55E48_game_sub(o, 0xC, 0);
@@ -1450,9 +1437,9 @@ void func_09C4D750_game_sub(Obj *o) {
         }
         break;
     case 6:
-        switch (o->u7F4[5]) {
+        switch (((u8 *)o->unk7F4)[5]) {
         case 1:
-            if (o->u612 == 3) {
+            if (o->unk612 == 3) {
                 tbl = D_09CD389C_game_sub;
             } else {
                 tbl = D_09CD3890_game_sub;
@@ -1461,7 +1448,7 @@ void func_09C4D750_game_sub(Obj *o) {
         default:
             tbl = D_09CD3890_game_sub;
         }
-        switch (o->u324) {
+        switch (o->unk324[0]) {
         case 0x3EA:
             func_09C55950_game_sub(o, 2, 6, 0);
             func_09C55950_game_sub(o, 8, 1, 0);
@@ -1671,7 +1658,7 @@ void func_09C4D750_game_sub(Obj *o) {
         }
         break;
     case 7:
-        switch (o->u324) {
+        switch (o->unk324[0]) {
         case 0x3EA:
             func_09C55950_game_sub(o, 0x14, 6, 0);
             func_09C55950_game_sub(o, 0x14, 8, 0);
@@ -1742,7 +1729,7 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55F28_game_sub(o, 0x32, 0);
             break;
         case 0x57B:
-            switch (o->u7F4[5]) {
+            switch (((u8 *)o->unk7F4)[5]) {
             case 2:
                 func_09C55950_game_sub(o, 0x1A, func_0888553C(D_08A62D8C, 0x26, 2, 0x26, 2), 0);
                 break;
@@ -1758,9 +1745,9 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55F28_game_sub(o, 0x4E, 0);
             break;
         case 0x57C:
-            switch (o->u7F4[5]) {
+            switch (((u8 *)o->unk7F4)[5]) {
             case 2:
-                if (o->u612 == 3) {
+                if (o->unk612 == 3) {
                     func_09C55950_game_sub(o, 0x2E, func_0888553C(D_08A62D8C, 0x2D, 4, 0x2D, 4), 0);
                     break;
                 }
@@ -1790,9 +1777,9 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55E48_game_sub(o, 0x74, 1);
             break;
         case 0x57E:
-            switch (o->u7F4[5]) {
+            switch (((u8 *)o->unk7F4)[5]) {
             case 2:
-                if (o->u612 == 3) {
+                if (o->unk612 == 3) {
                     func_09C55950_game_sub(o, 0x1C, func_0888553C(D_08A62D8C, 0x2E, 4, 0x2E, 4), 0);
                     break;
                 }
@@ -1820,9 +1807,9 @@ void func_09C4D750_game_sub(Obj *o) {
             func_09C55E48_game_sub(o, 0x78, 1);
             break;
         case 0x580:
-            switch (o->u7F4[5]) {
+            switch (((u8 *)o->unk7F4)[5]) {
             case 2:
-                if (o->u612 == 3) {
+                if (o->unk612 == 3) {
                     func_09C55950_game_sub(o, 0x5A, func_0888553C(D_08A62D8C, 0x2F, 4, 0x2F, 4), 0);
                     break;
                 }
@@ -1913,7 +1900,7 @@ void func_09C4D750_game_sub(Obj *o) {
         break;
     case 0:
     default:
-        switch (o->u324) {
+        switch (o->unk324[0]) {
         case 0x3EA:
             func_09C55950_game_sub(o, 0x20, 0xC, 0);
             func_09C55950_game_sub(o, 0x12, 1, 0);
@@ -1975,7 +1962,7 @@ void func_09C4D750_game_sub(Obj *o) {
         case 0x594:
             func_09C55950_game_sub(o, 0x20, func_0888553C(D_08A62D8C, 0x25, 3, 0x24, 2), 0);
             func_09C55950_game_sub(o, 4, 5, 0);
-            if (o->u60E < 3) {
+            if (o->unk60E < 3) {
                 func_09C55950_game_sub(o, 0x28, 7, 0);
             }
             func_09C55950_game_sub(o, 0x8C, 1, 0);

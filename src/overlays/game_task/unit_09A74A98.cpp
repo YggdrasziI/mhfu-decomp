@@ -35,7 +35,7 @@ void Unk089BB330::vfunc_40() {
     s32 i;
     s32 j;
 
-    (*(s32 *)&this->unk1D4) = 0;
+    *(s32 *)&this->unk1D4 = 0;
     this->unk1D8 = 0;
     this->unk614 &= ~0x180;
     *(s32 *)&this->unk220.x = 0x3F99999A;
@@ -100,8 +100,8 @@ void Unk089BB330::vfunc_40() {
     if (this->unk35E < 30) {
         this->unk35E = 30;
     }
-    (*(s32 *)&this->unk121C) = 0;
-    (*(s32 *)&this->unk1220) = 0;
+    this->unk121C = 0;
+    this->unk1220 = 0;
     this->unk15D1 = 0;
     this->unk13B4 = 0;
     this->unk15D6 = 0;
@@ -109,7 +109,7 @@ void Unk089BB330::vfunc_40() {
     this->unk15E4 = this->unk200.y;
     this->unk15E8 = this->unk200.z;
     this->unk15EC = this->unk200.w;
-    (*(s32 *)&this->unk15F0) = 0;
+    this->unk15F0 = 0;
     func_08865BD0(this);
 }
 

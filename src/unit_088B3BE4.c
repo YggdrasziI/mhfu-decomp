@@ -9,12 +9,8 @@
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct {
-    s32 unk0[25];
-} Unk64;
-
 extern int memset(void *, s32, s32);
-extern s32 func_088AFB48(Unk64 *);
+extern s32 func_088AFB48(Unk088B3A3C_0 *);
 extern void func_088B4670(void);
 extern void func_088B4CA4(char *);
 extern void func_088B6A08(unsigned short, Unk088B7078_Fn, void *);
@@ -32,7 +28,7 @@ s32 func_088B3BE4(Unk088B7078_Fn arg0, void *arg1) {
             func_088B6A08(0x8031, arg0, arg1);
             return 0;
         case 0:
-            memset((Unk64 *)&D_09A2851C.unk67C, 0, 0x64);
+            memset((Unk088B3A3C_0 *)&D_09A2851C.unk67C, 0, 0x64);
             func_088B6A08(0x8021, arg0, arg1);
             return 0;
         case 1:
@@ -43,7 +39,7 @@ s32 func_088B3BE4(Unk088B7078_Fn arg0, void *arg1) {
         default:
             func_088B7A50(0);
             D_09A2851C.unk35A = 0;
-            memset((Unk64 *)&D_09A2851C.unk67C, 0, 0x64);
+            memset((Unk088B3A3C_0 *)&D_09A2851C.unk67C, 0, 0x64);
             func_088B4CA4(sp1C);
             func_088B6A08(0, arg0, arg1);
             return 0;
@@ -51,7 +47,7 @@ s32 func_088B3BE4(Unk088B7078_Fn arg0, void *arg1) {
     }
     switch (D_09A2851C.unk350) {
     case 0:
-        memset((Unk64 *)&D_09A2851C.unk67C, 0, 0x64);
+        memset((Unk088B3A3C_0 *)&D_09A2851C.unk67C, 0, 0x64);
         func_088B6A08(0x8021, arg0, arg1);
         return 0;
     case 2:
@@ -62,11 +58,11 @@ s32 func_088B3BE4(Unk088B7078_Fn arg0, void *arg1) {
     }
     if (D_09A2851C.unk350 != 2) {
         func_088B7A50(0);
-        memset((Unk64 *)&D_09A2851C.unk67C, 0, 0x64);
+        memset((Unk088B3A3C_0 *)&D_09A2851C.unk67C, 0, 0x64);
         func_088B6A08(0, arg0, arg1);
         return 0;
     }
-    if (func_088AFB48((Unk64 *)&D_09A2851C.unk67C) != 0) {
+    if (func_088AFB48((Unk088B3A3C_0 *)&D_09A2851C.unk67C) != 0) {
         func_088B6A08(0x8007, arg0, arg1);
         return 0;
     }

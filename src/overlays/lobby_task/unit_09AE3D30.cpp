@@ -7,6 +7,7 @@
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_types_boot.h"
 
 #pragma exceptions off
 
@@ -21,8 +22,6 @@ typedef struct { s16 x, y, w, h; u8 a, b, c, d; } Frame;
 typedef struct { u16 x, y; } Pos;
 typedef struct { s16 x, y; u8 a, b, c, d; s16 w; u16 n; char *unk_0C; u32 color; } Box;
 typedef struct { Frame frame; u16 x, y; s32 line; } Panel;
-typedef struct { s16 w[6]; s16 x, y, h; u16 n; s16 r[10]; } Out;
-
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
@@ -54,8 +53,8 @@ extern void func_08819CF8(Unk089CBBEC *, u8);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern s32 func_0885C33C(Unk08A62C50 *, u16);
-extern void func_0882FA24(Out *, Box *, char *, s16, s16);
-extern void func_0882F580(Unk089CBBEC *, Out *, char *, s32, s32, s32);
+extern void func_0882FA24(Unk0882F580_1 *, Box *, char *, s16, s16);
+extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882FC50(Unk089CBBEC *, Frame *, char *, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
@@ -160,7 +159,7 @@ void Unk09B22D70_A888::func_09AE3D30_lobby_task() {
     x = panel.x + panel.frame.a * 5;
     switch (this->unk39) {
     case 3: {
-        Out out;
+        Unk0882F580_1 out;
         s16 dx[7] = {0, 0, 0x10, 0, 0, 0, 0};
         s16 dw[7] = {0, 0, 2, 0, 0, 0, 0};
         s32 l = D_08A631A0->unkF7A574;
@@ -171,7 +170,7 @@ void Unk09B22D70_A888::func_09AE3D30_lobby_task() {
         func_0882FA24(&out, &box, 0, 0, 0);
         func_0882F580(D_089CBBEC, &out, 0, this->unk47, 0xFF, 0);
         color = this->unk9F == 0 ? 0 : 10;
-        func_088915B0(D_08A631A8, out.x, out.y, color, D_09B0AE20_lobby_task, SYS(D_089AC840));
+        func_088915B0(D_08A631A8, (s16)out.unkC, out.unkE, color, D_09B0AE20_lobby_task, SYS(D_089AC840));
     }
     case 4:
     case 5:

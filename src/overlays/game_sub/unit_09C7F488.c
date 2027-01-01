@@ -28,7 +28,7 @@ void func_09C7F488_game_sub(Vec *pos, s32 kind, s8 flag, f32 f) {
     if (e != 0) {
         e->unk2B = flag;
         vec_copy(&e->unk10, pos);
-        *(s32 *)&e->unkC = 0;
+        e->unkC = 0;
         e->unk3C = f;
     }
 }

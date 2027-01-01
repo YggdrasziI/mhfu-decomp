@@ -18,16 +18,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    char pad0[0x22];
-    u16 unk22;
-    u8 unk24;
-    u8 unk25;
-    char pad26[0x4C - 0x26];
-    u8 unk4C;
-    u8 unk4D;
-} Obj;
-
 extern "C" {
 
 extern Unk089CC434 *D_089CC434;
@@ -41,7 +31,7 @@ s32 func_0885115C(Unk089CC438 *arg0) {
     return D_089CC434->vfunc_34(D_0899CA40[D_08A631A0->unkF7A574], D_089CC440, -1, 0, 0, 1);
 }
 
-void func_088511B4(Unk089CC438 *arg0, Obj *arg1) {
+void func_088511B4(Unk089CC438 *arg0, Unk089CC438_696FC *arg1) {
     arg1->unk22++;
     if (arg1->unk22 >= 10) {
         do {

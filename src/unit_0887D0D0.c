@@ -17,11 +17,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    char pad0[0x404];
-    u16 x[2][90];
-} Glob;
-
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089A872C[];
@@ -55,8 +50,8 @@ void func_0887D0D0(Unk08A62CB4 *arg0) {
     arg0->unk10C = D_08A62C7C->unk4C->unk3C * 10;
     arg0->unk110 = 0;
     for (i = 0; i <= 0x59; i++) {
-        Glob *q = (Glob *) (char *)D_08A62C7C;
-        arg0->unk110 += D_089A872C[i] * (u16) (q->x[0][i] - q->x[1][i]);
+        Unk08A62C7C *q = (Unk08A62C7C *) (char *)D_08A62C7C;
+        arg0->unk110 += D_089A872C[i] * (u16) (q->unk404[i] - q->unk404[i + 90]);
     }
     g = D_08A62C7C;
     v = g->unk68->unk10 / 9000;
@@ -64,7 +59,7 @@ void func_0887D0D0(Unk08A62CB4 *arg0) {
     if (v > 0 && v < 11) {
         lvl = v - 1;
     }
-    v = (func_0886A35C(D_08A62C7C, 1) - func_0886A35C((Unk08A62C7C *)g, 0) - 1) / 1800;
+    v = (func_0886A35C(D_08A62C7C, 1) - func_0886A35C(g, 0) - 1) / 1800;
     if (v < D_089A8708[lvl][0]) {
         r = D_089A8728;
     } else if (v < D_089A8709[lvl][0]) {

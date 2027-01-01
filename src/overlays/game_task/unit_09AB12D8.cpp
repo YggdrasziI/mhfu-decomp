@@ -1,20 +1,15 @@
 /* unit_09AB12D8: func_09AB12D8_game_task, overlay game_task.ovl (ULES01213)
  * Calls the pointer to member function stored at +0x1214 when it is set.
- * C is a placeholder class; offsets are raw; bounds are a hypothesis.
+ * Bounds are a hypothesis.
  */
 
-struct C;
-typedef void (C::*PMF)();
-struct C {
-    char pad[0x1214];
-    PMF pm;
-};
+#include "unk_monsters.h"
 
 extern "C" {
 
-void func_09AB12D8_game_task(C *arg0) {
-    if (arg0->pm) {
-        (arg0->*arg0->pm)();
+void func_09AB12D8_game_task(Unk09C121B0 *arg0) {
+    if (arg0->unk1214) {
+        (arg0->*arg0->unk1214)();
     }
 }
 }

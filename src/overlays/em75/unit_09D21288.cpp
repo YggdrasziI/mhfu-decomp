@@ -19,14 +19,6 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Owner {
-    char pad0[0x80];
-    char anim[0x168];
-    u8 kind;
-    char pad1E9[0x13B];
-    u16 act;
-} Owner;
-
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 extern "C" {
@@ -96,19 +88,19 @@ void Unk089BF29C::vfunc_20() {
     Vec ang;
     Vec rot;
     Vec scl;
-    Owner *owner = ((Owner *)this->unkC);
+    UnkObj_A *owner = this->unkC;
 
     vec_set(&ang, 0.0f, this->unk70.y, 0.0f, 0.0f);
     vec_set(&scl, this->unk60, this->unk60, this->unk60, 0.0f);
-    if ((u8)func_08864348((UnkObj_A_80 *)owner->anim, 0, 30.0f) == 1) {
-        func_08865F24((UnkObj_A *)owner, &pos, 0x21);
+    if ((u8)func_08864348(&owner->unk80, 0, 30.0f) == 1) {
+        func_08865F24(owner, &pos, 0x21);
         vec_set(&ang, 0.0f, this->unk70.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 33)), 0.0f);
         func_09CADE18(0x110D, (UnkObj_A_50 *)res_a(D_09D19760_game_sub), (UnkObj_A_70 *)res_b(D_09D19760_game_sub), 0x4A, 9, &pos, &ang, &scl,
                       D_09D53608_em75, &rot, D_09D53630_em75, D_09D53658_em75);
     }
-    if ((u8)func_08864348((UnkObj_A_80 *)owner->anim, 0, 60.0f) == 1) {
-        func_08865F24((UnkObj_A *)owner, &pos, 0x21);
+    if ((u8)func_08864348(&owner->unk80, 0, 60.0f) == 1) {
+        func_08865F24(owner, &pos, 0x21);
         vec_set(&ang, 0.0f, this->unk70.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 24)), 0.0f);
         func_09CADE18(0x110D, (UnkObj_A_50 *)res_a(D_09D19760_game_sub), (UnkObj_A_70 *)res_b(D_09D19760_game_sub), 0x4A, 25, &pos, &ang, &scl,
@@ -118,21 +110,21 @@ void Unk089BF29C::vfunc_20() {
         func_09CADE18(0x110D, (UnkObj_A_50 *)res_a(D_09D19760_game_sub), (UnkObj_A_70 *)res_b(D_09D19760_game_sub), 0x4A, 25, &pos, &ang, &scl,
                       D_09D53710_em75, &rot, D_09D53748_em75, D_09D53780_em75);
     }
-    if ((u8)func_08864348((UnkObj_A_80 *)owner->anim, 0, 66.0f) == 1) {
-        func_08865F24((UnkObj_A *)owner, &pos, 0x21);
+    if ((u8)func_08864348(&owner->unk80, 0, 66.0f) == 1) {
+        func_08865F24(owner, &pos, 0x21);
         vec_set(&ang, 0.0f, this->unk70.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 9)), 0.0f);
         func_09CADE18(0x110D, (UnkObj_A_50 *)res_a(D_09D19760_game_sub), (UnkObj_A_70 *)res_b(D_09D19760_game_sub), 0x4A, 22, &pos, &ang, &scl,
                       D_09D537A8_em75, &rot, D_09D537D0_em75, D_09D53808_em75);
     }
-    if ((u8)func_08864348((UnkObj_A_80 *)owner->anim, 0, 70.0f) == 1) {
-        func_08865F24((UnkObj_A *)owner, &pos, 0x21);
+    if ((u8)func_08864348(&owner->unk80, 0, 70.0f) == 1) {
+        func_08865F24(owner, &pos, 0x21);
         func_09CACF28(0x110D, (UnkObj_A_50 *)res_a(D_09D19760_game_sub), (UnkObj_A_70 *)res_b(D_09D19760_game_sub), 0x55, 0x12, &pos, &ang, &scl,
                       D_09D53830_em75, D_09D53858_em75, D_09D53880_em75);
-        func_09ACB3E0((UnkObj_A *)owner, 0x1C, D_089AA1C8[owner->kind], 0x60, (u8)((this->unk20 & 0xFF000000) >> 24), &pos, 3);
+        func_09ACB3E0(owner, 0x1C, D_089AA1C8[owner->unk1E8], 0x60, (u8)((this->unk20 & 0xFF000000) >> 24), &pos, 3);
     }
-    if ((u8)func_08864348((UnkObj_A_80 *)owner->anim, 0, 74.0f) == 1) {
-        func_08865F24((UnkObj_A *)owner, &pos, 0x21);
+    if ((u8)func_08864348(&owner->unk80, 0, 74.0f) == 1) {
+        func_08865F24(owner, &pos, 0x21);
         func_09CACF28(0x110D, (UnkObj_A_50 *)res_a(D_09D19760_game_sub), (UnkObj_A_70 *)res_b(D_09D19760_game_sub), 0x55, 0x12, &pos, &ang, &scl,
                       D_09D538A0_em75, D_09D538C8_em75, D_09D538F0_em75);
     }

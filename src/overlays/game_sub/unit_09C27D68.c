@@ -16,16 +16,11 @@ typedef struct {
     char pad12[0x5E];
 } Rec;
 
-typedef struct {
-    char pad0[0x69BEC];
-    Rec ent[13];
-} Block;
-
 extern Unk089CC438 *D_089CC438;
 
-static inline void clear_entry(Block *b, u32 i)
+static inline void clear_entry(Unk089CC438 *b, u32 i)
 {
-    b->ent[i].unk10 = 0;
+    b->unk4A0.unk6974C[i].unk10 = 0;
 }
 
 void func_09C27D68_game_sub(Unk09CFBBC8 *arg0)
@@ -33,6 +28,6 @@ void func_09C27D68_game_sub(Unk09CFBBC8 *arg0)
     u32 i;
 
     for (i = 0; i < 13; i++) {
-        clear_entry((Block *)D_089CC438, i);
+        clear_entry(D_089CC438, i);
     }
 }

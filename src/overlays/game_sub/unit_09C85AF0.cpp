@@ -30,7 +30,7 @@ void func_09C85AF0_game_sub(Vec *v, s32 id, s16 a, s16 b) {
         e->unk38 = a;
         e->unk3A = b;
         vec_copy(&e->unk10, v);
-        *(s32 *)&e->unkC = 0;
+        e->unkC = 0;
     }
 }
 }

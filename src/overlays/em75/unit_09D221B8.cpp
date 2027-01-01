@@ -13,11 +13,6 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Node {
-    char pad0[0x10];
-    Vec pos;
-} Node;
-
 extern "C" {
 
 extern u8 D_09D53953_em75;
@@ -92,7 +87,7 @@ void Unk089BF2C4::vfunc_20() {
     if ((u8)func_08865BAC((UnkObj_A *)(this->unkC)) == 0) {
         return;
     }
-    func_08865F24((UnkObj_A *)(this->unkC), &((Node *)this->unk44)->pos, 0x27);
+    func_08865F24((UnkObj_A *)(this->unkC), &((Unk09D19760_19BC0 *)this->unk44)->unk10, 0x27);
     for (m = 9; m > 0; m--) {
         vec_copy(&this->unk60[0][m - 1], &this->unk60[0][m]);
         vec_copy(&this->unk60[1][m - 1], &this->unk60[1][m]);

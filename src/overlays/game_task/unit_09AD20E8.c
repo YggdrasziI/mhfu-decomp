@@ -21,13 +21,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Pl {
-    char pad0[0x4];
-    s32 w4;
-    char pad8[0x292];
-    u16 h29A;
-} Pl;
-
 #include "unk_game.h"
 #include "unk_records.h"
 #include "unk_types_game_task.h"
@@ -62,7 +55,7 @@ u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
     s32 n;
     s32 j;
     Unk09BC7E90 *t;
-    Pl *p;
+    Unk088CE05C *p;
     Unk09AB38F0_1 *e;
     u8 r;
     f32 d;
@@ -76,10 +69,10 @@ u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
         n = 0;
         i = 0;
         do {
-            p = (Pl *)func_088DCEBC(D_09A4F0C4, (u8)i);
+            p = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, (u8)i);
             if (p != 0) {
                 n++;
-                if ((s32)((p->w4 & 1) != 0) == 0 || o->unk29A != p->h29A) {
+                if ((s32)((p->unk4 & 1) != 0) == 0 || o->unk29A != p->unk29A) {
                     found++;
                 }
             }

@@ -14,29 +14,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Node {
-    void *vt;
-    struct Node *next;
-    struct Node *prev;
-    u8 xC;
-    u8 xD;
-    char padE[6];
-    u8 x14;
-    char pad15[3];
-    u16 x18;
-    char pad1A[0x22];
-    u8 x3C;
-    char pad3D[3];
-    Vec pos;
-    char pad50[0x26];
-    u8 x76;
-    char pad77;
-} Node;
-
-static inline f32 dist2(Node *n, Vec *b) {
+static inline f32 dist2(Unk09C18FD0_502C *n, Vec *b) {
     f32 r;
     f32 *pr = &r;
-    Vec *a = &n->pos;
+    Vec *a = &n->unk40;
 
     asm {
         lv.q C000, 0(a)
@@ -50,16 +31,16 @@ static inline f32 dist2(Node *n, Vec *b) {
 }
 
 void func_09B66D50_game_task(Unk09C18FD0 *t, u8 a, u8 b, u16 c, Vec *v) {
-    Node *n;
-    Node *best;
+    Unk09C18FD0_502C *n;
+    Unk09C18FD0_502C *best;
     f32 min;
     f32 d;
 
     if (t->unk5034 != 0) {
         best = 0;
         min = 100000000.0f;
-        for (n = ((Node *)t->unk502C); n != 0; n = n->next) {
-            if (n->x76 == 0 && n->xC == a && n->xD == b && n->x18 == c) {
+        for (n = ((Unk09C18FD0_502C *)t->unk502C); n != 0; n = n->unk4) {
+            if (n->unk76 == 0 && n->unkC == a && n->unkD == b && n->unk18 == c) {
                 d = dist2(n, v);
                 if (d <= 100.0f && d < min) {
                     min = d;
@@ -68,8 +49,8 @@ void func_09B66D50_game_task(Unk09C18FD0 *t, u8 a, u8 b, u16 c, Vec *v) {
             }
         }
         if (best != 0) {
-            best->x76 = 1;
-            best->x3C = 1;
+            best->unk76 = 1;
+            best->unk3C = 1;
         }
     }
 }

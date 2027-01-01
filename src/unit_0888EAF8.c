@@ -31,13 +31,6 @@ typedef struct {
     u8 pad110[0x140];
 } Part;
 
-typedef struct {
-    u8 pad0[0x10];
-    Mtx unk10;
-    u8 pad50[0x140];
-    Part *unk190;
-} Pl;
-
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk08A631A0 *D_08A631A0;
@@ -211,7 +204,7 @@ static inline float cos_vfpu(float x) {
 
 void func_0888EAF8(Unk089CBBE4_B0 *arg0, Unk089CBBE4_B0_A0_5_40 *arg1) {
     s16 ang[2];
-    Pl *pl;
+    Unk088CE05C *pl;
     Unk089CBBE4_B0_A0_5 *c;
     f32 t;
     f32 u;
@@ -221,7 +214,7 @@ void func_0888EAF8(Unk089CBBE4_B0 *arg0, Unk089CBBE4_B0_A0_5_40 *arg1) {
     f32 amp;
     f32 cs;
 
-    pl = ((Pl *)D_089CBBE4->unkA84);
+    pl = ((Unk088CE05C *)D_089CBBE4->unkA84);
     c = &arg0->unkA0.view5;
     if (arg0->unk96 > 0) {
         t = (f32)arg0->unk94 / (f32)arg0->unk96;
@@ -264,12 +257,12 @@ void func_0888EAF8(Unk089CBBE4_B0 *arg0, Unk089CBBE4_B0_A0_5_40 *arg1) {
                 vec_tfm3(&m, &v, &v);
                 switch (c->unk49) {
                 case 2: {
-                    Part *pp = pl->unk190;
-                    vec_tfm3(&pp[c->unk4C].m, &v, &v);
+                    UnkObj_A_80_110 *pp = pl->unk80.unk110[0];
+                    vec_tfm3((Mtx *)pp[c->unk4C].unkD0, &v, &v);
                     break;
                 }
                 case 0:
-                    vec_tfm3(&pl->unk10, &v, &v);
+                    vec_tfm3((Mtx *)pl->unk10, &v, &v);
                     break;
                 case 3: {
                     Mtx *e = func_0888E218(arg0);
@@ -290,12 +283,12 @@ void func_0888EAF8(Unk089CBBE4_B0 *arg0, Unk089CBBE4_B0_A0_5_40 *arg1) {
                 vec_tfm3(&m, &v, &v);
                 switch (c->unk4A) {
                 case 2: {
-                    Part *pp = pl->unk190;
-                    vec_tfm3(&pp[c->unk4B].m, &v, &v);
+                    UnkObj_A_80_110 *pp = pl->unk80.unk110[0];
+                    vec_tfm3((Mtx *)pp[c->unk4B].unkD0, &v, &v);
                     break;
                 }
                 case 0:
-                    vec_tfm3(&pl->unk10, &v, &v);
+                    vec_tfm3((Mtx *)pl->unk10, &v, &v);
                     break;
                 case 3: {
                     Mtx *e = func_0888E218(arg0);

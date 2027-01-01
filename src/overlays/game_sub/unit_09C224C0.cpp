@@ -71,12 +71,6 @@ typedef struct {
     u8 x[0x12];
 } Rec;
 
-typedef struct {
-    char pad0[0x1FC];
-    Rec r1FC;
-    Rec r280;
-} Obj;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
@@ -250,7 +244,7 @@ extern "C" s32 func_09C224C0_game_sub(Unk09CFBBC8 *p)
                             func_09C26678_game_sub(p);
                         }
                         func_08858840(D_089CC438, 3, p->unk280.unk0.unk1);
-                        ((Obj *)(char *)p)->r280.e = *(Ent *)&D_089CC438->unk4A0.unk6974C[i];
+                        *(Ent *)&p->unk280.unk0 = *(Ent *)&D_089CC438->unk4A0.unk6974C[i];
                         break;
                     }
                 }

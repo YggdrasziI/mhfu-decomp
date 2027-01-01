@@ -21,9 +21,9 @@ void func_09A86290_lobby_task(Unk09B23820 *o) {
     o->unk69 = 0;
     o->unk6A = 0;
     o->unk6B = 0;
-    *(s32 *)&o->unk6C = 0;
-    *(s32 *)&o->unk70 = 0;
-    *(s32 *)&o->unk74 = 0;
-    *(s32 *)&o->unk78 = 0;
+    o->unk6C = 0;
+    o->unk70 = 0;
+    o->unk74 = 0;
+    o->unk78 = 0;
     o->unk7C = 0xFFFF;
 }

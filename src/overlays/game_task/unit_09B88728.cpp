@@ -8,13 +8,6 @@
 typedef int s32;
 typedef float f32;
 
-typedef struct Node {
-    char pad0[4];
-    s32 flags;      /* 0x04 */
-    char pad8[0x18];
-    Vec pos;        /* 0x20 */
-} Node;
-
 extern "C" {
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -45,9 +38,9 @@ void Unk089BD5D8::vfunc_24() {
         this->func_09B88338_game_task();
         break;
     }
-    if (((Node *)this->unk84) != 0) {
-        vec_copy(&this->unk40, &((Node *)this->unk84)->pos);
-        ((Node *)this->unk84)->flags &= ~4;
+    if (((Unk09C18FD0_50A0 *)this->unk84) != 0) {
+        vec_copy(&this->unk40, &((Unk09C18FD0_50A0 *)this->unk84)->unk20);
+        ((Unk09C18FD0_50A0 *)this->unk84)->unk4 &= ~4;
     }
 }
 

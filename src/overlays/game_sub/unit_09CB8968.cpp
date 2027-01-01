@@ -20,11 +20,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Tgt {
-    char pad0[0x10];
-    Vec pos;
-} Tgt;
-
 extern "C" {
 
 extern u8 func_08865BAC(UnkObj_A *);
@@ -80,8 +75,8 @@ void Unk089BE138::vfunc_20() {
             yaw = (s32)(0.5f + 65536.0f * func_09CB8B68_game_sub(v.x, v.z) / 6.2831855f);
             this->unk60 = (s32)(0.5f + 65536.0f * -func_09CB8B68_game_sub(v.y, func_09CB8B40_game_sub(v.x * v.x + v.z * v.z)) / 6.2831855f);
             this->unk62 = yaw;
-            if (((Tgt *)(this->unk44)) != 0) {
-                vec_copy((Vec *)(f32 *)&this->unk10, &((Tgt *)(this->unk44))->pos);
+            if (((Unk09D19760_19BC0 *)(this->unk44)) != 0) {
+                vec_copy((Vec *)(f32 *)&this->unk10, &((Unk09D19760_19BC0 *)(this->unk44))->unk10);
                 this->unk48 |= 0x10;
             }
         }

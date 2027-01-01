@@ -8,7 +8,7 @@ typedef signed char s8;
 typedef int s32;
 
 void func_0889E440(Unk09A0B544_1B00 *arg0) {
-    *(s32 *)&arg0->unk4 = 0;
+    arg0->unk4 = 0;
     *(s8 *)arg0 = 0;
     arg0->unk8 = 0;
     arg0->unkC = 0;
