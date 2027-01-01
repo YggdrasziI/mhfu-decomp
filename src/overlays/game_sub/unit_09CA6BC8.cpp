@@ -179,7 +179,7 @@ void Unk089BDFF8::vfunc_10(Unk09D19760_19BC0 *t) {
     vec_set(&rot, 0.0f, ANG((u32)*(u16 *)&this->unk38), 0.0f, 0.0f);
     rot.z = 0.0f;
     func_08861E9C(&scale, &rot, (Vec3 *)&t->unk10, 2, &m);
-    func_08862354(&m, (char *)((Mdl *)this->unk2C) + 0x10);
+    func_08862354(&m, (char *)this->unk2C->unk10);
     n = (u8)func_08862748((UnkObj_A_50_0 *)(((Mdl *)this->unk2C)->data), (s16)k);
     p = func_08862768((UnkObj_A_50_0 *)(((Mdl *)this->unk2C)->data), (s16)k, 0);
     for (i = 1; i < (u8)n; i++) {

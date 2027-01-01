@@ -71,7 +71,6 @@ extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 
 #define M ((Unk09A5242C *) arg0)
-#define ENTRIES(p) ((Entry *) ((p) + 0xBC28))
 
 void func_088F5C88(Unk09A5242C *arg0, u32 *arg1) {
     Unk0882F580_1 box;
@@ -155,7 +154,7 @@ void func_088F5C88(Unk09A5242C *arg0, u32 *arg1) {
     if (idx >= 0x1A2) {
         return;
     }
-    if (ENTRIES((char *)arg0)[idx].id == 0x1A2) {
+    if (((Unk09A5242C_BC28 *)(char *)M->unkBC28)[idx].unk0 == 0x1A2) {
         return;
     }
     if (M->unkBC28[idx].unk3 != 0) {

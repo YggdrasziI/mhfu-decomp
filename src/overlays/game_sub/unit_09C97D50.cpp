@@ -4,6 +4,7 @@
  * the result flag; otherwise sets bit 3 of +0x48. Returns the flag (1 when no
  * object cleared it). */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -11,9 +12,7 @@ typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern Unk09D19760 *D_09D19760_game_sub;
-
-s32 func_09C97D50_game_sub(struct UnkObj_A *id, s16 n) {
+extern "C" s32 func_09C97D50_game_sub(struct UnkObj_A *id, s16 n) {
     s8 r;
     Unk09D19760_19030_0 *p;
     Unk09D19760_19030_0 *next;
@@ -23,7 +22,7 @@ s32 func_09C97D50_game_sub(struct UnkObj_A *id, s16 n) {
     if (p != 0) do {
         next = p->unk4;
         if ((u8)((p->unk20 & 0xFF000000) >> 24) == 0x18 && p->unkC == id) {
-            if ((u32)(p->unk24 - 1) < 2 && *(s16 *)((char *)p + 0x76) > p->unk38 && n < *(s16 *)((char *)p + 0x76) - p->unk38) {
+            if ((u32)(p->unk24 - 1) < 2 && ((Unk089BDF30 *)p)->unk76 > p->unk38 && n < ((Unk089BDF30 *)p)->unk76 - p->unk38) {
                 r = 0;
             } else {
                 p->unk48 |= 8;
