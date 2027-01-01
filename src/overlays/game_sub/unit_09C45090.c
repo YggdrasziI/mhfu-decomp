@@ -6,10 +6,10 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern s32 func_09C450E0_game_sub(void *a0);
-extern s32 func_09C450F0_game_sub(void *a0);
+extern s32 func_09C450E0_game_sub(s32 a0);
+extern s32 func_09C450F0_game_sub(s32 a0);
 
-s32 func_09C45090_game_sub(void *a0)
+s32 func_09C45090_game_sub(s32 a0)
 {
     if ((u8)func_09C450E0_game_sub(a0) == 1) {
         return 1;

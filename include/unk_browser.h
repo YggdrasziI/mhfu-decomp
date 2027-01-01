@@ -87,7 +87,7 @@ typedef struct Unk09AAD6E0 {
     /* 0x8980 */ unsigned char *unk8980; /* file that is read: data, size, name */
     /* 0x8984 */ unsigned int unk8984;
     /* 0x8988 */ char *unk8988;
-    /* 0x898C */ int unk898C;
+    /* 0x898C */ char *unk898C;
     /* 0x8990 */ int unk8990;
     /* 0x8994 */ signed char unk8994;
     /* 0x8995 */ signed char unk8995;

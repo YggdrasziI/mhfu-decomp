@@ -12,6 +12,7 @@
 #include "unk_quest.h"
 
 typedef int s32;
+typedef unsigned int u32;
 typedef signed char s8;
 typedef short s16;
 typedef unsigned char u8;
@@ -25,7 +26,7 @@ extern s16 D_089A8278[][2];
 extern void func_08880CF8(Unk08A62D8C *, s32);
 extern void func_08880D64(Unk08A62D8C *, s32, u16, u16, u16, u8, s32);
 extern u8 func_08880D94(Unk08A62D8C *, u16 *, s8);
-extern void func_08880E50(Unk08A62D8C *, s16 (*)[2], u16 *, u16 *, u16 *, u8 *, s32, s32, s32);
+extern void func_08880E50(Unk08A62D8C *, s16 (*)[2], u16 *, u16 *, u16 *, u8 *, s32, s32, u32 *);
 
 void func_0887221C(Unk08A62C7C *arg0) {
     u16 a[4];

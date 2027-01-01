@@ -78,7 +78,7 @@ typedef struct {
     float unk134;
     u8 unk138[4];
     s32 unk13C;
-    s32 (*unk140)(s32, s32, s32);
+    s32 (*unk140)(s32, void *, s32);
     s32 unk144;
     void (*unk148)(s32, s32);
     s32 unk14C;

@@ -15,11 +15,11 @@ extern void func_088B0010(Unk088AFE78_r *, s32);
 extern void func_088B0044(Unk088AFE78_r *, s32);
 extern void func_088B00DC(Unk088AFE78_r *, char *, s32);
 extern void func_088B0240(Unk088AFE78_r *, char *);
-extern int func_088B0318(char *, char *);
-extern s32 func_088B03BC(char *, s32);
-extern s32 func_088B03CC(u16 *, s32);
-extern s32 func_088B03E4(char *, void *);
-extern u8 *func_088B040C(char *, u16, s32);
+extern char *func_088B0318(char *, char *);
+extern char *func_088B03BC(char *, void *);
+extern char *func_088B03CC(u16 *, void *);
+extern char *func_088B03E4(char *, void *);
+extern u8 *func_088B040C(char *, u16, void *);
 
 void func_088B63A4(Unk088B3A3C_0 *arg0) {
     Unk088AFE78_r *temp_v0;
@@ -42,9 +42,9 @@ void func_088B63A4(Unk088B3A3C_0 *arg0) {
 
 void func_088B6458(Unk088B3A3C_0 *arg0, char *arg1) {
     u16 sp1E;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_a1;
+    char *temp_v0;
+    char *temp_v0_2;
+    char *var_a1;
     s32 var_s0;
 
     temp_v0 = func_088B0318((char *) arg0, arg1);

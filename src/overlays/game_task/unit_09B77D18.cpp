@@ -53,7 +53,7 @@ extern UnkObj_A *func_088DCEBC(void *, s32);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
-extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 
 static inline UnkObj_A *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {

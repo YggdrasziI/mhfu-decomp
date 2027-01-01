@@ -60,7 +60,7 @@ extern void func_09AAD0F0_game_task(Unk09A652A0 *);
 extern u8 func_09C450E0(u8);
 extern s32 func_09C556E0(Unk09A652A0 *, s32, s32, f32 *, s32, s32);
 extern void func_09C557E8(Unk09A652A0 *);
-extern void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, s32, f32);
+extern void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, Vec *, f32);
 extern void func_09C7BBA8(Unk09A652A0 *, f32 *, u8, u8, f32, s16, u8);
 
 #define IS_LOCAL(o) ((s32)((o)->unk1E6 == D_089CC438->unk28))

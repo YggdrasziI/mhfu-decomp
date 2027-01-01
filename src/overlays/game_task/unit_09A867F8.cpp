@@ -14,7 +14,7 @@ typedef unsigned int u32;
 
 extern u8 D_09C0BCF8_game_task[];
 extern u8 func_088D6A1C(Unk09A652A0 *, u8);
-extern void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, s32, float);
+extern void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, Vec *, float);
 extern void func_09BB11B0_game_task(Unk09A652A0 *, u8, u8);
 
 void func_09A867F8_game_task(Unk089BB330 *p) {

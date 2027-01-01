@@ -162,7 +162,7 @@ struct Unk08A62D84 : public UnkSingleton<Unk08A62D84, &D_08A62D84> {
 typedef struct Unk08A62D84 {
 #endif
     /* 0x0 */ char *unk0; /* memory: address */
-    /* 0x4 */ int unk4; /* size */
+    /* 0x4 */ char *unk4; /* D_089B918C */
     /* 0x8 */ int unk8; /* line of D_089AC454, -1 for none */
     char padC[0x4];
     /* 0x10 */ int unk10; /* output mode */

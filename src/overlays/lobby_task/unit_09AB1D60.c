@@ -13,7 +13,7 @@ extern Unk09CFB898 *D_09CFB898_game_sub;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09C1BF90(Unk09CFB898 *);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
-extern void func_09C60CA0(UnkObj_A *, s32, s32, s32, s32, f32);
+extern void func_09C60CA0(UnkObj_A *, s32, s32, s32, Vec *, f32);
 
 /* Two animations with an effect on the second, then the idle action. */
 void func_09AB1D60_lobby_task(UnkObj_A *o) {

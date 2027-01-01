@@ -9,12 +9,12 @@ typedef int s32;
 typedef unsigned int u32;
 typedef long long s64;
 
-extern s32 D_09AAE4D8_download_task;
+extern char *D_09AAE4D8_download_task;
 extern u16 D_09AAE4E0_download_task[2];
 extern s32 D_09AAE4E8_download_task;
 extern s64 sceKernelGetSystemTimeWide(void);
 extern s32 sceKernelSysClock2USecWide(s64 clock, u32 *sec, u32 *usec);
-extern s32 func_09A88130_download_task(s32, u16, s32);
+extern s32 func_09A88130_download_task(char *, u16, s32);
 
 /* One step of the reading, for at most 20 ms; returns its result, 0 if none. */
 u16 *func_09A93BF0_download_task(s32 arg0) {

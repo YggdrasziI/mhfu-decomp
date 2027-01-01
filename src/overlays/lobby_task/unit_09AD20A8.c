@@ -16,7 +16,7 @@ typedef float f32;
 
 extern u8 func_09C1C110(Unk09CFB898 *, s32);
 extern void func_09C899B8(Unk089BB034 *, s16, u8);
-extern void func_09C6F068(f32, Unk089BB034 *, s32, s32, s32, s32);
+extern void func_09C6F068(f32, Unk089BB034 *, s32, s32, s32, void *);
 extern void func_09C75620(f32, Unk089BB034 *, s32, Vec *);
 extern void func_09AD2280_lobby_task(Unk089BB034 *);
 extern void func_09AD2308_lobby_task(Unk089BB034 *);

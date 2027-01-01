@@ -34,7 +34,7 @@ extern char *D_09D32118_em17[];
 extern Rec D_09D32120_em17[];
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09CAD0F8(s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
+extern s32 func_09CAD0F8(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -64,7 +64,7 @@ void Unk089BEA24::vfunc_20() {
     for (i = 0; i < 18; i++) {
         if (this->unk38 == D_09D32120_em17[i].frame) {
             vec_set(&ang, 0.0f, this->unk60 + D_09D32120_em17[i].ang, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-            func_09CAD0F8(0x214D, *(s32 *)&this->unk2C, *(s32 *)&this->unk30, 0x11, &this->unk80, &ang, &this->unk70,
+            func_09CAD0F8(0x214D, this->unk2C, this->unk30, 0x11, &this->unk80, &ang, &this->unk70,
                           D_09D32030_em17, D_09D32088_em17, D_09D320C0_em17,
                           D_09D32118_em17[D_09D32120_em17[i].kind]);
             this->unk3A++;

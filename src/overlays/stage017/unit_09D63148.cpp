@@ -4,6 +4,7 @@
  * NonMatching: registers only: that of the local r, which is not set on one path (as in the original).
  */
 #include "unk_areas.h"
+#include "unk_village.h"
 #pragma exceptions off
 #pragma opt_rebuildconditionals off
 
@@ -14,9 +15,9 @@ typedef float f32;
 
 extern "C" {
 
-extern s32 D_09CFB798_game_sub;
+extern Unk09CFB798 *D_09CFB798_game_sub;
 
-extern u8 func_09C19580(s32, u16);
+extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern void func_08862354(float *, float *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 

@@ -27,7 +27,7 @@ extern u16 D_089B54F2;
 extern u16 D_089B551C[][3];
 extern u16 D_089B5554;
 
-extern void func_0882FA24(Unk0882F580_1 *, char *, s32, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
 extern char *func_09A63198(Unk09A44C5C *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
@@ -65,7 +65,7 @@ void func_08849848(Unk089CBBEC *arg0) {
     u8 a;
     u8 b;
 
-    func_0882FA24(&box, &D_0893AFC8, 1, 0, 0);
+    func_0882FA24(&box, &D_0893AFC8, (char *)1, 0, 0);
     box.unk14 = D_089B54F8 + arg0->unk5DC * 18;
     sprintf(buf, &D_0893B758, func_09A63198(D_09A44C5C, D_089B54F2));
     func_0882F580(arg0, &box, buf, -1, 0xFF, 4);

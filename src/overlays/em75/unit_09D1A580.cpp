@@ -47,7 +47,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08884CD4(Unk08A62D8C *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
-extern s32 func_09CACD60(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CACD60(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern s32 func_09CAD6A8(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -152,7 +152,7 @@ void Unk089BF1D4::vfunc_20() {
             vec_set(&ang, this->unk60.x, this->unk60.y,
                     ANG(spread(10.0f)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CACD60(0x102C, *(s32 *)&this->unk2C, *(s32 *)&this->unk30, 3, 0x30, &pos, &ang, &scl,
+            func_09CACD60(0x102C, this->unk2C, this->unk30, 3, 0x30, &pos, &ang, &scl,
                           D_09D51B90_em75, D_09D51BC8_em75);
         }
         if (this->unk38 == 74) {
@@ -162,7 +162,7 @@ void Unk089BF1D4::vfunc_20() {
             vec_set(&ang, this->unk60.x, this->unk60.y,
                     ANG(spread(10.0f)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CACD60(0x102C, *(s32 *)&this->unk2C, *(s32 *)&this->unk30, 3, 0x30, &pos, &ang, &scl,
+            func_09CACD60(0x102C, this->unk2C, this->unk30, 3, 0x30, &pos, &ang, &scl,
                           D_09D51B90_em75, D_09D51BF0_em75);
         }
         if (this->unk38 == 30) {

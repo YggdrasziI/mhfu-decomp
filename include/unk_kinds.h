@@ -1100,7 +1100,7 @@ struct Unk089BC26C : public Unk09AC46B0 {
 
 /* game_task: kinds 9, 23; table D_089BC368, object of 0x800 bytes */
 typedef struct Unk089BC368_790 {
-    /* 0x0 */ int unk0;
+    /* 0x0 */ struct Unk089BD318 *unk0;
     /* 0x4 */ struct UnkObj_A *unk4;
     char pad8[0x8];
     /* 0x10 */ float unk10;

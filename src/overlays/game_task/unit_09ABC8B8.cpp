@@ -9,10 +9,10 @@ typedef signed char s8;
 extern "C" {
 extern u8 *func_09AC32F8_game_task(Unk09AC46B0 *, u8);
 extern void func_09ABAEF0_game_task(UnkObj_A *self);
-s32 func_09ABC8B8_game_task(Unk09AC46B0 *p, s32 ret);
+u8 *func_09ABC8B8_game_task(Unk09AC46B0 *p, u8 *ret);
 }
 
-s32 func_09ABC8B8_game_task(Unk09AC46B0 *p, s32 ret) {
+u8 *func_09ABC8B8_game_task(Unk09AC46B0 *p, u8 *ret) {
     u8 buf[12];
     s8 n;
     s8 i;

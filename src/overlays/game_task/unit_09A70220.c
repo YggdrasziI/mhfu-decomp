@@ -6,7 +6,7 @@
 typedef unsigned short u16;
 typedef int s32;
 
-s32 func_09A70220_game_task(s32 a0, u16 id) {
+s32 func_09A70220_game_task(void *a0, u16 id) {
     switch (id) {
     case 0xD:
     case 0xE:

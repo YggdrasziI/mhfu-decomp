@@ -48,7 +48,7 @@ typedef struct {
 
 extern int memcpy(void *, void *, s32);
 extern void func_088A9914(Config *);
-extern s32 func_088AB35C(s32, s32, s32);
+extern s32 func_088AB35C(s32, void *, void *);
 extern void func_088AB490(u8, Unk09A1DAEC *);
 extern void func_088AB4B0(s32, Unk09A1DAEC *);
 

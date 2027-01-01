@@ -36,7 +36,7 @@ extern u16 D_09B05C90_lobby_task[];
 extern u16 D_09B05C98_lobby_task[];
 
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Box *, char *, s32, s16, s16);
+extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_08890E38(Unk08A631A8 *, s8);
@@ -56,7 +56,7 @@ void func_08839824(Unk089CBBEC *arg0) {
     } else {
         D_0893B37C.unkA = 3;
     }
-    func_0882FA24(&box, (char *)&D_0893B37C, 1, 0, 0);
+    func_0882FA24(&box, (char *)&D_0893B37C, (char *)1, 0, 0);
     sprintf(text, &D_0893B390, func_09A7B790(D_09B22D70_lobby_task, D_09B051AE_lobby_task[3]));
     func_0882F580(arg0, &box, text, -1, 0xFF, 1);
     func_08890E38(D_08A631A8, 5);

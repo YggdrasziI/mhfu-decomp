@@ -8,6 +8,8 @@
 
 typedef int s32;
 typedef unsigned int u32;
+typedef signed char s8;
+typedef unsigned char u8;
 
 typedef struct {
     u32 unk0;
@@ -23,8 +25,8 @@ typedef struct {
     Range *unk10;
 } Info;
 
-extern s32 func_0890C3F4(s32, s32 *);
-extern s32 func_0890DA3C(u32);
+extern u8 *func_0890C3F4(u8 *, s32 *);
+extern u8 *func_0890DA3C(s8 *);
 extern s32 func_0890DA8C(Info *, u32);
 
 static inline Range *find(Range *tbl, s32 n, u32 addr) {
@@ -54,7 +56,7 @@ void func_0890D7BC(u32 arg0, Info *arg1) {
     u32 addr;
     u32 off;
     u32 acc;
-    s32 p;
+    u8 *p;
 
     arg1->unk4 = 0;
     arg1->unk8 = 0;
@@ -69,7 +71,7 @@ void func_0890D7BC(u32 arg0, Info *arg1) {
             }
             arg1->unk0 = r->unk0;
             off = addr - r->unk0;
-            p = func_0890DA3C(arg1->unk4);
+            p = func_0890DA3C((s8 *)arg1->unk4);
             acc = 0;
             do {
                 p = func_0890C3F4(p, (s32 *) &a);

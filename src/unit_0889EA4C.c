@@ -13,11 +13,11 @@ typedef int s32;
 typedef unsigned short u16;
 
 extern s32 func_0889ECB8(int a, int b, void *);
-extern void func_0889EC78(s32);
+extern void func_0889EC78(char *);
 extern void func_0889EC80(s32);
 extern s32 func_0889EC88(s32);
 extern void func_0889EC90(s32, char *);
-extern void func_0889EC98(s32);
+extern void func_0889EC98(void *);
 extern int func_0889ECA0(int i, char *v);
 extern s32 func_0889ECA8(void *);
 extern s32 func_0889ECB0(void *, void *, s32);
@@ -32,7 +32,7 @@ extern void func_0889EE88(s32, s32, s32);
 extern void func_0889EE90(s32, s32, s32, void *);
 extern void func_0889EE98(void *);
 
-void func_0889EA4C(s32 arg0) {
+void func_0889EA4C(char *arg0) {
     func_0889EC78(arg0);
 }
 
@@ -100,7 +100,7 @@ void func_0889EACC(s32 arg0, s32 arg1, s32 arg2, char *arg3) {
     func_0889EE90(arg0, arg1, arg2, arg3);
 }
 
-void func_0889EAD4(s32 arg0) {
+void func_0889EAD4(void *arg0) {
     func_0889EC98(arg0);
 }
 

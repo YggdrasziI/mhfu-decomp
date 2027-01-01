@@ -10,15 +10,15 @@
 typedef int s32;
 
 extern int func_088A6024(int i, char *v);
-extern s32 func_088A4B5C(s32);
+extern s32 func_088A4B5C(char *);
 extern s32 func_088A4BC4(s32);
 extern s32 func_088A4BE8(s32);
 extern s32 func_088A4BF0(s32, char *);
 extern s32 func_088A4CB0(void *, void *, s32);
 extern s32 func_088A59C4(void *);
-extern s32 func_088A6014(s32);
+extern s32 func_088A6014(void *);
 
-void func_0889EC78(s32 arg0) {
+void func_0889EC78(char *arg0) {
     func_088A4B5C(arg0);
 }
 
@@ -34,7 +34,7 @@ void func_0889EC90(s32 arg0, char *arg1) {
     func_088A4BF0(arg0, arg1);
 }
 
-void func_0889EC98(s32 arg0) {
+void func_0889EC98(void *arg0) {
     func_088A6014(arg0);
 }
 

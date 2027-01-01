@@ -11,7 +11,7 @@ typedef float f32;
 
 extern "C" {
 extern void func_09AACC58_game_task(char *);
-extern void func_09C60CA0(char *, s32, s32, s32, s32, f32);
+extern void func_09C60CA0(char *, s32, s32, s32, Vec *, f32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 void func_09AACB88_game_task(Unk09A652A0 *obj, s32 arg1);
 }

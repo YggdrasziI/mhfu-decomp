@@ -22,7 +22,7 @@ typedef struct {
     float unk4C;
     float unk50;
     float unk54;
-    s32 (*unk58)(s32, s32, s32);
+    s32 (*unk58)(s32, void *, s32);
     s32 unk5C;
     void (*unk60)(s32, s32);
     s32 unk64;

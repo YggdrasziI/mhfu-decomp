@@ -16,7 +16,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09AACC58_game_task(char *);
 extern s16 func_09AACCF8_game_task(char *, s16);
 extern void func_09A6FB78_game_task(Unk09A652A0 *);
-extern void func_09C60CA0(char *, s32, s32, s32, s32, f32);
+extern void func_09C60CA0(char *, s32, s32, s32, Vec *, f32);
 extern void func_09AAC790_game_task(char *);
 
 /* func_09AAC870_game_task: when the object belongs to the local player

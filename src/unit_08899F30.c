@@ -23,8 +23,8 @@ typedef struct {
     U2 b;
 } Rec;
 
-extern s32 func_0889CE10(Unk09A0B544 *, Rec *);
-extern s32 func_088B3DE4(s32, Unk088B7078_Fn, void *);
+extern char *func_0889CE10(Unk09A0B544 *, Rec *);
+extern s32 func_088B3DE4(char *, Unk088B7078_Fn, void *);
 extern void func_0889A828(Unk088B7078_4);
 
 void func_08899F30(Unk09A0B544 *arg0, Rec *arg1) {

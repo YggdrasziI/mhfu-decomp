@@ -17,7 +17,8 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern "C" void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern "C" u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
-extern "C" s32 func_09B63140_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
+struct Unk089BD318; /* unk_lists.h */
+extern "C" Unk089BD318 *func_09B63140_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 extern "C" Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern "C" s32 func_09AF4340_game_task(Unk09AC46B0 *, UnkObj_A *, Unk089BC368_790 *);
 extern "C" void func_09AD0F70_game_task(Unk09AC46B0 *, u8, u8);

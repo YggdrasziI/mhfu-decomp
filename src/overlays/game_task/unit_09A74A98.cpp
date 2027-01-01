@@ -27,7 +27,7 @@ extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern void func_088D2894(Unk089BB330 *);
 extern u8 func_08857C2C(Unk089CC438 *);
-extern s32 func_09C3E598(Unk09D1A060 *, Unk089BB330 *, char *, char *, f32 *, char *, s32);
+extern s32 func_09C3E598(Unk09D1A060 *, Unk089BB330 *, char *, char *, f32 *, char *, s32 *);
 extern void func_08865BD0(Unk089BB330 *);
 
 void Unk089BB330::vfunc_40() {

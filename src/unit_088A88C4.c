@@ -6,6 +6,6 @@
 
 #include "unk_peer.h"
 
-s32 func_088A88C4(Session *arg0, s32 arg1, s32 arg2) {
+s32 func_088A88C4(Session *arg0, s32 arg1, void *arg2) {
     return arg0->unk140(arg1, arg2, arg0->unk144);
 }

@@ -17,7 +17,7 @@ typedef struct {
     s32 count;
     s32 cache;
     s32 (*alloc)(s32, s32);
-    s32 (*release)(s32, s32);
+    s32 (*release)(s32, void *);
     s32 rest[6];
 } FontLibParams;
 
@@ -39,7 +39,7 @@ typedef struct {
 
 extern Unk09AA95E8 D_09AA95E8_download_task;
 extern s32 func_09A69B48_download_task(s32, s32);
-extern s32 func_09A69B50_download_task(s32, s32);
+extern s32 func_09A69B50_download_task(s32, void *);
 extern void func_09A97748_download_task(s32, AllocArg *);
 extern void func_09A685C0_download_task(void);
 extern s32 D_09AA95E0_download_task;

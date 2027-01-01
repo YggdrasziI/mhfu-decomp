@@ -5,8 +5,8 @@
 typedef unsigned short u16;
 #include "unk_lobby.h"
 
-extern int func_09A7B720_lobby_task(Unk09B22D70 *a0, int a1, u16 a2);
+extern char *func_09A7B720_lobby_task(Unk09B22D70 *a0, int a1, u16 a2);
 
-int func_09A7B7A0_lobby_task(Unk09B22D70 *a0, u16 a1) {
+char *func_09A7B7A0_lobby_task(Unk09B22D70 *a0, u16 a1) {
     return func_09A7B720_lobby_task(a0, 1, a1);
 }

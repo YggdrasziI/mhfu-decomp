@@ -24,7 +24,7 @@ extern UnkRec28_B *D_09C05D18_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

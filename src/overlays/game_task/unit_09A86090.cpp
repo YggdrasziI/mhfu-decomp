@@ -16,7 +16,7 @@ struct Vec4 {
 
 extern "C" {
 extern Unk09D1A060 *D_09D1A060_game_sub;
-extern s32 func_09C3E598(Unk09D1A060 *, Unk09A652A0 *, char *, char *, f32 *, char *, s32);
+extern s32 func_09C3E598(Unk09D1A060 *, Unk09A652A0 *, char *, char *, f32 *, char *, s32 *);
 
 void func_09A86090_game_task(Unk089BB330 *o);
 }

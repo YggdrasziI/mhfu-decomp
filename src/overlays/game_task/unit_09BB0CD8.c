@@ -10,7 +10,7 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-extern void func_09C60CA0(UnkObj_A *, s32, s32, s32, s32, f32);
+extern void func_09C60CA0(UnkObj_A *, s32, s32, s32, Vec *, f32);
 
 void func_09BB0CD8_game_task(UnkObj_A *o, u8 kind) {
     if (o->unk298 != 4 && o->unk298 != 3) {

@@ -12,7 +12,7 @@ typedef unsigned char u8;
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern s32 func_09B63140(Unk09C18FD0 *, UnkObj_A *, s32);
+extern void *func_09B63140(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09D1E330_em33(Unk089BB894 *);
 void func_09D1B618_em33(Unk089BB894 *p);
 }

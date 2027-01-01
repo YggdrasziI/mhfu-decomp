@@ -39,7 +39,7 @@ extern char D_08938478;
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_0882FA24(Unk0882F580_1 *, char *, s32, s16, s16);
+extern void func_0882FA24(Unk0882F580_1 *, char *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Unk0882F580_1 *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Unk0882F580_1 *, u16, u16, s32, s32);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
@@ -70,7 +70,7 @@ void func_0881A30C(Unk089CBBEC *arg0) {
     char *t1;
 
     sprintf(text, &D_0893854C, func_0885151C(D_089CC438, D_089AC608));
-    func_0882FA24(&b1, &D_0893B0A4, 1, 0, 0);
+    func_0882FA24(&b1, &D_0893B0A4, (char *)1, 0, 0);
     if (arg0->unk5A8 == 0) {
         return;
     }
@@ -90,7 +90,7 @@ void func_0881A30C(Unk089CBBEC *arg0) {
         }
         func_088915B0(D_08A631A8, b1.unkC, y, c, &D_08938478, s);
     }
-    func_0882FA24(&b2, &D_0893B0B8, 1, 0, 0);
+    func_0882FA24(&b2, &D_0893B0B8, (char *)1, 0, 0);
     func_0882F580(arg0, &b2, &D_08938580, -1, 0xFF, 0);
     func_088920A8(D_08A631A8, b2.unk24, (s16)b2.unk26,
                   func_0885151C(D_089CC438, D_089AC630[(arg0->unk5A8->unk7 & 1) ? 2 : 0]),

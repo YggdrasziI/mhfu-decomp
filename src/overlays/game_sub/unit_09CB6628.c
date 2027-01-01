@@ -12,16 +12,19 @@
  * parameter; the store is forwarded as a fresh `andi` at each use.
  */
 
+#include "unk_vec.h"
+
 typedef unsigned char u8;
+typedef short s16;
 typedef int s32;
 
 extern u8 D_09D1A0C0_game_sub;
 extern u8 D_09D1A0C8_game_sub[];
-extern s32 D_09D1A0E8_game_sub;
-extern s32 D_09D1A0F0_game_sub;
-extern s32 D_09D1A0F8_game_sub;
+extern Vec *D_09D1A0E8_game_sub;
+extern s16 *D_09D1A0F0_game_sub;
+extern u8 *D_09D1A0F8_game_sub;
 
-void func_09CB6628_game_sub(u8 n, s32 a, s32 b, s32 c)
+void func_09CB6628_game_sub(u8 n, Vec *a, s16 *b, u8 *c)
 {
     s32 i;
 

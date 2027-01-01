@@ -15,11 +15,11 @@ extern void func_09A8CE88_download_task(char **, char *, s32, s32);
 extern void func_09A8DAA0_download_task(char *);
 
 s32 func_09A89F30_download_task(char **src, char *text) {
-    func_09A8CE88_download_task(src, (char *)((u8 *)D_09AAE4D0_download_task->unkF540), 0x100, 0);
+    func_09A8CE88_download_task(src, D_09AAE4D0_download_task->unkF540, 0x100, 0);
     if (*(u8 *)&D_09AAE4D0_download_task->unkF540[0] == 0) {
         return 0;
     }
     D_09AAE4D0_download_task->unk180 = 3;
-    func_09A8DAA0_download_task((char *)((u8 *)D_09AAE4D0_download_task->unkF540));
+    func_09A8DAA0_download_task(D_09AAE4D0_download_task->unkF540);
     return 0;
 }

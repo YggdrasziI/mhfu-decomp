@@ -33,7 +33,7 @@ extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern void func_09B63E40(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
 extern void func_09B64140(Unk09C18FD0 *, Unk09AC46B0 *, Vec *, s32);
 extern void func_09B658B8(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
-extern void func_09C6F068(f32, Unk09AC46B0 *, s32, s32, s32, s32);
+extern void func_09C6F068(f32, Unk09AC46B0 *, s32, s32, s32, void *);
 extern void func_09C6F370(Unk09AC46B0 *, s32, s32, f32);
 extern void func_09C79370(f32, Unk09AC46B0 *, u8, u8);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);

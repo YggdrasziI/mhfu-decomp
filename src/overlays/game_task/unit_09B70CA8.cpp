@@ -66,7 +66,7 @@ extern Mtx *func_08865F68(UnkObj_A *, s16);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09C75958(Vec *, u8, f32);
 extern void func_09C6BA08(Unk089BD3A0 *, s32, s32);
-extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09B64200_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32, u16);
 }
 

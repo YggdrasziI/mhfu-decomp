@@ -12,13 +12,13 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk09CFB798 *D_09CFB798_game_sub;
-extern s32 D_09B078C0_lobby_task[];
-extern s32 D_09B078D8_lobby_task[];
+extern u16 *D_09B078C0_lobby_task[];
+extern u16 *D_09B078D8_lobby_task[];
 
 extern u8 func_09C19080(Unk09CFB798 *, u16);
 
 /* Table word of the progress rank 0-3, one table for each value (zero or not) of the player's +0x4E0. */
-s32 func_09AA1880_lobby_task(Unk09B23698 *arg0) {
+u16 *func_09AA1880_lobby_task(Unk09B23698 *arg0) {
     char **obj = (char **)arg0;
     s32 r;
 

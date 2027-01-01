@@ -21,7 +21,7 @@ typedef struct {
 
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
-extern void func_088D893C(s32);
+extern void func_088D893C(Unk088CE05C *);
 extern void func_09A7E758_lobby_task(Unk09B23698 *);
 extern s32 func_09A7E7B8_lobby_task(Unk09B23698 *);
 extern void func_09A7FC50_lobby_task(Unk09B23698 *);
@@ -64,7 +64,7 @@ void func_09A7E5E8_lobby_task(Unk09B23698 *arg0) {
         }
         break;
     case 4:
-        func_088D893C(*(s32 *)&arg0->unk0);
+        func_088D893C((Unk088CE05C *)arg0->unk0);
         func_09A7E758_lobby_task(arg0);
         break;
     }

@@ -6,8 +6,8 @@
 
 typedef int s32;
 
-extern s32 strlen(s32);
+extern s32 strlen(char *);
 
-s32 func_08890F68(Unk08A631A8 *arg0, s32 arg1) {
+s32 func_08890F68(Unk08A631A8 *arg0, char *arg1) {
     return strlen(arg1);
 }

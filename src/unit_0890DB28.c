@@ -11,13 +11,13 @@
 typedef int s32;
 
 typedef struct {
-    s32 unk0;
+    void *unk0;
     char *unk4;
 } Pair;
 
 extern Pair D_09A5F120[];
 
-s32 func_0890DB28(s32 arg0, char *arg1) {
+s32 func_0890DB28(void *arg0, char *arg1) {
     s32 i;
     Pair *p;
 

@@ -15,13 +15,13 @@ typedef struct Node {
     char pad0[0x4];
     struct Node *next;
     char pad8[0x4];
-    s32 id;
+    void *id;
     char pad10[0x10];
     u32 flags;
     u8 state;
 } Node;
 
-s32 func_09C33678_game_sub(Unk09D19760 *p, s32 id) {
+s32 func_09C33678_game_sub(Unk09D19760 *p, void *id) {
     Node *n;
     Node *next;
 

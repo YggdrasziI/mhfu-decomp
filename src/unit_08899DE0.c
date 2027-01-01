@@ -9,12 +9,12 @@ typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-extern int memcpy(char *, s32, s32);
+extern int memcpy(char *, char *, s32);
 extern int memset(char *, s32, s32);
 extern void func_0889A700(Unk088B7078_4);
 extern int func_088B3A68(char *, char *, Unk088B7078_Fn, void *);
 
-void func_08899DE0(Unk09A0B544 *arg0, s8 arg1, s32 arg2) {
+void func_08899DE0(Unk09A0B544 *arg0, s8 arg1, char *arg2) {
     arg0->unk12C0 = (s32) (arg0->unk12C0 | 0x100);
     if (arg2 != 0) {
         memcpy(arg0->unk12A8, arg2, 0x12);

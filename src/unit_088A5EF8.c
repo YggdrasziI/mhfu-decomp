@@ -8,8 +8,8 @@ typedef int s32;
 extern s32 D_09A0B564;
 extern s32 D_09A0B568;
 extern char D_09A0EB54;
-extern int memcpy(char *, s32, s32);
-extern s32 func_088A4654(s32, char *, s32);
+extern int memcpy(char *, char *, s32);
+extern char *func_088A4654(s32, char *, s32);
 extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 

@@ -22,7 +22,7 @@ extern s16 D_09C050E0_game_task[];
 extern char D_09C04F78_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09D1A060 *D_09D1A060_game_sub;
-extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09C59338(s16, u8, u8, Vec *, f32);
 extern void func_09C6F4B8(Vec *, s32, f32);
 extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);

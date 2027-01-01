@@ -15,7 +15,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct {
-    char *name;
+    s32 price;
     char *text;
     s16 state;
     u16 kind;
@@ -81,12 +81,12 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void *memset(void *, int, unsigned int);
 extern u16 func_088506A4(Unk089CC438 *);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
-extern char *func_0885CB98(Unk08A62C54 *, u8, u16);
+extern s32 func_0885CB98(Unk08A62C54 *, u8, u16);
 extern s32 func_0885CCD0(Unk08A62C54 *, u16);
 extern s32 func_0885DC30(Unk08A62C54 *, Rec *);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern u8 func_09A800E0_lobby_task(Menu *, char *);
+extern u8 func_09A800E0_lobby_task(Menu *, u32);
 extern u16 *func_09AA17F0_lobby_task(Menu *);
 extern u16 *func_09AA1880_lobby_task(Menu *);
 
@@ -144,11 +144,11 @@ void func_09AA03E0_lobby_task(Unk09B23698 *arg0) {
         }
         if ((1 << ((Unk088CE05C *) obj->unk0)->unk4E0) & (u8)func_0885DC30(D_08A62C54, &rec)) {
             e->text = func_0885C968(D_08A62C54, rec.kind, rec.id);
-            e->name = func_0885CB98(D_08A62C54, rec.kind, rec.id);
+            e->price = func_0885CB98(D_08A62C54, rec.kind, rec.id);
             e->state = 0;
             e->kind = rec.kind;
             e->id = rec.id;
-            if (func_09A800E0_lobby_task(obj, e->name) == 0 || full == 1) {
+            if (func_09A800E0_lobby_task(obj, e->price) == 0 || full == 1) {
                 e->state = 1;
             }
             n++;

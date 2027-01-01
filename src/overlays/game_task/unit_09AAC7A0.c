@@ -9,7 +9,7 @@
 typedef int s32;
 typedef float f32;
 
-extern void func_09C60CA0(UnkObj_A *, s32, s32, s32, s32, f32);
+extern void func_09C60CA0(UnkObj_A *, s32, s32, s32, Vec *, f32);
 extern void func_09AAC790_game_task(UnkObj_A *);
 
 void func_09AAC7A0_game_task(UnkObj_A *obj) {

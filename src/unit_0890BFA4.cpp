@@ -10,8 +10,8 @@
 
 typedef int s32;
 extern "C" {
-extern void free(s32);
-void func_0890BFA4(s32 arg0) throw() {
+extern void free(void *);
+void func_0890BFA4(void *arg0) throw() {
     free(arg0);
 }
 }

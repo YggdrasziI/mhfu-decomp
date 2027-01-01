@@ -20,12 +20,12 @@ extern Unk09A4F060 *D_09A4F060;
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern s32 func_088C72B0(Unk09A4F060 *, char *);
+extern Unk09A4F060_0_30 *func_088C72B0(Unk09A4F060 *, char *);
 }
 
 s32 Unk09A44C5C::func_09A631A8_game_task() {
     Unk088CE05C *e;
-    s32 r;
+    Unk09A4F060_0_30 *r;
 
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
         return 0;

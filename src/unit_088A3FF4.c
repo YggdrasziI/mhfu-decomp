@@ -5,9 +5,9 @@
 
 typedef int s32;
 
-extern s32 D_09A0E38C;
+extern void *D_09A0E38C;
 
-s32 func_088A3FF4(s32 arg0) {
+s32 func_088A3FF4(void *arg0) {
     D_09A0E38C = arg0;
     return 0;
 }

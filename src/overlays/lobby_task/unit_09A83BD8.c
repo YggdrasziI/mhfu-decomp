@@ -75,7 +75,7 @@ extern u8 func_088303A0(Unk089CBBEC *, u8);
 extern void func_08831338(Unk089CBBEC *, s16, s16, u16, u16, s32, s32, u8, u8);
 extern void func_088380B4(Unk089CBBEC *, s16, s16, s16, s16);
 extern void func_08838458(Unk089CBBEC *, u16, u16, u16, u16);
-extern void func_08838640(Unk089CBBEC *, s32, s16, s16, s32);
+extern void func_08838640(Unk089CBBEC *, char *, s16, s16, s32);
 extern u16 func_088506A4(Unk089CC438 *);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern s32 func_0885C83C(Unk08A62C54 *, u8, u16);
@@ -232,7 +232,7 @@ void func_09A83BD8_lobby_task(Obj *p) {
             func_08825EE8(D_089CBBEC, p->unk52, p->unk5E, pos[10].x, pos[10].y, p->unk36 | 0x10, 0);
             break;
         case 2:
-            func_08838640(D_089CBBEC, p->unk0, pos[18].x, pos[18].y, p->unk36);
+            func_08838640(D_089CBBEC, *(char **)&p->unk0, pos[18].x, pos[18].y, p->unk36);
             break;
         }
     }

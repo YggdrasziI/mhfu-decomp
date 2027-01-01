@@ -60,7 +60,7 @@ extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern s32 func_09C397D8(Unk09D1A060 *, f32 *, Vec *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern u8 func_09C3E040(Unk09D1A060 *, Vec *, Vec *, Vec *);
-extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09C5B9C8(Vec *, s32, s32, f32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
 extern void func_09C7F280(UnkObj_A *, s16, s32, s32);

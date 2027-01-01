@@ -3,7 +3,7 @@
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_09A0FD80;
+extern void *D_09A0FD80;
 extern char *D_09A0FD84[16];
 
 s32 func_088A5FC0(void) {

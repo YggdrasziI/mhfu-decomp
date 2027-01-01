@@ -3,9 +3,11 @@
  */
 typedef int s32;
 
-extern char D_09B895E0_download_task[];
-extern s32 func_088AD4EC(char *, s32, s32);
+#include "unk_types_boot.h"
 
-s32 func_09A940D8_download_task(s32 addr, s32 size) {
-    return func_088AD4EC(D_09B895E0_download_task, addr, size);
+extern Unk088AD1EC_0 D_09B895E0_download_task;
+extern char *func_088AD4EC(Unk088AD1EC_0 *, char *, s32);
+
+char *func_09A940D8_download_task(char *addr, s32 size) {
+    return func_088AD4EC(&D_09B895E0_download_task, addr, size);
 }

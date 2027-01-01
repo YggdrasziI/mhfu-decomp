@@ -42,7 +42,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 }
 
 s32 func_09CAD0F8_game_sub(s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, Vec *v0, Vec *v1,
-                           Vec *v2, s32 e, s32 f, s32 g, s32 h) {
+                           Vec *v2, char *e, char *f, char *g, char *h) {
     Unk089BE070 *o;
     Unk09D19760 *p;
     Node *n;
@@ -57,10 +57,10 @@ s32 func_09CAD0F8_game_sub(s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, Vec *v0
     vec_copy(&o->unkA0, v0);
     vec_copy(&o->unk70, v1);
     vec_copy(&o->unkC0, v2);
-    *(s32 *)&o->unkF0 = e;
-    *(s32 *)&o->unkF8 = f;
-    *(s32 *)&o->unkFC = g;
-    *(s32 *)&o->unk10C = h;
+    o->unkF0 = e;
+    o->unkF8 = f;
+    o->unkFC = g;
+    o->unk10C = (Unk089BE070_10C *)h;
     p = D_09D19760_game_sub;
     n = (Node *)o;
     n->prev = 0;

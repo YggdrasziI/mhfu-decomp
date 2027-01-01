@@ -9,7 +9,7 @@ extern s32 func_088A4004(s32, void *);
 
 extern s32 D_09A0E384;
 extern s32 D_09A0E388;
-extern s32 D_09A0E38C;
+extern void *D_09A0E38C;
 extern char D_089B2590[];
 extern char D_089B25A4[];
 extern char D_089B25AC[];

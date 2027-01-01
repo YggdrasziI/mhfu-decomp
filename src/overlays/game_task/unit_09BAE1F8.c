@@ -14,7 +14,7 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern u8 func_088D6A1C(Unk09A652A0 *, u8);
-extern void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, s32, f32);
+extern void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, Vec *, f32);
 
 void func_09BAE1F8_game_task(Unk09A652A0 *p, s16 add) {
     if (p->unk1E8 == 7) {

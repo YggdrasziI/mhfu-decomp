@@ -5,13 +5,13 @@
 
 typedef int s32;
 
-extern s32 D_09A0FD80;
+extern void *D_09A0FD80;
 
 s32 func_088A600C(void) {
     return 0;
 }
 
-s32 func_088A6014(s32 arg0) {
+s32 func_088A6014(void *arg0) {
     D_09A0FD80 = arg0;
     return 0;
 }

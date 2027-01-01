@@ -15,7 +15,7 @@ extern Unk08A62C7C *D_08A62C7C;
 
 extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
 extern void func_09A703A8_game_task(char *);
-extern void func_09C60CA0(char *, s32, s32, s32, s32, float);
+extern void func_09C60CA0(char *, s32, s32, s32, Vec *, float);
 extern void func_09A77750_game_task(Unk089BB330 *, u8);
 
 void func_09A7A0E8_game_task(Unk089BB330 *p) {

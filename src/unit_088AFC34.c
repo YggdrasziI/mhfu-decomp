@@ -18,9 +18,9 @@ extern Unk09A1FDE0 D_09A1FDE0;
 extern int memcmp(void *, void *, int);
 extern int memcpy(void *, void *, s32);
 extern int memmove(void *, void *, s32);
-extern s32 func_088AD87C(void *, char *, u16 *, void *, s16);
+extern s32 func_088AD87C(s32, char *, u16 *, void *, s16);
 
-u8 *func_088AFC34(void *arg0, s32 arg1, s32 *arg2) {
+u8 *func_088AFC34(s32 arg0, s32 arg1, s32 *arg2) {
     u16 type;
     char from[0x12];
     s8 any[6] = {-1, -1, -1, -1, -1, -1};

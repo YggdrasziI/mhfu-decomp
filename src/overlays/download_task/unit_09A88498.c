@@ -8,6 +8,6 @@ typedef signed char s8;
 
 extern s8 D_09AAE4C8_download_task;
 
-void func_09A88498_download_task(s32 arg0) {
+void func_09A88498_download_task(char *arg0) {
     D_09AAE4C8_download_task = 0;
 }

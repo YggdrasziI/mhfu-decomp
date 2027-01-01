@@ -173,7 +173,7 @@ extern u8 func_09A872D8_game_task(Unk089BB330 *);
 extern s32 func_09C3E598(Unk09D1A060 *, Unk09A652A0 *, char *, char *, f32 *, char *, s32 *);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_09C60E48(Unk09A652A0 *, s32, u8, Vec *, f32);
-extern void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, s32, f32);
+extern void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, Vec *, f32);
 
 void func_09A7A228_game_task(Unk089BB330 *o) {
     f32 zero = 0.0f;

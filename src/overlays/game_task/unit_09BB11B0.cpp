@@ -33,7 +33,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088D2B90(UnkObj_A *, Vec *, s16);
 extern void func_09B64140_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern void func_09C79288(Vec *, s32, s32, f32);
-extern void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, s32, f32);
+extern void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, Vec *, f32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline s32 is_local(Unk09A652A0 *o) {

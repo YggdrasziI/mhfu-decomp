@@ -40,7 +40,7 @@ extern float D_089AF998[];
 extern float D_089AF9A8[];
 extern s32 D_089AF9B8[];
 
-extern void func_08852618(Unk089CC438 *, s32, float *, float);
+extern void func_08852618(Unk089CC438 *, char *, float *, float);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern char *func_088CF1B0(Unk088CE05C *, s32, s32);
 extern char *func_088CF1E0(Unk088CE05C *, s32, s32);
@@ -413,7 +413,7 @@ void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
                     state->b[0] = arg1;
                     state->h[1] = 0;
                 }
-                func_08852618(D_089CC438, val, &state->f[1], (float) state->h[1]);
+                func_08852618(D_089CC438, (char *)val, &state->f[1], (float) state->h[1]);
                 if (state->h[1] != 0xFFFF) {
                     state->h[1]++;
                 } else {
