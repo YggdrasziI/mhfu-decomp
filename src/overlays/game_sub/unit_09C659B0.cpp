@@ -22,7 +22,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 
 void Unk089BDC88::vfunc_14() {
     Unk09AC46B0 *obj;
-    Unk09D19760_19BC0 **list;
+    Unk089BDC88_70 *q;
     s32 i;
     Unk09D19760_19BC0 *e;
 
@@ -30,7 +30,7 @@ void Unk089BDC88::vfunc_14() {
     if ((u8)func_08865BAC(obj) == 0) {
         return;
     }
-    list = (Unk09D19760_19BC0 * *)&this->unk70;
+    q = &this->unk70;
     switch (this->unk24) {
     case 0:
         switch (this->unk29) {
@@ -60,8 +60,8 @@ void Unk089BDC88::vfunc_14() {
         if ((s32)(((u32)obj->unk4 & 4) != 0) == 1) {
             break;
         }
-        for (i = 0; i < 3; i++, list++) {
-            e = list[20];
+        for (i = 0; i < 3; i++) {
+            e = q->unk50[i];
             if (e != 0) {
                 if (i != 2 || this->unk2B != 0) {
                     func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e, &e->unk10, 0);
@@ -94,8 +94,8 @@ void Unk089BDC88::vfunc_14() {
         }
         break;
     case 5:
-        for (i = 0; i < 3; i++, list++) {
-            e = list[20];
+        for (i = 0; i < 3; i++) {
+            e = q->unk50[i];
             if (e != 0) {
                 func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)e, &e->unk10, 0);
             }
