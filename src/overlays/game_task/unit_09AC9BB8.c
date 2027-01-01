@@ -208,7 +208,7 @@ static inline f32 yaw_of(Vec *out, UnkObj_A_80_110 *m) {
         Vec out;                                                               \
         UnkObj_A_80_110 *m;                                                    \
         func_08865F24(o, P, K);                                             \
-        m = func_0886421C((UnkObj_A_80 *)((char *)o + 0x80), K);                                \
+        m = func_0886421C(&o->unk80, K);                                            \
         vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);                                   \
         to_world(&v, &out, (char *)m->unkD0);                                          \
         ang = (u16)((u16)(s32)(0.5f + 65536.0f * yaw_of(&out, m) / 6.2831855f) + 0x4000); \

@@ -10,23 +10,7 @@ typedef float f32;
 
 #include "unk_lists.h"
 #include "unk_records.h"
-
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 b1E8;
-    char pad1E9[0x1F4 - 0x1E9];
-    s32 ang;        /* 0x1F4 */
-    char pad1F8[0x220 - 0x1F8];
-    f32 scale;      /* 0x220 */
-    char pad224[0x2B8 - 0x224];
-    u8 b2B8;
-    char pad2B9[0x2CC - 0x2B9];
-    f32 f2CC;
-    char pad2D0[0x582 - 0x2D0];
-    u8 b582;
-    char pad583[0x638 - 0x583];
-    s32 flags638;
-} Owner;
+#include "unk_objects.h"
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -64,16 +48,16 @@ static inline void set_pm(Unk089BF2EC *o) {
 }
 
 void Unk089BF2EC::vfunc_1C() {
-    Owner *owner;
+    UnkObj_A *owner;
     f32 s;
 
-    this->unk10.y = ((Owner *)this->unkC)->f2CC;
+    this->unk10.y = this->unkC->unk2CC;
     this->unk38 = 0;
     this->unk3A = 0;
-    owner = ((Owner *)this->unkC);
-    s = owner->scale / D_09BB89B0_game_task[owner->b1E8].unk40[0];
+    owner = this->unkC;
+    s = owner->unk220.x / D_09BB89B0_game_task[owner->unk1E8].unk40[0];
     vec_set(&this->unk60, s, s, s, 0.0f);
-    if (owner->b2B8 & 1) {
+    if (owner->unk2B8 & 1) {
         vec_scale(&this->unk60, 0.8f);
     }
     this->vfunc_20();

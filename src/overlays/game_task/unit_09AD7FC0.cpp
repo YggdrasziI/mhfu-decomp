@@ -10,11 +10,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct G {
-    char pad[0x5C2];
-    u8 a[1];
-} G;
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 
@@ -34,8 +29,8 @@ void func_09AD7FC0_game_task(Unk09AC46B0 *p, u16 mask) {
     }
     p->unk774 |= mask;
     {
-        G *g = (G *)(char *)D_08A62C7C;
+        Unk08A62C7C *g = D_08A62C7C;
         s32 b = *(u8 *)&p->unk774;
-        g->a[p->unk1E8] |= b;
+        g->unk5C2[p->unk1E8] |= b;
     }
 }

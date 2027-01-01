@@ -1,4 +1,5 @@
 #include "unk_lists.h"
+#include "unk_objects.h"
 
 /* unit_09D21188: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D21188_em75.
@@ -11,13 +12,6 @@ typedef int s32;
 typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Owner {
-    char pad0[0x1F4];
-    s32 angle;
-    char pad1F8[8];
-    Vec pos;
-} Owner;
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -50,8 +44,8 @@ static inline void set_pm(Unk089BF29C *o) {
 }
 
 void Unk089BF29C::vfunc_1C() {
-    vec_set(&this->unk70, 0.0f, ANG(((Owner *)this->unkC)->angle), 0.0f, 0.0f);
-    vec_copy(&this->unk10, &((Owner *)this->unkC)->pos);
+    vec_set(&this->unk70, 0.0f, ANG(this->unkC->unk1F4), 0.0f, 0.0f);
+    vec_copy(&this->unk10, &this->unkC->unk200);
     (this)->vfunc_20();
     set_pm(this);
 }

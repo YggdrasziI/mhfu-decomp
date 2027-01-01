@@ -7,16 +7,12 @@
  * 12 bytes, 8-aligned. Names are hypotheses read from the code.
  */
 #include "unk_lists.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Owner {
-    char pad0[0x324];
-    u16 h324;
-} Owner;
 
 extern Unk09D19760 *D_09D19760_game_sub;
 
@@ -29,7 +25,7 @@ static inline void set_pm(Unk089BF38C *o) {
 
 void Unk089BF38C::vfunc_1C() {
     this->unk3A = 0;
-    this->unk60 = ((Owner *)this->unkC)->h324;
+    this->unk60 = this->unkC->unk324[0];
     this->unk64 = this->unk2C;
     this->unk6C = this->unk30;
     this->unk68 = &D_09D19760_game_sub->unk19040[0];

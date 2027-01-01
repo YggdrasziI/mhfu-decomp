@@ -81,7 +81,7 @@ void Unk089BAA6C::func_09A5F280_cont_task() {
 
     D_089CC438->unk1C += 1;
     g = (Unk089CC438 *)D_089CBBEC;
-    *(u8 *)&g->unk4A0.unk68[22] = 9;
+    ((Unk089CBBEC *)g)->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8((Unk089CBBEC *)g);
     switch (this->unk1C) {

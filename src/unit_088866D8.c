@@ -18,7 +18,7 @@ loop_1:
         return var_v0;
     }
     var_v0 += 1;
-    var_a0 += 0x10;
+    var_a0 += sizeof(Unk08A62D94_30);
     if (var_v0 >= 0x15) {
         return -1;
     }

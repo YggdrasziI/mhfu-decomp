@@ -13,16 +13,12 @@
  */
 #include "unk_nodes.h"
 #include "unk_lists.h"
+#include "unk_objects.h"
 
 #pragma opt_rebuildconditionals off
 
 typedef unsigned char u8;
 typedef int s32;
-
-typedef struct Owner {
-    char pad0[0x1D7];
-    u8 b1D7; /* 0x1D7 */
-} Owner;
 
 static inline bool is_flag2(Unk09D19760_19030_0 *o) {
     return (o->unk48 & 2) != 0;
@@ -35,7 +31,7 @@ static inline bool is_clear(Unk09D19760_19030_0 *o) {
 s32 Unk089BDFD0::func_09CA6828_game_sub()
 {
     if (is_clear(this) != 0) {
-        if (((Owner *)this->unkC)->b1D7 == 3) {
+        if (this->unkC->unk1D7 == 3) {
             return 0;
         }
         return 1;
