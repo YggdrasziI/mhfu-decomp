@@ -369,6 +369,7 @@ _fstat_r = 0x0880AD50; // type:func size:0x74
 __sfvwrite = 0x0880ADC4; // type:func size:0x480
 _fwalk = 0x0880B244; // type:func size:0x124
 __getreent = 0x0880B368; // type:func
+_getmodreent = 0x0880C5A0; // type:func (the name it prints, string at 0x089104F4)
 _lseek_r = 0x0880B494; // type:func size:0x78
 __smakebuf = 0x0880B50C; // type:func size:0x1A8
 malloc = 0x0880B6B4; // type:func size:0x2C

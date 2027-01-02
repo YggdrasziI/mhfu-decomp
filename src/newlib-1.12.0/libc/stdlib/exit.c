@@ -1,5 +1,5 @@
 /* Changed for this project from newlib 1.12.0 (notes/PROVENANCE.md):
- * the original code takes the reent of func_0880C5A0 and does not call __cleanup. */
+ * the original code takes the reent of _getmodreent and does not call __cleanup. */
 
 /*
  * Copyright (c) 1990 Regents of the University of California.
@@ -51,7 +51,7 @@ Supporting OS subroutines required: <<_exit>>.
 #include <stdlib.h>
 #include <unistd.h>	/* for _exit() declaration */
 #include <reent.h>
-extern struct _reent *func_0880C5A0 (void);
+extern struct _reent *_getmodreent (void);
 
 #ifndef _REENT_ONLY
 
@@ -86,7 +86,7 @@ _DEFUN (exit, (code),
           p->_fns[n] ();
     }
 #else
-  p = func_0880C5A0 ()->_atexit;
+  p = _getmodreent ()->_atexit;
   while (p)
     {
       args = & p->_on_exit_args;

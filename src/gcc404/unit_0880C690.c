@@ -5,7 +5,7 @@
  */
 
 /* func_0880C690: stores key at 0x37C of reent and enters the pair in the chained
- * table at D_089CBADC that func_0880C5A0 reads (32 slots per node), with interrupts
+ * table at D_089CBADC that _getmodreent reads (32 slots per node), with interrupts
  * suspended; a new node when every slot of this rank is taken. Returns -1 if the key
  * is already there, 0 otherwise. */
 

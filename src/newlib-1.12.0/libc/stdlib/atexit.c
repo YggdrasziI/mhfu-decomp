@@ -1,5 +1,5 @@
 /* Changed for this project from newlib 1.12.0 (notes/PROVENANCE.md):
- * the original code takes the reent of func_0880C5A0, suspends the interrupts instead of
+ * the original code takes the reent of _getmodreent, suspends the interrupts instead of
  * taking a lock and calls _malloc_r. */
 
 /*
@@ -63,7 +63,7 @@ Supporting OS subroutines required: <<close>>, <<fstat>>, <<isatty>>,
  * Register a function to be performed at exit.
  */
 
-extern struct _reent *func_0880C5A0 (void);
+extern struct _reent *_getmodreent (void);
 extern int sceKernelCpuSuspendIntr (void);
 extern void sceKernelCpuResumeIntr (int);
 
@@ -77,7 +77,7 @@ _DEFUN (atexit,
   int s;
 
   s = sceKernelCpuSuspendIntr ();
-  r = func_0880C5A0 ();
+  r = _getmodreent ();
   if ((p = r->_atexit) == NULL)
     r->_atexit = p = &r->_atexit0;
   if (p->_ind >= _ATEXIT_SIZE)

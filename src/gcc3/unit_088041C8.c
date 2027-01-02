@@ -3,17 +3,15 @@
  * Ends the program: stops and unloads its modules, with a kernel message on
  * one path.
  * Bounds (hypothesis): 1 function between code still in assembly. Sony GCC 3.3.3
- * (decomp.toml [compiler.dirs."src/gcc3"]).
+ * (decomp.toml [compiler.dirs."src/gcc3"]). .rodata: 0x0890F900-0x0890F934.
  */
 
 typedef int s32;
 
-extern s32 func_0880C5A0(void) __attribute__((weak));
+extern s32 _getmodreent(void) __attribute__((weak));
 extern s32 __getreent(void);
 extern void _reclaim_reent(s32);
 extern s32 func_0880C7E0(s32);
-extern char D_0890F900[];
-extern char D_0890F908[];
 extern int sceKernelPrintf(const char *, ...);
 extern s32 sceKernelExitThread(s32);
 extern s32 sceKernelGetModuleId(void);
@@ -25,10 +23,10 @@ void _exit(s32 arg0) {
     s32 id;
     int status;
 
-    if (func_0880C5A0 != 0) {
-        id = func_0880C5A0();
+    if (_getmodreent != 0) {
+        id = _getmodreent();
         if (id != __getreent()) {
-            sceKernelPrintf(D_0890F908, D_0890F900);
+            sceKernelPrintf("libc:%s: should be called from main thread\n", __FUNCTION__);
             sceKernelExitThread(arg0);
         }
         _reclaim_reent(id);

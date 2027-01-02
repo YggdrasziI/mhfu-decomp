@@ -2810,6 +2810,9 @@ segments:
       - [0x10CF34, rodata, sceresident]   # .rodata.sceModuleInfo, .rodata.sceResident
       - [0x10D22C, rodata, scenid]        # .rodata.sceNid
       - [0x10DEAC, data, data]            # .data
+      - { start: 0x10DEB4, type: .rodata, name: gcc3/unit_088041C8, linker_section_order: .data }
+      - [0x10DEE8, .data, gcc3/unit_088045C8]
+      - { start: 0x10DEEC, type: .rodata, name: gcc3/unit_08804290, linker_section_order: .data }
       - { start: 0x10DEF8, type: .rodata, name: newlib-1.12.0/libm/math/e_rem_pio2, linker_section_order: .data }
       - { start: 0x10E0D4, type: .rodata, name: newlib-1.12.0/libm/math/ef_pow, linker_section_order: .data }
       - { start: 0x10E168, type: .rodata, name: newlib-1.12.0/libm/math/ef_rem_pio2, linker_section_order: .data }
@@ -2830,7 +2833,7 @@ segments:
       - { start: 0x10E9DC, type: .rodata, name: newlib-1.12.0/libc/stdlib/dtoa, linker_section_order: .data }
       - { start: 0x10EA5C, type: .rodata, name: newlib-1.12.0/libc/reent/impure, linker_section_order: .data }
       - { start: 0x10EA60, type: .rodata, name: newlib-1.12.0/libc/locale/locale, linker_section_order: .data }
-      - [0x10EAA8, data, data_089104F4]
+      - { start: 0x10EAA8, type: .rodata, name: gcc404/unit_0880C5A0, linker_section_order: .data }
       - { start: 0x10EAFC, type: .rodata, name: gcc404/unit_0880C874, linker_section_order: .data }
       - { start: 0x10EB04, type: .rodata, name: newlib-1.12.0/libc/stdlib/mprec, linker_section_order: .data }
       - { start: 0x10EC3C, type: .rodata, name: newlib-1.12.0/libc/stdio/vfprintf, linker_section_order: .data }

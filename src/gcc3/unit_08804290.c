@@ -2,7 +2,7 @@
  *
  * sbrk, read, write and close of the C library.
  * Bounds (hypothesis): 4 functions between other units of the system-call glue. Sony GCC
- * 3.3.3 (decomp.toml [compiler.dirs."src/gcc3"]).
+ * 3.3.3 (decomp.toml [compiler.dirs."src/gcc3"]). .rodata: the string at 0x0890F938.
  */
 
 #include "unk_fd.h"
@@ -14,7 +14,6 @@ extern int sceKernelAllocPartitionMemory(int partition, const char *name, int ty
 extern char *sceKernelGetBlockHeadAddr(int id);
 
 extern u32 D_089B5380 __attribute__((weak)); /* heap size in KB */
-extern const char D_0890F938[];
 extern char *D_089CBA90; /* current end of the heap */
 extern char *D_089CBA94; /* start of the heap */
 extern char *D_089CBA98; /* limit of the heap */
@@ -28,7 +27,7 @@ void *_sbrk(int n) {
             size = D_089B5380 << 10;
         }
         if (size != 0) {
-            D_089CBA9C = sceKernelAllocPartitionMemory(2, D_0890F938, 3, size, (void *)0x1000);
+            D_089CBA9C = sceKernelAllocPartitionMemory(2, "UserSbrk", 3, size, (void *)0x1000);
             if (D_089CBA9C > 0) {
                 char *start = sceKernelGetBlockHeadAddr(D_089CBA9C);
                 D_089CBA98 = start + size;
