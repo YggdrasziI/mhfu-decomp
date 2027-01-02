@@ -15,7 +15,7 @@ typedef int s32;
 extern void memset(void *, s32, s32);
 extern int memcpy(void *, void *, s32);
 extern Unk09A1DB60 D_09A1DB60;
-extern char D_09A1DAF4[];
+extern Unk09A1DAF0 D_09A1DAF0;
 extern char D_09A1DB00[];
 
 void func_088ACC60(u8 mode, void *src) {
@@ -24,7 +24,7 @@ void func_088ACC60(u8 mode, void *src) {
     D_09A1DB60.unkC = -1;
     switch (D_09A1DB60.unk4) {
     case 1:
-        memcpy(D_09A1DAF4, src, 9);
+        memcpy(D_09A1DAF0.unk4, src, 9);
         break;
     }
     D_09A1DB60.unk0 = 0;

@@ -14,8 +14,8 @@ typedef unsigned int u32;
 typedef unsigned long long u64;
 typedef float f32;
 
-typedef struct {
-    /* 0x00 */ s32 next;
+typedef struct Peer {
+    /* 0x00 */ struct Peer *next;
     /* 0x04 */ char nick[0x80];
     /* 0x84 */ char mac[6];
     /* 0x8A */ char pad8A[6];

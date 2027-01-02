@@ -374,6 +374,12 @@ typedef struct Unk09A1DB60 {
     /* 0x14 */ int unk14;
 } Unk09A1DB60; /* 0x18 bytes */
 
+/* the game as sceNetAdhocctlInit takes it, D_09A1DAF0 */
+typedef struct Unk09A1DAF0 {
+    /* 0x0 */ int unk0;
+    /* 0x4 */ char unk4[9]; /* code of the disc, without an end */
+} Unk09A1DAF0; /* 0x10 bytes */
+
 /* network settings screen of the system, D_09A1DB0C; the names are those of its public description */
 typedef struct Unk09A1DB0C {
     /* 0x0 */ int unk0; /* size */

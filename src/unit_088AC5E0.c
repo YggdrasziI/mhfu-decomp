@@ -26,7 +26,7 @@ extern void func_088AC0E0(void);
 extern void func_088AC0E8(s32, s32);
 extern void func_088AC1FC(s32, s32, s32, s32);
 extern void func_09A69B58(void);
-extern char D_09A1DAF0[];
+extern Unk09A1DAF0 D_09A1DAF0;
 
 s32 func_088AC5E0(Unk09A1DB60 *s) {
     s32 ret = 0;
@@ -85,7 +85,7 @@ s32 func_088AC5E0(Unk09A1DB60 *s) {
             ret = sceNetApctlInit(0x2000, 0x30);
             break;
         case 1:
-            ret = sceNetAdhocctlInit(0x2000, 0x30, D_09A1DAF0);
+            ret = sceNetAdhocctlInit(0x2000, 0x30, &D_09A1DAF0);
             break;
         }
         if (ret < 0) {
