@@ -5,6 +5,7 @@
  */
 
 #include "unk_types_download_task.h"
+#include "unk_download.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -22,30 +23,14 @@ typedef struct Request {
     u8 type;              /* 0x10C */
     u8 unk10D;            /* 0x10D */
     char *path;           /* 0x110 */
-    s32 unk114;           /* 0x114 */
-    struct Transfer *unk118; /* 0x118 */
+    void *unk114;         /* 0x114 */
+    struct Unk09AACBE0 *unk118; /* 0x118 */
     u8 *unk11C;           /* 0x11C */
     char *unk120;         /* 0x120 */
     s32 unk124;           /* 0x124 */
     u8 unk128;            /* 0x128 */
     s32 unk12C;           /* 0x12C */
 } Request;                /* 0x130 */
-
-typedef struct Transfer {
-    char unk000[8];
-    u8 *unk008;       /* 0x008 */
-    s32 unk00C;       /* 0x00C */
-    char unk010[0xC];
-    s8 unk01C;        /* 0x01C */
-    s8 unk01D;        /* 0x01D */
-    s32 unk020;       /* 0x020 */
-    s32 unk024;       /* 0x024 */
-    s32 unk028;       /* 0x028 */
-    s8 unk02C;        /* 0x02C */
-    s8 unk02D;        /* 0x02D */
-    char unk02E[0x12E]; /* 0x02E */
-    s8 unk15C;        /* 0x15C */
-} Transfer;
 
 /* List heads and the current page. */
 extern char *D_09AA9470_download_task[8];
@@ -894,34 +879,34 @@ s32 func_09A67350_download_task(Request *r) {
 }
 
 void func_09A67618_download_task(Request *r) {
-    Transfer *t = r->unk118;
+    Unk09AACBE0 *t = r->unk118;
 
     if (t->unk15C != 2) {
         return;
     }
-    if (t->unk01D != 0) {
-        t->unk02C = 9;
-        t->unk028 = 6;
+    if (t->unk1D != 0) {
+        t->unk2C = 9;
+        t->unk28 = 6;
     }
-    switch (t->unk02C) {
+    switch (t->unk2C) {
     case 0:
         r->unk104 = 5;
-        r->unk11C = t->unk008;
-        r->unk124 = t->unk020;
+        r->unk11C = t->unk8;
+        r->unk124 = t->unk20;
         r->unk128 = 0;
-        r->unk12C = t->unk028;
-        r->unk120 = t->unk02E;
-        if (t->unk01C != 0) {
-            if (t->unk02D == 0) {
-                t->unk02D = func_09A67350_download_task(r);
+        r->unk12C = t->unk28;
+        r->unk120 = t->unk2E;
+        if (t->unk1C != 0) {
+            if (t->unk2D == 0) {
+                t->unk2D = func_09A67350_download_task(r);
             }
             func_09A65BA8_download_task(&r->unk108, 8, 0);
             func_09A65BA8_download_task(&r->unk108, 4, 0);
             func_09A65BA8_download_task(&r->unk108, 0x10, 0);
-            switch (t->unk02D) {
+            switch (t->unk2D) {
             case 2:
                 func_09A65BA8_download_task(&r->unk108, 8, 1);
-                func_09A95218_download_task(r->unk11C, t->unk00C);
+                func_09A95218_download_task(r->unk11C, t->unkC);
                 break;
             case 1:
             default:
@@ -932,25 +917,25 @@ void func_09A67618_download_task(Request *r) {
                 break;
             }
         }
-        if (t->unk024 != 0) {
+        if (t->unk24 != 0) {
             r->unk128 = 8;
         }
         break;
     case 4:
         r->unk104 = 6;
         r->unk128 = 2;
-        r->unk12C = t->unk028;
+        r->unk12C = t->unk28;
         break;
     case 5:
     case 7:
         r->unk104 = 6;
         r->unk128 = 3;
-        r->unk12C = t->unk028;
+        r->unk12C = t->unk28;
         break;
     case 6:
         r->unk104 = 6;
         r->unk128 = 4;
-        r->unk12C = t->unk028;
+        r->unk12C = t->unk28;
         break;
     case 1:
     case 2:
@@ -958,12 +943,12 @@ void func_09A67618_download_task(Request *r) {
     case 8:
         r->unk104 = 6;
         r->unk128 = 1;
-        r->unk12C = t->unk028;
+        r->unk12C = t->unk28;
         break;
     case 9:
         r->unk104 = 7;
         r->unk128 = 6;
-        r->unk12C = t->unk028;
+        r->unk12C = t->unk28;
         break;
     }
 }

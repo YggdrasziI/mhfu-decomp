@@ -10,28 +10,17 @@
 #include "unk_main.h"
 #include "unk_save.h"
 #include "unk_game.h"
+#include "unk_browser_services.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-/* Arguments of the services; their meaning depends on the service. */
-struct AllocArg {
-    s32 size;
-    char *ptr;
-};
-
+/* Services 0 (reads a file at ptr) and 1 (its size, left in ptr) */
 struct FileArg {
     u16 id;
-    s32 ptr;
-};
-
-struct QuestArg {
-    s32 index;
-    char *data;
-    char *name;
-    char *info;
+    void *ptr;
 };
 
 extern "C" {
@@ -82,10 +71,10 @@ static inline void save_flags(s32 flags) {
 void func_09A97748_download_task(s32 service, void *arg) {
     switch (service) {
     case 0:
-        D_089CC434->vfunc_20(((FileArg *)arg)->id, (void *)(((FileArg *)arg)->ptr), -1);
+        D_089CC434->vfunc_20(((FileArg *)arg)->id, ((FileArg *)arg)->ptr, -1);
         break;
     case 1:
-        ((FileArg *)arg)->ptr = D_089CC434->vfunc_18(((FileArg *)arg)->id);
+        ((FileArg *)arg)->ptr = (void *)D_089CC434->vfunc_18(((FileArg *)arg)->id);
         break;
     case 2:
         if (((AllocArg *)arg)->size == 0) {

@@ -14,14 +14,14 @@ typedef unsigned int u32;
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G (char *)D_09AAD6E0_download_task
 
-extern void func_09A97748_download_task(s32, s32 *);
+extern void func_09A97748_download_task(s32, void *);
 extern void memset(void *, s32, s32);
 
 void func_09A6B320_download_task(void) {
-    s32 p;
+    unsigned char *p;
 
     func_09A97748_download_task(7, &p);
-    *(s32 *)&D_09AAD6E0_download_task->unk886C = p;
+    D_09AAD6E0_download_task->unk886C = p;
     memset(((char *)D_09AAD6E0_download_task->unk886C), 0, 4);
     D_09AAD6E0_download_task->unk8878 = -1;
     D_09AAD6E0_download_task->unk887C[0] = 0;

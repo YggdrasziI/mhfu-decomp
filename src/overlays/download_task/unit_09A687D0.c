@@ -3,6 +3,7 @@
  */
 
 #include "unk_types_download_task.h"
+#include "unk_browser_services.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -13,11 +14,11 @@ typedef unsigned int u32;
 typedef float f32;
 
 typedef struct {
-    s32 user;
+    void *user;
     s32 count;
-    s32 cache;
-    s32 (*alloc)(s32, s32);
-    s32 (*release)(s32, void *);
+    void *cache;
+    void *(*alloc)(void *, s32);
+    s32 (*release)(void *, void *);
     s32 rest[6];
 } FontLibParams;
 
@@ -32,14 +33,9 @@ typedef struct {
     char pad1C[0xA8 - 0x1C];
 } FontStyle;
 
-typedef struct {
-    s32 size;
-    char *p;
-} AllocArg;
-
 extern Unk09AA95E8 D_09AA95E8_download_task;
-extern s32 func_09A69B48_download_task(s32, s32);
-extern s32 func_09A69B50_download_task(s32, void *);
+extern void *func_09A69B48_download_task(void *, s32);
+extern s32 func_09A69B50_download_task(void *, void *);
 extern void func_09A97748_download_task(s32, AllocArg *);
 extern void func_09A685C0_download_task(void);
 extern s32 D_09AA95E0_download_task;
@@ -72,8 +68,8 @@ s32 func_09A687D0_download_task(void) {
     }
     D_09AA95D8_download_task = arg.size = 0x10000;
     func_09A97748_download_task(2, &arg);
-    D_09AA95D0_download_task = arg.p;
-    if (arg.p == 0) {
+    D_09AA95D0_download_task = arg.ptr;
+    if (arg.ptr == 0) {
         printf(D_09A9D6B0_download_task);
         return -1;
     }

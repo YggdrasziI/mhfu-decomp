@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6B988_download_task.
  */
 #include "unk_browser.h"
+#include "unk_browser_services.h"
 #include "unk_types_download_task.h"
 
 typedef unsigned char u8;
@@ -14,13 +15,6 @@ typedef long long s64;
 
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
-typedef struct Slot {
-    s32 index; /* 0x0 */
-    s32 unk4;  /* 0x4 */
-    char *a;   /* 0x8 */
-    char *b;   /* 0xC */
-} Slot; /* 0x10 */
-
 extern Unk09AAD728 D_09AAD728_download_task;
 extern s32 D_09AAD6F0_download_task;
 extern int memset(void *, s32, s32);
@@ -30,7 +24,7 @@ extern void func_09A785E8_download_task(void);
 
 void func_09A6B988_download_task(void) {
     s32 stat[2];
-    Slot slot;
+    QuestArg slot;
     char *b = (char *)&D_09AAD728_download_task;
     s32 i;
     char *a;
@@ -46,11 +40,11 @@ void func_09A6B988_download_task(void) {
             for (i = 0, a = b; i < 6; i++, a += 0x1A, b += 0x26) {
                 slot.index = i;
                 func_09A97748_download_task(0x12, &slot);
-                if (slot.a[0] != 0) {
-                    strcpy(a, slot.a);
+                if (slot.name[0] != 0) {
+                    strcpy(a, slot.name);
                 }
-                if (slot.b[0] != 0) {
-                    strcpy(b + 0x9C, slot.b);
+                if (slot.info[0] != 0) {
+                    strcpy(b + 0x9C, slot.info);
                 }
             }
             D_09AAD6E0_download_task->unk8874 = 0;

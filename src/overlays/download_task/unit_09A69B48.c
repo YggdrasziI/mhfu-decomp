@@ -4,8 +4,8 @@
  */
 typedef int s32;
 
-extern s32 func_09A69B10_download_task(s32);
+extern void *func_09A69B10_download_task(s32);
 
-s32 func_09A69B48_download_task(s32 arg0, s32 arg1) {
+void *func_09A69B48_download_task(void *arg0, s32 arg1) {
     return func_09A69B10_download_task(arg1);
 }

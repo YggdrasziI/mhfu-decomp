@@ -20,6 +20,7 @@
  */
 #include "unk_download.h"
 #include "unk_browser.h"
+#include "unk_browser_services.h"
 #include "unk_types_download_task.h"
 
 typedef signed char s8;
@@ -38,19 +39,6 @@ typedef struct Stat {
     s32 state;
     s32 result;
 } Stat;
-
-typedef struct Req {
-    s32 unk0;
-    s32 unk4;
-    char *name;
-} Req;
-
-typedef struct Query {
-    s32 index;
-    s32 unk4;
-    char *first;
-    char *second;
-} Query;
 
 extern Unk09B895C0 D_09B895C0_download_task[];
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
@@ -725,7 +713,7 @@ void func_09A71BF0_download_task(void) {
 /* Reads the names of the six slots, then picks the next menu from the first
  * free slot and the slot that already holds the name D_09AAD720. */
 void func_09A71D08_download_task(void) {
-    Query q;
+    QuestArg q;
     s32 i;
     char *a;
     s8 n2;
@@ -739,11 +727,11 @@ void func_09A71D08_download_task(void) {
     do {
         q.index = i;
         func_09A97748_download_task(0x12, &q);
-        if (*q.first != 0) {
-            strcpy(a, q.first);
+        if (*q.name != 0) {
+            strcpy(a, q.name);
         }
-        if (*q.second != 0) {
-            strcpy(b + 0x9C, q.second);
+        if (*q.info != 0) {
+            strcpy(b + 0x9C, q.info);
         }
         i++;
         a += 0x1A;
@@ -1025,10 +1013,11 @@ void func_09A72530_download_task(void) {
 void func_09A72770_download_task(void) {
     switch (D_09AAD6E0_download_task->unk8868) {
     case 0: {
-        Req req;
+        /* without the last member, which these services do not read */
+        struct { s32 index; char *data; char *name; } req;
 
-        req.unk0 = D_09AAD6E0_download_task->unk897D - 1;
-        req.unk4 = (s32)*(int **)&D_09AAD6E0_download_task->unk886C;
+        req.index = D_09AAD6E0_download_task->unk897D - 1;
+        req.data = (char *)D_09AAD6E0_download_task->unk886C;
         req.name = D_09AAD720_download_task;
         if (D_09AAD718_download_task != 0) {
             func_09A97748_download_task(0xB, &req);
